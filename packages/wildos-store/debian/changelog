@@ -1,3 +1,12 @@
+wildos-store (0.1.46) trixie; urgency=medium
+
+  * Updates > Updated recently lists every app updated in the last month,
+    not just the latest five, including apps installed for everyone and
+    apps no catalogue lists, and shows the version each one is on now.
+  * An app page shows the version of the Flatpak app that is installed.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 18 Dec 2026 22:12:24 +0000
+
 wildos-store (0.1.45) trixie; urgency=medium
 
   * App names and descriptions are read in the display language chosen in

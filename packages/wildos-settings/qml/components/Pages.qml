@@ -325,6 +325,9 @@ QtObject {
 
         "update": { title: QT_TR_NOOP("Updates"), icon: "update", component: "UpdatePage",
             keywords: "update updates upgrade patch security updates check for updates install windows update update channel beta stable whats new release notes restart pause pause updates resume updates install automatically automatic updates active hours restart time" },
+        "updatehistory": { title: QT_TR_NOOP("Update history"), parent: "update", icon: "clock", component: "UpdateHistoryPage",
+            description: QT_TR_NOOP("Every update installed, with its version"),
+            keywords: "update history updates installed installed updates past updates previous updates update log app updates flatpak updated apps versions version wild os build builds security updates automatic updates what was updated" },
         "whatsnew": { title: QT_TR_NOOP("What's new"), parent: "update", icon: "star", component: "WhatsNewPage",
             description: QT_TR_NOOP("What the latest updates changed, with links to new settings"),
             keywords: "whats new what's new new features news changes changelog change log release notes patch notes build notes latest update recent updates new settings new options what changed improvements fixes" }
@@ -370,6 +373,7 @@ QtObject {
         "windows-apps": "windowsapps",
         "updates": "update",
         "whats-new": "whatsnew",
+        "update-history": "updatehistory",
         "release-notes": "whatsnew",
         // The Updates icon on the taskbar's Install button: the page, which
         // then installs what is waiting.

@@ -28,6 +28,10 @@ class Updates : public QObject
     Q_PROPERTY(QVariantList updates READ updates NOTIFY updatesChanged)
     Q_PROPERTY(int securityCount READ securityCount NOTIFY updatesChanged)
     Q_PROPERTY(QDateTime lastChecked READ lastChecked NOTIFY lastCheckedChanged)
+    // Newest first: {when, kind (update, install, remove or apps, a Flatpak
+    // app update), succeeded, packages, versions (package to version),
+    // build (the Wild OS build an update brought, 0 for none), auto, and for
+    // Flatpak apps apps ({id, name, version})}.
     Q_PROPERTY(QVariantList history READ history NOTIFY historyChanged)
     Q_PROPERTY(int progress READ progress NOTIFY progressChanged)
     Q_PROPERTY(QString detail READ detail NOTIFY progressChanged)
@@ -153,6 +157,8 @@ private:
     void startOwnCheck();
     void finishOwnCheck(const QStringList &reasons = {}, const QString &details = {});
     void applyShared();
+    static QVariantList recordedHistory();
+    void mergeHistory();
 
     QString m_state = QStringLiteral("idle");
     QVariantList m_updates;
@@ -160,6 +166,9 @@ private:
     QDateTime m_lastChecked;
     QVariantList m_history;
     QVariantList m_collected;
+    QVariantList m_packageKitHistory;
+    QFileSystemWatcher *m_recordWatch = nullptr;
+    QTimer *m_recordSettle = nullptr;
     QString m_historyPath;
     int m_progress = 0;
     QString m_detail;

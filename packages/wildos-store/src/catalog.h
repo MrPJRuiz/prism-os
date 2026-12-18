@@ -28,6 +28,7 @@ class SteamInstaller;
 class PackageSizes;
 struct FlatpakPlan;
 struct FlatpakUpdate;
+struct FlatpakDeployed;
 
 // Hand-picked details that AppStream does not carry: what an app replaces
 // on Windows, the short lines the design shows on cards, and which source to
@@ -398,6 +399,7 @@ private:
     // What the update check found for an app in one installation, or
     // nothing.
     std::optional<FlatpakUpdate> pendingUpdate(const QString &appId, bool system) const;
+    std::optional<FlatpakDeployed> deployedCopy(const QString &appId) const;
 
     static Catalog *s_instance;
 

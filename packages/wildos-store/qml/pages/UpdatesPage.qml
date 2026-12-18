@@ -13,7 +13,7 @@ PageFlick {
     property string arg
     property string kind
     readonly property var keys: Catalog.catalogRevision + Catalog.stateRevision >= 0 ? Catalog.updates() : []
-    readonly property var recent: Catalog.catalogRevision + Catalog.stateRevision >= 0 ? Catalog.recentlyUpdated(5) : []
+    readonly property var recent: Catalog.catalogRevision + Catalog.stateRevision >= 0 ? Catalog.recentlyUpdated(0) : []
     readonly property bool updatingAll: Catalog.updateAllProgress >= 0
     readonly property bool sideBySide: width - 2 * Metrics.sidePadding > 760
 

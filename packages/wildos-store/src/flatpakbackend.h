@@ -78,6 +78,22 @@ struct FlatpakUpdate {
 Q_DECLARE_METATYPE(FlatpakUpdate)
 using FlatpakUpdates = QList<FlatpakUpdate>;
 
+// An installed app as it is on disk, in the person's own installation or
+// the one everyone shares: when this version arrived (its deploy folder is
+// made for each version) and the name and version its own metainfo gives.
+struct FlatpakDeployed {
+    QString id;
+    QString ref;
+    QString origin;
+    bool system = false;
+    QString name;
+    QString icon;
+    QString version;
+    qint64 deployed = -1;
+};
+Q_DECLARE_METATYPE(FlatpakDeployed)
+using FlatpakDeployedList = QList<FlatpakDeployed>;
+
 // Each enabled source with a catalogue on disk and that catalogue's folder,
 // Flathub first, which is the order an app's sources are offered in.
 using RemoteDirs = QList<QPair<QString, QString>>;
@@ -136,6 +152,8 @@ public:
     // When each installed version arrived, and what each update downloads.
     QHash<QString, qint64> updatedTimes() const { return m_updated; }
     QHash<QString, qint64> updateSizes() const { return m_updateSizes; }
+    // Every installed app in both installations, the person's own first.
+    FlatpakDeployedList deployedApps() const { return m_deployed; }
     bool isReady() const { return m_ready; }
     // Seeds the installed list from the last run until the real one is in.
     void seedInstalled(const QSet<QString> &apps);
@@ -192,6 +210,7 @@ private:
     FlatpakUpdates m_pending;
     QHash<QString, qint64> m_sizes;
     QHash<QString, qint64> m_updated;
+    FlatpakDeployedList m_deployed;
     QHash<QString, qint64> m_updateSizes;
     bool m_ready = false;
     bool m_updateCheckQueued = false;
@@ -228,7 +247,7 @@ Q_SIGNALS:
     void sourcesListed(const FlatpakSources &sources);
     void sourceFinished(const QString &op, const QString &name, bool ok, const QString &error);
     void installedListed(const QStringList &apps, const QHash<QString, qint64> &sizes, const QHash<QString, qint64> &updated,
-                         const QHash<QString, QString> &origins, const QHash<QString, QString> &refs);
+                         const QHash<QString, QString> &origins, const QHash<QString, QString> &refs, const FlatpakDeployedList &deployed);
     void updatesListed(const FlatpakUpdates &updates);
     void progress(int job, int percent, const QString &status, const QString &detail, qint64 done, qint64 total);
     void finished(int job, bool ok, const QString &error);

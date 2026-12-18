@@ -91,7 +91,7 @@ PAM_PLACES = {"sddm": "signin", "sddm-autologin": "signin", "login": "signin", "
 JOURNAL_FIELDS = ("__REALTIME_TIMESTAMP", "MESSAGE", "MESSAGE_ID", "SYSLOG_IDENTIFIER", "_COMM", "_TRANSPORT", "_UID", "_PID", "_BOOT_ID",
                   "COREDUMP_EXE", "COREDUMP_COMM", "COREDUMP_SIGNAL", "COREDUMP_SIGNAL_NAME", "COREDUMP_UID",
                   "COREDUMP_UNIT", "COREDUMP_USER_UNIT", "COREDUMP_PID", "COREDUMP_CGROUP",
-                  "SESSION_ID", "USER_ID", "LEADER", "OPERATION", "REF", "REMOTE",
+                  "SESSION_ID", "USER_ID", "LEADER", "OPERATION", "REF", "REMOTE", "COMMIT", "INSTALLATION",
                   "SLEEP", "SHUTDOWN", "ACTION", "OPERATOR", "_SYSTEMD_UNIT", "_AUDIT_TYPE_NAME", "GLIB_DOMAIN")
 
 
@@ -326,6 +326,36 @@ def app_for_flatpak(appid, uid=None):
         if name:
             return name
     return catalogue_name(appid, uid)
+
+
+def flatpak_version(ref, commit, installation, uid=None):
+    """The version a Flatpak app's own metainfo gives for the copy one
+    commit put in place, or the one there now when that copy is gone."""
+    parts = ref.split("/")
+    if len(parts) != 4:
+        return ""
+    appid = parts[1]
+    roots = []
+    if installation == "user" and uid is not None:
+        try:
+            roots.append(os.path.join(pwd.getpwuid(uid).pw_dir, ".local/share/flatpak"))
+        except KeyError:
+            pass
+    roots.append("/var/lib/flatpak")
+    for root in roots:
+        base = os.path.join(root, "app", appid, parts[2], parts[3])
+        for deploy in ([commit] if commit else []) + ["active"]:
+            for rel in ("metainfo/%s.metainfo.xml", "metainfo/%s.appdata.xml", "appdata/%s.appdata.xml"):
+                path = os.path.join(base, deploy, "files/share", rel % appid)
+                try:
+                    with open(path, encoding="utf-8", errors="replace") as f:
+                        text = f.read(400000)
+                except OSError:
+                    continue
+                releases = text.find("<releases")
+                m = re.search(r"<release\b[^>]*?\bversion=[\"']([^\"']{1,40})[\"']", text[releases:] if releases >= 0 else "")
+                return m.group(1).strip() if m else ""
+    return ""
 
 
 def catalogue_name(appid, uid=None):
@@ -929,9 +959,10 @@ class Journal:
         tech = [tech_line(t, "flatpak", e.get("MESSAGE", "") or "%s %s" % (op, ref))]
         if e.get("REMOTE"):
             tech.append(tech_line(t, "remote", e["REMOTE"]))
+        version = flatpak_version(ref, e.get("COMMIT", ""), e.get("INSTALLATION", ""), uid) if op.startswith("deploy") else ""
         if op == "deploy install":
             name = app_for_flatpak(appid, uid) or self.known_name(appid)
-            self.store.add("app-installed", t, {"app": name, "id": appid, "via": "flatpak", "remote": e.get("REMOTE", "")},
+            self.store.add("app-installed", t, {"app": name, "id": appid, "via": "flatpak", "remote": e.get("REMOTE", ""), "version": version},
                            tech, owner, event_id("flatpak", t, op, ref))
         elif op == "uninstall":
             self.store.add("app-removed", t, {"app": self.known_name(appid), "id": appid, "via": "flatpak"},
@@ -940,14 +971,21 @@ class Journal:
             name = app_for_flatpak(appid, uid) or self.known_name(appid)
             e2 = self.store.latest("apps-updated", lambda x: x.get("uid") == owner, at=t)
             if e2 is not None:
-                if appid not in e2["data"]["ids"]:
-                    e2["data"]["ids"].append(appid)
+                ids = e2["data"]["ids"]
+                # Versions came later; older records have none.
+                versions = e2["data"].setdefault("versions", [""] * len(ids))
+                versions += [""] * (len(ids) - len(versions))
+                if appid not in ids:
+                    ids.append(appid)
                     e2["data"]["apps"].append(name)
+                    versions.append(version)
+                elif version:
+                    versions[ids.index(appid)] = version
                 e2["data"]["last"] = round(t, 3)
                 e2["tech"] = (e2["tech"] + tech)[-12:]
                 self.store.touch(e2)
             else:
-                self.store.add("apps-updated", t, {"apps": [name], "ids": [appid], "last": round(t, 3)}, tech, owner,
+                self.store.add("apps-updated", t, {"apps": [name], "ids": [appid], "versions": [version], "last": round(t, 3)}, tech, owner,
                                event_id("flatpak-update", t, ref))
 
     def known_name(self, appid):
@@ -1432,6 +1470,26 @@ def apt_packages(value):
     return out
 
 
+def apt_versions(*values):
+    """Each package's version after the run: the new one for an upgrade,
+    the only one for an install."""
+    out = {}
+    for value in values:
+        for m in re.finditer(r"([^\s,(]+?)(?::[a-z0-9]+)? \(([^)]*)\)", value or ""):
+            versions = [v.strip() for v in m.group(2).split(",") if v.strip() and v.strip() != "automatic"]
+            if versions:
+                out[m.group(1)] = versions[-1]
+    return out
+
+
+def wildos_build(versions):
+    """The Wild OS build an update brought: every Wild OS package carries
+    the build that made it (0.1.56+r1612 is build 1612)."""
+    builds = [int(m.group(1)) for p, v in versions.items() if p.startswith("wildos")
+              for m in [re.search(r"\+r(\d+)", v)] if m]
+    return max(builds) if builds else 0
+
+
 def collect_apt(store):
     restore = [e for e in store.events.values() if e["kind"] == "restore-point"]
     for f in apt_entries():
@@ -1471,11 +1529,17 @@ def collect_apt(store):
         saved = any(r["data"].get("kind") != "manual" and -10 * 60 <= t - r["t"] <= 15 * 60 for r in restore)
         if is_update:
             count = len(upgraded) + len(chosen)
+            # Wild OS's own packages first, so the list kept always has them.
+            touched = sorted(upgraded + chosen, key=lambda p: not p.startswith("wildos"))
+            versions = apt_versions(f.get("Upgrade"), f.get("Downgrade"), f.get("Install"))
+            versions = {p: versions[p] for p in touched[:200] if p in versions}
             if error:
-                store.add("update-failed", t, {"count": count, "auto": auto}, tech, None, eid)
+                store.add("update-failed", t, {"count": count, "auto": auto, "packages": touched[:200], "versions": versions},
+                          tech, None, eid)
             elif count or installed or removed:
                 store.add("updates", t, {"count": count or len(installed), "auto": auto, "restore": saved,
-                                         "packages": (upgraded + chosen)[:50]}, tech, None, eid)
+                                         "packages": touched[:200], "versions": versions, "build": wildos_build(versions)},
+                          tech, None, eid)
         elif role in ("install-packages", "install-files") and chosen:
             names = [app_for_package(p) for p in chosen]
             app = next((n for n in names if n), "")

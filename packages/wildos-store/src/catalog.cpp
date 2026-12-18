@@ -615,7 +615,10 @@ Catalog::Catalog(QObject *parent)
     });
 
     connect(m_flatpak, &FlatpakBackend::appstreamChanged, this, &Catalog::loadFlatpakPool);
-    connect(m_flatpak, &FlatpakBackend::installedChanged, this, installsChanged);
+    connect(m_flatpak, &FlatpakBackend::installedChanged, this, [this, installsChanged] {
+        refreshLooseUpdates();
+        installsChanged();
+    });
     // Titles of the sources an app's page names.
     connect(m_flatpak, &FlatpakBackend::sourcesChanged, this, &Catalog::bumpState);
     connect(m_flatpak, &FlatpakBackend::updatesChanged, this, [this] {
@@ -1207,6 +1210,26 @@ void Catalog::refreshLooseUpdates()
         r.searchName = r.flatName.toLower();
         loose.insert(key, r);
     }
+    // Installed apps no catalogue lists, updated in the last month, so
+    // Updated recently has them by name after the Store is opened again.
+    const qint64 since = QDateTime::currentDateTime().addDays(-30).toMSecsSinceEpoch();
+    for (const FlatpakDeployed &d : m_flatpak->deployedApps()) {
+        const QString key = looseKey(d.id);
+        if (listed.contains(d.id) || loose.contains(key) || d.deployed < since) {
+            continue;
+        }
+        Record r;
+        r.key = key;
+        r.flatpakId = d.id;
+        r.flatpakRef = d.ref;
+        r.flatRemotes = {d.origin};
+        r.flatRefs = {d.ref};
+        r.hasFlat = true;
+        r.flatName = d.name.isEmpty() ? d.id : d.name;
+        r.flatIcon = d.icon.isEmpty() ? QString() : QUrl::fromLocalFile(d.icon).toString();
+        r.searchName = r.flatName.toLower();
+        loose.insert(key, r);
+    }
     // One that has just updated stays known, so its page and the line
     // under its button still have a name until the Store closes.
     for (auto it = m_loose.cbegin(); it != m_loose.cend(); ++it) {
@@ -1478,10 +1501,27 @@ bool Catalog::hasUpdate(const QString &key) const
 QString Catalog::installedVersion(const QString &key) const
 {
     const Record *r = record(key);
-    if (r && installedSource(key) == QLatin1String("apt")) {
+    const QString from = r ? installedSource(key) : QString();
+    if (from == QLatin1String("apt")) {
         return m_packagekit->installedVersion(aptPackage(*r));
     }
+    if (from == QLatin1String("flatpak")) {
+        const auto d = deployedCopy(r->flatpakId);
+        return d ? d->version : QString();
+    }
     return {};
+}
+
+std::optional<FlatpakDeployed> Catalog::deployedCopy(const QString &appId) const
+{
+    // The person's own copy comes first, as it is the one that runs.
+    const FlatpakDeployedList all = m_flatpak->deployedApps();
+    for (const FlatpakDeployed &d : all) {
+        if (d.id == appId) {
+            return d;
+        }
+    }
+    return std::nullopt;
 }
 
 qint64 Catalog::installedSize(const QString &key) const
@@ -1872,7 +1912,8 @@ qint64 Catalog::updatedTime(const QString &key) const
         return -1;
     }
     if (from == QLatin1String("flatpak")) {
-        return m_flatpak->updatedTimes().value(r->flatpakId, -1);
+        const auto d = deployedCopy(r->flatpakId);
+        return d ? d->deployed : m_flatpak->updatedTimes().value(r->flatpakId, -1);
     }
     // dpkg rewrites a package's file list each time it unpacks a version.
     const QString package = aptPackage(*r);
@@ -1924,6 +1965,15 @@ QStringList Catalog::recentlyUpdated(int limit) const
         const qint64 when = updatedTime(key);
         if (when >= since) {
             found.append({when, key});
+        }
+    }
+    for (auto it = m_loose.cbegin(); it != m_loose.cend(); ++it) {
+        if (!isInstalled(it.key()) || hasUpdate(it.key())) {
+            continue;
+        }
+        const qint64 when = updatedTime(it.key());
+        if (when >= since) {
+            found.append({when, it.key()});
         }
     }
     std::sort(found.begin(), found.end(), [](const auto &a, const auto &b) {

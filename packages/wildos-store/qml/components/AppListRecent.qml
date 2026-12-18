@@ -3,8 +3,8 @@ import QtQuick.Templates as T
 import WildOS.Store
 import WildOS.UI as UI
 
-// A row under "Updated recently": the 40px icon, the name, when it was
-// updated and the app's button.
+// A row under "Updated recently": the 40px icon, the name and the version
+// it is on now, when it was updated and the app's button.
 T.AbstractButton {
     id: row
 
@@ -13,11 +13,12 @@ T.AbstractButton {
 
     signal activated(string key)
 
-    implicitHeight: Math.max(40, Math.ceil(name.implicitHeight), button.implicitHeight) + 22
+    implicitHeight: Math.max(40, Math.ceil(texts.implicitHeight), button.implicitHeight) + 22
     hoverEnabled: true
     focusPolicy: Qt.TabFocus
     Accessible.role: Accessible.Button
-    Accessible.name: app ? qsTr("%1, updated %2").arg(app.name).arg(app.updatedText) : ""
+    Accessible.name: app ? (app.version.length > 0 ? qsTr("%1, version %2, updated %3").arg(app.name).arg(app.version).arg(app.updatedText)
+                                                   : qsTr("%1, updated %2").arg(app.name).arg(app.updatedText)) : ""
     onClicked: activated(appKey)
 
     AppMenuArea {
@@ -61,16 +62,29 @@ T.AbstractButton {
             source: row.app ? row.app.iconSource : ""
         }
 
-        UI.Label {
-            id: name
+        Column {
+            id: texts
             anchors.left: icon.right
             anchors.leftMargin: 14
             anchors.right: when.left
             anchors.rightMargin: 14
             anchors.verticalCenter: parent.verticalCenter
-            text: row.app ? row.app.name : ""
-            size: 14
-            font.weight: UI.Style.weightSemiBold
+            spacing: 2
+
+            UI.Label {
+                width: parent.width
+                text: row.app ? row.app.name : ""
+                size: 14
+                font.weight: UI.Style.weightSemiBold
+            }
+
+            UI.Label {
+                width: parent.width
+                visible: text.length > 0
+                text: row.app && row.app.version.length > 0 ? qsTr("Version %1").arg(row.app.version) : ""
+                size: 12.5
+                color: Metrics.inkTertiary
+            }
         }
 
         UI.Label {

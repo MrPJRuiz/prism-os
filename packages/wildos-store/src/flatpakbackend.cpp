@@ -300,6 +300,7 @@ FlatpakBackend::FlatpakBackend(QObject *parent)
     qRegisterMetaType<FlatpakSources>();
     qRegisterMetaType<RemoteDirs>();
     qRegisterMetaType<FlatpakUpdates>();
+    qRegisterMetaType<FlatpakDeployedList>();
 
     m_catalogue = new FlatpakWorker("catalogue");
     m_details = new FlatpakWorker("details");
@@ -315,10 +316,11 @@ FlatpakBackend::FlatpakBackend(QObject *parent)
         connect(worker, &FlatpakWorker::unavailable, this, &FlatpakBackend::unavailable);
         connect(worker, &FlatpakWorker::installedListed, this,
                 [this](const QStringList &apps, const QHash<QString, qint64> &sizes, const QHash<QString, qint64> &updated,
-                       const QHash<QString, QString> &origins, const QHash<QString, QString> &refs) {
+                       const QHash<QString, QString> &origins, const QHash<QString, QString> &refs, const FlatpakDeployedList &deployed) {
             m_installed = QSet<QString>(apps.begin(), apps.end());
             m_sizes = sizes;
             m_updated = updated;
+            m_deployed = deployed;
             m_origins = origins;
             m_installedRefs = refs;
             m_ready = true;
@@ -839,6 +841,27 @@ void FlatpakWorker::check()
     Q_EMIT checked(ok);
 }
 
+namespace
+{
+QString installedIcon(FlatpakInstalledRef *ref, const QString &id);
+
+FlatpakDeployed deployedApp(FlatpakInstalledRef *ref, bool system)
+{
+    FlatpakDeployed d;
+    d.id = QString::fromUtf8(flatpak_ref_get_name(FLATPAK_REF(ref)));
+    char *formatted = flatpak_ref_format_ref(FLATPAK_REF(ref));
+    d.ref = QString::fromUtf8(formatted);
+    g_free(formatted);
+    d.origin = QString::fromUtf8(flatpak_installed_ref_get_origin(ref));
+    d.system = system;
+    d.name = QString::fromUtf8(flatpak_installed_ref_get_appdata_name(ref)).trimmed();
+    d.version = QString::fromUtf8(flatpak_installed_ref_get_appdata_version(ref)).trimmed();
+    d.icon = installedIcon(ref, d.id);
+    d.deployed = QFileInfo(QString::fromUtf8(flatpak_installed_ref_get_deploy_dir(ref))).lastModified().toMSecsSinceEpoch();
+    return d;
+}
+}
+
 void FlatpakWorker::listInstalled()
 {
     // Only what is on disk: this runs after every transaction, and nothing
@@ -849,6 +872,7 @@ void FlatpakWorker::listInstalled()
     QHash<QString, qint64> updated;
     QHash<QString, QString> origins;
     QHash<QString, QString> full;
+    FlatpakDeployedList deployed;
     GPtrArray *refs = flatpak_installation_list_installed_refs_by_kind(m_installation, FLATPAK_REF_KIND_APP, nullptr, &error);
     if (refs) {
         for (guint i = 0; i < refs->len; ++i) {
@@ -860,15 +884,26 @@ void FlatpakWorker::listInstalled()
             char *formatted = flatpak_ref_format_ref(FLATPAK_REF(ref));
             full.insert(name, QString::fromUtf8(formatted));
             g_free(formatted);
-            // A deploy folder is made for each version, so its time is when
-            // this version arrived.
-            const QFileInfo deployed(QString::fromUtf8(flatpak_installed_ref_get_deploy_dir(ref)));
-            updated.insert(name, deployed.lastModified().toMSecsSinceEpoch());
+            const FlatpakDeployed d = deployedApp(ref, false);
+            updated.insert(name, d.deployed);
+            deployed << d;
         }
         g_ptr_array_unref(refs);
     }
     takeError(error);
-    Q_EMIT installedListed(apps, sizes, updated, origins, full);
+    // Apps installed for everyone update too, from the Store or overnight,
+    // and Updated recently lists them as well.
+    if (ensureSystem()) {
+        GPtrArray *system = flatpak_installation_list_installed_refs_by_kind(m_system, FLATPAK_REF_KIND_APP, nullptr, &error);
+        if (system) {
+            for (guint i = 0; i < system->len; ++i) {
+                deployed << deployedApp(static_cast<FlatpakInstalledRef *>(g_ptr_array_index(system, i)), true);
+            }
+            g_ptr_array_unref(system);
+        }
+        takeError(error);
+    }
+    Q_EMIT installedListed(apps, sizes, updated, origins, full, deployed);
 }
 
 namespace

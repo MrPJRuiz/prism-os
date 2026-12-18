@@ -38,6 +38,7 @@
 #include <QStandardPaths>
 #include <QTimer>
 #include <QUrl>
+#include <unistd.h>
 
 using PackageKit::Daemon;
 using PackageKit::Transaction;
@@ -490,6 +491,14 @@ Updates::Updates(QObject *parent)
         connect(m_followTimer, &QTimer::timeout, this, &Updates::applyShared);
         readLastChecked();
         listUpdates();
+        // The record is written in one go every few minutes, and as an
+        // update or an app's install ends.
+        m_recordSettle = new QTimer(this);
+        m_recordSettle->setSingleShot(true);
+        m_recordSettle->setInterval(1000);
+        connect(m_recordSettle, &QTimer::timeout, this, &Updates::mergeHistory);
+        m_recordWatch = new QFileSystemWatcher({QStringLiteral("/var/lib/wildos/history")}, this);
+        connect(m_recordWatch, &QFileSystemWatcher::directoryChanged, m_recordSettle, qOverload<>(&QTimer::start));
         loadHistory();
         fetchNotes();
     }
@@ -1247,6 +1256,7 @@ void Updates::loadHistory()
         watcher->deleteLater();
         QDBusPendingReply<QDBusObjectPath> reply = *watcher;
         if (reply.isError()) {
+            mergeHistory();
             return;
         }
         const QString path = reply.value().path();
@@ -1272,13 +1282,24 @@ void Updates::onOldTransaction(const QDBusObjectPath &, const QString &timespec,
     if (r != Transaction::RoleUpdatePackages && r != Transaction::RoleInstallPackages && r != Transaction::RoleRemovePackages) {
         return;
     }
-    // data is one "info<TAB>package-id" line per package touched.
+    // data is one "info<TAB>package-id" line per package touched, and a
+    // package-id is "name;version;arch;source".
     QStringList names;
+    QVariantMap versions;
+    int build = 0;
     const auto lines = data.split(QLatin1Char('\n'), Qt::SkipEmptyParts);
     for (const QString &line : lines) {
         const QString id = line.section(QLatin1Char('\t'), 1, 1);
         if (!id.isEmpty()) {
-            names << Transaction::packageName(id);
+            const QString name = Transaction::packageName(id);
+            const QString version = id.section(QLatin1Char(';'), 1, 1);
+            names << name;
+            if (!version.isEmpty()) {
+                versions.insert(name, version);
+                if (name.startsWith(QLatin1String("wildos"))) {
+                    build = std::max(build, OsBuild::ofVersion(version));
+                }
+            }
         }
     }
     // A run that changed nothing (it failed before touching a package) is
@@ -1293,6 +1314,8 @@ void Updates::onOldTransaction(const QDBusObjectPath &, const QString &timespec,
                                                                          : QStringLiteral("remove")},
         {QStringLiteral("succeeded"), succeeded},
         {QStringLiteral("packages"), names},
+        {QStringLiteral("versions"), versions},
+        {QStringLiteral("build"), build},
     });
 }
 
@@ -1303,12 +1326,135 @@ void Updates::onHistoryFinished(uint, uint)
                    QStringLiteral("Transaction"), this, SLOT(onOldTransaction(QDBusObjectPath, QString, bool, uint, uint, QString, uint, QString)));
     bus.disconnect(QStringLiteral("org.freedesktop.PackageKit"), m_historyPath, QStringLiteral("org.freedesktop.PackageKit.Transaction"),
                    QStringLiteral("Finished"), this, SLOT(onHistoryFinished(uint, uint)));
-    std::sort(m_collected.begin(), m_collected.end(), [](const QVariant &a, const QVariant &b) {
+    m_packageKitHistory = m_collected;
+    m_collected.clear();
+    mergeHistory();
+}
+
+// What PackageKit did, and what it never sees from the record Settings >
+// System > History keeps as root: Flatpak apps updated by the Store or
+// overnight, and updates apt installed itself (the automatic security
+// updates, or a terminal). Runs PackageKit started are in that record too,
+// as apt logs them, and are left to PackageKit's own list.
+QVariantList Updates::recordedHistory()
+{
+    QVariantList out;
+    const QString dir = QStringLiteral("/var/lib/wildos/history/");
+    for (const QString &name : {QStringLiteral("system.jsonl"), QStringLiteral("user-%1.jsonl").arg(getuid())}) {
+        QFile file(dir + name);
+        if (!file.open(QIODevice::ReadOnly)) {
+            continue;
+        }
+        while (!file.atEnd()) {
+            const QJsonObject e = QJsonDocument::fromJson(file.readLine()).object();
+            const QString kind = e.value(QStringLiteral("kind")).toString();
+            const QJsonObject d = e.value(QStringLiteral("data")).toObject();
+            const QDateTime when = QDateTime::fromMSecsSinceEpoch(qint64(e.value(QStringLiteral("t")).toDouble() * 1000));
+            if (kind == QLatin1String("apps-updated")
+                || ((kind == QLatin1String("app-installed") || kind == QLatin1String("app-removed")) && d.value(QStringLiteral("via")).toString() == QLatin1String("flatpak"))) {
+                const bool one = kind != QLatin1String("apps-updated");
+                const QJsonArray ids = one ? QJsonArray{d.value(QStringLiteral("id"))} : d.value(QStringLiteral("ids")).toArray();
+                const QJsonArray names = one ? QJsonArray{d.value(QStringLiteral("app"))} : d.value(QStringLiteral("apps")).toArray();
+                const QJsonArray versions = one ? QJsonArray{d.value(QStringLiteral("version"))} : d.value(QStringLiteral("versions")).toArray();
+                QVariantList apps;
+                QStringList packages;
+                for (qsizetype i = 0; i < ids.size(); ++i) {
+                    const QString id = ids.at(i).toString();
+                    if (id.isEmpty()) {
+                        continue;
+                    }
+                    packages << id;
+                    apps.append(QVariantMap{
+                        {QStringLiteral("id"), id},
+                        {QStringLiteral("name"), names.at(i).toString()},
+                        {QStringLiteral("version"), versions.at(i).toString()},
+                    });
+                }
+                if (apps.isEmpty()) {
+                    continue;
+                }
+                out.append(QVariantMap{
+                    {QStringLiteral("when"), when},
+                    {QStringLiteral("kind"), kind == QLatin1String("apps-updated") ? QStringLiteral("apps")
+                                             : kind == QLatin1String("app-installed") ? QStringLiteral("install")
+                                                                                       : QStringLiteral("remove")},
+                    {QStringLiteral("succeeded"), true},
+                    {QStringLiteral("packages"), packages},
+                    {QStringLiteral("apps"), apps},
+                });
+                continue;
+            }
+            if (kind != QLatin1String("updates") && kind != QLatin1String("update-failed")) {
+                continue;
+            }
+            const QJsonArray tech = e.value(QStringLiteral("tech")).toArray();
+            const bool viaPackageKit = std::any_of(tech.cbegin(), tech.cend(), [](const QJsonValue &line) {
+                return line.toArray().at(2).toString().startsWith(QLatin1String("started: packagekit"));
+            });
+            if (viaPackageKit) {
+                continue;
+            }
+            const QVariantMap versions = d.value(QStringLiteral("versions")).toObject().toVariantMap();
+            int build = d.value(QStringLiteral("build")).toInt();
+            for (auto it = versions.cbegin(); it != versions.cend(); ++it) {
+                if (it.key().startsWith(QLatin1String("wildos"))) {
+                    build = std::max(build, OsBuild::ofVersion(it.value().toString()));
+                }
+            }
+            out.append(QVariantMap{
+                {QStringLiteral("when"), when},
+                {QStringLiteral("kind"), QStringLiteral("update")},
+                {QStringLiteral("source"), QStringLiteral("apt")},
+                {QStringLiteral("succeeded"), kind == QLatin1String("updates")},
+                {QStringLiteral("auto"), d.value(QStringLiteral("auto")).toBool()},
+                {QStringLiteral("packages"), d.value(QStringLiteral("packages")).toVariant().toStringList()},
+                {QStringLiteral("versions"), versions},
+                {QStringLiteral("build"), build},
+            });
+        }
+    }
+    return out;
+}
+
+void Updates::mergeHistory()
+{
+    QVariantList all = m_packageKitHistory + recordedHistory();
+    std::sort(all.begin(), all.end(), [](const QVariant &a, const QVariant &b) {
         return a.toMap().value(QStringLiteral("when")).toDateTime() > b.toMap().value(QStringLiteral("when")).toDateTime();
     });
-    m_history = m_collected;
-    m_collected.clear();
-    Q_EMIT historyChanged();
+    // The automatic updates install each package in a run of its own, a few
+    // seconds apart; runs minutes apart are one update to a person.
+    QVariantList merged;
+    for (const QVariant &v : std::as_const(all)) {
+        const QVariantMap entry = v.toMap();
+        if (!merged.isEmpty() && entry.value(QStringLiteral("source")) == QLatin1String("apt")) {
+            QVariantMap last = merged.constLast().toMap();
+            const qint64 gap = entry.value(QStringLiteral("when")).toDateTime().secsTo(last.value(QStringLiteral("when")).toDateTime());
+            if (last.value(QStringLiteral("source")) == QLatin1String("apt") && gap >= 0 && gap < 10 * 60
+                && last.value(QStringLiteral("succeeded")) == entry.value(QStringLiteral("succeeded"))) {
+                QStringList packages = last.value(QStringLiteral("packages")).toStringList();
+                for (const QString &p : entry.value(QStringLiteral("packages")).toStringList()) {
+                    if (!packages.contains(p)) {
+                        packages << p;
+                    }
+                }
+                QVariantMap versions = entry.value(QStringLiteral("versions")).toMap();
+                versions.insert(last.value(QStringLiteral("versions")).toMap());
+                last.insert(QStringLiteral("packages"), packages);
+                last.insert(QStringLiteral("versions"), versions);
+                last.insert(QStringLiteral("build"), std::max(last.value(QStringLiteral("build")).toInt(), entry.value(QStringLiteral("build")).toInt()));
+                last.insert(QStringLiteral("when"), entry.value(QStringLiteral("when")));
+                last.insert(QStringLiteral("auto"), last.value(QStringLiteral("auto")).toBool() || entry.value(QStringLiteral("auto")).toBool());
+                merged.last() = last;
+                continue;
+            }
+        }
+        merged.append(entry);
+    }
+    if (merged != m_history) {
+        m_history = merged;
+        Q_EMIT historyChanged();
+    }
 }
 
 // An update PackageKit prepared to install while the computer starts is

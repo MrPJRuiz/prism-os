@@ -1,3 +1,16 @@
+wildos-settings (0.1.262) trixie; urgency=medium
+
+  * Updates > Recently installed also lists Flatpak apps the Store or the
+    overnight update brought, and updates installed automatically or from
+    a terminal, which only appeared in System > History before.
+  * New Updates > Update history, like Windows Update's: every update in
+    three groups, Wild OS builds, apps and the rest of the system, each
+    with its date and the versions it brought.
+  * History keeps the version of each Flatpak app update and each package
+    an update brought.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 18 Dec 2026 22:12:24 +0000
+
 wildos-settings (0.1.261) trixie; urgency=medium
 
   * Device Manager names the right driver for a phone or hotspot sharing

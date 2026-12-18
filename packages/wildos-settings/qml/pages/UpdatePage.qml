@@ -172,15 +172,25 @@ PageScroll {
 
     readonly property var pending: gather(Updates.updates.map(u => u.name), Updates.updates.map(u => u.security))
 
+    // A Flatpak app by its name, with its version where the record has it.
+    function appText(a) {
+        const name = a.name && a.name.length > 0 ? a.name : a.id;
+        return a.version && a.version.length > 0 ? qsTr("%1 %2").arg(name).arg(a.version) : name;
+    }
+
     function historyTitle(entry) {
+        if (entry.kind === "apps") {
+            return entry.apps.length === 1 ? qsTr("Update to %1").arg(entry.apps[0].name || entry.apps[0].id)
+                : qsTr("%1 app updates").arg(entry.apps.length);
+        }
         const groups = gather(entry.packages);
-        const apps = groups.filter(g => g.group === "app").map(g => g.app);
+        const apps = entry.apps ? entry.apps.map(a => a.name || a.id) : groups.filter(g => g.group === "app").map(g => g.app);
         if (entry.kind === "update") {
             if (!entry.succeeded) {
                 return qsTr("Updates that did not finish");
             }
             if (groups.some(g => g.group === "wildos")) {
-                return qsTr("Wild OS update");
+                return entry.build > 0 ? qsTr("Wild OS build %1").arg(entry.build) : qsTr("Wild OS update");
             }
             if (groups.length === 1) {
                 return groups[0].group === "app" ? qsTr("Update to %1").arg(groups[0].app) : groupTitle(groups[0].group, false);
@@ -201,6 +211,10 @@ PageScroll {
         const removed = entry.kind === "remove";
         const prefix = when.length > 0 ? (removed ? qsTr("Removed %1").arg(when) : qsTr("Installed %1").arg(when))
             : (removed ? qsTr("Removed") : qsTr("Installed"));
+        if (entry.apps) {
+            return entry.kind === "apps" || entry.apps.some(a => a.version && a.version.length > 0)
+                ? qsTr("%1: %2").arg(prefix).arg(listOf(entry.apps.map(appText))) : prefix;
+        }
         const groups = gather(entry.packages);
         return groups.length > 1 ? qsTr("%1: %2").arg(prefix).arg(listOf(groups.map(label))) : prefix;
     }
@@ -655,6 +669,14 @@ PageScroll {
                             onClicked: Navigator.open("whatsnew")
                         }
                     }
+                }
+
+                UI.SettingRow {
+                    visible: Updates.history.length > 0
+                    title: qsTr("Update history")
+                    description: qsTr("Every update installed, Wild OS, apps and system parts, with versions")
+                    chevron: true
+                    onClicked: Navigator.open("updatehistory")
                 }
 
                 UI.SettingRow {
