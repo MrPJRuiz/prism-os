@@ -1,21 +1,20 @@
 #!/bin/sh
-# Opens an article on help.wildos.io in the person's own language:
-#   wildos-help [article path, such as windows-mode/guide/]
-# The help centre keeps each language in a folder of its own and English at
-# the top level; a language it doesn't have yet gets English.
-article=${1:-getting-started/quick-guide/}
+# Resolve the desktop language without passing arbitrary path fragments into a URL.
+set -f
 folder=
 for tag in $(printf '%s' "${LANGUAGE:-}" | tr ':' ' ') "${LC_ALL:-}" "${LC_MESSAGES:-}" "${LANG:-}"; do
     tag=${tag%%.*}
+    tag=$(printf %s "$tag" | tr "-" "_")
     tag=${tag%%@*}
     case $tag in
-        pt_BR*) folder=pt-br ;;
-        zh_TW*|zh_HK*|zh_MO*) folder=zh-tw ;;
+        *[!a-zA-Z_]*) continue ;;
+        pt_BR*|pt_br*) folder=pt-br ;;
+        zh_TW*|zh_HK*|zh_MO*|zh_tw*|zh_Hant*) folder=zh-tw ;;
         zh*) folder=zh-cn ;;
-        de*|fr*|es*|it*|pt*|nl*|pl*|cs*|sv*|ro*|hu*|el*|uk*|ru*|tr*|ja*|ko*|id*|vi*|hi*|ar*) folder=${tag%%_*} ;;
-        en*) ;;
+        de*|fr*|es*|it*|pt*|nl*|pl*|cs*|sv*|ro*|hu*|el*|uk*|ru*|tr*|ja*|ko*|id*|vi*|hi*|ar*) folder=$(printf %.2s "$tag") ;;
+        en*|C|POSIX) ;;
         *) continue ;;
     esac
     break
 done
-exec xdg-open "https://help.wildos.io/${folder:+$folder/}$article"
+exec xdg-open "https://www.sysvoid.com/guide/${folder:+$folder/}"

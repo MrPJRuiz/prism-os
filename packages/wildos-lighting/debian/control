@@ -18,7 +18,7 @@ Depends:
  udev,
 Suggests:
  openrgb (>= 1.0),
-Description: Wild OS lighting
+Description: sysVoid OS lighting
  Sets RGB keyboards, mice and other USB lighting to the colour and effect
  of the taskbar underglow, through OpenRGB, when Settings has it turned on.
  .

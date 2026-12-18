@@ -203,7 +203,7 @@ notify() {
         ;;
     failed)
         title="$name couldn't be set up"
-        body="Wild OS couldn't download its driver. Check you're online, then unplug the printer and plug it back in."
+        body="sysVoid OS couldn't download its driver. Check you're online, then unplug the printer and plug it back in."
         ;;
     ready)
         title="$name is ready"

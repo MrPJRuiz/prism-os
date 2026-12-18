@@ -413,8 +413,8 @@ QString Fingerprint::interrupted(const QString &what, const QString &errorName) 
         return tr("Something else is using the fingerprint reader. Try again in a moment.");
     }
     if (errorName == errorPrefix + QLatin1String("PermissionDenied") || errorName == QLatin1String("org.freedesktop.DBus.Error.AccessDenied")) {
-        return what == QLatin1String("remove") ? tr("Wild OS needs your password to remove a fingerprint.")
-                                               : tr("Wild OS needs your password to add a fingerprint.");
+        return what == QLatin1String("remove") ? tr("sysVoid OS needs your password to remove a fingerprint.")
+                                               : tr("sysVoid OS needs your password to add a fingerprint.");
     }
     if (errorName == errorPrefix + QLatin1String("NoSuchDevice") || errorName == errorPrefix + QLatin1String("Internal")) {
         return tr("The fingerprint reader stopped answering. Try again, or restart the PC if it keeps happening.");
@@ -502,7 +502,7 @@ void Fingerprint::begin(const QString &password)
             setBusy(QString());
             Q_EMIT failed(QStringLiteral("password"), reply.error().name().endsWith(QLatin1String("WrongPassword"))
                                                           ? tr("That password isn't right.")
-                                                          : tr("Wild OS could not check your password. Try again."));
+                                                          : tr("sysVoid OS could not check your password. Try again."));
             return;
         }
         dropAgent();
@@ -536,7 +536,7 @@ void Fingerprint::startEnroll(bool sameFinger)
     if (!readFingers()) {
         Q_EMIT enrollChanged();
         setBusy(QString());
-        Q_EMIT failed(QStringLiteral("enroll"), tr("Wild OS couldn't check which fingers are set up already. Try again."));
+        Q_EMIT failed(QStringLiteral("enroll"), tr("sysVoid OS couldn't check which fingers are set up already. Try again."));
         return;
     }
     if (!sameFinger || m_finger.isEmpty() || m_fingers.contains(m_finger)) {
@@ -821,7 +821,7 @@ void Fingerprint::setUse(const QString &what, bool on)
         Q_EMIT useChanged();
         if (status != QProcess::NormalExit || code != 0) {
             Q_EMIT failed(QStringLiteral("use"), code == 126 || code == 127 ? tr("An administrator's password is needed to change this.")
-                                                  : error.isEmpty()            ? tr("Wild OS could not make the change.")
+                                                  : error.isEmpty()            ? tr("sysVoid OS could not make the change.")
                                                                                : error);
         }
     });
@@ -844,7 +844,7 @@ QString Fingerprint::print() const
 // copied over from the Windows that set it.
 QString Fingerprint::windowsKeyMessage() const
 {
-    return tr("This reader still holds a key from Windows Hello, so Wild OS can't use it. Wild OS never changes that key, "
+    return tr("This reader still holds a key from Windows Hello, so sysVoid OS can't use it. sysVoid OS never changes that key, "
                "because a mistake would break the reader for good. If Windows is still on this PC, its key can be brought across: "
                "see help.wildos.io/security/fingerprint-dell-xps/. Until then, sign in with your password.");
 }

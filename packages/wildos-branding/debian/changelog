@@ -1,3 +1,15 @@
+wildos-branding (0.1.246+sysvoid7) trixie; urgency=medium
+
+  * Follow local time at sign-in and ship ten sysVoid account pictures.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 17:29:45 -0500
+
+wildos-branding (0.1.246+sysvoid6) trixie; urgency=medium
+
+  * Integrate WildOS through 8234aaff with sysVoid OS customizations.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 17:20:09 -0500
+
 wildos-branding (0.1.246) trixie; urgency=medium
 
   * Phones and mobile hotspots that share their internet over USB with
@@ -15,6 +27,18 @@ wildos-branding (0.1.245) trixie; urgency=medium
     problem. Accounts made before this keep their pins as they are.
 
  -- Wild OS Developers <dev@wildos.io>  Fri, 18 Dec 2026 21:20:29 +0000
+
+wildos-branding (0.1.244+sysvoid6) trixie; urgency=medium
+
+  * Animate the sysVoid mascot during startup, handoff and shutdown.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 17:18:39 -0500
+
+wildos-branding (0.1.244+sysvoid3) trixie; urgency=medium
+
+  * Integrate signed sysVoid updates and upstream changes through c23a6b77.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 13:43:19 -0500
 
 wildos-branding (0.1.244) trixie; urgency=medium
 
@@ -82,6 +106,18 @@ wildos-branding (0.1.238) trixie; urgency=medium
     shows the picture (#283).
 
  -- Wild OS Developers <dev@wildos.io>  Fri, 18 Dec 2026 15:30:00 +0000
+
+wildos-branding (0.1.237+sysvoid2) trixie; urgency=medium
+
+  * Use the cloud-blue sysVoid palette and artwork.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 13:00:00 -0500
+
+wildos-branding (0.1.237+sysvoid1) trixie; urgency=medium
+
+  * Install the sysVoid artwork and default desktop configuration.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 12:30:00 -0500
 
 wildos-branding (0.1.237) trixie; urgency=medium
 

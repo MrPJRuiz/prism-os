@@ -1,3 +1,9 @@
+wildos-rdp (0.1.45+sysvoid2) trixie; urgency=medium
+
+  * Use sysVoid OS display names and package descriptions.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 13:00:00 -0500
+
 wildos-rdp (0.1.45) trixie; urgency=medium
 
   * Windows apps have round corners, as on Windows 11 (#257). Remote

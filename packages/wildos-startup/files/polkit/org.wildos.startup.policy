@@ -5,7 +5,7 @@
 <!-- Settings > System > Start-up disk. Two helpers: one only reads, one
      takes the page's fixed requests (see /usr/libexec/wildos/startup-ctl). -->
 <policyconfig>
-  <vendor>Wild OS</vendor>
+  <vendor>sysVoid OS</vendor>
   <vendor_url>https://wildos.io</vendor_url>
 
   <action id="org.wildos.settings.startup.read">

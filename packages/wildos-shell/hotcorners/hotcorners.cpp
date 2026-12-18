@@ -655,7 +655,7 @@ void HotCorners::applyKeepAwake(bool on)
     if (on) {
         // Types 1 and 4: sleep, and dimming or turning off the screen.
         QDBusMessage policy = call(policyService, policyPath, policyService, QStringLiteral("AddInhibition"));
-        policy << uint(1 | 4) << QStringLiteral("Wild OS") << reason;
+        policy << uint(1 | 4) << QStringLiteral("sysVoid OS") << reason;
         m_policyPending = true;
         auto policyWatcher = new QDBusPendingCallWatcher(bus.asyncCall(policy), this);
         connect(policyWatcher, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher *watcher) {
@@ -676,7 +676,7 @@ void HotCorners::applyKeepAwake(bool on)
         });
 
         QDBusMessage screenSaver = call(screenSaverService, screenSaverPath, screenSaverService, QStringLiteral("Inhibit"));
-        screenSaver << QStringLiteral("Wild OS") << reason;
+        screenSaver << QStringLiteral("sysVoid OS") << reason;
         m_screenSaverPending = true;
         auto screenSaverWatcher = new QDBusPendingCallWatcher(bus.asyncCall(screenSaver), this);
         connect(screenSaverWatcher, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher *watcher) {
@@ -742,7 +742,7 @@ void HotCorners::showToast(const char *text, const Spot &spot)
         std::unique_ptr<QObject> object(component.create());
         auto view = qobject_cast<QQuickWindow *>(object.get());
         if (!view) {
-            qWarning() << "Wild OS hot corners:" << component.errors();
+            qWarning() << "sysVoid OS hot corners:" << component.errors();
             m_engine.reset();
             return;
         }

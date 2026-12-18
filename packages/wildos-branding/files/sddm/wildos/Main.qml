@@ -210,14 +210,22 @@ Item {
             readonly property real coverScale: implicitWidth > 0
                 ? Math.max(scenery.width / implicitWidth, scenery.height / implicitHeight) : 1
 
-            // object-fit: cover with object-position: center 45%, so the lake
-            // keeps the same framing on every aspect ratio.
+            // Use local time before authentication. No account settings or network access.
+            readonly property string configured: String(config.background || "").replace(/^file:\/\//, "")
+            readonly property bool automatic: configured === UI.Daylight.automatic
+            property int scene: UI.Daylight.sceneAt(Date.now(), null)
+            Timer {
+                running: wallpaper.automatic
+                interval: 15000
+                repeat: true
+                onTriggered: wallpaper.scene = UI.Daylight.sceneAt(Date.now(), null)
+            }
             width: implicitWidth * coverScale
             height: implicitHeight * coverScale
             x: (scenery.width - width) / 2
             y: (scenery.height - height) * 0.45
             source: {
-                const configured = config.background ? String(config.background) : "";
+                if (automatic) return "file://" + UI.Daylight.picture(scene);
                 if (configured.length === 0)
                     return "";
                 return configured.indexOf("/") === 0 ? "file://" + configured : configured;

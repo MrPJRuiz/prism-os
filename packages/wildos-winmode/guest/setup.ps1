@@ -131,7 +131,7 @@ Step 'wild-guest' $true {
     New-Item -ItemType Directory -Force $dir | Out-Null
     Copy-Item -Force "$here\wild-guest.exe" "$dir\wild-guest.exe"
     if (-not (Get-Service WildGuest -ErrorAction SilentlyContinue)) {
-        New-Service -Name WildGuest -DisplayName 'Wild OS guest helper' -BinaryPathName "`"$dir\wild-guest.exe`" --service" -StartupType Automatic | Out-Null
+        New-Service -Name WildGuest -DisplayName 'sysVoid OS guest helper' -BinaryPathName "`"$dir\wild-guest.exe`" --service" -StartupType Automatic | Out-Null
         sc.exe failure WildGuest reset= 60 actions= restart/2000/restart/5000/restart/30000 | Out-Null
     }
     Copy-Item "$here\settings.json" "$state\settings.json" -Force
@@ -182,7 +182,7 @@ Step 'remote-desktop' $true {
     Get-NetFirewallRule -Group '@FirewallAPI.dll,-28752' -ErrorAction SilentlyContinue | Disable-NetFirewallRule
     foreach ($proto in 'TCP', 'UDP') {
         Remove-NetFirewallRule -Name "WildOS-RDP-$proto" -ErrorAction SilentlyContinue
-        New-NetFirewallRule -Name "WildOS-RDP-$proto" -DisplayName "Wild OS: Remote Desktop from this PC ($proto)" `
+        New-NetFirewallRule -Name "WildOS-RDP-$proto" -DisplayName "sysVoid OS: Remote Desktop from this PC ($proto)" `
             -Direction Inbound -Protocol $proto -LocalPort 3389 -RemoteAddress $settings.host -Action Allow -Profile Any | Out-Null
     }
     Restart-Service TermService -Force -ErrorAction SilentlyContinue

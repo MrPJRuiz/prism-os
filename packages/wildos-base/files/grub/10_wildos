@@ -112,12 +112,12 @@ quiet="fbcon=vc:1-62"
 use_kernel "$(echo "$kernels" | sed -n 1p)"
 # The id Debian gives its default entry, so a saved default or grub-reboot
 # from before Wild OS took over the menu still finds it.
-entry "Wild OS" wildos "gnulinux-simple-$device_id" "$args $quiet"
+entry "sysVoid OS" wildos "gnulinux-simple-$device_id" "$args $quiet"
 # The USB stick's "safe graphics" fix: the firmware's framebuffer instead of
 # the graphics driver, for screens that stay black or garbled.
 # Start-up recovery's Safe mode starts this entry with wildos_safe set
 # (wildos-recovery's 15_wildos_recovery): no NVIDIA modules, no startup apps.
-entry "Wild OS (safe graphics)" wildos-safe-graphics "wildos-safe-graphics-$device_id" "$args nomodeset \${wildos_safe}"
+entry "sysVoid OS (safe graphics)" wildos-safe-graphics "wildos-safe-graphics-$device_id" "$args nomodeset \${wildos_safe}"
 
 previous=$(echo "$kernels" | sed -n 2p)
 # After a new kernel failed to reach the desktop, the PC starts this entry
@@ -132,7 +132,7 @@ if [ -n "$previous" ]; then
     use_kernel "$previous"
     # The way back when an update leaves Wild OS unable to start. The id
     # leaves the version out, so it stays the same as kernels come and go.
-    entry "Wild OS (previous version)" wildos-previous "wildos-previous-$device_id" "$args $quiet"
+    entry "sysVoid OS (previous version)" wildos-previous "wildos-previous-$device_id" "$args $quiet"
 fi
 
 # The start-up manager (wildos-startup): the same start of Wild OS, which

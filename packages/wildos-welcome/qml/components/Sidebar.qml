@@ -58,7 +58,7 @@ Item {
 
             UI.Label {
                 anchors.verticalCenter: parent.verticalCenter
-                text: "Wild OS"
+                text: "sysVoid OS"
                 size: 17
                 font.weight: UI.Style.weightSemiBold
             }

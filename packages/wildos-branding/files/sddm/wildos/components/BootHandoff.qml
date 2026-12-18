@@ -1,28 +1,6 @@
 import QtQuick
-import QtQuick.Shapes
 
-// The wait and the finish of the start-up animation (BootPace.dc.html, with
-// BootPaceTarget.dc.html's keyframes; AfterUnlockD.dc.html's place for the W
-// after an encrypted disk was unlocked). Plymouth plays the wait until it
-// quits; after a moment of black while KWin takes the display over, this
-// carries the same wait on, one lap of light every 1.2 s, with the W drawn
-// from Plymouth's own images at the same scale and in the same real pixels
-// (plymouth/wildos/wildos.script, files/libexec/boot-handoff).
-//
-// The finish starts the moment the screen beneath says it is ready, never on
-// a timer: the sign-in screen is ready at once, the session splash when the
-// desktop has drawn itself. In 0.9 s the W lights up, the spark flashes and
-// the screen flies through the W into the wallpaper, or the real desktop.
-// The screen underneath is usable from the first frame: typing or clicking
-// skips straight to the end.
-//
-// It plays straight after boot and after signing out. The boot-handoff
-// helper that quits Plymouth leaves a marker in /run for a minute, one for
-// the sign-in screen and one for the session splash when the system signs in
-// automatically, and a second one when a disk was unlocked, which moves the
-// W to where the unlock screen's glide left it. Signing out leaves the
-// sign-in screen's marker (libexec/signout-handoff), so the screen that comes
-// back after the black of the hand-over always carries the W on.
+// Continue the Plymouth mascot until the greeter or desktop is ready.
 Item {
     id: handoff
 
@@ -42,15 +20,12 @@ Item {
     // Typing into these skips to the end.
     property Item input
     property Item secondInput
-    // Set by the session splash once Plasma has drawn the desktop: the W then
-    // opens onto the real desktop, taskbar and windows included, instead of
-    // the photo, so nothing is left to fade in when the flight ends.
+    // Reveal the live desktop after Plasma finishes drawing.
     property bool live: false
     // When the finish may start. The sign-in screen is ready as soon as it
     // shows; the session splash waits for the desktop.
     property bool ready: true
-    // Reduce motion: the logo holds still and fades out when ready, with no
-    // laps, spark or flight.
+    // Hold a single frame when reduced motion is enabled.
     property bool reducedMotion: false
     // Ends as the flight lands instead of after the sign-in screen's clock
     // fades in: the desktop has no clock to wait for.
@@ -62,17 +37,9 @@ Item {
     readonly property bool active: markerImage.status === Image.Ready && !done
     readonly property bool afterUnlock: unlockedImage.status === Image.Ready
 
-    // The finish's keyframes, in seconds from when it starts (BootPaceTarget
-    // puts the finish at 53.23% of its 6.2 s loop, 3.3 s in).
     readonly property var k: ({
-        lap: 1.2, lapFrames: 60, background: "#000000",
-        fillUp: [0, 0.17], fillHold: 0.3, fillOff: [0.3, 0.4],
-        baseOff: [0, 0.15], lightOff: [0, 0.12], statusOff: [0, 0.15],
-        wordOff: [0.1, 0.28],
-        flash: [0, 0.12, 0.45],
-        pulse: [0, 0.1, 0.2], sparkOff: [0.2, 0.32],
-        cover: 0.3, zoom: [0.3, 0.8], photo: [0.3, 0.9],
-        clock: [0.62, 0.92]
+        background: "#000000", cover: 0.3, zoom: [0.3, 0.8],
+        photo: [0.3, 0.9], clock: [0.62, 0.92]
     })
 
     // For the screen beneath: the clock appears as the flight ends, the
@@ -90,17 +57,8 @@ Item {
         skipping.start();
     }
 
-    // Seconds since the first frame (the wait's clock, which Plymouth left at
-    // the start of a lap) and since the finish started, or -1 before it.
-    property real w: waitStart
-    // The wait as handed over: two whole laps in on the board's clock, so
-    // the light comes back at the start of a lap.
-    readonly property real waitStart: 2.4
-    readonly property real fillWait: 0.14
-    readonly property real baseWait: 1
-    // The light fades back in after the black and laps on.
-    readonly property real lightWait: segment(w, waitStart, waitStart + 0.2)
-    readonly property real statusWait: 1
+    property real w: 0
+    readonly property int frameIndex: reducedMotion ? 0 : Math.floor(Math.max(0, w) * 15) % 60
     property real f: -1
     property real skip: 0
     property bool done: false
@@ -143,17 +101,10 @@ Item {
         return f < 0 ? 0 : between(f, span);
     }
 
-    // Where the mark's units land, in artboard pixels from the screen centre
-    // (render-boot-assets.py: POSE_I, POSE_U), and the canvases drawn there.
-    readonly property var pose: afterUnlock ? { s: 1.1287, x: 615.22 - 720, y: 367.04 - 450 }
-                                            : { s: 1.6, x: -120 - 18 * 1.6, y: -220 + 10.5 * 1.6 }
-    readonly property string g: afterUnlock ? "u" : "i"
-    readonly property var glass: afterUnlock ? { x: -100, y: -85 } : { x: -135, y: -200 }
-
     // Plymouth's scale choice and rounding, in device pixels.
     // Real pixels per scene unit. Qt's Screen.devicePixelRatio is the
     // desktop's scaling rounded up to a whole number (3 at 225%), which drew
-    // the W at three quarters of Plymouth's size; the screen's real width
+    // the mascot at three quarters of Plymouth's size; the screen's real width
     // over this item's gives the exact factor.
     readonly property real dpr: panelImage.status === Image.Ready && panelImage.implicitWidth > 0 && width > 0
         ? panelImage.implicitWidth / width
@@ -179,14 +130,6 @@ Item {
     function px(v) {
         return v < 0 ? -Math.trunc(-v * s + 0.5) : Math.trunc(v * s + 0.5);
     }
-    // A point in the mark's units, in scene units.
-    function markX(x) {
-        return (cx + (pose.x + pose.s * x) * s) / dpr;
-    }
-    function markY(y) {
-        return (cy + (pose.y + pose.s * y) * s) / dpr;
-    }
-
     visible: active || skipping.running
     opacity: 1 - skip
 
@@ -217,21 +160,14 @@ Item {
     Rectangle {
         anchors.fill: parent
         color: handoff.k.background
-        visible: !(handoff.live && handoff.f >= handoff.k.cover)
+        opacity: 1 - handoff.fin([0.3, 0.8])
     }
 
-    // The wallpaper, there from the moment the cover goes up, settling from
-    // 1.18 to its place as the screen flies through the W. When the desktop
-    // is ready it never shows: the W opens onto the desktop itself.
     Item {
         id: photoLayer
         anchors.fill: parent
         visible: handoff.f >= handoff.k.cover && opacity > 0
-        opacity: handoff.live ? 0 : 1
-        Behavior on opacity {
-            NumberAnimation { duration: 400; easing.type: Easing.BezierSpline; easing.bezierCurve: [0.22, 1, 0.3, 1, 1, 1] }
-        }
-
+        opacity: handoff.live ? 0 : handoff.fin([0.3, 0.8])
         Image {
             id: photo
 
@@ -272,40 +208,6 @@ Item {
         }
     }
 
-    // The cover with a W-shaped hole: the wallpaper shows through the W, then
-    // the hole grows past the edges of the screen.
-    Shape {
-        id: cover
-        anchors.fill: parent
-        visible: handoff.f >= handoff.k.cover && zoomFactor < 120
-        preferredRendererType: Shape.CurveRenderer
-
-        readonly property real zoomFactor: 1 + 139 * handoff.bezier(
-            (handoff.f - handoff.k.zoom[0]) / (handoff.k.zoom[1] - handoff.k.zoom[0]), 0.55, 0, 0.75, 0.2)
-
-        transform: [
-            Scale { xScale: handoff.pose.s * handoff.s / handoff.dpr; yScale: xScale },
-            Translate { x: handoff.markX(0); y: handoff.markY(0) },
-            Scale {
-                origin.x: handoff.markX(92.5)
-                origin.y: handoff.markY(42)
-                xScale: cover.zoomFactor
-                yScale: cover.zoomFactor
-            }
-        ]
-
-        ShapePath {
-            fillColor: handoff.k.background
-            strokeColor: "transparent"
-            fillRule: ShapePath.OddEvenFill
-            PathSvg {
-                path: "M-3000 -3000 H4000 V4000 H-3000Z M37 17 L50.34 40 L64.75 64.84 L79.16 40 L92.5 17 L105.84 40 L134.26 89 L120.76 112.28 L92.5 63.55 L64.91 111.12 L23.66 40Z"
-            }
-        }
-    }
-
-    // Everything below is placed in device pixels exactly as Plymouth placed
-    // it, then divided back to scene units.
     component Placed: Image {
         property real ax
         property real ay
@@ -317,100 +219,24 @@ Item {
         height: implicitHeight / handoff.dpr
     }
 
-    // Glass during the wait, lit up to full colour as the finish starts,
-    // then gone as the cover takes over.
     Placed {
-        // The intro's fill has its own canvas; after unlocking it shares the
-        // glass canvas.
-        source: handoff.active ? handoff.dir + (handoff.afterUnlock ? "fill-u.png" : "fill.png") : ""
-        ax: handoff.afterUnlock ? handoff.glass.x : -115
-        ay: handoff.afterUnlock ? handoff.glass.y : -180
-        opacity: handoff.f < handoff.k.fillHold
-            ? handoff.fillWait + (1 - handoff.fillWait) * handoff.fin(handoff.k.fillUp)
-            : 1 - handoff.fin(handoff.k.fillOff)
+        source: handoff.active ? handoff.dir + "mascot-" + String(handoff.frameIndex).padStart(2, "0") + ".png" : ""
+        ax: -200
+        ay: -218
+        opacity: 1 - handoff.fin([0, 0.3])
+        cache: false
     }
-
     Placed {
-        source: handoff.active ? handoff.dir + "base-" + handoff.g + ".png" : ""
-        ax: handoff.glass.x
-        ay: handoff.glass.y
-        opacity: handoff.baseWait * (1 - handoff.fin(handoff.k.baseOff))
-    }
-
-    // The light lapping the outline, from the start of a lap where Plymouth
-    // left it, still running as it fades.
-    Placed {
-        readonly property int frame: Math.trunc((handoff.w % handoff.k.lap) / handoff.k.lap * handoff.k.lapFrames) % handoff.k.lapFrames
-        source: handoff.active && opacity > 0
-            ? handoff.dir + "light-" + handoff.g + "-" + String(frame).padStart(2, "0") + ".png" : ""
-        ax: handoff.glass.x
-        ay: handoff.glass.y
-        opacity: handoff.reducedMotion ? 0 : handoff.lightWait * (1 - handoff.fin(handoff.k.lightOff))
-    }
-
-    // "Wild OS" stays through the wait; after unlocking there is no name.
-    Placed {
-        source: handoff.active && !handoff.afterUnlock ? handoff.dir + "word-40.png" : ""
+        source: handoff.active ? handoff.dir + "word.png" : ""
         ax: -150
-        ay: 45
-        opacity: 1 - handoff.fin(handoff.k.wordOff)
+        ay: 80
+        opacity: 1 - handoff.fin([0, 0.3])
     }
-
     Placed {
-        source: handoff.active ? handoff.dir + "status-" + handoff.g + ".png" : ""
+        source: handoff.active ? handoff.dir + "status-i.png" : ""
         ax: -100
-        ay: handoff.afterUnlock ? 95 : 100
-        opacity: 0.75 * handoff.statusWait * (1 - handoff.fin(handoff.k.statusOff))
-    }
-
-    // The flash behind the spark as the W lights up.
-    Image {
-        readonly property real t0: handoff.k.flash[0]
-        readonly property real peak: handoff.k.flash[1]
-        readonly property real t1: handoff.k.flash[2]
-        readonly property real grow: handoff.f < peak ? 0.3 + 0.7 * handoff.segment(handoff.f, t0, peak)
-                                                       : 1 + 0.9 * handoff.segment(handoff.f, peak, t1)
-        // flash.png is 210 artboard pixels: the glow at 1.9 times its size
-        // in the 240px box.
-        readonly property real size: 210 * handoff.s / 1.9 * handoff.pose.s / 1.6 * grow / handoff.dpr
-        source: handoff.active ? handoff.dir + "flash.png" : ""
-        asynchronous: false
-        smooth: true
-        visible: handoff.f >= 0
-        width: size
-        height: size
-        x: handoff.markX(148.5) - size / 2
-        y: handoff.markY(40) - size / 2
-        opacity: handoff.f < t0 ? 0 : handoff.f < peak ? 0.95 * handoff.segment(handoff.f, t0, peak)
-                                                       : 0.95 * (1 - handoff.segment(handoff.f, peak, t1))
-    }
-
-    // The spark: a pulse, then away up and to the right.
-    Placed {
-        id: spark
-        readonly property var p: handoff.k.pulse
-        readonly property real away: handoff.fin(handoff.k.sparkOff)
-        readonly property real grow: handoff.f < 0 ? 1
-                                     : handoff.f < p[1] ? 1 + 0.3 * handoff.segment(handoff.f, p[0], p[1])
-                                     : handoff.f < p[2] ? 1.3 - 0.3 * handoff.segment(handoff.f, p[1], p[2])
-                                     : 1 - 0.4 * away
-        source: handoff.active ? handoff.dir + (handoff.afterUnlock ? "spark-u.png" : "spark-13.png") : ""
-        ax: handoff.afterUnlock ? 40 : 35
-        ay: handoff.afterUnlock ? -75 : -195
-        opacity: 1 - away
-        transform: [
-            Scale {
-                origin.x: handoff.markX(148.5) - spark.x
-                origin.y: handoff.markY(40) - spark.y
-                xScale: spark.grow
-                yScale: spark.grow
-            },
-            Translate {
-                // 14 of the mark's units up and to the right.
-                x: 14 * handoff.pose.s * handoff.s / handoff.dpr * spark.away
-                y: -14 * handoff.pose.s * handoff.s / handoff.dpr * spark.away
-            }
-        ]
+        ay: 135
+        opacity: 0.75 * (1 - handoff.fin([0, 0.3]))
     }
 
     MouseArea {
@@ -450,8 +276,7 @@ Item {
 
     function tick() {
         const now = Date.now();
-        // The light laps from the board's time 0, so its phase carries on.
-        w = waitStart + (now - startedAt) / 1000;
+        w = (now - startedAt) / 1000;
         if (finishAt < 0 && ready) {
             // With Reduce motion the logo simply fades out.
             if (reducedMotion) {

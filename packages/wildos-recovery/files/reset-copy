@@ -30,10 +30,10 @@ import urllib.request
 
 RESET = "/var/lib/wildos/reset"
 BOOT = "/boot/wildos-recovery"
-KEYRING = "/usr/share/keyrings/wildos-updates-keyring.asc"
+KEYRING = "/usr/share/keyrings/sysvoid-archive.asc"
 MANIFEST = "LiveOS/reset.sha256"
 SIGNATURE = "LiveOS/reset.sha256.sig"
-RELEASE = "https://dl.wildos.io/latest/"
+RELEASE = "https://www.sysvoid.com/updates/recovery/"
 STATE = "state.json"
 LOG = "/var/log/wildos-restore-points.log"
 # The signed sum of a release whose reset files did not verify, so the same
@@ -283,12 +283,12 @@ def update():
         fetch(RELEASE + "SHA256SUMS", os.path.join(work, "SHA256SUMS"))
         fetch(RELEASE + "SHA256SUMS.sig", os.path.join(work, "SHA256SUMS.sig"))
         if not signature_ok(os.path.join(work, "SHA256SUMS"), os.path.join(work, "SHA256SUMS.sig")):
-            log("the release's SHA256SUMS is not signed by Wild OS; not used")
+            log("the release's SHA256SUMS is not signed by sysVoid OS; not used")
             return 1
         want = None
         for line in open(os.path.join(work, "SHA256SUMS")):
             parts = line.split()
-            if len(parts) == 2 and parts[1].lstrip("*") == "wildos-amd64.iso":
+            if len(parts) == 2 and parts[1].lstrip("*") == "sysvoid-amd64.iso":
                 want = parts[0]
         if not want:
             keep_download = False
@@ -302,14 +302,14 @@ def update():
                 return 0
         except OSError:
             pass
-        iso = os.path.join(work, "wildos-amd64.iso")
+        iso = os.path.join(work, "sysvoid-amd64.iso")
         target = os.path.join(work, "target")
         try:
             same = open(target).read().strip() == want
         except OSError:
             same = False
         if not same:
-            for name in ("wildos-amd64.iso", "new", "iso"):
+            for name in ("sysvoid-amd64.iso", "new", "iso"):
                 path = os.path.join(work, name)
                 if os.path.isdir(path):
                     subprocess.run(["umount", path], check=False, capture_output=True)
@@ -319,7 +319,7 @@ def update():
             with open(target, "w") as t:
                 t.write(want + "\n")
         log("downloading the newest release for the reset copy")
-        fetch(RELEASE + "wildos-amd64.iso", iso, resume=True, tries=5)
+        fetch(RELEASE + "sysvoid-amd64.iso", iso, resume=True, tries=5)
         keep_download = False
         if sha256(iso) != want:
             log("downloaded release does not match its signed sum; not used")

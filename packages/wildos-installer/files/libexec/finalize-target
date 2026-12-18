@@ -89,7 +89,7 @@ entry=$(windows_entry)
 if [ -n "$entry" ]; then
     {
         echo '#!/bin/sh'
-        echo '# Written by the Wild OS installer: Windows on this computer.'
+        echo '# Written by the sysVoid OS installer: Windows on this computer.'
         echo "cat <<'END'"
         echo "$entry"
         echo 'END'

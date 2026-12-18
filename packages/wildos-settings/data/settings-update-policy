@@ -68,6 +68,9 @@ APT::Periodic::Unattended-Upgrade "0";
     # Only the Suites line of the Wild OS source changes, so the choice
     # survives updates of wildos-base, which ships the file.
     "channel stable" | "channel beta")
+        if [ -f /etc/apt/sources.list.d/sysvoid.sources ]; then
+            sed -i "s/^Suites: .*/Suites: $2/" /etc/apt/sources.list.d/sysvoid.sources
+        fi
         sed -i "s/^Suites: .*/Suites: $2/" "$CHANNEL"
         apt-get update -q >/dev/null 2>&1 || true
         ;;

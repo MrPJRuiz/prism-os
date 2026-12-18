@@ -596,7 +596,7 @@ QString FolderModel::editText() const
             return QStringLiteral("~") + path.mid(homePath().size());
         }
         // The system disk is "Wild OS" everywhere, even here.
-        return path == QStringLiteral("/") ? QStringLiteral("Wild OS") : path;
+        return path == QStringLiteral("/") ? QStringLiteral("sysVoid OS") : path;
     }
     return m_url.toDisplayString();
 }
@@ -740,10 +740,10 @@ QString FolderModel::scopeDetail() const
         return QCoreApplication::translate("FolderModel", "This folder is on a drive you can unplug. Anyone who plugs it into another computer can open these files.");
     }
     if (s == QCoreApplication::translate("FolderModel", "System files")) {
-        return QCoreApplication::translate("FolderModel", "These folders belong to Wild OS. You can look around, but only an administrator can change them.");
+        return QCoreApplication::translate("FolderModel", "These folders belong to sysVoid OS. You can look around, but only an administrator can change them.");
     }
     if (s == QCoreApplication::translate("FolderModel", "Administrator")) {
-        return QCoreApplication::translate("FolderModel", "You opened this folder as an administrator. Anything you change here changes Wild OS itself, so take care.");
+        return QCoreApplication::translate("FolderModel", "You opened this folder as an administrator. Anything you change here changes sysVoid OS itself, so take care.");
     }
     if (s == QCoreApplication::translate("FolderModel", "Network")) {
         return QCoreApplication::translate("FolderModel", "This folder is on another computer. Whoever runs that computer decides who can open it.");
@@ -2180,7 +2180,7 @@ void FolderModel::onJobError(KIO::Job *job)
         setError(QCoreApplication::translate("FolderModel", "This is a file, not a folder."));
         break;
     default:
-        setError(QCoreApplication::translate("FolderModel", "Wild OS could not open this folder."), job->errorString());
+        setError(QCoreApplication::translate("FolderModel", "sysVoid OS could not open this folder."), job->errorString());
         break;
     }
 }

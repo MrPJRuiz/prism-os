@@ -130,7 +130,7 @@ int main(int argc, char *argv[])
     (void)ki18n("Settings").toString();
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Wild OS Settings"));
+    parser.setApplicationDescription(QStringLiteral("sysVoid OS Settings"));
     parser.addHelpOption();
     parser.addVersionOption();
     QCommandLineOption pageOption(QStringLiteral("page"), QStringLiteral("Open the page with this id, for example display or update."), QStringLiteral("id"));

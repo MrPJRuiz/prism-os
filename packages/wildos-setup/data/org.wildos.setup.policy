@@ -5,7 +5,7 @@
      setup account may, through 10-wildos-setup.rules, while the computer
      has not been set up. -->
 <policyconfig>
-  <vendor>Wild OS</vendor>
+  <vendor>sysVoid OS</vendor>
   <vendor_url>https://wildos.io</vendor_url>
   <icon_name>wildos</icon_name>
 

@@ -5,7 +5,7 @@
 <!-- Rewind. Saving a version only adds one, so anyone at the PC may; what
      is kept and for how long is the administrator's to change. -->
 <policyconfig>
-  <vendor>Wild OS</vendor>
+  <vendor>sysVoid OS</vendor>
   <vendor_url>https://wildos.io</vendor_url>
 
   <action id="org.wildos.rewind.save">

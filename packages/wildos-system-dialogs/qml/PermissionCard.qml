@@ -86,7 +86,7 @@ Item {
 
                 UI.Label {
                     anchors.verticalCenter: parent.verticalCenter
-                    text: qsTr("Wild OS security")
+                    text: qsTr("sysVoid OS security")
                     size: 13
                     color: UI.Style.accentText
                 }
@@ -153,7 +153,7 @@ Item {
 
                             UI.Label {
                                 Layout.fillWidth: true
-                                text: Agent.trust === "verified" ? qsTr("Verified: part of Wild OS")
+                                text: Agent.trust === "verified" ? qsTr("Verified: part of sysVoid OS")
                                     : Agent.trust === "unverified" ? qsTr("Not verified. %1").arg(Agent.why)
                                     : qsTr("Checking where it comes from")
                                 size: 12

@@ -338,7 +338,7 @@ PageScroll {
                 Image {
                     width: Screen.width
                     height: Screen.height
-                    source: System.thumbnail(System.wallpaper)
+                    source: System.thumbnail(UI.Daylight.resolve(System.wallpaper))
                     fillMode: Image.PreserveAspectCrop
                     sourceSize.width: Screen.width
                     asynchronous: true

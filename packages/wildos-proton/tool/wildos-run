@@ -225,7 +225,7 @@ def vc_runtime(env, prefix):
 
 def windows_profile(install_path):
     """The Windows user folder whose settings and saves this game should use,
-    when the game itself lives on a Windows drive Wild OS set up."""
+    when the game itself lives on a Windows drive sysVoid OS set up."""
     try:
         with open(os.path.join(CONFIG, "windows-games.json")) as f:
             drives = json.load(f).get("drives", [])
@@ -318,7 +318,7 @@ def windows_out_of_the_way():
 
 def main():
     if len(sys.argv) < 2 or not os.path.exists(PROTON):
-        sys.stderr.write("wildos-run: Wild OS Proton is not fully installed\n")
+        sys.stderr.write("wildos-run: sysVoid OS Proton is not fully installed\n")
         return 1
     verb, args = sys.argv[1], sys.argv[2:]
     env = os.environ

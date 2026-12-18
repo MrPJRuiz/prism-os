@@ -52,7 +52,7 @@ OUT=/out
 SUITE=trixie
 VOLID=WILDOS
 VERSION=$(sed -n '1s/.*(\(.*\)).*/\1/p' "$SRC/packages/wildos-base/debian/changelog")
-ISO_NAME="wildos-${VERSION}-amd64.iso"
+ISO_NAME="sysvoid-${VERSION}-amd64.iso"
 KICKSECURE_KEY=/usr/share/keyrings/kicksecure-derivative.asc
 
 log() { printf '\n==> [%s] %s\n' "$(date +%T)" "$*"; }
@@ -107,12 +107,16 @@ echo "${WILDOS_ONLY:-every package} from ${WILDOS_CHECKOUT:-a checkout}, since $
 # deleted worktrees can be found and removed.
 [ -n "${WILDOS_CHECKOUT:-}" ] && echo "$WILDOS_CHECKOUT" > "$WORK/.checkout"
 
-log "Wild OS $VERSION"
+log "sysVoid OS $VERSION"
 rm -rf "$WORK/pkgsrc" "$WORK/repo" "$WORK/rootfs" "$WORK/iso"
 mkdir -p "$WORK/pkgsrc" "$WORK/repo" "$WORK/iso" "$CACHE" "$OUT"
 
 log "Building Wild OS packages"
 cp -r "$SRC/packages/." "$WORK/pkgsrc/"
+# Keep the translated strings keyed to the new display name without
+# forking every upstream translation catalog in the source tree.
+find "$WORK/pkgsrc" -path '*/i18n/*.ts' -exec sed -i 's/Wild OS/sysVoid OS/g' {} +
+cp -r "$SRC/branding/logo" "$WORK/pkgsrc/wildos-installer/logo"
 # Artwork has one master copy at the repo root; packages that ship it build
 # their sizes and formats from it.
 rm -rf "$WORK/pkgsrc/wildos-branding/branding"

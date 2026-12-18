@@ -1,8 +1,10 @@
 [Unit]
-Description=Keep the reset copy at the newest Wild OS release
+Description=Keep the reset copy at the newest sysVoid OS release
 After=network-online.target
 Wants=network-online.target
 ConditionPathExists=!/run/initramfs/live
+# Keep the signed install image until a sysVoid recovery channel is provisioned.
+ConditionPathExists=/etc/sysvoid/reset-downloads
 
 [Service]
 Type=oneshot

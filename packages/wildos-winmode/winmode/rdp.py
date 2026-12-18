@@ -7,7 +7,7 @@ by wild-guest. Its first program is wild-guest's "--start", which starts
 the app and ends, because FreeRDP's /app option splits on commas and
 cannot carry a file name that has one.
 
-The client is Wild OS's own, wildos-rdp: native Wayland windows at the
+The client is sysVoid OS's own, wildos-rdp: native Wayland windows at the
 screen's own scale, and the app's window on screen with the loading W the
 moment the app is opened (boards 9.11 to 9.13). The whole Windows desktop
 opens in it too (--desktop). It takes FreeRDP's arguments, one per line on
@@ -45,7 +45,7 @@ DEVICES = {"printers": True, "microphone": True, "camera": True}
 
 def device_arguments():
     """This PC's printers, microphone and camera for Windows apps, through
-    Remote Desktop's own channels: Wild OS keeps the device, and a Windows
+    Remote Desktop's own channels: sysVoid OS keeps the device, and a Windows
     app only reaches it while it is using it."""
     out = []
     if DEVICES.get("printers"):

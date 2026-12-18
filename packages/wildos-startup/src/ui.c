@@ -60,7 +60,7 @@ static void accent(cairo_pattern_t *p)
 {
     stop(p, 0, 0x8fb4ff, 1);
     stop(p, 0.5, 0x9d8ff0, 1);
-    stop(p, 1, 0xf0a3ae, 1);
+    stop(p, 1, 0x2075cf, 1);
 }
 
 /* Three box blurs come close to the Gaussian a CSS shadow uses. */
@@ -173,9 +173,8 @@ static double line(cairo_t *cr, const char *str, double size, int weight, double
 
 static void logo(cairo_t *cr, double x, double y, double size)
 {
-    static const double a[] = { 37, 17, 50.34, 40, 64.75, 64.84, 79.16, 40, 92.5, 17, 105.84, 40,
-                                134.26, 89, 120.76, 112.28, 92.5, 63.55, 64.91, 111.12, 23.66, 40 };
-    static const double b[] = { 148.5, 17, 162, 40, 148.5, 63, 135, 40 };
+    static const double a[] = { 25, 18, 58, 18, 85, 73, 112, 18, 139, 18, 94, 112, 71, 112 };
+    static const double b[] = { 145, 24, 162, 40, 145, 56, 128, 40 };
     cairo_save(cr);
     cairo_translate(cr, x, y);
     cairo_scale(cr, size / 150.0, size / 150.0);
@@ -189,9 +188,9 @@ static void logo(cairo_t *cr, double x, double y, double size)
         cairo_line_to(cr, b[i], b[i + 1]);
     cairo_close_path(cr);
     cairo_pattern_t *p = cairo_pattern_create_linear(0, 17, 0, 113);
-    stop(p, 0, 0xb4caff, 1);
-    stop(p, 0.5, 0x7d97ec, 1);
-    stop(p, 1, 0xf0a3ae, 1);
+    stop(p, 0, 0xedf8ff, 1);
+    stop(p, 0.5, 0x78bfff, 1);
+    stop(p, 1, 0x2075cf, 1);
     cairo_set_source(cr, p);
     cairo_fill(cr);
     cairo_pattern_destroy(p);
@@ -487,7 +486,7 @@ static void tiles_view(cairo_t *cr, const struct sm_ui *ui, double top)
         else if (ui->focus == F_SHUTDOWN)
             snprintf(sub, sizeof sub, "%s", tr("Turn this PC off."));
         else if (sel->kind == K_RESTORE)
-            snprintf(sub, sizeof sub, "%s", tr("Start Wild OS as it was on an earlier day."));
+            snprintf(sub, sizeof sub, "%s", tr("Start sysVoid OS as it was on an earlier day."));
         else if (ui->selected == ui->default_index)
             snprintf(sub, sizeof sub, tr("This PC starts %s by default."), sel->name);
         else
@@ -591,7 +590,7 @@ static void tiles_view(cairo_t *cr, const struct sm_ui *ui, double top)
 static void points_view(cairo_t *cr, const struct sm_ui *ui, double top)
 {
     header(cr, ui, top + px(96), tr("Restore points"),
-           tr("Start Wild OS as it was then, to look. Nothing on the disk changes."));
+           tr("Start sysVoid OS as it was then, to look. Nothing on the disk changes."));
     double w = px(560), rh = px(52), x = (ui->w - w) / 2, y = top + px(300);
     int rows = (int)((ui->h - px(150) - y) / rh);
     if (rows > ui->point_count)

@@ -13,7 +13,7 @@ UI.Dialog {
     property var urls: []
 
     title: qsTr("Send to a PC nearby")
-    text: qsTr("Wild OS PCs on this network that aren't linked to this one. The other PC asks before anything arrives.")
+    text: qsTr("sysVoid OS PCs on this network that aren't linked to this one. The other PC asks before anything arrives.")
 
     function show(files) {
         urls = files;
@@ -34,7 +34,7 @@ UI.Dialog {
 
         UI.Label {
             Layout.fillWidth: true
-            text: qsTr("Looking for PCs nearby. They need Wild OS, and this network marked Home on both.")
+            text: qsTr("Looking for PCs nearby. They need sysVoid OS, and this network marked Home on both.")
             color: UI.Style.inkMuted
             wrapMode: Text.Wrap
             elide: Text.ElideNone

@@ -75,7 +75,12 @@ class Theme : public QObject
     Q_PROPERTY(QColor textOnAccent READ textOnAccent NOTIFY themeChanged)
     Q_PROPERTY(QColor accentText READ accentText NOTIFY themeChanged)
 
+    Q_PROPERTY(QString daylightLocation READ daylightLocation WRITE setDaylightLocation NOTIFY daylightLocationChanged)
+
 public:
+    Q_INVOKABLE void applySceneAccent(const QColor &colour);
+    QString daylightLocation() const;
+    void setDaylightLocation(const QString &location);
     explicit Theme(QObject *parent = nullptr);
 
     QColor accent() const { return m_accent; }
@@ -94,9 +99,9 @@ public:
     QColor glassReference() const;
     QColor glassTint() const;
     bool hasTaskbarTint() const { return themeMode() && m_taskbarTint.isValid(); }
-    QColor taskbarTint() const { return m_taskbarTint; }
+    QColor taskbarTint() const { return sceneTint(m_taskbarTint); }
     bool hasPanelTint() const { return themeMode() && m_panelTint.isValid(); }
-    QColor panelTint() const { return m_panelTint; }
+    QColor panelTint() const { return sceneTint(m_panelTint); }
     bool themeAccent() const;
     QColor textOnAccent() const { return m_textOnAccent; }
     QColor accentText() const { return m_accentText; }
@@ -105,6 +110,7 @@ protected:
     bool eventFilter(QObject *watched, QEvent *event) override;
 
 Q_SIGNALS:
+    void daylightLocationChanged();
     void accentChanged();
     void darkChanged();
     void fontPointSizeChanged();
@@ -114,6 +120,10 @@ Q_SIGNALS:
     void themeChanged();
 
 private:
+    QColor sceneTint(const QColor &base) const;
+    QColor m_sceneAccent;
+    QColor m_requestedAccent;
+    bool m_applyingAccent = false;
     void read();
     void readTheme();
     void readAccessibility();

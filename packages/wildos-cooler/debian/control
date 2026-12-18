@@ -47,7 +47,7 @@ Depends:
  polkitd,
  udev,
  libkf6service-bin,
-Description: Wild OS Cooler
+Description: sysVoid OS Cooler
  Cooler looks after a liquid cooler that has a screen (NZXT Kraken): it
  chooses the face shown on the cooler's screen, sets how fast the pump and
  fans run, and shows the temperatures and speeds as they change. Settings

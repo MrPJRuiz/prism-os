@@ -732,7 +732,7 @@ def light_kvconfig(text):
         return LIGHT_KVCONFIG.get(m.group(0).lower(), m.group(0))
 
     text = re.sub(r"#[0-9a-fA-F]{8}\b|#[0-9a-fA-F]{6}\b", swap, text)
-    text = text.replace("comment=Wild OS controls: dark glass", "comment=Wild OS controls: light glass")
+    text = text.replace("comment=sysVoid OS controls: dark glass", "comment=sysVoid OS controls: light glass")
     text = text.replace("dark_titlebar=true", "dark_titlebar=false")
     return text
 
@@ -780,7 +780,7 @@ def office_kvconfig(text):
             else:
                 body = body.rstrip("\n") + "\n" + key + "=" + value + "\n\n"
         text = text[:m.start(1)] + body + text[m.end(1):]
-    return text.replace("comment=Wild OS controls:", "comment=Wild OS office controls:")
+    return text.replace("comment=sysVoid OS controls:", "comment=sysVoid OS office controls:")
 
 
 def write(path, text):

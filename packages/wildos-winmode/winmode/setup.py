@@ -683,7 +683,7 @@ def stage_title(stage, licence, own=False):
     source = licence.get("source")
     if source == "existing":
         return {"media": "Get the drivers Windows needs", "install": "Start your Windows in Windows mode",
-                "tune": "Connect your Windows to Wild OS"}.get(stage, "")
+                "tune": "Connect your Windows to sysVoid OS"}.get(stage, "")
     return {
         "media": "Copy Windows 11 from your file" if own else "Download Windows 11 from Microsoft",
         "install": "Install Windows",
@@ -836,10 +836,10 @@ class Setup:
         if not found:
             return "That Windows isn't on this PC any more."
         if found["edition"] not in ("Professional", "ProfessionalWorkstation", "Enterprise", "Education"):
-            return "This Windows is Windows Home, which can't show its apps on Wild OS. Windows Pro can."
+            return "This Windows is Windows Home, which can't show its apps on sysVoid OS. Windows Pro can."
         if found["hibernated"]:
             return ("This Windows was hibernated or shut down with Fast Startup, so some of it is still in a "
-                    "memory image. Start it, choose Restart, and come back to Wild OS from there.")
+                    "memory image. Start it, choose Restart, and come back to sysVoid OS from there.")
         account = ask.get("account") or ""
         if account not in found["accounts"]:
             return "That account isn't one of this Windows' accounts."
@@ -1482,7 +1482,7 @@ class Setup:
         if p.returncode != 0:
             log_apt("apt-get install", p)
             if apt_locked(p):
-                raise Problem("download", "Wild OS is installing updates. Try again when they've finished.")
+                raise Problem("download", "sysVoid OS is installing updates. Try again when they've finished.")
             if dpkg_interrupted(p):
                 raise Problem("failed", "An earlier software install on this PC was left half done, and Windows mode "
                                         "couldn't finish it. Send it with Report a problem so we can put it right.",
@@ -2134,7 +2134,7 @@ class Setup:
         shape = cpus.everything() if installing else cpus.current_plan()
         with open("/proc/cpuinfo") as f:
             cpu_off = "svm" if re.search(r"\bsvm\b", f.read()) else "vmx"
-        vendor = _read("/sys/class/dmi/id/sys_vendor") or "Wild OS"
+        vendor = _read("/sys/class/dmi/id/sys_vendor") or "sysVoid OS"
         product = _read("/sys/class/dmi/id/product_name") or "Windows mode"
         msdm = os.path.join(SECRETS, "msdm.bin")
         # libvirt attaches the licence table itself, so it also lets QEMU read
@@ -2289,7 +2289,7 @@ class Setup:
         if code != 0 or "ready" not in out:
             log("allowing the account's blank password:", (err or out).strip()[-300:])
             raise Problem("failed", "Windows mode couldn't set up signing in to your account. Try again.")
-        log("blank password sign-in allowed inside Wild OS only")
+        log("blank password sign-in allowed inside sysVoid OS only")
 
     # activate
     def step_activate(self):
@@ -2469,7 +2469,7 @@ class Setup:
                 self.save(licence=lic)
                 if lic["edition"] == "home":
                     # Windows 11 Home has no Remote Desktop host (brief 2.2).
-                    raise Problem("home", "This licence is for Windows 11 Home, which can't show Windows apps on Wild OS.",
+                    raise Problem("home", "This licence is for Windows 11 Home, which can't show Windows apps on sysVoid OS.",
                                   retry=False)
                 break
             stage = self._guest_json(r"C:\ProgramData\WildOS\stage.json")
@@ -2504,7 +2504,7 @@ class Setup:
         if name not in OPTIONAL_GUEST_STEPS or name in skipped or self.existing():
             raise Problem("failed", STEP_STALLED, detail=f"Stalled at: {name}")
         code, out, err = qga.powershell(domain, STOP_GUEST_SETUP + rf"""
-Set-Content -Encoding UTF8 -Path 'C:\ProgramData\WildOS\done-{name}' -Value 'skipped by Wild OS: it stalled'
+Set-Content -Encoding UTF8 -Path 'C:\ProgramData\WildOS\done-{name}' -Value 'skipped by sysVoid OS: it stalled'
 'skipped'
 """, 120)
         if code != 0 or "skipped" not in out:

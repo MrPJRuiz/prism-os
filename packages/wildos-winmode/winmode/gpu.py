@@ -6,17 +6,17 @@ software on the processors it shares with its apps. Two routes give it real
 hardware:
 
 - spare: a whole graphics card (or the processor's built-in graphics) that
-  Wild OS isn't showing anything on, handed to Windows. The fastest, and a
-  real trade: Wild OS can't use that device meanwhile, and Windows can't be
+  sysVoid OS isn't showing anything on, handed to Windows. The fastest, and a
+  real trade: sysVoid OS can't use that device meanwhile, and Windows can't be
   saved to disk while it holds it. So it is only ever the person's choice.
-- slice: a share of Intel's built-in graphics (SR-IOV), Wild OS keeping the
+- slice: a share of Intel's built-in graphics (SR-IOV), sysVoid OS keeping the
   rest. Costs Wild OS almost nothing, so Automatic turns it on wherever it
   is known to be safe: the driver Wild OS already runs (xe) can make
   slices, without switching drivers, and the chip isn't one that leaks.
 
 Tiger Lake and its siblings leak: measured on an XPS 13 (i7-1185G7) on 5 Dec
 2026, the graphics engine wrote for the slice under the main device's
-identity, the IOMMU blocked it, and every block reset Wild OS's own drawing
+identity, the IOMMU blocked it, and every block reset sysVoid OS's own drawing
 until the desktop froze. Watch (in system.py) looks for exactly that in the
 first minutes of each new route and turns it off for good on that device.
 """
@@ -187,7 +187,7 @@ def slice_option(adapter, iommu=True, igfx=True, blocked=()):
 def spare_option(adapter, found, memory_bytes, iommu=True, igfx=True, blocked=()):
     """A whole device for Windows: no screen on it, not the one the PC
     started on, alone in its IOMMU group apart from its own other
-    functions, with another display device left for Wild OS."""
+    functions, with another display device left for sysVoid OS."""
     if len(found) < 2:
         return _option(adapter, "spare", "only-one")
     if adapter["screens"]:
@@ -267,7 +267,7 @@ def choose(found, setting, memory_bytes, iommu=True, igfx=True, blocked=()):
         return dict(base, route="slice", device=cand["address"], restart=later, needs=["iommu"] if later else [],
                     why="a slice of the built-in graphics")
     if any(a["id"] in SLICE_BLOCKED for a in found):
-        return dict(base, why="this generation of Intel graphics can't keep a slice apart from Wild OS")
+        return dict(base, why="this generation of Intel graphics can't keep a slice apart from sysVoid OS")
     return dict(base, why="no graphics device on this PC can be shared with Windows")
 
 

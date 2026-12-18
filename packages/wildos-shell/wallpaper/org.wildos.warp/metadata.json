@@ -7,7 +7,7 @@
                 "Name": "Wild OS"
             }
         ],
-        "Description": "A picture with the Wild OS W at the centre, lit by the taskbar underglow's flowing spectrum",
+        "Description": "A picture with the sysVoid OS V at the centre, lit by the taskbar underglow's flowing spectrum",
         "Icon": "preferences-desktop-wallpaper",
         "Id": "org.wildos.warp",
         "License": "GPL-3.0-or-later",

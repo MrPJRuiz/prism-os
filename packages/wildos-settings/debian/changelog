@@ -1,3 +1,15 @@
+wildos-settings (0.1.261+sysvoid7) trixie; urgency=medium
+
+  * Choose a sysVoid account picture from Your info.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 17:29:45 -0500
+
+wildos-settings (0.1.261+sysvoid6) trixie; urgency=medium
+
+  * Integrate WildOS through 8234aaff with sysVoid OS customizations.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 17:20:09 -0500
+
 wildos-settings (0.1.261) trixie; urgency=medium
 
   * Device Manager names the right driver for a phone or hotspot sharing
@@ -13,6 +25,12 @@ wildos-settings (0.1.260) trixie; urgency=medium
   * Translations for the newest strings in all 43 languages.
 
  -- Wild OS Developers <dev@wildos.io>  Fri, 18 Dec 2026 20:33:53 +0000
+
+wildos-settings (0.1.259+sysvoid3) trixie; urgency=medium
+
+  * Integrate signed sysVoid updates and upstream changes through c23a6b77.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 13:43:30 -0500
 
 wildos-settings (0.1.259) trixie; urgency=medium
 
@@ -69,6 +87,18 @@ wildos-settings (0.1.255) trixie; urgency=medium
     notification or open Capture's editor straight away (#283).
 
  -- Wild OS Developers <dev@wildos.io>  Fri, 18 Dec 2026 15:30:00 +0000
+
+wildos-settings (0.1.254+sysvoid2) trixie; urgency=medium
+
+  * Describe time-of-day colours and update personalisation labels.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 13:00:00 -0500
+
+wildos-settings (0.1.254+sysvoid1) trixie; urgency=medium
+
+  * Add time-of-day backgrounds to Personalisation and update product labels.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 12:30:00 -0500
 
 wildos-settings (0.1.254) trixie; urgency=medium
 

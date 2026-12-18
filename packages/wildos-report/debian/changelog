@@ -1,3 +1,9 @@
+wildos-report (0.1.27+sysvoid6) trixie; urgency=medium
+
+  * Integrate WildOS through 8234aaff with sysVoid OS customizations.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 17:20:09 -0500
+
 wildos-report (0.1.27) trixie; urgency=medium
 
   * The Wild OS guide is on the desktop, as Get Started is on a new
@@ -25,6 +31,12 @@ wildos-report (0.1.25) trixie; urgency=medium
 
  -- Wild OS Developers <dev@wildos.io>  Fri, 18 Dec 2026 20:36:11 +0000
 
+wildos-report (0.1.24+sysvoid5) trixie; urgency=medium
+
+  * Add the sysVoid OS guide in Start.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 15:46:41 -0500
+
 wildos-report (0.1.24) trixie; urgency=medium
 
   * Wild OS guide in Start opens a short guide to Wild OS in your language:
@@ -33,11 +45,23 @@ wildos-report (0.1.24) trixie; urgency=medium
 
  -- Wild OS Developers <dev@wildos.io>  Fri, 18 Dec 2026 18:30:54 +0000
 
+wildos-report (0.1.23+sysvoid3) trixie; urgency=medium
+
+  * Integrate signed sysVoid updates and upstream changes through c23a6b77.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 13:43:30 -0500
+
 wildos-report (0.1.23) trixie; urgency=medium
 
   * Translations for the newest strings in all 43 languages.
 
  -- Wild OS Developers <dev@wildos.io>  Fri, 18 Dec 2026 17:33:05 +0000
+
+wildos-report (0.1.22+sysvoid2) trixie; urgency=medium
+
+  * Use sysVoid OS display names and package descriptions.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 13:00:00 -0500
 
 wildos-report (0.1.22) trixie; urgency=medium
 

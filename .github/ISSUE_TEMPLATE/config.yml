@@ -1,11 +1,8 @@
 blank_issues_enabled: true
 contact_links:
-  - name: Question or stuck installing
-    url: https://github.com/wildorigins/wildos/discussions/categories/q-a
-    about: Ask in Discussions. Issues are for bugs you can reproduce.
-  - name: Idea or a Windows app you need
-    url: https://github.com/wildorigins/wildos/discussions/categories/ideas
-    about: Suggest features, or tell us which apps matter to you.
-  - name: Help centre
-    url: https://help.wildos.io/
-    about: Guides for installing and using Wild OS.
+  - name: sysVoid OS quick guide
+    url: https://www.sysvoid.com/guide/
+    about: Learn the desktop controls and how to set up Windows Mode.
+  - name: Contact sysVoid
+    url: https://www.sysvoid.com/contact/
+    about: Ask about setup, hardware, or a possible security issue.

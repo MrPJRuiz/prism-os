@@ -160,7 +160,7 @@ class Lifecycle:
         """A paused guest under Automatic is saved to disk when the host goes
         on battery or runs short of memory, or once it has been paused for
         SAVE_AFTER_PAUSED: a short break comes back instantly from memory,
-        a long one gives all of Windows' memory back to Wild OS.
+        a long one gives all of Windows' memory back to sysVoid OS.
 
         The person's own Windows is shut down instead, and only for battery
         or memory: it has no save to disk to fall back on, and a pause of

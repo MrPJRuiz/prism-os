@@ -314,7 +314,7 @@ def coverage(config_tree, stock_zip, ui_files):
             scan("sidebar", path)
     with_icon = {c for c in places if "cmd/sc_" + c.lower() in stock or "cmd/lc_" + c.lower() in stock}
     missing = sorted(c for c in with_icon if c.lower() not in mapped)
-    print("%d commands with a stock icon, %d drawn for Wild OS, %d left to LibreOffice"
+    print("%d commands with a stock icon, %d drawn for sysVoid OS, %d left to LibreOffice"
           % (len(with_icon), len(with_icon) - len(missing), len(missing)))
     for command in missing:
         print("  %s (%s)" % (command, ", ".join(sorted(places[command]))))

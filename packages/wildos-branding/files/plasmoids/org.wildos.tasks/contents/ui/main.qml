@@ -906,7 +906,7 @@ PlasmoidItem {
 
     function showMenu(task: Item, fromKeyboard: bool): void {
         if (menuComponent.status !== Component.Ready) {
-            console.warn("Wild OS taskbar menu:", menuComponent.errorString());
+            console.warn("sysVoid OS taskbar menu:", menuComponent.errorString());
             return;
         }
         const menu = menuComponent.createObject(task, {
@@ -928,7 +928,7 @@ PlasmoidItem {
 
     function showWindowMenu(task: Item, winId: string, title: string, icon: var, fromKeyboard: bool): void {
         if (windowMenuComponent.status !== Component.Ready) {
-            console.warn("Wild OS taskbar window menu:", windowMenuComponent.errorString());
+            console.warn("sysVoid OS taskbar window menu:", windowMenuComponent.errorString());
             return;
         }
         const menu = windowMenuComponent.createObject(task, {

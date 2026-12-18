@@ -30,7 +30,7 @@ StepPage {
 
     gap: 18
     title: qsTr("Create your account")
-    subtitle: qsTr("This account lives on this computer only. Wild OS never asks you to sign in online.")
+    subtitle: qsTr("This account lives on this computer only. sysVoid OS never asks you to sign in online.")
     note: state === "failed" ? FirstBoot.error
         : working ? qsTr("Creating your account.")
         : hintBad ? qsTr("The hint can't contain the password itself.")
@@ -258,7 +258,7 @@ StepPage {
                     width: 64
                     height: 64
                     hoverEnabled: true
-                    Accessible.name: modelData.split("/").pop().replace(".png", "")
+                    Accessible.name: modelData.split("/").pop().replace(/^[0-9]+-/, "").replace(".png", "")
                     onClicked: {
                         page.picture = modelData;
                         pictureDialog.close();

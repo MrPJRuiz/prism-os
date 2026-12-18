@@ -46,7 +46,7 @@ Depends:
  qml6-module-qtquick-window,
  qml6-module-qtqml-workerscript,
  fonts-noto-color-emoji,
-Description: Wild OS pop-ups: clipboard history and emoji
+Description: sysVoid OS pop-ups: clipboard history and emoji
  The overlays Windows people reach for by shortcut:
  .
   * Win+V and Win+full stop: one panel for clipboard history (Klipper's,

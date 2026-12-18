@@ -13,6 +13,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QStandardPaths>
+#include <QProcess>
 
 namespace
 {
@@ -51,6 +52,73 @@ QColor jsonColour(const QJsonValue &value)
 }
 }
 
+// Keep Plasma's selection, focus and title-bar colours in sync with our
+// own glass surfaces. Coalesce changes while the Plasma helper is busy.
+void Theme::applySceneAccent(const QColor &colour)
+{
+    if (!colour.isValid() || highContrast()) {
+        return;
+    }
+    m_requestedAccent = colour;
+    if (m_applyingAccent || (colour == m_accent && colour == m_sceneAccent)) {
+        return;
+    }
+    m_applyingAccent = true;
+    auto *process = new QProcess(this);
+    const auto finish = [this, process, colour](bool ok) {
+        process->deleteLater();
+        m_applyingAccent = false;
+        if (m_requestedAccent != colour) {
+            applySceneAccent(m_requestedAccent);
+            return;
+        }
+        if (!ok) {
+            qWarning() << "Could not apply desktop accent" << process->errorString();
+            return;
+        }
+        auto config = KSharedConfig::openConfig(QStringLiteral("kdeglobals"));
+        config->reparseConfiguration();
+        auto general = config->group(QStringLiteral("General"));
+        if (general.readEntry("ColorScheme") == QLatin1String("WildOSHighContrast")) {
+            return;
+        }
+        const auto rgb = QStringLiteral("%1,%2,%3").arg(colour.red()).arg(colour.green()).arg(colour.blue());
+        general.writeEntry("AccentColor", rgb, KConfig::Notify);
+        general.writeEntry("SysVoidSceneAccent", rgb, KConfig::Notify);
+        config->sync();
+        read();
+    };
+    connect(process, &QProcess::errorOccurred, this, [finish](QProcess::ProcessError error) {
+        if (error == QProcess::FailedToStart) finish(false);
+    });
+    connect(process, &QProcess::finished, this, [finish](int code, QProcess::ExitStatus status) {
+        finish(status == QProcess::NormalExit && code == 0);
+    });
+    process->start(QStringLiteral("plasma-apply-colorscheme"), {QStringLiteral("--accent-color"), colour.name()});
+}
+
+QString Theme::daylightLocation() const
+{
+    const auto config = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
+    return config->group(QStringLiteral("Daylight")).readEntry("Location", QString());
+}
+
+void Theme::setDaylightLocation(const QString &location)
+{
+    if (location == daylightLocation()) {
+        return;
+    }
+    const auto config = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
+    auto group = config->group(QStringLiteral("Daylight"));
+    if (location.isEmpty()) {
+        group.deleteEntry("Location", KConfig::Notify);
+    } else {
+        group.writeEntry("Location", location, KConfig::Notify);
+    }
+    config->sync();
+    Q_EMIT daylightLocationChanged();
+}
+
 Theme::Theme(QObject *parent)
     : QObject(parent)
 {
@@ -73,7 +141,9 @@ Theme::Theme(QObject *parent)
     m_wildosWatcher = KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("wildosrc")));
     if (m_wildosWatcher) {
         connect(m_wildosWatcher.data(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &group) {
-            if (group.name() == QLatin1String("Theme")) {
+            if (group.name() == QLatin1String("Daylight")) {
+                Q_EMIT daylightLocationChanged();
+            } else if (group.name() == QLatin1String("Theme")) {
                 readTheme();
             } else if (group.name() == QLatin1String("Accessibility")) {
                 readAccessibility();
@@ -111,6 +181,11 @@ void Theme::read()
     QColor colour = parseColour(general.readEntry("AccentColor"));
     if (!colour.isValid()) {
         colour = glacier;
+    }
+    const QColor scene = parseColour(general.readEntry("SysVoidSceneAccent"));
+    if (scene != m_sceneAccent) {
+        m_sceneAccent = scene;
+        Q_EMIT themeChanged();
     }
     if (colour != m_accent) {
         m_accent = colour;
@@ -213,7 +288,17 @@ QColor Theme::glassReference() const
 
 QColor Theme::glassTint() const
 {
-    return themeMode() && m_glass.isValid() ? m_glass : glassReference();
+    return sceneTint(themeMode() && m_glass.isValid() ? m_glass : glassReference());
+}
+
+QColor Theme::sceneTint(const QColor &base) const
+{
+    if (highContrast() || !m_sceneAccent.isValid() || m_sceneAccent != m_accent) {
+        return base;
+    }
+    // Preserve the surface lightness and opacity so light and dark themes
+    // retain their contrast. A custom accent restores the theme's own glass.
+    return QColor::fromHslF(m_accent.hslHueF(), m_dark ? 0.35 : 0.32, base.lightnessF(), base.alphaF());
 }
 
 bool Theme::themeAccent() const

@@ -11,9 +11,9 @@
         "Description": "Dark glass, Albert Sans and a floating taskbar",
         "Id": "org.wildos.desktop",
         "License": "GPL-3.0-or-later",
-        "Name": "Wild OS",
+        "Name": "sysVoid OS",
         "Version": "0.1.0",
-        "Website": "https://wildos.io"
+        "Website": "https://www.sysvoid.com"
     },
     "X-Plasma-APIVersion": "2"
 }

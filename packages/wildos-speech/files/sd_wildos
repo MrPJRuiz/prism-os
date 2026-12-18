@@ -412,7 +412,7 @@ def main():
     if line != 'INIT\n':
         print('sd_wildos: server did not start with INIT', file=sys.stderr)
         return 3
-    send('299-Wild OS voices ready.', '299 OK LOADED SUCCESSFULLY')
+    send('299-sysVoid OS voices ready.', '299 OK LOADED SUCCESSFULLY')
 
     speaker = Speaker()
     espeak = Espeak()

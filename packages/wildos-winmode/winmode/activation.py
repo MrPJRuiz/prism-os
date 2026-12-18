@@ -60,7 +60,7 @@ if ($name -ieq $keep) {{ throw 'refusing the Windows mode account' }}
 $u = Get-LocalUser -Name $name -ErrorAction SilentlyContinue
 if (-not $u) {{
     $u = New-LocalUser -Name $name -NoPassword -AccountNeverExpires -FullName 'Activation' `
-        -Description 'Wild OS: for activating Windows, then removed'
+        -Description 'sysVoid OS: for activating Windows, then removed'
 }}
 Set-LocalUser -Name $name -PasswordNeverExpires $true
 if (-not (Get-LocalGroupMember -SID 'S-1-5-32-544' | Where-Object {{ $_.SID -eq $u.SID }})) {{

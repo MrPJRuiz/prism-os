@@ -57,6 +57,12 @@ retire_other_brave_sources() {
 
 if [ "$1" = "configure" ]; then
     retire_other_brave_sources
+    # Keep the original dpkg conffile unchanged. Settings edits Suites in
+    # place, so shipping a different conffile could prompt Beta users.
+    feed=/etc/apt/sources.list.d/sysvoid.sources
+    if [ -f "$feed" ] && grep -Fxq 'URIs: https://www.sysvoid.com/updates' "$feed"; then
+        sed -i 's|^URIs: https://www[.]sysvoid[.]com/updates$|URIs: https://updates.sysvoid.com|' "$feed"
+    fi
     # The update repository has i386 packages too: the 32-bit halves of what
     # 32-bit games load, such as MangoHud, which apt installs only beside a
     # 64-bit copy of the same version. Only the Architectures line changes,

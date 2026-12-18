@@ -218,7 +218,7 @@ def app_problems_script(since_ms):
     """PowerShell listing the Windows programs that stopped responding (event
     1002) or crashed (1000) since `since_ms` (Unix ms), one per line:
     ms|id|program|module, oldest first. Windows keeps the why there, and a
-    problem report only sees Wild OS's own log."""
+    problem report only sees sysVoid OS's own log."""
     since_ms = max(0, int(since_ms))
     return ("$since = [DateTimeOffset]::FromUnixTimeMilliseconds(%d).UtcDateTime.ToLocalTime(); "
             "Get-WinEvent -FilterHashtable @{LogName='Application'; Id=1000,1002; StartTime=$since} "
@@ -267,7 +267,7 @@ def has_virtiofs(xml):
 def drop_virtiofs(xml):
     """The definition without its virtiofs shared folders, and without the
     shared memory backing that only virtiofs needed (it kept Windows'
-    memory from going back to Wild OS)."""
+    memory from going back to sysVoid OS)."""
     xml = re.sub(r"\s*<filesystem\b(?:(?!</filesystem>).)*<driver\b[^>]*type=['\"]virtiofs['\"](?:(?!</filesystem>).)*</filesystem>",
                  "", xml, flags=re.S)
     return re.sub(r"\s*<memoryBacking>(?:(?!</memoryBacking>).)*<access mode=['\"]shared['\"]/>(?:(?!</memoryBacking>).)*</memoryBacking>",
@@ -483,7 +483,7 @@ class Service:
     def hold_shutdown(self, on):
         """logind's delay lock while Windows runs: the PC's shutdown waits
         for Windows to be saved or shut down (up to InhibitDelayMaxSec, 60 s
-        with Wild OS's logind drop-in) instead of libvirt-guests switching
+        with sysVoid OS's logind drop-in) instead of libvirt-guests switching
         it off part way through a save."""
         if on and self.inhibitor is None and not self.pc_shutting_down:
             try:
@@ -753,7 +753,7 @@ class Service:
                                              hostinfo.under_pressure(), paused_for, existing=bool(self.state.get("existing")))
         if (action == lifecycle.SHUTDOWN and not self.busy_action and not self.life.busy_reasons
                 and time.monotonic() - self.memory_tried > MEMORY_RETRY):
-            log("your own Windows is paused, and Wild OS is on battery or needs the memory: shutting it down")
+            log("your own Windows is paused, and sysVoid OS is on battery or needs the memory: shutting it down")
             self.restart_for_memory("to give its memory back")
         # A wake or anything else holding Windows awake comes first.
         if action == lifecycle.SAVE and self.save_ok() and not self.busy_action and not self.life.busy_reasons:
@@ -1015,9 +1015,9 @@ class Service:
     def prepare_graphics(self):
         """At every cold start: which graphics route Windows gets (gpu.choose
         from the person's setting, Automatic by default), the device made
-        ready for it (a slice made, or the spare card taken from Wild OS's
+        ready for it (a slice made, or the spare card taken from sysVoid OS's
         driver) and the definition carrying exactly that device. A device
-        it held before and doesn't now goes back to Wild OS."""
+        it held before and doesn't now goes back to sysVoid OS."""
         found = gpu.adapters()
         blocked = set(self.state.get("gpu_blocked") or {})
         route = gpu.choose(found, self.state.get("graphics"), hostinfo.meminfo()[1], gpu.iommu_on(),
@@ -1046,7 +1046,7 @@ class Service:
                 else:
                     gpu.release(dev)
             except OSError as e:
-                log(f"giving {dev} back to Wild OS:", e)
+                log(f"giving {dev} back to sysVoid OS:", e)
         try:
             xml = virsh.dumpxml(self.domain, inactive=True)
             changed = gpu.with_devices(xml, hand)
@@ -1331,7 +1331,7 @@ class Service:
         Windows set up before it existed is left as it is, because the
         clean-up removes apps and features its owner may already be using.
 
-        guide.ps1 puts "Wild OS guide" on the Windows desktop (issue 290).
+        guide.ps1 puts "sysVoid OS guide" on the Windows desktop (issue 290).
 
         A Windows set up before guest/opengl.ps1 existed (or whose setup
         could not download Mesa) gets it the first time wild-guest connects,
@@ -1353,7 +1353,7 @@ class Service:
             # program, on the PC's own hardware too.
             if name == "opengl" and self.state.get("existing"):
                 continue
-            # The owner's own desktop and Edge stay as they had them.
+            # Leave existing Windows desktops alone.
             if name == "guide" and self.state.get("existing"):
                 continue
             devices = (self.state.get("gpu") or {}).get("devices")
@@ -2917,7 +2917,7 @@ Get-ChildItem "$dir\wild-guest.*.old" -ErrorAction SilentlyContinue | Remove-Ite
 if (Test-Path "$dir\wild-guest.exe") { Rename-Item -Force "$dir\wild-guest.exe" ("wild-guest.{0}.old" -f (Get-Date -Format yyyyMMddHHmmss)) }
 Rename-Item -Force "$dir\wild-guest.exe.new" 'wild-guest.exe'
 if (-not (Get-Service WildGuest -ErrorAction SilentlyContinue)) {
-    New-Service -Name WildGuest -DisplayName 'Wild OS guest helper' -BinaryPathName "`"$dir\wild-guest.exe`" --service" -StartupType Automatic | Out-Null
+    New-Service -Name WildGuest -DisplayName 'sysVoid OS guest helper' -BinaryPathName "`"$dir\wild-guest.exe`" --service" -StartupType Automatic | Out-Null
     sc.exe failure WildGuest reset= 60 actions= restart/2000/restart/5000/restart/30000 | Out-Null
 }
 Get-Process wild-guest -ErrorAction SilentlyContinue | Stop-Process -Force

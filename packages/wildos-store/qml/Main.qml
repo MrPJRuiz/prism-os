@@ -64,7 +64,7 @@ UI.AppWindow {
     function titleOf(entry) {
         switch (entry.page) {
         case "discover": return qsTr("Discover");
-        case "wildos": return "Wild OS";
+        case "wildos": return "sysVoid OS";
         case "swap": return qsTr("Swap from Windows");
         case "create": return qsTr("Create");
         case "work": return qsTr("Work");
@@ -584,7 +584,7 @@ UI.AppWindow {
                 NavItem {
                     compact: root.navCompact && !root.navOpen
                     mark: true
-                    text: "Wild OS"
+                    text: "sysVoid OS"
                     current: root.current.section === "wildos"
                     onClicked: root.open("wildos")
                 }
@@ -793,7 +793,7 @@ UI.AppWindow {
             switch (copy) {
             case "flatpak": return qsTr("The Flathub version, installed for you");
             case "system": return qsTr("The Flathub version, installed for everyone on this PC");
-            default: return qsTr("The Wild OS version");
+            default: return qsTr("The sysVoid OS version");
             }
         }
 
@@ -802,7 +802,7 @@ UI.AppWindow {
             ? qsTr("%1 is installed more than once. Pick which to uninstall. Your files stay where they are.").arg(root.removing.name)
             : copies.length === 1 && copies[0] === "flatpak"
             ? qsTr("Your files stay where they are. Its settings stay too, in case you install it again.")
-            : qsTr("Your files stay where they are. Wild OS will ask for the administrator password.")
+            : qsTr("Your files stay where they are. sysVoid OS will ask for the administrator password.")
 
         Repeater {
             model: removeDialog.copies.length > 1 ? removeDialog.copies : []
@@ -821,7 +821,7 @@ UI.AppWindow {
         UI.Label {
             Layout.fillWidth: true
             visible: removeDialog.copies.length > 1 && removeDialog.picked.some(c => c !== "flatpak")
-            text: qsTr("Wild OS will ask for the administrator password.")
+            text: qsTr("sysVoid OS will ask for the administrator password.")
             size: 13
             color: UI.Style.inkMuted
             wrapMode: Text.Wrap

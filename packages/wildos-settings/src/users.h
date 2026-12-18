@@ -53,6 +53,7 @@ public:
     // pixels, and makes it the account picture.
     Q_INVOKABLE void setPicture(const QString &file, qreal x, qreal y, qreal size);
     Q_INVOKABLE void clearPicture();
+    Q_INVOKABLE QStringList portraits() const;
     Q_INVOKABLE QSize pictureSize(const QString &file) const;
     Q_INVOKABLE void changePassword(const QString &current, const QString &next, const QString &hint);
     Q_INVOKABLE void addUser(const QString &fullName, const QString &userName, const QString &password, bool admin);

@@ -95,6 +95,7 @@ CARRY = [
     "/etc/wildos/32bit", "/etc/wildos/rewind.conf", "/etc/default/grub.d/41_wildos_32bit.cfg", "/etc/sysctl.d/991-wildos-32bit.conf",
     "/etc/udev/rules.d/60-steam-input.rules", "/etc/udev/rules.d/60-steam-vr.rules",
     "/etc/apt/sources.list.d/wildos.sources", "/etc/apt/apt.conf.d/20auto-upgrades",
+    "/etc/apt/sources.list.d/sysvoid.sources",
     "/etc/apt/apt.conf.d/52wildos-restart", HOLD_FILE,
     # First-start setup: once it is done it must never come back.
     "/var/lib/wildos/first-boot-setup", "/var/lib/wildos/first-boot-account",

@@ -32,7 +32,7 @@ Item {
     // By stage 6 Plasma has drawn the desktop, so the splash clears early and
     // the last step lands on the desktop instead of a hard cut.
     readonly property int readyStage: 6
-    readonly property string wallpaper: "/usr/share/wallpapers/WildOS/contents/images/3840x2160.jpg"
+    readonly property string wallpaper: UI.Daylight.picture(UI.Daylight.sceneAt(Date.now(), null))
     readonly property bool booting: handoff.status === Loader.Ready && handoff.item.active
     // Stays set once the animation has played, so the frame it ends on (the
     // wallpaper framed as the desktop frames it, no scrim) is the one that

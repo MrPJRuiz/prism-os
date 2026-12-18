@@ -1,3 +1,9 @@
+wildos-lighting (0.2.0+sysvoid2) trixie; urgency=medium
+
+  * Use sysVoid OS display names and package descriptions.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 13:00:00 -0500
+
 wildos-lighting (0.2.0) trixie; urgency=medium
 
   * Runs the effects chosen on Cooler's Lighting page, over OpenRGB's SDK

@@ -603,9 +603,9 @@ static int render(int argc, char **argv)
     if (!file)
         return 2;
     static const struct { enum sm_kind kind; const char *name, *where; } demo_targets[] = {
-        { K_WILDOS, "Wild OS", "On the main disk" },
+        { K_WILDOS, "sysVoid OS", "On the main disk" },
         { K_WINDOWS, "Windows 11", "On the second disk" },
-        { K_USB, "USB stick", "Wild OS installer" },
+        { K_USB, "USB stick", "sysVoid OS installer" },
         { K_RESTORE, "Restore points", "Go back to an earlier day" },
     };
     bool countdown = !strcmp(demo, "countdown");

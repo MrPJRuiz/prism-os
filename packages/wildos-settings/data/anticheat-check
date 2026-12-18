@@ -30,7 +30,7 @@ signed in (no root needed), printed as one JSON object.
                [{name, nvidia, covered, loaded}], covered meaning signed
                with that key
   unsigned     other loaded drivers nobody the PC trusts has signed, which
-               Wild OS can't sign: [{name, kind, package}]
+               sysVoid OS can't sign: [{name, kind, package}]
   bitlocker    a drive on this PC is encrypted with BitLocker
   boot_id      this start-up, so Settings can tell a restart happened
 
@@ -237,7 +237,7 @@ def package_of(name):
 
 def built_here():
     """Every module dkms built for the running kernel, by name. Read from
-    dkms's own tree: Wild OS keeps /usr/lib/modules to root, but dkms's
+    dkms's own tree: sysVoid OS keeps /usr/lib/modules to root, but dkms's
     copies of what it built, the same signed files, are readable."""
     kernel = os.uname().release
     found = {}

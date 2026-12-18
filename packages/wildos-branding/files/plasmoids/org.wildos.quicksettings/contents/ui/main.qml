@@ -326,7 +326,7 @@ PlasmoidItem {
         // Settings ships with Wild OS, but if it has gone the click still
         // says something rather than doing nothing.
         run("if command -v wildos-settings >/dev/null; then setsid -f wildos-settings" + page + " >/dev/null 2>&1; "
-            + "else notify-send -a 'Wild OS' -i preferences-system " + shellQuote(qsTr("Settings is missing")) + " "
+            + "else notify-send -a 'sysVoid OS' -i preferences-system " + shellQuote(qsTr("Settings is missing")) + " "
             + shellQuote(qsTr("Reinstall it from the Store to change this.")) + "; fi");
         quick.expanded = false;
     }

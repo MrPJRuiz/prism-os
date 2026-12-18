@@ -12,7 +12,7 @@ needed at run time, and writes one file per icon name Plasma and the shipped
 apps ask for.
 
 App icons the design hands over as files are copied from icons/apps: the
-Wild OS icon page's files where it has the app (Terminal, Calculator, Store,
+sysVoid OS icon page's files where it has the app (Terminal, Calculator, Store,
 Settings and the everyday apps), board 16.9, "Facelift: system app icons",
 for Files, Web, Photos, Text editor and Calendar. The calendar's date is
 Albert Sans, as on the board, and is turned into outlines from the copy in
@@ -796,14 +796,14 @@ PACKAGES = HERE.parent.parent
 # takes Fluent's -light variant: plain Fluent draws its panel glyphs light
 # for a dark taskbar, which would vanish on the light one.
 THEMES = {
-    "WildOS": ("Wild OS", "Fluent-yellow-light,breeze,hicolor"),
-    "WildOS-dark": ("Wild OS dark", "Fluent-yellow-dark,breeze-dark,hicolor"),
+    "WildOS": ("sysVoid OS", "Fluent-yellow-light,breeze,hicolor"),
+    "WildOS-dark": ("sysVoid OS dark", "Fluent-yellow-dark,breeze-dark,hicolor"),
 }
 
 
 INDEX = """[Icon Theme]
 Name={name}
-Comment=Wild OS app, document and interface icons on the Fluent icon theme
+Comment=sysVoid OS app, document and interface icons on the Fluent icon theme
 Inherits={inherits}
 Example=folder
 DisplayDepth=32

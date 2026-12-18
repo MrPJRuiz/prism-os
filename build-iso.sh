@@ -40,7 +40,7 @@ if [ "${1:-}" = --packages ] && [ -z "${WILDOS_ONLY+set}" ] && [ "${WILDOS_ALL:-
     base=$(git merge-base HEAD origin/main 2>/dev/null || git merge-base HEAD main)
     # branding/ is copied into wildos-branding when it builds.
     WILDOS_ONLY=$({ git diff --name-only "$base" -- packages branding; git ls-files --others --exclude-standard -- packages branding; } |
-        awk -F/ '$1 == "branding" { print "wildos-branding"; next } NF > 2 { print $2 }' | sort -u | tr '\n' ' ')
+        awk -F/ '$1 == "branding" { print "wildos-branding"; if ($2 == "logo") print "wildos-installer"; next } NF > 2 { print $2 }' | sort -u | tr '\n' ' ')
     WILDOS_ONLY=${WILDOS_ONLY% }
     export WILDOS_ONLY
     if [ -z "$WILDOS_ONLY" ]; then

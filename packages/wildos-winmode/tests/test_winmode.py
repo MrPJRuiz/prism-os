@@ -786,7 +786,7 @@ class SharedFolders(unittest.TestCase):
 class RecycleBinOnShare(unittest.TestCase):
     """Windows' recycle bin on the shared Desktop was "corrupted" at every
     sign-in and kept Calculator from opening (issue 233). Windows no longer
-    keeps one there, and what an old one held goes to Wild OS's Trash."""
+    keeps one there, and what an old one held goes to sysVoid OS's Trash."""
 
     def info(self, path, original, version=2):
         filetime = 133000000000000000

@@ -1,3 +1,9 @@
+wildos-mail (0.2.47+sysvoid2) trixie; urgency=medium
+
+  * Use sysVoid OS display names and package descriptions.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 13:00:00 -0500
+
 wildos-mail (0.2.47) trixie; urgency=medium
 
   * Dates and times follow the formats chosen in Settings at once,

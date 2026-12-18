@@ -36,7 +36,7 @@ Depends:
  qml6-module-qtqml-workerscript,
  qt6-svg-plugins,
  ca-certificates,
-Description: Wild OS Voice
+Description: sysVoid OS Voice
  Voice records from the microphone to Opus files in the Recordings folder,
  with pause, markers to jump back to, and a live waveform. Transcripts
  are made on the PC with whisper.cpp (built in): turning them on

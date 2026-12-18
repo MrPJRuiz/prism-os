@@ -177,7 +177,7 @@ QStringList hostsIn(const QString &path)
 QStringList wildosHosts()
 {
     QStringList hosts{QStringLiteral("deb.wildos.io")};
-    for (const QString &host : hostsIn(QStringLiteral("/etc/apt/sources.list.d/wildos.sources"))) {
+    for (const QString &host : hostsIn(QStringLiteral("/etc/apt/sources.list.d/wildos.sources")) + hostsIn(QStringLiteral("/etc/apt/sources.list.d/sysvoid.sources"))) {
         if (!hosts.contains(host)) {
             hosts << host;
         }
@@ -968,7 +968,7 @@ QString Updates::whyCheckFailed(Transaction::Error error, const QString &details
                                   .arg(SecureTime::durationText(behind));
         return clock + QLatin1Char('\n')
             + (SecureTime::settingNow()
-                   ? tr("Wild OS sets the clock through Tor after start-up and has not managed to yet. Set the date and time in Settings > Date and time, then try again.")
+                   ? tr("sysVoid OS sets the clock through Tor after start-up and has not managed to yet. Set the date and time in Settings > Date and time, then try again.")
                    : tr("Set the date and time in Settings > Date and time, then try again."));
     }
     const QStringList wildos = wildosHosts();
@@ -1013,7 +1013,7 @@ QString Updates::whyCheckFailed(Transaction::Error error, const QString &details
     }
     QStringList reasons;
     if (wildosDown) {
-        reasons << tr("Wild OS's update server could not be reached.");
+        reasons << tr("sysVoid OS's update server could not be reached.");
     }
     if (torDown) {
         // Long after start-up, waiting for Tor is no longer the likely fix.
@@ -1077,7 +1077,7 @@ void Updates::readUpdates(bool quiet)
         if (status != Transaction::ExitSuccess) {
             m_installAfterList = false;
             if (m_state != QLatin1String("error")) {
-                setState(QStringLiteral("error"), tr("Wild OS could not read the list of updates."));
+                setState(QStringLiteral("error"), tr("sysVoid OS could not read the list of updates."));
             }
             return;
         }
@@ -1364,7 +1364,7 @@ QString Updates::errorText(Transaction::Error error, bool installing)
     case Transaction::ErrorNoCache:
     case Transaction::ErrorRepoNotAvailable:
     case Transaction::ErrorCannotFetchSources:
-        return tr("Wild OS could not reach the update servers. Check your internet connection and try again.");
+        return tr("sysVoid OS could not reach the update servers. Check your internet connection and try again.");
     case Transaction::ErrorNotAuthorized:
         return installing ? tr("Installing needs the administrator password, and it was not given.")
                           : tr("Checking needs the administrator password, and it was not given.");

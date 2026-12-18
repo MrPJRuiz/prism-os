@@ -25,7 +25,7 @@ Depends:
  libfido2-1,
  fido2-tools,
  mokutil,
-Description: Protect this PC: disk unlock, lockdown and cold sleep for Wild OS
+Description: Protect this PC: disk unlock, lockdown and cold sleep for sysVoid OS
  The root service behind Settings > Privacy and security > Protect this
  PC. It reads how this PC is protected, adds TPM plus PIN and YubiKey
  plus PIN as ways to open the disk, checks and replaces the recovery key,

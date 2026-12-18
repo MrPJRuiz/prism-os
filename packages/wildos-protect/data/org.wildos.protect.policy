@@ -2,7 +2,7 @@
 <!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
 <policyconfig>
-  <vendor>Wild OS</vendor>
+  <vendor>sysVoid OS</vendor>
   <vendor_url>https://wildos.io</vendor_url>
   <!-- Kept for a few minutes, so the guided set-up asks once at its start. -->
   <action id="org.wildos.protect.manage">

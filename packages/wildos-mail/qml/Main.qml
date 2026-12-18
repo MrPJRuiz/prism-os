@@ -1686,7 +1686,7 @@ UI.AppWindow {
                         }
                         UI.Label {
                             Layout.alignment: Qt.AlignHCenter
-                            text: qsTr("Bring your mail to Wild OS")
+                            text: qsTr("Bring your mail to sysVoid OS")
                             size: 22
                             font.weight: UI.Style.weightSemiBold
                         }

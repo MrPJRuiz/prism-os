@@ -33,7 +33,7 @@ Depends:
  qml6-module-qtquick-effects,
  qml6-module-qtquick-window,
  qml6-module-qtqml-workerscript,
-Description: Wild OS Music
+Description: sysVoid OS Music
  Music plays the songs in the Music folder in your home folder: by song,
  album, artist or folder, with playlists, liked songs and a mini player
  that stays on top. It reads tags, cover art and lyrics from the files,

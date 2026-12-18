@@ -905,7 +905,7 @@ void Prompts::checkRestart()
         if (now < at) {
             if (now.secsTo(at) <= noticeMinutes * 60 && m_noticeFor != at) {
                 m_noticeFor = at;
-                notifyRestart(tr("Wild OS will restart at %1").arg(ClockFormat::time(at.time())),
+                notifyRestart(tr("sysVoid OS will restart at %1").arg(ClockFormat::time(at.time())),
                               tr("To finish updating, at the time you chose. Save your work before then."));
             }
             return;
@@ -947,7 +947,7 @@ bool Prompts::checkAutoRestart(const QDateTime &now)
     }
     if (!m_autoNoticeAt.isValid()) {
         m_autoNoticeAt = now;
-        notifyRestart(tr("Wild OS will restart in %1 minutes").arg(noticeMinutes),
+        notifyRestart(tr("sysVoid OS will restart in %1 minutes").arg(noticeMinutes),
                       tr("To finish updating, as no one is using the PC. Using it again puts the restart off."));
         return true;
     }
@@ -1077,7 +1077,7 @@ void Prompts::notifyRestart(const QString &title, const QString &body)
     const QStringList actions{QStringLiteral("restart"), tr("Restart now"), QStringLiteral("later"), tr("Not now")};
     const QVariantMap hints{{QStringLiteral("urgency"), QVariant::fromValue(uchar(2))},
                             {QStringLiteral("desktop-entry"), QStringLiteral("org.wildos.settings")}};
-    message << QStringLiteral("Wild OS") << m_noticeId << QStringLiteral("system-reboot") << title << body << actions << hints << -1;
+    message << QStringLiteral("sysVoid OS") << m_noticeId << QStringLiteral("system-reboot") << title << body << actions << hints << -1;
     auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(message), this);
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher] {
         watcher->deleteLater();

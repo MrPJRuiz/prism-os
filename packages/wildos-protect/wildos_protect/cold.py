@@ -9,7 +9,7 @@ it suspends the disk, which wipes its key, sleeps, and on waking asks
 for a way back through the start-up screen.
 
 Debian's cryptsetup-suspend does the same with initramfs-tools, which
-Wild OS doesn't use; this is the dracut equivalent.
+sysVoid OS doesn't use; this is the dracut equivalent.
 """
 
 from __future__ import annotations

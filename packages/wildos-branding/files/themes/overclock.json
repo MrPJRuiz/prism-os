@@ -3,24 +3,24 @@
     "name": "Overclock",
     "order": 4,
     "default": false,
-    "description": "Black and neon green for gaming setups, with lighting that follows your accent.",
+    "description": "Midnight blue and ice blue for gaming setups, with lighting that follows your accent.",
     "mode": "dark",
     "accent": {
-        "name": "Neon",
-        "colour": "#3dff7a"
+        "name": "Ice",
+        "colour": "#78bfff"
     },
-    "textOnAccent": "#06120a",
-    "accentText": "#8bffaf",
+    "textOnAccent": "#091d33",
+    "accentText": "#c7eaff",
     "glass": {
-        "colour": "#0e100f",
+        "colour": "#0b1321",
         "alpha": 0.95
     },
     "panelGlass": {
-        "colour": "#141715",
+        "colour": "#122239",
         "alpha": 0.96
     },
     "taskbarGlass": {
-        "colour": "#0a0c0b",
+        "colour": "#091222",
         "alpha": 0.92
     },
     "wallpaper": "/usr/share/wallpapers/WildOS-warp",

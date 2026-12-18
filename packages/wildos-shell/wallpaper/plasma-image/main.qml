@@ -7,6 +7,7 @@
 */
 
 import QtQuick
+import WildOS.UI as UI
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.wallpapers.image as Wallpaper
 import org.kde.plasma.plasmoid
@@ -73,9 +74,39 @@ WallpaperItem {
         root.loading = true; // delays ksplash until the wallpaper has been loaded
     }
 
+    UI.DaylightClient {
+        id: daylight
+        active: root.pluginName === "org.kde.image"
+            && String(root.configuration.Image) === "file://" + UI.Daylight.automatic
+    }
+
+    // Only the actual desktop drives the session palette. Settings previews,
+    // lock screens and slideshows must never write a user's accent.
+    readonly property string sceneAccent: {
+        if (root.pluginName !== "org.kde.image" || UI.Theme.highContrast
+                || (Qt.application.screens.length > 1 && root.Screen.name !== Qt.application.screens[0].name))
+            return "";
+        return UI.Daylight.accentFor(String(root.configuration.Image).replace(/^file:\/\//, ""));
+    }
+    onSceneAccentChanged: recolour.restart()
+    Timer {
+        id: recolour
+        interval: 550
+        running: true
+        onTriggered: if (root.sceneAccent) UI.Theme.applySceneAccent(root.sceneAccent)
+    }
+
     ImageStackView {
         id: imageView
         anchors.fill: parent
+
+        SequentialAnimation on scale {
+            running: daylight.active && !UI.Theme.reducedMotion && root.visible
+            loops: Animation.Infinite
+            NumberAnimation { from: 1; to: 1.025; duration: 90000; easing.type: Easing.InOutSine }
+            NumberAnimation { from: 1.025; to: 1; duration: 90000; easing.type: Easing.InOutSine }
+            onStopped: imageView.scale = 1
+        }
 
         fillMode: root.configuration.FillMode
         configColor: root.configuration.Color
@@ -87,7 +118,11 @@ WallpaperItem {
             if (root.configuration.PreviewImage !== "null") {
                 return root.configuration.PreviewImage;
             }
-            return root.configuration.Image;
+            const image = root.configuration.Image;
+            if (daylight.active) {
+                return "file://" + UI.Daylight.picture(UI.Daylight.current);
+            }
+            return image;
         }
         // Wild OS: sized with the window's real scale. Screen.devicePixelRatio
         // is the whole-number Wayland scale (3 at 225%), which made the

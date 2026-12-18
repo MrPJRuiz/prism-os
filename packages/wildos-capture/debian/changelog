@@ -1,3 +1,9 @@
+wildos-capture (0.1.26+sysvoid3) trixie; urgency=medium
+
+  * Integrate signed sysVoid updates and upstream changes through c23a6b77.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 13:43:30 -0500
+
 wildos-capture (0.1.26) trixie; urgency=medium
 
   * Translations for the newest strings in all 43 languages.
@@ -15,6 +21,12 @@ wildos-capture (0.1.25) trixie; urgency=medium
     straight away instead.
 
  -- Wild OS Developers <dev@wildos.io>  Fri, 18 Dec 2026 15:30:00 +0000
+
+wildos-capture (0.1.24+sysvoid2) trixie; urgency=medium
+
+  * Use sysVoid OS display names and package descriptions.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 13:00:00 -0500
 
 wildos-capture (0.1.24) trixie; urgency=medium
 

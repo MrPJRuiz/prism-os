@@ -272,7 +272,7 @@ def device_key(vendor, product, serial):
 def scan(sysfs=SYSFS, udev_data=UDEV_DATA, in_use=None):
     """The USB devices plugged in, as the Settings page lists them, before
     anything about Windows: port, name, kind, key, the libvirt address and
-    alias, whether usbguard holds it back, and why Wild OS keeps it."""
+    alias, whether usbguard holds it back, and why sysVoid OS keeps it."""
     system, mounted = in_use if in_use is not None else disks_in_use()
     found = []
     try:
@@ -503,7 +503,7 @@ class UsbManager:
         for alias in detach:
             try:
                 virsh.run("detach-device-alias", self.domain, alias, "--live", timeout=30)
-                log("given back to Wild OS:", alias)
+                log("given back to sysVoid OS:", alias)
             except virsh.VirshError as e:
                 if "no device found" not in str(e).lower():
                     log("couldn't give back", alias, e)
@@ -537,7 +537,7 @@ class UsbManager:
         for alias in sorted(attached):
             try:
                 virsh.run("detach-device-alias", self.domain, alias, "--live", timeout=30)
-                log("given back to Wild OS before saving Windows:", alias)
+                log("given back to sysVoid OS before saving Windows:", alias)
             except virsh.VirshError as e:
                 log("couldn't give back", alias, e)
 
@@ -593,7 +593,7 @@ class UsbManager:
             defer.done("That device isn't plugged in any more.")
             return
         if use and dev["problem"] in ("keyboard", "pointer", "system", "blocked"):
-            defer.done("Wild OS needs this device, so it can't go to Windows." if dev["problem"] != "blocked"
+            defer.done("sysVoid OS needs this device, so it can't go to Windows." if dev["problem"] != "blocked"
                        else "USB protection is blocking this device. Allow it first.")
             return
         if use:
@@ -602,7 +602,7 @@ class UsbManager:
             self.remembered.pop(dev["key"], None)
         self.failed.pop(dev["alias"], None)
         self.save()
-        log(("remembered for Windows: " if use else "kept with Wild OS: ") + dev["name"])
+        log(("remembered for Windows: " if use else "kept with sysVoid OS: ") + dev["name"])
 
         def answer(snapshot):
             mine = next((d for d in (snapshot or {}).get("devices", []) if d["port"] == port), None)

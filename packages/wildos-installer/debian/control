@@ -4,6 +4,8 @@ Priority: optional
 Maintainer: Wild OS Developers <dev@wildos.io>
 Build-Depends:
  debhelper-compat (= 13),
+ librsvg2-bin,
+ imagemagick,
  cmake,
  qt6-base-dev,
  qt6-declarative-dev,
@@ -30,8 +32,8 @@ Depends:
  wildos-fonts,
  wildos-branding,
  wildos-ui (>= 0.1.12),
-Description: Wild OS installer
- Calamares configuration, branding and helper scripts that install Wild OS
+Description: sysVoid OS installer
+ Calamares configuration, branding and helper scripts that install sysVoid OS
  from the live session to disk, with full disk encryption and a recovery
  key on by default. It checks the computer first (free space, power,
  Secure Boot, and the Windows settings BitLocker and Fast Startup), and

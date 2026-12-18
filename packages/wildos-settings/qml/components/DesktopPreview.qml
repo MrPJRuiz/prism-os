@@ -8,7 +8,7 @@ import WildOS.UI as UI
 Rectangle {
     id: preview
 
-    property string wallpaper: System.wallpaper
+    property string wallpaper: UI.Daylight.resolve(System.wallpaper)
     // The window and taskbar drawn over the picture.
     property bool sketch: true
 

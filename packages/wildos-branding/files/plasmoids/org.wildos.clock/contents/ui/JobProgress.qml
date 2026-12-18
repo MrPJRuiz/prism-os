@@ -126,7 +126,7 @@ ColumnLayout {
         }
         const parts = path.startsWith(home + "/") ? [qsTr("Home")].concat(path.slice(home.length + 1).split("/"))
             : path.startsWith("//") ? path.split("/").filter(p => p.length > 0)
-            : ["Wild OS"].concat(path.split("/").filter(p => p.length > 0));
+            : ["sysVoid OS"].concat(path.split("/").filter(p => p.length > 0));
         return parts.join(" › ");
     }
 
@@ -135,7 +135,7 @@ ColumnLayout {
             return qsTr("Home");
         }
         const name = path.substring(path.lastIndexOf("/") + 1);
-        return name.length > 0 ? name : "Wild OS";
+        return name.length > 0 ? name : "sysVoid OS";
     }
 
     function size(bytes: real): string {

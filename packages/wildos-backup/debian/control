@@ -38,7 +38,7 @@ Depends:
  qml6-module-qtquick-dialogs,
  qml6-module-qtqml-workerscript,
  qt6-svg-plugins,
-Description: Wild OS Backup
+Description: sysVoid OS Backup
  Backup keeps encrypted copies of your files on your own external drive,
  with restic. Every day at a time you choose it backs up your home
  folder, Mail, Calendar, People and Tasks, and your app settings, and

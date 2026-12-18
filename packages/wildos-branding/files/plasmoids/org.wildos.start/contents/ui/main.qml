@@ -286,7 +286,7 @@ PlasmoidItem {
     // Settings ships with Wild OS; if it has gone, say so rather than open
     // KDE's own settings, which Wild OS never shows.
     function settingsMissing(): void {
-        executable.connectSource("notify-send -a 'Wild OS' -i preferences-system " + Helpers.shellQuote(qsTr("Settings is missing"))
+        executable.connectSource("notify-send -a 'sysVoid OS' -i preferences-system " + Helpers.shellQuote(qsTr("Settings is missing"))
             + " " + Helpers.shellQuote(qsTr("Reinstall it from the Store to change this.")));
         start.close();
     }

@@ -318,7 +318,7 @@ PageScroll {
                 UI.SettingRow {
                     iconName: "battery"
                     title: qsTr("Critical battery level")
-                    description: qsTr("Below this, Wild OS acts before the battery runs out")
+                    description: qsTr("Below this, sysVoid OS acts before the battery runs out")
 
                     UI.ComboBox {
                         anchors.verticalCenter: parent.verticalCenter

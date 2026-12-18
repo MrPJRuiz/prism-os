@@ -69,7 +69,7 @@ make_key() {
     # The name shows on the blue screen and in the firmware's key list. It
     # says whose key it is without naming the PC or the person.
     run openssl req -new -x509 -nodes -days 36500 -sha256 \
-        -subj "/CN=Wild OS drivers built on this PC" \
+        -subj "/CN=sysVoid OS drivers built on this PC" \
         -newkey rsa:2048 -keyout "$KEY.new" -outform DER -out "$CERT.new"
     chmod 600 "$KEY.new"
     chmod 644 "$CERT.new"

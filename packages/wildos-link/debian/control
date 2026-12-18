@@ -12,9 +12,9 @@ Depends: ${shlibs:Depends}, ${misc:Depends},
 # The engine behind Mirrored folders, run by the service and never shown.
  syncthing
 Recommends: pipewire-bin
-Description: Wild OS linked devices
- The service that links a Wild OS PC with a phone running Wild OS Mobile,
- or with another Wild OS PC, straight between the two with no server or
+Description: sysVoid OS linked devices
+ The service that links a sysVoid OS PC with a phone running sysVoid OS Mobile,
+ or with another sysVoid OS PC, straight between the two with no server or
  account in the middle. Devices pair once, over Bluetooth, a USB cable or
  the local network, by comparing a six digit code on both screens; after
  that they talk over TLS 1.3 on the local network, each side trusting only
@@ -26,7 +26,7 @@ Description: Wild OS linked devices
  switched off.
  .
  It runs only while something asks for it or a device is paired. Other
- parts of Wild OS reach it through the org.wildos.Link D-Bus interface.
+ parts of sysVoid OS reach it through the org.wildos.Link D-Bus interface.
  .
  wildos-link-peer, a stand-in phone or PC for the command line, is
  included for testing.

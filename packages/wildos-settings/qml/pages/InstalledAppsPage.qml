@@ -38,7 +38,7 @@ PageScroll {
             page.ask(id, name);
         } else {
             page.messageIsError = true;
-            page.message = qsTr("%1 is part of Wild OS, so it can't be uninstalled.").arg(name);
+            page.message = qsTr("%1 is part of sysVoid OS, so it can't be uninstalled.").arg(name);
         }
     }
 
@@ -138,7 +138,7 @@ PageScroll {
                     themeIcon: appIcon.length > 0 ? appIcon : "application-x-executable"
                     status: apps.sort === "date" && Format.isValid(lastChanged) ? Format.dayTitle(lastChanged) : ""
                     title: name
-                    description: canUninstall && apps.copiesOf(appId).length > 1 ? qsTr("Installed more than once") : source === "store" ? qsTr("From the Store") : source === "home" ? qsTr("Installed in your home folder") : source === "windows" ? qsTr("Runs in Windows mode") : canUninstall ? qsTr("Installed app") : qsTr("Part of Wild OS")
+                    description: canUninstall && apps.copiesOf(appId).length > 1 ? qsTr("Installed more than once") : source === "store" ? qsTr("From the Store") : source === "home" ? qsTr("Installed in your home folder") : source === "windows" ? qsTr("Runs in Windows mode") : canUninstall ? qsTr("Installed app") : qsTr("Part of sysVoid OS")
 
                     UI.Button {
                         anchors.verticalCenter: parent.verticalCenter
@@ -173,7 +173,7 @@ PageScroll {
             switch (copy) {
             case "flatpak": return qsTr("The Flathub version, installed for you");
             case "system": return qsTr("The Flathub version, installed for everyone on this PC");
-            default: return qsTr("The Wild OS version");
+            default: return qsTr("The sysVoid OS version");
             }
         }
 

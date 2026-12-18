@@ -18,6 +18,9 @@ execute_after_dh_install:
 		[ -e "$$ts" ] || continue; \
 		/usr/lib/qt6/bin/lrelease -silent "$$ts" -qm debian/wildos-branding/usr/share/wildos/translations/$$(basename "$$ts" .ts).qm; \
 	done
+	install -d $(AVATAR_DIR)/daylight
+	install -m644 branding/wallpaper/sysvoid/*.png $(AVATAR_DIR)/daylight/
+	magick $(AVATAR_DIR)/daylight/day.png -quality 94 $(AVATAR_DIR)/daylight/auto.jpg
 	install -d $(WALL)/contents/images
 	for size in 7680x4320 5120x2880 3840x2160 2560x1600 2560x1440 1920x1200 1920x1080 1680x1050 1366x768 1280x800; do \
 		magick $(SRC_WALL) -resize "$$size^" -gravity center -extent $$size \
@@ -31,14 +34,13 @@ execute_after_dh_install:
 	python3 tools/wallpapers.py branding debian/wildos-branding/usr/share/wallpapers
 	# A Plasma style per theme glass, for Start, the flyouts and tooltips.
 	python3 tools/theme-variants.py files/desktoptheme files/themes 		debian/wildos-branding/usr/share/plasma/desktoptheme
-	# The default account picture is a square of the same photo centred on
-	# the island, so it stays a proper picture when cropped to a circle.
-	# The offsets are the island's place in misty-lake.jpg (7792x5197).
-	install -d $(AVATAR_DIR)
-	magick $(SRC_WALL) -crop 2600x2600+2320+2000 +repage -resize 512x512 \
-		-strip $(AVATAR_DIR)/avatar-default.png
-	magick $(SRC_WALL) -crop 2600x2600+2320+2000 +repage -resize 256x256 \
-		-strip $(AVATAR_DIR)/avatar-default-256.png
+	# One portrait library for first boot, Settings and new local accounts.
+	install -d $(AVATAR_DIR)/avatars
+	for file in files/avatars/*.svg; do \
+		rsvg-convert -w 512 -h 512 "$$file" -o "$(AVATAR_DIR)/avatars/$$(basename "$$file" .svg).png" || exit 1; \
+	done
+	cp $(AVATAR_DIR)/avatars/01-Void.png $(AVATAR_DIR)/avatar-default.png
+	magick $(AVATAR_DIR)/avatar-default.png -resize 256x256 -strip $(AVATAR_DIR)/avatar-default-256.png
 	# New accounts start with it as their picture: the desktop reads
 	# ~/.face.icon and AccountsService falls back to ~/.face. A copy rather
 	# than a link, so tools that save a new picture over it cannot reach the
@@ -89,7 +91,7 @@ execute_after_dh_install:
 	python3 tools/cursor-colours.py debian/breeze-light debian/wildos-branding/usr/share/icons
 	rm -rf debian/breeze-light
 	# The start-up animation and disk unlock screen, every frame drawn from
-	# the logo masters and Albert Sans at each screen scale (see the tool for why).
+	# the mascot artwork and Albert Sans at each screen scale (see the tool for why).
 	python3 tools/render-boot-assets.py debian/wildos-branding/usr/share/plymouth/themes/wildos \
 		debian/wildos-branding/usr/share/wildos/boot-handoff
 	# The start-up menu, drawn by the same generator as the USB stick's so

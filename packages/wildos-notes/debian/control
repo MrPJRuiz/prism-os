@@ -31,7 +31,7 @@ Depends:
  qml6-module-qtquick-window,
  qml6-module-qtquick-dialogs,
  qml6-module-qtqml-workerscript,
-Description: Wild OS Notes
+Description: sysVoid OS Notes
  Notes keeps notes in notebooks, with checklists, headings, links,
  pictures and tables, pinned notes and # tags, and searches every title
  and word. Each note is a Markdown file in ~/Notes, one folder per

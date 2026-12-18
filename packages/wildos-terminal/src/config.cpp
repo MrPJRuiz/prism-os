@@ -81,7 +81,7 @@ void Config::read()
 {
     m_config->reparseConfiguration();
     const KConfigGroup g(m_config, general);
-    m_scheme = g.readEntry("ColourScheme", QStringLiteral("Homebrew"));
+    m_scheme = g.readEntry("ColourScheme", QStringLiteral("WildOS"));
     m_fontFamily = g.readEntry("FontFamily", defaultFont());
     m_fontSize = std::clamp(g.readEntry("FontSize", 11), 6, 40);
     m_cursorShape = g.readEntry("CursorShape", QStringLiteral("bar"));

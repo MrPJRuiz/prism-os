@@ -7,7 +7,7 @@
                 "Name": "Wild OS"
             }
         ],
-        "Description": "Tells Wild OS when an app's window has opened, so the taskbar knows the app has finished starting",
+        "Description": "Tells sysVoid OS when an app's window has opened, so the taskbar knows the app has finished starting",
         "EnabledByDefault": true,
         "Id": "org.wildos.launch",
         "License": "GPL-3.0-or-later",

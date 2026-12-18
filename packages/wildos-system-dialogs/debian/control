@@ -45,11 +45,11 @@ Recommends:
  powerdevil,
  power-profiles-daemon,
  upower,
-Description: Wild OS system dialogs
- The prompts the system itself puts up, drawn to the Wild OS design:
+Description: sysVoid OS system dialogs
+ The prompts the system itself puts up, drawn to the sysVoid OS design:
  .
   * the permission prompt, a polkit agent in place of KDE's, which dims
-    every screen, says plainly what the app wants and whether Wild OS
+    every screen, says plainly what the app wants and whether sysVoid OS
     vouches for it, and asks for the password;
   * the Ctrl+Alt+Del screen (lock, switch user, sign out, change password,
     Task Manager), which works even when an app or the desktop has frozen;

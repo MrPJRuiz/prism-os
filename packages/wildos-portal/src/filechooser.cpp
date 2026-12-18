@@ -140,7 +140,7 @@ void FileChooserPortal::start(int mode, const QDBusObjectPath &handle, const QSt
                                                      parentWindow,
                                                      options.value(QStringLiteral("modal"), true).toBool());
     if (!window) {
-        QDBusConnection::sessionBus().send(call.createErrorReply(QDBusError::Failed, QStringLiteral("The Wild OS file dialog could not open")));
+        QDBusConnection::sessionBus().send(call.createErrorReply(QDBusError::Failed, QStringLiteral("The sysVoid OS file dialog could not open")));
         chooser->deleteLater();
         return;
     }

@@ -234,7 +234,7 @@ bool WindowMenu::ensureView()
     std::unique_ptr<QObject> object(component.create());
     auto view = qobject_cast<QQuickWindow *>(object.get());
     if (!view) {
-        qWarning() << "Wild OS window menu:" << component.errors();
+        qWarning() << "sysVoid OS window menu:" << component.errors();
         m_engine.reset();
         return false;
     }

@@ -2,7 +2,7 @@
 <!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
 <policyconfig>
-  <vendor>Wild OS</vendor>
+  <vendor>sysVoid OS</vendor>
   <vendor_url>https://wildos.io</vendor_url>
   <!-- Windows mode's disk belongs to root. The person signed in at the
        PC may back it up without a password; anyone else must be an

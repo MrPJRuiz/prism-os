@@ -80,12 +80,12 @@ Item {
                 UI.SettingRow {
                     width: parent.width
                     iconName: "system"
-                    title: qsTr("Show Wild OS processes")
+                    title: qsTr("Show sysVoid OS processes")
                     description: qsTr("List what the system runs for itself under Processes")
 
                     UI.Toggle {
                         checked: Prefs.showSystem
-                        Accessible.name: qsTr("Show Wild OS processes")
+                        Accessible.name: qsTr("Show sysVoid OS processes")
                         onToggled: Prefs.showSystem = checked
                     }
                 }

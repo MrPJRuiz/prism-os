@@ -3,7 +3,7 @@
 
 [General]
 ColorScheme=WildOS
-AccentColor=143,180,255
+AccentColor=120,191,255
 # Fonts use the older ten-field form because Qt 5 apps cannot parse the Qt 6
 # form and fall back to a stock font; Qt 6 reads both. Their weight is
 # Regular, which the older form holds exactly.

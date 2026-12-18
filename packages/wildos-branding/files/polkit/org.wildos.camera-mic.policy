@@ -8,7 +8,7 @@
      an app, never asks: they only take access away. Switching one back on
      asks for the password, so an app cannot quietly turn it on again. -->
 <policyconfig>
-  <vendor>Wild OS</vendor>
+  <vendor>sysVoid OS</vendor>
   <vendor_url>https://wildos.io</vendor_url>
 
   <action id="org.wildos.camera-mic.block">

@@ -1,3 +1,15 @@
+wildos-ui (0.1.71+sysvoid2) trixie; urgency=medium
+
+  * Apply scene colours to Plasma and tint desktop surfaces.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 13:00:00 -0500
+
+wildos-ui (0.1.71+sysvoid1) trixie; urgency=medium
+
+  * Share the desktop clock and optional weather preferences.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 12:30:00 -0500
+
 wildos-ui (0.1.71) trixie; urgency=medium
 
   * New UI.RegionFormat: the dates and times, numbers and measurement

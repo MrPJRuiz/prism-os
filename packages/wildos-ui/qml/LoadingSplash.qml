@@ -193,7 +193,7 @@ Window {
             }
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: "Wild OS"
+                text: "sysVoid OS"
                 font.family: Style.fontFamily
                 font.letterSpacing: Style.tracking(13)
                 font.pixelSize: 13

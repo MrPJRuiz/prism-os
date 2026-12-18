@@ -1,3 +1,9 @@
+wildos-shell (0.1.115+sysvoid3) trixie; urgency=medium
+
+  * Integrate signed sysVoid updates and upstream changes through c23a6b77.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 13:43:30 -0500
+
 wildos-shell (0.1.115) trixie; urgency=medium
 
   * TaskbarStyle reads wildosrc [Taskbar] SecurityIcon, UpdatesIcon,
@@ -5,6 +11,18 @@ wildos-shell (0.1.115) trixie; urgency=medium
     hidden from Settings (#281).
 
  -- Wild OS Developers <dev@wildos.io>  Fri, 18 Dec 2026 15:20:00 +0000
+
+wildos-shell (0.1.114+sysvoid2) trixie; urgency=medium
+
+  * Follow scene changes on the primary desktop.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 13:00:00 -0500
+
+wildos-shell (0.1.114+sysvoid1) trixie; urgency=medium
+
+  * Display timed sysVoid backgrounds in the Plasma image view.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 12:30:00 -0500
 
 wildos-shell (0.1.114) trixie; urgency=medium
 

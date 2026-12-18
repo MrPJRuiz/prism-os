@@ -163,7 +163,7 @@ Recommends:
  print-manager,
  cups,
  system-config-printer-udev,
-Description: Wild OS desktop
- KDE Plasma 6 on Wayland with the Wild OS default application set: file
- manager, terminal, document and image viewers, the Wild OS Store with Flathub,
+Description: sysVoid OS desktop
+ KDE Plasma 6 on Wayland with the sysVoid OS default application set: file
+ manager, terminal, document and image viewers, the sysVoid OS Store with Flathub,
  the Brave browser, password manager and printing.

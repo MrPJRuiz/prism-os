@@ -108,7 +108,7 @@ int main(int argc, char *argv[])
     app.setQuitOnLastWindowClosed(false);
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Wild OS Archive"));
+    parser.setApplicationDescription(QStringLiteral("sysVoid OS Archive"));
     parser.addHelpOption();
     parser.addVersionOption();
     parser.addOption({QStringLiteral("extract-here"), QStringLiteral("Extract each archive beside it.")});

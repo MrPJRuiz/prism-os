@@ -25,7 +25,7 @@ for (var i = 0; i < desktops.length; i++) {
     var desk = desktops[i];
     desk.wallpaperPlugin = "org.kde.image";
     desk.currentConfigGroup = ["Wallpaper", "org.kde.image", "General"];
-    desk.writeConfig("Image", "file:///usr/share/wallpapers/WildOS/");
+    desk.writeConfig("Image", "file:///usr/share/wildos/daylight/auto.jpg");
 }
 
 var bar = new Panel;

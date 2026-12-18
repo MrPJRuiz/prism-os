@@ -98,9 +98,9 @@ firmware() {
     fi
     log "firmware: installed"
     people | while read -r uid user; do
-        as_person "$uid" "$user" notify-send --app-name="Wild OS" --icon=system-reboot \
+        as_person "$uid" "$user" notify-send --app-name="sysVoid OS" --icon=system-reboot \
             "Drivers installed" \
-            "Wild OS installed drivers for hardware in this PC. Restart to start using them." || true
+            "sysVoid OS installed drivers for hardware in this PC. Restart to start using them." || true
     done
 }
 
@@ -180,9 +180,9 @@ sound() {
 options snd_intel_dspcfg dsp_driver=1
 EOF
     people | while read -r uid user; do
-        as_person "$uid" "$user" notify-send --app-name="Wild OS" --icon=audio-speakers \
+        as_person "$uid" "$user" notify-send --app-name="sysVoid OS" --icon=audio-speakers \
             "Restart to get sound" \
-            "This PC's sound chip didn't start with its usual driver. Wild OS switched it to another one, which works after a restart." || true
+            "This PC's sound chip didn't start with its usual driver. sysVoid OS switched it to another one, which works after a restart." || true
     done
 }
 
@@ -261,9 +261,9 @@ EOF
             return 0
         fi
         people | while read -r uid user; do
-            as_person "$uid" "$user" notify-send --app-name="Wild OS" --icon=system-reboot \
+            as_person "$uid" "$user" notify-send --app-name="sysVoid OS" --icon=system-reboot \
                 "Restart to fix your graphics" \
-                "Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Wild OS changed a setting that this PC doesn't get on with. Restart to use the card." || true
+                "Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. sysVoid OS changed a setting that this PC doesn't get on with. Restart to use the card." || true
         done
         return 0
     fi
@@ -274,9 +274,9 @@ EOF
     log "graphics: $slot still not working"
     shown=
     while read -r uid user; do
-        as_person "$uid" "$user" notify-send --app-name="Wild OS" --icon=video-display \
+        as_person "$uid" "$user" notify-send --app-name="sysVoid OS" --icon=video-display \
             "Your graphics card isn't working" \
-            "Wild OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be." && shown=1
+            "sysVoid OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be." && shown=1
     done <<EOF
 $(people)
 EOF
@@ -344,7 +344,7 @@ offer)
         ;;
     *) exit 2 ;;
     esac
-    choice=$(notify-send --app-name="Wild OS" --icon="$icon" --expire-time=0 \
+    choice=$(notify-send --app-name="sysVoid OS" --icon="$icon" --expire-time=0 \
         --action=default="Set up" --action=open="Set up" --wait "$title" "$body" 2>/dev/null)
     case $choice in
     default | open) exec wildos-settings --page "$page" ;;

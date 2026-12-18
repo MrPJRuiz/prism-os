@@ -875,7 +875,7 @@ void Catalog::loadOsPool()
         // PackageKit's refresh often finds nothing new; reading the same
         // files again would only rebuild the same catalogue.
         if (m_osLoaded && inputs == m_osInputs) {
-            qCInfo(lcStore) << "timing: Wild OS catalogue unchanged, not read again (checked in" << storeClock() - began << "ms)";
+            qCInfo(lcStore) << "timing: sysVoid OS catalogue unchanged, not read again (checked in" << storeClock() - began << "ms)";
             return;
         }
         auto pool = new AppStream::Pool;
@@ -883,7 +883,7 @@ void Catalog::loadOsPool()
         // Flathub is read separately so each app knows where it came from.
         pool->setFlags(AppStream::Pool::Flags(AppStream::Pool::FlagLoadOsCatalog | AppStream::Pool::FlagLoadOsMetainfo));
         connect(pool, &AppStream::Pool::loadFinished, this, [this, pool, began, inputs](bool) {
-            qCInfo(lcStore) << "timing: Wild OS catalogue loaded at" << storeClock() << "ms, took" << storeClock() - began << "ms" << pool->lastError();
+            qCInfo(lcStore) << "timing: sysVoid OS catalogue loaded at" << storeClock() << "ms, took" << storeClock() - began << "ms" << pool->lastError();
             m_osPool = sharedPool(pool);
             m_osInputs = inputs;
             m_osLoaded = true;

@@ -38,10 +38,10 @@ SaverBase {
         width: saver.width
         height: saver.tall * 0.32
         gradient: Gradient {
-            GradientStop { position: 0; color: Qt.rgba(240 / 255, 163 / 255, 174 / 255, 0) }
-            GradientStop { position: 0.62; color: Qt.rgba(240 / 255, 163 / 255, 174 / 255, 0.16) }
-            GradientStop { position: 0.64; color: Qt.rgba(125 / 255, 151 / 255, 236 / 255, 0.2) }
-            GradientStop { position: 1; color: Qt.rgba(125 / 255, 151 / 255, 236 / 255, 0) }
+            GradientStop { position: 0; color: Qt.rgba(32 / 255, 117 / 255, 207 / 255, 0) }
+            GradientStop { position: 0.62; color: Qt.rgba(32 / 255, 117 / 255, 207 / 255, 0.16) }
+            GradientStop { position: 0.64; color: Qt.rgba(120 / 255, 191 / 255, 255 / 255, 0.2) }
+            GradientStop { position: 1; color: Qt.rgba(120 / 255, 191 / 255, 255 / 255, 0) }
         }
     }
 
@@ -63,11 +63,11 @@ SaverBase {
         property real lit: saver.lit
         property real time: saver.time
         property real screenHeight: saver.tall
-        property color fillTop: "#b4caff"
-        property color fillMiddle: "#7d97ec"
-        property color fillBottom: "#f0a3ae"
-        property color glowColour: "#7d97ec"
-        property color runColour: "#b4caff"
+        property color fillTop: "#edf8ff"
+        property color fillMiddle: "#78bfff"
+        property color fillBottom: "#2075cf"
+        property color glowColour: "#78bfff"
+        property color runColour: "#edf8ff"
         fragmentShader: "qrc:/qt/qml/WildOS/ScreenSavers/shaders/mark.frag.qsb"
     }
 
@@ -105,7 +105,7 @@ SaverBase {
         y: saver.horizon - height / 2
         width: saver.width
         height: Math.max(1, saver.tall / 700)
-        color: Qt.rgba(240 / 255, 163 / 255, 174 / 255, 0.55)
+        color: Qt.rgba(32 / 255, 117 / 255, 207 / 255, 0.55)
     }
 
     Mark {}

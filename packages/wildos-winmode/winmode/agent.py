@@ -322,7 +322,7 @@ def signs_in(creds):
 
 class Keyring:
     """The Windows account's password in the person's keyring (KWallet
-    serves the Secret Service on Wild OS), through libsecret's secret-tool.
+    serves the Secret Service on sysVoid OS), through libsecret's secret-tool.
     Without a keyring it is only kept in memory, and a new one is set the
     next time the agent starts."""
 
@@ -2686,7 +2686,7 @@ class Agent:
         restarted: Windows is restored and its windows come back."""
         if not self.host.get("kept") or self.waking:
             return
-        log("bringing back the Windows apps kept when Wild OS last shut down")
+        log("bringing back the Windows apps kept when sysVoid OS last shut down")
         self.power(lambda message: message and log("reopening kept work:", message), "resume")
 
     def windows_open(self):
@@ -2751,7 +2751,7 @@ class Agent:
                 finish(False)
                 return
             log("keeping Windows apps' work failed:", reply.get("error"))
-            self.notify(f"Windows mode couldn't keep your Windows apps, so Wild OS didn't {words}. "
+            self.notify(f"Windows mode couldn't keep your Windows apps, so sysVoid OS didn't {words}. "
                         "Save your work in them, then try again.")
             finish(True)
             self.power(lambda message: None, "resume")
@@ -2820,7 +2820,7 @@ class Agent:
         when = ("in " + left[0].lower() + left[1:].removesuffix(" left")) if left.startswith("About ") else "soon"
         what = "Word, Excel, PowerPoint and Outlook" if office else "Windows apps"
         self.notify_actions("Setting up Windows mode",
-                            f"Carry on using Wild OS. {what} will be ready {when}. Follow along from Windows mode on the taskbar.",
+                            f"Carry on using sysVoid OS. {what} will be ready {when}. Follow along from Windows mode on the taskbar.",
                             [("show-progress", "Show progress", lambda: self.m_show_setup_progress(None)),
                              ("ok", "OK", lambda: None)])
 

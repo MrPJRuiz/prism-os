@@ -308,7 +308,7 @@ def esp_before(part):
 def fix_fallback_boot(image, part):
     """A fresh virtual PC has no boot entries, so it starts \\EFI\\BOOT\\
     BOOTX64.EFI from the first EFI partition it finds. On a PC that also
-    starts Wild OS that is often Wild OS's own loader; in the copy it is
+    starts sysVoid OS that is often sysVoid OS's own loader; in the copy it is
     Windows Boot Manager instead. The copy's partition table describes the
     whole disk, which Linux won't read from a file this short, so the EFI
     partition is found on the real disk and opened at the same place."""
@@ -395,7 +395,7 @@ def release_from_host(dev):
         if mp in mountpoints(dev):
             who = _holders(mp)
             raise Busy(("Windows can't start while " + ", ".join(who) + f" is using files in {mp}. Close it and try again.")
-                       if who else f"Windows can't start while Wild OS is using {mp}. Close anything open from it and try again.")
+                       if who else f"Windows can't start while sysVoid OS is using {mp}. Close anything open from it and try again.")
     _release_elsewhere(dev)
     return points
 
@@ -458,7 +458,7 @@ def _remember_released(points):
 
 def attach(rec):
     """Puts the virtual PC's disk together from the partition recorded in
-    `rec` (state["existing"]). Wild OS gives the partition up first."""
+    `rec` (state["existing"]). sysVoid OS gives the partition up first."""
     if attached():
         attach_drives(rec)
         return DISK
@@ -575,7 +575,7 @@ def attach_drive(drive):
 
 def detach(rec):
     """Takes the virtual PC's disk apart and gives the partition back to
-    Wild OS, mounted where it was. Only once Windows is off."""
+    sysVoid OS, mounted where it was. Only once Windows is off."""
     ok = True
     for drive in rec.get("drives") or []:
         name = drive_dm(drive)
@@ -589,7 +589,7 @@ def detach(rec):
         if p.returncode != 0:
             log("couldn't take the virtual PC's disk apart:", p.stderr.strip())
             return False
-        log("Windows' partition is back with Wild OS")
+        log("Windows' partition is back with sysVoid OS")
     if ok:
         give_back()
     return ok
@@ -616,7 +616,7 @@ def give_back():
     os.remove(RELEASED)
 
 
-ADOPT_PS1 = r"""# Wild OS Windows mode: starts setup inside Windows the first time it
+ADOPT_PS1 = r"""# sysVoid OS Windows mode: starts setup inside Windows the first time it
 # starts in Windows mode's virtual PC. On this PC's own hardware there is no
 # QEMU disk and no setup disc, so it does nothing.
 if (-not (Get-CimInstance Win32_DiskDrive | Where-Object { $_.Model -match 'QEMU' })) { exit 0 }
@@ -657,7 +657,7 @@ def inject(dev):
                '"ErrorControl"=dword:00000000\n'
                f'"ImagePath"=str(2):"{_reg_escape(command)}"\n'
                '"ObjectName"="LocalSystem"\n'
-               '"DisplayName"="Wild OS Windows mode setup"\n')
+               '"DisplayName"="sysVoid OS Windows mode setup"\n')
         with tempfile.NamedTemporaryFile("w", suffix=".reg", delete=False) as f:
             f.write(reg)
             path = f.name
@@ -811,7 +811,7 @@ def hook(domain_name, op, cfg, state):
     together before the virtual PC starts by any route, and taken apart
     once it has stopped, giving the partition back. Not after a save to
     disk: that Windows' memory still expects the partition as it was, so
-    Wild OS must not mount it meanwhile."""
+    sysVoid OS must not mount it meanwhile."""
     rec = state.get("existing")
     if domain_name != cfg["domain"] or not rec:
         return 0
@@ -823,7 +823,7 @@ def hook(domain_name, op, cfg, state):
             return 1
     elif op == "release":
         if os.path.exists(f"/var/lib/libvirt/qemu/save/{domain_name}.save"):
-            log("Windows was saved to disk: keeping its partition from Wild OS")
+            log("Windows was saved to disk: keeping its partition from sysVoid OS")
             return 0
         detach(rec)
     return 0

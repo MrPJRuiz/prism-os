@@ -1,8 +1,8 @@
 [Background]
-Color=27,29,33
+Color=14,25,42
 
 [BackgroundIntense]
-Color=27,29,33
+Color=14,25,42
 
 [Color0]
 Color=38,40,44
@@ -53,12 +53,12 @@ Color=214,219,232
 Color=255,255,255
 
 [Foreground]
-Color=238,241,248
+Color=220,237,255
 
 [ForegroundIntense]
 Bold=true
 Color=255,255,255
 
 [General]
-Description=Wild OS
+Description=sysVoid OS
 Opacity=1

@@ -1053,7 +1053,7 @@ def asker():
 
 def open_cache_files(uid):
     """As root: the files under one person's cache folders that their
-    running programs have open or mapped. Wild OS's hardened kernel keeps
+    running programs have open or mapped. sysVoid OS's hardened kernel keeps
     people from reading even their own processes' open files, so the
     person's half asks for this through the measure action. Only paths
     inside that person's caches are handed back."""
@@ -1238,7 +1238,7 @@ def read_prefs():
 
 def notify(title, body):
     try:
-        subprocess.run(["notify-send", "--app-name=Wild OS", "--icon=drive-harddisk", title, body],
+        subprocess.run(["notify-send", "--app-name=sysVoid OS", "--icon=drive-harddisk", title, body],
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=30)
     except (OSError, subprocess.TimeoutExpired):
         pass
@@ -1294,7 +1294,7 @@ def person_run(items, downloads, auto):
             names = [LABELS[k] for k in PAGE_ITEMS if k in freed]
             names[0] = names[0][0].upper() + names[0][1:]
             notify("Space was freed up automatically",
-                   "The disk was nearly full, so Wild OS cleared %s: %s."
+                   "The disk was nearly full, so sysVoid OS cleared %s: %s."
                    % (size_text(sum(freed.values())), word_list(names)))
     os.close(fd)
     return {"items": out, "freed": summary["bytes"], "auto": auto}

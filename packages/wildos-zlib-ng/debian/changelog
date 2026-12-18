@@ -1,3 +1,9 @@
+wildos-zlib-ng (0.1.0+sysvoid2) trixie; urgency=medium
+
+  * Use sysVoid OS display names and package descriptions.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 13:00:00 -0500
+
 wildos-zlib-ng (0.1.0) trixie; urgency=medium
 
   * zlib-ng 2.3.3 as the system's zlib, with a check that falls back to

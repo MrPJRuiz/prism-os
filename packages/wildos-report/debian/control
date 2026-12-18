@@ -41,9 +41,9 @@ Depends:
  xdg-utils,
 Recommends:
  wildos-capture (>= 0.1.23),
-Description: Wild OS Report a problem
- Report a problem writes up what went wrong in Wild OS: what happened,
- when, whether it happens again and a screenshot, with the Wild OS
+Description: sysVoid OS Report a problem
+ Report a problem writes up what went wrong in sysVoid OS: what happened,
+ when, whether it happens again and a screenshot, with the sysVoid OS
  version and the PC's model, the crash record, the log for that time and
  the recent updates. Names, the PC's name, Wi-Fi names, addresses, serial
  numbers, email addresses and file names are replaced with placeholders
@@ -56,5 +56,5 @@ Description: Wild OS Report a problem
  per day. systemd-coredump records which program crashed, never its
  memory.
  .
- Wild OS guide in Start opens the help centre's quick guide to Wild OS in
+ sysVoid OS guide in Start opens the help centre's quick guide to sysVoid OS in
  the person's language.

@@ -80,7 +80,7 @@ while [ "$resumed" = no ]; do
                 tries=$((tries + 1))
             done ;;
         password)
-            pw=$(ask "Please enter passphrase for disk Wild OS:") || continue
+            pw=$(ask "Please enter passphrase for disk sysVoid OS:") || continue
             printf '%s' "$pw" | cryptsetup luksResume "$NAME" --key-file - && resumed=yes ;;
         lockdown)
             pw=$(ask "Please enter lockdown password:") || continue

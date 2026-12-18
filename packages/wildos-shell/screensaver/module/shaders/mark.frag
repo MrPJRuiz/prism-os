@@ -32,12 +32,11 @@ layout(std140, binding = 0) uniform buf {
     vec4 runColour;
 };
 
-const int WN = 11;
-const vec2 W[11] = vec2[](vec2(37.0, 17.0), vec2(50.34, 40.0), vec2(64.75, 64.84), vec2(79.16, 40.0), vec2(92.5, 17.0),
-                          vec2(105.84, 40.0), vec2(134.26, 89.0), vec2(120.76, 112.28), vec2(92.5, 63.55), vec2(64.91, 111.12),
-                          vec2(23.66, 40.0));
+const int WN = 7;
+const vec2 W[WN] = vec2[](vec2(25, 18), vec2(58, 18), vec2(85, 73), vec2(112, 18),
+                          vec2(139, 18), vec2(94, 112), vec2(71, 112));
 const int DN = 4;
-const vec2 D[4] = vec2[](vec2(148.5, 17.0), vec2(162.0, 40.0), vec2(148.5, 63.0), vec2(135.0, 40.0));
+const vec2 D[DN] = vec2[](vec2(145, 24), vec2(162, 40), vec2(145, 56), vec2(128, 40));
 
 // Signed distance to a closed outline, negative inside (Inigo Quilez's).
 float outlineW(vec2 p)

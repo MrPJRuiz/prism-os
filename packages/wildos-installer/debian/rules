@@ -1,5 +1,15 @@
 #!/usr/bin/make -f
 
+ART := debian/wildos-installer/etc/calamares/branding/wildos
+
+execute_after_dh_install:
+	rsvg-convert -w 256 -h 256 logo/wild-os-icon.svg -o $(ART)/logo.png
+	rsvg-convert -w 160 -h 160 logo/wild-os-mark.svg -o $(ART)/mark.png
+	rsvg-convert -w 400 -h 400 logo/wild-os-mark.svg -o $(ART)/mark-large.png
+	magick -size 551x104 xc:none \
+	  \( $(ART)/logo.png -resize 88x88 \) -geometry +8+8 -composite \
+	  -font DejaVu-Sans-Bold -pointsize 55 -fill '#78bfff' -annotate +118+72 'sysVoid OS' $(ART)/welcome.png
+
 %:
 	dh $@ --buildsystem=cmake --sourcedirectory=plugin
 

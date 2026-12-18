@@ -20,7 +20,7 @@ Depends:
  systemd-oomd,
  systemd-timesyncd,
  wildos-zlib-ng,
-Description: Wild OS base system
- Identity and security layer of Wild OS. Pulls in the Kicksecure hardening
+Description: sysVoid OS base system
+ Identity and security layer of sysVoid OS. Pulls in the Kicksecure hardening
  packages (kernel and sysctl hardening, AppArmor profiles, secure time sync,
- USB device control, RAM wipe on shutdown) and marks the system as Wild OS.
+ USB device control, RAM wipe on shutdown) and marks the system as sysVoid OS.

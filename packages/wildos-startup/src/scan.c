@@ -168,7 +168,7 @@ static const char *linux_name(const char *dir)
         { "opensuse", "openSUSE" }, { "arch", "Arch Linux" }, { "manjaro", "Manjaro" },
         { "pop", "Pop!_OS" }, { "zorin", "Zorin OS" }, { "cachyos", "CachyOS" },
         { "endeavouros", "EndeavourOS" }, { "nixos", "NixOS" }, { "systemd", "Linux" },
-        { "kali", "Kali Linux" }, { "elementary", "elementary OS" }, { "wildos", "Wild OS" },
+        { "kali", "Kali Linux" }, { "elementary", "elementary OS" }, { "wildos", "sysVoid OS" },
     };
     for (unsigned i = 0; i < sizeof known / sizeof *known; i++)
         if (!strncasecmp(dir, known[i].dir, strlen(known[i].dir)))
@@ -267,7 +267,7 @@ int sm_scan(const struct sm_host *host, struct sm_target *out, int max)
     memset(&out[n], 0, sizeof out[n]);
     out[n].kind = K_WILDOS;
     out[n].boot_num = -1;
-    snprintf(out[n].name, sizeof out[n].name, "Wild OS");
+    snprintf(out[n].name, sizeof out[n].name, "sysVoid OS");
     snprintf(out[n].id, sizeof out[n].id, "wildos");
     snprintf(out[n].disk, sizeof out[n].disk, "%s", main_disk);
     snprintf(out[n].where, sizeof out[n].where, "%s", ordinal(0));
@@ -338,7 +338,7 @@ int sm_scan(const struct sm_host *host, struct sm_target *out, int max)
                     && *parts[j].label)
                     label = parts[j].label;
             if (label && !strncasecmp(label, "WILDOS", 6))
-                snprintf(t->where, sizeof t->where, "%s", tr("Wild OS installer"));
+                snprintf(t->where, sizeof t->where, "%s", tr("sysVoid OS installer"));
             else if (label)
                 snprintf(t->where, sizeof t->where, "%s", label);
             else

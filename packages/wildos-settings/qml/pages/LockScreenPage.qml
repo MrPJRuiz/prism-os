@@ -43,7 +43,7 @@ PageScroll {
                 Layout.topMargin: 6
                 visible: System.lockWallpaper !== System.wallpaper
                 text: qsTr("Use my desktop background")
-                onClicked: System.setLockWallpaper(System.wallpaper)
+                onClicked: System.setLockWallpaper(UI.Daylight.resolve(System.wallpaper))
             }
         }
     }

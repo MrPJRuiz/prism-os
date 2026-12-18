@@ -239,7 +239,7 @@
         <prop oor:name="Active"><value>notebookbar_wildos.ui</value></prop>
         <node oor:name="Modes">
           <node oor:name="WildOS" oor:op="replace">
-            <prop oor:name="Label"><value xml:lang="en-US">Wild OS ribbon</value></prop>
+            <prop oor:name="Label"><value xml:lang="en-US">sysVoid OS ribbon</value></prop>
             <prop oor:name="CommandArg"><value>notebookbar_wildos.ui</value></prop>
             <prop oor:name="MenuPosition"><value>0</value></prop>
             <prop oor:name="IsExperimental"><value>false</value></prop>
@@ -267,7 +267,7 @@
         <prop oor:name="Active"><value>notebookbar_wildos.ui</value></prop>
         <node oor:name="Modes">
           <node oor:name="WildOS" oor:op="replace">
-            <prop oor:name="Label"><value xml:lang="en-US">Wild OS ribbon</value></prop>
+            <prop oor:name="Label"><value xml:lang="en-US">sysVoid OS ribbon</value></prop>
             <prop oor:name="CommandArg"><value>notebookbar_wildos.ui</value></prop>
             <prop oor:name="MenuPosition"><value>0</value></prop>
             <prop oor:name="IsExperimental"><value>false</value></prop>
@@ -294,7 +294,7 @@
         <prop oor:name="Active"><value>notebookbar_wildos.ui</value></prop>
         <node oor:name="Modes">
           <node oor:name="WildOS" oor:op="replace">
-            <prop oor:name="Label"><value xml:lang="en-US">Wild OS ribbon</value></prop>
+            <prop oor:name="Label"><value xml:lang="en-US">sysVoid OS ribbon</value></prop>
             <prop oor:name="CommandArg"><value>notebookbar_wildos.ui</value></prop>
             <prop oor:name="MenuPosition"><value>0</value></prop>
             <prop oor:name="IsExperimental"><value>false</value></prop>

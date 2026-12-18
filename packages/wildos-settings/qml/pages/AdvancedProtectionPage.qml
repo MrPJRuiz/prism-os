@@ -700,7 +700,7 @@ PageScroll {
     UI.Dialog {
         id: resetDialog
         title: qsTr("Reset advanced protection?")
-        text: qsTr("Everything on this page goes back to how Wild OS comes, and what you changed here is forgotten. Strict and Maximum protection switch their options on again.")
+        text: qsTr("Everything on this page goes back to how sysVoid OS comes, and what you changed here is forgotten. Strict and Maximum protection switch their options on again.")
         buttons: [
             UI.Button {
                 text: qsTr("Reset")

@@ -437,7 +437,7 @@ PageScroll {
                         visible: add.toGet.length > 0
                         iconName: "download"
                         title: qsTr("Get its driver")
-                        description: qsTr("Wild OS doesn't have this printer's driver yet. It downloads from the internet.")
+                        description: qsTr("sysVoid OS doesn't have this printer's driver yet. It downloads from the internet.")
 
                         UI.Button {
                             anchors.verticalCenter: parent.verticalCenter
@@ -476,7 +476,7 @@ PageScroll {
                         iconName: "printer"
                         title: qsTr("Model")
                         description: modelBox.currentIndex >= 0 && modelBox.currentIndex < add.modelList.length && add.modelList[modelBox.currentIndex].download
-                            ? qsTr("Wild OS downloads this driver when you add the printer")
+                            ? qsTr("sysVoid OS downloads this driver when you add the printer")
                             : qsTr("Pick the exact model, or the nearest one from the same series")
 
                         UI.ComboBox {

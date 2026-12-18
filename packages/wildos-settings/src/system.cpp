@@ -269,11 +269,11 @@ void System::readOsRelease()
     // or Settings running elsewhere), the product is still Wild OS and the
     // other system's name and version are not shown.
     if (values.value(QStringLiteral("ID")) != QLatin1String("wildos")) {
-        m_osName = QStringLiteral("Wild OS");
+        m_osName = QStringLiteral("sysVoid OS");
         m_osVersion.clear();
         return;
     }
-    m_osName = values.value(QStringLiteral("NAME"), QStringLiteral("Wild OS"));
+    m_osName = values.value(QStringLiteral("NAME"), QStringLiteral("sysVoid OS"));
     m_osVersion = values.value(QStringLiteral("VERSION"), values.value(QStringLiteral("VERSION_ID")));
 }
 
@@ -743,6 +743,9 @@ QString System::wallpaperName() const
     if (m_slideshow && !m_slideshowFolder.isEmpty()) {
         return tr("Photos from %1").arg(QFileInfo(m_slideshowFolder).fileName());
     }
+    if (m_wallpaper == QLatin1String("/usr/share/wildos/daylight/auto.jpg")) {
+        return tr("sysVoid OS · Time of day");
+    }
     QString path = m_wallpaper;
     const int contents = path.indexOf(QStringLiteral("/contents/images/"));
     if (contents > 0) {
@@ -1048,7 +1051,7 @@ void System::setFolderCustomColour(const QColor &colour)
     for (const auto &[dir, base] : {std::pair{light, QStringLiteral("WildOS")}, std::pair{dark, QStringLiteral("WildOS-dark")}}) {
         QFile index(dir + QStringLiteral("/index.theme"));
         if (index.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
-            index.write(QStringLiteral("[Icon Theme]\nName=Wild OS, your own folder colour\nInherits=%1\nHidden=true\n"
+            index.write(QStringLiteral("[Icon Theme]\nName=sysVoid OS, your own folder colour\nInherits=%1\nHidden=true\n"
                                        "Directories=scalable/places\n\n[scalable/places]\nContext=Places\nSize=64\n"
                                        "MinSize=32\nMaxSize=512\nType=Scalable\n").arg(base).toUtf8());
         }

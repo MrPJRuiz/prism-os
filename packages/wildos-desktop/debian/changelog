@@ -1,3 +1,9 @@
+wildos-desktop (0.1.72+sysvoid2) trixie; urgency=medium
+
+  * Use sysVoid OS display names and package descriptions.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 13:00:00 -0500
+
 wildos-desktop (0.1.72) trixie; urgency=medium
 
   * Start finds the Text editor as Notepad, Kladblok, Bloc-notes and the

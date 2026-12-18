@@ -134,8 +134,8 @@ def main():
     source, themes, dest = (Path(p) for p in sys.argv[1:4])
     dest.mkdir(parents=True, exist_ok=True)
     styles = [
-        ("wildos", "Wild OS", False, DARK_REFERENCE, None, None),
-        ("wildos-light", "Wild OS Light", True, LIGHT_REFERENCE, None, None),
+        ("wildos", "sysVoid OS", False, DARK_REFERENCE, None, None),
+        ("wildos-light", "sysVoid OS Light", True, LIGHT_REFERENCE, None, None),
     ]
     named = {"wildos", "wildos-light"}
     for path in sorted(themes.glob("*.json")):
@@ -147,7 +147,7 @@ def main():
         glass = hex_colour(theme["glass"])
         taskbar = hex_colour(theme["taskbarGlass"]) if "taskbarGlass" in theme else None
         panel = hex_colour(theme["panelGlass"]) if "panelGlass" in theme else None
-        styles.append((name, "Wild OS " + theme["name"], light, glass, taskbar, panel))
+        styles.append((name, "sysVoid OS " + theme["name"], light, glass, taskbar, panel))
         named.add(name)
 
     for name, title, light, glass, taskbar, panel in styles:

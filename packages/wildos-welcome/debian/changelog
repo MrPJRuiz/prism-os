@@ -1,3 +1,21 @@
+wildos-welcome (0.1.13+sysvoid7) trixie; urgency=medium
+
+  * Offer sysVoid portraits in the first-run picture picker.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 17:29:45 -0500
+
+wildos-welcome (0.1.13+sysvoid2) trixie; urgency=medium
+
+  * Use sysVoid OS display names and package descriptions.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 13:00:00 -0500
+
+wildos-welcome (0.1.13+sysvoid1) trixie; urgency=medium
+
+  * Update the visual identity for sysVoid OS.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 12:30:00 -0500
+
 wildos-welcome (0.1.13) trixie; urgency=medium
 
   * The welcome sheet draws its shadow directly instead of keeping

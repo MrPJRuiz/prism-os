@@ -115,7 +115,7 @@ int saveHeadless(int argc, char *argv[])
     QCommandLineParser parser;
     parser.addHelpOption();
     parser.addOption({QStringLiteral("save"), QStringLiteral("Save the report to this folder."), QStringLiteral("dir")});
-    parser.addOption({QStringLiteral("part"), QStringLiteral("The part of Wild OS."), QStringLiteral("part"), QStringLiteral("system")});
+    parser.addOption({QStringLiteral("part"), QStringLiteral("The part of sysVoid OS."), QStringLiteral("part"), QStringLiteral("system")});
     parser.addOption({QStringLiteral("since"), QStringLiteral("Logs from, in seconds since 1970."), QStringLiteral("secs")});
     parser.addOption({QStringLiteral("until"), QStringLiteral("Logs until, in seconds since 1970."), QStringLiteral("secs")});
     parser.addOption({QStringLiteral("boot"), QStringLiteral("0 for this start-up, -1 for the one before."), QStringLiteral("n"), QStringLiteral("0")});
@@ -171,10 +171,10 @@ int main(int argc, char *argv[])
     app.setQuitOnLastWindowClosed(false);
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Wild OS Report a problem"));
+    parser.setApplicationDescription(QStringLiteral("sysVoid OS Report a problem"));
     parser.addHelpOption();
     parser.addVersionOption();
-    parser.addOption({QStringLiteral("part"), QStringLiteral("The part of Wild OS to report a problem with."), QStringLiteral("part")});
+    parser.addOption({QStringLiteral("part"), QStringLiteral("The part of sysVoid OS to report a problem with."), QStringLiteral("part")});
     parser.addOption({QStringLiteral("crash"), QStringLiteral("When it crashed, in microseconds since 1970."), QStringLiteral("usec")});
     parser.addOption({QStringLiteral("app"), QStringLiteral("The name of the app that crashed."), QStringLiteral("name")});
     parser.addOption({QStringLiteral("event"), QStringLiteral("An event from History to attach."), QStringLiteral("file")});

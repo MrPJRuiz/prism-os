@@ -112,7 +112,7 @@ MIRROR_PORTS = (("tcp", 1719),)
 
 def usb_link(dev):
     """A network over a USB cable: a phone sharing its connection, or the
-    link Wild OS Mobile makes when plugged in."""
+    link sysVoid OS Mobile makes when plugged in."""
     try:
         return "/usb" in os.path.realpath("/sys/class/net/%s/device" % dev)
     except OSError:

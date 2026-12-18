@@ -208,7 +208,7 @@ Page {
             spacing: 8
 
             Words {
-                text: qsTr("What works on Wild OS")
+                text: qsTr("What works on sysVoid OS")
                 size: 14
                 font.weight: UI.Style.weightSemiBold
                 Accessible.role: Accessible.Heading
@@ -274,7 +274,7 @@ Page {
                         width: parent.width - x
                         // The first sentence is the one that matters, so it
                         // is in the full ink and weight 550.
-                        text: qsTr("<b>Cooler works with NZXT Kraken coolers that have a screen.</b> Other makes are not supported yet. It is part of Wild OS, built on open-source drivers, and is not made or endorsed by NZXT. Kraken is a trademark of NZXT.")
+                        text: qsTr("<b>Cooler works with NZXT Kraken coolers that have a screen.</b> Other makes are not supported yet. It is part of sysVoid OS, built on open-source drivers, and is not made or endorsed by NZXT. Kraken is a trademark of NZXT.")
                             .replace("<b>", "<span style=\"font-weight:%1; color:%2\">".arg(UI.Style.weightSemiBold).arg(UI.Style.ink))
                             .replace("</b>", "</span>")
                         textFormat: Text.RichText

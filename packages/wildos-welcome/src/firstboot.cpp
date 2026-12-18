@@ -89,7 +89,7 @@ QString errorText(const QDBusError &error)
     if (error.name().startsWith(QLatin1String("org.wildos.Setup1."))) {
         return error.message();
     }
-    return QCoreApplication::translate("FirstBoot", "Wild OS could not reach its setup service. Restart the computer to try again.");
+    return QCoreApplication::translate("FirstBoot", "sysVoid OS could not reach its setup service. Restart the computer to try again.");
 }
 }
 
@@ -341,7 +341,7 @@ void FirstBoot::applyZone()
         const QDBusPendingReply<> reply = *watcher;
         if (reply.isError()) {
             qWarning("could not set the time zone: %s", qPrintable(reply.error().message()));
-            Q_EMIT regionApplied(false, tr("Wild OS could not set the time zone. You can set it later in Settings > Time and language."));
+            Q_EMIT regionApplied(false, tr("sysVoid OS could not set the time zone. You can set it later in Settings > Time and language."));
         } else {
             Q_EMIT regionApplied(true, QString());
         }
@@ -356,6 +356,14 @@ bool FirstBoot::encrypted() const
 QStringList FirstBoot::pictures() const
 {
     QStringList list;
+    const QDir portraits(QStringLiteral("/usr/share/wildos/avatars"));
+    const auto files = portraits.entryList({QStringLiteral("*.png")}, QDir::Files, QDir::Name);
+    for (const QString &file : files) {
+        list << portraits.filePath(file);
+    }
+    if (!list.isEmpty()) {
+        return list;
+    }
     if (QFile::exists(QStringLiteral("/usr/share/wildos/avatar-default.png"))) {
         list << QStringLiteral("/usr/share/wildos/avatar-default.png");
     }

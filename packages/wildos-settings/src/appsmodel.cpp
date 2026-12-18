@@ -744,7 +744,7 @@ void AppsModel::uninstallCopies(const App &app, QStringList left, QStringList fa
     auto next = [this, app, left, failures, copy, several](bool ok, const QString &reason) mutable {
         if (!ok) {
             if (copy == QLatin1String("apt")) {
-                failures << (reason.isEmpty() && several ? tr("The Wild OS version couldn't be removed.") : reason);
+                failures << (reason.isEmpty() && several ? tr("The sysVoid OS version couldn't be removed.") : reason);
             } else if (copy == QLatin1String("system")) {
                 failures << tr("The Flathub version installed for everyone couldn't be removed. Removing it needs the administrator password.");
             } else {

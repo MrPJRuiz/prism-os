@@ -178,7 +178,7 @@ PlasmoidItem {
 
     function openHistory(): void {
         run("if command -v wildos-settings >/dev/null; then setsid -f wildos-settings --page history-camera >/dev/null 2>&1; "
-            + "else notify-send -a 'Wild OS' -i preferences-system " + shellQuote(qsTr("Settings is missing")) + " "
+            + "else notify-send -a 'sysVoid OS' -i preferences-system " + shellQuote(qsTr("Settings is missing")) + " "
             + shellQuote(qsTr("Reinstall it from the Store to see History.")) + "; fi");
         expanded = false;
     }

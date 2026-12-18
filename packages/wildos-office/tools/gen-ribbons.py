@@ -12,7 +12,7 @@ are long and repetitive, so the ribbon is described here as data and the
 files are generated; edit this script, not the .ui files.
 
 Button text on a ribbon comes from each command's label in LibreOffice's
-registry, never from the .ui file, so the short Wild OS names ("Picture",
+registry, never from the .ui file, so the short sysVoid OS names ("Picture",
 "Replace", "Font colour") need registry overrides. --label-files writes them,
 one file per command table, into the bundled extension: LibreOffice reads an
 extension after its language packs, which would otherwise put their own

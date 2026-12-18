@@ -256,12 +256,12 @@ Window {
                     tone: Bridge.compat === "well" ? "good" : Bridge.compat === "unknown" ? "neutral" : Bridge.compat === "no" ? "danger" : "warning"
                     title: Bridge.compat === "well" ? qsTr("Should run well")
                          : Bridge.compat === "some" ? qsTr("May not run perfectly")
-                         : Bridge.compat === "no" ? qsTr("Won't run on Wild OS")
+                         : Bridge.compat === "no" ? qsTr("Won't run on sysVoid OS")
                          : qsTr("Not tested yet")
-                    description: Bridge.compat === "well" ? qsTr("Wild OS has tested this app")
+                    description: Bridge.compat === "well" ? qsTr("sysVoid OS has tested this app")
                                : Bridge.compat === "some" ? qsTr("Some parts of it may not work")
                                : Bridge.compat === "no" ? qsTr("It can't run on this PC")
-                               : qsTr("Wild OS hasn't tested this app yet")
+                               : qsTr("sysVoid OS hasn't tested this app yet")
                 }
 
                 StatusCard {
@@ -283,7 +283,7 @@ Window {
 
                 UI.Label {
                     Layout.fillWidth: true
-                    text: qsTr("%1 works best as a Wild OS app. Calls, screen sharing and notifications work natively, and it starts instantly without Windows mode.").arg(Bridge.appName)
+                    text: qsTr("%1 works best as a sysVoid OS app. Calls, screen sharing and notifications work natively, and it starts instantly without Windows mode.").arg(Bridge.appName)
                     size: 13
                     color: UI.Style.inkAlpha(0.82, 0.76)
                     wrapMode: Text.WordWrap
@@ -296,7 +296,7 @@ Window {
                     Layout.fillWidth: true
                     showIndicator: true
                     checked: true
-                    title: qsTr("Install %1 as a Wild OS app (recommended)").arg(Bridge.appName.replace("Microsoft ", ""))
+                    title: qsTr("Install %1 as a sysVoid OS app (recommended)").arg(Bridge.appName.replace("Microsoft ", ""))
                     description: qsTr("The full %1, with video calls, sharing your whole screen and your normal camera and microphone.").arg(Bridge.appName.replace("Microsoft ", ""))
                 }
 

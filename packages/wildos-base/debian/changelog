@@ -1,3 +1,27 @@
+wildos-base (0.1.34+sysvoid4) trixie; urgency=medium
+
+  * Move the signed sysVoid feed to updates.sysvoid.com without changing channels.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 15:38:45 -0500
+
+wildos-base (0.1.34+sysvoid3) trixie; urgency=medium
+
+  * Integrate signed sysVoid updates and upstream changes through c23a6b77.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 13:43:30 -0500
+
+wildos-base (0.1.34+sysvoid2) trixie; urgency=medium
+
+  * Use sysVoid OS display names and package descriptions.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 13:00:00 -0500
+
+wildos-base (0.1.34+sysvoid1) trixie; urgency=medium
+
+  * Update the visual identity for sysVoid OS.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 12:30:00 -0500
+
 wildos-base (0.1.34) trixie; urgency=medium
 
   * SSH signs in with RSA keys again. The hardening only allowed ed25519

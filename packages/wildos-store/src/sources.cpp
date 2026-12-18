@@ -120,9 +120,9 @@ QVariantList Sources::list() const
     // Wild OS's own repositories, which Wild OS keeps and updates itself.
     out << QVariantMap{
         {QStringLiteral("name"), QStringLiteral("@wildos")},
-        {QStringLiteral("title"), QStringLiteral("Wild OS")},
+        {QStringLiteral("title"), QStringLiteral("sysVoid OS")},
         {QStringLiteral("address"), QStringLiteral("deb.wildos.io")},
-        {QStringLiteral("comment"), tr("Wild OS itself, the apps we make and their updates")},
+        {QStringLiteral("comment"), tr("sysVoid OS itself, the apps we make and their updates")},
         {QStringLiteral("kind"), QStringLiteral("system")},
         {QStringLiteral("enabled"), true},
         {QStringLiteral("locked"), true},
@@ -135,7 +135,7 @@ QVariantList Sources::list() const
         {QStringLiteral("name"), QStringLiteral("@debian")},
         {QStringLiteral("title"), QStringLiteral("Debian")},
         {QStringLiteral("address"), QStringLiteral("deb.debian.org")},
-        {QStringLiteral("comment"), tr("The system Wild OS is built on, and thousands of apps tested with it")},
+        {QStringLiteral("comment"), tr("The system sysVoid OS is built on, and thousands of apps tested with it")},
         {QStringLiteral("kind"), QStringLiteral("system")},
         {QStringLiteral("enabled"), true},
         {QStringLiteral("locked"), true},
@@ -297,7 +297,7 @@ Sources::Parsed Sources::parse(const QByteArray &data, const QString &nameHint, 
         return out;
     }
     if (key.isEmpty() || QByteArray::fromBase64(key.toLatin1()).size() < 32) {
-        out.problem = tr("%1 doesn't sign its apps, so it can't be added. Wild OS only adds sources that do.").arg(out.title);
+        out.problem = tr("%1 doesn't sign its apps, so it can't be added. sysVoid OS only adds sources that do.").arg(out.title);
         return out;
     }
     if (takenUrls.contains(sameUrl(out.url))) {

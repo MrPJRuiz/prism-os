@@ -122,7 +122,7 @@ PageScroll {
             Image {
                 anchors.fill: parent
                 anchors.margins: 1
-                source: System.thumbnail(System.wallpaper)
+                source: System.thumbnail(UI.Daylight.resolve(System.wallpaper))
                 fillMode: Image.PreserveAspectCrop
                 sourceSize.width: 240
                 asynchronous: true

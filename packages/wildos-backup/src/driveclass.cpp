@@ -86,8 +86,11 @@ bool liveMarker(const QStringList &mounts)
 {
     for (const QString &m : mounts) {
         QFile info(m + QStringLiteral("/.disk/info"));
-        if (info.open(QIODevice::ReadOnly) && info.read(256).startsWith("Wild OS")) {
-            return true;
+        if (info.open(QIODevice::ReadOnly)) {
+            const auto label = info.read(256);
+            if (label.startsWith("Wild OS") || label.startsWith("sysVoid OS")) {
+                return true;
+            }
         }
     }
     return false;
@@ -313,7 +316,7 @@ void DriveClass::judge(DriveInfo &d, qint64 needed)
         }
     }
     if (d.reason == QLatin1String("installer")) {
-        d.reasonText = QCoreApplication::translate("Drives", "This is a Wild OS installer stick, so it can't hold backups.");
+        d.reasonText = QCoreApplication::translate("Drives", "This is a sysVoid OS installer stick, so it can't hold backups.");
     } else if (d.reason == QLatin1String("image")) {
         d.reasonText = QCoreApplication::translate("Drives", "This drive holds a disc image, so it can't hold backups.");
     } else if (d.reason == QLatin1String("readOnly")) {

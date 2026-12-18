@@ -1,5 +1,6 @@
 import QtQuick
 import QtCore
+import QtQuick.Templates as T
 import QtQuick.Dialogs
 import QtQuick.Layouts
 import WildOS.Settings
@@ -77,6 +78,42 @@ PageScroll {
         spacing: 10
 
         SectionTitle {
+            visible: presets.count > 0
+            text: qsTr("sysVoid account pictures")
+        }
+
+        Flow {
+            Layout.fillWidth: true
+            visible: presets.count > 0
+            spacing: 8
+            Repeater {
+                id: presets
+                model: Users.portraits()
+                T.AbstractButton {
+                    id: portrait
+                    required property string modelData
+                    width: 68
+                    height: 68
+                    hoverEnabled: true
+                    focusPolicy: Qt.StrongFocus
+                    Accessible.name: modelData.split("/").pop().replace(/^[0-9]+-/, "").replace(".png", "")
+                    onClicked: Users.setPicture(modelData, 0, 0, 512)
+                    background: Rectangle {
+                        radius: width / 2
+                        color: "transparent"
+                        border.width: 2
+                        border.color: portrait.visualFocus || portrait.hovered ? UI.Style.accent : "transparent"
+                    }
+                    UI.Avatar {
+                        anchors.centerIn: parent
+                        size: 60
+                        source: "file://" + portrait.modelData
+                    }
+                }
+            }
+        }
+
+        SectionTitle {
             text: qsTr("Adjust your info")
         }
 
@@ -114,7 +151,7 @@ PageScroll {
                 UI.SettingRow {
                     visible: (Users.me.icon || "").length > 0
                     iconName: "restore"
-                    title: qsTr("Use the Wild OS picture")
+                    title: qsTr("Use the sysVoid OS picture")
                     description: qsTr("Go back to the picture every new account starts with")
 
                     UI.Button {

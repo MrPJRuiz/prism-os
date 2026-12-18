@@ -1,3 +1,9 @@
+wildos-desktop-view (0.1.35+sysvoid6) trixie; urgency=medium
+
+  * Integrate WildOS through 8234aaff with sysVoid OS customizations.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 17:20:09 -0500
+
 wildos-desktop-view (0.1.35) trixie; urgency=medium
 
   * A web address dragged from Brave, Firefox or another browser onto
@@ -8,6 +14,12 @@ wildos-desktop-view (0.1.35) trixie; urgency=medium
   * Windows Internet shortcuts (.url files) open the page they point at.
 
  -- Wild OS Developers <dev@wildos.io>  Fri, 18 Dec 2026 21:24:33 +0000
+
+wildos-desktop-view (0.1.34+sysvoid2) trixie; urgency=medium
+
+  * Use sysVoid OS display names and package descriptions.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 13:00:00 -0500
 
 wildos-desktop-view (0.1.34) trixie; urgency=medium
 

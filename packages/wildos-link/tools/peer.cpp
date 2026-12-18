@@ -235,7 +235,7 @@ int main(int argc, char *argv[])
 {
     QCoreApplication app(argc, argv);
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("A fake phone for testing the Wild OS phone link"));
+    parser.setApplicationDescription(QStringLiteral("A fake phone for testing the sysVoid OS phone link"));
     parser.addHelpOption();
     const QCommandLineOption dir(QStringLiteral("dir"), QStringLiteral("Where the fake device keeps its keys."), QStringLiteral("dir"),
                                  QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/wildos-link-peer"));

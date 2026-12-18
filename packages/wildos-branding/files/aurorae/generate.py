@@ -28,7 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # grey hairline on light that still shows against a white window behind.
 VARIANTS = {
     "WildOS": {
-        "name": "Wild OS",
+        "name": "sysVoid OS",
         "title": "#181a22",
         "ink": "#ffffff",
         "text": "255,255,255",
@@ -39,7 +39,7 @@ VARIANTS = {
         "shadow_alpha": 0.45,
     },
     "WildOSLight": {
-        "name": "Wild OS Light",
+        "name": "sysVoid OS Light",
         "title": "#f3f3f3",
         "ink": "#1a1a1a",
         "text": "26,26,26",

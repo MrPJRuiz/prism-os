@@ -436,7 +436,7 @@ void SystemStats::findDisks()
         system.model = udevProperties(system.parent).value(QStringLiteral("ID_MODEL")).replace(QLatin1Char('_'), QLatin1Char(' '));
     }
     system.id = QStringLiteral("disk-system");
-    system.title = QCoreApplication::translate("SystemStats", "Disk (Wild OS)");
+    system.title = QCoreApplication::translate("SystemStats", "Disk (sysVoid OS)");
     m_disks << system;
     if (!windows.device.isEmpty()) {
         windows.id = QStringLiteral("disk-windows");
@@ -580,7 +580,7 @@ QVariantList SystemStats::memoryComposition() const
         part(QCoreApplication::translate("SystemStats", "Apps"), QCoreApplication::translate("SystemStats", "Each app's own memory, as the Processes page counts it"), m_memApps, 1.0),
         part(QCoreApplication::translate("SystemStats", "Shared"), QCoreApplication::translate("SystemStats", "Used by several programs at once, such as graphics in a browser, so it belongs to no one app"), m_memShared, 0.72),
         part(QCoreApplication::translate("SystemStats", "Compressed"), QCoreApplication::translate("SystemStats", "Memory packed smaller to make room, instead of writing it to the disk"), m_memCompressed, 0.5),
-        part(QCoreApplication::translate("SystemStats", "System"), QCoreApplication::translate("SystemStats", "Wild OS's own core and drivers"), m_memSystem, 0.34),
+        part(QCoreApplication::translate("SystemStats", "System"), QCoreApplication::translate("SystemStats", "sysVoid OS's own core and drivers"), m_memSystem, 0.34),
         part(QCoreApplication::translate("SystemStats", "Cached"), QCoreApplication::translate("SystemStats", "Files kept in memory to open faster, handed back as soon as an app needs it"), m_memCache, 0.16),
     };
     QVariantList shown;
@@ -1017,7 +1017,7 @@ QVariantMap SystemStats::details(const QString &id) const
             pair(QCoreApplication::translate("SystemStats", "Type"), d.ssd ? QStringLiteral("SSD") : QCoreApplication::translate("SystemStats", "Hard drive")),
             pair(QCoreApplication::translate("SystemStats", "File system"), fs.isEmpty() ? QCoreApplication::translate("SystemStats", "Unknown") : fs),
             pair(QCoreApplication::translate("SystemStats", "System disk"), d.system ? QCoreApplication::translate("SystemStats", "Yes") : QCoreApplication::translate("SystemStats", "No")),
-            pair(QCoreApplication::translate("SystemStats", "Open in Wild OS"), d.mount.isEmpty() ? QCoreApplication::translate("SystemStats", "No") : QCoreApplication::translate("SystemStats", "Yes")),
+            pair(QCoreApplication::translate("SystemStats", "Open in sysVoid OS"), d.mount.isEmpty() ? QCoreApplication::translate("SystemStats", "No") : QCoreApplication::translate("SystemStats", "Yes")),
         };
         // Which program reads which disk is not known per disk, so the list
         // only goes with the disk Wild OS runs from.

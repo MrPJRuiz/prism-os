@@ -10,4 +10,8 @@ done
 locale-gen
 update-locale LANG=en_GB.UTF-8
 
-echo wildos > /etc/hostname
+echo sysvoid > /etc/hostname
+# Use sky blue for the user and host in Debian's default interactive prompt.
+if [ -f /etc/skel/.bashrc ]; then
+    sed -i '/^ *PS1=/s/01;32m/38;2;120;191;255m/g' /etc/skel/.bashrc
+fi

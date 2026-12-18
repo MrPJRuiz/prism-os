@@ -1,5 +1,5 @@
 [Unit]
-Description=Wild OS Proton: keep Windows games set up in Steam
+Description=sysVoid OS Proton: keep Windows games set up in Steam
 After=graphical-session.target
 
 [Service]

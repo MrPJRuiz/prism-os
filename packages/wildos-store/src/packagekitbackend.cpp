@@ -482,7 +482,7 @@ QString PackageKitBackend::errorText(Transaction::Error error, bool removing)
     case Transaction::ErrorRepoNotAvailable:
     case Transaction::ErrorCannotFetchSources:
     case Transaction::ErrorPackageDownloadFailed:
-        return tr("Wild OS could not reach the app servers. Check your internet connection and try again.");
+        return tr("sysVoid OS could not reach the app servers. Check your internet connection and try again.");
     case Transaction::ErrorNotAuthorized:
         return tr("This needs the administrator password, and it was not given.");
     case Transaction::ErrorNoSpaceOnDevice:
@@ -493,13 +493,13 @@ QString PackageKitBackend::errorText(Transaction::Error error, bool removing)
     case Transaction::ErrorTransactionCancelled:
         return tr("Cancelled.");
     case Transaction::ErrorDepResolutionFailed:
-        return removing ? tr("Other parts of Wild OS need this app, so it has to stay.")
-                        : tr("This app needs parts Wild OS can't provide right now. Try again after your next update.");
+        return removing ? tr("Other parts of sysVoid OS need this app, so it has to stay.")
+                        : tr("This app needs parts sysVoid OS can't provide right now. Try again after your next update.");
     case Transaction::ErrorCannotRemoveSystemPackage:
         // Installing it would take out a part other parts need: waiting for
         // an update doesn't change that.
-        return removing ? tr("Other parts of Wild OS need this app, so it has to stay.")
-                        : tr("Installing this app would remove a part of Wild OS that other parts need, so it wasn't installed.");
+        return removing ? tr("Other parts of sysVoid OS need this app, so it has to stay.")
+                        : tr("Installing this app would remove a part of sysVoid OS that other parts need, so it wasn't installed.");
     default:
         return tr("Something went wrong. Try again in a few minutes.");
     }

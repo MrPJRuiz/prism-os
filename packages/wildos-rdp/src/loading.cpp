@@ -29,10 +29,9 @@ constexpr double titleBar = 40;
 constexpr double wordsFade = 0.27;
 
 // branding/logo/wild-os-mark.svg, as the board has it.
-const QPointF wPoints[] = {{37, 17},        {50.34, 40},      {64.75, 64.84}, {79.16, 40},     {92.5, 17},  {105.84, 40},
-                           {134.26, 89},   {120.76, 112.28}, {92.5, 63.55},  {64.91, 111.12}, {23.66, 40}};
-const QPointF sparkPoints[] = {{148.5, 17}, {162, 40}, {148.5, 63}, {135, 40}};
-const QPointF sparkCentre(148.5, 40);
+const QPointF wPoints[] = {{25, 18}, {58, 18}, {85, 73}, {112, 18}, {139, 18}, {94, 112}, {71, 112}};
+const QPointF sparkPoints[] = {{145, 24}, {162, 40}, {145, 56}, {128, 40}};
+const QPointF sparkCentre(145, 40);
 
 // CSS cubic-bezier easing.
 double bezier(double u, double x1, double y1, double x2, double y2)
@@ -84,9 +83,9 @@ double keyframes(double x, std::initializer_list<std::pair<double, double>> stop
 QLinearGradient wla()
 {
     QLinearGradient g(0, 17, 0, 113);
-    g.setColorAt(0, QColor(0xb4, 0xca, 0xff));
-    g.setColorAt(0.5, QColor(0x7d, 0x97, 0xec));
-    g.setColorAt(1, QColor(0xf0, 0xa3, 0xae));
+    g.setColorAt(0, QColor(0xed, 0xf8, 0xff));
+    g.setColorAt(0.5, QColor(0x78, 0xbf, 0xff));
+    g.setColorAt(1, QColor(0x20, 0x75, 0xcf));
     return g;
 }
 

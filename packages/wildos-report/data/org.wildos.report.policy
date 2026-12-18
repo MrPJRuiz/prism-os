@@ -9,7 +9,7 @@
      are let through without a password (50-wildos-report.rules); anyone
      else is asked for one. -->
 <policyconfig>
-  <vendor>Wild OS</vendor>
+  <vendor>sysVoid OS</vendor>
   <vendor_url>https://wildos.io</vendor_url>
 
   <action id="org.wildos.report.read-logs">

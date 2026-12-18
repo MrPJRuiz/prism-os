@@ -176,7 +176,7 @@ T.Dialog {
             UI.Label {
                 Layout.fillWidth: true
                 visible: PhoneLink.nearby.length === 0
-                text: qsTr("On another Wild OS PC on this network, open Settings > Linked devices and choose Link a device. It shows up here. Both PCs need the network marked Home.")
+                text: qsTr("On another sysVoid OS PC on this network, open Settings > Linked devices and choose Link a device. It shows up here. Both PCs need the network marked Home.")
                 color: UI.Style.inkMuted
                 wrapMode: Text.Wrap
                 elide: Text.ElideNone

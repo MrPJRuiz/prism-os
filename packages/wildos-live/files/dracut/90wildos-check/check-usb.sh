@@ -9,7 +9,7 @@ result=/run/wildos-check-result
 
 printf '\033[2J\033[H\n\n'
 printf '  Checking this USB stick\n\n'
-printf '  Wild OS is reading the whole stick to find download or copying errors.\n'
+printf '  sysVoid OS is reading the whole stick to find download or copying errors.\n'
 printf '  This takes a few minutes.\n\n'
 
 # checkisomd5 --gauge prints one percentage per line, then its own summary,
@@ -25,13 +25,13 @@ status=$(cat "$result" 2>/dev/null)
 case $status in
     0)
         printf '\n\n  This USB stick is fine.\n\n'
-        printf '  Press Enter to start Wild OS.'
+        printf '  Press Enter to start sysVoid OS.'
         read -r _
         ;;
     1)
         printf '\n\n  This USB stick has errors.\n\n'
-        printf '  Wild OS might not start or install correctly from it. Download\n'
-        printf '  Wild OS again from wildos.io and copy it to the stick again.\n\n'
+        printf '  sysVoid OS might not start or install correctly from it. Download\n'
+        printf '  the sysVoid OS image again from its original source and copy it to the stick again.\n\n'
         printf '  Press Enter to turn off this computer.'
         read -r _
         systemctl --no-block poweroff

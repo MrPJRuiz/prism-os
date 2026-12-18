@@ -36,7 +36,7 @@ Depends:
  systemd,
 Recommends:
  kde-cli-tools,
-Description: Wild OS Task Manager
+Description: sysVoid OS Task Manager
  Task Manager shows what is running and how hard the computer is working,
  laid out the way Windows 11 Task Manager is: apps and background
  processes with End task, live performance graphs for the processor,

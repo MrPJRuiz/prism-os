@@ -47,12 +47,12 @@ Recommends:
 # settings-steam, which Get on Steam runs.
  wildos-settings (>= 0.1.231),
  plasma-integration,
-Description: Wild OS Store
- The app store of Wild OS, laid out the way the Microsoft Store is: a home
+Description: sysVoid OS Store
+ The app store of sysVoid OS, laid out the way the Microsoft Store is: a home
  page of free apps that replace the ones people used on Windows, browsing by
  category, search that understands Windows app names, and an Installed and
  Updates view.
  .
- Apps come from the Wild OS package repositories through PackageKit and from
+ Apps come from the sysVoid OS package repositories through PackageKit and from
  Flathub through libflatpak. Flathub apps install for the signed-in user and
  their sandbox permissions can be changed on the app's page.

@@ -1,3 +1,9 @@
+wildos-videos (0.1.14+sysvoid6) trixie; urgency=medium
+
+  * Integrate WildOS through 8234aaff with sysVoid OS customizations.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 17:20:09 -0500
+
 wildos-videos (0.1.14) trixie; urgency=medium
 
   * The resume note goes after 4 seconds, has an X, and Escape, Space or a
@@ -5,6 +11,12 @@ wildos-videos (0.1.14) trixie; urgency=medium
     only its buttons take clicks.
 
  -- Wild OS Developers <dev@wildos.io>  Fri, 18 Dec 2026 20:55:00 +0000
+
+wildos-videos (0.1.13+sysvoid3) trixie; urgency=medium
+
+  * Integrate signed sysVoid updates and upstream changes through c23a6b77.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 13:43:30 -0500
 
 wildos-videos (0.1.13) trixie; urgency=medium
 
@@ -20,6 +32,12 @@ wildos-videos (0.1.12) trixie; urgency=medium
     the video straight after opening it.
 
  -- Wild OS Developers <dev@wildos.io>  Fri, 18 Dec 2026 17:24:27 +0000
+
+wildos-videos (0.1.11+sysvoid2) trixie; urgency=medium
+
+  * Use sysVoid OS display names and package descriptions.
+
+ -- sysVoid OS <build@sysvoid.invalid>  Fri, 18 Dec 2026 13:00:00 -0500
 
 wildos-videos (0.1.11) trixie; urgency=medium
 

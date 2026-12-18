@@ -3,20 +3,20 @@
     "name": "Dawn",
     "order": 1,
     "default": true,
-    "description": "The Wild OS look. Calm and easy on the eyes, day or night.",
+    "description": "The sysVoid OS look. Calm and easy on the eyes, day or night.",
     "mode": "dark",
     "accent": {
-        "name": "Glacier",
-        "colour": "#8fb4ff"
+        "name": "Cloud",
+        "colour": "#78bfff"
     },
     "textOnAccent": "#0f1530",
-    "accentText": "#b9cfff",
+    "accentText": "#c7eaff",
     "glass": {
-        "colour": "#181a22",
+        "colour": "#141e30",
         "alpha": 0.95
     },
-    "taskbarGlass": {"colour": "#12141c", "alpha": 0.92},
-    "wallpaper": "/usr/share/wallpapers/WildOS",
+    "taskbarGlass": {"colour": "#0e192a", "alpha": 0.92},
+    "wallpaper": "/usr/share/wildos/daylight/auto.jpg",
     "moreWallpapers": [
         "/usr/share/wallpapers/WildOS-fog-ridges",
         "/usr/share/wallpapers/WildOS-fog-ridges-evening",
