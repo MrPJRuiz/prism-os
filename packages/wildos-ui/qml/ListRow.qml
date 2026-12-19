@@ -19,6 +19,11 @@ import QtQuick.Templates as T
 //
 // A switch, drop-down, slider or field placed on the right is announced by
 // the row's title, unless it was given an `accessibleName` of its own.
+//
+// When the window is too narrow to keep the words readable beside the
+// control, the control and status move under the description, as a
+// Windows 11 SettingsCard does. `wrapBelow` is the least room the title
+// and description keep before that happens; 0 never wraps.
 T.AbstractButton {
     id: row
 
@@ -46,6 +51,48 @@ T.AbstractButton {
     property alias leading: leadingRow.data
 
     readonly property bool lit: interactive && (hovered || previewHover) && enabled
+    property real wrapBelow: 200
+    // The room right of the icons, and what the status and controls need
+    // at their natural size. Both come from implicit widths and the text's
+    // place, none of which moves when the row wraps or a control is
+    // narrowed below, so the choice cannot feed back into itself.
+    readonly property real wrapRoom: width - textColumn.x - 18
+        - (endIcon.visible ? endIcon.implicitWidth + layout.columnSpacing : 0)
+    readonly property real endWidth: {
+        let total = statusLabel.visible ? statusLabel.implicitWidth : 0;
+        let count = statusLabel.visible ? 1 : 0;
+        for (const control of trailingRow.visibleChildren) {
+            total += control.implicitWidth;
+            count += 1;
+        }
+        return total + Math.max(0, count - 1) * 12 + (statusLabel.visible && count > 1 ? 4 : 0);
+    }
+    readonly property bool wrapped: wrapBelow > 0 && endRow.visible
+        && wrapRoom - layout.columnSpacing - endWidth < wrapBelow
+    // Controls narrowed to fit under the words, with the width each had.
+    property var narrowed: []
+
+    // A control wider than the room under the words (a drop-down sized to
+    // a long choice) is narrowed to fit while wrapped, then given back the
+    // width it had.
+    function fitControls(): void {
+        for (const entry of narrowed) {
+            entry.control.width = entry.natural ? Qt.binding(() => entry.control.implicitWidth) : entry.width;
+        }
+        const kept = [];
+        if (wrapped) {
+            const room = Math.max(0, wrapRoom - (statusLabel.visible ? statusLabel.implicitWidth + 16 : 0));
+            for (const control of trailingRow.children) {
+                if (control.width > room) {
+                    kept.push({ control: control, width: control.width, natural: control.width === control.implicitWidth });
+                    control.width = room;
+                }
+            }
+        }
+        narrowed = kept;
+    }
+    onWrappedChanged: fitControls()
+    onWrapRoomChanged: if (wrapped || narrowed.length > 0) fitControls()
     property bool namesControls: false
 
     function nameControls(): void {
@@ -72,6 +119,7 @@ T.AbstractButton {
     readonly property real textHeight: titleLabel.contentHeight
         + (descriptionLabel.visible ? 2 + descriptionLabel.contentHeight : 0)
         + (belowFlow.visible ? 4 + belowFlow.height : 0)
+        + (wrapped ? layout.rowSpacing + endRow.implicitHeight + 2 : 0)
     implicitHeight: Math.max(minHeight, layout.implicitHeight, textHeight + 20)
     width: parent ? parent.width : implicitWidth
     padding: 0
@@ -115,23 +163,30 @@ T.AbstractButton {
         }
     }
 
-    contentItem: RowLayout {
+    contentItem: GridLayout {
         id: layout
-        spacing: 16
+        columnSpacing: 16
+        rowSpacing: 8
 
         Item {
-            Layout.leftMargin: 18 - layout.spacing
+            Layout.row: 0
+            Layout.column: 0
+            Layout.leftMargin: 18 - layout.columnSpacing
             Layout.preferredWidth: 0
         }
 
         Row {
             id: leadingRow
+            Layout.row: 0
+            Layout.column: 1
             visible: children.length > 0
             Layout.alignment: Qt.AlignVCenter
             spacing: 12
         }
 
         Icon {
+            Layout.row: 0
+            Layout.column: 2
             visible: row.iconName.length > 0 && row.themeIcon.length === 0 && !row.iconTile
             name: row.iconName
             size: 20
@@ -139,6 +194,8 @@ T.AbstractButton {
         }
 
         Rectangle {
+            Layout.row: 0
+            Layout.column: 3
             visible: row.iconTile
             Layout.preferredWidth: 38
             Layout.preferredHeight: 38
@@ -162,6 +219,8 @@ T.AbstractButton {
         }
 
         ThemeIcon {
+            Layout.row: 0
+            Layout.column: 4
             visible: row.themeIcon.length > 0 && !row.iconTile
             Layout.preferredWidth: 24
             Layout.preferredHeight: 24
@@ -169,9 +228,12 @@ T.AbstractButton {
         }
 
         ColumnLayout {
+            id: textColumn
+            Layout.row: 0
+            Layout.column: 5
             Layout.fillWidth: true
             Layout.topMargin: 10
-            Layout.bottomMargin: 10
+            Layout.bottomMargin: row.wrapped ? 0 : 10
             spacing: 2
             opacity: row.enabled ? 1 : Style.disabledOpacity
 
@@ -203,21 +265,41 @@ T.AbstractButton {
             }
         }
 
-        Label {
-            visible: row.status.length > 0
-            text: row.status
-            size: 12
-            color: row.statusColor
-        }
+        // The status and the controls, beside the words or, once wrapped,
+        // under them.
+        RowLayout {
+            id: endRow
+            Layout.row: row.wrapped ? 1 : 0
+            Layout.column: row.wrapped ? 5 : 6
+            Layout.alignment: row.wrapped ? Qt.AlignLeft | Qt.AlignTop : Qt.AlignVCenter
+            Layout.bottomMargin: row.wrapped ? 12 : 0
+            Layout.maximumWidth: row.wrapped ? row.wrapRoom : Number.POSITIVE_INFINITY
+            // A layout fills by default when a child does, and the status
+            // must not take room from the words.
+            Layout.fillWidth: false
+            visible: statusLabel.visible || trailingRow.visibleChildren.length > 0
+            spacing: 16
 
-        Row {
-            id: trailingRow
-            Layout.alignment: Qt.AlignVCenter
-            spacing: 12
-            onChildrenChanged: if (row.namesControls) row.nameControls()
+            Label {
+                id: statusLabel
+                visible: row.status.length > 0
+                text: row.status
+                size: 12
+                color: row.statusColor
+            }
+
+            Row {
+                id: trailingRow
+                Layout.alignment: Qt.AlignVCenter
+                spacing: 12
+                onChildrenChanged: if (row.namesControls) row.nameControls()
+            }
         }
 
         Icon {
+            id: endIcon
+            Layout.row: 0
+            Layout.column: 7
             visible: row.chevron || row.external
             name: row.external ? "external" : "chevron"
             size: 14
@@ -226,7 +308,9 @@ T.AbstractButton {
         }
 
         Item {
-            Layout.rightMargin: 18 - layout.spacing
+            Layout.row: 0
+            Layout.column: 8
+            Layout.rightMargin: 18 - layout.columnSpacing
             Layout.preferredWidth: 0
         }
     }

@@ -1,3 +1,12 @@
+wildos-ui (0.1.72) trixie; urgency=medium
+
+  * Setting rows in a narrow window move their drop-down, button or
+    switch under the words, as Windows 11 Settings does, instead of
+    squeezing the title and description down to a letter per line. A
+    drop-down wider than the room left is narrowed to fit while wrapped.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 09:43:46 +0000
+
 wildos-ui (0.1.71) trixie; urgency=medium
 
   * New UI.RegionFormat: the dates and times, numbers and measurement
