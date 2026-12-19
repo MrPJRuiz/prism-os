@@ -145,6 +145,20 @@ QVariantList Sources::list() const
             {QStringLiteral("enabled"), s.enabled},
             {QStringLiteral("installed"), installed},
         };
+        if (s.leftover) {
+            // Nothing to switch, only something to tidy away.
+            row.insert(QStringLiteral("kind"), QStringLiteral("file"));
+            row.insert(QStringLiteral("leftover"), true);
+            row.insert(QStringLiteral("title"), s.title);
+            row.insert(QStringLiteral("comment"), tr("Left behind by an app installed from a file, which is no longer on this PC. Nothing uses it now."));
+            row.insert(QStringLiteral("locked"), true);
+            row.insert(QStringLiteral("removable"), true);
+            row.insert(QStringLiteral("installed"), 0);
+            row.insert(QStringLiteral("apps"), -1);
+            row.insert(QStringLiteral("only"), -1);
+            fromFiles << row;
+            continue;
+        }
         if (s.fromFile) {
             // Named after its apps, which are what people know it by.
             const QString apps = namesText(s.apps);

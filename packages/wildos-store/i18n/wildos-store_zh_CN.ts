@@ -1667,6 +1667,10 @@ Keep everything you do.</source>
             <source>No updates</source>
             <translation>无更新</translation>
         </message>
+        <message>
+            <source>Nothing on this PC uses it, so nothing else changes.</source>
+            <translation>这台电脑上没有任何东西使用它，所以其他都不会改变。</translation>
+        </message>
     </context>
     <context>
         <name>Sources</name>
@@ -1725,6 +1729,10 @@ Keep everything you do.</source>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
             <translation>从未指明更新位置的文件安装，因此 Flatpak 无法更新它。打开开发者提供的更新文件即可更新，有些应用也会自行更新。</translation>
+        </message>
+        <message>
+            <source>Left behind by an app installed from a file, which is no longer on this PC. Nothing uses it now.</source>
+            <translation>由一个从文件安装、现已不在这台电脑上的应用留下。现在没有任何东西使用它。</translation>
         </message>
     </context>
     <context>

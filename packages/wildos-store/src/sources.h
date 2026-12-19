@@ -28,7 +28,8 @@ class Sources : public QObject
     // Each {key, name, title, address, homepage, comment, kind ("flatpak",
     // "file" for a source made for one app's file, or "system"), everyone
     // (in the installation everyone shares), updatable, enabled, locked,
-    // removable, apps, only, installed}.
+    // removable, apps, only, installed, leftover (a file's source whose
+    // app has gone, which only offers Remove)}.
     Q_PROPERTY(QVariantList list READ list NOTIFY changed)
     // The key of the source being switched or removed, so its row can show it.
     Q_PROPERTY(QString busyKey READ busyKey NOTIFY changed)

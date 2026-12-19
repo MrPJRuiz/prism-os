@@ -9,6 +9,9 @@
 #include <QStringList>
 #include <QThread>
 
+class QFileSystemWatcher;
+class QTimer;
+
 // Flatpak sources through libflatpak. Apps go into the user's own
 // installation: no password is needed, and the Flathub remote is added there
 // the first time the Store runs. Other sources someone adds in the Store's
@@ -53,6 +56,8 @@ using FlatpakBatch = QList<FlatpakInstallJob>;
 // marks the source Flatpak made for one app installed from a .flatpakref
 // or .flatpak file, which only that app updates from; a .flatpak file that
 // named no address leaves one with no url, and nothing to update from.
+// leftover marks such a source that nothing installed uses any more, which
+// Flatpak would normally have taken away with its app.
 struct FlatpakSource {
     QString name;
     QString title;
@@ -63,6 +68,7 @@ struct FlatpakSource {
     bool flathub = false;
     bool system = false;
     bool fromFile = false;
+    bool leftover = false;
     // The names of the apps installed from it, as they name themselves.
     QStringList apps;
 };
@@ -203,6 +209,7 @@ Q_SIGNALS:
 
 private:
     void checkUpdatesSoon();
+    void watchInstallations();
 
     QThread m_catalogueThread;
     QThread m_detailsThread;
@@ -224,6 +231,11 @@ private:
     QHash<QString, qint64> m_updateSizes;
     bool m_ready = false;
     bool m_updateCheckQueued = false;
+    // Apps and sources change outside the Store too: Terminal, Discover,
+    // an app's own updater, or Flatpak taking a file's source away with
+    // its app. Both installations are watched so the lists follow.
+    QFileSystemWatcher *m_watcher = nullptr;
+    QTimer *m_rereadTimer = nullptr;
 };
 
 class FlatpakWorker : public QObject
@@ -276,6 +288,9 @@ private:
     void listUpdates(struct _FlatpakInstallation *installation, bool system, FlatpakUpdates &out);
     void listInstalled();
     void listSources();
+    // Takes away the person's own sources left behind by apps installed
+    // from files, as Flatpak does when it uninstalls the app itself.
+    void removeLeftovers();
     // Enabled sources that list their apps, Flathub first.
     QStringList enabledRemotes();
     void runTransaction(const QList<int> &jobs, Op op, const QStringList &refs, const QStringList &remotes = {}, bool system = false);

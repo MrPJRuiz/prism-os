@@ -1667,6 +1667,10 @@ Zadržite sve što radite.</translation>
             <source>No updates</source>
             <translation>Nema ažuriranja</translation>
         </message>
+        <message>
+            <source>Nothing on this PC uses it, so nothing else changes.</source>
+            <translation>Ništa na ovom računalu ga ne koristi, pa se ništa drugo ne mijenja.</translation>
+        </message>
     </context>
     <context>
         <name>Sources</name>
@@ -1725,6 +1729,10 @@ Zadržite sve što radite.</translation>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
             <translation>Instalirano iz datoteke koja ne navodi izvor ažuriranja, pa ga Flatpak ne može ažurirati. Ažurira se kad otvorite noviju datoteku od njegova autora, a neke se aplikacije ažuriraju same.</translation>
+        </message>
+        <message>
+            <source>Left behind by an app installed from a file, which is no longer on this PC. Nothing uses it now.</source>
+            <translation>Ostao je iza aplikacije instalirane iz datoteke, koje više nema na ovom računalu. Ništa ga sada ne koristi.</translation>
         </message>
     </context>
     <context>

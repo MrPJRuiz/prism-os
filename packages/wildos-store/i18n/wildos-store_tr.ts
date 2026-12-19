@@ -1667,6 +1667,10 @@ Yaptığınız her şeyi koruyun.</translation>
             <source>No updates</source>
             <translation>Güncelleştirme yok</translation>
         </message>
+        <message>
+            <source>Nothing on this PC uses it, so nothing else changes.</source>
+            <translation>Bu bilgisayarda onu kullanan bir şey yok, bu yüzden başka hiçbir şey değişmez.</translation>
+        </message>
     </context>
     <context>
         <name>Sources</name>
@@ -1725,6 +1729,10 @@ Yaptığınız her şeyi koruyun.</translation>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
             <translation>Güncelleştirmeler için bir yer belirtmeyen bir dosyadan yüklendi, bu yüzden Flatpak bunu güncelleştiremez. Yapımcısından daha yeni bir dosya açmak onu günceller ve bazı uygulamalar kendilerini günceller.</translation>
+        </message>
+        <message>
+            <source>Left behind by an app installed from a file, which is no longer on this PC. Nothing uses it now.</source>
+            <translation>Dosyadan yüklenen ve artık bu bilgisayarda olmayan bir uygulamadan kaldı. Şu anda hiçbir şey onu kullanmıyor.</translation>
         </message>
     </context>
     <context>

@@ -1667,6 +1667,10 @@ Behold alt, hvad du gør.</translation>
             <source>No updates</source>
             <translation>Ingen opdateringer</translation>
         </message>
+        <message>
+            <source>Nothing on this PC uses it, so nothing else changes.</source>
+            <translation>Intet på denne pc bruger den, så intet andet ændres.</translation>
+        </message>
     </context>
     <context>
         <name>Sources</name>
@@ -1725,6 +1729,10 @@ Behold alt, hvad du gør.</translation>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
             <translation>Installeret fra en fil, der ikke angiver et sted til opdateringer, så Flatpak kan ikke opdatere den. Den opdateres, når du åbner en nyere fil fra udvikleren, og nogle apps opdaterer sig selv.</translation>
+        </message>
+        <message>
+            <source>Left behind by an app installed from a file, which is no longer on this PC. Nothing uses it now.</source>
+            <translation>Efterladt af en app installeret fra en fil, som ikke længere er på denne pc. Intet bruger den nu.</translation>
         </message>
     </context>
     <context>

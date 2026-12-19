@@ -1667,6 +1667,10 @@ Giữ nguyên mọi thứ bạn làm.</translation>
             <source>No updates</source>
             <translation>Không có bản cập nhật</translation>
         </message>
+        <message>
+            <source>Nothing on this PC uses it, so nothing else changes.</source>
+            <translation>Không có gì trên PC này dùng nó, nên không có gì khác thay đổi.</translation>
+        </message>
     </context>
     <context>
         <name>Sources</name>
@@ -1725,6 +1729,10 @@ Giữ nguyên mọi thứ bạn làm.</translation>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
             <translation>Được cài đặt từ một tệp không ghi nơi nhận bản cập nhật, nên Flatpak không thể cập nhật. Mở một tệp mới hơn từ nhà phát triển sẽ cập nhật ứng dụng, và một số ứng dụng tự cập nhật.</translation>
+        </message>
+        <message>
+            <source>Left behind by an app installed from a file, which is no longer on this PC. Nothing uses it now.</source>
+            <translation>Do một ứng dụng cài từ tệp để lại, ứng dụng đó không còn trên PC này. Giờ không có gì dùng nó.</translation>
         </message>
     </context>
     <context>

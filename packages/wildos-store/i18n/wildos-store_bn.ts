@@ -1667,6 +1667,10 @@ Keep everything you do.</source>
             <source>No updates</source>
             <translation>কোনো আপডেট নেই</translation>
         </message>
+        <message>
+            <source>Nothing on this PC uses it, so nothing else changes.</source>
+            <translation>এই পিসিতে কিছুই এটি ব্যবহার করে না, তাই আর কিছু বদলাবে না।</translation>
+        </message>
     </context>
     <context>
         <name>Sources</name>
@@ -1725,6 +1729,10 @@ Keep everything you do.</source>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
             <translation>এমন একটি ফাইল থেকে ইনস্টল করা যাতে আপডেটের কোনো জায়গা দেওয়া নেই, তাই Flatpak এটি আপডেট করতে পারে না। নির্মাতার কাছ থেকে নতুন ফাইল খুললে এটি আপডেট হয়, আর কিছু অ্যাপ নিজেরাই আপডেট হয়।</translation>
+        </message>
+        <message>
+            <source>Left behind by an app installed from a file, which is no longer on this PC. Nothing uses it now.</source>
+            <translation>ফাইল থেকে ইনস্টল করা একটি অ্যাপ এটি রেখে গেছে, যে অ্যাপটি আর এই পিসিতে নেই। এখন কিছুই এটি ব্যবহার করে না।</translation>
         </message>
     </context>
     <context>

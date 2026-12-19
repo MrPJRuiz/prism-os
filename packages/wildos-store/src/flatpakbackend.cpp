@@ -6,10 +6,12 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QFileSystemWatcher>
 #include <QLocale>
 #include <QMutex>
 #include <QProcess>
 #include <QStandardPaths>
+#include <QTimer>
 #include <QUrl>
 
 #include <flatpak.h>
@@ -332,6 +334,9 @@ FlatpakBackend::FlatpakBackend(QObject *parent)
         // them too.
         connect(worker, &FlatpakWorker::sourcesListed, this, [this](const FlatpakSources &sources) {
             m_sources = sources;
+            // The person's own installation only exists once a worker has
+            // made it.
+            watchInstallations();
             Q_EMIT sourcesChanged();
         });
     }
@@ -443,6 +448,33 @@ void FlatpakBackend::seedInstalled(const QSet<QString> &apps)
 {
     if (!m_ready) {
         m_installed = apps;
+    }
+}
+
+void FlatpakBackend::watchInstallations()
+{
+    if (!m_watcher) {
+        m_watcher = new QFileSystemWatcher(this);
+        m_rereadTimer = new QTimer(this);
+        m_rereadTimer->setSingleShot(true);
+        // One transaction touches these several times.
+        m_rereadTimer->setInterval(1500);
+        connect(m_rereadTimer, &QTimer::timeout, this, &FlatpakBackend::refreshSources);
+        connect(m_watcher, &QFileSystemWatcher::directoryChanged, m_rereadTimer, qOverload<>(&QTimer::start));
+    }
+    // Flatpak replaces .changed in the installation's folder after every
+    // install and uninstall, and the repository's config whenever a source
+    // is added, changed or removed.
+    QStringList paths;
+    for (const QString &dir : {userDataDir(), QStringLiteral("/var/lib/flatpak")}) {
+        for (const QString &path : {dir, dir + QStringLiteral("/repo")}) {
+            if (!m_watcher->directories().contains(path) && QFileInfo(path).isDir()) {
+                paths << path;
+            }
+        }
+    }
+    if (!paths.isEmpty()) {
+        m_watcher->addPaths(paths);
     }
 }
 
@@ -763,6 +795,31 @@ QString sourceHost(const QString &url)
     return parsed.isLocalFile() ? parsed.toLocalFile() : parsed.host();
 }
 
+// The sources anything installed came from, apps and runtimes alike.
+QSet<QString> usedSources(FlatpakInstallation *installation)
+{
+    QSet<QString> out;
+    GPtrArray *refs = flatpak_installation_list_installed_refs(installation, nullptr, nullptr);
+    if (!refs) {
+        return out;
+    }
+    for (guint i = 0; i < refs->len; ++i) {
+        out.insert(QString::fromUtf8(flatpak_installed_ref_get_origin(static_cast<FlatpakInstalledRef *>(g_ptr_array_index(refs, i)))));
+    }
+    g_ptr_array_unref(refs);
+    return out;
+}
+
+// A source Flatpak made for one app's file that nothing installed uses any
+// more. Flatpak takes these away itself when it uninstalls the app, by the
+// same test, but an install that failed or was cancelled after the source
+// was made, or an uninstall by other means, leaves them behind.
+bool isLeftover(FlatpakRemote *remote, const QSet<QString> &used)
+{
+    const QString name = QString::fromUtf8(flatpak_remote_get_name(remote));
+    return flatpak_remote_get_noenumerate(remote) && name.endsWith(QLatin1String("-origin")) && !used.contains(name);
+}
+
 void addSources(FlatpakInstallation *installation, bool system, FlatpakSources &out)
 {
     GPtrArray *remotes = flatpak_installation_list_remotes(installation, nullptr, nullptr);
@@ -770,20 +827,32 @@ void addSources(FlatpakInstallation *installation, bool system, FlatpakSources &
         return;
     }
     const QHash<QString, QStringList> apps = appsBySource(installation);
+    const QSet<QString> used = usedSources(installation);
     for (guint i = 0; i < remotes->len; ++i) {
         auto remote = static_cast<FlatpakRemote *>(g_ptr_array_index(remotes, i));
         FlatpakSource source;
         source.name = QString::fromUtf8(flatpak_remote_get_name(remote));
         source.apps = apps.value(source.name);
+        source.leftover = isLeftover(remote, used);
         // A source that lists nothing is only worth showing while an app
-        // installed from it is still there; flatpak removes it with the app.
-        if (!isListed(remote) && source.apps.isEmpty()) {
+        // installed from it is still there, or when one left it behind, so
+        // it can be removed.
+        if (!isListed(remote) && source.apps.isEmpty() && !source.leftover) {
             continue;
         }
         source.system = system;
         source.fromFile = flatpak_remote_get_noenumerate(remote);
         source.url = remoteText(flatpak_remote_get_url(remote));
-        source.title = source.fromFile ? sourceHost(source.url) : remoteText(flatpak_remote_get_title(remote));
+        if (source.leftover) {
+            // Its app is gone, so the file it came from or the app's ID
+            // is what's left to know it by.
+            source.title = remoteText(flatpak_remote_get_title(remote));
+            if (source.title.isEmpty()) {
+                source.title = remoteText(flatpak_remote_get_main_ref(remote)).section(QLatin1Char('/'), 1, 1);
+            }
+        } else {
+            source.title = source.fromFile ? sourceHost(source.url) : remoteText(flatpak_remote_get_title(remote));
+        }
         if (source.title.isEmpty()) {
             source.title = source.name;
         }
@@ -795,6 +864,37 @@ void addSources(FlatpakInstallation *installation, bool system, FlatpakSources &
     }
     g_ptr_array_unref(remotes);
 }
+}
+
+void FlatpakWorker::removeLeftovers()
+{
+    // Only the person's own installation: the one everyone shares would ask
+    // for the administrator password out of nowhere, so its leftovers are
+    // listed for removing instead.
+    GPtrArray *remotes = flatpak_installation_list_remotes(m_installation, nullptr, nullptr);
+    if (!remotes) {
+        return;
+    }
+    const QSet<QString> used = usedSources(m_installation);
+    bool removed = false;
+    for (guint i = 0; i < remotes->len; ++i) {
+        auto remote = static_cast<FlatpakRemote *>(g_ptr_array_index(remotes, i));
+        if (!isLeftover(remote, used)) {
+            continue;
+        }
+        GError *error = nullptr;
+        if (flatpak_installation_remove_remote(m_installation, flatpak_remote_get_name(remote), nullptr, &error)) {
+            removed = true;
+        } else {
+            qCWarning(lcStore) << "removing the leftover source" << flatpak_remote_get_name(remote) << takeError(error);
+        }
+    }
+    g_ptr_array_unref(remotes);
+    if (removed) {
+        ++remotesChanged;
+        m_remotesSeen = remotesChanged.load();
+        flatpak_installation_drop_caches(m_installation, nullptr, nullptr);
+    }
 }
 
 void FlatpakWorker::listSources()
@@ -1338,6 +1438,9 @@ void FlatpakWorker::runTransaction(const QList<int> &jobs, Op op, const QStringL
     g_main_context_unref(context);
 
     flatpak_installation_drop_caches(installation, nullptr, nullptr);
+    // Only once the transaction is over, as a file's install makes its
+    // source before anything uses it.
+    removeLeftovers();
     listInstalled();
     listSources();
 
@@ -1481,6 +1584,7 @@ void FlatpakWorker::rereadSources()
     ++remotesChanged;
     m_remotesSeen = remotesChanged.load();
     flatpak_installation_drop_caches(m_installation, nullptr, nullptr);
+    listInstalled();
     listSources();
     appstream(false);
 }

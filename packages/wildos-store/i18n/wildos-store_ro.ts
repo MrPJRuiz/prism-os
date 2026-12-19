@@ -1667,6 +1667,10 @@ Păstrați tot ce faceți.</translation>
             <source>No updates</source>
             <translation>Fără actualizări</translation>
         </message>
+        <message>
+            <source>Nothing on this PC uses it, so nothing else changes.</source>
+            <translation>Nimic de pe acest PC nu o folosește, așa că nu se schimbă nimic altceva.</translation>
+        </message>
     </context>
     <context>
         <name>Sources</name>
@@ -1725,6 +1729,10 @@ Păstrați tot ce faceți.</translation>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
             <translation>Instalată dintr-un fișier care nu indică de unde vin actualizările, așa că Flatpak nu o poate actualiza. Deschiderea unui fișier mai nou de la creatorul ei o actualizează, iar unele aplicații se actualizează singure.</translation>
+        </message>
+        <message>
+            <source>Left behind by an app installed from a file, which is no longer on this PC. Nothing uses it now.</source>
+            <translation>Rămasă de la o aplicație instalată dintr-un fișier, care nu mai este pe acest PC. Nimic nu o mai folosește.</translation>
         </message>
     </context>
     <context>

@@ -1667,6 +1667,10 @@ Paturiet visu, ko darāt.</translation>
             <source>No updates</source>
             <translation>Nav atjauninājumu</translation>
         </message>
+        <message>
+            <source>Nothing on this PC uses it, so nothing else changes.</source>
+            <translation>Nekas šajā datorā to neizmanto, tāpēc nekas cits nemainās.</translation>
+        </message>
     </context>
     <context>
         <name>Sources</name>
@@ -1725,6 +1729,10 @@ Paturiet visu, ko darāt.</translation>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
             <translation>Instalēta no faila, kurā nav norādīta atjauninājumu vieta, tāpēc Flatpak to nevar atjaunināt. To atjaunina jaunāka izstrādātāja faila atvēršana, un dažas lietotnes atjaunina sevi pašas.</translation>
+        </message>
+        <message>
+            <source>Left behind by an app installed from a file, which is no longer on this PC. Nothing uses it now.</source>
+            <translation>Palicis no lietotnes, kas instalēta no faila un vairs nav šajā datorā. Tagad nekas to neizmanto.</translation>
         </message>
     </context>
     <context>

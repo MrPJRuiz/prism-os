@@ -1667,6 +1667,10 @@ Pasilaikykite viską, ką darote.</translation>
             <source>No updates</source>
             <translation>Naujinimų nėra</translation>
         </message>
+        <message>
+            <source>Nothing on this PC uses it, so nothing else changes.</source>
+            <translation>Šiame kompiuteryje niekas jo nenaudoja, todėl niekas kita nepasikeis.</translation>
+        </message>
     </context>
     <context>
         <name>Sources</name>
@@ -1725,6 +1729,10 @@ Pasilaikykite viską, ką darote.</translation>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
             <translation>Įdiegta iš failo, kuriame nenurodyta, iš kur gauti naujinimus, todėl Flatpak negali jos atnaujinti. Ją atnaujina naujesnio kūrėjo failo atidarymas, o kai kurios programos atsinaujina pačios.</translation>
+        </message>
+        <message>
+            <source>Left behind by an app installed from a file, which is no longer on this PC. Nothing uses it now.</source>
+            <translation>Liko po programos, įdiegtos iš failo, kurios šiame kompiuteryje nebėra. Dabar niekas jo nenaudoja.</translation>
         </message>
     </context>
     <context>

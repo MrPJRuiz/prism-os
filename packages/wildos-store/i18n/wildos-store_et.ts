@@ -1667,6 +1667,10 @@ Säilita kõik, mida teed.</translation>
             <source>No updates</source>
             <translation>Värskendusi pole</translation>
         </message>
+        <message>
+            <source>Nothing on this PC uses it, so nothing else changes.</source>
+            <translation>Miski selles arvutis seda ei kasuta, nii et midagi muud ei muutu.</translation>
+        </message>
     </context>
     <context>
         <name>Sources</name>
@@ -1725,6 +1729,10 @@ Säilita kõik, mida teed.</translation>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
             <translation>Installitud failist, mis ei nimeta värskenduste asukohta, seega ei saa Flatpak seda värskendada. Selle tegija uuema faili avamine värskendab seda ja mõni rakendus värskendab end ise.</translation>
+        </message>
+        <message>
+            <source>Left behind by an app installed from a file, which is no longer on this PC. Nothing uses it now.</source>
+            <translation>Jäi alles failist paigaldatud rakendusest, mida selles arvutis enam pole. Miski seda nüüd ei kasuta.</translation>
         </message>
     </context>
     <context>

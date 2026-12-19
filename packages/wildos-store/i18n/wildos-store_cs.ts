@@ -1667,6 +1667,10 @@ Zachovejte vše, co děláte.</translation>
             <source>No updates</source>
             <translation>Bez aktualizací</translation>
         </message>
+        <message>
+            <source>Nothing on this PC uses it, so nothing else changes.</source>
+            <translation>Nic v tomto počítači ho nepoužívá, takže se nic dalšího nezmění.</translation>
+        </message>
     </context>
     <context>
         <name>Sources</name>
@@ -1725,6 +1729,10 @@ Zachovejte vše, co děláte.</translation>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
             <translation>Nainstalováno ze souboru, který neuvádí, odkud brát aktualizace, takže ho Flatpak nemůže aktualizovat. Aktualizuje ho otevření novějšího souboru od jeho autora a některé aplikace se aktualizují samy.</translation>
+        </message>
+        <message>
+            <source>Left behind by an app installed from a file, which is no longer on this PC. Nothing uses it now.</source>
+            <translation>Zůstal po aplikaci nainstalované ze souboru, která už v tomto počítači není. Nic ho teď nepoužívá.</translation>
         </message>
     </context>
     <context>

@@ -1667,6 +1667,10 @@ Säilytä kaikki, mitä teet.</translation>
             <source>No updates</source>
             <translation>Ei päivityksiä</translation>
         </message>
+        <message>
+            <source>Nothing on this PC uses it, so nothing else changes.</source>
+            <translation>Mikään tässä tietokoneessa ei käytä sitä, joten mikään muu ei muutu.</translation>
+        </message>
     </context>
     <context>
         <name>Sources</name>
@@ -1725,6 +1729,10 @@ Säilytä kaikki, mitä teet.</translation>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
             <translation>Asennettu tiedostosta, joka ei kerro päivitysten lähdettä, joten Flatpak ei voi päivittää sitä. Tekijän uudemman tiedoston avaaminen päivittää sen, ja jotkin sovellukset päivittävät itsensä.</translation>
+        </message>
+        <message>
+            <source>Left behind by an app installed from a file, which is no longer on this PC. Nothing uses it now.</source>
+            <translation>Jäi jäljelle tiedostosta asennetusta sovelluksesta, jota ei enää ole tässä tietokoneessa. Mikään ei käytä sitä nyt.</translation>
         </message>
     </context>
     <context>

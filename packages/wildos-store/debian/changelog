@@ -1,3 +1,15 @@
+wildos-store (0.1.50) trixie; urgency=medium
+
+  * Settings > Sources follows apps and sources changing outside the
+    Store, so a file's source goes from the list as soon as its app is
+    uninstalled, in Terminal or anywhere else.
+  * A source an app installed from a file left behind with nothing using
+    it is listed with Remove. The Store also tidies away such sources in
+    the person's own installation after its own installs and uninstalls,
+    as Flatpak does.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 14:30:00 +0000
+
 wildos-store (0.1.49) trixie; urgency=medium
 
   * Settings > Sources lists the source of every installed Flatpak app,

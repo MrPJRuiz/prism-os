@@ -1667,6 +1667,10 @@ Conserva tot el que fas.</translation>
             <source>No updates</source>
             <translation>Sense actualitzacions</translation>
         </message>
+        <message>
+            <source>Nothing on this PC uses it, so nothing else changes.</source>
+            <translation>Res d'aquest PC no la fa servir, així que no canvia res més.</translation>
+        </message>
     </context>
     <context>
         <name>Sources</name>
@@ -1725,6 +1729,10 @@ Conserva tot el que fas.</translation>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
             <translation>Instal·lada des d'un fitxer que no indica cap lloc per a les actualitzacions, així que Flatpak no la pot actualitzar. Obrir un fitxer més nou del seu creador l'actualitza, i algunes aplicacions s'actualitzen soles.</translation>
+        </message>
+        <message>
+            <source>Left behind by an app installed from a file, which is no longer on this PC. Nothing uses it now.</source>
+            <translation>La va deixar una app instal·lada des d'un fitxer que ja no és en aquest PC. Ara no la fa servir res.</translation>
         </message>
     </context>
     <context>

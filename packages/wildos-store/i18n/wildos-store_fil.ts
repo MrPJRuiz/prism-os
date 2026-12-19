@@ -1667,6 +1667,10 @@ Panatilihin ang lahat ng ginagawa mo.</translation>
             <source>No updates</source>
             <translation>Walang update</translation>
         </message>
+        <message>
+            <source>Nothing on this PC uses it, so nothing else changes.</source>
+            <translation>Walang gumagamit nito sa PC na ito, kaya walang ibang magbabago.</translation>
+        </message>
     </context>
     <context>
         <name>Sources</name>
@@ -1725,6 +1729,10 @@ Panatilihin ang lahat ng ginagawa mo.</translation>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
             <translation>Na-install mula sa file na walang tinutukoy na pagkukunan ng update, kaya hindi ito ma-update ng Flatpak. Naa-update ito kapag binuksan mo ang mas bagong file mula sa gumawa nito, at may mga app na nag-a-update nang kusa.</translation>
+        </message>
+        <message>
+            <source>Left behind by an app installed from a file, which is no longer on this PC. Nothing uses it now.</source>
+            <translation>Naiwan ng isang app na na-install mula sa isang file, na wala na sa PC na ito. Wala nang gumagamit nito.</translation>
         </message>
     </context>
     <context>

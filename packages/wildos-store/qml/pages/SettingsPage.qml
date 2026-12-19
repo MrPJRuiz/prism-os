@@ -104,7 +104,9 @@ PageFlick {
                         readonly property bool working: Sources.busyKey === modelData.key
                         // A source made for a .flatpak file that named no
                         // address: nothing to switch, nothing to update from.
-                        readonly property bool noUpdates: modelData.kind === "file" && !modelData.updatable
+                        readonly property bool noUpdates: modelData.kind === "file" && !modelData.updatable && !leftover
+                        // The same, once its app is gone: only Remove.
+                        readonly property bool leftover: modelData.leftover === true
                         width: sourceList.width
                         implicitHeight: Math.max(76, rowText.implicitHeight + 32)
 
@@ -193,7 +195,7 @@ PageFlick {
                                     if (row.working) {
                                         return qsTr("Working on it");
                                     }
-                                    if (row.noUpdates) {
+                                    if (row.noUpdates || row.leftover) {
                                         return "";
                                     }
                                     if (!s.enabled) {
@@ -257,7 +259,7 @@ PageFlick {
                             }
 
                             UI.Toggle {
-                                visible: !row.system && !row.noUpdates
+                                visible: !row.system && !row.noUpdates && !row.leftover
                                 anchors.verticalCenter: parent.verticalCenter
                                 checked: row.modelData.enabled
                                 enabled: Sources.busyKey.length === 0 || row.working
@@ -559,6 +561,7 @@ PageFlick {
         text: !page.removing ? ""
             : apps === 1 ? qsTr("The app you installed from %1 stays on this PC, but it stops getting updates. You can uninstall it as well.").arg(page.removing.title)
             : apps > 1 ? qsTr("The %1 apps you installed from %2 stay on this PC, but they stop getting updates. You can uninstall them as well.").arg(apps).arg(page.removing.title)
+            : page.removing.leftover ? qsTr("Nothing on this PC uses it, so nothing else changes.")
             : qsTr("Its apps leave the Store. You can add it again at any time.")
 
         buttons: [

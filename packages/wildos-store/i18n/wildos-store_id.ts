@@ -1667,6 +1667,10 @@ Pertahankan semua yang Anda lakukan.</translation>
             <source>No updates</source>
             <translation>Tidak ada pembaruan</translation>
         </message>
+        <message>
+            <source>Nothing on this PC uses it, so nothing else changes.</source>
+            <translation>Tidak ada yang memakainya di PC ini, jadi tidak ada lagi yang berubah.</translation>
+        </message>
     </context>
     <context>
         <name>Sources</name>
@@ -1725,6 +1729,10 @@ Pertahankan semua yang Anda lakukan.</translation>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
             <translation>Diinstal dari file yang tidak menyebutkan tempat pembaruan, jadi Flatpak tidak bisa memperbaruinya. Membuka file yang lebih baru dari pembuatnya akan memperbaruinya, dan beberapa aplikasi memperbarui dirinya sendiri.</translation>
+        </message>
+        <message>
+            <source>Left behind by an app installed from a file, which is no longer on this PC. Nothing uses it now.</source>
+            <translation>Ditinggalkan oleh aplikasi yang dipasang dari file, yang sudah tidak ada di PC ini. Sekarang tidak ada yang memakainya.</translation>
         </message>
     </context>
     <context>

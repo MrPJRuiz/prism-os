@@ -1667,6 +1667,10 @@ Tartsa meg mindent, amit csinál.</translation>
             <source>No updates</source>
             <translation>Nincsenek frissítések</translation>
         </message>
+        <message>
+            <source>Nothing on this PC uses it, so nothing else changes.</source>
+            <translation>Semmi nem használja ezen a gépen, így más nem változik.</translation>
+        </message>
     </context>
     <context>
         <name>Sources</name>
@@ -1725,6 +1729,10 @@ Tartsa meg mindent, amit csinál.</translation>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
             <translation>Olyan fájlból telepítve, amely nem ad meg helyet a frissítésekhez, így a Flatpak nem tudja frissíteni. A készítőtől származó újabb fájl megnyitása frissíti, és néhány alkalmazás saját magát frissíti.</translation>
+        </message>
+        <message>
+            <source>Left behind by an app installed from a file, which is no longer on this PC. Nothing uses it now.</source>
+            <translation>Egy fájlból telepített alkalmazás hagyta itt, amely már nincs ezen a gépen. Most semmi nem használja.</translation>
         </message>
     </context>
     <context>

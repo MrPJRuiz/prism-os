@@ -1667,6 +1667,10 @@ Keep everything you do.</source>
             <source>No updates</source>
             <translation>புதுப்பிப்புகள் இல்லை</translation>
         </message>
+        <message>
+            <source>Nothing on this PC uses it, so nothing else changes.</source>
+            <translation>இந்த கணினியில் எதுவும் இதைப் பயன்படுத்தவில்லை, எனவே வேறு எதுவும் மாறாது.</translation>
+        </message>
     </context>
     <context>
         <name>Sources</name>
@@ -1725,6 +1729,10 @@ Keep everything you do.</source>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
             <translation>புதுப்பிப்புகளுக்கான இடத்தைக் குறிப்பிடாத கோப்பிலிருந்து நிறுவப்பட்டது, எனவே Flatpak இதைப் புதுப்பிக்க முடியாது. அதன் உருவாக்குநரின் புதிய கோப்பைத் திறந்தால் இது புதுப்பிக்கப்படும், சில பயன்பாடுகள் தாமாகவே புதுப்பித்துக்கொள்ளும்.</translation>
+        </message>
+        <message>
+            <source>Left behind by an app installed from a file, which is no longer on this PC. Nothing uses it now.</source>
+            <translation>ஒரு கோப்பிலிருந்து நிறுவப்பட்ட ஆப் விட்டுச் சென்றது, அந்த ஆப் இப்போது இந்த கணினியில் இல்லை. இப்போது எதுவும் இதைப் பயன்படுத்தவில்லை.</translation>
         </message>
     </context>
     <context>
