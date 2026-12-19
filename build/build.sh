@@ -788,9 +788,10 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
 # the Goodix 27c6:533c reader in the Dell XPS 13 9300 and 9310 (only its
 # 533c family, which never writes a key or firmware to the sensor), and Elan
 # swipe readers asking for a swipe again when a calibration slips instead of
-# ending an enrolment, and the validity driver for the Synaptics 06cb:009a
-# reader in ThinkPads (its data is in wildos-validity-data). Every other
-# reader Debian's libfprint drives is unchanged. Its own test suite
+# ending an enrolment, the validity driver for the Synaptics 06cb:009a
+# reader in ThinkPads (its data is in wildos-validity-data), and the egis0575
+# driver for the EgisTec EH575 swipe reader in Acer Swift 3 laptops. Every
+# other reader Debian's libfprint drives is unchanged. Its own test suite
 # runs once, when the rebuild is made. Republished +wildos1 like KIO, since
 # its packages require each other's exact version. Cached like Calamares.
 (
@@ -829,6 +830,12 @@ tests/validity, from https://gitlab.freedesktop.org/libfprint/libfprint
 merge request 626 (continuing merge request 579). Copyright © 2024-2026
 libfprint contributors, under the same licence as the rest of libfprint
 (LGPL 2.1 or any later version).
+
+Added by Wild OS: libfprint/drivers/egis0575.c, libfprint/drivers/egis0575.h
+and tests/egis0575, from https://gitlab.freedesktop.org/libfprint/libfprint
+merge request 695 (continuing merge requests 357 and 317). Copyright © 2021
+Animesh Sahu, © 2022 Nils Schötteler, © 2026 Aleksandr Zharov, under
+the same licence as the rest of libfprint (LGPL 2.1 or any later version).
 COPYRIGHT
         {
             printf 'libfprint (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix libfprint)" "$SUITE"
