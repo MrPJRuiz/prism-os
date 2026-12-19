@@ -75,6 +75,12 @@ install(FILES
     ${CMAKE_BINARY_DIR}/qml/WildOS/UI/qmldir
     ${CMAKE_BINARY_DIR}/qml/WildOS/UI/wildosui.qmltypes
     DESTINATION ${WILDOS_UI_QML_DIR})
+# The installed qmldir names each script by file, and Qt reads a script it
+# names from beside the qmldir, not from the copy built into the plugin, so
+# one missing there fails every import of WildOS.UI: the sign-in screen,
+# the taskbar and every Wild OS app.
+file(GLOB QML_SCRIPTS ${CMAKE_CURRENT_SOURCE_DIR}/qml/*.js)
+install(FILES ${QML_SCRIPTS} DESTINATION ${WILDOS_UI_QML_DIR})
 install(FILES gallery/Gallery.qml DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos-ui)
 
 if(WILDOS_UI_GALLERY)
