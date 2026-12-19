@@ -67,7 +67,7 @@ T.AbstractButton {
         }
         return total + Math.max(0, count - 1) * 12 + (statusLabel.visible && count > 1 ? 4 : 0);
     }
-    readonly property bool wrapped: wrapBelow > 0 && endRow.visible
+    readonly property bool wrapped: wrapBelow > 0 && endWidth > 0
         && wrapRoom - layout.columnSpacing - endWidth < wrapBelow
     // Controls narrowed to fit under the words, with the width each had.
     property var narrowed: []
@@ -277,7 +277,10 @@ T.AbstractButton {
             // A layout fills by default when a child does, and the status
             // must not take room from the words.
             Layout.fillWidth: false
-            visible: statusLabel.visible || trailingRow.visibleChildren.length > 0
+            // Never hidden by what it holds: visibleChildren counts only
+            // children shown on screen, so a row first made inside a hidden
+            // card, or whose button starts hidden, would hide this for good
+            // and keep its controls hidden once they should show.
             spacing: 16
 
             Label {
