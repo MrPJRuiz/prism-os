@@ -1,3 +1,12 @@
+wildos-settings (0.1.264) trixie; urgency=medium
+
+  * Sound lists every output the PC has, also ones on a sound card that
+    is playing through another output right now, such as a screen's HDMI
+    next to the line out. Picking one switches the card over and plays
+    through it (#309).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 09:47:30 +0000
+
 wildos-settings (0.1.263) trixie; urgency=medium
 
   * Personalisation > Taskbar > Taskbar behaviours has the taskbar

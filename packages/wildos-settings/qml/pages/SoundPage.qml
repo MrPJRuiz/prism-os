@@ -289,16 +289,22 @@ PageScroll {
     // Another layout is another output to PipeWire, so without this the
     // sound could move to a different card as the profile changes.
     property int keepDefaultOnCard: -1
-    property string keepDefaultFrom: ""
+    property var keepDefaultFrom: []
 
-    function setSpeakerSetup(position) {
-        const card = outputCard;
+    // Switches the card to another profile and plays through the output it
+    // brings, once that turns up. The card's outputs from before are
+    // passed over, as they can still be listed for a moment.
+    function switchProfile(card, position) {
         if (!card || card.activeProfileIndex === position) {
             return;
         }
         keepDefaultOnCard = card.index;
-        keepDefaultFrom = output ? output.name : "";
+        keepDefaultFrom = outputs.filter(s => s && s.cardIndex === card.index).map(s => s.name);
         card.activeProfileIndex = position;
+    }
+
+    function setSpeakerSetup(position) {
+        switchProfile(outputCard, position);
     }
 
     function followSpeakerSetup() {
@@ -306,12 +312,108 @@ PageScroll {
             return;
         }
         for (const sink of outputs) {
-            if (sink && sink.cardIndex === keepDefaultOnCard && sink.name !== keepDefaultFrom) {
+            if (sink && sink.cardIndex === keepDefaultOnCard && keepDefaultFrom.indexOf(sink.name) < 0) {
                 keepDefaultOnCard = -1;
                 sink.default = true;
                 return;
             }
         }
+    }
+
+    // The output a profile plays to, whatever its speaker layout: "analog",
+    // "hdmi", "hdmi-extra1", "iec958", or the output part itself.
+    function outputFamily(profileName) {
+        const out = String(profileName).split("+").find(p => p.startsWith("output:"));
+        if (!out) {
+            return null;
+        }
+        let m = /^output:hdmi-(?:stereo|surround71|surround)(-extra\d+)?$/.exec(out);
+        if (m) {
+            return "hdmi" + (m[1] || "");
+        }
+        if (/^output:analog-/.test(out)) {
+            return "analog";
+        }
+        if (/^output:iec958-/.test(out)) {
+            return "iec958";
+        }
+        return out.substring(7);
+    }
+
+    // The card's own port for an output family, so an output that is not
+    // playing yet gets the same name and icon it has once it is.
+    function familyPort(card, family) {
+        const ports = card.ports || [];
+        let match;
+        if (family.startsWith("hdmi")) {
+            const n = family === "hdmi" ? "0" : family.substring(10);
+            match = p => p.name === "hdmi-output-" + n;
+        } else if (family === "analog") {
+            match = p => /^analog-output/.test(p.name);
+        } else if (family === "iec958") {
+            match = p => /^iec958.*output/.test(p.name);
+        } else {
+            return null;
+        }
+        let best = null;
+        for (let i = 0; i < ports.length; ++i) {
+            const p = ports[i];
+            if (p && p.availability !== Profile.Unavailable && match(p) && (!best || p.availability === Profile.Available && best.availability !== Profile.Available
+                             || p.availability === best.availability && p.priority > best.priority)) {
+                best = p;
+            }
+        }
+        return best;
+    }
+
+    // Outputs a sound card has that its current profile leaves out: a
+    // desktop's HDMI while the line out plays, or the other way round. On
+    // Windows each is a device of its own, always listed, so here each gets
+    // a card too, and picking it switches the profile. A family's stereo
+    // profile with the same microphones as now is the one switched to.
+    readonly property var idleOutputs: {
+        const list = [];
+        for (const card of cards) {
+            if (!card || !card.profiles || isBluetooth(card)) {
+                continue;
+            }
+            const profiles = card.profiles;
+            const active = profiles[card.activeProfileIndex];
+            const activeFamily = active ? outputFamily(active.name) : null;
+            const activeRest = active ? String(active.name).split("+").filter(p => !p.startsWith("output:")).join("+") : "";
+            const best = {};
+            for (let i = 0; i < profiles.length; ++i) {
+                const p = profiles[i];
+                const family = p ? outputFamily(p.name) : null;
+                if (!family || family === activeFamily || p.availability === Profile.Unavailable) {
+                    continue;
+                }
+                const rest = String(p.name).split("+").filter(x => !x.startsWith("output:")).join("+");
+                const layout = speakerLayout(p.name);
+                const score = [rest === activeRest ? 1 : 0, !layout || layout.layout === "stereo" ? 1 : 0, p.priority];
+                const b = best[family];
+                if (!b || score[0] > b.score[0] || score[0] === b.score[0] && (score[1] > b.score[1] || score[1] === b.score[1] && score[2] > b.score[2])) {
+                    best[family] = { position: i, profile: p, score: score };
+                }
+            }
+            for (const family of Object.keys(best).sort()) {
+                const port = familyPort(card, family);
+                const description = port ? port.description : String(best[family].profile.description).split(" + ")[0];
+                list.push({
+                    idle: true,
+                    index: -1,
+                    name: "",
+                    description: description,
+                    properties: card.properties,
+                    ports: port ? [port] : [],
+                    activePortIndex: 0,
+                    formFactor: "",
+                    card: card,
+                    position: best[family].position
+                });
+            }
+        }
+        return list;
     }
 
     // Physical devices only, as the volume flyout lists them.
@@ -458,13 +560,13 @@ PageScroll {
 
         GridLayout {
             Layout.fillWidth: true
-            visible: page.outputs.length > 0
+            visible: page.outputs.length + page.idleOutputs.length > 0
             columns: 3
             columnSpacing: 10
             rowSpacing: 10
 
             Repeater {
-                model: page.outputs
+                model: page.outputs.concat(page.idleOutputs)
 
                 OutputCard {
                     required property var modelData
@@ -483,7 +585,7 @@ PageScroll {
                 width: parent.width
 
                 UI.SettingRow {
-                    visible: page.output === null
+                    visible: page.output === null && page.idleOutputs.length === 0
                     iconName: "sound"
                     title: qsTr("No speakers or headphones found")
                     description: qsTr("Plug some in or connect them over Bluetooth")
@@ -857,7 +959,7 @@ PageScroll {
 
         property var device: null
         readonly property var info: device ? page.outputInfo(device) : ({ title: "", caption: "", icon: "sound" })
-        readonly property bool chosen: device !== null && page.output !== null && page.output.index === device.index
+        readonly property bool chosen: device !== null && !device.idle && page.output !== null && page.output.index === device.index
 
         implicitHeight: 62
         padding: 0
@@ -870,7 +972,16 @@ PageScroll {
         Accessible.description: info.caption
         Accessible.checked: chosen
 
-        onClicked: if (device && !chosen) device.default = true
+        onClicked: {
+            if (!device || chosen) {
+                return;
+            }
+            if (device.idle) {
+                page.switchProfile(device.card, device.position);
+            } else {
+                device.default = true;
+            }
+        }
 
         background: Rectangle {
             radius: UI.Style.radiusMd
