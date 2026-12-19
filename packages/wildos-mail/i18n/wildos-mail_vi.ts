@@ -2129,15 +2129,15 @@
         </message>
         <message>
             <source>Work online</source>
-            <translation type="unfinished">Làm việc trực tuyến</translation>
+            <translation>Làm việc trực tuyến</translation>
         </message>
         <message>
             <source>Working offline</source>
-            <translation type="unfinished">Đang làm việc ngoại tuyến</translation>
+            <translation>Đang làm việc ngoại tuyến</translation>
         </message>
         <message>
             <source>Offline</source>
-            <translation type="unfinished">Ngoại tuyến</translation>
+            <translation>Ngoại tuyến</translation>
         </message>
     </context>
     <context>

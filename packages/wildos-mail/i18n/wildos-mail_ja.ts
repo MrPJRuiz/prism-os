@@ -2129,15 +2129,15 @@
         </message>
         <message>
             <source>Work online</source>
-            <translation type="unfinished">オンライン作業</translation>
+            <translation>オンライン作業</translation>
         </message>
         <message>
             <source>Working offline</source>
-            <translation type="unfinished">オフラインで作業中</translation>
+            <translation>オフラインで作業中</translation>
         </message>
         <message>
             <source>Offline</source>
-            <translation type="unfinished">オフライン</translation>
+            <translation>オフライン</translation>
         </message>
     </context>
     <context>

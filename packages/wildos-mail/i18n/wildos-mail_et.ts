@@ -2131,15 +2131,15 @@
         </message>
         <message>
             <source>Work online</source>
-            <translation type="unfinished">Tööta võrgus</translation>
+            <translation>Tööta võrgus</translation>
         </message>
         <message>
             <source>Working offline</source>
-            <translation type="unfinished">Töötad võrguühenduseta</translation>
+            <translation>Töötad võrguühenduseta</translation>
         </message>
         <message>
             <source>Offline</source>
-            <translation type="unfinished">Võrguühenduseta</translation>
+            <translation>Võrguühenduseta</translation>
         </message>
     </context>
     <context>

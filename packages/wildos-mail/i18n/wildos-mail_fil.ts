@@ -2131,15 +2131,15 @@
         </message>
         <message>
             <source>Work online</source>
-            <translation type="unfinished">Magtrabaho nang online</translation>
+            <translation>Magtrabaho nang online</translation>
         </message>
         <message>
             <source>Working offline</source>
-            <translation type="unfinished">Nagtatrabaho nang offline</translation>
+            <translation>Nagtatrabaho nang offline</translation>
         </message>
         <message>
             <source>Offline</source>
-            <translation type="unfinished">Offline</translation>
+            <translation>Offline</translation>
         </message>
     </context>
     <context>

@@ -2139,15 +2139,15 @@
         </message>
         <message>
             <source>Work online</source>
-            <translation type="unfinished">العمل متصلًا</translation>
+            <translation>العمل متصلًا</translation>
         </message>
         <message>
             <source>Working offline</source>
-            <translation type="unfinished">تعمل دون اتصال</translation>
+            <translation>تعمل دون اتصال</translation>
         </message>
         <message>
             <source>Offline</source>
-            <translation type="unfinished">غير متصل</translation>
+            <translation>غير متصل</translation>
         </message>
     </context>
     <context>

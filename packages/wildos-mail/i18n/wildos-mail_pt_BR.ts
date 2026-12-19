@@ -2129,6 +2129,18 @@
             <source>Check for new mail</source>
             <translation>Verificar novos emails</translation>
         </message>
+        <message>
+            <source>Work online</source>
+            <translation>Trabalhar Online</translation>
+        </message>
+        <message>
+            <source>Working offline</source>
+            <translation>Trabalhando off-line</translation>
+        </message>
+        <message>
+            <source>Offline</source>
+            <translation>Off-line</translation>
+        </message>
     </context>
     <context>
         <name>GoogleSignIn</name>

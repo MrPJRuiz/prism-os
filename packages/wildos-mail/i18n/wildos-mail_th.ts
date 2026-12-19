@@ -2129,15 +2129,15 @@
         </message>
         <message>
             <source>Work online</source>
-            <translation type="unfinished">ทำงานแบบออนไลน์</translation>
+            <translation>ทำงานแบบออนไลน์</translation>
         </message>
         <message>
             <source>Working offline</source>
-            <translation type="unfinished">กำลังทำงานแบบออฟไลน์</translation>
+            <translation>กำลังทำงานแบบออฟไลน์</translation>
         </message>
         <message>
             <source>Offline</source>
-            <translation type="unfinished">ออฟไลน์</translation>
+            <translation>ออฟไลน์</translation>
         </message>
     </context>
     <context>

@@ -2135,15 +2135,15 @@
         </message>
         <message>
             <source>Work online</source>
-            <translation type="unfinished">Delo s povezavo</translation>
+            <translation>Delo s povezavo</translation>
         </message>
         <message>
             <source>Working offline</source>
-            <translation type="unfinished">Delo brez povezave</translation>
+            <translation>Delo brez povezave</translation>
         </message>
         <message>
             <source>Offline</source>
-            <translation type="unfinished">Brez povezave</translation>
+            <translation>Brez povezave</translation>
         </message>
     </context>
     <context>

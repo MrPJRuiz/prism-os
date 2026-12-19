@@ -2133,15 +2133,15 @@
         </message>
         <message>
             <source>Work online</source>
-            <translation type="unfinished">Rad na mreži</translation>
+            <translation>Rad na mreži</translation>
         </message>
         <message>
             <source>Working offline</source>
-            <translation type="unfinished">Rad izvan mreže</translation>
+            <translation>Rad izvan mreže</translation>
         </message>
         <message>
             <source>Offline</source>
-            <translation type="unfinished">Izvan mreže</translation>
+            <translation>Izvan mreže</translation>
         </message>
     </context>
     <context>

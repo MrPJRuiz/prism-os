@@ -2129,15 +2129,15 @@
         </message>
         <message>
             <source>Work online</source>
-            <translation type="unfinished">Online munka</translation>
+            <translation>Online munka</translation>
         </message>
         <message>
             <source>Working offline</source>
-            <translation type="unfinished">Kapcsolat nélküli munka</translation>
+            <translation>Kapcsolat nélküli munka</translation>
         </message>
         <message>
             <source>Offline</source>
-            <translation type="unfinished">Offline</translation>
+            <translation>Offline</translation>
         </message>
     </context>
     <context>

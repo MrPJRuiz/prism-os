@@ -2129,15 +2129,15 @@
         </message>
         <message>
             <source>Work online</source>
-            <translation type="unfinished">Çevrimiçi çalış</translation>
+            <translation>Çevrimiçi çalış</translation>
         </message>
         <message>
             <source>Working offline</source>
-            <translation type="unfinished">Çevrimdışı çalışılıyor</translation>
+            <translation>Çevrimdışı çalışılıyor</translation>
         </message>
         <message>
             <source>Offline</source>
-            <translation type="unfinished">Çevrimdışı</translation>
+            <translation>Çevrimdışı</translation>
         </message>
     </context>
     <context>

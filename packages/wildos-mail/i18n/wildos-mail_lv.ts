@@ -2133,15 +2133,15 @@
         </message>
         <message>
             <source>Work online</source>
-            <translation type="unfinished">Strādāt tiešsaistē</translation>
+            <translation>Strādāt tiešsaistē</translation>
         </message>
         <message>
             <source>Working offline</source>
-            <translation type="unfinished">Darbs bezsaistē</translation>
+            <translation>Darbs bezsaistē</translation>
         </message>
         <message>
             <source>Offline</source>
-            <translation type="unfinished">Bezsaistē</translation>
+            <translation>Bezsaistē</translation>
         </message>
     </context>
     <context>

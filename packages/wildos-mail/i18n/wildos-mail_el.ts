@@ -2131,15 +2131,15 @@
         </message>
         <message>
             <source>Work online</source>
-            <translation type="unfinished">Εργασία με σύνδεση</translation>
+            <translation>Εργασία με σύνδεση</translation>
         </message>
         <message>
             <source>Working offline</source>
-            <translation type="unfinished">Εργασία χωρίς σύνδεση</translation>
+            <translation>Εργασία χωρίς σύνδεση</translation>
         </message>
         <message>
             <source>Offline</source>
-            <translation type="unfinished">Εκτός σύνδεσης</translation>
+            <translation>Εκτός σύνδεσης</translation>
         </message>
     </context>
     <context>

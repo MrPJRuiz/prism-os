@@ -2131,15 +2131,15 @@
         </message>
         <message>
             <source>Work online</source>
-            <translation type="unfinished">অনলাইনে কাজ করুন</translation>
+            <translation>অনলাইনে কাজ করুন</translation>
         </message>
         <message>
             <source>Working offline</source>
-            <translation type="unfinished">অফলাইনে কাজ করছেন</translation>
+            <translation>অফলাইনে কাজ করছেন</translation>
         </message>
         <message>
             <source>Offline</source>
-            <translation type="unfinished">অফলাইন</translation>
+            <translation>অফলাইন</translation>
         </message>
     </context>
     <context>

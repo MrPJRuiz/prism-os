@@ -2133,15 +2133,15 @@
         </message>
         <message>
             <source>Work online</source>
-            <translation type="unfinished">Dirbti prisijungus</translation>
+            <translation>Dirbti prisijungus</translation>
         </message>
         <message>
             <source>Working offline</source>
-            <translation type="unfinished">Dirbama neprisijungus</translation>
+            <translation>Dirbama neprisijungus</translation>
         </message>
         <message>
             <source>Offline</source>
-            <translation type="unfinished">Neprisijungta</translation>
+            <translation>Neprisijungta</translation>
         </message>
     </context>
     <context>

@@ -2133,15 +2133,15 @@
         </message>
         <message>
             <source>Work online</source>
-            <translation type="unfinished">Pracuj w trybie online</translation>
+            <translation>Pracuj w trybie online</translation>
         </message>
         <message>
             <source>Working offline</source>
-            <translation type="unfinished">Praca w trybie offline</translation>
+            <translation>Praca w trybie offline</translation>
         </message>
         <message>
             <source>Offline</source>
-            <translation type="unfinished">Offline</translation>
+            <translation>Offline</translation>
         </message>
     </context>
     <context>

@@ -2133,15 +2133,15 @@
         </message>
         <message>
             <source>Work online</source>
-            <translation type="unfinished">Працювати в мережі</translation>
+            <translation>Працювати в мережі</translation>
         </message>
         <message>
             <source>Working offline</source>
-            <translation type="unfinished">Автономний режим</translation>
+            <translation>Автономний режим</translation>
         </message>
         <message>
             <source>Offline</source>
-            <translation type="unfinished">Не в мережі</translation>
+            <translation>Не в мережі</translation>
         </message>
     </context>
     <context>

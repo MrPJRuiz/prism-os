@@ -2131,15 +2131,15 @@
         </message>
         <message>
             <source>Work online</source>
-            <translation type="unfinished">Работа онлайн</translation>
+            <translation>Работа онлайн</translation>
         </message>
         <message>
             <source>Working offline</source>
-            <translation type="unfinished">Работа офлайн</translation>
+            <translation>Работа офлайн</translation>
         </message>
         <message>
             <source>Offline</source>
-            <translation type="unfinished">Офлайн</translation>
+            <translation>Офлайн</translation>
         </message>
     </context>
     <context>
