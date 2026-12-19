@@ -2187,6 +2187,10 @@ Keep everything you do.</source>
             <source>From %1</source>
             <translation>%1 제공</translation>
         </message>
+        <message>
+            <source>Clear</source>
+            <translation>지우기</translation>
+        </message>
     </context>
     <context>
         <name>WildOSPage</name>

@@ -39,6 +39,7 @@
 #include <QLoggingCategory>
 #include <QProcess>
 #include <QSaveFile>
+#include <QSettings>
 #include <QStandardPaths>
 #include <QThreadPool>
 #include <QTime>
@@ -101,6 +102,7 @@ const QList<CategoryDef> &gameCategoryDefs()
 
 const QString allApps = QStringLiteral("@apps");
 const QString allGames = QStringLiteral("@games");
+const QString recentClearedKey = QStringLiteral("updates/recentClearedAt");
 
 // Bump when the snapshot's layout changes; an older file is then ignored.
 constexpr quint32 snapshotMagic = 0x57534331;
@@ -669,6 +671,8 @@ Catalog::Catalog(QObject *parent)
         StoreApp::forgetServices();
         bumpState();
     }, Qt::QueuedConnection);
+
+    m_recentClearedAt = QSettings().value(recentClearedKey, 0).toLongLong();
 
     auto enabled = new QProcess(this);
     connect(enabled, &QProcess::finished, this, [this, enabled](int code) {
@@ -1956,7 +1960,8 @@ qint64 Catalog::updatesBytes() const
 
 QStringList Catalog::recentlyUpdated(int limit) const
 {
-    const qint64 since = QDateTime::currentDateTime().addDays(-30).toMSecsSinceEpoch();
+    // Cleared entries stay hidden; ones older than a month drop off anyway.
+    const qint64 since = std::max(QDateTime::currentDateTime().addDays(-30).toMSecsSinceEpoch(), m_recentClearedAt + 1);
     QList<QPair<qint64, QString>> found;
     for (const QString &key : m_sorted) {
         if (!isInstalled(key) || hasUpdate(key)) {
@@ -1987,6 +1992,13 @@ QStringList Catalog::recentlyUpdated(int limit) const
         out << f.second;
     }
     return out;
+}
+
+void Catalog::clearRecent()
+{
+    m_recentClearedAt = QDateTime::currentMSecsSinceEpoch();
+    QSettings().setValue(recentClearedKey, m_recentClearedAt);
+    Q_EMIT recentClearedAtChanged();
 }
 
 QStringList Catalog::workingApps() const

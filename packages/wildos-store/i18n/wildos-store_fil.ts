@@ -2187,6 +2187,10 @@ Panatilihin ang lahat ng ginagawa mo.</translation>
             <source>From %1</source>
             <translation>Mula sa %1</translation>
         </message>
+        <message>
+            <source>Clear</source>
+            <translation>I-clear</translation>
+        </message>
     </context>
     <context>
         <name>WildOSPage</name>

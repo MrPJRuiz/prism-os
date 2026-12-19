@@ -2187,6 +2187,10 @@ Keep everything you do.</source>
             <source>From %1</source>
             <translation>От %1</translation>
         </message>
+        <message>
+            <source>Clear</source>
+            <translation>Изчистване</translation>
+        </message>
     </context>
     <context>
         <name>WildOSPage</name>

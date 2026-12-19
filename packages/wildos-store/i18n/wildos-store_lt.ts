@@ -2187,6 +2187,10 @@ Pasilaikykite viską, ką darote.</translation>
             <source>From %1</source>
             <translation>Iš %1</translation>
         </message>
+        <message>
+            <source>Clear</source>
+            <translation>Išvalyti</translation>
+        </message>
     </context>
     <context>
         <name>WildOSPage</name>

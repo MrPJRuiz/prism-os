@@ -2187,6 +2187,10 @@ Säilytä kaikki, mitä teet.</translation>
             <source>From %1</source>
             <translation>Lähde: %1</translation>
         </message>
+        <message>
+            <source>Clear</source>
+            <translation>Tyhjennä</translation>
+        </message>
     </context>
     <context>
         <name>WildOSPage</name>

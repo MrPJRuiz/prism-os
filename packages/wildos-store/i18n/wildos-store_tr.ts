@@ -2187,6 +2187,10 @@ Yaptığınız her şeyi koruyun.</translation>
             <source>From %1</source>
             <translation>Kaynak: %1</translation>
         </message>
+        <message>
+            <source>Clear</source>
+            <translation>Temizle</translation>
+        </message>
     </context>
     <context>
         <name>WildOSPage</name>

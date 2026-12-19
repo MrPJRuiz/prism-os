@@ -2187,6 +2187,10 @@ Tartsa meg mindent, amit csinál.</translation>
             <source>From %1</source>
             <translation>Forrás: %1</translation>
         </message>
+        <message>
+            <source>Clear</source>
+            <translation>Törlés</translation>
+        </message>
     </context>
     <context>
         <name>WildOSPage</name>

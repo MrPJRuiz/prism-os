@@ -2187,6 +2187,10 @@ Zachowaj wszystko, co robisz.</translation>
             <source>From %1</source>
             <translation>Z %1</translation>
         </message>
+        <message>
+            <source>Clear</source>
+            <translation>Wyczyść</translation>
+        </message>
     </context>
     <context>
         <name>WildOSPage</name>

@@ -2187,6 +2187,10 @@ Giữ nguyên mọi thứ bạn làm.</translation>
             <source>From %1</source>
             <translation>Từ %1</translation>
         </message>
+        <message>
+            <source>Clear</source>
+            <translation>Xóa</translation>
+        </message>
     </context>
     <context>
         <name>WildOSPage</name>

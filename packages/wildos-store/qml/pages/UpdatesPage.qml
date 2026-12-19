@@ -13,7 +13,7 @@ PageFlick {
     property string arg
     property string kind
     readonly property var keys: Catalog.catalogRevision + Catalog.stateRevision >= 0 ? Catalog.updates() : []
-    readonly property var recent: Catalog.catalogRevision + Catalog.stateRevision >= 0 ? Catalog.recentlyUpdated(0) : []
+    readonly property var recent: Catalog.catalogRevision + Catalog.stateRevision + Catalog.recentClearedAt >= 0 ? Catalog.recentlyUpdated(0) : []
     readonly property bool updatingAll: Catalog.updateAllProgress >= 0
     readonly property bool sideBySide: width - 2 * Metrics.sidePadding > 760
 
@@ -212,8 +212,12 @@ PageFlick {
                 Layout.fillWidth: true
                 spacing: 0
 
+                // Like clearing notifications in Windows: what has been seen
+                // goes, and the next update shows up as usual.
                 SectionHeader {
                     title: qsTr("Updated recently")
+                    linkText: qsTr("Clear")
+                    onLinkClicked: Catalog.clearRecent()
                 }
 
                 Repeater {

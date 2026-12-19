@@ -2187,6 +2187,10 @@ Säilita kõik, mida teed.</translation>
             <source>From %1</source>
             <translation>Allikas: %1</translation>
         </message>
+        <message>
+            <source>Clear</source>
+            <translation>Tühjenda</translation>
+        </message>
     </context>
     <context>
         <name>WildOSPage</name>

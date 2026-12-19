@@ -2187,6 +2187,10 @@ Conserva tot el que fas.</translation>
             <source>From %1</source>
             <translation>De %1</translation>
         </message>
+        <message>
+            <source>Clear</source>
+            <translation>Esborra</translation>
+        </message>
     </context>
     <context>
         <name>WildOSPage</name>

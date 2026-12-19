@@ -185,6 +185,8 @@ class Catalog : public QObject
     Q_PROPERTY(qint64 updatesBytes READ updatesBytes NOTIFY stateRevisionChanged)
     // Flathub apps update overnight on mains power (a systemd user timer).
     Q_PROPERTY(bool autoUpdate READ autoUpdate WRITE setAutoUpdate NOTIFY autoUpdateChanged)
+    // When Updated recently was last cleared, in milliseconds, or 0.
+    Q_PROPERTY(qint64 recentClearedAt READ recentClearedAt NOTIFY recentClearedAtChanged)
     Q_PROPERTY(QVariantList appCategories READ appCategories CONSTANT)
     Q_PROPERTY(QVariantList gameCategories READ gameCategories CONSTANT)
     Q_PROPERTY(bool busy READ isBusy NOTIFY stateRevisionChanged)
@@ -228,6 +230,7 @@ public:
     qint64 updatesBytes() const;
     bool autoUpdate() const { return m_autoUpdate; }
     void setAutoUpdate(bool on);
+    qint64 recentClearedAt() const { return m_recentClearedAt; }
     QString checkResult() const { return m_checkResult; }
     QString checkedAt() const { return m_checkedAt; }
 
@@ -243,10 +246,13 @@ public:
     Q_INVOKABLE QStringList swapMatches(const QString &text) const;
     Q_INVOKABLE QStringList installedApps() const;
     Q_INVOKABLE QStringList updates() const;
-    // Installed apps whose current version arrived in the last month, newest
-    // first, read from the installed files rather than any record the
-    // Store keeps.
+    // Installed apps whose current version arrived in the last month and
+    // since Updated recently was last cleared, newest first, read from the
+    // installed files rather than any record the Store keeps.
     Q_INVOKABLE QStringList recentlyUpdated(int limit = 5) const;
+    // Hides everything updated up to now from Updated recently; later
+    // updates still appear. Remembered across restarts.
+    Q_INVOKABLE void clearRecent();
     // Apps being installed, updated or removed, and those waiting, in the
     // order they will run.
     Q_INVOKABLE QStringList workingApps() const;
@@ -335,6 +341,7 @@ Q_SIGNALS:
     void revisionChanged();
     void updateAllProgressChanged();
     void autoUpdateChanged();
+    void recentClearedAtChanged();
     void checkChanged();
     void appStateChanged(const QString &key);
     // A finished install, so the window can offer to open it.
@@ -451,6 +458,7 @@ private:
     QSet<int> m_cancelled;
     QSet<int> m_pausing;
     bool m_autoUpdate = false;
+    qint64 m_recentClearedAt = 0;
     int m_nextJob = 1;
     bool m_runQueued = false;
     QHash<int, qint64> m_jobStarted;

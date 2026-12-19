@@ -2187,6 +2187,10 @@ Paturiet visu, ko darāt.</translation>
             <source>From %1</source>
             <translation>No %1</translation>
         </message>
+        <message>
+            <source>Clear</source>
+            <translation>Notīrīt</translation>
+        </message>
     </context>
     <context>
         <name>WildOSPage</name>

@@ -2187,6 +2187,10 @@ Behalten Sie alles, was Sie tun.</translation>
             <source>From %1</source>
             <translation>Von %1</translation>
         </message>
+        <message>
+            <source>Clear</source>
+            <translation>Löschen</translation>
+        </message>
     </context>
     <context>
         <name>WildOSPage</name>

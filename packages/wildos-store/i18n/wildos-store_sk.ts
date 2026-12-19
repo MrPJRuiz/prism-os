@@ -2187,6 +2187,10 @@ Zachovajte všetko, čo robíte.</translation>
             <source>From %1</source>
             <translation>Z %1</translation>
         </message>
+        <message>
+            <source>Clear</source>
+            <translation>Vymazať</translation>
+        </message>
     </context>
     <context>
         <name>WildOSPage</name>

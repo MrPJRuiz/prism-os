@@ -2187,6 +2187,10 @@ Keep everything you do.</source>
             <source>From %1</source>
             <translation>%1 থেকে</translation>
         </message>
+        <message>
+            <source>Clear</source>
+            <translation>মুছে দিন</translation>
+        </message>
     </context>
     <context>
         <name>WildOSPage</name>

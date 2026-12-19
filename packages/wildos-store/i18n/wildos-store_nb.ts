@@ -2187,6 +2187,10 @@ Behold alt du gjør.</translation>
             <source>From %1</source>
             <translation>Fra %1</translation>
         </message>
+        <message>
+            <source>Clear</source>
+            <translation>Fjern</translation>
+        </message>
     </context>
     <context>
         <name>WildOSPage</name>

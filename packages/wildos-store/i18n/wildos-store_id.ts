@@ -2187,6 +2187,10 @@ Pertahankan semua yang Anda lakukan.</translation>
             <source>From %1</source>
             <translation>Dari %1</translation>
         </message>
+        <message>
+            <source>Clear</source>
+            <translation>Hapus</translation>
+        </message>
     </context>
     <context>
         <name>WildOSPage</name>

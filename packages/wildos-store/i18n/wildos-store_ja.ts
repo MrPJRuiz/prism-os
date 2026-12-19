@@ -2187,6 +2187,10 @@ Keep everything you do.</source>
             <source>From %1</source>
             <translation>%1 から</translation>
         </message>
+        <message>
+            <source>Clear</source>
+            <translation>クリア</translation>
+        </message>
     </context>
     <context>
         <name>WildOSPage</name>

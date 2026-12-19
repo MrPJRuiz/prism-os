@@ -2187,6 +2187,10 @@ Houd alles wat je doet.</translation>
             <source>From %1</source>
             <translation>Van %1</translation>
         </message>
+        <message>
+            <source>Clear</source>
+            <translation>Wissen</translation>
+        </message>
     </context>
     <context>
         <name>WildOSPage</name>

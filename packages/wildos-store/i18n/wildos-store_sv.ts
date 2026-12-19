@@ -2187,6 +2187,10 @@ Behåll allt du gör.</translation>
             <source>From %1</source>
             <translation>Från %1</translation>
         </message>
+        <message>
+            <source>Clear</source>
+            <translation>Rensa</translation>
+        </message>
     </context>
     <context>
         <name>WildOSPage</name>

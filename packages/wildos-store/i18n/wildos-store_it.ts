@@ -2187,6 +2187,10 @@ Mantieni tutto ciò che fai.</translation>
             <source>From %1</source>
             <translation>Da %1</translation>
         </message>
+        <message>
+            <source>Clear</source>
+            <translation>Cancella</translation>
+        </message>
     </context>
     <context>
         <name>WildOSPage</name>

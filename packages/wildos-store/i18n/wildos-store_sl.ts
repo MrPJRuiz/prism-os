@@ -2187,6 +2187,10 @@ Obdržite vse, kar počnete.</translation>
             <source>From %1</source>
             <translation>Iz %1</translation>
         </message>
+        <message>
+            <source>Clear</source>
+            <translation>Počisti</translation>
+        </message>
     </context>
     <context>
         <name>WildOSPage</name>

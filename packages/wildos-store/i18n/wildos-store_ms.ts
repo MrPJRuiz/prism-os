@@ -2187,6 +2187,10 @@ Kekalkan semua yang anda lakukan.</translation>
             <source>From %1</source>
             <translation>Daripada %1</translation>
         </message>
+        <message>
+            <source>Clear</source>
+            <translation>Kosongkan</translation>
+        </message>
     </context>
     <context>
         <name>WildOSPage</name>

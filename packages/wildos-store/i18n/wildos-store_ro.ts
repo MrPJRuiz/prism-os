@@ -2187,6 +2187,10 @@ Păstrați tot ce faceți.</translation>
             <source>From %1</source>
             <translation>Din %1</translation>
         </message>
+        <message>
+            <source>Clear</source>
+            <translation>Golire</translation>
+        </message>
     </context>
     <context>
         <name>WildOSPage</name>
