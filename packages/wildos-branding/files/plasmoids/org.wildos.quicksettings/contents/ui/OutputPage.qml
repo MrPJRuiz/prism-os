@@ -6,8 +6,9 @@ import QtQuick.Templates as T
 import WildOS.UI as UI
 
 // Where sound plays: the speakers, headphones and screens that are plugged
-// in or connected. Choosing one makes it the output for everything, as the
-// tray button's own menu does.
+// in or connected, also those on another profile of a sound card, as
+// Settings > Sound lists them. Choosing one makes it the output for
+// everything, as the tray button's own menu does.
 FocusScope {
     id: page
 
@@ -46,22 +47,23 @@ FocusScope {
                 clip: true
                 spacing: 4
                 visible: count > 0
-                model: page.audio ? page.audio.outputModel : null
+                model: page.audio ? page.audio.outputList : []
                 boundsBehavior: Flickable.StopAtBounds
                 T.ScrollBar.vertical: UI.ScrollBar {}
 
                 delegate: ListRow {
                     id: row
 
-                    required property var model
+                    required property var modelData
+                    readonly property var device: modelData.device
                     // PulseAudio's word for the kind of device: "headphone",
                     // "headset", "speaker" and so on, when it knows.
-                    readonly property string form: String(model.PulseObject && model.PulseObject.formFactor || "")
+                    readonly property string form: String(device && device.formFactor || "")
 
                     width: ListView.view.width - 8
-                    title: model.Description
-                    active: model.Default
-                    subtitle: model.Default ? qsTr("Current output") : ""
+                    title: modelData.name
+                    active: device !== null && device.default
+                    subtitle: active ? qsTr("Current output") : ""
                     icon: Component {
                         UI.Glyph {
                             path: row.form.indexOf("head") === 0 ? Icons.headphones : Icons.speaker + Icons.waveNear + Icons.waveFar
@@ -70,7 +72,7 @@ FocusScope {
                         }
                     }
 
-                    onClicked: model.PulseObject.default = true
+                    onClicked: page.audio.choose(modelData)
                 }
             }
 

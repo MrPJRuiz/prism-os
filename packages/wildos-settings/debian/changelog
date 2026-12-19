@@ -1,3 +1,11 @@
+wildos-settings (0.1.266) trixie; urgency=medium
+
+  * Sound finds the outputs on another profile of a sound card with the
+    same code as the taskbar's sound flyout, so both list the same ones
+    (#309).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 09:59:15 +0000
+
 wildos-settings (0.1.265) trixie; urgency=medium
 
   * Printing a Protect this PC recovery key shows a live preview of the

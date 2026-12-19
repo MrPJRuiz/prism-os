@@ -120,12 +120,12 @@ MouseArea {
     // Sound settings.
     function soundEntries(): var {
         const entries = [];
-        const outputs = showVolume ? quick.audio.outputs() : [];
+        const outputs = showVolume ? quick.audio.outputList : [];
         if (outputs.length > 0) {
             entries.push({ text: qsTr("Output"), icon: "menu-output", submenuWidth: 220, submenu: outputs.map(output => ({
                 text: output.name,
-                checked: output.current,
-                run: () => output.device.default = true
+                checked: output.device !== null && output.device.default,
+                run: () => quick.audio.choose(output)
             })) });
             entries.push({ separator: true });
         }

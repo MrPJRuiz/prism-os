@@ -1,6 +1,7 @@
 import QtQuick
 import org.kde.plasma.private.volume
 import org.kde.plasma.plasma5support as P5Support
+import WildOS.UI as UI
 
 // Output volume through plasma-pa, on whichever device Plasma treats as the
 // preferred output, exactly as the stock volume applet does.
@@ -63,34 +64,85 @@ QtObject {
         }
     }
 
-    // The output devices that are plugged in, for the flyout's Sound output
-    // page and the tray menu's Output list.
+    // The output devices that are plugged in.
     readonly property var outputModel: PulseObjectFilterModel {
         filterOutInactiveDevices: true
         filterVirtualDevices: true
         sourceModel: SinkModel {}
     }
 
-    // The same devices as { name, current, device }; choosing one makes it
-    // the default, as the stock volume applet does.
     readonly property Instantiator outputDevices: Instantiator {
         model: audio.outputModel
         delegate: QtObject {
             required property var model
-            readonly property string name: model.Description
-            readonly property bool current: model.Default
             readonly property var device: model.PulseObject
         }
+        onObjectAdded: audio.collectOutputs()
+        onObjectRemoved: audio.collectOutputs()
     }
 
-    function outputs(): var {
+    property var sinks: []
+
+    function collectOutputs(): void {
         const list = [];
         for (let i = 0; i < outputDevices.count; ++i) {
             const output = outputDevices.objectAt(i);
             if (output && output.device && output.device.name !== "auto_null") {
-                list.push(output);
+                list.push(output.device);
             }
         }
-        return list;
+        sinks = list;
+        if (UI.SoundOutputs.followSwitch(pendingSwitch, sinks)) {
+            pendingSwitch = null;
+        }
+    }
+
+    // The sound cards, for the outputs they have on another profile.
+    readonly property Instantiator cardObjects: Instantiator {
+        model: CardModel {}
+        delegate: QtObject {
+            required property var model
+            readonly property var card: model.PulseObject
+        }
+        onObjectAdded: audio.collectCards()
+        onObjectRemoved: audio.collectCards()
+    }
+
+    property var cards: []
+
+    function collectCards(): void {
+        const list = [];
+        for (let i = 0; i < cardObjects.count; ++i) {
+            const o = cardObjects.objectAt(i);
+            if (o && o.card) {
+                list.push(o.card);
+            }
+        }
+        cards = list;
+    }
+
+    // Every output as { name, device, card, position }: the ones playing
+    // or ready to, then the ones on another profile of a sound card (a
+    // screen's HDMI beside the line out), named as they will be once they
+    // play, as Windows lists every output device and Settings > Sound does.
+    // device is null for those until they are picked.
+    readonly property var outputList: sinks.map(device => ({ name: device.description, device: device, card: null, position: -1 }))
+        .concat(UI.SoundOutputs.idleOutputs(cards).map(o => ({ name: o.name, device: null, card: o.card, position: o.position })))
+
+    // Where a profile switch is heading, so the output it brings becomes
+    // the default once PipeWire has made it.
+    property var pendingSwitch: null
+
+    // Plays through an output; one on another profile switches its card
+    // over first, keeping the microphone and preferring stereo.
+    function choose(output: var): void {
+        if (output.device) {
+            output.device.default = true;
+            return;
+        }
+        const pending = UI.SoundOutputs.switchProfile(output.card, output.position, sinks);
+        if (pending) {
+            pendingSwitch = pending;
+        }
     }
 }

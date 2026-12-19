@@ -1,3 +1,13 @@
+wildos-branding (0.1.248) trixie; urgency=medium
+
+  * The taskbar's sound output list, in the flyout and the right-click
+    menu, lists every output the PC has, as Settings > Sound does: also
+    a screen's HDMI next to the line out on the same sound card. Picking
+    one switches the card over, keeping the microphone, and plays through
+    it (#309).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 09:59:15 +0000
+
 wildos-branding (0.1.247) trixie; urgency=medium
 
   * Keyboards and mice work through a USB hub. Many USB 2.0 hubs,
