@@ -14,6 +14,7 @@
 #include <algorithm>
 #include <memory>
 
+#include <glib.h>
 #include <unistd.h>
 
 namespace
@@ -110,6 +111,33 @@ bool listsBehind(const FlatpakUpdates::Installation &installation)
         || QDateTime::currentMSecsSinceEpoch() - fetched >= 6 * 3600 * 1000;
 }
 
+// The image an app from an OCI source (one added with an oci+https address)
+// was installed from, or empty. Such a source lists each app by its image,
+// while what is installed is a commit flatpak made from it, so remote-ls
+// --updates lists every one of them as having an update for good, though
+// flatpak update, the Store and Flatpak itself see nothing to install.
+QString deployedAltId(const QString &folder, const QString &ref)
+{
+    QFile file(folder + QLatin1Char('/') + ref + QStringLiteral("/active/deploy"));
+    if (!file.open(QIODevice::ReadOnly)) {
+        return {};
+    }
+    const QByteArray data = file.readAll();
+    GBytes *bytes = g_bytes_new(data.constData(), gsize(data.size()));
+    GVariant *deploy = g_variant_ref_sink(g_variant_new_from_bytes(G_VARIANT_TYPE("(ssasta{sv})"), bytes, FALSE));
+    g_bytes_unref(bytes);
+    GVariant *metadata = g_variant_get_child_value(deploy, 4);
+    gchar *altId = nullptr;
+    QString out;
+    if (g_variant_lookup(metadata, "alt-id", "s", &altId)) {
+        out = QString::fromUtf8(altId);
+        g_free(altId);
+    }
+    g_variant_unref(metadata);
+    g_variant_unref(deploy);
+    return out;
+}
+
 QStringList outputLines(QProcess *process)
 {
     QStringList out;
@@ -160,16 +188,21 @@ void listInstallation(QObject *context, const FlatpakUpdates::Installation &inst
         pending->left = names.size();
         const QList<QRegularExpression> masks = flatpakMasks(installation.folder + QStringLiteral("/repo"));
         const QStringList base{QStringLiteral("remote-ls"), installation.option, QStringLiteral("--updates"), QStringLiteral("--app"),
-                               QStringLiteral("--columns=ref")};
-        auto take = [pending, masks, done](const QStringList &lines) {
-            for (const QString &ref : lines) {
+                               QStringLiteral("--columns=ref,commit")};
+        const QString folder = installation.folder;
+        auto take = [pending, masks, folder, done](const QStringList &lines) {
+            for (const QString &line : lines) {
+                const QString ref = line.section(QLatin1Char('\t'), 0, 0).trimmed();
+                // flatpak shows the first 12 characters of the commit.
+                const QString commit = line.section(QLatin1Char('\t'), 1, 1).trimmed();
                 const QString id = ref.section(QLatin1Char('/'), 1, 1);
                 const bool masked = std::any_of(masks.cbegin(), masks.cend(), [&ref](const QRegularExpression &m) {
                     return m.match(ref).hasMatch();
                 });
-                if (!id.isEmpty() && !masked) {
-                    pending->apps.insert(id);
+                if (id.isEmpty() || masked || (!commit.isEmpty() && deployedAltId(folder, ref).startsWith(commit))) {
+                    continue;
                 }
+                pending->apps.insert(id);
             }
             if (--pending->left == 0) {
                 done(true, pending->apps);

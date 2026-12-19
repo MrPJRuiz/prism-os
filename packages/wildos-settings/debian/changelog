@@ -1,3 +1,14 @@
+wildos-settings (0.1.271) trixie; urgency=medium
+
+  * Settings > Updates no longer lists an app from a source added with an
+    oci+https address, such as ArtCraft's, as waiting for an update that
+    installing never clears (#342). flatpak remote-ls --updates lists every
+    such app, as it compares the image the source lists with the commit
+    flatpak made from it; apps whose installed image is the one listed are
+    now left out, as flatpak update and the Store do.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 20:39:32 +0000
+
 wildos-settings (0.1.270) trixie; urgency=medium
 
   * When NVIDIA's driver cannot load at start-up (#339), most often because

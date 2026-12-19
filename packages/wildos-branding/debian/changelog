@@ -1,3 +1,15 @@
+wildos-branding (0.1.254) trixie; urgency=medium
+
+  * The taskbar's Updates icon no longer says an update is waiting for good
+    when an app came from a source added with an oci+https address, such as
+    ArtCraft's (#342). flatpak remote-ls --updates lists every such app as
+    having an update, as it compares the image the source lists with the
+    commit flatpak made from it, while flatpak update and the Store see
+    nothing to install. Apps whose installed image is the one listed are
+    now left out of the count.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 20:39:32 +0000
+
 wildos-branding (0.1.253) trixie; urgency=medium
 
   * The start-up menu and boot animation stay sharp after a start-up where
