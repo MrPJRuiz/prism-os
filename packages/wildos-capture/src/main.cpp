@@ -78,8 +78,10 @@ int main(int argc, char *argv[])
     KDBusService service(KDBusService::Unique);
 
     CaptureApp capture;
-    QObject::connect(&service, &KDBusService::activateRequested, &capture, [&capture](const QStringList &arguments, const QString &) {
-        capture.handle(arguments);
+    QObject::connect(&service, &KDBusService::activateRequested, &capture, [&capture](const QStringList &arguments, const QString &workingDirectory) {
+        if (!capture.handOffAfterUpdate(arguments, workingDirectory)) {
+            capture.handle(arguments);
+        }
     });
 
     // Declared before the engine, which only borrows it.

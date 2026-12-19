@@ -103,6 +103,9 @@ QImage Grabber::callKWin(const QString &method, const QVariantList &arguments)
 
 QHash<QString, QImage> Grabber::grabScreens(bool includePointer)
 {
+    // Asked afresh each time: a refusal can pass, as when KWin had not yet
+    // read the new Capture's desktop file, and this process can live on.
+    m_kwinWorks = true;
     QHash<QString, QImage> images;
     const QVariantMap options{
         {QStringLiteral("include-cursor"), includePointer},
@@ -125,6 +128,7 @@ QHash<QString, QImage> Grabber::grabScreens(bool includePointer)
 
 QImage Grabber::grabWindow(const QString &id, bool includePointer)
 {
+    m_kwinWorks = true;
     const QVariantMap options{
         {QStringLiteral("include-cursor"), includePointer},
         {QStringLiteral("include-decoration"), true},
@@ -136,6 +140,7 @@ QImage Grabber::grabWindow(const QString &id, bool includePointer)
 
 QImage Grabber::grabActiveWindow()
 {
+    m_kwinWorks = true;
     const QVariantMap options{
         {QStringLiteral("include-cursor"), false},
         {QStringLiteral("include-decoration"), true},

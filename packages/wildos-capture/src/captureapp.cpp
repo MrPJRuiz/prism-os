@@ -26,6 +26,7 @@
 #include <QMimeData>
 #include <QPainter>
 #include <QPainterPath>
+#include <QProcess>
 #include <QScreen>
 #include <QStandardPaths>
 #include <QWindow>
@@ -336,6 +337,35 @@ void CaptureApp::setMessage(const QString &message)
 {
     m_message = message;
     Q_EMIT messageChanged();
+}
+
+bool CaptureApp::handOffAfterUpdate(const QStringList &arguments, const QString &workingDirectory)
+{
+    // KWin finds which app is asking from /proc/<pid>/exe, which reads
+    // "<path> (deleted)" once the package has replaced the file, and then
+    // refuses every screenshot until this copy ends. Notifications and
+    // open editors keep it running, so without this only signing out
+    // ended it.
+    static const QString deleted = QStringLiteral(" (deleted)");
+    const QString exe = QFileInfo(QStringLiteral("/proc/self/exe")).symLinkTarget();
+    if (!exe.endsWith(deleted)) {
+        return false;
+    }
+    // The shortcut again ends a recording or belongs to the toolbar that
+    // is already up, and only this copy can do those.
+    if (m_recorder->recording() || m_selecting || m_countdown > 0) {
+        return false;
+    }
+    // The name goes first, so the new copy becomes the one that answers
+    // the shortcuts rather than handing them straight back here. This copy
+    // stays only for its notifications and windows.
+    QDBusConnection::sessionBus().unregisterService(QStringLiteral("org.wildos.screenshot"));
+    const QString program = exe.chopped(deleted.size());
+    if (!QProcess::startDetached(program, arguments.mid(1), workingDirectory)) {
+        QProcess::startDetached(QStringLiteral("wildos-screenshot"), arguments.mid(1), workingDirectory);
+    }
+    quitWhenIdle();
+    return true;
 }
 
 void CaptureApp::handle(const QStringList &arguments)

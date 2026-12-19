@@ -107,6 +107,10 @@ public:
     // --full-screen, --mode <name>, --edit <file>, --to <file>,
     // --record-to <stem>.
     void handle(const QStringList &arguments);
+    // After an update has replaced the program on disk, KWin no longer
+    // trusts this running copy to take screenshots, so a second launch
+    // starts the new program instead. True when it was handed over.
+    bool handOffAfterUpdate(const QStringList &arguments, const QString &workingDirectory);
 
     // The overlay's choices, in each screen's own logical coordinates.
     Q_INVOKABLE void cancel();

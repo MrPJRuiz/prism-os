@@ -1,3 +1,15 @@
+wildos-capture (0.1.27) trixie; urgency=medium
+
+  * Capture works straight after an update, with no need to sign out and
+    back in. A copy of Capture still running from before the update,
+    kept open by a notification or an editor window, hands each new
+    Print Screen to the updated program, since KWin will not take
+    screenshots for a program that has been replaced on disk (#315).
+  * A screenshot refused once by KWin is asked for again next time
+    instead of failing until Capture closes.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 11:45:34 +0000
+
 wildos-capture (0.1.26) trixie; urgency=medium
 
   * Translations for the newest strings in all 43 languages.
