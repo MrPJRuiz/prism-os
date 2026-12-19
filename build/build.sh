@@ -111,6 +111,11 @@ log "Wild OS $VERSION"
 rm -rf "$WORK/pkgsrc" "$WORK/repo" "$WORK/rootfs" "$WORK/iso"
 mkdir -p "$WORK/pkgsrc" "$WORK/repo" "$WORK/iso" "$CACHE" "$OUT"
 
+# A pinned or default app that no package brings is otherwise only noticed
+# by someone missing it from Start on a new PC. Seconds, so every build runs
+# it, --packages ones too; the image is checked again once it is put together.
+python3 "$SRC/tools/check-apps.py"
+
 log "Building Wild OS packages"
 cp -r "$SRC/packages/." "$WORK/pkgsrc/"
 # Artwork has one master copy at the repo root; packages that ship it build
@@ -2228,6 +2233,11 @@ if [ ! -s "$ROOTFS/etc/os-release" ]; then
     echo "ERROR: rootfs has no os-release; wildos-base did not install correctly" >&2
     exit 1
 fi
+
+# Every pinned and default app is really in the image, starts a program that
+# is there, and survives the installer removing the live-session packages.
+log "Checking the apps Wild OS comes with"
+python3 "$SRC/tools/check-apps.py" --rootfs "$ROOTFS" --packages "$PACKAGES"
 
 # The installer adds exactly one GRUB integration package to the target. If the
 # image already has one, the pool's version would conflict with it.
