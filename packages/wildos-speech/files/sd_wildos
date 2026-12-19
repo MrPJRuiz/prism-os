@@ -68,13 +68,27 @@ def read_block():
     return lines
 
 
+class Job:
+    """One message being spoken: its player, and whether Speech Dispatcher
+    has been told it ended, which it must hear exactly once."""
+
+    def __init__(self, rid, player):
+        self.rid = rid
+        self.player = player
+        self.worker = None
+        self.stopped = False
+        self.reported = False
+
+
 class Speaker:
+    """Kokoro's side. One thread reads the worker's audio for every message,
+    so frames are never split between readers when a message is stopped and
+    the next one starts before the worker has caught up."""
+
     def __init__(self):
         self.worker = None
-        self.player = None
         self.next_id = 0
-        self.current = None
-        self.stop_event = None
+        self.job = None
         self.lock = threading.Lock()
 
     def _worker(self):
@@ -84,77 +98,98 @@ class Speaker:
                 [python, '-I', os.path.join(layout.LIB, 'worker.py')],
                 stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                 cwd=layout.LIB)
+            threading.Thread(target=self._read, args=(self.worker,), daemon=True).start()
         return self.worker
+
+    def _report(self, job, event):
+        """Tells Speech Dispatcher the message ended or stopped, once."""
+        with self.lock:
+            if job.reported:
+                return
+            job.reported = True
+            if self.job is job:
+                self.job = None
+            # Sent under the lock so a stop and a natural end can never both
+            # reach Speech Dispatcher, nor arrive after the next message began.
+            send(event)
 
     def speak(self, text, name, rate):
         voice, lang = voices[name][0], voices[name][1].lower()
         # -100 is silent and 100 full, in a straight line between, as
         # eSpeak NG's module and the apps that set a volume take it.
         volume = max(-100, min(100, int(settings['volume'] if settings['volume'] is not None else 100)))
+        self.stop()
         self.next_id += 1
         rid = self.next_id
-        worker = self._worker()
+        player = subprocess.Popen(PLAYER, stdin=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        job = Job(rid, player)
+        with self.lock:
+            self.job = job
+        send('701 BEGIN')
         request = {'id': rid, 'text': text, 'voice': voice, 'lang': lang,
                    'speed': 2 ** (rate / 100), 'volume': (100 + volume) / 200}
-        worker.stdin.write((json.dumps(request) + '\n').encode())
-        worker.stdin.flush()
-        stop = threading.Event()
-        with self.lock:
-            self.current, self.stop_event = rid, stop
-        threading.Thread(target=self._play, args=(worker, rid, stop), daemon=True).start()
-
-    def _play(self, worker, rid, stop):
-        send('701 BEGIN')
-        player = subprocess.Popen(PLAYER, stdin=subprocess.PIPE, stderr=subprocess.DEVNULL)
-        with self.lock:
-            self.player = player
-        failed = False
         try:
-            while True:
-                head = worker.stdout.read(8)
-                if len(head) < 8:
-                    failed = True
+            worker = job.worker = self._worker()
+            worker.stdin.write((json.dumps(request) + '\n').encode())
+            worker.stdin.flush()
+        except (BrokenPipeError, OSError):
+            self._finish(job, failed=True)
+
+    def _read(self, worker):
+        """Every frame the worker sends, handed to the message it belongs to.
+        Frames for a message that was stopped are dropped."""
+        while True:
+            head = worker.stdout.read(8)
+            if len(head) < 8:
+                break
+            got, count = struct.unpack('<II', head)
+            data = b''
+            if count not in (0, FAILED):
+                data = worker.stdout.read(count)
+                if len(data) < count:
                     break
-                got, count = struct.unpack('<II', head)
-                if count == FAILED:
-                    failed = got == rid
-                    if got == rid:
-                        break
-                    continue
-                data = worker.stdout.read(count) if count else b''
-                if got != rid:
-                    continue
-                if not count:
-                    break
-                if not stop.is_set():
-                    try:
-                        player.stdin.write(data)
-                    except BrokenPipeError:
-                        pass
-        finally:
-            try:
-                player.stdin.close()
-            except BrokenPipeError:
-                pass
-            player.wait()
             with self.lock:
-                self.player = None
-                if self.current == rid:
-                    self.current = None
-            send('703 STOP' if stop.is_set() or failed else '702 END')
+                job = self.job if self.job is not None and self.job.rid == got else None
+            if job is None:
+                continue
+            if count in (0, FAILED):
+                threading.Thread(target=self._finish, args=(job, count == FAILED), daemon=True).start()
+            elif not job.stopped:
+                try:
+                    job.player.stdin.write(data)
+                except (BrokenPipeError, OSError, ValueError):
+                    pass
+        # The worker is gone: what it was saying for this message will not
+        # come. A message already given to a newer worker is left alone.
+        with self.lock:
+            job = self.job if self.job is not None and self.job.worker is worker else None
+        if job is not None:
+            self._finish(job, failed=True)
+
+    def _finish(self, job, failed=False):
+        """The audio is all with the player: wait for it to be heard, then
+        report the end."""
+        try:
+            job.player.stdin.close()
+        except (BrokenPipeError, OSError):
+            pass
+        job.player.wait()
+        self._report(job, '703 STOP' if failed or job.stopped else '702 END')
 
     def stop(self):
         with self.lock:
-            rid, event, player = self.current, self.stop_event, self.player
-        if rid is None:
+            job = self.job
+        if job is None:
             return
-        event.set()
-        if player:
-            player.kill()
+        job.stopped = True
+        # Silence at once, and say so at once: Speech Dispatcher waits for
+        # this before anything else is spoken.
+        job.player.kill()
+        self._report(job, '703 STOP')
         try:
-            self.worker.stdin.write((json.dumps({'cancel': rid}) + '\n').encode())
+            self.worker.stdin.write((json.dumps({'cancel': job.rid}) + '\n').encode())
             self.worker.stdin.flush()
-        except (BrokenPipeError, AttributeError):
+        except (BrokenPipeError, OSError, AttributeError):
             pass
 
     def quit(self):

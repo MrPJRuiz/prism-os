@@ -71,17 +71,27 @@ def main():
         if msg is None:
             return
         rid = msg['id']
+
+        def wanted():
+            with lock:
+                return rid not in cancelled
+
         try:
             first = True
-            for audio in engine.speak(msg['text'], msg['voice'], msg['lang'], msg.get('speed', 1.0)):
-                with lock:
-                    if rid in cancelled:
+            # Checked before each sentence is made as well as after: a
+            # message stopped while it waited behind another is never made
+            # at all, so stopping and starting again quickly leaves no queue.
+            if wanted():
+                for audio in engine.speak(msg['text'], msg['voice'], msg['lang'], msg.get('speed', 1.0)):
+                    if not wanted():
                         break
-                pcm = (np.clip(audio * msg.get('volume', 1.0), -1, 1) * 32767).astype('<i2').tobytes()
-                if not first:
-                    send(rid, gap)
-                send(rid, pcm)
-                first = False
+                    pcm = (np.clip(audio * msg.get('volume', 1.0), -1, 1) * 32767).astype('<i2').tobytes()
+                    if not first:
+                        send(rid, gap)
+                    send(rid, pcm)
+                    first = False
+                    if not wanted():
+                        break
             send(rid)
         except Exception as error:  # a bad request must not take the worker down
             print(f'wildos-speech: {error}', file=sys.stderr)
