@@ -78,6 +78,7 @@ Item {
             });
         }
         list.push({ separator: true });
+        list.push({ text: qsTr("Print"), icon: "printer", shortcut: qsTr("Ctrl+Shift+P"), enabled: root.tab !== null && !root.tab.isSettings, run: () => host.print() });
         list.push({ text: qsTr("Settings"), icon: "cog", shortcut: qsTr("Ctrl+,"), run: () => host.openSettings() });
         list.push({ text: qsTr("New window"), icon: "new-window", shortcut: qsTr("Ctrl+Shift+N"), run: () => host.newWindow() });
         return list;
@@ -119,6 +120,7 @@ Item {
             }
             entries.push({ text: qsTr("Copy"), icon: "copy", shortcut: qsTr("Ctrl+Shift+C"), enabled: hasSelection, run: () => host.copy() });
             entries.push({ text: qsTr("Paste"), icon: "paste", shortcut: qsTr("Ctrl+Shift+V"), run: () => host.paste() });
+            entries.push({ text: hasSelection ? qsTr("Print selection") : qsTr("Print"), icon: "printer", shortcut: qsTr("Ctrl+Shift+P"), run: () => host.print() });
             entries.push({ separator: true });
             entries.push({ text: qsTr("Split right"), icon: "split-right", shortcut: qsTr("Alt+Shift+="), run: () => host.split(true) });
             entries.push({ text: qsTr("Split down"), icon: "split-down", shortcut: qsTr("Alt+Shift+-"), run: () => host.split(false) });

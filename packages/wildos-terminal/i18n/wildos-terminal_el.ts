@@ -228,6 +228,18 @@
             <source>Paste anyway</source>
             <translation>Επικόλληση ούτως ή άλλως</translation>
         </message>
+        <message>
+            <source>Print</source>
+            <translation>Εκτύπωση</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+P</source>
+            <translation>Ctrl+Shift+P</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>Εκτύπωση επιλογής</translation>
+        </message>
     </context>
     <context>
         <name>Config</name>
@@ -422,6 +434,147 @@
             <source>to</source>
             <comment>a range of keys like 1 to 9</comment>
             <translation>έως</translation>
+        </message>
+        <message>
+            <source>Print the selection, or everything</source>
+            <translation>Εκτύπωση της επιλογής ή όλων</translation>
+        </message>
+    </context>
+    <context>
+        <name>PrintDialog</name>
+        <message>
+            <source>Print</source>
+            <translation>Εκτύπωση</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation>Εκτυπωτής</translation>
+        </message>
+        <message>
+            <source>Copies</source>
+            <translation>Αντίγραφα</translation>
+        </message>
+        <message>
+            <source>Portrait</source>
+            <translation>Κατακόρυφος προσανατολισμός</translation>
+        </message>
+        <message>
+            <source>Landscape</source>
+            <translation>Οριζόντιος προσανατολισμός</translation>
+        </message>
+        <message>
+            <source>Orientation</source>
+            <translation>Προσανατολισμός</translation>
+        </message>
+        <message>
+            <source>All pages</source>
+            <translation>Όλες οι σελίδες</translation>
+        </message>
+        <message>
+            <source>Custom range</source>
+            <translation>Προσαρμοσμένη περιοχή</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Σελίδες</translation>
+        </message>
+        <message>
+            <source>For example 1-3, 5</source>
+            <translation>Για παράδειγμα 1-3, 5</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Έγχρωμο</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>Ασπρόμαυρο</translation>
+        </message>
+        <message>
+            <source>Colour mode</source>
+            <translation>Λειτουργία χρώματος</translation>
+        </message>
+        <message>
+            <source>Paper size</source>
+            <translation>Μέγεθος χαρτιού</translation>
+        </message>
+        <message>
+            <source>Print on one side</source>
+            <translation>Εκτύπωση στη μία όψη</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on long edge</source>
+            <translation>Και στις δύο όψεις, αναστροφή στη μεγάλη πλευρά</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on short edge</source>
+            <translation>Και στις δύο όψεις, αναστροφή στη μικρή πλευρά</translation>
+        </message>
+        <message>
+            <source>Print on both sides</source>
+            <translation>Εκτύπωση και στις δύο όψεις</translation>
+        </message>
+        <message>
+            <source>More settings</source>
+            <translation>Περισσότερες ρυθμίσεις</translation>
+        </message>
+        <message>
+            <source>Previous page</source>
+            <translation>Προηγούμενη σελίδα</translation>
+        </message>
+        <message>
+            <source>Next page</source>
+            <translation>Επόμενη σελίδα</translation>
+        </message>
+        <message>
+            <source>Save as PDF</source>
+            <translation>Αποθήκευση ως PDF</translation>
+        </message>
+        <message>
+            <source>More sizes</source>
+            <translation>Περισσότερα μεγέθη</translation>
+        </message>
+        <message>
+            <source>This document has 1 page.</source>
+            <translation>Αυτό το έγγραφο έχει 1 σελίδα.</translation>
+        </message>
+        <message>
+            <source>Type page numbers from 1 to %1, like 1-3, 5</source>
+            <translation>Πληκτρολογήστε αριθμούς σελίδων από 1 έως %1, για παράδειγμα 1-3, 5</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 από %2</translation>
+        </message>
+        <message>
+            <source>1 page</source>
+            <translation>1 σελίδα</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n pages</source>
+            <translation>
+                <numerusform>%n σελίδα</numerusform>
+                <numerusform>%n σελίδες</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 sheet of paper</source>
+            <translation>1 φύλλο χαρτιού</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n sheets of paper</source>
+            <translation>
+                <numerusform>%n φύλλο χαρτιού</numerusform>
+                <numerusform>%n φύλλα χαρτιού</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Document</source>
+            <translation>Έγγραφο</translation>
+        </message>
+        <message>
+            <source>PDF document (*.pdf)</source>
+            <translation>Έγγραφο PDF (*.pdf)</translation>
         </message>
     </context>
     <context>
@@ -636,6 +789,14 @@
         <message>
             <source>Terminal</source>
             <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>Εκτύπωση επιλογής</translation>
+        </message>
+        <message>
+            <source>Print %1</source>
+            <translation>Εκτύπωση του %1</translation>
         </message>
     </context>
     <context>

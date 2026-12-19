@@ -228,6 +228,18 @@
             <source>Paste anyway</source>
             <translation>Klistra in ändå</translation>
         </message>
+        <message>
+            <source>Print</source>
+            <translation>Skriv ut</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+P</source>
+            <translation>Ctrl+Skift+P</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>Skriv ut markering</translation>
+        </message>
     </context>
     <context>
         <name>Config</name>
@@ -422,6 +434,147 @@
             <source>to</source>
             <comment>a range of keys like 1 to 9</comment>
             <translation>till</translation>
+        </message>
+        <message>
+            <source>Print the selection, or everything</source>
+            <translation>Skriv ut markeringen eller allt</translation>
+        </message>
+    </context>
+    <context>
+        <name>PrintDialog</name>
+        <message>
+            <source>Print</source>
+            <translation>Skriv ut</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation>Skrivare</translation>
+        </message>
+        <message>
+            <source>Copies</source>
+            <translation>Kopior</translation>
+        </message>
+        <message>
+            <source>Portrait</source>
+            <translation>Stående</translation>
+        </message>
+        <message>
+            <source>Landscape</source>
+            <translation>Liggande</translation>
+        </message>
+        <message>
+            <source>Orientation</source>
+            <translation>Orientering</translation>
+        </message>
+        <message>
+            <source>All pages</source>
+            <translation>Alla sidor</translation>
+        </message>
+        <message>
+            <source>Custom range</source>
+            <translation>Anpassat intervall</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Sidor</translation>
+        </message>
+        <message>
+            <source>For example 1-3, 5</source>
+            <translation>Till exempel 1-3, 5</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Färg</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>Svartvitt</translation>
+        </message>
+        <message>
+            <source>Colour mode</source>
+            <translation>Färgläge</translation>
+        </message>
+        <message>
+            <source>Paper size</source>
+            <translation>Pappersstorlek</translation>
+        </message>
+        <message>
+            <source>Print on one side</source>
+            <translation>Skriv ut på en sida</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on long edge</source>
+            <translation>Båda sidor, vänd längs långsidan</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on short edge</source>
+            <translation>Båda sidor, vänd längs kortsidan</translation>
+        </message>
+        <message>
+            <source>Print on both sides</source>
+            <translation>Skriv ut på båda sidor</translation>
+        </message>
+        <message>
+            <source>More settings</source>
+            <translation>Fler inställningar</translation>
+        </message>
+        <message>
+            <source>Previous page</source>
+            <translation>Föregående sida</translation>
+        </message>
+        <message>
+            <source>Next page</source>
+            <translation>Nästa sida</translation>
+        </message>
+        <message>
+            <source>Save as PDF</source>
+            <translation>Spara som PDF</translation>
+        </message>
+        <message>
+            <source>More sizes</source>
+            <translation>Fler storlekar</translation>
+        </message>
+        <message>
+            <source>This document has 1 page.</source>
+            <translation>Det här dokumentet har 1 sida.</translation>
+        </message>
+        <message>
+            <source>Type page numbers from 1 to %1, like 1-3, 5</source>
+            <translation>Skriv sidnummer från 1 till %1, till exempel 1-3, 5</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 av %2</translation>
+        </message>
+        <message>
+            <source>1 page</source>
+            <translation>1 sida</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n pages</source>
+            <translation>
+                <numerusform>%n sida</numerusform>
+                <numerusform>%n sidor</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 sheet of paper</source>
+            <translation>1 pappersark</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n sheets of paper</source>
+            <translation>
+                <numerusform>%n pappersark</numerusform>
+                <numerusform>%n pappersark</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Document</source>
+            <translation>Dokument</translation>
+        </message>
+        <message>
+            <source>PDF document (*.pdf)</source>
+            <translation>PDF-dokument (*.pdf)</translation>
         </message>
     </context>
     <context>
@@ -636,6 +789,14 @@
         <message>
             <source>Terminal</source>
             <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>Skriv ut markering</translation>
+        </message>
+        <message>
+            <source>Print %1</source>
+            <translation>Skriv ut %1</translation>
         </message>
     </context>
     <context>

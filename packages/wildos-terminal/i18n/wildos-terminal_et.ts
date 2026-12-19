@@ -228,6 +228,18 @@
             <source>Paste anyway</source>
             <translation>Kleebi ikkagi</translation>
         </message>
+        <message>
+            <source>Print</source>
+            <translation>Prindi</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+P</source>
+            <translation>Ctrl+Tõstuklahv+P</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>Prindi valik</translation>
+        </message>
     </context>
     <context>
         <name>Config</name>
@@ -422,6 +434,147 @@
             <source>to</source>
             <comment>a range of keys like 1 to 9</comment>
             <translation>kuni</translation>
+        </message>
+        <message>
+            <source>Print the selection, or everything</source>
+            <translation>Prindi valik või kõik</translation>
+        </message>
+    </context>
+    <context>
+        <name>PrintDialog</name>
+        <message>
+            <source>Print</source>
+            <translation>Prindi</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation>Printer</translation>
+        </message>
+        <message>
+            <source>Copies</source>
+            <translation>Koopiad</translation>
+        </message>
+        <message>
+            <source>Portrait</source>
+            <translation>Vertikaalne</translation>
+        </message>
+        <message>
+            <source>Landscape</source>
+            <translation>Horisontaalne</translation>
+        </message>
+        <message>
+            <source>Orientation</source>
+            <translation>Suund</translation>
+        </message>
+        <message>
+            <source>All pages</source>
+            <translation>Kõik leheküljed</translation>
+        </message>
+        <message>
+            <source>Custom range</source>
+            <translation>Kohandatud vahemik</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Leheküljed</translation>
+        </message>
+        <message>
+            <source>For example 1-3, 5</source>
+            <translation>Näiteks 1-3, 5</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Värviline</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>Mustvalge</translation>
+        </message>
+        <message>
+            <source>Colour mode</source>
+            <translation>Värvirežiim</translation>
+        </message>
+        <message>
+            <source>Paper size</source>
+            <translation>Paberi suurus</translation>
+        </message>
+        <message>
+            <source>Print on one side</source>
+            <translation>Prindi ühele poolele</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on long edge</source>
+            <translation>Mõlemale poolele, pööra pika serva järgi</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on short edge</source>
+            <translation>Mõlemale poolele, pööra lühikese serva järgi</translation>
+        </message>
+        <message>
+            <source>Print on both sides</source>
+            <translation>Prindi mõlemale poolele</translation>
+        </message>
+        <message>
+            <source>More settings</source>
+            <translation>Rohkem sätteid</translation>
+        </message>
+        <message>
+            <source>Previous page</source>
+            <translation>Eelmine lehekülg</translation>
+        </message>
+        <message>
+            <source>Next page</source>
+            <translation>Järgmine lehekülg</translation>
+        </message>
+        <message>
+            <source>Save as PDF</source>
+            <translation>Salvesta PDF-ina</translation>
+        </message>
+        <message>
+            <source>More sizes</source>
+            <translation>Rohkem suurusi</translation>
+        </message>
+        <message>
+            <source>This document has 1 page.</source>
+            <translation>Selles dokumendis on 1 leht.</translation>
+        </message>
+        <message>
+            <source>Type page numbers from 1 to %1, like 1-3, 5</source>
+            <translation>Sisesta leheküljenumbrid vahemikus 1 kuni %1, näiteks 1-3, 5</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 / %2</translation>
+        </message>
+        <message>
+            <source>1 page</source>
+            <translation>1 leht</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n pages</source>
+            <translation>
+                <numerusform>%n leht</numerusform>
+                <numerusform>%n lehte</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 sheet of paper</source>
+            <translation>1 paberileht</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n sheets of paper</source>
+            <translation>
+                <numerusform>%n paberileht</numerusform>
+                <numerusform>%n paberilehte</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Document</source>
+            <translation>Dokument</translation>
+        </message>
+        <message>
+            <source>PDF document (*.pdf)</source>
+            <translation>PDF-dokument (*.pdf)</translation>
         </message>
     </context>
     <context>
@@ -636,6 +789,14 @@
         <message>
             <source>Terminal</source>
             <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>Prindi valik</translation>
+        </message>
+        <message>
+            <source>Print %1</source>
+            <translation>Prindi %1</translation>
         </message>
     </context>
     <context>

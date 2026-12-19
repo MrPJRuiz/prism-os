@@ -1,3 +1,12 @@
+wildos-terminal (0.1.14) trixie; urgency=medium
+
+  * Print, in the right-click menu, the tab menu and on Ctrl+Shift+P,
+    prints the selection, or everything the command wrote with all of the
+    scrollback, over as many pages as it takes, in the terminal's own font
+    through the Print dialog with its preview.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 12:00:00 +0000
+
 wildos-terminal (0.1.13) trixie; urgency=medium
 
   * When an installer opens Terminal to run its setup, the install card

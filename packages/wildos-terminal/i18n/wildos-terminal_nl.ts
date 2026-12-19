@@ -228,6 +228,18 @@
             <source>Paste anyway</source>
             <translation>Toch plakken</translation>
         </message>
+        <message>
+            <source>Print</source>
+            <translation>Afdrukken</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+P</source>
+            <translation>Ctrl+Shift+P</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>Selectie afdrukken</translation>
+        </message>
     </context>
     <context>
         <name>Config</name>
@@ -422,6 +434,147 @@
             <source>to</source>
             <comment>a range of keys like 1 to 9</comment>
             <translation>tot</translation>
+        </message>
+        <message>
+            <source>Print the selection, or everything</source>
+            <translation>Selectie of alles afdrukken</translation>
+        </message>
+    </context>
+    <context>
+        <name>PrintDialog</name>
+        <message>
+            <source>Print</source>
+            <translation>Afdrukken</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation>Printer</translation>
+        </message>
+        <message>
+            <source>Copies</source>
+            <translation>Exemplaren</translation>
+        </message>
+        <message>
+            <source>Portrait</source>
+            <translation>Staand</translation>
+        </message>
+        <message>
+            <source>Landscape</source>
+            <translation>Liggend</translation>
+        </message>
+        <message>
+            <source>Orientation</source>
+            <translation>Afbeeldingsstand</translation>
+        </message>
+        <message>
+            <source>All pages</source>
+            <translation>Alle pagina's</translation>
+        </message>
+        <message>
+            <source>Custom range</source>
+            <translation>Aangepast bereik</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Pagina's</translation>
+        </message>
+        <message>
+            <source>For example 1-3, 5</source>
+            <translation>Bijvoorbeeld 1-3, 5</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Kleur</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>Zwart-wit</translation>
+        </message>
+        <message>
+            <source>Colour mode</source>
+            <translation>Kleurmodus</translation>
+        </message>
+        <message>
+            <source>Paper size</source>
+            <translation>Papierformaat</translation>
+        </message>
+        <message>
+            <source>Print on one side</source>
+            <translation>Enkelzijdig afdrukken</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on long edge</source>
+            <translation>Beide zijden, omslaan langs lange zijde</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on short edge</source>
+            <translation>Beide zijden, omslaan langs korte zijde</translation>
+        </message>
+        <message>
+            <source>Print on both sides</source>
+            <translation>Dubbelzijdig afdrukken</translation>
+        </message>
+        <message>
+            <source>More settings</source>
+            <translation>Meer instellingen</translation>
+        </message>
+        <message>
+            <source>Previous page</source>
+            <translation>Vorige pagina</translation>
+        </message>
+        <message>
+            <source>Next page</source>
+            <translation>Volgende pagina</translation>
+        </message>
+        <message>
+            <source>Save as PDF</source>
+            <translation>Opslaan als PDF</translation>
+        </message>
+        <message>
+            <source>More sizes</source>
+            <translation>Meer formaten</translation>
+        </message>
+        <message>
+            <source>This document has 1 page.</source>
+            <translation>Dit document heeft 1 pagina.</translation>
+        </message>
+        <message>
+            <source>Type page numbers from 1 to %1, like 1-3, 5</source>
+            <translation>Typ paginanummers van 1 tot %1, zoals 1-3, 5</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 van %2</translation>
+        </message>
+        <message>
+            <source>1 page</source>
+            <translation>1 pagina</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n pages</source>
+            <translation>
+                <numerusform>%n pagina</numerusform>
+                <numerusform>%n pagina's</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 sheet of paper</source>
+            <translation>1 vel papier</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n sheets of paper</source>
+            <translation>
+                <numerusform>%n vel papier</numerusform>
+                <numerusform>%n vellen papier</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Document</source>
+            <translation>Document</translation>
+        </message>
+        <message>
+            <source>PDF document (*.pdf)</source>
+            <translation>PDF-document (*.pdf)</translation>
         </message>
     </context>
     <context>
@@ -636,6 +789,14 @@
         <message>
             <source>Terminal</source>
             <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>Selectie afdrukken</translation>
+        </message>
+        <message>
+            <source>Print %1</source>
+            <translation>%1 afdrukken</translation>
         </message>
     </context>
     <context>

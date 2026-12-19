@@ -230,6 +230,18 @@
             <source>Paste anyway</source>
             <translation>Lipire oricum</translation>
         </message>
+        <message>
+            <source>Print</source>
+            <translation>Imprimare</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+P</source>
+            <translation>Ctrl+Shift+P</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>Imprimare selecție</translation>
+        </message>
     </context>
     <context>
         <name>Config</name>
@@ -424,6 +436,149 @@
             <source>to</source>
             <comment>a range of keys like 1 to 9</comment>
             <translation>la</translation>
+        </message>
+        <message>
+            <source>Print the selection, or everything</source>
+            <translation>Imprimare selecție sau tot</translation>
+        </message>
+    </context>
+    <context>
+        <name>PrintDialog</name>
+        <message>
+            <source>Print</source>
+            <translation>Imprimare</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation>Imprimantă</translation>
+        </message>
+        <message>
+            <source>Copies</source>
+            <translation>Copii</translation>
+        </message>
+        <message>
+            <source>Portrait</source>
+            <translation>Portret</translation>
+        </message>
+        <message>
+            <source>Landscape</source>
+            <translation>Peisaj</translation>
+        </message>
+        <message>
+            <source>Orientation</source>
+            <translation>Orientare</translation>
+        </message>
+        <message>
+            <source>All pages</source>
+            <translation>Toate paginile</translation>
+        </message>
+        <message>
+            <source>Custom range</source>
+            <translation>Interval particularizat</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Pagini</translation>
+        </message>
+        <message>
+            <source>For example 1-3, 5</source>
+            <translation>De exemplu, 1-3, 5</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Color</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>Alb-negru</translation>
+        </message>
+        <message>
+            <source>Colour mode</source>
+            <translation>Mod culoare</translation>
+        </message>
+        <message>
+            <source>Paper size</source>
+            <translation>Dimensiune hârtie</translation>
+        </message>
+        <message>
+            <source>Print on one side</source>
+            <translation>Imprimare pe o singură față</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on long edge</source>
+            <translation>Ambele fețe, întoarcere pe muchia lungă</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on short edge</source>
+            <translation>Ambele fețe, întoarcere pe muchia scurtă</translation>
+        </message>
+        <message>
+            <source>Print on both sides</source>
+            <translation>Imprimare pe ambele fețe</translation>
+        </message>
+        <message>
+            <source>More settings</source>
+            <translation>Mai multe setări</translation>
+        </message>
+        <message>
+            <source>Previous page</source>
+            <translation>Pagina anterioară</translation>
+        </message>
+        <message>
+            <source>Next page</source>
+            <translation>Pagina următoare</translation>
+        </message>
+        <message>
+            <source>Save as PDF</source>
+            <translation>Salvare ca PDF</translation>
+        </message>
+        <message>
+            <source>More sizes</source>
+            <translation>Mai multe dimensiuni</translation>
+        </message>
+        <message>
+            <source>This document has 1 page.</source>
+            <translation>Acest document are 1 pagină.</translation>
+        </message>
+        <message>
+            <source>Type page numbers from 1 to %1, like 1-3, 5</source>
+            <translation>Tastați numerele paginilor de la 1 la %1, de exemplu 1-3, 5</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 din %2</translation>
+        </message>
+        <message>
+            <source>1 page</source>
+            <translation>1 pagină</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n pages</source>
+            <translation>
+                <numerusform>%n pagină</numerusform>
+                <numerusform>%n pagini</numerusform>
+                <numerusform>%n de pagini</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 sheet of paper</source>
+            <translation>1 coală de hârtie</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n sheets of paper</source>
+            <translation>
+                <numerusform>%n coală de hârtie</numerusform>
+                <numerusform>%n coli de hârtie</numerusform>
+                <numerusform>%n de coli de hârtie</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Document</source>
+            <translation>Document</translation>
+        </message>
+        <message>
+            <source>PDF document (*.pdf)</source>
+            <translation>Document PDF (*.pdf)</translation>
         </message>
     </context>
     <context>
@@ -638,6 +793,14 @@
         <message>
             <source>Terminal</source>
             <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>Imprimare selecție</translation>
+        </message>
+        <message>
+            <source>Print %1</source>
+            <translation>Imprimare %1</translation>
         </message>
     </context>
     <context>

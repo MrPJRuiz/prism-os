@@ -29,6 +29,7 @@ PageScroll {
         { title: qsTr("Text"), keys: [
             [qsTr("Copy"), Config.ctrlCopyPaste ? "Ctrl+Shift+C or Ctrl+C" : "Ctrl+Shift+C"],
             [qsTr("Paste"), Config.ctrlCopyPaste ? "Ctrl+Shift+V or Ctrl+V" : "Ctrl+Shift+V"],
+            [qsTr("Print the selection, or everything"), "Ctrl+Shift+P"],
             [qsTr("Make text bigger"), "Ctrl+="],
             [qsTr("Make text smaller"), "Ctrl+-"],
             [qsTr("Reset text size"), "Ctrl+0"],

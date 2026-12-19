@@ -4,6 +4,7 @@
 #include "termlinks.h"
 
 #include <QApplication>
+#include <QBuffer>
 #include <QClipboard>
 #include <QHash>
 #include <QDesktopServices>
@@ -203,6 +204,33 @@ QString TerminalView::currentDirectory()
 bool TerminalView::hasSelection()
 {
     return !selectedText(true).isEmpty();
+}
+
+QString TerminalView::printableText()
+{
+    QString text = selectedText(true);
+    if (text.trimmed().isEmpty()) {
+        QBuffer buffer;
+        buffer.open(QIODevice::WriteOnly);
+        saveHistory(&buffer);
+        text = QString::fromUtf8(buffer.data());
+    }
+    text.remove(QLatin1Char('\r'));
+    QStringList lines = text.split(QLatin1Char('\n'));
+    for (QString &line : lines) {
+        while (!line.isEmpty() && line.back().isSpace()) {
+            line.chop(1);
+        }
+    }
+    // The rows under the prompt are blank until something is written there,
+    // and would otherwise print as most of a page of nothing.
+    while (!lines.isEmpty() && lines.last().isEmpty()) {
+        lines.removeLast();
+    }
+    while (!lines.isEmpty() && lines.first().isEmpty()) {
+        lines.removeFirst();
+    }
+    return lines.join(QLatin1Char('\n'));
 }
 
 void TerminalView::copy()

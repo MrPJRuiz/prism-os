@@ -230,6 +230,18 @@
             <source>Paste anyway</source>
             <translation>Vis tiek įklijuoti</translation>
         </message>
+        <message>
+            <source>Print</source>
+            <translation>Spausdinti</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+P</source>
+            <translation>Ctrl+Shift+P</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>Spausdinti pažymėtą</translation>
+        </message>
     </context>
     <context>
         <name>Config</name>
@@ -424,6 +436,149 @@
             <source>to</source>
             <comment>a range of keys like 1 to 9</comment>
             <translation>iki</translation>
+        </message>
+        <message>
+            <source>Print the selection, or everything</source>
+            <translation>Spausdinti pažymėtą tekstą arba viską</translation>
+        </message>
+    </context>
+    <context>
+        <name>PrintDialog</name>
+        <message>
+            <source>Print</source>
+            <translation>Spausdinti</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation>Spausdintuvas</translation>
+        </message>
+        <message>
+            <source>Copies</source>
+            <translation>Kopijos</translation>
+        </message>
+        <message>
+            <source>Portrait</source>
+            <translation>Stačias</translation>
+        </message>
+        <message>
+            <source>Landscape</source>
+            <translation>Gulsčias</translation>
+        </message>
+        <message>
+            <source>Orientation</source>
+            <translation>Padėtis</translation>
+        </message>
+        <message>
+            <source>All pages</source>
+            <translation>Visi puslapiai</translation>
+        </message>
+        <message>
+            <source>Custom range</source>
+            <translation>Pasirinktinis diapazonas</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Puslapiai</translation>
+        </message>
+        <message>
+            <source>For example 1-3, 5</source>
+            <translation>Pavyzdžiui, 1-3, 5</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Spalvotas</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>Juodai balta</translation>
+        </message>
+        <message>
+            <source>Colour mode</source>
+            <translation>Spalvų režimas</translation>
+        </message>
+        <message>
+            <source>Paper size</source>
+            <translation>Popieriaus dydis</translation>
+        </message>
+        <message>
+            <source>Print on one side</source>
+            <translation>Spausdinti vienoje pusėje</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on long edge</source>
+            <translation>Abiejose pusėse, apversti per ilgąjį kraštą</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on short edge</source>
+            <translation>Abiejose pusėse, apversti per trumpąjį kraštą</translation>
+        </message>
+        <message>
+            <source>Print on both sides</source>
+            <translation>Spausdinti abiejose pusėse</translation>
+        </message>
+        <message>
+            <source>More settings</source>
+            <translation>Daugiau parametrų</translation>
+        </message>
+        <message>
+            <source>Previous page</source>
+            <translation>Ankstesnis puslapis</translation>
+        </message>
+        <message>
+            <source>Next page</source>
+            <translation>Kitas puslapis</translation>
+        </message>
+        <message>
+            <source>Save as PDF</source>
+            <translation>Įrašyti kaip PDF</translation>
+        </message>
+        <message>
+            <source>More sizes</source>
+            <translation>Daugiau dydžių</translation>
+        </message>
+        <message>
+            <source>This document has 1 page.</source>
+            <translation>Šiame dokumente yra 1 puslapis.</translation>
+        </message>
+        <message>
+            <source>Type page numbers from 1 to %1, like 1-3, 5</source>
+            <translation>Įveskite puslapių numerius nuo 1 iki %1, pavyzdžiui, 1-3, 5</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 iš %2</translation>
+        </message>
+        <message>
+            <source>1 page</source>
+            <translation>1 puslapis</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n pages</source>
+            <translation>
+                <numerusform>%n puslapis</numerusform>
+                <numerusform>%n puslapiai</numerusform>
+                <numerusform>%n puslapių</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 sheet of paper</source>
+            <translation>1 popieriaus lapas</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n sheets of paper</source>
+            <translation>
+                <numerusform>%n popieriaus lapas</numerusform>
+                <numerusform>%n popieriaus lapai</numerusform>
+                <numerusform>%n popieriaus lapų</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Document</source>
+            <translation>Dokumentas</translation>
+        </message>
+        <message>
+            <source>PDF document (*.pdf)</source>
+            <translation>PDF dokumentas (*.pdf)</translation>
         </message>
     </context>
     <context>
@@ -638,6 +793,14 @@
         <message>
             <source>Terminal</source>
             <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>Spausdinti pažymėtą</translation>
+        </message>
+        <message>
+            <source>Print %1</source>
+            <translation>Spausdinti %1</translation>
         </message>
     </context>
     <context>

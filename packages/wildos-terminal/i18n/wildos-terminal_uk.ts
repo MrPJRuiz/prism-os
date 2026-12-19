@@ -230,6 +230,18 @@
             <source>Paste anyway</source>
             <translation>Усе одно вставити</translation>
         </message>
+        <message>
+            <source>Print</source>
+            <translation>Друк</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+P</source>
+            <translation>Ctrl+Shift+P</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>Друк виділеного</translation>
+        </message>
     </context>
     <context>
         <name>Config</name>
@@ -424,6 +436,149 @@
             <source>to</source>
             <comment>a range of keys like 1 to 9</comment>
             <translation>до</translation>
+        </message>
+        <message>
+            <source>Print the selection, or everything</source>
+            <translation>Друк виділеного або всього</translation>
+        </message>
+    </context>
+    <context>
+        <name>PrintDialog</name>
+        <message>
+            <source>Print</source>
+            <translation>Друк</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation>Принтер</translation>
+        </message>
+        <message>
+            <source>Copies</source>
+            <translation>Копії</translation>
+        </message>
+        <message>
+            <source>Portrait</source>
+            <translation>Портретна</translation>
+        </message>
+        <message>
+            <source>Landscape</source>
+            <translation>Альбомна</translation>
+        </message>
+        <message>
+            <source>Orientation</source>
+            <translation>Орієнтація</translation>
+        </message>
+        <message>
+            <source>All pages</source>
+            <translation>Усі сторінки</translation>
+        </message>
+        <message>
+            <source>Custom range</source>
+            <translation>Настроюваний діапазон</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Сторінки</translation>
+        </message>
+        <message>
+            <source>For example 1-3, 5</source>
+            <translation>Наприклад, 1-3, 5</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Колір</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>Чорно-біле</translation>
+        </message>
+        <message>
+            <source>Colour mode</source>
+            <translation>Режим кольору</translation>
+        </message>
+        <message>
+            <source>Paper size</source>
+            <translation>Розмір паперу</translation>
+        </message>
+        <message>
+            <source>Print on one side</source>
+            <translation>Друк з одного боку</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on long edge</source>
+            <translation>З обох боків, перевертати по довгому краю</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on short edge</source>
+            <translation>З обох боків, перевертати по короткому краю</translation>
+        </message>
+        <message>
+            <source>Print on both sides</source>
+            <translation>Двосторонній друк</translation>
+        </message>
+        <message>
+            <source>More settings</source>
+            <translation>Інші параметри</translation>
+        </message>
+        <message>
+            <source>Previous page</source>
+            <translation>Попередня сторінка</translation>
+        </message>
+        <message>
+            <source>Next page</source>
+            <translation>Наступна сторінка</translation>
+        </message>
+        <message>
+            <source>Save as PDF</source>
+            <translation>Зберегти як PDF</translation>
+        </message>
+        <message>
+            <source>More sizes</source>
+            <translation>Інші розміри</translation>
+        </message>
+        <message>
+            <source>This document has 1 page.</source>
+            <translation>Цей документ містить 1 сторінку.</translation>
+        </message>
+        <message>
+            <source>Type page numbers from 1 to %1, like 1-3, 5</source>
+            <translation>Введіть номери сторінок від 1 до %1, наприклад 1-3, 5</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 з %2</translation>
+        </message>
+        <message>
+            <source>1 page</source>
+            <translation>1 сторінка</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n pages</source>
+            <translation>
+                <numerusform>%n сторінка</numerusform>
+                <numerusform>%n сторінки</numerusform>
+                <numerusform>%n сторінок</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 sheet of paper</source>
+            <translation>1 аркуш паперу</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n sheets of paper</source>
+            <translation>
+                <numerusform>%n аркуш паперу</numerusform>
+                <numerusform>%n аркуші паперу</numerusform>
+                <numerusform>%n аркушів паперу</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Document</source>
+            <translation>Документ</translation>
+        </message>
+        <message>
+            <source>PDF document (*.pdf)</source>
+            <translation>Документ PDF (*.pdf)</translation>
         </message>
     </context>
     <context>
@@ -638,6 +793,14 @@
         <message>
             <source>Terminal</source>
             <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>Друк виділеного</translation>
+        </message>
+        <message>
+            <source>Print %1</source>
+            <translation>Друкувати %1</translation>
         </message>
     </context>
     <context>

@@ -228,6 +228,18 @@
             <source>Paste anyway</source>
             <translation>Coller quand même</translation>
         </message>
+        <message>
+            <source>Print</source>
+            <translation>Imprimer</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+P</source>
+            <translation>Ctrl+Maj+P</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>Imprimer la sélection</translation>
+        </message>
     </context>
     <context>
         <name>Config</name>
@@ -422,6 +434,147 @@
             <source>to</source>
             <comment>a range of keys like 1 to 9</comment>
             <translation>à</translation>
+        </message>
+        <message>
+            <source>Print the selection, or everything</source>
+            <translation>Imprimer la sélection ou tout</translation>
+        </message>
+    </context>
+    <context>
+        <name>PrintDialog</name>
+        <message>
+            <source>Print</source>
+            <translation>Imprimer</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation>Imprimante</translation>
+        </message>
+        <message>
+            <source>Copies</source>
+            <translation>Copies</translation>
+        </message>
+        <message>
+            <source>Portrait</source>
+            <translation>Portrait</translation>
+        </message>
+        <message>
+            <source>Landscape</source>
+            <translation>Paysage</translation>
+        </message>
+        <message>
+            <source>Orientation</source>
+            <translation>Orientation</translation>
+        </message>
+        <message>
+            <source>All pages</source>
+            <translation>Toutes les pages</translation>
+        </message>
+        <message>
+            <source>Custom range</source>
+            <translation>Plage personnalisée</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Pages</translation>
+        </message>
+        <message>
+            <source>For example 1-3, 5</source>
+            <translation>Par exemple 1-3, 5</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Couleur</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>Noir et blanc</translation>
+        </message>
+        <message>
+            <source>Colour mode</source>
+            <translation>Mode couleur</translation>
+        </message>
+        <message>
+            <source>Paper size</source>
+            <translation>Format du papier</translation>
+        </message>
+        <message>
+            <source>Print on one side</source>
+            <translation>Imprimer en recto</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on long edge</source>
+            <translation>Recto verso, retourner sur le bord long</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on short edge</source>
+            <translation>Recto verso, retourner sur le bord court</translation>
+        </message>
+        <message>
+            <source>Print on both sides</source>
+            <translation>Imprimer en recto verso</translation>
+        </message>
+        <message>
+            <source>More settings</source>
+            <translation>Plus de paramètres</translation>
+        </message>
+        <message>
+            <source>Previous page</source>
+            <translation>Page précédente</translation>
+        </message>
+        <message>
+            <source>Next page</source>
+            <translation>Page suivante</translation>
+        </message>
+        <message>
+            <source>Save as PDF</source>
+            <translation>Enregistrer en PDF</translation>
+        </message>
+        <message>
+            <source>More sizes</source>
+            <translation>Plus de formats</translation>
+        </message>
+        <message>
+            <source>This document has 1 page.</source>
+            <translation>Ce document compte 1 page.</translation>
+        </message>
+        <message>
+            <source>Type page numbers from 1 to %1, like 1-3, 5</source>
+            <translation>Tapez des numéros de page de 1 à %1, par exemple 1-3, 5</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 sur %2</translation>
+        </message>
+        <message>
+            <source>1 page</source>
+            <translation>1 page</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n pages</source>
+            <translation>
+                <numerusform>%n page</numerusform>
+                <numerusform>%n pages</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 sheet of paper</source>
+            <translation>1 feuille de papier</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n sheets of paper</source>
+            <translation>
+                <numerusform>%n feuille de papier</numerusform>
+                <numerusform>%n feuilles de papier</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Document</source>
+            <translation>Document</translation>
+        </message>
+        <message>
+            <source>PDF document (*.pdf)</source>
+            <translation>Document PDF (*.pdf)</translation>
         </message>
     </context>
     <context>
@@ -636,6 +789,14 @@
         <message>
             <source>Terminal</source>
             <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>Imprimer la sélection</translation>
+        </message>
+        <message>
+            <source>Print %1</source>
+            <translation>Imprimer %1</translation>
         </message>
     </context>
     <context>

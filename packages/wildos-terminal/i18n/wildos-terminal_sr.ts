@@ -230,6 +230,18 @@
             <source>Paste anyway</source>
             <translation>Ипак налепи</translation>
         </message>
+        <message>
+            <source>Print</source>
+            <translation>Штампај</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+P</source>
+            <translation>Ctrl+Shift+P</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>Штампај избор</translation>
+        </message>
     </context>
     <context>
         <name>Config</name>
@@ -424,6 +436,149 @@
             <source>to</source>
             <comment>a range of keys like 1 to 9</comment>
             <translation>до</translation>
+        </message>
+        <message>
+            <source>Print the selection, or everything</source>
+            <translation>Штампај избор или све</translation>
+        </message>
+    </context>
+    <context>
+        <name>PrintDialog</name>
+        <message>
+            <source>Print</source>
+            <translation>Штампај</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation>Штампач</translation>
+        </message>
+        <message>
+            <source>Copies</source>
+            <translation>Копије</translation>
+        </message>
+        <message>
+            <source>Portrait</source>
+            <translation>Усправно</translation>
+        </message>
+        <message>
+            <source>Landscape</source>
+            <translation>Водоравно</translation>
+        </message>
+        <message>
+            <source>Orientation</source>
+            <translation>Оријентација</translation>
+        </message>
+        <message>
+            <source>All pages</source>
+            <translation>Све странице</translation>
+        </message>
+        <message>
+            <source>Custom range</source>
+            <translation>Прилагођени опсег</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Странице</translation>
+        </message>
+        <message>
+            <source>For example 1-3, 5</source>
+            <translation>На пример 1-3, 5</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Боја</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>Црно-бело</translation>
+        </message>
+        <message>
+            <source>Colour mode</source>
+            <translation>Режим боја</translation>
+        </message>
+        <message>
+            <source>Paper size</source>
+            <translation>Величина папира</translation>
+        </message>
+        <message>
+            <source>Print on one side</source>
+            <translation>Једнострано штампање</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on long edge</source>
+            <translation>Обострано, окретање по дужој ивици</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on short edge</source>
+            <translation>Обострано, окретање по краћој ивици</translation>
+        </message>
+        <message>
+            <source>Print on both sides</source>
+            <translation>Обострано штампање</translation>
+        </message>
+        <message>
+            <source>More settings</source>
+            <translation>Још подешавања</translation>
+        </message>
+        <message>
+            <source>Previous page</source>
+            <translation>Претходна страница</translation>
+        </message>
+        <message>
+            <source>Next page</source>
+            <translation>Следећа страница</translation>
+        </message>
+        <message>
+            <source>Save as PDF</source>
+            <translation>Сачувај као PDF</translation>
+        </message>
+        <message>
+            <source>More sizes</source>
+            <translation>Још величина</translation>
+        </message>
+        <message>
+            <source>This document has 1 page.</source>
+            <translation>Овај документ има 1 страницу.</translation>
+        </message>
+        <message>
+            <source>Type page numbers from 1 to %1, like 1-3, 5</source>
+            <translation>Унесите бројеве страница од 1 до %1, на пример 1-3, 5</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 од %2</translation>
+        </message>
+        <message>
+            <source>1 page</source>
+            <translation>1 страница</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n pages</source>
+            <translation>
+                <numerusform>%n страница</numerusform>
+                <numerusform>%n странице</numerusform>
+                <numerusform>%n страница</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 sheet of paper</source>
+            <translation>1 лист папира</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n sheets of paper</source>
+            <translation>
+                <numerusform>%n лист папира</numerusform>
+                <numerusform>%n листа папира</numerusform>
+                <numerusform>%n листова папира</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Document</source>
+            <translation>Документ</translation>
+        </message>
+        <message>
+            <source>PDF document (*.pdf)</source>
+            <translation>PDF документ (*.pdf)</translation>
         </message>
     </context>
     <context>
@@ -638,6 +793,14 @@
         <message>
             <source>Terminal</source>
             <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>Штампај избор</translation>
+        </message>
+        <message>
+            <source>Print %1</source>
+            <translation>Штампај %1</translation>
         </message>
     </context>
     <context>

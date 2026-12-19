@@ -226,6 +226,18 @@
             <source>Paste anyway</source>
             <translation>วางต่อไป</translation>
         </message>
+        <message>
+            <source>Print</source>
+            <translation>พิมพ์</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+P</source>
+            <translation>Ctrl+Shift+P</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>พิมพ์ส่วนที่เลือก</translation>
+        </message>
     </context>
     <context>
         <name>Config</name>
@@ -420,6 +432,145 @@
             <source>to</source>
             <comment>a range of keys like 1 to 9</comment>
             <translation>ถึง</translation>
+        </message>
+        <message>
+            <source>Print the selection, or everything</source>
+            <translation>พิมพ์ส่วนที่เลือกหรือทั้งหมด</translation>
+        </message>
+    </context>
+    <context>
+        <name>PrintDialog</name>
+        <message>
+            <source>Print</source>
+            <translation>พิมพ์</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation>เครื่องพิมพ์</translation>
+        </message>
+        <message>
+            <source>Copies</source>
+            <translation>สำเนา</translation>
+        </message>
+        <message>
+            <source>Portrait</source>
+            <translation>แนวตั้ง</translation>
+        </message>
+        <message>
+            <source>Landscape</source>
+            <translation>แนวนอน</translation>
+        </message>
+        <message>
+            <source>Orientation</source>
+            <translation>การวางแนว</translation>
+        </message>
+        <message>
+            <source>All pages</source>
+            <translation>ทุกหน้า</translation>
+        </message>
+        <message>
+            <source>Custom range</source>
+            <translation>ช่วงที่กำหนดเอง</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>หน้า</translation>
+        </message>
+        <message>
+            <source>For example 1-3, 5</source>
+            <translation>ตัวอย่างเช่น 1-3, 5</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>สี</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>ขาวดำ</translation>
+        </message>
+        <message>
+            <source>Colour mode</source>
+            <translation>โหมดสี</translation>
+        </message>
+        <message>
+            <source>Paper size</source>
+            <translation>ขนาดกระดาษ</translation>
+        </message>
+        <message>
+            <source>Print on one side</source>
+            <translation>พิมพ์หน้าเดียว</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on long edge</source>
+            <translation>พิมพ์สองหน้า พลิกตามขอบยาว</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on short edge</source>
+            <translation>พิมพ์สองหน้า พลิกตามขอบสั้น</translation>
+        </message>
+        <message>
+            <source>Print on both sides</source>
+            <translation>พิมพ์สองหน้า</translation>
+        </message>
+        <message>
+            <source>More settings</source>
+            <translation>การตั้งค่าเพิ่มเติม</translation>
+        </message>
+        <message>
+            <source>Previous page</source>
+            <translation>หน้าก่อนหน้า</translation>
+        </message>
+        <message>
+            <source>Next page</source>
+            <translation>หน้าถัดไป</translation>
+        </message>
+        <message>
+            <source>Save as PDF</source>
+            <translation>บันทึกเป็น PDF</translation>
+        </message>
+        <message>
+            <source>More sizes</source>
+            <translation>ขนาดเพิ่มเติม</translation>
+        </message>
+        <message>
+            <source>This document has 1 page.</source>
+            <translation>เอกสารนี้มี 1 หน้า</translation>
+        </message>
+        <message>
+            <source>Type page numbers from 1 to %1, like 1-3, 5</source>
+            <translation>พิมพ์หมายเลขหน้าตั้งแต่ 1 ถึง %1 เช่น 1-3, 5</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 จาก %2</translation>
+        </message>
+        <message>
+            <source>1 page</source>
+            <translation>1 หน้า</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n pages</source>
+            <translation>
+                <numerusform>%n หน้า</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 sheet of paper</source>
+            <translation>กระดาษ 1 แผ่น</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n sheets of paper</source>
+            <translation>
+                <numerusform>กระดาษ %n แผ่น</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Document</source>
+            <translation>เอกสาร</translation>
+        </message>
+        <message>
+            <source>PDF document (*.pdf)</source>
+            <translation>เอกสาร PDF (*.pdf)</translation>
         </message>
     </context>
     <context>
@@ -634,6 +785,14 @@
         <message>
             <source>Terminal</source>
             <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>พิมพ์ส่วนที่เลือก</translation>
+        </message>
+        <message>
+            <source>Print %1</source>
+            <translation>พิมพ์ %1</translation>
         </message>
     </context>
     <context>

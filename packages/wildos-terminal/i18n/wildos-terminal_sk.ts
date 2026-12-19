@@ -230,6 +230,18 @@
             <source>Paste anyway</source>
             <translation>Napriek tomu vložiť</translation>
         </message>
+        <message>
+            <source>Print</source>
+            <translation>Tlačiť</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+P</source>
+            <translation>Ctrl+Shift+P</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>Tlačiť výber</translation>
+        </message>
     </context>
     <context>
         <name>Config</name>
@@ -424,6 +436,149 @@
             <source>to</source>
             <comment>a range of keys like 1 to 9</comment>
             <translation>až</translation>
+        </message>
+        <message>
+            <source>Print the selection, or everything</source>
+            <translation>Tlačiť výber alebo všetko</translation>
+        </message>
+    </context>
+    <context>
+        <name>PrintDialog</name>
+        <message>
+            <source>Print</source>
+            <translation>Tlačiť</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation>Tlačiareň</translation>
+        </message>
+        <message>
+            <source>Copies</source>
+            <translation>Kópie</translation>
+        </message>
+        <message>
+            <source>Portrait</source>
+            <translation>Na výšku</translation>
+        </message>
+        <message>
+            <source>Landscape</source>
+            <translation>Na šírku</translation>
+        </message>
+        <message>
+            <source>Orientation</source>
+            <translation>Orientácia</translation>
+        </message>
+        <message>
+            <source>All pages</source>
+            <translation>Všetky strany</translation>
+        </message>
+        <message>
+            <source>Custom range</source>
+            <translation>Vlastný rozsah</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Strany</translation>
+        </message>
+        <message>
+            <source>For example 1-3, 5</source>
+            <translation>Napríklad 1-3, 5</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Farebne</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>Čiernobielo</translation>
+        </message>
+        <message>
+            <source>Colour mode</source>
+            <translation>Farebný režim</translation>
+        </message>
+        <message>
+            <source>Paper size</source>
+            <translation>Veľkosť papiera</translation>
+        </message>
+        <message>
+            <source>Print on one side</source>
+            <translation>Tlačiť jednostranne</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on long edge</source>
+            <translation>Obojstranne, prevracať po dlhšom okraji</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on short edge</source>
+            <translation>Obojstranne, prevracať po kratšom okraji</translation>
+        </message>
+        <message>
+            <source>Print on both sides</source>
+            <translation>Tlačiť obojstranne</translation>
+        </message>
+        <message>
+            <source>More settings</source>
+            <translation>Ďalšie nastavenia</translation>
+        </message>
+        <message>
+            <source>Previous page</source>
+            <translation>Predchádzajúca strana</translation>
+        </message>
+        <message>
+            <source>Next page</source>
+            <translation>Nasledujúca strana</translation>
+        </message>
+        <message>
+            <source>Save as PDF</source>
+            <translation>Uložiť ako PDF</translation>
+        </message>
+        <message>
+            <source>More sizes</source>
+            <translation>Ďalšie veľkosti</translation>
+        </message>
+        <message>
+            <source>This document has 1 page.</source>
+            <translation>Tento dokument má 1 stranu.</translation>
+        </message>
+        <message>
+            <source>Type page numbers from 1 to %1, like 1-3, 5</source>
+            <translation>Zadajte čísla strán od 1 do %1, napríklad 1-3, 5</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 z %2</translation>
+        </message>
+        <message>
+            <source>1 page</source>
+            <translation>1 strana</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n pages</source>
+            <translation>
+                <numerusform>%n strana</numerusform>
+                <numerusform>%n strany</numerusform>
+                <numerusform>%n strán</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 sheet of paper</source>
+            <translation>1 hárok papiera</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n sheets of paper</source>
+            <translation>
+                <numerusform>%n hárok papiera</numerusform>
+                <numerusform>%n hárky papiera</numerusform>
+                <numerusform>%n hárkov papiera</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Document</source>
+            <translation>Dokument</translation>
+        </message>
+        <message>
+            <source>PDF document (*.pdf)</source>
+            <translation>Dokument PDF (*.pdf)</translation>
         </message>
     </context>
     <context>
@@ -638,6 +793,14 @@
         <message>
             <source>Terminal</source>
             <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>Tlačiť výber</translation>
+        </message>
+        <message>
+            <source>Print %1</source>
+            <translation>Tlačiť %1</translation>
         </message>
     </context>
     <context>

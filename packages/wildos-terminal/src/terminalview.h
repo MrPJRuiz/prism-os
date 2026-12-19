@@ -29,6 +29,9 @@ public:
     // so a shell does not run it line by line.
     void sendPaste(QString text);
     bool hasSelection();
+    // What Print puts on paper: the selection when there is one, otherwise
+    // everything the terminal still holds, its scrollback and the screen.
+    QString printableText();
     void zoomBy(int step);
     void resetZoom();
     void setOutlined(bool on);

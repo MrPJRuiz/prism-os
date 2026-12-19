@@ -1,5 +1,7 @@
 #include "terminalwindow.h"
 #include "config.h"
+#include "printdialog.h"
+#include "printout.h"
 #include "tab.h"
 #include "terminalview.h"
 #include "windowframe.h"
@@ -11,6 +13,7 @@
 #include <QFontMetrics>
 #include <QPainter>
 #include <QPainterPath>
+#include <QPrinter>
 #include <QQmlContext>
 #include <QQmlEngine>
 #include <QQuickItem>
@@ -449,6 +452,35 @@ void TerminalWindow::copyLink()
     m_menuView = nullptr;
 }
 
+// Windows Terminal has no Print; this follows Notepad's, through the same
+// dialog as the other Wild OS apps. The selection prints when there is one,
+// otherwise the whole of what the shell has written, over as many pages as
+// it takes.
+void TerminalWindow::print()
+{
+    TerminalView *v = m_menuView ? m_menuView.data() : currentView();
+    m_menuView = nullptr;
+    if (!v) {
+        return;
+    }
+    const bool selection = v->hasSelection();
+    const QString text = v->printableText();
+    const QFont font = Config::instance()->terminalFont();
+    const int columns = v->screenColumnsCount();
+
+    QPrinter printer(QPrinter::HighResolution);
+    printer.setDocName(v->displayTitle());
+    PrintDialog dialog(&printer, this);
+    dialog.setWindowTitle(selection ? tr("Print selection") : tr("Print %1").arg(v->displayTitle()));
+    connect(&dialog, &PrintDialog::paintRequested, &dialog, [&](QPrinter *target) {
+        printTerminalText(text, font, columns, target);
+    });
+    if (dialog.exec() == QDialog::Accepted) {
+        printTerminalText(text, font, columns, &printer);
+    }
+    focusTerminal();
+}
+
 void TerminalWindow::answerPaste(bool paste)
 {
     if (paste && m_pasteView) {
@@ -702,6 +734,12 @@ void TerminalWindow::setupShortcuts()
     add({QKeySequence(QStringLiteral("Ctrl+Shift+V"))}, [this] {
         m_menuView = nullptr;
         paste();
+    });
+    // Konsole's key for it. Windows Terminal has no Print, and its command
+    // palette on these keys has no counterpart here.
+    add({QKeySequence(QStringLiteral("Ctrl+Shift+P"))}, [this] {
+        m_menuView = nullptr;
+        print();
     });
     add({QKeySequence(QStringLiteral("Ctrl+=")), QKeySequence(QStringLiteral("Ctrl++")), QKeySequence(QStringLiteral("Ctrl+Shift+="))}, [this] { zoom(1); });
     add({QKeySequence(QStringLiteral("Ctrl+-"))}, [this] { zoom(-1); });

@@ -226,6 +226,18 @@
             <source>Paste anyway</source>
             <translation>Beillesztés mindenképp</translation>
         </message>
+        <message>
+            <source>Print</source>
+            <translation>Nyomtatás</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+P</source>
+            <translation>Ctrl+Shift+P</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>Kijelölés nyomtatása</translation>
+        </message>
     </context>
     <context>
         <name>Config</name>
@@ -420,6 +432,145 @@
             <source>to</source>
             <comment>a range of keys like 1 to 9</comment>
             <translation>-</translation>
+        </message>
+        <message>
+            <source>Print the selection, or everything</source>
+            <translation>A kijelölés vagy minden nyomtatása</translation>
+        </message>
+    </context>
+    <context>
+        <name>PrintDialog</name>
+        <message>
+            <source>Print</source>
+            <translation>Nyomtatás</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation>Nyomtató</translation>
+        </message>
+        <message>
+            <source>Copies</source>
+            <translation>Példányszám</translation>
+        </message>
+        <message>
+            <source>Portrait</source>
+            <translation>Álló</translation>
+        </message>
+        <message>
+            <source>Landscape</source>
+            <translation>Fekvő</translation>
+        </message>
+        <message>
+            <source>Orientation</source>
+            <translation>Tájolás</translation>
+        </message>
+        <message>
+            <source>All pages</source>
+            <translation>Minden oldal</translation>
+        </message>
+        <message>
+            <source>Custom range</source>
+            <translation>Egyéni tartomány</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Oldalak</translation>
+        </message>
+        <message>
+            <source>For example 1-3, 5</source>
+            <translation>Például 1-3, 5</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Színes</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>Fekete-fehér</translation>
+        </message>
+        <message>
+            <source>Colour mode</source>
+            <translation>Színmód</translation>
+        </message>
+        <message>
+            <source>Paper size</source>
+            <translation>Papírméret</translation>
+        </message>
+        <message>
+            <source>Print on one side</source>
+            <translation>Egyoldalas nyomtatás</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on long edge</source>
+            <translation>Kétoldalas, átfordítás a hosszú él mentén</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on short edge</source>
+            <translation>Kétoldalas, átfordítás a rövid él mentén</translation>
+        </message>
+        <message>
+            <source>Print on both sides</source>
+            <translation>Kétoldalas nyomtatás</translation>
+        </message>
+        <message>
+            <source>More settings</source>
+            <translation>További beállítások</translation>
+        </message>
+        <message>
+            <source>Previous page</source>
+            <translation>Előző oldal</translation>
+        </message>
+        <message>
+            <source>Next page</source>
+            <translation>Következő oldal</translation>
+        </message>
+        <message>
+            <source>Save as PDF</source>
+            <translation>Mentés PDF-ként</translation>
+        </message>
+        <message>
+            <source>More sizes</source>
+            <translation>További méretek</translation>
+        </message>
+        <message>
+            <source>This document has 1 page.</source>
+            <translation>Ez a dokumentum 1 oldalas.</translation>
+        </message>
+        <message>
+            <source>Type page numbers from 1 to %1, like 1-3, 5</source>
+            <translation>Írja be az oldalszámokat 1 és %1 között, például 1-3, 5</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 / %2</translation>
+        </message>
+        <message>
+            <source>1 page</source>
+            <translation>1 oldal</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n pages</source>
+            <translation>
+                <numerusform>%n oldal</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 sheet of paper</source>
+            <translation>1 papírlap</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n sheets of paper</source>
+            <translation>
+                <numerusform>%n papírlap</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Document</source>
+            <translation>Dokumentum</translation>
+        </message>
+        <message>
+            <source>PDF document (*.pdf)</source>
+            <translation>PDF-dokumentum (*.pdf)</translation>
         </message>
     </context>
     <context>
@@ -634,6 +785,14 @@
         <message>
             <source>Terminal</source>
             <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>Kijelölés nyomtatása</translation>
+        </message>
+        <message>
+            <source>Print %1</source>
+            <translation>%1 nyomtatása</translation>
         </message>
     </context>
     <context>

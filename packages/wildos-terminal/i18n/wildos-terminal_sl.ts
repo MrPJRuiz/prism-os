@@ -232,6 +232,18 @@
             <source>Paste anyway</source>
             <translation>Vseeno prilepi</translation>
         </message>
+        <message>
+            <source>Print</source>
+            <translation>Natisni</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+P</source>
+            <translation>Ctrl+Shift+P</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>Natisni izbor</translation>
+        </message>
     </context>
     <context>
         <name>Config</name>
@@ -426,6 +438,151 @@
             <source>to</source>
             <comment>a range of keys like 1 to 9</comment>
             <translation>do</translation>
+        </message>
+        <message>
+            <source>Print the selection, or everything</source>
+            <translation>Natisni izbor ali vse</translation>
+        </message>
+    </context>
+    <context>
+        <name>PrintDialog</name>
+        <message>
+            <source>Print</source>
+            <translation>Natisni</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation>Tiskalnik</translation>
+        </message>
+        <message>
+            <source>Copies</source>
+            <translation>Kopije</translation>
+        </message>
+        <message>
+            <source>Portrait</source>
+            <translation>Pokončno</translation>
+        </message>
+        <message>
+            <source>Landscape</source>
+            <translation>Ležeče</translation>
+        </message>
+        <message>
+            <source>Orientation</source>
+            <translation>Usmerjenost</translation>
+        </message>
+        <message>
+            <source>All pages</source>
+            <translation>Vse strani</translation>
+        </message>
+        <message>
+            <source>Custom range</source>
+            <translation>Obseg po meri</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Strani</translation>
+        </message>
+        <message>
+            <source>For example 1-3, 5</source>
+            <translation>Na primer 1-3, 5</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Barvno</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>Črno-belo</translation>
+        </message>
+        <message>
+            <source>Colour mode</source>
+            <translation>Barvni način</translation>
+        </message>
+        <message>
+            <source>Paper size</source>
+            <translation>Velikost papirja</translation>
+        </message>
+        <message>
+            <source>Print on one side</source>
+            <translation>Enostransko tiskanje</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on long edge</source>
+            <translation>Obojestransko, obrni po daljšem robu</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on short edge</source>
+            <translation>Obojestransko, obrni po krajšem robu</translation>
+        </message>
+        <message>
+            <source>Print on both sides</source>
+            <translation>Obojestransko tiskanje</translation>
+        </message>
+        <message>
+            <source>More settings</source>
+            <translation>Več nastavitev</translation>
+        </message>
+        <message>
+            <source>Previous page</source>
+            <translation>Prejšnja stran</translation>
+        </message>
+        <message>
+            <source>Next page</source>
+            <translation>Naslednja stran</translation>
+        </message>
+        <message>
+            <source>Save as PDF</source>
+            <translation>Shrani kot PDF</translation>
+        </message>
+        <message>
+            <source>More sizes</source>
+            <translation>Več velikosti</translation>
+        </message>
+        <message>
+            <source>This document has 1 page.</source>
+            <translation>Ta dokument ima 1 stran.</translation>
+        </message>
+        <message>
+            <source>Type page numbers from 1 to %1, like 1-3, 5</source>
+            <translation>Vnesite številke strani od 1 do %1, na primer 1-3, 5</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 od %2</translation>
+        </message>
+        <message>
+            <source>1 page</source>
+            <translation>1 stran</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n pages</source>
+            <translation>
+                <numerusform>%n stran</numerusform>
+                <numerusform>%n strani</numerusform>
+                <numerusform>%n strani</numerusform>
+                <numerusform>%n strani</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 sheet of paper</source>
+            <translation>1 list papirja</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n sheets of paper</source>
+            <translation>
+                <numerusform>%n list papirja</numerusform>
+                <numerusform>%n lista papirja</numerusform>
+                <numerusform>%n listi papirja</numerusform>
+                <numerusform>%n listov papirja</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Document</source>
+            <translation>Dokument</translation>
+        </message>
+        <message>
+            <source>PDF document (*.pdf)</source>
+            <translation>Dokument PDF (*.pdf)</translation>
         </message>
     </context>
     <context>
@@ -640,6 +797,14 @@
         <message>
             <source>Terminal</source>
             <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>Natisni izbor</translation>
+        </message>
+        <message>
+            <source>Print %1</source>
+            <translation>Natisni %1</translation>
         </message>
     </context>
     <context>

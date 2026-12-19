@@ -226,6 +226,18 @@
             <source>Paste anyway</source>
             <translation>仍要貼上</translation>
         </message>
+        <message>
+            <source>Print</source>
+            <translation>列印</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+P</source>
+            <translation>Ctrl+Shift+P</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>列印選取範圍</translation>
+        </message>
     </context>
     <context>
         <name>Config</name>
@@ -420,6 +432,145 @@
             <source>to</source>
             <comment>a range of keys like 1 to 9</comment>
             <translation>到</translation>
+        </message>
+        <message>
+            <source>Print the selection, or everything</source>
+            <translation>列印選取範圍或全部內容</translation>
+        </message>
+    </context>
+    <context>
+        <name>PrintDialog</name>
+        <message>
+            <source>Print</source>
+            <translation>列印</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation>印表機</translation>
+        </message>
+        <message>
+            <source>Copies</source>
+            <translation>份數</translation>
+        </message>
+        <message>
+            <source>Portrait</source>
+            <translation>直向</translation>
+        </message>
+        <message>
+            <source>Landscape</source>
+            <translation>橫向</translation>
+        </message>
+        <message>
+            <source>Orientation</source>
+            <translation>方向</translation>
+        </message>
+        <message>
+            <source>All pages</source>
+            <translation>所有頁面</translation>
+        </message>
+        <message>
+            <source>Custom range</source>
+            <translation>自訂範圍</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>頁面</translation>
+        </message>
+        <message>
+            <source>For example 1-3, 5</source>
+            <translation>例如 1-3, 5</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>彩色</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>黑白</translation>
+        </message>
+        <message>
+            <source>Colour mode</source>
+            <translation>色彩模式</translation>
+        </message>
+        <message>
+            <source>Paper size</source>
+            <translation>紙張大小</translation>
+        </message>
+        <message>
+            <source>Print on one side</source>
+            <translation>單面列印</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on long edge</source>
+            <translation>雙面列印，沿長邊翻頁</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on short edge</source>
+            <translation>雙面列印，沿短邊翻頁</translation>
+        </message>
+        <message>
+            <source>Print on both sides</source>
+            <translation>雙面列印</translation>
+        </message>
+        <message>
+            <source>More settings</source>
+            <translation>更多設定</translation>
+        </message>
+        <message>
+            <source>Previous page</source>
+            <translation>上一頁</translation>
+        </message>
+        <message>
+            <source>Next page</source>
+            <translation>下一頁</translation>
+        </message>
+        <message>
+            <source>Save as PDF</source>
+            <translation>儲存為 PDF</translation>
+        </message>
+        <message>
+            <source>More sizes</source>
+            <translation>更多大小</translation>
+        </message>
+        <message>
+            <source>This document has 1 page.</source>
+            <translation>此文件共有 1 頁。</translation>
+        </message>
+        <message>
+            <source>Type page numbers from 1 to %1, like 1-3, 5</source>
+            <translation>輸入 1 到 %1 的頁碼，例如 1-3, 5</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 / %2</translation>
+        </message>
+        <message>
+            <source>1 page</source>
+            <translation>1 頁</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n pages</source>
+            <translation>
+                <numerusform>%n 頁</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 sheet of paper</source>
+            <translation>1 張紙</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n sheets of paper</source>
+            <translation>
+                <numerusform>%n 張紙</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Document</source>
+            <translation>文件</translation>
+        </message>
+        <message>
+            <source>PDF document (*.pdf)</source>
+            <translation>PDF 文件 (*.pdf)</translation>
         </message>
     </context>
     <context>
@@ -634,6 +785,14 @@
         <message>
             <source>Terminal</source>
             <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>列印選取範圍</translation>
+        </message>
+        <message>
+            <source>Print %1</source>
+            <translation>列印 %1</translation>
         </message>
     </context>
     <context>

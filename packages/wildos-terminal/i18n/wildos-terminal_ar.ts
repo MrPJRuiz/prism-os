@@ -236,6 +236,18 @@
             <source>Paste anyway</source>
             <translation>لصق على أي حال</translation>
         </message>
+        <message>
+            <source>Print</source>
+            <translation>طباعة</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+P</source>
+            <translation>Ctrl+Shift+P</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>طباعة التحديد</translation>
+        </message>
     </context>
     <context>
         <name>Config</name>
@@ -430,6 +442,155 @@
             <source>to</source>
             <comment>a range of keys like 1 to 9</comment>
             <translation>إلى</translation>
+        </message>
+        <message>
+            <source>Print the selection, or everything</source>
+            <translation>طباعة التحديد أو كل شيء</translation>
+        </message>
+    </context>
+    <context>
+        <name>PrintDialog</name>
+        <message>
+            <source>Print</source>
+            <translation>طباعة</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation>طابعة</translation>
+        </message>
+        <message>
+            <source>Copies</source>
+            <translation>النسخ</translation>
+        </message>
+        <message>
+            <source>Portrait</source>
+            <translation>عمودي</translation>
+        </message>
+        <message>
+            <source>Landscape</source>
+            <translation>أفقي</translation>
+        </message>
+        <message>
+            <source>Orientation</source>
+            <translation>الاتجاه</translation>
+        </message>
+        <message>
+            <source>All pages</source>
+            <translation>كل الصفحات</translation>
+        </message>
+        <message>
+            <source>Custom range</source>
+            <translation>نطاق مخصص</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>الصفحات</translation>
+        </message>
+        <message>
+            <source>For example 1-3, 5</source>
+            <translation>على سبيل المثال 1-3, 5</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>ملوّن</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>أبيض وأسود</translation>
+        </message>
+        <message>
+            <source>Colour mode</source>
+            <translation>وضع الألوان</translation>
+        </message>
+        <message>
+            <source>Paper size</source>
+            <translation>حجم الورق</translation>
+        </message>
+        <message>
+            <source>Print on one side</source>
+            <translation>الطباعة على وجه واحد</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on long edge</source>
+            <translation>على الوجهين، القلب على الحافة الطويلة</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on short edge</source>
+            <translation>على الوجهين، القلب على الحافة القصيرة</translation>
+        </message>
+        <message>
+            <source>Print on both sides</source>
+            <translation>الطباعة على الوجهين</translation>
+        </message>
+        <message>
+            <source>More settings</source>
+            <translation>مزيد من الإعدادات</translation>
+        </message>
+        <message>
+            <source>Previous page</source>
+            <translation>الصفحة السابقة</translation>
+        </message>
+        <message>
+            <source>Next page</source>
+            <translation>الصفحة التالية</translation>
+        </message>
+        <message>
+            <source>Save as PDF</source>
+            <translation>حفظ كملف PDF</translation>
+        </message>
+        <message>
+            <source>More sizes</source>
+            <translation>مزيد من الأحجام</translation>
+        </message>
+        <message>
+            <source>This document has 1 page.</source>
+            <translation>يحتوي هذا المستند على صفحة واحدة.</translation>
+        </message>
+        <message>
+            <source>Type page numbers from 1 to %1, like 1-3, 5</source>
+            <translation>اكتب أرقام الصفحات من 1 إلى %1، مثل 1-3, 5</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 من %2</translation>
+        </message>
+        <message>
+            <source>1 page</source>
+            <translation>صفحة واحدة</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n pages</source>
+            <translation>
+                <numerusform>%n صفحة</numerusform>
+                <numerusform>%n صفحة</numerusform>
+                <numerusform>%n صفحتان</numerusform>
+                <numerusform>%n صفحات</numerusform>
+                <numerusform>%n صفحة</numerusform>
+                <numerusform>%n صفحة</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 sheet of paper</source>
+            <translation>ورقة واحدة</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n sheets of paper</source>
+            <translation>
+                <numerusform>%n ورقة</numerusform>
+                <numerusform>%n ورقة</numerusform>
+                <numerusform>%n ورقتان</numerusform>
+                <numerusform>%n أوراق</numerusform>
+                <numerusform>%n ورقة</numerusform>
+                <numerusform>%n ورقة</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Document</source>
+            <translation>مستند</translation>
+        </message>
+        <message>
+            <source>PDF document (*.pdf)</source>
+            <translation>مستند PDF (*.pdf)</translation>
         </message>
     </context>
     <context>
@@ -644,6 +805,14 @@
         <message>
             <source>Terminal</source>
             <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>طباعة التحديد</translation>
+        </message>
+        <message>
+            <source>Print %1</source>
+            <translation>طباعة %1</translation>
         </message>
     </context>
     <context>

@@ -226,6 +226,18 @@
             <source>Paste anyway</source>
             <translation>그래도 붙여넣기</translation>
         </message>
+        <message>
+            <source>Print</source>
+            <translation>인쇄</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+P</source>
+            <translation>Ctrl+Shift+P</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>선택 영역 인쇄</translation>
+        </message>
     </context>
     <context>
         <name>Config</name>
@@ -420,6 +432,145 @@
             <source>to</source>
             <comment>a range of keys like 1 to 9</comment>
             <translation>~</translation>
+        </message>
+        <message>
+            <source>Print the selection, or everything</source>
+            <translation>선택 영역 또는 전체 인쇄</translation>
+        </message>
+    </context>
+    <context>
+        <name>PrintDialog</name>
+        <message>
+            <source>Print</source>
+            <translation>인쇄</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation>프린터</translation>
+        </message>
+        <message>
+            <source>Copies</source>
+            <translation>매수</translation>
+        </message>
+        <message>
+            <source>Portrait</source>
+            <translation>세로</translation>
+        </message>
+        <message>
+            <source>Landscape</source>
+            <translation>가로</translation>
+        </message>
+        <message>
+            <source>Orientation</source>
+            <translation>방향</translation>
+        </message>
+        <message>
+            <source>All pages</source>
+            <translation>모든 페이지</translation>
+        </message>
+        <message>
+            <source>Custom range</source>
+            <translation>사용자 지정 범위</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>페이지</translation>
+        </message>
+        <message>
+            <source>For example 1-3, 5</source>
+            <translation>예: 1-3, 5</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>컬러</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>흑백</translation>
+        </message>
+        <message>
+            <source>Colour mode</source>
+            <translation>컬러 모드</translation>
+        </message>
+        <message>
+            <source>Paper size</source>
+            <translation>용지 크기</translation>
+        </message>
+        <message>
+            <source>Print on one side</source>
+            <translation>단면 인쇄</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on long edge</source>
+            <translation>양면, 긴 쪽으로 넘기기</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on short edge</source>
+            <translation>양면, 짧은 쪽으로 넘기기</translation>
+        </message>
+        <message>
+            <source>Print on both sides</source>
+            <translation>양면 인쇄</translation>
+        </message>
+        <message>
+            <source>More settings</source>
+            <translation>기타 설정</translation>
+        </message>
+        <message>
+            <source>Previous page</source>
+            <translation>이전 페이지</translation>
+        </message>
+        <message>
+            <source>Next page</source>
+            <translation>다음 페이지</translation>
+        </message>
+        <message>
+            <source>Save as PDF</source>
+            <translation>PDF로 저장</translation>
+        </message>
+        <message>
+            <source>More sizes</source>
+            <translation>기타 크기</translation>
+        </message>
+        <message>
+            <source>This document has 1 page.</source>
+            <translation>이 문서는 1페이지입니다.</translation>
+        </message>
+        <message>
+            <source>Type page numbers from 1 to %1, like 1-3, 5</source>
+            <translation>1부터 %1까지 페이지 번호를 입력하세요(예: 1-3, 5)</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 / %2</translation>
+        </message>
+        <message>
+            <source>1 page</source>
+            <translation>1페이지</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n pages</source>
+            <translation>
+                <numerusform>%n페이지</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 sheet of paper</source>
+            <translation>용지 1장</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n sheets of paper</source>
+            <translation>
+                <numerusform>용지 %n장</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Document</source>
+            <translation>문서</translation>
+        </message>
+        <message>
+            <source>PDF document (*.pdf)</source>
+            <translation>PDF 문서(*.pdf)</translation>
         </message>
     </context>
     <context>
@@ -634,6 +785,14 @@
         <message>
             <source>Terminal</source>
             <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>선택 영역 인쇄</translation>
+        </message>
+        <message>
+            <source>Print %1</source>
+            <translation>%1 인쇄</translation>
         </message>
     </context>
     <context>

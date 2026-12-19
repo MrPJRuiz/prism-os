@@ -226,6 +226,18 @@
             <source>Paste anyway</source>
             <translation>このまま貼り付ける</translation>
         </message>
+        <message>
+            <source>Print</source>
+            <translation>印刷</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+P</source>
+            <translation>Ctrl+Shift+P</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>選択範囲を印刷</translation>
+        </message>
     </context>
     <context>
         <name>Config</name>
@@ -420,6 +432,145 @@
             <source>to</source>
             <comment>a range of keys like 1 to 9</comment>
             <translation>から</translation>
+        </message>
+        <message>
+            <source>Print the selection, or everything</source>
+            <translation>選択範囲またはすべてを印刷</translation>
+        </message>
+    </context>
+    <context>
+        <name>PrintDialog</name>
+        <message>
+            <source>Print</source>
+            <translation>印刷</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation>プリンター</translation>
+        </message>
+        <message>
+            <source>Copies</source>
+            <translation>部数</translation>
+        </message>
+        <message>
+            <source>Portrait</source>
+            <translation>縦</translation>
+        </message>
+        <message>
+            <source>Landscape</source>
+            <translation>横</translation>
+        </message>
+        <message>
+            <source>Orientation</source>
+            <translation>向き</translation>
+        </message>
+        <message>
+            <source>All pages</source>
+            <translation>すべてのページ</translation>
+        </message>
+        <message>
+            <source>Custom range</source>
+            <translation>ユーザー設定の範囲</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>ページ</translation>
+        </message>
+        <message>
+            <source>For example 1-3, 5</source>
+            <translation>例: 1-3, 5</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>カラー</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>白黒</translation>
+        </message>
+        <message>
+            <source>Colour mode</source>
+            <translation>カラー モード</translation>
+        </message>
+        <message>
+            <source>Paper size</source>
+            <translation>用紙サイズ</translation>
+        </message>
+        <message>
+            <source>Print on one side</source>
+            <translation>片面印刷</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on long edge</source>
+            <translation>両面印刷 (長辺で綴じる)</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on short edge</source>
+            <translation>両面印刷 (短辺で綴じる)</translation>
+        </message>
+        <message>
+            <source>Print on both sides</source>
+            <translation>両面印刷</translation>
+        </message>
+        <message>
+            <source>More settings</source>
+            <translation>その他の設定</translation>
+        </message>
+        <message>
+            <source>Previous page</source>
+            <translation>前のページ</translation>
+        </message>
+        <message>
+            <source>Next page</source>
+            <translation>次のページ</translation>
+        </message>
+        <message>
+            <source>Save as PDF</source>
+            <translation>PDF として保存</translation>
+        </message>
+        <message>
+            <source>More sizes</source>
+            <translation>その他のサイズ</translation>
+        </message>
+        <message>
+            <source>This document has 1 page.</source>
+            <translation>このドキュメントは 1 ページです。</translation>
+        </message>
+        <message>
+            <source>Type page numbers from 1 to %1, like 1-3, 5</source>
+            <translation>1 から %1 までのページ番号を入力してください (例: 1-3, 5)</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 / %2</translation>
+        </message>
+        <message>
+            <source>1 page</source>
+            <translation>1 ページ</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n pages</source>
+            <translation>
+                <numerusform>%n ページ</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 sheet of paper</source>
+            <translation>用紙 1 枚</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n sheets of paper</source>
+            <translation>
+                <numerusform>用紙 %n 枚</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Document</source>
+            <translation>ドキュメント</translation>
+        </message>
+        <message>
+            <source>PDF document (*.pdf)</source>
+            <translation>PDF ドキュメント (*.pdf)</translation>
         </message>
     </context>
     <context>
@@ -634,6 +785,14 @@
         <message>
             <source>Terminal</source>
             <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>選択範囲を印刷</translation>
+        </message>
+        <message>
+            <source>Print %1</source>
+            <translation>%1 を印刷</translation>
         </message>
     </context>
     <context>

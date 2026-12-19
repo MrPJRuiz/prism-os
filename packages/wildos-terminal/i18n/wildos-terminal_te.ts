@@ -228,6 +228,18 @@
             <source>Paste anyway</source>
             <translation>అయినా అతికించు</translation>
         </message>
+        <message>
+            <source>Print</source>
+            <translation>ప్రింట్ చేయి</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+P</source>
+            <translation>Ctrl+Shift+P</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>ఎంపికను ప్రింట్ చేయి</translation>
+        </message>
     </context>
     <context>
         <name>Config</name>
@@ -422,6 +434,147 @@
             <source>to</source>
             <comment>a range of keys like 1 to 9</comment>
             <translation>నుండి</translation>
+        </message>
+        <message>
+            <source>Print the selection, or everything</source>
+            <translation>ఎంపికను లేదా అన్నింటినీ ప్రింట్ చేయి</translation>
+        </message>
+    </context>
+    <context>
+        <name>PrintDialog</name>
+        <message>
+            <source>Print</source>
+            <translation>ప్రింట్ చేయి</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation>ప్రింటర్</translation>
+        </message>
+        <message>
+            <source>Copies</source>
+            <translation>కాపీలు</translation>
+        </message>
+        <message>
+            <source>Portrait</source>
+            <translation>పోర్ట్రెయిట్</translation>
+        </message>
+        <message>
+            <source>Landscape</source>
+            <translation>ల్యాండ్‌స్కేప్</translation>
+        </message>
+        <message>
+            <source>Orientation</source>
+            <translation>ఓరియంటేషన్</translation>
+        </message>
+        <message>
+            <source>All pages</source>
+            <translation>అన్ని పేజీలు</translation>
+        </message>
+        <message>
+            <source>Custom range</source>
+            <translation>అనుకూల పరిధి</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>పేజీలు</translation>
+        </message>
+        <message>
+            <source>For example 1-3, 5</source>
+            <translation>ఉదాహరణకు 1-3, 5</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>రంగు</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>నలుపు మరియు తెలుపు</translation>
+        </message>
+        <message>
+            <source>Colour mode</source>
+            <translation>రంగు మోడ్</translation>
+        </message>
+        <message>
+            <source>Paper size</source>
+            <translation>కాగితం పరిమాణం</translation>
+        </message>
+        <message>
+            <source>Print on one side</source>
+            <translation>ఒక వైపు ప్రింట్ చేయి</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on long edge</source>
+            <translation>రెండు వైపులా, పొడవైన అంచుపై తిప్పు</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on short edge</source>
+            <translation>రెండు వైపులా, చిన్న అంచుపై తిప్పు</translation>
+        </message>
+        <message>
+            <source>Print on both sides</source>
+            <translation>రెండు వైపులా ప్రింట్ చేయి</translation>
+        </message>
+        <message>
+            <source>More settings</source>
+            <translation>మరిన్ని సెట్టింగ్‌లు</translation>
+        </message>
+        <message>
+            <source>Previous page</source>
+            <translation>మునుపటి పేజీ</translation>
+        </message>
+        <message>
+            <source>Next page</source>
+            <translation>తదుపరి పేజీ</translation>
+        </message>
+        <message>
+            <source>Save as PDF</source>
+            <translation>PDFగా సేవ్ చేయి</translation>
+        </message>
+        <message>
+            <source>More sizes</source>
+            <translation>మరిన్ని పరిమాణాలు</translation>
+        </message>
+        <message>
+            <source>This document has 1 page.</source>
+            <translation>ఈ పత్రంలో 1 పేజీ ఉంది.</translation>
+        </message>
+        <message>
+            <source>Type page numbers from 1 to %1, like 1-3, 5</source>
+            <translation>1 నుండి %1 వరకు పేజీ సంఖ్యలను టైప్ చేయండి, ఉదా. 1-3, 5</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%2లో %1</translation>
+        </message>
+        <message>
+            <source>1 page</source>
+            <translation>1 పేజీ</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n pages</source>
+            <translation>
+                <numerusform>%n పేజీ</numerusform>
+                <numerusform>%n పేజీలు</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 sheet of paper</source>
+            <translation>1 కాగితం షీట్</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n sheets of paper</source>
+            <translation>
+                <numerusform>%n కాగితం షీట్</numerusform>
+                <numerusform>%n కాగితం షీట్లు</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Document</source>
+            <translation>పత్రం</translation>
+        </message>
+        <message>
+            <source>PDF document (*.pdf)</source>
+            <translation>PDF పత్రం (*.pdf)</translation>
         </message>
     </context>
     <context>
@@ -636,6 +789,14 @@
         <message>
             <source>Terminal</source>
             <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>ఎంపికను ప్రింట్ చేయి</translation>
+        </message>
+        <message>
+            <source>Print %1</source>
+            <translation>%1ను ప్రింట్ చేయి</translation>
         </message>
     </context>
     <context>

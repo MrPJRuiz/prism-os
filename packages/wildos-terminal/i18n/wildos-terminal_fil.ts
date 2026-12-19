@@ -228,6 +228,18 @@
             <source>Paste anyway</source>
             <translation>I-paste pa rin</translation>
         </message>
+        <message>
+            <source>Print</source>
+            <translation>I-print</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+P</source>
+            <translation>Ctrl+Shift+P</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>I-print ang napili</translation>
+        </message>
     </context>
     <context>
         <name>Config</name>
@@ -422,6 +434,147 @@
             <source>to</source>
             <comment>a range of keys like 1 to 9</comment>
             <translation>hanggang</translation>
+        </message>
+        <message>
+            <source>Print the selection, or everything</source>
+            <translation>I-print ang napili, o lahat</translation>
+        </message>
+    </context>
+    <context>
+        <name>PrintDialog</name>
+        <message>
+            <source>Print</source>
+            <translation>I-print</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation>Printer</translation>
+        </message>
+        <message>
+            <source>Copies</source>
+            <translation>Mga kopya</translation>
+        </message>
+        <message>
+            <source>Portrait</source>
+            <translation>Portrait</translation>
+        </message>
+        <message>
+            <source>Landscape</source>
+            <translation>Landscape</translation>
+        </message>
+        <message>
+            <source>Orientation</source>
+            <translation>Orientation</translation>
+        </message>
+        <message>
+            <source>All pages</source>
+            <translation>Lahat ng pahina</translation>
+        </message>
+        <message>
+            <source>Custom range</source>
+            <translation>Custom na range</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Mga Pahina</translation>
+        </message>
+        <message>
+            <source>For example 1-3, 5</source>
+            <translation>Halimbawa 1-3, 5</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Kulay</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>Itim at puti</translation>
+        </message>
+        <message>
+            <source>Colour mode</source>
+            <translation>Color mode</translation>
+        </message>
+        <message>
+            <source>Paper size</source>
+            <translation>Laki ng papel</translation>
+        </message>
+        <message>
+            <source>Print on one side</source>
+            <translation>I-print sa isang panig</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on long edge</source>
+            <translation>Magkabilang panig, i-flip sa mahabang gilid</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on short edge</source>
+            <translation>Magkabilang panig, i-flip sa maikling gilid</translation>
+        </message>
+        <message>
+            <source>Print on both sides</source>
+            <translation>I-print sa magkabilang panig</translation>
+        </message>
+        <message>
+            <source>More settings</source>
+            <translation>Higit pang setting</translation>
+        </message>
+        <message>
+            <source>Previous page</source>
+            <translation>Nakaraang pahina</translation>
+        </message>
+        <message>
+            <source>Next page</source>
+            <translation>Susunod na pahina</translation>
+        </message>
+        <message>
+            <source>Save as PDF</source>
+            <translation>I-save bilang PDF</translation>
+        </message>
+        <message>
+            <source>More sizes</source>
+            <translation>Higit pang laki</translation>
+        </message>
+        <message>
+            <source>This document has 1 page.</source>
+            <translation>May 1 pahina ang dokumentong ito.</translation>
+        </message>
+        <message>
+            <source>Type page numbers from 1 to %1, like 1-3, 5</source>
+            <translation>I-type ang mga numero ng pahina mula 1 hanggang %1, gaya ng 1-3, 5</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 sa %2</translation>
+        </message>
+        <message>
+            <source>1 page</source>
+            <translation>1 pahina</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n pages</source>
+            <translation>
+                <numerusform>%n pahina</numerusform>
+                <numerusform>%n pahina</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 sheet of paper</source>
+            <translation>1 sheet ng papel</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n sheets of paper</source>
+            <translation>
+                <numerusform>%n sheet ng papel</numerusform>
+                <numerusform>%n sheet ng papel</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Document</source>
+            <translation>Dokumento</translation>
+        </message>
+        <message>
+            <source>PDF document (*.pdf)</source>
+            <translation>PDF na dokumento (*.pdf)</translation>
         </message>
     </context>
     <context>
@@ -636,6 +789,14 @@
         <message>
             <source>Terminal</source>
             <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>I-print ang napili</translation>
+        </message>
+        <message>
+            <source>Print %1</source>
+            <translation>I-print ang %1</translation>
         </message>
     </context>
     <context>

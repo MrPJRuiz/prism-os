@@ -228,6 +228,18 @@
             <source>Paste anyway</source>
             <translation>তবুও পেস্ট করুন</translation>
         </message>
+        <message>
+            <source>Print</source>
+            <translation>প্রিন্ট করুন</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+P</source>
+            <translation>Ctrl+Shift+P</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>নির্বাচিত অংশ প্রিন্ট করুন</translation>
+        </message>
     </context>
     <context>
         <name>Config</name>
@@ -422,6 +434,147 @@
             <source>to</source>
             <comment>a range of keys like 1 to 9</comment>
             <translation>থেকে</translation>
+        </message>
+        <message>
+            <source>Print the selection, or everything</source>
+            <translation>নির্বাচিত অংশ বা সবকিছু প্রিন্ট করুন</translation>
+        </message>
+    </context>
+    <context>
+        <name>PrintDialog</name>
+        <message>
+            <source>Print</source>
+            <translation>প্রিন্ট করুন</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation>প্রিন্টার</translation>
+        </message>
+        <message>
+            <source>Copies</source>
+            <translation>কপি</translation>
+        </message>
+        <message>
+            <source>Portrait</source>
+            <translation>পোর্ট্রেট</translation>
+        </message>
+        <message>
+            <source>Landscape</source>
+            <translation>ল্যান্ডস্কেপ</translation>
+        </message>
+        <message>
+            <source>Orientation</source>
+            <translation>ওরিয়েন্টেশন</translation>
+        </message>
+        <message>
+            <source>All pages</source>
+            <translation>সব পৃষ্ঠা</translation>
+        </message>
+        <message>
+            <source>Custom range</source>
+            <translation>কাস্টম পরিসর</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>পৃষ্ঠা</translation>
+        </message>
+        <message>
+            <source>For example 1-3, 5</source>
+            <translation>উদাহরণ: 1-3, 5</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>রঙিন</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>সাদাকালো</translation>
+        </message>
+        <message>
+            <source>Colour mode</source>
+            <translation>রঙের মোড</translation>
+        </message>
+        <message>
+            <source>Paper size</source>
+            <translation>কাগজের আকার</translation>
+        </message>
+        <message>
+            <source>Print on one side</source>
+            <translation>এক পাশে প্রিন্ট করুন</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on long edge</source>
+            <translation>দুই পাশে, লম্বা প্রান্তে উল্টান</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on short edge</source>
+            <translation>দুই পাশে, ছোট প্রান্তে উল্টান</translation>
+        </message>
+        <message>
+            <source>Print on both sides</source>
+            <translation>দুই পাশে প্রিন্ট করুন</translation>
+        </message>
+        <message>
+            <source>More settings</source>
+            <translation>আরও সেটিংস</translation>
+        </message>
+        <message>
+            <source>Previous page</source>
+            <translation>আগের পৃষ্ঠা</translation>
+        </message>
+        <message>
+            <source>Next page</source>
+            <translation>পরের পৃষ্ঠা</translation>
+        </message>
+        <message>
+            <source>Save as PDF</source>
+            <translation>PDF হিসেবে সংরক্ষণ করুন</translation>
+        </message>
+        <message>
+            <source>More sizes</source>
+            <translation>আরও আকার</translation>
+        </message>
+        <message>
+            <source>This document has 1 page.</source>
+            <translation>এই ডকুমেন্টে 1টি পৃষ্ঠা আছে।</translation>
+        </message>
+        <message>
+            <source>Type page numbers from 1 to %1, like 1-3, 5</source>
+            <translation>1 থেকে %1 পর্যন্ত পৃষ্ঠা নম্বর লিখুন, যেমন 1-3, 5</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%2-এর মধ্যে %1</translation>
+        </message>
+        <message>
+            <source>1 page</source>
+            <translation>1টি পৃষ্ঠা</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n pages</source>
+            <translation>
+                <numerusform>%nটি পৃষ্ঠা</numerusform>
+                <numerusform>%nটি পৃষ্ঠা</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 sheet of paper</source>
+            <translation>1টি কাগজ</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n sheets of paper</source>
+            <translation>
+                <numerusform>%nটি কাগজ</numerusform>
+                <numerusform>%nটি কাগজ</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Document</source>
+            <translation>ডকুমেন্ট</translation>
+        </message>
+        <message>
+            <source>PDF document (*.pdf)</source>
+            <translation>PDF ডকুমেন্ট (*.pdf)</translation>
         </message>
     </context>
     <context>
@@ -636,6 +789,14 @@
         <message>
             <source>Terminal</source>
             <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>Print selection</source>
+            <translation>নির্বাচিত অংশ প্রিন্ট করুন</translation>
+        </message>
+        <message>
+            <source>Print %1</source>
+            <translation>%1 প্রিন্ট করুন</translation>
         </message>
     </context>
     <context>
