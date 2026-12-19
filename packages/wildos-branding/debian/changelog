@@ -1,3 +1,12 @@
+wildos-branding (0.1.257) trixie; urgency=medium
+
+  * The start-up animation and its hand-over to the sign-in screen sit in
+    the middle of every screen when two screens of different sizes are
+    connected, instead of towards the bottom right, and the W keeps the
+    same size through the hand-over on each screen (#348).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 22:41:25 +0000
+
 wildos-branding (0.1.256) trixie; urgency=medium
 
   * Start's default pins no longer list Mullvad Browser, which left the

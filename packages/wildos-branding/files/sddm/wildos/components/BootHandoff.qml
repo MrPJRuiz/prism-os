@@ -28,9 +28,11 @@ Item {
 
     property url marker: "file:///run/wildos/boot-handoff-greeter.png"
     property url unlockedMarker: "file:///run/wildos/boot-handoff-unlocked.png"
-    // The screen's size in real pixels, written by boot-handoff as an empty
-    // SVG of that size.
+    // The screens' sizes in real pixels, written by handoff-markers as empty
+    // SVGs of those sizes: the largest width and height among them, which the
+    // boot screen sized the W by, then each screen on its own.
     property url panelMarker: "file:///run/wildos/boot-handoff-panel.svg"
+    property var screenMarkers: [0, 1, 2, 3].map(n => "file:///run/wildos/boot-handoff-panel-" + n + ".svg")
     property url photoSource
     // Kept for the screens that pass them; the photo here is always its own.
     property Item photoItem: null
@@ -154,17 +156,53 @@ Item {
     // Real pixels per scene unit. Qt's Screen.devicePixelRatio is the
     // desktop's scaling rounded up to a whole number (3 at 225%), which drew
     // the W at three quarters of Plymouth's size; the screen's real width
-    // over this item's gives the exact factor.
-    readonly property real dpr: panelImage.status === Image.Ready && panelImage.implicitWidth > 0 && width > 0
-        ? panelImage.implicitWidth / width
-        : (Screen.devicePixelRatio > 0 ? Screen.devicePixelRatio : 1)
+    // over this item's gives the exact factor. With several screens, this
+    // one's real size is the one of the same shape whose factor is nearest
+    // Qt's (#348).
+    readonly property real qtDpr: Screen.devicePixelRatio > 0 ? Screen.devicePixelRatio : 1
+    readonly property var screenSizes: {
+        let sizes = [];
+        for (let i = 0; i < screenImages.count; i++) {
+            const image = screenImages.itemAt(i);
+            if (image && image.status === Image.Ready && image.implicitWidth > 0 && image.implicitHeight > 0)
+                sizes.push({ w: image.implicitWidth, h: image.implicitHeight });
+        }
+        return sizes;
+    }
+    readonly property real dpr: {
+        if (width <= 0 || height <= 0)
+            return qtDpr;
+        const sizes = screenSizes;
+        if (sizes.length === 1)
+            return sizes[0].w / width;
+        let best = 0;
+        for (const size of sizes) {
+            const ratio = size.w / width;
+            if (Math.abs(size.h / height - ratio) > 0.02 * ratio)
+                continue;
+            if (!best || Math.abs(ratio - qtDpr) < Math.abs(best - qtDpr))
+                best = ratio;
+        }
+        if (best)
+            return best;
+        if (!sizes.length && panelImage.status === Image.Ready && panelImage.implicitWidth > 0)
+            return panelImage.implicitWidth / width;
+        return qtDpr;
+    }
     readonly property int screenW: Math.round(width * dpr)
     readonly property int screenH: Math.round(height * dpr)
+    // What Plymouth sized the W by: the largest width and height among the
+    // screens, so the W is the same size on every screen and stays the
+    // size it was through the hand-over.
+    readonly property bool canvasKnown: panelImage.status === Image.Ready && panelImage.implicitWidth > 0
+        && screenSizes.length > 0
+    readonly property int canvasW: canvasKnown ? panelImage.implicitWidth : screenW
+    readonly property int canvasH: canvasKnown ? panelImage.implicitHeight : screenH
     readonly property var scales: [0.8, 1.0, 1.2, 1.6, 2.0, 2.4]
     readonly property real s: {
-        let want = screenH / 900;
-        if (screenW < 1200 * want)
-            want = screenW / 1200;
+        let want = canvasH / 900;
+        if (canvasW < 1200 * want)
+            want = canvasW / 1200;
         let pick = 0;
         for (let i = 1; i < scales.length; i++) {
             if (Math.abs(scales[i] - want) < Math.abs(scales[pick] - want))
@@ -204,6 +242,17 @@ Item {
         asynchronous: false
         cache: false
         source: handoff.panelMarker
+    }
+
+    Repeater {
+        id: screenImages
+        model: handoff.screenMarkers
+        Image {
+            visible: false
+            asynchronous: false
+            cache: false
+            source: modelData
+        }
     }
 
     Image {
