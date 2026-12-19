@@ -1284,7 +1284,7 @@
         </message>
         <message>
             <source>Connecting</source>
-            <translation type="unfinished">Łączenie</translation>
+            <translation>Łączenie</translation>
         </message>
     </context>
     <context>
@@ -3346,15 +3346,15 @@
         </message>
         <message>
             <source>Connect</source>
-            <translation type="unfinished">Połącz</translation>
+            <translation>Połącz</translation>
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">Anuluj</translation>
+            <translation>Anuluj</translation>
         </message>
         <message>
             <source>Disconnect</source>
-            <translation type="unfinished">Rozłącz</translation>
+            <translation>Rozłącz</translation>
         </message>
     </context>
     <context>
@@ -5072,7 +5072,7 @@
         </message>
         <message>
             <source>VPN: Connected to %1</source>
-            <translation type="unfinished" />
+            <translation>VPN: Połączono z %1</translation>
         </message>
     </context>
     <context>

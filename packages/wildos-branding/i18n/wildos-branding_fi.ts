@@ -1284,7 +1284,7 @@
         </message>
         <message>
             <source>Connecting</source>
-            <translation type="unfinished">Yhdistetään</translation>
+            <translation>Yhdistetään</translation>
         </message>
     </context>
     <context>
@@ -3344,15 +3344,15 @@
         </message>
         <message>
             <source>Connect</source>
-            <translation type="unfinished">Yhdistä</translation>
+            <translation>Yhdistä</translation>
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">Peruuta</translation>
+            <translation>Peruuta</translation>
         </message>
         <message>
             <source>Disconnect</source>
-            <translation type="unfinished">Katkaise yhteys</translation>
+            <translation>Katkaise yhteys</translation>
         </message>
     </context>
     <context>
@@ -5070,7 +5070,7 @@
         </message>
         <message>
             <source>VPN: Connected to %1</source>
-            <translation type="unfinished" />
+            <translation>VPN: Yhdistetty kohteeseen %1</translation>
         </message>
     </context>
     <context>

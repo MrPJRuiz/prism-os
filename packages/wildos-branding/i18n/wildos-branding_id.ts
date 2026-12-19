@@ -1284,7 +1284,7 @@
         </message>
         <message>
             <source>Connecting</source>
-            <translation type="unfinished">Menyambungkan</translation>
+            <translation>Menyambungkan</translation>
         </message>
     </context>
     <context>
@@ -3342,15 +3342,15 @@
         </message>
         <message>
             <source>Connect</source>
-            <translation type="unfinished">Sambungkan</translation>
+            <translation>Sambungkan</translation>
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">Batal</translation>
+            <translation>Batal</translation>
         </message>
         <message>
             <source>Disconnect</source>
-            <translation type="unfinished">Putuskan</translation>
+            <translation>Putuskan</translation>
         </message>
     </context>
     <context>
@@ -5068,7 +5068,7 @@
         </message>
         <message>
             <source>VPN: Connected to %1</source>
-            <translation type="unfinished" />
+            <translation>VPN: Tersambung ke %1</translation>
         </message>
     </context>
     <context>

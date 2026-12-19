@@ -1284,7 +1284,7 @@
         </message>
         <message>
             <source>Connecting</source>
-            <translation type="unfinished">Свързване</translation>
+            <translation>Свързване</translation>
         </message>
     </context>
     <context>
@@ -3344,15 +3344,15 @@
         </message>
         <message>
             <source>Connect</source>
-            <translation type="unfinished">Свързване</translation>
+            <translation>Свързване</translation>
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">Отказ</translation>
+            <translation>Отказ</translation>
         </message>
         <message>
             <source>Disconnect</source>
-            <translation type="unfinished">Прекъсване на връзката</translation>
+            <translation>Прекъсване на връзката</translation>
         </message>
     </context>
     <context>
@@ -5070,7 +5070,7 @@
         </message>
         <message>
             <source>VPN: Connected to %1</source>
-            <translation type="unfinished" />
+            <translation>VPN: Свързан с %1</translation>
         </message>
     </context>
     <context>

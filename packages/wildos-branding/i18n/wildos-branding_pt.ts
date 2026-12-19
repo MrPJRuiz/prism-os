@@ -1284,7 +1284,7 @@
         </message>
         <message>
             <source>Connecting</source>
-            <translation type="unfinished">A ligar</translation>
+            <translation>A ligar</translation>
         </message>
     </context>
     <context>
@@ -3344,15 +3344,15 @@
         </message>
         <message>
             <source>Connect</source>
-            <translation type="unfinished">Ligar</translation>
+            <translation>Ligar</translation>
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">Cancelar</translation>
+            <translation>Cancelar</translation>
         </message>
         <message>
             <source>Disconnect</source>
-            <translation type="unfinished">Desligar</translation>
+            <translation>Desligar</translation>
         </message>
     </context>
     <context>
@@ -5070,7 +5070,7 @@
         </message>
         <message>
             <source>VPN: Connected to %1</source>
-            <translation type="unfinished" />
+            <translation>VPN: Ligada a %1</translation>
         </message>
     </context>
     <context>

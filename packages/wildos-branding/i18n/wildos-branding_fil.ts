@@ -1284,7 +1284,7 @@
         </message>
         <message>
             <source>Connecting</source>
-            <translation type="unfinished">Kumokonekta</translation>
+            <translation>Kumokonekta</translation>
         </message>
     </context>
     <context>
@@ -3344,15 +3344,15 @@
         </message>
         <message>
             <source>Connect</source>
-            <translation type="unfinished">Kumonekta</translation>
+            <translation>Kumonekta</translation>
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">Kanselahin</translation>
+            <translation>Kanselahin</translation>
         </message>
         <message>
             <source>Disconnect</source>
-            <translation type="unfinished">Idiskonekta</translation>
+            <translation>Idiskonekta</translation>
         </message>
     </context>
     <context>
@@ -5070,7 +5070,7 @@
         </message>
         <message>
             <source>VPN: Connected to %1</source>
-            <translation type="unfinished" />
+            <translation>VPN: Nakakonekta sa %1</translation>
         </message>
     </context>
     <context>

@@ -1284,7 +1284,7 @@
         </message>
         <message>
             <source>Connecting</source>
-            <translation type="unfinished">جارٍ الاتصال</translation>
+            <translation>جارٍ الاتصال</translation>
         </message>
     </context>
     <context>
@@ -3352,15 +3352,15 @@
         </message>
         <message>
             <source>Connect</source>
-            <translation type="unfinished">اتصال</translation>
+            <translation>اتصال</translation>
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">إلغاء الأمر</translation>
+            <translation>إلغاء الأمر</translation>
         </message>
         <message>
             <source>Disconnect</source>
-            <translation type="unfinished">قطع الاتصال</translation>
+            <translation>قطع الاتصال</translation>
         </message>
     </context>
     <context>
@@ -5078,7 +5078,7 @@
         </message>
         <message>
             <source>VPN: Connected to %1</source>
-            <translation type="unfinished" />
+            <translation>VPN: متصل بـ %1</translation>
         </message>
     </context>
     <context>

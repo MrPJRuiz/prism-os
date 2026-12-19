@@ -1284,7 +1284,7 @@
         </message>
         <message>
             <source>Connecting</source>
-            <translation type="unfinished">இணைக்கிறது</translation>
+            <translation>இணைக்கிறது</translation>
         </message>
     </context>
     <context>
@@ -3344,15 +3344,15 @@
         </message>
         <message>
             <source>Connect</source>
-            <translation type="unfinished">இணை</translation>
+            <translation>இணை</translation>
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">ரத்துசெய்</translation>
+            <translation>ரத்துசெய்</translation>
         </message>
         <message>
             <source>Disconnect</source>
-            <translation type="unfinished">துண்டி</translation>
+            <translation>துண்டி</translation>
         </message>
     </context>
     <context>
@@ -5070,7 +5070,7 @@
         </message>
         <message>
             <source>VPN: Connected to %1</source>
-            <translation type="unfinished" />
+            <translation>VPN: %1 உடன் இணைக்கப்பட்டுள்ளது</translation>
         </message>
     </context>
     <context>

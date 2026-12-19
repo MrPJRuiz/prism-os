@@ -1284,7 +1284,7 @@
         </message>
         <message>
             <source>Connecting</source>
-            <translation type="unfinished">Підключення</translation>
+            <translation>Підключення</translation>
         </message>
     </context>
     <context>
@@ -3346,15 +3346,15 @@
         </message>
         <message>
             <source>Connect</source>
-            <translation type="unfinished">Підключитися</translation>
+            <translation>Підключитися</translation>
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">Скасувати</translation>
+            <translation>Скасувати</translation>
         </message>
         <message>
             <source>Disconnect</source>
-            <translation type="unfinished">Відключитися</translation>
+            <translation>Відключитися</translation>
         </message>
     </context>
     <context>
@@ -5072,7 +5072,7 @@
         </message>
         <message>
             <source>VPN: Connected to %1</source>
-            <translation type="unfinished" />
+            <translation>VPN: Підключено до %1</translation>
         </message>
     </context>
     <context>

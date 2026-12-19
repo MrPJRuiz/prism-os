@@ -1284,7 +1284,7 @@
         </message>
         <message>
             <source>Connecting</source>
-            <translation type="unfinished">कनेक्ट होत आहे</translation>
+            <translation>कनेक्ट होत आहे</translation>
         </message>
     </context>
     <context>
@@ -3344,15 +3344,15 @@
         </message>
         <message>
             <source>Connect</source>
-            <translation type="unfinished">कनेक्ट करा</translation>
+            <translation>कनेक्ट करा</translation>
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">रद्द करा</translation>
+            <translation>रद्द करा</translation>
         </message>
         <message>
             <source>Disconnect</source>
-            <translation type="unfinished">डिस्कनेक्ट करा</translation>
+            <translation>डिस्कनेक्ट करा</translation>
         </message>
     </context>
     <context>
@@ -5070,7 +5070,7 @@
         </message>
         <message>
             <source>VPN: Connected to %1</source>
-            <translation type="unfinished" />
+            <translation>VPN: %1 शी कनेक्ट केले</translation>
         </message>
     </context>
     <context>

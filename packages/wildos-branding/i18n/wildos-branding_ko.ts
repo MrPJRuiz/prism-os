@@ -1284,7 +1284,7 @@
         </message>
         <message>
             <source>Connecting</source>
-            <translation type="unfinished">연결하는 중</translation>
+            <translation>연결하는 중</translation>
         </message>
     </context>
     <context>
@@ -3342,15 +3342,15 @@
         </message>
         <message>
             <source>Connect</source>
-            <translation type="unfinished">연결</translation>
+            <translation>연결</translation>
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">취소</translation>
+            <translation>취소</translation>
         </message>
         <message>
             <source>Disconnect</source>
-            <translation type="unfinished">연결 끊기</translation>
+            <translation>연결 끊기</translation>
         </message>
     </context>
     <context>
@@ -5068,7 +5068,7 @@
         </message>
         <message>
             <source>VPN: Connected to %1</source>
-            <translation type="unfinished" />
+            <translation>VPN: %1에 연결됨</translation>
         </message>
     </context>
     <context>

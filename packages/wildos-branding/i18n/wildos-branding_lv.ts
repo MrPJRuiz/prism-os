@@ -1284,7 +1284,7 @@
         </message>
         <message>
             <source>Connecting</source>
-            <translation type="unfinished">Notiek savienojuma izveide</translation>
+            <translation>Notiek savienojuma izveide</translation>
         </message>
     </context>
     <context>
@@ -3346,15 +3346,15 @@
         </message>
         <message>
             <source>Connect</source>
-            <translation type="unfinished">Savienot</translation>
+            <translation>Savienot</translation>
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">Atcelt</translation>
+            <translation>Atcelt</translation>
         </message>
         <message>
             <source>Disconnect</source>
-            <translation type="unfinished">Atvienot</translation>
+            <translation>Atvienot</translation>
         </message>
     </context>
     <context>
@@ -5072,7 +5072,7 @@
         </message>
         <message>
             <source>VPN: Connected to %1</source>
-            <translation type="unfinished" />
+            <translation>VPN: Savienots ar %1</translation>
         </message>
     </context>
     <context>

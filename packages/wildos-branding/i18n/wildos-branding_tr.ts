@@ -1284,7 +1284,7 @@
         </message>
         <message>
             <source>Connecting</source>
-            <translation type="unfinished">Bağlanıyor</translation>
+            <translation>Bağlanıyor</translation>
         </message>
     </context>
     <context>
@@ -3342,15 +3342,15 @@
         </message>
         <message>
             <source>Connect</source>
-            <translation type="unfinished">Bağlan</translation>
+            <translation>Bağlan</translation>
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">İptal</translation>
+            <translation>İptal</translation>
         </message>
         <message>
             <source>Disconnect</source>
-            <translation type="unfinished">Bağlantıyı kes</translation>
+            <translation>Bağlantıyı kes</translation>
         </message>
     </context>
     <context>
@@ -5068,7 +5068,7 @@
         </message>
         <message>
             <source>VPN: Connected to %1</source>
-            <translation type="unfinished" />
+            <translation>VPN: %1 ağına bağlı</translation>
         </message>
     </context>
     <context>

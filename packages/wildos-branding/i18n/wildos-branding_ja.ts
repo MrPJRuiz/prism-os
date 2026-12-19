@@ -1284,7 +1284,7 @@
         </message>
         <message>
             <source>Connecting</source>
-            <translation type="unfinished">接続しています</translation>
+            <translation>接続しています</translation>
         </message>
     </context>
     <context>
@@ -3342,15 +3342,15 @@
         </message>
         <message>
             <source>Connect</source>
-            <translation type="unfinished">接続</translation>
+            <translation>接続</translation>
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">キャンセル</translation>
+            <translation>キャンセル</translation>
         </message>
         <message>
             <source>Disconnect</source>
-            <translation type="unfinished">切断</translation>
+            <translation>切断</translation>
         </message>
     </context>
     <context>
@@ -5068,7 +5068,7 @@
         </message>
         <message>
             <source>VPN: Connected to %1</source>
-            <translation type="unfinished" />
+            <translation>VPN: %1 に接続済み</translation>
         </message>
     </context>
     <context>

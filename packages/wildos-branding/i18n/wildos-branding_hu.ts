@@ -1284,7 +1284,7 @@
         </message>
         <message>
             <source>Connecting</source>
-            <translation type="unfinished">Csatlakozás</translation>
+            <translation>Csatlakozás</translation>
         </message>
     </context>
     <context>
@@ -3342,15 +3342,15 @@
         </message>
         <message>
             <source>Connect</source>
-            <translation type="unfinished">Csatlakozás</translation>
+            <translation>Csatlakozás</translation>
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">Mégse</translation>
+            <translation>Mégse</translation>
         </message>
         <message>
             <source>Disconnect</source>
-            <translation type="unfinished">Leválasztás</translation>
+            <translation>Leválasztás</translation>
         </message>
     </context>
     <context>
@@ -5068,7 +5068,7 @@
         </message>
         <message>
             <source>VPN: Connected to %1</source>
-            <translation type="unfinished" />
+            <translation>VPN: Csatlakoztatva, %1</translation>
         </message>
     </context>
     <context>

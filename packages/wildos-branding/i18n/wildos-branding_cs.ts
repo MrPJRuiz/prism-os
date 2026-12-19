@@ -1284,7 +1284,7 @@
         </message>
         <message>
             <source>Connecting</source>
-            <translation type="unfinished">Připojování</translation>
+            <translation>Připojování</translation>
         </message>
     </context>
     <context>
@@ -3346,15 +3346,15 @@
         </message>
         <message>
             <source>Connect</source>
-            <translation type="unfinished">Připojit</translation>
+            <translation>Připojit</translation>
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">Zrušit</translation>
+            <translation>Zrušit</translation>
         </message>
         <message>
             <source>Disconnect</source>
-            <translation type="unfinished">Odpojit</translation>
+            <translation>Odpojit</translation>
         </message>
     </context>
     <context>
@@ -5072,7 +5072,7 @@
         </message>
         <message>
             <source>VPN: Connected to %1</source>
-            <translation type="unfinished" />
+            <translation>VPN: Připojeno k %1</translation>
         </message>
     </context>
     <context>

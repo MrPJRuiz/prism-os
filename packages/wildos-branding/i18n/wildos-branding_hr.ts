@@ -1284,7 +1284,7 @@
         </message>
         <message>
             <source>Connecting</source>
-            <translation type="unfinished">Povezivanje</translation>
+            <translation>Povezivanje</translation>
         </message>
     </context>
     <context>
@@ -3346,15 +3346,15 @@
         </message>
         <message>
             <source>Connect</source>
-            <translation type="unfinished">Poveži</translation>
+            <translation>Poveži</translation>
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">Odustani</translation>
+            <translation>Odustani</translation>
         </message>
         <message>
             <source>Disconnect</source>
-            <translation type="unfinished">Prekini vezu</translation>
+            <translation>Prekini vezu</translation>
         </message>
     </context>
     <context>
@@ -5072,7 +5072,7 @@
         </message>
         <message>
             <source>VPN: Connected to %1</source>
-            <translation type="unfinished" />
+            <translation>VPN: Povezan s %1</translation>
         </message>
     </context>
     <context>

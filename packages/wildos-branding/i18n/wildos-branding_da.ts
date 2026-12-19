@@ -1284,7 +1284,7 @@
         </message>
         <message>
             <source>Connecting</source>
-            <translation type="unfinished">Opretter forbindelse</translation>
+            <translation>Opretter forbindelse</translation>
         </message>
     </context>
     <context>
@@ -3344,15 +3344,15 @@
         </message>
         <message>
             <source>Connect</source>
-            <translation type="unfinished">Opret forbindelse</translation>
+            <translation>Opret forbindelse</translation>
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">Annuller</translation>
+            <translation>Annuller</translation>
         </message>
         <message>
             <source>Disconnect</source>
-            <translation type="unfinished">Afbryd forbindelsen</translation>
+            <translation>Afbryd forbindelsen</translation>
         </message>
     </context>
     <context>
@@ -5070,7 +5070,7 @@
         </message>
         <message>
             <source>VPN: Connected to %1</source>
-            <translation type="unfinished" />
+            <translation>VPN: Forbundet til %1</translation>
         </message>
     </context>
     <context>

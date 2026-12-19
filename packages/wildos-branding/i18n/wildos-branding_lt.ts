@@ -1284,7 +1284,7 @@
         </message>
         <message>
             <source>Connecting</source>
-            <translation type="unfinished">Jungiamasi</translation>
+            <translation>Jungiamasi</translation>
         </message>
     </context>
     <context>
@@ -3346,15 +3346,15 @@
         </message>
         <message>
             <source>Connect</source>
-            <translation type="unfinished">Prisijungti</translation>
+            <translation>Prisijungti</translation>
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">Atšaukti</translation>
+            <translation>Atšaukti</translation>
         </message>
         <message>
             <source>Disconnect</source>
-            <translation type="unfinished">Atsijungti</translation>
+            <translation>Atsijungti</translation>
         </message>
     </context>
     <context>
@@ -5072,7 +5072,7 @@
         </message>
         <message>
             <source>VPN: Connected to %1</source>
-            <translation type="unfinished" />
+            <translation>VPN: Prisijungta prie %1</translation>
         </message>
     </context>
     <context>

@@ -1284,7 +1284,7 @@
         </message>
         <message>
             <source>Connecting</source>
-            <translation type="unfinished">กำลังเชื่อมต่อ</translation>
+            <translation>กำลังเชื่อมต่อ</translation>
         </message>
     </context>
     <context>
@@ -3342,15 +3342,15 @@
         </message>
         <message>
             <source>Connect</source>
-            <translation type="unfinished">เชื่อมต่อ</translation>
+            <translation>เชื่อมต่อ</translation>
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">ยกเลิก</translation>
+            <translation>ยกเลิก</translation>
         </message>
         <message>
             <source>Disconnect</source>
-            <translation type="unfinished">ยกเลิกการเชื่อมต่อ</translation>
+            <translation>ยกเลิกการเชื่อมต่อ</translation>
         </message>
     </context>
     <context>
@@ -5068,7 +5068,7 @@
         </message>
         <message>
             <source>VPN: Connected to %1</source>
-            <translation type="unfinished" />
+            <translation>VPN: เชื่อมต่อกับ %1</translation>
         </message>
     </context>
     <context>

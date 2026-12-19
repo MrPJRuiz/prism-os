@@ -1284,7 +1284,7 @@
         </message>
         <message>
             <source>Connecting</source>
-            <translation type="unfinished">Verbinding maken</translation>
+            <translation>Verbinding maken</translation>
         </message>
     </context>
     <context>
@@ -3344,15 +3344,15 @@
         </message>
         <message>
             <source>Connect</source>
-            <translation type="unfinished">Verbinden</translation>
+            <translation>Verbinden</translation>
         </message>
         <message>
             <source>Cancel</source>
-            <translation type="unfinished">Annuleren</translation>
+            <translation>Annuleren</translation>
         </message>
         <message>
             <source>Disconnect</source>
-            <translation type="unfinished">Verbinding verbreken</translation>
+            <translation>Verbinding verbreken</translation>
         </message>
     </context>
     <context>
@@ -5070,7 +5070,7 @@
         </message>
         <message>
             <source>VPN: Connected to %1</source>
-            <translation type="unfinished" />
+            <translation>VPN: Verbonden met %1</translation>
         </message>
     </context>
     <context>
