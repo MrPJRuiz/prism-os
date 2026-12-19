@@ -612,6 +612,7 @@ PageScroll {
             case "closed": return qsTr("%1 closed before it opened").arg(app);
             case "connection_lost": return qsTr("The connection to Windows ended while %1 was opening").arg(app);
             case "cancelled": return qsTr("Opening %1 was cancelled").arg(app);
+            case "already_running": return qsTr("%1 was already running in Windows, in the background").arg(app);
             case "no_result": return qsTr("%1 didn't open, and Windows mode never heard why").arg(app);
             case "setting_up": return qsTr("Windows mode was still being set up");
             case "busy": return qsTr("Windows mode was busy");

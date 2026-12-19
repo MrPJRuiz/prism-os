@@ -24286,6 +24286,10 @@
             <source>%1 of %2</source>
             <translation>%1 od %2</translation>
         </message>
+        <message>
+            <source>%1 was already running in Windows, in the background</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

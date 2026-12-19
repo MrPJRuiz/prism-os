@@ -82,6 +82,9 @@ public:
     // News for a loading window from the agent: stage "almost" once the
     // app's process is up, and why it is taking longer when it knows.
     bool update(quint32 token, const QString &stage, const QString &reason, int percent, const QString &progress);
+    // Closes a launch's loading window for a window of its app already on
+    // screen, bringing that forward; false when there is none.
+    bool toOpenWindow(quint32 token);
     // Where a launch is now, from the agent (see LaunchProgress::update).
     bool launchStage(const QString &launchId, LaunchProgress::Stage stage, double elapsed, double remaining, const QHash<QString, double> &expected);
     // A launch whose app was already running in Windows with no window and
@@ -264,6 +267,9 @@ private:
         QString agentProgress;
         // The program ended before it showed anything (the agent said so).
         bool ended = false;
+        // When the program handed the start to a copy of itself already
+        // running in the background (the agent said so), or -1.
+        qint64 handedAt = -1;
         // Past its deadline: reported as failed, still watching for the app.
         bool overdue = false;
         // Waiting for a new connection to the session it was started in.

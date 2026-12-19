@@ -1177,6 +1177,14 @@ class Agent:
         copies = last["copies"] if last else []
         return any(c.get("before") for c in copies) and not any(c.get("windows") for c in copies)
 
+    def handed_to_resident(self, launch):
+        """Whether the copies last seen include one from before the click
+        that has a window of its own, shown or kept hidden: an app at work
+        in the background that took the start over."""
+        last = (launch.get("stuck_probe") or {}).get("last")
+        copies = last["copies"] if last else []
+        return any(c.get("before") and c.get("windows") for c in copies)
+
     def failed_launch_for_app(self, app_id, handle):
         """The launch of an app that was recorded as failed in the last few
         minutes and whose window is only now on screen: the newest launch
@@ -1216,7 +1224,13 @@ class Agent:
             stuck["choice"] = "closed"
             stuck["choice_at"] = round(time.monotonic() - launch["t0"], 3)
             self.launch_log(launch, "the question about the copy with no window was closed")
+        had = launch["result"]
         self.finish_launch(launch, result, reason, window_id, seconds)
+        if result == "handed" and not had and launch["result"] == "handed":
+            # Its copy running in the background took the start and showed
+            # nothing: on Windows its icon in the notification area would
+            # be the sign it is there.
+            self.notify(problems.sentence("already_running", launch["name"]))
         if result == "failed" and reason == "hidden" and window_id:
             self.show_hidden(launch, window_id)
         if result == "failed" and reason == "cancelled":
@@ -1454,6 +1468,8 @@ class Agent:
                 why = problems.connection_end(self.connection_tail())
                 if why and "connection_end" not in out:
                     out["connection_end"] = why
+            if result == "handed":
+                reason = "already_running"
             out["reason"] = reason or "unknown"
             out["ended"] = round(now - launch["t0"], 3)
             out["failed_stage"] = stage or launch["stage"] or ""
@@ -1749,6 +1765,18 @@ class Agent:
                     # person is asked about it if it stays so.
                     self.launch_log(launch, name, "ended in Windows, handing over to a copy that was already running "
                                                   "with no window; still waiting")
+                    return
+                if launch and self.handed_to_resident(launch):
+                    # An app that runs one copy and lives in Windows'
+                    # notification area (#320: OneDrive, also Teams, Discord,
+                    # Steam) passes every later start to that copy and ends
+                    # at once. That copy answers as it does on Windows (its
+                    # window, a folder, nothing), so wildos-rdp waits a moment
+                    # for whatever it shows instead of saying it closed.
+                    self.mark(launch, "handed_over")
+                    self.launch_log(launch, name, "ended in Windows, handing over to the copy already running in the "
+                                                  "background; waiting for what it shows")
+                    self.remote.update(window["token"], "handed")
                     return
                 self.ended_launches = self.ended_launches[-4:] + [w]
                 if launch:

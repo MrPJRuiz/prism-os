@@ -17,7 +17,7 @@
 
 param([switch]$Install)
 
-$version = '5'
+$version = '6'
 # The capabilities and features list below, which takes a while to check.
 $featuresVersion = '2'
 $ErrorActionPreference = 'Continue'
@@ -50,6 +50,12 @@ function Set-Policy($path, $name, $value) {
     if (-not (Test-Path $path)) { New-Item -Path $path -Force | Out-Null }
     New-ItemProperty -Path $path -Name $name -Value $value -PropertyType DWord -Force | Out-Null
     $changes.Add("policy $name")
+}
+
+function Clear-Policy($path, $name) {
+    if ($null -eq (Get-ItemProperty -Path $path -Name $name -ErrorAction SilentlyContinue).$name) { return }
+    Remove-ItemProperty -Path $path -Name $name -ErrorAction SilentlyContinue
+    $changes.Add("policy $name cleared")
 }
 
 function Set-StartType($name, $type) {
@@ -96,7 +102,10 @@ Set-Policy "$p\Windows Search" 'AllowCortana' 0
 Set-Policy "$p\WindowsCopilot" 'TurnOffWindowsCopilot' 1
 Set-Policy "$p\WindowsAI" 'DisableAIDataAnalysis' 1
 Set-Policy "$p\WindowsAI" 'AllowRecallEnablement' 0
-Set-Policy "$p\OneDrive" 'DisableFileSyncNGSC' 1
+# OneDrive opens when the person asks for it, as on any PC (#320). This
+# policy made it end the moment it started, so Windows mode said it closed
+# before it opened, however often it was tried; versions up to 5 set it.
+Clear-Policy "$p\OneDrive" 'DisableFileSyncNGSC'
 Set-Policy "$p\System" 'EnableCdp' 0
 Set-Policy "$p\System" 'EnableActivityFeed' 0
 Set-Policy "$p\System" 'PublishUserActivities' 0

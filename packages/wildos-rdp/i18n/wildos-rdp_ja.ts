@@ -202,6 +202,10 @@
             <source>Ending %1 in Windows</source>
             <translation>Windows で %1 を終了しています</translation>
         </message>
+        <message>
+            <source>%1 is already running in Windows</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>RailWindow</name>

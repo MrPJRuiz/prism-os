@@ -743,6 +743,74 @@ class AgentLaunches(unittest.TestCase):
         self.assertEqual([x for x in a.remote.sent if x[0] == "update"], [])
         self.assertEqual(self.records(), [])
 
+    def onedrive_in_tray(self):
+        """#320: OneDrive running since Windows signed in, an hour before
+        the click, in the notification area: no window on screen, its own
+        hidden ones (the flyout, its message windows) only."""
+        hidden = {"hwnd": 0x3018a, "class": "OneDrive_Flyout", "visible": False, "cloaked": False, "width": 360, "height": 540}
+        return {"pid": 6312, "started_ms": 1797516000000, "before": True, "age_s": 3600, "processes": 3, "cpu_ms": 41000,
+                "memory_mb": 96, "windows": [hidden], "helper_windows": 4, "image": "OneDrive.exe"}
+
+    def start_gone(self, a, launch, copies):
+        """The started program ends at once (handed over), and wild-guest
+        says what copies are running."""
+        launch["stuck_probe"]["asking"] = False
+        timers = []
+        with mock.patch.object(agent.GLib, "timeout_add", lambda ms, fn: timers.append((ms, fn)) or 1):
+            a.watch_launch(launch["window"], launch["path"], [], launch["name"], launch["app_id"], launch)
+        poll = timers[-1][1]
+        a.watched = a.watched[-1:]
+        for _ in range(agent.LAUNCH_GONE_POLLS):
+            poll()
+            a.asked[-1][2]({"type": "running", "running": False, "started": True})
+        method, args, answered = a.asked[-1]
+        self.assertEqual(json.loads(args[0])["type"], "copies")
+        answered({"type": "copies", "copies": copies})
+
+    def test_a_start_handed_to_a_copy_in_the_background_waits_for_what_it_shows(self):
+        a, lid, launch = self.opened_in_session()
+        notified = []
+        a.notify = notified.append
+        self.start_gone(a, launch, [self.onedrive_in_tray()])
+        # Never "closed before it opened": wildos-rdp is told it was handed.
+        self.assertEqual([x[1][:2] for x in a.remote.sent if x[0] == "update"], [(2, "handed")])
+        self.assertIn("handed_over", launch["info"])
+        self.assertEqual(a.ended_launches, [])
+        self.assertEqual(self.records(), [])
+        # OneDrive opens its folder: File Explorer's window took the
+        # loading window.
+        a.remote_result(lid, "visible", "", 0x40040, 2.4)
+        rec, = self.records()
+        self.assertEqual(rec["result"], "visible")
+        self.assertEqual(notified, [])
+
+    def test_a_handed_start_that_shows_nothing_is_not_a_problem(self):
+        a, lid, launch = self.opened_in_session()
+        notified = []
+        a.notify = notified.append
+        self.start_gone(a, launch, [self.onedrive_in_tray()])
+        a.remote_result(lid, "handed", "", 0, 13.0)
+        rec, = self.records()
+        self.assertEqual((rec["result"], rec["reason"]), ("handed", "already_running"))
+        self.assertEqual(problems.recent(self.records()), [])
+        self.assertEqual(launchlog.summary(rec)["result"], "handed")
+        self.assertEqual(notified, ["Affinity is already running in Windows, in the background, and didn't open a window this time."])
+        # Said once: a second answer for it changes nothing.
+        a.remote_result(lid, "handed", "", 0, 13.5)
+        self.assertEqual(len(notified), 1)
+
+    def test_a_start_that_ends_with_no_copy_running_still_says_it_closed(self):
+        a, lid, launch = self.opened_in_session()
+        a.notify = lambda text: None
+        self.start_gone(a, launch, [])
+        self.assertEqual([x[1][:2] for x in a.remote.sent if x[0] == "update"], [(2, "ended")])
+        self.assertNotIn("handed_over", launch["info"])
+
+    def test_a_copy_started_after_the_click_is_not_a_handover(self):
+        a, lid, launch = self.opened_in_session()
+        self.start_gone(a, launch, [dict(self.onedrive_in_tray(), before=False)])
+        self.assertEqual([x[1][:2] for x in a.remote.sent if x[0] == "update"], [(2, "ended")])
+
     def test_try_again_is_a_new_launch(self):
         a = self.agent()
         a.launch(r"C:\firefox.exe", ["-x"], "Firefox", "firefox", lambda m: None)

@@ -188,6 +188,90 @@ private Q_SLOTS:
         QVERIFY(!rail.launchStage(QStringLiteral("p1"), LaunchProgress::Almost, 3, -1, {}));
     }
 
+    // #320: OneDrive runs one copy, in the background. A second start hands
+    // itself to that copy and ends; the copy opens the OneDrive folder in
+    // File Explorer, another program's window, which the loading window
+    // takes. Nothing says OneDrive closed.
+    void handedStartTakesWhatTheCopyShows()
+    {
+        Client client;
+        Rail rail(&client, 1.0);
+        Q_EMIT client.desktopSynced();
+        QSignalSpy results(&rail, &Rail::launchResult);
+        const QString oneDrive = QStringLiteral("C:\\Users\\wild\\AppData\\Local\\Microsoft\\OneDrive\\OneDrive.exe");
+        const quint32 token = rail.prepare(QStringLiteral("wildos-winmode-onedrive"), QStringLiteral("OneDrive"), QString(), oneDrive, 0,
+                                           QStringLiteral("od1"), LaunchProgress::Opening);
+        QVERIFY(rail.update(token, QStringLiteral("handed"), QString(), -1, QString()));
+        QVERIFY(results.isEmpty());
+        QVERIFY(rail.loadingWindow(token));
+        QVERIFY(!rail.loadingWindow(token)->loadingSlow());
+        QVERIFY(logged(QStringLiteral("handed the start to its copy already running")));
+
+        Q_EMIT client.windowChanged(created(0x40040, 5, QSize(1100, 700), QStringLiteral("Personal - File Explorer")));
+        Q_EMIT client.windowProcess(0x40040, QStringLiteral("C:\\Windows\\explorer.exe"), QString(), 6120);
+        QVERIFY(logged(QStringLiteral("takes over loading window %1").arg(token)));
+        Q_EMIT client.surfaceDamaged(0x40040, 4, QRect(0, 0, 1100, 700), QSize(1100, 700));
+        QTRY_COMPARE_WITH_TIMEOUT(results.size(), 1, 6000);
+        QCOMPARE(results[0][1].toString(), QStringLiteral("visible"));
+        QCOMPARE(results[0][3].toUInt(), 0x40040u);
+    }
+
+    // Without a handed start, another program's window is never the
+    // loading window's.
+    void otherProgramNotTakenUnlessHanded()
+    {
+        Client client;
+        Rail rail(&client, 1.0);
+        Q_EMIT client.desktopSynced();
+        const QString oneDrive = QStringLiteral("C:\\Users\\wild\\AppData\\Local\\Microsoft\\OneDrive\\OneDrive.exe");
+        const quint32 token = rail.prepare(QStringLiteral("wildos-winmode-onedrive"), QStringLiteral("OneDrive"), QString(), oneDrive, 0,
+                                           QStringLiteral("od2"), LaunchProgress::Opening);
+        Q_EMIT client.windowChanged(created(0x40041, 5, QSize(1100, 700), QStringLiteral("Personal - File Explorer")));
+        Q_EMIT client.windowProcess(0x40041, QStringLiteral("C:\\Windows\\explorer.exe"), QString(), 6121);
+        QVERIFY(!logged(QStringLiteral("takes over loading window %1").arg(token)));
+        QVERIFY(rail.loadingWindow(token));
+    }
+
+    // The copy already running shows nothing new: the loading window goes
+    // quietly after a moment, reported as handed, never as a failure.
+    void handedStartWithNothingShownGoesQuietly()
+    {
+        Client client;
+        Rail rail(&client, 1.0);
+        Q_EMIT client.desktopSynced();
+        QSignalSpy results(&rail, &Rail::launchResult);
+        const QString tray = QStringLiteral("C:\\Program Files\\Tray\\Tray.exe");
+        const quint32 token = rail.prepare(QStringLiteral("wildos-winmode-tray"), QStringLiteral("Tray"), QString(), tray, 0,
+                                           QStringLiteral("tr1"), LaunchProgress::Opening);
+        QVERIFY(rail.update(token, QStringLiteral("handed"), QString(), -1, QString()));
+        QTest::qWait(3000);
+        QVERIFY(results.isEmpty());
+        QTRY_COMPARE_WITH_TIMEOUT(results.size(), 1, 9000);
+        QCOMPARE(results[0][1].toString(), QStringLiteral("handed"));
+        QVERIFY(!rail.loadingWindow(token));
+    }
+
+    // The copy's own window is already on screen: it comes forward and the
+    // loading window goes at once.
+    void handedStartToAWindowAlreadyOpen()
+    {
+        Client client;
+        Rail rail(&client, 1.0);
+        Q_EMIT client.desktopSynced();
+        QSignalSpy results(&rail, &Rail::launchResult);
+        const QString signalExe = QStringLiteral("C:\\Users\\wild\\AppData\\Local\\Programs\\signal-desktop\\Signal.exe");
+        Q_EMIT client.windowChanged(created(0x50050, 5, QSize(1000, 700), QStringLiteral("Signal")));
+        Q_EMIT client.windowProcess(0x50050, signalExe, QString(), 7000);
+        QTRY_VERIFY_WITH_TIMEOUT(rail.window(0x50050) && rail.window(0x50050)->isVisible(), 3000);
+        const quint32 token = rail.prepare(QStringLiteral("wildos-winmode-signal"), QStringLiteral("Signal"), QString(), signalExe, 0,
+                                           QStringLiteral("sg1"), LaunchProgress::Opening);
+        QVERIFY(rail.update(token, QStringLiteral("handed"), QString(), -1, QString()));
+        QVERIFY(!rail.loadingWindow(token));
+        QCOMPARE(results.size(), 1);
+        QCOMPARE(results[0][1].toString(), QStringLiteral("visible"));
+        QCOMPARE(results[0][3].toUInt(), 0x50050u);
+    }
+
     // #253: Affinity already running in Windows with no window. The agent
     // has the loading window ask; ending it and opening again goes back to
     // the agent as a launch action, and the loading window waits for the

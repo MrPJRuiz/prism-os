@@ -56,6 +56,9 @@ constexpr int stepAsideMs = 1500;
 // How long after a launch is cancelled its app's window is still closed
 // as it comes: Windows may have been waking when it was.
 constexpr int cancelledForMs = 120 * 1000;
+// A start handed to a copy of the app already running in the background
+// waits this long for that copy to show something.
+constexpr int handedWaitMs = 8000;
 // How long after Windows first sends windows the client waits to hear that
 // its desktop sync is over.
 constexpr int syncWaitMs = 4000;
@@ -540,27 +543,24 @@ bool Rail::update(quint32 token, const QString &stage, const QString &reason, in
         if (l != m_launches.end() && l->progress.advance(LaunchProgress::Almost, m_clock.elapsed())) {
             refreshLaunch(token);
         }
+    } else if (stage == QLatin1String("handed")) {
+        qInfo("wildos-rdp: %s loading window %u: the app handed the start to its copy already running", qPrintable(launchTag(token)), token);
+        if (toOpenWindow(token)) {
+            return true;
+        }
+        // That copy answers in its own time and its own way (#320: OneDrive
+        // opens its folder in File Explorer, or its sign-in window): the
+        // loading window takes whatever new window comes for a moment, and
+        // goes quietly if nothing does.
+        if (l != m_launches.end() && l->handedAt < 0) {
+            l->handedAt = m_clock.elapsed();
+            refreshLaunch(token);
+        }
+        return true;
     } else if (stage == QLatin1String("ended")) {
         qInfo("wildos-rdp: %s loading window %u: the app ended before it opened", qPrintable(launchTag(token)), token);
-        // A single-instance app (Signal, Teams) hands a second start to
-        // the copy already running and ends: that copy's window is the
-        // answer, so the loading window goes instead of staying beside it.
-        if (it != m_placeholders.cend()) {
-            const Placeholder p = *it;
-            for (RailWindow *o : std::as_const(m_windows)) {
-                if (o == w || o->loading() || o->isPopup() || !o->isVisible()) {
-                    continue;
-                }
-                const bool same = (!p.program.isEmpty() && m_processes.value(o->remoteId()) == p.program)
-                    || (p.appId != genericAppId && o->appId() == p.appId)
-                    || (!p.title.isEmpty() && o->title() == p.title);
-                if (same) {
-                    log(o->remoteId(), QStringLiteral("already open; loading window %1 closes").arg(token));
-                    cancel(token, QStringLiteral("window"), o->remoteId());
-                    o->requestActivate();
-                    return true;
-                }
-            }
+        if (toOpenWindow(token)) {
+            return true;
         }
         const QString title = l != m_launches.end() ? l->title : w->title();
         w->setLoadingEnded(tr("%1 closed before it opened").arg(title), tr("It may have run into a problem. You can try opening it again."));
@@ -577,6 +577,32 @@ bool Rail::update(quint32 token, const QString &stage, const QString &reason, in
         refreshLaunch(token);
     }
     return true;
+}
+
+bool Rail::toOpenWindow(quint32 token)
+{
+    // A single-instance app (Signal, Teams) hands a second start to the
+    // copy already running and ends: that copy's window is the answer, so
+    // the loading window goes instead of staying beside it.
+    const auto it = m_placeholders.constFind(token);
+    if (it == m_placeholders.cend()) {
+        return false;
+    }
+    const Placeholder p = *it;
+    for (RailWindow *o : std::as_const(m_windows)) {
+        if (o == p.window || o->loading() || o->isPopup() || !o->isVisible()) {
+            continue;
+        }
+        const bool same = (!p.program.isEmpty() && m_processes.value(o->remoteId()) == p.program) || (p.appId != genericAppId && o->appId() == p.appId)
+                          || (!p.title.isEmpty() && o->title() == p.title);
+        if (same) {
+            log(o->remoteId(), QStringLiteral("already open; loading window %1 closes").arg(token));
+            cancel(token, QStringLiteral("window"), o->remoteId());
+            o->requestActivate();
+            return true;
+        }
+    }
+    return false;
 }
 
 bool Rail::launchStage(const QString &launchId, LaunchProgress::Stage stage, double elapsed, double remaining, const QHash<QString, double> &expected)
@@ -710,6 +736,8 @@ bool Rail::cancel(quint32 token, const QString &reason, quint32 shown)
         reportResult(token, QStringLiteral("failed"), QStringLiteral("cancelled"), 0);
     } else if (reason == QLatin1String("ended")) {
         reportResult(token, QStringLiteral("failed"), QStringLiteral("connection_lost"), 0);
+    } else if (reason == QLatin1String("handed")) {
+        reportResult(token, QStringLiteral("handed"), QString(), 0);
     } else if (reason == QLatin1String("timeout") && !m_launches.value(token).overdue) {
         reportResult(token, QStringLiteral("failed"), QStringLiteral("no_window"), 0);
     }
@@ -833,6 +861,18 @@ RailWindow *Rail::takePlaceholder(quint32 id, const QString &title, bool early)
         for (quint32 token : tokens) {
             const QString t = m_placeholders.value(token).title;
             if (!t.isEmpty() && title.contains(t, Qt::CaseInsensitive)) {
+                best = token;
+                break;
+            }
+        }
+    }
+    if (!best && !early) {
+        // A start handed to a copy already running: what that copy shows
+        // can be another program's window (OneDrive's folder is File
+        // Explorer's), so any new window is the answer.
+        for (quint32 token : tokens) {
+            const auto l = m_launches.constFind(token);
+            if (l != m_launches.cend() && l->handedAt >= 0 && m_createdAt.value(id, -1) >= l->begunAt) {
                 best = token;
                 break;
             }
@@ -2347,9 +2387,17 @@ void Rail::tick()
             cancel(token, QStringLiteral("timeout"));
             continue;
         }
+        if (l->handedAt >= 0 && now - l->handedAt >= handedWaitMs && m_placeholders.contains(token)) {
+            // The copy already running showed nothing new: it carries on in
+            // the background, as it would on Windows.
+            if (!toOpenWindow(token)) {
+                cancel(token, QStringLiteral("handed"));
+            }
+            continue;
+        }
         // Not while the person is asked about a stuck copy, or it is being
         // ended: the loading window says what is going on.
-        if (!l->overdue && !l->ended && l->stuck.isEmpty() && now >= l->progress.deadline() && m_placeholders.contains(token)) {
+        if (!l->overdue && !l->ended && l->stuck.isEmpty() && l->handedAt < 0 && now >= l->progress.deadline() && m_placeholders.contains(token)) {
             overdue(token);
             continue;
         }
@@ -2375,8 +2423,10 @@ void Rail::refreshLaunch(quint32 token)
     const LaunchProgress::Stage stage = l->progress.stage();
     const int left = l->progress.remaining(now);
     const bool ending = l->stuck == QLatin1String("ending");
+    const bool handed = l->handedAt >= 0;
     const QString words = ending                                  ? tr("Ending %1 in Windows").arg(l->title)
                           : l->reconnecting || m_lostAt.isValid() ? tr("Reconnecting to Windows")
+                          : handed                                ? tr("%1 is already running in Windows").arg(l->title)
                                                                   : stageWords(stage, l->title);
     const QString extra = left >= 2 && !ending ? tr("about %1 s left").arg(left) : QString();
     const int percent = l->agentPercent >= 0 ? l->agentPercent : l->progress.percent(now);

@@ -1,3 +1,18 @@
+wildos-winmode (0.3.68) trixie; urgency=medium
+
+  * OneDrive opens in Windows mode (#320). Windows mode had turned it off
+    with a Windows policy, so it ended the moment it started and its
+    loading window said it closed before it opened, every time it was
+    tried. The policy is cleared in Windows set up before this.
+  * An app that runs one copy in the background, as OneDrive does, and is
+    opened again no longer shows "closed before it opened".
+    Its new start hands over to the copy already running and ends, and the
+    loading window now takes whatever that copy shows, such as OneDrive's
+    folder in File Explorer, or goes quietly with a note when it shows
+    nothing.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 12:36:52 +0000
+
 wildos-winmode (0.3.67) trixie; urgency=medium
 
   * The whole Windows desktop keeps Windows running while it is open
