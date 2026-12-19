@@ -788,8 +788,9 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
 # the Goodix 27c6:533c reader in the Dell XPS 13 9300 and 9310 (only its
 # 533c family, which never writes a key or firmware to the sensor), and Elan
 # swipe readers asking for a swipe again when a calibration slips instead of
-# ending an enrolment. Every other reader Debian's libfprint drives is
-# unchanged. Its own test suite
+# ending an enrolment, and the validity driver for the Synaptics 06cb:009a
+# reader in ThinkPads (its data is in wildos-validity-data). Every other
+# reader Debian's libfprint drives is unchanged. Its own test suite
 # runs once, when the rebuild is made. Republished +wildos1 like KIO, since
 # its packages require each other's exact version. Cached like Calamares.
 (
@@ -799,7 +800,7 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         apt-get update -qq
         version=$(apt-cache policy libfprint-2-2 | sed -n 's/^  Candidate: //p')
     fi
-    stamp=$(cat "$SRC"/build/patches/libfprint/*.patch | sha256sum | cut -c1-12)
+    stamp=$( (cat "$SRC"/build/patches/libfprint/*.patch; cd "$SRC"/build/patches/libfprint/files && find . -type f | sort | xargs cat) | sha256sum | cut -c1-12)
     cached="$REBUILDS/libfprint/$version$(wildos_suffix libfprint)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched libfprint $version"
@@ -814,12 +815,20 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
             cp "$patch" debian/patches/
             basename "$patch" >> debian/patches/series
         done
+        # Binary test data a quilt patch can't carry, such as a USB replay.
+        cp -r "$SRC"/build/patches/libfprint/files/. .
         cat >> debian/copyright <<'COPYRIGHT'
 
 Added by Wild OS: libfprint/drivers/goodix53x5 and tests/test-goodix53x5-*,
 from https://github.com/seaweeduk/goodix53x5-libfprint pull request 334.
 Copyright © 2024-2026 goodix-fp-linux-dev contributors, under the same
 licence as the rest of libfprint (LGPL 2.1 or any later version).
+
+Added by Wild OS: libfprint/drivers/validity, tests/test-validity.c and
+tests/validity, from https://gitlab.freedesktop.org/libfprint/libfprint
+merge request 626 (continuing merge request 579). Copyright © 2024-2026
+libfprint contributors, under the same licence as the rest of libfprint
+(LGPL 2.1 or any later version).
 COPYRIGHT
         {
             printf 'libfprint (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix libfprint)" "$SUITE"
