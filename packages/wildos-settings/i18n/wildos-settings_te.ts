@@ -22437,20 +22437,8 @@
             <translation>యాప్ నవీకరణలు</translation>
         </message>
         <message>
-            <source>1 app has an update waiting in the Store</source>
-            <translation>Storeలో 1 యాప్‌కు నవీకరణ వేచి ఉంది</translation>
-        </message>
-        <message>
-            <source>%1 apps have updates waiting in the Store</source>
-            <translation>Storeలో %1 యాప్‌లకు నవీకరణలు వేచి ఉన్నాయి</translation>
-        </message>
-        <message>
             <source>Apps from the Store are up to date</source>
             <translation>Store నుండి వచ్చిన యాప్‌లు తాజాగా ఉన్నాయి</translation>
-        </message>
-        <message>
-            <source>Apps you installed from the Store update there</source>
-            <translation>మీరు Store నుండి ఇన్‌స్టాల్ చేసిన యాప్‌లు అక్కడే నవీకరించబడతాయి</translation>
         </message>
         <message>
             <source>Check again</source>
@@ -22574,6 +22562,14 @@
         <message>
             <source>Every update installed, Wild OS, apps and system parts, with versions</source>
             <translation>ఇన్‌స్టాల్ అయిన ప్రతి నవీకరణ, Wild OS, యాప్‌లు మరియు సిస్టమ్ భాగాలు, వెర్షన్‌లతో</translation>
+        </message>
+        <message>
+            <source>1 app update installs with the updates above</source>
+            <translation>1 యాప్ నవీకరణ పై నవీకరణలతో పాటు ఇన్‌స్టాల్ అవుతుంది</translation>
+        </message>
+        <message>
+            <source>%1 app updates install with the updates above</source>
+            <translation>%1 యాప్ నవీకరణలు పై నవీకరణలతో పాటు ఇన్‌స్టాల్ అవుతాయి</translation>
         </message>
     </context>
     <context>
@@ -22729,6 +22725,10 @@
         <message>
             <source>Something already installed on this PC is in the way of the updates. The technical details below name it.</source>
             <translation>ఈ PCలో ఇప్పటికే ఇన్‌స్టాల్ చేసిన ఏదో నవీకరణలకు అడ్డుగా ఉంది. క్రింది సాంకేతిక వివరాలు దాని పేరు చెబుతాయి.</translation>
+        </message>
+        <message>
+            <source>Some apps could not be updated. Try again, or update them from the Store.</source>
+            <translation>కొన్ని యాప్‌లను నవీకరించడం సాధ్యం కాలేదు. మళ్లీ ప్రయత్నించండి, లేదా వాటిని Store నుండి నవీకరించండి.</translation>
         </message>
     </context>
     <context>

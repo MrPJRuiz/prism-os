@@ -22437,20 +22437,8 @@
             <translation>Mga update ng app</translation>
         </message>
         <message>
-            <source>1 app has an update waiting in the Store</source>
-            <translation>1 app ang may update na naghihintay sa Store</translation>
-        </message>
-        <message>
-            <source>%1 apps have updates waiting in the Store</source>
-            <translation>%1 app ang may mga update na naghihintay sa Store</translation>
-        </message>
-        <message>
             <source>Apps from the Store are up to date</source>
             <translation>Napapanahon ang mga app mula sa Store</translation>
-        </message>
-        <message>
-            <source>Apps you installed from the Store update there</source>
-            <translation>Doon nag-a-update ang mga app na na-install mo mula sa Store</translation>
         </message>
         <message>
             <source>Check again</source>
@@ -22574,6 +22562,14 @@
         <message>
             <source>Every update installed, Wild OS, apps and system parts, with versions</source>
             <translation>Bawat update na na-install, Wild OS, mga app at bahagi ng system, kasama ang mga bersyon</translation>
+        </message>
+        <message>
+            <source>1 app update installs with the updates above</source>
+            <translation>1 update ng app ang mai-install kasama ng mga update sa itaas</translation>
+        </message>
+        <message>
+            <source>%1 app updates install with the updates above</source>
+            <translation>%1 update ng app ang mai-install kasama ng mga update sa itaas</translation>
         </message>
     </context>
     <context>
@@ -22729,6 +22725,10 @@
         <message>
             <source>Something already installed on this PC is in the way of the updates. The technical details below name it.</source>
             <translation>May naka-install na sa PC na ito na humaharang sa mga update. Pinangalanan ito ng mga teknikal na detalye sa ibaba.</translation>
+        </message>
+        <message>
+            <source>Some apps could not be updated. Try again, or update them from the Store.</source>
+            <translation>Hindi na-update ang ilang app. Subukang muli, o i-update ang mga ito mula sa Store.</translation>
         </message>
     </context>
     <context>

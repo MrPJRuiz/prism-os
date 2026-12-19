@@ -1,3 +1,11 @@
+wildos-branding (0.1.252) trixie; urgency=medium
+
+  * The taskbar's Updates icon counts Flatpak app updates with the system
+    ones (#332), its check asks Flatpak's sources too, and their lists are
+    fetched again in the background every six hours.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 15:25:49 +0000
+
 wildos-branding (0.1.251) trixie; urgency=medium
 
   * The Wi-Fi and Bluetooth switches in Quick Settings stay inside the

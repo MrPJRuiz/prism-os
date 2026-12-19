@@ -22437,20 +22437,8 @@
             <translation>Sovelluspäivitykset</translation>
         </message>
         <message>
-            <source>1 app has an update waiting in the Store</source>
-            <translation>1 sovelluksella on päivitys odottamassa Storessa</translation>
-        </message>
-        <message>
-            <source>%1 apps have updates waiting in the Store</source>
-            <translation>%1 sovelluksella on päivityksiä odottamassa Storessa</translation>
-        </message>
-        <message>
             <source>Apps from the Store are up to date</source>
             <translation>Storen sovellukset ovat ajan tasalla</translation>
-        </message>
-        <message>
-            <source>Apps you installed from the Store update there</source>
-            <translation>Storesta asentamasi sovellukset päivitetään siellä</translation>
         </message>
         <message>
             <source>Check again</source>
@@ -22574,6 +22562,14 @@
         <message>
             <source>Every update installed, Wild OS, apps and system parts, with versions</source>
             <translation>Kaikki asennetut päivitykset, Wild OS, sovellukset ja järjestelmän osat, versioineen</translation>
+        </message>
+        <message>
+            <source>1 app update installs with the updates above</source>
+            <translation>1 sovelluspäivitys asennetaan yllä olevien päivitysten kanssa</translation>
+        </message>
+        <message>
+            <source>%1 app updates install with the updates above</source>
+            <translation>%1 sovelluspäivitystä asennetaan yllä olevien päivitysten kanssa</translation>
         </message>
     </context>
     <context>
@@ -22729,6 +22725,10 @@
         <message>
             <source>Something already installed on this PC is in the way of the updates. The technical details below name it.</source>
             <translation>Jokin tähän tietokoneeseen jo asennettu estää päivitykset. Alla olevissa teknisissä tiedoissa se mainitaan nimeltä.</translation>
+        </message>
+        <message>
+            <source>Some apps could not be updated. Try again, or update them from the Store.</source>
+            <translation>Joitakin sovelluksia ei voitu päivittää. Yritä uudelleen tai päivitä ne Storesta.</translation>
         </message>
     </context>
     <context>

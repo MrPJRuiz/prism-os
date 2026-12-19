@@ -22422,20 +22422,8 @@
             <translation>Uygulama güncelleştirmeleri</translation>
         </message>
         <message>
-            <source>1 app has an update waiting in the Store</source>
-            <translation>1 uygulamanın Store'da bekleyen güncelleştirmesi var</translation>
-        </message>
-        <message>
-            <source>%1 apps have updates waiting in the Store</source>
-            <translation>%1 uygulamanın Store'da bekleyen güncelleştirmeleri var</translation>
-        </message>
-        <message>
             <source>Apps from the Store are up to date</source>
             <translation>Store'daki uygulamalar güncel</translation>
-        </message>
-        <message>
-            <source>Apps you installed from the Store update there</source>
-            <translation>Store'dan yüklediğiniz uygulamalar orada güncelleştirilir</translation>
         </message>
         <message>
             <source>Check again</source>
@@ -22558,6 +22546,14 @@
         <message>
             <source>Every update installed, Wild OS, apps and system parts, with versions</source>
             <translation>Yüklenen her güncelleştirme (Wild OS, uygulamalar ve sistem bileşenleri), sürümleriyle</translation>
+        </message>
+        <message>
+            <source>1 app update installs with the updates above</source>
+            <translation>1 uygulama güncelleştirmesi yukarıdaki güncelleştirmelerle birlikte yüklenir</translation>
+        </message>
+        <message>
+            <source>%1 app updates install with the updates above</source>
+            <translation>%1 uygulama güncelleştirmesi yukarıdaki güncelleştirmelerle birlikte yüklenir</translation>
         </message>
     </context>
     <context>
@@ -22713,6 +22709,10 @@
         <message>
             <source>Something already installed on this PC is in the way of the updates. The technical details below name it.</source>
             <translation>Bu bilgisayarda zaten yüklü olan bir şey güncelleştirmelerin önünde duruyor. Aşağıdaki teknik ayrıntılar onun adını veriyor.</translation>
+        </message>
+        <message>
+            <source>Some apps could not be updated. Try again, or update them from the Store.</source>
+            <translation>Bazı uygulamalar güncelleştirilemedi. Yeniden deneyin veya bunları Store'dan güncelleştirin.</translation>
         </message>
     </context>
     <context>

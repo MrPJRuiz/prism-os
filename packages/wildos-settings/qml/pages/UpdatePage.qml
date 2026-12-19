@@ -28,7 +28,7 @@ PageScroll {
 
     Component.onCompleted: {
         System.refreshUpdatePolicy();
-        System.refreshAppUpdates();
+        Updates.refreshApps();
         takeRequest();
     }
 
@@ -51,7 +51,7 @@ PageScroll {
         if (!installWanted) {
             return;
         }
-        if (Updates.state === "available" || (Updates.state === "error" && Updates.updates.length > 0)) {
+        if (Updates.state === "available" || (Updates.state === "error" && Updates.count > 0)) {
             installWanted = false;
             Updates.install();
         } else if (Updates.state !== "checking" && Updates.state !== "idle") {
@@ -170,7 +170,9 @@ PageScroll {
         return more > 0 ? qsTr("%1 and %2 more").arg(shown.join(", ")).arg(more) : qsTr("%1 and %2").arg(shown.slice(0, -1).join(", ")).arg(shown[shown.length - 1]);
     }
 
+    // Flatpak apps install with the system's updates, each by its own name.
     readonly property var pending: gather(Updates.updates.map(u => u.name), Updates.updates.map(u => u.security))
+        .concat(Updates.apps.map(a => ({ group: "app", app: a.name, count: 1, security: false })))
 
     // A Flatpak app by its name, with its version where the record has it.
     function appText(a) {
@@ -285,10 +287,10 @@ PageScroll {
             case "available":
                 return Updates.securityCount > 0
                     ? (Updates.securityCount === 1 ? qsTr("1 security fix is ready to install") : qsTr("%1 security fixes are ready to install").arg(Updates.securityCount))
-                    : (Updates.updates.length === 1 ? qsTr("1 update is ready to install") : qsTr("%1 updates are ready to install").arg(Updates.updates.length));
+                    : (Updates.count === 1 ? qsTr("1 update is ready to install") : qsTr("%1 updates are ready to install").arg(Updates.count));
             case "installed": return Updates.restartNeeded ? qsTr("Restart to finish updating") : qsTr("Updates installed");
             case "uptodate": return unchecked ? qsTr("Not checked for updates yet") : qsTr("You're up to date");
-            case "error": return Updates.updates.length > 0 && !Updates.checkFailed ? qsTr("The updates were not installed") : qsTr("Wild OS could not check for updates");
+            case "error": return Updates.count > 0 && !Updates.checkFailed ? qsTr("The updates were not installed") : qsTr("Wild OS could not check for updates");
             default: return Updates.available ? qsTr("Updates") : qsTr("Updates are not available");
             }
         }
@@ -415,7 +417,7 @@ PageScroll {
 
     ColumnLayout {
         Layout.fillWidth: true
-        visible: Updates.updates.length > 0
+        visible: page.pending.length > 0
         spacing: 10
 
         SectionTitle {
@@ -712,10 +714,9 @@ PageScroll {
 
             UI.SettingRow {
                 title: qsTr("App updates")
-                description: System.appUpdates > 0
-                    ? (System.appUpdates === 1 ? qsTr("1 app has an update waiting in the Store") : qsTr("%1 apps have updates waiting in the Store").arg(System.appUpdates))
-                    : System.appUpdates === 0 ? qsTr("Apps from the Store are up to date")
-                    : qsTr("Apps you installed from the Store update there")
+                description: Updates.apps.length > 0
+                    ? (Updates.apps.length === 1 ? qsTr("1 app update installs with the updates above") : qsTr("%1 app updates install with the updates above").arg(Updates.apps.length))
+                    : qsTr("Apps from the Store are up to date")
                 chevron: true
                 onClicked: System.openStore("updates")
             }

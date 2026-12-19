@@ -108,7 +108,6 @@ class System : public QObject
     // change is being applied.
     Q_PROPERTY(QString protectionLevel READ protectionLevel NOTIFY protectionLevelChanged)
     Q_PROPERTY(bool protectionBusy READ protectionBusy NOTIFY protectionLevelChanged)
-    Q_PROPERTY(int appUpdates READ appUpdates NOTIFY appUpdatesChanged)
     Q_PROPERTY(QString storeApp READ storeApp CONSTANT)
     Q_PROPERTY(QString powerProfile READ powerProfile NOTIFY powerChanged)
     Q_PROPERTY(QStringList powerProfiles READ powerProfiles NOTIFY powerChanged)
@@ -200,7 +199,6 @@ public:
     QVariantMap updatePolicy() const { return m_updatePolicy; }
     QString protectionLevel() const { return m_protectionLevel; }
     bool protectionBusy() const { return m_protectionBusy; }
-    int appUpdates() const { return m_appUpdates; }
     QString storeApp() const;
     QString powerProfile() const { return m_powerProfile; }
     QStringList powerProfiles() const { return m_powerProfiles; }
@@ -290,7 +288,6 @@ public:
     // pause 1..5, resume, active START END or active auto.
     Q_INVOKABLE void setUpdateSchedule(const QStringList &request);
     Q_INVOKABLE void setProtectionLevel(const QString &level);
-    Q_INVOKABLE void refreshAppUpdates();
     Q_INVOKABLE void openStore(const QString &mode = {});
 
     Q_INVOKABLE QVariant config(const QString &file, const QString &group, const QString &key, const QVariant &fallback) const;
@@ -336,7 +333,6 @@ Q_SIGNALS:
     void protectionLevelFailed(const QString &reason);
     void usbProtectionFailed(const QString &reason);
     void firmwareRestartFailed(const QString &reason);
-    void appUpdatesChanged();
     void powerChanged();
     void kwinChanged();
     void hotCornersChanged();
@@ -398,7 +394,6 @@ private:
     void readProtectionLevel();
     void readUpdateSchedule();
     void applyLockTimes(const QString &level);
-    int m_appUpdates = -1;
     QString m_powerProfile;
     QStringList m_powerProfiles;
 

@@ -22452,20 +22452,8 @@
             <translation>Ажурирања апликација</translation>
         </message>
         <message>
-            <source>1 app has an update waiting in the Store</source>
-            <translation>1 апликација има ажурирање на чекању у продавници Store</translation>
-        </message>
-        <message>
-            <source>%1 apps have updates waiting in the Store</source>
-            <translation>Апликација са ажурирањима на чекању у продавници Store: %1</translation>
-        </message>
-        <message>
             <source>Apps from the Store are up to date</source>
             <translation>Апликације из продавнице Store су ажурне</translation>
-        </message>
-        <message>
-            <source>Apps you installed from the Store update there</source>
-            <translation>Апликације које сте инсталирали из продавнице Store ажурирају се тамо</translation>
         </message>
         <message>
             <source>Check again</source>
@@ -22590,6 +22578,14 @@
         <message>
             <source>Every update installed, Wild OS, apps and system parts, with versions</source>
             <translation>Сва инсталирана ажурирања (Wild OS, апликације и делови система) са верзијама</translation>
+        </message>
+        <message>
+            <source>1 app update installs with the updates above</source>
+            <translation>1 ажурирање апликације се инсталира заједно са ажурирањима изнад</translation>
+        </message>
+        <message>
+            <source>%1 app updates install with the updates above</source>
+            <translation>Ажурирања апликација (%1) се инсталирају заједно са ажурирањима изнад</translation>
         </message>
     </context>
     <context>
@@ -22745,6 +22741,10 @@
         <message>
             <source>Something already installed on this PC is in the way of the updates. The technical details below name it.</source>
             <translation>Нешто што је већ инсталирано на овом рачунару смета ажурирањима. Технички детаљи испод га наводе.</translation>
+        </message>
+        <message>
+            <source>Some apps could not be updated. Try again, or update them from the Store.</source>
+            <translation>Неке апликације нису могле да се ажурирају. Покушајте поново или их ажурирајте из продавнице Store.</translation>
         </message>
     </context>
     <context>

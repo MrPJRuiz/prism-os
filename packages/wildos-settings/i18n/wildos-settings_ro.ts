@@ -22452,20 +22452,8 @@
             <translation>Actualizări de aplicații</translation>
         </message>
         <message>
-            <source>1 app has an update waiting in the Store</source>
-            <translation>1 aplicație are o actualizare în așteptare în Store</translation>
-        </message>
-        <message>
-            <source>%1 apps have updates waiting in the Store</source>
-            <translation>%1 aplicații au actualizări în așteptare în Store</translation>
-        </message>
-        <message>
             <source>Apps from the Store are up to date</source>
             <translation>Aplicațiile din Store sunt la zi</translation>
-        </message>
-        <message>
-            <source>Apps you installed from the Store update there</source>
-            <translation>Aplicațiile instalate din Store se actualizează acolo</translation>
         </message>
         <message>
             <source>Check again</source>
@@ -22590,6 +22578,14 @@
         <message>
             <source>Every update installed, Wild OS, apps and system parts, with versions</source>
             <translation>Fiecare actualizare instalată, Wild OS, aplicații și componente de sistem, cu versiuni</translation>
+        </message>
+        <message>
+            <source>1 app update installs with the updates above</source>
+            <translation>1 actualizare de aplicație se instalează împreună cu actualizările de mai sus</translation>
+        </message>
+        <message>
+            <source>%1 app updates install with the updates above</source>
+            <translation>%1 actualizări de aplicații se instalează împreună cu actualizările de mai sus</translation>
         </message>
     </context>
     <context>
@@ -22745,6 +22741,10 @@
         <message>
             <source>Something already installed on this PC is in the way of the updates. The technical details below name it.</source>
             <translation>Ceva deja instalat pe acest PC blochează actualizările. Detaliile tehnice de mai jos îl numesc.</translation>
+        </message>
+        <message>
+            <source>Some apps could not be updated. Try again, or update them from the Store.</source>
+            <translation>Unele aplicații nu au putut fi actualizate. Încercați din nou sau actualizați-le din Store.</translation>
         </message>
     </context>
     <context>

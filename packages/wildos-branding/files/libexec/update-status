@@ -1,8 +1,9 @@
 #!/usr/bin/python3
-"""Reports where system updates stand, one key=value per line, for the
-Updates icon on the taskbar. It asks PackageKit, the service Settings > Updates
-and the Store use, so all three always agree on what is waiting. It needs no
-privileges and changes nothing on the system.
+"""Reports where updates stand, one key=value per line, for the Updates
+icon on the taskbar. It asks PackageKit, the service Settings > Updates and
+the Store use, for the system, and Flatpak for apps, so all three always
+agree on what is waiting. It needs no privileges and changes nothing on the
+system.
 
 Keys, in the order printed:
 
@@ -11,7 +12,8 @@ Keys, in the order printed:
                      why=live or why=missing after it.
                      "installing" and "checking" while anyone is doing it:
                      Settings, the Store, this icon or apt's own timers,
-                     including the quiet waits between a check's tries.
+                     including the quiet waits between a check's tries,
+                     and Settings updating Flatpak apps.
                      "error" when the last check, from this icon or from
                      Settings > Updates, failed and nothing has checked
                      successfully since. "unchecked"
@@ -32,7 +34,11 @@ Keys, in the order printed:
                      go through PackageKit.
   progress=N         How far that stage is, 0 to 100 (PackageKit's apt
                      backend counts each stage from 0); -1 when unknown.
-  updates=N          Updates ready to install, as Settings lists them.
+  updates=N          Updates ready to install, as Settings lists them:
+                     system updates and Flatpak apps together.
+  apps=N             How many of those are Flatpak apps with an update,
+                     installed for this person or for everyone, as the
+                     Store lists them.
   security=N         How many of those are security fixes.
   checked=EPOCH      When the list of updates was last refreshed; 0 if never.
   restart=yes|no     An installed update takes effect after a restart.
@@ -42,16 +48,24 @@ Keys, in the order printed:
   error=TEXT         Why the last check failed, when state is error, in the
                      same words as Settings > Updates.
 
-  update-status check    refreshes the list through PackageKit first, as
+  update-status check    refreshes the list through PackageKit and asks
+                         every Flatpak source for its newest apps first, as
                          Check now in Settings does, then reports. It tries
                          again quietly in the same cases as Settings, and
                          follows a check Settings is already running
                          instead of starting a second one.
 
+Without "check", the app count comes from what Flatpak already fetched, as
+it costs no download. When that is more than FLATPAK_STALE old, or older
+than the last change to the apps installed, a fetch starts in the
+background, as apt's daily timer does for the system, so an app update
+shows without anyone opening the Store.
+
 Settings > Updates and this script share one result in
 $XDG_RUNTIME_DIR/wildos-updates: "checking" names the process running a
 check (its pid, then its name, then "clock N" while it waits for sdwdate to
-set a clock at least N seconds behind), "failed" holds the last failed check (when
+set a clock at least N seconds behind), "apps-installing" the process
+updating Flatpak apps (its pid, then its name), "failed" holds the last failed check (when
 the lists had last been refreshed as it failed, the reasons one per line,
 an empty line, then PackageKit's and apt's details). The failure stands
 until a refresh is newer than that, which holds however the clock moves. Whoever checks writes them, so both always show the same thing.
@@ -60,6 +74,7 @@ until a refresh is newer than that, which holds however the clock moves. Whoever
 import calendar
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -158,6 +173,19 @@ checked_file = os.path.join(state_dir, "updates-checked")
 shared_dir = os.path.join(runtime, "wildos-updates")
 checking_file = os.path.join(shared_dir, "checking")
 failed_file = os.path.join(shared_dir, "failed")
+apps_installing_file = os.path.join(shared_dir, "apps-installing")
+# The Flatpak app count, kept until an installation or what Flatpak fetched
+# changes.
+apps_file = os.path.join(runtime, "wildos-app-updates.%d" % os.getuid())
+# When a background fetch from the Flatpak sources last started.
+apps_fetch_file = os.path.join(runtime, "wildos-app-fetch.%d" % os.getuid())
+# Flatpak sources are asked again in the background after six hours, and a
+# fetch that changed nothing (offline) is tried again after half an hour.
+FLATPAK_STALE = 6 * 3600
+FLATPAK_RETRY = 30 * 60
+# The count is read again this often even when nothing seems to change,
+# in case a change came some way the times below miss.
+APPS_RECOUNT = 30 * 60
 
 
 def mtime(path):
@@ -612,6 +640,205 @@ def checker():
     pid = number(lines[0]) if lines else 0
     return pid if pid > 0 and len(lines) > 1 and alive(pid, lines[1]) else 0
 
+def flatpak_installations():
+    """The Flatpak installations something was ever installed in, as
+    (flatpak's option for it, its folder, where this account's copy of what
+    its sources list is kept): this person's own and the one for everyone.
+    flatpak keeps the second under the person's cache, as only root may
+    write to the installation itself."""
+    data = os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share")
+    cache = os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache")
+    user = os.environ.get("FLATPAK_USER_DIR") or os.path.join(data, "flatpak")
+    system = os.environ.get("FLATPAK_SYSTEM_DIR") or "/var/lib/flatpak"
+    found = []
+    if os.path.isdir(os.path.join(user, "repo")):
+        found.append(("--user", user, os.path.join(user, "repo", "tmp", "cache", "summaries")))
+    if os.path.isdir(os.path.join(system, "repo")):
+        lists = (os.path.join(system, "repo", "tmp", "cache", "summaries") if os.getuid() == 0
+                 else os.path.join(cache, "flatpak", "system-cache", "summaries"))
+        found.append(("--system", system, lists))
+    return found
+
+
+def exact_mtime(path):
+    try:
+        return os.stat(path).st_mtime
+    except OSError:
+        return 0
+
+
+def newest_in(folder):
+    # To the fraction of a second: a fetch and an update can fall in the
+    # same second.
+    newest = exact_mtime(folder)
+    try:
+        for name in os.listdir(folder):
+            newest = max(newest, exact_mtime(os.path.join(folder, name)))
+    except OSError:
+        pass
+    return newest
+
+
+def lists_untrusted(folder, summaries):
+    """What was fetched last for an installation is older than the last
+    change to what is installed there, or was never fetched. flatpak counts
+    any commit other than the one installed as an update, so lists from
+    before the overnight update of apps for everyone show the update it
+    just installed as still waiting."""
+    fetched = newest_in(summaries)
+    return fetched == 0 or exact_mtime(os.path.join(folder, ".changed")) > fetched
+
+
+def lists_behind(folder, summaries):
+    return lists_untrusted(folder, summaries) or time.time() - newest_in(summaries) >= FLATPAK_STALE
+
+
+def flatpak_masks(repo):
+    """The apps someone held back with flatpak mask, as flatpak reads them
+    (flatpak_filter_glob_to_regexp): "org.example.App", "org.example.*" or
+    "app/org.example.App/x86_64/stable"."""
+    masks = []
+    core = False
+    for line in read_lines(os.path.join(repo, "config")):
+        line = line.strip()
+        if line.startswith("["):
+            core = line == "[core]"
+            continue
+        if not core or not line.startswith("xa.masked="):
+            continue
+        part = r"[.\-_a-zA-Z0-9]*"
+        for glob in line[len("xa.masked="):].split(";"):
+            glob = glob.strip()
+            if glob.startswith("app/"):
+                pattern, glob = "app/", glob[4:]
+            elif glob.startswith("runtime/"):
+                pattern, glob = "runtime/", glob[8:]
+            else:
+                pattern = "(app|runtime)/"
+            parts = glob.split("/")
+            if not glob or len(parts) > 3:
+                continue
+            pieces = []
+            for i in range(3):
+                p = parts[i] if i < len(parts) else ""
+                pieces.append(part if not p else "".join(part if c == "*" else re.escape(c) for c in p))
+            masks.append(re.compile(pattern + "/".join(pieces) + r"\Z"))
+    return masks
+
+
+def flatpak(args, timeout):
+    try:
+        result = subprocess.run(["flatpak"] + args, capture_output=True, text=True, timeout=timeout,
+                                stdin=subprocess.DEVNULL)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return result.stdout if result.returncode == 0 else None
+
+
+def app_updates(fetch, trusted_only=False):
+    """The Flatpak apps with an update, by ID, from every source of both
+    installations, as the Store lists them, except apps held back with
+    flatpak mask. fetch asks each source for its newest list, as the Store
+    does when it opens; otherwise only what Flatpak fetched last is read,
+    which costs no download. None when Flatpak is missing or an
+    installation could not be read. Each source is asked on its own, as one
+    whose list was never fetched (the Flathub source Kicksecure adds for
+    everyone, say) makes a single remote-ls fail for all of them.
+    trusted_only leaves out an installation whose lists are behind, until
+    they are fetched again."""
+    if not shutil.which("flatpak"):
+        return None
+    apps = set()
+    for option, folder, summaries in flatpak_installations():
+        if trusted_only and not fetch and lists_untrusted(folder, summaries):
+            continue
+        out = flatpak(["remotes", option, "--columns=name"], 30)
+        if out is None:
+            return None
+        remotes = [line.strip() for line in out.splitlines() if line.strip()]
+        masks = flatpak_masks(os.path.join(folder, "repo"))
+        base = ["remote-ls", option, "--updates", "--app", "--columns=ref"]
+        running = []
+        for remote in remotes:
+            args = base + ([] if fetch else ["--cached"]) + [remote]
+            try:
+                running.append((remote, subprocess.Popen(["flatpak"] + args, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                                                         stdin=subprocess.DEVNULL, text=True)))
+            except OSError:
+                return None
+        for remote, process in running:
+            try:
+                out, _ = process.communicate(timeout=120 if fetch else 30)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.communicate()
+                out = None
+            # A source that could not be reached still counts what was
+            # fetched from it before.
+            if (out is None or process.returncode != 0) and fetch:
+                out = flatpak(base + ["--cached", remote], 30)
+            elif process.returncode != 0:
+                out = None
+            for ref in (out or "").splitlines():
+                ref = ref.strip()
+                fields = ref.split("/")
+                if len(fields) > 1 and fields[1] and not any(m.match(ref) for m in masks):
+                    apps.add(fields[1])
+    return apps
+
+
+def apps_key():
+    """Changes whenever an app is installed, updated or removed, a source or
+    mask changes, or a source's list is fetched again."""
+    times = []
+    for _, folder, summaries in flatpak_installations():
+        times += [exact_mtime(os.path.join(folder, ".changed")), exact_mtime(os.path.join(folder, "repo", "config")),
+                  newest_in(summaries), newest_in(os.path.join(folder, "repo", "tmp", "cache", "summaries"))]
+    return " ".join("%.3f" % t for t in times)
+
+
+def count_apps(fresh=False):
+    """How many Flatpak apps have an update, kept until something changes.
+    0 when Flatpak is missing or could not be read."""
+    key = apps_key()
+    cached = read_lines(apps_file)
+    if (not fresh and len(cached) == 3 and cached[0] == key
+            and 0 <= time.time() - number(cached[1]) < APPS_RECOUNT):
+        return number(cached[2])
+    found = app_updates(False, trusted_only=True)
+    if found is None:
+        return number(cached[2]) if len(cached) == 3 else 0
+    write_lines(apps_file, [key, int(time.time()), len(found)])
+    return len(found)
+
+
+def fetch_apps_later(bus):
+    """Fetches the Flatpak sources' lists in the background once they are
+    behind, so the next read counts from them. A fetch that changed nothing
+    (the sources could not be reached) is tried again after FLATPAK_RETRY,
+    or straight away once something is installed or updated."""
+    installations = flatpak_installations() if shutil.which("flatpak") else []
+    if not any(lists_behind(folder, summaries) for _, folder, summaries in installations) or offline(bus):
+        return
+    now = time.time()
+    tried = number((read_lines(apps_fetch_file) or ["0"])[0])
+    changed = max(mtime(os.path.join(folder, ".changed")) for _, folder, _ in installations)
+    if 0 <= now - tried < FLATPAK_RETRY and tried >= changed:
+        return
+    write_lines(apps_fetch_file, [int(now)])
+    try:
+        subprocess.Popen([sys.executable, os.path.abspath(__file__), "fetch-apps"], stdin=subprocess.DEVNULL,
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    except OSError:
+        pass
+
+
+def installing_apps():
+    """Settings is updating Flatpak apps now."""
+    lines = read_lines(apps_installing_file)
+    pid = number(lines[0]) if lines else 0
+    return pid > 0 and len(lines) > 1 and alive(pid, lines[1])
+
 
 def my_name():
     try:
@@ -639,6 +866,11 @@ def check(pk):
     write_lines(checking_file, [os.getpid(), my_name()])
     try:
         refresh_until_done(pk)
+        # Apps are checked even when the system's check failed: Flathub
+        # is reached directly, not through Tor.
+        if not offline(pk.bus) and app_updates(True) is not None:
+            write_lines(apps_fetch_file, [int(time.time())])
+            count_apps(fresh=True)
     finally:
         remove(checking_file)
 
@@ -741,7 +973,12 @@ def main():
         return
 
     paused = paused_until()
-    if len(sys.argv) > 1 and sys.argv[1] == "check" and not paused:
+    command = sys.argv[1] if len(sys.argv) > 1 else ""
+    if command == "fetch-apps":
+        if not paused:
+            app_updates(True)
+        return
+    if command == "check" and not paused:
         check(pk)
 
     roles = pk.roles()
@@ -766,6 +1003,8 @@ def main():
             # 101 is PackageKit's "unknown".
             progress = pct if pct <= 100 else -1
             break
+    elif installing_apps():
+        busy, by = "installing", "you"
     elif ROLE_REFRESH_CACHE in roles or checker():
         busy, by = "checking", "you"
     elif unit_busy("apt-daily.service"):
@@ -787,6 +1026,10 @@ def main():
             known = True
             write_lines(counts_file, [key, "%d %d" % answer])
 
+    apps = count_apps()
+    if not paused:
+        fetch_apps_later(pk.bus)
+
     failed = read_lines(failed_file)
     refreshed_before = number(failed[0]) if failed else 0
     reasons = []
@@ -801,7 +1044,7 @@ def main():
         state = busy
     elif error:
         state = "error"
-    elif known and updates > 0:
+    elif (known and updates > 0) or apps > 0:
         state = "available"
     elif checked == 0 or time.time() - checked > WEEK or not known:
         state = "unchecked"
@@ -815,7 +1058,8 @@ def main():
     print("waiting=" + ("yes" if waiting else "no"))
     print("stage=" + stage)
     print("progress=%d" % progress)
-    print("updates=%d" % updates)
+    print("updates=%d" % (updates + apps))
+    print("apps=%d" % apps)
     print("security=%d" % security)
     print("checked=%d" % checked)
     print("restart=" + ("yes" if restart else "no"))

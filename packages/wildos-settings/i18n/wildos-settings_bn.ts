@@ -22437,20 +22437,8 @@
             <translation>অ্যাপ আপডেট</translation>
         </message>
         <message>
-            <source>1 app has an update waiting in the Store</source>
-            <translation>1টি অ্যাপের আপডেট Store-এ অপেক্ষায় আছে</translation>
-        </message>
-        <message>
-            <source>%1 apps have updates waiting in the Store</source>
-            <translation>%1টি অ্যাপের আপডেট Store-এ অপেক্ষায় আছে</translation>
-        </message>
-        <message>
             <source>Apps from the Store are up to date</source>
             <translation>Store-এর অ্যাপ হালনাগাদ আছে</translation>
-        </message>
-        <message>
-            <source>Apps you installed from the Store update there</source>
-            <translation>Store থেকে ইনস্টল করা অ্যাপ সেখানেই আপডেট হয়</translation>
         </message>
         <message>
             <source>Check again</source>
@@ -22574,6 +22562,14 @@
         <message>
             <source>Every update installed, Wild OS, apps and system parts, with versions</source>
             <translation>ইনস্টল হওয়া প্রতিটি আপডেট, Wild OS, অ্যাপ আর সিস্টেমের অংশ, সংস্করণসহ</translation>
+        </message>
+        <message>
+            <source>1 app update installs with the updates above</source>
+            <translation>১টি অ্যাপ আপডেট উপরের আপডেটগুলোর সাথে ইনস্টল হবে</translation>
+        </message>
+        <message>
+            <source>%1 app updates install with the updates above</source>
+            <translation>%1টি অ্যাপ আপডেট উপরের আপডেটগুলোর সাথে ইনস্টল হবে</translation>
         </message>
     </context>
     <context>
@@ -22729,6 +22725,10 @@
         <message>
             <source>Something already installed on this PC is in the way of the updates. The technical details below name it.</source>
             <translation>এই পিসিতে আগে থেকে ইনস্টল করা কিছু আপডেটের পথে বাধা দিচ্ছে। নিচের প্রযুক্তিগত বিবরণে তার নাম আছে।</translation>
+        </message>
+        <message>
+            <source>Some apps could not be updated. Try again, or update them from the Store.</source>
+            <translation>কিছু অ্যাপ আপডেট করা যায়নি। আবার চেষ্টা করুন, অথবা Store থেকে সেগুলো আপডেট করুন।</translation>
         </message>
     </context>
     <context>

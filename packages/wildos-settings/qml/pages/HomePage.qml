@@ -179,11 +179,11 @@ PageScroll {
             Layout.preferredWidth: 210
             // After an update with something to say, and until What's new
             // has been opened, the line says so and leads there.
-            readonly property bool news: Updates.updates.length === 0 && WhatsNew.unseen
+            readonly property bool news: Updates.count === 0 && WhatsNew.unseen
             iconName: news ? "star" : "update"
-            iconColor: Updates.updates.length > 0 || news ? UI.Style.accent : UI.Style.iconInk
-            title: Updates.updates.length > 0
-                ? (Updates.updates.length === 1 ? qsTr("1 update ready") : qsTr("%1 updates ready").arg(Updates.updates.length))
+            iconColor: Updates.count > 0 || news ? UI.Style.accent : UI.Style.iconInk
+            title: Updates.count > 0
+                ? (Updates.count === 1 ? qsTr("1 update ready") : qsTr("%1 updates ready").arg(Updates.count))
                 : qsTr("Up to date")
             caption: {
                 if (news) {

@@ -22437,20 +22437,8 @@
             <translation>Актуализации на приложения</translation>
         </message>
         <message>
-            <source>1 app has an update waiting in the Store</source>
-            <translation>1 приложение има чакаща актуализация в Store</translation>
-        </message>
-        <message>
-            <source>%1 apps have updates waiting in the Store</source>
-            <translation>%1 приложения имат чакащи актуализации в Store</translation>
-        </message>
-        <message>
             <source>Apps from the Store are up to date</source>
             <translation>Приложенията от Store са актуални</translation>
-        </message>
-        <message>
-            <source>Apps you installed from the Store update there</source>
-            <translation>Приложенията, които сте инсталирали от Store, се актуализират там</translation>
         </message>
         <message>
             <source>Check again</source>
@@ -22574,6 +22562,14 @@
         <message>
             <source>Every update installed, Wild OS, apps and system parts, with versions</source>
             <translation>Всяка инсталирана актуализация на Wild OS, приложения и системни компоненти, с версии</translation>
+        </message>
+        <message>
+            <source>1 app update installs with the updates above</source>
+            <translation>1 актуализация на приложение се инсталира заедно с актуализациите по-горе</translation>
+        </message>
+        <message>
+            <source>%1 app updates install with the updates above</source>
+            <translation>%1 актуализации на приложения се инсталират заедно с актуализациите по-горе</translation>
         </message>
     </context>
     <context>
@@ -22729,6 +22725,10 @@
         <message>
             <source>Something already installed on this PC is in the way of the updates. The technical details below name it.</source>
             <translation>Нещо, вече инсталирано на този компютър, пречи на актуализациите. Техническите подробности по-долу го посочват.</translation>
+        </message>
+        <message>
+            <source>Some apps could not be updated. Try again, or update them from the Store.</source>
+            <translation>Някои приложения не можаха да бъдат актуализирани. Опитайте отново или ги актуализирайте от Store.</translation>
         </message>
     </context>
     <context>

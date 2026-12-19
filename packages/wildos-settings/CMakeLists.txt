@@ -52,6 +52,7 @@ qt_add_qml_module(wildos-settings
         src/system.cpp src/system.h
         src/themes.cpp src/themes.h
         src/updates.cpp src/updates.h
+        src/flatpakupdates.cpp src/flatpakupdates.h
         src/appsmodel.cpp src/appsmodel.h
         src/windowsapps.cpp src/windowsapps.h
         src/windowsmode.cpp src/windowsmode.h

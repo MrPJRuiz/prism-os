@@ -12,8 +12,9 @@ import org.wildos.shell as WildOS
 // banner: the Orbit ring while checking or installing, the closed ring and tick when up to
 // date; the flyout says what is happening and installs through
 // Settings, which asks for the password. Everything shown comes from
-// /usr/libexec/wildos/update-status, which asks PackageKit, so it always
-// agrees with Settings > Updates and the Store.
+// /usr/libexec/wildos/update-status, which asks PackageKit for the system
+// and Flatpak for apps, so it always agrees with Settings > Updates and the
+// Store. The count is both, and Install installs both.
 PlasmoidItem {
     id: updates
 

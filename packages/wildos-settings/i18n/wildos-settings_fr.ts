@@ -22437,20 +22437,8 @@
             <translation>Mises à jour des applications</translation>
         </message>
         <message>
-            <source>1 app has an update waiting in the Store</source>
-            <translation>1 application a une mise à jour en attente dans le Store</translation>
-        </message>
-        <message>
-            <source>%1 apps have updates waiting in the Store</source>
-            <translation>%1 applications ont des mises à jour en attente dans le Store</translation>
-        </message>
-        <message>
             <source>Apps from the Store are up to date</source>
             <translation>Les applications du Store sont à jour</translation>
-        </message>
-        <message>
-            <source>Apps you installed from the Store update there</source>
-            <translation>Les applications installées depuis le Store s'y mettent à jour</translation>
         </message>
         <message>
             <source>Check again</source>
@@ -22574,6 +22562,14 @@
         <message>
             <source>Every update installed, Wild OS, apps and system parts, with versions</source>
             <translation>Chaque mise à jour installée, Wild OS, applications et composants système, avec les versions</translation>
+        </message>
+        <message>
+            <source>1 app update installs with the updates above</source>
+            <translation>1 mise à jour d'application s'installe avec les mises à jour ci-dessus</translation>
+        </message>
+        <message>
+            <source>%1 app updates install with the updates above</source>
+            <translation>%1 mises à jour d'applications s'installent avec les mises à jour ci-dessus</translation>
         </message>
     </context>
     <context>
@@ -22729,6 +22725,10 @@
         <message>
             <source>Something already installed on this PC is in the way of the updates. The technical details below name it.</source>
             <translation>Un élément déjà installé sur ce PC bloque les mises à jour. Les détails techniques ci-dessous le nomment.</translation>
+        </message>
+        <message>
+            <source>Some apps could not be updated. Try again, or update them from the Store.</source>
+            <translation>Certaines applications n'ont pas pu être mises à jour. Réessayez ou mettez-les à jour depuis le Store.</translation>
         </message>
     </context>
     <context>

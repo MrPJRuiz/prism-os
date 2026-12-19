@@ -1,4 +1,5 @@
 #include "updates.h"
+#include "flatpakupdates.h"
 #include "osbuild.h"
 #include "securetime.h"
 #include "updateschedule.h"
@@ -294,7 +295,8 @@ qint64 secondsSinceStart()
 // (/usr/libexec/wildos/update-status), which reads and writes the same
 // files: "checking" names the process running a check (its pid, then its
 // name, then "clock N" while it waits for sdwdate to set a clock at least N
-// seconds behind), "failed" holds the last failed check (when the lists had
+// seconds behind), "apps-installing" the process updating Flatpak apps (its
+// pid, then its name), "failed" holds the last failed check (when the lists had
 // last been refreshed as it failed, the reasons one per line, an empty line,
 // then PackageKit's and apt's details). The failure stands until a refresh is
 // newer than that, which holds however the clock moves: right after
@@ -313,6 +315,11 @@ QString checkingFile()
 QString failedFile()
 {
     return sharedDir() + QStringLiteral("/failed");
+}
+
+QString appsInstallingFile()
+{
+    return sharedDir() + QStringLiteral("/apps-installing");
 }
 
 // When the list was last refreshed by a check from Settings or the
@@ -672,7 +679,12 @@ void Updates::check()
     m_clockWait.invalidate();
     m_retryDelayMs = firstRetryMs;
     startOwnCheck();
+    m_packagesListed = false;
     setState(QStringLiteral("checking"));
+    // Apps are asked for alongside the system's lists, and the check ends
+    // once both are in. Flathub is reached directly, not through Tor, so
+    // its answer counts even when the system's check fails.
+    readApps(true);
     refreshForCheck();
 }
 
@@ -709,6 +721,7 @@ void Updates::applyShared()
     }
     if (otherChecking()) {
         m_following = true;
+        m_packagesListed = false;
         if (m_state != QLatin1String("checking")) {
             m_skipped.clear();
             setState(QStringLiteral("checking"));
@@ -1047,7 +1060,61 @@ QString Updates::whyCheckFailed(Transaction::Error error, const QString &details
 
 void Updates::listUpdates()
 {
+    readApps(false);
     readUpdates(false);
+}
+
+void Updates::refreshApps()
+{
+    if (m_state != QLatin1String("installing")) {
+        readApps(false);
+    }
+}
+
+// Flatpak apps update with the system, as the Microsoft Store's apps do in
+// Windows Update, so a waiting app is never hidden behind "You're up to
+// date" until the Store is opened. Each read is in turn: one asked for while
+// another runs waits for it, and a fetch asked for while only a cached read
+// runs starts once that is done, so a fetch's answer is never replaced by an
+// older one.
+void Updates::readApps(bool fetch)
+{
+    if (m_appsBusy) {
+        m_appsFetchNext = m_appsFetchNext || fetch;
+        return;
+    }
+    m_appsBusy = true;
+    FlatpakUpdates::list(this, fetch, [this](bool ok, const QVariantList &apps) {
+        m_appsBusy = false;
+        if (m_appsFetchNext) {
+            m_appsFetchNext = false;
+            readApps(true);
+            return;
+        }
+        if (ok && apps != m_apps && m_state != QLatin1String("installing")) {
+            m_apps = apps;
+            Q_EMIT updatesChanged();
+        }
+        settle();
+    });
+}
+
+// The answer once both the system's list and the apps are in.
+void Updates::settle()
+{
+    if (m_appsBusy || !m_packagesListed || m_ownCheck || m_following) {
+        return;
+    }
+    if (m_state != QLatin1String("checking") && m_state != QLatin1String("uptodate") && m_state != QLatin1String("available")) {
+        return;
+    }
+    const QString next = count() > 0 ? QStringLiteral("available") : QStringLiteral("uptodate");
+    if (m_state != next) {
+        setState(next);
+    }
+    // A failed check from the taskbar's icon still stands over the list
+    // read at start-up.
+    applyShared();
 }
 
 // quiet: only the list changes, so an error on show stays, unless nothing
@@ -1059,6 +1126,9 @@ void Updates::readUpdates(bool quiet)
     // An install that runs again after a wait keeps showing as installing.
     if (!quiet && m_state != QLatin1String("checking") && m_state != QLatin1String("installing")) {
         setState(QStringLiteral("checking"));
+    }
+    if (!quiet) {
+        m_packagesListed = false;
     }
     Transaction *list = Daemon::getUpdates();
     connect(list, &Transaction::package, this, [collected, ids](Transaction::Info info, const QString &packageID, const QString &summary) {
@@ -1111,7 +1181,7 @@ void Updates::readUpdates(bool quiet)
         }
         Q_EMIT updatesChanged();
         if (quiet) {
-            if (m_updates.isEmpty() && m_state == QLatin1String("error")) {
+            if (count() == 0 && m_state == QLatin1String("error")) {
                 setState(QStringLiteral("uptodate"));
             }
             return;
@@ -1122,22 +1192,125 @@ void Updates::readUpdates(bool quiet)
                 startInstall();
                 return;
             }
+            if (!m_apps.isEmpty()) {
+                installApps();
+                return;
+            }
         }
-        setState(m_updates.isEmpty() ? QStringLiteral("uptodate") : QStringLiteral("available"));
-        // A failed check from the taskbar's icon still stands over the list
-        // read at start-up.
-        applyShared();
+        m_packagesListed = true;
+        settle();
     });
 }
 
 void Updates::install()
 {
-    if (m_pending.isEmpty() || m_state == QLatin1String("installing") || UpdateSchedule::pausedUntil().isValid()) {
+    if ((m_pending.isEmpty() && m_apps.isEmpty()) || m_state == QLatin1String("installing") || UpdateSchedule::pausedUntil().isValid()) {
         return;
     }
     m_staleRetried = false;
     m_lockWait.invalidate();
-    startInstall();
+    if (m_pending.isEmpty()) {
+        installApps();
+    } else {
+        startInstall();
+    }
+}
+
+// After the system's updates, the apps': each installation with an app
+// update is brought up to date whole, runtimes included, as the Store's
+// Update all does. Apps held back with flatpak mask stay as they are. A
+// running app keeps its version until it is closed. Apps installed for
+// everyone go through Flatpak's own system helper, which asks for the
+// administrator password, so that run is left able to ask.
+void Updates::installApps()
+{
+    m_appQueue.clear();
+    for (const QVariant &v : std::as_const(m_apps)) {
+        const QVariantMap app = v.toMap();
+        if (app.value(QStringLiteral("user")).toBool() && !m_appQueue.contains(QStringLiteral("--user"))) {
+            m_appQueue.prepend(QStringLiteral("--user"));
+        }
+        if (app.value(QStringLiteral("system")).toBool() && !m_appQueue.contains(QStringLiteral("--system"))) {
+            m_appQueue.append(QStringLiteral("--system"));
+        }
+    }
+    m_appRuns = int(m_appQueue.size());
+    m_appsFailed = false;
+    if (m_state != QLatin1String("installing")) {
+        setState(QStringLiteral("installing"));
+    }
+    setWaiting(false);
+    m_progress = 0;
+    m_stage = QStringLiteral("download");
+    m_stageProgress = -1;
+    m_detail = m_apps.size() == 1 ? m_apps.constFirst().toMap().value(QStringLiteral("name")).toString() : QString();
+    Q_EMIT progressChanged();
+    writeLines(appsInstallingFile(), checkingLines(0));
+    installNextApps();
+}
+
+void Updates::installNextApps()
+{
+    if (m_appQueue.isEmpty()) {
+        QFile::remove(appsInstallingFile());
+        loadHistory();
+        if (m_appsFailed) {
+            setState(QStringLiteral("error"), tr("Some apps could not be updated. Try again, or update them from the Store."));
+            readApps(false);
+            return;
+        }
+        m_apps.clear();
+        Q_EMIT updatesChanged();
+        setState(QStringLiteral("installed"));
+        readApps(false);
+        return;
+    }
+    const QString option = m_appQueue.takeFirst();
+    const int done = m_appRuns - int(m_appQueue.size()) - 1;
+    QStringList args{QStringLiteral("update"), option, QStringLiteral("--assumeyes")};
+    // --noninteractive also stops polkit asking, which the installation
+    // for everyone needs.
+    if (option == QLatin1String("--user")) {
+        args << QStringLiteral("--noninteractive");
+    }
+    auto process = new QProcess(this);
+    process->setProcessChannelMode(QProcess::MergedChannels);
+    process->setStandardInputFile(QProcess::nullDevice());
+    auto output = std::make_shared<QString>();
+    connect(process, &QProcess::readyRead, this, [this, process, output, done] {
+        const QString text = QString::fromUtf8(process->readAll());
+        *output = (*output + text).right(4000);
+        static const QRegularExpression updating(QStringLiteral("Updating (?:app|runtime)/([^/\\s]+)/"));
+        static const QRegularExpression percent(QStringLiteral("(\\d{1,3})%"));
+        for (const QString &line : text.split(QRegularExpression(QStringLiteral("[\r\n]")), Qt::SkipEmptyParts)) {
+            const QRegularExpressionMatch app = updating.match(line);
+            if (app.hasMatch()) {
+                const QString id = app.captured(1);
+                for (const QVariant &v : std::as_const(m_apps)) {
+                    if (v.toMap().value(QStringLiteral("id")).toString() == id) {
+                        m_detail = v.toMap().value(QStringLiteral("name")).toString();
+                    }
+                }
+                m_progress = std::max(m_progress, 100 * done / std::max(1, m_appRuns));
+            }
+            QRegularExpressionMatchIterator it = percent.globalMatch(line);
+            while (it.hasNext()) {
+                const int pct = std::min(100, it.next().captured(1).toInt());
+                m_stageProgress = pct;
+                m_progress = (100 * done + pct) / std::max(1, m_appRuns);
+            }
+        }
+        Q_EMIT progressChanged();
+    });
+    connect(process, &QProcess::finished, this, [this, process, output, option](int code, QProcess::ExitStatus status) {
+        process->deleteLater();
+        if (status != QProcess::NormalExit || code != 0) {
+            m_appsFailed = true;
+            qWarning().noquote() << "Updating Flatpak apps" << option << "failed:" << output->trimmed();
+        }
+        installNextApps();
+    });
+    process->start(QStringLiteral("flatpak"), args);
 }
 
 void Updates::startInstall()
@@ -1206,6 +1379,10 @@ void Updates::startInstall()
             if (QFileInfo::exists(QStringLiteral("/run/reboot-required")) && !m_restartNeeded) {
                 m_restartNeeded = true;
                 Q_EMIT restartNeededChanged();
+            }
+            if (!m_apps.isEmpty()) {
+                installApps();
+                return;
             }
             setState(QStringLiteral("installed"));
         } else {

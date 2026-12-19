@@ -12,7 +12,8 @@
 #include <functional>
 
 // Checks for and installs system updates through PackageKit, the service the
-// Store uses, so both always agree on what is waiting.
+// Store uses, so both always agree on what is waiting, and with them the
+// Flatpak apps the Store lists.
 class QFileSystemWatcher;
 class QNetworkAccessManager;
 class QTimer;
@@ -27,6 +28,12 @@ class Updates : public QObject
     Q_PROPERTY(QString state READ state NOTIFY stateChanged)
     Q_PROPERTY(QVariantList updates READ updates NOTIFY updatesChanged)
     Q_PROPERTY(int securityCount READ securityCount NOTIFY updatesChanged)
+    // Flatpak apps with an update, from both installations, by name:
+    // {id, name, user, system} (FlatpakUpdates). Install installs them after
+    // the system's updates.
+    Q_PROPERTY(QVariantList apps READ apps NOTIFY updatesChanged)
+    // Everything Install would install: system updates and apps.
+    Q_PROPERTY(int count READ count NOTIFY updatesChanged)
     Q_PROPERTY(QDateTime lastChecked READ lastChecked NOTIFY lastCheckedChanged)
     // Newest first: {when, kind (update, install, remove or apps, a Flatpak
     // app update), succeeded, packages, versions (package to version),
@@ -81,6 +88,8 @@ public:
     QString state() const { return m_state; }
     QVariantList updates() const { return m_updates; }
     int securityCount() const;
+    QVariantList apps() const { return m_apps; }
+    int count() const { return int(m_updates.size() + m_apps.size()); }
     QDateTime lastChecked() const { return m_lastChecked; }
     QVariantList history() const { return m_history; }
     int progress() const { return m_progress; }
@@ -103,6 +112,9 @@ public:
 
     Q_INVOKABLE void check();
     Q_INVOKABLE void listUpdates();
+    // Reads the apps again from what Flatpak fetched last, after the Store
+    // may have updated some.
+    Q_INVOKABLE void refreshApps();
     Q_INVOKABLE void install();
     Q_INVOKABLE void loadHistory();
     Q_INVOKABLE void restart();
@@ -147,6 +159,10 @@ private:
     static QString whyCheckFailed(PackageKit::Transaction::Error error, const QString &details);
     bool onlyOthersFailed(const QString &details);
     void readUpdates(bool quiet);
+    void readApps(bool fetch);
+    void settle();
+    void installApps();
+    void installNextApps();
     bool lockHeld(PackageKit::Transaction::Error error);
     void retryAfterLock(const std::function<void()> &retry);
     void setWaiting(bool waiting);
@@ -163,6 +179,17 @@ private:
     QString m_state = QStringLiteral("idle");
     QVariantList m_updates;
     QStringList m_pending;
+    QVariantList m_apps;
+    bool m_appsBusy = false;
+    bool m_appsFetchNext = false;
+    // The system's list has been read since the check or read began, so
+    // the answer waits only for the apps.
+    bool m_packagesListed = false;
+    // The installations still to update (--user, --system), how many there
+    // were and whether any failed.
+    QStringList m_appQueue;
+    int m_appRuns = 0;
+    bool m_appsFailed = false;
     QDateTime m_lastChecked;
     QVariantList m_history;
     QVariantList m_collected;

@@ -22422,20 +22422,8 @@
             <translation>Alkalmazásfrissítések</translation>
         </message>
         <message>
-            <source>1 app has an update waiting in the Store</source>
-            <translation>1 alkalmazás frissítése vár a Store-ban</translation>
-        </message>
-        <message>
-            <source>%1 apps have updates waiting in the Store</source>
-            <translation>%1 alkalmazás frissítése vár a Store-ban</translation>
-        </message>
-        <message>
             <source>Apps from the Store are up to date</source>
             <translation>A Store-ból származó alkalmazások naprakészek</translation>
-        </message>
-        <message>
-            <source>Apps you installed from the Store update there</source>
-            <translation>A Store-ból telepített alkalmazások ott frissülnek</translation>
         </message>
         <message>
             <source>Check again</source>
@@ -22558,6 +22546,14 @@
         <message>
             <source>Every update installed, Wild OS, apps and system parts, with versions</source>
             <translation>Minden telepített frissítés (Wild OS, alkalmazások és rendszerösszetevők) a verziókkal</translation>
+        </message>
+        <message>
+            <source>1 app update installs with the updates above</source>
+            <translation>1 alkalmazásfrissítés a fenti frissítésekkel együtt települ</translation>
+        </message>
+        <message>
+            <source>%1 app updates install with the updates above</source>
+            <translation>%1 alkalmazásfrissítés a fenti frissítésekkel együtt települ</translation>
         </message>
     </context>
     <context>
@@ -22713,6 +22709,10 @@
         <message>
             <source>Something already installed on this PC is in the way of the updates. The technical details below name it.</source>
             <translation>A számítógépen már telepített valami akadályozza a frissítéseket. Az alábbi műszaki részletek megnevezik.</translation>
+        </message>
+        <message>
+            <source>Some apps could not be updated. Try again, or update them from the Store.</source>
+            <translation>Néhány alkalmazást nem sikerült frissíteni. Próbálja újra, vagy frissítse őket a Store-ból.</translation>
         </message>
     </context>
     <context>

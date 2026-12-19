@@ -22422,20 +22422,8 @@
             <translation>การอัปเดตแอป</translation>
         </message>
         <message>
-            <source>1 app has an update waiting in the Store</source>
-            <translation>มี 1 แอปที่มีการอัปเดตรออยู่ใน Store</translation>
-        </message>
-        <message>
-            <source>%1 apps have updates waiting in the Store</source>
-            <translation>มี %1 แอปที่มีการอัปเดตรออยู่ใน Store</translation>
-        </message>
-        <message>
             <source>Apps from the Store are up to date</source>
             <translation>แอปจาก Store เป็นเวอร์ชันล่าสุดแล้ว</translation>
-        </message>
-        <message>
-            <source>Apps you installed from the Store update there</source>
-            <translation>แอปที่คุณติดตั้งจาก Store จะอัปเดตที่นั่น</translation>
         </message>
         <message>
             <source>Check again</source>
@@ -22558,6 +22546,14 @@
         <message>
             <source>Every update installed, Wild OS, apps and system parts, with versions</source>
             <translation>การอัปเดตทั้งหมดที่ติดตั้ง ทั้ง Wild OS แอป และส่วนประกอบระบบ พร้อมเวอร์ชัน</translation>
+        </message>
+        <message>
+            <source>1 app update installs with the updates above</source>
+            <translation>การอัปเดตแอป 1 รายการจะติดตั้งพร้อมกับการอัปเดตด้านบน</translation>
+        </message>
+        <message>
+            <source>%1 app updates install with the updates above</source>
+            <translation>การอัปเดตแอป %1 รายการจะติดตั้งพร้อมกับการอัปเดตด้านบน</translation>
         </message>
     </context>
     <context>
@@ -22713,6 +22709,10 @@
         <message>
             <source>Something already installed on this PC is in the way of the updates. The technical details below name it.</source>
             <translation>มีบางอย่างที่ติดตั้งอยู่บนพีซีเครื่องนี้ขวางการอัปเดต รายละเอียดทางเทคนิคด้านล่างระบุชื่อไว้</translation>
+        </message>
+        <message>
+            <source>Some apps could not be updated. Try again, or update them from the Store.</source>
+            <translation>อัปเดตบางแอปไม่ได้ ลองอีกครั้ง หรืออัปเดตจาก Store</translation>
         </message>
     </context>
     <context>

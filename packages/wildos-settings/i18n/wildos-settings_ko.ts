@@ -22422,20 +22422,8 @@
             <translation>앱 업데이트</translation>
         </message>
         <message>
-            <source>1 app has an update waiting in the Store</source>
-            <translation>Store에 업데이트가 대기 중인 앱 1개</translation>
-        </message>
-        <message>
-            <source>%1 apps have updates waiting in the Store</source>
-            <translation>Store에 업데이트가 대기 중인 앱 %1개</translation>
-        </message>
-        <message>
             <source>Apps from the Store are up to date</source>
             <translation>Store 앱이 최신 상태입니다</translation>
-        </message>
-        <message>
-            <source>Apps you installed from the Store update there</source>
-            <translation>Store에서 설치한 앱은 Store에서 업데이트됩니다</translation>
         </message>
         <message>
             <source>Check again</source>
@@ -22558,6 +22546,14 @@
         <message>
             <source>Every update installed, Wild OS, apps and system parts, with versions</source>
             <translation>Wild OS, 앱, 시스템 구성 요소 등 설치된 모든 업데이트 및 버전</translation>
+        </message>
+        <message>
+            <source>1 app update installs with the updates above</source>
+            <translation>앱 업데이트 1개가 위의 업데이트와 함께 설치됩니다</translation>
+        </message>
+        <message>
+            <source>%1 app updates install with the updates above</source>
+            <translation>앱 업데이트 %1개가 위의 업데이트와 함께 설치됩니다</translation>
         </message>
     </context>
     <context>
@@ -22713,6 +22709,10 @@
         <message>
             <source>Something already installed on this PC is in the way of the updates. The technical details below name it.</source>
             <translation>이 PC에 이미 설치된 항목이 업데이트를 방해하고 있습니다. 아래 기술 세부 정보에 그 이름이 나와 있습니다.</translation>
+        </message>
+        <message>
+            <source>Some apps could not be updated. Try again, or update them from the Store.</source>
+            <translation>일부 앱을 업데이트하지 못했습니다. 다시 시도하거나 Store에서 업데이트하세요.</translation>
         </message>
     </context>
     <context>

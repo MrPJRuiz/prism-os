@@ -22437,20 +22437,8 @@
             <translation>ऐप अपडेट</translation>
         </message>
         <message>
-            <source>1 app has an update waiting in the Store</source>
-            <translation>Store में 1 ऐप का अपडेट प्रतीक्षा में है</translation>
-        </message>
-        <message>
-            <source>%1 apps have updates waiting in the Store</source>
-            <translation>Store में %1 ऐप्स के अपडेट प्रतीक्षा में हैं</translation>
-        </message>
-        <message>
             <source>Apps from the Store are up to date</source>
             <translation>Store के ऐप्स अप टू डेट हैं</translation>
-        </message>
-        <message>
-            <source>Apps you installed from the Store update there</source>
-            <translation>Store से इंस्टॉल किए आपके ऐप्स वहीं अपडेट होते हैं</translation>
         </message>
         <message>
             <source>Check again</source>
@@ -22574,6 +22562,14 @@
         <message>
             <source>Every update installed, Wild OS, apps and system parts, with versions</source>
             <translation>इंस्टॉल किया गया हर अपडेट, Wild OS, ऐप और सिस्टम के हिस्से, संस्करणों के साथ</translation>
+        </message>
+        <message>
+            <source>1 app update installs with the updates above</source>
+            <translation>1 ऐप अपडेट ऊपर दिए गए अपडेट के साथ इंस्टॉल होगा</translation>
+        </message>
+        <message>
+            <source>%1 app updates install with the updates above</source>
+            <translation>%1 ऐप अपडेट ऊपर दिए गए अपडेट के साथ इंस्टॉल होंगे</translation>
         </message>
     </context>
     <context>
@@ -22729,6 +22725,10 @@
         <message>
             <source>Something already installed on this PC is in the way of the updates. The technical details below name it.</source>
             <translation>इस PC पर पहले से इंस्टॉल कोई चीज़ अपडेट के रास्ते में आ रही है। नीचे दिए तकनीकी विवरण में उसका नाम है।</translation>
+        </message>
+        <message>
+            <source>Some apps could not be updated. Try again, or update them from the Store.</source>
+            <translation>कुछ ऐप्स अपडेट नहीं हो सके। फिर से कोशिश करें, या उन्हें Store से अपडेट करें।</translation>
         </message>
     </context>
     <context>

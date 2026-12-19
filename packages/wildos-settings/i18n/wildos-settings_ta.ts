@@ -22437,20 +22437,8 @@
             <translation>பயன்பாட்டுப் புதுப்பிப்புகள்</translation>
         </message>
         <message>
-            <source>1 app has an update waiting in the Store</source>
-            <translation>1 பயன்பாட்டுக்கு Store இல் புதுப்பிப்பு காத்திருக்கிறது</translation>
-        </message>
-        <message>
-            <source>%1 apps have updates waiting in the Store</source>
-            <translation>%1 பயன்பாடுகளுக்கு Store இல் புதுப்பிப்புகள் காத்திருக்கின்றன</translation>
-        </message>
-        <message>
             <source>Apps from the Store are up to date</source>
             <translation>Store இலிருந்து வந்த பயன்பாடுகள் புதுப்பித்த நிலையில் உள்ளன</translation>
-        </message>
-        <message>
-            <source>Apps you installed from the Store update there</source>
-            <translation>Store இலிருந்து நீங்கள் நிறுவிய பயன்பாடுகள் அங்கேயே புதுப்பிக்கப்படும்</translation>
         </message>
         <message>
             <source>Check again</source>
@@ -22574,6 +22562,14 @@
         <message>
             <source>Every update installed, Wild OS, apps and system parts, with versions</source>
             <translation>நிறுவப்பட்ட ஒவ்வொரு புதுப்பிப்பும், Wild OS, பயன்பாடுகள், கணினிப் பகுதிகள், பதிப்புகளுடன்</translation>
+        </message>
+        <message>
+            <source>1 app update installs with the updates above</source>
+            <translation>1 பயன்பாட்டுப் புதுப்பிப்பு மேலே உள்ள புதுப்பிப்புகளுடன் நிறுவப்படும்</translation>
+        </message>
+        <message>
+            <source>%1 app updates install with the updates above</source>
+            <translation>%1 பயன்பாட்டுப் புதுப்பிப்புகள் மேலே உள்ள புதுப்பிப்புகளுடன் நிறுவப்படும்</translation>
         </message>
     </context>
     <context>
@@ -22729,6 +22725,10 @@
         <message>
             <source>Something already installed on this PC is in the way of the updates. The technical details below name it.</source>
             <translation>இந்தக் கணினியில் ஏற்கெனவே நிறுவப்பட்ட ஏதோ ஒன்று புதுப்பிப்புகளுக்குத் தடையாக உள்ளது. கீழே உள்ள தொழில்நுட்ப விவரங்கள் அதன் பெயரைக் காட்டும்.</translation>
+        </message>
+        <message>
+            <source>Some apps could not be updated. Try again, or update them from the Store.</source>
+            <translation>சில பயன்பாடுகளைப் புதுப்பிக்க முடியவில்லை. மீண்டும் முயலவும், அல்லது அவற்றை Store இலிருந்து புதுப்பிக்கவும்.</translation>
         </message>
     </context>
     <context>

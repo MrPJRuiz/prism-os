@@ -22452,20 +22452,8 @@
             <translation>Оновлення програм</translation>
         </message>
         <message>
-            <source>1 app has an update waiting in the Store</source>
-            <translation>1 програма має оновлення в Store</translation>
-        </message>
-        <message>
-            <source>%1 apps have updates waiting in the Store</source>
-            <translation>Програм з оновленнями в Store: %1</translation>
-        </message>
-        <message>
             <source>Apps from the Store are up to date</source>
             <translation>Програми зі Store оновлені</translation>
-        </message>
-        <message>
-            <source>Apps you installed from the Store update there</source>
-            <translation>Програми, встановлені зі Store, оновлюються там</translation>
         </message>
         <message>
             <source>Check again</source>
@@ -22590,6 +22578,14 @@
         <message>
             <source>Every update installed, Wild OS, apps and system parts, with versions</source>
             <translation>Усі встановлені оновлення Wild OS, програм і компонентів системи з версіями</translation>
+        </message>
+        <message>
+            <source>1 app update installs with the updates above</source>
+            <translation>1 оновлення програми встановиться разом з оновленнями вище</translation>
+        </message>
+        <message>
+            <source>%1 app updates install with the updates above</source>
+            <translation>Оновлення програм (%1) встановляться разом з оновленнями вище</translation>
         </message>
     </context>
     <context>
@@ -22745,6 +22741,10 @@
         <message>
             <source>Something already installed on this PC is in the way of the updates. The technical details below name it.</source>
             <translation>Оновленням заважає щось, що вже встановлено на цьому ПК. Його названо в технічних подробицях нижче.</translation>
+        </message>
+        <message>
+            <source>Some apps could not be updated. Try again, or update them from the Store.</source>
+            <translation>Не вдалося оновити деякі програми. Спробуйте ще раз або оновіть їх у Store.</translation>
         </message>
     </context>
     <context>

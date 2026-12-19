@@ -1,3 +1,12 @@
+wildos-settings (0.1.269) trixie; urgency=medium
+
+  * Settings > Updates finds Flatpak app updates as well as system ones
+    (#332), in both installations, and Install now installs both. Before,
+    it only counted apps after the Store had fetched their lists, so it
+    said everything was up to date while app updates were waiting.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 15:25:49 +0000
+
 wildos-settings (0.1.268) trixie; urgency=medium
 
   * Windows mode's last launch says when an app was already running in

@@ -22452,20 +22452,8 @@
             <translation>Aktualizace aplikací</translation>
         </message>
         <message>
-            <source>1 app has an update waiting in the Store</source>
-            <translation>1 aplikace má ve Storu čekající aktualizaci</translation>
-        </message>
-        <message>
-            <source>%1 apps have updates waiting in the Store</source>
-            <translation>Počet aplikací s čekajícími aktualizacemi ve Storu: %1</translation>
-        </message>
-        <message>
             <source>Apps from the Store are up to date</source>
             <translation>Aplikace ze Storu jsou aktuální</translation>
-        </message>
-        <message>
-            <source>Apps you installed from the Store update there</source>
-            <translation>Aplikace nainstalované ze Storu se aktualizují tam</translation>
         </message>
         <message>
             <source>Check again</source>
@@ -22590,6 +22578,14 @@
         <message>
             <source>Every update installed, Wild OS, apps and system parts, with versions</source>
             <translation>Všechny nainstalované aktualizace (Wild OS, aplikace a součásti systému) a jejich verze</translation>
+        </message>
+        <message>
+            <source>1 app update installs with the updates above</source>
+            <translation>1 aktualizace aplikace se nainstaluje s aktualizacemi výše</translation>
+        </message>
+        <message>
+            <source>%1 app updates install with the updates above</source>
+            <translation>Aktualizace aplikací (%1) se nainstalují s aktualizacemi výše</translation>
         </message>
     </context>
     <context>
@@ -22745,6 +22741,10 @@
         <message>
             <source>Something already installed on this PC is in the way of the updates. The technical details below name it.</source>
             <translation>Aktualizacím překáží něco, co je už v tomto počítači nainstalované. Technické podrobnosti níže to uvádějí.</translation>
+        </message>
+        <message>
+            <source>Some apps could not be updated. Try again, or update them from the Store.</source>
+            <translation>Některé aplikace se nepodařilo aktualizovat. Zkuste to znovu nebo je aktualizujte ze Storu.</translation>
         </message>
     </context>
     <context>

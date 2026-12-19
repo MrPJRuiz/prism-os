@@ -22452,20 +22452,8 @@
             <translation>Lietotņu atjauninājumi</translation>
         </message>
         <message>
-            <source>1 app has an update waiting in the Store</source>
-            <translation>1 lietotnei Store gaida atjauninājums</translation>
-        </message>
-        <message>
-            <source>%1 apps have updates waiting in the Store</source>
-            <translation>Lietotnes ar atjauninājumiem, kas gaida Store: %1</translation>
-        </message>
-        <message>
             <source>Apps from the Store are up to date</source>
             <translation>Store lietotnes ir atjauninātas</translation>
-        </message>
-        <message>
-            <source>Apps you installed from the Store update there</source>
-            <translation>Lietotnes, ko instalējāt no Store, tiek atjauninātas tur</translation>
         </message>
         <message>
             <source>Check again</source>
@@ -22590,6 +22578,14 @@
         <message>
             <source>Every update installed, Wild OS, apps and system parts, with versions</source>
             <translation>Visi instalētie atjauninājumi, Wild OS, lietotnes un sistēmas daļas, ar versijām</translation>
+        </message>
+        <message>
+            <source>1 app update installs with the updates above</source>
+            <translation>1 lietotnes atjauninājums tiek instalēts kopā ar iepriekš minētajiem atjauninājumiem</translation>
+        </message>
+        <message>
+            <source>%1 app updates install with the updates above</source>
+            <translation>Lietotņu atjauninājumi (%1) tiek instalēti kopā ar iepriekš minētajiem atjauninājumiem</translation>
         </message>
     </context>
     <context>
@@ -22745,6 +22741,10 @@
         <message>
             <source>Something already installed on this PC is in the way of the updates. The technical details below name it.</source>
             <translation>Kaut kas, kas jau ir instalēts šajā datorā, traucē atjauninājumiem. Tālāk norādītajā tehniskajā informācijā tas ir nosaukts.</translation>
+        </message>
+        <message>
+            <source>Some apps could not be updated. Try again, or update them from the Store.</source>
+            <translation>Dažas lietotnes nevarēja atjaunināt. Mēģiniet vēlreiz vai atjauniniet tās no Store.</translation>
         </message>
     </context>
     <context>
