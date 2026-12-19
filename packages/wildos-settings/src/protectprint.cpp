@@ -1,8 +1,8 @@
 #include "protectprint.h"
+#include "printdialog.h"
 
 #include <QFontDatabase>
 #include <QPainter>
-#include <QPrintDialog>
 #include <QPrinter>
 
 ProtectPrint::ProtectPrint(QObject *parent)
@@ -14,18 +14,24 @@ bool ProtectPrint::print(const QString &title, const QStringList &lines, const Q
 {
     QPrinter printer(QPrinter::HighResolution);
     printer.setDocName(title);
-    QPrintDialog dialog(&printer);
+    PrintDialog dialog(&printer);
     dialog.setWindowTitle(tr("Print"));
+    const auto paint = [&](QPrinter *target) { return draw(target, title, lines, key, qr); };
+    connect(&dialog, &PrintDialog::paintRequested, this, paint);
     if (dialog.exec() != QDialog::Accepted)
         return false;
+    return paint(&printer);
+}
 
+bool ProtectPrint::draw(QPrinter *printer, const QString &title, const QStringList &lines, const QString &key, const QStringList &qr)
+{
     QPainter painter;
-    if (!painter.begin(&printer))
+    if (!painter.begin(printer))
         return false;
 
-    const qreal dpi = printer.resolution();
+    const qreal dpi = printer->resolution();
     const auto mm = [dpi](qreal v) { return v * dpi / 25.4; };
-    const qreal width = printer.pageLayout().paintRectPixels(printer.resolution()).width();
+    const qreal width = printer->pageLayout().paintRectPixels(printer->resolution()).width();
     qreal y = 0;
 
     const auto block = [&](const QFont &font, const QString &text, qreal gapAfter) {

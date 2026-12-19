@@ -95,6 +95,7 @@ qt_add_qml_module(wildos-settings
         src/fonts.cpp src/fonts.h
         src/protectpc.cpp src/protectpc.h
         src/protectprint.cpp src/protectprint.h
+        src/printdialog.cpp src/printdialog.h
         src/display.cpp src/display.h
         src/monitorcontrol.cpp src/monitorcontrol.h
         src/filesearch.cpp src/filesearch.h

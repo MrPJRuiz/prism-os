@@ -4515,6 +4515,14 @@
             <source>Linux has no driver for it. Wild OS can download one, with the camera's own software from Apple.</source>
             <translation>O Linux não tem controlador para ela. O Wild OS pode transferir um, com o software da própria câmara fornecido pela Apple.</translation>
         </message>
+        <message>
+            <source>To turn it on</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>DevicesPage</name>
@@ -14131,6 +14139,139 @@
         <message>
             <source>Below this charge the power mode switches to Best battery life, until you plug in.</source>
             <translation>Abaixo desta carga, o modo de energia muda para Melhor autonomia da bateria, até ligar à corrente.</translation>
+        </message>
+    </context>
+    <context>
+        <name>PrintDialog</name>
+        <message>
+            <source>Print</source>
+            <translation type="unfinished">Imprimir</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation type="unfinished">Impressora</translation>
+        </message>
+        <message>
+            <source>Copies</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Portrait</source>
+            <translation type="unfinished">Vertical</translation>
+        </message>
+        <message>
+            <source>Landscape</source>
+            <translation type="unfinished">Horizontal</translation>
+        </message>
+        <message>
+            <source>Orientation</source>
+            <translation type="unfinished">Orientação</translation>
+        </message>
+        <message>
+            <source>All pages</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Custom range</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>For example 1-3, 5</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation type="unfinished">Cor</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation type="unfinished">Preto e branco</translation>
+        </message>
+        <message>
+            <source>Colour mode</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Paper size</source>
+            <translation type="unfinished">Tamanho do papel</translation>
+        </message>
+        <message>
+            <source>Print on one side</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Both sides, flip on long edge</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Both sides, flip on short edge</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Print on both sides</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>More settings</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Previous page</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Next page</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Save as PDF</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This document has 1 page.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Type page numbers from 1 to %1, like 1-3, 5</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation type="unfinished">%1 de %2</translation>
+        </message>
+        <message>
+            <source>1 page</source>
+            <translation type="unfinished" />
+        </message>
+        <message numerus="yes">
+            <source>%n pages</source>
+            <translation type="unfinished">
+                <numerusform />
+                <numerusform />
+            </translation>
+        </message>
+        <message>
+            <source>1 sheet of paper</source>
+            <translation type="unfinished" />
+        </message>
+        <message numerus="yes">
+            <source>%n sheets of paper</source>
+            <translation type="unfinished">
+                <numerusform />
+                <numerusform />
+            </translation>
+        </message>
+        <message>
+            <source>Document</source>
+            <translation type="unfinished">Documento</translation>
+        </message>
+        <message>
+            <source>PDF document (*.pdf)</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

@@ -3,13 +3,13 @@
 #include "reminders.h"
 #include "formats.h"
 #include "microsoftsignin.h"
+#include "printdialog.h"
 
 #include <QDir>
 #include <QLocale>
 #include <QStandardPaths>
 #include <QTextDocument>
 #include <QPrinter>
-#include <QPrintDialog>
 #include <QDesktopServices>
 #include <QMimeDatabase>
 #include <QFile>
@@ -2923,14 +2923,18 @@ void CalendarEngine::print(const QDate &from, const QDate &to, const QString &ti
 
     QPrinter printer(QPrinter::HighResolution);
     printer.setDocName(title);
-    QPrintDialog dialog(&printer);
+    PrintDialog dialog(&printer);
     dialog.setWindowTitle(tr("Print"));
+    const auto paint = [&html](QPrinter *target) {
+        QTextDocument document;
+        document.setHtml(html);
+        PrintDialog::printDocument(&document, target);
+    };
+    connect(&dialog, &PrintDialog::paintRequested, paint);
     if (dialog.exec() != QDialog::Accepted) {
         return;
     }
-    QTextDocument document;
-    document.setHtml(html);
-    document.print(&printer);
+    paint(&printer);
 }
 
 QVariantList CalendarEngine::zoneList() const

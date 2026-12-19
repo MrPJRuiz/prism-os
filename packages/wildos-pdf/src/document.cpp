@@ -2,6 +2,7 @@
 
 #include "history.h"
 #include "signatures.h"
+#include "printdialog.h"
 
 #include <poppler-annotation.h>
 #include <poppler-form.h>
@@ -21,7 +22,6 @@
 #include <QMutexLocker>
 #include <QPainter>
 #include <QProcess>
-#include <QPrintDialog>
 #include <QPrinter>
 #include <QSaveFile>
 #include <QThreadPool>
@@ -1220,43 +1220,49 @@ bool PdfDocument::print()
     }
     QPrinter printer(QPrinter::HighResolution);
     printer.setDocName(fileName());
-    printer.setFromTo(1, m_pageCount);
-    QPrintDialog dialog(&printer);
+    PrintDialog dialog(&printer);
     dialog.setWindowTitle(tr("Print %1").arg(fileName()));
-    dialog.setMinMax(1, m_pageCount);
+    const auto paint = [&](QPrinter *target) {
+        QPainter painter;
+        if (!painter.begin(target)) {
+            return false;
+        }
+        // Pages go to the printer as pictures drawn at up to 300 dots per
+        // inch, fitted to the paper without changing their shape. The
+        // preview, which keeps every page in memory at once, gets them at
+        // screen size.
+        const int dpi = std::min(target->resolution(), dialog.isPreview(target) ? 72 : 300);
+        const QPageRanges ranges = target->pageRanges();
+        bool first = true;
+        for (int i = 1; i <= m_pageCount; ++i) {
+            if (!ranges.isEmpty() && !ranges.contains(i)) {
+                continue;
+            }
+            if (!first) {
+                target->newPage();
+            }
+            first = false;
+            const QRect paper = painter.viewport();
+            const QSizeF size = m_pageSizes.value(i - 1).toSizeF();
+            const int pixelWidth = int(std::ceil(size.width() / 72.0 * dpi));
+            const QImage image = render(m_generation, i - 1, pixelWidth);
+            if (!image.isNull()) {
+                const QSize fitted = image.size().scaled(paper.size(), Qt::KeepAspectRatio);
+                const QRect place(paper.x() + (paper.width() - fitted.width()) / 2, paper.y() + (paper.height() - fitted.height()) / 2, fitted.width(),
+                                  fitted.height());
+                painter.drawImage(place, image);
+            }
+        }
+        return painter.end();
+    };
+    connect(&dialog, &PrintDialog::paintRequested, this, paint);
     if (dialog.exec() != QDialog::Accepted) {
         return false;
     }
-    int first = 1;
-    int last = m_pageCount;
-    if (printer.printRange() == QPrinter::PageRange && printer.fromPage() > 0) {
-        first = printer.fromPage();
-        last = std::clamp(printer.toPage(), first, m_pageCount);
-    }
-    QPainter painter;
-    if (!painter.begin(&printer)) {
+    if (!paint(&printer)) {
         setError(tr("The printer couldn't be reached."));
         return false;
     }
-    // Pages go to the printer as pictures drawn at up to 300 dots per inch,
-    // fitted to the paper without changing their shape.
-    const int dpi = std::min(printer.resolution(), 300);
-    for (int i = first; i <= last; ++i) {
-        const QRect paper = painter.viewport();
-        const QSizeF size = m_pageSizes.value(i - 1).toSizeF();
-        const int pixelWidth = int(std::ceil(size.width() / 72.0 * dpi));
-        const QImage image = render(m_generation, i - 1, pixelWidth);
-        if (!image.isNull()) {
-            const QSize fitted = image.size().scaled(paper.size(), Qt::KeepAspectRatio);
-            const QRect target(paper.x() + (paper.width() - fitted.width()) / 2, paper.y() + (paper.height() - fitted.height()) / 2, fitted.width(),
-                               fitted.height());
-            painter.drawImage(target, image);
-        }
-        if (i < last) {
-            printer.newPage();
-        }
-    }
-    painter.end();
     return true;
 }
 

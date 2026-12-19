@@ -4,6 +4,8 @@
 #include <QQmlEngine>
 #include <QStringList>
 
+class QPrinter;
+
 // Printing for Protect this PC: a new recovery key with its QR code, and
 // the summary at the end. Drawn straight onto the printer here, so the key
 // is never written to a file by Settings (the print system spools the job
@@ -21,4 +23,7 @@ public:
     // the QR code as rows of '1' (dark) and '0'; either may be empty.
     // False when the person cancelled or printing failed.
     Q_INVOKABLE bool print(const QString &title, const QStringList &lines, const QString &key, const QStringList &qr);
+
+private:
+    static bool draw(QPrinter *printer, const QString &title, const QStringList &lines, const QString &key, const QStringList &qr);
 };

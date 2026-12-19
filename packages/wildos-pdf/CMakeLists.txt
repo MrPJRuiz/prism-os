@@ -30,6 +30,7 @@ qt_add_qml_module(wildos-pdf
     RESOURCES data/wildos-pdf.svg
     SOURCES
         src/document.cpp src/document.h
+        src/printdialog.cpp src/printdialog.h
         src/history.cpp src/history.h
         src/langdetect.cpp src/langdetect.h
         src/pageprovider.cpp src/pageprovider.h

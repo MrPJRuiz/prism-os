@@ -4515,6 +4515,14 @@
             <source>Linux has no driver for it. Wild OS can download one, with the camera's own software from Apple.</source>
             <translation>Linux இல் இதற்கு இயக்கி இல்லை. Wild OS ஆனது Apple இலிருந்து கேமராவின் சொந்த மென்பொருளுடன் ஓர் இயக்கியைப் பதிவிறக்க முடியும்.</translation>
         </message>
+        <message>
+            <source>To turn it on</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>DevicesPage</name>
@@ -14131,6 +14139,139 @@
         <message>
             <source>Below this charge the power mode switches to Best battery life, until you plug in.</source>
             <translation>இந்தச் சார்ஜுக்குக் கீழே, நீங்கள் மின்சாரத்தில் செருகும் வரை ஆற்றல் பயன்முறை சிறந்த பேட்டரி ஆயுளுக்கு மாறும்.</translation>
+        </message>
+    </context>
+    <context>
+        <name>PrintDialog</name>
+        <message>
+            <source>Print</source>
+            <translation type="unfinished">அச்சிடு</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation type="unfinished">அச்சுப்பொறி</translation>
+        </message>
+        <message>
+            <source>Copies</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Portrait</source>
+            <translation type="unfinished">உருவப்படம்</translation>
+        </message>
+        <message>
+            <source>Landscape</source>
+            <translation type="unfinished">நிலத்தோற்றம்</translation>
+        </message>
+        <message>
+            <source>Orientation</source>
+            <translation type="unfinished">திசையமைவு</translation>
+        </message>
+        <message>
+            <source>All pages</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Custom range</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>For example 1-3, 5</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation type="unfinished">கருப்பு வெள்ளை</translation>
+        </message>
+        <message>
+            <source>Colour mode</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Paper size</source>
+            <translation type="unfinished">காகித அளவு</translation>
+        </message>
+        <message>
+            <source>Print on one side</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Both sides, flip on long edge</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Both sides, flip on short edge</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Print on both sides</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>More settings</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Previous page</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Next page</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Save as PDF</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>This document has 1 page.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Type page numbers from 1 to %1, like 1-3, 5</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation type="unfinished">%2 இல் %1</translation>
+        </message>
+        <message>
+            <source>1 page</source>
+            <translation type="unfinished" />
+        </message>
+        <message numerus="yes">
+            <source>%n pages</source>
+            <translation type="unfinished">
+                <numerusform />
+                <numerusform />
+            </translation>
+        </message>
+        <message>
+            <source>1 sheet of paper</source>
+            <translation type="unfinished" />
+        </message>
+        <message numerus="yes">
+            <source>%n sheets of paper</source>
+            <translation type="unfinished">
+                <numerusform />
+                <numerusform />
+            </translation>
+        </message>
+        <message>
+            <source>Document</source>
+            <translation type="unfinished">ஆவணம்</translation>
+        </message>
+        <message>
+            <source>PDF document (*.pdf)</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

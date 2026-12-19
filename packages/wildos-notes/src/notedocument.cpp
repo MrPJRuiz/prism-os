@@ -2,6 +2,7 @@
 #include "regionlocale.h"
 #include "markdowneditor.h"
 #include "notestore.h"
+#include "printdialog.h"
 
 #include <QCoreApplication>
 #include <QFile>
@@ -11,7 +12,6 @@
 #include <QLocale>
 #include <QPageSize>
 #include <QPdfWriter>
-#include <QPrintDialog>
 #include <QPrinter>
 #include <QRegularExpression>
 #include <QSaveFile>
@@ -457,15 +457,20 @@ bool NoteDocument::print()
     }
     QPrinter printer(QPrinter::HighResolution);
     printer.setDocName(title());
-    QPrintDialog dialog(&printer);
+    PrintDialog dialog(&printer);
     dialog.setWindowTitle(tr("Print %1").arg(title()));
+    const QString text = printable();
+    const QString dir = noteDir();
+    const auto paint = [&](QPrinter *target) {
+        QTextDocument out;
+        fillPrintable(out, text, dir);
+        return PrintDialog::printDocument(&out, target);
+    };
+    QObject::connect(&dialog, &PrintDialog::paintRequested, paint);
     if (dialog.exec() != QDialog::Accepted) {
         return false;
     }
-    QTextDocument out;
-    fillPrintable(out, printable(), noteDir());
-    out.print(&printer);
-    return true;
+    return paint(&printer);
 }
 
 bool NoteDocument::exportPdf(const QUrl &url)

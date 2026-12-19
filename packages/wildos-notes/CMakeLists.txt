@@ -30,6 +30,7 @@ qt_add_qml_module(wildos-notes
     SOURCES
         src/notestore.cpp src/notestore.h
         src/notedocument.cpp src/notedocument.h
+        src/printdialog.cpp src/printdialog.h
         src/markdowneditor.cpp src/markdowneditor.h
         src/notesapp.cpp src/notesapp.h
         src/notefile.cpp src/notefile.h

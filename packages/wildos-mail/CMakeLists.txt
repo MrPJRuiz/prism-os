@@ -45,6 +45,7 @@ qt_add_qml_module(wildos-mail
         src/mailengine.cpp src/mailengine.h
         src/messageview.cpp src/messageview.h
         src/htmlview.cpp src/htmlview.h
+        src/printdialog.cpp src/printdialog.h
         src/composer.cpp src/composer.h
         src/autoconfig.cpp src/autoconfig.h
         src/notifier.cpp src/notifier.h

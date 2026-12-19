@@ -1,6 +1,7 @@
 #include "htmlview.h"
 #include "mailnetwork.h"
 #include "workoffline.h"
+#include "printdialog.h"
 
 #include <cmath>
 
@@ -23,7 +24,6 @@
 #include <QNetworkReply>
 #include <QPainter>
 #include <QPainterPath>
-#include <QPrintDialog>
 #include <QPrinter>
 #include <QRegularExpression>
 #include <QUrl>
@@ -510,92 +510,99 @@ bool HtmlView::print()
 
     QPrinter printer(QPrinter::HighResolution);
     printer.setDocName(subject);
-    QPrintDialog dialog(&printer);
+    PrintDialog dialog(&printer);
     dialog.setWindowTitle(tr("Print"));
-    // How many sheets there are depends on the paper chosen in the dialog.
-    dialog.setOption(QAbstractPrintDialog::PrintPageRange, false);
-    if (dialog.exec() != QDialog::Accepted) {
-        return true;
-    }
-    QPainter painter;
-    if (!painter.begin(&printer)) {
-        return false;
-    }
-    painter.setRenderHint(QPainter::Antialiasing);
-    painter.setRenderHint(QPainter::TextAntialiasing);
-    painter.setRenderHint(QPainter::SmoothPixmapTransform);
+    const auto paint = [&](QPrinter *target) {
+        QPainter painter;
+        if (!painter.begin(target)) {
+            return false;
+        }
+        painter.setRenderHint(QPainter::Antialiasing);
+        painter.setRenderHint(QPainter::TextAntialiasing);
+        painter.setRenderHint(QPainter::SmoothPixmapTransform);
 
-    // The message is laid out as it is on screen, 96 to the inch, and
-    // scaled up to the printer's dots. Mail that insists on being wider
-    // than the paper (a newsletter with a fixed width) is shrunk to fit.
-    const QRectF sheet = printer.pageRect(QPrinter::DevicePixel);
-    const int width = qMax(100, qRound(sheet.width() * 96.0 / printer.resolution()));
-    page.setWidth(width);
-    page.relayout();
-    const int laidOut = qMax(width, page.m_contentWidth);
-    const qreal scale = sheet.width() / laidOut;
-    const int sheetHeight = qMax(200, int(sheet.height() / scale));
-    const int total = page.m_contentHeight;
-    const int heading = qMin(drawHeading(nullptr, laidOut, subject, lines), sheetHeight / 2);
+        // The message is laid out as it is on screen, 96 to the inch, and
+        // scaled up to the printer's dots. Mail that insists on being wider
+        // than the paper (a newsletter with a fixed width) is shrunk to fit.
+        const QRectF sheet = target->pageRect(QPrinter::DevicePixel);
+        const int width = qMax(100, qRound(sheet.width() * 96.0 / target->resolution()));
+        page.setWidth(width);
+        page.relayout();
+        const int laidOut = qMax(width, page.m_contentWidth);
+        const qreal scale = sheet.width() / laidOut;
+        const int sheetHeight = qMax(200, int(sheet.height() / scale));
+        const int total = page.m_contentHeight;
+        const int heading = qMin(drawHeading(nullptr, laidOut, subject, lines), sheetHeight / 2);
 
-    // Drawn once onto nothing, to learn where the lines and pictures are.
-    QList<QPair<int, int>> boxes;
-    {
-        QImage nothing(1, 1, QImage::Format_ARGB32_Premultiplied);
-        QPainter measure(&nothing);
-        page.m_boxes = &boxes;
-        page.drawSlice(&measure, 0, total);
-        page.m_boxes = nullptr;
-    }
+        // Drawn once onto nothing, to learn where the lines and pictures are.
+        QList<QPair<int, int>> boxes;
+        {
+            QImage nothing(1, 1, QImage::Format_ARGB32_Premultiplied);
+            QPainter measure(&nothing);
+            page.m_boxes = &boxes;
+            page.drawSlice(&measure, 0, total);
+            page.m_boxes = nullptr;
+        }
 
-    // Each sheet ends at the paper's height, pulled up to the top of any
-    // line or picture it would otherwise cut through.
-    QList<int> ends;
-    int top = 0;
-    int room = sheetHeight - heading;
-    while (top < total) {
-        int bottom = top + room;
-        if (bottom >= total) {
-            bottom = total;
-        } else {
-            for (bool moved = true; moved;) {
-                moved = false;
-                for (const auto &[start, end] : std::as_const(boxes)) {
-                    // Only what fits on a sheet of its own can be kept whole.
-                    if (start > top && start < bottom && end > bottom && end - start < sheetHeight) {
-                        bottom = start;
-                        moved = true;
+        // Each sheet ends at the paper's height, pulled up to the top of any
+        // line or picture it would otherwise cut through.
+        QList<int> ends;
+        int top = 0;
+        int room = sheetHeight - heading;
+        while (top < total) {
+            int bottom = top + room;
+            if (bottom >= total) {
+                bottom = total;
+            } else {
+                for (bool moved = true; moved;) {
+                    moved = false;
+                    for (const auto &[start, end] : std::as_const(boxes)) {
+                        // Only what fits on a sheet of its own can be kept whole.
+                        if (start > top && start < bottom && end > bottom && end - start < sheetHeight) {
+                            bottom = start;
+                            moved = true;
+                        }
                     }
                 }
             }
+            ends.append(bottom);
+            top = bottom;
+            room = sheetHeight;
         }
-        ends.append(bottom);
-        top = bottom;
-        room = sheetHeight;
-    }
-    if (ends.isEmpty()) {
-        ends.append(0);
-    }
+        if (ends.isEmpty()) {
+            ends.append(0);
+        }
 
-    for (int i = 0; i < ends.size(); ++i) {
-        if (i > 0) {
-            printer.newPage();
+        const QPageRanges ranges = target->pageRanges();
+        bool first = true;
+        for (int i = 0; i < ends.size(); ++i) {
+            if (!ranges.isEmpty() && !ranges.contains(i + 1)) {
+                continue;
+            }
+            if (!first) {
+                target->newPage();
+            }
+            first = false;
+            painter.save();
+            painter.scale(scale, scale);
+            const int start = i == 0 ? 0 : ends.at(i - 1);
+            if (i == 0) {
+                drawHeading(&painter, laidOut, subject, lines);
+                painter.translate(0, heading);
+            }
+            painter.translate(0, -start);
+            if (ends.at(i) > start) {
+                page.drawSlice(&painter, start, ends.at(i));
+            }
+            painter.restore();
         }
-        painter.save();
-        painter.scale(scale, scale);
-        const int start = i == 0 ? 0 : ends.at(i - 1);
-        if (i == 0) {
-            drawHeading(&painter, laidOut, subject, lines);
-            painter.translate(0, heading);
-        }
-        painter.translate(0, -start);
-        if (ends.at(i) > start) {
-            page.drawSlice(&painter, start, ends.at(i));
-        }
-        painter.restore();
+        return painter.end();
+    };
+    connect(&dialog, &PrintDialog::paintRequested, this, paint);
+    if (dialog.exec() != QDialog::Accepted) {
+        return true;
     }
-    painter.end();
-    return true;
+    return paint(&printer);
 }
 
 void HtmlView::hoverMoveEvent(QHoverEvent *event)
