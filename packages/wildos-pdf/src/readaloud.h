@@ -121,6 +121,8 @@ private:
     QString m_languageOfPath;
     LangDetect::Locale m_documentLocale;
     QString m_spokenLanguage;
+    // What Speech Dispatcher was last told, -1000 for nothing yet.
+    int m_spokenVolume = -1000;
     int m_volume = 100;
     QTimer m_volumeSettled;
 };

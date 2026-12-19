@@ -29,6 +29,8 @@
 #include <QTimer>
 #include <QUrl>
 
+#include <csignal>
+
 namespace
 {
 // Builds the window a little at a time between turns of the event loop,
@@ -81,6 +83,10 @@ QObject *makeSplash(QQmlEngine *engine, const QString &fileName)
 
 int main(int argc, char *argv[])
 {
+    // Read aloud writes to Speech Dispatcher's socket; if Speech Dispatcher
+    // goes away mid-reading the write should fail, not end PDF.
+    std::signal(SIGPIPE, SIG_IGN);
+
     // A QApplication, not a QGuiApplication: only then does the KDE
     // platform theme hand open and save dialogs to the Wild OS file dialog,
     // and the print dialog is a widget.

@@ -2,6 +2,7 @@
 
 #include "document.h"
 
+#include <QCoreApplication>
 #include <QFile>
 #include <QPointer>
 #include <QRegularExpression>
@@ -10,6 +11,8 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
+
+#include <pthread.h>
 
 
 void readAloudEvent(size_t message, size_t client, int finished);
@@ -47,10 +50,15 @@ LangDetect::Locale pdfLanguage(const QString &path)
 }
 
 // Speech Dispatcher calls back on its own thread; the work is done on the
-// main one.
+// main one. spd_close cancels that thread, and a cancel landing inside Qt
+// while it posts the event would end the app, so it waits until this is
+// done.
 void onEnd(size_t message, size_t client, SPDNotificationType type)
 {
+    int state = 0;
+    pthread_setcancelstate(PTHREAD_CANCEL_DISABLE, &state);
     readAloudEvent(message, client, type == SPD_EVENT_END ? 1 : 0);
+    pthread_setcancelstate(state, nullptr);
 }
 }
 
@@ -80,6 +88,10 @@ ReadAloud::ReadAloud(QObject *parent)
     m_volumeSettled.setSingleShot(true);
     m_volumeSettled.setInterval(350);
     QObject::connect(&m_volumeSettled, &QTimer::timeout, this, &ReadAloud::respeak);
+    // Speech Dispatcher finishes what it was given after the app has gone,
+    // so the reading is stopped as the app quits, as closing Edge stops its
+    // Read aloud.
+    QObject::connect(qApp, &QCoreApplication::aboutToQuit, this, &ReadAloud::close);
 }
 
 ReadAloud::~ReadAloud()
@@ -141,9 +153,8 @@ void ReadAloud::setVolume(int volume)
     m_volume = volume;
     QSettings().setValue(QStringLiteral("readAloud/volume"), m_volume);
     Q_EMIT volumeChanged();
-    if (m_speech) {
-        spd_set_volume(m_speech, speechVolume());
-    }
+    // Nothing goes to Speech Dispatcher while the slider moves: the new
+    // volume is set as the piece starts again once it has stopped moving.
     if (m_message != 0) {
         m_volumeSettled.start();
     }
@@ -354,6 +365,11 @@ void ReadAloud::speak()
         spd_set_language(m_speech, language.toUtf8().constData());
         m_spokenLanguage = language;
     }
+    const int volume = speechVolume();
+    if (volume != m_spokenVolume) {
+        spd_set_volume(m_speech, volume);
+        m_spokenVolume = volume;
+    }
     const QByteArray text = piece.toUtf8();
     const int message = spd_say(m_speech, SPD_TEXT, text.constData());
     if (message < 0) {
@@ -406,6 +422,7 @@ void ReadAloud::spoken(size_t message, bool finished)
 
 void ReadAloud::cancel()
 {
+    m_volumeSettled.stop();
     if (m_message != 0 && m_speech) {
         m_message = 0;
         spd_cancel(m_speech);
@@ -425,7 +442,7 @@ bool ReadAloud::openSpeech()
         return false;
     }
     m_spokenLanguage.clear();
-    spd_set_volume(m_speech, speechVolume());
+    m_spokenVolume = -1000;
     m_speech->callback_end = onEnd;
     m_speech->callback_cancel = onEnd;
     spd_set_notification_on(m_speech, SPD_END);

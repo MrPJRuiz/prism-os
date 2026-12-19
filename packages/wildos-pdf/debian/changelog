@@ -1,3 +1,14 @@
+wildos-pdf (0.1.25) trixie; urgency=medium
+
+  * Read aloud stops the moment PDF closes, instead of finishing the piece
+    it was reading for up to a minute or more afterwards.
+  * Moving Read aloud's volume slider while it reads no longer talks to
+    Speech Dispatcher at every step; the piece starts again at the new
+    volume once the slider stops. PDF no longer closes if Speech Dispatcher
+    goes away mid reading, nor if reading is closed just as a piece ends.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 09:56:09 +0000
+
 wildos-pdf (0.1.24) trixie; urgency=medium
 
   * Print shows a live preview of the pages beside the choices, as on
