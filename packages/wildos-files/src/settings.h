@@ -83,6 +83,8 @@ public:
     int sidebarWidth() const { return m_sidebarWidth; }
     void setSidebarWidth(int width);
     // The folders pinned to the sidebar, as addresses, in the order pinned.
+    // Desktop, Downloads and the other standard folders are among them,
+    // so they can be moved and unpinned like any other pin.
     QStringList pinnedPlaces() const;
     void setPinnedPlaces(const QStringList &places);
 
@@ -162,6 +164,7 @@ private:
     void write(const char *key, const QVariant &value);
     bool mediaFolder(const QUrl &url) const;
     void readClickMode();
+    void pinStandardFolders();
 
     KSharedConfigPtr m_config;
     bool m_showExtensions = false;

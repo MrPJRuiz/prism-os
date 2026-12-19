@@ -1,5 +1,7 @@
 #include "settings.h"
 
+#include "standardfolders.h"
+
 #include <KConfigGroup>
 #include <KDirWatch>
 #include <QDBusConnection>
@@ -60,6 +62,7 @@ Settings::Settings(QObject *parent)
     m_itemCheckBoxes = group.readEntry("ItemCheckBoxes", false);
 
     readClickMode();
+    pinStandardFolders();
     // Watched as files: KDE's own settings pages write SingleClick without
     // KConfig's change notice.
     KDirWatch::self()->addFile(configPath(QStringLiteral("kdeglobals")));
@@ -189,6 +192,34 @@ void Settings::setSidebarWidth(int width)
         write("SidebarWidth", width);
         Q_EMIT sidebarWidthChanged();
     }
+}
+
+// Files once showed the standard folders as a fixed part of the sidebar,
+// with only your own pins below them. They are pins now, as in Quick
+// access on Windows, put in once ahead of the ones already there, so an
+// unpinned Downloads stays unpinned.
+void Settings::pinStandardFolders()
+{
+    KConfigGroup group(m_config, QStringLiteral("Sidebar"));
+    if (group.readEntry("StandardFoldersPinned", false)) {
+        return;
+    }
+    const QStringList stored = group.readEntry("Pinned", QStringList());
+    QStringList pinned;
+    for (const StandardFolder &folder : standardFolders()) {
+        const QString path = standardFolderPath(folder.location);
+        if (path.isEmpty()) {
+            continue;
+        }
+        const QString address = QUrl::fromLocalFile(path).toString();
+        if (!pinned.contains(address) && !stored.contains(address)) {
+            pinned.append(address);
+        }
+    }
+    pinned.append(stored);
+    group.writeEntry("Pinned", pinned);
+    group.writeEntry("StandardFoldersPinned", true);
+    m_config->sync();
 }
 
 QStringList Settings::pinnedPlaces() const

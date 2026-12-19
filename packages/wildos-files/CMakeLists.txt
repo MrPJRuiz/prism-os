@@ -40,6 +40,7 @@ qt_add_qml_module(wildos-files
         src/formatsafety.cpp src/formatsafety.h
         src/foldermodel.cpp src/foldermodel.h
         src/placesmodel.cpp src/placesmodel.h
+        src/standardfolders.cpp src/standardfolders.h
         src/foldertree.cpp src/foldertree.h
         src/home.cpp src/home.h
         src/gallery.cpp src/gallery.h src/foldermodelgallery.cpp

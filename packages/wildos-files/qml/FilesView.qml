@@ -1145,9 +1145,9 @@ Item {
         openMenu(entries, item, false, x, y, 270, quick);
     }
 
-    // A folder in Quick access. Desktop, Downloads and the other standard
-    // folders stay; folders pinned by hand unpin, and the ones there only
-    // because they are opened often can be pinned or taken off.
+    // A folder in Quick access. Pinned folders unpin, Desktop and the
+    // other standard ones too, as on Windows; the ones there only because
+    // they are opened often can be pinned or taken off.
     function openQuickAccessMenu(item, x, y, tile) {
         const url = tile.url;
         const entries = [
@@ -1266,9 +1266,10 @@ Item {
         openMenu(entries, item, false, x, y, 280);
     }
 
-    // MenusApps.dc "Files, sidebar folder" and MenusShell.dc "Bin". Only
-    // a folder you pinned yourself has "Unpin from sidebar"; the Home
-    // folders stay. The Recycle Bin has no Properties of its own.
+    // MenusApps.dc "Files, sidebar folder" and MenusShell.dc "Bin". Every
+    // pinned folder has "Unpin from sidebar", Desktop and the other
+    // standard ones too, as in Quick access on Windows; pinning one again
+    // puts it back. The Recycle Bin has no Properties of its own.
     function openPlaceMenu(item, x, y, place) {
         if (place.kind === "folder") {
             openTreeFolderMenu(item, x, y, place);

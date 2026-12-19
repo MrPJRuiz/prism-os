@@ -1,3 +1,18 @@
+wildos-files (0.1.68) trixie; urgency=medium
+
+  * Desktop, Downloads, Documents, Pictures, Music and Videos are ordinary
+    pins in the sidebar now, as in Quick access on Windows (#347). Each
+    can be unpinned from its right-click menu, dragged into any order with
+    a line showing where it lands, and pinned again from the folder's own
+    menu. They start in File Explorer's order, Desktop, Downloads,
+    Documents, ahead of any folders already pinned, and Home's Quick
+    access follows the sidebar.
+  * Dragging any place in the sidebar with the mouse no longer scrolls
+    the list as a finger would. The wheel and the scroll bar scroll it,
+    and a finger on a touch screen still does.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 22:11:07 +0000
+
 wildos-files (0.1.67) trixie; urgency=medium
 
   * Stray Windows stream files such as Thumbs.db:encryptable no longer show

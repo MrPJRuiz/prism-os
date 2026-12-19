@@ -1,6 +1,7 @@
 #include "home.h"
 
 #include "settings.h"
+#include "standardfolders.h"
 
 #include <KConfigGroup>
 #include <KRecentDocument>
@@ -264,34 +265,12 @@ Home::Result Home::load(const QStringList &favourites, const QStringList &pinned
         }
     }
 
-    // Quick access: the folders Windows pins to begin with, then the ones
-    // pinned to the sidebar, then the most opened.
+    // Quick access: the folders pinned to the sidebar, in its order, with
+    // Desktop, Downloads and the rest among them as on Windows, then the
+    // most opened.
     QSet<QString> shown;
     const QString home = QDir::homePath();
     shown.insert(home);
-    struct Standard {
-        QStandardPaths::StandardLocation location;
-        const char *name;
-        const char *icon;
-    };
-    // The names the sidebar gives them.
-    static const Standard standard[] = {
-        {QStandardPaths::DesktopLocation, QT_TRANSLATE_NOOP("PlacesModel", "Desktop"), "user-desktop,folder"},
-        {QStandardPaths::DownloadLocation, QT_TRANSLATE_NOOP("PlacesModel", "Downloads"), "folder-download,folder"},
-        {QStandardPaths::DocumentsLocation, QT_TRANSLATE_NOOP("PlacesModel", "Documents"), "folder-documents,folder"},
-        {QStandardPaths::PicturesLocation, QT_TRANSLATE_NOOP("PlacesModel", "Pictures"), "folder-pictures,folder"},
-        {QStandardPaths::MusicLocation, QT_TRANSLATE_NOOP("PlacesModel", "Music"), "folder-music,folder"},
-        {QStandardPaths::MoviesLocation, QT_TRANSLATE_NOOP("PlacesModel", "Videos"), "folder-videos,folder"},
-    };
-    for (const Standard &folder : standard) {
-        const QString path = QDir::cleanPath(QStandardPaths::writableLocation(folder.location));
-        if (path.isEmpty() || shown.contains(path) || !QFileInfo(path).isDir()) {
-            continue;
-        }
-        shown.insert(path);
-        result.quickAccess.append(tile(QCoreApplication::translate("PlacesModel", folder.name), QUrl::fromLocalFile(path), QString::fromLatin1(folder.icon),
-                                       whereIs(path), true, false));
-    }
     for (const QString &address : pinned) {
         const QUrl url(address);
         if (isNetwork(url)) {
@@ -308,6 +287,10 @@ Home::Result Home::load(const QStringList &favourites, const QStringList &pinned
             continue;
         }
         shown.insert(path);
+        if (const StandardFolder *standard = standardFolderAt(path)) {
+            result.quickAccess.append(tile(standardFolderName(*standard), QUrl::fromLocalFile(path), QString::fromLatin1(standard->themeIcon), whereIs(path), true, true));
+            continue;
+        }
         const QString name = QFileInfo(path).fileName();
         result.quickAccess.append(tile(name.isEmpty() ? path : name, QUrl::fromLocalFile(path), QStringLiteral("folder"), whereIs(path), true, true));
     }

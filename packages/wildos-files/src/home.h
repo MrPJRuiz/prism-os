@@ -14,8 +14,8 @@
 class QFileSystemWatcher;
 
 // What Files' Home page shows, as File Explorer's Home does: Quick access
-// (the folders pinned to the sidebar, the standard ones and the folders
-// opened most), Favourites (files starred from their menu) and Recent (the
+// (the folders pinned to the sidebar, Desktop and the other standard ones
+// among them, then the folders opened most), Favourites (files starred from their menu) and Recent (the
 // files opened lately, newest first).
 //
 // Recent is read from recently-used.xbel, the freedesktop list that every

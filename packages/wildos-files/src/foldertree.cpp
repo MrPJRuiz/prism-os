@@ -4,6 +4,7 @@
 #include "drives.h"
 #include "placesmodel.h"
 #include "settings.h"
+#include "standardfolders.h"
 
 #include <KConfigGroup>
 #include <KCoreDirLister>
@@ -62,22 +63,8 @@ QString folderIcon(const QUrl &url)
     if (!url.isLocalFile()) {
         return QStringLiteral("folder");
     }
-    static const QList<QPair<QStandardPaths::StandardLocation, QString>> standard{
-        {QStandardPaths::DesktopLocation, QStringLiteral("desktop")},
-        {QStandardPaths::DocumentsLocation, QStringLiteral("document")},
-        {QStandardPaths::DownloadLocation, QStringLiteral("download")},
-        {QStandardPaths::PicturesLocation, QStringLiteral("pictures")},
-        {QStandardPaths::MusicLocation, QStringLiteral("music")},
-        {QStandardPaths::MoviesLocation, QStringLiteral("videos")},
-    };
-    const QString path = QDir::cleanPath(url.toLocalFile());
-    for (const auto &[location, icon] : standard) {
-        const QString standardPath = QStandardPaths::writableLocation(location);
-        if (!standardPath.isEmpty() && QDir::cleanPath(standardPath) == path && path != QDir::homePath()) {
-            return icon;
-        }
-    }
-    return QStringLiteral("folder");
+    const StandardFolder *standard = standardFolderAt(url.toLocalFile());
+    return standard ? QString::fromLatin1(standard->lineIcon) : QStringLiteral("folder");
 }
 
 // Places whose folders can be listed: everything with an address KIO can

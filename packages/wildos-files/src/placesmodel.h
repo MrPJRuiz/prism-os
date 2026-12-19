@@ -39,7 +39,7 @@ public:
     // A row as the sidebar's delegate sees it, for opening a place or its
     // menu from the keyboard.
     Q_INVOKABLE QVariantMap get(int row) const;
-    // Your own folders, pinned under the Home folders.
+    // The pinned folders, Desktop, Downloads and the rest among them.
     Q_INVOKABLE bool canPin(const QUrl &url) const;
     Q_INVOKABLE bool isPinned(const QUrl &url) const;
     Q_INVOKABLE void pin(const QUrl &url);

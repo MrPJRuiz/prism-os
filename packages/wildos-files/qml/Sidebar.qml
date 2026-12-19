@@ -6,9 +6,10 @@ import QtQuick.Templates as T
 import WildOS.Files
 import WildOS.UI as UI
 
-// The places column from FilesDetails.dc.html: the Home folders, then
-// This computer and the drives, then the Recycle Bin. Each opens to its
-// folders underneath, as File Explorer's navigation pane does.
+// The places column from FilesDetails.dc.html: Home, Gallery and the home
+// folder, the pinned folders (Desktop, Downloads and the rest to begin
+// with), then This computer and the drives, then the Recycle Bin. Each
+// opens to its folders underneath, as File Explorer's navigation pane does.
 Item {
     id: sidebar
 
@@ -454,14 +455,21 @@ Item {
 
                 // A pin is dragged up or down within the sidebar only, so
                 // dropping it anywhere else never moves the folder itself.
+                // The other places take the mouse's drags too, so a drag
+                // never scrolls the list the way a finger does; the wheel
+                // and the scroll bar do that, as in File Explorer.
                 DragHandler {
                     id: reorder
-                    enabled: place.kind === "pinned"
+                    readonly property bool movesPin: place.kind === "pinned"
+                    enabled: place.kind !== "separator"
                     target: null
                     // A finger on a touch screen scrolls the places.
                     acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
                     grabPermissions: PointerHandler.CanTakeOverFromAnything
                     onActiveChanged: {
+                        if (!movesPin) {
+                            return;
+                        }
                         if (active) {
                             sidebar.movingPin = place.placeRow - sidebar.firstPin;
                             sidebar.trackPin(centroid.scenePosition);
@@ -470,7 +478,7 @@ Item {
                         }
                     }
                     onCentroidChanged: {
-                        if (active) {
+                        if (active && movesPin) {
                             sidebar.trackPin(centroid.scenePosition);
                         }
                     }

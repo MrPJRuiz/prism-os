@@ -6,6 +6,7 @@
 #include "foldermodel.h"
 #include "home.h"
 #include "settings.h"
+#include "standardfolders.h"
 
 #include <QCoreApplication>
 #include <QFile>
@@ -96,15 +97,6 @@ PlacesModel::PlacesModel(QObject *parent)
 void PlacesModel::reload()
 {
     QList<Place> places;
-    auto folder = [&places](const QString &name, const QString &icon, QStandardPaths::StandardLocation location) {
-        const QString path = QStandardPaths::writableLocation(location);
-        // An XDG folder that points at Home itself (common for Desktop on
-        // minimal setups) would be a second Home; leave it out.
-        if (path.isEmpty() || (location != QStandardPaths::HomeLocation && QDir::cleanPath(path) == QDir::homePath())) {
-            return;
-        }
-        places.append({name, icon, QUrl::fromLocalFile(path), QStringLiteral("place"), QString(), false});
-    };
     // Home is the page of Quick access, Favourites and Recent, as in File
     // Explorer; the home folder itself goes by its own name, as Windows
     // shows the user folder.
@@ -112,12 +104,8 @@ void PlacesModel::reload()
     // Every picture and video in one place, under Home as on Windows 11.
     places.append({QCoreApplication::translate("PlacesModel", "Gallery"), QStringLiteral("image"), Gallery::pageUrl(), QStringLiteral("gallery"), QString(), false});
     places.append({QDir::home().dirName(), QStringLiteral("account"), QUrl::fromLocalFile(QDir::homePath()), QStringLiteral("place"), QString(), false});
-    folder(QCoreApplication::translate("PlacesModel", "Desktop"), QStringLiteral("desktop"), QStandardPaths::DesktopLocation);
-    folder(QCoreApplication::translate("PlacesModel", "Documents"), QStringLiteral("document"), QStandardPaths::DocumentsLocation);
-    folder(QCoreApplication::translate("PlacesModel", "Downloads"), QStringLiteral("download"), QStandardPaths::DownloadLocation);
-    folder(QCoreApplication::translate("PlacesModel", "Pictures"), QStringLiteral("pictures"), QStandardPaths::PicturesLocation);
-    folder(QCoreApplication::translate("PlacesModel", "Music"), QStringLiteral("music"), QStandardPaths::MusicLocation);
-    folder(QCoreApplication::translate("PlacesModel", "Videos"), QStringLiteral("videos"), QStandardPaths::MoviesLocation);
+    // Desktop, Downloads and the rest are pins like any other, so they
+    // can be moved and unpinned as in Quick access on Windows.
     const QStringList pinned = Settings::instance()->pinnedPlaces();
     for (const QString &address : pinned) {
         const QUrl url(address);
@@ -132,6 +120,10 @@ void PlacesModel::reload()
             continue;
         }
         const QString path = QDir::cleanPath(url.toLocalFile());
+        if (const StandardFolder *standard = standardFolderAt(path)) {
+            places.append({standardFolderName(*standard), QString::fromLatin1(standard->lineIcon), QUrl::fromLocalFile(path), QStringLiteral("pinned"), QString(), false});
+            continue;
+        }
         const QString name = QFileInfo(path).fileName();
         places.append({name.isEmpty() ? path : name, QStringLiteral("folder"), QUrl::fromLocalFile(path), QStringLiteral("pinned"), QString(), false});
     }
