@@ -12,6 +12,8 @@
 
 #include <glib.h>
 
+#include <algorithm>
+
 namespace
 {
 // A .flatpakrepo is a few kilobytes, its key included.
@@ -79,7 +81,7 @@ Sources::Sources(QObject *parent)
             Q_EMIT previewChanged();
             return;
         }
-        if (name == m_busy) {
+        if (!m_busy.isEmpty() && name == m_busy.section(QLatin1Char('/'), 1)) {
             m_busy.clear();
         }
         m_message = ok ? QString() : error;
@@ -95,35 +97,94 @@ Sources *Sources::create(QQmlEngine *engine, QJSEngine *js)
     return sources;
 }
 
+namespace
+{
+QString sourceKey(const FlatpakSource &s)
+{
+    return (s.system ? QStringLiteral("system/") : QStringLiteral("user/")) + s.name;
+}
+
+// The names in a sentence: "A", "A and B", "A, B and C".
+QString namesText(const QStringList &names)
+{
+    if (names.size() < 2) {
+        return names.value(0);
+    }
+    return Sources::tr("%1 and %2").arg(names.mid(0, names.size() - 1).join(QStringLiteral(", ")), names.constLast());
+}
+}
+
 QVariantList Sources::list() const
 {
     Catalog *catalog = Catalog::instance();
-    const QHash<QString, QString> origins = catalog->flatpakBackend()->origins();
-    QVariantList out;
-    for (const FlatpakSource &s : catalog->flatpakBackend()->sources()) {
-        out << QVariantMap{
+    const FlatpakBackend *flatpak = catalog->flatpakBackend();
+    const FlatpakSources sources = flatpak->sources();
+    const FlatpakDeployedList deployed = flatpak->deployedApps();
+    // Flathub for everyone is the same Flathub: one row, which counts the
+    // apps installed from either.
+    const bool userFlathub = std::any_of(sources.cbegin(), sources.cend(), [](const FlatpakSource &s) {
+        return s.flathub && !s.system;
+    });
+    QVariantList listed;
+    QVariantList fromFiles;
+    for (const FlatpakSource &s : sources) {
+        if (s.flathub && s.system && userFlathub) {
+            continue;
+        }
+        const int installed = int(std::count_if(deployed.cbegin(), deployed.cend(), [&s](const FlatpakDeployed &d) {
+            return d.origin == s.name && (d.system == s.system || s.flathub);
+        }));
+        const bool updatable = !s.url.isEmpty();
+        QVariantMap row{
+            {QStringLiteral("key"), sourceKey(s)},
             {QStringLiteral("name"), s.name},
-            {QStringLiteral("title"), s.title},
             {QStringLiteral("address"), shownAddress(s.url)},
             {QStringLiteral("homepage"), s.homepage},
-            {QStringLiteral("comment"), s.flathub ? tr("Apps from their makers and the community, checked by Flathub and run in a sandbox") : s.comment},
-            {QStringLiteral("kind"), QStringLiteral("flatpak")},
+            {QStringLiteral("everyone"), s.system},
+            {QStringLiteral("updatable"), updatable},
             {QStringLiteral("enabled"), s.enabled},
-            // The Store is built round Flathub; it stays on and stays.
-            {QStringLiteral("locked"), s.flathub},
-            {QStringLiteral("removable"), !s.flathub},
-            {QStringLiteral("apps"), s.enabled ? catalog->remoteAppCount(s.name) : -1},
-            {QStringLiteral("only"), s.enabled ? catalog->remoteOnlyCount(s.name) : -1},
-            {QStringLiteral("installed"), int(std::count(origins.cbegin(), origins.cend(), s.name))},
+            {QStringLiteral("installed"), installed},
         };
+        if (s.fromFile) {
+            // Named after its apps, which are what people know it by.
+            const QString apps = namesText(s.apps);
+            row.insert(QStringLiteral("kind"), QStringLiteral("file"));
+            row.insert(QStringLiteral("title"), apps.isEmpty() ? s.title : apps);
+            row.insert(QStringLiteral("comment"),
+                       updatable ? tr("Added when %1 was installed from a file. Only its updates come from here.").arg(apps)
+                                 : tr("Installed from a file that names no place for updates, so Flatpak can't update it. "
+                                      "Opening a newer file from its maker updates it, and some apps update themselves."));
+            // Off stops the app's updates; removing it goes with the app.
+            row.insert(QStringLiteral("locked"), !updatable);
+            row.insert(QStringLiteral("removable"), false);
+            row.insert(QStringLiteral("apps"), -1);
+            row.insert(QStringLiteral("only"), -1);
+            fromFiles << row;
+            continue;
+        }
+        row.insert(QStringLiteral("kind"), QStringLiteral("flatpak"));
+        row.insert(QStringLiteral("title"), s.title);
+        row.insert(QStringLiteral("comment"), s.flathub ? tr("Apps from their makers and the community, checked by Flathub and run in a sandbox") : s.comment);
+        // The Store is built round Flathub; it stays on and stays.
+        row.insert(QStringLiteral("locked"), s.flathub);
+        row.insert(QStringLiteral("removable"), !s.flathub);
+        // The Store's catalogue reads the person's own sources only.
+        const bool counted = s.enabled && !s.system;
+        row.insert(QStringLiteral("apps"), counted ? catalog->remoteAppCount(s.name) : -1);
+        row.insert(QStringLiteral("only"), counted ? catalog->remoteOnlyCount(s.name) : -1);
+        listed << row;
     }
+    QVariantList out = listed + fromFiles;
     // Wild OS's own repositories, which Wild OS keeps and updates itself.
     out << QVariantMap{
+        {QStringLiteral("key"), QStringLiteral("@wildos")},
         {QStringLiteral("name"), QStringLiteral("@wildos")},
         {QStringLiteral("title"), QStringLiteral("Wild OS")},
         {QStringLiteral("address"), QStringLiteral("deb.wildos.io")},
         {QStringLiteral("comment"), tr("Wild OS itself, the apps we make and their updates")},
         {QStringLiteral("kind"), QStringLiteral("system")},
+        {QStringLiteral("everyone"), true},
+        {QStringLiteral("updatable"), true},
         {QStringLiteral("enabled"), true},
         {QStringLiteral("locked"), true},
         {QStringLiteral("removable"), false},
@@ -132,11 +193,14 @@ QVariantList Sources::list() const
         {QStringLiteral("installed"), -1},
     };
     out << QVariantMap{
+        {QStringLiteral("key"), QStringLiteral("@debian")},
         {QStringLiteral("name"), QStringLiteral("@debian")},
         {QStringLiteral("title"), QStringLiteral("Debian")},
         {QStringLiteral("address"), QStringLiteral("deb.debian.org")},
         {QStringLiteral("comment"), tr("The system Wild OS is built on, and thousands of apps tested with it")},
         {QStringLiteral("kind"), QStringLiteral("system")},
+        {QStringLiteral("everyone"), true},
+        {QStringLiteral("updatable"), true},
         {QStringLiteral("enabled"), true},
         {QStringLiteral("locked"), true},
         {QStringLiteral("removable"), false},
@@ -147,32 +211,30 @@ QVariantList Sources::list() const
     return out;
 }
 
-void Sources::setEnabled(const QString &name, bool enabled)
+void Sources::setEnabled(const QString &key, bool enabled)
 {
-    if (!m_busy.isEmpty() || name == QLatin1String(flathubRemote)) {
+    const bool system = key.startsWith(QLatin1String("system/"));
+    const QString name = key.section(QLatin1Char('/'), 1);
+    if (!m_busy.isEmpty() || name.isEmpty() || (name == QLatin1String(flathubRemote) && !system)) {
         return;
     }
-    m_busy = name;
+    m_busy = key;
     m_message.clear();
     Q_EMIT changed();
-    Catalog::instance()->flatpakBackend()->setSourceEnabled(name, enabled);
+    Catalog::instance()->flatpakBackend()->setSourceEnabled(name, enabled, system);
 }
 
-void Sources::remove(const QString &name, bool uninstallApps)
+void Sources::remove(const QString &key, bool uninstallApps)
 {
-    if (!m_busy.isEmpty() || name == QLatin1String(flathubRemote)) {
+    const bool system = key.startsWith(QLatin1String("system/"));
+    const QString name = key.section(QLatin1Char('/'), 1);
+    if (!m_busy.isEmpty() || name.isEmpty() || (name == QLatin1String(flathubRemote) && !system)) {
         return;
     }
-    m_busy = name;
+    m_busy = key;
     m_message.clear();
     Q_EMIT changed();
-    Catalog::instance()->flatpakBackend()->removeSource(name, uninstallApps);
-}
-
-int Sources::installedFrom(const QString &name) const
-{
-    const QHash<QString, QString> origins = Catalog::instance()->flatpakBackend()->origins();
-    return int(std::count(origins.cbegin(), origins.cend(), name));
+    Catalog::instance()->flatpakBackend()->removeSource(name, uninstallApps, system);
 }
 
 void Sources::refresh()
@@ -324,8 +386,16 @@ void Sources::read(const QByteArray &data, const QString &nameHint, const QStrin
     QStringList names;
     QStringList urls;
     for (const FlatpakSource &s : Catalog::instance()->flatpakBackend()->sources()) {
+        // A new source goes in the person's own installation, beside these.
+        if (s.system) {
+            continue;
+        }
         names << s.name;
-        urls << sameUrl(s.url);
+        // A file's source only updates its own app, so adding the full
+        // source at the same address is no duplicate.
+        if (!s.fromFile) {
+            urls << sameUrl(s.url);
+        }
     }
     const Parsed p = parse(data, nameHint, names, urls);
     m_preview = {

@@ -29,6 +29,8 @@
 
 #include <glib.h>
 
+#include <algorithm>
+
 namespace
 {
 // Looking a launcher up checks KDE's service cache against the disk, which
@@ -505,7 +507,11 @@ QString StoreApp::remoteTitle() const
 
 bool StoreApp::otherSources() const
 {
-    return m_catalog->flatpakBackend()->sources().size() > 1;
+    // Only sources the Store installs from are a choice.
+    const FlatpakSources sources = m_catalog->flatpakBackend()->sources();
+    return std::count_if(sources.cbegin(), sources.cend(), [](const FlatpakSource &s) {
+        return !s.system && !s.fromFile;
+    }) > 1;
 }
 
 bool StoreApp::isInstalled() const

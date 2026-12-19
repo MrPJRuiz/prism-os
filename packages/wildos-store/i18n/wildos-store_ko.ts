@@ -1059,6 +1059,10 @@ Keep everything you do.</source>
             <source>Apps installed for everyone on this PC need the administrator password to update.</source>
             <translation>이 PC의 모든 사용자용으로 설치된 앱을 업데이트하려면 관리자 암호가 필요합니다.</translation>
         </message>
+        <message>
+            <source>This app came from a file that names no place for updates, so there's nothing to switch on.</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>LibraryPage</name>
@@ -1655,6 +1659,14 @@ Keep everything you do.</source>
             <source>Remove and uninstall apps</source>
             <translation>제거하고 앱 제거</translation>
         </message>
+        <message>
+            <source>For everyone on this PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>No updates</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>Sources</name>
@@ -1701,6 +1713,18 @@ Keep everything you do.</source>
         <message>
             <source>%1 is already a source.</source>
             <translation>%1은(는) 이미 소스로 추가되어 있습니다.</translation>
+        </message>
+        <message>
+            <source>%1 and %2</source>
+            <translation type="unfinished">%1 및 %2</translation>
+        </message>
+        <message>
+            <source>Added when %1 was installed from a file. Only its updates come from here.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

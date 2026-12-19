@@ -1059,6 +1059,10 @@ Zadržite sve što radite.</translation>
             <source>Apps installed for everyone on this PC need the administrator password to update.</source>
             <translation>Za ažuriranje aplikacija instaliranih za sve na ovom računalu potrebna je administratorska zaporka.</translation>
         </message>
+        <message>
+            <source>This app came from a file that names no place for updates, so there's nothing to switch on.</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>LibraryPage</name>
@@ -1655,6 +1659,14 @@ Zadržite sve što radite.</translation>
             <source>Remove and uninstall apps</source>
             <translation>Ukloni i deinstaliraj aplikacije</translation>
         </message>
+        <message>
+            <source>For everyone on this PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>No updates</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>Sources</name>
@@ -1701,6 +1713,18 @@ Zadržite sve što radite.</translation>
         <message>
             <source>%1 is already a source.</source>
             <translation>Izvor %1 već je dodan.</translation>
+        </message>
+        <message>
+            <source>%1 and %2</source>
+            <translation type="unfinished">%1 i %2</translation>
+        </message>
+        <message>
+            <source>Added when %1 was installed from a file. Only its updates come from here.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

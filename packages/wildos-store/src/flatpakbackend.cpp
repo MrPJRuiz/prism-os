@@ -10,6 +10,7 @@
 #include <QMutex>
 #include <QProcess>
 #include <QStandardPaths>
+#include <QUrl>
 
 #include <flatpak.h>
 #include <unistd.h>
@@ -326,6 +327,13 @@ FlatpakBackend::FlatpakBackend(QObject *parent)
             m_ready = true;
             Q_EMIT installedChanged();
         });
+        // Installing from a file adds the source its app updates from, and
+        // removing that app takes the source away, so the installer lists
+        // them too.
+        connect(worker, &FlatpakWorker::sourcesListed, this, [this](const FlatpakSources &sources) {
+            m_sources = sources;
+            Q_EMIT sourcesChanged();
+        });
     }
 
     connect(this, &FlatpakBackend::requestStart, m_catalogue, &FlatpakWorker::start);
@@ -346,10 +354,6 @@ FlatpakBackend::FlatpakBackend(QObject *parent)
     connect(m_catalogue, &FlatpakWorker::appstreamReady, this, [this](const RemoteDirs &dirs) {
         m_appstreamDirs = dirs;
         Q_EMIT appstreamChanged();
-    });
-    connect(m_catalogue, &FlatpakWorker::sourcesListed, this, [this](const FlatpakSources &sources) {
-        m_sources = sources;
-        Q_EMIT sourcesChanged();
     });
     connect(m_catalogue, &FlatpakWorker::sourceFinished, this, [this](const QString &op, const QString &name, bool ok, const QString &error) {
         if (!ok) {
@@ -482,14 +486,14 @@ void FlatpakBackend::addSource(const QString &name, const QByteArray &data)
     Q_EMIT requestAddSource(name, data);
 }
 
-void FlatpakBackend::setSourceEnabled(const QString &name, bool enabled)
+void FlatpakBackend::setSourceEnabled(const QString &name, bool enabled, bool system)
 {
-    Q_EMIT requestSourceEnabled(name, enabled);
+    Q_EMIT requestSourceEnabled(name, enabled, system);
 }
 
-void FlatpakBackend::removeSource(const QString &name, bool uninstallApps)
+void FlatpakBackend::removeSource(const QString &name, bool uninstallApps, bool system)
 {
-    Q_EMIT requestRemoveSource(name, uninstallApps);
+    Q_EMIT requestRemoveSource(name, uninstallApps, system);
 }
 
 void FlatpakBackend::refreshSources()
@@ -721,40 +725,97 @@ QStringList FlatpakWorker::enabledRemotes()
     return out;
 }
 
+namespace
+{
+// The apps each source of an installation gave it, by source, as the apps
+// name themselves.
+QHash<QString, QStringList> appsBySource(FlatpakInstallation *installation)
+{
+    QHash<QString, QStringList> out;
+    GPtrArray *refs = flatpak_installation_list_installed_refs_by_kind(installation, FLATPAK_REF_KIND_APP, nullptr, nullptr);
+    if (!refs) {
+        return out;
+    }
+    for (guint i = 0; i < refs->len; ++i) {
+        auto ref = static_cast<FlatpakInstalledRef *>(g_ptr_array_index(refs, i));
+        QString name = QString::fromUtf8(flatpak_installed_ref_get_appdata_name(ref)).trimmed();
+        if (name.isEmpty()) {
+            name = QString::fromUtf8(flatpak_ref_get_name(FLATPAK_REF(ref))).section(QLatin1Char('.'), -1);
+        }
+        out[QString::fromUtf8(flatpak_installed_ref_get_origin(ref))] << name;
+    }
+    g_ptr_array_unref(refs);
+    for (QStringList &names : out) {
+        names.sort(Qt::CaseInsensitive);
+    }
+    return out;
+}
+
+// Where a source made for one app's file fetches from, as people know it:
+// the site's name rather than the file's.
+QString sourceHost(const QString &url)
+{
+    QString address = url;
+    if (address.startsWith(QLatin1String("oci+"))) {
+        address.remove(0, 4);
+    }
+    const QUrl parsed(address);
+    return parsed.isLocalFile() ? parsed.toLocalFile() : parsed.host();
+}
+
+void addSources(FlatpakInstallation *installation, bool system, FlatpakSources &out)
+{
+    GPtrArray *remotes = flatpak_installation_list_remotes(installation, nullptr, nullptr);
+    if (!remotes) {
+        return;
+    }
+    const QHash<QString, QStringList> apps = appsBySource(installation);
+    for (guint i = 0; i < remotes->len; ++i) {
+        auto remote = static_cast<FlatpakRemote *>(g_ptr_array_index(remotes, i));
+        FlatpakSource source;
+        source.name = QString::fromUtf8(flatpak_remote_get_name(remote));
+        source.apps = apps.value(source.name);
+        // A source that lists nothing is only worth showing while an app
+        // installed from it is still there; flatpak removes it with the app.
+        if (!isListed(remote) && source.apps.isEmpty()) {
+            continue;
+        }
+        source.system = system;
+        source.fromFile = flatpak_remote_get_noenumerate(remote);
+        source.url = remoteText(flatpak_remote_get_url(remote));
+        source.title = source.fromFile ? sourceHost(source.url) : remoteText(flatpak_remote_get_title(remote));
+        if (source.title.isEmpty()) {
+            source.title = source.name;
+        }
+        source.homepage = remoteText(flatpak_remote_get_homepage(remote));
+        source.comment = remoteText(flatpak_remote_get_comment(remote));
+        source.enabled = !flatpak_remote_get_disabled(remote);
+        source.flathub = source.name == QLatin1String(remoteName);
+        out << source;
+    }
+    g_ptr_array_unref(remotes);
+}
+}
+
 void FlatpakWorker::listSources()
 {
+    // Every source either installation has, so each installed app's source
+    // shows, wherever it came from: the person's own first, then the ones
+    // everyone shares, each with Flathub first and the rest by name.
     FlatpakSources out;
-    GPtrArray *remotes = flatpak_installation_list_remotes(m_installation, nullptr, nullptr);
-    if (remotes) {
-        for (guint i = 0; i < remotes->len; ++i) {
-            auto remote = static_cast<FlatpakRemote *>(g_ptr_array_index(remotes, i));
-            if (!isListed(remote)) {
-                continue;
-            }
-            FlatpakSource source;
-            source.name = QString::fromUtf8(flatpak_remote_get_name(remote));
-            source.title = remoteText(flatpak_remote_get_title(remote));
-            if (source.title.isEmpty()) {
-                source.title = source.name;
-            }
-            source.url = remoteText(flatpak_remote_get_url(remote));
-            source.homepage = remoteText(flatpak_remote_get_homepage(remote));
-            source.comment = remoteText(flatpak_remote_get_comment(remote));
-            source.enabled = !flatpak_remote_get_disabled(remote);
-            source.flathub = source.name == QLatin1String(remoteName);
-            if (source.flathub) {
-                out.prepend(source);
-            } else {
-                out << source;
-            }
+    addSources(m_installation, false, out);
+    if (ensureSystem()) {
+        addSources(m_system, true, out);
+    }
+    std::stable_sort(out.begin(), out.end(), [](const FlatpakSource &a, const FlatpakSource &b) {
+        if (a.system != b.system) {
+            return !a.system;
         }
-        g_ptr_array_unref(remotes);
-    }
-    if (!out.isEmpty()) {
-        std::sort(out.begin() + (out.constFirst().flathub ? 1 : 0), out.end(), [](const FlatpakSource &a, const FlatpakSource &b) {
-            return a.name < b.name;
-        });
-    }
+        if (a.flathub != b.flathub) {
+            return a.flathub;
+        }
+        return a.name < b.name;
+    });
     Q_EMIT sourcesListed(out);
 }
 
@@ -1002,7 +1063,10 @@ void FlatpakWorker::listUpdates(FlatpakInstallation *installation, bool system, 
             u.icon = installedIcon(ref, u.id);
             FlatpakRemote *remote = flatpak_installation_get_remote_by_name(installation, flatpak_installed_ref_get_origin(ref), nullptr, nullptr);
             if (remote) {
-                u.originTitle = remoteText(flatpak_remote_get_title(remote));
+                // A file's source is titled with the file's name; the site
+                // the update comes from says more.
+                u.originTitle = flatpak_remote_get_noenumerate(remote) ? sourceHost(remoteText(flatpak_remote_get_url(remote)))
+                                                                       : remoteText(flatpak_remote_get_title(remote));
                 g_object_unref(remote);
             }
             if (u.originTitle.isEmpty()) {
@@ -1062,9 +1126,65 @@ void FlatpakWorker::update(int job, const QStringList &refs, bool system)
     runTransaction({job}, Op::Update, refs, {}, system);
 }
 
+namespace
+{
+// The app a .flatpak or .flatpakref file holds, as its ref, or nothing.
+QByteArray fileApp(const QString &path, bool bundle)
+{
+    if (bundle) {
+        GFile *file = g_file_new_for_path(path.toUtf8().constData());
+        FlatpakBundleRef *ref = flatpak_bundle_ref_new(file, nullptr);
+        g_object_unref(file);
+        if (!ref) {
+            return {};
+        }
+        QByteArray out;
+        if (flatpak_ref_get_kind(FLATPAK_REF(ref)) == FLATPAK_REF_KIND_APP) {
+            out = QByteArray(flatpak_ref_get_name(FLATPAK_REF(ref))) + '/' + flatpak_ref_get_branch(FLATPAK_REF(ref));
+        }
+        g_object_unref(ref);
+        return out;
+    }
+    GKeyFile *keys = g_key_file_new();
+    QByteArray out;
+    if (g_key_file_load_from_file(keys, path.toUtf8().constData(), G_KEY_FILE_NONE, nullptr)) {
+        char *name = g_key_file_get_string(keys, "Flatpak Ref", "Name", nullptr);
+        char *branch = g_key_file_get_string(keys, "Flatpak Ref", "Branch", nullptr);
+        if (name && !g_key_file_get_boolean(keys, "Flatpak Ref", "IsRuntime", nullptr)) {
+            out = QByteArray(name) + '/' + (branch ? branch : "");
+        }
+        g_free(name);
+        g_free(branch);
+    }
+    g_key_file_free(keys);
+    return out;
+}
+
+bool hasApp(FlatpakInstallation *installation, const QByteArray &app)
+{
+    const qsizetype slash = app.indexOf('/');
+    const QByteArray name = app.left(slash);
+    const QByteArray branch = app.mid(slash + 1);
+    FlatpakInstalledRef *ref = flatpak_installation_get_installed_ref(installation, FLATPAK_REF_KIND_APP, name.constData(), nullptr,
+                                                                      branch.isEmpty() ? nullptr : branch.constData(), nullptr, nullptr);
+    if (ref) {
+        g_object_unref(ref);
+    }
+    return ref != nullptr;
+}
+}
+
 void FlatpakWorker::installFile(int job, const QString &path, bool bundle)
 {
-    runTransaction({job}, bundle ? Op::InstallBundle : Op::InstallRefFile, {path});
+    // A newer file of an app installed for everyone updates that copy, as
+    // running the newer installer does on Windows, rather than putting a
+    // second, newer copy beside it for this person alone.
+    bool system = false;
+    const QByteArray app = fileApp(path, bundle);
+    if (!app.isEmpty() && ensureInstallation() && !hasApp(m_installation, app) && ensureSystem()) {
+        system = hasApp(m_system, app);
+    }
+    runTransaction({job}, bundle ? Op::InstallBundle : Op::InstallRefFile, {path}, {}, system);
 }
 
 void FlatpakWorker::runTransaction(const QList<int> &jobs, Op op, const QStringList &refs, const QStringList &remotes, bool system)
@@ -1219,6 +1339,7 @@ void FlatpakWorker::runTransaction(const QList<int> &jobs, Op op, const QStringL
 
     flatpak_installation_drop_caches(installation, nullptr, nullptr);
     listInstalled();
+    listSources();
 
     if (op != Op::Install || !state.batch) {
         Q_EMIT finished(jobs.value(0), failure.isEmpty(), failure);
@@ -1416,28 +1537,39 @@ void FlatpakWorker::addSource(const QString &name, const QByteArray &data)
     Q_EMIT sourceFinished(op, name, true, QString());
 }
 
-void FlatpakWorker::setSourceEnabled(const QString &name, bool enabled)
+void FlatpakWorker::setSourceEnabled(const QString &name, bool enabled, bool system)
 {
     const QString op = enabled ? QStringLiteral("enable") : QStringLiteral("disable");
     // The Store's own source stays on; ensureInstallation would switch it
     // back on anyway.
-    if (name == QLatin1String(remoteName) || !ensureInstallation()) {
+    if ((name == QLatin1String(remoteName) && !system) || !ensureInstallation() || (system && !ensureSystem())) {
         Q_EMIT sourceFinished(op, name, false, QString());
         return;
     }
+    FlatpakInstallation *installation = system ? m_system : m_installation;
     GError *error = nullptr;
     bool ok = false;
-    FlatpakRemote *remote = flatpak_installation_get_remote_by_name(m_installation, name.toUtf8().constData(), nullptr, &error);
+    FlatpakRemote *remote = flatpak_installation_get_remote_by_name(installation, name.toUtf8().constData(), nullptr, &error);
     if (remote) {
-        flatpak_remote_set_disabled(remote, !enabled);
-        ok = flatpak_installation_modify_remote(m_installation, remote, nullptr, &error);
+        // A source made for a .flatpak file that named no address has
+        // nothing to switch on.
+        const bool empty = remoteText(flatpak_remote_get_url(remote)).isEmpty();
+        if (empty && enabled) {
+            g_set_error_literal(&error, G_IO_ERROR, G_IO_ERROR_NOT_SUPPORTED,
+                                QCoreApplication::translate("FlatpakBackend", "This app came from a file that names no place for updates, so there's nothing to switch on.")
+                                    .toUtf8()
+                                    .constData());
+        } else {
+            flatpak_remote_set_disabled(remote, !enabled);
+            ok = flatpak_installation_modify_remote(installation, remote, nullptr, &error);
+        }
         g_object_unref(remote);
     }
     const QString message = takeError(error);
     if (ok) {
         ++remotesChanged;
         m_remotesSeen = remotesChanged.load();
-        flatpak_installation_drop_caches(m_installation, nullptr, nullptr);
+        flatpak_installation_drop_caches(installation, nullptr, nullptr);
     }
     listSources();
     // A source switched on fetches its catalogue if it has none yet; one
@@ -1446,20 +1578,21 @@ void FlatpakWorker::setSourceEnabled(const QString &name, bool enabled)
     Q_EMIT sourceFinished(op, name, ok, ok ? QString() : message);
 }
 
-void FlatpakWorker::removeSource(const QString &name, bool uninstallApps)
+void FlatpakWorker::removeSource(const QString &name, bool uninstallApps, bool system)
 {
     const QString op = QStringLiteral("remove");
-    if (name == QLatin1String(remoteName) || !ensureInstallation()) {
+    if ((name == QLatin1String(remoteName) && !system) || !ensureInstallation() || (system && !ensureSystem())) {
         Q_EMIT sourceFinished(op, name, false, QString());
         return;
     }
+    FlatpakInstallation *installation = system ? m_system : m_installation;
     const QByteArray n = name.toUtf8();
     GError *error = nullptr;
 
     // Everything installed from it, apps and the runtimes it supplied.
-    const auto installedFrom = [this, &n](FlatpakRefKind kind) {
+    const auto installedFrom = [installation, &n](FlatpakRefKind kind) {
         QStringList refs;
-        GPtrArray *installed = flatpak_installation_list_installed_refs_by_kind(m_installation, kind, nullptr, nullptr);
+        GPtrArray *installed = flatpak_installation_list_installed_refs_by_kind(installation, kind, nullptr, nullptr);
         if (installed) {
             for (guint i = 0; i < installed->len; ++i) {
                 auto ref = static_cast<FlatpakInstalledRef *>(g_ptr_array_index(installed, i));
@@ -1479,9 +1612,10 @@ void FlatpakWorker::removeSource(const QString &name, bool uninstallApps)
     if (uninstallApps && !apps.isEmpty()) {
         GMainContext *context = g_main_context_new();
         g_main_context_push_thread_default(context);
-        FlatpakTransaction *transaction = flatpak_transaction_new_for_installation(m_installation, nullptr, &error);
+        FlatpakTransaction *transaction = flatpak_transaction_new_for_installation(installation, nullptr, &error);
         if (transaction) {
-            flatpak_transaction_set_no_interaction(transaction, TRUE);
+            // Flatpak's system helper asks for the administrator password.
+            flatpak_transaction_set_no_interaction(transaction, !system);
             flatpak_transaction_set_include_unused_uninstall_ops(transaction, TRUE);
             for (const QString &ref : apps) {
                 flatpak_transaction_add_uninstall(transaction, ref.toUtf8().constData(), nullptr);
@@ -1495,14 +1629,14 @@ void FlatpakWorker::removeSource(const QString &name, bool uninstallApps)
         }
         g_main_context_pop_thread_default(context);
         g_main_context_unref(context);
-        flatpak_installation_drop_caches(m_installation, nullptr, nullptr);
+        flatpak_installation_drop_caches(installation, nullptr, nullptr);
     }
 
     bool removed = false;
     if (failure.isEmpty()) {
         const bool stillUsed = !installedFrom(FLATPAK_REF_KIND_APP).isEmpty() || !installedFrom(FLATPAK_REF_KIND_RUNTIME).isEmpty();
         if (!stillUsed) {
-            removed = flatpak_installation_remove_remote(m_installation, n.constData(), nullptr, &error);
+            removed = flatpak_installation_remove_remote(installation, n.constData(), nullptr, &error);
             if (!removed) {
                 failure = takeError(error);
             }
@@ -1511,8 +1645,10 @@ void FlatpakWorker::removeSource(const QString &name, bool uninstallApps)
             // The person chose to keep those apps, without updates, which is
             // what the command line's --force does.
             QProcess flatpak;
-            flatpak.start(QStringLiteral("flatpak"), {QStringLiteral("remote-delete"), QStringLiteral("--user"), QStringLiteral("--force"), name});
-            removed = flatpak.waitForFinished(60000) && flatpak.exitStatus() == QProcess::NormalExit && flatpak.exitCode() == 0;
+            flatpak.start(QStringLiteral("flatpak"),
+                          {QStringLiteral("remote-delete"), system ? QStringLiteral("--system") : QStringLiteral("--user"), QStringLiteral("--force"), name});
+            // The administrator password prompt can take a while to answer.
+            removed = flatpak.waitForFinished(system ? 300000 : 60000) && flatpak.exitStatus() == QProcess::NormalExit && flatpak.exitCode() == 0;
             if (!removed) {
                 failure = QString::fromUtf8(flatpak.readAllStandardError()).trimmed();
             }
@@ -1520,7 +1656,7 @@ void FlatpakWorker::removeSource(const QString &name, bool uninstallApps)
     }
     ++remotesChanged;
     m_remotesSeen = remotesChanged.load();
-    flatpak_installation_drop_caches(m_installation, nullptr, nullptr);
+    flatpak_installation_drop_caches(installation, nullptr, nullptr);
     listSources();
     listInstalled();
     appstream(false);

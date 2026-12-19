@@ -1059,6 +1059,10 @@ Behalten Sie alles, was Sie tun.</translation>
             <source>Apps installed for everyone on this PC need the administrator password to update.</source>
             <translation>Für Apps, die für alle auf diesem PC installiert sind, ist zum Aktualisieren das Administratorkennwort nötig.</translation>
         </message>
+        <message>
+            <source>This app came from a file that names no place for updates, so there's nothing to switch on.</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>LibraryPage</name>
@@ -1655,6 +1659,14 @@ Behalten Sie alles, was Sie tun.</translation>
             <source>Remove and uninstall apps</source>
             <translation>Entfernen und Apps deinstallieren</translation>
         </message>
+        <message>
+            <source>For everyone on this PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>No updates</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>Sources</name>
@@ -1701,6 +1713,18 @@ Behalten Sie alles, was Sie tun.</translation>
         <message>
             <source>%1 is already a source.</source>
             <translation>%1 ist bereits eine Quelle.</translation>
+        </message>
+        <message>
+            <source>%1 and %2</source>
+            <translation type="unfinished">%1 und %2</translation>
+        </message>
+        <message>
+            <source>Added when %1 was installed from a file. Only its updates come from here.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

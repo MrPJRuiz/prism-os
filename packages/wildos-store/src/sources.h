@@ -12,6 +12,9 @@ class QNetworkAccessManager;
 // other Flatpak source someone added, which can be switched off or removed,
 // and Wild OS's own package repositories, which are listed but never
 // changed here (a third-party apt repository can break Wild OS updates).
+// Every Flatpak source an installed app came from is listed, in the
+// person's own installation or the one everyone shares, including the ones
+// Flatpak made for an app installed from a .flatpakref or .flatpak file.
 //
 // Adding a source starts from a .flatpakrepo, by its https address or as a
 // file. look() reads it and says what it is; add() adds it once the person
@@ -22,11 +25,13 @@ class Sources : public QObject
     QML_ELEMENT
     QML_SINGLETON
 
-    // Each {name, title, address, homepage, comment, kind ("flatpak" or
-    // "system"), enabled, locked, removable, apps, only, installed}.
+    // Each {key, name, title, address, homepage, comment, kind ("flatpak",
+    // "file" for a source made for one app's file, or "system"), everyone
+    // (in the installation everyone shares), updatable, enabled, locked,
+    // removable, apps, only, installed}.
     Q_PROPERTY(QVariantList list READ list NOTIFY changed)
-    // The source being switched or removed, so its row can show it.
-    Q_PROPERTY(QString busyName READ busyName NOTIFY changed)
+    // The key of the source being switched or removed, so its row can show it.
+    Q_PROPERTY(QString busyKey READ busyKey NOTIFY changed)
     // Why the last switch or removal didn't happen, until the next.
     Q_PROPERTY(QString message READ message NOTIFY changed)
     // Adding: "", reading, ready, problem, adding or added.
@@ -40,17 +45,17 @@ public:
     static Sources *create(QQmlEngine *, QJSEngine *);
 
     QVariantList list() const;
-    QString busyName() const { return m_busy; }
+    QString busyKey() const { return m_busy; }
     QString message() const { return m_message; }
     QString previewState() const { return m_previewState; }
     QVariantMap preview() const { return m_preview; }
 
-    Q_INVOKABLE void setEnabled(const QString &name, bool enabled);
+    // key is a row's key. A source everyone shares is changed by Flatpak's
+    // system helper, which asks for the administrator password.
+    Q_INVOKABLE void setEnabled(const QString &key, bool enabled);
     // uninstallApps takes the apps installed from it too; otherwise they
     // stay and stop getting updates.
-    Q_INVOKABLE void remove(const QString &name, bool uninstallApps);
-    // Apps on this PC that came from the source.
-    Q_INVOKABLE int installedFrom(const QString &name) const;
+    Q_INVOKABLE void remove(const QString &key, bool uninstallApps);
     // Reads the sources again, in case one was changed outside the Store.
     Q_INVOKABLE void refresh();
     // An https address (flatpak+https: too), a path or a file: URL.

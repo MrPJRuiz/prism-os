@@ -48,7 +48,11 @@ struct FlatpakInstallJob {
 };
 using FlatpakBatch = QList<FlatpakInstallJob>;
 
-// A source of apps as its .flatpakrepo and its configuration describe it.
+// A source of apps as its .flatpakrepo and its configuration describe it,
+// in the person's own installation or the one everyone shares. fromFile
+// marks the source Flatpak made for one app installed from a .flatpakref
+// or .flatpak file, which only that app updates from; a .flatpak file that
+// named no address leaves one with no url, and nothing to update from.
 struct FlatpakSource {
     QString name;
     QString title;
@@ -57,6 +61,10 @@ struct FlatpakSource {
     QString comment;
     bool enabled = true;
     bool flathub = false;
+    bool system = false;
+    bool fromFile = false;
+    // The names of the apps installed from it, as they name themselves.
+    QStringList apps;
 };
 Q_DECLARE_METATYPE(FlatpakSource)
 using FlatpakSources = QList<FlatpakSource>;
@@ -127,8 +135,10 @@ public:
     // signing key is first tried, and takes the source away again if that
     // fails. Removing can uninstall the apps that came from it first.
     void addSource(const QString &name, const QByteArray &data);
-    void setSourceEnabled(const QString &name, bool enabled);
-    void removeSource(const QString &name, bool uninstallApps);
+    // system picks the installation everyone shares, which Flatpak's own
+    // helper changes after asking for the administrator password.
+    void setSourceEnabled(const QString &name, bool enabled, bool system = false);
+    void removeSource(const QString &name, bool uninstallApps, bool system = false);
     // Reads the sources again, for a change made outside the Store.
     void refreshSources();
     // A .flatpakref or .flatpak file someone opened. Local jobs have
@@ -184,8 +194,8 @@ Q_SIGNALS:
     void requestUpdate(int job, const QStringList &refs, bool system);
     void requestDetails(const QString &appId, const QString &remote, const QString &ref);
     void requestAddSource(const QString &name, const QByteArray &data);
-    void requestSourceEnabled(const QString &name, bool enabled);
-    void requestRemoveSource(const QString &name, bool uninstallApps);
+    void requestSourceEnabled(const QString &name, bool enabled, bool system);
+    void requestRemoveSource(const QString &name, bool uninstallApps, bool system);
     void requestSources();
     void requestCheck();
     void requestUpdateCheck();
@@ -238,8 +248,8 @@ public Q_SLOTS:
     void check();
     void checkUpdates();
     void addSource(const QString &name, const QByteArray &data);
-    void setSourceEnabled(const QString &name, bool enabled);
-    void removeSource(const QString &name, bool uninstallApps);
+    void setSourceEnabled(const QString &name, bool enabled, bool system);
+    void removeSource(const QString &name, bool uninstallApps, bool system);
     void rereadSources();
 
 Q_SIGNALS:

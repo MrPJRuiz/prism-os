@@ -1059,6 +1059,10 @@ Kekalkan semua yang anda lakukan.</translation>
             <source>Apps installed for everyone on this PC need the administrator password to update.</source>
             <translation>Apl yang dipasang untuk semua orang pada PC ini memerlukan kata laluan pentadbir untuk dikemas kini.</translation>
         </message>
+        <message>
+            <source>This app came from a file that names no place for updates, so there's nothing to switch on.</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>LibraryPage</name>
@@ -1655,6 +1659,14 @@ Kekalkan semua yang anda lakukan.</translation>
             <source>Remove and uninstall apps</source>
             <translation>Alih keluar dan nyahpasang apl</translation>
         </message>
+        <message>
+            <source>For everyone on this PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>No updates</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>Sources</name>
@@ -1701,6 +1713,18 @@ Kekalkan semua yang anda lakukan.</translation>
         <message>
             <source>%1 is already a source.</source>
             <translation>%1 sudah menjadi sumber.</translation>
+        </message>
+        <message>
+            <source>%1 and %2</source>
+            <translation type="unfinished">%1 dan %2</translation>
+        </message>
+        <message>
+            <source>Added when %1 was installed from a file. Only its updates come from here.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

@@ -8,6 +8,8 @@ import WildOS.UI as UI
 // The Store's Settings: where apps come from. Flathub and any Flatpak
 // source added here can be switched off or removed; Wild OS's own
 // repositories and Debian's are shown for what they are and left alone.
+// Sources that came with an app installed from a file are listed under the
+// app's name, so every installed app's source is somewhere on this page.
 // Adding a source reads its .flatpakrepo first and says what it is and
 // what trusting it means before anything is added.
 PageFlick {
@@ -99,7 +101,10 @@ PageFlick {
                         required property var modelData
                         required property int index
                         readonly property bool system: modelData.kind === "system"
-                        readonly property bool working: Sources.busyName === modelData.name
+                        readonly property bool working: Sources.busyKey === modelData.key
+                        // A source made for a .flatpak file that named no
+                        // address: nothing to switch, nothing to update from.
+                        readonly property bool noUpdates: modelData.kind === "file" && !modelData.updatable
                         width: sourceList.width
                         implicitHeight: Math.max(76, rowText.implicitHeight + 32)
 
@@ -129,7 +134,7 @@ PageFlick {
                             StoreIcon {
                                 visible: row.modelData.name !== "@wildos"
                                 anchors.centerIn: parent
-                                name: row.system ? "box" : row.modelData.locked ? "store" : "globe"
+                                name: row.system ? "box" : row.modelData.kind === "file" ? "document" : row.modelData.locked ? "store" : "globe"
                                 size: 20
                                 color: row.modelData.enabled ? UI.Style.accent : Metrics.inkTertiary
                             }
@@ -160,6 +165,14 @@ PageFlick {
                                     size: 12.5
                                     color: Metrics.inkTertiary
                                 }
+
+                                UI.Label {
+                                    visible: row.modelData.everyone && !row.system
+                                    anchors.baseline: parent.children[0].baseline
+                                    text: qsTr("For everyone on this PC")
+                                    size: 12.5
+                                    color: Metrics.inkTertiary
+                                }
                             }
 
                             UI.Label {
@@ -180,11 +193,17 @@ PageFlick {
                                     if (row.working) {
                                         return qsTr("Working on it");
                                     }
+                                    if (row.noUpdates) {
+                                        return "";
+                                    }
                                     if (!s.enabled) {
                                         return s.installed > 0 ? qsTr("Off. Apps installed from here don't get updates.") : qsTr("Off");
                                     }
-                                    if (s.apps < 0) {
+                                    if (s.kind === "file" || s.installed < 0) {
                                         return "";
+                                    }
+                                    if (s.apps < 0) {
+                                        return s.installed > 0 ? qsTr("%1 installed").arg(s.installed) : "";
                                     }
                                     const parts = [page.countText(s.apps)];
                                     // Only worth saying when another source
@@ -212,9 +231,9 @@ PageFlick {
                             spacing: 14
 
                             UI.Label {
-                                visible: row.system
+                                visible: row.system || row.noUpdates
                                 anchors.verticalCenter: parent.verticalCenter
-                                text: qsTr("Managed by Wild OS")
+                                text: row.system ? qsTr("Managed by Wild OS") : qsTr("No updates")
                                 size: 12.5
                                 color: Metrics.inkTertiary
                             }
@@ -228,7 +247,7 @@ PageFlick {
                             StoreLink {
                                 visible: row.modelData.removable
                                 anchors.verticalCenter: parent.verticalCenter
-                                enabled: Sources.busyName.length === 0
+                                enabled: Sources.busyKey.length === 0
                                 text: qsTr("Remove")
                                 Accessible.name: qsTr("Remove %1").arg(row.modelData.title)
                                 onClicked: {
@@ -238,14 +257,14 @@ PageFlick {
                             }
 
                             UI.Toggle {
-                                visible: !row.system
+                                visible: !row.system && !row.noUpdates
                                 anchors.verticalCenter: parent.verticalCenter
                                 checked: row.modelData.enabled
-                                enabled: Sources.busyName.length === 0 || row.working
+                                enabled: Sources.busyKey.length === 0 || row.working
                                 locked: row.modelData.locked
                                 lockedReason: qsTr("The Store's own apps come from Flathub, so it stays on")
                                 Accessible.name: row.modelData.title
-                                onToggled: Sources.setEnabled(row.modelData.name, checked)
+                                onToggled: Sources.setEnabled(row.modelData.key, checked)
                             }
                         }
                     }
@@ -549,7 +568,7 @@ PageFlick {
                 text: removeDialog.apps > 0 ? qsTr("Remove and keep apps") : qsTr("Remove")
                 onClicked: {
                     removeDialog.close();
-                    Sources.remove(page.removing.name, false);
+                    Sources.remove(page.removing.key, false);
                 }
             },
             UI.Button {
@@ -558,7 +577,7 @@ PageFlick {
                 text: removeDialog.apps === 1 ? qsTr("Remove and uninstall the app") : qsTr("Remove and uninstall apps")
                 onClicked: {
                     removeDialog.close();
-                    Sources.remove(page.removing.name, true);
+                    Sources.remove(page.removing.key, true);
                 }
             },
             UI.Button {

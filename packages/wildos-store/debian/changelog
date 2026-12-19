@@ -1,3 +1,17 @@
+wildos-store (0.1.49) trixie; urgency=medium
+
+  * Settings > Sources lists the source of every installed Flatpak app,
+    including apps installed for everyone and apps installed from a
+    .flatpakref or .flatpak file, each named after its app. An app whose
+    .flatpak file named no place for updates says so plainly, as Flatpak
+    can't update it.
+  * Updates from a file's source show the site they come from rather than
+    the file's name.
+  * Opening a newer .flatpak file of an app installed for everyone updates
+    that copy instead of installing a second one for this account.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 12:30:00 +0000
+
 wildos-store (0.1.48) trixie; urgency=medium
 
   * Updates > Updated recently has a Clear link that empties the list.
