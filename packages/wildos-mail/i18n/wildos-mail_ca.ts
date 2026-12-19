@@ -2129,6 +2129,18 @@
             <source>Check for new mail</source>
             <translation>Cerca correu nou</translation>
         </message>
+        <message>
+            <source>Work online</source>
+            <translation type="unfinished">Treballa amb connexió</translation>
+        </message>
+        <message>
+            <source>Working offline</source>
+            <translation type="unfinished">Treballant sense connexió</translation>
+        </message>
+        <message>
+            <source>Offline</source>
+            <translation type="unfinished">Sense connexió</translation>
+        </message>
     </context>
     <context>
         <name>GoogleSignIn</name>

@@ -2129,6 +2129,18 @@
             <source>Check for new mail</source>
             <translation>Έλεγχος για νέα αλληλογραφία</translation>
         </message>
+        <message>
+            <source>Work online</source>
+            <translation type="unfinished">Εργασία με σύνδεση</translation>
+        </message>
+        <message>
+            <source>Working offline</source>
+            <translation type="unfinished">Εργασία χωρίς σύνδεση</translation>
+        </message>
+        <message>
+            <source>Offline</source>
+            <translation type="unfinished">Εκτός σύνδεσης</translation>
+        </message>
     </context>
     <context>
         <name>GoogleSignIn</name>

@@ -2129,6 +2129,18 @@
             <source>Check for new mail</source>
             <translation>புதிய அஞ்சலைச் சரிபார்</translation>
         </message>
+        <message>
+            <source>Work online</source>
+            <translation type="unfinished">ஆன்லைனில் பணியாற்று</translation>
+        </message>
+        <message>
+            <source>Working offline</source>
+            <translation type="unfinished">ஆஃப்லைனில் பணியாற்றுகிறது</translation>
+        </message>
+        <message>
+            <source>Offline</source>
+            <translation type="unfinished">ஆஃப்லைன்</translation>
+        </message>
     </context>
     <context>
         <name>GoogleSignIn</name>

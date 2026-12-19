@@ -2129,6 +2129,18 @@
             <source>Check for new mail</source>
             <translation>Se etter ny e-post</translation>
         </message>
+        <message>
+            <source>Work online</source>
+            <translation type="unfinished">Arbeid tilkoblet</translation>
+        </message>
+        <message>
+            <source>Working offline</source>
+            <translation type="unfinished">Arbeider frakoblet</translation>
+        </message>
+        <message>
+            <source>Offline</source>
+            <translation type="unfinished">Frakoblet</translation>
+        </message>
     </context>
     <context>
         <name>GoogleSignIn</name>

@@ -2129,6 +2129,18 @@
             <source>Check for new mail</source>
             <translation>Tingnan kung may bagong mail</translation>
         </message>
+        <message>
+            <source>Work online</source>
+            <translation type="unfinished">Magtrabaho nang online</translation>
+        </message>
+        <message>
+            <source>Working offline</source>
+            <translation type="unfinished">Nagtatrabaho nang offline</translation>
+        </message>
+        <message>
+            <source>Offline</source>
+            <translation type="unfinished">Offline</translation>
+        </message>
     </context>
     <context>
         <name>GoogleSignIn</name>

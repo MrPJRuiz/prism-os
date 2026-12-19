@@ -463,25 +463,38 @@ Item {
         }
 
         // Whether the mail is up to date, as Outlook's status bar says it:
-        // an account that can't be reached, or when the servers were last
-        // heard from. It sits in the same card as Tasks' sync note, on one
-        // line. Clicking it checks now, as the ribbon's Sync does.
+        // working offline, an account that can't be reached, or when the
+        // servers were last heard from. It sits in the same card as Tasks'
+        // sync note, on one line, its foot level with the message list's.
+        // Clicking it checks now, as the ribbon's Sync does. Working
+        // offline there is nothing to check, so it says so and a click goes
+        // back online, as the Work online button in the bar above does;
+        // offline without a choice (no network) it is only a note.
         SyncNote {
             id: freshness
             Layout.fillWidth: true
             Layout.leftMargin: 10
             Layout.rightMargin: 10
             Layout.topMargin: 8
-            Layout.bottomMargin: 10
             visible: title.length > 0
             property date now: new Date()
+            readonly property bool offlineByChoice: WorkOffline.active
+            readonly property bool offline: offlineByChoice || !MailEngine.online
             readonly property var unreachable: MailEngine.problems.filter(p => p.kind === "unreachable")
-            readonly property bool failing: unreachable.length > 0 && !MailEngine.syncing
-            iconName: failing ? "offline" : "repeat"
+            readonly property bool failing: !offline && unreachable.length > 0 && !MailEngine.syncing
+            iconName: offline || failing ? "offline" : "sync"
             iconColor: failing ? UI.Style.danger : UI.Style.iconInk
             titleColor: failing ? UI.Style.danger : hovered ? UI.Style.ink : UI.Style.inkMuted
             strong: false
+            clickable: offlineByChoice || !offline
+            tip: offlineByChoice ? qsTr("Work online") : offline ? "" : qsTr("Check for new mail")
             title: {
+                if (offlineByChoice) {
+                    return qsTr("Working offline");
+                }
+                if (offline) {
+                    return qsTr("Offline");
+                }
                 if (MailEngine.syncing) {
                     return qsTr("Checking for new mail…");
                 }
@@ -495,16 +508,18 @@ Item {
                 const minutes = Math.floor((now - last) / 60000);
                 return minutes < 1 ? qsTr("Updated just now") : qsTr("Updated %n min ago", "", minutes);
             }
-            onClicked: MailEngine.refresh()
-            Accessible.role: Accessible.Button
-            Accessible.name: title
-            Accessible.description: qsTr("Check for new mail")
-            Accessible.onPressAction: MailEngine.refresh()
-
-            UI.Tooltip {
-                visible: freshness.hovered && !MailEngine.syncing
-                text: qsTr("Check for new mail")
+            function activate() {
+                if (offlineByChoice) {
+                    WorkOffline.active = false;
+                } else if (!offline) {
+                    MailEngine.refresh();
+                }
             }
+            onClicked: activate()
+            Accessible.role: clickable ? Accessible.Button : Accessible.StaticText
+            Accessible.name: title
+            Accessible.description: tip
+            Accessible.onPressAction: activate()
 
             Timer {
                 interval: 30 * 1000

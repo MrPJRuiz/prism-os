@@ -2131,6 +2131,18 @@
             <source>Check for new mail</source>
             <translation>Pārbaudīt jaunu pastu</translation>
         </message>
+        <message>
+            <source>Work online</source>
+            <translation type="unfinished">Strādāt tiešsaistē</translation>
+        </message>
+        <message>
+            <source>Working offline</source>
+            <translation type="unfinished">Darbs bezsaistē</translation>
+        </message>
+        <message>
+            <source>Offline</source>
+            <translation type="unfinished">Bezsaistē</translation>
+        </message>
     </context>
     <context>
         <name>GoogleSignIn</name>

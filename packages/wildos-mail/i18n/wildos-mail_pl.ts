@@ -2131,6 +2131,18 @@
             <source>Check for new mail</source>
             <translation>Sprawdź nową pocztę</translation>
         </message>
+        <message>
+            <source>Work online</source>
+            <translation type="unfinished">Pracuj w trybie online</translation>
+        </message>
+        <message>
+            <source>Working offline</source>
+            <translation type="unfinished">Praca w trybie offline</translation>
+        </message>
+        <message>
+            <source>Offline</source>
+            <translation type="unfinished">Offline</translation>
+        </message>
     </context>
     <context>
         <name>GoogleSignIn</name>

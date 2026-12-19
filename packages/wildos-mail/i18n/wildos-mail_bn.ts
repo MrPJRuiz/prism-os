@@ -2129,6 +2129,18 @@
             <source>Check for new mail</source>
             <translation>নতুন মেইল পরীক্ষা করুন</translation>
         </message>
+        <message>
+            <source>Work online</source>
+            <translation type="unfinished">অনলাইনে কাজ করুন</translation>
+        </message>
+        <message>
+            <source>Working offline</source>
+            <translation type="unfinished">অফলাইনে কাজ করছেন</translation>
+        </message>
+        <message>
+            <source>Offline</source>
+            <translation type="unfinished">অফলাইন</translation>
+        </message>
     </context>
     <context>
         <name>GoogleSignIn</name>

@@ -2127,6 +2127,18 @@
             <source>Check for new mail</source>
             <translation>새 메일 확인</translation>
         </message>
+        <message>
+            <source>Work online</source>
+            <translation type="unfinished">온라인 작업</translation>
+        </message>
+        <message>
+            <source>Working offline</source>
+            <translation type="unfinished">오프라인으로 작업 중</translation>
+        </message>
+        <message>
+            <source>Offline</source>
+            <translation type="unfinished">오프라인</translation>
+        </message>
     </context>
     <context>
         <name>GoogleSignIn</name>

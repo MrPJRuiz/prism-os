@@ -460,6 +460,8 @@ Item {
                 ColumnLayout {
                     Layout.preferredWidth: 236
                     Layout.maximumWidth: 236
+                    // As far in from the app bar as the list is from it.
+                    Layout.leftMargin: 10
                     Layout.fillHeight: true
                     spacing: 0
 
@@ -553,7 +555,7 @@ Item {
                         Layout.leftMargin: 10
                         Layout.rightMargin: 10
                         Layout.topMargin: 8
-                        iconName: "repeat"
+                        iconName: "sync"
                         iconColor: UI.Style.iconInk
                         title: TasksEngine.lists.some(l => l.account) ? qsTr("Synced with your accounts") : qsTr("Kept on this PC")
                         detail: TasksEngine.lists.some(l => l.account) ? qsTr("Tasks follow you to your phone") : qsTr("Add an account to see them on your phone")

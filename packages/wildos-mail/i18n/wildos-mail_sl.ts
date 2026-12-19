@@ -2133,6 +2133,18 @@
             <source>Check for new mail</source>
             <translation>Preveri novo pošto</translation>
         </message>
+        <message>
+            <source>Work online</source>
+            <translation type="unfinished">Delo s povezavo</translation>
+        </message>
+        <message>
+            <source>Working offline</source>
+            <translation type="unfinished">Delo brez povezave</translation>
+        </message>
+        <message>
+            <source>Offline</source>
+            <translation type="unfinished">Brez povezave</translation>
+        </message>
     </context>
     <context>
         <name>GoogleSignIn</name>

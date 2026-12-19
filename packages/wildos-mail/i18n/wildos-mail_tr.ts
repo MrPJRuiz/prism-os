@@ -2127,6 +2127,18 @@
             <source>Check for new mail</source>
             <translation>Yeni postayı denetle</translation>
         </message>
+        <message>
+            <source>Work online</source>
+            <translation type="unfinished">Çevrimiçi çalış</translation>
+        </message>
+        <message>
+            <source>Working offline</source>
+            <translation type="unfinished">Çevrimdışı çalışılıyor</translation>
+        </message>
+        <message>
+            <source>Offline</source>
+            <translation type="unfinished">Çevrimdışı</translation>
+        </message>
     </context>
     <context>
         <name>GoogleSignIn</name>

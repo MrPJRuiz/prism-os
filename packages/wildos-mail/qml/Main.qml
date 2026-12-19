@@ -1279,7 +1279,7 @@ UI.AppWindow {
                             iconOnly: window.ribbonIcons
                             text: qsTr("Sync")
                             tip: qsTr("Check for new mail")
-                            iconName: "refresh"
+                            iconName: "sync"
                             spinning: MailEngine.syncing
                             onClicked: MailEngine.refresh()
                         }
@@ -1295,7 +1295,7 @@ UI.AppWindow {
                             CommandButton {
                                 text: qsTr("Send and receive")
                                 tip: qsTr("Check for new mail and send what is waiting in the Outbox")
-                                iconName: "refresh"
+                                iconName: "sync"
                                 enabled: !WorkOffline.active
                                 spinning: MailEngine.syncing
                                 onClicked: MailEngine.refresh()
@@ -1406,8 +1406,12 @@ UI.AppWindow {
                     Layout.rightMargin: 12
                     spacing: window.narrow ? 0 : 10
 
+                    // Set in from the app bar by the gap the list keeps on its
+                    // other side, so a folder's highlight sits as far from the
+                    // bar as from the list, and lines up with the ribbon.
                     Item {
                         Layout.preferredWidth: window.narrow ? 0 : window.folderWidth
+                        Layout.leftMargin: window.narrow ? 0 : 10
                         Layout.fillHeight: true
                         visible: MailEngine.hasAccounts && !window.showSettings && (!window.narrow || window.foldersOpen)
                         z: 2

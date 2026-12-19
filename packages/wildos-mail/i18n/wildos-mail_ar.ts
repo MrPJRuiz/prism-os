@@ -2137,6 +2137,18 @@
             <source>Check for new mail</source>
             <translation>التحقق من وجود بريد جديد</translation>
         </message>
+        <message>
+            <source>Work online</source>
+            <translation type="unfinished">العمل متصلًا</translation>
+        </message>
+        <message>
+            <source>Working offline</source>
+            <translation type="unfinished">تعمل دون اتصال</translation>
+        </message>
+        <message>
+            <source>Offline</source>
+            <translation type="unfinished">غير متصل</translation>
+        </message>
     </context>
     <context>
         <name>GoogleSignIn</name>

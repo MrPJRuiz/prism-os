@@ -1,3 +1,18 @@
+wildos-mail (0.2.53) trixie; urgency=medium
+
+  * The last update card at the foot of Mail's folders lines up with the
+    bottom of the message list, as Tasks' card does, and keeps its hover over
+    its words as well as its icon.
+  * Working offline, the card says so, and a click goes back online instead of
+    looking like it checks. Offline with no network it is only a note.
+  * The folder, contact and task columns sit as far from the app bar as from
+    the list beside them, so a highlighted row lines up with the ribbon.
+  * Sync, Send and receive and the sync cards share one sync icon, two arrows
+    in a circle as Outlook draws it, in place of the old refresh arrow whose
+    tip was bent the wrong way. The repeat loop stays for repeating tasks.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 12:41:32 +0000
+
 wildos-mail (0.2.52) trixie; urgency=medium
 
   * Translations for the newest strings.

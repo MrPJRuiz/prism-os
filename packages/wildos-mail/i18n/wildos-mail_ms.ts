@@ -2127,6 +2127,18 @@
             <source>Check for new mail</source>
             <translation>Semak mel baharu</translation>
         </message>
+        <message>
+            <source>Work online</source>
+            <translation type="unfinished">Bekerja dalam talian</translation>
+        </message>
+        <message>
+            <source>Working offline</source>
+            <translation type="unfinished">Bekerja di luar talian</translation>
+        </message>
+        <message>
+            <source>Offline</source>
+            <translation type="unfinished">Luar talian</translation>
+        </message>
     </context>
     <context>
         <name>GoogleSignIn</name>

@@ -2131,6 +2131,18 @@
             <source>Check for new mail</source>
             <translation>Перевірити нову пошту</translation>
         </message>
+        <message>
+            <source>Work online</source>
+            <translation type="unfinished">Працювати в мережі</translation>
+        </message>
+        <message>
+            <source>Working offline</source>
+            <translation type="unfinished">Автономний режим</translation>
+        </message>
+        <message>
+            <source>Offline</source>
+            <translation type="unfinished">Не в мережі</translation>
+        </message>
     </context>
     <context>
         <name>GoogleSignIn</name>

@@ -400,6 +400,8 @@ Item {
                 ColumnLayout {
                     Layout.preferredWidth: 236
                     Layout.maximumWidth: 236
+                    // As far in from the app bar as the list is from it.
+                    Layout.leftMargin: 10
                     Layout.fillHeight: true
                     spacing: 0
 

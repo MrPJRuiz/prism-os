@@ -69,7 +69,10 @@ QtObject {
         "offline": "M2 8.8a15 15 0 0 1 4.2-2.6M10.7 5.1A15 15 0 0 1 22 8.8M5 12.5a10 10 0 0 1 5.2-2.7M16.8 10.7a10 10 0 0 1 2.2 1.8M8.5 16a5 5 0 0 1 7 0M12 20h.01M3 3l18 18",
         "key": "M15 7a3 3 0 1 0 0 .01M13 9.5L4 18.5V21h3v-2h2v-2h2l2.5-2.5",
         "server": "M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01",
-        "refresh": "M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7",
+        // Sync, Send and receive and the last update card: two arrows
+        // chasing round, as Outlook's Send/Receive draws it. "repeat" is a
+        // task's or an event's repeating, so it isn't used for syncing.
+        "sync": "M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5",
         "download": "M12 3v12M7 10l5 5 5-5M5 21h14",
         "layout": "M3 4h18v16H3zM9 4v16M9 12h21",
         "signature": "M3 17c3-6 5-9 6-9s-1 8 1 8 3-5 4-5-1 5 1 5 3-2 6-2M3 21h18",

@@ -2131,6 +2131,18 @@
             <source>Check for new mail</source>
             <translation>Tikrinti, ar yra naujo pašto</translation>
         </message>
+        <message>
+            <source>Work online</source>
+            <translation type="unfinished">Dirbti prisijungus</translation>
+        </message>
+        <message>
+            <source>Working offline</source>
+            <translation type="unfinished">Dirbama neprisijungus</translation>
+        </message>
+        <message>
+            <source>Offline</source>
+            <translation type="unfinished">Neprisijungta</translation>
+        </message>
     </context>
     <context>
         <name>GoogleSignIn</name>

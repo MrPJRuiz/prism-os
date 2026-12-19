@@ -22,7 +22,7 @@ Item {
         id: button
         anchors.fill: parent
         text: qsTr("Sync")
-        iconName: "refresh"
+        iconName: "sync"
         tip: sync.tip
         enabled: sync.canSync
         spinning: sync.syncing && sync.canSync

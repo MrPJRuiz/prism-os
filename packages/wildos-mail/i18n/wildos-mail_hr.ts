@@ -2131,6 +2131,18 @@
             <source>Check for new mail</source>
             <translation>Provjeri ima li nove pošte</translation>
         </message>
+        <message>
+            <source>Work online</source>
+            <translation type="unfinished">Rad na mreži</translation>
+        </message>
+        <message>
+            <source>Working offline</source>
+            <translation type="unfinished">Rad izvan mreže</translation>
+        </message>
+        <message>
+            <source>Offline</source>
+            <translation type="unfinished">Izvan mreže</translation>
+        </message>
     </context>
     <context>
         <name>GoogleSignIn</name>

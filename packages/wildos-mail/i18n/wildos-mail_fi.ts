@@ -2129,6 +2129,18 @@
             <source>Check for new mail</source>
             <translation>Tarkista uusi sähköposti</translation>
         </message>
+        <message>
+            <source>Work online</source>
+            <translation type="unfinished">Työskentele online-tilassa</translation>
+        </message>
+        <message>
+            <source>Working offline</source>
+            <translation type="unfinished">Offline-tilassa</translation>
+        </message>
+        <message>
+            <source>Offline</source>
+            <translation type="unfinished">Ei yhteyttä</translation>
+        </message>
     </context>
     <context>
         <name>GoogleSignIn</name>

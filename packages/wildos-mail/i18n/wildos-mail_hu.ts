@@ -2127,6 +2127,18 @@
             <source>Check for new mail</source>
             <translation>Új levelek keresése</translation>
         </message>
+        <message>
+            <source>Work online</source>
+            <translation type="unfinished">Online munka</translation>
+        </message>
+        <message>
+            <source>Working offline</source>
+            <translation type="unfinished">Kapcsolat nélküli munka</translation>
+        </message>
+        <message>
+            <source>Offline</source>
+            <translation type="unfinished">Offline</translation>
+        </message>
     </context>
     <context>
         <name>GoogleSignIn</name>
