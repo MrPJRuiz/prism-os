@@ -15,9 +15,15 @@
  * which the screen stretches. When /dev/fb0 is only the firmware's picture
  * and a graphics driver is there, the manager sets the screen's own mode
  * through the driver instead and draws into a buffer of that size.
+ *
+ * A monitor goes dark for a second or more when its mode has just changed,
+ * while it finds the new picture, and the countdown must not run down
+ * unseen (#348). The screen says when its picture can be counted on to show
+ * (sm_screen_ready_at); the countdown starts from then.
  */
 #include "sm.h"
 
+#include <dirent.h>
 #include <drm/drm.h>
 #include <drm/drm_mode.h>
 #include <errno.h>
@@ -30,7 +36,14 @@
 #include <string.h>
 #include <sys/ioctl.h>
 #include <sys/mman.h>
+#include <sys/stat.h>
+#include <time.h>
 #include <unistd.h>
+
+/* How long a monitor can take to show a picture after its mode changed.
+ * External monitors often need two seconds or more, and some HDMI ones
+ * nearer three. Built-in panels show it at once. */
+#define SETTLE 3.0
 
 struct sm_screen {
     int fd, tty;
@@ -46,7 +59,22 @@ struct sm_screen {
     unsigned char *map;
     uint64_t map_size;
     uint32_t pitch, handle, fb_id;
+    /* CLOCK_MONOTONIC seconds from when the picture is surely on screen. */
+    double ready_at;
 };
+
+static double clock_now(clockid_t id)
+{
+    struct timespec t;
+    clock_gettime(id, &t);
+    return (double)t.tv_sec + (double)t.tv_nsec / 1e9;
+}
+
+static bool built_in(uint32_t type)
+{
+    return type == DRM_MODE_CONNECTOR_eDP || type == DRM_MODE_CONNECTOR_LVDS
+        || type == DRM_MODE_CONNECTOR_DSI;
+}
 
 static int xioctl(int fd, unsigned long req, void *arg)
 {
@@ -139,6 +167,14 @@ static bool kms_setup(struct sm_screen *s, int fd)
                              (off_t)map.offset);
                 if (p != MAP_FAILED) {
                     memset(p, 0, dumb.size);
+                    /* Already showing this mode, the driver only swaps the
+                     * picture and the monitor carries on; otherwise it has
+                     * to find the new mode first. */
+                    struct drm_mode_crtc was = {.crtc_id = crtc};
+                    bool same = !xioctl(fd, DRM_IOCTL_MODE_GETCRTC, &was) && was.mode_valid
+                             && was.mode.hdisplay == mode->hdisplay
+                             && was.mode.vdisplay == mode->vdisplay
+                             && was.mode.clock == mode->clock;
                     struct drm_mode_crtc set = {.crtc_id = crtc, .fb_id = fb.fb_id,
                                                 .set_connectors_ptr = (uintptr_t)&conns[i],
                                                 .count_connectors = 1, .mode = *mode,
@@ -151,6 +187,8 @@ static bool kms_setup(struct sm_screen *s, int fd)
                         s->fb_id = fb.fb_id;
                         s->w = mode->hdisplay;
                         s->h = mode->vdisplay;
+                        if (!same && !built_in(c.connector_type))
+                            s->ready_at = clock_now(CLOCK_MONOTONIC) + SETTLE;
                         ok = true;
                     } else {
                         munmap(p, dumb.size);
@@ -210,6 +248,47 @@ static bool fb_is_firmware(const char *id)
     return !strcmp(id, "EFI VGA") || !strcmp(id, "VESA VGA") || !strncmp(id, "simple", 6);
 }
 
+/* A graphics driver's own /dev/fb0 sets the screen's mode as it registers,
+ * which is when devtmpfs made the device node. Only external monitors are
+ * slow to follow. */
+static double fb_ready_at(void)
+{
+    struct stat st;
+    if (stat("/dev/fb0", &st))
+        return 0;
+    bool external = false;
+    char path[300], state[16];
+    for (int card = 0; card < 8 && !external; card++) {
+        char dir[64];
+        snprintf(dir, sizeof dir, "/sys/class/drm/card%d", card);
+        DIR *d = opendir(dir);
+        if (!d)
+            continue;
+        for (struct dirent *e; (e = readdir(d)) && !external;) {
+            if (strncmp(e->d_name, "card", 4) || !strchr(e->d_name, '-'))
+                continue;
+            const char *name = strchr(e->d_name, '-') + 1;
+            if (!strncmp(name, "eDP", 3) || !strncmp(name, "LVDS", 4) || !strncmp(name, "DSI", 3)
+                || !strncmp(name, "Unknown", 7) || !strncmp(name, "Virtual", 7))
+                continue;
+            snprintf(path, sizeof path, "%s/%s/status", dir, e->d_name);
+            FILE *f = fopen(path, "r");
+            if (f) {
+                external = fgets(state, sizeof state, f) && !strncmp(state, "connected", 9);
+                fclose(f);
+            }
+        }
+        closedir(d);
+    }
+    if (!external)
+        return 0;
+    double made = (double)st.st_ctim.tv_sec + (double)st.st_ctim.tv_nsec / 1e9;
+    double left = made + SETTLE - clock_now(CLOCK_REALTIME);
+    if (left <= 0 || left > SETTLE)
+        return 0;
+    return clock_now(CLOCK_MONOTONIC) + left;
+}
+
 static bool fb_open(struct sm_screen *s)
 {
     /* The driver's screen can register a moment after the driver does. */
@@ -253,6 +332,9 @@ struct sm_screen *sm_screen_open(void)
     }
     s->w = s->var.xres;
     s->h = s->var.yres;
+    /* The firmware's picture has been up since before GRUB. */
+    if (!fb_is_firmware(s->fix.id))
+        s->ready_at = fb_ready_at();
     s->frame_size = (size_t)s->fix.line_length * s->var.yres;
     s->frame = calloc(1, s->frame_size);
     /* In the start-up log, for telling which screen a report is about. */
@@ -261,6 +343,11 @@ struct sm_screen *sm_screen_open(void)
     tty_graphics(s);
     s->surface = cairo_image_surface_create(CAIRO_FORMAT_RGB24, (int)s->w, (int)s->h);
     return s;
+}
+
+double sm_screen_ready_at(const struct sm_screen *s)
+{
+    return s->ready_at;
 }
 
 cairo_surface_t *sm_screen_surface(struct sm_screen *s)
