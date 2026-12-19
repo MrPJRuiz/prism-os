@@ -1,3 +1,24 @@
+wildos-branding (0.1.247) trixie; urgency=medium
+
+  * Keyboards and mice work through a USB hub. Many USB 2.0 hubs,
+    including the ones inside USB 3 hubs and docks, describe their hub
+    interface twice, once per transaction translator mode, and the
+    hardened base's hub rule asked for exactly one, so the hub was blocked
+    and everything plugged into it with it.
+  * Every keyboard and mouse works when plugged in, not only the first.
+    A wireless receiver, a gaming mouse with extra buttons or a laptop's
+    own USB keyboard used up the one keyboard place, so a keyboard plugged
+    in next was blocked. Touchscreens, pens and other input devices work
+    too, and headsets with volume buttons and webcams with a microphone or
+    a button work instead of being blocked or refused.
+  * A keyboard or mouse that also carries storage or its maker's own
+    interface works if it is the only one, and otherwise waits to be
+    allowed from the shield instead of being refused with no way to allow
+    it. One that is also a network adapter is still refused.
+  * USB-C hubs' Billboard device is no longer reported as blocked.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 10:15:00 +0000
+
 wildos-branding (0.1.246) trixie; urgency=medium
 
   * Phones and mobile hotspots that share their internet over USB with
