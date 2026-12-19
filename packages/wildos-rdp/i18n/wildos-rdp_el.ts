@@ -204,7 +204,7 @@
         </message>
         <message>
             <source>%1 is already running in Windows</source>
-            <translation type="unfinished" />
+            <translation>Το %1 εκτελείται ήδη στα Windows</translation>
         </message>
     </context>
     <context>

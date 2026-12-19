@@ -24252,7 +24252,7 @@
         </message>
         <message>
             <source>%1 was already running in Windows, in the background</source>
-            <translation type="unfinished" />
+            <translation>%1 ja s'estava executant a Windows, en segon pla</translation>
         </message>
     </context>
     <context>

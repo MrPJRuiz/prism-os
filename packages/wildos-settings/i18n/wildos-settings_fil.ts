@@ -24252,7 +24252,7 @@
         </message>
         <message>
             <source>%1 was already running in Windows, in the background</source>
-            <translation type="unfinished" />
+            <translation>Tumatakbo na ang %1 sa Windows, sa background</translation>
         </message>
     </context>
     <context>

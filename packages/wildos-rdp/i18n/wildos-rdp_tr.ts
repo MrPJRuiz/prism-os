@@ -204,7 +204,7 @@
         </message>
         <message>
             <source>%1 is already running in Windows</source>
-            <translation type="unfinished" />
+            <translation>%1 Windows'ta zaten çalışıyor</translation>
         </message>
     </context>
     <context>

@@ -204,7 +204,7 @@
         </message>
         <message>
             <source>%1 is already running in Windows</source>
-            <translation type="unfinished" />
+            <translation>Tumatakbo na ang %1 sa Windows</translation>
         </message>
     </context>
     <context>

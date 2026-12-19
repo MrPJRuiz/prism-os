@@ -24324,7 +24324,7 @@
         </message>
         <message>
             <source>%1 was already running in Windows, in the background</source>
-            <translation type="unfinished" />
+            <translation>كان %1 يعمل بالفعل في Windows، في الخلفية</translation>
         </message>
     </context>
     <context>

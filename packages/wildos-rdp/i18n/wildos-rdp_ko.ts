@@ -204,7 +204,7 @@
         </message>
         <message>
             <source>%1 is already running in Windows</source>
-            <translation type="unfinished" />
+            <translation>%1이(가) Windows에서 이미 실행 중입니다</translation>
         </message>
     </context>
     <context>

@@ -24252,7 +24252,7 @@
         </message>
         <message>
             <source>%1 was already running in Windows, in the background</source>
-            <translation type="unfinished" />
+            <translation>%1 आधीच Windows मध्ये, पार्श्वभूमीत चालू होते</translation>
         </message>
     </context>
     <context>

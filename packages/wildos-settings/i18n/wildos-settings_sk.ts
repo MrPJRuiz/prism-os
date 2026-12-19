@@ -24270,7 +24270,7 @@
         </message>
         <message>
             <source>%1 was already running in Windows, in the background</source>
-            <translation type="unfinished" />
+            <translation>%1 už vo Windows bežal na pozadí</translation>
         </message>
     </context>
     <context>

@@ -24234,7 +24234,7 @@
         </message>
         <message>
             <source>%1 was already running in Windows, in the background</source>
-            <translation type="unfinished" />
+            <translation>A(z) %1 már futott a Windowsban, a háttérben</translation>
         </message>
     </context>
     <context>

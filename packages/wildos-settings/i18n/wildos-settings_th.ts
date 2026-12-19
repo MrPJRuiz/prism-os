@@ -24234,7 +24234,7 @@
         </message>
         <message>
             <source>%1 was already running in Windows, in the background</source>
-            <translation type="unfinished" />
+            <translation>%1 ทำงานอยู่ใน Windows เบื้องหลังอยู่แล้ว</translation>
         </message>
     </context>
     <context>

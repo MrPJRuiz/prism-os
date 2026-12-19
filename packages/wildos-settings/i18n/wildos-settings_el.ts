@@ -24252,7 +24252,7 @@
         </message>
         <message>
             <source>%1 was already running in Windows, in the background</source>
-            <translation type="unfinished" />
+            <translation>Το %1 εκτελούνταν ήδη στα Windows, στο παρασκήνιο</translation>
         </message>
     </context>
     <context>

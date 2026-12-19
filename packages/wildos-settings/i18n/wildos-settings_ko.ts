@@ -24234,7 +24234,7 @@
         </message>
         <message>
             <source>%1 was already running in Windows, in the background</source>
-            <translation type="unfinished" />
+            <translation>%1이(가) Windows 백그라운드에서 이미 실행 중이었습니다</translation>
         </message>
     </context>
     <context>

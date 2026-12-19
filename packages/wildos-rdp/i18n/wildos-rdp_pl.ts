@@ -204,7 +204,7 @@
         </message>
         <message>
             <source>%1 is already running in Windows</source>
-            <translation type="unfinished" />
+            <translation>Aplikacja %1 jest już uruchomiona w systemie Windows</translation>
         </message>
     </context>
     <context>

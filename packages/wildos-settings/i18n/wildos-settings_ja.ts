@@ -24234,7 +24234,7 @@
         </message>
         <message>
             <source>%1 was already running in Windows, in the background</source>
-            <translation type="unfinished" />
+            <translation>%1 は Windows のバックグラウンドで既に実行中でした</translation>
         </message>
     </context>
     <context>

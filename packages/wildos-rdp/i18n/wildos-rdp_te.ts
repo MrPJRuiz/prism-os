@@ -204,7 +204,7 @@
         </message>
         <message>
             <source>%1 is already running in Windows</source>
-            <translation type="unfinished" />
+            <translation>%1 ఇప్పటికే Windowsలో రన్ అవుతోంది</translation>
         </message>
     </context>
     <context>

@@ -24234,7 +24234,7 @@
         </message>
         <message>
             <source>%1 was already running in Windows, in the background</source>
-            <translation type="unfinished" />
+            <translation>%1 đã đang chạy nền trong Windows</translation>
         </message>
     </context>
     <context>

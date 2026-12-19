@@ -24252,7 +24252,7 @@
         </message>
         <message>
             <source>%1 was already running in Windows, in the background</source>
-            <translation type="unfinished" />
+            <translation>%1 вече работеше в Windows, във фонов режим</translation>
         </message>
     </context>
     <context>

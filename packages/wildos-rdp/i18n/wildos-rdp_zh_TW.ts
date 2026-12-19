@@ -204,7 +204,7 @@
         </message>
         <message>
             <source>%1 is already running in Windows</source>
-            <translation type="unfinished" />
+            <translation>%1 已在 Windows 中執行</translation>
         </message>
     </context>
     <context>

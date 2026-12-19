@@ -24234,7 +24234,7 @@
         </message>
         <message>
             <source>%1 was already running in Windows, in the background</source>
-            <translation type="unfinished" />
+            <translation>%1 Windows'ta zaten arka planda çalışıyordu</translation>
         </message>
     </context>
     <context>
