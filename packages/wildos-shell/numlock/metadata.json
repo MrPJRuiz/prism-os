@@ -1,0 +1,8 @@
+{
+    "KPlugin": {
+        "Description": "Keeps Num Lock as it was left through restarts and signing in",
+        "EnabledByDefault": true,
+        "License": "GPL",
+        "Name": "Wild OS Num Lock"
+    }
+}

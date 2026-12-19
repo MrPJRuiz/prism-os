@@ -1,3 +1,13 @@
+wildos-shell (0.1.116) trixie; urgency=medium
+
+  * Num Lock stays as it was left through restarts and signing in and out,
+    as on Windows, when Settings > Keyboard says "As it was". KWin started
+    every session with it off; a KWin plugin now keeps the last state and
+    puts it back. With nothing kept yet it starts on for desktops and off
+    for laptops (#349).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 22:55:21 +0000
+
 wildos-shell (0.1.115) trixie; urgency=medium
 
   * TaskbarStyle reads wildosrc [Taskbar] SecurityIcon, UpdatesIcon,

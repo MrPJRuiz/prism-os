@@ -150,6 +150,54 @@ fi
 # screen's KWin sets it as it starts, so a PIN can be typed on the number
 # pad straight away.
 copy_int kcminputrc Keyboard NumLock 2 0 2
+numlock_setting=$value
+
+# For "As it was", each KWin keeps the last state in
+# ~/.local/state/wildos/numlock (wildos-shell's Num Lock plugin), the
+# sign-in screen's in the sddm account's home. They are handed across as
+# one keyboard would carry the light: what was left at the sign-in screen
+# goes into the session as it starts, and what was left in the session
+# goes back to the sign-in screen as it ends (#349).
+read_numlock() {
+    state=$("$1" head -c 8 "$2/.local/state/wildos/numlock" 2>/dev/null)
+    case $state in
+        on | off) printf '%s\n' "$state" ;;
+    esac
+}
+# as_user or as_greeter, their home, on or off
+write_numlock() {
+    "$1" sh -c 'mkdir -p "$1/.local/state/wildos" && printf "%s\n" "$2" > "$1/.local/state/wildos/numlock.new" && mv -f "$1/.local/state/wildos/numlock.new" "$1/.local/state/wildos/numlock"' sh "$2" "$3" 2>/dev/null
+}
+user_numlock=$(read_numlock as_user "$home")
+greeter_numlock=$(read_numlock as_greeter "$greeter_home")
+if [ "$PAM_TYPE" = open_session ]; then
+    if [ "$numlock_setting" = 2 ] && [ -n "$greeter_numlock" ] && [ "$greeter_numlock" != "$user_numlock" ]; then
+        write_numlock as_user "$home" "$greeter_numlock"
+        user_numlock=$greeter_numlock
+    fi
+elif [ -n "$user_numlock" ] && [ "$user_numlock" != "$greeter_numlock" ]; then
+    write_numlock as_greeter "$greeter_home" "$user_numlock"
+fi
+
+# With nothing remembered yet, the plugin's own choice: on for a desktop,
+# whose keyboard has a number pad of its own, off for a laptop, whose
+# number pad often shares the letter keys.
+boot_numlock_on=false
+case $numlock_setting in
+    0) boot_numlock_on=true ;;
+    2)
+        case $user_numlock in
+            on) boot_numlock_on=true ;;
+            off) ;;
+            *)
+                case $(head -c 8 /sys/class/dmi/id/chassis_type 2>/dev/null) in
+                    3 | 4 | 5 | 6 | 7 | 13 | 15 | 16 | 24 | 35 | 36) boot_numlock_on=true ;;
+                esac
+                ;;
+        esac
+        ;;
+esac
+
 # And at the disk unlock prompt, before any account can be read: kept in
 # GRUB's environment on the unencrypted /boot, which the start-up menu
 # passes on (wildos-base's 10_wildos, wildos-branding's 93wildos-numlock).
@@ -157,9 +205,9 @@ copy_int kcminputrc Keyboard NumLock 2 0 2
 # Written only when it changes, so /boot is not touched at every sign-in.
 if [ -e /boot/grub/grubenv ] && command -v grub-editenv >/dev/null 2>&1; then
     boot_numlock=$(grub-editenv /boot/grub/grubenv list 2>/dev/null | sed -n 's/^wildos_numlock=//p')
-    if [ "$value" = 0 ] && [ "$boot_numlock" != wildos.numlock=1 ]; then
+    if [ "$boot_numlock_on" = true ] && [ "$boot_numlock" != wildos.numlock=1 ]; then
         grub-editenv /boot/grub/grubenv set wildos_numlock=wildos.numlock=1
-    elif [ "$value" != 0 ] && [ -n "$boot_numlock" ]; then
+    elif [ "$boot_numlock_on" != true ] && [ -n "$boot_numlock" ]; then
         grub-editenv /boot/grub/grubenv unset wildos_numlock
     fi
 fi

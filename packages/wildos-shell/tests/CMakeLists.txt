@@ -29,6 +29,12 @@ target_include_directories(tilingarrangetest PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}
 target_link_libraries(tilingarrangetest PRIVATE Qt6::Core Qt6::Test)
 add_test(NAME tilingarrange COMMAND tilingarrangetest)
 
+add_executable(numlockmemorytest numlockmemorytest.cpp ../numlock/memory.cpp ../numlock/memory.h)
+set_target_properties(numlockmemorytest PROPERTIES AUTOMOC ON)
+target_include_directories(numlockmemorytest PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../numlock)
+target_link_libraries(numlockmemorytest PRIVATE Qt6::Core Qt6::Test)
+add_test(NAME numlockmemory COMMAND numlockmemorytest)
+
 # Needs a session bus of its own, so it runs under dbus-run-session.
 find_package(Qt6 6.8 REQUIRED COMPONENTS DBus)
 find_program(DBUS_RUN_SESSION dbus-run-session)

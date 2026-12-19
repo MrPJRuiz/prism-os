@@ -1,3 +1,10 @@
+wildos-branding (0.1.258) trixie; urgency=medium
+
+  * Num Lock carries between the sign-in screen and the session for "As it
+    was", and the disk unlock prompt follows the last state too (#349).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 22:55:30 +0000
+
 wildos-branding (0.1.257) trixie; urgency=medium
 
   * The start-up animation and its hand-over to the sign-in screen sit in
