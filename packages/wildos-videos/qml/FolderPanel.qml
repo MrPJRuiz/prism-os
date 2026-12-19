@@ -6,9 +6,14 @@ import WildOS.UI as UI
 
 // The side panel (AppVideos.dc): "In this folder" with the other videos
 // beside the one playing, buttons to show the folder in Files and to hide
-// the panel, and a note at the foot that places are kept on this PC.
+// the panel, and a note at the foot that places are kept on this PC. A
+// video with chapters adds a Chapters tab listing them.
 Item {
     id: panel
+
+    readonly property bool hasChapters: Player.chapters.length > 0
+    property bool chaptersOpen: false
+    readonly property bool showingChapters: chaptersOpen && hasChapters
 
     signal hideRequested()
     signal menuRequested(string path, Item item, real x, real y)
@@ -35,9 +40,31 @@ Item {
 
             UI.Label {
                 Layout.fillWidth: true
+                visible: !panel.hasChapters
                 text: Player.queued ? qsTr("Queue") : qsTr("In this folder")
                 size: 14
                 font.weight: UI.Style.weightSemiBold
+            }
+            // Tabs only once there is a second list to show. The pills
+            // line up with the rows below rather than with the title.
+            Row {
+                Layout.fillWidth: true
+                Layout.leftMargin: -8
+                visible: panel.hasChapters
+                spacing: 4
+
+                UI.SegmentButton {
+                    text: Player.queued ? qsTr("Queue") : qsTr("In this folder")
+                    checkable: false
+                    checked: !panel.showingChapters
+                    onClicked: panel.chaptersOpen = false
+                }
+                UI.SegmentButton {
+                    text: qsTr("Chapters")
+                    checkable: false
+                    checked: panel.showingChapters
+                    onClicked: panel.chaptersOpen = true
+                }
             }
             PanelButton {
                 iconName: "folder-open"
@@ -53,6 +80,7 @@ Item {
 
         ListView {
             id: list
+            visible: !panel.showingChapters
             Layout.fillWidth: true
             Layout.fillHeight: true
             leftMargin: 8
@@ -71,6 +99,33 @@ Item {
             }
 
             onCurrentIndexChanged: if (currentIndex >= 0) positionViewAtIndex(currentIndex, ListView.Contain)
+        }
+
+        ListView {
+            id: chapterList
+            visible: panel.showingChapters
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            leftMargin: 8
+            rightMargin: 8
+            spacing: 2
+            clip: true
+            boundsBehavior: Flickable.StopAtBounds
+            model: Player.chapters
+            currentIndex: Player.chapter
+            highlightFollowsCurrentItem: false
+            Accessible.role: Accessible.List
+            Accessible.name: qsTr("Chapters")
+            T.ScrollBar.vertical: UI.ScrollBar {}
+
+            delegate: ChapterRow {
+                width: chapterList.width - chapterList.leftMargin - chapterList.rightMargin
+            }
+
+            // Keeps the chapter playing in view as the video moves on, and
+            // when the tab opens on a long list.
+            onCurrentIndexChanged: if (currentIndex >= 0) positionViewAtIndex(currentIndex, ListView.Contain)
+            onVisibleChanged: if (visible && currentIndex >= 0) positionViewAtIndex(currentIndex, ListView.Contain)
         }
 
         Rectangle {

@@ -23,6 +23,10 @@
             <source>Picks up where you left off</source>
             <translation>Продолжение с того места, где вы остановились</translation>
         </message>
+        <message>
+            <source>Chapters</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>Inhibitor</name>
@@ -341,6 +345,13 @@
         <message>
             <source>Watched</source>
             <translation>Просмотрено</translation>
+        </message>
+    </context>
+    <context>
+        <name>VideoToast</name>
+        <message>
+            <source>Close</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

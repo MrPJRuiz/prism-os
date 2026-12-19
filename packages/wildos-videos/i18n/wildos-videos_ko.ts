@@ -23,6 +23,10 @@
             <source>Picks up where you left off</source>
             <translation>마지막으로 본 위치부터 이어서 재생합니다</translation>
         </message>
+        <message>
+            <source>Chapters</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>Inhibitor</name>
@@ -341,6 +345,13 @@
         <message>
             <source>Watched</source>
             <translation>시청함</translation>
+        </message>
+    </context>
+    <context>
+        <name>VideoToast</name>
+        <message>
+            <source>Close</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

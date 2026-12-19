@@ -23,6 +23,10 @@
             <source>Picks up where you left off</source>
             <translation>从你离开的位置继续</translation>
         </message>
+        <message>
+            <source>Chapters</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>Inhibitor</name>
@@ -341,6 +345,13 @@
         <message>
             <source>Watched</source>
             <translation>已观看</translation>
+        </message>
+    </context>
+    <context>
+        <name>VideoToast</name>
+        <message>
+            <source>Close</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
