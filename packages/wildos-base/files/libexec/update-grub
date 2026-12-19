@@ -27,22 +27,65 @@ starts_linux() {
 
 # grub-install writes a three-line grub.cfg to the EFI partition that finds
 # /boot by its ID and opens the menu there. GRUB comes back from configfile
-# when a menu is missing or has no entries, so a line after it opens the
-# previous menu instead of leaving a grub> prompt. Each GRUB update writes
-# the file afresh and runs update-grub after, which adds the line again.
-# Only files pointing at this /boot are touched: another Linux on the same
-# disk keeps its own.
+# when a menu is missing or has no entries, and also when Esc is pressed
+# in the menu, which GRUB's own menu offers ("ESC to return previous
+# menu") after an entry fails to start. So the file goes on to the
+# previous menu, and after that to a small menu of its own rather than a
+# bare grub> prompt: pressing Esc twice after a failed start left a PC
+# there (GitHub #304). Its last entry starts Linux the way the newest menu
+# does, written out here, so it works even when both menus are gone.
+# Each GRUB update writes the file afresh and runs update-grub after,
+# which adds all this again. Only files pointing at this /boot are
+# touched: another Linux on the same disk keeps its own.
+esp_tail() {
+    # shellcheck disable=SC2016 # $prefix is GRUB's, not the shell's
+    echo 'configfile $prefix/grub.cfg.wildos-prev'
+    echo '# Wild OS: reached only when neither menu above started anything.'
+    echo 'set timeout_style=menu'
+    echo 'set timeout=-1'
+    echo "menuentry 'Wild OS start-up menu' --unrestricted {"
+    # shellcheck disable=SC2016
+    printf '\t%s\n' 'configfile $prefix/grub.cfg'
+    echo "}"
+    echo "menuentry 'Wild OS start-up menu (before the last change)' --unrestricted {"
+    # shellcheck disable=SC2016
+    printf '\t%s\n' 'configfile $prefix/grub.cfg.wildos-prev'
+    echo "}"
+    # The first entry's own kernel and initramfs lines, from the menu just
+    # written: the same start of Wild OS, without the menu around it.
+    awk '
+        /^menuentry / { n++ }
+        n == 1 && /^[[:space:]]*(linux|initrd)[[:space:]]/ { sub(/^[[:space:]]+/, ""); print }
+        n > 1 { exit }
+    ' "$cfg" | {
+        lines=$(cat)
+        case "$lines" in
+        *linux*initrd*)
+            echo "menuentry 'Wild OS (start directly)' --unrestricted {"
+            printf '%s\n' "$lines" | sed 's/^/\t/'
+            echo "}"
+            ;;
+        esac
+    }
+}
+
 esp_fallback() {
     uuid=$(grub-probe --target=fs_uuid "$dir" 2>/dev/null) || return 0
     [ -n "$uuid" ] || return 0
+    tail=$(esp_tail)
     for stub in /boot/efi/[Ee][Ff][Ii]/*/grub.cfg; do
         [ -f "$stub" ] || continue
         grep -q "^search\.fs_uuid $uuid root" "$stub" || continue
-        # shellcheck disable=SC2016 # $prefix is GRUB's, not the shell's
-        grep -qx 'configfile $prefix/grub.cfg' "$stub" || continue
-        ! grep -q 'grub\.cfg\.wildos-prev' "$stub" || continue
         # shellcheck disable=SC2016
-        if { cat "$stub" && echo 'configfile $prefix/grub.cfg.wildos-prev'; } > "$stub.wildos-new" &&
+        grep -qx 'configfile $prefix/grub.cfg' "$stub" || continue
+        # grub-install's own lines, up to opening the menu, then this
+        # tail in place of whatever an earlier run added.
+        # shellcheck disable=SC2016
+        head=$(sed '/^configfile \$prefix\/grub\.cfg$/q' "$stub")
+        if [ "$(cat "$stub")" = "$(printf '%s\n%s' "$head" "$tail")" ]; then
+            continue
+        fi
+        if printf '%s\n%s\n' "$head" "$tail" > "$stub.wildos-new" &&
             sync "$stub.wildos-new" && mv -f "$stub.wildos-new" "$stub"; then
             sync "${stub%/*}" || true
         else
