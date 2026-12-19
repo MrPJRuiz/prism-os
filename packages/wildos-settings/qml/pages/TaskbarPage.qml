@@ -398,6 +398,28 @@ PageScroll {
             Column {
                 width: parent.width
 
+                // Windows 11 keeps Taskbar alignment here, so this is where
+                // people look; Personalisation has the same choice. The words
+                // are Personalisation's, so they come translated. A taskbar
+                // on the left or right has nothing to align.
+                UI.SettingRow {
+                    visible: !page.upright
+                    title: qsTranslate("PersonalisationPage", "Taskbar layout")
+                    description: qsTranslate("PersonalisationPage", "Centred like Windows 11, or left-aligned like Windows 10")
+
+                    UI.ComboBox {
+                        anchors.verticalCenter: parent.verticalCenter
+                        Accessible.name: qsTranslate("PersonalisationPage", "Taskbar layout")
+                        model: [
+                            { value: true, text: qsTranslate("PersonalisationPage", "Centred") },
+                            { value: false, text: qsTranslate("PersonalisationPage", "Left") }
+                        ]
+                        readonly property var choice: System.taskbarCentred
+                        currentIndex: model ? model.findIndex(o => o.value === choice) : -1
+                        onActivated: index => System.setTaskbarCentred(model[index].value)
+                    }
+                }
+
                 // On unless turned off, as on Windows 11. Each other display
                 // gets Start, Task view, the apps and the clock.
                 UI.SettingRow {
