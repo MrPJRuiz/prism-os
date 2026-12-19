@@ -120,11 +120,17 @@ FocusScope {
             }
         }
 
+        // The links shrink and end in an ellipsis when both do not fit. At
+        // their full width a long translation or a larger text size made
+        // this row wider than the flyout, and the page's column grew with
+        // it, pushing the header's switch past the edge.
         RowLayout {
             Layout.fillWidth: true
             spacing: 0
 
             UI.LinkButton {
+                Layout.fillWidth: true
+                Layout.maximumWidth: implicitWidth
                 Layout.leftMargin: -4
                 text: qsTr("More Bluetooth settings")
                 onClicked: page.quick.openSettings("bluetooth")
@@ -135,6 +141,10 @@ FocusScope {
             }
 
             UI.LinkButton {
+                Layout.fillWidth: true
+                Layout.maximumWidth: implicitWidth
+                // The shorter link on the right keeps its words where it can.
+                Layout.minimumWidth: Math.min(implicitWidth, parent.width / 2)
                 visible: list.visible
                 enabled: !page.searching
                 Layout.rightMargin: -4

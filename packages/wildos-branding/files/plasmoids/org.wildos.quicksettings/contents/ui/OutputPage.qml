@@ -86,7 +86,10 @@ FocusScope {
             }
         }
 
+        // Shrinks to fit rather than widening the page past the flyout.
         UI.LinkButton {
+            Layout.fillWidth: true
+            Layout.maximumWidth: implicitWidth
             Layout.leftMargin: -4
             text: qsTr("More sound settings")
             onClicked: page.quick.openSettings("sound")

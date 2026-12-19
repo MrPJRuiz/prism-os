@@ -117,7 +117,10 @@ FocusScope {
             }
         }
 
+        // Shrinks to fit rather than widening the page past the flyout.
         UI.LinkButton {
+            Layout.fillWidth: true
+            Layout.maximumWidth: implicitWidth
             Layout.alignment: Qt.AlignLeft
             Layout.leftMargin: -4
             visible: list.visible

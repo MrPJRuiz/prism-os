@@ -384,11 +384,17 @@ FocusScope {
             }
         }
 
+        // The links shrink and end in an ellipsis when both do not fit. At
+        // their full width a long translation or a larger text size made
+        // this row wider than the flyout, and the page's column grew with
+        // it, pushing the header's switch past the edge.
         RowLayout {
             Layout.fillWidth: true
             spacing: 0
 
             UI.LinkButton {
+                Layout.fillWidth: true
+                Layout.maximumWidth: implicitWidth
                 Layout.leftMargin: -4
                 visible: !page.joiningHidden && page.network !== null && page.network.wifiEnabled
                 text: qsTr("Join a hidden network")
@@ -403,6 +409,10 @@ FocusScope {
             }
 
             UI.LinkButton {
+                Layout.fillWidth: true
+                Layout.maximumWidth: implicitWidth
+                // The shorter link on the right keeps its words where it can.
+                Layout.minimumWidth: Math.min(implicitWidth, parent.width / 2)
                 Layout.rightMargin: -4
                 text: qsTr("Network settings")
                 onClicked: page.quick.openSettings("network")
