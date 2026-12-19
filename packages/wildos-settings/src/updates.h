@@ -68,6 +68,10 @@ class Updates : public QObject
     // not use, in a sentence, while everything else was checked. Empty when
     // none failed.
     Q_PROPERTY(QString skippedSources READ skippedSources NOTIFY stateChanged)
+    // The last install left updates out because they would have removed
+    // something installed on purpose, in a sentence naming it. Empty when
+    // nothing was kept back.
+    Q_PROPERTY(QString keptBack READ keptBack NOTIFY stateChanged)
     Q_PROPERTY(bool restartNeeded READ restartNeeded NOTIFY restartNeededChanged)
     Q_PROPERTY(bool available READ available CONSTANT)
     // Wild OS builds: the one installed and the one waiting, 0 when unknown
@@ -104,6 +108,7 @@ public:
     bool checkFailed() const { return m_checkFailed; }
     QString errorDetails() const { return m_errorDetails; }
     QString skippedSources() const { return m_skipped; }
+    QString keptBack() const { return m_keptBack; }
     bool restartNeeded() const { return m_restartNeeded; }
     bool available() const;
     int installedBuild() const { return m_installedBuild; }
@@ -150,6 +155,7 @@ private:
     void readLastChecked();
     void watchProgress(PackageKit::Transaction *transaction);
     void installFailed(PackageKit::Transaction::Error error, const QString &details);
+    void installPackages(const QStringList &ids);
     static QString errorText(PackageKit::Transaction::Error error, bool installing);
     void startInstall();
     void refreshThenInstall();
@@ -179,6 +185,11 @@ private:
     QString m_state = QStringLiteral("idle");
     QVariantList m_updates;
     QStringList m_pending;
+    // What the update list says installing would remove (apt's full
+    // upgrade). Not updates themselves, so never shown or asked for, except
+    // when the check for what a removal takes cannot run: passed along then,
+    // PackageKit keeps them, and refuses rather than removes.
+    QStringList m_removals;
     QVariantList m_apps;
     bool m_appsBusy = false;
     bool m_appsFetchNext = false;
@@ -229,6 +240,7 @@ private:
     QFileSystemWatcher *m_sharedWatch = nullptr;
     QTimer *m_followTimer = nullptr;
     QString m_skipped;
+    QString m_keptBack;
     bool m_partialRefresh = false;
     bool m_restartNeeded = false;
     // An install that failed because the update lists were out of date

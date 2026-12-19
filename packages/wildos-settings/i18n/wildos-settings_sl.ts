@@ -22603,6 +22603,10 @@
             <source>%1 app updates install with the updates above</source>
             <translation>Posodobitve aplikacij (%1) se namestijo skupaj s posodobitvami zgoraj</translation>
         </message>
+        <message>
+            <source>Some updates were kept back</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>Updates</name>
@@ -22761,6 +22765,14 @@
         <message>
             <source>Some apps could not be updated. Try again, or update them from the Store.</source>
             <translation>Nekaterih aplikacij ni bilo mogoče posodobiti. Poskusite znova ali jih posodobite v trgovini Store.</translation>
+        </message>
+        <message>
+            <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

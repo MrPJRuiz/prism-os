@@ -22571,6 +22571,10 @@
             <source>%1 app updates install with the updates above</source>
             <translation>%1টি অ্যাপ আপডেট উপরের আপডেটগুলোর সাথে ইনস্টল হবে</translation>
         </message>
+        <message>
+            <source>Some updates were kept back</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>Updates</name>
@@ -22729,6 +22733,14 @@
         <message>
             <source>Some apps could not be updated. Try again, or update them from the Store.</source>
             <translation>কিছু অ্যাপ আপডেট করা যায়নি। আবার চেষ্টা করুন, অথবা Store থেকে সেগুলো আপডেট করুন।</translation>
+        </message>
+        <message>
+            <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

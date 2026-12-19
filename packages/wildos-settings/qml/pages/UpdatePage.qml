@@ -415,6 +415,14 @@ PageScroll {
         description: Updates.skippedSources
     }
 
+    StatusCard {
+        visible: Updates.keptBack.length > 0 && Updates.state !== "checking" && Updates.state !== "installing"
+        iconName: "warning"
+        warning: true
+        title: qsTr("Some updates were kept back")
+        description: Updates.keptBack
+    }
+
     ColumnLayout {
         Layout.fillWidth: true
         visible: page.pending.length > 0

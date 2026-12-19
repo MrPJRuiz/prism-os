@@ -22555,6 +22555,10 @@
             <source>%1 app updates install with the updates above</source>
             <translation>%1 个应用更新会与上面的更新一起安装</translation>
         </message>
+        <message>
+            <source>Some updates were kept back</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>Updates</name>
@@ -22713,6 +22717,14 @@
         <message>
             <source>Some apps could not be updated. Try again, or update them from the Store.</source>
             <translation>部分应用无法更新。请重试，或从 Store 更新它们。</translation>
+        </message>
+        <message>
+            <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

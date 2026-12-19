@@ -22571,6 +22571,10 @@
             <source>%1 app updates install with the updates above</source>
             <translation>%1 பயன்பாட்டுப் புதுப்பிப்புகள் மேலே உள்ள புதுப்பிப்புகளுடன் நிறுவப்படும்</translation>
         </message>
+        <message>
+            <source>Some updates were kept back</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>Updates</name>
@@ -22729,6 +22733,14 @@
         <message>
             <source>Some apps could not be updated. Try again, or update them from the Store.</source>
             <translation>சில பயன்பாடுகளைப் புதுப்பிக்க முடியவில்லை. மீண்டும் முயலவும், அல்லது அவற்றை Store இலிருந்து புதுப்பிக்கவும்.</translation>
+        </message>
+        <message>
+            <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

@@ -28,6 +28,7 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QLocale>
 #include <QMetaEnum>
 #include <QNetworkAccessManager>
 #include <QNetworkProxy>
@@ -1123,6 +1124,7 @@ void Updates::readUpdates(bool quiet)
 {
     auto collected = std::make_shared<QVariantList>();
     auto ids = std::make_shared<QStringList>();
+    auto removals = std::make_shared<QStringList>();
     // An install that runs again after a wait keeps showing as installing.
     if (!quiet && m_state != QLatin1String("checking") && m_state != QLatin1String("installing")) {
         setState(QStringLiteral("checking"));
@@ -1131,9 +1133,16 @@ void Updates::readUpdates(bool quiet)
         m_packagesListed = false;
     }
     Transaction *list = Daemon::getUpdates();
-    connect(list, &Transaction::package, this, [collected, ids](Transaction::Info info, const QString &packageID, const QString &summary) {
+    connect(list, &Transaction::package, this, [collected, ids, removals](Transaction::Info info, const QString &packageID, const QString &summary) {
         // Blocked updates are held back on purpose and cannot be installed.
         if (info == Transaction::InfoBlocked) {
+            return;
+        }
+        // What the updates would remove is not an update: listed, it read as
+        // one, and asked for, PackageKit refused every update to keep it,
+        // even a library a newer one replaces.
+        if (info == Transaction::InfoRemove || info == Transaction::InfoObsolete) {
+            removals->append(packageID);
             return;
         }
         ids->append(packageID);
@@ -1149,7 +1158,7 @@ void Updates::readUpdates(bool quiet)
             setState(QStringLiteral("error"), errorText(error, false));
         }
     });
-    connect(list, &Transaction::finished, this, [this, collected, ids, quiet](Transaction::Exit status, uint) {
+    connect(list, &Transaction::finished, this, [this, collected, ids, removals, quiet](Transaction::Exit status, uint) {
         if (quiet && status != Transaction::ExitSuccess) {
             return;
         }
@@ -1172,6 +1181,7 @@ void Updates::readUpdates(bool quiet)
         });
         m_updates = *collected;
         m_pending = *ids;
+        m_removals = *removals;
         m_pendingBuild = 0;
         for (const QVariant &update : std::as_const(m_updates)) {
             const auto map = update.toMap();
@@ -1313,11 +1323,77 @@ void Updates::installNextApps()
     process->start(QStringLiteral("flatpak"), args);
 }
 
+// apt's full upgrade, which PackageKit's list comes from, removes whatever
+// is in the way of an update, an app someone installed included. Windows
+// never uninstalls an app to update the system, so first settings-update-keep
+// works out which updates would take something installed on purpose away;
+// those stay waiting and the rest install.
 void Updates::startInstall()
 {
     m_staleRetrying = false;
     setState(QStringLiteral("installing"));
-    Transaction *update = Daemon::updatePackages(m_pending, Transaction::TransactionFlagOnlyTrusted);
+    m_keptBack.clear();
+    QStringList names;
+    for (const QString &id : std::as_const(m_pending)) {
+        names << Transaction::packageName(id);
+    }
+    auto *check = new QProcess(this);
+    check->setProcessChannelMode(QProcess::SeparateChannels);
+    connect(check, &QProcess::finished, this, [this, check](int code, QProcess::ExitStatus status) {
+        check->deleteLater();
+        const QJsonObject verdict = QJsonDocument::fromJson(check->readAllStandardOutput()).object();
+        if (status != QProcess::NormalExit || code != 0 || !verdict.contains(QStringLiteral("hold"))) {
+            qWarning().noquote() << "settings-update-keep failed:" << check->readAllStandardError().trimmed();
+            installPackages(m_pending + m_removals);
+            return;
+        }
+        QSet<QString> hold;
+        for (const QJsonValue &name : verdict.value(QStringLiteral("hold")).toArray()) {
+            hold.insert(name.toString());
+        }
+        QStringList kept;
+        for (const QJsonValue &v : verdict.value(QStringLiteral("keep")).toArray()) {
+            const QJsonObject o = v.toObject();
+            const QString app = o.value(QStringLiteral("app")).toString();
+            kept << (app.isEmpty() ? o.value(QStringLiteral("package")).toString() : app);
+        }
+        QStringList ids;
+        for (const QString &id : std::as_const(m_pending)) {
+            if (!hold.contains(Transaction::packageName(id))) {
+                ids << id;
+            }
+        }
+        if (!hold.isEmpty()) {
+            m_keptBack = kept.isEmpty()
+                ? tr("Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.")
+                : tr("Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.")
+                      .arg(QLocale().createSeparatedList(kept));
+        }
+        if (ids.isEmpty()) {
+            if (!m_apps.isEmpty()) {
+                installApps();
+            } else {
+                setState(QStringLiteral("available"));
+            }
+            return;
+        }
+        m_pending = ids;
+        installPackages(ids);
+    });
+    connect(check, &QProcess::errorOccurred, this, [this, check](QProcess::ProcessError error) {
+        if (error != QProcess::FailedToStart) {
+            return;
+        }
+        check->deleteLater();
+        qWarning() << "settings-update-keep could not start";
+        installPackages(m_pending + m_removals);
+    });
+    check->start(QStringLiteral("/usr/libexec/wildos/settings-update-keep"), names);
+}
+
+void Updates::installPackages(const QStringList &ids)
+{
+    Transaction *update = Daemon::updatePackages(ids, Transaction::TransactionFlagOnlyTrusted);
     watchProgress(update);
     connect(update, &Transaction::errorCode, this, [this](Transaction::Error error, const QString &details) {
         if (lockHeld(error)) {

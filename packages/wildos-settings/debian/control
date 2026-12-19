@@ -67,6 +67,9 @@ Depends:
 # (settings-free-space), the same list flatpak uninstall --unused offers.
  python3-gi,
  gir1.2-flatpak-1.0,
+# Updates asks apt, before installing, which updates would remove an app
+# someone installed (settings-update-keep).
+ python3-apt,
  network-manager,
  network-manager-openvpn,
  systemd-resolved,

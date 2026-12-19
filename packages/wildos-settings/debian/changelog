@@ -1,3 +1,16 @@
+wildos-settings (0.1.272) trixie; urgency=medium
+
+  * An update never removes an app you installed (#344). PackageKit lists
+    updates from apt's full upgrade, which removes whatever is in the way
+    of one, and Settings asked for that list whole, removals included, so
+    a removal failed every update, even a library a newer one replaces.
+    Settings now leaves removals out and first asks apt (the new
+    settings-update-keep) which updates would take away a package
+    installed on purpose that nothing replaces; those wait, the rest
+    install, and the page names what was kept.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 21:51:19 +0000
+
 wildos-settings (0.1.271) trixie; urgency=medium
 
   * Settings > Updates no longer lists an app from a source added with an
