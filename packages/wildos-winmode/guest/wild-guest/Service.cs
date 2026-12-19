@@ -594,6 +594,7 @@ namespace WildOS.Guest
                 sessions[client.Session] = client;
             }
             if (old != null && old != client) old.Close();
+            NoThumbsOnShare(client.Session);
             var warm = lastWarm;
             if (warm != null)
             {
@@ -602,6 +603,59 @@ namespace WildOS.Guest
                 client.Send(copy);
             }
             host.Send(Message("session", "session", (long)client.Session, "state", "up"));
+        }
+
+        // Explorer keeps a Thumbs.db in every network folder it shows
+        // pictures from, and the shared drive is one. A Linux folder can't
+        // keep the file hidden, so it sat on the Windows desktop and in
+        // every shared folder (#304). The account's own copy of the policy
+        // Windows has for this ("Turn off the caching of thumbnails in hidden
+        // thumbs.db files") stops Explorer making them there; thumbnails
+        // still show, from Windows' own cache on C:. Only the account's own
+        // policy key is written, which the session helper can't do itself,
+        // and a PC's own Windows keeps whatever it had.
+        void NoThumbsOnShare(uint session)
+        {
+            try
+            {
+                var settings = Json.ParseObject(File.ReadAllText(SettingsFile));
+                if (settings == null || Json.Bool(settings, "existing", false)) return;
+                string sid = AccountSid(account);
+                if (sid == null) return;
+                using (RegistryKey key = Registry.Users.CreateSubKey(sid + @"\Software\Policies\Microsoft\Windows\Explorer"))
+                {
+                    object value = key.GetValue("DisableThumbsDBOnNetworkFolders");
+                    if (value is int && (int)value == 1) return;
+                    key.SetValue("DisableThumbsDBOnNetworkFolders", 1, RegistryValueKind.DWord);
+                    Log.Write("thumbnails: Explorer no longer keeps Thumbs.db files on the shared drive");
+                }
+            }
+            catch (Exception e)
+            {
+                Log.Write("thumbnails: " + e.Message);
+            }
+        }
+
+        // The account's SID, from the profile Windows keeps for it; its
+        // registry is loaded while it is signed in, as it is here.
+        static string AccountSid(string name)
+        {
+            using (var profiles = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList"))
+            {
+                if (profiles == null) return null;
+                foreach (string sid in profiles.GetSubKeyNames())
+                {
+                    using (var p = profiles.OpenSubKey(sid))
+                    {
+                        string home = p == null ? null : p.GetValue("ProfileImagePath") as string;
+                        if (home != null && home.EndsWith("\\" + name, StringComparison.OrdinalIgnoreCase))
+                        {
+                            using (var loaded = Registry.Users.OpenSubKey(sid)) if (loaded != null) return sid;
+                        }
+                    }
+                }
+            }
+            return null;
         }
 
         internal void Unregister(SessionClient client)

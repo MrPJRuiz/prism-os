@@ -15,6 +15,11 @@ Description: Linux-only files hidden from Windows, and no stray stream files
  colon is now refused, as a FAT drive refuses it, and Windows carries on
  without the stream. Names with a colon already on disk are hidden from
  Windows, which can't open them anyway.
+ .
+ Explorer's own files (Thumbs.db, desktop.ini, $RECYCLE.BIN) are marked
+ hidden and system by Windows as it makes them, but a Linux folder can't
+ keep those marks, so Thumbs.db showed on the Windows desktop. They are
+ reported hidden and system, as Windows keeps them.
 Author: Wild OS Developers <dev@wildos.io>
 Forwarded: not-needed
 
@@ -32,7 +37,7 @@ Forwarded: not-needed
  
  #include <winpr/wtypes.h>
  #include <winpr/crt.h>
-@@ -92,6 +96,98 @@
+@@ -92,6 +96,119 @@ static BOOL drive_file_fix_path(WCHAR* path, size_t length)
  	return TRUE;
  }
  
@@ -86,6 +91,25 @@ Forwarded: not-needed
 +	return (memcmp(magic, "\x7f" "ELF", 4) == 0) || ((magic[0] == '#') && (magic[1] == '!'));
 +}
 +
++/* Files Explorer keeps in every folder it shows (the thumbnail cache, folder
++ * settings, the recycle bin). Windows marks them hidden and system as it
++ * makes them, but a Linux folder can't keep those marks, so they showed on
++ * the Windows desktop as ordinary files. They are reported as Windows
++ * keeps them, and stay out of sight even with "Hidden items" on. */
++static const char* const drive_windows_own_names[] = { "Thumbs.db", "ehthumbs.db",
++	                                                   "ehthumbs_vista.db", "desktop.ini",
++	                                                   "$RECYCLE.BIN" };
++
++static BOOL drive_file_is_windows_own(const char* name)
++{
++	for (size_t i = 0; i < ARRAYSIZE(drive_windows_own_names); i++)
++	{
++		if (strcasecmp(name, drive_windows_own_names[i]) == 0)
++			return TRUE;
++	}
++	return FALSE;
++}
++
 +WINPR_ATTR_NODISCARD
 +static DWORD drive_file_wildos_hidden(const WCHAR* fullpath)
 +{
@@ -102,6 +126,8 @@ Forwarded: not-needed
 +	struct stat st = WINPR_C_ARRAY_INIT;
 +	if ((*name == '\0') || (strcmp(name, ".") == 0) || (strcmp(name, "..") == 0))
 +		attributes = 0;
++	else if (drive_file_is_windows_own(name))
++		attributes = FILE_ATTRIBUTE_HIDDEN | FILE_ATTRIBUTE_SYSTEM;
 +	else if (strchr(name, ':'))
 +		attributes = FILE_ATTRIBUTE_HIDDEN;
 +	else if ((stat(path, &st) == 0) && !S_ISDIR(st.st_mode) &&
@@ -131,7 +157,7 @@ Forwarded: not-needed
  WINPR_ATTR_MALLOC(free, 1)
  static WCHAR* drive_file_combine_fullpath(const WCHAR* base_path, const WCHAR* path,
                                            size_t PathWCharLength)
-@@ -313,6 +409,12 @@
+@@ -313,6 +430,12 @@ DRIVE_FILE* drive_file_new(const WCHAR* base_path, const WCHAR* path, UINT32 Pat
  	if (!base_path || (!path && (PathWCharLength > 0)))
  		return nullptr;
  
@@ -144,7 +170,7 @@ Forwarded: not-needed
  	DRIVE_FILE* file = (DRIVE_FILE*)calloc(1, sizeof(DRIVE_FILE));
  
  	if (!file)
-@@ -606,8 +708,11 @@
+@@ -606,8 +729,11 @@ BOOL drive_file_query_information(DRIVE_FILE* file, UINT32 FsInformationClass, w
  
  	if ((file->file_handle != INVALID_HANDLE_VALUE) &&
  	    GetFileInformationByHandle(file->file_handle, &fileInformation))
@@ -156,7 +182,7 @@ Forwarded: not-needed
  
  	if (!file->is_dir)
  	{
-@@ -620,6 +725,8 @@
+@@ -620,6 +746,8 @@ BOOL drive_file_query_information(DRIVE_FILE* file, UINT32 FsInformationClass, w
  			if (!status)
  				goto out_fail;
  
@@ -165,7 +191,7 @@ Forwarded: not-needed
  			if (!drive_file_query_from_handle_information(file, &fileInformation,
  			                                              FsInformationClass, output))
  				goto out_fail;
-@@ -635,6 +742,8 @@
+@@ -635,6 +763,8 @@ BOOL drive_file_query_information(DRIVE_FILE* file, UINT32 FsInformationClass, w
  		if (!GetFileAttributesExW(file->fullpath, GetFileExInfoStandard, &fileAttributes))
  			goto out_fail;
  
@@ -174,7 +200,7 @@ Forwarded: not-needed
  		if (!drive_file_query_from_attributes(file, &fileAttributes, FsInformationClass, output))
  			goto out_fail;
  	}
-@@ -1073,6 +1182,22 @@
+@@ -1073,6 +1203,22 @@ BOOL drive_file_query_directory(DRIVE_FILE* file, UINT32 FsInformationClass, BYT
  
  	length = _wcslen(file->find_data.cFileName) * sizeof(WCHAR);
  
