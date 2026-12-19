@@ -77,6 +77,10 @@
             <source>Report a problem</source>
             <translation>Подаване на сигнал за проблем</translation>
         </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Режим Windows</translation>
+        </message>
     </context>
     <context>
         <name>FileTile</name>

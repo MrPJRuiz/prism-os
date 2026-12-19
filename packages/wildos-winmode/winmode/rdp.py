@@ -249,6 +249,8 @@ class Connection:
         # The process was ended here on purpose (close, stop_now, abandon),
         # not by Windows or the network: nothing to reconnect for.
         self.ended_here = False
+        # How the last process ended, as waitpid gave it.
+        self.exit_status = None
 
     @property
     def running(self):
@@ -321,6 +323,7 @@ class Connection:
     def _ended(self, pid, status, proc):
         if proc is not self.proc:
             return
+        self.exit_status = status
         was_open = not self.waiting
         self.proc = None
         self.waiting = False
@@ -339,6 +342,19 @@ class Connection:
         self.on_change(False)
         if failed:
             self.on_auth_failed()
+
+    def ended_badly(self):
+        """Why the last process ended when that wasn't asked for here and
+        wasn't a normal close (the window closed, or signing out of
+        Windows): "signal 11", "exit 1". None otherwise."""
+        status = self.exit_status
+        if self.ended_here or status is None:
+            return None
+        if os.WIFSIGNALED(status):
+            return f"signal {os.WTERMSIG(status)}"
+        if os.WIFEXITED(status) and os.WEXITSTATUS(status) != 0:
+            return f"exit {os.WEXITSTATUS(status)}"
+        return None
 
     def stop_now(self):
         """For the agent's own exit, when no main loop is left to finish

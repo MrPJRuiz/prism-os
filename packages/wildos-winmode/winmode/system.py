@@ -87,6 +87,9 @@ XML = """
     <method name="KeepRunning">
       <arg name="seconds" type="u" direction="in"/>
     </method>
+    <method name="DesktopOpen">
+      <arg name="seconds" type="u" direction="in"/>
+    </method>
     <method name="Credentials"><arg type="s" direction="out"/></method>
     <method name="InstallGuestHelper"><arg type="s" direction="out"/></method>
     <method name="SetupStart">
@@ -138,6 +141,15 @@ LAUNCH_HOLD = "launch"
 # ends by itself.
 INSTALLER_HOLD = "installer"
 INSTALLER_HOLD_MAX = 120
+# The whole Windows desktop is open (Settings' Windows desktop). Its own
+# taskbar and desktop are not app windows, so with nothing else open
+# Windows used to be paused under it a minute after it opened: Start and
+# everything else stopped answering, and the next clicks went unanswered
+# until the connection gave up and the desktop vanished (#304). The agent
+# renews it while the desktop is open; one it stops renewing ends by
+# itself.
+DESKTOP_HOLD = "desktop"
+DESKTOP_HOLD_MAX = 300
 # A product key going in: Windows has to stay running until it is done.
 LICENCE_HOLD = "licence"
 # How long to wait before trying again to restart Windows for a new memory
@@ -391,6 +403,7 @@ class Service:
         self.guest_update_tried = -3600.0
         self.idle_timer = None
         self.installer_timer = None
+        self.desktop_timer = None
         self.window_list_timer = None
         self.upkeep_running = False
         self.office_checking = False
@@ -432,6 +445,7 @@ class Service:
             "SetWarm": (self.m_set_warm, "s", True),
             "ConnectionChanged": (self.m_connection, None, True),
             "KeepRunning": (self.m_keep_running, None, True),
+            "DesktopOpen": (self.m_desktop_open, None, True),
             "Credentials": (self.m_credentials, "s", True),
             "InstallGuestHelper": (self.m_install_guest, "s", True),
             "GuestRequest": (self.m_guest_request, "s", True),
@@ -2467,6 +2481,27 @@ class Service:
     def installer_hold_ended(self):
         self.installer_timer = None
         self.life.hold(time.monotonic(), INSTALLER_HOLD, False)
+        self.schedule_idle()
+        return False
+
+    def m_desktop_open(self, sender, seconds):
+        """Keeps Windows running under the whole Windows desktop for this
+        long (0: it closed)."""
+        seconds = max(0, min(int(seconds), DESKTOP_HOLD_MAX))
+        if self.desktop_timer:
+            GLib.source_remove(self.desktop_timer)
+            self.desktop_timer = None
+        if seconds:
+            self.desktop_timer = GLib.timeout_add_seconds(seconds, self.desktop_hold_ended)
+        if bool(seconds) != (DESKTOP_HOLD in self.life.busy_reasons):
+            log("the Windows desktop is open: Windows stays running" if seconds else "the Windows desktop closed")
+        self.life.hold(time.monotonic(), DESKTOP_HOLD, bool(seconds))
+        self.schedule_idle()
+
+    def desktop_hold_ended(self):
+        self.desktop_timer = None
+        log("the Windows desktop stopped saying it is open")
+        self.life.hold(time.monotonic(), DESKTOP_HOLD, False)
         self.schedule_idle()
         return False
 

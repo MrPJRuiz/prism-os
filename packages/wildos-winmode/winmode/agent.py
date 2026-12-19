@@ -130,6 +130,10 @@ LAUNCH_GONE_POLLS = 3
 INSTALLER_POLL_S = 20
 INSTALLER_KEEP_S = 60
 INSTALLER_WATCH_S = 3600
+# While the whole Windows desktop is open, the service is told so this often,
+# each time for twice as long, so Windows isn't paused under it (#304) and a
+# hold this agent can no longer renew ends by itself.
+DESKTOP_RENEW_S = 60
 # A waiting launch's stage goes to its loading window again this often.
 STAGE_RESEND_MS = 5000
 # A launch wildos-rdp never answered for is let go after this long (its
@@ -200,6 +204,26 @@ class Answer:
 
 def log(*parts):
     print(*parts, file=sys.stderr, flush=True)
+
+
+def report_crash(comm, exe, why):
+    """Offers Report a problem as a crashed program does: wildos-report's
+    crash watcher picks up a note in this account's runtime folder and says
+    "Windows mode closed unexpectedly", and the report then carries the
+    Windows desktop's log. A connection that drops ends wildos-rdp with an
+    error rather than a crash, so systemd-coredump never writes one."""
+    runtime = os.environ.get("XDG_RUNTIME_DIR") or f"/run/user/{os.getuid()}"
+    folder = os.path.join(runtime, "wildos-report", "crashes")
+    stamp = int(time.time() * 1_000_000)
+    name = f"{stamp}-{os.getpid()}"
+    try:
+        os.makedirs(folder, mode=0o700, exist_ok=True)
+        part = os.path.join(runtime, "wildos-report", f".{name}")
+        with open(part, "w") as f:
+            f.write(f"comm={comm}\nexe={exe}\nsignal={why}\npid=0\ntime={stamp}\n")
+        os.replace(part, os.path.join(folder, f"{name}.crash"))
+    except OSError as e:
+        log("couldn't offer Report a problem:", e)
 
 
 def split_arguments(text):
@@ -1538,8 +1562,31 @@ class Agent:
         self.window_appeared(app_id, handle, seen_at or time.monotonic(), "window on screen")
 
     def desktop_changed(self, is_open):
-        if not is_open:
-            GLib.timeout_add_seconds(5, lambda: (self.m_refresh(None), False)[1])
+        if is_open:
+            self.hold_for_desktop()
+            return
+        self.call("DesktopOpen", (0,), "(u)")
+        GLib.timeout_add_seconds(5, lambda: (self.m_refresh(None), False)[1])
+        why = self.desktop.ended_badly()
+        if why:
+            log(f"the Windows desktop closed by itself ({why}); its log is desktop.log")
+            report_crash("wildos-rdp", rdp.NATIVE_CLIENT, why)
+
+    def hold_for_desktop(self):
+        """Keeps Windows running while the whole desktop is open: its own
+        taskbar and desktop aren't app windows, and Windows was paused under
+        it a minute after it opened."""
+        if not self.desktop.running:
+            return False
+        self.call("DesktopOpen", (2 * DESKTOP_RENEW_S,), "(u)")
+        if not getattr(self, "desktop_renew", None):
+            def renew():
+                if self.hold_for_desktop() is False:
+                    self.desktop_renew = None
+                    return False
+                return True
+            self.desktop_renew = GLib.timeout_add_seconds(DESKTOP_RENEW_S, renew)
+        return True
 
     def connection_changed(self, is_open):
         log("connection", "open" if is_open else "closed")

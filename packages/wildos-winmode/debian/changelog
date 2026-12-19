@@ -1,3 +1,18 @@
+wildos-winmode (0.3.67) trixie; urgency=medium
+
+  * The whole Windows desktop keeps Windows running while it is open
+    (#304). Its own taskbar and desktop aren't app windows, so with nothing
+    else open Windows was paused under it a minute after it opened: Start
+    and everything else stopped answering, and the desktop vanished when
+    its connection gave up.
+  * A Windows desktop that closes by itself offers Report a problem, which
+    then carries its log.
+  * Explorer stops leaving Thumbs.db files on the shared drive (wild-guest
+    sets the account's own copy of Windows' policy for this), not in your
+    own Windows.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 11:47:25 +0000
+
 wildos-winmode (0.3.66) trixie; urgency=medium
 
   * Thumbs.db:encryptable joins the Windows files each shared folder hides

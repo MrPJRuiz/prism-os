@@ -77,6 +77,10 @@
             <source>Report a problem</source>
             <translation>சிக்கலைப் புகாரளி</translation>
         </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows பயன்முறை</translation>
+        </message>
     </context>
     <context>
         <name>FileTile</name>

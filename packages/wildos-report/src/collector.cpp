@@ -253,8 +253,9 @@ QByteArray winmodeFile(const QString &name, qint64 most)
 // Windows mode's last 20 launches, the timeline of each of the last five
 // that failed (wildos-winmode timeline: its record, the agent's,
 // wildos-rdp's and the service's lines for it), and the last 200 lines of
-// the connection log. Personal details come out with the rest of the
-// report; passwords, which none of these hold, are taken out here.
+// the connection log and of the Windows desktop's, if it was open this
+// week. Personal details come out with the rest of the report; passwords,
+// which none of these hold, are taken out here.
 void winmodeRecords(RawReport *report)
 {
     QStringList failed;
@@ -276,6 +277,10 @@ void winmodeRecords(RawReport *report)
     }
     report->winmodeFailures = WinmodeLog::withoutPasswords(timelines.join(QStringLiteral("\n\n")));
     report->connectionLog = WinmodeLog::tail(winmodeFile(QStringLiteral("connection.log"), 256 * 1024), 200);
+    const QFileInfo desktop(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/wildos/winmode/desktop.log"));
+    if (desktop.exists() && desktop.lastModified() >= QDateTime::currentDateTime().addDays(-7)) {
+        report->desktopLog = WinmodeLog::tail(winmodeFile(QStringLiteral("desktop.log"), 256 * 1024), 200);
+    }
 }
 
 bool isSystem(int uid, bool kernel)

@@ -42,6 +42,11 @@ QString appName(const QString &exe, const QString &comm)
     if (name == QLatin1String("kwin_wayland")) {
         return QCoreApplication::translate("CrashNotify", "The window manager");
     }
+    // Windows mode's client has no launcher of its own: Windows apps and
+    // the Windows desktop are opened through it (#304).
+    if (name == QLatin1String("wildos-rdp") || comm == QLatin1String("wildos-rdp")) {
+        return QCoreApplication::translate("CrashNotify", "Windows mode");
+    }
     const QStringList dirs = QStandardPaths::locateAll(QStandardPaths::GenericDataLocation, QStringLiteral("applications"), QStandardPaths::LocateDirectory);
     for (const QString &dir : dirs) {
         for (const QString &file : QDir(dir).entryList({QStringLiteral("*.desktop")}, QDir::Files)) {

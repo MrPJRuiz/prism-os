@@ -77,6 +77,10 @@
             <source>Report a problem</source>
             <translation>Raportați o problemă</translation>
         </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Mod Windows</translation>
+        </message>
     </context>
     <context>
         <name>FileTile</name>

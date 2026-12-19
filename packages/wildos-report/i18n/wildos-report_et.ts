@@ -77,6 +77,10 @@
             <source>Report a problem</source>
             <translation>Teata probleemist</translation>
         </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windowsi režiim</translation>
+        </message>
     </context>
     <context>
         <name>FileTile</name>

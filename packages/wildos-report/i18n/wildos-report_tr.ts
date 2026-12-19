@@ -77,6 +77,10 @@
             <source>Report a problem</source>
             <translation>Sorun bildir</translation>
         </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows modu</translation>
+        </message>
     </context>
     <context>
         <name>FileTile</name>

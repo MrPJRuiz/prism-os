@@ -77,6 +77,10 @@
             <source>Report a problem</source>
             <translation>Prijavi problem</translation>
         </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows način rada</translation>
+        </message>
     </context>
     <context>
         <name>FileTile</name>

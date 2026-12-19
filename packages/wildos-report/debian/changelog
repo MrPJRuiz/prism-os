@@ -1,3 +1,11 @@
+wildos-report (0.1.28) trixie; urgency=medium
+
+  * Windows mode closing unexpectedly offers Report a problem, and a report
+    about Windows mode carries the end of the Windows desktop's log when it
+    was open this week (#304).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 11:47:25 +0000
+
 wildos-report (0.1.27) trixie; urgency=medium
 
   * The Wild OS guide is on the desktop, as Get Started is on a new

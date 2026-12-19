@@ -226,6 +226,9 @@ QString logsText(const RawReport &raw)
     if (!raw.connectionLog.isEmpty()) {
         text += QStringLiteral("\n\nThe end of Windows mode's connection log (connection.log):\n") + raw.connectionLog;
     }
+    if (!raw.desktopLog.isEmpty()) {
+        text += QStringLiteral("\n\nThe end of the Windows desktop's log (desktop.log):\n") + raw.desktopLog;
+    }
     return text;
 }
 

@@ -31,6 +31,9 @@ struct RawReport {
     QString winmodeLaunches;
     QString winmodeFailures;
     QString connectionLog;
+    // The end of the whole Windows desktop's log when it was open lately:
+    // its connection ending by itself is reported like a crash (#304).
+    QString desktopLog;
     // Serial numbers only root can read, for the redactor.
     QStringList serials;
     // False when the system's own log could not be read (no administrator):

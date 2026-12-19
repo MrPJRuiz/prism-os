@@ -77,6 +77,10 @@
             <source>Report a problem</source>
             <translation>問題の報告</translation>
         </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows モード</translation>
+        </message>
     </context>
     <context>
         <name>FileTile</name>

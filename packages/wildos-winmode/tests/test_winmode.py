@@ -1663,6 +1663,89 @@ class InstallerKeepsWindowsRunning(unittest.TestCase):
             self.assertFalse(svc.life.busy())
 
 
+class DesktopKeepsWindowsRunning(unittest.TestCase):
+    """Issue 304: the whole Windows desktop has no app windows of its own,
+    so Windows was paused under it a minute after it opened. Start stopped
+    answering, and the desktop vanished when the connection gave up."""
+
+    def service(self):
+        from winmode import lifecycle, system
+        svc = system.Service.__new__(system.Service)
+        svc.life, svc.desktop_timer = lifecycle.Lifecycle(60), None
+        svc.schedule_idle = lambda: None
+        return svc
+
+    def test_the_desktop_alone_keeps_windows_running(self):
+        from unittest import mock
+        from winmode import lifecycle, system
+        svc = self.service()
+        timers = []
+        with mock.patch.object(system.GLib, "timeout_add_seconds", lambda s, fn: timers.append((s, fn)) or len(timers)), \
+                mock.patch.object(system.GLib, "source_remove", lambda t: None):
+            svc.life.update(0, vm_state="running", windows=0)
+            self.assertTrue(svc.life.due(61))
+            svc.m_desktop_open(None, 120)
+            self.assertFalse(svc.life.due(10_000))
+            svc.m_desktop_open(None, 0)
+            self.assertFalse(svc.life.busy())
+
+    def test_a_hold_nobody_renews_ends_by_itself(self):
+        from unittest import mock
+        from winmode import system
+        svc = self.service()
+        timers = []
+        with mock.patch.object(system.GLib, "timeout_add_seconds", lambda s, fn: timers.append((s, fn)) or len(timers)), \
+                mock.patch.object(system.GLib, "source_remove", lambda t: None):
+            svc.m_desktop_open(None, 86400)
+            self.assertEqual(timers[0][0], system.DESKTOP_HOLD_MAX)
+            timers[0][1]()
+            self.assertFalse(svc.life.busy())
+
+    def test_the_agent_renews_while_the_desktop_is_open(self):
+        from unittest import mock
+        from winmode import agent
+        a = agent.Agent.__new__(agent.Agent)
+        calls, timers = [], []
+        a.call = lambda method, args=None, signature=None, done=None, timeout=600: calls.append((method, args))
+        a.m_refresh = lambda sender: None
+        a.desktop = mock.Mock(running=True, ended_badly=lambda: None)
+        with mock.patch.object(agent.GLib, "timeout_add_seconds", lambda s, fn: timers.append(fn) or len(timers)):
+            a.desktop_changed(True)
+            self.assertTrue(timers[0]())
+            self.assertEqual(calls, [("DesktopOpen", (120,))] * 2)
+            a.desktop.running = False
+            self.assertFalse(timers[0]())
+            a.desktop_changed(False)
+        self.assertEqual(calls[-1], ("DesktopOpen", (0,)))
+
+    def test_a_desktop_that_ended_by_itself_offers_report_a_problem(self):
+        import tempfile
+        from unittest import mock
+        from winmode import agent
+        a = agent.Agent.__new__(agent.Agent)
+        a.call = lambda *args, **kw: None
+        a.desktop = mock.Mock(running=False, ended_badly=lambda: "exit 1")
+        with tempfile.TemporaryDirectory() as runtime, mock.patch.dict(os.environ, {"XDG_RUNTIME_DIR": runtime}), \
+                mock.patch.object(agent.GLib, "timeout_add_seconds", lambda s, fn: 1):
+            a.desktop_changed(False)
+            folder = os.path.join(runtime, "wildos-report", "crashes")
+            notes = os.listdir(folder)
+            self.assertEqual(len(notes), 1)
+            self.assertTrue(notes[0].endswith(".crash"))
+            note = read(os.path.join(folder, notes[0]))
+        self.assertIn("comm=wildos-rdp\n", note)
+        self.assertIn("exe=/usr/libexec/wildos/wildos-rdp\n", note)
+        self.assertIn("signal=exit 1\n", note)
+
+    def test_how_the_desktop_ended(self):
+        from winmode import rdp
+        c = rdp.Connection(lambda o: None, lambda: None, "/nonexistent/desktop.log", desktop=True)
+        for status, ended_here, want in ((0, False, None), (1 << 8, False, "exit 1"), (11, False, "signal 11"),
+                                         (1 << 8, True, None), (None, False, None)):
+            c.exit_status, c.ended_here = status, ended_here
+            self.assertEqual(c.ended_badly(), want)
+
+
 class UninstallApp(unittest.TestCase):
     """Settings' Uninstall for a Windows app (wild-guest's Uninstall.cs)."""
 
