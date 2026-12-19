@@ -342,7 +342,10 @@ Sources::Parsed Sources::parse(const QByteArray &data, const QString &nameHint, 
     }
     g_key_file_free(file);
 
-    const QUrl url(out.url);
+    // Sources kept as OCI images (oci+https:, as ArtCraft's) are read over
+    // the same https and signed the same way.
+    const bool oci = out.url.startsWith(QLatin1String("oci+"), Qt::CaseInsensitive);
+    const QUrl url(oci ? out.url.mid(4) : out.url);
     if (!loaded || out.url.isEmpty() || !url.isValid()) {
         out.problem = tr("This isn't a source of apps the Store can read. A source's file ends in .flatpakrepo.");
         return out;

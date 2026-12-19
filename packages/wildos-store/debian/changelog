@@ -9,6 +9,8 @@ wildos-store (0.1.49) trixie; urgency=medium
     the file's name.
   * Opening a newer .flatpak file of an app installed for everyone updates
     that copy instead of installing a second one for this account.
+  * Sources kept as OCI images, such as ArtCraft's
+    getartcraft.com/artcraft-oci.flatpakrepo, can be added in Settings.
 
  -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 12:30:00 +0000
 
