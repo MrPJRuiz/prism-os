@@ -120,6 +120,7 @@ Window {
         // Rises from the bottom edge, as the Windows volume flyout does.
         slideFrom: UI.Style.reducedMotion ? OverlayPlacement.NoEdge : OverlayPlacement.Bottom
         scope: "wildos-osd"
+        mainDisplay: true
     }
 
     UI.WindowFrame {

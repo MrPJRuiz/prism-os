@@ -76,6 +76,7 @@ Window {
         keyboard: OverlayPlacement.NoKeyboard
         slideFrom: UI.Style.reducedMotion ? OverlayPlacement.NoEdge : OverlayPlacement.Bottom
         scope: "wildos-osd-media"
+        mainDisplay: true
     }
 
     UI.WindowFrame {

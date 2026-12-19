@@ -32,12 +32,16 @@ qt_add_qml_module(wildosoverlays
     OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/qml/org/wildos/overlays
     SOURCES
         plugin/overlayplacement.cpp plugin/overlayplacement.h
+        plugin/maindisplay.cpp plugin/maindisplay.h
         plugin/keystate.cpp plugin/keystate.h
         plugin/mediakeys.cpp plugin/mediakeys.h
 )
-target_include_directories(wildosoverlays PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/plugin)
+qt6_generate_wayland_protocol_client_sources(wildosoverlays FILES
+    ${PLASMA_WAYLAND_PROTOCOLS_DIR}/kde-output-order-v1.xml
+)
+target_include_directories(wildosoverlays PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/plugin ${CMAKE_CURRENT_BINARY_DIR})
 target_link_libraries(wildosoverlays PRIVATE
-    Qt6::Gui Qt6::DBus Qt6::Qml Qt6::Quick
+    Qt6::Gui Qt6::DBus Qt6::Qml Qt6::Quick Qt6::WaylandClient Wayland::Client
     KF6::WindowSystem KF6::GuiAddons KF6::ConfigCore LayerShellQt::Interface
 )
 set(OVERLAYS_QML_DIR ${QT6_INSTALL_QML}/org/wildos/overlays)

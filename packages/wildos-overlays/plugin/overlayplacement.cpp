@@ -1,4 +1,5 @@
 #include "overlayplacement.h"
+#include "maindisplay.h"
 
 #include <KWindowEffects>
 #include <LayerShellQt/Window>
@@ -134,6 +135,23 @@ void OverlayPlacement::setFromScreenEdge(bool value)
     SETTER(fromScreenEdge, m_fromScreenEdge)
 }
 
+void OverlayPlacement::setMainDisplay(bool value)
+{
+    if (m_mainDisplay == value) {
+        return;
+    }
+    m_mainDisplay = value;
+    if (m_mainDisplay) {
+        // Made now, so KWin has said the order long before the first show.
+        MainDisplay::instance();
+    }
+    Q_EMIT changed();
+    // A shown surface keeps its output; the move waits for the next show.
+    if (m_window && !m_window->isVisible()) {
+        moveToMainDisplay();
+    }
+}
+
 #undef SETTER
 
 bool OverlayPlacement::eventFilter(QObject *watched, QEvent *event)
@@ -152,6 +170,9 @@ bool OverlayPlacement::eventFilter(QObject *watched, QEvent *event)
     // The slide is a property of the surface, which is made afresh every
     // time the window is shown.
     if (watched == m_window && event->type() == QEvent::Show) {
+        // Qt sends Show before it makes the layer surface, which takes its
+        // output from the window's screen then.
+        moveToMainDisplay();
         if (m_slide != NoEdge) {
             KWindowEffects::SlideFromLocation from = KWindowEffects::NoEdge;
             switch (m_slide) {
@@ -201,6 +222,17 @@ void OverlayPlacement::apply()
     // screen.
     surface->setExclusiveZone(m_fromScreenEdge || m_edges == (Top | Bottom | Left | Right) ? -1 : 0);
     surface->setScreenConfiguration(LayerShellQt::Window::ScreenFromQWindow);
+}
+
+void OverlayPlacement::moveToMainDisplay()
+{
+    if (!m_mainDisplay || !m_window) {
+        return;
+    }
+    QScreen *screen = MainDisplay::instance()->screen();
+    if (screen && m_window->screen() != screen) {
+        m_window->setScreen(screen);
+    }
 }
 
 void OverlayPlacement::placeOnX11()

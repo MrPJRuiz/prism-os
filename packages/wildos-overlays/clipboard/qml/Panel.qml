@@ -69,6 +69,7 @@ Window {
         keyboard: OverlayPlacement.OnDemand
         slideFrom: UI.Style.reducedMotion ? OverlayPlacement.NoEdge : OverlayPlacement.Bottom
         scope: "wildos-clipboard"
+        mainDisplay: true
     }
 
     UI.WindowFrame {

@@ -41,6 +41,11 @@ class OverlayPlacement : public QObject, public QQmlParserStatus
     // set distance above the taskbar whether the taskbar keeps its strip
     // of the screen or hides.
     Q_PROPERTY(bool fromScreenEdge READ fromScreenEdge WRITE setFromScreenEdge NOTIFY changed)
+    // Opens on the main display chosen in Settings > Display each time it
+    // shows, as Windows puts the clipboard panel, the volume flyout and its
+    // other pop-ups on the main display. Off for windows that pick their
+    // own screen.
+    Q_PROPERTY(bool mainDisplay READ mainDisplay WRITE setMainDisplay NOTIFY changed)
     Q_PROPERTY(bool wayland READ wayland CONSTANT)
 
 public:
@@ -97,6 +102,8 @@ public:
     void setSlideFrom(Edge edge);
     bool fromScreenEdge() const { return m_fromScreenEdge; }
     void setFromScreenEdge(bool value);
+    bool mainDisplay() const { return m_mainDisplay; }
+    void setMainDisplay(bool value);
     bool wayland() const;
 
 Q_SIGNALS:
@@ -108,6 +115,7 @@ protected:
 private:
     void apply();
     void placeOnX11();
+    void moveToMainDisplay();
 
     QPointer<QWindow> m_window;
     Edges m_edges = NoEdge;
@@ -117,6 +125,7 @@ private:
     QString m_scope = QStringLiteral("wildos-overlay");
     Edge m_slide = NoEdge;
     bool m_fromScreenEdge = false;
+    bool m_mainDisplay = false;
     bool m_complete = false;
     // The native window the layer surface was set up on, to notice when Qt
     // replaces it.
