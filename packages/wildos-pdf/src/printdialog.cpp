@@ -152,7 +152,7 @@ PrintDialog::PrintDialog(QPrinter *printer, QWidget *parent)
     connect(m_copies, &QSpinBox::valueChanged, this, &PrintDialog::updateSummary);
     connect(m_duplex, &QComboBox::currentIndexChanged, this, &PrintDialog::updateSummary);
     connect(m_orientation, &QComboBox::currentIndexChanged, this, [this] { refresh(true); });
-    connect(m_paper, &QComboBox::currentIndexChanged, this, [this] { refresh(true); });
+    connect(m_paper, &QComboBox::currentIndexChanged, this, &PrintDialog::paperChosen);
     connect(m_colour, &QComboBox::currentIndexChanged, this, [this] { refresh(false); });
     connect(m_pages, &QComboBox::currentIndexChanged, this, [this](int index) {
         m_rangeField->setVisible(index == 1);
@@ -220,7 +220,7 @@ void PrintDialog::printerChosen()
 {
     m_settling = true;
     const QString name = m_printers->currentData().toString();
-    const QPageSize was = m_paper->currentIndex() >= 0 ? m_sizes.value(m_paper->currentIndex()) : m_printer->pageLayout().pageSize();
+    const QPageSize was = m_chosenSize.isValid() ? m_chosenSize : m_printer->pageLayout().pageSize();
 
     QPageSize fallback;
     QList<QPrinter::DuplexMode> duplex;
@@ -238,26 +238,130 @@ void PrintDialog::printerChosen()
         m_sizes = {QPageSize(QPageSize::A4), QPageSize(QPageSize::Letter)};
     }
 
-    {
-        const QSignalBlocker blocker(m_paper);
-        m_paper->clear();
-        int keep = -1;
-        int standard = 0;
-        for (int i = 0; i < m_sizes.size(); ++i) {
-            m_paper->addItem(m_sizes.at(i).name());
-            if (keep < 0 && was.isValid() && m_sizes.at(i).isEquivalentTo(was)) {
-                keep = i;
-            }
-            if (fallback.isValid() && m_sizes.at(i).isEquivalentTo(fallback)) {
-                standard = i;
-            }
-        }
-        m_paper->setCurrentIndex(keep >= 0 ? keep : standard);
-    }
+    m_defaultSize = fallback;
+    m_allSizes = false;
+    fillPaper(was);
 
     m_duplexField->setVisible(duplex.contains(QPrinter::DuplexLongSide) || duplex.contains(QPrinter::DuplexShortSide));
     m_settling = false;
     refresh(true);
+}
+
+// A printer can list 65 sizes, nearly all of them for someone else, so as
+// on Windows the everyday ones come first and the rest wait under More
+// sizes. The printer's own default and the size already chosen are always
+// among the first, so the list opens on them.
+void PrintDialog::fillPaper(const QPageSize &select)
+{
+    // DLE is Envelope DL, Comm10E Envelope #10. Executive is 7.25 by 10.5
+    // inches to CUPS and 7.5 by 10 to Qt, so either counts.
+    static const QList<QList<QPageSize::PageSizeId>> common = {
+        {QPageSize::A4},  {QPageSize::Letter},    {QPageSize::Legal},     {QPageSize::A3},
+        {QPageSize::A5},  {QPageSize::B5},        {QPageSize::ExecutiveStandard, QPageSize::Executive},
+        {QPageSize::DLE}, {QPageSize::Comm10E},   {QPageSize::Tabloid}};
+    // A printer can list one size twice ("11x17" and "Tabloid"); the one
+    // under the usual name is the one shown.
+    const auto findNamed = [this](QPageSize::PageSizeId id) {
+        const QPageSize size(id);
+        const QString word = size.name().section(u' ', 0, 0);
+        int best = -1;
+        int bestScore = -1;
+        for (int i = 0; i < m_sizes.size(); ++i) {
+            if (!m_sizes.at(i).isEquivalentTo(size)) {
+                continue;
+            }
+            const QString name = m_sizes.at(i).name();
+            const int score = name == size.name() ? 2 : name.contains(word) ? 1 : 0;
+            if (score > bestScore) {
+                best = i;
+                bestScore = score;
+            }
+        }
+        return best;
+    };
+    QList<int> everyday;
+    for (const QList<QPageSize::PageSizeId> &ids : common) {
+        for (const QPageSize::PageSizeId id : ids) {
+            const int i = findNamed(id);
+            if (i >= 0 && !everyday.contains(i)) {
+                everyday.append(i);
+                break;
+            }
+        }
+    }
+    const auto find = [this, &everyday](const QPageSize &size) {
+        for (const int i : std::as_const(everyday)) {
+            if (size.isValid() && m_sizes.at(i).isEquivalentTo(size)) {
+                return i;
+            }
+        }
+        for (int i = 0; size.isValid() && i < m_sizes.size(); ++i) {
+            if (m_sizes.at(i).isEquivalentTo(size)) {
+                return i;
+            }
+        }
+        return -1;
+    };
+    // The default, then the size chosen before, lead when they are not
+    // everyday sizes themselves.
+    QList<int> first;
+    const int lead = find(m_defaultSize);
+    if (lead >= 0 && !everyday.contains(lead)) {
+        first.append(lead);
+    }
+    const int kept = m_allSizes ? -1 : find(select);
+    if (kept >= 0 && !everyday.contains(kept) && !first.contains(kept)) {
+        first.append(kept);
+    }
+    first.append(everyday);
+    if (first.isEmpty()) {
+        first.append(0);
+    }
+
+    const QSignalBlocker blocker(m_paper);
+    m_paper->clear();
+    for (const int i : std::as_const(first)) {
+        m_paper->addItem(m_sizes.at(i).name(), i);
+    }
+    if (first.size() < m_sizes.size()) {
+        m_paper->insertSeparator(m_paper->count());
+        if (m_allSizes) {
+            for (int i = 0; i < m_sizes.size(); ++i) {
+                if (!first.contains(i)) {
+                    m_paper->addItem(m_sizes.at(i).name(), i);
+                }
+            }
+        } else {
+            m_paper->addItem(tr("More sizes"), -1);
+        }
+    }
+    const int picked = find(select);
+    int at = picked >= 0 ? m_paper->findData(picked) : -1;
+    if (at < 0) {
+        at = m_paper->findData(lead >= 0 ? lead : first.first());
+    }
+    m_paper->setCurrentIndex(at);
+    m_chosenSize = m_sizes.value(m_paper->currentData().toInt());
+}
+
+void PrintDialog::paperChosen(int index)
+{
+    if (m_paper->itemData(index).toInt() == -1) {
+        // The list opens again with every size, the one chosen before still
+        // picked, rather than More sizes standing in the box.
+        m_allSizes = true;
+        fillPaper(m_chosenSize);
+        QTimer::singleShot(0, m_paper, &QComboBox::showPopup);
+        return;
+    }
+    m_chosenSize = chosenSize();
+    refresh(true);
+}
+
+QPageSize PrintDialog::chosenSize() const
+{
+    const QVariant data = m_paper->currentData();
+    return data.isValid() && data.toInt() >= 0 ? m_sizes.value(data.toInt()) : QPageSize();
 }
 
 QPageRanges PrintDialog::parseRanges(const QString &text, int last, bool *ok)
@@ -359,8 +463,9 @@ void PrintDialog::apply(QPrinter *printer, bool preview) const
             printer->setPrinterName(name);
         }
     }
-    if (m_paper->currentIndex() >= 0) {
-        printer->setPageSize(m_sizes.value(m_paper->currentIndex()));
+    const QPageSize size = chosenSize();
+    if (size.isValid()) {
+        printer->setPageSize(size);
     }
     printer->setPageOrientation(m_orientation->currentIndex() == 1 ? QPageLayout::Landscape : QPageLayout::Portrait);
     printer->setColorMode(m_colour->currentIndex() == 1 ? QPrinter::GrayScale : QPrinter::Color);

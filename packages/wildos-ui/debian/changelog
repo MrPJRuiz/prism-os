@@ -3,6 +3,10 @@ wildos-ui (0.1.74) trixie; urgency=medium
   * SoundOutputs, the outputs a sound card has on a profile other than
     the one playing, so Settings > Sound and the taskbar's sound flyout
     list the same ones (#309).
+  * Print's Paper size lists the everyday sizes first (A4, Letter, Legal, A3,
+    A5, B5, Executive, Envelope DL, Envelope #10, Tabloid and the printer's
+    own default), with the printer's other sizes under More sizes, as on
+    Windows.
 
  -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 09:59:15 +0000
 

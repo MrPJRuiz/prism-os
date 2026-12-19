@@ -13168,6 +13168,14 @@
             <source>What the latest updates changed, with links to new settings</source>
             <translation>Što su promijenila posljednja ažuriranja, s poveznicama na nove postavke</translation>
         </message>
+        <message>
+            <source>Update history</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Every update installed, with its version</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>PairDialog</name>
@@ -14285,6 +14293,10 @@
         </message>
         <message>
             <source>PDF document (*.pdf)</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>More sizes</source>
             <translation type="unfinished" />
         </message>
     </context>
@@ -21967,6 +21979,89 @@
         </message>
     </context>
     <context>
+        <name>UpdateHistoryPage</name>
+        <message>
+            <source>Did not finish, %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Did not finish</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Installed automatically %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Installed automatically</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Installed %1</source>
+            <translation type="unfinished">Instalirano: %1</translation>
+        </message>
+        <message>
+            <source>Installed</source>
+            <translation type="unfinished">Instalirano</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation type="unfinished">%1 %2</translation>
+        </message>
+        <message>
+            <source>Wild OS update that did not finish</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Wild OS build %1</source>
+            <translation type="unfinished">Wild OS izgradnja %1</translation>
+        </message>
+        <message>
+            <source>Wild OS update</source>
+            <translation type="unfinished">Ažuriranje sustava Wild OS</translation>
+        </message>
+        <message>
+            <source>Version %1. %2</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Updates that did not finish</source>
+            <translation type="unfinished">Ažuriranja koja nisu dovršena</translation>
+        </message>
+        <message>
+            <source>1 system update</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 system updates</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Updates this PC has installed, newest first. Select one to see what it changed and the versions it brought.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Nothing installed yet</source>
+            <translation type="unfinished">Još ništa nije instalirano</translation>
+        </message>
+        <message>
+            <source>Updates appear here once they are installed.</source>
+            <translation type="unfinished">Ažuriranja se prikazuju ovdje nakon što se instaliraju.</translation>
+        </message>
+        <message>
+            <source>Wild OS updates</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>App updates</source>
+            <translation type="unfinished">Ažuriranja aplikacija</translation>
+        </message>
+        <message>
+            <source>Other updates</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
         <name>UpdatePage</name>
         <message>
             <source>%1, build %2.</source>
@@ -22479,6 +22574,22 @@
         <message>
             <source>Update and shut down</source>
             <translation>Ažuriraj i isključi</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation type="unfinished">%1 %2</translation>
+        </message>
+        <message>
+            <source>%1 app updates</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Update history</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Every update installed, Wild OS, apps and system parts, with versions</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

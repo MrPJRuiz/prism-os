@@ -65,6 +65,9 @@ private:
     QWidget *field(const QString &label, QWidget *control, QWidget *below = nullptr);
     void fillPrinters();
     void printerChosen();
+    void fillPaper(const QPageSize &select);
+    void paperChosen(int index);
+    QPageSize chosenSize() const;
     void refresh(bool recount);
     void apply(QPrinter *printer, bool preview) const;
     void showPage(int page);
@@ -94,6 +97,9 @@ private:
     QLabel *m_summary = nullptr;
     QPushButton *m_print = nullptr;
     QList<QPageSize> m_sizes;
+    QPageSize m_chosenSize;
+    QPageSize m_defaultSize;
+    bool m_allSizes = false;
     QPageRanges m_ranges;
     int m_total = 0;
     int m_page = 1;

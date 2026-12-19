@@ -4468,6 +4468,10 @@ on luettu %4.</translation>
             <source>PDF document (*.pdf)</source>
             <translation type="unfinished" />
         </message>
+        <message>
+            <source>More sizes</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>QObject</name>

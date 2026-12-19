@@ -13152,6 +13152,14 @@
             <source>What the latest updates changed, with links to new settings</source>
             <translation>최근 업데이트에서 바뀐 내용과 새 설정으로 가는 링크를 보여 줍니다</translation>
         </message>
+        <message>
+            <source>Update history</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Every update installed, with its version</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>PairDialog</name>
@@ -14257,6 +14265,10 @@
         </message>
         <message>
             <source>PDF document (*.pdf)</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>More sizes</source>
             <translation type="unfinished" />
         </message>
     </context>
@@ -21937,6 +21949,89 @@
         </message>
     </context>
     <context>
+        <name>UpdateHistoryPage</name>
+        <message>
+            <source>Did not finish, %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Did not finish</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Installed automatically %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Installed automatically</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Installed %1</source>
+            <translation type="unfinished">%1 설치됨</translation>
+        </message>
+        <message>
+            <source>Installed</source>
+            <translation type="unfinished">설치됨</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation type="unfinished">%1 %2</translation>
+        </message>
+        <message>
+            <source>Wild OS update that did not finish</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Wild OS build %1</source>
+            <translation type="unfinished">Wild OS 빌드 %1</translation>
+        </message>
+        <message>
+            <source>Wild OS update</source>
+            <translation type="unfinished">Wild OS 업데이트</translation>
+        </message>
+        <message>
+            <source>Version %1. %2</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Updates that did not finish</source>
+            <translation type="unfinished">완료되지 않은 업데이트</translation>
+        </message>
+        <message>
+            <source>1 system update</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 system updates</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Updates this PC has installed, newest first. Select one to see what it changed and the versions it brought.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Nothing installed yet</source>
+            <translation type="unfinished">아직 설치된 항목이 없습니다</translation>
+        </message>
+        <message>
+            <source>Updates appear here once they are installed.</source>
+            <translation type="unfinished">업데이트가 설치되면 여기에 표시됩니다.</translation>
+        </message>
+        <message>
+            <source>Wild OS updates</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>App updates</source>
+            <translation type="unfinished">앱 업데이트</translation>
+        </message>
+        <message>
+            <source>Other updates</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
         <name>UpdatePage</name>
         <message>
             <source>%1, build %2.</source>
@@ -22447,6 +22542,22 @@
         <message>
             <source>Update and shut down</source>
             <translation>업데이트 후 시스템 종료</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation type="unfinished">%1 %2</translation>
+        </message>
+        <message>
+            <source>%1 app updates</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Update history</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Every update installed, Wild OS, apps and system parts, with versions</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

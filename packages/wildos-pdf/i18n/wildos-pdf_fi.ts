@@ -528,6 +528,10 @@
             <source>PDF document (*.pdf)</source>
             <translation type="unfinished" />
         </message>
+        <message>
+            <source>More sizes</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>ReadBar</name>
