@@ -37,7 +37,7 @@ UI.AppWindow {
         // Hidden rather than minimised: a Wayland window can't bring
         // itself back from minimised, but it can show itself again.
         function onHideForCapture() {
-            window.hide();
+            Report.putAway(window);
         }
         function onCaptureDone() {
             window.show();
@@ -68,7 +68,7 @@ UI.AppWindow {
     onClosing: close => {
         if (Report.stayAfterClose()) {
             close.accepted = false;
-            window.hide();
+            Report.putAway(window);
         } else {
             Qt.quit();
         }

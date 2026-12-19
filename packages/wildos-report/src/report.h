@@ -207,6 +207,9 @@ public:
     // checked for the zip: true when the app stays on, out of sight, to
     // finish that and say if the zip is missing, then quits by itself.
     Q_INVOKABLE bool stayAfterClose();
+    // Takes `window` off the screen until it is shown again: while Capture
+    // takes a screenshot, or while the app finishes on unseen after closing.
+    Q_INVOKABLE void putAway(QWindow *window);
     // Asks KWin to keep `window` above the others, in the bottom right
     // corner, clear of the browser's description box.
     Q_INVOKABLE void keepAbove(QWindow *window);

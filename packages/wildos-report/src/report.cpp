@@ -2035,6 +2035,21 @@ void Report::showHandoffZip()
 
 // On Wayland a window can't put itself above the others or say where it
 // goes; KWin can, so a short script asks it to.
+void Report::putAway(QWindow *window)
+{
+    if (!window) {
+        return;
+    }
+    window->hide();
+    // Shown again, the hidden window's surface drew nothing on NVIDIA under
+    // Wayland (eglSwapBuffers failed with EGL_BAD_SURFACE) until something
+    // in it changed. A new screenshot changed the list and so got a frame,
+    // but after a cancelled one nothing did, and the window never came back.
+    // Without its native window Qt makes a new one at the next show, which
+    // draws like a first show.
+    window->destroy();
+}
+
 void Report::keepAbove(QWindow *window)
 {
     if (!window || !KWindowSystem::isPlatformWayland()) {
