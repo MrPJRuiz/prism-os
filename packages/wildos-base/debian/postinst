@@ -55,8 +55,32 @@ retire_other_brave_sources() {
     done
 }
 
+# Brave's Beta and Nightly .deb packages add their own source and key file,
+# and removing the package takes the key file but leaves the source, so apt
+# warns about it on every check from then on. Only a source whose key file is
+# gone is switched off: one that still works is someone's Brave Beta.
+retire_orphaned_brave_sources() {
+    for f in /etc/apt/sources.list.d/*.sources; do
+        [ -f "$f" ] || continue
+        grep -qiE '^URIs:.*brave-browser-apt-(beta|nightly)\.s3\.brave\.com' "$f" || continue
+        key=$(sed -n 's/^Signed-By:[[:space:]]*\(\/[^[:space:]]*\)[[:space:]]*$/\1/Ip' "$f" | head -n 1)
+        if [ -n "$key" ] && [ ! -e "$key" ]; then
+            mv -f "$f" "$f.wildos-off"
+        fi
+    done
+    for f in /etc/apt/sources.list.d/*.list; do
+        [ -f "$f" ] || continue
+        grep -qE '^[[:space:]]*deb[^#]*brave-browser-apt-(beta|nightly)\.s3\.brave\.com' "$f" || continue
+        key=$(sed -n 's/^[[:space:]]*deb[^#]*signed-by=\([^] ]*\).*brave-browser-apt-\(beta\|nightly\)\.s3\.brave\.com.*$/\1/p' "$f" | head -n 1)
+        if [ -n "$key" ] && [ ! -e "$key" ]; then
+            sed -i 's@^\([[:space:]]*deb[^#]*brave-browser-apt-\(beta\|nightly\)\.s3\.brave\.com.*\)$@# Wild OS: its key file was removed with Brave. \1@' "$f"
+        fi
+    done
+}
+
 if [ "$1" = "configure" ]; then
     retire_other_brave_sources
+    retire_orphaned_brave_sources
     # The update repository has i386 packages too: the 32-bit halves of what
     # 32-bit games load, such as MangoHud, which apt installs only beside a
     # 64-bit copy of the same version. Only the Architectures line changes,
