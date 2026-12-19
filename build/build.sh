@@ -1421,6 +1421,54 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
     fi
     cp "$cached"/*.deb "$WORK/repo/"
 )
+# Qt Quick with the patch from build/patches/qt6-declarative: a Shape drawn by
+# the curve renderer that synced twice before its paint node was updated kept
+# the first, often empty, path. The line icons on a page built in the
+# background (Mail's Calendar, People and Tasks) stayed blank until the app
+# was closed (#316).
+(
+    cd "$WORK"
+    version=$(apt-cache policy libqt6quickshapes6 | sed -n 's/^  Candidate: //p')
+    if [ -z "$version" ] || [ "$version" = "(none)" ]; then
+        apt-get update -qq
+        version=$(apt-cache policy libqt6quickshapes6 | sed -n 's/^  Candidate: //p')
+    fi
+    stamp=$(cat "$SRC"/build/patches/qt6-declarative/*.patch | sha256sum | cut -c1-12)
+    cached="$REBUILDS/qt6-declarative/$version$(wildos_suffix qt6-declarative)-$stamp"
+    if [ ! -d "$cached" ]; then
+        log "Building patched Qt Quick $version"
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        apt-get update -qq
+        DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "qt6-declarative=$version" >/dev/null
+        rm -rf qt6-declarative-src && mkdir qt6-declarative-src && cd qt6-declarative-src
+        apt-get source -qq "qt6-declarative=$version" >/dev/null
+        cd qt6-declarative-*/
+        mkdir -p debian/patches
+        for patch in "$SRC"/build/patches/qt6-declarative/*.patch; do
+            cp "$patch" debian/patches/
+            basename "$patch" >> debian/patches/series
+        done
+        # Built without tests and docs, one example program is left over that
+        # no package ships, and debhelper stops on files it doesn't place.
+        echo 'usr/lib/*/qt6/examples/qml/qml-i18n/bin/qmli18n' >> debian/not-installed
+        {
+            printf 'qt6-declarative (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix qt6-declarative)" "$SUITE"
+            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/qt6-declarative" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            cat debian/changelog
+        } > debian/changelog.new
+        mv debian/changelog.new debian/changelog
+        DEB_BUILD_OPTIONS="nocheck nodoc parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
+        fill="$cached.part.$BASHPID"
+        rm -rf "$fill" && mkdir -p "$fill"
+        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        rm -f "$fill"/*dbgsym*
+        cd "$WORK" && rm -rf qt6-declarative-src
+        # Another build may have made the same one meanwhile; either copy is good.
+        mv -T "$fill" "$cached" 2>/dev/null || rm -rf "$fill"
+    fi
+    cp "$cached"/*.deb "$WORK/repo/"
+)
 # PowerDevil with the patch from build/patches/powerdevil: an external
 # monitor's brightness over DDC/CI is written as soon as it changes instead of
 # a second after the last change, so a click shows at once and a drag follows
