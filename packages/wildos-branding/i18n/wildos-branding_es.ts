@@ -1282,6 +1282,10 @@
             <source>What's new</source>
             <translation>Novedades</translation>
         </message>
+        <message>
+            <source>Connecting</source>
+            <translation type="unfinished">Conectando</translation>
+        </message>
     </context>
     <context>
         <name>Footer</name>
@@ -3338,6 +3342,18 @@
             <source>VPN settings</source>
             <translation>Configuración de VPN</translation>
         </message>
+        <message>
+            <source>Connect</source>
+            <translation type="unfinished">Conectar</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation type="unfinished">Cancelar</translation>
+        </message>
+        <message>
+            <source>Disconnect</source>
+            <translation type="unfinished">Desconectar</translation>
+        </message>
     </context>
     <context>
         <name>WeatherItem</name>
@@ -5051,6 +5067,10 @@
         <message>
             <source>Windows is using %1 of %2</source>
             <translation>Windows está usando %1 de %2</translation>
+        </message>
+        <message>
+            <source>VPN: Connected to %1</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

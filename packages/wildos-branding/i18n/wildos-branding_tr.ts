@@ -1282,6 +1282,10 @@
             <source>What's new</source>
             <translation>Yenilikler</translation>
         </message>
+        <message>
+            <source>Connecting</source>
+            <translation type="unfinished">Bağlanıyor</translation>
+        </message>
     </context>
     <context>
         <name>Footer</name>
@@ -3336,6 +3340,18 @@
             <source>VPN settings</source>
             <translation>VPN ayarları</translation>
         </message>
+        <message>
+            <source>Connect</source>
+            <translation type="unfinished">Bağlan</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation type="unfinished">İptal</translation>
+        </message>
+        <message>
+            <source>Disconnect</source>
+            <translation type="unfinished">Bağlantıyı kes</translation>
+        </message>
     </context>
     <context>
         <name>WeatherItem</name>
@@ -5049,6 +5065,10 @@
         <message>
             <source>Windows is using %1 of %2</source>
             <translation>Windows %2 içinden %1 kullanıyor</translation>
+        </message>
+        <message>
+            <source>VPN: Connected to %1</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

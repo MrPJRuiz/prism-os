@@ -1282,6 +1282,10 @@
             <source>What's new</source>
             <translation>नवीन काय आहे</translation>
         </message>
+        <message>
+            <source>Connecting</source>
+            <translation type="unfinished">कनेक्ट होत आहे</translation>
+        </message>
     </context>
     <context>
         <name>Footer</name>
@@ -3338,6 +3342,18 @@
             <source>VPN settings</source>
             <translation>VPN सेटिंग्ज</translation>
         </message>
+        <message>
+            <source>Connect</source>
+            <translation type="unfinished">कनेक्ट करा</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation type="unfinished">रद्द करा</translation>
+        </message>
+        <message>
+            <source>Disconnect</source>
+            <translation type="unfinished">डिस्कनेक्ट करा</translation>
+        </message>
     </context>
     <context>
         <name>WeatherItem</name>
@@ -5051,6 +5067,10 @@
         <message>
             <source>Windows is using %1 of %2</source>
             <translation>Windows %2 पैकी %1 वापरत आहे</translation>
+        </message>
+        <message>
+            <source>VPN: Connected to %1</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

@@ -1282,6 +1282,10 @@
             <source>What's new</source>
             <translation>Újdonságok</translation>
         </message>
+        <message>
+            <source>Connecting</source>
+            <translation type="unfinished">Csatlakozás</translation>
+        </message>
     </context>
     <context>
         <name>Footer</name>
@@ -3336,6 +3340,18 @@
             <source>VPN settings</source>
             <translation>VPN-beállítások</translation>
         </message>
+        <message>
+            <source>Connect</source>
+            <translation type="unfinished">Csatlakozás</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation type="unfinished">Mégse</translation>
+        </message>
+        <message>
+            <source>Disconnect</source>
+            <translation type="unfinished">Leválasztás</translation>
+        </message>
     </context>
     <context>
         <name>WeatherItem</name>
@@ -5049,6 +5065,10 @@
         <message>
             <source>Windows is using %1 of %2</source>
             <translation>A Windows %2 közül %1 használ</translation>
+        </message>
+        <message>
+            <source>VPN: Connected to %1</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

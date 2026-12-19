@@ -1282,6 +1282,10 @@
             <source>What's new</source>
             <translation>新功能</translation>
         </message>
+        <message>
+            <source>Connecting</source>
+            <translation type="unfinished">正在連線</translation>
+        </message>
     </context>
     <context>
         <name>Footer</name>
@@ -3336,6 +3340,18 @@
             <source>VPN settings</source>
             <translation>VPN 設定</translation>
         </message>
+        <message>
+            <source>Connect</source>
+            <translation type="unfinished">連線</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation type="unfinished">取消</translation>
+        </message>
+        <message>
+            <source>Disconnect</source>
+            <translation type="unfinished">中斷連線</translation>
+        </message>
     </context>
     <context>
         <name>WeatherItem</name>
@@ -5049,6 +5065,10 @@
         <message>
             <source>Windows is using %1 of %2</source>
             <translation>Windows 正在使用 %2 中的 %1</translation>
+        </message>
+        <message>
+            <source>VPN: Connected to %1</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

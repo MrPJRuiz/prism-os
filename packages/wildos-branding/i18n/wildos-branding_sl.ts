@@ -1282,6 +1282,10 @@
             <source>What's new</source>
             <translation>Novosti</translation>
         </message>
+        <message>
+            <source>Connecting</source>
+            <translation type="unfinished">Povezovanje</translation>
+        </message>
     </context>
     <context>
         <name>Footer</name>
@@ -3342,6 +3346,18 @@
             <source>VPN settings</source>
             <translation>Nastavitve VPN</translation>
         </message>
+        <message>
+            <source>Connect</source>
+            <translation type="unfinished">Poveži</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation type="unfinished">Prekliči</translation>
+        </message>
+        <message>
+            <source>Disconnect</source>
+            <translation type="unfinished">Prekini povezavo</translation>
+        </message>
     </context>
     <context>
         <name>WeatherItem</name>
@@ -5055,6 +5071,10 @@
         <message>
             <source>Windows is using %1 of %2</source>
             <translation>Windows uporablja %1 od %2</translation>
+        </message>
+        <message>
+            <source>VPN: Connected to %1</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

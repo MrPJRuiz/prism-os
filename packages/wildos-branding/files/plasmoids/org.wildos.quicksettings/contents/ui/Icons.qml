@@ -28,6 +28,9 @@ QtObject {
     readonly property string coffee: "M5 9.5h11V14a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9.5zM16 11h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5v3M10.5 3.5v3M13 3.5v3"
     readonly property string sun: "M16 12a4 4 0 1 1-8 0a4 4 0 1 1 8 0zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
     readonly property string vpn: "M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6zM9.5 12h5"
+    // The VPN shield at half size in the lower right corner, filled, as
+    // Windows 11 badges its network icon while a VPN is connected.
+    readonly property string vpnBadge: "M19 13.5l3.5 1.5v3c0 2.2-1.5 3.8-3.5 4.5-2-.7-3.5-2.3-3.5-4.5v-3z"
     readonly property string speaker: "M4 9.5h4l5-4v13l-5-4H4z"
     readonly property string waveNear: "M16.5 9a4.5 4.5 0 0 1 0 6"
     readonly property string waveFar: "M19 6.5a8 8 0 0 1 0 11"

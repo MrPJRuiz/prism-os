@@ -29,10 +29,23 @@ Item {
 
     readonly property var wifiModel: wifiConnections
     readonly property var vpnModel: vpnConnections
+    // Active covers connecting too, so the tile lights the moment it is
+    // pressed; connected is what the tray's shield shows.
     readonly property bool vpnActive: activeVpns.count > 0
+    readonly property bool vpnConnected: connectedVpnName.length > 0
+    readonly property string connectedVpnName: {
+        if (revision < 0) {
+            return "";
+        }
+        for (let i = 0; i < activeVpns.count; i++) {
+            if (rowValue(activeVpns, i, "ConnectionState") === PlasmaNM.Enums.Activated) {
+                return rowValue(activeVpns, i, "Name");
+            }
+        }
+        return "";
+    }
     readonly property bool vpnConfigured: vpnConnections.count > 0
     property int revision: 0
-    readonly property string activeVpnName: revision >= 0 && vpnActive ? rowValue(activeVpns, 0, "Name") : ""
     readonly property string activeWifiName: revision >= 0 && activeWifi.count > 0 ? rowValue(activeWifi, 0, "ItemUniqueName") : ""
 
     signal activationFailed(string message)
@@ -83,13 +96,20 @@ Item {
             && network.cell(sourceModel, row, parent, "ConnectionState") === PlasmaNM.Enums.Activated
     }
 
+    // WireGuard is its own NetworkManager connection type rather than a VPN
+    // plugin, but people add it as a VPN and Windows lists it with the rest.
+    // plasma-nm's Enums stop short of it, so this is NetworkManager-qt's
+    // ConnectionSettings::WireGuard.
+    readonly property int wireGuardType: 19
+
+    function isVpnType(type: int): bool {
+        return type === PlasmaNM.Enums.Vpn || type === wireGuardType;
+    }
+
     KItemModels.KSortFilterProxyModel {
         id: vpnConnections
         sourceModel: appletModel
-        filterRowCallback: (row, parent) => {
-            const type = network.cell(sourceModel, row, parent, "Type");
-            return type === PlasmaNM.Enums.Vpn;
-        }
+        filterRowCallback: (row, parent) => network.isVpnType(network.cell(sourceModel, row, parent, "Type"))
     }
 
     KItemModels.KSortFilterProxyModel {

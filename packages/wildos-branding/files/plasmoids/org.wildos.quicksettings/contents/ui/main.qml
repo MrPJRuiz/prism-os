@@ -353,6 +353,9 @@ PlasmoidItem {
     // One plain line per part, as Windows shows over its tray button.
     readonly property var tooltipLines: {
         const lines = [networkTooltip];
+        if (network && network.vpnConnected) {
+            lines.push(qsTr("VPN: Connected to %1").arg(network.connectedVpnName));
+        }
         if (!audio || !audio.available) {
             lines.push(qsTr("Sound: No audio output"));
         } else {

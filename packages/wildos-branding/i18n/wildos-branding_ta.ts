@@ -1282,6 +1282,10 @@
             <source>What's new</source>
             <translation>புதிய அம்சங்கள்</translation>
         </message>
+        <message>
+            <source>Connecting</source>
+            <translation type="unfinished">இணைக்கிறது</translation>
+        </message>
     </context>
     <context>
         <name>Footer</name>
@@ -3338,6 +3342,18 @@
             <source>VPN settings</source>
             <translation>VPN அமைப்புகள்</translation>
         </message>
+        <message>
+            <source>Connect</source>
+            <translation type="unfinished">இணை</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation type="unfinished">ரத்துசெய்</translation>
+        </message>
+        <message>
+            <source>Disconnect</source>
+            <translation type="unfinished">துண்டி</translation>
+        </message>
     </context>
     <context>
         <name>WeatherItem</name>
@@ -5051,6 +5067,10 @@
         <message>
             <source>Windows is using %1 of %2</source>
             <translation>Windows %2 இல் %1 ஐப் பயன்படுத்துகிறது</translation>
+        </message>
+        <message>
+            <source>VPN: Connected to %1</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

@@ -1282,6 +1282,10 @@
             <source>What's new</source>
             <translation>Mitä uutta</translation>
         </message>
+        <message>
+            <source>Connecting</source>
+            <translation type="unfinished">Yhdistetään</translation>
+        </message>
     </context>
     <context>
         <name>Footer</name>
@@ -3338,6 +3342,18 @@
             <source>VPN settings</source>
             <translation>VPN-asetukset</translation>
         </message>
+        <message>
+            <source>Connect</source>
+            <translation type="unfinished">Yhdistä</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation type="unfinished">Peruuta</translation>
+        </message>
+        <message>
+            <source>Disconnect</source>
+            <translation type="unfinished">Katkaise yhteys</translation>
+        </message>
     </context>
     <context>
         <name>WeatherItem</name>
@@ -5051,6 +5067,10 @@
         <message>
             <source>Windows is using %1 of %2</source>
             <translation>Windows käyttää %1 / %2</translation>
+        </message>
+        <message>
+            <source>VPN: Connected to %1</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

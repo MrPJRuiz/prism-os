@@ -6,13 +6,16 @@ import QtQuick.Templates as T
 import WildOS.UI as UI
 import org.kde.plasma.networkmanagement as PlasmaNM
 
-// VPN connections set up in Settings. Choosing one connects or disconnects
-// it; adding one happens in Settings, where all its details can be entered.
+// VPN connections set up in Settings, WireGuard ones included. Choosing one
+// shows Connect or Disconnect; adding one happens in Settings, where all its
+// details can be entered.
 FocusScope {
     id: page
 
     required property var quick
     readonly property var network: quick.network
+
+    property int openRow: -1
 
     signal back()
 
@@ -53,12 +56,14 @@ FocusScope {
                 delegate: ListRow {
                     id: row
 
+                    required property int index
                     required property var model
                     readonly property int connState: model.ConnectionState
 
                     width: ListView.view.width - 8
                     title: model.ItemUniqueName
                     active: connState === PlasmaNM.Enums.Activated
+                    expanded: page.openRow === index
                     subtitle: connState === PlasmaNM.Enums.Activated ? qsTr("Connected")
                         : connState === PlasmaNM.Enums.Activating ? qsTr("Connecting")
                         : connState === PlasmaNM.Enums.Deactivating ? qsTr("Disconnecting")
@@ -71,11 +76,30 @@ FocusScope {
                         }
                     }
 
-                    onClicked: {
-                        if (connState === PlasmaNM.Enums.Deactivated) {
-                            page.network.activate(model.ConnectionPath, model.DevicePath, model.SpecificPath);
-                        } else {
-                            page.network.deactivate(model.ConnectionPath, model.DevicePath);
+                    // As on Windows, choosing a VPN opens it to show Connect
+                    // or Disconnect rather than acting straight away.
+                    onClicked: page.openRow = expanded ? -1 : index
+
+                    UI.Button {
+                        size: "small"
+                        Layout.fillWidth: true
+                        visible: row.connState === PlasmaNM.Enums.Deactivated
+                        kind: "primary"
+                        text: qsTr("Connect")
+                        onClicked: {
+                            page.network.activate(row.model.ConnectionPath, row.model.DevicePath, row.model.SpecificPath);
+                            page.openRow = -1;
+                        }
+                    }
+
+                    UI.Button {
+                        size: "small"
+                        Layout.fillWidth: true
+                        visible: row.connState !== PlasmaNM.Enums.Deactivated
+                        text: row.connState === PlasmaNM.Enums.Activating ? qsTr("Cancel") : qsTr("Disconnect")
+                        onClicked: {
+                            page.network.deactivate(row.model.ConnectionPath, row.model.DevicePath);
+                            page.openRow = -1;
                         }
                     }
                 }

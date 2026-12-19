@@ -1282,6 +1282,10 @@
             <source>What's new</source>
             <translation>ما الجديد</translation>
         </message>
+        <message>
+            <source>Connecting</source>
+            <translation type="unfinished">جارٍ الاتصال</translation>
+        </message>
     </context>
     <context>
         <name>Footer</name>
@@ -3346,6 +3350,18 @@
             <source>VPN settings</source>
             <translation>إعدادات VPN</translation>
         </message>
+        <message>
+            <source>Connect</source>
+            <translation type="unfinished">اتصال</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation type="unfinished">إلغاء الأمر</translation>
+        </message>
+        <message>
+            <source>Disconnect</source>
+            <translation type="unfinished">قطع الاتصال</translation>
+        </message>
     </context>
     <context>
         <name>WeatherItem</name>
@@ -5059,6 +5075,10 @@
         <message>
             <source>Windows is using %1 of %2</source>
             <translation>يستخدم Windows ‏%1 من %2</translation>
+        </message>
+        <message>
+            <source>VPN: Connected to %1</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

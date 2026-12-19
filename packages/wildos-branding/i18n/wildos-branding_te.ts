@@ -1282,6 +1282,10 @@
             <source>What's new</source>
             <translation>కొత్తగా ఏముంది</translation>
         </message>
+        <message>
+            <source>Connecting</source>
+            <translation type="unfinished">కనెక్ట్ అవుతోంది</translation>
+        </message>
     </context>
     <context>
         <name>Footer</name>
@@ -3338,6 +3342,18 @@
             <source>VPN settings</source>
             <translation>VPN సెట్టింగ్‌లు</translation>
         </message>
+        <message>
+            <source>Connect</source>
+            <translation type="unfinished">కనెక్ట్ చేయి</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation type="unfinished">రద్దు చేయి</translation>
+        </message>
+        <message>
+            <source>Disconnect</source>
+            <translation type="unfinished">డిస్‌కనెక్ట్ చేయి</translation>
+        </message>
     </context>
     <context>
         <name>WeatherItem</name>
@@ -5051,6 +5067,10 @@
         <message>
             <source>Windows is using %1 of %2</source>
             <translation>Windows %2లో %1 ఉపయోగిస్తోంది</translation>
+        </message>
+        <message>
+            <source>VPN: Connected to %1</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

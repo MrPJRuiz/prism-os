@@ -229,7 +229,10 @@ FocusScope {
                 description: quick.nightLightOn ? qsTr("Warmer colours on") : qsTr("Off")
             };
         case "vpn": {
-            const status = net.vpnActive ? qsTr("Connected") : net.vpnConfigured ? qsTr("Not connected") : qsTr("Not set up");
+            // Windows names the VPN under the tile once it is connected.
+            const status = net.vpnConnected ? net.connectedVpnName
+                : net.vpnActive ? qsTr("Connecting")
+                : net.vpnConfigured ? qsTr("Not connected") : qsTr("Not set up");
             return {
                 label: "VPN",
                 status: status,
@@ -238,7 +241,7 @@ FocusScope {
                 checked: net.vpnActive,
                 hasPage: true,
                 pageName: qsTr("Show VPN connections"),
-                description: net.vpnActive ? qsTr("VPN, connected to %1").arg(net.activeVpnName) : qsTr("VPN, %1").arg(status.toLowerCase())
+                description: net.vpnConnected ? qsTr("VPN, connected to %1").arg(net.connectedVpnName) : qsTr("VPN, %1").arg(status.toLowerCase())
             };
         }
         // Wild OS has no wireless display (Miracast) support yet, so Cast

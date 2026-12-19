@@ -1,5 +1,7 @@
 import QtQuick
+import QtQuick.Effects
 import QtQuick.Layouts
+import QtQuick.Shapes
 import QtQuick.Templates as T
 import WildOS.UI as UI
 import org.wildos.shell as WildOS
@@ -234,36 +236,85 @@ MouseArea {
 
         Item {
             id: networkIcon
+
+            readonly property bool vpn: button.quick.network !== null && button.quick.network.vpnConnected
+                && button.quick.networkKind !== "offline" && button.quick.networkKind !== "flight"
+
             Layout.alignment: button.vertical ? Qt.AlignHCenter : 0
             Layout.preferredWidth: Math.round(18 * button.s)
             Layout.preferredHeight: Math.round(18 * button.s)
 
-            WifiGlyph {
+            // The glyph has a gap cut around the shield so the two read
+            // apart on any taskbar colour, as Windows draws it.
+            Item {
                 anchors.fill: parent
-                visible: button.quick.networkKind === "wifi"
-                bars: button.quick.wifiBars
-                opacity: button.quick.network && button.quick.network.connecting ? 0.6 : 1
+                layer.enabled: networkIcon.vpn
+                layer.effect: MultiEffect {
+                    maskEnabled: true
+                    maskInverted: true
+                    maskSource: badgeGap
+                    maskThresholdMin: 0.5
+                    maskSpreadAtMin: 1
+                }
+
+                WifiGlyph {
+                    anchors.fill: parent
+                    visible: button.quick.networkKind === "wifi"
+                    bars: button.quick.wifiBars
+                    opacity: button.quick.network && button.quick.network.connecting ? 0.6 : 1
+                }
+                UI.Glyph {
+                    anchors.fill: parent
+                    visible: button.quick.networkKind === "wired"
+                    path: Icons.ethernet
+                    fillPath: Icons.ethernetPlug
+                    color: UI.Style.iconInk
+                }
+                UI.Glyph {
+                    anchors.fill: parent
+                    visible: button.quick.networkKind === "flight"
+                    path: Icons.flight
+                    color: UI.Style.iconInk
+                }
+                // No connection: a globe struck through, as Windows 11 shows.
+                UI.Glyph {
+                    anchors.fill: parent
+                    visible: button.quick.networkKind === "offline"
+                    path: Icons.globe + Icons.slash
+                    color: UI.Style.iconInk
+                    strokeWidth: 1.8
+                }
             }
+
+            // The mask has to be the glyph's own size, so the shield sits
+            // in a holder rather than being scaled on its own.
+            Item {
+                id: badgeGap
+                anchors.fill: parent
+                visible: false
+                layer.enabled: networkIcon.vpn
+
+                Shape {
+                    width: 24
+                    height: 24
+                    preferredRendererType: Shape.CurveRenderer
+                    transform: Scale { xScale: badgeGap.width / 24; yScale: badgeGap.height / 24 }
+
+                    ShapePath {
+                        strokeColor: "black"
+                        strokeWidth: 3.5
+                        fillColor: "black"
+                        joinStyle: ShapePath.RoundJoin
+                        PathSvg { path: Icons.vpnBadge }
+                    }
+                }
+            }
+
             UI.Glyph {
                 anchors.fill: parent
-                visible: button.quick.networkKind === "wired"
-                path: Icons.ethernet
-                fillPath: Icons.ethernetPlug
+                visible: networkIcon.vpn
+                fillPath: Icons.vpnBadge
                 color: UI.Style.iconInk
-            }
-            UI.Glyph {
-                anchors.fill: parent
-                visible: button.quick.networkKind === "flight"
-                path: Icons.flight
-                color: UI.Style.iconInk
-            }
-            // No connection: a globe struck through, as Windows 11 shows.
-            UI.Glyph {
-                anchors.fill: parent
-                visible: button.quick.networkKind === "offline"
-                path: Icons.globe + Icons.slash
-                color: UI.Style.iconInk
-                strokeWidth: 1.8
             }
         }
 
