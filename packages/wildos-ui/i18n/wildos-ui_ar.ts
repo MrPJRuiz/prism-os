@@ -187,6 +187,14 @@
             <source>More sizes</source>
             <translation>مزيد من الأحجام</translation>
         </message>
+        <message>
+            <source>Current page</source>
+            <translation>الصفحة الحالية</translation>
+        </message>
+        <message>
+            <source>Selection</source>
+            <translation>التحديد</translation>
+        </message>
     </context>
     <context>
         <name>SearchField</name>

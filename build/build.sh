@@ -1380,7 +1380,9 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
 # Qt's base libraries with the patches from build/patches/qt6-base: an
 # HTTP/2 redirect that failed left its stream active after the reply was
 # freed, and data still arriving crashed the app (#296, Mail in the
-# background fetching a sender's logo).
+# background fetching a sender's logo). And the print dialog of a KDE app
+# that hands it a preview widget is laid out as Wild OS's own, with a live
+# preview of the pages (#308).
 (
     cd "$WORK"
     version=$(apt-cache policy libqt6core6t64 | sed -n 's/^  Candidate: //p')
@@ -1416,6 +1418,135 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         cp ../*+wildos[0-9]*_*.deb "$fill/"
         rm -f "$fill"/*dbgsym*
         cd "$WORK" && rm -rf qt6-base-src
+        # Another build may have made the same one meanwhile; either copy is good.
+        mv -T "$fill" "$cached" 2>/dev/null || rm -rf "$fill"
+    fi
+    cp "$cached"/*.deb "$WORK/repo/"
+)
+# KTextEditor, the editor in Text editor (KWrite), with the patch from
+# build/patches/ktexteditor: its print dialog carries a hidden preview widget
+# that draws the document, so Wild OS's Qt shows the pages beside the print
+# choices (#308). All of its packages are republished, since they require
+# each other's exact version.
+(
+    cd "$WORK"
+    version=$(apt-cache policy libkf6texteditor6 | sed -n 's/^  Candidate: //p')
+    if [ -z "$version" ] || [ "$version" = "(none)" ]; then
+        apt-get update -qq
+        version=$(apt-cache policy libkf6texteditor6 | sed -n 's/^  Candidate: //p')
+    fi
+    stamp=$(cat "$SRC"/build/patches/ktexteditor/*.patch | sha256sum | cut -c1-12)
+    cached="$REBUILDS/ktexteditor/$version$(wildos_suffix ktexteditor)-$stamp"
+    if [ ! -d "$cached" ]; then
+        log "Building patched KTextEditor $version"
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        apt-get update -qq
+        DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "kf6-ktexteditor=$version" >/dev/null
+        rm -rf ktexteditor-src && mkdir ktexteditor-src && cd ktexteditor-src
+        apt-get source -qq "kf6-ktexteditor=$version" >/dev/null
+        cd kf6-ktexteditor-*/
+        mkdir -p debian/patches
+        for patch in "$SRC"/build/patches/ktexteditor/*.patch; do
+            cp "$patch" debian/patches/
+            basename "$patch" >> debian/patches/series
+        done
+        {
+            printf 'kf6-ktexteditor (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix ktexteditor)" "$SUITE"
+            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/ktexteditor" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            cat debian/changelog
+        } > debian/changelog.new
+        mv debian/changelog.new debian/changelog
+        DEB_BUILD_OPTIONS="nocheck nodoc parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
+        fill="$cached.part.$BASHPID"
+        rm -rf "$fill" && mkdir -p "$fill"
+        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        rm -f "$fill"/*dbgsym*
+        cd "$WORK" && rm -rf ktexteditor-src
+        # Another build may have made the same one meanwhile; either copy is good.
+        mv -T "$fill" "$cached" 2>/dev/null || rm -rf "$fill"
+    fi
+    cp "$cached"/*.deb "$WORK/repo/"
+)
+# Gwenview (Image viewer) with the patch from build/patches/gwenview: its
+# print dialog shows the page beside the choices, as KTextEditor's (#308).
+(
+    cd "$WORK"
+    version=$(apt-cache policy gwenview | sed -n 's/^  Candidate: //p')
+    if [ -z "$version" ] || [ "$version" = "(none)" ]; then
+        apt-get update -qq
+        version=$(apt-cache policy gwenview | sed -n 's/^  Candidate: //p')
+    fi
+    stamp=$(cat "$SRC"/build/patches/gwenview/*.patch | sha256sum | cut -c1-12)
+    cached="$REBUILDS/gwenview/$version$(wildos_suffix gwenview)-$stamp"
+    if [ ! -d "$cached" ]; then
+        log "Building patched Gwenview $version"
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        apt-get update -qq
+        DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "gwenview=$version" >/dev/null
+        rm -rf gwenview-src && mkdir gwenview-src && cd gwenview-src
+        apt-get source -qq "gwenview=$version" >/dev/null
+        cd gwenview-*/
+        mkdir -p debian/patches
+        for patch in "$SRC"/build/patches/gwenview/*.patch; do
+            cp "$patch" debian/patches/
+            basename "$patch" >> debian/patches/series
+        done
+        {
+            printf 'gwenview (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix gwenview)" "$SUITE"
+            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/gwenview" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            cat debian/changelog
+        } > debian/changelog.new
+        mv debian/changelog.new debian/changelog
+        DEB_BUILD_OPTIONS="nocheck nodoc parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
+        fill="$cached.part.$BASHPID"
+        rm -rf "$fill" && mkdir -p "$fill"
+        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        rm -f "$fill"/*dbgsym*
+        cd "$WORK" && rm -rf gwenview-src
+        # Another build may have made the same one meanwhile; either copy is good.
+        mv -T "$fill" "$cached" 2>/dev/null || rm -rf "$fill"
+    fi
+    cp "$cached"/*.deb "$WORK/repo/"
+)
+# Spectacle (Screenshot) with the patch from build/patches/kde-spectacle: its
+# print dialog shows the page beside the choices, as KTextEditor's (#308).
+(
+    cd "$WORK"
+    version=$(apt-cache policy kde-spectacle | sed -n 's/^  Candidate: //p')
+    if [ -z "$version" ] || [ "$version" = "(none)" ]; then
+        apt-get update -qq
+        version=$(apt-cache policy kde-spectacle | sed -n 's/^  Candidate: //p')
+    fi
+    stamp=$(cat "$SRC"/build/patches/kde-spectacle/*.patch | sha256sum | cut -c1-12)
+    cached="$REBUILDS/kde-spectacle/$version$(wildos_suffix kde-spectacle)-$stamp"
+    if [ ! -d "$cached" ]; then
+        log "Building patched Spectacle $version"
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        apt-get update -qq
+        DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "kde-spectacle=$version" >/dev/null
+        rm -rf kde-spectacle-src && mkdir kde-spectacle-src && cd kde-spectacle-src
+        apt-get source -qq "kde-spectacle=$version" >/dev/null
+        cd kde-spectacle-*/
+        mkdir -p debian/patches
+        for patch in "$SRC"/build/patches/kde-spectacle/*.patch; do
+            cp "$patch" debian/patches/
+            basename "$patch" >> debian/patches/series
+        done
+        {
+            printf 'kde-spectacle (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix kde-spectacle)" "$SUITE"
+            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/kde-spectacle" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            cat debian/changelog
+        } > debian/changelog.new
+        mv debian/changelog.new debian/changelog
+        DEB_BUILD_OPTIONS="nocheck nodoc parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
+        fill="$cached.part.$BASHPID"
+        rm -rf "$fill" && mkdir -p "$fill"
+        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        rm -f "$fill"/*dbgsym*
+        cd "$WORK" && rm -rf kde-spectacle-src
         # Another build may have made the same one meanwhile; either copy is good.
         mv -T "$fill" "$cached" 2>/dev/null || rm -rf "$fill"
     fi

@@ -177,6 +177,14 @@
             <source>More sizes</source>
             <translation>Diğer boyutlar</translation>
         </message>
+        <message>
+            <source>Current page</source>
+            <translation>Geçerli sayfa</translation>
+        </message>
+        <message>
+            <source>Selection</source>
+            <translation>Seçim</translation>
+        </message>
     </context>
     <context>
         <name>SearchField</name>

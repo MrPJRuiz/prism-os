@@ -181,6 +181,14 @@
             <source>More sizes</source>
             <translation>Citi izmēri</translation>
         </message>
+        <message>
+            <source>Current page</source>
+            <translation>Pašreizējā lappuse</translation>
+        </message>
+        <message>
+            <source>Selection</source>
+            <translation>Atlase</translation>
+        </message>
     </context>
     <context>
         <name>SearchField</name>

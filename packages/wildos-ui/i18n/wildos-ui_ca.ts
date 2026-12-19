@@ -179,6 +179,14 @@
             <source>More sizes</source>
             <translation>Més mides</translation>
         </message>
+        <message>
+            <source>Current page</source>
+            <translation>Pàgina actual</translation>
+        </message>
+        <message>
+            <source>Selection</source>
+            <translation>Selecció</translation>
+        </message>
     </context>
     <context>
         <name>SearchField</name>

@@ -179,6 +179,14 @@
             <source>More sizes</source>
             <translation>Más tamaños</translation>
         </message>
+        <message>
+            <source>Current page</source>
+            <translation>Página actual</translation>
+        </message>
+        <message>
+            <source>Selection</source>
+            <translation>Selección</translation>
+        </message>
     </context>
     <context>
         <name>SearchField</name>

@@ -1,0 +1,203 @@
+Description: Show the pages beside the choices when printing
+ Hands the print dialog a hidden preview widget that draws the document
+ with the settings of the dialog's own tabs. Wild OS's Qt lays the dialog
+ out with a live preview when it finds one (GitHub issue 308 on
+ wildorigins/wildos); stock Qt ignores it. A page range prints exactly the
+ pages the preview shows: it is laid out from the first page and the pages
+ left out are drawn into nothing, where before printing started at a
+ guessed first line and a range with gaps printed everything between.
+Author: Wild OS Developers <dev@wildos.io>
+Forwarded: not-needed
+
+--- a/src/printing/kateprinter.cpp
++++ b/src/printing/kateprinter.cpp
+@@ -22,6 +22,7 @@
+ #include <QPageLayout>
+ #include <QPrintDialog>
+ #include <QPrintPreviewDialog>
++#include <QPrintPreviewWidget>
+ #include <QPrinter>
+ 
+ #include "printconfigwidgets.h"
+@@ -89,6 +90,45 @@ bool KatePrinterPrivate::print(QPrinter *printer)
+ 
+     printDialog->setOption(QAbstractPrintDialog::PrintPageRange, true);
+ 
++    // configure the painter from the dialog's tabs
++    const auto configure = [&] {
++        m_painter.setPrintGuide(kpts->printGuide());
++        m_painter.setPrintLineNumbers(kpts->printLineNumbers());
++        m_painter.setDontPrintFoldedCode(kpts->dontPrintFoldedCode());
++
++        m_painter.setColorScheme(kpl->colorScheme());
++        m_painter.setTextFont(kpl->textFont());
++        m_painter.setUseBackground(kpl->useBackground());
++        m_painter.setUseBox(kpl->useBox());
++        m_painter.setBoxMargin(kpl->boxMargin());
++        m_painter.setBoxWidth(kpl->boxWidth());
++        m_painter.setBoxColor(kpl->boxColor());
++
++        m_painter.setHeadersFont(kphf->font());
++
++        m_painter.setUseHeader(kphf->useHeader());
++        m_painter.setHeaderBackground(kphf->headerBackground());
++        m_painter.setHeaderForeground(kphf->headerForeground());
++        m_painter.setUseHeaderBackground(kphf->useHeaderBackground());
++        m_painter.setHeaderFormat(kphf->headerFormat());
++
++        m_painter.setUseFooter(kphf->useFooter());
++        m_painter.setFooterBackground(kphf->footerBackground());
++        m_painter.setFooterForeground(kphf->footerForeground());
++        m_painter.setUseFooterBackground(kphf->useFooterBackground());
++        m_painter.setFooterFormat(kphf->footerFormat());
++    };
++
++    // Wild OS's Qt shows the pages beside the print choices when the dialog
++    // carries this hidden preview widget to draw them; stock Qt ignores it.
++    auto *pages = new QPrintPreviewWidget(printer, printDialog);
++    pages->setObjectName(QStringLiteral("wildos-print-preview"));
++    pages->hide();
++    connect(pages, &QPrintPreviewWidget::paintRequested, this, [&](QPrinter *preview) {
++        configure();
++        m_painter.paint(preview);
++    });
++
+     const int dlgCode = printDialog->exec();
+     if (dlgCode != QDialog::Accepted || !printDialog) {
+         delete printDialog;
+@@ -97,32 +137,7 @@ bool KatePrinterPrivate::print(QPrinter *printer)
+ 
+     writeSettings(printer);
+ 
+-    // configure the painter
+-    m_painter.setPrintGuide(kpts->printGuide());
+-    m_painter.setPrintLineNumbers(kpts->printLineNumbers());
+-    m_painter.setDontPrintFoldedCode(kpts->dontPrintFoldedCode());
+-
+-    m_painter.setColorScheme(kpl->colorScheme());
+-    m_painter.setTextFont(kpl->textFont());
+-    m_painter.setUseBackground(kpl->useBackground());
+-    m_painter.setUseBox(kpl->useBox());
+-    m_painter.setBoxMargin(kpl->boxMargin());
+-    m_painter.setBoxWidth(kpl->boxWidth());
+-    m_painter.setBoxColor(kpl->boxColor());
+-
+-    m_painter.setHeadersFont(kphf->font());
+-
+-    m_painter.setUseHeader(kphf->useHeader());
+-    m_painter.setHeaderBackground(kphf->headerBackground());
+-    m_painter.setHeaderForeground(kphf->headerForeground());
+-    m_painter.setUseHeaderBackground(kphf->useHeaderBackground());
+-    m_painter.setHeaderFormat(kphf->headerFormat());
+-
+-    m_painter.setUseFooter(kphf->useFooter());
+-    m_painter.setFooterBackground(kphf->footerBackground());
+-    m_painter.setFooterForeground(kphf->footerForeground());
+-    m_painter.setUseFooterBackground(kphf->useFooterBackground());
+-    m_painter.setFooterFormat(kphf->footerFormat());
++    configure();
+ 
+     delete printDialog;
+     m_painter.paint(printer);
+--- a/src/printing/printpainter.cpp
++++ b/src/printing/printpainter.cpp
+@@ -22,6 +22,7 @@
+ #include <KUser>
+ 
+ #include <QPainter>
++#include <QPicture>
+ #include <QPrinter>
+ 
+ using namespace KatePrinter;
+@@ -175,11 +176,37 @@ void PrintPainter::paint(QPrinter *printer) const
+ 
+     configure(printer, pl);
+ 
++    // A page range, like "1, 3" from Wild OS's print dialog when saving a
++    // PDF, is laid out from the first page as when printing all of them, and
++    // the pages left out are drawn into nothing. Starting at a guessed first
++    // line instead put long lines and gaps in the range on the wrong page,
++    // so the pages printed weren't those the preview showed.
++    const QPageRanges ranges = printer->pageRanges();
++    QPicture discard;
++    QPainter skipped;
++    bool printed = false;
++    const auto startPage = [&](uint page) -> QPainter * {
++        if (skipped.isActive()) {
++            skipped.end();
++        }
++        if (!ranges.isEmpty() && !ranges.contains(int(page))) {
++            skipped.begin(&discard);
++            return &skipped;
++        }
++        if (printed) {
++            printer->newPage();
++            painter.resetTransform();
++        }
++        printed = true;
++        return &painter;
++    };
++
+     uint lineCount = pl.firstline;
+     uint y = 0;
+-    uint currentPage = (printer->fromPage() == 0) ? 1 : printer->fromPage();
++    uint currentPage = (!ranges.isEmpty() || printer->fromPage() == 0) ? 1 : printer->fromPage();
+     bool pageStarted = true;
+     uint remainder = 0;
++    QPainter *target = startPage(currentPage);
+ 
+     auto &f = m_renderer->folding();
+ 
+@@ -189,28 +216,27 @@ void PrintPainter::paint(QPrinter *printer) const
+             if ((int)currentPage == printer->toPage()) { // we've reached the page break of last page to be printed
+                 break;
+             }
+-            printer->newPage();
+-            painter.resetTransform();
+             currentPage++;
++            target = startPage(currentPage);
+             pageStarted = true;
+             y = 0;
+         }
+ 
+         if (pageStarted) {
+             qCDebug(LOG_KTE) << "Starting new page," << lineCount << "lines up to now.";
+-            paintNewPage(painter, currentPage, y, pl);
++            paintNewPage(*target, currentPage, y, pl);
+             pageStarted = false;
+-            painter.translate(pl.xstart, y);
++            target->translate(pl.xstart, y);
+         }
+ 
+         const bool skipLine = m_dontPrintFoldedCode && !f.isLineVisible(lineCount);
+ 
+         if (!skipLine && m_printLineNumbers /*&& ! startCol*/) { // don't repeat!
+-            paintLineNumber(painter, lineCount, pl);
++            paintLineNumber(*target, lineCount, pl);
+         }
+ 
+         if (!skipLine) {
+-            paintLine(painter, lineCount, y, remainder, pl);
++            paintLine(*target, lineCount, y, remainder, pl);
+         }
+ 
+         if (!remainder) {
+@@ -218,6 +244,9 @@ void PrintPainter::paint(QPrinter *printer) const
+         }
+     }
+ 
++    if (skipped.isActive()) {
++        skipped.end();
++    }
+     painter.end();
+ }
+ 
+@@ -351,7 +380,7 @@ void PrintPainter::configure(const QPrinter *printer, PageLayout &pl) const
+ 
+     const int linesPerPage = pageHeight / m_fontHeight;
+ 
+-    if (printer->fromPage() > 0) {
++    if (printer->fromPage() > 0 && printer->pageRanges().isEmpty()) {
+         pl.firstline = (printer->fromPage() - 1) * linesPerPage;
+     }
+ 

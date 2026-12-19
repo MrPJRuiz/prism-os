@@ -179,6 +179,14 @@
             <source>More sizes</source>
             <translation>Rohkem suurusi</translation>
         </message>
+        <message>
+            <source>Current page</source>
+            <translation>Praegune lehekülg</translation>
+        </message>
+        <message>
+            <source>Selection</source>
+            <translation>Valik</translation>
+        </message>
     </context>
     <context>
         <name>SearchField</name>

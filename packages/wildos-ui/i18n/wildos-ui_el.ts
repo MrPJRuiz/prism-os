@@ -179,6 +179,14 @@
             <source>More sizes</source>
             <translation>Περισσότερα μεγέθη</translation>
         </message>
+        <message>
+            <source>Current page</source>
+            <translation>Τρέχουσα σελίδα</translation>
+        </message>
+        <message>
+            <source>Selection</source>
+            <translation>Επιλογή</translation>
+        </message>
     </context>
     <context>
         <name>SearchField</name>

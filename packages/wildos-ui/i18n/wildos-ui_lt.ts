@@ -181,6 +181,14 @@
             <source>More sizes</source>
             <translation>Daugiau dydžių</translation>
         </message>
+        <message>
+            <source>Current page</source>
+            <translation>Dabartinis puslapis</translation>
+        </message>
+        <message>
+            <source>Selection</source>
+            <translation>Pažymėta sritis</translation>
+        </message>
     </context>
     <context>
         <name>SearchField</name>

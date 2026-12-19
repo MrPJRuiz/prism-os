@@ -179,6 +179,14 @@
             <source>More sizes</source>
             <translation>Higit pang laki</translation>
         </message>
+        <message>
+            <source>Current page</source>
+            <translation>Kasalukuyang pahina</translation>
+        </message>
+        <message>
+            <source>Selection</source>
+            <translation>Pinili</translation>
+        </message>
     </context>
     <context>
         <name>SearchField</name>

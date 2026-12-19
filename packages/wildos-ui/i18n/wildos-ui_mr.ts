@@ -179,6 +179,14 @@
             <source>More sizes</source>
             <translation>आणखी आकार</translation>
         </message>
+        <message>
+            <source>Current page</source>
+            <translation>सध्याचे पृष्ठ</translation>
+        </message>
+        <message>
+            <source>Selection</source>
+            <translation>निवड</translation>
+        </message>
     </context>
     <context>
         <name>SearchField</name>

@@ -177,6 +177,14 @@
             <source>More sizes</source>
             <translation>기타 크기</translation>
         </message>
+        <message>
+            <source>Current page</source>
+            <translation>현재 페이지</translation>
+        </message>
+        <message>
+            <source>Selection</source>
+            <translation>선택 영역</translation>
+        </message>
     </context>
     <context>
         <name>SearchField</name>

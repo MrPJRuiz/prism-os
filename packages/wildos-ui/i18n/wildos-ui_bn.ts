@@ -179,6 +179,14 @@
             <source>More sizes</source>
             <translation>আরও আকার</translation>
         </message>
+        <message>
+            <source>Current page</source>
+            <translation>বর্তমান পৃষ্ঠা</translation>
+        </message>
+        <message>
+            <source>Selection</source>
+            <translation>নির্বাচন</translation>
+        </message>
     </context>
     <context>
         <name>SearchField</name>

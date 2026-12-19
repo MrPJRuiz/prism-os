@@ -177,6 +177,14 @@
             <source>More sizes</source>
             <translation>Khổ khác</translation>
         </message>
+        <message>
+            <source>Current page</source>
+            <translation>Trang hiện tại</translation>
+        </message>
+        <message>
+            <source>Selection</source>
+            <translation>Vùng chọn</translation>
+        </message>
     </context>
     <context>
         <name>SearchField</name>

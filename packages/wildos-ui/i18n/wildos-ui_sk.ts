@@ -181,6 +181,14 @@
             <source>More sizes</source>
             <translation>Ďalšie veľkosti</translation>
         </message>
+        <message>
+            <source>Current page</source>
+            <translation>Aktuálna strana</translation>
+        </message>
+        <message>
+            <source>Selection</source>
+            <translation>Výber</translation>
+        </message>
     </context>
     <context>
         <name>SearchField</name>

@@ -177,6 +177,14 @@
             <source>More sizes</source>
             <translation>Lagi saiz</translation>
         </message>
+        <message>
+            <source>Current page</source>
+            <translation>Halaman semasa</translation>
+        </message>
+        <message>
+            <source>Selection</source>
+            <translation>Pilihan</translation>
+        </message>
     </context>
     <context>
         <name>SearchField</name>

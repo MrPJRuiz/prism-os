@@ -177,6 +177,14 @@
             <source>More sizes</source>
             <translation>További méretek</translation>
         </message>
+        <message>
+            <source>Current page</source>
+            <translation>Aktuális oldal</translation>
+        </message>
+        <message>
+            <source>Selection</source>
+            <translation>Kijelölés</translation>
+        </message>
     </context>
     <context>
         <name>SearchField</name>

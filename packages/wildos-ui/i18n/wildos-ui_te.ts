@@ -179,6 +179,14 @@
             <source>More sizes</source>
             <translation>మరిన్ని పరిమాణాలు</translation>
         </message>
+        <message>
+            <source>Current page</source>
+            <translation>ప్రస్తుత పేజీ</translation>
+        </message>
+        <message>
+            <source>Selection</source>
+            <translation>ఎంపిక</translation>
+        </message>
     </context>
     <context>
         <name>SearchField</name>

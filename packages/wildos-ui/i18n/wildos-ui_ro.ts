@@ -181,6 +181,14 @@
             <source>More sizes</source>
             <translation>Mai multe dimensiuni</translation>
         </message>
+        <message>
+            <source>Current page</source>
+            <translation>Pagina curentă</translation>
+        </message>
+        <message>
+            <source>Selection</source>
+            <translation>Selecția</translation>
+        </message>
     </context>
     <context>
         <name>SearchField</name>

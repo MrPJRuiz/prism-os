@@ -179,6 +179,14 @@
             <source>More sizes</source>
             <translation>Lisää kokoja</translation>
         </message>
+        <message>
+            <source>Current page</source>
+            <translation>Nykyinen sivu</translation>
+        </message>
+        <message>
+            <source>Selection</source>
+            <translation>Valinta</translation>
+        </message>
     </context>
     <context>
         <name>SearchField</name>

@@ -179,6 +179,14 @@
             <source>More sizes</source>
             <translation>கூடுதல் அளவுகள்</translation>
         </message>
+        <message>
+            <source>Current page</source>
+            <translation>தற்போதைய பக்கம்</translation>
+        </message>
+        <message>
+            <source>Selection</source>
+            <translation>தேர்வு</translation>
+        </message>
     </context>
     <context>
         <name>SearchField</name>

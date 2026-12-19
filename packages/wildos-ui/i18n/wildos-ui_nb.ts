@@ -179,6 +179,14 @@
             <source>More sizes</source>
             <translation>Flere størrelser</translation>
         </message>
+        <message>
+            <source>Current page</source>
+            <translation>Gjeldende side</translation>
+        </message>
+        <message>
+            <source>Selection</source>
+            <translation>Merket område</translation>
+        </message>
     </context>
     <context>
         <name>SearchField</name>

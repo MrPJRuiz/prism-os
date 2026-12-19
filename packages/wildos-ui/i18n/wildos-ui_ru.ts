@@ -181,6 +181,14 @@
             <source>More sizes</source>
             <translation>Другие размеры</translation>
         </message>
+        <message>
+            <source>Current page</source>
+            <translation>Текущая страница</translation>
+        </message>
+        <message>
+            <source>Selection</source>
+            <translation>Выделенный фрагмент</translation>
+        </message>
     </context>
     <context>
         <name>SearchField</name>
