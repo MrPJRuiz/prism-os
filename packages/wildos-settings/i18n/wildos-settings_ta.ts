@@ -7206,14 +7206,6 @@
             <translation>அடுத்த மறுதொடக்கத்தில் இன்னும் ஒரு படி</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot இயக்கத்தில் உள்ளது, எனவே NVIDIA இயக்கியில் கையொப்பமிட்ட விசையை உங்கள் கணினி நம்ப வேண்டும். அது மறுதொடக்கம் செய்யும்போது, Wild OS க்கு முன் ஒரு நீலத் திரை தோன்றும். தொடர ஏதேனும் ஒரு விசையை அழுத்தி, Enroll MOK, Continue மற்றும் Yes ஐத் தேர்ந்தெடுத்து, இந்தக் குறியீட்டைத் தட்டச்சு செய்து Enter ஐ அழுத்தி, பின்னர் Reboot ஐத் தேர்ந்தெடுக்கவும்.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with basic graphics until the key is enrolled. Install again from here to get a new code.</source>
-            <translation>நீங்கள் தட்டச்சு செய்யும்போது திரையில் எதுவும் தோன்றாது. நீலத் திரை கடந்துவிட்டால், விசை பதிவு செய்யப்படும் வரை Wild OS அடிப்படை வரைகலையுடன் தொடங்கும். புதிய குறியீட்டைப் பெற இங்கிருந்து மீண்டும் நிறுவவும்.</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>முடிக்க மறுதொடக்கம் செய்</translation>
         </message>
@@ -7324,6 +7316,14 @@
         <message>
             <source>NVIDIA's drivers, straight from NVIDIA. Choose the version below: only the ones that support this card are listed. Updates within it come with Wild OS's.</source>
             <translation>NVIDIA இயக்கிகள், நேரடியாக NVIDIA இடமிருந்து. கீழே பதிப்பைத் தேர்ந்தெடுக்கவும்: இந்த அட்டையை ஆதரிப்பவை மட்டுமே பட்டியலிடப்பட்டுள்ளன. அதற்குள் வரும் புதுப்பிப்புகள் Wild OS புதுப்பிப்புகளுடன் வரும்.</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

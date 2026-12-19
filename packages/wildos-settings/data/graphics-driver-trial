@@ -20,6 +20,11 @@ STATE=/var/lib/wildos/graphics-driver
 TRIAL=$STATE/trial
 LOGS=/var/log/wildos/graphics-driver
 SYSCTL=/etc/sysctl.d/30_security-misc_ptrace-disable.conf
+# Left by graphics-driver-fallback when NVIDIA's driver could not load at
+# this start-up (Secure Boot key not approved yet) and the open driver drew
+# instead. Such a start-up says nothing about NVIDIA's driver, so it is
+# neither counted nor passed: the trial waits for a start-up it runs on.
+FALLBACK=/run/wildos/graphics-fallback
 WAIT=90
 
 uptime_s() { cut -d. -f1 /proc/uptime; }
@@ -168,6 +173,7 @@ go_back() {
 }
 
 [ -e "$TRIAL" ] || exit 0
+[ -e "$FALLBACK" ] && exit 0
 
 case "${1:-}" in
 early)

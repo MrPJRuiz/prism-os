@@ -1,3 +1,16 @@
+wildos-settings (0.1.270) trixie; urgency=medium
+
+  * When NVIDIA's driver cannot load at start-up (#339), most often because
+    the blue Secure Boot screen asking to trust its key timed out, Wild OS
+    now starts on the open driver instead of a frozen boot animation, asks
+    the firmware for the key again with the same code, and says at sign-in
+    what to press at the next restart. Settings > Graphics driver keeps
+    showing the code until the key is trusted, and such a start-up no
+    longer counts against the driver's trial, which used to take NVIDIA's
+    driver out.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 18:18:33 +0000
+
 wildos-settings (0.1.269) trixie; urgency=medium
 
   * Settings > Updates finds Flatpak app updates as well as system ones

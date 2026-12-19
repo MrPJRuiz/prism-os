@@ -7202,14 +7202,6 @@
             <translation>다시 시작할 때 한 단계 더 필요합니다</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>보안 부팅이 켜져 있어서 PC에서 NVIDIA 드라이버에 서명한 키를 신뢰해야 합니다. 다시 시작하면 Wild OS보다 먼저 파란 화면이 나타납니다. 아무 키나 눌러 계속한 다음 Enroll MOK, Continue, Yes를 차례로 선택하고 이 코드를 입력한 후 Enter 키를 누르고 Reboot를 선택하세요.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with basic graphics until the key is enrolled. Install again from here to get a new code.</source>
-            <translation>입력해도 화면에는 아무것도 표시되지 않습니다. 파란 화면을 놓치면 키를 등록할 때까지 Wild OS가 기본 그래픽으로 시작됩니다. 새 코드를 받으려면 여기에서 다시 설치하세요.</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>다시 시작하여 완료</translation>
         </message>
@@ -7320,6 +7312,14 @@
         <message>
             <source>NVIDIA's drivers, straight from NVIDIA. Choose the version below: only the ones that support this card are listed. Updates within it come with Wild OS's.</source>
             <translation>NVIDIA에서 직접 제공하는 드라이버입니다. 아래에서 버전을 선택하세요. 이 카드를 지원하는 버전만 표시됩니다. 같은 버전 안의 업데이트는 Wild OS 업데이트와 함께 제공됩니다.</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

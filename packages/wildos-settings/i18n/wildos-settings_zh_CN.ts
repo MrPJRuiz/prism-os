@@ -7202,14 +7202,6 @@
             <translation>下次重启时还需一步</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>安全启动已开启，因此你的电脑需要信任为 NVIDIA 驱动程序签名的密钥。重启时，Wild OS 之前会出现蓝屏。按任意键继续，然后依次选择 Enroll MOK、Continue 和 Yes，输入此代码并按 Enter，然后选择 Reboot。</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with basic graphics until the key is enrolled. Install again from here to get a new code.</source>
-            <translation>输入时屏幕上不会显示任何内容。如果错过了蓝屏，Wild OS 会使用基本图形启动，直到密钥注册完成。可从此处再次安装以获取新代码。</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>重启以完成</translation>
         </message>
@@ -7320,6 +7312,14 @@
         <message>
             <source>NVIDIA's drivers, straight from NVIDIA. Choose the version below: only the ones that support this card are listed. Updates within it come with Wild OS's.</source>
             <translation>直接来自 NVIDIA 的驱动程序。请在下方选择版本，只列出支持这块显卡的版本。同一版本内的更新会随 Wild OS 的更新一起提供。</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

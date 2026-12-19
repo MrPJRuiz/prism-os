@@ -55,6 +55,21 @@ gpu_modules() {
     if [[ $nvidia_running ]] && ! nvidia_own && [[ " ${mods[*]} " != *" nouveau "* ]]; then
         mods+=(nouveau)
     fi
+    # An NVIDIA card with no driver at all while the image is built: NVIDIA's
+    # module was refused at this start-up (Secure Boot had not been told to
+    # trust its key), and the graphics driver trial took NVIDIA's driver out
+    # and rebuilt the image right then. nouveau was left out, so every
+    # boot screen after was drawn on the firmware's own blurry screen (#339).
+    local dev
+    if ! nvidia_own && [[ " ${mods[*]} " != *" nouveau "* ]]; then
+        for dev in /sys/bus/pci/devices/*; do
+            [[ $(cat "$dev/vendor" 2>/dev/null) == 0x10de ]] || continue
+            [[ $(cat "$dev/class" 2>/dev/null) == 0x03* ]] || continue
+            [[ -e $dev/driver ]] && continue
+            mods+=(nouveau)
+            break
+        done
+    fi
     echo "${mods[*]}"
 }
 

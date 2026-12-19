@@ -8,7 +8,7 @@ Documentation=file:///usr/libexec/wildos/graphics-driver-trial
 ConditionPathExists=/var/lib/wildos/graphics-driver/trial
 ConditionKernelCommandLine=!wildos.mode=recovery
 ConditionKernelCommandLine=!wildos.snapshot
-After=systemd-logind.service local-fs.target
+After=systemd-logind.service local-fs.target wildos-graphics-driver-fallback.service
 Before=display-manager.service
 
 [Service]

@@ -7202,14 +7202,6 @@
             <translation>下次重新啟動時還有一個步驟</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>安全開機已開啟，因此您的電腦需要信任簽署 NVIDIA 驅動程式的金鑰。重新啟動時，Wild OS 之前會出現藍色畫面。按任意鍵繼續，然後依序選擇 Enroll MOK、Continue 和 Yes，輸入這組代碼並按 Enter，再選擇 Reboot。</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with basic graphics until the key is enrolled. Install again from here to get a new code.</source>
-            <translation>輸入時畫面上不會顯示任何內容。如果藍色畫面一閃而過，在金鑰註冊完成之前，Wild OS 會以基本圖形啟動。請從這裡再次安裝以取得新的代碼。</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>重新啟動以完成</translation>
         </message>
@@ -7320,6 +7312,14 @@
         <message>
             <source>NVIDIA's drivers, straight from NVIDIA. Choose the version below: only the ones that support this card are listed. Updates within it come with Wild OS's.</source>
             <translation>直接來自 NVIDIA 的驅動程式。請在下方選擇版本，只列出支援這張卡的版本。同一版本內的更新會隨 Wild OS 的更新一起提供。</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

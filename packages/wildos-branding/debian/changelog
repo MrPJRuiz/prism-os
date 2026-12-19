@@ -1,3 +1,13 @@
+wildos-branding (0.1.253) trixie; urgency=medium
+
+  * The start-up menu and boot animation stay sharp after a start-up where
+    no graphics driver loaded (#339). The menu kept the firmware's low
+    resolution and the start-up image left the open NVIDIA driver out, so
+    both looked blurry until the next update; now the menu keeps its last
+    good resolution and the image keeps the open driver for the card.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 18:18:33 +0000
+
 wildos-branding (0.1.252) trixie; urgency=medium
 
   * The taskbar's Updates icon counts Flatpak app updates with the system

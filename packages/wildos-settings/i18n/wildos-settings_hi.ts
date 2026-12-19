@@ -7206,14 +7206,6 @@
             <translation>अगले पुनः आरंभ पर एक और चरण</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot चालू है, इसलिए आपके PC को उस कुंजी पर भरोसा करना होगा जिसने NVIDIA के ड्राइवर पर हस्ताक्षर किए। पुनः आरंभ होने पर Wild OS से पहले एक नीली स्क्रीन आती है। जारी रखने के लिए कोई कुंजी दबाएँ, फिर Enroll MOK, Continue और Yes चुनें, यह कोड टाइप करके Enter दबाएँ, फिर Reboot चुनें।</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with basic graphics until the key is enrolled. Install again from here to get a new code.</source>
-            <translation>टाइप करते समय स्क्रीन पर कुछ नहीं दिखता। नीली स्क्रीन निकल जाए तो कुंजी दर्ज होने तक Wild OS बेसिक ग्राफ़िक्स के साथ शुरू होता है। नया कोड पाने के लिए यहाँ से फिर इंस्टॉल करें।</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>पूरा करने के लिए पुनः आरंभ करें</translation>
         </message>
@@ -7324,6 +7316,14 @@
         <message>
             <source>NVIDIA's drivers, straight from NVIDIA. Choose the version below: only the ones that support this card are listed. Updates within it come with Wild OS's.</source>
             <translation>NVIDIA के ड्राइवर, सीधे NVIDIA से। नीचे से संस्करण चुनें: केवल वही सूचीबद्ध हैं जो इस कार्ड को सपोर्ट करते हैं। इसके भीतर के अपडेट Wild OS के अपडेट के साथ आते हैं।</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

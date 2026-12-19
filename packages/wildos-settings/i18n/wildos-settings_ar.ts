@@ -7222,14 +7222,6 @@
             <translation>خطوة أخرى عند إعادة التشغيل التالية</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>التمهيد الآمن قيد التشغيل، لذا يجب أن يثق كمبيوترك بالمفتاح الذي وقّع برنامج تشغيل NVIDIA. عند إعادة التشغيل، تظهر شاشة زرقاء قبل Wild OS. اضغط أي مفتاح للمتابعة، ثم اختر Enroll MOK ثم Continue ثم Yes، واكتب هذا الرمز واضغط Enter، ثم اختر Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with basic graphics until the key is enrolled. Install again from here to get a new code.</source>
-            <translation>لا يظهر شيء على الشاشة أثناء كتابته. إذا مرّت الشاشة الزرقاء، يبدأ Wild OS برسومات أساسية إلى أن يُسجَّل المفتاح. ثبّت مجددًا من هنا للحصول على رمز جديد.</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>أعد التشغيل للإنهاء</translation>
         </message>
@@ -7340,6 +7332,14 @@
         <message>
             <source>NVIDIA's drivers, straight from NVIDIA. Choose the version below: only the ones that support this card are listed. Updates within it come with Wild OS's.</source>
             <translation>برامج تشغيل NVIDIA، مباشرة من NVIDIA. اختر الإصدار أدناه: تظهر فقط الإصدارات التي تدعم هذه البطاقة. تصل التحديثات ضمنه مع تحديثات Wild OS.</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

@@ -64,6 +64,8 @@ TMPFILES=/etc/tmpfiles.d/wildos-nvidia.conf
 UDEV=/etc/udev/rules.d/60-wildos-nvidia.rules
 UNIT=/etc/systemd/system/wildos-nvidia-drm.service
 UNIT_WANTS=/etc/systemd/system/sysinit.target.wants/wildos-nvidia-drm.service
+# The code the firmware asks for to trust this PC's key, until it does.
+CODE_FILE=$STATE/enrol-code
 NVMODPROBE=/usr/bin/nvidia-modprobe
 HARDEN=/etc/permission-hardener.d/40_wildos-nvidia.conf
 # The same name as security-misc's file in /usr/lib/sysctl.d, which this
@@ -377,6 +379,7 @@ remove_nvidia() {
     [ -z "${leftover% }" ] || log "remove: still installed: $leftover"
     rm -f "$MODPROBE" "$TMPFILES" "$UDEV" "$UNIT" "$UNIT_WANTS" "$STATE/trial"
     rm -f "$HARDEN" "$OWN_SOURCES" "$OWN_PREF" "$STATE/build"
+    rm -f "$CODE_FILE"
     dpkg-statoverride --remove "$NVMODPROBE" >/dev/null 2>&1 || true
     if grep -qs "graphics driver trial" "$SYSCTL"; then
         rm -f "$SYSCTL"
@@ -813,14 +816,21 @@ nvidia | nvidia-own)
     if ! secure_boot; then
         hint 4 sb-off
     elif [ -f "$MOK_PUB" ] && mokutil --test-key "$MOK_PUB" 2>/dev/null | grep -q "already enrolled"; then
+        rm -f "$CODE_FILE"
         hint 4 sb-trusted
     elif [ -f "$MOK_PUB" ]; then
         step "Preparing Secure Boot"
         # Eight digits: typed once into the firmware's own screen, which
-        # shows nothing as you type.
+        # shows nothing as you type. Kept until the key is trusted, so
+        # Settings and the notice at sign-in can show it again, and the
+        # request is made again with it at each start-up the blue screen
+        # went by (graphics-driver-fallback).
         code=$(od -An -N4 -tu4 /dev/urandom | tr -d ' ' | cut -c1-8)
         while [ "${#code}" -lt 8 ]; do code="${code}0"; done
+        mokutil --revoke-import >/dev/null 2>&1 || true
         printf '%s\n%s\n' "$code" "$code" | mokutil --import "$MOK_PUB" >/dev/null 2>&1
+        printf '%s\n' "$code" > "$CODE_FILE"
+        chmod 644 "$CODE_FILE"
         ENROL_CODE=$code
         say "code $code"
         hint 4 sb-code

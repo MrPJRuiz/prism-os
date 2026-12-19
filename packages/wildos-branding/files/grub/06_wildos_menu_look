@@ -34,10 +34,21 @@ done
 # not tiny. A built-in panel wins over an external screen, as it is the one
 # the firmware draws on. GRUB skips a mode the firmware doesn't offer and
 # goes on down GRUB_GFXMODE.
+#
+# Only a graphics card's own driver knows the screen. With none loaded (the
+# firmware's screen alone, simpledrm, as when NVIDIA's module was refused
+# under Secure Boot) the one mode listed is whatever the firmware picked, and
+# writing the menu then made the menu and the boot screen blurry from then on
+# (#339). Then the choice the last menu made is kept.
 native_mode() {
     for want in eDP LVDS DSI ""; do
         for dir in /sys/class/drm/card*-"$want"*; do
             [ -r "$dir/status" ] && [ -r "$dir/modes" ] || continue
+            card=${dir##*/}
+            case $(readlink -f "${dir%/*}/${card%%-*}/device/subsystem" 2>/dev/null) in
+            */pci) ;;
+            *) continue ;;
+            esac
             [ "$(cat "$dir/status")" = connected ] || continue
             mode=$(head -n 1 "$dir/modes")
             case $mode in
@@ -48,6 +59,12 @@ native_mode() {
 }
 mode=$(native_mode 2>/dev/null || true)
 native=$mode
+kept=
+if [ -z "$native" ] && [ -r /boot/grub/grub.cfg ]; then
+    kept=$(sed -n '/^### BEGIN .*06_wildos_menu_look/,/^### END/s/^[[:space:]]*set gfxmode=\([0-9][0-9x,a-z]*\)$/\1/p' \
+        /boot/grub/grub.cfg | head -n 1)
+    [ -n "$kept" ] && GRUB_GFXMODE=$kept
+fi
 if [ -n "$mode" ]; then
     width=${mode%x*}
     height=${mode#*x}
@@ -76,7 +93,10 @@ fi
 # that mode is what efi-framebuffer shows at the next start, so the menu
 # written last time decides too while the screen is the same one.
 fw=/sys/bus/platform/devices/efi-framebuffer.0
-if [ -n "$native" ] && grep -qx "set wildos_gfxpayload=$native,keep" /boot/grub/grub.cfg 2>/dev/null; then
+if [ -n "$kept" ]; then
+    grep -m 1 -x 'set wildos_gfxpayload=[0-9]*x[0-9]*,keep' /boot/grub/grub.cfg 2>/dev/null &&
+        echo "export wildos_gfxpayload"
+elif [ -n "$native" ] && grep -qx "set wildos_gfxpayload=$native,keep" /boot/grub/grub.cfg 2>/dev/null; then
     echo "set wildos_gfxpayload=$native,keep"
     echo "export wildos_gfxpayload"
 elif [ -n "$native" ] && [ -r "$fw/width" ] && [ -r "$fw/height" ]; then
