@@ -910,12 +910,30 @@ def root_device(root="/"):
     return re.sub(r"\[.*\]$", "", src)
 
 
-def fstab_has(root, mountpoint):
+def fstab_device(root, mountpoint):
+    """The device fstab mounts at `mountpoint`, as a path, or None."""
     for line in read_lines(os.path.join(root, "etc/fstab")):
         f = line.split()
         if len(f) >= 2 and not f[0].startswith("#") and f[1] == mountpoint:
-            return True
-    return False
+            for tag, where in (("UUID=", "by-uuid"), ("PARTUUID=", "by-partuuid"), ("LABEL=", "by-label")):
+                if f[0].startswith(tag):
+                    return f"/dev/disk/{where}/{f[0][len(tag):]}"
+            return f[0]
+    return None
+
+
+def fstab_has(root, mountpoint):
+    return fstab_device(root, mountpoint) is not None
+
+
+def mount_fstype(mountpoint, mounts="/proc/self/mounts"):
+    """The type of what is mounted on top at `mountpoint`, or None."""
+    found = None
+    for line in read_lines(mounts):
+        f = line.split()
+        if len(f) >= 3 and f[1] == mountpoint:
+            found = f[2]
+    return found
 
 
 def restore_boot(src, boot_dir):
@@ -1004,13 +1022,44 @@ def go_back_from_preview(pid, hold):
     """
     top = os.path.join(RUN, "top")
     mount_top(root_device(PREVIEW_LOWER), top)
+    boot_mnt = os.path.join(RUN, "boot")
+    mounted_boot = False
     try:
-        # /boot is its own partition on most PCs; where it is not, it is a
-        # folder of the system that is about to be put in place.
-        boot_dir = "/boot" if os.path.ismount("/boot") else os.path.join(top, "@", "boot")
+        boot_dir, device = preview_boot(top)
+        if device:
+            os.makedirs(boot_mnt, exist_ok=True)
+            # The partition is already mounted read-only under that
+            # layer, and a second mount shares its read-only state until it
+            # is mounted again read-write.
+            run(["mount", device, boot_mnt], stderr=subprocess.DEVNULL)
+            mounted_boot = True
+            run(["mount", "-o", "remount,rw", boot_mnt])
+            boot_dir = boot_mnt
         offline_restore(pid, None, top, boot_dir, hold)
     finally:
+        if mounted_boot:
+            run(["sync"], check=False)
+            run(["umount", boot_mnt], check=False)
         run(["umount", top], check=False)
+
+
+def preview_boot(top, mounts="/proc/self/mounts", running="/"):
+    """Where keeping a restore point that is being tried writes its /boot:
+    (folder, None), or (None, device) for the /boot partition to mount.
+
+    The /boot seen while trying a point is not the disk's. Kicksecure's
+    grub-live lays a layer in memory over it, as over /, so a /boot put back
+    there was gone at the restart: the system went back, its kernels and
+    start-up menu stayed those of the newer one. The partition is mounted
+    again on its own instead. Where /boot is no partition, it is a folder of
+    the system about to be put in place."""
+    # The system about to be replaced has the fstab that matches the disk.
+    device = fstab_device(os.path.join(top, "@"), "/boot") or fstab_device(running, "/boot")
+    if device:
+        return None, device
+    if mount_fstype("/boot", mounts) not in (None, "overlay"):
+        return "/boot", None
+    return os.path.join(top, "@", "boot"), None
 
 
 def go_back(pid, hold):
