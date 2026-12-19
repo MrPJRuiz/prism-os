@@ -1,3 +1,11 @@
+wildos-desktop-view (0.1.36) trixie; urgency=medium
+
+  * Stray Windows stream files such as Thumbs.db:encryptable no longer show
+    on the desktop (#304). Windows keeps them inside another file; Windows
+    mode once kept them as files of their own.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 09:44:57 +0000
+
 wildos-desktop-view (0.1.35) trixie; urgency=medium
 
   * A web address dragged from Brave, Firefox or another browser onto

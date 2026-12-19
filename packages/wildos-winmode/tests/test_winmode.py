@@ -848,6 +848,18 @@ class RecycleBinOnShare(unittest.TestCase):
                 self.assertTrue(paths.trash_item(src, os.path.join(home, "Desktop", "a.txt"), None, trash))
             self.assertEqual(sorted(os.listdir(os.path.join(trash, "files"))), ["a.2.txt", "a.txt"])
 
+    def test_windows_clutter_is_added_to_what_the_folder_hides(self):
+        # Issue 304: Explorer's Thumbs.db:encryptable showed on the desktop.
+        with tempfile.TemporaryDirectory() as home:
+            desktop = os.path.join(home, "Desktop")
+            os.makedirs(desktop)
+            with open(os.path.join(desktop, ".hidden"), "w") as f:
+                f.write("mine.txt\nThumbs.db")
+            paths.hide_windows_clutter(desktop)
+            paths.hide_windows_clutter(desktop)
+            self.assertEqual(read(os.path.join(desktop, ".hidden")).splitlines(),
+                             ["mine.txt", "Thumbs.db", "$RECYCLE.BIN", "desktop.ini", "Thumbs.db:encryptable"])
+
     def test_only_the_known_folders(self):
         with tempfile.TemporaryDirectory() as home:
             music = os.path.join(home, "Music", "$RECYCLE.BIN")

@@ -246,11 +246,19 @@ void DesktopModel::applySystemIcons()
 // Files that belong to the system, not to the person: Windows' recycle bin
 // and folder settings in the folders shared with Windows mode, the thumbnail
 // cache, and KDE's own folder files. Like Windows' protected system files,
-// they stay out of sight even with hidden items shown.
+// they stay out of sight even with hidden items shown. So do the streams
+// Windows mode once kept as files of their own (Thumbs.db:encryptable, a
+// download's :Zone.Identifier), which on Windows are part of another file.
 static bool isSystemItem(const QString &name)
 {
     static const QStringList names = {QStringLiteral("$RECYCLE.BIN"), QStringLiteral("desktop.ini"),
                                       QStringLiteral("Thumbs.db"), QStringLiteral(".directory"), QStringLiteral(".hidden")};
+    static const QStringList streams = {QStringLiteral("encryptable"), QStringLiteral("Zone.Identifier"),
+                                        QStringLiteral("SmartScreen")};
+    const int colon = name.lastIndexOf(QLatin1Char(':'));
+    if (colon > 0 && streams.contains(name.mid(colon + 1), Qt::CaseInsensitive)) {
+        return true;
+    }
     return names.contains(name, Qt::CaseInsensitive);
 }
 

@@ -898,11 +898,12 @@ COPYRIGHT
     cp "$cached"/*.deb "$WORK/repo/"
 )
 # FreeRDP, which Windows mode's own client (wildos-rdp) is built on, from
-# trixie-backports with the patch from build/patches/freerdp3: 3.33 stopped
-# treating a link to a folder as a folder, and Windows mode's shared drive
-# (Z:) is a folder of links, so none of its folders opened in Windows.
-# Upstream's own fix; drop this once backports carries a release with it.
-# Republished +wildos1 like KIO, since its packages require each other's
+# trixie-backports with the patches from build/patches/freerdp3: the shared
+# drive (Z:) hides Linux-only files from Windows and refuses the named
+# streams that became stray files. dpkg-source only applies the appended
+# patches when the first of them applies, so a patch upstream has taken in
+# must be removed, or every one after it is silently left out.
+# Republished +wildosN like KIO, since its packages require each other's
 # exact version. Cached like Calamares.
 (
     cd "$WORK"

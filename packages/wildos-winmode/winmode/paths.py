@@ -147,9 +147,11 @@ def drive_folder(folders, data_dir, home=None, config_home=None):
 
 
 # What Windows keeps in folders it can see (its recycle bin on a redirected
-# Desktop, folder settings, thumbnail caches). Windows hides them from its
-# own users; .hidden does the same in Files and on the desktop.
-WINDOWS_CLUTTER = ("$RECYCLE.BIN", "desktop.ini", "Thumbs.db")
+# Desktop, folder settings, thumbnail caches, and the stream Explorer kept
+# as a file of its own before the shared drive refused streams). Windows
+# hides them from its own users; .hidden does the same in Files and on the
+# desktop.
+WINDOWS_CLUTTER = ("$RECYCLE.BIN", "desktop.ini", "Thumbs.db", "Thumbs.db:encryptable")
 
 
 # The shared folders Windows mode makes Windows' own known folders
