@@ -400,145 +400,145 @@
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
-            <translation type="unfinished">طباعة</translation>
+            <translation>طباعة</translation>
         </message>
         <message>
             <source>Printer</source>
-            <translation type="unfinished" />
+            <translation>طابعة</translation>
         </message>
         <message>
             <source>Copies</source>
-            <translation type="unfinished" />
+            <translation>النسخ</translation>
         </message>
         <message>
             <source>Portrait</source>
-            <translation type="unfinished" />
+            <translation>عمودي</translation>
         </message>
         <message>
             <source>Landscape</source>
-            <translation type="unfinished" />
+            <translation>أفقي</translation>
         </message>
         <message>
             <source>Orientation</source>
-            <translation type="unfinished" />
+            <translation>الاتجاه</translation>
         </message>
         <message>
             <source>All pages</source>
-            <translation type="unfinished" />
+            <translation>كل الصفحات</translation>
         </message>
         <message>
             <source>Custom range</source>
-            <translation type="unfinished" />
+            <translation>نطاق مخصص</translation>
         </message>
         <message>
             <source>Pages</source>
-            <translation type="unfinished">الصفحات</translation>
+            <translation>الصفحات</translation>
         </message>
         <message>
             <source>For example 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>على سبيل المثال 1-3, 5</translation>
         </message>
         <message>
             <source>Colour</source>
-            <translation type="unfinished" />
+            <translation>ملوّن</translation>
         </message>
         <message>
             <source>Black and white</source>
-            <translation type="unfinished" />
+            <translation>أبيض وأسود</translation>
         </message>
         <message>
             <source>Colour mode</source>
-            <translation type="unfinished" />
+            <translation>وضع الألوان</translation>
         </message>
         <message>
             <source>Paper size</source>
-            <translation type="unfinished" />
+            <translation>حجم الورق</translation>
         </message>
         <message>
             <source>Print on one side</source>
-            <translation type="unfinished" />
+            <translation>الطباعة على وجه واحد</translation>
         </message>
         <message>
             <source>Both sides, flip on long edge</source>
-            <translation type="unfinished" />
+            <translation>على الوجهين، القلب على الحافة الطويلة</translation>
         </message>
         <message>
             <source>Both sides, flip on short edge</source>
-            <translation type="unfinished" />
+            <translation>على الوجهين، القلب على الحافة القصيرة</translation>
         </message>
         <message>
             <source>Print on both sides</source>
-            <translation type="unfinished" />
+            <translation>الطباعة على الوجهين</translation>
         </message>
         <message>
             <source>More settings</source>
-            <translation type="unfinished" />
+            <translation>مزيد من الإعدادات</translation>
         </message>
         <message>
             <source>Previous page</source>
-            <translation type="unfinished" />
+            <translation>الصفحة السابقة</translation>
         </message>
         <message>
             <source>Next page</source>
-            <translation type="unfinished" />
+            <translation>الصفحة التالية</translation>
         </message>
         <message>
             <source>Save as PDF</source>
-            <translation type="unfinished" />
+            <translation>حفظ كملف PDF</translation>
         </message>
         <message>
             <source>This document has 1 page.</source>
-            <translation type="unfinished" />
+            <translation>يحتوي هذا المستند على صفحة واحدة.</translation>
         </message>
         <message>
             <source>Type page numbers from 1 to %1, like 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>اكتب أرقام الصفحات من 1 إلى %1، مثل 1-3, 5</translation>
         </message>
         <message>
             <source>%1 of %2</source>
-            <translation type="unfinished">%1 من %2</translation>
+            <translation>%1 من %2</translation>
         </message>
         <message>
             <source>1 page</source>
-            <translation type="unfinished" />
+            <translation>صفحة واحدة</translation>
         </message>
         <message numerus="yes">
             <source>%n pages</source>
-            <translation type="unfinished">
-                <numerusform />
-                <numerusform />
-                <numerusform />
-                <numerusform />
-                <numerusform />
-                <numerusform />
+            <translation>
+                <numerusform>%n صفحة</numerusform>
+                <numerusform>%n صفحة</numerusform>
+                <numerusform>%n صفحتان</numerusform>
+                <numerusform>%n صفحات</numerusform>
+                <numerusform>%n صفحة</numerusform>
+                <numerusform>%n صفحة</numerusform>
             </translation>
         </message>
         <message>
             <source>1 sheet of paper</source>
-            <translation type="unfinished" />
+            <translation>ورقة واحدة</translation>
         </message>
         <message numerus="yes">
             <source>%n sheets of paper</source>
-            <translation type="unfinished">
-                <numerusform />
-                <numerusform />
-                <numerusform />
-                <numerusform />
-                <numerusform />
-                <numerusform />
+            <translation>
+                <numerusform>%n ورقة</numerusform>
+                <numerusform>%n ورقة</numerusform>
+                <numerusform>%n ورقتان</numerusform>
+                <numerusform>%n أوراق</numerusform>
+                <numerusform>%n ورقة</numerusform>
+                <numerusform>%n ورقة</numerusform>
             </translation>
         </message>
         <message>
             <source>Document</source>
-            <translation type="unfinished" />
+            <translation>مستند</translation>
         </message>
         <message>
             <source>PDF document (*.pdf)</source>
-            <translation type="unfinished" />
+            <translation>مستند PDF (*.pdf)</translation>
         </message>
         <message>
             <source>More sizes</source>
-            <translation type="unfinished" />
+            <translation>مزيد من الأحجام</translation>
         </message>
     </context>
     <context>

@@ -4517,11 +4517,11 @@
         </message>
         <message>
             <source>To turn it on</source>
-            <translation type="unfinished" />
+            <translation>Sådan slår du den til</translation>
         </message>
         <message>
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
-            <translation type="unfinished" />
+            <translation>Brug kontakten Thunderbolt og USB4 i Bluetooth og enheder &gt; Thunderbolt.</translation>
         </message>
     </context>
     <context>
@@ -13162,11 +13162,11 @@
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>Opdateringshistorik</translation>
         </message>
         <message>
             <source>Every update installed, with its version</source>
-            <translation type="unfinished" />
+            <translation>Alle installerede opdateringer med deres version</translation>
         </message>
     </context>
     <context>
@@ -14153,137 +14153,137 @@
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
-            <translation type="unfinished">Udskriv</translation>
+            <translation>Udskriv</translation>
         </message>
         <message>
             <source>Printer</source>
-            <translation type="unfinished">Printer</translation>
+            <translation>Printer</translation>
         </message>
         <message>
             <source>Copies</source>
-            <translation type="unfinished" />
+            <translation>Kopier</translation>
         </message>
         <message>
             <source>Portrait</source>
-            <translation type="unfinished">Stående</translation>
+            <translation>Stående</translation>
         </message>
         <message>
             <source>Landscape</source>
-            <translation type="unfinished">Liggende</translation>
+            <translation>Liggende</translation>
         </message>
         <message>
             <source>Orientation</source>
-            <translation type="unfinished">Retning</translation>
+            <translation>Retning</translation>
         </message>
         <message>
             <source>All pages</source>
-            <translation type="unfinished" />
+            <translation>Alle sider</translation>
         </message>
         <message>
             <source>Custom range</source>
-            <translation type="unfinished" />
+            <translation>Brugerdefineret område</translation>
         </message>
         <message>
             <source>Pages</source>
-            <translation type="unfinished" />
+            <translation>Sider</translation>
         </message>
         <message>
             <source>For example 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>For eksempel 1-3, 5</translation>
         </message>
         <message>
             <source>Colour</source>
-            <translation type="unfinished">Farve</translation>
+            <translation>Farve</translation>
         </message>
         <message>
             <source>Black and white</source>
-            <translation type="unfinished">Sort/hvid</translation>
+            <translation>Sort/hvid</translation>
         </message>
         <message>
             <source>Colour mode</source>
-            <translation type="unfinished" />
+            <translation>Farvetilstand</translation>
         </message>
         <message>
             <source>Paper size</source>
-            <translation type="unfinished">Papirstørrelse</translation>
+            <translation>Papirstørrelse</translation>
         </message>
         <message>
             <source>Print on one side</source>
-            <translation type="unfinished" />
+            <translation>Udskriv på én side</translation>
         </message>
         <message>
             <source>Both sides, flip on long edge</source>
-            <translation type="unfinished" />
+            <translation>Begge sider, vend på den lange kant</translation>
         </message>
         <message>
             <source>Both sides, flip on short edge</source>
-            <translation type="unfinished" />
+            <translation>Begge sider, vend på den korte kant</translation>
         </message>
         <message>
             <source>Print on both sides</source>
-            <translation type="unfinished" />
+            <translation>Udskriv på begge sider</translation>
         </message>
         <message>
             <source>More settings</source>
-            <translation type="unfinished" />
+            <translation>Flere indstillinger</translation>
         </message>
         <message>
             <source>Previous page</source>
-            <translation type="unfinished" />
+            <translation>Forrige side</translation>
         </message>
         <message>
             <source>Next page</source>
-            <translation type="unfinished" />
+            <translation>Næste side</translation>
         </message>
         <message>
             <source>Save as PDF</source>
-            <translation type="unfinished" />
+            <translation>Gem som PDF</translation>
         </message>
         <message>
             <source>This document has 1 page.</source>
-            <translation type="unfinished" />
+            <translation>Dette dokument har 1 side.</translation>
         </message>
         <message>
             <source>Type page numbers from 1 to %1, like 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>Skriv sidetal fra 1 til %1, for eksempel 1-3, 5</translation>
         </message>
         <message>
             <source>%1 of %2</source>
-            <translation type="unfinished">%1 af %2</translation>
+            <translation>%1 af %2</translation>
         </message>
         <message>
             <source>1 page</source>
-            <translation type="unfinished" />
+            <translation>1 side</translation>
         </message>
         <message numerus="yes">
             <source>%n pages</source>
-            <translation type="unfinished">
-                <numerusform />
-                <numerusform />
+            <translation>
+                <numerusform>%n side</numerusform>
+                <numerusform>%n sider</numerusform>
             </translation>
         </message>
         <message>
             <source>1 sheet of paper</source>
-            <translation type="unfinished" />
+            <translation>1 ark papir</translation>
         </message>
         <message numerus="yes">
             <source>%n sheets of paper</source>
-            <translation type="unfinished">
-                <numerusform />
-                <numerusform />
+            <translation>
+                <numerusform>%n ark papir</numerusform>
+                <numerusform>%n ark papir</numerusform>
             </translation>
         </message>
         <message>
             <source>Document</source>
-            <translation type="unfinished">Dokument</translation>
+            <translation>Dokument</translation>
         </message>
         <message>
             <source>PDF document (*.pdf)</source>
-            <translation type="unfinished" />
+            <translation>PDF-dokument (*.pdf)</translation>
         </message>
         <message>
             <source>More sizes</source>
-            <translation type="unfinished" />
+            <translation>Flere størrelser</translation>
         </message>
     </context>
     <context>
@@ -21967,83 +21967,83 @@
         <name>UpdateHistoryPage</name>
         <message>
             <source>Did not finish, %1</source>
-            <translation type="unfinished" />
+            <translation>Blev ikke fuldført, %1</translation>
         </message>
         <message>
             <source>Did not finish</source>
-            <translation type="unfinished" />
+            <translation>Blev ikke fuldført</translation>
         </message>
         <message>
             <source>Installed automatically %1</source>
-            <translation type="unfinished" />
+            <translation>Installeret automatisk %1</translation>
         </message>
         <message>
             <source>Installed automatically</source>
-            <translation type="unfinished" />
+            <translation>Installeret automatisk</translation>
         </message>
         <message>
             <source>Installed %1</source>
-            <translation type="unfinished">Installerede %1</translation>
+            <translation>Installeret %1</translation>
         </message>
         <message>
             <source>Installed</source>
-            <translation type="unfinished">Installeret</translation>
+            <translation>Installeret</translation>
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>Wild OS update that did not finish</source>
-            <translation type="unfinished" />
+            <translation>Wild OS-opdatering, der ikke blev fuldført</translation>
         </message>
         <message>
             <source>Wild OS build %1</source>
-            <translation type="unfinished">Wild OS-build %1</translation>
+            <translation>Wild OS-build %1</translation>
         </message>
         <message>
             <source>Wild OS update</source>
-            <translation type="unfinished">Wild OS-opdatering</translation>
+            <translation>Wild OS-opdatering</translation>
         </message>
         <message>
             <source>Version %1. %2</source>
-            <translation type="unfinished" />
+            <translation>Version %1. %2</translation>
         </message>
         <message>
             <source>Updates that did not finish</source>
-            <translation type="unfinished">Opdateringer, der ikke blev færdige</translation>
+            <translation>Opdateringer, der ikke blev færdige</translation>
         </message>
         <message>
             <source>1 system update</source>
-            <translation type="unfinished" />
+            <translation>1 systemopdatering</translation>
         </message>
         <message>
             <source>%1 system updates</source>
-            <translation type="unfinished" />
+            <translation>%1 systemopdateringer</translation>
         </message>
         <message>
             <source>Updates this PC has installed, newest first. Select one to see what it changed and the versions it brought.</source>
-            <translation type="unfinished" />
+            <translation>Opdateringer, som denne pc har installeret, nyeste først. Vælg en for at se, hvad den ændrede, og hvilke versioner den kom med.</translation>
         </message>
         <message>
             <source>Nothing installed yet</source>
-            <translation type="unfinished">Intet installeret endnu</translation>
+            <translation>Intet installeret endnu</translation>
         </message>
         <message>
             <source>Updates appear here once they are installed.</source>
-            <translation type="unfinished">Opdateringer vises her, når de er installeret.</translation>
+            <translation>Opdateringer vises her, når de er installeret.</translation>
         </message>
         <message>
             <source>Wild OS updates</source>
-            <translation type="unfinished" />
+            <translation>Wild OS-opdateringer</translation>
         </message>
         <message>
             <source>App updates</source>
-            <translation type="unfinished">Appopdateringer</translation>
+            <translation>Appopdateringer</translation>
         </message>
         <message>
             <source>Other updates</source>
-            <translation type="unfinished" />
+            <translation>Andre opdateringer</translation>
         </message>
     </context>
     <context>
@@ -22561,19 +22561,19 @@
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>%1 app updates</source>
-            <translation type="unfinished" />
+            <translation>%1 appopdateringer</translation>
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>Opdateringshistorik</translation>
         </message>
         <message>
             <source>Every update installed, Wild OS, apps and system parts, with versions</source>
-            <translation type="unfinished" />
+            <translation>Alle installerede opdateringer, Wild OS, apps og systemdele, med versioner</translation>
         </message>
     </context>
     <context>

@@ -4514,11 +4514,11 @@
         </message>
         <message>
             <source>To turn it on</source>
-            <translation type="unfinished" />
+            <translation>켜는 방법</translation>
         </message>
         <message>
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
-            <translation type="unfinished" />
+            <translation>Bluetooth 및 장치 &gt; Thunderbolt에서 Thunderbolt 및 USB4 스위치를 사용하세요.</translation>
         </message>
     </context>
     <context>
@@ -13154,11 +13154,11 @@
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>업데이트 기록</translation>
         </message>
         <message>
             <source>Every update installed, with its version</source>
-            <translation type="unfinished" />
+            <translation>설치된 모든 업데이트 및 버전</translation>
         </message>
     </context>
     <context>
@@ -14141,135 +14141,135 @@
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
-            <translation type="unfinished">인쇄</translation>
+            <translation>인쇄</translation>
         </message>
         <message>
             <source>Printer</source>
-            <translation type="unfinished">프린터</translation>
+            <translation>프린터</translation>
         </message>
         <message>
             <source>Copies</source>
-            <translation type="unfinished" />
+            <translation>매수</translation>
         </message>
         <message>
             <source>Portrait</source>
-            <translation type="unfinished">세로</translation>
+            <translation>세로</translation>
         </message>
         <message>
             <source>Landscape</source>
-            <translation type="unfinished">가로</translation>
+            <translation>가로</translation>
         </message>
         <message>
             <source>Orientation</source>
-            <translation type="unfinished">방향</translation>
+            <translation>방향</translation>
         </message>
         <message>
             <source>All pages</source>
-            <translation type="unfinished" />
+            <translation>모든 페이지</translation>
         </message>
         <message>
             <source>Custom range</source>
-            <translation type="unfinished" />
+            <translation>사용자 지정 범위</translation>
         </message>
         <message>
             <source>Pages</source>
-            <translation type="unfinished" />
+            <translation>페이지</translation>
         </message>
         <message>
             <source>For example 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>예: 1-3, 5</translation>
         </message>
         <message>
             <source>Colour</source>
-            <translation type="unfinished" />
+            <translation>컬러</translation>
         </message>
         <message>
             <source>Black and white</source>
-            <translation type="unfinished">흑백</translation>
+            <translation>흑백</translation>
         </message>
         <message>
             <source>Colour mode</source>
-            <translation type="unfinished" />
+            <translation>컬러 모드</translation>
         </message>
         <message>
             <source>Paper size</source>
-            <translation type="unfinished">용지 크기</translation>
+            <translation>용지 크기</translation>
         </message>
         <message>
             <source>Print on one side</source>
-            <translation type="unfinished" />
+            <translation>단면 인쇄</translation>
         </message>
         <message>
             <source>Both sides, flip on long edge</source>
-            <translation type="unfinished" />
+            <translation>양면, 긴 쪽으로 넘기기</translation>
         </message>
         <message>
             <source>Both sides, flip on short edge</source>
-            <translation type="unfinished" />
+            <translation>양면, 짧은 쪽으로 넘기기</translation>
         </message>
         <message>
             <source>Print on both sides</source>
-            <translation type="unfinished" />
+            <translation>양면 인쇄</translation>
         </message>
         <message>
             <source>More settings</source>
-            <translation type="unfinished" />
+            <translation>기타 설정</translation>
         </message>
         <message>
             <source>Previous page</source>
-            <translation type="unfinished" />
+            <translation>이전 페이지</translation>
         </message>
         <message>
             <source>Next page</source>
-            <translation type="unfinished" />
+            <translation>다음 페이지</translation>
         </message>
         <message>
             <source>Save as PDF</source>
-            <translation type="unfinished" />
+            <translation>PDF로 저장</translation>
         </message>
         <message>
             <source>This document has 1 page.</source>
-            <translation type="unfinished" />
+            <translation>이 문서는 1페이지입니다.</translation>
         </message>
         <message>
             <source>Type page numbers from 1 to %1, like 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>1부터 %1까지 페이지 번호를 입력하세요(예: 1-3, 5)</translation>
         </message>
         <message>
             <source>%1 of %2</source>
-            <translation type="unfinished">%2 중 %1</translation>
+            <translation>%1 / %2</translation>
         </message>
         <message>
             <source>1 page</source>
-            <translation type="unfinished" />
+            <translation>1페이지</translation>
         </message>
         <message numerus="yes">
             <source>%n pages</source>
-            <translation type="unfinished">
-                <numerusform />
+            <translation>
+                <numerusform>%n페이지</numerusform>
             </translation>
         </message>
         <message>
             <source>1 sheet of paper</source>
-            <translation type="unfinished" />
+            <translation>용지 1장</translation>
         </message>
         <message numerus="yes">
             <source>%n sheets of paper</source>
-            <translation type="unfinished">
-                <numerusform />
+            <translation>
+                <numerusform>용지 %n장</numerusform>
             </translation>
         </message>
         <message>
             <source>Document</source>
-            <translation type="unfinished">문서</translation>
+            <translation>문서</translation>
         </message>
         <message>
             <source>PDF document (*.pdf)</source>
-            <translation type="unfinished" />
+            <translation>PDF 문서(*.pdf)</translation>
         </message>
         <message>
             <source>More sizes</source>
-            <translation type="unfinished" />
+            <translation>기타 크기</translation>
         </message>
     </context>
     <context>
@@ -21952,83 +21952,83 @@
         <name>UpdateHistoryPage</name>
         <message>
             <source>Did not finish, %1</source>
-            <translation type="unfinished" />
+            <translation>%1 완료되지 않음</translation>
         </message>
         <message>
             <source>Did not finish</source>
-            <translation type="unfinished" />
+            <translation>완료되지 않음</translation>
         </message>
         <message>
             <source>Installed automatically %1</source>
-            <translation type="unfinished" />
+            <translation>%1 자동 설치됨</translation>
         </message>
         <message>
             <source>Installed automatically</source>
-            <translation type="unfinished" />
+            <translation>자동 설치됨</translation>
         </message>
         <message>
             <source>Installed %1</source>
-            <translation type="unfinished">%1 설치됨</translation>
+            <translation>%1 설치됨</translation>
         </message>
         <message>
             <source>Installed</source>
-            <translation type="unfinished">설치됨</translation>
+            <translation>설치됨</translation>
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>Wild OS update that did not finish</source>
-            <translation type="unfinished" />
+            <translation>완료되지 않은 Wild OS 업데이트</translation>
         </message>
         <message>
             <source>Wild OS build %1</source>
-            <translation type="unfinished">Wild OS 빌드 %1</translation>
+            <translation>Wild OS 빌드 %1</translation>
         </message>
         <message>
             <source>Wild OS update</source>
-            <translation type="unfinished">Wild OS 업데이트</translation>
+            <translation>Wild OS 업데이트</translation>
         </message>
         <message>
             <source>Version %1. %2</source>
-            <translation type="unfinished" />
+            <translation>버전 %1. %2</translation>
         </message>
         <message>
             <source>Updates that did not finish</source>
-            <translation type="unfinished">완료되지 않은 업데이트</translation>
+            <translation>완료되지 않은 업데이트</translation>
         </message>
         <message>
             <source>1 system update</source>
-            <translation type="unfinished" />
+            <translation>시스템 업데이트 1개</translation>
         </message>
         <message>
             <source>%1 system updates</source>
-            <translation type="unfinished" />
+            <translation>시스템 업데이트 %1개</translation>
         </message>
         <message>
             <source>Updates this PC has installed, newest first. Select one to see what it changed and the versions it brought.</source>
-            <translation type="unfinished" />
+            <translation>이 PC에 설치된 업데이트입니다(최신순). 하나를 선택하면 변경 내용과 새 버전을 볼 수 있습니다.</translation>
         </message>
         <message>
             <source>Nothing installed yet</source>
-            <translation type="unfinished">아직 설치된 항목이 없습니다</translation>
+            <translation>아직 설치된 항목이 없습니다</translation>
         </message>
         <message>
             <source>Updates appear here once they are installed.</source>
-            <translation type="unfinished">업데이트가 설치되면 여기에 표시됩니다.</translation>
+            <translation>업데이트가 설치되면 여기에 표시됩니다.</translation>
         </message>
         <message>
             <source>Wild OS updates</source>
-            <translation type="unfinished" />
+            <translation>Wild OS 업데이트</translation>
         </message>
         <message>
             <source>App updates</source>
-            <translation type="unfinished">앱 업데이트</translation>
+            <translation>앱 업데이트</translation>
         </message>
         <message>
             <source>Other updates</source>
-            <translation type="unfinished" />
+            <translation>기타 업데이트</translation>
         </message>
     </context>
     <context>
@@ -22545,19 +22545,19 @@
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>%1 app updates</source>
-            <translation type="unfinished" />
+            <translation>앱 업데이트 %1개</translation>
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>업데이트 기록</translation>
         </message>
         <message>
             <source>Every update installed, Wild OS, apps and system parts, with versions</source>
-            <translation type="unfinished" />
+            <translation>Wild OS, 앱, 시스템 구성 요소 등 설치된 모든 업데이트 및 버전</translation>
         </message>
     </context>
     <context>

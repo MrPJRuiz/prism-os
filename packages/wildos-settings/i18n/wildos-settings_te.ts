@@ -4517,11 +4517,11 @@
         </message>
         <message>
             <source>To turn it on</source>
-            <translation type="unfinished" />
+            <translation>దీన్ని ఆన్ చేయడానికి</translation>
         </message>
         <message>
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
-            <translation type="unfinished" />
+            <translation>బ్లూటూత్ మరియు పరికరాలు &gt; Thunderbolt లోని Thunderbolt మరియు USB4 స్విచ్‌ను ఉపయోగించండి.</translation>
         </message>
     </context>
     <context>
@@ -13162,11 +13162,11 @@
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>నవీకరణ చరిత్ర</translation>
         </message>
         <message>
             <source>Every update installed, with its version</source>
-            <translation type="unfinished" />
+            <translation>ఇన్‌స్టాల్ అయిన ప్రతి నవీకరణ, దాని వెర్షన్‌తో</translation>
         </message>
     </context>
     <context>
@@ -14153,137 +14153,137 @@
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
-            <translation type="unfinished">ప్రింట్ చేయి</translation>
+            <translation>ప్రింట్ చేయి</translation>
         </message>
         <message>
             <source>Printer</source>
-            <translation type="unfinished">ప్రింటర్</translation>
+            <translation>ప్రింటర్</translation>
         </message>
         <message>
             <source>Copies</source>
-            <translation type="unfinished" />
+            <translation>కాపీలు</translation>
         </message>
         <message>
             <source>Portrait</source>
-            <translation type="unfinished">పోర్ట్రెయిట్</translation>
+            <translation>పోర్ట్రెయిట్</translation>
         </message>
         <message>
             <source>Landscape</source>
-            <translation type="unfinished">ల్యాండ్‌స్కేప్</translation>
+            <translation>ల్యాండ్‌స్కేప్</translation>
         </message>
         <message>
             <source>Orientation</source>
-            <translation type="unfinished">ఓరియంటేషన్</translation>
+            <translation>ఓరియంటేషన్</translation>
         </message>
         <message>
             <source>All pages</source>
-            <translation type="unfinished" />
+            <translation>అన్ని పేజీలు</translation>
         </message>
         <message>
             <source>Custom range</source>
-            <translation type="unfinished" />
+            <translation>అనుకూల పరిధి</translation>
         </message>
         <message>
             <source>Pages</source>
-            <translation type="unfinished" />
+            <translation>పేజీలు</translation>
         </message>
         <message>
             <source>For example 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>ఉదాహరణకు 1-3, 5</translation>
         </message>
         <message>
             <source>Colour</source>
-            <translation type="unfinished">రంగు</translation>
+            <translation>రంగు</translation>
         </message>
         <message>
             <source>Black and white</source>
-            <translation type="unfinished">నలుపు మరియు తెలుపు</translation>
+            <translation>నలుపు మరియు తెలుపు</translation>
         </message>
         <message>
             <source>Colour mode</source>
-            <translation type="unfinished" />
+            <translation>రంగు మోడ్</translation>
         </message>
         <message>
             <source>Paper size</source>
-            <translation type="unfinished">కాగితం పరిమాణం</translation>
+            <translation>కాగితం పరిమాణం</translation>
         </message>
         <message>
             <source>Print on one side</source>
-            <translation type="unfinished" />
+            <translation>ఒక వైపు ప్రింట్ చేయి</translation>
         </message>
         <message>
             <source>Both sides, flip on long edge</source>
-            <translation type="unfinished" />
+            <translation>రెండు వైపులా, పొడవైన అంచుపై తిప్పు</translation>
         </message>
         <message>
             <source>Both sides, flip on short edge</source>
-            <translation type="unfinished" />
+            <translation>రెండు వైపులా, చిన్న అంచుపై తిప్పు</translation>
         </message>
         <message>
             <source>Print on both sides</source>
-            <translation type="unfinished" />
+            <translation>రెండు వైపులా ప్రింట్ చేయి</translation>
         </message>
         <message>
             <source>More settings</source>
-            <translation type="unfinished" />
+            <translation>మరిన్ని సెట్టింగ్‌లు</translation>
         </message>
         <message>
             <source>Previous page</source>
-            <translation type="unfinished" />
+            <translation>మునుపటి పేజీ</translation>
         </message>
         <message>
             <source>Next page</source>
-            <translation type="unfinished" />
+            <translation>తదుపరి పేజీ</translation>
         </message>
         <message>
             <source>Save as PDF</source>
-            <translation type="unfinished" />
+            <translation>PDFగా సేవ్ చేయి</translation>
         </message>
         <message>
             <source>This document has 1 page.</source>
-            <translation type="unfinished" />
+            <translation>ఈ పత్రంలో 1 పేజీ ఉంది.</translation>
         </message>
         <message>
             <source>Type page numbers from 1 to %1, like 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>1 నుండి %1 వరకు పేజీ సంఖ్యలను టైప్ చేయండి, ఉదా. 1-3, 5</translation>
         </message>
         <message>
             <source>%1 of %2</source>
-            <translation type="unfinished">%2లో %1</translation>
+            <translation>%2లో %1</translation>
         </message>
         <message>
             <source>1 page</source>
-            <translation type="unfinished" />
+            <translation>1 పేజీ</translation>
         </message>
         <message numerus="yes">
             <source>%n pages</source>
-            <translation type="unfinished">
-                <numerusform />
-                <numerusform />
+            <translation>
+                <numerusform>%n పేజీ</numerusform>
+                <numerusform>%n పేజీలు</numerusform>
             </translation>
         </message>
         <message>
             <source>1 sheet of paper</source>
-            <translation type="unfinished" />
+            <translation>1 కాగితం షీట్</translation>
         </message>
         <message numerus="yes">
             <source>%n sheets of paper</source>
-            <translation type="unfinished">
-                <numerusform />
-                <numerusform />
+            <translation>
+                <numerusform>%n కాగితం షీట్</numerusform>
+                <numerusform>%n కాగితం షీట్లు</numerusform>
             </translation>
         </message>
         <message>
             <source>Document</source>
-            <translation type="unfinished">పత్రం</translation>
+            <translation>పత్రం</translation>
         </message>
         <message>
             <source>PDF document (*.pdf)</source>
-            <translation type="unfinished" />
+            <translation>PDF పత్రం (*.pdf)</translation>
         </message>
         <message>
             <source>More sizes</source>
-            <translation type="unfinished" />
+            <translation>మరిన్ని పరిమాణాలు</translation>
         </message>
     </context>
     <context>
@@ -21967,83 +21967,83 @@
         <name>UpdateHistoryPage</name>
         <message>
             <source>Did not finish, %1</source>
-            <translation type="unfinished" />
+            <translation>పూర్తి కాలేదు, %1</translation>
         </message>
         <message>
             <source>Did not finish</source>
-            <translation type="unfinished" />
+            <translation>పూర్తి కాలేదు</translation>
         </message>
         <message>
             <source>Installed automatically %1</source>
-            <translation type="unfinished" />
+            <translation>%1 స్వయంచాలకంగా ఇన్‌స్టాల్ చేయబడింది</translation>
         </message>
         <message>
             <source>Installed automatically</source>
-            <translation type="unfinished" />
+            <translation>స్వయంచాలకంగా ఇన్‌స్టాల్ చేయబడింది</translation>
         </message>
         <message>
             <source>Installed %1</source>
-            <translation type="unfinished">%1 ఇన్‌స్టాల్ చేయబడింది</translation>
+            <translation>%1 ఇన్‌స్టాల్ చేయబడింది</translation>
         </message>
         <message>
             <source>Installed</source>
-            <translation type="unfinished" />
+            <translation>ఇన్‌స్టాల్ చేయబడింది</translation>
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>Wild OS update that did not finish</source>
-            <translation type="unfinished" />
+            <translation>పూర్తికాని Wild OS నవీకరణ</translation>
         </message>
         <message>
             <source>Wild OS build %1</source>
-            <translation type="unfinished">Wild OS బిల్డ్ %1</translation>
+            <translation>Wild OS బిల్డ్ %1</translation>
         </message>
         <message>
             <source>Wild OS update</source>
-            <translation type="unfinished">Wild OS నవీకరణ</translation>
+            <translation>Wild OS నవీకరణ</translation>
         </message>
         <message>
             <source>Version %1. %2</source>
-            <translation type="unfinished" />
+            <translation>వెర్షన్ %1. %2</translation>
         </message>
         <message>
             <source>Updates that did not finish</source>
-            <translation type="unfinished">పూర్తికాని నవీకరణలు</translation>
+            <translation>పూర్తికాని నవీకరణలు</translation>
         </message>
         <message>
             <source>1 system update</source>
-            <translation type="unfinished" />
+            <translation>1 సిస్టమ్ నవీకరణ</translation>
         </message>
         <message>
             <source>%1 system updates</source>
-            <translation type="unfinished" />
+            <translation>%1 సిస్టమ్ నవీకరణలు</translation>
         </message>
         <message>
             <source>Updates this PC has installed, newest first. Select one to see what it changed and the versions it brought.</source>
-            <translation type="unfinished" />
+            <translation>ఈ PC ఇన్‌స్టాల్ చేసిన నవీకరణలు, కొత్తవి ముందు. ఏదైనా ఒకదాన్ని ఎంచుకుని అది ఏమి మార్చిందో, ఏ వెర్షన్‌లు తెచ్చిందో చూడండి.</translation>
         </message>
         <message>
             <source>Nothing installed yet</source>
-            <translation type="unfinished">ఇంకా ఏదీ ఇన్‌స్టాల్ చేయలేదు</translation>
+            <translation>ఇంకా ఏదీ ఇన్‌స్టాల్ చేయలేదు</translation>
         </message>
         <message>
             <source>Updates appear here once they are installed.</source>
-            <translation type="unfinished">నవీకరణలు ఇన్‌స్టాల్ అయిన తర్వాత ఇక్కడ కనిపిస్తాయి.</translation>
+            <translation>నవీకరణలు ఇన్‌స్టాల్ అయిన తర్వాత ఇక్కడ కనిపిస్తాయి.</translation>
         </message>
         <message>
             <source>Wild OS updates</source>
-            <translation type="unfinished" />
+            <translation>Wild OS నవీకరణలు</translation>
         </message>
         <message>
             <source>App updates</source>
-            <translation type="unfinished">యాప్ నవీకరణలు</translation>
+            <translation>యాప్ నవీకరణలు</translation>
         </message>
         <message>
             <source>Other updates</source>
-            <translation type="unfinished" />
+            <translation>ఇతర నవీకరణలు</translation>
         </message>
     </context>
     <context>
@@ -22561,19 +22561,19 @@
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>%1 app updates</source>
-            <translation type="unfinished" />
+            <translation>%1 యాప్ నవీకరణలు</translation>
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>నవీకరణ చరిత్ర</translation>
         </message>
         <message>
             <source>Every update installed, Wild OS, apps and system parts, with versions</source>
-            <translation type="unfinished" />
+            <translation>ఇన్‌స్టాల్ అయిన ప్రతి నవీకరణ, Wild OS, యాప్‌లు మరియు సిస్టమ్ భాగాలు, వెర్షన్‌లతో</translation>
         </message>
     </context>
     <context>

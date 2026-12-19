@@ -4520,11 +4520,11 @@
         </message>
         <message>
             <source>To turn it on</source>
-            <translation type="unfinished" />
+            <translation>Ako zapnúť</translation>
         </message>
         <message>
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
-            <translation type="unfinished" />
+            <translation>Použite prepínač Thunderbolt a USB4 v časti Bluetooth a zariadenia &gt; Thunderbolt.</translation>
         </message>
     </context>
     <context>
@@ -13170,11 +13170,11 @@
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>História aktualizácií</translation>
         </message>
         <message>
             <source>Every update installed, with its version</source>
-            <translation type="unfinished" />
+            <translation>Všetky nainštalované aktualizácie a ich verzie</translation>
         </message>
     </context>
     <context>
@@ -14165,139 +14165,139 @@
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
-            <translation type="unfinished">Tlačiť</translation>
+            <translation>Tlačiť</translation>
         </message>
         <message>
             <source>Printer</source>
-            <translation type="unfinished">Tlačiareň</translation>
+            <translation>Tlačiareň</translation>
         </message>
         <message>
             <source>Copies</source>
-            <translation type="unfinished" />
+            <translation>Kópie</translation>
         </message>
         <message>
             <source>Portrait</source>
-            <translation type="unfinished">Na výšku</translation>
+            <translation>Na výšku</translation>
         </message>
         <message>
             <source>Landscape</source>
-            <translation type="unfinished">Na šírku</translation>
+            <translation>Na šírku</translation>
         </message>
         <message>
             <source>Orientation</source>
-            <translation type="unfinished">Orientácia</translation>
+            <translation>Orientácia</translation>
         </message>
         <message>
             <source>All pages</source>
-            <translation type="unfinished" />
+            <translation>Všetky strany</translation>
         </message>
         <message>
             <source>Custom range</source>
-            <translation type="unfinished" />
+            <translation>Vlastný rozsah</translation>
         </message>
         <message>
             <source>Pages</source>
-            <translation type="unfinished" />
+            <translation>Strany</translation>
         </message>
         <message>
             <source>For example 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>Napríklad 1-3, 5</translation>
         </message>
         <message>
             <source>Colour</source>
-            <translation type="unfinished" />
+            <translation>Farebne</translation>
         </message>
         <message>
             <source>Black and white</source>
-            <translation type="unfinished">Čiernobielo</translation>
+            <translation>Čiernobielo</translation>
         </message>
         <message>
             <source>Colour mode</source>
-            <translation type="unfinished" />
+            <translation>Farebný režim</translation>
         </message>
         <message>
             <source>Paper size</source>
-            <translation type="unfinished">Veľkosť papiera</translation>
+            <translation>Veľkosť papiera</translation>
         </message>
         <message>
             <source>Print on one side</source>
-            <translation type="unfinished" />
+            <translation>Tlačiť jednostranne</translation>
         </message>
         <message>
             <source>Both sides, flip on long edge</source>
-            <translation type="unfinished" />
+            <translation>Obojstranne, prevracať po dlhšom okraji</translation>
         </message>
         <message>
             <source>Both sides, flip on short edge</source>
-            <translation type="unfinished" />
+            <translation>Obojstranne, prevracať po kratšom okraji</translation>
         </message>
         <message>
             <source>Print on both sides</source>
-            <translation type="unfinished" />
+            <translation>Tlačiť obojstranne</translation>
         </message>
         <message>
             <source>More settings</source>
-            <translation type="unfinished" />
+            <translation>Ďalšie nastavenia</translation>
         </message>
         <message>
             <source>Previous page</source>
-            <translation type="unfinished" />
+            <translation>Predchádzajúca strana</translation>
         </message>
         <message>
             <source>Next page</source>
-            <translation type="unfinished" />
+            <translation>Nasledujúca strana</translation>
         </message>
         <message>
             <source>Save as PDF</source>
-            <translation type="unfinished" />
+            <translation>Uložiť ako PDF</translation>
         </message>
         <message>
             <source>This document has 1 page.</source>
-            <translation type="unfinished" />
+            <translation>Tento dokument má 1 stranu.</translation>
         </message>
         <message>
             <source>Type page numbers from 1 to %1, like 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>Zadajte čísla strán od 1 do %1, napríklad 1-3, 5</translation>
         </message>
         <message>
             <source>%1 of %2</source>
-            <translation type="unfinished" />
+            <translation>%1 z %2</translation>
         </message>
         <message>
             <source>1 page</source>
-            <translation type="unfinished" />
+            <translation>1 strana</translation>
         </message>
         <message numerus="yes">
             <source>%n pages</source>
-            <translation type="unfinished">
-                <numerusform />
-                <numerusform />
-                <numerusform />
+            <translation>
+                <numerusform>%n strana</numerusform>
+                <numerusform>%n strany</numerusform>
+                <numerusform>%n strán</numerusform>
             </translation>
         </message>
         <message>
             <source>1 sheet of paper</source>
-            <translation type="unfinished" />
+            <translation>1 hárok papiera</translation>
         </message>
         <message numerus="yes">
             <source>%n sheets of paper</source>
-            <translation type="unfinished">
-                <numerusform />
-                <numerusform />
-                <numerusform />
+            <translation>
+                <numerusform>%n hárok papiera</numerusform>
+                <numerusform>%n hárky papiera</numerusform>
+                <numerusform>%n hárkov papiera</numerusform>
             </translation>
         </message>
         <message>
             <source>Document</source>
-            <translation type="unfinished">Dokument</translation>
+            <translation>Dokument</translation>
         </message>
         <message>
             <source>PDF document (*.pdf)</source>
-            <translation type="unfinished" />
+            <translation>Dokument PDF (*.pdf)</translation>
         </message>
         <message>
             <source>More sizes</source>
-            <translation type="unfinished" />
+            <translation>Ďalšie veľkosti</translation>
         </message>
     </context>
     <context>
@@ -21982,83 +21982,83 @@
         <name>UpdateHistoryPage</name>
         <message>
             <source>Did not finish, %1</source>
-            <translation type="unfinished" />
+            <translation>Nedokončené: %1</translation>
         </message>
         <message>
             <source>Did not finish</source>
-            <translation type="unfinished" />
+            <translation>Nedokončené</translation>
         </message>
         <message>
             <source>Installed automatically %1</source>
-            <translation type="unfinished" />
+            <translation>Nainštalované automaticky: %1</translation>
         </message>
         <message>
             <source>Installed automatically</source>
-            <translation type="unfinished" />
+            <translation>Nainštalované automaticky</translation>
         </message>
         <message>
             <source>Installed %1</source>
-            <translation type="unfinished">Nainštalované: %1</translation>
+            <translation>Nainštalované: %1</translation>
         </message>
         <message>
             <source>Installed</source>
-            <translation type="unfinished" />
+            <translation>Nainštalované</translation>
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>Wild OS update that did not finish</source>
-            <translation type="unfinished" />
+            <translation>Nedokončená aktualizácia Wild OS</translation>
         </message>
         <message>
             <source>Wild OS build %1</source>
-            <translation type="unfinished">Zostavenie Wild OS %1</translation>
+            <translation>Zostavenie Wild OS %1</translation>
         </message>
         <message>
             <source>Wild OS update</source>
-            <translation type="unfinished">Aktualizácia Wild OS</translation>
+            <translation>Aktualizácia Wild OS</translation>
         </message>
         <message>
             <source>Version %1. %2</source>
-            <translation type="unfinished" />
+            <translation>Verzia %1. %2</translation>
         </message>
         <message>
             <source>Updates that did not finish</source>
-            <translation type="unfinished">Aktualizácie, ktoré sa nedokončili</translation>
+            <translation>Aktualizácie, ktoré sa nedokončili</translation>
         </message>
         <message>
             <source>1 system update</source>
-            <translation type="unfinished" />
+            <translation>1 aktualizácia systému</translation>
         </message>
         <message>
             <source>%1 system updates</source>
-            <translation type="unfinished" />
+            <translation>Aktualizácie systému: %1</translation>
         </message>
         <message>
             <source>Updates this PC has installed, newest first. Select one to see what it changed and the versions it brought.</source>
-            <translation type="unfinished" />
+            <translation>Aktualizácie nainštalované v tomto počítači, od najnovšej. Vyberte niektorú a zobrazte, čo zmenila a aké verzie priniesla.</translation>
         </message>
         <message>
             <source>Nothing installed yet</source>
-            <translation type="unfinished">Zatiaľ nič nenainštalované</translation>
+            <translation>Zatiaľ nič nenainštalované</translation>
         </message>
         <message>
             <source>Updates appear here once they are installed.</source>
-            <translation type="unfinished">Aktualizácie sa tu zobrazia po ich inštalácii.</translation>
+            <translation>Aktualizácie sa tu zobrazia po ich inštalácii.</translation>
         </message>
         <message>
             <source>Wild OS updates</source>
-            <translation type="unfinished" />
+            <translation>Aktualizácie Wild OS</translation>
         </message>
         <message>
             <source>App updates</source>
-            <translation type="unfinished">Aktualizácie aplikácií</translation>
+            <translation>Aktualizácie aplikácií</translation>
         </message>
         <message>
             <source>Other updates</source>
-            <translation type="unfinished" />
+            <translation>Ďalšie aktualizácie</translation>
         </message>
     </context>
     <context>
@@ -22577,19 +22577,19 @@
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>%1 app updates</source>
-            <translation type="unfinished" />
+            <translation>Aktualizácie aplikácií: %1</translation>
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>História aktualizácií</translation>
         </message>
         <message>
             <source>Every update installed, Wild OS, apps and system parts, with versions</source>
-            <translation type="unfinished" />
+            <translation>Všetky nainštalované aktualizácie (Wild OS, aplikácie a súčasti systému) a ich verzie</translation>
         </message>
     </context>
     <context>

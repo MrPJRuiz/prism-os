@@ -7,6 +7,14 @@
             <source>%1, updated %2</source>
             <translation>%1, cập nhật %2</translation>
         </message>
+        <message>
+            <source>%1, version %2, updated %3</source>
+            <translation>%1, phiên bản %2, cập nhật %3</translation>
+        </message>
+        <message>
+            <source>Version %1</source>
+            <translation>Phiên bản %1</translation>
+        </message>
     </context>
     <context>
         <name>AppListRow</name>

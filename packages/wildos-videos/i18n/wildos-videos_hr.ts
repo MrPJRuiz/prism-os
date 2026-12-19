@@ -25,7 +25,7 @@
         </message>
         <message>
             <source>Chapters</source>
-            <translation type="unfinished" />
+            <translation>Poglavlja</translation>
         </message>
     </context>
     <context>
@@ -351,7 +351,7 @@
         <name>VideoToast</name>
         <message>
             <source>Close</source>
-            <translation type="unfinished" />
+            <translation>Zatvori</translation>
         </message>
     </context>
     <context>

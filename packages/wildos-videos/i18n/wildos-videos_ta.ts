@@ -25,7 +25,7 @@
         </message>
         <message>
             <source>Chapters</source>
-            <translation type="unfinished" />
+            <translation>அத்தியாயங்கள்</translation>
         </message>
     </context>
     <context>
@@ -351,7 +351,7 @@
         <name>VideoToast</name>
         <message>
             <source>Close</source>
-            <translation type="unfinished" />
+            <translation>மூடு</translation>
         </message>
     </context>
     <context>

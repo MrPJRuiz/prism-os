@@ -4514,11 +4514,11 @@
         </message>
         <message>
             <source>To turn it on</source>
-            <translation type="unfinished" />
+            <translation>Để bật</translation>
         </message>
         <message>
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
-            <translation type="unfinished" />
+            <translation>Dùng công tắc Thunderbolt và USB4 trong Bluetooth và thiết bị &gt; Thunderbolt.</translation>
         </message>
     </context>
     <context>
@@ -13154,11 +13154,11 @@
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>Lịch sử cập nhật</translation>
         </message>
         <message>
             <source>Every update installed, with its version</source>
-            <translation type="unfinished" />
+            <translation>Mọi bản cập nhật đã cài đặt, kèm phiên bản</translation>
         </message>
     </context>
     <context>
@@ -14141,135 +14141,135 @@
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
-            <translation type="unfinished">In</translation>
+            <translation>In</translation>
         </message>
         <message>
             <source>Printer</source>
-            <translation type="unfinished">Máy in</translation>
+            <translation>Máy in</translation>
         </message>
         <message>
             <source>Copies</source>
-            <translation type="unfinished" />
+            <translation>Số bản</translation>
         </message>
         <message>
             <source>Portrait</source>
-            <translation type="unfinished">Dọc</translation>
+            <translation>Dọc</translation>
         </message>
         <message>
             <source>Landscape</source>
-            <translation type="unfinished">Ngang</translation>
+            <translation>Ngang</translation>
         </message>
         <message>
             <source>Orientation</source>
-            <translation type="unfinished">Hướng màn hình</translation>
+            <translation>Hướng</translation>
         </message>
         <message>
             <source>All pages</source>
-            <translation type="unfinished" />
+            <translation>Tất cả các trang</translation>
         </message>
         <message>
             <source>Custom range</source>
-            <translation type="unfinished" />
+            <translation>Phạm vi tùy chỉnh</translation>
         </message>
         <message>
             <source>Pages</source>
-            <translation type="unfinished" />
+            <translation>Trang</translation>
         </message>
         <message>
             <source>For example 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>Ví dụ: 1-3, 5</translation>
         </message>
         <message>
             <source>Colour</source>
-            <translation type="unfinished">Màu</translation>
+            <translation>Màu</translation>
         </message>
         <message>
             <source>Black and white</source>
-            <translation type="unfinished">Đen trắng</translation>
+            <translation>Đen trắng</translation>
         </message>
         <message>
             <source>Colour mode</source>
-            <translation type="unfinished" />
+            <translation>Chế độ màu</translation>
         </message>
         <message>
             <source>Paper size</source>
-            <translation type="unfinished">Khổ giấy</translation>
+            <translation>Khổ giấy</translation>
         </message>
         <message>
             <source>Print on one side</source>
-            <translation type="unfinished" />
+            <translation>In một mặt</translation>
         </message>
         <message>
             <source>Both sides, flip on long edge</source>
-            <translation type="unfinished" />
+            <translation>Hai mặt, lật theo cạnh dài</translation>
         </message>
         <message>
             <source>Both sides, flip on short edge</source>
-            <translation type="unfinished" />
+            <translation>Hai mặt, lật theo cạnh ngắn</translation>
         </message>
         <message>
             <source>Print on both sides</source>
-            <translation type="unfinished" />
+            <translation>In hai mặt</translation>
         </message>
         <message>
             <source>More settings</source>
-            <translation type="unfinished" />
+            <translation>Cài đặt khác</translation>
         </message>
         <message>
             <source>Previous page</source>
-            <translation type="unfinished" />
+            <translation>Trang trước</translation>
         </message>
         <message>
             <source>Next page</source>
-            <translation type="unfinished" />
+            <translation>Trang tiếp theo</translation>
         </message>
         <message>
             <source>Save as PDF</source>
-            <translation type="unfinished" />
+            <translation>Lưu dưới dạng PDF</translation>
         </message>
         <message>
             <source>This document has 1 page.</source>
-            <translation type="unfinished" />
+            <translation>Tài liệu này có 1 trang.</translation>
         </message>
         <message>
             <source>Type page numbers from 1 to %1, like 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>Nhập số trang từ 1 đến %1, ví dụ 1-3, 5</translation>
         </message>
         <message>
             <source>%1 of %2</source>
-            <translation type="unfinished" />
+            <translation>%1/%2</translation>
         </message>
         <message>
             <source>1 page</source>
-            <translation type="unfinished" />
+            <translation>1 trang</translation>
         </message>
         <message numerus="yes">
             <source>%n pages</source>
-            <translation type="unfinished">
-                <numerusform />
+            <translation>
+                <numerusform>%n trang</numerusform>
             </translation>
         </message>
         <message>
             <source>1 sheet of paper</source>
-            <translation type="unfinished" />
+            <translation>1 tờ giấy</translation>
         </message>
         <message numerus="yes">
             <source>%n sheets of paper</source>
-            <translation type="unfinished">
-                <numerusform />
+            <translation>
+                <numerusform>%n tờ giấy</numerusform>
             </translation>
         </message>
         <message>
             <source>Document</source>
-            <translation type="unfinished">Tài liệu</translation>
+            <translation>Tài liệu</translation>
         </message>
         <message>
             <source>PDF document (*.pdf)</source>
-            <translation type="unfinished" />
+            <translation>Tài liệu PDF (*.pdf)</translation>
         </message>
         <message>
             <source>More sizes</source>
-            <translation type="unfinished" />
+            <translation>Khổ khác</translation>
         </message>
     </context>
     <context>
@@ -21952,83 +21952,83 @@
         <name>UpdateHistoryPage</name>
         <message>
             <source>Did not finish, %1</source>
-            <translation type="unfinished" />
+            <translation>Chưa hoàn tất, %1</translation>
         </message>
         <message>
             <source>Did not finish</source>
-            <translation type="unfinished" />
+            <translation>Chưa hoàn tất</translation>
         </message>
         <message>
             <source>Installed automatically %1</source>
-            <translation type="unfinished" />
+            <translation>Tự động cài đặt %1</translation>
         </message>
         <message>
             <source>Installed automatically</source>
-            <translation type="unfinished" />
+            <translation>Đã tự động cài đặt</translation>
         </message>
         <message>
             <source>Installed %1</source>
-            <translation type="unfinished">Đã cài đặt %1</translation>
+            <translation>Đã cài đặt %1</translation>
         </message>
         <message>
             <source>Installed</source>
-            <translation type="unfinished">Đã cài đặt</translation>
+            <translation>Đã cài đặt</translation>
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>Wild OS update that did not finish</source>
-            <translation type="unfinished" />
+            <translation>Bản cập nhật Wild OS chưa hoàn tất</translation>
         </message>
         <message>
             <source>Wild OS build %1</source>
-            <translation type="unfinished">Bản dựng Wild OS %1</translation>
+            <translation>Bản dựng Wild OS %1</translation>
         </message>
         <message>
             <source>Wild OS update</source>
-            <translation type="unfinished">Bản cập nhật Wild OS</translation>
+            <translation>Bản cập nhật Wild OS</translation>
         </message>
         <message>
             <source>Version %1. %2</source>
-            <translation type="unfinished" />
+            <translation>Phiên bản %1. %2</translation>
         </message>
         <message>
             <source>Updates that did not finish</source>
-            <translation type="unfinished">Bản cập nhật chưa hoàn tất</translation>
+            <translation>Bản cập nhật chưa hoàn tất</translation>
         </message>
         <message>
             <source>1 system update</source>
-            <translation type="unfinished" />
+            <translation>1 bản cập nhật hệ thống</translation>
         </message>
         <message>
             <source>%1 system updates</source>
-            <translation type="unfinished" />
+            <translation>%1 bản cập nhật hệ thống</translation>
         </message>
         <message>
             <source>Updates this PC has installed, newest first. Select one to see what it changed and the versions it brought.</source>
-            <translation type="unfinished" />
+            <translation>Các bản cập nhật PC này đã cài đặt, mới nhất trước. Chọn một bản để xem những gì đã thay đổi và các phiên bản đi kèm.</translation>
         </message>
         <message>
             <source>Nothing installed yet</source>
-            <translation type="unfinished">Chưa cài đặt gì</translation>
+            <translation>Chưa cài đặt gì</translation>
         </message>
         <message>
             <source>Updates appear here once they are installed.</source>
-            <translation type="unfinished">Các bản cập nhật sẽ xuất hiện ở đây sau khi được cài đặt.</translation>
+            <translation>Các bản cập nhật sẽ xuất hiện ở đây sau khi được cài đặt.</translation>
         </message>
         <message>
             <source>Wild OS updates</source>
-            <translation type="unfinished" />
+            <translation>Bản cập nhật Wild OS</translation>
         </message>
         <message>
             <source>App updates</source>
-            <translation type="unfinished">Bản cập nhật ứng dụng</translation>
+            <translation>Bản cập nhật ứng dụng</translation>
         </message>
         <message>
             <source>Other updates</source>
-            <translation type="unfinished" />
+            <translation>Bản cập nhật khác</translation>
         </message>
     </context>
     <context>
@@ -22545,19 +22545,19 @@
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>%1 app updates</source>
-            <translation type="unfinished" />
+            <translation>%1 bản cập nhật ứng dụng</translation>
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>Lịch sử cập nhật</translation>
         </message>
         <message>
             <source>Every update installed, Wild OS, apps and system parts, with versions</source>
-            <translation type="unfinished" />
+            <translation>Mọi bản cập nhật đã cài đặt, gồm Wild OS, ứng dụng và thành phần hệ thống, kèm phiên bản</translation>
         </message>
     </context>
     <context>

@@ -4517,11 +4517,11 @@
         </message>
         <message>
             <source>To turn it on</source>
-            <translation type="unfinished" />
+            <translation>இதை இயக்க</translation>
         </message>
         <message>
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
-            <translation type="unfinished" />
+            <translation>புளூடூத் மற்றும் சாதனங்கள் &gt; Thunderbolt இல் உள்ள Thunderbolt மற்றும் USB4 சுவிட்சைப் பயன்படுத்தவும்.</translation>
         </message>
     </context>
     <context>
@@ -13162,11 +13162,11 @@
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>புதுப்பிப்பு வரலாறு</translation>
         </message>
         <message>
             <source>Every update installed, with its version</source>
-            <translation type="unfinished" />
+            <translation>நிறுவப்பட்ட ஒவ்வொரு புதுப்பிப்பும், அதன் பதிப்புடன்</translation>
         </message>
     </context>
     <context>
@@ -14153,137 +14153,137 @@
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
-            <translation type="unfinished">அச்சிடு</translation>
+            <translation>அச்சிடு</translation>
         </message>
         <message>
             <source>Printer</source>
-            <translation type="unfinished">அச்சுப்பொறி</translation>
+            <translation>அச்சுப்பொறி</translation>
         </message>
         <message>
             <source>Copies</source>
-            <translation type="unfinished" />
+            <translation>நகல்கள்</translation>
         </message>
         <message>
             <source>Portrait</source>
-            <translation type="unfinished">உருவப்படம்</translation>
+            <translation>உருவப்படம்</translation>
         </message>
         <message>
             <source>Landscape</source>
-            <translation type="unfinished">நிலத்தோற்றம்</translation>
+            <translation>நிலத்தோற்றம்</translation>
         </message>
         <message>
             <source>Orientation</source>
-            <translation type="unfinished">திசையமைவு</translation>
+            <translation>திசையமைவு</translation>
         </message>
         <message>
             <source>All pages</source>
-            <translation type="unfinished" />
+            <translation>எல்லாப் பக்கங்களும்</translation>
         </message>
         <message>
             <source>Custom range</source>
-            <translation type="unfinished" />
+            <translation>தனிப்பயன் வரம்பு</translation>
         </message>
         <message>
             <source>Pages</source>
-            <translation type="unfinished" />
+            <translation>பக்கங்கள்</translation>
         </message>
         <message>
             <source>For example 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>எடுத்துக்காட்டாக 1-3, 5</translation>
         </message>
         <message>
             <source>Colour</source>
-            <translation type="unfinished" />
+            <translation>வண்ணம்</translation>
         </message>
         <message>
             <source>Black and white</source>
-            <translation type="unfinished">கருப்பு வெள்ளை</translation>
+            <translation>கருப்பு வெள்ளை</translation>
         </message>
         <message>
             <source>Colour mode</source>
-            <translation type="unfinished" />
+            <translation>வண்ணப் பயன்முறை</translation>
         </message>
         <message>
             <source>Paper size</source>
-            <translation type="unfinished">காகித அளவு</translation>
+            <translation>காகித அளவு</translation>
         </message>
         <message>
             <source>Print on one side</source>
-            <translation type="unfinished" />
+            <translation>ஒரு பக்கத்தில் அச்சிடு</translation>
         </message>
         <message>
             <source>Both sides, flip on long edge</source>
-            <translation type="unfinished" />
+            <translation>இரு பக்கமும், நீண்ட ஓரத்தில் புரட்டு</translation>
         </message>
         <message>
             <source>Both sides, flip on short edge</source>
-            <translation type="unfinished" />
+            <translation>இரு பக்கமும், குறுகிய ஓரத்தில் புரட்டு</translation>
         </message>
         <message>
             <source>Print on both sides</source>
-            <translation type="unfinished" />
+            <translation>இரு பக்கமும் அச்சிடு</translation>
         </message>
         <message>
             <source>More settings</source>
-            <translation type="unfinished" />
+            <translation>கூடுதல் அமைப்புகள்</translation>
         </message>
         <message>
             <source>Previous page</source>
-            <translation type="unfinished" />
+            <translation>முந்தைய பக்கம்</translation>
         </message>
         <message>
             <source>Next page</source>
-            <translation type="unfinished" />
+            <translation>அடுத்த பக்கம்</translation>
         </message>
         <message>
             <source>Save as PDF</source>
-            <translation type="unfinished" />
+            <translation>PDF ஆகச் சேமி</translation>
         </message>
         <message>
             <source>This document has 1 page.</source>
-            <translation type="unfinished" />
+            <translation>இந்த ஆவணத்தில் 1 பக்கம் உள்ளது.</translation>
         </message>
         <message>
             <source>Type page numbers from 1 to %1, like 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>1 முதல் %1 வரை பக்க எண்களைத் தட்டச்சு செய்யவும், எ.கா. 1-3, 5</translation>
         </message>
         <message>
             <source>%1 of %2</source>
-            <translation type="unfinished">%2 இல் %1</translation>
+            <translation>%2 இல் %1</translation>
         </message>
         <message>
             <source>1 page</source>
-            <translation type="unfinished" />
+            <translation>1 பக்கம்</translation>
         </message>
         <message numerus="yes">
             <source>%n pages</source>
-            <translation type="unfinished">
-                <numerusform />
-                <numerusform />
+            <translation>
+                <numerusform>%n பக்கம்</numerusform>
+                <numerusform>%n பக்கங்கள்</numerusform>
             </translation>
         </message>
         <message>
             <source>1 sheet of paper</source>
-            <translation type="unfinished" />
+            <translation>1 காகிதத் தாள்</translation>
         </message>
         <message numerus="yes">
             <source>%n sheets of paper</source>
-            <translation type="unfinished">
-                <numerusform />
-                <numerusform />
+            <translation>
+                <numerusform>%n காகிதத் தாள்</numerusform>
+                <numerusform>%n காகிதத் தாள்கள்</numerusform>
             </translation>
         </message>
         <message>
             <source>Document</source>
-            <translation type="unfinished">ஆவணம்</translation>
+            <translation>ஆவணம்</translation>
         </message>
         <message>
             <source>PDF document (*.pdf)</source>
-            <translation type="unfinished" />
+            <translation>PDF ஆவணம் (*.pdf)</translation>
         </message>
         <message>
             <source>More sizes</source>
-            <translation type="unfinished" />
+            <translation>கூடுதல் அளவுகள்</translation>
         </message>
     </context>
     <context>
@@ -21967,83 +21967,83 @@
         <name>UpdateHistoryPage</name>
         <message>
             <source>Did not finish, %1</source>
-            <translation type="unfinished" />
+            <translation>முடிவடையவில்லை, %1</translation>
         </message>
         <message>
             <source>Did not finish</source>
-            <translation type="unfinished" />
+            <translation>முடிவடையவில்லை</translation>
         </message>
         <message>
             <source>Installed automatically %1</source>
-            <translation type="unfinished" />
+            <translation>%1 தானாக நிறுவப்பட்டது</translation>
         </message>
         <message>
             <source>Installed automatically</source>
-            <translation type="unfinished" />
+            <translation>தானாக நிறுவப்பட்டது</translation>
         </message>
         <message>
             <source>Installed %1</source>
-            <translation type="unfinished">%1 நிறுவப்பட்டது</translation>
+            <translation>%1 நிறுவப்பட்டது</translation>
         </message>
         <message>
             <source>Installed</source>
-            <translation type="unfinished">நிறுவப்பட்டது</translation>
+            <translation>நிறுவப்பட்டது</translation>
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>Wild OS update that did not finish</source>
-            <translation type="unfinished" />
+            <translation>முடிவடையாத Wild OS புதுப்பிப்பு</translation>
         </message>
         <message>
             <source>Wild OS build %1</source>
-            <translation type="unfinished">Wild OS பதிப்பு %1</translation>
+            <translation>Wild OS பதிப்பு %1</translation>
         </message>
         <message>
             <source>Wild OS update</source>
-            <translation type="unfinished">Wild OS புதுப்பிப்பு</translation>
+            <translation>Wild OS புதுப்பிப்பு</translation>
         </message>
         <message>
             <source>Version %1. %2</source>
-            <translation type="unfinished" />
+            <translation>பதிப்பு %1. %2</translation>
         </message>
         <message>
             <source>Updates that did not finish</source>
-            <translation type="unfinished">முடிவடையாத புதுப்பிப்புகள்</translation>
+            <translation>முடிவடையாத புதுப்பிப்புகள்</translation>
         </message>
         <message>
             <source>1 system update</source>
-            <translation type="unfinished" />
+            <translation>1 கணினிப் புதுப்பிப்பு</translation>
         </message>
         <message>
             <source>%1 system updates</source>
-            <translation type="unfinished" />
+            <translation>%1 கணினிப் புதுப்பிப்புகள்</translation>
         </message>
         <message>
             <source>Updates this PC has installed, newest first. Select one to see what it changed and the versions it brought.</source>
-            <translation type="unfinished" />
+            <translation>இந்த PC நிறுவிய புதுப்பிப்புகள், புதியவை முதலில். ஒன்றைத் தேர்ந்தெடுத்து அது என்ன மாற்றியது, எந்தப் பதிப்புகளைக் கொண்டுவந்தது என்பதைப் பாருங்கள்.</translation>
         </message>
         <message>
             <source>Nothing installed yet</source>
-            <translation type="unfinished">இன்னும் எதுவும் நிறுவப்படவில்லை</translation>
+            <translation>இன்னும் எதுவும் நிறுவப்படவில்லை</translation>
         </message>
         <message>
             <source>Updates appear here once they are installed.</source>
-            <translation type="unfinished">புதுப்பிப்புகள் நிறுவப்பட்டதும் இங்கே தோன்றும்.</translation>
+            <translation>புதுப்பிப்புகள் நிறுவப்பட்டதும் இங்கே தோன்றும்.</translation>
         </message>
         <message>
             <source>Wild OS updates</source>
-            <translation type="unfinished" />
+            <translation>Wild OS புதுப்பிப்புகள்</translation>
         </message>
         <message>
             <source>App updates</source>
-            <translation type="unfinished">பயன்பாட்டுப் புதுப்பிப்புகள்</translation>
+            <translation>பயன்பாட்டுப் புதுப்பிப்புகள்</translation>
         </message>
         <message>
             <source>Other updates</source>
-            <translation type="unfinished" />
+            <translation>பிற புதுப்பிப்புகள்</translation>
         </message>
     </context>
     <context>
@@ -22561,19 +22561,19 @@
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>%1 app updates</source>
-            <translation type="unfinished" />
+            <translation>%1 பயன்பாட்டுப் புதுப்பிப்புகள்</translation>
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>புதுப்பிப்பு வரலாறு</translation>
         </message>
         <message>
             <source>Every update installed, Wild OS, apps and system parts, with versions</source>
-            <translation type="unfinished" />
+            <translation>நிறுவப்பட்ட ஒவ்வொரு புதுப்பிப்பும், Wild OS, பயன்பாடுகள், கணினிப் பகுதிகள், பதிப்புகளுடன்</translation>
         </message>
     </context>
     <context>

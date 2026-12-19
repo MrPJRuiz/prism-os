@@ -4520,11 +4520,11 @@
         </message>
         <message>
             <source>To turn it on</source>
-            <translation type="unfinished" />
+            <translation>Kaip įjungti</translation>
         </message>
         <message>
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
-            <translation type="unfinished" />
+            <translation>Naudokite jungiklį Thunderbolt ir USB4, esantį Bluetooth ir įrenginiai &gt; Thunderbolt.</translation>
         </message>
     </context>
     <context>
@@ -13170,11 +13170,11 @@
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>Naujinimų retrospektyva</translation>
         </message>
         <message>
             <source>Every update installed, with its version</source>
-            <translation type="unfinished" />
+            <translation>Visi įdiegti naujinimai su versijomis</translation>
         </message>
     </context>
     <context>
@@ -14165,139 +14165,139 @@
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
-            <translation type="unfinished">Spausdinti</translation>
+            <translation>Spausdinti</translation>
         </message>
         <message>
             <source>Printer</source>
-            <translation type="unfinished">Spausdintuvas</translation>
+            <translation>Spausdintuvas</translation>
         </message>
         <message>
             <source>Copies</source>
-            <translation type="unfinished" />
+            <translation>Kopijos</translation>
         </message>
         <message>
             <source>Portrait</source>
-            <translation type="unfinished">Stačias</translation>
+            <translation>Stačias</translation>
         </message>
         <message>
             <source>Landscape</source>
-            <translation type="unfinished">Gulsčias</translation>
+            <translation>Gulsčias</translation>
         </message>
         <message>
             <source>Orientation</source>
-            <translation type="unfinished">Padėtis</translation>
+            <translation>Padėtis</translation>
         </message>
         <message>
             <source>All pages</source>
-            <translation type="unfinished" />
+            <translation>Visi puslapiai</translation>
         </message>
         <message>
             <source>Custom range</source>
-            <translation type="unfinished" />
+            <translation>Pasirinktinis diapazonas</translation>
         </message>
         <message>
             <source>Pages</source>
-            <translation type="unfinished" />
+            <translation>Puslapiai</translation>
         </message>
         <message>
             <source>For example 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>Pavyzdžiui, 1-3, 5</translation>
         </message>
         <message>
             <source>Colour</source>
-            <translation type="unfinished" />
+            <translation>Spalvotas</translation>
         </message>
         <message>
             <source>Black and white</source>
-            <translation type="unfinished">Juodai balta</translation>
+            <translation>Juodai balta</translation>
         </message>
         <message>
             <source>Colour mode</source>
-            <translation type="unfinished" />
+            <translation>Spalvų režimas</translation>
         </message>
         <message>
             <source>Paper size</source>
-            <translation type="unfinished">Popieriaus dydis</translation>
+            <translation>Popieriaus dydis</translation>
         </message>
         <message>
             <source>Print on one side</source>
-            <translation type="unfinished" />
+            <translation>Spausdinti vienoje pusėje</translation>
         </message>
         <message>
             <source>Both sides, flip on long edge</source>
-            <translation type="unfinished" />
+            <translation>Abiejose pusėse, apversti per ilgąjį kraštą</translation>
         </message>
         <message>
             <source>Both sides, flip on short edge</source>
-            <translation type="unfinished" />
+            <translation>Abiejose pusėse, apversti per trumpąjį kraštą</translation>
         </message>
         <message>
             <source>Print on both sides</source>
-            <translation type="unfinished" />
+            <translation>Spausdinti abiejose pusėse</translation>
         </message>
         <message>
             <source>More settings</source>
-            <translation type="unfinished" />
+            <translation>Daugiau parametrų</translation>
         </message>
         <message>
             <source>Previous page</source>
-            <translation type="unfinished" />
+            <translation>Ankstesnis puslapis</translation>
         </message>
         <message>
             <source>Next page</source>
-            <translation type="unfinished" />
+            <translation>Kitas puslapis</translation>
         </message>
         <message>
             <source>Save as PDF</source>
-            <translation type="unfinished" />
+            <translation>Įrašyti kaip PDF</translation>
         </message>
         <message>
             <source>This document has 1 page.</source>
-            <translation type="unfinished" />
+            <translation>Šiame dokumente yra 1 puslapis.</translation>
         </message>
         <message>
             <source>Type page numbers from 1 to %1, like 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>Įveskite puslapių numerius nuo 1 iki %1, pavyzdžiui, 1-3, 5</translation>
         </message>
         <message>
             <source>%1 of %2</source>
-            <translation type="unfinished">%1 iš %2</translation>
+            <translation>%1 iš %2</translation>
         </message>
         <message>
             <source>1 page</source>
-            <translation type="unfinished" />
+            <translation>1 puslapis</translation>
         </message>
         <message numerus="yes">
             <source>%n pages</source>
-            <translation type="unfinished">
-                <numerusform />
-                <numerusform />
-                <numerusform />
+            <translation>
+                <numerusform>%n puslapis</numerusform>
+                <numerusform>%n puslapiai</numerusform>
+                <numerusform>%n puslapių</numerusform>
             </translation>
         </message>
         <message>
             <source>1 sheet of paper</source>
-            <translation type="unfinished" />
+            <translation>1 popieriaus lapas</translation>
         </message>
         <message numerus="yes">
             <source>%n sheets of paper</source>
-            <translation type="unfinished">
-                <numerusform />
-                <numerusform />
-                <numerusform />
+            <translation>
+                <numerusform>%n popieriaus lapas</numerusform>
+                <numerusform>%n popieriaus lapai</numerusform>
+                <numerusform>%n popieriaus lapų</numerusform>
             </translation>
         </message>
         <message>
             <source>Document</source>
-            <translation type="unfinished">Dokumentas</translation>
+            <translation>Dokumentas</translation>
         </message>
         <message>
             <source>PDF document (*.pdf)</source>
-            <translation type="unfinished" />
+            <translation>PDF dokumentas (*.pdf)</translation>
         </message>
         <message>
             <source>More sizes</source>
-            <translation type="unfinished" />
+            <translation>Daugiau dydžių</translation>
         </message>
     </context>
     <context>
@@ -21982,83 +21982,83 @@
         <name>UpdateHistoryPage</name>
         <message>
             <source>Did not finish, %1</source>
-            <translation type="unfinished" />
+            <translation>Nebaigta, %1</translation>
         </message>
         <message>
             <source>Did not finish</source>
-            <translation type="unfinished" />
+            <translation>Nebaigta</translation>
         </message>
         <message>
             <source>Installed automatically %1</source>
-            <translation type="unfinished" />
+            <translation>Įdiegta automatiškai: %1</translation>
         </message>
         <message>
             <source>Installed automatically</source>
-            <translation type="unfinished" />
+            <translation>Įdiegta automatiškai</translation>
         </message>
         <message>
             <source>Installed %1</source>
-            <translation type="unfinished">Įdiegta: %1</translation>
+            <translation>Įdiegta: %1</translation>
         </message>
         <message>
             <source>Installed</source>
-            <translation type="unfinished">Įdiegta</translation>
+            <translation>Įdiegta</translation>
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>Wild OS update that did not finish</source>
-            <translation type="unfinished" />
+            <translation>Nebaigtas Wild OS naujinimas</translation>
         </message>
         <message>
             <source>Wild OS build %1</source>
-            <translation type="unfinished">Wild OS versija %1</translation>
+            <translation>Wild OS versija %1</translation>
         </message>
         <message>
             <source>Wild OS update</source>
-            <translation type="unfinished">Wild OS naujinimas</translation>
+            <translation>Wild OS naujinimas</translation>
         </message>
         <message>
             <source>Version %1. %2</source>
-            <translation type="unfinished" />
+            <translation>Versija %1. %2</translation>
         </message>
         <message>
             <source>Updates that did not finish</source>
-            <translation type="unfinished">Naujinimai, kurie nebaigti</translation>
+            <translation>Naujinimai, kurie nebaigti</translation>
         </message>
         <message>
             <source>1 system update</source>
-            <translation type="unfinished" />
+            <translation>1 sistemos naujinimas</translation>
         </message>
         <message>
             <source>%1 system updates</source>
-            <translation type="unfinished" />
+            <translation>Sistemos naujinimų: %1</translation>
         </message>
         <message>
             <source>Updates this PC has installed, newest first. Select one to see what it changed and the versions it brought.</source>
-            <translation type="unfinished" />
+            <translation>Šio kompiuterio įdiegti naujinimai, naujausi pirmiau. Pasirinkite vieną, kad pamatytumėte, ką jis pakeitė ir kokias versijas atnešė.</translation>
         </message>
         <message>
             <source>Nothing installed yet</source>
-            <translation type="unfinished">Dar nieko neįdiegta</translation>
+            <translation>Dar nieko neįdiegta</translation>
         </message>
         <message>
             <source>Updates appear here once they are installed.</source>
-            <translation type="unfinished">Naujinimai čia atsiranda, kai tik įdiegiami.</translation>
+            <translation>Naujinimai čia atsiranda, kai tik įdiegiami.</translation>
         </message>
         <message>
             <source>Wild OS updates</source>
-            <translation type="unfinished" />
+            <translation>Wild OS naujinimai</translation>
         </message>
         <message>
             <source>App updates</source>
-            <translation type="unfinished">Programų naujinimai</translation>
+            <translation>Programų naujinimai</translation>
         </message>
         <message>
             <source>Other updates</source>
-            <translation type="unfinished" />
+            <translation>Kiti naujinimai</translation>
         </message>
     </context>
     <context>
@@ -22577,19 +22577,19 @@
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>%1 app updates</source>
-            <translation type="unfinished" />
+            <translation>Programų naujinimų: %1</translation>
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>Naujinimų retrospektyva</translation>
         </message>
         <message>
             <source>Every update installed, Wild OS, apps and system parts, with versions</source>
-            <translation type="unfinished" />
+            <translation>Visi įdiegti naujinimai, Wild OS, programos ir sistemos dalys, su versijomis</translation>
         </message>
     </context>
     <context>

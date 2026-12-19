@@ -4514,11 +4514,11 @@
         </message>
         <message>
             <source>To turn it on</source>
-            <translation type="unfinished" />
+            <translation>Bekapcsolás</translation>
         </message>
         <message>
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
-            <translation type="unfinished" />
+            <translation>Használja a Thunderbolt és USB4 kapcsolót a Bluetooth és eszközök &gt; Thunderbolt lapon.</translation>
         </message>
     </context>
     <context>
@@ -13154,11 +13154,11 @@
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>Frissítési előzmények</translation>
         </message>
         <message>
             <source>Every update installed, with its version</source>
-            <translation type="unfinished" />
+            <translation>Minden telepített frissítés a verziójával</translation>
         </message>
     </context>
     <context>
@@ -14141,135 +14141,135 @@
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
-            <translation type="unfinished">Nyomtatás</translation>
+            <translation>Nyomtatás</translation>
         </message>
         <message>
             <source>Printer</source>
-            <translation type="unfinished">Nyomtató</translation>
+            <translation>Nyomtató</translation>
         </message>
         <message>
             <source>Copies</source>
-            <translation type="unfinished" />
+            <translation>Példányszám</translation>
         </message>
         <message>
             <source>Portrait</source>
-            <translation type="unfinished">Álló</translation>
+            <translation>Álló</translation>
         </message>
         <message>
             <source>Landscape</source>
-            <translation type="unfinished">Fekvő</translation>
+            <translation>Fekvő</translation>
         </message>
         <message>
             <source>Orientation</source>
-            <translation type="unfinished">Tájolás</translation>
+            <translation>Tájolás</translation>
         </message>
         <message>
             <source>All pages</source>
-            <translation type="unfinished" />
+            <translation>Minden oldal</translation>
         </message>
         <message>
             <source>Custom range</source>
-            <translation type="unfinished" />
+            <translation>Egyéni tartomány</translation>
         </message>
         <message>
             <source>Pages</source>
-            <translation type="unfinished" />
+            <translation>Oldalak</translation>
         </message>
         <message>
             <source>For example 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>Például 1-3, 5</translation>
         </message>
         <message>
             <source>Colour</source>
-            <translation type="unfinished" />
+            <translation>Színes</translation>
         </message>
         <message>
             <source>Black and white</source>
-            <translation type="unfinished">Fekete-fehér</translation>
+            <translation>Fekete-fehér</translation>
         </message>
         <message>
             <source>Colour mode</source>
-            <translation type="unfinished" />
+            <translation>Színmód</translation>
         </message>
         <message>
             <source>Paper size</source>
-            <translation type="unfinished">Papírméret</translation>
+            <translation>Papírméret</translation>
         </message>
         <message>
             <source>Print on one side</source>
-            <translation type="unfinished" />
+            <translation>Egyoldalas nyomtatás</translation>
         </message>
         <message>
             <source>Both sides, flip on long edge</source>
-            <translation type="unfinished" />
+            <translation>Kétoldalas, átfordítás a hosszú él mentén</translation>
         </message>
         <message>
             <source>Both sides, flip on short edge</source>
-            <translation type="unfinished" />
+            <translation>Kétoldalas, átfordítás a rövid él mentén</translation>
         </message>
         <message>
             <source>Print on both sides</source>
-            <translation type="unfinished" />
+            <translation>Kétoldalas nyomtatás</translation>
         </message>
         <message>
             <source>More settings</source>
-            <translation type="unfinished" />
+            <translation>További beállítások</translation>
         </message>
         <message>
             <source>Previous page</source>
-            <translation type="unfinished" />
+            <translation>Előző oldal</translation>
         </message>
         <message>
             <source>Next page</source>
-            <translation type="unfinished" />
+            <translation>Következő oldal</translation>
         </message>
         <message>
             <source>Save as PDF</source>
-            <translation type="unfinished" />
+            <translation>Mentés PDF-ként</translation>
         </message>
         <message>
             <source>This document has 1 page.</source>
-            <translation type="unfinished" />
+            <translation>Ez a dokumentum 1 oldalas.</translation>
         </message>
         <message>
             <source>Type page numbers from 1 to %1, like 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>Írja be az oldalszámokat 1 és %1 között, például 1-3, 5</translation>
         </message>
         <message>
             <source>%1 of %2</source>
-            <translation type="unfinished">%1 / %2</translation>
+            <translation>%1 / %2</translation>
         </message>
         <message>
             <source>1 page</source>
-            <translation type="unfinished" />
+            <translation>1 oldal</translation>
         </message>
         <message numerus="yes">
             <source>%n pages</source>
-            <translation type="unfinished">
-                <numerusform />
+            <translation>
+                <numerusform>%n oldal</numerusform>
             </translation>
         </message>
         <message>
             <source>1 sheet of paper</source>
-            <translation type="unfinished" />
+            <translation>1 papírlap</translation>
         </message>
         <message numerus="yes">
             <source>%n sheets of paper</source>
-            <translation type="unfinished">
-                <numerusform />
+            <translation>
+                <numerusform>%n papírlap</numerusform>
             </translation>
         </message>
         <message>
             <source>Document</source>
-            <translation type="unfinished">Dokumentum</translation>
+            <translation>Dokumentum</translation>
         </message>
         <message>
             <source>PDF document (*.pdf)</source>
-            <translation type="unfinished" />
+            <translation>PDF-dokumentum (*.pdf)</translation>
         </message>
         <message>
             <source>More sizes</source>
-            <translation type="unfinished" />
+            <translation>További méretek</translation>
         </message>
     </context>
     <context>
@@ -21952,83 +21952,83 @@
         <name>UpdateHistoryPage</name>
         <message>
             <source>Did not finish, %1</source>
-            <translation type="unfinished" />
+            <translation>Nem fejeződött be, %1</translation>
         </message>
         <message>
             <source>Did not finish</source>
-            <translation type="unfinished" />
+            <translation>Nem fejeződött be</translation>
         </message>
         <message>
             <source>Installed automatically %1</source>
-            <translation type="unfinished" />
+            <translation>Automatikusan telepítve: %1</translation>
         </message>
         <message>
             <source>Installed automatically</source>
-            <translation type="unfinished" />
+            <translation>Automatikusan telepítve</translation>
         </message>
         <message>
             <source>Installed %1</source>
-            <translation type="unfinished">Telepítve: %1</translation>
+            <translation>Telepítve: %1</translation>
         </message>
         <message>
             <source>Installed</source>
-            <translation type="unfinished">Telepítve</translation>
+            <translation>Telepítve</translation>
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>Wild OS update that did not finish</source>
-            <translation type="unfinished" />
+            <translation>Be nem fejezett Wild OS-frissítés</translation>
         </message>
         <message>
             <source>Wild OS build %1</source>
-            <translation type="unfinished">Wild OS %1. összeállítás</translation>
+            <translation>Wild OS %1. összeállítás</translation>
         </message>
         <message>
             <source>Wild OS update</source>
-            <translation type="unfinished">Wild OS-frissítés</translation>
+            <translation>Wild OS-frissítés</translation>
         </message>
         <message>
             <source>Version %1. %2</source>
-            <translation type="unfinished" />
+            <translation>%1. verzió. %2</translation>
         </message>
         <message>
             <source>Updates that did not finish</source>
-            <translation type="unfinished">Be nem fejezett frissítések</translation>
+            <translation>Be nem fejezett frissítések</translation>
         </message>
         <message>
             <source>1 system update</source>
-            <translation type="unfinished" />
+            <translation>1 rendszerfrissítés</translation>
         </message>
         <message>
             <source>%1 system updates</source>
-            <translation type="unfinished" />
+            <translation>%1 rendszerfrissítés</translation>
         </message>
         <message>
             <source>Updates this PC has installed, newest first. Select one to see what it changed and the versions it brought.</source>
-            <translation type="unfinished" />
+            <translation>A számítógépen telepített frissítések, a legújabbal kezdve. Válasszon ki egyet, és megnézheti, mit változtatott, és milyen verziókat hozott.</translation>
         </message>
         <message>
             <source>Nothing installed yet</source>
-            <translation type="unfinished">Még nincs telepítve semmi</translation>
+            <translation>Még nincs telepítve semmi</translation>
         </message>
         <message>
             <source>Updates appear here once they are installed.</source>
-            <translation type="unfinished">A frissítések telepítésük után jelennek meg itt.</translation>
+            <translation>A frissítések telepítésük után jelennek meg itt.</translation>
         </message>
         <message>
             <source>Wild OS updates</source>
-            <translation type="unfinished" />
+            <translation>Wild OS-frissítések</translation>
         </message>
         <message>
             <source>App updates</source>
-            <translation type="unfinished">Alkalmazásfrissítések</translation>
+            <translation>Alkalmazásfrissítések</translation>
         </message>
         <message>
             <source>Other updates</source>
-            <translation type="unfinished" />
+            <translation>Egyéb frissítések</translation>
         </message>
     </context>
     <context>
@@ -22545,19 +22545,19 @@
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>%1 app updates</source>
-            <translation type="unfinished" />
+            <translation>%1 alkalmazásfrissítés</translation>
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>Frissítési előzmények</translation>
         </message>
         <message>
             <source>Every update installed, Wild OS, apps and system parts, with versions</source>
-            <translation type="unfinished" />
+            <translation>Minden telepített frissítés (Wild OS, alkalmazások és rendszerösszetevők) a verziókkal</translation>
         </message>
     </context>
     <context>

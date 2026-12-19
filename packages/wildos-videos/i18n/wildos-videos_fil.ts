@@ -25,7 +25,7 @@
         </message>
         <message>
             <source>Chapters</source>
-            <translation type="unfinished" />
+            <translation>Mga Kabanata</translation>
         </message>
     </context>
     <context>
@@ -351,7 +351,7 @@
         <name>VideoToast</name>
         <message>
             <source>Close</source>
-            <translation type="unfinished" />
+            <translation>Isara</translation>
         </message>
     </context>
     <context>

@@ -4517,11 +4517,11 @@
         </message>
         <message>
             <source>To turn it on</source>
-            <translation type="unfinished" />
+            <translation>Inschakelen</translation>
         </message>
         <message>
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
-            <translation type="unfinished" />
+            <translation>Gebruik de schakelaar Thunderbolt en USB4 in Bluetooth en apparaten &gt; Thunderbolt.</translation>
         </message>
     </context>
     <context>
@@ -13162,11 +13162,11 @@
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>Updategeschiedenis</translation>
         </message>
         <message>
             <source>Every update installed, with its version</source>
-            <translation type="unfinished" />
+            <translation>Elke geïnstalleerde update, met de versie</translation>
         </message>
     </context>
     <context>
@@ -14153,137 +14153,137 @@
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
-            <translation type="unfinished">Afdrukken</translation>
+            <translation>Afdrukken</translation>
         </message>
         <message>
             <source>Printer</source>
-            <translation type="unfinished">Printer</translation>
+            <translation>Printer</translation>
         </message>
         <message>
             <source>Copies</source>
-            <translation type="unfinished" />
+            <translation>Exemplaren</translation>
         </message>
         <message>
             <source>Portrait</source>
-            <translation type="unfinished">Staand</translation>
+            <translation>Staand</translation>
         </message>
         <message>
             <source>Landscape</source>
-            <translation type="unfinished">Liggend</translation>
+            <translation>Liggend</translation>
         </message>
         <message>
             <source>Orientation</source>
-            <translation type="unfinished">Afbeeldingsstand</translation>
+            <translation>Afbeeldingsstand</translation>
         </message>
         <message>
             <source>All pages</source>
-            <translation type="unfinished" />
+            <translation>Alle pagina's</translation>
         </message>
         <message>
             <source>Custom range</source>
-            <translation type="unfinished" />
+            <translation>Aangepast bereik</translation>
         </message>
         <message>
             <source>Pages</source>
-            <translation type="unfinished" />
+            <translation>Pagina's</translation>
         </message>
         <message>
             <source>For example 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>Bijvoorbeeld 1-3, 5</translation>
         </message>
         <message>
             <source>Colour</source>
-            <translation type="unfinished">Kleur</translation>
+            <translation>Kleur</translation>
         </message>
         <message>
             <source>Black and white</source>
-            <translation type="unfinished">Zwart-wit</translation>
+            <translation>Zwart-wit</translation>
         </message>
         <message>
             <source>Colour mode</source>
-            <translation type="unfinished" />
+            <translation>Kleurmodus</translation>
         </message>
         <message>
             <source>Paper size</source>
-            <translation type="unfinished">Papierformaat</translation>
+            <translation>Papierformaat</translation>
         </message>
         <message>
             <source>Print on one side</source>
-            <translation type="unfinished" />
+            <translation>Enkelzijdig afdrukken</translation>
         </message>
         <message>
             <source>Both sides, flip on long edge</source>
-            <translation type="unfinished" />
+            <translation>Beide zijden, omslaan langs lange zijde</translation>
         </message>
         <message>
             <source>Both sides, flip on short edge</source>
-            <translation type="unfinished" />
+            <translation>Beide zijden, omslaan langs korte zijde</translation>
         </message>
         <message>
             <source>Print on both sides</source>
-            <translation type="unfinished" />
+            <translation>Dubbelzijdig afdrukken</translation>
         </message>
         <message>
             <source>More settings</source>
-            <translation type="unfinished" />
+            <translation>Meer instellingen</translation>
         </message>
         <message>
             <source>Previous page</source>
-            <translation type="unfinished" />
+            <translation>Vorige pagina</translation>
         </message>
         <message>
             <source>Next page</source>
-            <translation type="unfinished" />
+            <translation>Volgende pagina</translation>
         </message>
         <message>
             <source>Save as PDF</source>
-            <translation type="unfinished" />
+            <translation>Opslaan als PDF</translation>
         </message>
         <message>
             <source>This document has 1 page.</source>
-            <translation type="unfinished" />
+            <translation>Dit document heeft 1 pagina.</translation>
         </message>
         <message>
             <source>Type page numbers from 1 to %1, like 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>Typ paginanummers van 1 tot %1, zoals 1-3, 5</translation>
         </message>
         <message>
             <source>%1 of %2</source>
-            <translation type="unfinished">%1 van %2</translation>
+            <translation>%1 van %2</translation>
         </message>
         <message>
             <source>1 page</source>
-            <translation type="unfinished" />
+            <translation>1 pagina</translation>
         </message>
         <message numerus="yes">
             <source>%n pages</source>
-            <translation type="unfinished">
-                <numerusform />
-                <numerusform />
+            <translation>
+                <numerusform>%n pagina</numerusform>
+                <numerusform>%n pagina's</numerusform>
             </translation>
         </message>
         <message>
             <source>1 sheet of paper</source>
-            <translation type="unfinished" />
+            <translation>1 vel papier</translation>
         </message>
         <message numerus="yes">
             <source>%n sheets of paper</source>
-            <translation type="unfinished">
-                <numerusform />
-                <numerusform />
+            <translation>
+                <numerusform>%n vel papier</numerusform>
+                <numerusform>%n vellen papier</numerusform>
             </translation>
         </message>
         <message>
             <source>Document</source>
-            <translation type="unfinished">Document</translation>
+            <translation>Document</translation>
         </message>
         <message>
             <source>PDF document (*.pdf)</source>
-            <translation type="unfinished" />
+            <translation>PDF-document (*.pdf)</translation>
         </message>
         <message>
             <source>More sizes</source>
-            <translation type="unfinished" />
+            <translation>Meer formaten</translation>
         </message>
     </context>
     <context>
@@ -21967,83 +21967,83 @@
         <name>UpdateHistoryPage</name>
         <message>
             <source>Did not finish, %1</source>
-            <translation type="unfinished" />
+            <translation>Niet voltooid: %1</translation>
         </message>
         <message>
             <source>Did not finish</source>
-            <translation type="unfinished" />
+            <translation>Niet voltooid</translation>
         </message>
         <message>
             <source>Installed automatically %1</source>
-            <translation type="unfinished" />
+            <translation>Automatisch geïnstalleerd: %1</translation>
         </message>
         <message>
             <source>Installed automatically</source>
-            <translation type="unfinished" />
+            <translation>Automatisch geïnstalleerd</translation>
         </message>
         <message>
             <source>Installed %1</source>
-            <translation type="unfinished">%1 geïnstalleerd</translation>
+            <translation>Geïnstalleerd: %1</translation>
         </message>
         <message>
             <source>Installed</source>
-            <translation type="unfinished">Geïnstalleerd</translation>
+            <translation>Geïnstalleerd</translation>
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>Wild OS update that did not finish</source>
-            <translation type="unfinished" />
+            <translation>Wild OS-update die niet is voltooid</translation>
         </message>
         <message>
             <source>Wild OS build %1</source>
-            <translation type="unfinished">Wild OS-build %1</translation>
+            <translation>Wild OS-build %1</translation>
         </message>
         <message>
             <source>Wild OS update</source>
-            <translation type="unfinished">Wild OS-update</translation>
+            <translation>Wild OS-update</translation>
         </message>
         <message>
             <source>Version %1. %2</source>
-            <translation type="unfinished" />
+            <translation>Versie %1. %2</translation>
         </message>
         <message>
             <source>Updates that did not finish</source>
-            <translation type="unfinished">Updates die niet zijn voltooid</translation>
+            <translation>Updates die niet zijn voltooid</translation>
         </message>
         <message>
             <source>1 system update</source>
-            <translation type="unfinished" />
+            <translation>1 systeemupdate</translation>
         </message>
         <message>
             <source>%1 system updates</source>
-            <translation type="unfinished" />
+            <translation>%1 systeemupdates</translation>
         </message>
         <message>
             <source>Updates this PC has installed, newest first. Select one to see what it changed and the versions it brought.</source>
-            <translation type="unfinished" />
+            <translation>Updates die deze pc heeft geïnstalleerd, nieuwste eerst. Selecteer er een om te zien wat er is gewijzigd en welke versies erbij kwamen.</translation>
         </message>
         <message>
             <source>Nothing installed yet</source>
-            <translation type="unfinished">Nog niets geïnstalleerd</translation>
+            <translation>Nog niets geïnstalleerd</translation>
         </message>
         <message>
             <source>Updates appear here once they are installed.</source>
-            <translation type="unfinished">Updates verschijnen hier zodra ze zijn geïnstalleerd.</translation>
+            <translation>Updates verschijnen hier zodra ze zijn geïnstalleerd.</translation>
         </message>
         <message>
             <source>Wild OS updates</source>
-            <translation type="unfinished" />
+            <translation>Wild OS-updates</translation>
         </message>
         <message>
             <source>App updates</source>
-            <translation type="unfinished">App-updates</translation>
+            <translation>App-updates</translation>
         </message>
         <message>
             <source>Other updates</source>
-            <translation type="unfinished" />
+            <translation>Andere updates</translation>
         </message>
     </context>
     <context>
@@ -22561,19 +22561,19 @@
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>%1 app updates</source>
-            <translation type="unfinished" />
+            <translation>%1 app-updates</translation>
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>Updategeschiedenis</translation>
         </message>
         <message>
             <source>Every update installed, Wild OS, apps and system parts, with versions</source>
-            <translation type="unfinished" />
+            <translation>Elke geïnstalleerde update, Wild OS, apps en systeemonderdelen, met versies</translation>
         </message>
     </context>
     <context>

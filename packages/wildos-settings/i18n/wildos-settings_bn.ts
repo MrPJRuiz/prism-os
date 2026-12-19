@@ -4517,11 +4517,11 @@
         </message>
         <message>
             <source>To turn it on</source>
-            <translation type="unfinished" />
+            <translation>এটি চালু করতে</translation>
         </message>
         <message>
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
-            <translation type="unfinished" />
+            <translation>ব্লুটুথ ও ডিভাইস &gt; Thunderbolt-এ Thunderbolt ও USB4 সুইচটি ব্যবহার করুন।</translation>
         </message>
     </context>
     <context>
@@ -13162,11 +13162,11 @@
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>আপডেটের ইতিহাস</translation>
         </message>
         <message>
             <source>Every update installed, with its version</source>
-            <translation type="unfinished" />
+            <translation>ইনস্টল হওয়া প্রতিটি আপডেট, তার সংস্করণসহ</translation>
         </message>
     </context>
     <context>
@@ -14153,137 +14153,137 @@
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
-            <translation type="unfinished">প্রিন্ট করুন</translation>
+            <translation>প্রিন্ট করুন</translation>
         </message>
         <message>
             <source>Printer</source>
-            <translation type="unfinished">প্রিন্টার</translation>
+            <translation>প্রিন্টার</translation>
         </message>
         <message>
             <source>Copies</source>
-            <translation type="unfinished" />
+            <translation>কপি</translation>
         </message>
         <message>
             <source>Portrait</source>
-            <translation type="unfinished">পোর্ট্রেট</translation>
+            <translation>পোর্ট্রেট</translation>
         </message>
         <message>
             <source>Landscape</source>
-            <translation type="unfinished">ল্যান্ডস্কেপ</translation>
+            <translation>ল্যান্ডস্কেপ</translation>
         </message>
         <message>
             <source>Orientation</source>
-            <translation type="unfinished">ওরিয়েন্টেশন</translation>
+            <translation>ওরিয়েন্টেশন</translation>
         </message>
         <message>
             <source>All pages</source>
-            <translation type="unfinished" />
+            <translation>সব পৃষ্ঠা</translation>
         </message>
         <message>
             <source>Custom range</source>
-            <translation type="unfinished" />
+            <translation>কাস্টম পরিসর</translation>
         </message>
         <message>
             <source>Pages</source>
-            <translation type="unfinished" />
+            <translation>পৃষ্ঠা</translation>
         </message>
         <message>
             <source>For example 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>উদাহরণ: 1-3, 5</translation>
         </message>
         <message>
             <source>Colour</source>
-            <translation type="unfinished" />
+            <translation>রঙিন</translation>
         </message>
         <message>
             <source>Black and white</source>
-            <translation type="unfinished">সাদাকালো</translation>
+            <translation>সাদাকালো</translation>
         </message>
         <message>
             <source>Colour mode</source>
-            <translation type="unfinished" />
+            <translation>রঙের মোড</translation>
         </message>
         <message>
             <source>Paper size</source>
-            <translation type="unfinished">কাগজের আকার</translation>
+            <translation>কাগজের আকার</translation>
         </message>
         <message>
             <source>Print on one side</source>
-            <translation type="unfinished" />
+            <translation>এক পাশে প্রিন্ট করুন</translation>
         </message>
         <message>
             <source>Both sides, flip on long edge</source>
-            <translation type="unfinished" />
+            <translation>দুই পাশে, লম্বা প্রান্তে উল্টান</translation>
         </message>
         <message>
             <source>Both sides, flip on short edge</source>
-            <translation type="unfinished" />
+            <translation>দুই পাশে, ছোট প্রান্তে উল্টান</translation>
         </message>
         <message>
             <source>Print on both sides</source>
-            <translation type="unfinished" />
+            <translation>দুই পাশে প্রিন্ট করুন</translation>
         </message>
         <message>
             <source>More settings</source>
-            <translation type="unfinished" />
+            <translation>আরও সেটিংস</translation>
         </message>
         <message>
             <source>Previous page</source>
-            <translation type="unfinished" />
+            <translation>আগের পৃষ্ঠা</translation>
         </message>
         <message>
             <source>Next page</source>
-            <translation type="unfinished" />
+            <translation>পরের পৃষ্ঠা</translation>
         </message>
         <message>
             <source>Save as PDF</source>
-            <translation type="unfinished" />
+            <translation>PDF হিসেবে সংরক্ষণ করুন</translation>
         </message>
         <message>
             <source>This document has 1 page.</source>
-            <translation type="unfinished" />
+            <translation>এই ডকুমেন্টে 1টি পৃষ্ঠা আছে।</translation>
         </message>
         <message>
             <source>Type page numbers from 1 to %1, like 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>1 থেকে %1 পর্যন্ত পৃষ্ঠা নম্বর লিখুন, যেমন 1-3, 5</translation>
         </message>
         <message>
             <source>%1 of %2</source>
-            <translation type="unfinished">%2-এর মধ্যে %1</translation>
+            <translation>%2-এর মধ্যে %1</translation>
         </message>
         <message>
             <source>1 page</source>
-            <translation type="unfinished" />
+            <translation>1টি পৃষ্ঠা</translation>
         </message>
         <message numerus="yes">
             <source>%n pages</source>
-            <translation type="unfinished">
-                <numerusform />
-                <numerusform />
+            <translation>
+                <numerusform>%nটি পৃষ্ঠা</numerusform>
+                <numerusform>%nটি পৃষ্ঠা</numerusform>
             </translation>
         </message>
         <message>
             <source>1 sheet of paper</source>
-            <translation type="unfinished" />
+            <translation>1টি কাগজ</translation>
         </message>
         <message numerus="yes">
             <source>%n sheets of paper</source>
-            <translation type="unfinished">
-                <numerusform />
-                <numerusform />
+            <translation>
+                <numerusform>%nটি কাগজ</numerusform>
+                <numerusform>%nটি কাগজ</numerusform>
             </translation>
         </message>
         <message>
             <source>Document</source>
-            <translation type="unfinished">ডকুমেন্ট</translation>
+            <translation>ডকুমেন্ট</translation>
         </message>
         <message>
             <source>PDF document (*.pdf)</source>
-            <translation type="unfinished" />
+            <translation>PDF ডকুমেন্ট (*.pdf)</translation>
         </message>
         <message>
             <source>More sizes</source>
-            <translation type="unfinished" />
+            <translation>আরও আকার</translation>
         </message>
     </context>
     <context>
@@ -21967,83 +21967,83 @@
         <name>UpdateHistoryPage</name>
         <message>
             <source>Did not finish, %1</source>
-            <translation type="unfinished" />
+            <translation>শেষ হয়নি, %1</translation>
         </message>
         <message>
             <source>Did not finish</source>
-            <translation type="unfinished" />
+            <translation>শেষ হয়নি</translation>
         </message>
         <message>
             <source>Installed automatically %1</source>
-            <translation type="unfinished" />
+            <translation>%1 স্বয়ংক্রিয়ভাবে ইনস্টল হয়েছে</translation>
         </message>
         <message>
             <source>Installed automatically</source>
-            <translation type="unfinished" />
+            <translation>স্বয়ংক্রিয়ভাবে ইনস্টল হয়েছে</translation>
         </message>
         <message>
             <source>Installed %1</source>
-            <translation type="unfinished">%1 ইনস্টল হয়েছে</translation>
+            <translation>%1 ইনস্টল হয়েছে</translation>
         </message>
         <message>
             <source>Installed</source>
-            <translation type="unfinished" />
+            <translation>ইনস্টল হয়েছে</translation>
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>Wild OS update that did not finish</source>
-            <translation type="unfinished" />
+            <translation>যে Wild OS আপডেট শেষ হয়নি</translation>
         </message>
         <message>
             <source>Wild OS build %1</source>
-            <translation type="unfinished">Wild OS বিল্ড %1</translation>
+            <translation>Wild OS বিল্ড %1</translation>
         </message>
         <message>
             <source>Wild OS update</source>
-            <translation type="unfinished">Wild OS আপডেট</translation>
+            <translation>Wild OS আপডেট</translation>
         </message>
         <message>
             <source>Version %1. %2</source>
-            <translation type="unfinished" />
+            <translation>সংস্করণ %1. %2</translation>
         </message>
         <message>
             <source>Updates that did not finish</source>
-            <translation type="unfinished">যে আপডেট শেষ হয়নি</translation>
+            <translation>যে আপডেট শেষ হয়নি</translation>
         </message>
         <message>
             <source>1 system update</source>
-            <translation type="unfinished" />
+            <translation>1টি সিস্টেম আপডেট</translation>
         </message>
         <message>
             <source>%1 system updates</source>
-            <translation type="unfinished" />
+            <translation>%1টি সিস্টেম আপডেট</translation>
         </message>
         <message>
             <source>Updates this PC has installed, newest first. Select one to see what it changed and the versions it brought.</source>
-            <translation type="unfinished" />
+            <translation>এই PC-তে ইনস্টল হওয়া আপডেট, নতুনগুলো আগে। কোনোটি বেছে নিলে দেখবেন সেটি কী বদলেছে আর কোন সংস্করণ এনেছে।</translation>
         </message>
         <message>
             <source>Nothing installed yet</source>
-            <translation type="unfinished">এখনও কিছু ইনস্টল হয়নি</translation>
+            <translation>এখনও কিছু ইনস্টল হয়নি</translation>
         </message>
         <message>
             <source>Updates appear here once they are installed.</source>
-            <translation type="unfinished">আপডেট ইনস্টল হলে এখানে দেখা যাবে।</translation>
+            <translation>আপডেট ইনস্টল হলে এখানে দেখা যাবে।</translation>
         </message>
         <message>
             <source>Wild OS updates</source>
-            <translation type="unfinished" />
+            <translation>Wild OS আপডেট</translation>
         </message>
         <message>
             <source>App updates</source>
-            <translation type="unfinished">অ্যাপ আপডেট</translation>
+            <translation>অ্যাপ আপডেট</translation>
         </message>
         <message>
             <source>Other updates</source>
-            <translation type="unfinished" />
+            <translation>অন্যান্য আপডেট</translation>
         </message>
     </context>
     <context>
@@ -22561,19 +22561,19 @@
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>%1 app updates</source>
-            <translation type="unfinished" />
+            <translation>%1টি অ্যাপ আপডেট</translation>
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>আপডেটের ইতিহাস</translation>
         </message>
         <message>
             <source>Every update installed, Wild OS, apps and system parts, with versions</source>
-            <translation type="unfinished" />
+            <translation>ইনস্টল হওয়া প্রতিটি আপডেট, Wild OS, অ্যাপ আর সিস্টেমের অংশ, সংস্করণসহ</translation>
         </message>
     </context>
     <context>

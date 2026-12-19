@@ -4514,11 +4514,11 @@
         </message>
         <message>
             <source>To turn it on</source>
-            <translation type="unfinished" />
+            <translation>Untuk menyalakannya</translation>
         </message>
         <message>
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
-            <translation type="unfinished" />
+            <translation>Gunakan sakelar Thunderbolt dan USB4 di Bluetooth dan perangkat &gt; Thunderbolt.</translation>
         </message>
     </context>
     <context>
@@ -13154,11 +13154,11 @@
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>Riwayat pembaruan</translation>
         </message>
         <message>
             <source>Every update installed, with its version</source>
-            <translation type="unfinished" />
+            <translation>Setiap pembaruan yang diinstal, beserta versinya</translation>
         </message>
     </context>
     <context>
@@ -14141,135 +14141,135 @@
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
-            <translation type="unfinished">Cetak</translation>
+            <translation>Cetak</translation>
         </message>
         <message>
             <source>Printer</source>
-            <translation type="unfinished">Printer</translation>
+            <translation>Printer</translation>
         </message>
         <message>
             <source>Copies</source>
-            <translation type="unfinished" />
+            <translation>Salinan</translation>
         </message>
         <message>
             <source>Portrait</source>
-            <translation type="unfinished">Potret</translation>
+            <translation>Potret</translation>
         </message>
         <message>
             <source>Landscape</source>
-            <translation type="unfinished">Lanskap</translation>
+            <translation>Lanskap</translation>
         </message>
         <message>
             <source>Orientation</source>
-            <translation type="unfinished">Orientasi</translation>
+            <translation>Orientasi</translation>
         </message>
         <message>
             <source>All pages</source>
-            <translation type="unfinished" />
+            <translation>Semua halaman</translation>
         </message>
         <message>
             <source>Custom range</source>
-            <translation type="unfinished" />
+            <translation>Rentang kustom</translation>
         </message>
         <message>
             <source>Pages</source>
-            <translation type="unfinished" />
+            <translation>Halaman</translation>
         </message>
         <message>
             <source>For example 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>Misalnya 1-3, 5</translation>
         </message>
         <message>
             <source>Colour</source>
-            <translation type="unfinished">Warna</translation>
+            <translation>Warna</translation>
         </message>
         <message>
             <source>Black and white</source>
-            <translation type="unfinished">Hitam putih</translation>
+            <translation>Hitam putih</translation>
         </message>
         <message>
             <source>Colour mode</source>
-            <translation type="unfinished" />
+            <translation>Mode warna</translation>
         </message>
         <message>
             <source>Paper size</source>
-            <translation type="unfinished">Ukuran kertas</translation>
+            <translation>Ukuran kertas</translation>
         </message>
         <message>
             <source>Print on one side</source>
-            <translation type="unfinished" />
+            <translation>Cetak satu sisi</translation>
         </message>
         <message>
             <source>Both sides, flip on long edge</source>
-            <translation type="unfinished" />
+            <translation>Dua sisi, balik pada tepi panjang</translation>
         </message>
         <message>
             <source>Both sides, flip on short edge</source>
-            <translation type="unfinished" />
+            <translation>Dua sisi, balik pada tepi pendek</translation>
         </message>
         <message>
             <source>Print on both sides</source>
-            <translation type="unfinished" />
+            <translation>Cetak di kedua sisi</translation>
         </message>
         <message>
             <source>More settings</source>
-            <translation type="unfinished" />
+            <translation>Pengaturan lainnya</translation>
         </message>
         <message>
             <source>Previous page</source>
-            <translation type="unfinished" />
+            <translation>Halaman sebelumnya</translation>
         </message>
         <message>
             <source>Next page</source>
-            <translation type="unfinished" />
+            <translation>Halaman berikutnya</translation>
         </message>
         <message>
             <source>Save as PDF</source>
-            <translation type="unfinished" />
+            <translation>Simpan sebagai PDF</translation>
         </message>
         <message>
             <source>This document has 1 page.</source>
-            <translation type="unfinished" />
+            <translation>Dokumen ini memiliki 1 halaman.</translation>
         </message>
         <message>
             <source>Type page numbers from 1 to %1, like 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>Ketik nomor halaman dari 1 sampai %1, misalnya 1-3, 5</translation>
         </message>
         <message>
             <source>%1 of %2</source>
-            <translation type="unfinished">%1 dari %2</translation>
+            <translation>%1 dari %2</translation>
         </message>
         <message>
             <source>1 page</source>
-            <translation type="unfinished" />
+            <translation>1 halaman</translation>
         </message>
         <message numerus="yes">
             <source>%n pages</source>
-            <translation type="unfinished">
-                <numerusform />
+            <translation>
+                <numerusform>%n halaman</numerusform>
             </translation>
         </message>
         <message>
             <source>1 sheet of paper</source>
-            <translation type="unfinished" />
+            <translation>1 lembar kertas</translation>
         </message>
         <message numerus="yes">
             <source>%n sheets of paper</source>
-            <translation type="unfinished">
-                <numerusform />
+            <translation>
+                <numerusform>%n lembar kertas</numerusform>
             </translation>
         </message>
         <message>
             <source>Document</source>
-            <translation type="unfinished">Dokumen</translation>
+            <translation>Dokumen</translation>
         </message>
         <message>
             <source>PDF document (*.pdf)</source>
-            <translation type="unfinished" />
+            <translation>Dokumen PDF (*.pdf)</translation>
         </message>
         <message>
             <source>More sizes</source>
-            <translation type="unfinished" />
+            <translation>Ukuran lainnya</translation>
         </message>
     </context>
     <context>
@@ -21952,83 +21952,83 @@
         <name>UpdateHistoryPage</name>
         <message>
             <source>Did not finish, %1</source>
-            <translation type="unfinished" />
+            <translation>Tidak selesai, %1</translation>
         </message>
         <message>
             <source>Did not finish</source>
-            <translation type="unfinished" />
+            <translation>Tidak selesai</translation>
         </message>
         <message>
             <source>Installed automatically %1</source>
-            <translation type="unfinished" />
+            <translation>Diinstal otomatis %1</translation>
         </message>
         <message>
             <source>Installed automatically</source>
-            <translation type="unfinished" />
+            <translation>Diinstal otomatis</translation>
         </message>
         <message>
             <source>Installed %1</source>
-            <translation type="unfinished">%1 diinstal</translation>
+            <translation>Diinstal %1</translation>
         </message>
         <message>
             <source>Installed</source>
-            <translation type="unfinished" />
+            <translation>Diinstal</translation>
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>Wild OS update that did not finish</source>
-            <translation type="unfinished" />
+            <translation>Pembaruan Wild OS yang tidak selesai</translation>
         </message>
         <message>
             <source>Wild OS build %1</source>
-            <translation type="unfinished">Wild OS build %1</translation>
+            <translation>Wild OS build %1</translation>
         </message>
         <message>
             <source>Wild OS update</source>
-            <translation type="unfinished">Pembaruan Wild OS</translation>
+            <translation>Pembaruan Wild OS</translation>
         </message>
         <message>
             <source>Version %1. %2</source>
-            <translation type="unfinished" />
+            <translation>Versi %1. %2</translation>
         </message>
         <message>
             <source>Updates that did not finish</source>
-            <translation type="unfinished">Pembaruan yang tidak selesai</translation>
+            <translation>Pembaruan yang tidak selesai</translation>
         </message>
         <message>
             <source>1 system update</source>
-            <translation type="unfinished" />
+            <translation>1 pembaruan sistem</translation>
         </message>
         <message>
             <source>%1 system updates</source>
-            <translation type="unfinished" />
+            <translation>%1 pembaruan sistem</translation>
         </message>
         <message>
             <source>Updates this PC has installed, newest first. Select one to see what it changed and the versions it brought.</source>
-            <translation type="unfinished" />
+            <translation>Pembaruan yang telah diinstal di PC ini, terbaru lebih dulu. Pilih salah satu untuk melihat apa yang diubahnya dan versi yang dibawanya.</translation>
         </message>
         <message>
             <source>Nothing installed yet</source>
-            <translation type="unfinished">Belum ada yang diinstal</translation>
+            <translation>Belum ada yang diinstal</translation>
         </message>
         <message>
             <source>Updates appear here once they are installed.</source>
-            <translation type="unfinished">Pembaruan muncul di sini setelah diinstal.</translation>
+            <translation>Pembaruan muncul di sini setelah diinstal.</translation>
         </message>
         <message>
             <source>Wild OS updates</source>
-            <translation type="unfinished" />
+            <translation>Pembaruan Wild OS</translation>
         </message>
         <message>
             <source>App updates</source>
-            <translation type="unfinished">Pembaruan aplikasi</translation>
+            <translation>Pembaruan aplikasi</translation>
         </message>
         <message>
             <source>Other updates</source>
-            <translation type="unfinished" />
+            <translation>Pembaruan lainnya</translation>
         </message>
     </context>
     <context>
@@ -22545,19 +22545,19 @@
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>%1 app updates</source>
-            <translation type="unfinished" />
+            <translation>%1 pembaruan aplikasi</translation>
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>Riwayat pembaruan</translation>
         </message>
         <message>
             <source>Every update installed, Wild OS, apps and system parts, with versions</source>
-            <translation type="unfinished" />
+            <translation>Setiap pembaruan yang diinstal, Wild OS, aplikasi, dan komponen sistem, beserta versinya</translation>
         </message>
     </context>
     <context>

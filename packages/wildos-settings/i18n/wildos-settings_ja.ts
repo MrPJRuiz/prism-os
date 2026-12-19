@@ -4514,11 +4514,11 @@
         </message>
         <message>
             <source>To turn it on</source>
-            <translation type="unfinished" />
+            <translation>オンにするには</translation>
         </message>
         <message>
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
-            <translation type="unfinished" />
+            <translation>[Bluetooth とデバイス] &gt; [Thunderbolt] の Thunderbolt と USB4 のスイッチを使用します。</translation>
         </message>
     </context>
     <context>
@@ -13154,11 +13154,11 @@
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>更新の履歴</translation>
         </message>
         <message>
             <source>Every update installed, with its version</source>
-            <translation type="unfinished" />
+            <translation>インストールされたすべての更新プログラムとそのバージョン</translation>
         </message>
     </context>
     <context>
@@ -14141,135 +14141,135 @@
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
-            <translation type="unfinished">印刷</translation>
+            <translation>印刷</translation>
         </message>
         <message>
             <source>Printer</source>
-            <translation type="unfinished">プリンター</translation>
+            <translation>プリンター</translation>
         </message>
         <message>
             <source>Copies</source>
-            <translation type="unfinished" />
+            <translation>部数</translation>
         </message>
         <message>
             <source>Portrait</source>
-            <translation type="unfinished">縦</translation>
+            <translation>縦</translation>
         </message>
         <message>
             <source>Landscape</source>
-            <translation type="unfinished">横</translation>
+            <translation>横</translation>
         </message>
         <message>
             <source>Orientation</source>
-            <translation type="unfinished">向き</translation>
+            <translation>向き</translation>
         </message>
         <message>
             <source>All pages</source>
-            <translation type="unfinished" />
+            <translation>すべてのページ</translation>
         </message>
         <message>
             <source>Custom range</source>
-            <translation type="unfinished" />
+            <translation>ユーザー設定の範囲</translation>
         </message>
         <message>
             <source>Pages</source>
-            <translation type="unfinished" />
+            <translation>ページ</translation>
         </message>
         <message>
             <source>For example 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>例: 1-3, 5</translation>
         </message>
         <message>
             <source>Colour</source>
-            <translation type="unfinished" />
+            <translation>カラー</translation>
         </message>
         <message>
             <source>Black and white</source>
-            <translation type="unfinished">白黒</translation>
+            <translation>白黒</translation>
         </message>
         <message>
             <source>Colour mode</source>
-            <translation type="unfinished" />
+            <translation>カラー モード</translation>
         </message>
         <message>
             <source>Paper size</source>
-            <translation type="unfinished">用紙サイズ</translation>
+            <translation>用紙サイズ</translation>
         </message>
         <message>
             <source>Print on one side</source>
-            <translation type="unfinished" />
+            <translation>片面印刷</translation>
         </message>
         <message>
             <source>Both sides, flip on long edge</source>
-            <translation type="unfinished" />
+            <translation>両面印刷 (長辺で綴じる)</translation>
         </message>
         <message>
             <source>Both sides, flip on short edge</source>
-            <translation type="unfinished" />
+            <translation>両面印刷 (短辺で綴じる)</translation>
         </message>
         <message>
             <source>Print on both sides</source>
-            <translation type="unfinished" />
+            <translation>両面印刷</translation>
         </message>
         <message>
             <source>More settings</source>
-            <translation type="unfinished" />
+            <translation>その他の設定</translation>
         </message>
         <message>
             <source>Previous page</source>
-            <translation type="unfinished" />
+            <translation>前のページ</translation>
         </message>
         <message>
             <source>Next page</source>
-            <translation type="unfinished" />
+            <translation>次のページ</translation>
         </message>
         <message>
             <source>Save as PDF</source>
-            <translation type="unfinished" />
+            <translation>PDF として保存</translation>
         </message>
         <message>
             <source>This document has 1 page.</source>
-            <translation type="unfinished" />
+            <translation>このドキュメントは 1 ページです。</translation>
         </message>
         <message>
             <source>Type page numbers from 1 to %1, like 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>1 から %1 までのページ番号を入力してください (例: 1-3, 5)</translation>
         </message>
         <message>
             <source>%1 of %2</source>
-            <translation type="unfinished" />
+            <translation>%1 / %2</translation>
         </message>
         <message>
             <source>1 page</source>
-            <translation type="unfinished" />
+            <translation>1 ページ</translation>
         </message>
         <message numerus="yes">
             <source>%n pages</source>
-            <translation type="unfinished">
-                <numerusform />
+            <translation>
+                <numerusform>%n ページ</numerusform>
             </translation>
         </message>
         <message>
             <source>1 sheet of paper</source>
-            <translation type="unfinished" />
+            <translation>用紙 1 枚</translation>
         </message>
         <message numerus="yes">
             <source>%n sheets of paper</source>
-            <translation type="unfinished">
-                <numerusform />
+            <translation>
+                <numerusform>用紙 %n 枚</numerusform>
             </translation>
         </message>
         <message>
             <source>Document</source>
-            <translation type="unfinished">ドキュメント</translation>
+            <translation>ドキュメント</translation>
         </message>
         <message>
             <source>PDF document (*.pdf)</source>
-            <translation type="unfinished" />
+            <translation>PDF ドキュメント (*.pdf)</translation>
         </message>
         <message>
             <source>More sizes</source>
-            <translation type="unfinished" />
+            <translation>その他のサイズ</translation>
         </message>
     </context>
     <context>
@@ -21952,83 +21952,83 @@
         <name>UpdateHistoryPage</name>
         <message>
             <source>Did not finish, %1</source>
-            <translation type="unfinished" />
+            <translation>完了しませんでした (%1)</translation>
         </message>
         <message>
             <source>Did not finish</source>
-            <translation type="unfinished" />
+            <translation>完了しませんでした</translation>
         </message>
         <message>
             <source>Installed automatically %1</source>
-            <translation type="unfinished" />
+            <translation>自動インストール済み (%1)</translation>
         </message>
         <message>
             <source>Installed automatically</source>
-            <translation type="unfinished" />
+            <translation>自動インストール済み</translation>
         </message>
         <message>
             <source>Installed %1</source>
-            <translation type="unfinished">%1 をインストールしました</translation>
+            <translation>インストール済み (%1)</translation>
         </message>
         <message>
             <source>Installed</source>
-            <translation type="unfinished">インストール済み</translation>
+            <translation>インストール済み</translation>
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>Wild OS update that did not finish</source>
-            <translation type="unfinished" />
+            <translation>完了しなかった Wild OS の更新プログラム</translation>
         </message>
         <message>
             <source>Wild OS build %1</source>
-            <translation type="unfinished">Wild OS ビルド %1</translation>
+            <translation>Wild OS ビルド %1</translation>
         </message>
         <message>
             <source>Wild OS update</source>
-            <translation type="unfinished">Wild OS の更新プログラム</translation>
+            <translation>Wild OS の更新プログラム</translation>
         </message>
         <message>
             <source>Version %1. %2</source>
-            <translation type="unfinished" />
+            <translation>バージョン %1。%2</translation>
         </message>
         <message>
             <source>Updates that did not finish</source>
-            <translation type="unfinished">完了しなかった更新プログラム</translation>
+            <translation>完了しなかった更新プログラム</translation>
         </message>
         <message>
             <source>1 system update</source>
-            <translation type="unfinished" />
+            <translation>1 件のシステム更新プログラム</translation>
         </message>
         <message>
             <source>%1 system updates</source>
-            <translation type="unfinished" />
+            <translation>%1 件のシステム更新プログラム</translation>
         </message>
         <message>
             <source>Updates this PC has installed, newest first. Select one to see what it changed and the versions it brought.</source>
-            <translation type="unfinished" />
+            <translation>この PC にインストールされた更新プログラムです (新しい順)。選択すると、変更内容と更新後のバージョンが表示されます。</translation>
         </message>
         <message>
             <source>Nothing installed yet</source>
-            <translation type="unfinished">インストールされたものはまだありません</translation>
+            <translation>インストールされたものはまだありません</translation>
         </message>
         <message>
             <source>Updates appear here once they are installed.</source>
-            <translation type="unfinished">更新プログラムは、インストールされるとここに表示されます。</translation>
+            <translation>更新プログラムは、インストールされるとここに表示されます。</translation>
         </message>
         <message>
             <source>Wild OS updates</source>
-            <translation type="unfinished" />
+            <translation>Wild OS の更新プログラム</translation>
         </message>
         <message>
             <source>App updates</source>
-            <translation type="unfinished">アプリの更新プログラム</translation>
+            <translation>アプリの更新プログラム</translation>
         </message>
         <message>
             <source>Other updates</source>
-            <translation type="unfinished" />
+            <translation>その他の更新プログラム</translation>
         </message>
     </context>
     <context>
@@ -22545,19 +22545,19 @@
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>%1 app updates</source>
-            <translation type="unfinished" />
+            <translation>%1 件のアプリの更新プログラム</translation>
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>更新の履歴</translation>
         </message>
         <message>
             <source>Every update installed, Wild OS, apps and system parts, with versions</source>
-            <translation type="unfinished" />
+            <translation>Wild OS、アプリ、システム コンポーネントなど、インストールされたすべての更新プログラムとそのバージョン</translation>
         </message>
     </context>
     <context>

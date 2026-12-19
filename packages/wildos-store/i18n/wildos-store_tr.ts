@@ -7,6 +7,14 @@
             <source>%1, updated %2</source>
             <translation>%1, %2 güncelleştirildi</translation>
         </message>
+        <message>
+            <source>%1, version %2, updated %3</source>
+            <translation>%1, sürüm %2, güncelleştirildi: %3</translation>
+        </message>
+        <message>
+            <source>Version %1</source>
+            <translation>Sürüm %1</translation>
+        </message>
     </context>
     <context>
         <name>AppListRow</name>

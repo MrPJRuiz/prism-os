@@ -4520,11 +4520,11 @@
         </message>
         <message>
             <source>To turn it on</source>
-            <translation type="unfinished" />
+            <translation>Како укључити</translation>
         </message>
         <message>
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
-            <translation type="unfinished" />
+            <translation>Користите прекидач Thunderbolt и USB4 у одељку Bluetooth и уређаји &gt; Thunderbolt.</translation>
         </message>
     </context>
     <context>
@@ -13170,11 +13170,11 @@
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>Историја ажурирања</translation>
         </message>
         <message>
             <source>Every update installed, with its version</source>
-            <translation type="unfinished" />
+            <translation>Сва инсталирана ажурирања са верзијама</translation>
         </message>
     </context>
     <context>
@@ -14165,139 +14165,139 @@
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
-            <translation type="unfinished">Штампај</translation>
+            <translation>Штампај</translation>
         </message>
         <message>
             <source>Printer</source>
-            <translation type="unfinished">Штампач</translation>
+            <translation>Штампач</translation>
         </message>
         <message>
             <source>Copies</source>
-            <translation type="unfinished" />
+            <translation>Копије</translation>
         </message>
         <message>
             <source>Portrait</source>
-            <translation type="unfinished">Усправно</translation>
+            <translation>Усправно</translation>
         </message>
         <message>
             <source>Landscape</source>
-            <translation type="unfinished">Водоравно</translation>
+            <translation>Водоравно</translation>
         </message>
         <message>
             <source>Orientation</source>
-            <translation type="unfinished">Оријентација</translation>
+            <translation>Оријентација</translation>
         </message>
         <message>
             <source>All pages</source>
-            <translation type="unfinished" />
+            <translation>Све странице</translation>
         </message>
         <message>
             <source>Custom range</source>
-            <translation type="unfinished" />
+            <translation>Прилагођени опсег</translation>
         </message>
         <message>
             <source>Pages</source>
-            <translation type="unfinished" />
+            <translation>Странице</translation>
         </message>
         <message>
             <source>For example 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>На пример 1-3, 5</translation>
         </message>
         <message>
             <source>Colour</source>
-            <translation type="unfinished">Боја</translation>
+            <translation>Боја</translation>
         </message>
         <message>
             <source>Black and white</source>
-            <translation type="unfinished">Црно-бело</translation>
+            <translation>Црно-бело</translation>
         </message>
         <message>
             <source>Colour mode</source>
-            <translation type="unfinished" />
+            <translation>Режим боја</translation>
         </message>
         <message>
             <source>Paper size</source>
-            <translation type="unfinished">Величина папира</translation>
+            <translation>Величина папира</translation>
         </message>
         <message>
             <source>Print on one side</source>
-            <translation type="unfinished" />
+            <translation>Једнострано штампање</translation>
         </message>
         <message>
             <source>Both sides, flip on long edge</source>
-            <translation type="unfinished" />
+            <translation>Обострано, окретање по дужој ивици</translation>
         </message>
         <message>
             <source>Both sides, flip on short edge</source>
-            <translation type="unfinished" />
+            <translation>Обострано, окретање по краћој ивици</translation>
         </message>
         <message>
             <source>Print on both sides</source>
-            <translation type="unfinished" />
+            <translation>Обострано штампање</translation>
         </message>
         <message>
             <source>More settings</source>
-            <translation type="unfinished" />
+            <translation>Још подешавања</translation>
         </message>
         <message>
             <source>Previous page</source>
-            <translation type="unfinished" />
+            <translation>Претходна страница</translation>
         </message>
         <message>
             <source>Next page</source>
-            <translation type="unfinished" />
+            <translation>Следећа страница</translation>
         </message>
         <message>
             <source>Save as PDF</source>
-            <translation type="unfinished" />
+            <translation>Сачувај као PDF</translation>
         </message>
         <message>
             <source>This document has 1 page.</source>
-            <translation type="unfinished" />
+            <translation>Овај документ има 1 страницу.</translation>
         </message>
         <message>
             <source>Type page numbers from 1 to %1, like 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>Унесите бројеве страница од 1 до %1, на пример 1-3, 5</translation>
         </message>
         <message>
             <source>%1 of %2</source>
-            <translation type="unfinished">%1 од %2</translation>
+            <translation>%1 од %2</translation>
         </message>
         <message>
             <source>1 page</source>
-            <translation type="unfinished" />
+            <translation>1 страница</translation>
         </message>
         <message numerus="yes">
             <source>%n pages</source>
-            <translation type="unfinished">
-                <numerusform />
-                <numerusform />
-                <numerusform />
+            <translation>
+                <numerusform>%n страница</numerusform>
+                <numerusform>%n странице</numerusform>
+                <numerusform>%n страница</numerusform>
             </translation>
         </message>
         <message>
             <source>1 sheet of paper</source>
-            <translation type="unfinished" />
+            <translation>1 лист папира</translation>
         </message>
         <message numerus="yes">
             <source>%n sheets of paper</source>
-            <translation type="unfinished">
-                <numerusform />
-                <numerusform />
-                <numerusform />
+            <translation>
+                <numerusform>%n лист папира</numerusform>
+                <numerusform>%n листа папира</numerusform>
+                <numerusform>%n листова папира</numerusform>
             </translation>
         </message>
         <message>
             <source>Document</source>
-            <translation type="unfinished">Документ</translation>
+            <translation>Документ</translation>
         </message>
         <message>
             <source>PDF document (*.pdf)</source>
-            <translation type="unfinished" />
+            <translation>PDF документ (*.pdf)</translation>
         </message>
         <message>
             <source>More sizes</source>
-            <translation type="unfinished" />
+            <translation>Још величина</translation>
         </message>
     </context>
     <context>
@@ -21982,83 +21982,83 @@
         <name>UpdateHistoryPage</name>
         <message>
             <source>Did not finish, %1</source>
-            <translation type="unfinished" />
+            <translation>Није завршено: %1</translation>
         </message>
         <message>
             <source>Did not finish</source>
-            <translation type="unfinished" />
+            <translation>Није завршено</translation>
         </message>
         <message>
             <source>Installed automatically %1</source>
-            <translation type="unfinished" />
+            <translation>Аутоматски инсталирано: %1</translation>
         </message>
         <message>
             <source>Installed automatically</source>
-            <translation type="unfinished" />
+            <translation>Аутоматски инсталирано</translation>
         </message>
         <message>
             <source>Installed %1</source>
-            <translation type="unfinished">Инсталирано: %1</translation>
+            <translation>Инсталирано: %1</translation>
         </message>
         <message>
             <source>Installed</source>
-            <translation type="unfinished">Инсталирано</translation>
+            <translation>Инсталирано</translation>
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>Wild OS update that did not finish</source>
-            <translation type="unfinished" />
+            <translation>Незавршено ажурирање система Wild OS</translation>
         </message>
         <message>
             <source>Wild OS build %1</source>
-            <translation type="unfinished">Wild OS верзија %1</translation>
+            <translation>Wild OS верзија %1</translation>
         </message>
         <message>
             <source>Wild OS update</source>
-            <translation type="unfinished">Ажурирање система Wild OS</translation>
+            <translation>Ажурирање система Wild OS</translation>
         </message>
         <message>
             <source>Version %1. %2</source>
-            <translation type="unfinished" />
+            <translation>Верзија %1. %2</translation>
         </message>
         <message>
             <source>Updates that did not finish</source>
-            <translation type="unfinished">Ажурирања која нису завршена</translation>
+            <translation>Ажурирања која нису завршена</translation>
         </message>
         <message>
             <source>1 system update</source>
-            <translation type="unfinished" />
+            <translation>1 ажурирање система</translation>
         </message>
         <message>
             <source>%1 system updates</source>
-            <translation type="unfinished" />
+            <translation>Ажурирања система: %1</translation>
         </message>
         <message>
             <source>Updates this PC has installed, newest first. Select one to see what it changed and the versions it brought.</source>
-            <translation type="unfinished" />
+            <translation>Ажурирања инсталирана на овом рачунару, од најновијег. Изаберите једно да бисте видели шта је променило и које је верзије донело.</translation>
         </message>
         <message>
             <source>Nothing installed yet</source>
-            <translation type="unfinished">Још ништа није инсталирано</translation>
+            <translation>Још ништа није инсталирано</translation>
         </message>
         <message>
             <source>Updates appear here once they are installed.</source>
-            <translation type="unfinished">Ажурирања се појављују овде када се инсталирају.</translation>
+            <translation>Ажурирања се појављују овде када се инсталирају.</translation>
         </message>
         <message>
             <source>Wild OS updates</source>
-            <translation type="unfinished" />
+            <translation>Ажурирања система Wild OS</translation>
         </message>
         <message>
             <source>App updates</source>
-            <translation type="unfinished">Ажурирања апликација</translation>
+            <translation>Ажурирања апликација</translation>
         </message>
         <message>
             <source>Other updates</source>
-            <translation type="unfinished" />
+            <translation>Остала ажурирања</translation>
         </message>
     </context>
     <context>
@@ -22577,19 +22577,19 @@
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>%1 app updates</source>
-            <translation type="unfinished" />
+            <translation>Ажурирања апликација: %1</translation>
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>Историја ажурирања</translation>
         </message>
         <message>
             <source>Every update installed, Wild OS, apps and system parts, with versions</source>
-            <translation type="unfinished" />
+            <translation>Сва инсталирана ажурирања (Wild OS, апликације и делови система) са верзијама</translation>
         </message>
     </context>
     <context>

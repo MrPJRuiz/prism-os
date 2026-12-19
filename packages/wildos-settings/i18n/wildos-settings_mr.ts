@@ -4517,11 +4517,11 @@
         </message>
         <message>
             <source>To turn it on</source>
-            <translation type="unfinished" />
+            <translation>हे चालू करण्यासाठी</translation>
         </message>
         <message>
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
-            <translation type="unfinished" />
+            <translation>ब्लूटूथ आणि डिव्हाइसेस &gt; Thunderbolt मधील Thunderbolt आणि USB4 स्विच वापरा.</translation>
         </message>
     </context>
     <context>
@@ -13162,11 +13162,11 @@
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>अपडेट इतिहास</translation>
         </message>
         <message>
             <source>Every update installed, with its version</source>
-            <translation type="unfinished" />
+            <translation>इंस्टॉल झालेला प्रत्येक अपडेट, त्याच्या आवृत्तीसह</translation>
         </message>
     </context>
     <context>
@@ -14153,137 +14153,137 @@
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
-            <translation type="unfinished">प्रिंट करा</translation>
+            <translation>प्रिंट करा</translation>
         </message>
         <message>
             <source>Printer</source>
-            <translation type="unfinished">प्रिंटर</translation>
+            <translation>प्रिंटर</translation>
         </message>
         <message>
             <source>Copies</source>
-            <translation type="unfinished" />
+            <translation>प्रती</translation>
         </message>
         <message>
             <source>Portrait</source>
-            <translation type="unfinished">पोर्ट्रेट</translation>
+            <translation>पोर्ट्रेट</translation>
         </message>
         <message>
             <source>Landscape</source>
-            <translation type="unfinished">लँडस्केप</translation>
+            <translation>लँडस्केप</translation>
         </message>
         <message>
             <source>Orientation</source>
-            <translation type="unfinished">ओरिएंटेशन</translation>
+            <translation>ओरिएंटेशन</translation>
         </message>
         <message>
             <source>All pages</source>
-            <translation type="unfinished" />
+            <translation>सर्व पृष्ठे</translation>
         </message>
         <message>
             <source>Custom range</source>
-            <translation type="unfinished" />
+            <translation>सानुकूल श्रेणी</translation>
         </message>
         <message>
             <source>Pages</source>
-            <translation type="unfinished" />
+            <translation>पृष्ठे</translation>
         </message>
         <message>
             <source>For example 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>उदाहरणार्थ 1-3, 5</translation>
         </message>
         <message>
             <source>Colour</source>
-            <translation type="unfinished" />
+            <translation>रंगीत</translation>
         </message>
         <message>
             <source>Black and white</source>
-            <translation type="unfinished">कृष्णधवल</translation>
+            <translation>कृष्णधवल</translation>
         </message>
         <message>
             <source>Colour mode</source>
-            <translation type="unfinished" />
+            <translation>रंग मोड</translation>
         </message>
         <message>
             <source>Paper size</source>
-            <translation type="unfinished">कागदाचा आकार</translation>
+            <translation>कागदाचा आकार</translation>
         </message>
         <message>
             <source>Print on one side</source>
-            <translation type="unfinished" />
+            <translation>एका बाजूला प्रिंट करा</translation>
         </message>
         <message>
             <source>Both sides, flip on long edge</source>
-            <translation type="unfinished" />
+            <translation>दोन्ही बाजूंना, लांब कडेवर उलटा</translation>
         </message>
         <message>
             <source>Both sides, flip on short edge</source>
-            <translation type="unfinished" />
+            <translation>दोन्ही बाजूंना, लहान कडेवर उलटा</translation>
         </message>
         <message>
             <source>Print on both sides</source>
-            <translation type="unfinished" />
+            <translation>दोन्ही बाजूंना प्रिंट करा</translation>
         </message>
         <message>
             <source>More settings</source>
-            <translation type="unfinished" />
+            <translation>अधिक सेटिंग्ज</translation>
         </message>
         <message>
             <source>Previous page</source>
-            <translation type="unfinished" />
+            <translation>मागील पृष्ठ</translation>
         </message>
         <message>
             <source>Next page</source>
-            <translation type="unfinished" />
+            <translation>पुढील पृष्ठ</translation>
         </message>
         <message>
             <source>Save as PDF</source>
-            <translation type="unfinished" />
+            <translation>PDF म्हणून जतन करा</translation>
         </message>
         <message>
             <source>This document has 1 page.</source>
-            <translation type="unfinished" />
+            <translation>या दस्तऐवजात 1 पान आहे.</translation>
         </message>
         <message>
             <source>Type page numbers from 1 to %1, like 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>1 ते %1 पर्यंत पृष्ठ क्रमांक टाइप करा, जसे 1-3, 5</translation>
         </message>
         <message>
             <source>%1 of %2</source>
-            <translation type="unfinished">%2 पैकी %1</translation>
+            <translation>%2 पैकी %1</translation>
         </message>
         <message>
             <source>1 page</source>
-            <translation type="unfinished" />
+            <translation>1 पान</translation>
         </message>
         <message numerus="yes">
             <source>%n pages</source>
-            <translation type="unfinished">
-                <numerusform />
-                <numerusform />
+            <translation>
+                <numerusform>%n पान</numerusform>
+                <numerusform>%n पाने</numerusform>
             </translation>
         </message>
         <message>
             <source>1 sheet of paper</source>
-            <translation type="unfinished" />
+            <translation>कागदाचे 1 शीट</translation>
         </message>
         <message numerus="yes">
             <source>%n sheets of paper</source>
-            <translation type="unfinished">
-                <numerusform />
-                <numerusform />
+            <translation>
+                <numerusform>कागदाचे %n शीट</numerusform>
+                <numerusform>कागदाचे %n शीट</numerusform>
             </translation>
         </message>
         <message>
             <source>Document</source>
-            <translation type="unfinished">दस्तऐवज</translation>
+            <translation>दस्तऐवज</translation>
         </message>
         <message>
             <source>PDF document (*.pdf)</source>
-            <translation type="unfinished" />
+            <translation>PDF दस्तऐवज (*.pdf)</translation>
         </message>
         <message>
             <source>More sizes</source>
-            <translation type="unfinished" />
+            <translation>आणखी आकार</translation>
         </message>
     </context>
     <context>
@@ -21967,83 +21967,83 @@
         <name>UpdateHistoryPage</name>
         <message>
             <source>Did not finish, %1</source>
-            <translation type="unfinished" />
+            <translation>पूर्ण झाले नाही, %1</translation>
         </message>
         <message>
             <source>Did not finish</source>
-            <translation type="unfinished" />
+            <translation>पूर्ण झाले नाही</translation>
         </message>
         <message>
             <source>Installed automatically %1</source>
-            <translation type="unfinished" />
+            <translation>%1 आपोआप इंस्टॉल केले</translation>
         </message>
         <message>
             <source>Installed automatically</source>
-            <translation type="unfinished" />
+            <translation>आपोआप इंस्टॉल केले</translation>
         </message>
         <message>
             <source>Installed %1</source>
-            <translation type="unfinished">%1 इंस्टॉल केले</translation>
+            <translation>%1 इंस्टॉल केले</translation>
         </message>
         <message>
             <source>Installed</source>
-            <translation type="unfinished" />
+            <translation>इंस्टॉल केले</translation>
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>Wild OS update that did not finish</source>
-            <translation type="unfinished" />
+            <translation>पूर्ण न झालेला Wild OS अपडेट</translation>
         </message>
         <message>
             <source>Wild OS build %1</source>
-            <translation type="unfinished">Wild OS बिल्ड %1</translation>
+            <translation>Wild OS बिल्ड %1</translation>
         </message>
         <message>
             <source>Wild OS update</source>
-            <translation type="unfinished">Wild OS अपडेट</translation>
+            <translation>Wild OS अपडेट</translation>
         </message>
         <message>
             <source>Version %1. %2</source>
-            <translation type="unfinished" />
+            <translation>आवृत्ती %1. %2</translation>
         </message>
         <message>
             <source>Updates that did not finish</source>
-            <translation type="unfinished">पूर्ण न झालेले अपडेट्स</translation>
+            <translation>पूर्ण न झालेले अपडेट्स</translation>
         </message>
         <message>
             <source>1 system update</source>
-            <translation type="unfinished" />
+            <translation>1 सिस्टम अपडेट</translation>
         </message>
         <message>
             <source>%1 system updates</source>
-            <translation type="unfinished" />
+            <translation>%1 सिस्टम अपडेट्स</translation>
         </message>
         <message>
             <source>Updates this PC has installed, newest first. Select one to see what it changed and the versions it brought.</source>
-            <translation type="unfinished" />
+            <translation>या PC ने इंस्टॉल केलेले अपडेट्स, नवीन आधी. एखादा निवडा आणि त्याने काय बदलले व कोणत्या आवृत्त्या आणल्या ते पाहा.</translation>
         </message>
         <message>
             <source>Nothing installed yet</source>
-            <translation type="unfinished">अजून काहीही इंस्टॉल केलेले नाही</translation>
+            <translation>अजून काहीही इंस्टॉल केलेले नाही</translation>
         </message>
         <message>
             <source>Updates appear here once they are installed.</source>
-            <translation type="unfinished">अपडेट्स इंस्टॉल झाल्यावर येथे दिसतात.</translation>
+            <translation>अपडेट्स इंस्टॉल झाल्यावर येथे दिसतात.</translation>
         </message>
         <message>
             <source>Wild OS updates</source>
-            <translation type="unfinished" />
+            <translation>Wild OS अपडेट्स</translation>
         </message>
         <message>
             <source>App updates</source>
-            <translation type="unfinished">ॲप अपडेट्स</translation>
+            <translation>ॲप अपडेट्स</translation>
         </message>
         <message>
             <source>Other updates</source>
-            <translation type="unfinished" />
+            <translation>इतर अपडेट्स</translation>
         </message>
     </context>
     <context>
@@ -22561,19 +22561,19 @@
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>%1 app updates</source>
-            <translation type="unfinished" />
+            <translation>%1 ॲप अपडेट्स</translation>
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>अपडेट इतिहास</translation>
         </message>
         <message>
             <source>Every update installed, Wild OS, apps and system parts, with versions</source>
-            <translation type="unfinished" />
+            <translation>इंस्टॉल झालेला प्रत्येक अपडेट, Wild OS, ॲप्स आणि सिस्टमचे भाग, आवृत्त्यांसह</translation>
         </message>
     </context>
     <context>

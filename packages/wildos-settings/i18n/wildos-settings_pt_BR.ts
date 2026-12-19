@@ -4517,11 +4517,11 @@
         </message>
         <message>
             <source>To turn it on</source>
-            <translation type="unfinished" />
+            <translation>Para ativar</translation>
         </message>
         <message>
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
-            <translation type="unfinished" />
+            <translation>Use o botão Thunderbolt e USB4 em Bluetooth e dispositivos &gt; Thunderbolt.</translation>
         </message>
     </context>
     <context>
@@ -13162,11 +13162,11 @@
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>Histórico de atualizações</translation>
         </message>
         <message>
             <source>Every update installed, with its version</source>
-            <translation type="unfinished" />
+            <translation>Todas as atualizações instaladas, com a versão</translation>
         </message>
     </context>
     <context>
@@ -14153,137 +14153,137 @@
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
-            <translation type="unfinished">Imprimir</translation>
+            <translation>Imprimir</translation>
         </message>
         <message>
             <source>Printer</source>
-            <translation type="unfinished">Impressora</translation>
+            <translation>Impressora</translation>
         </message>
         <message>
             <source>Copies</source>
-            <translation type="unfinished" />
+            <translation>Cópias</translation>
         </message>
         <message>
             <source>Portrait</source>
-            <translation type="unfinished">Retrato</translation>
+            <translation>Retrato</translation>
         </message>
         <message>
             <source>Landscape</source>
-            <translation type="unfinished">Paisagem</translation>
+            <translation>Paisagem</translation>
         </message>
         <message>
             <source>Orientation</source>
-            <translation type="unfinished">Orientação</translation>
+            <translation>Orientação</translation>
         </message>
         <message>
             <source>All pages</source>
-            <translation type="unfinished" />
+            <translation>Todas as páginas</translation>
         </message>
         <message>
             <source>Custom range</source>
-            <translation type="unfinished" />
+            <translation>Intervalo personalizado</translation>
         </message>
         <message>
             <source>Pages</source>
-            <translation type="unfinished" />
+            <translation>Páginas</translation>
         </message>
         <message>
             <source>For example 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>Por exemplo 1-3, 5</translation>
         </message>
         <message>
             <source>Colour</source>
-            <translation type="unfinished">Cor</translation>
+            <translation>Cor</translation>
         </message>
         <message>
             <source>Black and white</source>
-            <translation type="unfinished">Preto e branco</translation>
+            <translation>Preto e branco</translation>
         </message>
         <message>
             <source>Colour mode</source>
-            <translation type="unfinished" />
+            <translation>Modo de cor</translation>
         </message>
         <message>
             <source>Paper size</source>
-            <translation type="unfinished">Tamanho do papel</translation>
+            <translation>Tamanho do papel</translation>
         </message>
         <message>
             <source>Print on one side</source>
-            <translation type="unfinished" />
+            <translation>Imprimir em um lado</translation>
         </message>
         <message>
             <source>Both sides, flip on long edge</source>
-            <translation type="unfinished" />
+            <translation>Frente e verso, virar na borda longa</translation>
         </message>
         <message>
             <source>Both sides, flip on short edge</source>
-            <translation type="unfinished" />
+            <translation>Frente e verso, virar na borda curta</translation>
         </message>
         <message>
             <source>Print on both sides</source>
-            <translation type="unfinished" />
+            <translation>Imprimir frente e verso</translation>
         </message>
         <message>
             <source>More settings</source>
-            <translation type="unfinished" />
+            <translation>Mais configurações</translation>
         </message>
         <message>
             <source>Previous page</source>
-            <translation type="unfinished" />
+            <translation>Página anterior</translation>
         </message>
         <message>
             <source>Next page</source>
-            <translation type="unfinished" />
+            <translation>Próxima página</translation>
         </message>
         <message>
             <source>Save as PDF</source>
-            <translation type="unfinished" />
+            <translation>Salvar como PDF</translation>
         </message>
         <message>
             <source>This document has 1 page.</source>
-            <translation type="unfinished" />
+            <translation>Este documento tem 1 página.</translation>
         </message>
         <message>
             <source>Type page numbers from 1 to %1, like 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>Digite números de página de 1 a %1, como 1-3, 5</translation>
         </message>
         <message>
             <source>%1 of %2</source>
-            <translation type="unfinished">%1 de %2</translation>
+            <translation>%1 de %2</translation>
         </message>
         <message>
             <source>1 page</source>
-            <translation type="unfinished" />
+            <translation>1 página</translation>
         </message>
         <message numerus="yes">
             <source>%n pages</source>
-            <translation type="unfinished">
-                <numerusform />
-                <numerusform />
+            <translation>
+                <numerusform>%n página</numerusform>
+                <numerusform>%n páginas</numerusform>
             </translation>
         </message>
         <message>
             <source>1 sheet of paper</source>
-            <translation type="unfinished" />
+            <translation>1 folha de papel</translation>
         </message>
         <message numerus="yes">
             <source>%n sheets of paper</source>
-            <translation type="unfinished">
-                <numerusform />
-                <numerusform />
+            <translation>
+                <numerusform>%n folha de papel</numerusform>
+                <numerusform>%n folhas de papel</numerusform>
             </translation>
         </message>
         <message>
             <source>Document</source>
-            <translation type="unfinished">Documento</translation>
+            <translation>Documento</translation>
         </message>
         <message>
             <source>PDF document (*.pdf)</source>
-            <translation type="unfinished" />
+            <translation>Documento PDF (*.pdf)</translation>
         </message>
         <message>
             <source>More sizes</source>
-            <translation type="unfinished" />
+            <translation>Mais tamanhos</translation>
         </message>
     </context>
     <context>
@@ -21967,83 +21967,83 @@
         <name>UpdateHistoryPage</name>
         <message>
             <source>Did not finish, %1</source>
-            <translation type="unfinished" />
+            <translation>Não concluída: %1</translation>
         </message>
         <message>
             <source>Did not finish</source>
-            <translation type="unfinished" />
+            <translation>Não concluída</translation>
         </message>
         <message>
             <source>Installed automatically %1</source>
-            <translation type="unfinished" />
+            <translation>Instalada automaticamente: %1</translation>
         </message>
         <message>
             <source>Installed automatically</source>
-            <translation type="unfinished" />
+            <translation>Instalada automaticamente</translation>
         </message>
         <message>
             <source>Installed %1</source>
-            <translation type="unfinished">%1 instalado</translation>
+            <translation>Instalada: %1</translation>
         </message>
         <message>
             <source>Installed</source>
-            <translation type="unfinished">Instalado</translation>
+            <translation>Instalada</translation>
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>Wild OS update that did not finish</source>
-            <translation type="unfinished" />
+            <translation>Atualização do Wild OS que não terminou</translation>
         </message>
         <message>
             <source>Wild OS build %1</source>
-            <translation type="unfinished">Build %1 do Wild OS</translation>
+            <translation>Build %1 do Wild OS</translation>
         </message>
         <message>
             <source>Wild OS update</source>
-            <translation type="unfinished">Atualização do Wild OS</translation>
+            <translation>Atualização do Wild OS</translation>
         </message>
         <message>
             <source>Version %1. %2</source>
-            <translation type="unfinished" />
+            <translation>Versão %1. %2</translation>
         </message>
         <message>
             <source>Updates that did not finish</source>
-            <translation type="unfinished">Atualizações que não terminaram</translation>
+            <translation>Atualizações que não terminaram</translation>
         </message>
         <message>
             <source>1 system update</source>
-            <translation type="unfinished" />
+            <translation>1 atualização do sistema</translation>
         </message>
         <message>
             <source>%1 system updates</source>
-            <translation type="unfinished" />
+            <translation>%1 atualizações do sistema</translation>
         </message>
         <message>
             <source>Updates this PC has installed, newest first. Select one to see what it changed and the versions it brought.</source>
-            <translation type="unfinished" />
+            <translation>Atualizações que este PC instalou, as mais recentes primeiro. Selecione uma para ver o que ela mudou e as versões que trouxe.</translation>
         </message>
         <message>
             <source>Nothing installed yet</source>
-            <translation type="unfinished">Nada instalado ainda</translation>
+            <translation>Nada instalado ainda</translation>
         </message>
         <message>
             <source>Updates appear here once they are installed.</source>
-            <translation type="unfinished">As atualizações aparecem aqui depois de instaladas.</translation>
+            <translation>As atualizações aparecem aqui depois de instaladas.</translation>
         </message>
         <message>
             <source>Wild OS updates</source>
-            <translation type="unfinished" />
+            <translation>Atualizações do Wild OS</translation>
         </message>
         <message>
             <source>App updates</source>
-            <translation type="unfinished">Atualizações de aplicativos</translation>
+            <translation>Atualizações de aplicativos</translation>
         </message>
         <message>
             <source>Other updates</source>
-            <translation type="unfinished" />
+            <translation>Outras atualizações</translation>
         </message>
     </context>
     <context>
@@ -22561,19 +22561,19 @@
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>%1 app updates</source>
-            <translation type="unfinished" />
+            <translation>%1 atualizações de aplicativos</translation>
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>Histórico de atualizações</translation>
         </message>
         <message>
             <source>Every update installed, Wild OS, apps and system parts, with versions</source>
-            <translation type="unfinished" />
+            <translation>Todas as atualizações instaladas, Wild OS, aplicativos e componentes do sistema, com versões</translation>
         </message>
     </context>
     <context>

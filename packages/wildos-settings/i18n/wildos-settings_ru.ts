@@ -4520,11 +4520,11 @@
         </message>
         <message>
             <source>To turn it on</source>
-            <translation type="unfinished" />
+            <translation>Как включить</translation>
         </message>
         <message>
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
-            <translation type="unfinished" />
+            <translation>Используйте переключатель Thunderbolt и USB4 в разделе Bluetooth и устройства &gt; Thunderbolt.</translation>
         </message>
     </context>
     <context>
@@ -13170,11 +13170,11 @@
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>Журнал обновлений</translation>
         </message>
         <message>
             <source>Every update installed, with its version</source>
-            <translation type="unfinished" />
+            <translation>Все установленные обновления с версиями</translation>
         </message>
     </context>
     <context>
@@ -14165,139 +14165,139 @@
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
-            <translation type="unfinished">Печать</translation>
+            <translation>Печать</translation>
         </message>
         <message>
             <source>Printer</source>
-            <translation type="unfinished">Принтер</translation>
+            <translation>Принтер</translation>
         </message>
         <message>
             <source>Copies</source>
-            <translation type="unfinished" />
+            <translation>Копии</translation>
         </message>
         <message>
             <source>Portrait</source>
-            <translation type="unfinished">Книжная</translation>
+            <translation>Книжная</translation>
         </message>
         <message>
             <source>Landscape</source>
-            <translation type="unfinished">Альбомная</translation>
+            <translation>Альбомная</translation>
         </message>
         <message>
             <source>Orientation</source>
-            <translation type="unfinished">Ориентация</translation>
+            <translation>Ориентация</translation>
         </message>
         <message>
             <source>All pages</source>
-            <translation type="unfinished" />
+            <translation>Все страницы</translation>
         </message>
         <message>
             <source>Custom range</source>
-            <translation type="unfinished" />
+            <translation>Настраиваемый диапазон</translation>
         </message>
         <message>
             <source>Pages</source>
-            <translation type="unfinished" />
+            <translation>Страницы</translation>
         </message>
         <message>
             <source>For example 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>Например, 1-3, 5</translation>
         </message>
         <message>
             <source>Colour</source>
-            <translation type="unfinished" />
+            <translation>Цветное</translation>
         </message>
         <message>
             <source>Black and white</source>
-            <translation type="unfinished">Чёрно-белое</translation>
+            <translation>Чёрно-белое</translation>
         </message>
         <message>
             <source>Colour mode</source>
-            <translation type="unfinished" />
+            <translation>Цветовой режим</translation>
         </message>
         <message>
             <source>Paper size</source>
-            <translation type="unfinished">Размер бумаги</translation>
+            <translation>Размер бумаги</translation>
         </message>
         <message>
             <source>Print on one side</source>
-            <translation type="unfinished" />
+            <translation>Односторонняя печать</translation>
         </message>
         <message>
             <source>Both sides, flip on long edge</source>
-            <translation type="unfinished" />
+            <translation>Двусторонняя, переворот по длинному краю</translation>
         </message>
         <message>
             <source>Both sides, flip on short edge</source>
-            <translation type="unfinished" />
+            <translation>Двусторонняя, переворот по короткому краю</translation>
         </message>
         <message>
             <source>Print on both sides</source>
-            <translation type="unfinished" />
+            <translation>Двусторонняя печать</translation>
         </message>
         <message>
             <source>More settings</source>
-            <translation type="unfinished" />
+            <translation>Другие параметры</translation>
         </message>
         <message>
             <source>Previous page</source>
-            <translation type="unfinished" />
+            <translation>Предыдущая страница</translation>
         </message>
         <message>
             <source>Next page</source>
-            <translation type="unfinished" />
+            <translation>Следующая страница</translation>
         </message>
         <message>
             <source>Save as PDF</source>
-            <translation type="unfinished" />
+            <translation>Сохранить как PDF</translation>
         </message>
         <message>
             <source>This document has 1 page.</source>
-            <translation type="unfinished" />
+            <translation>В этом документе 1 страница.</translation>
         </message>
         <message>
             <source>Type page numbers from 1 to %1, like 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>Введите номера страниц от 1 до %1, например 1-3, 5</translation>
         </message>
         <message>
             <source>%1 of %2</source>
-            <translation type="unfinished">%1 из %2</translation>
+            <translation>%1 из %2</translation>
         </message>
         <message>
             <source>1 page</source>
-            <translation type="unfinished" />
+            <translation>1 страница</translation>
         </message>
         <message numerus="yes">
             <source>%n pages</source>
-            <translation type="unfinished">
-                <numerusform />
-                <numerusform />
-                <numerusform />
+            <translation>
+                <numerusform>%n страница</numerusform>
+                <numerusform>%n страницы</numerusform>
+                <numerusform>%n страниц</numerusform>
             </translation>
         </message>
         <message>
             <source>1 sheet of paper</source>
-            <translation type="unfinished" />
+            <translation>1 лист бумаги</translation>
         </message>
         <message numerus="yes">
             <source>%n sheets of paper</source>
-            <translation type="unfinished">
-                <numerusform />
-                <numerusform />
-                <numerusform />
+            <translation>
+                <numerusform>%n лист бумаги</numerusform>
+                <numerusform>%n листа бумаги</numerusform>
+                <numerusform>%n листов бумаги</numerusform>
             </translation>
         </message>
         <message>
             <source>Document</source>
-            <translation type="unfinished">Документ</translation>
+            <translation>Документ</translation>
         </message>
         <message>
             <source>PDF document (*.pdf)</source>
-            <translation type="unfinished" />
+            <translation>Документ PDF (*.pdf)</translation>
         </message>
         <message>
             <source>More sizes</source>
-            <translation type="unfinished" />
+            <translation>Другие размеры</translation>
         </message>
     </context>
     <context>
@@ -21982,83 +21982,83 @@
         <name>UpdateHistoryPage</name>
         <message>
             <source>Did not finish, %1</source>
-            <translation type="unfinished" />
+            <translation>Не завершено: %1</translation>
         </message>
         <message>
             <source>Did not finish</source>
-            <translation type="unfinished" />
+            <translation>Не завершено</translation>
         </message>
         <message>
             <source>Installed automatically %1</source>
-            <translation type="unfinished" />
+            <translation>Установлено автоматически: %1</translation>
         </message>
         <message>
             <source>Installed automatically</source>
-            <translation type="unfinished" />
+            <translation>Установлено автоматически</translation>
         </message>
         <message>
             <source>Installed %1</source>
-            <translation type="unfinished">Установлено: %1</translation>
+            <translation>Установлено: %1</translation>
         </message>
         <message>
             <source>Installed</source>
-            <translation type="unfinished" />
+            <translation>Установлено</translation>
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>Wild OS update that did not finish</source>
-            <translation type="unfinished" />
+            <translation>Незавершённое обновление Wild OS</translation>
         </message>
         <message>
             <source>Wild OS build %1</source>
-            <translation type="unfinished">Сборка Wild OS %1</translation>
+            <translation>Сборка Wild OS %1</translation>
         </message>
         <message>
             <source>Wild OS update</source>
-            <translation type="unfinished">Обновление Wild OS</translation>
+            <translation>Обновление Wild OS</translation>
         </message>
         <message>
             <source>Version %1. %2</source>
-            <translation type="unfinished" />
+            <translation>Версия %1. %2</translation>
         </message>
         <message>
             <source>Updates that did not finish</source>
-            <translation type="unfinished">Обновления, которые не завершились</translation>
+            <translation>Обновления, которые не завершились</translation>
         </message>
         <message>
             <source>1 system update</source>
-            <translation type="unfinished" />
+            <translation>1 обновление системы</translation>
         </message>
         <message>
             <source>%1 system updates</source>
-            <translation type="unfinished" />
+            <translation>Обновления системы: %1</translation>
         </message>
         <message>
             <source>Updates this PC has installed, newest first. Select one to see what it changed and the versions it brought.</source>
-            <translation type="unfinished" />
+            <translation>Обновления, установленные на этом компьютере, сначала новые. Выберите обновление, чтобы увидеть, что оно изменило и какие версии принесло.</translation>
         </message>
         <message>
             <source>Nothing installed yet</source>
-            <translation type="unfinished">Пока ничего не установлено</translation>
+            <translation>Пока ничего не установлено</translation>
         </message>
         <message>
             <source>Updates appear here once they are installed.</source>
-            <translation type="unfinished">Обновления появятся здесь после установки.</translation>
+            <translation>Обновления появятся здесь после установки.</translation>
         </message>
         <message>
             <source>Wild OS updates</source>
-            <translation type="unfinished" />
+            <translation>Обновления Wild OS</translation>
         </message>
         <message>
             <source>App updates</source>
-            <translation type="unfinished">Обновления приложений</translation>
+            <translation>Обновления приложений</translation>
         </message>
         <message>
             <source>Other updates</source>
-            <translation type="unfinished" />
+            <translation>Другие обновления</translation>
         </message>
     </context>
     <context>
@@ -22577,19 +22577,19 @@
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>%1 app updates</source>
-            <translation type="unfinished" />
+            <translation>Обновления приложений: %1</translation>
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>Журнал обновлений</translation>
         </message>
         <message>
             <source>Every update installed, Wild OS, apps and system parts, with versions</source>
-            <translation type="unfinished" />
+            <translation>Все установленные обновления (Wild OS, приложения и компоненты системы) с версиями</translation>
         </message>
     </context>
     <context>

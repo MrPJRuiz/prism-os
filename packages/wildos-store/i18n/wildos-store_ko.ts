@@ -7,6 +7,14 @@
             <source>%1, updated %2</source>
             <translation>%1, %2 업데이트됨</translation>
         </message>
+        <message>
+            <source>%1, version %2, updated %3</source>
+            <translation>%1, 버전 %2, %3 업데이트됨</translation>
+        </message>
+        <message>
+            <source>Version %1</source>
+            <translation>버전 %1</translation>
+        </message>
     </context>
     <context>
         <name>AppListRow</name>

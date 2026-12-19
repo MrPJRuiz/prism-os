@@ -4517,11 +4517,11 @@
         </message>
         <message>
             <source>To turn it on</source>
-            <translation type="unfinished" />
+            <translation>Per activar-lo</translation>
         </message>
         <message>
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
-            <translation type="unfinished" />
+            <translation>Utilitza el commutador Thunderbolt i USB4 a Bluetooth i dispositius &gt; Thunderbolt.</translation>
         </message>
     </context>
     <context>
@@ -13162,11 +13162,11 @@
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>Historial d'actualitzacions</translation>
         </message>
         <message>
             <source>Every update installed, with its version</source>
-            <translation type="unfinished" />
+            <translation>Totes les actualitzacions instal·lades, amb la seva versió</translation>
         </message>
     </context>
     <context>
@@ -14153,137 +14153,137 @@
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
-            <translation type="unfinished">Imprimeix</translation>
+            <translation>Imprimeix</translation>
         </message>
         <message>
             <source>Printer</source>
-            <translation type="unfinished">Impressora</translation>
+            <translation>Impressora</translation>
         </message>
         <message>
             <source>Copies</source>
-            <translation type="unfinished" />
+            <translation>Còpies</translation>
         </message>
         <message>
             <source>Portrait</source>
-            <translation type="unfinished">Vertical</translation>
+            <translation>Vertical</translation>
         </message>
         <message>
             <source>Landscape</source>
-            <translation type="unfinished">Horitzontal</translation>
+            <translation>Horitzontal</translation>
         </message>
         <message>
             <source>Orientation</source>
-            <translation type="unfinished">Orientació</translation>
+            <translation>Orientació</translation>
         </message>
         <message>
             <source>All pages</source>
-            <translation type="unfinished" />
+            <translation>Totes les pàgines</translation>
         </message>
         <message>
             <source>Custom range</source>
-            <translation type="unfinished" />
+            <translation>Interval personalitzat</translation>
         </message>
         <message>
             <source>Pages</source>
-            <translation type="unfinished" />
+            <translation>Pàgines</translation>
         </message>
         <message>
             <source>For example 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>Per exemple, 1-3, 5</translation>
         </message>
         <message>
             <source>Colour</source>
-            <translation type="unfinished">Color</translation>
+            <translation>Color</translation>
         </message>
         <message>
             <source>Black and white</source>
-            <translation type="unfinished">Blanc i negre</translation>
+            <translation>Blanc i negre</translation>
         </message>
         <message>
             <source>Colour mode</source>
-            <translation type="unfinished" />
+            <translation>Mode de color</translation>
         </message>
         <message>
             <source>Paper size</source>
-            <translation type="unfinished">Mida del paper</translation>
+            <translation>Mida del paper</translation>
         </message>
         <message>
             <source>Print on one side</source>
-            <translation type="unfinished" />
+            <translation>Imprimeix en una cara</translation>
         </message>
         <message>
             <source>Both sides, flip on long edge</source>
-            <translation type="unfinished" />
+            <translation>Dues cares, gira per la vora llarga</translation>
         </message>
         <message>
             <source>Both sides, flip on short edge</source>
-            <translation type="unfinished" />
+            <translation>Dues cares, gira per la vora curta</translation>
         </message>
         <message>
             <source>Print on both sides</source>
-            <translation type="unfinished" />
+            <translation>Imprimeix a doble cara</translation>
         </message>
         <message>
             <source>More settings</source>
-            <translation type="unfinished" />
+            <translation>Més opcions de configuració</translation>
         </message>
         <message>
             <source>Previous page</source>
-            <translation type="unfinished" />
+            <translation>Pàgina anterior</translation>
         </message>
         <message>
             <source>Next page</source>
-            <translation type="unfinished" />
+            <translation>Pàgina següent</translation>
         </message>
         <message>
             <source>Save as PDF</source>
-            <translation type="unfinished" />
+            <translation>Desa com a PDF</translation>
         </message>
         <message>
             <source>This document has 1 page.</source>
-            <translation type="unfinished" />
+            <translation>Aquest document té 1 pàgina.</translation>
         </message>
         <message>
             <source>Type page numbers from 1 to %1, like 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>Escriu números de pàgina de l'1 al %1, com ara 1-3, 5</translation>
         </message>
         <message>
             <source>%1 of %2</source>
-            <translation type="unfinished">%1 de %2</translation>
+            <translation>%1 de %2</translation>
         </message>
         <message>
             <source>1 page</source>
-            <translation type="unfinished" />
+            <translation>1 pàgina</translation>
         </message>
         <message numerus="yes">
             <source>%n pages</source>
-            <translation type="unfinished">
-                <numerusform />
-                <numerusform />
+            <translation>
+                <numerusform>%n pàgina</numerusform>
+                <numerusform>%n pàgines</numerusform>
             </translation>
         </message>
         <message>
             <source>1 sheet of paper</source>
-            <translation type="unfinished" />
+            <translation>1 full de paper</translation>
         </message>
         <message numerus="yes">
             <source>%n sheets of paper</source>
-            <translation type="unfinished">
-                <numerusform />
-                <numerusform />
+            <translation>
+                <numerusform>%n full de paper</numerusform>
+                <numerusform>%n fulls de paper</numerusform>
             </translation>
         </message>
         <message>
             <source>Document</source>
-            <translation type="unfinished">Document</translation>
+            <translation>Document</translation>
         </message>
         <message>
             <source>PDF document (*.pdf)</source>
-            <translation type="unfinished" />
+            <translation>Document PDF (*.pdf)</translation>
         </message>
         <message>
             <source>More sizes</source>
-            <translation type="unfinished" />
+            <translation>Més mides</translation>
         </message>
     </context>
     <context>
@@ -21967,83 +21967,83 @@
         <name>UpdateHistoryPage</name>
         <message>
             <source>Did not finish, %1</source>
-            <translation type="unfinished" />
+            <translation>No ha acabat, %1</translation>
         </message>
         <message>
             <source>Did not finish</source>
-            <translation type="unfinished" />
+            <translation>No ha acabat</translation>
         </message>
         <message>
             <source>Installed automatically %1</source>
-            <translation type="unfinished" />
+            <translation>Instal·lat automàticament %1</translation>
         </message>
         <message>
             <source>Installed automatically</source>
-            <translation type="unfinished" />
+            <translation>Instal·lat automàticament</translation>
         </message>
         <message>
             <source>Installed %1</source>
-            <translation type="unfinished">S'ha instal·lat %1</translation>
+            <translation>Instal·lat %1</translation>
         </message>
         <message>
             <source>Installed</source>
-            <translation type="unfinished">Instal·lat</translation>
+            <translation>Instal·lat</translation>
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>Wild OS update that did not finish</source>
-            <translation type="unfinished" />
+            <translation>Actualització de Wild OS que no ha acabat</translation>
         </message>
         <message>
             <source>Wild OS build %1</source>
-            <translation type="unfinished">Compilació %1 de Wild OS</translation>
+            <translation>Compilació %1 de Wild OS</translation>
         </message>
         <message>
             <source>Wild OS update</source>
-            <translation type="unfinished">Actualització de Wild OS</translation>
+            <translation>Actualització de Wild OS</translation>
         </message>
         <message>
             <source>Version %1. %2</source>
-            <translation type="unfinished" />
+            <translation>Versió %1. %2</translation>
         </message>
         <message>
             <source>Updates that did not finish</source>
-            <translation type="unfinished">Actualitzacions que no han acabat</translation>
+            <translation>Actualitzacions que no han acabat</translation>
         </message>
         <message>
             <source>1 system update</source>
-            <translation type="unfinished" />
+            <translation>1 actualització del sistema</translation>
         </message>
         <message>
             <source>%1 system updates</source>
-            <translation type="unfinished" />
+            <translation>%1 actualitzacions del sistema</translation>
         </message>
         <message>
             <source>Updates this PC has installed, newest first. Select one to see what it changed and the versions it brought.</source>
-            <translation type="unfinished" />
+            <translation>Actualitzacions que ha instal·lat aquest PC, de la més recent a la més antiga. Selecciona'n una per veure què ha canviat i quines versions ha portat.</translation>
         </message>
         <message>
             <source>Nothing installed yet</source>
-            <translation type="unfinished">Encara no s'ha instal·lat res</translation>
+            <translation>Encara no s'ha instal·lat res</translation>
         </message>
         <message>
             <source>Updates appear here once they are installed.</source>
-            <translation type="unfinished">Les actualitzacions apareixen aquí quan s'instal·len.</translation>
+            <translation>Les actualitzacions apareixen aquí quan s'instal·len.</translation>
         </message>
         <message>
             <source>Wild OS updates</source>
-            <translation type="unfinished" />
+            <translation>Actualitzacions de Wild OS</translation>
         </message>
         <message>
             <source>App updates</source>
-            <translation type="unfinished">Actualitzacions d'aplicacions</translation>
+            <translation>Actualitzacions d'aplicacions</translation>
         </message>
         <message>
             <source>Other updates</source>
-            <translation type="unfinished" />
+            <translation>Altres actualitzacions</translation>
         </message>
     </context>
     <context>
@@ -22561,19 +22561,19 @@
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>%1 app updates</source>
-            <translation type="unfinished" />
+            <translation>%1 actualitzacions d'aplicacions</translation>
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>Historial d'actualitzacions</translation>
         </message>
         <message>
             <source>Every update installed, Wild OS, apps and system parts, with versions</source>
-            <translation type="unfinished" />
+            <translation>Totes les actualitzacions instal·lades, de Wild OS, d'aplicacions i de components del sistema, amb les versions</translation>
         </message>
     </context>
     <context>

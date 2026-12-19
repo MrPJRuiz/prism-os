@@ -4529,11 +4529,11 @@
         </message>
         <message>
             <source>To turn it on</source>
-            <translation type="unfinished" />
+            <translation>لتشغيله</translation>
         </message>
         <message>
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
-            <translation type="unfinished" />
+            <translation>استخدم مفتاح Thunderbolt وUSB4 في Bluetooth والأجهزة &gt; Thunderbolt.</translation>
         </message>
     </context>
     <context>
@@ -13194,11 +13194,11 @@
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>محفوظات التحديثات</translation>
         </message>
         <message>
             <source>Every update installed, with its version</source>
-            <translation type="unfinished" />
+            <translation>كل تحديث مثبّت مع إصداره</translation>
         </message>
     </context>
     <context>
@@ -14201,145 +14201,145 @@
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
-            <translation type="unfinished">طباعة</translation>
+            <translation>طباعة</translation>
         </message>
         <message>
             <source>Printer</source>
-            <translation type="unfinished">طابعة</translation>
+            <translation>طابعة</translation>
         </message>
         <message>
             <source>Copies</source>
-            <translation type="unfinished" />
+            <translation>النسخ</translation>
         </message>
         <message>
             <source>Portrait</source>
-            <translation type="unfinished">عمودي</translation>
+            <translation>عمودي</translation>
         </message>
         <message>
             <source>Landscape</source>
-            <translation type="unfinished">أفقي</translation>
+            <translation>أفقي</translation>
         </message>
         <message>
             <source>Orientation</source>
-            <translation type="unfinished">الاتجاه</translation>
+            <translation>الاتجاه</translation>
         </message>
         <message>
             <source>All pages</source>
-            <translation type="unfinished" />
+            <translation>كل الصفحات</translation>
         </message>
         <message>
             <source>Custom range</source>
-            <translation type="unfinished" />
+            <translation>نطاق مخصص</translation>
         </message>
         <message>
             <source>Pages</source>
-            <translation type="unfinished" />
+            <translation>الصفحات</translation>
         </message>
         <message>
             <source>For example 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>على سبيل المثال 1-3, 5</translation>
         </message>
         <message>
             <source>Colour</source>
-            <translation type="unfinished" />
+            <translation>ملوّن</translation>
         </message>
         <message>
             <source>Black and white</source>
-            <translation type="unfinished">أبيض وأسود</translation>
+            <translation>أبيض وأسود</translation>
         </message>
         <message>
             <source>Colour mode</source>
-            <translation type="unfinished" />
+            <translation>وضع الألوان</translation>
         </message>
         <message>
             <source>Paper size</source>
-            <translation type="unfinished">حجم الورق</translation>
+            <translation>حجم الورق</translation>
         </message>
         <message>
             <source>Print on one side</source>
-            <translation type="unfinished" />
+            <translation>الطباعة على وجه واحد</translation>
         </message>
         <message>
             <source>Both sides, flip on long edge</source>
-            <translation type="unfinished" />
+            <translation>على الوجهين، القلب على الحافة الطويلة</translation>
         </message>
         <message>
             <source>Both sides, flip on short edge</source>
-            <translation type="unfinished" />
+            <translation>على الوجهين، القلب على الحافة القصيرة</translation>
         </message>
         <message>
             <source>Print on both sides</source>
-            <translation type="unfinished" />
+            <translation>الطباعة على الوجهين</translation>
         </message>
         <message>
             <source>More settings</source>
-            <translation type="unfinished" />
+            <translation>مزيد من الإعدادات</translation>
         </message>
         <message>
             <source>Previous page</source>
-            <translation type="unfinished" />
+            <translation>الصفحة السابقة</translation>
         </message>
         <message>
             <source>Next page</source>
-            <translation type="unfinished" />
+            <translation>الصفحة التالية</translation>
         </message>
         <message>
             <source>Save as PDF</source>
-            <translation type="unfinished" />
+            <translation>حفظ كملف PDF</translation>
         </message>
         <message>
             <source>This document has 1 page.</source>
-            <translation type="unfinished" />
+            <translation>يحتوي هذا المستند على صفحة واحدة.</translation>
         </message>
         <message>
             <source>Type page numbers from 1 to %1, like 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>اكتب أرقام الصفحات من 1 إلى %1، مثل 1-3, 5</translation>
         </message>
         <message>
             <source>%1 of %2</source>
-            <translation type="unfinished">%1 من %2</translation>
+            <translation>%1 من %2</translation>
         </message>
         <message>
             <source>1 page</source>
-            <translation type="unfinished" />
+            <translation>صفحة واحدة</translation>
         </message>
         <message numerus="yes">
             <source>%n pages</source>
-            <translation type="unfinished">
-                <numerusform />
-                <numerusform />
-                <numerusform />
-                <numerusform />
-                <numerusform />
-                <numerusform />
+            <translation>
+                <numerusform>%n صفحة</numerusform>
+                <numerusform>%n صفحة</numerusform>
+                <numerusform>%n صفحتان</numerusform>
+                <numerusform>%n صفحات</numerusform>
+                <numerusform>%n صفحة</numerusform>
+                <numerusform>%n صفحة</numerusform>
             </translation>
         </message>
         <message>
             <source>1 sheet of paper</source>
-            <translation type="unfinished" />
+            <translation>ورقة واحدة</translation>
         </message>
         <message numerus="yes">
             <source>%n sheets of paper</source>
-            <translation type="unfinished">
-                <numerusform />
-                <numerusform />
-                <numerusform />
-                <numerusform />
-                <numerusform />
-                <numerusform />
+            <translation>
+                <numerusform>%n ورقة</numerusform>
+                <numerusform>%n ورقة</numerusform>
+                <numerusform>%n ورقتان</numerusform>
+                <numerusform>%n أوراق</numerusform>
+                <numerusform>%n ورقة</numerusform>
+                <numerusform>%n ورقة</numerusform>
             </translation>
         </message>
         <message>
             <source>Document</source>
-            <translation type="unfinished">مستند</translation>
+            <translation>مستند</translation>
         </message>
         <message>
             <source>PDF document (*.pdf)</source>
-            <translation type="unfinished" />
+            <translation>مستند PDF (*.pdf)</translation>
         </message>
         <message>
             <source>More sizes</source>
-            <translation type="unfinished" />
+            <translation>مزيد من الأحجام</translation>
         </message>
     </context>
     <context>
@@ -22027,83 +22027,83 @@
         <name>UpdateHistoryPage</name>
         <message>
             <source>Did not finish, %1</source>
-            <translation type="unfinished" />
+            <translation>لم يكتمل، %1</translation>
         </message>
         <message>
             <source>Did not finish</source>
-            <translation type="unfinished" />
+            <translation>لم يكتمل</translation>
         </message>
         <message>
             <source>Installed automatically %1</source>
-            <translation type="unfinished" />
+            <translation>تم التثبيت تلقائياً: %1</translation>
         </message>
         <message>
             <source>Installed automatically</source>
-            <translation type="unfinished" />
+            <translation>تم التثبيت تلقائياً</translation>
         </message>
         <message>
             <source>Installed %1</source>
-            <translation type="unfinished">تم تثبيت %1</translation>
+            <translation>تم التثبيت: %1</translation>
         </message>
         <message>
             <source>Installed</source>
-            <translation type="unfinished" />
+            <translation>تم التثبيت</translation>
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>Wild OS update that did not finish</source>
-            <translation type="unfinished" />
+            <translation>تحديث Wild OS لم يكتمل</translation>
         </message>
         <message>
             <source>Wild OS build %1</source>
-            <translation type="unfinished">إصدار Wild OS رقم %1</translation>
+            <translation>إصدار Wild OS رقم %1</translation>
         </message>
         <message>
             <source>Wild OS update</source>
-            <translation type="unfinished">تحديث Wild OS</translation>
+            <translation>تحديث Wild OS</translation>
         </message>
         <message>
             <source>Version %1. %2</source>
-            <translation type="unfinished" />
+            <translation>الإصدار %1. %2</translation>
         </message>
         <message>
             <source>Updates that did not finish</source>
-            <translation type="unfinished">تحديثات لم تكتمل</translation>
+            <translation>تحديثات لم تكتمل</translation>
         </message>
         <message>
             <source>1 system update</source>
-            <translation type="unfinished" />
+            <translation>تحديث نظام واحد</translation>
         </message>
         <message>
             <source>%1 system updates</source>
-            <translation type="unfinished" />
+            <translation>تحديثات النظام: %1</translation>
         </message>
         <message>
             <source>Updates this PC has installed, newest first. Select one to see what it changed and the versions it brought.</source>
-            <translation type="unfinished" />
+            <translation>التحديثات التي ثبّتها هذا الكمبيوتر، الأحدث أولاً. حدد تحديثاً لمعرفة ما غيّره والإصدارات التي جلبها.</translation>
         </message>
         <message>
             <source>Nothing installed yet</source>
-            <translation type="unfinished">لم يتم تثبيت شيء بعد</translation>
+            <translation>لم يتم تثبيت شيء بعد</translation>
         </message>
         <message>
             <source>Updates appear here once they are installed.</source>
-            <translation type="unfinished">تظهر التحديثات هنا بعد تثبيتها.</translation>
+            <translation>تظهر التحديثات هنا بعد تثبيتها.</translation>
         </message>
         <message>
             <source>Wild OS updates</source>
-            <translation type="unfinished" />
+            <translation>تحديثات Wild OS</translation>
         </message>
         <message>
             <source>App updates</source>
-            <translation type="unfinished">تحديثات التطبيقات</translation>
+            <translation>تحديثات التطبيقات</translation>
         </message>
         <message>
             <source>Other updates</source>
-            <translation type="unfinished" />
+            <translation>تحديثات أخرى</translation>
         </message>
     </context>
     <context>
@@ -22625,19 +22625,19 @@
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>%1 app updates</source>
-            <translation type="unfinished" />
+            <translation>تحديثات التطبيقات: %1</translation>
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>محفوظات التحديثات</translation>
         </message>
         <message>
             <source>Every update installed, Wild OS, apps and system parts, with versions</source>
-            <translation type="unfinished" />
+            <translation>كل تحديث مثبّت لـ Wild OS والتطبيقات ومكونات النظام، مع الإصدارات</translation>
         </message>
     </context>
     <context>

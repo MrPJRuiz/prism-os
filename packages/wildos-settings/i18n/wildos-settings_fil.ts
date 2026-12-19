@@ -4517,11 +4517,11 @@
         </message>
         <message>
             <source>To turn it on</source>
-            <translation type="unfinished" />
+            <translation>Para i-on ito</translation>
         </message>
         <message>
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
-            <translation type="unfinished" />
+            <translation>Gamitin ang switch ng Thunderbolt at USB4 sa Bluetooth at mga device &gt; Thunderbolt.</translation>
         </message>
     </context>
     <context>
@@ -13162,11 +13162,11 @@
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>History ng update</translation>
         </message>
         <message>
             <source>Every update installed, with its version</source>
-            <translation type="unfinished" />
+            <translation>Bawat update na na-install, kasama ang bersyon nito</translation>
         </message>
     </context>
     <context>
@@ -14153,137 +14153,137 @@
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
-            <translation type="unfinished">I-print</translation>
+            <translation>I-print</translation>
         </message>
         <message>
             <source>Printer</source>
-            <translation type="unfinished">Printer</translation>
+            <translation>Printer</translation>
         </message>
         <message>
             <source>Copies</source>
-            <translation type="unfinished" />
+            <translation>Mga kopya</translation>
         </message>
         <message>
             <source>Portrait</source>
-            <translation type="unfinished">Portrait</translation>
+            <translation>Portrait</translation>
         </message>
         <message>
             <source>Landscape</source>
-            <translation type="unfinished">Landscape</translation>
+            <translation>Landscape</translation>
         </message>
         <message>
             <source>Orientation</source>
-            <translation type="unfinished">Orientation</translation>
+            <translation>Orientation</translation>
         </message>
         <message>
             <source>All pages</source>
-            <translation type="unfinished" />
+            <translation>Lahat ng pahina</translation>
         </message>
         <message>
             <source>Custom range</source>
-            <translation type="unfinished" />
+            <translation>Custom na range</translation>
         </message>
         <message>
             <source>Pages</source>
-            <translation type="unfinished" />
+            <translation>Mga Pahina</translation>
         </message>
         <message>
             <source>For example 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>Halimbawa 1-3, 5</translation>
         </message>
         <message>
             <source>Colour</source>
-            <translation type="unfinished">Kulay</translation>
+            <translation>Kulay</translation>
         </message>
         <message>
             <source>Black and white</source>
-            <translation type="unfinished">Itim at puti</translation>
+            <translation>Itim at puti</translation>
         </message>
         <message>
             <source>Colour mode</source>
-            <translation type="unfinished" />
+            <translation>Color mode</translation>
         </message>
         <message>
             <source>Paper size</source>
-            <translation type="unfinished">Laki ng papel</translation>
+            <translation>Laki ng papel</translation>
         </message>
         <message>
             <source>Print on one side</source>
-            <translation type="unfinished" />
+            <translation>I-print sa isang panig</translation>
         </message>
         <message>
             <source>Both sides, flip on long edge</source>
-            <translation type="unfinished" />
+            <translation>Magkabilang panig, i-flip sa mahabang gilid</translation>
         </message>
         <message>
             <source>Both sides, flip on short edge</source>
-            <translation type="unfinished" />
+            <translation>Magkabilang panig, i-flip sa maikling gilid</translation>
         </message>
         <message>
             <source>Print on both sides</source>
-            <translation type="unfinished" />
+            <translation>I-print sa magkabilang panig</translation>
         </message>
         <message>
             <source>More settings</source>
-            <translation type="unfinished" />
+            <translation>Higit pang setting</translation>
         </message>
         <message>
             <source>Previous page</source>
-            <translation type="unfinished" />
+            <translation>Nakaraang pahina</translation>
         </message>
         <message>
             <source>Next page</source>
-            <translation type="unfinished" />
+            <translation>Susunod na pahina</translation>
         </message>
         <message>
             <source>Save as PDF</source>
-            <translation type="unfinished" />
+            <translation>I-save bilang PDF</translation>
         </message>
         <message>
             <source>This document has 1 page.</source>
-            <translation type="unfinished" />
+            <translation>May 1 pahina ang dokumentong ito.</translation>
         </message>
         <message>
             <source>Type page numbers from 1 to %1, like 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>I-type ang mga numero ng pahina mula 1 hanggang %1, gaya ng 1-3, 5</translation>
         </message>
         <message>
             <source>%1 of %2</source>
-            <translation type="unfinished">%1 sa %2</translation>
+            <translation>%1 sa %2</translation>
         </message>
         <message>
             <source>1 page</source>
-            <translation type="unfinished" />
+            <translation>1 pahina</translation>
         </message>
         <message numerus="yes">
             <source>%n pages</source>
-            <translation type="unfinished">
-                <numerusform />
-                <numerusform />
+            <translation>
+                <numerusform>%n pahina</numerusform>
+                <numerusform>%n pahina</numerusform>
             </translation>
         </message>
         <message>
             <source>1 sheet of paper</source>
-            <translation type="unfinished" />
+            <translation>1 sheet ng papel</translation>
         </message>
         <message numerus="yes">
             <source>%n sheets of paper</source>
-            <translation type="unfinished">
-                <numerusform />
-                <numerusform />
+            <translation>
+                <numerusform>%n sheet ng papel</numerusform>
+                <numerusform>%n sheet ng papel</numerusform>
             </translation>
         </message>
         <message>
             <source>Document</source>
-            <translation type="unfinished">Dokumento</translation>
+            <translation>Dokumento</translation>
         </message>
         <message>
             <source>PDF document (*.pdf)</source>
-            <translation type="unfinished" />
+            <translation>PDF na dokumento (*.pdf)</translation>
         </message>
         <message>
             <source>More sizes</source>
-            <translation type="unfinished" />
+            <translation>Higit pang laki</translation>
         </message>
     </context>
     <context>
@@ -21967,83 +21967,83 @@
         <name>UpdateHistoryPage</name>
         <message>
             <source>Did not finish, %1</source>
-            <translation type="unfinished" />
+            <translation>Hindi natapos, %1</translation>
         </message>
         <message>
             <source>Did not finish</source>
-            <translation type="unfinished" />
+            <translation>Hindi natapos</translation>
         </message>
         <message>
             <source>Installed automatically %1</source>
-            <translation type="unfinished" />
+            <translation>Awtomatikong na-install %1</translation>
         </message>
         <message>
             <source>Installed automatically</source>
-            <translation type="unfinished" />
+            <translation>Awtomatikong na-install</translation>
         </message>
         <message>
             <source>Installed %1</source>
-            <translation type="unfinished">Na-install ang %1</translation>
+            <translation>Na-install %1</translation>
         </message>
         <message>
             <source>Installed</source>
-            <translation type="unfinished" />
+            <translation>Na-install</translation>
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>Wild OS update that did not finish</source>
-            <translation type="unfinished" />
+            <translation>Update ng Wild OS na hindi natapos</translation>
         </message>
         <message>
             <source>Wild OS build %1</source>
-            <translation type="unfinished">Build %1 ng Wild OS</translation>
+            <translation>Build %1 ng Wild OS</translation>
         </message>
         <message>
             <source>Wild OS update</source>
-            <translation type="unfinished">Update ng Wild OS</translation>
+            <translation>Update ng Wild OS</translation>
         </message>
         <message>
             <source>Version %1. %2</source>
-            <translation type="unfinished" />
+            <translation>Bersyon %1. %2</translation>
         </message>
         <message>
             <source>Updates that did not finish</source>
-            <translation type="unfinished">Mga update na hindi natapos</translation>
+            <translation>Mga update na hindi natapos</translation>
         </message>
         <message>
             <source>1 system update</source>
-            <translation type="unfinished" />
+            <translation>1 update ng system</translation>
         </message>
         <message>
             <source>%1 system updates</source>
-            <translation type="unfinished" />
+            <translation>%1 update ng system</translation>
         </message>
         <message>
             <source>Updates this PC has installed, newest first. Select one to see what it changed and the versions it brought.</source>
-            <translation type="unfinished" />
+            <translation>Mga update na na-install ng PC na ito, pinakabago muna. Pumili ng isa para makita kung ano ang binago nito at ang mga bersyong dinala nito.</translation>
         </message>
         <message>
             <source>Nothing installed yet</source>
-            <translation type="unfinished">Wala pang na-install</translation>
+            <translation>Wala pang na-install</translation>
         </message>
         <message>
             <source>Updates appear here once they are installed.</source>
-            <translation type="unfinished">Lalabas dito ang mga update kapag na-install na ang mga ito.</translation>
+            <translation>Lalabas dito ang mga update kapag na-install na ang mga ito.</translation>
         </message>
         <message>
             <source>Wild OS updates</source>
-            <translation type="unfinished" />
+            <translation>Mga update ng Wild OS</translation>
         </message>
         <message>
             <source>App updates</source>
-            <translation type="unfinished">Mga update ng app</translation>
+            <translation>Mga update ng app</translation>
         </message>
         <message>
             <source>Other updates</source>
-            <translation type="unfinished" />
+            <translation>Iba pang update</translation>
         </message>
     </context>
     <context>
@@ -22561,19 +22561,19 @@
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>%1 app updates</source>
-            <translation type="unfinished" />
+            <translation>%1 update ng app</translation>
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>History ng update</translation>
         </message>
         <message>
             <source>Every update installed, Wild OS, apps and system parts, with versions</source>
-            <translation type="unfinished" />
+            <translation>Bawat update na na-install, Wild OS, mga app at bahagi ng system, kasama ang mga bersyon</translation>
         </message>
     </context>
     <context>

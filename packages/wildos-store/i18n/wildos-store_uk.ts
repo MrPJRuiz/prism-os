@@ -7,6 +7,14 @@
             <source>%1, updated %2</source>
             <translation>%1, оновлено %2</translation>
         </message>
+        <message>
+            <source>%1, version %2, updated %3</source>
+            <translation>%1, версія %2, оновлено %3</translation>
+        </message>
+        <message>
+            <source>Version %1</source>
+            <translation>Версія %1</translation>
+        </message>
     </context>
     <context>
         <name>AppListRow</name>

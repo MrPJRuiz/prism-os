@@ -7,6 +7,14 @@
             <source>%1, updated %2</source>
             <translation>%1, %2 को अपडेट किया गया</translation>
         </message>
+        <message>
+            <source>%1, version %2, updated %3</source>
+            <translation>%1, संस्करण %2, %3 अपडेट किया गया</translation>
+        </message>
+        <message>
+            <source>Version %1</source>
+            <translation>संस्करण %1</translation>
+        </message>
     </context>
     <context>
         <name>AppListRow</name>

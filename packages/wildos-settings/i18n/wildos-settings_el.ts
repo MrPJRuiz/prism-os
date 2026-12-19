@@ -4517,11 +4517,11 @@
         </message>
         <message>
             <source>To turn it on</source>
-            <translation type="unfinished" />
+            <translation>Για να το ενεργοποιήσετε</translation>
         </message>
         <message>
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
-            <translation type="unfinished" />
+            <translation>Χρησιμοποιήστε τον διακόπτη Thunderbolt και USB4 στο Bluetooth και συσκευές &gt; Thunderbolt.</translation>
         </message>
     </context>
     <context>
@@ -13162,11 +13162,11 @@
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>Ιστορικό ενημερώσεων</translation>
         </message>
         <message>
             <source>Every update installed, with its version</source>
-            <translation type="unfinished" />
+            <translation>Κάθε εγκατεστημένη ενημέρωση, με την έκδοσή της</translation>
         </message>
     </context>
     <context>
@@ -14153,137 +14153,137 @@
         <name>PrintDialog</name>
         <message>
             <source>Print</source>
-            <translation type="unfinished">Εκτύπωση</translation>
+            <translation>Εκτύπωση</translation>
         </message>
         <message>
             <source>Printer</source>
-            <translation type="unfinished">Εκτυπωτής</translation>
+            <translation>Εκτυπωτής</translation>
         </message>
         <message>
             <source>Copies</source>
-            <translation type="unfinished" />
+            <translation>Αντίγραφα</translation>
         </message>
         <message>
             <source>Portrait</source>
-            <translation type="unfinished">Κατακόρυφος προσανατολισμός</translation>
+            <translation>Κατακόρυφος προσανατολισμός</translation>
         </message>
         <message>
             <source>Landscape</source>
-            <translation type="unfinished">Οριζόντιος προσανατολισμός</translation>
+            <translation>Οριζόντιος προσανατολισμός</translation>
         </message>
         <message>
             <source>Orientation</source>
-            <translation type="unfinished">Προσανατολισμός</translation>
+            <translation>Προσανατολισμός</translation>
         </message>
         <message>
             <source>All pages</source>
-            <translation type="unfinished" />
+            <translation>Όλες οι σελίδες</translation>
         </message>
         <message>
             <source>Custom range</source>
-            <translation type="unfinished" />
+            <translation>Προσαρμοσμένη περιοχή</translation>
         </message>
         <message>
             <source>Pages</source>
-            <translation type="unfinished" />
+            <translation>Σελίδες</translation>
         </message>
         <message>
             <source>For example 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>Για παράδειγμα 1-3, 5</translation>
         </message>
         <message>
             <source>Colour</source>
-            <translation type="unfinished" />
+            <translation>Έγχρωμο</translation>
         </message>
         <message>
             <source>Black and white</source>
-            <translation type="unfinished">Ασπρόμαυρο</translation>
+            <translation>Ασπρόμαυρο</translation>
         </message>
         <message>
             <source>Colour mode</source>
-            <translation type="unfinished" />
+            <translation>Λειτουργία χρώματος</translation>
         </message>
         <message>
             <source>Paper size</source>
-            <translation type="unfinished">Μέγεθος χαρτιού</translation>
+            <translation>Μέγεθος χαρτιού</translation>
         </message>
         <message>
             <source>Print on one side</source>
-            <translation type="unfinished" />
+            <translation>Εκτύπωση στη μία όψη</translation>
         </message>
         <message>
             <source>Both sides, flip on long edge</source>
-            <translation type="unfinished" />
+            <translation>Και στις δύο όψεις, αναστροφή στη μεγάλη πλευρά</translation>
         </message>
         <message>
             <source>Both sides, flip on short edge</source>
-            <translation type="unfinished" />
+            <translation>Και στις δύο όψεις, αναστροφή στη μικρή πλευρά</translation>
         </message>
         <message>
             <source>Print on both sides</source>
-            <translation type="unfinished" />
+            <translation>Εκτύπωση και στις δύο όψεις</translation>
         </message>
         <message>
             <source>More settings</source>
-            <translation type="unfinished" />
+            <translation>Περισσότερες ρυθμίσεις</translation>
         </message>
         <message>
             <source>Previous page</source>
-            <translation type="unfinished" />
+            <translation>Προηγούμενη σελίδα</translation>
         </message>
         <message>
             <source>Next page</source>
-            <translation type="unfinished" />
+            <translation>Επόμενη σελίδα</translation>
         </message>
         <message>
             <source>Save as PDF</source>
-            <translation type="unfinished" />
+            <translation>Αποθήκευση ως PDF</translation>
         </message>
         <message>
             <source>This document has 1 page.</source>
-            <translation type="unfinished" />
+            <translation>Αυτό το έγγραφο έχει 1 σελίδα.</translation>
         </message>
         <message>
             <source>Type page numbers from 1 to %1, like 1-3, 5</source>
-            <translation type="unfinished" />
+            <translation>Πληκτρολογήστε αριθμούς σελίδων από 1 έως %1, για παράδειγμα 1-3, 5</translation>
         </message>
         <message>
             <source>%1 of %2</source>
-            <translation type="unfinished">%1 από %2</translation>
+            <translation>%1 από %2</translation>
         </message>
         <message>
             <source>1 page</source>
-            <translation type="unfinished" />
+            <translation>1 σελίδα</translation>
         </message>
         <message numerus="yes">
             <source>%n pages</source>
-            <translation type="unfinished">
-                <numerusform />
-                <numerusform />
+            <translation>
+                <numerusform>%n σελίδα</numerusform>
+                <numerusform>%n σελίδες</numerusform>
             </translation>
         </message>
         <message>
             <source>1 sheet of paper</source>
-            <translation type="unfinished" />
+            <translation>1 φύλλο χαρτιού</translation>
         </message>
         <message numerus="yes">
             <source>%n sheets of paper</source>
-            <translation type="unfinished">
-                <numerusform />
-                <numerusform />
+            <translation>
+                <numerusform>%n φύλλο χαρτιού</numerusform>
+                <numerusform>%n φύλλα χαρτιού</numerusform>
             </translation>
         </message>
         <message>
             <source>Document</source>
-            <translation type="unfinished">Έγγραφο</translation>
+            <translation>Έγγραφο</translation>
         </message>
         <message>
             <source>PDF document (*.pdf)</source>
-            <translation type="unfinished" />
+            <translation>Έγγραφο PDF (*.pdf)</translation>
         </message>
         <message>
             <source>More sizes</source>
-            <translation type="unfinished" />
+            <translation>Περισσότερα μεγέθη</translation>
         </message>
     </context>
     <context>
@@ -21967,83 +21967,83 @@
         <name>UpdateHistoryPage</name>
         <message>
             <source>Did not finish, %1</source>
-            <translation type="unfinished" />
+            <translation>Δεν ολοκληρώθηκε, %1</translation>
         </message>
         <message>
             <source>Did not finish</source>
-            <translation type="unfinished" />
+            <translation>Δεν ολοκληρώθηκε</translation>
         </message>
         <message>
             <source>Installed automatically %1</source>
-            <translation type="unfinished" />
+            <translation>Εγκαταστάθηκε αυτόματα: %1</translation>
         </message>
         <message>
             <source>Installed automatically</source>
-            <translation type="unfinished" />
+            <translation>Εγκαταστάθηκε αυτόματα</translation>
         </message>
         <message>
             <source>Installed %1</source>
-            <translation type="unfinished">Εγκαταστάθηκε: %1</translation>
+            <translation>Εγκαταστάθηκε: %1</translation>
         </message>
         <message>
             <source>Installed</source>
-            <translation type="unfinished" />
+            <translation>Εγκαταστάθηκε</translation>
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>Wild OS update that did not finish</source>
-            <translation type="unfinished" />
+            <translation>Ενημέρωση του Wild OS που δεν ολοκληρώθηκε</translation>
         </message>
         <message>
             <source>Wild OS build %1</source>
-            <translation type="unfinished">Έκδοση %1 του Wild OS</translation>
+            <translation>Έκδοση %1 του Wild OS</translation>
         </message>
         <message>
             <source>Wild OS update</source>
-            <translation type="unfinished">Ενημέρωση του Wild OS</translation>
+            <translation>Ενημέρωση του Wild OS</translation>
         </message>
         <message>
             <source>Version %1. %2</source>
-            <translation type="unfinished" />
+            <translation>Έκδοση %1. %2</translation>
         </message>
         <message>
             <source>Updates that did not finish</source>
-            <translation type="unfinished">Ενημερώσεις που δεν ολοκληρώθηκαν</translation>
+            <translation>Ενημερώσεις που δεν ολοκληρώθηκαν</translation>
         </message>
         <message>
             <source>1 system update</source>
-            <translation type="unfinished" />
+            <translation>1 ενημέρωση συστήματος</translation>
         </message>
         <message>
             <source>%1 system updates</source>
-            <translation type="unfinished" />
+            <translation>%1 ενημερώσεις συστήματος</translation>
         </message>
         <message>
             <source>Updates this PC has installed, newest first. Select one to see what it changed and the versions it brought.</source>
-            <translation type="unfinished" />
+            <translation>Ενημερώσεις που έχει εγκαταστήσει αυτός ο υπολογιστής, με τις πιο πρόσφατες πρώτα. Επιλέξτε μία για να δείτε τι άλλαξε και ποιες εκδόσεις έφερε.</translation>
         </message>
         <message>
             <source>Nothing installed yet</source>
-            <translation type="unfinished">Δεν έχει εγκατασταθεί τίποτα ακόμη</translation>
+            <translation>Δεν έχει εγκατασταθεί τίποτα ακόμη</translation>
         </message>
         <message>
             <source>Updates appear here once they are installed.</source>
-            <translation type="unfinished">Οι ενημερώσεις εμφανίζονται εδώ μόλις εγκατασταθούν.</translation>
+            <translation>Οι ενημερώσεις εμφανίζονται εδώ μόλις εγκατασταθούν.</translation>
         </message>
         <message>
             <source>Wild OS updates</source>
-            <translation type="unfinished" />
+            <translation>Ενημερώσεις του Wild OS</translation>
         </message>
         <message>
             <source>App updates</source>
-            <translation type="unfinished">Ενημερώσεις εφαρμογών</translation>
+            <translation>Ενημερώσεις εφαρμογών</translation>
         </message>
         <message>
             <source>Other updates</source>
-            <translation type="unfinished" />
+            <translation>Άλλες ενημερώσεις</translation>
         </message>
     </context>
     <context>
@@ -22561,19 +22561,19 @@
         </message>
         <message>
             <source>%1 %2</source>
-            <translation type="unfinished">%1 %2</translation>
+            <translation>%1 %2</translation>
         </message>
         <message>
             <source>%1 app updates</source>
-            <translation type="unfinished" />
+            <translation>%1 ενημερώσεις εφαρμογών</translation>
         </message>
         <message>
             <source>Update history</source>
-            <translation type="unfinished" />
+            <translation>Ιστορικό ενημερώσεων</translation>
         </message>
         <message>
             <source>Every update installed, Wild OS, apps and system parts, with versions</source>
-            <translation type="unfinished" />
+            <translation>Κάθε εγκατεστημένη ενημέρωση, Wild OS, εφαρμογές και στοιχεία συστήματος, με εκδόσεις</translation>
         </message>
     </context>
     <context>
