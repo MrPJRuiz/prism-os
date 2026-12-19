@@ -1061,7 +1061,7 @@ Keep everything you do.</source>
         </message>
         <message>
             <source>This app came from a file that names no place for updates, so there's nothing to switch on.</source>
-            <translation type="unfinished" />
+            <translation>이 앱은 업데이트를 받을 곳이 지정되지 않은 파일에서 설치되어 켤 항목이 없습니다.</translation>
         </message>
     </context>
     <context>
@@ -1661,11 +1661,11 @@ Keep everything you do.</source>
         </message>
         <message>
             <source>For everyone on this PC</source>
-            <translation type="unfinished" />
+            <translation>이 PC의 모든 사용자</translation>
         </message>
         <message>
             <source>No updates</source>
-            <translation type="unfinished" />
+            <translation>업데이트 없음</translation>
         </message>
     </context>
     <context>
@@ -1716,15 +1716,15 @@ Keep everything you do.</source>
         </message>
         <message>
             <source>%1 and %2</source>
-            <translation type="unfinished">%1 및 %2</translation>
+            <translation>%1 및 %2</translation>
         </message>
         <message>
             <source>Added when %1 was installed from a file. Only its updates come from here.</source>
-            <translation type="unfinished" />
+            <translation>%1을(를) 파일에서 설치할 때 추가되었습니다. 여기서는 이 앱의 업데이트만 받습니다.</translation>
         </message>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
-            <translation type="unfinished" />
+            <translation>업데이트를 받을 곳이 지정되지 않은 파일에서 설치되어 Flatpak이 업데이트할 수 없습니다. 만든 곳에서 받은 최신 파일을 열면 업데이트되며, 일부 앱은 스스로 업데이트합니다.</translation>
         </message>
     </context>
     <context>

@@ -1061,7 +1061,7 @@ Tartsa meg mindent, amit csinál.</translation>
         </message>
         <message>
             <source>This app came from a file that names no place for updates, so there's nothing to switch on.</source>
-            <translation type="unfinished" />
+            <translation>Ez az alkalmazás olyan fájlból származik, amely nem ad meg helyet a frissítésekhez, így nincs mit bekapcsolni.</translation>
         </message>
     </context>
     <context>
@@ -1661,11 +1661,11 @@ Tartsa meg mindent, amit csinál.</translation>
         </message>
         <message>
             <source>For everyone on this PC</source>
-            <translation type="unfinished" />
+            <translation>A számítógép minden felhasználójának</translation>
         </message>
         <message>
             <source>No updates</source>
-            <translation type="unfinished" />
+            <translation>Nincsenek frissítések</translation>
         </message>
     </context>
     <context>
@@ -1716,15 +1716,15 @@ Tartsa meg mindent, amit csinál.</translation>
         </message>
         <message>
             <source>%1 and %2</source>
-            <translation type="unfinished">%1 és %2</translation>
+            <translation>%1 és %2</translation>
         </message>
         <message>
             <source>Added when %1 was installed from a file. Only its updates come from here.</source>
-            <translation type="unfinished" />
+            <translation>Akkor került ide, amikor a(z) %1 fájlból lett telepítve. Innen csak az ő frissítései érkeznek.</translation>
         </message>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
-            <translation type="unfinished" />
+            <translation>Olyan fájlból telepítve, amely nem ad meg helyet a frissítésekhez, így a Flatpak nem tudja frissíteni. A készítőtől származó újabb fájl megnyitása frissíti, és néhány alkalmazás saját magát frissíti.</translation>
         </message>
     </context>
     <context>

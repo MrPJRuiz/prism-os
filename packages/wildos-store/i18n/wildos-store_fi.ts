@@ -1061,7 +1061,7 @@ Säilytä kaikki, mitä teet.</translation>
         </message>
         <message>
             <source>This app came from a file that names no place for updates, so there's nothing to switch on.</source>
-            <translation type="unfinished" />
+            <translation>Tämä sovellus on peräisin tiedostosta, joka ei kerro päivitysten lähdettä, joten käyttöön otettavaa ei ole.</translation>
         </message>
     </context>
     <context>
@@ -1661,11 +1661,11 @@ Säilytä kaikki, mitä teet.</translation>
         </message>
         <message>
             <source>For everyone on this PC</source>
-            <translation type="unfinished" />
+            <translation>Kaikille tämän tietokoneen käyttäjille</translation>
         </message>
         <message>
             <source>No updates</source>
-            <translation type="unfinished" />
+            <translation>Ei päivityksiä</translation>
         </message>
     </context>
     <context>
@@ -1716,15 +1716,15 @@ Säilytä kaikki, mitä teet.</translation>
         </message>
         <message>
             <source>%1 and %2</source>
-            <translation type="unfinished">%1 ja %2</translation>
+            <translation>%1 ja %2</translation>
         </message>
         <message>
             <source>Added when %1 was installed from a file. Only its updates come from here.</source>
-            <translation type="unfinished" />
+            <translation>Lisätty, kun %1 asennettiin tiedostosta. Täältä tulevat vain sen päivitykset.</translation>
         </message>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
-            <translation type="unfinished" />
+            <translation>Asennettu tiedostosta, joka ei kerro päivitysten lähdettä, joten Flatpak ei voi päivittää sitä. Tekijän uudemman tiedoston avaaminen päivittää sen, ja jotkin sovellukset päivittävät itsensä.</translation>
         </message>
     </context>
     <context>

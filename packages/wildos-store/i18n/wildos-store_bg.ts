@@ -1061,7 +1061,7 @@ Keep everything you do.</source>
         </message>
         <message>
             <source>This app came from a file that names no place for updates, so there's nothing to switch on.</source>
-            <translation type="unfinished" />
+            <translation>Това приложение е от файл, който не посочва откъде да идват актуализациите, така че няма какво да се включи.</translation>
         </message>
     </context>
     <context>
@@ -1661,11 +1661,11 @@ Keep everything you do.</source>
         </message>
         <message>
             <source>For everyone on this PC</source>
-            <translation type="unfinished" />
+            <translation>За всички на този компютър</translation>
         </message>
         <message>
             <source>No updates</source>
-            <translation type="unfinished" />
+            <translation>Няма актуализации</translation>
         </message>
     </context>
     <context>
@@ -1716,15 +1716,15 @@ Keep everything you do.</source>
         </message>
         <message>
             <source>%1 and %2</source>
-            <translation type="unfinished">%1 и %2</translation>
+            <translation>%1 и %2</translation>
         </message>
         <message>
             <source>Added when %1 was installed from a file. Only its updates come from here.</source>
-            <translation type="unfinished" />
+            <translation>Добавен при инсталирането на %1 от файл. Оттук идват само неговите актуализации.</translation>
         </message>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
-            <translation type="unfinished" />
+            <translation>Инсталирано от файл, който не посочва откъде да идват актуализациите, така че Flatpak не може да го актуализира. Отварянето на по-нов файл от създателя му го актуализира, а някои приложения се актуализират сами.</translation>
         </message>
     </context>
     <context>

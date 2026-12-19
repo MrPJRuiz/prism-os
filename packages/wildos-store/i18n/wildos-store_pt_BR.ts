@@ -1061,7 +1061,7 @@ Mantenha tudo o que você faz.</translation>
         </message>
         <message>
             <source>This app came from a file that names no place for updates, so there's nothing to switch on.</source>
-            <translation type="unfinished" />
+            <translation>Este aplicativo veio de um arquivo que não indica onde obter atualizações, então não há nada para ativar.</translation>
         </message>
     </context>
     <context>
@@ -1661,11 +1661,11 @@ Mantenha tudo o que você faz.</translation>
         </message>
         <message>
             <source>For everyone on this PC</source>
-            <translation type="unfinished" />
+            <translation>Para todos neste computador</translation>
         </message>
         <message>
             <source>No updates</source>
-            <translation type="unfinished" />
+            <translation>Sem atualizações</translation>
         </message>
     </context>
     <context>
@@ -1716,15 +1716,15 @@ Mantenha tudo o que você faz.</translation>
         </message>
         <message>
             <source>%1 and %2</source>
-            <translation type="unfinished">%1 e %2</translation>
+            <translation>%1 e %2</translation>
         </message>
         <message>
             <source>Added when %1 was installed from a file. Only its updates come from here.</source>
-            <translation type="unfinished" />
+            <translation>Adicionada quando %1 foi instalado de um arquivo. Só as atualizações dele vêm daqui.</translation>
         </message>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
-            <translation type="unfinished" />
+            <translation>Instalado de um arquivo que não indica onde obter atualizações, então o Flatpak não consegue atualizá-lo. Abrir um arquivo mais recente do criador o atualiza, e alguns aplicativos se atualizam sozinhos.</translation>
         </message>
     </context>
     <context>

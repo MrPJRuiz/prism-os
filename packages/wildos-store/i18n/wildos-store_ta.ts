@@ -1061,7 +1061,7 @@ Keep everything you do.</source>
         </message>
         <message>
             <source>This app came from a file that names no place for updates, so there's nothing to switch on.</source>
-            <translation type="unfinished" />
+            <translation>இந்தப் பயன்பாடு புதுப்பிப்புகளுக்கான இடத்தைக் குறிப்பிடாத கோப்பிலிருந்து வந்தது, எனவே இயக்க எதுவும் இல்லை.</translation>
         </message>
     </context>
     <context>
@@ -1661,11 +1661,11 @@ Keep everything you do.</source>
         </message>
         <message>
             <source>For everyone on this PC</source>
-            <translation type="unfinished" />
+            <translation>இந்த கணினியில் உள்ள அனைவருக்கும்</translation>
         </message>
         <message>
             <source>No updates</source>
-            <translation type="unfinished" />
+            <translation>புதுப்பிப்புகள் இல்லை</translation>
         </message>
     </context>
     <context>
@@ -1716,15 +1716,15 @@ Keep everything you do.</source>
         </message>
         <message>
             <source>%1 and %2</source>
-            <translation type="unfinished">%1 மற்றும் %2</translation>
+            <translation>%1 மற்றும் %2</translation>
         </message>
         <message>
             <source>Added when %1 was installed from a file. Only its updates come from here.</source>
-            <translation type="unfinished" />
+            <translation>%1 ஒரு கோப்பிலிருந்து நிறுவப்பட்டபோது சேர்க்கப்பட்டது. அதன் புதுப்பிப்புகள் மட்டுமே இங்கிருந்து வரும்.</translation>
         </message>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
-            <translation type="unfinished" />
+            <translation>புதுப்பிப்புகளுக்கான இடத்தைக் குறிப்பிடாத கோப்பிலிருந்து நிறுவப்பட்டது, எனவே Flatpak இதைப் புதுப்பிக்க முடியாது. அதன் உருவாக்குநரின் புதிய கோப்பைத் திறந்தால் இது புதுப்பிக்கப்படும், சில பயன்பாடுகள் தாமாகவே புதுப்பித்துக்கொள்ளும்.</translation>
         </message>
     </context>
     <context>

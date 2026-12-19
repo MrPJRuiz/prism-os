@@ -1061,7 +1061,7 @@ Pasilaikykite viską, ką darote.</translation>
         </message>
         <message>
             <source>This app came from a file that names no place for updates, so there's nothing to switch on.</source>
-            <translation type="unfinished" />
+            <translation>Ši programa gauta iš failo, kuriame nenurodyta, iš kur gauti naujinimus, todėl nėra ką įjungti.</translation>
         </message>
     </context>
     <context>
@@ -1661,11 +1661,11 @@ Pasilaikykite viską, ką darote.</translation>
         </message>
         <message>
             <source>For everyone on this PC</source>
-            <translation type="unfinished" />
+            <translation>Visiems šiame kompiuteryje</translation>
         </message>
         <message>
             <source>No updates</source>
-            <translation type="unfinished" />
+            <translation>Naujinimų nėra</translation>
         </message>
     </context>
     <context>
@@ -1716,15 +1716,15 @@ Pasilaikykite viską, ką darote.</translation>
         </message>
         <message>
             <source>%1 and %2</source>
-            <translation type="unfinished">%1 ir %2</translation>
+            <translation>%1 ir %2</translation>
         </message>
         <message>
             <source>Added when %1 was installed from a file. Only its updates come from here.</source>
-            <translation type="unfinished" />
+            <translation>Pridėta, kai %1 buvo įdiegta iš failo. Iš čia gaunami tik jos naujinimai.</translation>
         </message>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
-            <translation type="unfinished" />
+            <translation>Įdiegta iš failo, kuriame nenurodyta, iš kur gauti naujinimus, todėl Flatpak negali jos atnaujinti. Ją atnaujina naujesnio kūrėjo failo atidarymas, o kai kurios programos atsinaujina pačios.</translation>
         </message>
     </context>
     <context>

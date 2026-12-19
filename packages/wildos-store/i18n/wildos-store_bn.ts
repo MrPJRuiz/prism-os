@@ -1061,7 +1061,7 @@ Keep everything you do.</source>
         </message>
         <message>
             <source>This app came from a file that names no place for updates, so there's nothing to switch on.</source>
-            <translation type="unfinished" />
+            <translation>এই অ্যাপটি এমন একটি ফাইল থেকে এসেছে যাতে আপডেটের কোনো জায়গা দেওয়া নেই, তাই চালু করার কিছু নেই।</translation>
         </message>
     </context>
     <context>
@@ -1661,11 +1661,11 @@ Keep everything you do.</source>
         </message>
         <message>
             <source>For everyone on this PC</source>
-            <translation type="unfinished" />
+            <translation>এই পিসির সবার জন্য</translation>
         </message>
         <message>
             <source>No updates</source>
-            <translation type="unfinished" />
+            <translation>কোনো আপডেট নেই</translation>
         </message>
     </context>
     <context>
@@ -1716,15 +1716,15 @@ Keep everything you do.</source>
         </message>
         <message>
             <source>%1 and %2</source>
-            <translation type="unfinished">%1 এবং %2</translation>
+            <translation>%1 এবং %2</translation>
         </message>
         <message>
             <source>Added when %1 was installed from a file. Only its updates come from here.</source>
-            <translation type="unfinished" />
+            <translation>%1 একটি ফাইল থেকে ইনস্টল করার সময় যোগ হয়েছে। শুধু এর আপডেট এখান থেকে আসে।</translation>
         </message>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
-            <translation type="unfinished" />
+            <translation>এমন একটি ফাইল থেকে ইনস্টল করা যাতে আপডেটের কোনো জায়গা দেওয়া নেই, তাই Flatpak এটি আপডেট করতে পারে না। নির্মাতার কাছ থেকে নতুন ফাইল খুললে এটি আপডেট হয়, আর কিছু অ্যাপ নিজেরাই আপডেট হয়।</translation>
         </message>
     </context>
     <context>

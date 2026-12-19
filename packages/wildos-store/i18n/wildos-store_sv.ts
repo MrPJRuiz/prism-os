@@ -1061,7 +1061,7 @@ Behåll allt du gör.</translation>
         </message>
         <message>
             <source>This app came from a file that names no place for updates, so there's nothing to switch on.</source>
-            <translation type="unfinished" />
+            <translation>Den här appen kom från en fil som inte anger någon plats för uppdateringar, så det finns inget att aktivera.</translation>
         </message>
     </context>
     <context>
@@ -1661,11 +1661,11 @@ Behåll allt du gör.</translation>
         </message>
         <message>
             <source>For everyone on this PC</source>
-            <translation type="unfinished" />
+            <translation>För alla på den här datorn</translation>
         </message>
         <message>
             <source>No updates</source>
-            <translation type="unfinished" />
+            <translation>Inga uppdateringar</translation>
         </message>
     </context>
     <context>
@@ -1716,15 +1716,15 @@ Behåll allt du gör.</translation>
         </message>
         <message>
             <source>%1 and %2</source>
-            <translation type="unfinished">%1 och %2</translation>
+            <translation>%1 och %2</translation>
         </message>
         <message>
             <source>Added when %1 was installed from a file. Only its updates come from here.</source>
-            <translation type="unfinished" />
+            <translation>Lades till när %1 installerades från en fil. Bara dess uppdateringar kommer härifrån.</translation>
         </message>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
-            <translation type="unfinished" />
+            <translation>Installerad från en fil som inte anger någon plats för uppdateringar, så Flatpak kan inte uppdatera den. Den uppdateras när du öppnar en nyare fil från utvecklaren, och vissa appar uppdaterar sig själva.</translation>
         </message>
     </context>
     <context>

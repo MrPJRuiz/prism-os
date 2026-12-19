@@ -1061,7 +1061,7 @@ Keep everything you do.</source>
         </message>
         <message>
             <source>This app came from a file that names no place for updates, so there's nothing to switch on.</source>
-            <translation type="unfinished" />
+            <translation>यह ऐप ऐसी फ़ाइल से आया है जिसमें अपडेट की कोई जगह नहीं दी गई, इसलिए चालू करने के लिए कुछ नहीं है।</translation>
         </message>
     </context>
     <context>
@@ -1661,11 +1661,11 @@ Keep everything you do.</source>
         </message>
         <message>
             <source>For everyone on this PC</source>
-            <translation type="unfinished" />
+            <translation>इस पीसी पर सभी के लिए</translation>
         </message>
         <message>
             <source>No updates</source>
-            <translation type="unfinished" />
+            <translation>कोई अपडेट नहीं</translation>
         </message>
     </context>
     <context>
@@ -1716,15 +1716,15 @@ Keep everything you do.</source>
         </message>
         <message>
             <source>%1 and %2</source>
-            <translation type="unfinished">%1 और %2</translation>
+            <translation>%1 और %2</translation>
         </message>
         <message>
             <source>Added when %1 was installed from a file. Only its updates come from here.</source>
-            <translation type="unfinished" />
+            <translation>%1 को फ़ाइल से इंस्टॉल करते समय जोड़ा गया। यहाँ से सिर्फ़ उसी के अपडेट आते हैं।</translation>
         </message>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
-            <translation type="unfinished" />
+            <translation>ऐसी फ़ाइल से इंस्टॉल किया गया जिसमें अपडेट की कोई जगह नहीं दी गई, इसलिए Flatpak इसे अपडेट नहीं कर सकता। इसके निर्माता की नई फ़ाइल खोलने से यह अपडेट होता है, और कुछ ऐप्स खुद को अपडेट करते हैं।</translation>
         </message>
     </context>
     <context>

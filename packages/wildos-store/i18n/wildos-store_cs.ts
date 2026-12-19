@@ -1061,7 +1061,7 @@ Zachovejte vše, co děláte.</translation>
         </message>
         <message>
             <source>This app came from a file that names no place for updates, so there's nothing to switch on.</source>
-            <translation type="unfinished" />
+            <translation>Tato aplikace pochází ze souboru, který neuvádí, odkud brát aktualizace, takže není co zapnout.</translation>
         </message>
     </context>
     <context>
@@ -1661,11 +1661,11 @@ Zachovejte vše, co děláte.</translation>
         </message>
         <message>
             <source>For everyone on this PC</source>
-            <translation type="unfinished" />
+            <translation>Pro všechny na tomto počítači</translation>
         </message>
         <message>
             <source>No updates</source>
-            <translation type="unfinished" />
+            <translation>Bez aktualizací</translation>
         </message>
     </context>
     <context>
@@ -1716,15 +1716,15 @@ Zachovejte vše, co děláte.</translation>
         </message>
         <message>
             <source>%1 and %2</source>
-            <translation type="unfinished">%1 a %2</translation>
+            <translation>%1 a %2</translation>
         </message>
         <message>
             <source>Added when %1 was installed from a file. Only its updates come from here.</source>
-            <translation type="unfinished" />
+            <translation>Přidáno při instalaci aplikace %1 ze souboru. Odsud přicházejí jen její aktualizace.</translation>
         </message>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
-            <translation type="unfinished" />
+            <translation>Nainstalováno ze souboru, který neuvádí, odkud brát aktualizace, takže ho Flatpak nemůže aktualizovat. Aktualizuje ho otevření novějšího souboru od jeho autora a některé aplikace se aktualizují samy.</translation>
         </message>
     </context>
     <context>

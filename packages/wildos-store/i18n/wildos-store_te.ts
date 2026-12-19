@@ -1061,7 +1061,7 @@ Keep everything you do.</source>
         </message>
         <message>
             <source>This app came from a file that names no place for updates, so there's nothing to switch on.</source>
-            <translation type="unfinished" />
+            <translation>ఈ యాప్ నవీకరణల కోసం ఏ స్థలాన్నీ పేర్కొనని ఫైల్ నుండి వచ్చింది, కాబట్టి ఆన్ చేయడానికి ఏమీ లేదు.</translation>
         </message>
     </context>
     <context>
@@ -1661,11 +1661,11 @@ Keep everything you do.</source>
         </message>
         <message>
             <source>For everyone on this PC</source>
-            <translation type="unfinished" />
+            <translation>ఈ PCలోని అందరి కోసం</translation>
         </message>
         <message>
             <source>No updates</source>
-            <translation type="unfinished" />
+            <translation>నవీకరణలు లేవు</translation>
         </message>
     </context>
     <context>
@@ -1716,15 +1716,15 @@ Keep everything you do.</source>
         </message>
         <message>
             <source>%1 and %2</source>
-            <translation type="unfinished">%1 మరియు %2</translation>
+            <translation>%1 మరియు %2</translation>
         </message>
         <message>
             <source>Added when %1 was installed from a file. Only its updates come from here.</source>
-            <translation type="unfinished" />
+            <translation>%1 ను ఫైల్ నుండి ఇన్‌స్టాల్ చేసినప్పుడు జోడించబడింది. దాని నవీకరణలు మాత్రమే ఇక్కడి నుండి వస్తాయి.</translation>
         </message>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
-            <translation type="unfinished" />
+            <translation>నవీకరణల కోసం ఏ స్థలాన్నీ పేర్కొనని ఫైల్ నుండి ఇన్‌స్టాల్ చేయబడింది, కాబట్టి Flatpak దీన్ని నవీకరించలేదు. దాని తయారీదారు నుండి కొత్త ఫైల్‌ను తెరిస్తే ఇది నవీకరించబడుతుంది, కొన్ని యాప్‌లు తమంతట తామే నవీకరించుకుంటాయి.</translation>
         </message>
     </context>
     <context>

@@ -1061,7 +1061,7 @@ Zadržite sve što radite.</translation>
         </message>
         <message>
             <source>This app came from a file that names no place for updates, so there's nothing to switch on.</source>
-            <translation type="unfinished" />
+            <translation>Ova aplikacija dolazi iz datoteke koja ne navodi izvor ažuriranja, pa nema što uključiti.</translation>
         </message>
     </context>
     <context>
@@ -1661,11 +1661,11 @@ Zadržite sve što radite.</translation>
         </message>
         <message>
             <source>For everyone on this PC</source>
-            <translation type="unfinished" />
+            <translation>Za sve na ovom računalu</translation>
         </message>
         <message>
             <source>No updates</source>
-            <translation type="unfinished" />
+            <translation>Nema ažuriranja</translation>
         </message>
     </context>
     <context>
@@ -1716,15 +1716,15 @@ Zadržite sve što radite.</translation>
         </message>
         <message>
             <source>%1 and %2</source>
-            <translation type="unfinished">%1 i %2</translation>
+            <translation>%1 i %2</translation>
         </message>
         <message>
             <source>Added when %1 was installed from a file. Only its updates come from here.</source>
-            <translation type="unfinished" />
+            <translation>Dodano kad je %1 instaliran iz datoteke. Odavde dolaze samo njegova ažuriranja.</translation>
         </message>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
-            <translation type="unfinished" />
+            <translation>Instalirano iz datoteke koja ne navodi izvor ažuriranja, pa ga Flatpak ne može ažurirati. Ažurira se kad otvorite noviju datoteku od njegova autora, a neke se aplikacije ažuriraju same.</translation>
         </message>
     </context>
     <context>

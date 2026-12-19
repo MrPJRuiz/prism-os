@@ -1061,7 +1061,7 @@ Pertahankan semua yang Anda lakukan.</translation>
         </message>
         <message>
             <source>This app came from a file that names no place for updates, so there's nothing to switch on.</source>
-            <translation type="unfinished" />
+            <translation>Aplikasi ini berasal dari file yang tidak menyebutkan tempat pembaruan, jadi tidak ada yang bisa diaktifkan.</translation>
         </message>
     </context>
     <context>
@@ -1661,11 +1661,11 @@ Pertahankan semua yang Anda lakukan.</translation>
         </message>
         <message>
             <source>For everyone on this PC</source>
-            <translation type="unfinished" />
+            <translation>Untuk semua orang di PC ini</translation>
         </message>
         <message>
             <source>No updates</source>
-            <translation type="unfinished" />
+            <translation>Tidak ada pembaruan</translation>
         </message>
     </context>
     <context>
@@ -1716,15 +1716,15 @@ Pertahankan semua yang Anda lakukan.</translation>
         </message>
         <message>
             <source>%1 and %2</source>
-            <translation type="unfinished">%1 dan %2</translation>
+            <translation>%1 dan %2</translation>
         </message>
         <message>
             <source>Added when %1 was installed from a file. Only its updates come from here.</source>
-            <translation type="unfinished" />
+            <translation>Ditambahkan saat %1 diinstal dari file. Hanya pembaruannya yang datang dari sini.</translation>
         </message>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
-            <translation type="unfinished" />
+            <translation>Diinstal dari file yang tidak menyebutkan tempat pembaruan, jadi Flatpak tidak bisa memperbaruinya. Membuka file yang lebih baru dari pembuatnya akan memperbaruinya, dan beberapa aplikasi memperbarui dirinya sendiri.</translation>
         </message>
     </context>
     <context>

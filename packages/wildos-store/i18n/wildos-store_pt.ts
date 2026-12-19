@@ -1061,7 +1061,7 @@ Mantenha tudo o que faz.</translation>
         </message>
         <message>
             <source>This app came from a file that names no place for updates, so there's nothing to switch on.</source>
-            <translation type="unfinished" />
+            <translation>Esta aplicação veio de um ficheiro que não indica onde obter atualizações, por isso não há nada para ativar.</translation>
         </message>
     </context>
     <context>
@@ -1661,11 +1661,11 @@ Mantenha tudo o que faz.</translation>
         </message>
         <message>
             <source>For everyone on this PC</source>
-            <translation type="unfinished" />
+            <translation>Para todos neste PC</translation>
         </message>
         <message>
             <source>No updates</source>
-            <translation type="unfinished" />
+            <translation>Sem atualizações</translation>
         </message>
     </context>
     <context>
@@ -1716,15 +1716,15 @@ Mantenha tudo o que faz.</translation>
         </message>
         <message>
             <source>%1 and %2</source>
-            <translation type="unfinished">%1 e %2</translation>
+            <translation>%1 e %2</translation>
         </message>
         <message>
             <source>Added when %1 was installed from a file. Only its updates come from here.</source>
-            <translation type="unfinished" />
+            <translation>Adicionada quando %1 foi instalada a partir de um ficheiro. Só as atualizações dela vêm daqui.</translation>
         </message>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
-            <translation type="unfinished" />
+            <translation>Instalada a partir de um ficheiro que não indica onde obter atualizações, por isso o Flatpak não a consegue atualizar. Abrir um ficheiro mais recente do criador atualiza-a, e algumas aplicações atualizam-se sozinhas.</translation>
         </message>
     </context>
     <context>

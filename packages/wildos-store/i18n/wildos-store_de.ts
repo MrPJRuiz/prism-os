@@ -1061,7 +1061,7 @@ Behalten Sie alles, was Sie tun.</translation>
         </message>
         <message>
             <source>This app came from a file that names no place for updates, so there's nothing to switch on.</source>
-            <translation type="unfinished" />
+            <translation>Diese App stammt aus einer Datei, die keine Quelle für Updates nennt. Es gibt also nichts zum Einschalten.</translation>
         </message>
     </context>
     <context>
@@ -1661,11 +1661,11 @@ Behalten Sie alles, was Sie tun.</translation>
         </message>
         <message>
             <source>For everyone on this PC</source>
-            <translation type="unfinished" />
+            <translation>Für alle auf diesem PC</translation>
         </message>
         <message>
             <source>No updates</source>
-            <translation type="unfinished" />
+            <translation>Keine Updates</translation>
         </message>
     </context>
     <context>
@@ -1716,15 +1716,15 @@ Behalten Sie alles, was Sie tun.</translation>
         </message>
         <message>
             <source>%1 and %2</source>
-            <translation type="unfinished">%1 und %2</translation>
+            <translation>%1 und %2</translation>
         </message>
         <message>
             <source>Added when %1 was installed from a file. Only its updates come from here.</source>
-            <translation type="unfinished" />
+            <translation>Hinzugefügt, als %1 aus einer Datei installiert wurde. Nur deren Updates kommen von hier.</translation>
         </message>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
-            <translation type="unfinished" />
+            <translation>Aus einer Datei installiert, die keine Quelle für Updates nennt, daher kann Flatpak die App nicht aktualisieren. Eine neuere Datei vom Hersteller zu öffnen, aktualisiert sie, und manche Apps aktualisieren sich selbst.</translation>
         </message>
     </context>
     <context>

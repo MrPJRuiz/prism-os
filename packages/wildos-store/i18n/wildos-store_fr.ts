@@ -1061,7 +1061,7 @@ Gardez tout ce que vous faites.</translation>
         </message>
         <message>
             <source>This app came from a file that names no place for updates, so there's nothing to switch on.</source>
-            <translation type="unfinished" />
+            <translation>Cette application provient d'un fichier qui n'indique aucune source de mises à jour, il n'y a donc rien à activer.</translation>
         </message>
     </context>
     <context>
@@ -1661,11 +1661,11 @@ Gardez tout ce que vous faites.</translation>
         </message>
         <message>
             <source>For everyone on this PC</source>
-            <translation type="unfinished" />
+            <translation>Pour tous les utilisateurs de ce PC</translation>
         </message>
         <message>
             <source>No updates</source>
-            <translation type="unfinished" />
+            <translation>Aucune mise à jour</translation>
         </message>
     </context>
     <context>
@@ -1716,15 +1716,15 @@ Gardez tout ce que vous faites.</translation>
         </message>
         <message>
             <source>%1 and %2</source>
-            <translation type="unfinished">%1 et %2</translation>
+            <translation>%1 et %2</translation>
         </message>
         <message>
             <source>Added when %1 was installed from a file. Only its updates come from here.</source>
-            <translation type="unfinished" />
+            <translation>Ajoutée lors de l'installation de %1 à partir d'un fichier. Seules ses mises à jour viennent d'ici.</translation>
         </message>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
-            <translation type="unfinished" />
+            <translation>Installée à partir d'un fichier qui n'indique aucune source de mises à jour, Flatpak ne peut donc pas la mettre à jour. Ouvrir un fichier plus récent de son éditeur la met à jour, et certaines applications se mettent à jour elles-mêmes.</translation>
         </message>
     </context>
     <context>

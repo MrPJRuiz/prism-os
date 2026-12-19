@@ -1061,7 +1061,7 @@ Kekalkan semua yang anda lakukan.</translation>
         </message>
         <message>
             <source>This app came from a file that names no place for updates, so there's nothing to switch on.</source>
-            <translation type="unfinished" />
+            <translation>Apl ini datang daripada fail yang tidak menyatakan tempat untuk kemas kini, jadi tiada apa yang boleh dihidupkan.</translation>
         </message>
     </context>
     <context>
@@ -1661,11 +1661,11 @@ Kekalkan semua yang anda lakukan.</translation>
         </message>
         <message>
             <source>For everyone on this PC</source>
-            <translation type="unfinished" />
+            <translation>Untuk semua orang pada PC ini</translation>
         </message>
         <message>
             <source>No updates</source>
-            <translation type="unfinished" />
+            <translation>Tiada kemas kini</translation>
         </message>
     </context>
     <context>
@@ -1716,15 +1716,15 @@ Kekalkan semua yang anda lakukan.</translation>
         </message>
         <message>
             <source>%1 and %2</source>
-            <translation type="unfinished">%1 dan %2</translation>
+            <translation>%1 dan %2</translation>
         </message>
         <message>
             <source>Added when %1 was installed from a file. Only its updates come from here.</source>
-            <translation type="unfinished" />
+            <translation>Ditambah apabila %1 dipasang daripada fail. Hanya kemas kininya datang dari sini.</translation>
         </message>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
-            <translation type="unfinished" />
+            <translation>Dipasang daripada fail yang tidak menyatakan tempat untuk kemas kini, jadi Flatpak tidak dapat mengemas kininya. Membuka fail yang lebih baharu daripada pembuatnya akan mengemas kininya, dan sesetengah apl mengemas kini dirinya sendiri.</translation>
         </message>
     </context>
     <context>

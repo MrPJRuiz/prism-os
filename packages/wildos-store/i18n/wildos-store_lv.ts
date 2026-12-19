@@ -1061,7 +1061,7 @@ Paturiet visu, ko darāt.</translation>
         </message>
         <message>
             <source>This app came from a file that names no place for updates, so there's nothing to switch on.</source>
-            <translation type="unfinished" />
+            <translation>Šī lietotne ir no faila, kurā nav norādīta atjauninājumu vieta, tāpēc nav ko ieslēgt.</translation>
         </message>
     </context>
     <context>
@@ -1661,11 +1661,11 @@ Paturiet visu, ko darāt.</translation>
         </message>
         <message>
             <source>For everyone on this PC</source>
-            <translation type="unfinished" />
+            <translation>Visiem šajā datorā</translation>
         </message>
         <message>
             <source>No updates</source>
-            <translation type="unfinished" />
+            <translation>Nav atjauninājumu</translation>
         </message>
     </context>
     <context>
@@ -1716,15 +1716,15 @@ Paturiet visu, ko darāt.</translation>
         </message>
         <message>
             <source>%1 and %2</source>
-            <translation type="unfinished">%1 un %2</translation>
+            <translation>%1 un %2</translation>
         </message>
         <message>
             <source>Added when %1 was installed from a file. Only its updates come from here.</source>
-            <translation type="unfinished" />
+            <translation>Pievienots, kad %1 tika instalēta no faila. No šejienes nāk tikai tās atjauninājumi.</translation>
         </message>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
-            <translation type="unfinished" />
+            <translation>Instalēta no faila, kurā nav norādīta atjauninājumu vieta, tāpēc Flatpak to nevar atjaunināt. To atjaunina jaunāka izstrādātāja faila atvēršana, un dažas lietotnes atjaunina sevi pašas.</translation>
         </message>
     </context>
     <context>

@@ -1061,7 +1061,7 @@ Conserva todo lo que haces.</translation>
         </message>
         <message>
             <source>This app came from a file that names no place for updates, so there's nothing to switch on.</source>
-            <translation type="unfinished" />
+            <translation>Esta aplicación procede de un archivo que no indica ningún lugar para las actualizaciones, así que no hay nada que activar.</translation>
         </message>
     </context>
     <context>
@@ -1661,11 +1661,11 @@ Conserva todo lo que haces.</translation>
         </message>
         <message>
             <source>For everyone on this PC</source>
-            <translation type="unfinished" />
+            <translation>Para todos en este equipo</translation>
         </message>
         <message>
             <source>No updates</source>
-            <translation type="unfinished" />
+            <translation>Sin actualizaciones</translation>
         </message>
     </context>
     <context>
@@ -1716,15 +1716,15 @@ Conserva todo lo que haces.</translation>
         </message>
         <message>
             <source>%1 and %2</source>
-            <translation type="unfinished">%1 y %2</translation>
+            <translation>%1 y %2</translation>
         </message>
         <message>
             <source>Added when %1 was installed from a file. Only its updates come from here.</source>
-            <translation type="unfinished" />
+            <translation>Se agregó al instalar %1 desde un archivo. Solo sus actualizaciones vienen de aquí.</translation>
         </message>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
-            <translation type="unfinished" />
+            <translation>Instalada desde un archivo que no indica ningún lugar para las actualizaciones, así que Flatpak no puede actualizarla. Abrir un archivo más reciente de su creador la actualiza, y algunas aplicaciones se actualizan solas.</translation>
         </message>
     </context>
     <context>

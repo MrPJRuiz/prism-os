@@ -1061,7 +1061,7 @@ Păstrați tot ce faceți.</translation>
         </message>
         <message>
             <source>This app came from a file that names no place for updates, so there's nothing to switch on.</source>
-            <translation type="unfinished" />
+            <translation>Această aplicație provine dintr-un fișier care nu indică de unde vin actualizările, deci nu ai ce activa.</translation>
         </message>
     </context>
     <context>
@@ -1661,11 +1661,11 @@ Păstrați tot ce faceți.</translation>
         </message>
         <message>
             <source>For everyone on this PC</source>
-            <translation type="unfinished" />
+            <translation>Pentru toți utilizatorii acestui PC</translation>
         </message>
         <message>
             <source>No updates</source>
-            <translation type="unfinished" />
+            <translation>Fără actualizări</translation>
         </message>
     </context>
     <context>
@@ -1716,15 +1716,15 @@ Păstrați tot ce faceți.</translation>
         </message>
         <message>
             <source>%1 and %2</source>
-            <translation type="unfinished">%1 și %2</translation>
+            <translation>%1 și %2</translation>
         </message>
         <message>
             <source>Added when %1 was installed from a file. Only its updates come from here.</source>
-            <translation type="unfinished" />
+            <translation>Adăugată când %1 a fost instalată dintr-un fișier. De aici vin doar actualizările ei.</translation>
         </message>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
-            <translation type="unfinished" />
+            <translation>Instalată dintr-un fișier care nu indică de unde vin actualizările, așa că Flatpak nu o poate actualiza. Deschiderea unui fișier mai nou de la creatorul ei o actualizează, iar unele aplicații se actualizează singure.</translation>
         </message>
     </context>
     <context>

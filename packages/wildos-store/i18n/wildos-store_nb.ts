@@ -1061,7 +1061,7 @@ Behold alt du gjør.</translation>
         </message>
         <message>
             <source>This app came from a file that names no place for updates, so there's nothing to switch on.</source>
-            <translation type="unfinished" />
+            <translation>Denne appen kom fra en fil som ikke oppgir noe sted for oppdateringer, så det er ingenting å slå på.</translation>
         </message>
     </context>
     <context>
@@ -1661,11 +1661,11 @@ Behold alt du gjør.</translation>
         </message>
         <message>
             <source>For everyone on this PC</source>
-            <translation type="unfinished" />
+            <translation>For alle på denne PC-en</translation>
         </message>
         <message>
             <source>No updates</source>
-            <translation type="unfinished" />
+            <translation>Ingen oppdateringer</translation>
         </message>
     </context>
     <context>
@@ -1716,15 +1716,15 @@ Behold alt du gjør.</translation>
         </message>
         <message>
             <source>%1 and %2</source>
-            <translation type="unfinished">%1 og %2</translation>
+            <translation>%1 og %2</translation>
         </message>
         <message>
             <source>Added when %1 was installed from a file. Only its updates come from here.</source>
-            <translation type="unfinished" />
+            <translation>Lagt til da %1 ble installert fra en fil. Bare oppdateringene til den kommer herfra.</translation>
         </message>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
-            <translation type="unfinished" />
+            <translation>Installert fra en fil som ikke oppgir noe sted for oppdateringer, så Flatpak kan ikke oppdatere den. Den oppdateres når du åpner en nyere fil fra utvikleren, og noen apper oppdaterer seg selv.</translation>
         </message>
     </context>
     <context>

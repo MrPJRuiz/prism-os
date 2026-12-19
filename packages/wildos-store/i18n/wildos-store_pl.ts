@@ -1061,7 +1061,7 @@ Zachowaj wszystko, co robisz.</translation>
         </message>
         <message>
             <source>This app came from a file that names no place for updates, so there's nothing to switch on.</source>
-            <translation type="unfinished" />
+            <translation>Ta aplikacja pochodzi z pliku, który nie wskazuje źródła aktualizacji, więc nie ma czego włączyć.</translation>
         </message>
     </context>
     <context>
@@ -1661,11 +1661,11 @@ Zachowaj wszystko, co robisz.</translation>
         </message>
         <message>
             <source>For everyone on this PC</source>
-            <translation type="unfinished" />
+            <translation>Dla wszystkich na tym komputerze</translation>
         </message>
         <message>
             <source>No updates</source>
-            <translation type="unfinished" />
+            <translation>Brak aktualizacji</translation>
         </message>
     </context>
     <context>
@@ -1716,15 +1716,15 @@ Zachowaj wszystko, co robisz.</translation>
         </message>
         <message>
             <source>%1 and %2</source>
-            <translation type="unfinished">%1 i %2</translation>
+            <translation>%1 i %2</translation>
         </message>
         <message>
             <source>Added when %1 was installed from a file. Only its updates come from here.</source>
-            <translation type="unfinished" />
+            <translation>Dodano podczas instalowania aplikacji %1 z pliku. Stąd pochodzą tylko jej aktualizacje.</translation>
         </message>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
-            <translation type="unfinished" />
+            <translation>Zainstalowano z pliku, który nie wskazuje źródła aktualizacji, więc Flatpak nie może jej zaktualizować. Aktualizuje ją otwarcie nowszego pliku od jej twórcy, a niektóre aplikacje aktualizują się same.</translation>
         </message>
     </context>
     <context>

@@ -1061,7 +1061,7 @@ Panatilihin ang lahat ng ginagawa mo.</translation>
         </message>
         <message>
             <source>This app came from a file that names no place for updates, so there's nothing to switch on.</source>
-            <translation type="unfinished" />
+            <translation>Galing ang app na ito sa file na walang tinutukoy na pagkukunan ng update, kaya walang mao-on.</translation>
         </message>
     </context>
     <context>
@@ -1661,11 +1661,11 @@ Panatilihin ang lahat ng ginagawa mo.</translation>
         </message>
         <message>
             <source>For everyone on this PC</source>
-            <translation type="unfinished" />
+            <translation>Para sa lahat sa PC na ito</translation>
         </message>
         <message>
             <source>No updates</source>
-            <translation type="unfinished" />
+            <translation>Walang update</translation>
         </message>
     </context>
     <context>
@@ -1716,15 +1716,15 @@ Panatilihin ang lahat ng ginagawa mo.</translation>
         </message>
         <message>
             <source>%1 and %2</source>
-            <translation type="unfinished">%1 at %2</translation>
+            <translation>%1 at %2</translation>
         </message>
         <message>
             <source>Added when %1 was installed from a file. Only its updates come from here.</source>
-            <translation type="unfinished" />
+            <translation>Idinagdag noong na-install ang %1 mula sa isang file. Ang mga update lang nito ang galing dito.</translation>
         </message>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
-            <translation type="unfinished" />
+            <translation>Na-install mula sa file na walang tinutukoy na pagkukunan ng update, kaya hindi ito ma-update ng Flatpak. Naa-update ito kapag binuksan mo ang mas bagong file mula sa gumawa nito, at may mga app na nag-a-update nang kusa.</translation>
         </message>
     </context>
     <context>

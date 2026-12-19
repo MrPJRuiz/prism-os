@@ -1061,7 +1061,7 @@ Houd alles wat je doet.</translation>
         </message>
         <message>
             <source>This app came from a file that names no place for updates, so there's nothing to switch on.</source>
-            <translation type="unfinished" />
+            <translation>Deze app komt uit een bestand dat geen plek voor updates noemt, dus er valt niets in te schakelen.</translation>
         </message>
     </context>
     <context>
@@ -1661,11 +1661,11 @@ Houd alles wat je doet.</translation>
         </message>
         <message>
             <source>For everyone on this PC</source>
-            <translation type="unfinished" />
+            <translation>Voor iedereen op deze pc</translation>
         </message>
         <message>
             <source>No updates</source>
-            <translation type="unfinished" />
+            <translation>Geen updates</translation>
         </message>
     </context>
     <context>
@@ -1716,15 +1716,15 @@ Houd alles wat je doet.</translation>
         </message>
         <message>
             <source>%1 and %2</source>
-            <translation type="unfinished">%1 en %2</translation>
+            <translation>%1 en %2</translation>
         </message>
         <message>
             <source>Added when %1 was installed from a file. Only its updates come from here.</source>
-            <translation type="unfinished" />
+            <translation>Toegevoegd toen %1 uit een bestand werd geïnstalleerd. Alleen de updates daarvan komen hiervandaan.</translation>
         </message>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
-            <translation type="unfinished" />
+            <translation>Geïnstalleerd uit een bestand dat geen plek voor updates noemt, dus Flatpak kan de app niet bijwerken. Een nieuwer bestand van de maker openen werkt de app bij, en sommige apps werken zichzelf bij.</translation>
         </message>
     </context>
     <context>

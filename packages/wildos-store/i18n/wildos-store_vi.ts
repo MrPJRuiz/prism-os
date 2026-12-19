@@ -1061,7 +1061,7 @@ Giữ nguyên mọi thứ bạn làm.</translation>
         </message>
         <message>
             <source>This app came from a file that names no place for updates, so there's nothing to switch on.</source>
-            <translation type="unfinished" />
+            <translation>Ứng dụng này đến từ một tệp không ghi nơi nhận bản cập nhật, nên không có gì để bật.</translation>
         </message>
     </context>
     <context>
@@ -1661,11 +1661,11 @@ Giữ nguyên mọi thứ bạn làm.</translation>
         </message>
         <message>
             <source>For everyone on this PC</source>
-            <translation type="unfinished" />
+            <translation>Cho mọi người trên PC này</translation>
         </message>
         <message>
             <source>No updates</source>
-            <translation type="unfinished" />
+            <translation>Không có bản cập nhật</translation>
         </message>
     </context>
     <context>
@@ -1716,15 +1716,15 @@ Giữ nguyên mọi thứ bạn làm.</translation>
         </message>
         <message>
             <source>%1 and %2</source>
-            <translation type="unfinished">%1 và %2</translation>
+            <translation>%1 và %2</translation>
         </message>
         <message>
             <source>Added when %1 was installed from a file. Only its updates come from here.</source>
-            <translation type="unfinished" />
+            <translation>Được thêm khi %1 được cài đặt từ một tệp. Chỉ bản cập nhật của ứng dụng đó đến từ đây.</translation>
         </message>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
-            <translation type="unfinished" />
+            <translation>Được cài đặt từ một tệp không ghi nơi nhận bản cập nhật, nên Flatpak không thể cập nhật. Mở một tệp mới hơn từ nhà phát triển sẽ cập nhật ứng dụng, và một số ứng dụng tự cập nhật.</translation>
         </message>
     </context>
     <context>

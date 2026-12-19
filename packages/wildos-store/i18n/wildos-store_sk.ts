@@ -1061,7 +1061,7 @@ Zachovajte všetko, čo robíte.</translation>
         </message>
         <message>
             <source>This app came from a file that names no place for updates, so there's nothing to switch on.</source>
-            <translation type="unfinished" />
+            <translation>Táto aplikácia pochádza zo súboru, ktorý neuvádza, odkiaľ brať aktualizácie, takže nie je čo zapnúť.</translation>
         </message>
     </context>
     <context>
@@ -1661,11 +1661,11 @@ Zachovajte všetko, čo robíte.</translation>
         </message>
         <message>
             <source>For everyone on this PC</source>
-            <translation type="unfinished" />
+            <translation>Pre všetkých na tomto počítači</translation>
         </message>
         <message>
             <source>No updates</source>
-            <translation type="unfinished" />
+            <translation>Žiadne aktualizácie</translation>
         </message>
     </context>
     <context>
@@ -1716,15 +1716,15 @@ Zachovajte všetko, čo robíte.</translation>
         </message>
         <message>
             <source>%1 and %2</source>
-            <translation type="unfinished">%1 a %2</translation>
+            <translation>%1 a %2</translation>
         </message>
         <message>
             <source>Added when %1 was installed from a file. Only its updates come from here.</source>
-            <translation type="unfinished" />
+            <translation>Pridané pri inštalácii aplikácie %1 zo súboru. Odtiaľto prichádzajú len jej aktualizácie.</translation>
         </message>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
-            <translation type="unfinished" />
+            <translation>Nainštalované zo súboru, ktorý neuvádza, odkiaľ brať aktualizácie, takže ho Flatpak nemôže aktualizovať. Aktualizuje ho otvorenie novšieho súboru od jeho autora a niektoré aplikácie sa aktualizujú samy.</translation>
         </message>
     </context>
     <context>

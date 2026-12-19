@@ -1061,7 +1061,7 @@ Conserva tot el que fas.</translation>
         </message>
         <message>
             <source>This app came from a file that names no place for updates, so there's nothing to switch on.</source>
-            <translation type="unfinished" />
+            <translation>Aquesta aplicació prové d'un fitxer que no indica cap lloc per a les actualitzacions, així que no hi ha res per activar.</translation>
         </message>
     </context>
     <context>
@@ -1661,11 +1661,11 @@ Conserva tot el que fas.</translation>
         </message>
         <message>
             <source>For everyone on this PC</source>
-            <translation type="unfinished" />
+            <translation>Per a tothom en aquest PC</translation>
         </message>
         <message>
             <source>No updates</source>
-            <translation type="unfinished" />
+            <translation>Sense actualitzacions</translation>
         </message>
     </context>
     <context>
@@ -1716,15 +1716,15 @@ Conserva tot el que fas.</translation>
         </message>
         <message>
             <source>%1 and %2</source>
-            <translation type="unfinished">%1 i %2</translation>
+            <translation>%1 i %2</translation>
         </message>
         <message>
             <source>Added when %1 was installed from a file. Only its updates come from here.</source>
-            <translation type="unfinished" />
+            <translation>Afegida en instal·lar %1 des d'un fitxer. Només en rep les actualitzacions d'aquí.</translation>
         </message>
         <message>
             <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
-            <translation type="unfinished" />
+            <translation>Instal·lada des d'un fitxer que no indica cap lloc per a les actualitzacions, així que Flatpak no la pot actualitzar. Obrir un fitxer més nou del seu creador l'actualitza, i algunes aplicacions s'actualitzen soles.</translation>
         </message>
     </context>
     <context>
