@@ -18,8 +18,8 @@ import org.wildos.shell as WildOS
 // the clock flyout. Buttons sit under the text, the main one on the right.
 // As on Windows, one can be swiped away toward the edge, which sends it to
 // the list early, and a right click gives the list's own menu.
-// With the taskbar a rail down the right edge they move to the left side
-// and slide in from the left, so they never sit under it.
+// With the taskbar a rail down the right edge they stay on the right,
+// beside it, as Windows 10 puts them next to a taskbar on the right.
 // They follow Plasma's notification settings for which apps may pop up and
 // for do not disturb, and stay hidden while the flyout is open, since the
 // same notifications are listed there.
@@ -63,11 +63,25 @@ Item {
             }
         }
     }
-    readonly property bool onLeft: WildOS.TaskbarStyle.edge === "right"
+    // A rail down the right edge is measured from the screen edge, like the
+    // taskbar at the bottom, since floating pills may keep no space free.
+    // It is the rail's own window, the gap beside the pills included.
+    readonly property bool railOnRight: WildOS.TaskbarStyle.edge === "right"
+    readonly property int railRoom: !railOnRight || (taskbarHides && !taskbarShowing) ? 0 : taskbarWindow ? taskbarWindow.width : 52
+    property real railLift: railRoom
+    Behavior on railLift {
+        NumberAnimation {
+            duration: UI.Style.motionNormal
+            easing: UI.Style.easeOut
+        }
+    }
+    // Measured from the screen edge at the top too, they keep clear of a
+    // top bar there themselves.
+    readonly property bool fromScreenEdge: atBottom || railOnRight
+    readonly property int topBar: sideBar("top")
     // Measured from the screen edge, they also keep clear of a top bar
     // standing on the right edge.
     readonly property int rightBar: sideBar("right")
-    readonly property int leftBar: sideBar("left")
 
     function sideBar(side: string): int {
         const bar = WildOS.TopBarSettings;
@@ -174,6 +188,8 @@ Item {
             onOffsetChanged: toast.update()
             readonly property int lift: Math.round(toasts.lift)
             onLiftChanged: toast.update()
+            readonly property int railLift: Math.round(toasts.railLift)
+            onRailLiftChanged: toast.update()
 
             readonly property int timeout: {
                 // A copy still going stays up, as Windows' copy window does.
@@ -199,12 +215,11 @@ Item {
             OverlayPlacement {
                 id: placement
                 window: toast
-                edges: (toasts.atBottom ? OverlayPlacement.Bottom : OverlayPlacement.Top) | (toasts.onLeft ? OverlayPlacement.Left : OverlayPlacement.Right)
-                marginTop: toasts.atBottom ? 0 : toast.offset
+                edges: (toasts.atBottom ? OverlayPlacement.Bottom : OverlayPlacement.Top) | OverlayPlacement.Right
+                marginTop: toasts.atBottom ? 0 : toast.offset + (toasts.fromScreenEdge ? toasts.topBar : 0)
                 marginBottom: toasts.atBottom ? toast.lift + toast.offset : 0
-                fromScreenEdge: toasts.atBottom
-                marginRight: toasts.onLeft ? 0 : toasts.edgeMargin + (toasts.atBottom ? toasts.rightBar : 0)
-                marginLeft: toasts.onLeft ? toasts.edgeMargin + (toasts.atBottom ? toasts.leftBar : 0) : 0
+                fromScreenEdge: toasts.fromScreenEdge
+                marginRight: toasts.edgeMargin + (toasts.fromScreenEdge ? toasts.rightBar + toast.railLift : 0)
                 // Critical ones stay above full screen apps, as Windows'
                 // alarms and calls do.
                 layer: toast.critical ? OverlayPlacement.Overlay : OverlayPlacement.AboveWindows
@@ -222,9 +237,8 @@ Item {
                 blur: toast.swipe === 0
             }
 
-            // Toward the edge it came in from: right, or left beside a rail
-            // on the right.
-            readonly property int outward: toasts.onLeft ? -1 : 1
+            // Toward the right edge, where it came in from.
+            readonly property int outward: 1
             // How far the card has been pulled toward that edge.
             property real swipe: 0
             readonly property bool swiping: swipeDrag.active || swipeBack.running || swipeOut.running

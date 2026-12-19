@@ -1,3 +1,11 @@
+wildos-branding (0.1.249) trixie; urgency=medium
+
+  * With the taskbar down the right edge, notification banners stay on
+    the right beside it, as Windows puts them next to a taskbar on the
+    right, instead of moving to the far left corner (#315).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 11:45:34 +0000
+
 wildos-branding (0.1.248) trixie; urgency=medium
 
   * The taskbar's sound output list, in the flyout and the right-click
