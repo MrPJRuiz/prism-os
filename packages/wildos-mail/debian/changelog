@@ -1,3 +1,11 @@
+wildos-mail (0.2.48) trixie; urgency=medium
+
+  * Mail's "Updated" line at the foot of the folder pane sits in the same
+    card as Tasks' sync note, on one line with a sync icon, and still
+    checks for new mail when clicked.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 09:37:37 +0000
+
 wildos-mail (0.2.47) trixie; urgency=medium
 
   * Dates and times follow the formats chosen in Settings at once,

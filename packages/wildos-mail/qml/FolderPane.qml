@@ -464,17 +464,24 @@ Item {
 
         // Whether the mail is up to date, as Outlook's status bar says it:
         // an account that can't be reached, or when the servers were last
-        // heard from. Clicking it checks now, as the ribbon's Sync does.
-        UI.Label {
+        // heard from. It sits in the same card as Tasks' sync note, on one
+        // line. Clicking it checks now, as the ribbon's Sync does.
+        SyncNote {
             id: freshness
             Layout.fillWidth: true
-            Layout.leftMargin: 16
-            Layout.rightMargin: 16
-            Layout.bottomMargin: 8
-            visible: text.length > 0
+            Layout.leftMargin: 10
+            Layout.rightMargin: 10
+            Layout.topMargin: 8
+            Layout.bottomMargin: 10
+            visible: title.length > 0
             property date now: new Date()
             readonly property var unreachable: MailEngine.problems.filter(p => p.kind === "unreachable")
-            text: {
+            readonly property bool failing: unreachable.length > 0 && !MailEngine.syncing
+            iconName: failing ? "offline" : "repeat"
+            iconColor: failing ? UI.Style.danger : UI.Style.iconInk
+            titleColor: failing ? UI.Style.danger : hovered ? UI.Style.ink : UI.Style.inkMuted
+            strong: false
+            title: {
                 if (MailEngine.syncing) {
                     return qsTr("Checking for new mail…");
                 }
@@ -488,27 +495,14 @@ Item {
                 const minutes = Math.floor((now - last) / 60000);
                 return minutes < 1 ? qsTr("Updated just now") : qsTr("Updated %n min ago", "", minutes);
             }
-            size: 12
-            color: unreachable.length > 0 && !MailEngine.syncing ? UI.Style.danger : freshnessMouse.containsMouse ? UI.Style.ink : UI.Style.inkMuted
-            font.underline: freshnessMouse.containsMouse
-            elide: Text.ElideRight
+            onClicked: MailEngine.refresh()
             Accessible.role: Accessible.Button
-            Accessible.name: text
+            Accessible.name: title
             Accessible.description: qsTr("Check for new mail")
             Accessible.onPressAction: MailEngine.refresh()
 
-            MouseArea {
-                id: freshnessMouse
-                // Only as wide as the words, so the empty end of the line
-                // isn't a button.
-                width: Math.min(parent.width, parent.implicitWidth)
-                height: parent.height
-                hoverEnabled: true
-                cursorShape: Qt.PointingHandCursor
-                onClicked: MailEngine.refresh()
-            }
             UI.Tooltip {
-                visible: freshnessMouse.containsMouse && !MailEngine.syncing
+                visible: freshness.hovered && !MailEngine.syncing
                 text: qsTr("Check for new mail")
             }
 
