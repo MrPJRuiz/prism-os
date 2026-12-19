@@ -57,6 +57,7 @@ endif()
 
 install(TARGETS wildos-pdf RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES data/org.wildos.pdf.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+install(PROGRAMS data/pdf-print-preview DESTINATION ${CMAKE_INSTALL_LIBEXECDIR}/wildos)
 install(FILES data/org.wildos.pdf.metainfo.xml DESTINATION ${CMAKE_INSTALL_DATADIR}/metainfo)
 # Also in the WildOS icon theme (wildos-branding); here too so PDF has its
 # icon under any theme.
