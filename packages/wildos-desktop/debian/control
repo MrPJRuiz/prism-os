@@ -98,9 +98,12 @@ Depends:
  libqca-qt6-plugins,
 # Fingerprint readers: fprintd talks to the reader, and the PAM module lets
 # the sign-in screen, the lock screen, sudo and administrator prompts take
-# a finger (see files/pam-configs/wildos-fingerprint).
+# a finger (see files/pam-configs/wildos-fingerprint). The validity data
+# lets Wild OS's libfprint drive the Synaptics 06cb:009a reader in ThinkPads;
+# it does nothing on a PC without one.
  fprintd,
  libpam-fprintd,
+ wildos-validity-data,
 # KDE Connect is left out of the default apps (it opens network ports for
 # phone pairing) but can be installed from the Store, so it is not listed
 # here. It shares port 1716 with Phone link, which only listens while

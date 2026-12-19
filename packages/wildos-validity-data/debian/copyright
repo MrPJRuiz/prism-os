@@ -1,0 +1,42 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: libfprint-validity-data
+Source: https://gitlab.freedesktop.org/ggiesen/libfprint-validity-data
+
+Files: upstream/generate_data.py
+Copyright: 2024 libfprint contributors
+License: Expat
+Comment: libfprint-validity-data commit 687c5ea51392582d5bcb1e4fa86eea0832a50c5f
+ (0.2.0), unchanged.
+
+Files: upstream/src/*
+Copyright: 2020 uunicorn
+License: Expat
+Comment: python-validity 0.15 (commit a6bbc21dce7b8b3c3cd92378a0b2579a2fb45920),
+ validitysensor/blobs_9a.py, init_flash.py and tls.py, unchanged.
+ blobs_ab.py is a copy of blobs_9a.py, as in libfprint-validity-data.
+ Only the 06cb:009a and 138a:00ab sets are carried; HP's reset payload for
+ 06cb:00cb, 06cb:00b7 and 06cb:00d2 is left out because its redistribution
+ terms are not established.
+
+Files: debian/* tests/*
+Copyright: 2026 Wild OS Developers
+License: Expat
+
+License: Expat
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+ .
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
