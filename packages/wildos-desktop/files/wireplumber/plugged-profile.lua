@@ -21,8 +21,16 @@
 --
 -- It runs before WirePlumber's stored profile (device/find-stored-profile).
 -- Once the speakers profile had been picked in the sound list, WirePlumber
--- kept going back to it, and plugging headphones in did nothing. A profile
--- picked by hand still holds until the next plug or unplug.
+-- kept going back to it, and plugging headphones in did nothing. So the
+-- profile picked last only holds while it can play: one of its own outputs
+-- is there and nothing plugged in is left out of it.
+--
+-- A profile with no outputs of its own (only HDMI or DisplayPort) is a
+-- screen picked by hand, and it holds whatever is in the sockets. Without
+-- that a desktop whose line out has a socket went back to it on every boot,
+-- and the HDMI picked in the sound list was lost each time (#309). A
+-- desktop counts as split too, as its line out and front headphone sockets
+-- belong to only some of its profiles.
 
 cutils = require ("common-utils")
 log = Log.open_topic ("s-device")
@@ -30,6 +38,43 @@ log = Log.open_topic ("s-device")
 local function external (route)
   local name = string.lower ((route.name or "") .. " " .. (route.description or ""))
   return name:find ("hdmi", 1, true) or name:find ("displayport", 1, true)
+end
+
+-- WirePlumber's own record of the profile picked last on each card
+-- (device/state-profile.lua), read again each time as it saves it.
+local state = State ("default-profile")
+
+local function stored_profile (device, by_name)
+  if not Settings.get_boolean ("device.restore-profile") then
+    return nil
+  end
+  local name = device.properties ["device.name"]
+  local stored = name and state:load () [name]
+  local profile = stored and by_name [stored]
+  -- find-stored-profile passes over one that cannot play now, and so does
+  -- this, so the best plugged-in one is picked instead.
+  if profile == nil or profile.available == "no" then
+    return nil
+  end
+  return profile
+end
+
+local function holds (profile, profiles, own, present, plugged)
+  local index = profile.index
+  -- Off, pro audio or a screen's sound: chosen on purpose, never second
+  -- guessed by what is in the sockets.
+  if not profiles [index] or not own [index] then
+    return true
+  end
+  if not present [index] then
+    return false
+  end
+  for _, in_profiles in ipairs (plugged) do
+    if not in_profiles [index] then
+      return false
+    end
+  end
+  return true
 end
 
 SimpleEventHook {
@@ -50,10 +95,14 @@ SimpleEventHook {
     end
 
     local profiles = {}
+    local by_name = {}
     for p in device:iterate_params ("EnumProfile") do
       local profile = cutils.parseParam (p, "EnumProfile")
-      if profile and profile.name ~= "off" and profile.name ~= "pro-audio" then
-        profiles [profile.index] = profile
+      if profile then
+        by_name [profile.name] = profile
+        if profile.name ~= "off" and profile.name ~= "pro-audio" then
+          profiles [profile.index] = profile
+        end
       end
     end
 
@@ -63,6 +112,7 @@ SimpleEventHook {
     local own = {}
     local present = {}
     local socketed = {}
+    local plugged = {}
     for p in device:iterate_params ("EnumRoute") do
       local route = cutils.parseParam (p, "EnumRoute")
       if route and route.direction == "Output" and route.profiles and not external (route) then
@@ -79,6 +129,9 @@ SimpleEventHook {
         if route.available == "yes" or route.available == "no" then
           table.insert (socketed, in_profiles)
         end
+        if route.available == "yes" then
+          table.insert (plugged, in_profiles)
+        end
       end
     end
 
@@ -91,6 +144,12 @@ SimpleEventHook {
       end
     end
     if not split then
+      return
+    end
+
+    local stored = stored_profile (device, by_name)
+    if stored and holds (stored, profiles, own, present, plugged) then
+      log:info (device, string.format ("Wild OS: keeping profile '%s', picked last", stored.name))
       return
     end
 

@@ -1,3 +1,12 @@
+wildos-desktop (0.1.73) trixie; urgency=medium
+
+  * The sound output picked last on a card stays picked after a restart:
+    HDMI chosen on a desktop whose line out shares the card, and a 5.1 or
+    7.1 speaker setup, no longer go back to Line out in stereo every boot.
+    Plugging headphones in still moves the sound to them (#309).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 09:47:19 +0000
+
 wildos-desktop (0.1.72) trixie; urgency=medium
 
   * Start finds the Text editor as Notepad, Kladblok, Bloc-notes and the
