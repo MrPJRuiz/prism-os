@@ -1,4 +1,5 @@
 #include "microsoftsignin.h"
+#include "mailnetwork.h"
 #include "mailengine.h"
 
 #include <QCryptographicHash>
@@ -269,7 +270,7 @@ void MicrosoftSignIn::answer(const QString &target)
     body.addQueryItem(QStringLiteral("code_verifier"), QString::fromLatin1(verifier));
     body.addQueryItem(QStringLiteral("scope"), mailScope);
     if (!m_network) {
-        m_network = new QNetworkAccessManager(this);
+        m_network = new MailNetwork(this);
         m_network->setCookieJar(nullptr);
     }
     QNetworkRequest request{QUrl(tokenUri)};
@@ -298,7 +299,7 @@ bool MicrosoftSignIn::settingsToken(const QString &refreshToken, QString *token,
     body.addQueryItem(QStringLiteral("refresh_token"), refreshToken);
     body.addQueryItem(QStringLiteral("grant_type"), QStringLiteral("refresh_token"));
     body.addQueryItem(QStringLiteral("scope"), QStringLiteral("https://graph.microsoft.com/MailboxSettings.ReadWrite"));
-    QNetworkAccessManager network;
+    MailNetwork network;
     network.setCookieJar(nullptr);
     QNetworkRequest request{QUrl(tokenUri)};
     request.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/x-www-form-urlencoded"));
@@ -332,7 +333,7 @@ bool MicrosoftSignIn::mailToken(const QString &refreshToken, QString *token, int
     body.addQueryItem(QStringLiteral("scope"), mailScope);
     // Camel asks from its own threads, so this has its own network access
     // and event loop.
-    QNetworkAccessManager network;
+    MailNetwork network;
     network.setCookieJar(nullptr);
     QNetworkRequest request{QUrl(tokenUri)};
     request.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/x-www-form-urlencoded"));

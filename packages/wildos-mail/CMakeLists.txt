@@ -62,6 +62,7 @@ qt_add_qml_module(wildos-mail
         src/focused.cpp src/focused.h
         src/mailtray.cpp src/mailtray.h
         src/workoffline.cpp src/workoffline.h
+        src/mailnetwork.h
         src/apps.h
         src/formats.h
 )

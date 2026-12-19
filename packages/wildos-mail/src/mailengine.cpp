@@ -1,4 +1,5 @@
 #include "mailengine.h"
+#include "mailnetwork.h"
 #include "regionlocale.h"
 #include "peopleengine.h"
 #include "calendarengine.h"
@@ -4140,7 +4141,7 @@ namespace
 // here (it runs on a worker thread).
 QJsonObject graphMailbox(const QString &token, const QByteArray &patch, QString *error)
 {
-    QNetworkAccessManager network;
+    MailNetwork network;
     network.setCookieJar(nullptr);
     QNetworkRequest request{QUrl(QStringLiteral("https://graph.microsoft.com/v1.0/me/mailboxSettings"))};
     request.setRawHeader("Authorization", "Bearer " + token.toUtf8());

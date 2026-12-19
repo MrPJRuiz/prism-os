@@ -1,4 +1,5 @@
 #include "messageview.h"
+#include "mailnetwork.h"
 #include "formats.h"
 #include "searchindex.h"
 
@@ -824,7 +825,7 @@ void MessageView::unsubscribe()
     };
     if (m_oneClick) {
         if (!m_network) {
-            m_network = new QNetworkAccessManager(this);
+            m_network = new MailNetwork(this);
             m_network->setCookieJar(nullptr);
             m_network->setRedirectPolicy(QNetworkRequest::NoLessSafeRedirectPolicy);
         }

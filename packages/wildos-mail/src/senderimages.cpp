@@ -1,4 +1,5 @@
 #include "senderimages.h"
+#include "mailnetwork.h"
 #include "workoffline.h"
 
 #include <QBuffer>
@@ -545,7 +546,7 @@ SenderImages::SenderImages(QObject *parent)
     : QObject(parent)
 {
     m_logos = QSettings().value(settingKey, true).toBool();
-    m_net = new QNetworkAccessManager(this);
+    m_net = new MailNetwork(this);
     m_saveTimer.setSingleShot(true);
     m_saveTimer.setInterval(2000);
     connect(&m_saveTimer, &QTimer::timeout, this, &SenderImages::saveIndex);

@@ -1,4 +1,5 @@
 #include "htmlview.h"
+#include "mailnetwork.h"
 #include "workoffline.h"
 
 #include <cmath>
@@ -91,7 +92,7 @@ bool hasRadius(const litehtml::border_radiuses &r)
 QNetworkAccessManager *network()
 {
     static QNetworkAccessManager *manager = [] {
-        auto *m = new QNetworkAccessManager(QCoreApplication::instance());
+        auto *m = new MailNetwork(QCoreApplication::instance());
         m->setCookieJar(nullptr);
         m->setRedirectPolicy(QNetworkRequest::NoLessSafeRedirectPolicy);
         auto *cache = new QNetworkDiskCache(m);

@@ -1,4 +1,5 @@
 #include "autoconfig.h"
+#include "mailnetwork.h"
 
 #include <QDnsLookup>
 #include <QHostAddress>
@@ -108,7 +109,7 @@ QVariantMap parseConfig(const QByteArray &xml, const QString &email)
 
 AutoConfig::AutoConfig(QObject *parent)
     : QObject(parent)
-    , m_network(new QNetworkAccessManager(this))
+    , m_network(new MailNetwork(this))
 {
     m_network->setCookieJar(nullptr);
 }

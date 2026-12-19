@@ -1,4 +1,5 @@
 #include "googlesignin.h"
+#include "mailnetwork.h"
 #include "mailengine.h"
 
 #include <QCryptographicHash>
@@ -75,7 +76,7 @@ QByteArray randomUrlSafe(int bytes)
 // threads, so each call has its own network access and event loop.
 QByteArray post(const QString &uri, const QByteArray &body, QString *error)
 {
-    QNetworkAccessManager network;
+    MailNetwork network;
     network.setCookieJar(nullptr);
     QNetworkRequest request{QUrl(uri)};
     request.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/x-www-form-urlencoded"));
@@ -214,7 +215,7 @@ bool GoogleSignIn::handleRedirect(const QString &address)
     body.addQueryItem(QStringLiteral("grant_type"), QStringLiteral("authorization_code"));
     body.addQueryItem(QStringLiteral("code_verifier"), QString::fromLatin1(verifier));
     if (!m_network) {
-        m_network = new QNetworkAccessManager(this);
+        m_network = new MailNetwork(this);
         m_network->setCookieJar(nullptr);
     }
     QNetworkRequest request{QUrl(app.tokenUri)};
