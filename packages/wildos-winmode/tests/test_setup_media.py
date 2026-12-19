@@ -223,6 +223,111 @@ class Signature(unittest.TestCase):
         self.assertEqual(self.s.rec["stages"]["media"]["percent"], 89)
 
 
+class Drivers(unittest.TestCase):
+    """virtio_iso(): dl.wildos.io's copy first, Fedora's when that fails
+    (issues 306 and 312)."""
+
+    GOOD = b"virtio drivers" * 1000
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.saved = (setup.CACHE, setup.is_iso, setup.log_file, setup._virtio_mirror, setup._redirect)
+        setup.CACHE = self.tmp
+        setup.is_iso = lambda path: os.path.exists(path)
+        setup.log_file = lambda text: None
+        setup._redirect = lambda url: None
+        self.s = setup.Setup(Svc())
+        self.fetched = []
+        self.serve = {}
+
+        def download(url, target, *a, **kw):
+            self.fetched.append(url)
+            if url not in self.serve:
+                raise setup.Problem("download", "unreachable")
+            with open(target, "wb") as f:
+                f.write(self.serve[url])
+        self.s.download = download
+        self.mirror = {"url": "https://dl.wildos.io/winmode/virtio-win-0.1.302.iso",
+                       "sha256": setup.hashlib.sha256(self.GOOD).hexdigest()}
+        setup._virtio_mirror = lambda: self.mirror
+        self.fedora = setup.VIRTIO_BASE + "/stable-virtio/virtio-win.iso"
+
+    def tearDown(self):
+        setup.CACHE, setup.is_iso, setup.log_file, setup._virtio_mirror, setup._redirect = self.saved
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def iso(self):
+        with open(os.path.join(self.tmp, "virtio-win.iso"), "rb") as f:
+            return f.read()
+
+    def test_the_mirror_is_used_when_it_matches(self):
+        self.serve[self.mirror["url"]] = self.GOOD
+        self.s.virtio_iso()
+        self.assertEqual(self.fetched, [self.mirror["url"]])
+        self.assertEqual(self.iso(), self.GOOD)
+
+    def test_a_copy_that_doesnt_match_falls_back_to_fedora(self):
+        self.serve[self.mirror["url"]] = b"tampered" * 1000
+        self.serve[self.fedora] = self.GOOD
+        self.s.virtio_iso()
+        self.assertEqual(self.fetched, [self.mirror["url"], self.fedora])
+        self.assertEqual(self.iso(), self.GOOD)
+
+    def test_an_unreachable_mirror_falls_back_to_fedora(self):
+        self.serve[self.fedora] = self.GOOD
+        self.s.virtio_iso()
+        self.assertEqual(self.fetched, [self.mirror["url"], self.fedora])
+
+    def test_no_manifest_goes_straight_to_fedora(self):
+        self.mirror = None
+        self.serve[self.fedora] = self.GOOD
+        self.s.virtio_iso()
+        self.assertEqual(self.fetched, [self.fedora])
+
+    def test_a_manifest_pointing_elsewhere_is_refused(self):
+        saved = setup.urllib.request.urlopen
+
+        class Reply:
+            def __init__(self, body):
+                self.body = body
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+            def read(self, n):
+                return self.body
+        try:
+            for body in (b'{"url": "https://evil.example/x.iso", "sha256": "' + b"0" * 64 + b'"}',
+                         b'{"url": "https://dl.wildos.io/winmode/x.iso", "sha256": "short"}',
+                         b"not json"):
+                setup.urllib.request.urlopen = lambda req, timeout=None, b=body: Reply(b)
+                self.assertIsNone(self.saved[3]())
+            setup.urllib.request.urlopen = lambda req, timeout=None: Reply(
+                b'{"url": "https://dl.wildos.io/winmode/x.iso", "sha256": "' + b"a" * 64 + b'"}')
+            self.assertEqual(self.saved[3](), {"url": "https://dl.wildos.io/winmode/x.iso", "sha256": "a" * 64})
+        finally:
+            setup.urllib.request.urlopen = saved
+
+    def test_the_drivers_show_progress_once_windows_has_downloaded(self):
+        quiet_seen = []
+
+        def download(url, target, *a, quiet=False, **kw):
+            # Windows' own download finishes while this one runs.
+            quiet_seen.append(quiet())
+            self.s.drivers_quiet.clear()
+            quiet_seen.append(quiet())
+            with open(target, "wb") as f:
+                f.write(self.GOOD)
+        self.s.download = download
+        self.s.drivers_quiet = setup.threading.Event()
+        self.s.drivers_quiet.set()
+        self.s.virtio_iso(quiet=self.s.drivers_quiet.is_set)
+        self.assertEqual(quiet_seen, [True, False])
+
+
 class SlowDisks(unittest.TestCase):
     def test_hard_disk_through_a_partition(self):
         saved = setup._block_device, setup._read, setup.os.path.realpath

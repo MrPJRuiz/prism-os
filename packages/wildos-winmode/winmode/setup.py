@@ -122,6 +122,12 @@ foreach ($p in $running) {
 
 TOOL_AGENT = "wildos-winmode (+https://wildos.io)"
 VIRTIO_BASE = "https://fedorapeople.org/groups/virt/virtio-win/direct-downloads"
+# Our copy of the drivers, byte for byte Fedora's, on Cloudflare: issues 306
+# and 312 sat at 96% for hours because fedorapeople.org sends the 880 MB at
+# a few hundred KB/s even in Europe, and resets connections further away.
+# The manifest names the file and its SHA-256; fedorapeople.org stays as
+# the fallback when the mirror can't be reached or a file doesn't match.
+VIRTIO_MIRROR = "https://dl.wildos.io/winmode/virtio-win.json"
 # Microsoft's published generic installation key for Pro: installs Pro but
 # never activates. Every setup installs with it, so Windows is always Pro,
 # the edition with the Remote Desktop host Windows mode needs. The person's
@@ -1407,10 +1413,12 @@ class Setup:
         # a 10 MB/s line. Alongside, they are in before Windows is.
         drivers = {}
         thread = None
+        self.drivers_quiet = threading.Event()
+        self.drivers_quiet.set()
         if self.needs()[VIRTIO]:
             def fetch_drivers():
                 try:
-                    self.virtio_iso(quiet=True)
+                    self.virtio_iso(quiet=self.drivers_quiet.is_set)
                 except BaseException as e:
                     drivers["error"] = e
             thread = threading.Thread(target=fetch_drivers, name="virtio-download", daemon=True)
@@ -1419,6 +1427,9 @@ class Setup:
         self.check()
         if thread:
             if thread.is_alive():
+                # From here the drivers are all that is left, so their
+                # download shows its own progress rather than a still 96%.
+                self.drivers_quiet.clear()
                 self.set_stage("media", "active", 96, "Getting the drivers Windows needs")
             thread.join()
             if "error" in drivers:
@@ -1776,7 +1787,8 @@ class Setup:
     def download(self, url, target, stage, start, end, label, agent=None, quiet=False):
         """HTTPS download with resume (Range), pause and progress, into
         target.part and then target. A quiet one, running beside another,
-        leaves the progress to that one."""
+        leaves the progress to that one; quiet may be a function, asked as
+        the download goes, for one that takes over when the other ends."""
         part = target + ".part"
         tries = 0
         while True:
@@ -1801,7 +1813,7 @@ class Setup:
                             f.write(block)
                             got += len(block)
                             now = time.monotonic()
-                            if not quiet and now - last_t >= 2:
+                            if not (quiet() if callable(quiet) else quiet) and now - last_t >= 2:
                                 self.speed = (got - last_n) / (now - last_t)
                                 last_t, last_n = now, got
                                 pct = start + (end - start) * got / total if total else start
@@ -1814,7 +1826,7 @@ class Setup:
                     if total and os.path.getsize(part) < total:
                         raise OSError("the connection ended early")
                 os.replace(part, target)
-                if not quiet:
+                if not (quiet() if callable(quiet) else quiet):
                     self.speed = 0.0
                 return
             except urllib.error.HTTPError as e:
@@ -1839,6 +1851,17 @@ class Setup:
         if is_iso(iso):
             return
         _remove(iso)
+        mirror = _virtio_mirror()
+        if mirror:
+            try:
+                self.download(mirror["url"], iso, "media", 92, 96, "Drivers", agent=TOOL_AGENT, quiet=quiet)
+                if _sha256(iso, self.check) == mirror["sha256"]:
+                    return
+                log("the drivers from dl.wildos.io didn't match their checksum; getting them from Fedora")
+            except Problem as e:
+                log("the drivers from dl.wildos.io:", e)
+            _remove(iso)
+            _remove(iso + ".part")
         # The stable link redirects to the versioned file over plain HTTP; it
         # is followed by hand so every byte comes over HTTPS.
         url = f"{VIRTIO_BASE}/stable-virtio/virtio-win.iso"
@@ -2866,6 +2889,23 @@ def _redirect(url):
     except urllib.error.URLError:
         pass
     return None
+
+
+def _virtio_mirror():
+    """dl.wildos.io's manifest for its copy of the drivers, or None."""
+    req = urllib.request.Request(VIRTIO_MIRROR, headers={"User-Agent": TOOL_AGENT})
+    try:
+        with urllib.request.urlopen(req, timeout=READ_TIMEOUT) as r:
+            m = json.loads(r.read(64 * 1024))
+    except (urllib.error.URLError, OSError, ValueError) as e:
+        log("dl.wildos.io drivers manifest:", e)
+        return None
+    url, sha = m.get("url") if isinstance(m, dict) else None, m.get("sha256") if isinstance(m, dict) else None
+    if (not isinstance(url, str) or not url.startswith("https://dl.wildos.io/winmode/")
+            or not isinstance(sha, str) or not re.fullmatch(r"[0-9a-f]{64}", sha)):
+        log("dl.wildos.io drivers manifest is not usable")
+        return None
+    return {"url": url, "sha256": sha}
 
 
 def _sha256(path, check=None, progress=None):

@@ -1,3 +1,11 @@
+wildos-winmode (0.3.65) trixie; urgency=medium
+
+  * Windows mode setup gets the drivers Windows needs from Wild OS's own
+    fast server, with Fedora's as the fallback, and shows their progress
+    once they are all that is left, so setup no longer sits at 96%.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 09:37:30 +0000
+
 wildos-winmode (0.3.64) trixie; urgency=medium
 
   * Translations for the newest strings in all 43 languages.
