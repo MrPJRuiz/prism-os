@@ -38,7 +38,7 @@ constexpr Server servers[] = {{"ssh", "/usr/sbin/sshd"}, {"files", "/usr/sbin/sm
 
 // Ports the rows on the page stand for, so the list of apps to allow does
 // not offer them again.
-const QList<QPair<QString, int>> rowPorts{{QStringLiteral("tcp"), 22},   {QStringLiteral("tcp"), 445},  {QStringLiteral("tcp"), 139},
+const QList<QPair<QString, int>> rowPorts{{QStringLiteral("tcp"), 445},  {QStringLiteral("tcp"), 139},
                                          {QStringLiteral("tcp"), 3389}, {QStringLiteral("tcp"), 5357}, {QStringLiteral("udp"), 3702},
                                          {QStringLiteral("udp"), 1900}, {QStringLiteral("udp"), 5353}, {QStringLiteral("udp"), 137},
                                          {QStringLiteral("udp"), 138}};
@@ -140,12 +140,18 @@ void Firewall::refresh()
         }
     }
 
+    const auto ssh = readObject(QStringLiteral("/etc/wildos/ssh.json"));
+    m_sshPort = ssh.value(QStringLiteral("port")).toInt(22);
     m_services.clear();
     const QJsonObject chosen = cfg.value(QStringLiteral("services")).toObject();
     for (const Server &s : servers) {
         const QString name = QString::fromLatin1(s.name);
         const bool installed = QFileInfo::exists(QString::fromLatin1(s.binary));
         QVariantMap state{{QStringLiteral("on"), installed && chosen.value(name).toBool()}, {QStringLiteral("installed"), installed}};
+        if (name == QLatin1String("ssh") && !ssh.isEmpty() && !ssh.value(QStringLiteral("boot")).toBool()
+            && !QFileInfo::exists(QStringLiteral("/run/wildos/ssh-session"))) {
+            state.insert(QStringLiteral("on"), false);
+        }
         if (name == QLatin1String("remote") && state.value(QStringLiteral("on")).toBool()) {
             state.insert(QStringLiteral("running"),
                          QProcess::execute(QStringLiteral("systemctl"), {QStringLiteral("--user"), QStringLiteral("is-active"), QStringLiteral("--quiet"), krdpUnit}) == 0);
@@ -215,7 +221,7 @@ void Firewall::refreshListening()
                 const QJsonObject o = v.toObject();
                 const int port = o.value(QStringLiteral("port")).toInt();
                 const QString proto = o.value(QStringLiteral("proto")).toString();
-                if (allowed(port, proto) || rowPorts.contains(qMakePair(proto, port))) {
+                if ((proto == QLatin1String("tcp") && port == m_sshPort) || allowed(port, proto) || rowPorts.contains(qMakePair(proto, port))) {
                     continue;
                 }
                 QString name;
@@ -258,6 +264,7 @@ bool Firewall::allowed(int port, const QString &proto) const
 QString Firewall::serviceName(int port, const QString &proto) const
 {
     const bool udp = proto == QLatin1String("udp");
+    if (!udp && port == m_sshPort) return QStringLiteral("SSH");
     switch (port) {
     case 21:
         return udp ? QString() : tr("File transfer (FTP)");
@@ -438,4 +445,52 @@ void Firewall::clearBlocked()
         }
         readBlocked();
     });
+}
+
+QVariantMap Firewall::sshSettings() const
+{
+    auto opts = readObject(QStringLiteral("/etc/wildos/ssh.json")).toVariantMap();
+    bool active = QFileInfo::exists(QStringLiteral("/usr/sbin/sshd"))
+        && QProcess::execute(QStringLiteral("systemctl"), {QStringLiteral("is-active"), QStringLiteral("--quiet"), QStringLiteral("ssh.service")}) == 0;
+    opts.insert(QStringLiteral("active"), active);
+    return opts;
+}
+
+void Firewall::configureSsh(const QVariantMap &options, bool on)
+{
+    const QByteArray json = QJsonDocument::fromVariant(options).toJson(QJsonDocument::Compact);
+    if (json.size() > 60000) {
+        Q_EMIT failed(tr("Too many keys or accounts. Remove unused keys and try again."));
+        return;
+    }
+    run({QStringLiteral("ssh-config"), on ? QStringLiteral("on") : QStringLiteral("off"),
+         QString::fromUtf8(json)}, QStringLiteral("ssh"));
+}
+
+QString Firewall::readPublicKey(const QUrl &url) const
+{
+    if (!url.isLocalFile() || !url.toLocalFile().endsWith(QLatin1String(".pub")))
+        return {};
+    QFile f(url.toLocalFile());
+    if (!QFileInfo(f).isFile() || !f.open(QIODevice::ReadOnly) || f.size() > 4096)
+        return {};
+    return QString::fromUtf8(f.read(4096)).trimmed();
+}
+
+QString Firewall::sshConnections(int port) const
+{
+    if (port < 1 || port > 65535)
+        return {};
+    QProcess ss;
+    ss.start(QStringLiteral("/usr/bin/ss"), {QStringLiteral("-Hnt"), QStringLiteral("state"), QStringLiteral("established"),
+                                            QStringLiteral("sport"), QStringLiteral("="), QStringLiteral(":%1").arg(port)});
+    if (!ss.waitForFinished(1200) || ss.exitCode() != 0)
+        return tr("Connection list unavailable");
+    QStringList peers;
+    for (const QByteArray &line : ss.readAllStandardOutput().split('\n')) {
+        const auto fields = line.simplified().split(' ');
+        if (fields.size() >= 4)
+            peers.append(QString::fromLatin1(fields.at(3)));
+    }
+    return peers.isEmpty() ? tr("No active connections") : peers.join(QLatin1Char('\n'));
 }

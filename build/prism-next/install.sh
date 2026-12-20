@@ -21,6 +21,11 @@ if [[ -z $expected || $actual != "$expected" ]]; then
     echo "Expected Prism desktop $expected, found $actual. Rebuild the SDK package." >&2
     exit 1
 fi
+(cd /out/ssh-pool && sha256sum -c /src/build/prism-next/ssh.sha256)
+mkdir -p root/usr/share/prism-ssh
+while read -r hash file; do
+    install -m644 "/out/ssh-pool/$file" root/usr/share/prism-ssh/
+done < /src/build/prism-next/ssh.sha256
 cp /out/prism-plasma68.deb root/tmp/
 chroot root dpkg -i /tmp/prism-plasma68.deb
 chroot root test -x /usr/lib/kscreenlocker_worker

@@ -16,7 +16,8 @@ for name in ui helpers base system-dialogs store settings report; do
     )
     mkdir -p previous-inputs
     for f in debs/wildos-"$name"_*.deb; do if [[ -f "$f" ]]; then mv "$f" previous-inputs/; fi; done
-    cp native/wildos-"$name"_*.deb debs/
+    version=$(dpkg-parsechangelog -l"native/wildos-$name/debian/changelog" -SVersion)
+    cp "native/wildos-${name}_${version}_"*.deb debs/
 done
 
 # Refresh data files in the saved package set without rebuilding unchanged binaries.

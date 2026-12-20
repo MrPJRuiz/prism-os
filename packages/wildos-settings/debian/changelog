@@ -1,3 +1,9 @@
+wildos-settings (0.1.272+prism5) trixie; urgency=medium
+
+  * Configure SSH and SFTP with per-account access and Home firewall rules.
+
+ -- Prism OS <updates@sysvoid.com>  Sun, 20 Dec 2026 15:00:00 +0000
+
 wildos-settings (0.1.272+prism4) trixie; urgency=medium
 
   * Use the Prism mark on the About page.

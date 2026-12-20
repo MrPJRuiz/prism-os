@@ -19,8 +19,8 @@ if [[ $PRISM_NEXT == 1 ]]; then bash /src/build/prism-next/refresh.sh; fi
 bash /src/build/prism-stage.sh
 if [[ $PRISM_NEXT == 1 ]]; then
     bash /src/build/prism-next/install.sh
-    export PRISM_VERSION=1.0-refraction-rc3-dev
-    export PRISM_DISPLAY_VERSION="1.0 — Refraction (RC3)"
+    export PRISM_VERSION=1.0-refraction-rc4-dev
+    export PRISM_DISPLAY_VERSION="1.0 — Refraction (RC4)"
 fi
 bash /src/build/prism-pack.sh
 BUILD

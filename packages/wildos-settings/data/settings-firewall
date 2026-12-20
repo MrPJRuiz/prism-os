@@ -55,6 +55,9 @@ import subprocess
 import sys
 import time
 
+sys.path.insert(0, "/usr/libexec/wildos")
+import prism_ssh
+
 CONFIG = "/etc/wildos/firewall.json"
 SESSION = "/run/wildos/firewall-session.json"
 STATE = "/run/wildos/firewall-state.json"
@@ -190,6 +193,9 @@ def load_config():
     if isinstance(services, dict):
         for name in SERVICES:
             out["services"][name] = services.get(name) is True
+    ssh = prism_ssh.read()
+    if ssh and not ssh["boot"] and not prism_ssh.SESSION.exists():
+        out["services"]["ssh"] = False
     out["rules"] = [r for r in cfg.get("rules", []) if valid_rule(r)]
     return out
 
@@ -372,6 +378,22 @@ def ruleset(cfg, level, nets, session, extras):
         "udp sport 67 udp dport 68 accept",
         "udp sport 547 udp dport 546 accept",
     ]
+    # Apply the SSH restriction before broader app and virtual bridge rules.
+    ssh = prism_ssh.read()
+    if ssh and cfg["services"]["ssh"]:
+        port = ssh["port"]
+        access = []
+        if ssh["boot"] or prism_ssh.SESSION.exists():
+            for net in nets:
+                if cfg["networks"].get(net["uuid"]) != "home":
+                    continue
+                address = ssh["address"]
+                if address:
+                    ip = ipaddress.ip_address(address)
+                    if not any(ip in ipaddress.ip_network(c) for c in net["v4"] + net["v6"]):
+                        continue
+                access += accept_lines(net["device"], net, "tcp", port, "device" if address else "network", address)
+        body[3:3] = access + [f"tcp dport {port} drop"]
     body += extras
     now = time.time()
     for net in nets:
@@ -395,6 +417,8 @@ def ruleset(cfg, level, nets, session, extras):
             for proto, port in MIRROR_PORTS:
                 body += accept_lines(dev, net, proto, port, "network")
         for name, svc in SERVICES.items():
+            if name == "ssh" and ssh:
+                continue
             if cfg["services"][name] and os.path.exists(svc["binary"]):
                 for proto, port in svc["ports"]:
                     body += accept_lines(dev, net, proto, port, "network")
@@ -557,11 +581,16 @@ def set_service(name, on):
         write_json(CONFIG, cfg)
         apply()
     else:
+        if name == "ssh":
+            if not systemctl("disable", "--now", "ssh.service"):
+                fail("Could not stop SSH. Check the service logs.")
+            prism_ssh.SESSION.unlink(missing_ok=True)
         cfg["services"][name] = False
         write_json(CONFIG, cfg)
         apply()
-        for unit in svc["units"]:
-            systemctl("disable", "--now", unit)
+        if name != "ssh":
+            for unit in svc["units"]:
+                systemctl("disable", "--now", unit)
 
 
 def parse_allow(args):
@@ -597,6 +626,14 @@ def main():
     if not args:
         fail(__doc__.strip(), 2)
     os.makedirs("/run/wildos", exist_ok=True)
+    if args == ["ssh-check"]:
+        # systemd calls this while the UI may hold the firewall lock.
+        cfg = load_config()
+        if not cfg["enabled"] or not cfg["services"]["ssh"]:
+            fail("SSH needs an enabled firewall and service.")
+        if os.path.isfile(MARK):
+            return
+        args = ["apply"]
     lock = open(LOCK, "w")
     fcntl.flock(lock, fcntl.LOCK_EX)
 
@@ -605,6 +642,8 @@ def main():
         sys.exit(0 if apply() else 1)
     if cmd == "enabled" and len(args) == 2 and args[1] in ("on", "off"):
         cfg = load_config()
+        if args[1] == "off" and cfg["services"]["ssh"]:
+            fail("Turn off SSH before disabling the firewall.")
         cfg["enabled"] = args[1] == "on"
         write_json(CONFIG, cfg)
         history("firewall", on=cfg["enabled"])
@@ -621,6 +660,17 @@ def main():
         write_json(CONFIG, cfg)
         history("discovery", on=cfg["discovery"])
         sys.exit(0 if apply() else 1)
+    if len(args) == 3 and (cmd == "ssh-config" and args[1] in ("on", "off") or args[:2] == ["service", "ssh"] and args[2] == "on" and prism_ssh.STATE.exists()):
+        on = cmd == "service" or args[1] == "on"
+        try:
+            opts = prism_ssh.read() if cmd == "service" else json.loads(args[2])
+            prism_ssh.configure(sys.modules[__name__], opts, on)
+        except (ValueError, KeyError, TypeError, AttributeError, OSError, subprocess.SubprocessError) as error:
+            fail(str(error))
+        history("service", service="ssh", on=on)
+        return
+    if args == ["service", "ssh", "on"]:
+        fail("Set up SSH in Settings first.")
     if cmd == "service" and len(args) == 3 and args[1] in SERVICES and args[2] in ("on", "off"):
         set_service(args[1], args[2] == "on")
         history("service", service=args[1], on=args[2] == "on")

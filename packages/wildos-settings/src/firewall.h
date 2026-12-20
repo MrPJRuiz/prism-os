@@ -4,6 +4,7 @@
 #include <QObject>
 #include <QQmlEngine>
 #include <QTimer>
+#include <QUrl>
 #include <QVariantList>
 #include <QVariantMap>
 
@@ -68,6 +69,10 @@ public:
     int progress() const { return m_progress; }
     QString step() const { return m_step; }
 
+    Q_INVOKABLE QVariantMap sshSettings() const;
+    Q_INVOKABLE void configureSsh(const QVariantMap &options, bool on);
+    Q_INVOKABLE QString readPublicKey(const QUrl &url) const;
+    Q_INVOKABLE QString sshConnections(int port) const;
     Q_INVOKABLE void refresh();
     Q_INVOKABLE void refreshListening();
     Q_INVOKABLE void setEnabled(bool on);
@@ -116,6 +121,7 @@ private:
     bool m_discovery = true;
     QVariantMap m_public;
     QVariantMap m_home;
+    int m_sshPort = 22;
     QVariantMap m_services;
     QVariantList m_rules;
     QVariantList m_blocked;

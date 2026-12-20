@@ -273,7 +273,7 @@ PageScroll {
                           on: qsTr("Share a folder from its Properties in Files, under Sharing.") },
                         { key: "remote", icon: "monitor-round", title: qsTr("Remote Desktop"), text: qsTr("Let another PC see and control this one."),
                           on: qsTr("Let another PC see and control this one, signing in with an account you add under Who can sign in.") },
-                        { key: "ssh", icon: "terminal-round", title: "SSH", text: qsTr("Terminal access from another computer."),
+                        { key: "ssh", icon: "terminal-round", title: "SSH and SFTP", text: qsTr("Terminal access and file transfers from another computer."),
                           on: qsTr("Terminal access from another computer, signing in with an account on this PC.") }
                     ]
 
@@ -290,7 +290,7 @@ PageScroll {
                             strokeWidth: 1.8
                             color: UI.Style.ink
                         }
-                        enabled: page.on
+                        enabled: page.on || modelData.key === "ssh"
                         title: modelData.title
                         description: page.serviceText(modelData.key, modelData.text, modelData.on)
 
@@ -302,6 +302,12 @@ PageScroll {
                             onClicked: Navigator.open("remotedesktop")
                         }
 
+                        UI.LinkButton {
+                            visible: serviceRow.modelData.key === "ssh"
+                            text: qsTr("SSH settings")
+                            onClicked: Navigator.open("ssh")
+                        }
+
                         UI.Toggle {
                             anchors.verticalCenter: parent.verticalCenter
                             checked: page.live && serviceRow.svc.on === true
@@ -309,7 +315,10 @@ PageScroll {
                             locked: page.on && (page.isPublic || page.undecided)
                             lockedReason: page.lockReason
                             Accessible.name: serviceRow.modelData.title
-                            onToggled: Firewall.setService(serviceRow.modelData.key, checked)
+                            onToggled: {
+                                if (serviceRow.modelData.key === "ssh" && checked && !Firewall.sshSettings().users) Navigator.open("ssh")
+                                else Firewall.setService(serviceRow.modelData.key, checked)
+                            }
                         }
                     }
                 }
