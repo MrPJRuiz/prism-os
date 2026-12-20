@@ -577,6 +577,22 @@
             <source>Add the name of the shared folder too, such as \\%1\Media</source>
             <translation>Adăugați și numele folderului partajat, de exemplu \\%1\Media</translation>
         </message>
+        <message>
+            <source>Blu-ray drive</source>
+            <translation>Unitate Blu-ray</translation>
+        </message>
+        <message>
+            <source>DVD drive</source>
+            <translation>Unitate DVD</translation>
+        </message>
+        <message>
+            <source>CD drive</source>
+            <translation>Unitate CD</translation>
+        </message>
+        <message>
+            <source>There's no disc in this drive. Put one in and it opens here.</source>
+            <translation>Nu există niciun disc în această unitate. Introduceți unul și se va deschide aici.</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -2209,6 +2225,10 @@
         <message>
             <source>Date unknown</source>
             <translation>Dată necunoscută</translation>
+        </message>
+        <message>
+            <source>No disc</source>
+            <translation>Niciun disc</translation>
         </message>
     </context>
     <context>

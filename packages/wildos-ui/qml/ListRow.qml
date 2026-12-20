@@ -69,6 +69,10 @@ T.AbstractButton {
     }
     readonly property bool wrapped: wrapBelow > 0 && endWidth > 0
         && wrapRoom - layout.columnSpacing - endWidth < wrapBelow
+    // The words keep their 10px above but give up the 10px below once the
+    // controls move under them, so the icons, centred in that first line of
+    // the grid, take the same 10px above to stay level with the words.
+    readonly property real iconTop: wrapped ? 10 : 0
     // Controls narrowed to fit under the words, with the width each had.
     property var narrowed: []
 
@@ -187,6 +191,7 @@ T.AbstractButton {
             Layout.column: 1
             visible: children.length > 0
             Layout.alignment: Qt.AlignVCenter
+            Layout.topMargin: row.iconTop
             spacing: 12
         }
 
@@ -197,6 +202,7 @@ T.AbstractButton {
             name: row.iconName
             size: 20
             opacity: row.enabled ? 1 : Style.disabledOpacity
+            Layout.topMargin: row.iconTop
         }
 
         Rectangle {
@@ -204,6 +210,7 @@ T.AbstractButton {
             Layout.column: 3
             visible: row.iconTile
             Layout.preferredWidth: 38
+            Layout.topMargin: row.iconTop
             Layout.preferredHeight: 38
             radius: 10
             color: Style.surfaceTile
@@ -229,6 +236,7 @@ T.AbstractButton {
             Layout.column: 4
             visible: row.themeIcon.length > 0 && !row.iconTile
             Layout.preferredWidth: 24
+            Layout.topMargin: row.iconTop
             Layout.preferredHeight: 24
             name: row.themeIcon
         }
@@ -311,6 +319,7 @@ T.AbstractButton {
             Layout.column: 7
             visible: row.chevron || row.external
             name: row.external ? "external" : "chevron"
+            Layout.topMargin: row.iconTop
             size: 14
             strokeWidth: 2
             color: Style.iconMuted

@@ -22,5 +22,5 @@
   <menu:menuitem menu:id=".uno:OptionsTreeDialog"/>
   <menu:menuitem menu:id=".uno:HelpIndex"/>
   <menu:menuseparator/>
-  <menu:menuitem menu:id=".uno:CloseDoc"/>
+  <menu:menuitem menu:id="vnd.sun.star.script:WildOSOffice.Window.CloseDocument?language=Basic&amp;location=application"/>
 </menu:menupopup>

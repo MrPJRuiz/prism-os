@@ -42,8 +42,10 @@ OPEN = 0.9;
 # The flash is drawn at 1.9 times the board's circle (render-boot-assets.py).
 FLASH_GROW = 1.9;
 
-# The artboard is scaled to the screen height (or width, on a narrow screen)
-# and drawn with the nearest pre-rendered scale, so artwork is never resampled.
+# The artboard is scaled to the screen height (or width, on a narrow screen;
+# with several screens, the largest width and height among them) and drawn
+# with the nearest pre-rendered scale, so artwork is never resampled. The
+# sign-in screen's handover works it out the same way (BootHandoff.qml).
 scales[0] = 0.8; scales[1] = 1.0; scales[2] = 1.2; scales[3] = 1.6; scales[4] = 2.0; scales[5] = 2.4;
 dirs[0] = "s080/"; dirs[1] = "s100/"; dirs[2] = "s120/"; dirs[3] = "s160/"; dirs[4] = "s200/"; dirs[5] = "s240/";
 
@@ -60,8 +62,15 @@ fun measure() {
     }
     global.s = scales[pick];
     global.dir = dirs[pick];
-    global.cx = Window.GetX() + Math.Int(global.screen_w / 2);
-    global.cy = Window.GetY() + Math.Int(global.screen_h / 2);
+    # With more than one screen, Plymouth lays them all over one shared
+    # picture as large as the largest, each screen showing the part of it
+    # around the picture's middle. That middle is the middle of every screen.
+    # Window.GetX() and GetY() without a screen number give the offset of the
+    # smallest screen, which belongs with that screen's own size: added to
+    # the largest size they put the W towards the bottom right of every
+    # screen (#348).
+    global.cx = Math.Int(global.screen_w / 2);
+    global.cy = Math.Int(global.screen_h / 2);
 }
 measure();
 

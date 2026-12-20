@@ -357,6 +357,11 @@ bool Graphics::trialFailed() const
     return QFile::exists(QStringLiteral("/var/lib/wildos/graphics-driver/failed"));
 }
 
+bool Graphics::nvidiaBuildRefused() const
+{
+    return QFile::exists(QStringLiteral("/var/lib/wildos/graphics-driver/own-refused"));
+}
+
 void Graphics::restart()
 {
     // Plasma's own restart path first, so open apps get the chance to save.

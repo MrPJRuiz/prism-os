@@ -577,6 +577,22 @@
             <source>Add the name of the shared folder too, such as \\%1\Media</source>
             <translation>షేర్ చేసిన ఫోల్డర్ పేరును కూడా జోడించండి, ఉదాహరణకు \\%1\Media</translation>
         </message>
+        <message>
+            <source>Blu-ray drive</source>
+            <translation>బ్లూ-రే డ్రైవ్</translation>
+        </message>
+        <message>
+            <source>DVD drive</source>
+            <translation>DVD డ్రైవ్</translation>
+        </message>
+        <message>
+            <source>CD drive</source>
+            <translation>CD డ్రైవ్</translation>
+        </message>
+        <message>
+            <source>There's no disc in this drive. Put one in and it opens here.</source>
+            <translation>ఈ డ్రైవ్‌లో డిస్క్ లేదు. ఒక డిస్క్ పెడితే అది ఇక్కడ తెరుచుకుంటుంది.</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -2206,6 +2222,10 @@
         <message>
             <source>Date unknown</source>
             <translation>తేదీ తెలియదు</translation>
+        </message>
+        <message>
+            <source>No disc</source>
+            <translation>డిస్క్ లేదు</translation>
         </message>
     </context>
     <context>

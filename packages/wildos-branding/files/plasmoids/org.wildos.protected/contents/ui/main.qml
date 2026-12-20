@@ -418,12 +418,16 @@ PlasmoidItem {
     }
 
     // Settings ships with Wild OS, but if it has gone the click still says
-    // something rather than doing nothing.
+    // something rather than doing nothing. Started through the shell's
+    // launcher, which brings an activation token, so an open Settings comes
+    // to the front on the page instead of changing page behind (#351).
     function openSettings(page: string): void {
         const quoted = text => "'" + text.replace(/'/g, "'\\''") + "'";
-        run("if command -v wildos-settings >/dev/null; then setsid -f wildos-settings --page " + page + " >/dev/null 2>&1; "
-            + "else notify-send -a 'Prism OS' -i preferences-system " + quoted(qsTr("Settings is missing")) + " "
-            + quoted(qsTr("Reinstall it from the Store to change this.")) + "; fi");
+        WildOS.AppLauncher.start(security.fullRepresentationItem ?? security, "org.wildos.settings", ["sh", "-c",
+            'if command -v wildos-settings >/dev/null; then exec wildos-settings --page "$1"; fi; '
+            + "notify-send -a 'Prism OS' -i preferences-system " + quoted(qsTr("Settings is missing")) + " "
+            + quoted(qsTr("Reinstall it from the Store to change this.")),
+            "sh", page]);
         expanded = false;
     }
 

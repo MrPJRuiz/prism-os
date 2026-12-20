@@ -7321,6 +7321,14 @@
             <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
             <translation type="unfinished" />
         </message>
+        <message>
+            <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>History</name>
@@ -13461,10 +13469,6 @@
             <translation>顶部</translation>
         </message>
         <message>
-            <source>Along the bottom of the screen like Windows, along the top, or upright on the left or right</source>
-            <translation>像 Windows 一样沿屏幕底部，沿顶部，或竖直放在左侧或右侧</translation>
-        </message>
-        <message>
             <source>Left</source>
             <comment>taskbar on the left edge of the screen</comment>
             <translation>左侧</translation>
@@ -13489,6 +13493,10 @@
         <message>
             <source>The font for menus, windows and text in every app</source>
             <translation>所有应用中菜单、窗口和文字所用的字体</translation>
+        </message>
+        <message>
+            <source>Along the bottom of the screen like Windows, or upright on the left or right</source>
+            <translation>像 Windows 一样沿屏幕底部，或竖直放在左侧或右侧</translation>
         </message>
     </context>
     <context>
@@ -24247,6 +24255,30 @@
         <message>
             <source>%1 was already running in Windows, in the background</source>
             <translation>%1 已在 Windows 后台运行</translation>
+        </message>
+        <message>
+            <source>Start Windows</source>
+            <translation>启动 Windows</translation>
+        </message>
+        <message>
+            <source>Windows starts when you open a Windows app, so the first one takes a little longer to open</source>
+            <translation>打开 Windows 应用时才启动 Windows，因此第一个应用打开得稍慢一些</translation>
+        </message>
+        <message>
+            <source>Windows starts in the background after you sign in, so your first Windows app opens in seconds. Not on battery or when memory is short.</source>
+            <translation>登录后 Windows 会在后台启动，这样你的第一个 Windows 应用几秒钟就能打开。使用电池或内存不足时不会启动。</translation>
+        </message>
+        <message>
+            <source>With your PC</source>
+            <translation>随电脑启动</translation>
+        </message>
+        <message>
+            <source>When you open a Windows app</source>
+            <translation>打开 Windows 应用时</translation>
+        </message>
+        <message>
+            <source>%1, activated</source>
+            <translation>%1，已激活</translation>
         </message>
     </context>
     <context>

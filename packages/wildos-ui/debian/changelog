@@ -1,3 +1,25 @@
+wildos-ui (0.1.80+prism1) trixie; urgency=medium
+
+  * Integrate upstream 0.1.80 with Prism OS customizations.
+
+ -- Prism OS <updates@sysvoid.com>  Sun, 20 Dec 2026 17:00:00 +0000
+
+wildos-ui (0.1.80) trixie; urgency=medium
+
+  * Right-clicking selected text in a box you type in keeps it selected, so
+    Paste, Cut and Delete in the menu act on it, as on Windows. Pasting a
+    new name over a selected file name while renaming replaces it instead of
+    adding to it (#376).
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 14:56:36 +0000
+
+wildos-ui (0.1.79) trixie; urgency=medium
+
+  * A row's icon stays level with its title when the row's buttons move
+    under the words, as the Updates icon's System updates row does in
+    longer languages (#364).
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 10:26:34 +0000
 wildos-ui (0.1.78+prism1) trixie; urgency=medium
 
   * Load US English interface translations for Prism OS.

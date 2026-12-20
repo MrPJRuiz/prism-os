@@ -111,6 +111,11 @@ log "Prism OS by sysVoid $VERSION"
 rm -rf "$WORK/pkgsrc" "$WORK/repo" "$WORK/rootfs" "$WORK/iso"
 mkdir -p "$WORK/pkgsrc" "$WORK/repo" "$WORK/iso" "$CACHE" "$OUT"
 
+# A pinned or default app that no package brings is otherwise only noticed
+# by someone missing it from Start on a new PC. Seconds, so every build runs
+# it, --packages ones too; the image is checked again once it is put together.
+python3 "$SRC/tools/check-apps.py"
+
 log "Building Wild OS packages"
 cp -r "$SRC/packages/." "$WORK/pkgsrc/"
 # Artwork has one master copy at the repo root; packages that ship it build
@@ -1555,6 +1560,48 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
     fi
     cp "$cached"/*.deb "$WORK/repo/"
 )
+# Calculator (KCalc) with the patch from build/patches/kcalc: the display
+# font setting applies at once and to the expression line too (#384).
+(
+    cd "$WORK"
+    version=$(apt-cache policy kcalc | sed -n 's/^  Candidate: //p')
+    if [ -z "$version" ] || [ "$version" = "(none)" ]; then
+        apt-get update -qq
+        version=$(apt-cache policy kcalc | sed -n 's/^  Candidate: //p')
+    fi
+    stamp=$(cat "$SRC"/build/patches/kcalc/*.patch | sha256sum | cut -c1-12)
+    cached="$REBUILDS/kcalc/$version$(wildos_suffix kcalc)-$stamp"
+    if [ ! -d "$cached" ]; then
+        log "Building patched Calculator $version"
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        apt-get update -qq
+        DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "kcalc=$version" >/dev/null
+        rm -rf kcalc-src && mkdir kcalc-src && cd kcalc-src
+        apt-get source -qq "kcalc=$version" >/dev/null
+        cd kcalc-*/
+        mkdir -p debian/patches
+        for patch in "$SRC"/build/patches/kcalc/*.patch; do
+            cp "$patch" debian/patches/
+            basename "$patch" >> debian/patches/series
+        done
+        {
+            printf 'kcalc (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix kcalc)" "$SUITE"
+            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/kcalc" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            cat debian/changelog
+        } > debian/changelog.new
+        mv debian/changelog.new debian/changelog
+        DEB_BUILD_OPTIONS="nocheck nodoc parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
+        fill="$cached.part.$BASHPID"
+        rm -rf "$fill" && mkdir -p "$fill"
+        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        rm -f "$fill"/*dbgsym*
+        cd "$WORK" && rm -rf kcalc-src
+        # Another build may have made the same one meanwhile; either copy is good.
+        mv -T "$fill" "$cached" 2>/dev/null || rm -rf "$fill"
+    fi
+    cp "$cached"/*.deb "$WORK/repo/"
+)
 # Qt Quick with the patch from build/patches/qt6-declarative: a Shape drawn by
 # the curve renderer that synced twice before its paint node was updated kept
 # the first, often empty, path. The line icons on a page built in the
@@ -1603,10 +1650,11 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
     fi
     cp "$cached"/*.deb "$WORK/repo/"
 )
-# PowerDevil with the patch from build/patches/powerdevil: an external
+# PowerDevil with the patches from build/patches/powerdevil: an external
 # monitor's brightness over DDC/CI is written as soon as it changes instead of
 # a second after the last change, so a click shows at once and a drag follows
-# the slider.
+# the slider, and the power mode picked by hand is no longer put back to
+# balanced at every sign-in and every saved power setting.
 (
     cd "$WORK"
     version=$(apt-cache policy powerdevil | sed -n 's/^  Candidate: //p')
@@ -1686,6 +1734,50 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         cp ../*+wildos[0-9]*_*.deb "$fill/"
         rm -f "$fill"/*dbgsym*
         cd "$WORK" && rm -rf xdg-desktop-portal-src
+        # Another build may have made the same one meanwhile; either copy is good.
+        mv -T "$fill" "$cached" 2>/dev/null || rm -rf "$fill"
+    fi
+    cp "$cached"/*.deb "$WORK/repo/"
+)
+# KIO's extra workers with the patch from build/patches/kio-extras: Files'
+# Network view asks a NAS for its name the way Windows does, so a UGREEN,
+# ZimaOS or other box running wsdd2 shows by its name instead of as
+# "Unknown Device @ <address>".
+(
+    cd "$WORK"
+    version=$(apt-cache policy kio-extras | sed -n 's/^  Candidate: //p')
+    if [ -z "$version" ] || [ "$version" = "(none)" ]; then
+        apt-get update -qq
+        version=$(apt-cache policy kio-extras | sed -n 's/^  Candidate: //p')
+    fi
+    stamp=$(cat "$SRC"/build/patches/kio-extras/*.patch | sha256sum | cut -c1-12)
+    cached="$REBUILDS/kio-extras/$version$(wildos_suffix kio-extras)-$stamp"
+    if [ ! -d "$cached" ]; then
+        log "Building patched kio-extras $version"
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        apt-get update -qq
+        DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "kio-extras=$version" >/dev/null
+        rm -rf kio-extras-src && mkdir kio-extras-src && cd kio-extras-src
+        apt-get source -qq "kio-extras=$version" >/dev/null
+        cd kio-extras-*/
+        mkdir -p debian/patches
+        for patch in "$SRC"/build/patches/kio-extras/*.patch; do
+            cp "$patch" debian/patches/
+            basename "$patch" >> debian/patches/series
+        done
+        {
+            printf 'kio-extras (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix kio-extras)" "$SUITE"
+            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/kio-extras" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            cat debian/changelog
+        } > debian/changelog.new
+        mv debian/changelog.new debian/changelog
+        DEB_BUILD_OPTIONS="nocheck nodoc parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
+        fill="$cached.part.$BASHPID"
+        rm -rf "$fill" && mkdir -p "$fill"
+        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        rm -f "$fill"/*dbgsym*
+        cd "$WORK" && rm -rf kio-extras-src
         # Another build may have made the same one meanwhile; either copy is good.
         mv -T "$fill" "$cached" 2>/dev/null || rm -rf "$fill"
     fi
@@ -2231,6 +2323,11 @@ if [ ! -s "$ROOTFS/etc/os-release" ]; then
     echo "ERROR: rootfs has no os-release; wildos-base did not install correctly" >&2
     exit 1
 fi
+
+# Every pinned and default app is really in the image, starts a program that
+# is there, and survives the installer removing the live-session packages.
+log "Checking the apps Prism OS comes with"
+python3 "$SRC/tools/check-apps.py" --rootfs "$ROOTFS" --packages "$PACKAGES"
 
 # The installer adds exactly one GRUB integration package to the target. If the
 # image already has one, the pool's version would conflict with it.

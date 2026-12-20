@@ -264,6 +264,14 @@ QVariantList Installer::licenceSections() const
         lines.removeAll(QString());
         if (lines.isEmpty())
             continue;
+        // What follows is the appendix on applying the licence to your own
+        // program, full of <name of author> placeholders that read like
+        // unfinished text here (#365). It is advice, not part of the terms,
+        // and the saved copy still has it.
+        if (lines.first() == QLatin1String("END OF TERMS AND CONDITIONS")) {
+            paragraphs.append(lines.first());
+            break;
+        }
         if (lines.size() == 1) {
             const auto m = heading.match(lines.first());
             if (m.hasMatch() && m.captured(1).toInt() == next) {

@@ -35,10 +35,82 @@ Window {
     property point pointer: Qt.point(-1, -1)
     property bool spaceHeld: false
 
-    // The area picked on this screen: the one being dragged, or the one the
-    // app holds when it is on this screen.
-    readonly property rect area: dragKind.length > 0 ? selection
-        : CaptureApp.pickedScreen === screenName ? CaptureApp.pickedArea : Qt.rect(0, 0, 0, 0)
+    // Where this screen sits on the desktop.
+    readonly property real originX: screenInfo ? screenInfo.virtualX : 0
+    readonly property real originY: screenInfo ? screenInfo.virtualY : 0
+
+    // The picked area, the one being dragged too, in this screen's
+    // coordinates. The app holds it in the desktop's, so it can reach over
+    // several screens as on Windows (#373), and each screen shows its part.
+    readonly property rect area: CaptureApp.pickedScreen.length > 0
+        ? Qt.rect(CaptureApp.pickedArea.x - originX, CaptureApp.pickedArea.y - originY, CaptureApp.pickedArea.width, CaptureApp.pickedArea.height)
+        : Qt.rect(0, 0, 0, 0)
+
+    function toDesktop(r: rect): rect {
+        return Qt.rect(r.x + originX, r.y + originY, r.width, r.height);
+    }
+
+    // Sets the area being dragged; every screen follows it.
+    function select(r: rect): void {
+        selection = r;
+        CaptureApp.pickArea(screenName, toDesktop(r));
+    }
+
+    // Every screen together, in this screen's coordinates: how far a drag
+    // that started here can reach.
+    readonly property rect desktop: {
+        const screens = Qt.application.screens;
+        let l = 0, t = 0, r = width, b = height;
+        for (let i = 0; i < screens.length; i++) {
+            const s = screens[i];
+            l = Math.min(l, s.virtualX - originX);
+            t = Math.min(t, s.virtualY - originY);
+            r = Math.max(r, s.virtualX - originX + s.width);
+            b = Math.max(b, s.virtualY - originY + s.height);
+        }
+        return Qt.rect(l, t, r - l, b - t);
+    }
+
+    // The size under the area shows on one screen only: the one under its
+    // bottom left corner, or, when that falls between screens of different
+    // sizes, the first the area is on.
+    readonly property bool labelHere: {
+        const a = area;
+        if (a.width <= 0 || a.height <= 0) {
+            return false;
+        }
+        const cx = a.x + originX;
+        const cy = a.y + a.height + originY - 1;
+        const screens = Qt.application.screens;
+        let first = "";
+        for (let i = 0; i < screens.length; i++) {
+            const s = screens[i];
+            if (cx >= s.virtualX && cx < s.virtualX + s.width && cy >= s.virtualY && cy < s.virtualY + s.height) {
+                return s.name === screenName;
+            }
+            const gx = a.x + originX, gy = a.y + originY;
+            if (first.length === 0 && gx < s.virtualX + s.width && gx + a.width > s.virtualX && gy < s.virtualY + s.height && gy + a.height > s.virtualY) {
+                first = s.name;
+            }
+        }
+        return first === screenName;
+    }
+
+    // Pixels per point of the picture taken: the sharpest screen the area
+    // is on.
+    readonly property real areaScale: {
+        const a = area;
+        const screens = Qt.application.screens;
+        let scale = 0;
+        for (let i = 0; i < screens.length; i++) {
+            const s = screens[i];
+            const gx = a.x + originX, gy = a.y + originY;
+            if (gx < s.virtualX + s.width && gx + a.width > s.virtualX && gy < s.virtualY + s.height && gy + a.height > s.virtualY) {
+                scale = Math.max(scale, s.devicePixelRatio);
+            }
+        }
+        return scale > 0 ? scale : pixelRatio;
+    }
 
     // The screen, and its position: on first show Qt moves a window to the
     // screen that holds its position, so at 0,0 every screen's overlay went
@@ -144,12 +216,17 @@ Window {
         return Qt.CrossCursor;
     }
 
+    readonly property bool windowLit: mode === "window" && hoveredWindow !== null && dragKind.length === 0 && CaptureApp.pickedScreen.length === 0
+    // Whether what is lit is the picked area, which may go on over the
+    // other screens.
+    readonly property bool litIsArea: (mode === "rectangle" || mode === "window") && !windowLit
+
     // What is lit: the area, the hovered window or the whole screen.
     readonly property rect lit: {
         if (mode === "screen") {
             return pointer.x >= 0 ? Qt.rect(0, 0, width, height) : Qt.rect(0, 0, 0, 0);
         }
-        if (mode === "window" && hoveredWindow && dragKind.length === 0) {
+        if (windowLit) {
             const w = hoveredWindow;
             const x = Math.max(0, w.x - screenInfo.virtualX);
             const y = Math.max(0, w.y - screenInfo.virtualY);
@@ -162,7 +239,15 @@ Window {
         }
         return Qt.rect(0, 0, 0, 0);
     }
-    readonly property bool hasLit: lit.width > 0 && lit.height > 0
+    // The part of it on this screen; the rest is on the others.
+    readonly property rect litHere: {
+        const l = Math.max(0, lit.x);
+        const t = Math.max(0, lit.y);
+        const r = Math.min(width, lit.x + lit.width);
+        const b = Math.min(height, lit.y + lit.height);
+        return r > l && b > t ? Qt.rect(l, t, r - l, b - t) : Qt.rect(0, 0, 0, 0);
+    }
+    readonly property bool hasLit: litHere.width > 0 && litHere.height > 0
     readonly property bool showHandles: mode === "rectangle" && hasLit
 
     Item {
@@ -204,27 +289,27 @@ Window {
 
             Rectangle {
                 width: parent.width
-                height: overlay.hasLit ? overlay.lit.y : parent.height
+                height: overlay.hasLit ? overlay.litHere.y : parent.height
                 color: overlay.dim
             }
             Rectangle {
                 visible: overlay.hasLit
-                y: overlay.lit.y
-                width: overlay.lit.x
-                height: overlay.lit.height
+                y: overlay.litHere.y
+                width: overlay.litHere.x
+                height: overlay.litHere.height
                 color: overlay.dim
             }
             Rectangle {
                 visible: overlay.hasLit
-                x: overlay.lit.x + overlay.lit.width
-                y: overlay.lit.y
+                x: overlay.litHere.x + overlay.litHere.width
+                y: overlay.litHere.y
                 width: parent.width - x
-                height: overlay.lit.height
+                height: overlay.litHere.height
                 color: overlay.dim
             }
             Rectangle {
                 visible: overlay.hasLit
-                y: overlay.lit.y + overlay.lit.height
+                y: overlay.litHere.y + overlay.litHere.height
                 width: parent.width
                 height: parent.height - y
                 color: overlay.dim
@@ -332,7 +417,7 @@ Window {
 
         // The size of what you get, in pixels, under the bottom left corner.
         Rectangle {
-            visible: overlay.hasLit && overlay.mode !== "screen"
+            visible: overlay.hasLit && overlay.mode !== "screen" && (!overlay.litIsArea || overlay.labelHere)
             x: Math.max(0, Math.min(overlay.lit.x, overlay.width - width - 8))
             y: overlay.lit.y + overlay.lit.height + 10 + height < overlay.height
                 ? overlay.lit.y + overlay.lit.height + 10 : overlay.lit.y + overlay.lit.height - height - 10
@@ -347,7 +432,8 @@ Window {
                 size: 12
                 color: UI.Style.inkOnWallpaper
                 font.features: { "tnum": 1 }
-                text: Math.round(overlay.lit.width * overlay.pixelRatio) + " × " + Math.round(overlay.lit.height * overlay.pixelRatio)
+                readonly property real pxScale: overlay.litIsArea ? overlay.areaScale : overlay.pixelRatio
+                text: Math.round(overlay.lit.width * pxScale) + " × " + Math.round(overlay.lit.height * pxScale)
             }
         }
 
@@ -364,10 +450,19 @@ Window {
             cursorShape: overlay.mode === "window" || overlay.mode === "screen" ? Qt.PointingHandCursor
                 : overlay.mode === "rectangle" ? overlay.cursorFor(pressed ? zone : hoverZone) : Qt.CrossCursor
 
+            // Inside the desktop, which reaches past this screen when there
+            // are others: a drag goes on over them.
             function clamp(r: rect): rect {
-                const x = Math.max(0, Math.min(r.x, overlay.width - r.width));
-                const y = Math.max(0, Math.min(r.y, overlay.height - r.height));
+                const d = overlay.desktop;
+                const x = Math.max(d.x, Math.min(r.x, d.x + d.width - r.width));
+                const y = Math.max(d.y, Math.min(r.y, d.y + d.height - r.height));
                 return Qt.rect(x, y, r.width, r.height);
+            }
+            function clampX(x: real): real {
+                return Math.max(overlay.desktop.x, Math.min(overlay.desktop.x + overlay.desktop.width, x));
+            }
+            function clampY(y: real): real {
+                return Math.max(overlay.desktop.y, Math.min(overlay.desktop.y + overlay.desktop.height, y));
             }
 
             onPositionChanged: mouse => {
@@ -405,25 +500,27 @@ Window {
                     overlay.dragKind = "new";
                     overlay.hoveredWindow = null;
                 }
+                // The pointer stays with the screen the drag began on even
+                // over the next one, so the area can reach across.
+                const mx = clampX(mouse.x);
+                const my = clampY(mouse.y);
                 if (overlay.dragKind === "new") {
                     // Space held moves the area being drawn instead of
                     // growing it.
                     if (overlay.spaceHeld) {
                         origin = Qt.point(origin.x + dx, origin.y + dy);
                     }
-                    overlay.selection = Qt.rect(Math.min(origin.x, mouse.x), Math.min(origin.y, mouse.y),
-                                                Math.abs(mouse.x - origin.x), Math.abs(mouse.y - origin.y));
+                    overlay.select(Qt.rect(Math.min(origin.x, mx), Math.min(origin.y, my),
+                                           Math.abs(mx - origin.x), Math.abs(my - origin.y)));
                 } else if (overlay.dragKind === "move") {
-                    overlay.selection = clamp(Qt.rect(start.x + mouse.x - origin.x, start.y + mouse.y - origin.y, start.width, start.height));
+                    overlay.select(clamp(Qt.rect(start.x + mouse.x - origin.x, start.y + mouse.y - origin.y, start.width, start.height)));
                 } else if (overlay.dragKind === "resize") {
                     let l = start.x, t = start.y, r = start.x + start.width, b = start.y + start.height;
-                    const mx = Math.max(0, Math.min(overlay.width, mouse.x));
-                    const my = Math.max(0, Math.min(overlay.height, mouse.y));
                     if (zone.indexOf("l") >= 0) l = mx;
                     if (zone.indexOf("r") >= 0) r = mx;
                     if (zone.indexOf("t") >= 0) t = my;
                     if (zone.indexOf("b") >= 0) b = my;
-                    overlay.selection = Qt.rect(Math.min(l, r), Math.min(t, b), Math.abs(r - l), Math.abs(b - t));
+                    overlay.select(Qt.rect(Math.min(l, r), Math.min(t, b), Math.abs(r - l), Math.abs(b - t)));
                 }
             }
             onExited: {
@@ -450,8 +547,8 @@ Window {
                     overlay.selection = start;
                     overlay.dragKind = "resize";
                 } else {
-                    overlay.selection = Qt.rect(mouse.x, mouse.y, 0, 0);
                     overlay.dragKind = "new";
+                    overlay.select(Qt.rect(mouse.x, mouse.y, 0, 0));
                 }
             }
             onReleased: mouse => {
@@ -479,9 +576,9 @@ Window {
                     // A drag in window mode takes its area straight away;
                     // an area waits for Enter or Capture.
                     if (overlay.mode === "window") {
-                        CaptureApp.takeArea(overlay.screenName, r);
+                        CaptureApp.takeArea(overlay.screenName, overlay.toDesktop(r));
                     } else {
-                        CaptureApp.pickArea(overlay.screenName, r);
+                        CaptureApp.pickArea(overlay.screenName, overlay.toDesktop(r));
                     }
                 } else if (kind === "new") {
                     CaptureApp.pickArea("", Qt.rect(0, 0, 0, 0));

@@ -29,6 +29,77 @@
         </message>
     </context>
     <context>
+        <name>FileMenu</name>
+        <message>
+            <source>New</source>
+            <translation>Bago</translation>
+        </message>
+        <message>
+            <source>Open…</source>
+            <translation>Buksan…</translation>
+        </message>
+        <message>
+            <source>Recent</source>
+            <translation>Kamakailan</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>I-save</translation>
+        </message>
+        <message>
+            <source>Save as…</source>
+            <translation>I-save bilang…</translation>
+        </message>
+        <message>
+            <source>Save a copy…</source>
+            <translation>Mag-save ng kopya…</translation>
+        </message>
+        <message>
+            <source>Export as PDF…</source>
+            <translation>I-export bilang PDF…</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>I-export…</translation>
+        </message>
+        <message>
+            <source>Email as PDF…</source>
+            <translation>I-email bilang PDF…</translation>
+        </message>
+        <message>
+            <source>Print preview</source>
+            <translation>Preview ng pag-print</translation>
+        </message>
+        <message>
+            <source>Print…</source>
+            <translation>I-print…</translation>
+        </message>
+        <message>
+            <source>Properties…</source>
+            <translation>Mga katangian…</translation>
+        </message>
+        <message>
+            <source>Digital signatures…</source>
+            <translation>Mga digital na lagda…</translation>
+        </message>
+        <message>
+            <source>Options…</source>
+            <translation>Mga opsyon…</translation>
+        </message>
+        <message>
+            <source>Help</source>
+            <translation>Tulong</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Isara</translation>
+        </message>
+        <message>
+            <source>Printer settings…</source>
+            <translation>Mga setting ng printer…</translation>
+        </message>
+    </context>
+    <context>
         <name>Main</name>
         <message>
             <source>Start</source>
@@ -360,6 +431,405 @@
         <message>
             <source>The quarter's figures in a table and chart, what went well and the plan for next.</source>
             <translation>Ang mga numero ng quarter sa table at chart, ang mga naging maayos at ang plano para sa susunod.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Ribbon</name>
+        <message>
+            <source>File</source>
+            <translation>File</translation>
+        </message>
+        <message>
+            <source>Find a command</source>
+            <translation>Maghanap ng command</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>I-undo</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>Clipboard</translation>
+        </message>
+        <message>
+            <source>Font</source>
+            <translation>Font</translation>
+        </message>
+        <message>
+            <source>Paragraph</source>
+            <translation>Talata</translation>
+        </message>
+        <message>
+            <source>Styles</source>
+            <translation>Mga istilo</translation>
+        </message>
+        <message>
+            <source>Editing</source>
+            <translation>Pag-edit</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Home</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Mga pahina</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Mga talahanayan</translation>
+        </message>
+        <message>
+            <source>Illustrations</source>
+            <translation>Mga ilustrasyon</translation>
+        </message>
+        <message>
+            <source>Links</source>
+            <translation>Mga link</translation>
+        </message>
+        <message>
+            <source>Comments</source>
+            <translation>Mga komento</translation>
+        </message>
+        <message>
+            <source>Header and footer</source>
+            <translation>Header at footer</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Teksto</translation>
+        </message>
+        <message>
+            <source>Symbols</source>
+            <translation>Mga simbolo</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>Ipasok</translation>
+        </message>
+        <message>
+            <source>Page setup</source>
+            <translation>Pag-set up ng pahina</translation>
+        </message>
+        <message>
+            <source>Breaks</source>
+            <translation>Mga break</translation>
+        </message>
+        <message>
+            <source>Page</source>
+            <translation>Pahina</translation>
+        </message>
+        <message>
+            <source>Arrange</source>
+            <translation>Ayusin</translation>
+        </message>
+        <message>
+            <source>Layout</source>
+            <translation>Layout</translation>
+        </message>
+        <message>
+            <source>Table of contents</source>
+            <translation>Talaan ng nilalaman</translation>
+        </message>
+        <message>
+            <source>Footnotes</source>
+            <translation>Mga footnote</translation>
+        </message>
+        <message>
+            <source>Citations</source>
+            <translation>Mga sipi</translation>
+        </message>
+        <message>
+            <source>Captions</source>
+            <translation>Mga caption</translation>
+        </message>
+        <message>
+            <source>Index</source>
+            <translation>Index</translation>
+        </message>
+        <message>
+            <source>References</source>
+            <translation>Mga sanggunian</translation>
+        </message>
+        <message>
+            <source>Proofing</source>
+            <translation>Pagwawasto</translation>
+        </message>
+        <message>
+            <source>Speech</source>
+            <translation>Pananalita</translation>
+        </message>
+        <message>
+            <source>Language</source>
+            <translation>Wika</translation>
+        </message>
+        <message>
+            <source>Track changes</source>
+            <translation>Pagsubaybay sa pagbabago</translation>
+        </message>
+        <message>
+            <source>Changes</source>
+            <translation>Mga pagbabago</translation>
+        </message>
+        <message>
+            <source>Compare and protect</source>
+            <translation>Paghambingin at protektahan</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Suriin</translation>
+        </message>
+        <message>
+            <source>Views</source>
+            <translation>Mga view</translation>
+        </message>
+        <message>
+            <source>Comments pane</source>
+            <translation>Pane ng mga komento</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>Ipakita</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>Zoom</translation>
+        </message>
+        <message>
+            <source>Window</source>
+            <translation>Window</translation>
+        </message>
+        <message>
+            <source>View</source>
+            <translation>View</translation>
+        </message>
+        <message>
+            <source>Table styles</source>
+            <translation>Mga istilo ng talahanayan</translation>
+        </message>
+        <message>
+            <source>Borders</source>
+            <translation>Mga border</translation>
+        </message>
+        <message>
+            <source>Table design</source>
+            <translation>Disenyo ng talahanayan</translation>
+        </message>
+        <message>
+            <source>Table</source>
+            <translation>Talahanayan</translation>
+        </message>
+        <message>
+            <source>Rows and columns</source>
+            <translation>Mga row at column</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>Pagsamahin</translation>
+        </message>
+        <message>
+            <source>Cell size</source>
+            <translation>Laki ng cell</translation>
+        </message>
+        <message>
+            <source>Alignment</source>
+            <translation>Pagkakahanay</translation>
+        </message>
+        <message>
+            <source>Data</source>
+            <translation>Data</translation>
+        </message>
+        <message>
+            <source>Table layout</source>
+            <translation>Layout ng talahanayan</translation>
+        </message>
+        <message>
+            <source>Adjust</source>
+            <translation>I-adjust</translation>
+        </message>
+        <message>
+            <source>Border</source>
+            <translation>Border</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>I-rotate</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Laki</translation>
+        </message>
+        <message>
+            <source>Picture format</source>
+            <translation>Format ng larawan</translation>
+        </message>
+        <message>
+            <source>Insert shapes</source>
+            <translation>Magpasok ng mga hugis</translation>
+        </message>
+        <message>
+            <source>Shape styles</source>
+            <translation>Mga istilo ng hugis</translation>
+        </message>
+        <message>
+            <source>Group</source>
+            <translation>I-grupo</translation>
+        </message>
+        <message>
+            <source>Shape format</source>
+            <translation>Format ng hugis</translation>
+        </message>
+        <message>
+            <source>Object format</source>
+            <translation>Format ng object</translation>
+        </message>
+        <message>
+            <source>Number</source>
+            <translation>Numero</translation>
+        </message>
+        <message>
+            <source>Cells</source>
+            <translation>Mga cell</translation>
+        </message>
+        <message>
+            <source>Charts</source>
+            <translation>Mga chart</translation>
+        </message>
+        <message>
+            <source>Functions</source>
+            <translation>Mga function</translation>
+        </message>
+        <message>
+            <source>Page settings</source>
+            <translation>Mga setting ng pahina</translation>
+        </message>
+        <message>
+            <source>Print area</source>
+            <translation>Lugar ng pag-print</translation>
+        </message>
+        <message>
+            <source>Sort and filter</source>
+            <translation>Pag-sort at pag-filter</translation>
+        </message>
+        <message>
+            <source>Data tools</source>
+            <translation>Mga tool ng data</translation>
+        </message>
+        <message>
+            <source>Outline</source>
+            <translation>Outline</translation>
+        </message>
+        <message>
+            <source>Analysis</source>
+            <translation>Pagsusuri</translation>
+        </message>
+        <message>
+            <source>Ranges</source>
+            <translation>Mga range</translation>
+        </message>
+        <message>
+            <source>Compare</source>
+            <translation>Paghambingin</translation>
+        </message>
+        <message>
+            <source>Protect</source>
+            <translation>Protektahan</translation>
+        </message>
+        <message>
+            <source>Sheets</source>
+            <translation>Mga sheet</translation>
+        </message>
+        <message>
+            <source>Sheet</source>
+            <translation>Sheet</translation>
+        </message>
+        <message>
+            <source>Chart format</source>
+            <translation>Format ng chart</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>I-reset</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Mga slide</translation>
+        </message>
+        <message>
+            <source>Slide show</source>
+            <translation>Slide show</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Mga larawan</translation>
+        </message>
+        <message>
+            <source>Media</source>
+            <translation>Media</translation>
+        </message>
+        <message>
+            <source>Slide master</source>
+            <translation>Slide master</translation>
+        </message>
+        <message>
+            <source>Slide</source>
+            <translation>Slide</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>Background</translation>
+        </message>
+        <message>
+            <source>Design</source>
+            <translation>Disenyo</translation>
+        </message>
+        <message>
+            <source>Transition to this slide</source>
+            <translation>Transition sa slide na ito</translation>
+        </message>
+        <message>
+            <source>Timing</source>
+            <translation>Timing</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>Preview</translation>
+        </message>
+        <message>
+            <source>Transitions</source>
+            <translation>Mga transition</translation>
+        </message>
+        <message>
+            <source>Animation</source>
+            <translation>Animation</translation>
+        </message>
+        <message>
+            <source>More</source>
+            <translation>Higit pa</translation>
+        </message>
+        <message>
+            <source>Animations</source>
+            <translation>Mga animation</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>Simulan</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>I-set up</translation>
+        </message>
+        <message>
+            <source>Master views</source>
+            <translation>Mga master view</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Kulay</translation>
+        </message>
+        <message>
+            <source>Merge shapes</source>
+            <translation>Pagsamahin ang mga hugis</translation>
         </message>
     </context>
     <context>

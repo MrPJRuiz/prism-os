@@ -577,6 +577,22 @@
             <source>Add the name of the shared folder too, such as \\%1\Media</source>
             <translation>Legg også til navnet på den delte mappen, for eksempel \\%1\Media</translation>
         </message>
+        <message>
+            <source>Blu-ray drive</source>
+            <translation>Blu-ray-stasjon</translation>
+        </message>
+        <message>
+            <source>DVD drive</source>
+            <translation>DVD-stasjon</translation>
+        </message>
+        <message>
+            <source>CD drive</source>
+            <translation>CD-stasjon</translation>
+        </message>
+        <message>
+            <source>There's no disc in this drive. Put one in and it opens here.</source>
+            <translation>Det er ingen plate i denne stasjonen. Sett inn en, så åpnes den her.</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -2206,6 +2222,10 @@
         <message>
             <source>Date unknown</source>
             <translation>Ukjent dato</translation>
+        </message>
+        <message>
+            <source>No disc</source>
+            <translation>Ingen plate</translation>
         </message>
     </context>
     <context>

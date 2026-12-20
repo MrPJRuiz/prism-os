@@ -129,3 +129,21 @@ foreach(ts ${TS_FILES})
 endforeach()
 add_custom_target(translations ALL DEPENDS ${QM_FILES})
 install(FILES ${QM_FILES} DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos/translations)
+
+# The ribbons' tab and group names, File and Find a command come from the
+# same .ts files (context Ribbon) as gettext catalogues in LibreOffice's
+# own resource folders, where the .ui files' "wildosoffice" domain finds
+# them. LibreOffice names its folders pt-BR and zh-CN.
+set(MO_FILES)
+foreach(ts ${TS_FILES})
+    get_filename_component(name ${ts} NAME_WE)
+    string(REPLACE "wildos-office_" "" lang ${name})
+    string(REPLACE "_" "-" lolang ${lang})
+    set(mo ${CMAKE_CURRENT_BINARY_DIR}/lo-mo/${lolang}/wildosoffice.mo)
+    add_custom_command(OUTPUT ${mo}
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/ts2mo.py ${ts} Ribbon ${mo}
+        DEPENDS tools/ts2mo.py ${ts} VERBATIM)
+    list(APPEND MO_FILES ${mo})
+    install(FILES ${mo} DESTINATION ${LO}/program/resource/${lolang}/LC_MESSAGES)
+endforeach()
+add_custom_target(ribbon-translations ALL DEPENDS ${MO_FILES})

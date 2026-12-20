@@ -29,6 +29,77 @@
         </message>
     </context>
     <context>
+        <name>FileMenu</name>
+        <message>
+            <source>New</source>
+            <translation>క్రొత్తది</translation>
+        </message>
+        <message>
+            <source>Open…</source>
+            <translation>తెరువు…</translation>
+        </message>
+        <message>
+            <source>Recent</source>
+            <translation>ఇటీవలివి</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>సేవ్ చేయి</translation>
+        </message>
+        <message>
+            <source>Save as…</source>
+            <translation>ఇలా సేవ్ చేయి…</translation>
+        </message>
+        <message>
+            <source>Save a copy…</source>
+            <translation>కాపీని సేవ్ చేయి…</translation>
+        </message>
+        <message>
+            <source>Export as PDF…</source>
+            <translation>PDFగా ఎగుమతి చేయి…</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>ఎగుమతి…</translation>
+        </message>
+        <message>
+            <source>Email as PDF…</source>
+            <translation>PDFగా ఇమెయిల్ చేయి…</translation>
+        </message>
+        <message>
+            <source>Print preview</source>
+            <translation>ముద్రణ పూర్వవీక్షణ</translation>
+        </message>
+        <message>
+            <source>Print…</source>
+            <translation>ముద్రించు…</translation>
+        </message>
+        <message>
+            <source>Properties…</source>
+            <translation>లక్షణాలు…</translation>
+        </message>
+        <message>
+            <source>Digital signatures…</source>
+            <translation>డిజిటల్ సంతకాలు…</translation>
+        </message>
+        <message>
+            <source>Options…</source>
+            <translation>ఎంపికలు…</translation>
+        </message>
+        <message>
+            <source>Help</source>
+            <translation>సహాయం</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>మూసివేయి</translation>
+        </message>
+        <message>
+            <source>Printer settings…</source>
+            <translation>ప్రింటర్ సెట్టింగ్‌లు…</translation>
+        </message>
+    </context>
+    <context>
         <name>Main</name>
         <message>
             <source>Start</source>
@@ -360,6 +431,405 @@
         <message>
             <source>The quarter's figures in a table and chart, what went well and the plan for next.</source>
             <translation>పట్టిక మరియు చార్ట్‌లో త్రైమాసిక గణాంకాలు, ఏది బాగా జరిగింది మరియు తదుపరి ప్రణాళిక.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Ribbon</name>
+        <message>
+            <source>File</source>
+            <translation>ఫైల్</translation>
+        </message>
+        <message>
+            <source>Find a command</source>
+            <translation>ఆదేశాన్ని కనుగొనండి</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>రద్దు చేయి</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>క్లిప్‌బోర్డ్</translation>
+        </message>
+        <message>
+            <source>Font</source>
+            <translation>ఫాంట్</translation>
+        </message>
+        <message>
+            <source>Paragraph</source>
+            <translation>పేరా</translation>
+        </message>
+        <message>
+            <source>Styles</source>
+            <translation>శైలులు</translation>
+        </message>
+        <message>
+            <source>Editing</source>
+            <translation>సవరణ</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>హోమ్</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>పేజీలు</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>పట్టికలు</translation>
+        </message>
+        <message>
+            <source>Illustrations</source>
+            <translation>చిత్రణలు</translation>
+        </message>
+        <message>
+            <source>Links</source>
+            <translation>లింక్‌లు</translation>
+        </message>
+        <message>
+            <source>Comments</source>
+            <translation>వ్యాఖ్యలు</translation>
+        </message>
+        <message>
+            <source>Header and footer</source>
+            <translation>హెడర్ మరియు ఫుటర్</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>వచనం</translation>
+        </message>
+        <message>
+            <source>Symbols</source>
+            <translation>చిహ్నాలు</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>చొప్పించు</translation>
+        </message>
+        <message>
+            <source>Page setup</source>
+            <translation>పేజీ సెటప్</translation>
+        </message>
+        <message>
+            <source>Breaks</source>
+            <translation>విరామాలు</translation>
+        </message>
+        <message>
+            <source>Page</source>
+            <translation>పేజీ</translation>
+        </message>
+        <message>
+            <source>Arrange</source>
+            <translation>అమర్చు</translation>
+        </message>
+        <message>
+            <source>Layout</source>
+            <translation>లేఅవుట్</translation>
+        </message>
+        <message>
+            <source>Table of contents</source>
+            <translation>విషయ సూచిక</translation>
+        </message>
+        <message>
+            <source>Footnotes</source>
+            <translation>ఫుట్‌నోట్‌లు</translation>
+        </message>
+        <message>
+            <source>Citations</source>
+            <translation>ఉల్లేఖనలు</translation>
+        </message>
+        <message>
+            <source>Captions</source>
+            <translation>శీర్షికలు</translation>
+        </message>
+        <message>
+            <source>Index</source>
+            <translation>సూచిక</translation>
+        </message>
+        <message>
+            <source>References</source>
+            <translation>సూచనలు</translation>
+        </message>
+        <message>
+            <source>Proofing</source>
+            <translation>ప్రూఫింగ్</translation>
+        </message>
+        <message>
+            <source>Speech</source>
+            <translation>ప్రసంగం</translation>
+        </message>
+        <message>
+            <source>Language</source>
+            <translation>భాష</translation>
+        </message>
+        <message>
+            <source>Track changes</source>
+            <translation>మార్పులను ట్రాక్ చేయి</translation>
+        </message>
+        <message>
+            <source>Changes</source>
+            <translation>మార్పులు</translation>
+        </message>
+        <message>
+            <source>Compare and protect</source>
+            <translation>పోల్చు మరియు రక్షించు</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>సమీక్ష</translation>
+        </message>
+        <message>
+            <source>Views</source>
+            <translation>వీక్షణలు</translation>
+        </message>
+        <message>
+            <source>Comments pane</source>
+            <translation>వ్యాఖ్యల పేన్</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>చూపు</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>జూమ్</translation>
+        </message>
+        <message>
+            <source>Window</source>
+            <translation>విండో</translation>
+        </message>
+        <message>
+            <source>View</source>
+            <translation>వీక్షణ</translation>
+        </message>
+        <message>
+            <source>Table styles</source>
+            <translation>పట్టిక శైలులు</translation>
+        </message>
+        <message>
+            <source>Borders</source>
+            <translation>అంచులు</translation>
+        </message>
+        <message>
+            <source>Table design</source>
+            <translation>పట్టిక రూపకల్పన</translation>
+        </message>
+        <message>
+            <source>Table</source>
+            <translation>పట్టిక</translation>
+        </message>
+        <message>
+            <source>Rows and columns</source>
+            <translation>అడ్డువరుసలు మరియు నిలువువరుసలు</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>విలీనం</translation>
+        </message>
+        <message>
+            <source>Cell size</source>
+            <translation>సెల్ పరిమాణం</translation>
+        </message>
+        <message>
+            <source>Alignment</source>
+            <translation>సమలేఖనం</translation>
+        </message>
+        <message>
+            <source>Data</source>
+            <translation>డేటా</translation>
+        </message>
+        <message>
+            <source>Table layout</source>
+            <translation>పట్టిక లేఅవుట్</translation>
+        </message>
+        <message>
+            <source>Adjust</source>
+            <translation>సర్దుబాటు</translation>
+        </message>
+        <message>
+            <source>Border</source>
+            <translation>అంచు</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>తిప్పు</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>పరిమాణం</translation>
+        </message>
+        <message>
+            <source>Picture format</source>
+            <translation>చిత్ర ఫార్మాట్</translation>
+        </message>
+        <message>
+            <source>Insert shapes</source>
+            <translation>ఆకారాలను చొప్పించు</translation>
+        </message>
+        <message>
+            <source>Shape styles</source>
+            <translation>ఆకార శైలులు</translation>
+        </message>
+        <message>
+            <source>Group</source>
+            <translation>సమూహం</translation>
+        </message>
+        <message>
+            <source>Shape format</source>
+            <translation>ఆకార ఫార్మాట్</translation>
+        </message>
+        <message>
+            <source>Object format</source>
+            <translation>ఆబ్జెక్ట్ ఫార్మాట్</translation>
+        </message>
+        <message>
+            <source>Number</source>
+            <translation>సంఖ్య</translation>
+        </message>
+        <message>
+            <source>Cells</source>
+            <translation>సెల్‌లు</translation>
+        </message>
+        <message>
+            <source>Charts</source>
+            <translation>చార్ట్‌లు</translation>
+        </message>
+        <message>
+            <source>Functions</source>
+            <translation>ఫంక్షన్‌లు</translation>
+        </message>
+        <message>
+            <source>Page settings</source>
+            <translation>పేజీ సెట్టింగ్‌లు</translation>
+        </message>
+        <message>
+            <source>Print area</source>
+            <translation>ముద్రణ ప్రాంతం</translation>
+        </message>
+        <message>
+            <source>Sort and filter</source>
+            <translation>క్రమీకరణ మరియు ఫిల్టర్</translation>
+        </message>
+        <message>
+            <source>Data tools</source>
+            <translation>డేటా సాధనాలు</translation>
+        </message>
+        <message>
+            <source>Outline</source>
+            <translation>అవుట్‌లైన్</translation>
+        </message>
+        <message>
+            <source>Analysis</source>
+            <translation>విశ్లేషణ</translation>
+        </message>
+        <message>
+            <source>Ranges</source>
+            <translation>పరిధులు</translation>
+        </message>
+        <message>
+            <source>Compare</source>
+            <translation>పోల్చు</translation>
+        </message>
+        <message>
+            <source>Protect</source>
+            <translation>రక్షించు</translation>
+        </message>
+        <message>
+            <source>Sheets</source>
+            <translation>షీట్‌లు</translation>
+        </message>
+        <message>
+            <source>Sheet</source>
+            <translation>షీట్</translation>
+        </message>
+        <message>
+            <source>Chart format</source>
+            <translation>చార్ట్ ఫార్మాట్</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>రీసెట్</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>స్లైడ్‌లు</translation>
+        </message>
+        <message>
+            <source>Slide show</source>
+            <translation>స్లైడ్ షో</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>చిత్రాలు</translation>
+        </message>
+        <message>
+            <source>Media</source>
+            <translation>మీడియా</translation>
+        </message>
+        <message>
+            <source>Slide master</source>
+            <translation>స్లైడ్ మాస్టర్</translation>
+        </message>
+        <message>
+            <source>Slide</source>
+            <translation>స్లైడ్</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>నేపథ్యం</translation>
+        </message>
+        <message>
+            <source>Design</source>
+            <translation>డిజైన్</translation>
+        </message>
+        <message>
+            <source>Transition to this slide</source>
+            <translation>ఈ స్లైడ్‌కు పరివర్తన</translation>
+        </message>
+        <message>
+            <source>Timing</source>
+            <translation>సమయం</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>పూర్వవీక్షణ</translation>
+        </message>
+        <message>
+            <source>Transitions</source>
+            <translation>పరివర్తనలు</translation>
+        </message>
+        <message>
+            <source>Animation</source>
+            <translation>యానిమేషన్</translation>
+        </message>
+        <message>
+            <source>More</source>
+            <translation>మరిన్ని</translation>
+        </message>
+        <message>
+            <source>Animations</source>
+            <translation>యానిమేషన్‌లు</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>ప్రారంభం</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>సెటప్</translation>
+        </message>
+        <message>
+            <source>Master views</source>
+            <translation>మాస్టర్ వీక్షణలు</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>రంగు</translation>
+        </message>
+        <message>
+            <source>Merge shapes</source>
+            <translation>ఆకారాలను విలీనం చేయి</translation>
         </message>
     </context>
     <context>

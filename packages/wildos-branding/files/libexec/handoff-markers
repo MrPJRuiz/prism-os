@@ -31,25 +31,66 @@ else
     unlocked=
 fi
 
-# The screen's size in real pixels, as the boot screen draws on it, for the
-# next screen to lay the W out in the same pixels. Qt there knows only the
-# desktop's scaling rounded up to a whole number (3 for 225%), which put the
-# W at three quarters of its size. Read back as the size of an SVG image.
+# The screens' sizes in real pixels, as the boot screen draws on them, for
+# the next screen to lay the W out in the same pixels. Qt there knows only
+# the desktop's scaling rounded up to a whole number (3 for 225%), which put
+# the W at three quarters of its size. Each is read back as the size of an
+# SVG image: boot-handoff-panel.svg is the largest width and the largest
+# height among them, which is what the boot screen sizes the W by, and
+# boot-handoff-panel-0.svg onwards are the screens one by one, so each
+# sign-in screen finds its own (#348). Only graphics cards' own screens
+# count while there are any: the firmware's picture (simpledrm) is still
+# listed beside them, but nobody sees it.
+svg() {
+    printf '<svg xmlns="http://www.w3.org/2000/svg" width="%s" height="%s"/>\n' "$2" "$3" > "$1"
+    chmod 0644 "$1"
+}
 written=
-for status in /sys/class/drm/card*-*/status; do
-    [ "$(cat "$status" 2>/dev/null)" = connected ] || continue
-    mode=$(head -n 1 "${status%/status}/modes" 2>/dev/null)
-    case "$mode" in
-        [0-9]*x[0-9]*) ;;
-        *) continue ;;
-    esac
-    printf '<svg xmlns="http://www.w3.org/2000/svg" width="%s" height="%s"/>\n' \
-        "${mode%%x*}" "${mode#*x}" > "$panel"
-    chmod 0644 "$panel"
-    written=$panel
-    break
+n=0
+max_w=0
+max_h=0
+# $1: "pci" for graphics cards' own screens only, "any" for every screen.
+screens() {
+    for status in /sys/class/drm/card*-*/status; do
+        [ "$(cat "$status" 2>/dev/null)" = connected ] || continue
+        dir=${status%/status}
+        card=${dir##*/}
+        if [ "$1" = pci ]; then
+            case $(readlink -f "${dir%/*}/${card%%-*}/device/subsystem" 2>/dev/null) in
+                */pci) ;;
+                *) continue ;;
+            esac
+        fi
+        mode=$(head -n 1 "$dir/modes" 2>/dev/null)
+        case "$mode" in
+            [0-9]*x[0-9]*) ;;
+            *) continue ;;
+        esac
+        w=${mode%%x*}
+        h=${mode#*x}
+        h=${h%%[!0-9]*}
+        [ "$n" -lt 4 ] || break
+        svg "/run/wildos/boot-handoff-panel-$n.svg" "$w" "$h"
+        written="$written /run/wildos/boot-handoff-panel-$n.svg"
+        n=$((n + 1))
+        [ "$w" -gt "$max_w" ] && max_w=$w
+        [ "$h" -gt "$max_h" ] && max_h=$h
+    done
+}
+# Without a graphics driver (safe graphics) the firmware's picture is all
+# there is, and the boot screen drew on it.
+screens pci
+[ "$n" -gt 0 ] || screens any
+while [ "$n" -lt 4 ]; do
+    rm -f "/run/wildos/boot-handoff-panel-$n.svg"
+    n=$((n + 1))
 done
-[ -n "$written" ] || rm -f "$panel"
+if [ "$max_w" -gt 0 ]; then
+    svg "$panel" "$max_w" "$max_h"
+    written="$written $panel"
+else
+    rm -f "$panel"
+fi
 
 # Each run clears what it left; a timer from an earlier run removing a newer
 # marker does no harm, as the screen has read it by then.

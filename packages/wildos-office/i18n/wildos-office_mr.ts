@@ -29,6 +29,77 @@
         </message>
     </context>
     <context>
+        <name>FileMenu</name>
+        <message>
+            <source>New</source>
+            <translation>नवीन</translation>
+        </message>
+        <message>
+            <source>Open…</source>
+            <translation>उघडा…</translation>
+        </message>
+        <message>
+            <source>Recent</source>
+            <translation>अलीकडील</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>जतन करा</translation>
+        </message>
+        <message>
+            <source>Save as…</source>
+            <translation>म्हणून जतन करा…</translation>
+        </message>
+        <message>
+            <source>Save a copy…</source>
+            <translation>प्रत जतन करा…</translation>
+        </message>
+        <message>
+            <source>Export as PDF…</source>
+            <translation>PDF म्हणून निर्यात करा…</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>निर्यात करा…</translation>
+        </message>
+        <message>
+            <source>Email as PDF…</source>
+            <translation>PDF म्हणून ईमेल करा…</translation>
+        </message>
+        <message>
+            <source>Print preview</source>
+            <translation>मुद्रण पूर्वावलोकन</translation>
+        </message>
+        <message>
+            <source>Print…</source>
+            <translation>मुद्रित करा…</translation>
+        </message>
+        <message>
+            <source>Properties…</source>
+            <translation>गुणधर्म…</translation>
+        </message>
+        <message>
+            <source>Digital signatures…</source>
+            <translation>डिजिटल स्वाक्षऱ्या…</translation>
+        </message>
+        <message>
+            <source>Options…</source>
+            <translation>पर्याय…</translation>
+        </message>
+        <message>
+            <source>Help</source>
+            <translation>मदत</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>बंद करा</translation>
+        </message>
+        <message>
+            <source>Printer settings…</source>
+            <translation>प्रिंटर सेटिंग्ज…</translation>
+        </message>
+    </context>
+    <context>
         <name>Main</name>
         <message>
             <source>Start</source>
@@ -360,6 +431,405 @@
         <message>
             <source>The quarter's figures in a table and chart, what went well and the plan for next.</source>
             <translation>तक्ता आणि चार्टमध्ये तिमाहीचे आकडे, काय चांगले झाले आणि पुढची योजना.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Ribbon</name>
+        <message>
+            <source>File</source>
+            <translation>फाइल</translation>
+        </message>
+        <message>
+            <source>Find a command</source>
+            <translation>आदेश शोधा</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>पूर्ववत करा</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>क्लिपबोर्ड</translation>
+        </message>
+        <message>
+            <source>Font</source>
+            <translation>फॉन्ट</translation>
+        </message>
+        <message>
+            <source>Paragraph</source>
+            <translation>परिच्छेद</translation>
+        </message>
+        <message>
+            <source>Styles</source>
+            <translation>शैली</translation>
+        </message>
+        <message>
+            <source>Editing</source>
+            <translation>संपादन</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>होम</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>पृष्ठे</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>तक्ते</translation>
+        </message>
+        <message>
+            <source>Illustrations</source>
+            <translation>चित्रण</translation>
+        </message>
+        <message>
+            <source>Links</source>
+            <translation>दुवे</translation>
+        </message>
+        <message>
+            <source>Comments</source>
+            <translation>टिप्पण्या</translation>
+        </message>
+        <message>
+            <source>Header and footer</source>
+            <translation>शीर्षलेख आणि तळटीप</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>मजकूर</translation>
+        </message>
+        <message>
+            <source>Symbols</source>
+            <translation>चिन्हे</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>समाविष्ट करा</translation>
+        </message>
+        <message>
+            <source>Page setup</source>
+            <translation>पृष्ठ सेटअप</translation>
+        </message>
+        <message>
+            <source>Breaks</source>
+            <translation>खंड</translation>
+        </message>
+        <message>
+            <source>Page</source>
+            <translation>पृष्ठ</translation>
+        </message>
+        <message>
+            <source>Arrange</source>
+            <translation>रचना करा</translation>
+        </message>
+        <message>
+            <source>Layout</source>
+            <translation>मांडणी</translation>
+        </message>
+        <message>
+            <source>Table of contents</source>
+            <translation>विषयसूची</translation>
+        </message>
+        <message>
+            <source>Footnotes</source>
+            <translation>तळटिपा</translation>
+        </message>
+        <message>
+            <source>Citations</source>
+            <translation>उद्धरणे</translation>
+        </message>
+        <message>
+            <source>Captions</source>
+            <translation>मथळे</translation>
+        </message>
+        <message>
+            <source>Index</source>
+            <translation>अनुक्रमणिका</translation>
+        </message>
+        <message>
+            <source>References</source>
+            <translation>संदर्भ</translation>
+        </message>
+        <message>
+            <source>Proofing</source>
+            <translation>शुद्धलेखन तपासणी</translation>
+        </message>
+        <message>
+            <source>Speech</source>
+            <translation>भाषण</translation>
+        </message>
+        <message>
+            <source>Language</source>
+            <translation>भाषा</translation>
+        </message>
+        <message>
+            <source>Track changes</source>
+            <translation>बदलांचा मागोवा</translation>
+        </message>
+        <message>
+            <source>Changes</source>
+            <translation>बदल</translation>
+        </message>
+        <message>
+            <source>Compare and protect</source>
+            <translation>तुलना आणि संरक्षण</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>पुनरावलोकन</translation>
+        </message>
+        <message>
+            <source>Views</source>
+            <translation>दृश्ये</translation>
+        </message>
+        <message>
+            <source>Comments pane</source>
+            <translation>टिप्पण्या उपखंड</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>दाखवा</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>झूम</translation>
+        </message>
+        <message>
+            <source>Window</source>
+            <translation>विंडो</translation>
+        </message>
+        <message>
+            <source>View</source>
+            <translation>दृश्य</translation>
+        </message>
+        <message>
+            <source>Table styles</source>
+            <translation>तक्ता शैली</translation>
+        </message>
+        <message>
+            <source>Borders</source>
+            <translation>किनारी</translation>
+        </message>
+        <message>
+            <source>Table design</source>
+            <translation>तक्ता रचना</translation>
+        </message>
+        <message>
+            <source>Table</source>
+            <translation>तक्ता</translation>
+        </message>
+        <message>
+            <source>Rows and columns</source>
+            <translation>पंक्ती आणि स्तंभ</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>विलीन करा</translation>
+        </message>
+        <message>
+            <source>Cell size</source>
+            <translation>सेलचा आकार</translation>
+        </message>
+        <message>
+            <source>Alignment</source>
+            <translation>संरेखन</translation>
+        </message>
+        <message>
+            <source>Data</source>
+            <translation>डेटा</translation>
+        </message>
+        <message>
+            <source>Table layout</source>
+            <translation>तक्ता मांडणी</translation>
+        </message>
+        <message>
+            <source>Adjust</source>
+            <translation>समायोजित करा</translation>
+        </message>
+        <message>
+            <source>Border</source>
+            <translation>किनार</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>फिरवा</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>आकार</translation>
+        </message>
+        <message>
+            <source>Picture format</source>
+            <translation>चित्र स्वरूप</translation>
+        </message>
+        <message>
+            <source>Insert shapes</source>
+            <translation>आकृत्या समाविष्ट करा</translation>
+        </message>
+        <message>
+            <source>Shape styles</source>
+            <translation>आकृती शैली</translation>
+        </message>
+        <message>
+            <source>Group</source>
+            <translation>गट</translation>
+        </message>
+        <message>
+            <source>Shape format</source>
+            <translation>आकृती स्वरूप</translation>
+        </message>
+        <message>
+            <source>Object format</source>
+            <translation>ऑब्जेक्ट स्वरूप</translation>
+        </message>
+        <message>
+            <source>Number</source>
+            <translation>संख्या</translation>
+        </message>
+        <message>
+            <source>Cells</source>
+            <translation>सेल</translation>
+        </message>
+        <message>
+            <source>Charts</source>
+            <translation>चार्ट</translation>
+        </message>
+        <message>
+            <source>Functions</source>
+            <translation>फंक्शन्स</translation>
+        </message>
+        <message>
+            <source>Page settings</source>
+            <translation>पृष्ठ सेटिंग्ज</translation>
+        </message>
+        <message>
+            <source>Print area</source>
+            <translation>मुद्रण क्षेत्र</translation>
+        </message>
+        <message>
+            <source>Sort and filter</source>
+            <translation>क्रमवारी आणि फिल्टर</translation>
+        </message>
+        <message>
+            <source>Data tools</source>
+            <translation>डेटा साधने</translation>
+        </message>
+        <message>
+            <source>Outline</source>
+            <translation>बाह्यरेखा</translation>
+        </message>
+        <message>
+            <source>Analysis</source>
+            <translation>विश्लेषण</translation>
+        </message>
+        <message>
+            <source>Ranges</source>
+            <translation>श्रेणी</translation>
+        </message>
+        <message>
+            <source>Compare</source>
+            <translation>तुलना करा</translation>
+        </message>
+        <message>
+            <source>Protect</source>
+            <translation>संरक्षित करा</translation>
+        </message>
+        <message>
+            <source>Sheets</source>
+            <translation>पत्रके</translation>
+        </message>
+        <message>
+            <source>Sheet</source>
+            <translation>पत्रक</translation>
+        </message>
+        <message>
+            <source>Chart format</source>
+            <translation>चार्ट स्वरूप</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>रीसेट करा</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>स्लाइड्स</translation>
+        </message>
+        <message>
+            <source>Slide show</source>
+            <translation>स्लाइड शो</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>चित्रे</translation>
+        </message>
+        <message>
+            <source>Media</source>
+            <translation>मीडिया</translation>
+        </message>
+        <message>
+            <source>Slide master</source>
+            <translation>स्लाइड मास्टर</translation>
+        </message>
+        <message>
+            <source>Slide</source>
+            <translation>स्लाइड</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>पार्श्वभूमी</translation>
+        </message>
+        <message>
+            <source>Design</source>
+            <translation>डिझाइन</translation>
+        </message>
+        <message>
+            <source>Transition to this slide</source>
+            <translation>या स्लाइडवर संक्रमण</translation>
+        </message>
+        <message>
+            <source>Timing</source>
+            <translation>वेळ</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>पूर्वावलोकन</translation>
+        </message>
+        <message>
+            <source>Transitions</source>
+            <translation>संक्रमणे</translation>
+        </message>
+        <message>
+            <source>Animation</source>
+            <translation>अॅनिमेशन</translation>
+        </message>
+        <message>
+            <source>More</source>
+            <translation>अधिक</translation>
+        </message>
+        <message>
+            <source>Animations</source>
+            <translation>अॅनिमेशन्स</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>प्रारंभ</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>सेटअप</translation>
+        </message>
+        <message>
+            <source>Master views</source>
+            <translation>मास्टर दृश्ये</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>रंग</translation>
+        </message>
+        <message>
+            <source>Merge shapes</source>
+            <translation>आकृत्या विलीन करा</translation>
         </message>
     </context>
     <context>

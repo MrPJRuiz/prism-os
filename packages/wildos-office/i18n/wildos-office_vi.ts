@@ -29,6 +29,77 @@
         </message>
     </context>
     <context>
+        <name>FileMenu</name>
+        <message>
+            <source>New</source>
+            <translation>Mới</translation>
+        </message>
+        <message>
+            <source>Open…</source>
+            <translation>Mở…</translation>
+        </message>
+        <message>
+            <source>Recent</source>
+            <translation>Gần đây</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Lưu</translation>
+        </message>
+        <message>
+            <source>Save as…</source>
+            <translation>Lưu thành…</translation>
+        </message>
+        <message>
+            <source>Save a copy…</source>
+            <translation>Lưu bản sao…</translation>
+        </message>
+        <message>
+            <source>Export as PDF…</source>
+            <translation>Xuất dưới dạng PDF…</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>Xuất…</translation>
+        </message>
+        <message>
+            <source>Email as PDF…</source>
+            <translation>Gửi email dưới dạng PDF…</translation>
+        </message>
+        <message>
+            <source>Print preview</source>
+            <translation>Xem trước khi in</translation>
+        </message>
+        <message>
+            <source>Print…</source>
+            <translation>In…</translation>
+        </message>
+        <message>
+            <source>Properties…</source>
+            <translation>Thuộc tính…</translation>
+        </message>
+        <message>
+            <source>Digital signatures…</source>
+            <translation>Chữ ký số…</translation>
+        </message>
+        <message>
+            <source>Options…</source>
+            <translation>Tùy chọn…</translation>
+        </message>
+        <message>
+            <source>Help</source>
+            <translation>Trợ giúp</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Đóng</translation>
+        </message>
+        <message>
+            <source>Printer settings…</source>
+            <translation>Cài đặt máy in…</translation>
+        </message>
+    </context>
+    <context>
         <name>Main</name>
         <message>
             <source>Start</source>
@@ -360,6 +431,405 @@
         <message>
             <source>%1 has been moved or deleted.</source>
             <translation>%1 đã bị di chuyển hoặc xóa.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Ribbon</name>
+        <message>
+            <source>File</source>
+            <translation>Tệp</translation>
+        </message>
+        <message>
+            <source>Find a command</source>
+            <translation>Tìm lệnh</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>Hoàn tác</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>Bảng tạm</translation>
+        </message>
+        <message>
+            <source>Font</source>
+            <translation>Phông chữ</translation>
+        </message>
+        <message>
+            <source>Paragraph</source>
+            <translation>Đoạn văn</translation>
+        </message>
+        <message>
+            <source>Styles</source>
+            <translation>Kiểu</translation>
+        </message>
+        <message>
+            <source>Editing</source>
+            <translation>Chỉnh sửa</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Trang đầu</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Trang</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Bảng</translation>
+        </message>
+        <message>
+            <source>Illustrations</source>
+            <translation>Hình minh họa</translation>
+        </message>
+        <message>
+            <source>Links</source>
+            <translation>Liên kết</translation>
+        </message>
+        <message>
+            <source>Comments</source>
+            <translation>Chú thích</translation>
+        </message>
+        <message>
+            <source>Header and footer</source>
+            <translation>Đầu trang và chân trang</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Văn bản</translation>
+        </message>
+        <message>
+            <source>Symbols</source>
+            <translation>Ký hiệu</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>Chèn</translation>
+        </message>
+        <message>
+            <source>Page setup</source>
+            <translation>Thiết lập trang</translation>
+        </message>
+        <message>
+            <source>Breaks</source>
+            <translation>Ngắt</translation>
+        </message>
+        <message>
+            <source>Page</source>
+            <translation>Trang</translation>
+        </message>
+        <message>
+            <source>Arrange</source>
+            <translation>Sắp xếp</translation>
+        </message>
+        <message>
+            <source>Layout</source>
+            <translation>Bố trí</translation>
+        </message>
+        <message>
+            <source>Table of contents</source>
+            <translation>Mục lục</translation>
+        </message>
+        <message>
+            <source>Footnotes</source>
+            <translation>Cước chú</translation>
+        </message>
+        <message>
+            <source>Citations</source>
+            <translation>Trích dẫn</translation>
+        </message>
+        <message>
+            <source>Captions</source>
+            <translation>Chú thích ảnh</translation>
+        </message>
+        <message>
+            <source>Index</source>
+            <translation>Chỉ mục</translation>
+        </message>
+        <message>
+            <source>References</source>
+            <translation>Tham chiếu</translation>
+        </message>
+        <message>
+            <source>Proofing</source>
+            <translation>Soát lỗi</translation>
+        </message>
+        <message>
+            <source>Speech</source>
+            <translation>Giọng nói</translation>
+        </message>
+        <message>
+            <source>Language</source>
+            <translation>Ngôn ngữ</translation>
+        </message>
+        <message>
+            <source>Track changes</source>
+            <translation>Theo dõi thay đổi</translation>
+        </message>
+        <message>
+            <source>Changes</source>
+            <translation>Thay đổi</translation>
+        </message>
+        <message>
+            <source>Compare and protect</source>
+            <translation>So sánh và bảo vệ</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Xem lại</translation>
+        </message>
+        <message>
+            <source>Views</source>
+            <translation>Dạng xem</translation>
+        </message>
+        <message>
+            <source>Comments pane</source>
+            <translation>Ngăn chú thích</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>Hiện</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>Thu phóng</translation>
+        </message>
+        <message>
+            <source>Window</source>
+            <translation>Cửa sổ</translation>
+        </message>
+        <message>
+            <source>View</source>
+            <translation>Xem</translation>
+        </message>
+        <message>
+            <source>Table styles</source>
+            <translation>Kiểu bảng</translation>
+        </message>
+        <message>
+            <source>Borders</source>
+            <translation>Viền</translation>
+        </message>
+        <message>
+            <source>Table design</source>
+            <translation>Thiết kế bảng</translation>
+        </message>
+        <message>
+            <source>Table</source>
+            <translation>Bảng</translation>
+        </message>
+        <message>
+            <source>Rows and columns</source>
+            <translation>Hàng và cột</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>Gộp</translation>
+        </message>
+        <message>
+            <source>Cell size</source>
+            <translation>Kích cỡ ô</translation>
+        </message>
+        <message>
+            <source>Alignment</source>
+            <translation>Căn chỉnh</translation>
+        </message>
+        <message>
+            <source>Data</source>
+            <translation>Dữ liệu</translation>
+        </message>
+        <message>
+            <source>Table layout</source>
+            <translation>Bố trí bảng</translation>
+        </message>
+        <message>
+            <source>Adjust</source>
+            <translation>Điều chỉnh</translation>
+        </message>
+        <message>
+            <source>Border</source>
+            <translation>Viền</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>Xoay</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Kích cỡ</translation>
+        </message>
+        <message>
+            <source>Picture format</source>
+            <translation>Định dạng ảnh</translation>
+        </message>
+        <message>
+            <source>Insert shapes</source>
+            <translation>Chèn hình</translation>
+        </message>
+        <message>
+            <source>Shape styles</source>
+            <translation>Kiểu hình</translation>
+        </message>
+        <message>
+            <source>Group</source>
+            <translation>Nhóm</translation>
+        </message>
+        <message>
+            <source>Shape format</source>
+            <translation>Định dạng hình</translation>
+        </message>
+        <message>
+            <source>Object format</source>
+            <translation>Định dạng đối tượng</translation>
+        </message>
+        <message>
+            <source>Number</source>
+            <translation>Số</translation>
+        </message>
+        <message>
+            <source>Cells</source>
+            <translation>Ô</translation>
+        </message>
+        <message>
+            <source>Charts</source>
+            <translation>Biểu đồ</translation>
+        </message>
+        <message>
+            <source>Functions</source>
+            <translation>Hàm</translation>
+        </message>
+        <message>
+            <source>Page settings</source>
+            <translation>Cài đặt trang</translation>
+        </message>
+        <message>
+            <source>Print area</source>
+            <translation>Vùng in</translation>
+        </message>
+        <message>
+            <source>Sort and filter</source>
+            <translation>Sắp xếp và lọc</translation>
+        </message>
+        <message>
+            <source>Data tools</source>
+            <translation>Công cụ dữ liệu</translation>
+        </message>
+        <message>
+            <source>Outline</source>
+            <translation>Đại cương</translation>
+        </message>
+        <message>
+            <source>Analysis</source>
+            <translation>Phân tích</translation>
+        </message>
+        <message>
+            <source>Ranges</source>
+            <translation>Phạm vi</translation>
+        </message>
+        <message>
+            <source>Compare</source>
+            <translation>So sánh</translation>
+        </message>
+        <message>
+            <source>Protect</source>
+            <translation>Bảo vệ</translation>
+        </message>
+        <message>
+            <source>Sheets</source>
+            <translation>Trang tính</translation>
+        </message>
+        <message>
+            <source>Sheet</source>
+            <translation>Trang tính</translation>
+        </message>
+        <message>
+            <source>Chart format</source>
+            <translation>Định dạng biểu đồ</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>Đặt lại</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Trang chiếu</translation>
+        </message>
+        <message>
+            <source>Slide show</source>
+            <translation>Trình chiếu</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Ảnh</translation>
+        </message>
+        <message>
+            <source>Media</source>
+            <translation>Phương tiện</translation>
+        </message>
+        <message>
+            <source>Slide master</source>
+            <translation>Trang chiếu cái</translation>
+        </message>
+        <message>
+            <source>Slide</source>
+            <translation>Trang chiếu</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>Nền</translation>
+        </message>
+        <message>
+            <source>Design</source>
+            <translation>Thiết kế</translation>
+        </message>
+        <message>
+            <source>Transition to this slide</source>
+            <translation>Chuyển tiếp đến trang chiếu này</translation>
+        </message>
+        <message>
+            <source>Timing</source>
+            <translation>Thời gian</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>Xem trước</translation>
+        </message>
+        <message>
+            <source>Transitions</source>
+            <translation>Chuyển tiếp</translation>
+        </message>
+        <message>
+            <source>Animation</source>
+            <translation>Hoạt hình</translation>
+        </message>
+        <message>
+            <source>More</source>
+            <translation>Thêm</translation>
+        </message>
+        <message>
+            <source>Animations</source>
+            <translation>Hoạt hình</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>Bắt đầu trình chiếu</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Thiết lập</translation>
+        </message>
+        <message>
+            <source>Master views</source>
+            <translation>Dạng xem cái</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Màu</translation>
+        </message>
+        <message>
+            <source>Merge shapes</source>
+            <translation>Hợp nhất hình</translation>
         </message>
     </context>
     <context>

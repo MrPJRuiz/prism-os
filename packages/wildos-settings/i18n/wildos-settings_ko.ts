@@ -7321,6 +7321,14 @@
             <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
             <translation type="unfinished" />
         </message>
+        <message>
+            <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>History</name>
@@ -13461,10 +13469,6 @@
             <translation>위쪽</translation>
         </message>
         <message>
-            <source>Along the bottom of the screen like Windows, along the top, or upright on the left or right</source>
-            <translation>Windows처럼 화면 아래쪽, 위쪽, 또는 왼쪽이나 오른쪽에 세로로</translation>
-        </message>
-        <message>
             <source>Left</source>
             <comment>taskbar on the left edge of the screen</comment>
             <translation>왼쪽</translation>
@@ -13489,6 +13493,10 @@
         <message>
             <source>The font for menus, windows and text in every app</source>
             <translation>모든 앱의 메뉴, 창, 텍스트에 쓰이는 글꼴</translation>
+        </message>
+        <message>
+            <source>Along the bottom of the screen like Windows, or upright on the left or right</source>
+            <translation>Windows처럼 화면 아래쪽, 또는 왼쪽이나 오른쪽에 세로로</translation>
         </message>
     </context>
     <context>
@@ -24247,6 +24255,30 @@
         <message>
             <source>%1 was already running in Windows, in the background</source>
             <translation>%1이(가) Windows 백그라운드에서 이미 실행 중이었습니다</translation>
+        </message>
+        <message>
+            <source>Start Windows</source>
+            <translation>Windows 시작</translation>
+        </message>
+        <message>
+            <source>Windows starts when you open a Windows app, so the first one takes a little longer to open</source>
+            <translation>Windows 앱을 열 때 Windows가 시작되므로 첫 앱은 열리는 데 조금 더 오래 걸립니다</translation>
+        </message>
+        <message>
+            <source>Windows starts in the background after you sign in, so your first Windows app opens in seconds. Not on battery or when memory is short.</source>
+            <translation>로그인 후 Windows가 백그라운드에서 시작되므로 첫 Windows 앱이 몇 초 만에 열립니다. 배터리 사용 중이거나 메모리가 부족할 때는 시작하지 않습니다.</translation>
+        </message>
+        <message>
+            <source>With your PC</source>
+            <translation>PC와 함께</translation>
+        </message>
+        <message>
+            <source>When you open a Windows app</source>
+            <translation>Windows 앱을 열 때</translation>
+        </message>
+        <message>
+            <source>%1, activated</source>
+            <translation>%1, 정품 인증됨</translation>
         </message>
     </context>
     <context>

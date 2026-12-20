@@ -47,7 +47,7 @@ PlasmoidItem {
     }
 
     function openSettings(): void {
-        shell.connectSource("setsid -f wildos-settings --page arrange >/dev/null 2>&1 #" + Date.now());
+        WildOS.AppLauncher.start(arrange.fullRepresentationItem ?? arrange, "org.wildos.settings", ["wildos-settings", "--page", "arrange"]);
         expanded = false;
     }
 

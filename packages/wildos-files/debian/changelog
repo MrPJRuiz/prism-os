@@ -1,3 +1,29 @@
+wildos-files (0.1.71) trixie; urgency=medium
+
+  * A NAS or PC typed by its bare name, like \\nas, opens when it only
+    answers as nas.local, as most NAS boxes with NetBIOS turned off do
+    (#379).
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 15:10:17 +0000
+
+wildos-files (0.1.70) trixie; urgency=medium
+
+  * The DVD, CD and Blu-ray drive names and the "No disc" note are
+    translated into every language Files ships in (#360).
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 10:36:45 +0000
+
+wildos-files (0.1.69) trixie; urgency=medium
+
+  * A DVD, CD or Blu-ray drive shows under This computer even with no disc
+    in it, and Eject opens its tray (#360).
+  * Mapped network drives get thumbnails, and pictures in a shared folder
+    opened by its address do too (#354).
+  * Mapped network drives connect at start-up when the network takes a
+    moment to get its address, trying again for a minute (#354).
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 10:27:02 +0000
+
 wildos-files (0.1.68) trixie; urgency=medium
 
   * Desktop, Downloads, Documents, Pictures, Music and Videos are ordinary

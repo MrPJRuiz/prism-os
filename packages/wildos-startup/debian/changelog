@@ -1,3 +1,11 @@
+wildos-startup (0.1.4) trixie; urgency=medium
+
+  * The start-up manager's countdown holds at its full length until a
+    monitor that has just been switched to a new mode is showing the
+    picture, so all five seconds are seen (#348).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 22:41:25 +0000
+
 wildos-startup (0.1.3) trixie; urgency=medium
 
   * With NVIDIA's own driver, the disk password is asked on the start-up

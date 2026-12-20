@@ -61,6 +61,9 @@ FocusScope {
     readonly property bool holdSelection: menu.visible || backgroundArea.pressed
     property bool keyboardUsed: false
     property bool dragging: false
+    // The press that closes the menu can arrive just after the menu has
+    // gone, so it still counts as closing the menu for a moment.
+    property bool menuClosing: false
     property int dragAnchorRow: -1
     property point dragStart
     readonly property string dragToken: "wildos-desktop-" + Date.now() + "-" + Math.floor(Math.random() * 1e9)
@@ -705,6 +708,11 @@ FocusScope {
         cursorShape: Qt.ArrowCursor
 
         property point start
+        // Set only by a left press on the desktop itself. The press that
+        // closes the desktop's menu reached this area in the menu's own
+        // coordinates, so a band drew from the wrong corner, often from the
+        // top left of the screen across every icon (#352).
+        property bool bandArmed: false
         property bool banding: false
         property rect band
         // A touchpad sends many small steps; one notch of a wheel is 120.
@@ -723,17 +731,32 @@ FocusScope {
             }
         }
 
+        function stopBand() {
+            bandArmed = false;
+            if (banding) {
+                banding = false;
+                desktopModel.endRubberBand();
+            }
+        }
+
         onPressed: mouse => {
             view.takeFocus();
             view.pointerUsed();
+            stopBand();
             start = Qt.point(mouse.x, mouse.y);
-            banding = false;
-            if (mouse.button === Qt.LeftButton && !(mouse.modifiers & Qt.ControlModifier)) {
+            // As on Windows, a left click while the menu is open only closes
+            // the menu. The menu has already started closing by the time the
+            // press arrives, so its fade still counts as open.
+            if (mouse.button !== Qt.LeftButton || menu.visible || view.menuClosing) {
+                return;
+            }
+            bandArmed = mouse.x >= 0 && mouse.y >= 0 && mouse.x <= width && mouse.y <= height;
+            if (!(mouse.modifiers & Qt.ControlModifier)) {
                 desktopModel.clearSelection();
             }
         }
         onPositionChanged: mouse => {
-            if (!(mouse.buttons & Qt.LeftButton) || !view.iconsShown) {
+            if (!bandArmed || !(mouse.buttons & Qt.LeftButton) || !view.iconsShown) {
                 return;
             }
             if (!banding && Math.abs(mouse.x - start.x) + Math.abs(mouse.y - start.y) >= Qt.styleHints.startDragDistance) {
@@ -747,14 +770,13 @@ FocusScope {
                 desktopModel.updateRubberBand(Qt.rect(x - icons.x, y - icons.y, band.width, band.height));
             }
         }
-        onReleased: {
-            if (banding) {
-                banding = false;
-                desktopModel.endRubberBand();
-            }
-        }
+        onReleased: stopBand()
+        // A press taken over elsewhere, such as by the menu opening, left the
+        // band drawn on screen and the selection stuck half way.
+        onCanceled: stopBand()
         onClicked: mouse => {
             if (mouse.button === Qt.RightButton) {
+                stopBand();
                 view.openDesktopMenu(mouse.x, mouse.y);
             }
         }
@@ -815,7 +837,17 @@ FocusScope {
         leftMargin: view.area.x + 6
         rightMargin: view.width - view.area.x - view.area.width + 6
         bottomMargin: view.height - view.area.y - view.area.height + 6
+        onAboutToHide: {
+            view.menuClosing = true;
+            menuClosingTimer.restart();
+        }
         onClosed: view.forceActiveFocus()
+    }
+
+    Timer {
+        id: menuClosingTimer
+        interval: 150
+        onTriggered: view.menuClosing = false
     }
 
     Connections {

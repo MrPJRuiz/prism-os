@@ -10,6 +10,7 @@
 #include <QTemporaryDir>
 #include <QTimer>
 #include <QTest>
+#include <unistd.h>
 
 // Answers as a person would: Replace every clash, Skip every failure.
 class Answers : public KIO::AskUserActionInterface

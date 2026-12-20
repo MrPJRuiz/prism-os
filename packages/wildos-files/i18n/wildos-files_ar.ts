@@ -577,6 +577,22 @@
             <source>Add the name of the shared folder too, such as \\%1\Media</source>
             <translation>أضف اسم المجلد المشترك أيضًا، مثل \\%1\Media</translation>
         </message>
+        <message>
+            <source>Blu-ray drive</source>
+            <translation>محرك أقراص Blu-ray</translation>
+        </message>
+        <message>
+            <source>DVD drive</source>
+            <translation>محرك أقراص DVD</translation>
+        </message>
+        <message>
+            <source>CD drive</source>
+            <translation>محرك أقراص CD</translation>
+        </message>
+        <message>
+            <source>There's no disc in this drive. Put one in and it opens here.</source>
+            <translation>لا يوجد قرص في محرك الأقراص هذا. أدخل قرصًا وسيُفتح هنا.</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -2218,6 +2234,10 @@
         <message>
             <source>Date unknown</source>
             <translation>تاريخ غير معروف</translation>
+        </message>
+        <message>
+            <source>No disc</source>
+            <translation>لا يوجد قرص</translation>
         </message>
     </context>
     <context>

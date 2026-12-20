@@ -577,6 +577,22 @@
             <source>Add the name of the shared folder too, such as \\%1\Media</source>
             <translation>Pievienojiet arī koplietotās mapes nosaukumu, piemēram, \\%1\Media</translation>
         </message>
+        <message>
+            <source>Blu-ray drive</source>
+            <translation>Blu-ray diskdzinis</translation>
+        </message>
+        <message>
+            <source>DVD drive</source>
+            <translation>DVD diskdzinis</translation>
+        </message>
+        <message>
+            <source>CD drive</source>
+            <translation>CD diskdzinis</translation>
+        </message>
+        <message>
+            <source>There's no disc in this drive. Put one in and it opens here.</source>
+            <translation>Šajā diskdzinī nav diska. Ievietojiet disku, un tas tiks atvērts šeit.</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -2209,6 +2225,10 @@
         <message>
             <source>Date unknown</source>
             <translation>Datums nav zināms</translation>
+        </message>
+        <message>
+            <source>No disc</source>
+            <translation>Nav diska</translation>
         </message>
     </context>
     <context>

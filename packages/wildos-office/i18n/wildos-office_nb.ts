@@ -29,6 +29,77 @@
         </message>
     </context>
     <context>
+        <name>FileMenu</name>
+        <message>
+            <source>New</source>
+            <translation>Ny</translation>
+        </message>
+        <message>
+            <source>Open…</source>
+            <translation>Åpne…</translation>
+        </message>
+        <message>
+            <source>Recent</source>
+            <translation>Nylige</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Lagre</translation>
+        </message>
+        <message>
+            <source>Save as…</source>
+            <translation>Lagre som…</translation>
+        </message>
+        <message>
+            <source>Save a copy…</source>
+            <translation>Lagre en kopi…</translation>
+        </message>
+        <message>
+            <source>Export as PDF…</source>
+            <translation>Eksporter som PDF…</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>Eksporter…</translation>
+        </message>
+        <message>
+            <source>Email as PDF…</source>
+            <translation>Send som PDF…</translation>
+        </message>
+        <message>
+            <source>Print preview</source>
+            <translation>Forhåndsvisning av utskrift</translation>
+        </message>
+        <message>
+            <source>Print…</source>
+            <translation>Skriv ut…</translation>
+        </message>
+        <message>
+            <source>Properties…</source>
+            <translation>Egenskaper…</translation>
+        </message>
+        <message>
+            <source>Digital signatures…</source>
+            <translation>Digitale signaturer…</translation>
+        </message>
+        <message>
+            <source>Options…</source>
+            <translation>Alternativer…</translation>
+        </message>
+        <message>
+            <source>Help</source>
+            <translation>Hjelp</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Lukk</translation>
+        </message>
+        <message>
+            <source>Printer settings…</source>
+            <translation>Skriverinnstillinger…</translation>
+        </message>
+    </context>
+    <context>
         <name>Main</name>
         <message>
             <source>Start</source>
@@ -360,6 +431,405 @@
         <message>
             <source>The quarter's figures in a table and chart, what went well and the plan for next.</source>
             <translation>Kvartalets tall i en tabell og et diagram, hva som gikk bra og planen for neste.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Ribbon</name>
+        <message>
+            <source>File</source>
+            <translation>Fil</translation>
+        </message>
+        <message>
+            <source>Find a command</source>
+            <translation>Søk etter en kommando</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>Angre</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>Utklippstavle</translation>
+        </message>
+        <message>
+            <source>Font</source>
+            <translation>Skrift</translation>
+        </message>
+        <message>
+            <source>Paragraph</source>
+            <translation>Avsnitt</translation>
+        </message>
+        <message>
+            <source>Styles</source>
+            <translation>Stiler</translation>
+        </message>
+        <message>
+            <source>Editing</source>
+            <translation>Redigering</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Hjem</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Sider</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Tabeller</translation>
+        </message>
+        <message>
+            <source>Illustrations</source>
+            <translation>Illustrasjoner</translation>
+        </message>
+        <message>
+            <source>Links</source>
+            <translation>Koblinger</translation>
+        </message>
+        <message>
+            <source>Comments</source>
+            <translation>Merknader</translation>
+        </message>
+        <message>
+            <source>Header and footer</source>
+            <translation>Topptekst og bunntekst</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Tekst</translation>
+        </message>
+        <message>
+            <source>Symbols</source>
+            <translation>Symboler</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>Sett inn</translation>
+        </message>
+        <message>
+            <source>Page setup</source>
+            <translation>Utskriftsformat</translation>
+        </message>
+        <message>
+            <source>Breaks</source>
+            <translation>Skift</translation>
+        </message>
+        <message>
+            <source>Page</source>
+            <translation>Side</translation>
+        </message>
+        <message>
+            <source>Arrange</source>
+            <translation>Ordne</translation>
+        </message>
+        <message>
+            <source>Layout</source>
+            <translation>Oppsett</translation>
+        </message>
+        <message>
+            <source>Table of contents</source>
+            <translation>Innholdsfortegnelse</translation>
+        </message>
+        <message>
+            <source>Footnotes</source>
+            <translation>Fotnoter</translation>
+        </message>
+        <message>
+            <source>Citations</source>
+            <translation>Sitater</translation>
+        </message>
+        <message>
+            <source>Captions</source>
+            <translation>Bildetekster</translation>
+        </message>
+        <message>
+            <source>Index</source>
+            <translation>Register</translation>
+        </message>
+        <message>
+            <source>References</source>
+            <translation>Referanser</translation>
+        </message>
+        <message>
+            <source>Proofing</source>
+            <translation>Korrektur</translation>
+        </message>
+        <message>
+            <source>Speech</source>
+            <translation>Tale</translation>
+        </message>
+        <message>
+            <source>Language</source>
+            <translation>Språk</translation>
+        </message>
+        <message>
+            <source>Track changes</source>
+            <translation>Spor endringer</translation>
+        </message>
+        <message>
+            <source>Changes</source>
+            <translation>Endringer</translation>
+        </message>
+        <message>
+            <source>Compare and protect</source>
+            <translation>Sammenlign og beskytt</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Se gjennom</translation>
+        </message>
+        <message>
+            <source>Views</source>
+            <translation>Visninger</translation>
+        </message>
+        <message>
+            <source>Comments pane</source>
+            <translation>Merknadsrute</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>Vis</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>Zoom</translation>
+        </message>
+        <message>
+            <source>Window</source>
+            <translation>Vindu</translation>
+        </message>
+        <message>
+            <source>View</source>
+            <translation>Visning</translation>
+        </message>
+        <message>
+            <source>Table styles</source>
+            <translation>Tabellstiler</translation>
+        </message>
+        <message>
+            <source>Borders</source>
+            <translation>Kantlinjer</translation>
+        </message>
+        <message>
+            <source>Table design</source>
+            <translation>Tabellutforming</translation>
+        </message>
+        <message>
+            <source>Table</source>
+            <translation>Tabell</translation>
+        </message>
+        <message>
+            <source>Rows and columns</source>
+            <translation>Rader og kolonner</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>Slå sammen</translation>
+        </message>
+        <message>
+            <source>Cell size</source>
+            <translation>Cellestørrelse</translation>
+        </message>
+        <message>
+            <source>Alignment</source>
+            <translation>Justering</translation>
+        </message>
+        <message>
+            <source>Data</source>
+            <translation>Data</translation>
+        </message>
+        <message>
+            <source>Table layout</source>
+            <translation>Tabelloppsett</translation>
+        </message>
+        <message>
+            <source>Adjust</source>
+            <translation>Juster</translation>
+        </message>
+        <message>
+            <source>Border</source>
+            <translation>Kantlinje</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>Roter</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Størrelse</translation>
+        </message>
+        <message>
+            <source>Picture format</source>
+            <translation>Bildeformat</translation>
+        </message>
+        <message>
+            <source>Insert shapes</source>
+            <translation>Sett inn figurer</translation>
+        </message>
+        <message>
+            <source>Shape styles</source>
+            <translation>Figurstiler</translation>
+        </message>
+        <message>
+            <source>Group</source>
+            <translation>Grupper</translation>
+        </message>
+        <message>
+            <source>Shape format</source>
+            <translation>Figurformat</translation>
+        </message>
+        <message>
+            <source>Object format</source>
+            <translation>Objektformat</translation>
+        </message>
+        <message>
+            <source>Number</source>
+            <translation>Tall</translation>
+        </message>
+        <message>
+            <source>Cells</source>
+            <translation>Celler</translation>
+        </message>
+        <message>
+            <source>Charts</source>
+            <translation>Diagrammer</translation>
+        </message>
+        <message>
+            <source>Functions</source>
+            <translation>Funksjoner</translation>
+        </message>
+        <message>
+            <source>Page settings</source>
+            <translation>Sideinnstillinger</translation>
+        </message>
+        <message>
+            <source>Print area</source>
+            <translation>Utskriftsområde</translation>
+        </message>
+        <message>
+            <source>Sort and filter</source>
+            <translation>Sorter og filtrer</translation>
+        </message>
+        <message>
+            <source>Data tools</source>
+            <translation>Dataverktøy</translation>
+        </message>
+        <message>
+            <source>Outline</source>
+            <translation>Disposisjon</translation>
+        </message>
+        <message>
+            <source>Analysis</source>
+            <translation>Analyse</translation>
+        </message>
+        <message>
+            <source>Ranges</source>
+            <translation>Områder</translation>
+        </message>
+        <message>
+            <source>Compare</source>
+            <translation>Sammenlign</translation>
+        </message>
+        <message>
+            <source>Protect</source>
+            <translation>Beskytt</translation>
+        </message>
+        <message>
+            <source>Sheets</source>
+            <translation>Ark</translation>
+        </message>
+        <message>
+            <source>Sheet</source>
+            <translation>Ark</translation>
+        </message>
+        <message>
+            <source>Chart format</source>
+            <translation>Diagramformat</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>Tilbakestill</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Lysbilder</translation>
+        </message>
+        <message>
+            <source>Slide show</source>
+            <translation>Lysbildefremvisning</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Bilder</translation>
+        </message>
+        <message>
+            <source>Media</source>
+            <translation>Medier</translation>
+        </message>
+        <message>
+            <source>Slide master</source>
+            <translation>Lysbildemal</translation>
+        </message>
+        <message>
+            <source>Slide</source>
+            <translation>Lysbilde</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>Bakgrunn</translation>
+        </message>
+        <message>
+            <source>Design</source>
+            <translation>Utforming</translation>
+        </message>
+        <message>
+            <source>Transition to this slide</source>
+            <translation>Overgang til dette lysbildet</translation>
+        </message>
+        <message>
+            <source>Timing</source>
+            <translation>Tidsinnstilling</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>Forhåndsvisning</translation>
+        </message>
+        <message>
+            <source>Transitions</source>
+            <translation>Overganger</translation>
+        </message>
+        <message>
+            <source>Animation</source>
+            <translation>Animasjon</translation>
+        </message>
+        <message>
+            <source>More</source>
+            <translation>Mer</translation>
+        </message>
+        <message>
+            <source>Animations</source>
+            <translation>Animasjoner</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>Start</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Konfigurer</translation>
+        </message>
+        <message>
+            <source>Master views</source>
+            <translation>Malvisninger</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Farge</translation>
+        </message>
+        <message>
+            <source>Merge shapes</source>
+            <translation>Slå sammen figurer</translation>
         </message>
     </context>
     <context>

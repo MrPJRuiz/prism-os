@@ -29,6 +29,77 @@
         </message>
     </context>
     <context>
+        <name>FileMenu</name>
+        <message>
+            <source>New</source>
+            <translation>Naujas</translation>
+        </message>
+        <message>
+            <source>Open…</source>
+            <translation>Atidaryti…</translation>
+        </message>
+        <message>
+            <source>Recent</source>
+            <translation>Naujausi</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Įrašyti</translation>
+        </message>
+        <message>
+            <source>Save as…</source>
+            <translation>Įrašyti kaip…</translation>
+        </message>
+        <message>
+            <source>Save a copy…</source>
+            <translation>Įrašyti kopiją…</translation>
+        </message>
+        <message>
+            <source>Export as PDF…</source>
+            <translation>Eksportuoti kaip PDF…</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>Eksportuoti…</translation>
+        </message>
+        <message>
+            <source>Email as PDF…</source>
+            <translation>Siųsti el. paštu kaip PDF…</translation>
+        </message>
+        <message>
+            <source>Print preview</source>
+            <translation>Spaudinio peržiūra</translation>
+        </message>
+        <message>
+            <source>Print…</source>
+            <translation>Spausdinti…</translation>
+        </message>
+        <message>
+            <source>Properties…</source>
+            <translation>Ypatybės…</translation>
+        </message>
+        <message>
+            <source>Digital signatures…</source>
+            <translation>Skaitmeniniai parašai…</translation>
+        </message>
+        <message>
+            <source>Options…</source>
+            <translation>Parinktys…</translation>
+        </message>
+        <message>
+            <source>Help</source>
+            <translation>Žinynas</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Uždaryti</translation>
+        </message>
+        <message>
+            <source>Printer settings…</source>
+            <translation>Spausdintuvo parametrai…</translation>
+        </message>
+    </context>
+    <context>
         <name>Main</name>
         <message>
             <source>Start</source>
@@ -360,6 +431,405 @@
         <message>
             <source>The quarter's figures in a table and chart, what went well and the plan for next.</source>
             <translation>Ketvirčio skaičiai lentelėje ir diagramoje, kas pavyko ir kito ketvirčio planas.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Ribbon</name>
+        <message>
+            <source>File</source>
+            <translation>Failas</translation>
+        </message>
+        <message>
+            <source>Find a command</source>
+            <translation>Ieškoti komandos</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>Anuliuoti</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>Mainų sritis</translation>
+        </message>
+        <message>
+            <source>Font</source>
+            <translation>Šriftas</translation>
+        </message>
+        <message>
+            <source>Paragraph</source>
+            <translation>Pastraipa</translation>
+        </message>
+        <message>
+            <source>Styles</source>
+            <translation>Stiliai</translation>
+        </message>
+        <message>
+            <source>Editing</source>
+            <translation>Redagavimas</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Pradžia</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Puslapiai</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Lentelės</translation>
+        </message>
+        <message>
+            <source>Illustrations</source>
+            <translation>Iliustracijos</translation>
+        </message>
+        <message>
+            <source>Links</source>
+            <translation>Saitai</translation>
+        </message>
+        <message>
+            <source>Comments</source>
+            <translation>Komentarai</translation>
+        </message>
+        <message>
+            <source>Header and footer</source>
+            <translation>Antraštė ir poraštė</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Tekstas</translation>
+        </message>
+        <message>
+            <source>Symbols</source>
+            <translation>Simboliai</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>Įterpimas</translation>
+        </message>
+        <message>
+            <source>Page setup</source>
+            <translation>Puslapio sąranka</translation>
+        </message>
+        <message>
+            <source>Breaks</source>
+            <translation>Lūžiai</translation>
+        </message>
+        <message>
+            <source>Page</source>
+            <translation>Puslapis</translation>
+        </message>
+        <message>
+            <source>Arrange</source>
+            <translation>Išdėstymas</translation>
+        </message>
+        <message>
+            <source>Layout</source>
+            <translation>Maketas</translation>
+        </message>
+        <message>
+            <source>Table of contents</source>
+            <translation>Turinys</translation>
+        </message>
+        <message>
+            <source>Footnotes</source>
+            <translation>Išnašos</translation>
+        </message>
+        <message>
+            <source>Citations</source>
+            <translation>Citatos</translation>
+        </message>
+        <message>
+            <source>Captions</source>
+            <translation>Pavadinimai</translation>
+        </message>
+        <message>
+            <source>Index</source>
+            <translation>Rodyklė</translation>
+        </message>
+        <message>
+            <source>References</source>
+            <translation>Nuorodos</translation>
+        </message>
+        <message>
+            <source>Proofing</source>
+            <translation>Tikrinimas</translation>
+        </message>
+        <message>
+            <source>Speech</source>
+            <translation>Skaitymas balsu</translation>
+        </message>
+        <message>
+            <source>Language</source>
+            <translation>Kalba</translation>
+        </message>
+        <message>
+            <source>Track changes</source>
+            <translation>Keitimų sekimas</translation>
+        </message>
+        <message>
+            <source>Changes</source>
+            <translation>Keitimai</translation>
+        </message>
+        <message>
+            <source>Compare and protect</source>
+            <translation>Lyginti ir apsaugoti</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Peržiūra</translation>
+        </message>
+        <message>
+            <source>Views</source>
+            <translation>Rodiniai</translation>
+        </message>
+        <message>
+            <source>Comments pane</source>
+            <translation>Komentarų sritis</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>Rodyti</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>Mastelis</translation>
+        </message>
+        <message>
+            <source>Window</source>
+            <translation>Langas</translation>
+        </message>
+        <message>
+            <source>View</source>
+            <translation>Rodinys</translation>
+        </message>
+        <message>
+            <source>Table styles</source>
+            <translation>Lentelės stiliai</translation>
+        </message>
+        <message>
+            <source>Borders</source>
+            <translation>Kraštinės</translation>
+        </message>
+        <message>
+            <source>Table design</source>
+            <translation>Lentelės dizainas</translation>
+        </message>
+        <message>
+            <source>Table</source>
+            <translation>Lentelė</translation>
+        </message>
+        <message>
+            <source>Rows and columns</source>
+            <translation>Eilutės ir stulpeliai</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>Sulieti</translation>
+        </message>
+        <message>
+            <source>Cell size</source>
+            <translation>Langelio dydis</translation>
+        </message>
+        <message>
+            <source>Alignment</source>
+            <translation>Lygiuotė</translation>
+        </message>
+        <message>
+            <source>Data</source>
+            <translation>Duomenys</translation>
+        </message>
+        <message>
+            <source>Table layout</source>
+            <translation>Lentelės maketas</translation>
+        </message>
+        <message>
+            <source>Adjust</source>
+            <translation>Koreguoti</translation>
+        </message>
+        <message>
+            <source>Border</source>
+            <translation>Kraštinė</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>Pasukimas</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Dydis</translation>
+        </message>
+        <message>
+            <source>Picture format</source>
+            <translation>Paveikslėlio formatas</translation>
+        </message>
+        <message>
+            <source>Insert shapes</source>
+            <translation>Įterpti figūras</translation>
+        </message>
+        <message>
+            <source>Shape styles</source>
+            <translation>Figūrų stiliai</translation>
+        </message>
+        <message>
+            <source>Group</source>
+            <translation>Grupuoti</translation>
+        </message>
+        <message>
+            <source>Shape format</source>
+            <translation>Figūros formatas</translation>
+        </message>
+        <message>
+            <source>Object format</source>
+            <translation>Objekto formatas</translation>
+        </message>
+        <message>
+            <source>Number</source>
+            <translation>Skaičius</translation>
+        </message>
+        <message>
+            <source>Cells</source>
+            <translation>Langeliai</translation>
+        </message>
+        <message>
+            <source>Charts</source>
+            <translation>Diagramos</translation>
+        </message>
+        <message>
+            <source>Functions</source>
+            <translation>Funkcijos</translation>
+        </message>
+        <message>
+            <source>Page settings</source>
+            <translation>Puslapio parametrai</translation>
+        </message>
+        <message>
+            <source>Print area</source>
+            <translation>Spausdinimo sritis</translation>
+        </message>
+        <message>
+            <source>Sort and filter</source>
+            <translation>Rikiavimas ir filtravimas</translation>
+        </message>
+        <message>
+            <source>Data tools</source>
+            <translation>Duomenų įrankiai</translation>
+        </message>
+        <message>
+            <source>Outline</source>
+            <translation>Struktūra</translation>
+        </message>
+        <message>
+            <source>Analysis</source>
+            <translation>Analizė</translation>
+        </message>
+        <message>
+            <source>Ranges</source>
+            <translation>Diapazonai</translation>
+        </message>
+        <message>
+            <source>Compare</source>
+            <translation>Lyginti</translation>
+        </message>
+        <message>
+            <source>Protect</source>
+            <translation>Apsaugoti</translation>
+        </message>
+        <message>
+            <source>Sheets</source>
+            <translation>Lapai</translation>
+        </message>
+        <message>
+            <source>Sheet</source>
+            <translation>Lapas</translation>
+        </message>
+        <message>
+            <source>Chart format</source>
+            <translation>Diagramos formatas</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>Atkurti</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Skaidrės</translation>
+        </message>
+        <message>
+            <source>Slide show</source>
+            <translation>Skaidrių demonstravimas</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Paveikslėliai</translation>
+        </message>
+        <message>
+            <source>Media</source>
+            <translation>Medija</translation>
+        </message>
+        <message>
+            <source>Slide master</source>
+            <translation>Skaidrių šablonas</translation>
+        </message>
+        <message>
+            <source>Slide</source>
+            <translation>Skaidrė</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>Fonas</translation>
+        </message>
+        <message>
+            <source>Design</source>
+            <translation>Dizainas</translation>
+        </message>
+        <message>
+            <source>Transition to this slide</source>
+            <translation>Perėjimas į šią skaidrę</translation>
+        </message>
+        <message>
+            <source>Timing</source>
+            <translation>Laikas</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>Peržiūra</translation>
+        </message>
+        <message>
+            <source>Transitions</source>
+            <translation>Perėjimai</translation>
+        </message>
+        <message>
+            <source>Animation</source>
+            <translation>Animacija</translation>
+        </message>
+        <message>
+            <source>More</source>
+            <translation>Daugiau</translation>
+        </message>
+        <message>
+            <source>Animations</source>
+            <translation>Animacijos</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>Pradėti</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Sąranka</translation>
+        </message>
+        <message>
+            <source>Master views</source>
+            <translation>Šablonų rodiniai</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Spalva</translation>
+        </message>
+        <message>
+            <source>Merge shapes</source>
+            <translation>Sulieti figūras</translation>
         </message>
     </context>
     <context>

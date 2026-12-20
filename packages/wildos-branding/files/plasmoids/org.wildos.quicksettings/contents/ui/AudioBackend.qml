@@ -29,6 +29,23 @@ QtObject {
         }
     }
 
+    // The output that is playing now is not always the one picked: with the
+    // picked one unplugged, PipeWire plays through the next best until it
+    // is back. plasma-pa does nothing when asked to make the current output
+    // the default, so picking it again would not keep it (#355); wpctl
+    // records it as the one picked.
+    readonly property P5Support.DataSource pinner: P5Support.DataSource {
+        engine: "executable"
+        onNewData: source => disconnectSource(source)
+    }
+
+    function pin(device: var): void {
+        const id = parseInt((device.properties || {})["object.id"]);
+        if (id >= 0) {
+            pinner.connectSource("wpctl set-default " + id);
+        }
+    }
+
     readonly property P5Support.DataSource globalMuteCheck: P5Support.DataSource {
         engine: "executable"
         onNewData: (source, data) => {
@@ -136,6 +153,10 @@ QtObject {
     // Plays through an output; one on another profile switches its card
     // over first, keeping the microphone and preferring stereo.
     function choose(output: var): void {
+        if (output.device && output.device.default) {
+            pin(output.device);
+            return;
+        }
         if (output.device) {
             output.device.default = true;
             return;

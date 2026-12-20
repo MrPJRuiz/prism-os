@@ -577,6 +577,22 @@
             <source>Add the name of the shared folder too, such as \\%1\Media</source>
             <translation>Dodaj też nazwę folderu udostępnionego, na przykład \\%1\Media</translation>
         </message>
+        <message>
+            <source>Blu-ray drive</source>
+            <translation>Napęd Blu-ray</translation>
+        </message>
+        <message>
+            <source>DVD drive</source>
+            <translation>Napęd DVD</translation>
+        </message>
+        <message>
+            <source>CD drive</source>
+            <translation>Napęd CD</translation>
+        </message>
+        <message>
+            <source>There's no disc in this drive. Put one in and it opens here.</source>
+            <translation>W tym napędzie nie ma płyty. Włóż płytę, a otworzy się tutaj.</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -2209,6 +2225,10 @@
         <message>
             <source>Date unknown</source>
             <translation>Data nieznana</translation>
+        </message>
+        <message>
+            <source>No disc</source>
+            <translation>Brak płyty</translation>
         </message>
     </context>
     <context>

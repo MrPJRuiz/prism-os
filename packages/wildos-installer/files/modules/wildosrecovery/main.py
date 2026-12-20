@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Adds the recovery key from the Encryption page to every encrypted
-partition, as a second LUKS key slot beside the disk password.
+"""Adds the recovery key from the Encryption page to the encrypted
+partitions this install made, as a second LUKS key slot beside the disk
+password.
 
 The key comes from global storage (wildosRecoveryKey, scrambled the way
 Calamares scrambles the disk password). It goes to cryptsetup in a file
@@ -26,13 +27,22 @@ def pretty_name():
 
 
 def encrypted_devices(partitions):
-    """Every partition with a LUKS container, by its file system name.
+    """The LUKS partitions this install formatted and will use.
 
-    Not by luksMapperName: that is only filled in once the container is
-    open, which the partition jobs do not always leave it.
+    Global storage lists every partition on every disk, including encrypted
+    ones from other systems or earlier attempts. Their passwords are not the
+    one typed here, so trying them fails the whole install (#367). Only
+    partitions the installer formatted ("claimed") and gave a mount point
+    belong to the new system.
+
+    Matched by file system name rather than luksMapperName: that is only
+    filled in once the container is open, which the partition jobs do not
+    always leave it.
     """
     devices = []
     for p in partitions or []:
+        if not p.get("claimed") or not p.get("mountPoint"):
+            continue
         if str(p.get("fsName", "")).lower().startswith("luks") or p.get("luksUuid"):
             if p.get("device") and p["device"] not in devices:
                 devices.append(p["device"])

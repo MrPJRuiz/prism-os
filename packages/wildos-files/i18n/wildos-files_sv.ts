@@ -577,6 +577,22 @@
             <source>Add the name of the shared folder too, such as \\%1\Media</source>
             <translation>Lägg också till namnet på den delade mappen, till exempel \\%1\Media</translation>
         </message>
+        <message>
+            <source>Blu-ray drive</source>
+            <translation>Blu-ray-enhet</translation>
+        </message>
+        <message>
+            <source>DVD drive</source>
+            <translation>Dvd-enhet</translation>
+        </message>
+        <message>
+            <source>CD drive</source>
+            <translation>Cd-enhet</translation>
+        </message>
+        <message>
+            <source>There's no disc in this drive. Put one in and it opens here.</source>
+            <translation>Det finns ingen skiva i den här enheten. Sätt i en så öppnas den här.</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -2206,6 +2222,10 @@
         <message>
             <source>Date unknown</source>
             <translation>Okänt datum</translation>
+        </message>
+        <message>
+            <source>No disc</source>
+            <translation>Ingen skiva</translation>
         </message>
     </context>
     <context>

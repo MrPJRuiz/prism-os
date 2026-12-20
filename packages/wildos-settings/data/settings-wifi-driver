@@ -1,9 +1,13 @@
 #!/bin/sh
 # Broadcom's own Wi-Fi driver (wl, Debian's broadcom-sta-dkms) for the many
 # Broadcom chips the open drivers Wild OS ships don't cover (BCM4360, 4352,
-# 43142, 4313 and others): without it such a PC has no Wi-Fi at all. For
-# Settings > Network and internet. Runs as root through pkexec
-# (org.wildos.settings.wifi-driver).
+# 43142, 4313 and others): without it such a PC has no Wi-Fi at all. Older
+# chips the open b43 and b43legacy drivers do cover (BCM4306, 4311, 4312,
+# 4318, 4321, 4331 and others, mostly laptops from before 2013) only lack
+# Broadcom's firmware, which nobody may ship: Debian's installer packages
+# download it and cut it out, and the open driver then starts with no
+# restart. Those are tried first. For Settings > Network and internet. Runs
+# as root through pkexec (org.wildos.settings.wifi-driver).
 #
 #   check    exit 0 when this PC has a Broadcom Wi-Fi chip with no driver,
 #            1 when not
@@ -48,8 +52,8 @@ secure_boot() {
 # A Broadcom network controller (vendor 14e4, class 0280) that no driver
 # has taken, on a PC with no working Wi-Fi. wl claims every chip of that
 # class; those the open drivers handle already have one bound or, behind
-# the bcma bridge, already make a Wi-Fi interface, so they are never
-# offered this.
+# the ssb or bcma bridge, already make a Wi-Fi interface, so they are never
+# offered this. The ssb bridge binds as b43-pci-bridge.
 chip() {
     if [ -n "$(ls /sys/class/ieee80211 2>/dev/null)" ]; then
         return 1
@@ -62,10 +66,50 @@ chip() {
         esac
         driver=$(basename "$(readlink "$dev/driver" 2>/dev/null)" 2>/dev/null || true)
         case $driver in
-        "" | bcma-pci-bridge | ssb) echo "$dev"; return 0 ;;
+        "" | bcma-pci-bridge | b43-pci-bridge | ssb) echo "$dev"; return 0 ;;
         esac
     done
     return 1
+}
+
+# The open driver that took the chip's Wi-Fi core and is waiting for its
+# firmware: b43 or b43legacy. They only make a Wi-Fi interface once the
+# firmware loads, so one bound with no interface is one without it.
+open_driver() {
+    for driver in b43 b43legacy; do
+        for core in /sys/bus/ssb/drivers/$driver/*:* /sys/bus/bcma/drivers/$driver/*:*; do
+            if [ -e "$core" ]; then
+                echo "$driver"
+                return 0
+            fi
+        done
+    done
+    return 1
+}
+
+wifi_up() {
+    for _ in 1 2 3 4 5 6 7 8 9 10; do
+        [ -n "$(ls /sys/class/ieee80211 2>/dev/null)" ] && return 0
+        sleep 1
+    done
+    return 1
+}
+
+# Debian's firmware-b43-installer and firmware-b43legacy-installer fetch
+# Broadcom's driver from the internet while they install and cut the
+# firmware out of it. Then the open driver is loaded again to pick it up.
+open_firmware() {
+    driver=$1
+    step "Downloading the Wi-Fi firmware"
+    run $APT install --no-install-recommends "firmware-$driver-installer" || { log "install: firmware-$driver-installer did not install"; return 1; }
+    if ! ls /usr/lib/firmware/"$driver"/ucode*.fw >/dev/null 2>&1; then
+        log "install: firmware-$driver-installer left no firmware, this chip isn't one it knows"
+        return 1
+    fi
+    step "Starting Wi-Fi"
+    modprobe -r "$driver" >/dev/null 2>&1 || true
+    run modprobe "$driver" || true
+    wifi_up
 }
 
 mkdir -p "$(dirname "$LOG")"
@@ -81,6 +125,17 @@ install)
 
     step "Checking for updates"
     run apt-get -q update || true
+
+    if driver=$(open_driver); then
+        log "install: $driver has the chip and is waiting for firmware"
+        if open_firmware "$driver"; then
+            log "install: done, $driver is running with Broadcom's firmware"
+            echo "ready" 2>/dev/null || true
+            step "Done"
+            exit 0
+        fi
+        log "install: $driver still has no Wi-Fi, trying Broadcom's driver"
+    fi
 
     step "Downloading Broadcom's driver"
     headers="linux-headers-amd64"
@@ -135,7 +190,11 @@ remove)
     log "remove: start"
     step "Removing Broadcom's driver"
     modprobe -r wl >/dev/null 2>&1 || true
-    run $APT purge broadcom-sta-dkms || true
+    for package in broadcom-sta-dkms firmware-b43-installer firmware-b43legacy-installer; do
+        if [ "$(dpkg-query -W -f='${db:Status-Status}' "$package" 2>/dev/null || true)" = installed ]; then
+            run $APT purge "$package" || true
+        fi
+    done
     log "remove: done"
     step "Done"
     ;;

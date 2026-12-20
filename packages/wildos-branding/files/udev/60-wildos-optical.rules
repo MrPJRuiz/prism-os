@@ -1,0 +1,8 @@
+# DVD, CD and Blu-ray drives. Kicksecure's 30_security-misc_blacklist.conf
+# blacklists sr_mod and cdrom, which only stops them loading on their own
+# when a drive turns up, and a blacklist line cannot be taken back by
+# another file, so the drive was never seen at all (#360). Loading sr_mod by
+# name, as here, is allowed; cdrom comes with it. Only for a drive that is
+# actually there, built in or plugged in over USB (types 4 and 5 are optical
+# drives), so a PC without one never loads either.
+ACTION=="add", SUBSYSTEM=="scsi", ENV{DEVTYPE}=="scsi_device", ATTR{type}=="4|5", RUN+="/sbin/modprobe sr_mod"

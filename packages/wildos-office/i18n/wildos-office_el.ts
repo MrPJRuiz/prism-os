@@ -29,6 +29,77 @@
         </message>
     </context>
     <context>
+        <name>FileMenu</name>
+        <message>
+            <source>New</source>
+            <translation>Δημιουργία</translation>
+        </message>
+        <message>
+            <source>Open…</source>
+            <translation>Άνοιγμα…</translation>
+        </message>
+        <message>
+            <source>Recent</source>
+            <translation>Πρόσφατα</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Αποθήκευση</translation>
+        </message>
+        <message>
+            <source>Save as…</source>
+            <translation>Αποθήκευση ως…</translation>
+        </message>
+        <message>
+            <source>Save a copy…</source>
+            <translation>Αποθήκευση αντιγράφου…</translation>
+        </message>
+        <message>
+            <source>Export as PDF…</source>
+            <translation>Εξαγωγή ως PDF…</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>Εξαγωγή…</translation>
+        </message>
+        <message>
+            <source>Email as PDF…</source>
+            <translation>Αποστολή ως PDF…</translation>
+        </message>
+        <message>
+            <source>Print preview</source>
+            <translation>Προεπισκόπηση εκτύπωσης</translation>
+        </message>
+        <message>
+            <source>Print…</source>
+            <translation>Εκτύπωση…</translation>
+        </message>
+        <message>
+            <source>Properties…</source>
+            <translation>Ιδιότητες…</translation>
+        </message>
+        <message>
+            <source>Digital signatures…</source>
+            <translation>Ψηφιακές υπογραφές…</translation>
+        </message>
+        <message>
+            <source>Options…</source>
+            <translation>Επιλογές…</translation>
+        </message>
+        <message>
+            <source>Help</source>
+            <translation>Βοήθεια</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Κλείσιμο</translation>
+        </message>
+        <message>
+            <source>Printer settings…</source>
+            <translation>Ρυθμίσεις εκτυπωτή…</translation>
+        </message>
+    </context>
+    <context>
         <name>Main</name>
         <message>
             <source>Start</source>
@@ -360,6 +431,405 @@
         <message>
             <source>The quarter's figures in a table and chart, what went well and the plan for next.</source>
             <translation>Τα στοιχεία του τριμήνου σε πίνακα και γράφημα, τι πήγε καλά και το σχέδιο για το επόμενο.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Ribbon</name>
+        <message>
+            <source>File</source>
+            <translation>Αρχείο</translation>
+        </message>
+        <message>
+            <source>Find a command</source>
+            <translation>Εύρεση εντολής</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>Αναίρεση</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>Πρόχειρο</translation>
+        </message>
+        <message>
+            <source>Font</source>
+            <translation>Γραμματοσειρά</translation>
+        </message>
+        <message>
+            <source>Paragraph</source>
+            <translation>Παράγραφος</translation>
+        </message>
+        <message>
+            <source>Styles</source>
+            <translation>Στυλ</translation>
+        </message>
+        <message>
+            <source>Editing</source>
+            <translation>Επεξεργασία</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Κεντρική</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Σελίδες</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Πίνακες</translation>
+        </message>
+        <message>
+            <source>Illustrations</source>
+            <translation>Απεικονίσεις</translation>
+        </message>
+        <message>
+            <source>Links</source>
+            <translation>Σύνδεσμοι</translation>
+        </message>
+        <message>
+            <source>Comments</source>
+            <translation>Σχόλια</translation>
+        </message>
+        <message>
+            <source>Header and footer</source>
+            <translation>Κεφαλίδα και υποσέλιδο</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Κείμενο</translation>
+        </message>
+        <message>
+            <source>Symbols</source>
+            <translation>Σύμβολα</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>Εισαγωγή</translation>
+        </message>
+        <message>
+            <source>Page setup</source>
+            <translation>Διαμόρφωση σελίδας</translation>
+        </message>
+        <message>
+            <source>Breaks</source>
+            <translation>Αλλαγές σελίδας</translation>
+        </message>
+        <message>
+            <source>Page</source>
+            <translation>Σελίδα</translation>
+        </message>
+        <message>
+            <source>Arrange</source>
+            <translation>Τακτοποίηση</translation>
+        </message>
+        <message>
+            <source>Layout</source>
+            <translation>Διάταξη</translation>
+        </message>
+        <message>
+            <source>Table of contents</source>
+            <translation>Πίνακας περιεχομένων</translation>
+        </message>
+        <message>
+            <source>Footnotes</source>
+            <translation>Υποσημειώσεις</translation>
+        </message>
+        <message>
+            <source>Citations</source>
+            <translation>Παραθέσεις</translation>
+        </message>
+        <message>
+            <source>Captions</source>
+            <translation>Λεζάντες</translation>
+        </message>
+        <message>
+            <source>Index</source>
+            <translation>Ευρετήριο</translation>
+        </message>
+        <message>
+            <source>References</source>
+            <translation>Αναφορές</translation>
+        </message>
+        <message>
+            <source>Proofing</source>
+            <translation>Γλωσσικός έλεγχος</translation>
+        </message>
+        <message>
+            <source>Speech</source>
+            <translation>Ομιλία</translation>
+        </message>
+        <message>
+            <source>Language</source>
+            <translation>Γλώσσα</translation>
+        </message>
+        <message>
+            <source>Track changes</source>
+            <translation>Παρακολούθηση</translation>
+        </message>
+        <message>
+            <source>Changes</source>
+            <translation>Αλλαγές</translation>
+        </message>
+        <message>
+            <source>Compare and protect</source>
+            <translation>Σύγκριση και προστασία</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Αναθεώρηση</translation>
+        </message>
+        <message>
+            <source>Views</source>
+            <translation>Προβολές</translation>
+        </message>
+        <message>
+            <source>Comments pane</source>
+            <translation>Παράθυρο σχολίων</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>Εμφάνιση</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>Ζουμ</translation>
+        </message>
+        <message>
+            <source>Window</source>
+            <translation>Παράθυρο</translation>
+        </message>
+        <message>
+            <source>View</source>
+            <translation>Προβολή</translation>
+        </message>
+        <message>
+            <source>Table styles</source>
+            <translation>Στυλ πίνακα</translation>
+        </message>
+        <message>
+            <source>Borders</source>
+            <translation>Περιγράμματα</translation>
+        </message>
+        <message>
+            <source>Table design</source>
+            <translation>Σχεδίαση πίνακα</translation>
+        </message>
+        <message>
+            <source>Table</source>
+            <translation>Πίνακας</translation>
+        </message>
+        <message>
+            <source>Rows and columns</source>
+            <translation>Γραμμές και στήλες</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>Συγχώνευση</translation>
+        </message>
+        <message>
+            <source>Cell size</source>
+            <translation>Μέγεθος κελιού</translation>
+        </message>
+        <message>
+            <source>Alignment</source>
+            <translation>Στοίχιση</translation>
+        </message>
+        <message>
+            <source>Data</source>
+            <translation>Δεδομένα</translation>
+        </message>
+        <message>
+            <source>Table layout</source>
+            <translation>Διάταξη πίνακα</translation>
+        </message>
+        <message>
+            <source>Adjust</source>
+            <translation>Προσαρμογή</translation>
+        </message>
+        <message>
+            <source>Border</source>
+            <translation>Περίγραμμα</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>Περιστροφή</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Μέγεθος</translation>
+        </message>
+        <message>
+            <source>Picture format</source>
+            <translation>Μορφή εικόνας</translation>
+        </message>
+        <message>
+            <source>Insert shapes</source>
+            <translation>Εισαγωγή σχημάτων</translation>
+        </message>
+        <message>
+            <source>Shape styles</source>
+            <translation>Στυλ σχήματος</translation>
+        </message>
+        <message>
+            <source>Group</source>
+            <translation>Ομαδοποίηση</translation>
+        </message>
+        <message>
+            <source>Shape format</source>
+            <translation>Μορφή σχήματος</translation>
+        </message>
+        <message>
+            <source>Object format</source>
+            <translation>Μορφή αντικειμένου</translation>
+        </message>
+        <message>
+            <source>Number</source>
+            <translation>Αριθμός</translation>
+        </message>
+        <message>
+            <source>Cells</source>
+            <translation>Κελιά</translation>
+        </message>
+        <message>
+            <source>Charts</source>
+            <translation>Γραφήματα</translation>
+        </message>
+        <message>
+            <source>Functions</source>
+            <translation>Συναρτήσεις</translation>
+        </message>
+        <message>
+            <source>Page settings</source>
+            <translation>Ρυθμίσεις σελίδας</translation>
+        </message>
+        <message>
+            <source>Print area</source>
+            <translation>Περιοχή εκτύπωσης</translation>
+        </message>
+        <message>
+            <source>Sort and filter</source>
+            <translation>Ταξινόμηση και φιλτράρισμα</translation>
+        </message>
+        <message>
+            <source>Data tools</source>
+            <translation>Εργαλεία δεδομένων</translation>
+        </message>
+        <message>
+            <source>Outline</source>
+            <translation>Διάρθρωση</translation>
+        </message>
+        <message>
+            <source>Analysis</source>
+            <translation>Ανάλυση</translation>
+        </message>
+        <message>
+            <source>Ranges</source>
+            <translation>Περιοχές</translation>
+        </message>
+        <message>
+            <source>Compare</source>
+            <translation>Σύγκριση</translation>
+        </message>
+        <message>
+            <source>Protect</source>
+            <translation>Προστασία</translation>
+        </message>
+        <message>
+            <source>Sheets</source>
+            <translation>Φύλλα</translation>
+        </message>
+        <message>
+            <source>Sheet</source>
+            <translation>Φύλλο</translation>
+        </message>
+        <message>
+            <source>Chart format</source>
+            <translation>Μορφή γραφήματος</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>Επαναφορά</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Διαφάνειες</translation>
+        </message>
+        <message>
+            <source>Slide show</source>
+            <translation>Προβολή παρουσίασης</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Εικόνες</translation>
+        </message>
+        <message>
+            <source>Media</source>
+            <translation>Πολυμέσα</translation>
+        </message>
+        <message>
+            <source>Slide master</source>
+            <translation>Υπόδειγμα διαφανειών</translation>
+        </message>
+        <message>
+            <source>Slide</source>
+            <translation>Διαφάνεια</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>Φόντο</translation>
+        </message>
+        <message>
+            <source>Design</source>
+            <translation>Σχεδίαση</translation>
+        </message>
+        <message>
+            <source>Transition to this slide</source>
+            <translation>Μετάβαση σε αυτήν τη διαφάνεια</translation>
+        </message>
+        <message>
+            <source>Timing</source>
+            <translation>Χρονισμός</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>Προεπισκόπηση</translation>
+        </message>
+        <message>
+            <source>Transitions</source>
+            <translation>Μεταβάσεις</translation>
+        </message>
+        <message>
+            <source>Animation</source>
+            <translation>Κίνηση</translation>
+        </message>
+        <message>
+            <source>More</source>
+            <translation>Περισσότερα</translation>
+        </message>
+        <message>
+            <source>Animations</source>
+            <translation>Κινήσεις</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>Έναρξη</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Ρύθμιση</translation>
+        </message>
+        <message>
+            <source>Master views</source>
+            <translation>Προβολές υποδείγματος</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Χρώμα</translation>
+        </message>
+        <message>
+            <source>Merge shapes</source>
+            <translation>Συγχώνευση σχημάτων</translation>
         </message>
     </context>
     <context>

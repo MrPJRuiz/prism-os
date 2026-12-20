@@ -1,3 +1,93 @@
+wildos-settings (0.1.282+prism1) trixie; urgency=medium
+
+  * Integrate upstream 0.1.282 with Prism OS customizations.
+
+ -- Prism OS <updates@sysvoid.com>  Sun, 20 Dec 2026 17:00:00 +0000
+
+wildos-settings (0.1.282) trixie; urgency=medium
+
+  * The Windows mode licence line and the taskbar position description are
+    translated in every language (#373).
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 13:29:10 +0000
+
+wildos-settings (0.1.281) trixie; urgency=medium
+
+  * Older Broadcom Wi-Fi in laptops from before about 2013 (BCM4312 and the
+    like) now gets offered its driver too. Settings fetches the firmware the
+    built-in driver needs and Wi-Fi starts with no restart (#375).
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 13:26:35 +0000
+
+wildos-settings (0.1.280) trixie; urgency=medium
+
+  * Settings > Windows apps > Windows mode no longer says "not activated"
+    beside the Activated badge when Windows was activated after setup
+    skipped the key (#373).
+  * Settings > Personalisation offers the same taskbar positions as the
+    Taskbar page and the taskbar's menu: Bottom, Left and Right, with Top
+    only for a taskbar already there (#373).
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 13:23:45 +0000
+
+wildos-settings (0.1.279) trixie; urgency=medium
+
+  * Windows key + Space turns Vietnamese typing on in the window you are
+    typing in at once (#370). Fcitx settings from an earlier Fcitx or Lotus
+    set-up keep one typing state per window, so the switch reached only the
+    window Fcitx saw last and the one in front stayed in English until you
+    switched away and back. Wild OS now sets the shared state in an existing
+    Fcitx config too, as its own config already did.
+  * LibreOffice apps type Vietnamese with Lotus's underlined word (#370).
+    Lotus's usual mode fixes each word with backspaces, and in Tables a
+    backspace first removes the text LibreOffice suggests for the cell, so
+    words came out wrong. Added once to Lotus's app rules; a mode picked
+    later for these apps stays.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 10:59:06 +0000
+wildos-settings (0.1.278) trixie; urgency=medium
+
+  * Windows mode has a Start Windows choice (D341, #340): with your PC,
+    or when you open a Windows app. Translated in all 43 languages.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 10:36:24 +0000
+wildos-settings (0.1.277) trixie; urgency=medium
+
+  * Settings > Sound highlights the default output and microphone, with a
+    tick, rather than whichever one an app happens to be using, and picking
+    the highlighted one keeps it as the default across unplugging and
+    restarts (#355).
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 10:34:49 +0000
+wildos-settings (0.1.276) trixie; urgency=medium
+
+  * When NVIDIA's own build of its driver can't be installed on a PC (its
+    packages don't resolve or its module doesn't build), Settings remembers
+    it and offers Debian's build of the driver in its place, for cards
+    Debian's build supports (#368).
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 10:25:52 +0000
+wildos-settings (0.1.275) trixie; urgency=medium
+
+  * Windows PCs and NAS boxes show up when Files and Dolphin look for them
+    on the network, and a bare name like \\nas is found: the firewall
+    turned away their answers (#354).
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 10:27:02 +0000
+wildos-settings (0.1.274) trixie; urgency=medium
+
+  * When an app update fails, Copy technical details on Updates gives
+    what Flatpak said, so the cause can be found (#364).
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 10:26:34 +0000
+
+wildos-settings (0.1.273) trixie; urgency=medium
+
+  * The Multitasking page opens again (#363, #366). The hot edges rows
+    named a property after one every row already has and may not
+    replace, so Qt refused to load the whole page.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 10:21:33 +0000
 wildos-settings (0.1.272+prism5) trixie; urgency=medium
 
   * Configure SSH and SFTP with per-account access and Home firewall rules.

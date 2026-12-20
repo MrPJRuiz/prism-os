@@ -2477,3 +2477,29 @@ index 3fdf654..13fa45a 100755
      if (!output) {
          return;
      }
+diff --git a/wildos-shell/numlock/CMakeLists.txt b/wildos-shell/numlock/CMakeLists.txt
+--- a/wildos-shell/numlock/CMakeLists.txt
++++ b/wildos-shell/numlock/CMakeLists.txt
+@@ -4,4 +4,4 @@
+ list(APPEND CMAKE_MODULE_PATH ${ECM_MODULE_PATH} ${ECM_FIND_MODULE_DIR})
+-find_package(Qt6 6.8 REQUIRED COMPONENTS Core DBus)
+-find_package(KWin 6.3 REQUIRED)
++find_package(Qt6 6.8 REQUIRED COMPONENTS Quick Widgets DBus)
++find_package(KWin 6.8.4 EXACT REQUIRED)
+ find_package(KF6 6.10 REQUIRED COMPONENTS Config)
+@@ -9,6 +9,2 @@
+ add_library(wildos_numlock MODULE main.cpp numlock.cpp numlock.h memory.cpp memory.h)
+-# keyboard_input.h, which hands out KWin's keyboard state, includes a header
+-# kwin-dev does not install; kwin-6.3.6 has it as Debian's 6.3.6 patches
+-# leave it.
+-target_include_directories(wildos_numlock PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/kwin-6.3.6)
+ set_target_properties(wildos_numlock PROPERTIES AUTOMOC ON PREFIX "")
+diff --git a/wildos-shell/numlock/main.cpp b/wildos-shell/numlock/main.cpp
+--- a/wildos-shell/numlock/main.cpp
++++ b/wildos-shell/numlock/main.cpp
+@@ -20,5 +20,2 @@
+     {
+-        if (KWin::kwinApp()->operationMode() != KWin::Application::OperationModeWayland) {
+-            return nullptr;
+-        }
+         return std::make_unique<WildOS::NumLock>();

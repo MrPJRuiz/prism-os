@@ -1,0 +1,21 @@
+Description: Ask NAS boxes for their name the way Windows does
+ KDSoap sends the PBSD Get with "application/soap+xml;charset=utf-8;action=...",
+ which wsdd2 (UGREEN, ZimaOS and many other NAS) rejects with 400 Bad Request,
+ so the NAS showed in the Network view by its address only.
+Author: Wild OS Developers <dev@wildos.io>
+Forwarded: no
+
+--- a/smb/wsdiscoverer.cpp	2026-12-20 15:18:44.902764934 +0000
++++ b/smb/wsdiscoverer.cpp	2026-12-20 15:18:44.925764520 +0000
+@@ -100,6 +100,11 @@
+         KDSoapClientInterface client(m_endpointUrl.toString(), QStringLiteral("http://schemas.xmlsoap.org/ws/2004/09/transfer"));
+         client.setSoapVersion(KDSoapClientInterface::SoapVersion::SOAP1_2);
+         client.setTimeout(std::chrono::milliseconds(HTTP_TIMEOUT).count());
++        // wsdd2, the WS-Discovery responder on many NAS boxes, answers 400 Bad
++        // Request unless the Content-Type is exactly application/soap+xml, the
++        // way Windows sends it; KDSoap adds charset and action parameters. The
++        // action still goes in the WS-Addressing header below.
++        client.setRawHTTPHeaders({{QByteArrayLiteral("Content-Type"), QByteArrayLiteral("application/soap+xml")}});
+ 
+         KDSoapMessage message;
+         KDSoapMessageAddressingProperties addressing;

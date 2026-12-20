@@ -5,4 +5,5 @@
  <library:element library:name="Icons"/>
  <library:element library:name="Slides"/>
  <library:element library:name="ReadAloud"/>
+ <library:element library:name="Window"/>
 </library:library>

@@ -112,6 +112,8 @@ void sm_ui_assets(const char *dir);
 struct sm_screen;
 struct sm_screen *sm_screen_open(void);
 cairo_surface_t *sm_screen_surface(struct sm_screen *s);
+/* CLOCK_MONOTONIC seconds from when the picture is surely on screen, or 0. */
+double sm_screen_ready_at(const struct sm_screen *s);
 void sm_screen_present(struct sm_screen *s);
 void sm_screen_close(struct sm_screen *s, bool text);
 

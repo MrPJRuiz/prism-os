@@ -29,6 +29,77 @@
         </message>
     </context>
     <context>
+        <name>FileMenu</name>
+        <message>
+            <source>New</source>
+            <translation>새로 만들기</translation>
+        </message>
+        <message>
+            <source>Open…</source>
+            <translation>열기…</translation>
+        </message>
+        <message>
+            <source>Recent</source>
+            <translation>최근 항목</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>저장</translation>
+        </message>
+        <message>
+            <source>Save as…</source>
+            <translation>다른 이름으로 저장…</translation>
+        </message>
+        <message>
+            <source>Save a copy…</source>
+            <translation>사본 저장…</translation>
+        </message>
+        <message>
+            <source>Export as PDF…</source>
+            <translation>PDF로 내보내기…</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>내보내기…</translation>
+        </message>
+        <message>
+            <source>Email as PDF…</source>
+            <translation>PDF로 이메일 보내기…</translation>
+        </message>
+        <message>
+            <source>Print preview</source>
+            <translation>인쇄 미리 보기</translation>
+        </message>
+        <message>
+            <source>Print…</source>
+            <translation>인쇄…</translation>
+        </message>
+        <message>
+            <source>Properties…</source>
+            <translation>속성…</translation>
+        </message>
+        <message>
+            <source>Digital signatures…</source>
+            <translation>디지털 서명…</translation>
+        </message>
+        <message>
+            <source>Options…</source>
+            <translation>옵션…</translation>
+        </message>
+        <message>
+            <source>Help</source>
+            <translation>도움말</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>닫기</translation>
+        </message>
+        <message>
+            <source>Printer settings…</source>
+            <translation>프린터 설정…</translation>
+        </message>
+    </context>
+    <context>
         <name>Main</name>
         <message>
             <source>Start</source>
@@ -360,6 +431,405 @@
         <message>
             <source>The quarter's figures in a table and chart, what went well and the plan for next.</source>
             <translation>분기 수치를 표와 차트로 보여 주고, 잘된 점과 다음 계획을 정리합니다.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Ribbon</name>
+        <message>
+            <source>File</source>
+            <translation>파일</translation>
+        </message>
+        <message>
+            <source>Find a command</source>
+            <translation>명령 검색</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>실행 취소</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>클립보드</translation>
+        </message>
+        <message>
+            <source>Font</source>
+            <translation>글꼴</translation>
+        </message>
+        <message>
+            <source>Paragraph</source>
+            <translation>단락</translation>
+        </message>
+        <message>
+            <source>Styles</source>
+            <translation>스타일</translation>
+        </message>
+        <message>
+            <source>Editing</source>
+            <translation>편집</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>홈</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>페이지</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>표</translation>
+        </message>
+        <message>
+            <source>Illustrations</source>
+            <translation>일러스트레이션</translation>
+        </message>
+        <message>
+            <source>Links</source>
+            <translation>링크</translation>
+        </message>
+        <message>
+            <source>Comments</source>
+            <translation>메모</translation>
+        </message>
+        <message>
+            <source>Header and footer</source>
+            <translation>머리글 및 바닥글</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>텍스트</translation>
+        </message>
+        <message>
+            <source>Symbols</source>
+            <translation>기호</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>삽입</translation>
+        </message>
+        <message>
+            <source>Page setup</source>
+            <translation>페이지 설정</translation>
+        </message>
+        <message>
+            <source>Breaks</source>
+            <translation>나누기</translation>
+        </message>
+        <message>
+            <source>Page</source>
+            <translation>페이지</translation>
+        </message>
+        <message>
+            <source>Arrange</source>
+            <translation>정렬</translation>
+        </message>
+        <message>
+            <source>Layout</source>
+            <translation>레이아웃</translation>
+        </message>
+        <message>
+            <source>Table of contents</source>
+            <translation>목차</translation>
+        </message>
+        <message>
+            <source>Footnotes</source>
+            <translation>각주</translation>
+        </message>
+        <message>
+            <source>Citations</source>
+            <translation>인용</translation>
+        </message>
+        <message>
+            <source>Captions</source>
+            <translation>캡션</translation>
+        </message>
+        <message>
+            <source>Index</source>
+            <translation>색인</translation>
+        </message>
+        <message>
+            <source>References</source>
+            <translation>참조</translation>
+        </message>
+        <message>
+            <source>Proofing</source>
+            <translation>언어 교정</translation>
+        </message>
+        <message>
+            <source>Speech</source>
+            <translation>음성</translation>
+        </message>
+        <message>
+            <source>Language</source>
+            <translation>언어</translation>
+        </message>
+        <message>
+            <source>Track changes</source>
+            <translation>변경 내용 추적</translation>
+        </message>
+        <message>
+            <source>Changes</source>
+            <translation>변경 내용</translation>
+        </message>
+        <message>
+            <source>Compare and protect</source>
+            <translation>비교 및 보호</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>검토</translation>
+        </message>
+        <message>
+            <source>Views</source>
+            <translation>보기 모드</translation>
+        </message>
+        <message>
+            <source>Comments pane</source>
+            <translation>메모 창</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>표시</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>확대/축소</translation>
+        </message>
+        <message>
+            <source>Window</source>
+            <translation>창</translation>
+        </message>
+        <message>
+            <source>View</source>
+            <translation>보기</translation>
+        </message>
+        <message>
+            <source>Table styles</source>
+            <translation>표 스타일</translation>
+        </message>
+        <message>
+            <source>Borders</source>
+            <translation>테두리</translation>
+        </message>
+        <message>
+            <source>Table design</source>
+            <translation>테이블 디자인</translation>
+        </message>
+        <message>
+            <source>Table</source>
+            <translation>표</translation>
+        </message>
+        <message>
+            <source>Rows and columns</source>
+            <translation>행 및 열</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>병합</translation>
+        </message>
+        <message>
+            <source>Cell size</source>
+            <translation>셀 크기</translation>
+        </message>
+        <message>
+            <source>Alignment</source>
+            <translation>맞춤</translation>
+        </message>
+        <message>
+            <source>Data</source>
+            <translation>데이터</translation>
+        </message>
+        <message>
+            <source>Table layout</source>
+            <translation>표 레이아웃</translation>
+        </message>
+        <message>
+            <source>Adjust</source>
+            <translation>조정</translation>
+        </message>
+        <message>
+            <source>Border</source>
+            <translation>테두리</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>회전</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>크기</translation>
+        </message>
+        <message>
+            <source>Picture format</source>
+            <translation>그림 서식</translation>
+        </message>
+        <message>
+            <source>Insert shapes</source>
+            <translation>도형 삽입</translation>
+        </message>
+        <message>
+            <source>Shape styles</source>
+            <translation>도형 스타일</translation>
+        </message>
+        <message>
+            <source>Group</source>
+            <translation>그룹</translation>
+        </message>
+        <message>
+            <source>Shape format</source>
+            <translation>도형 서식</translation>
+        </message>
+        <message>
+            <source>Object format</source>
+            <translation>개체 서식</translation>
+        </message>
+        <message>
+            <source>Number</source>
+            <translation>표시 형식</translation>
+        </message>
+        <message>
+            <source>Cells</source>
+            <translation>셀</translation>
+        </message>
+        <message>
+            <source>Charts</source>
+            <translation>차트</translation>
+        </message>
+        <message>
+            <source>Functions</source>
+            <translation>함수</translation>
+        </message>
+        <message>
+            <source>Page settings</source>
+            <translation>페이지 서식</translation>
+        </message>
+        <message>
+            <source>Print area</source>
+            <translation>인쇄 영역</translation>
+        </message>
+        <message>
+            <source>Sort and filter</source>
+            <translation>정렬 및 필터</translation>
+        </message>
+        <message>
+            <source>Data tools</source>
+            <translation>데이터 도구</translation>
+        </message>
+        <message>
+            <source>Outline</source>
+            <translation>개요</translation>
+        </message>
+        <message>
+            <source>Analysis</source>
+            <translation>분석</translation>
+        </message>
+        <message>
+            <source>Ranges</source>
+            <translation>범위</translation>
+        </message>
+        <message>
+            <source>Compare</source>
+            <translation>비교</translation>
+        </message>
+        <message>
+            <source>Protect</source>
+            <translation>보호</translation>
+        </message>
+        <message>
+            <source>Sheets</source>
+            <translation>시트</translation>
+        </message>
+        <message>
+            <source>Sheet</source>
+            <translation>시트</translation>
+        </message>
+        <message>
+            <source>Chart format</source>
+            <translation>차트 서식</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>다시 설정</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>슬라이드</translation>
+        </message>
+        <message>
+            <source>Slide show</source>
+            <translation>슬라이드 쇼</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>그림</translation>
+        </message>
+        <message>
+            <source>Media</source>
+            <translation>미디어</translation>
+        </message>
+        <message>
+            <source>Slide master</source>
+            <translation>슬라이드 마스터</translation>
+        </message>
+        <message>
+            <source>Slide</source>
+            <translation>슬라이드</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>배경</translation>
+        </message>
+        <message>
+            <source>Design</source>
+            <translation>디자인</translation>
+        </message>
+        <message>
+            <source>Transition to this slide</source>
+            <translation>이 슬라이드로 전환</translation>
+        </message>
+        <message>
+            <source>Timing</source>
+            <translation>타이밍</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>미리 보기</translation>
+        </message>
+        <message>
+            <source>Transitions</source>
+            <translation>전환</translation>
+        </message>
+        <message>
+            <source>Animation</source>
+            <translation>애니메이션</translation>
+        </message>
+        <message>
+            <source>More</source>
+            <translation>기타</translation>
+        </message>
+        <message>
+            <source>Animations</source>
+            <translation>애니메이션</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>시작</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>설정</translation>
+        </message>
+        <message>
+            <source>Master views</source>
+            <translation>마스터 보기</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>색</translation>
+        </message>
+        <message>
+            <source>Merge shapes</source>
+            <translation>도형 병합</translation>
         </message>
     </context>
     <context>

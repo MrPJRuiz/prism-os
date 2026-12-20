@@ -577,6 +577,22 @@
             <source>Add the name of the shared folder too, such as \\%1\Media</source>
             <translation>Voeg ook de naam van de gedeelde map toe, bijvoorbeeld \\%1\Media</translation>
         </message>
+        <message>
+            <source>Blu-ray drive</source>
+            <translation>Blu-ray-station</translation>
+        </message>
+        <message>
+            <source>DVD drive</source>
+            <translation>Dvd-station</translation>
+        </message>
+        <message>
+            <source>CD drive</source>
+            <translation>Cd-station</translation>
+        </message>
+        <message>
+            <source>There's no disc in this drive. Put one in and it opens here.</source>
+            <translation>Er zit geen schijf in dit station. Plaats er een en die wordt hier geopend.</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -2206,6 +2222,10 @@
         <message>
             <source>Date unknown</source>
             <translation>Datum onbekend</translation>
+        </message>
+        <message>
+            <source>No disc</source>
+            <translation>Geen schijf</translation>
         </message>
     </context>
     <context>

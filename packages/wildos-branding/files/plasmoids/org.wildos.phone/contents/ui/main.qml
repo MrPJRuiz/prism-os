@@ -41,7 +41,7 @@ PlasmoidItem {
     }
 
     function openSettings(): void {
-        run("setsid -f wildos-settings --page phone >/dev/null 2>&1");
+        WildOS.AppLauncher.start(phone.fullRepresentationItem ?? phone, "org.wildos.settings", ["wildos-settings", "--page", "phone"]);
         expanded = false;
     }
 

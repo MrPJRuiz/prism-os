@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""Check Prism's default Start pins and MIME handlers before and after staging."""
+import argparse
+import configparser
+import os
+from pathlib import Path
+import re
+import shlex
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+PACKAGES = ROOT / "packages"
+BRAND = PACKAGES / "wildos-branding/files"
+EXTERNAL = {
+    "brave-browser": "brave-browser",
+    "libreoffice-calc": "wildos-tables",
+    "libreoffice-impress": "wildos-slides",
+    "libreoffice-writer": "wildos-write",
+    "org.keepassxc.KeePassXC": "keepassxc",
+    **{"org.kde." + name: name for name in ("kwrite", "okular", "kcalc", "kpat", "gwenview")},
+}
+
+
+def entries():
+    xml = ET.parse(BRAND / "plasmoids/org.wildos.start/contents/config/main.xml")
+    pins = xml.findtext(".//{*}entry[@name='favorites']/{*}default")
+    if not pins:
+        raise ValueError("Missing Start favorites")
+    apps = {pin.strip() for pin in pins.split(",")}
+    mime = configparser.ConfigParser(interpolation=None, strict=False)
+    mime.read(BRAND / "xdg/mimeapps.list")
+    for value in mime["Default Applications"].values():
+        apps.update(name.strip() for name in value.split(";") if name.strip())
+    return apps
+
+
+def staged(root, path):
+    # Resolve absolute symlinks against the image, never the build host.
+    parts = []
+    queue = path.split("/")
+    links = 0
+    while queue:
+        part = queue.pop(0)
+        if part in ("", "."):
+            continue
+        if part == "..":
+            if parts:
+                parts.pop()
+            continue
+        current = root.joinpath(*parts, part)
+        if current.is_symlink():
+            links += 1
+            if links > 40:
+                raise ValueError(f"Symlink loop in {path}")
+            target = os.readlink(current)
+            if target.startswith("/"):
+                parts.clear()
+            queue = target.split("/") + queue
+        else:
+            parts.append(part)
+    return root.joinpath(*parts)
+
+
+def check_image(root, app):
+    path = staged(root, "usr/share/applications/" + app)
+    desktop = configparser.ConfigParser(interpolation=None, strict=False)
+    desktop.read(path)
+    if not desktop.has_option("Desktop Entry", "Exec"):
+        return f"missing launcher or Exec line: {app}"
+    command = shlex.split(desktop["Desktop Entry"]["Exec"])
+    if not command:
+        return f"empty Exec line: {app}"
+    for prefix in ("/usr/bin", "/usr/local/bin", "/bin", "/usr/games"):
+        program = staged(root, os.path.join(prefix, command[0]))
+        if program.is_file() and program.stat().st_mode & 0o111:
+            return None
+    return f"{app} needs executable {command[0]}"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--rootfs", type=Path)
+    parser.add_argument("--packages", default="")
+    args = parser.parse_args()
+    apps = entries()
+    providers = {f.name: f.relative_to(PACKAGES).parts[0] for f in PACKAGES.rglob("*.desktop")}
+    contents = (PACKAGES / "wildos-desktop/debian/control").read_text()
+    planned = set(re.findall(r"^ ([a-z0-9][a-z0-9.+-]*)", contents, re.M))
+    planned.update(args.packages.split(","))
+    installer = PACKAGES / "wildos-installer/files/calamares/modules/packages.conf"
+    removed = set(re.findall(r"^\s+- (wildos-[\w-]+)\s*$", installer.read_text().split("- remove:")[-1], re.M))
+    errors = []
+    for app in sorted(apps):
+        provider = EXTERNAL.get(app.removesuffix(".desktop"), providers.get(app))
+        if not app.endswith(".desktop") or not provider or provider not in planned or provider in removed:
+            errors.append(f"No installed provider planned for {app} ({provider})")
+        if args.rootfs:
+            message = check_image(args.rootfs, app)
+            if message:
+                errors.append(message)
+    if errors:
+        raise SystemExit("\n".join(errors))
+    print(f"Checked {len(apps)} Prism Start pins and default applications")
+
+
+if __name__ == "__main__":
+    main()

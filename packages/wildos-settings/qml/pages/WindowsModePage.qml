@@ -139,8 +139,10 @@ PageScroll {
                 title: qsTr("Licence")
                 description: {
                     const edition = page.licence.edition === "home" ? "Windows 11 Home" : page.licence.edition === "pro" ? "Windows 11 Pro" : "Windows 11";
+                    // Skipped at setup but activated later from inside
+                    // Windows: the record has no source, Windows says yes.
                     if (page.licence.source === "none") {
-                        return qsTr("%1, not activated").arg(edition);
+                        return page.licence.activated === true ? qsTr("%1, activated").arg(edition) : qsTr("%1, not activated").arg(edition);
                     }
                     const how = page.licence.source === "key" ? qsTr("your product key ending %1").arg(page.licence.keyEnd || "")
                               : page.licence.source === "account" ? qsTr("the licence on your Microsoft account")
@@ -156,7 +158,7 @@ PageScroll {
 
                 UI.Button {
                     anchors.verticalCenter: parent.verticalCenter
-                    text: page.licence.source === "none" ? qsTr("Add a key") : qsTr("Change key")
+                    text: page.licence.source === "none" && page.licence.activated !== true ? qsTr("Add a key") : qsTr("Change key")
                     onClicked: keyDialog.open()
                 }
             }
@@ -199,6 +201,25 @@ PageScroll {
                     ]
                     currentIndex: model.findIndex(o => o.value === (page.options.whenIdle || "automatic"))
                     onActivated: index => page.show(WindowsMode.setOption("whenIdle", model[index].value))
+                }
+            }
+
+            UI.ListRow {
+                minHeight: 54
+                title: qsTr("Start Windows")
+                description: page.options.startWindows === "app"
+                    ? qsTr("Windows starts when you open a Windows app, so the first one takes a little longer to open")
+                    : qsTr("Windows starts in the background after you sign in, so your first Windows app opens in seconds. Not on battery or when memory is short.")
+
+                UI.ComboBox {
+                    anchors.verticalCenter: parent.verticalCenter
+                    Accessible.name: qsTr("Start Windows")
+                    model: [
+                        { value: "signin", text: qsTr("With your PC") },
+                        { value: "app", text: qsTr("When you open a Windows app") }
+                    ]
+                    currentIndex: model.findIndex(o => o.value === (page.options.startWindows || "signin"))
+                    onActivated: index => page.show(WindowsMode.setOption("startWindows", model[index].value))
                 }
             }
 

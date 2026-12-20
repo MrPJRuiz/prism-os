@@ -29,6 +29,77 @@
         </message>
     </context>
     <context>
+        <name>FileMenu</name>
+        <message>
+            <source>New</source>
+            <translation>Baharu</translation>
+        </message>
+        <message>
+            <source>Open…</source>
+            <translation>Buka…</translation>
+        </message>
+        <message>
+            <source>Recent</source>
+            <translation>Terkini</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Simpan</translation>
+        </message>
+        <message>
+            <source>Save as…</source>
+            <translation>Simpan sebagai…</translation>
+        </message>
+        <message>
+            <source>Save a copy…</source>
+            <translation>Simpan salinan…</translation>
+        </message>
+        <message>
+            <source>Export as PDF…</source>
+            <translation>Eksport sebagai PDF…</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>Eksport…</translation>
+        </message>
+        <message>
+            <source>Email as PDF…</source>
+            <translation>E-mel sebagai PDF…</translation>
+        </message>
+        <message>
+            <source>Print preview</source>
+            <translation>Pratonton cetakan</translation>
+        </message>
+        <message>
+            <source>Print…</source>
+            <translation>Cetak…</translation>
+        </message>
+        <message>
+            <source>Properties…</source>
+            <translation>Sifat…</translation>
+        </message>
+        <message>
+            <source>Digital signatures…</source>
+            <translation>Tandatangan digital…</translation>
+        </message>
+        <message>
+            <source>Options…</source>
+            <translation>Pilihan…</translation>
+        </message>
+        <message>
+            <source>Help</source>
+            <translation>Bantuan</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Tutup</translation>
+        </message>
+        <message>
+            <source>Printer settings…</source>
+            <translation>Tetapan pencetak…</translation>
+        </message>
+    </context>
+    <context>
         <name>Main</name>
         <message>
             <source>Start</source>
@@ -360,6 +431,405 @@
         <message>
             <source>The quarter's figures in a table and chart, what went well and the plan for next.</source>
             <translation>Angka suku tahun dalam jadual dan carta, apa yang berjalan lancar dan rancangan seterusnya.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Ribbon</name>
+        <message>
+            <source>File</source>
+            <translation>Fail</translation>
+        </message>
+        <message>
+            <source>Find a command</source>
+            <translation>Cari perintah</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>Buat asal</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>Papan klip</translation>
+        </message>
+        <message>
+            <source>Font</source>
+            <translation>Fon</translation>
+        </message>
+        <message>
+            <source>Paragraph</source>
+            <translation>Perenggan</translation>
+        </message>
+        <message>
+            <source>Styles</source>
+            <translation>Gaya</translation>
+        </message>
+        <message>
+            <source>Editing</source>
+            <translation>Pengeditan</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Utama</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Halaman</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Jadual</translation>
+        </message>
+        <message>
+            <source>Illustrations</source>
+            <translation>Ilustrasi</translation>
+        </message>
+        <message>
+            <source>Links</source>
+            <translation>Pautan</translation>
+        </message>
+        <message>
+            <source>Comments</source>
+            <translation>Ulasan</translation>
+        </message>
+        <message>
+            <source>Header and footer</source>
+            <translation>Pengepala dan pengaki</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Teks</translation>
+        </message>
+        <message>
+            <source>Symbols</source>
+            <translation>Simbol</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>Sisip</translation>
+        </message>
+        <message>
+            <source>Page setup</source>
+            <translation>Persediaan halaman</translation>
+        </message>
+        <message>
+            <source>Breaks</source>
+            <translation>Pemisah</translation>
+        </message>
+        <message>
+            <source>Page</source>
+            <translation>Halaman</translation>
+        </message>
+        <message>
+            <source>Arrange</source>
+            <translation>Susun</translation>
+        </message>
+        <message>
+            <source>Layout</source>
+            <translation>Tataletak</translation>
+        </message>
+        <message>
+            <source>Table of contents</source>
+            <translation>Jadual kandungan</translation>
+        </message>
+        <message>
+            <source>Footnotes</source>
+            <translation>Nota kaki</translation>
+        </message>
+        <message>
+            <source>Citations</source>
+            <translation>Petikan</translation>
+        </message>
+        <message>
+            <source>Captions</source>
+            <translation>Kapsyen</translation>
+        </message>
+        <message>
+            <source>Index</source>
+            <translation>Indeks</translation>
+        </message>
+        <message>
+            <source>References</source>
+            <translation>Rujukan</translation>
+        </message>
+        <message>
+            <source>Proofing</source>
+            <translation>Penyemakan</translation>
+        </message>
+        <message>
+            <source>Speech</source>
+            <translation>Pertuturan</translation>
+        </message>
+        <message>
+            <source>Language</source>
+            <translation>Bahasa</translation>
+        </message>
+        <message>
+            <source>Track changes</source>
+            <translation>Jejak perubahan</translation>
+        </message>
+        <message>
+            <source>Changes</source>
+            <translation>Perubahan</translation>
+        </message>
+        <message>
+            <source>Compare and protect</source>
+            <translation>Banding dan lindungi</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Semak</translation>
+        </message>
+        <message>
+            <source>Views</source>
+            <translation>Paparan</translation>
+        </message>
+        <message>
+            <source>Comments pane</source>
+            <translation>Anak tetingkap ulasan</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>Tunjukkan</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>Zum</translation>
+        </message>
+        <message>
+            <source>Window</source>
+            <translation>Tetingkap</translation>
+        </message>
+        <message>
+            <source>View</source>
+            <translation>Lihat</translation>
+        </message>
+        <message>
+            <source>Table styles</source>
+            <translation>Gaya jadual</translation>
+        </message>
+        <message>
+            <source>Borders</source>
+            <translation>Sempadan</translation>
+        </message>
+        <message>
+            <source>Table design</source>
+            <translation>Reka bentuk jadual</translation>
+        </message>
+        <message>
+            <source>Table</source>
+            <translation>Jadual</translation>
+        </message>
+        <message>
+            <source>Rows and columns</source>
+            <translation>Baris dan lajur</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>Cantum</translation>
+        </message>
+        <message>
+            <source>Cell size</source>
+            <translation>Saiz sel</translation>
+        </message>
+        <message>
+            <source>Alignment</source>
+            <translation>Penjajaran</translation>
+        </message>
+        <message>
+            <source>Data</source>
+            <translation>Data</translation>
+        </message>
+        <message>
+            <source>Table layout</source>
+            <translation>Tataletak jadual</translation>
+        </message>
+        <message>
+            <source>Adjust</source>
+            <translation>Laraskan</translation>
+        </message>
+        <message>
+            <source>Border</source>
+            <translation>Sempadan</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>Putar</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Saiz</translation>
+        </message>
+        <message>
+            <source>Picture format</source>
+            <translation>Format gambar</translation>
+        </message>
+        <message>
+            <source>Insert shapes</source>
+            <translation>Sisip bentuk</translation>
+        </message>
+        <message>
+            <source>Shape styles</source>
+            <translation>Gaya bentuk</translation>
+        </message>
+        <message>
+            <source>Group</source>
+            <translation>Kumpulan</translation>
+        </message>
+        <message>
+            <source>Shape format</source>
+            <translation>Format bentuk</translation>
+        </message>
+        <message>
+            <source>Object format</source>
+            <translation>Format objek</translation>
+        </message>
+        <message>
+            <source>Number</source>
+            <translation>Nombor</translation>
+        </message>
+        <message>
+            <source>Cells</source>
+            <translation>Sel</translation>
+        </message>
+        <message>
+            <source>Charts</source>
+            <translation>Carta</translation>
+        </message>
+        <message>
+            <source>Functions</source>
+            <translation>Fungsi</translation>
+        </message>
+        <message>
+            <source>Page settings</source>
+            <translation>Tetapan halaman</translation>
+        </message>
+        <message>
+            <source>Print area</source>
+            <translation>Kawasan cetakan</translation>
+        </message>
+        <message>
+            <source>Sort and filter</source>
+            <translation>Isih dan tapis</translation>
+        </message>
+        <message>
+            <source>Data tools</source>
+            <translation>Alat data</translation>
+        </message>
+        <message>
+            <source>Outline</source>
+            <translation>Kerangka</translation>
+        </message>
+        <message>
+            <source>Analysis</source>
+            <translation>Analisis</translation>
+        </message>
+        <message>
+            <source>Ranges</source>
+            <translation>Julat</translation>
+        </message>
+        <message>
+            <source>Compare</source>
+            <translation>Banding</translation>
+        </message>
+        <message>
+            <source>Protect</source>
+            <translation>Lindungi</translation>
+        </message>
+        <message>
+            <source>Sheets</source>
+            <translation>Helaian</translation>
+        </message>
+        <message>
+            <source>Sheet</source>
+            <translation>Helaian</translation>
+        </message>
+        <message>
+            <source>Chart format</source>
+            <translation>Format carta</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>Set semula</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Slaid</translation>
+        </message>
+        <message>
+            <source>Slide show</source>
+            <translation>Tayangan slaid</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Gambar</translation>
+        </message>
+        <message>
+            <source>Media</source>
+            <translation>Media</translation>
+        </message>
+        <message>
+            <source>Slide master</source>
+            <translation>Induk slaid</translation>
+        </message>
+        <message>
+            <source>Slide</source>
+            <translation>Slaid</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>Latar belakang</translation>
+        </message>
+        <message>
+            <source>Design</source>
+            <translation>Reka bentuk</translation>
+        </message>
+        <message>
+            <source>Transition to this slide</source>
+            <translation>Peralihan ke slaid ini</translation>
+        </message>
+        <message>
+            <source>Timing</source>
+            <translation>Pemasaan</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>Pratonton</translation>
+        </message>
+        <message>
+            <source>Transitions</source>
+            <translation>Peralihan</translation>
+        </message>
+        <message>
+            <source>Animation</source>
+            <translation>Animasi</translation>
+        </message>
+        <message>
+            <source>More</source>
+            <translation>Lagi</translation>
+        </message>
+        <message>
+            <source>Animations</source>
+            <translation>Animasi</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>Mula</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Sediakan</translation>
+        </message>
+        <message>
+            <source>Master views</source>
+            <translation>Paparan induk</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Warna</translation>
+        </message>
+        <message>
+            <source>Merge shapes</source>
+            <translation>Cantum bentuk</translation>
         </message>
     </context>
     <context>

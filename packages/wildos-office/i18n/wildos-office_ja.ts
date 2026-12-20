@@ -29,6 +29,77 @@
         </message>
     </context>
     <context>
+        <name>FileMenu</name>
+        <message>
+            <source>New</source>
+            <translation>新規</translation>
+        </message>
+        <message>
+            <source>Open…</source>
+            <translation>開く…</translation>
+        </message>
+        <message>
+            <source>Recent</source>
+            <translation>最近使用した項目</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>保存</translation>
+        </message>
+        <message>
+            <source>Save as…</source>
+            <translation>名前を付けて保存…</translation>
+        </message>
+        <message>
+            <source>Save a copy…</source>
+            <translation>コピーを保存…</translation>
+        </message>
+        <message>
+            <source>Export as PDF…</source>
+            <translation>PDF としてエクスポート…</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>エクスポート…</translation>
+        </message>
+        <message>
+            <source>Email as PDF…</source>
+            <translation>PDF としてメール送信…</translation>
+        </message>
+        <message>
+            <source>Print preview</source>
+            <translation>印刷プレビュー</translation>
+        </message>
+        <message>
+            <source>Print…</source>
+            <translation>印刷…</translation>
+        </message>
+        <message>
+            <source>Properties…</source>
+            <translation>プロパティ…</translation>
+        </message>
+        <message>
+            <source>Digital signatures…</source>
+            <translation>デジタル署名…</translation>
+        </message>
+        <message>
+            <source>Options…</source>
+            <translation>オプション…</translation>
+        </message>
+        <message>
+            <source>Help</source>
+            <translation>ヘルプ</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>閉じる</translation>
+        </message>
+        <message>
+            <source>Printer settings…</source>
+            <translation>プリンターの設定…</translation>
+        </message>
+    </context>
+    <context>
         <name>Main</name>
         <message>
             <source>Start</source>
@@ -360,6 +431,405 @@
         <message>
             <source>The quarter's figures in a table and chart, what went well and the plan for next.</source>
             <translation>四半期の数値を表とグラフで示し、うまくいった点と次の計画をまとめます。</translation>
+        </message>
+    </context>
+    <context>
+        <name>Ribbon</name>
+        <message>
+            <source>File</source>
+            <translation>ファイル</translation>
+        </message>
+        <message>
+            <source>Find a command</source>
+            <translation>コマンドを検索</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>元に戻す</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>クリップボード</translation>
+        </message>
+        <message>
+            <source>Font</source>
+            <translation>フォント</translation>
+        </message>
+        <message>
+            <source>Paragraph</source>
+            <translation>段落</translation>
+        </message>
+        <message>
+            <source>Styles</source>
+            <translation>スタイル</translation>
+        </message>
+        <message>
+            <source>Editing</source>
+            <translation>編集</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>ホーム</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>ページ</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>表</translation>
+        </message>
+        <message>
+            <source>Illustrations</source>
+            <translation>図</translation>
+        </message>
+        <message>
+            <source>Links</source>
+            <translation>リンク</translation>
+        </message>
+        <message>
+            <source>Comments</source>
+            <translation>コメント</translation>
+        </message>
+        <message>
+            <source>Header and footer</source>
+            <translation>ヘッダーとフッター</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>テキスト</translation>
+        </message>
+        <message>
+            <source>Symbols</source>
+            <translation>記号と特殊文字</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>挿入</translation>
+        </message>
+        <message>
+            <source>Page setup</source>
+            <translation>ページ設定</translation>
+        </message>
+        <message>
+            <source>Breaks</source>
+            <translation>区切り</translation>
+        </message>
+        <message>
+            <source>Page</source>
+            <translation>ページ</translation>
+        </message>
+        <message>
+            <source>Arrange</source>
+            <translation>配置</translation>
+        </message>
+        <message>
+            <source>Layout</source>
+            <translation>レイアウト</translation>
+        </message>
+        <message>
+            <source>Table of contents</source>
+            <translation>目次</translation>
+        </message>
+        <message>
+            <source>Footnotes</source>
+            <translation>脚注</translation>
+        </message>
+        <message>
+            <source>Citations</source>
+            <translation>引用文献</translation>
+        </message>
+        <message>
+            <source>Captions</source>
+            <translation>図表</translation>
+        </message>
+        <message>
+            <source>Index</source>
+            <translation>索引</translation>
+        </message>
+        <message>
+            <source>References</source>
+            <translation>参考資料</translation>
+        </message>
+        <message>
+            <source>Proofing</source>
+            <translation>文章校正</translation>
+        </message>
+        <message>
+            <source>Speech</source>
+            <translation>音声</translation>
+        </message>
+        <message>
+            <source>Language</source>
+            <translation>言語</translation>
+        </message>
+        <message>
+            <source>Track changes</source>
+            <translation>変更履歴</translation>
+        </message>
+        <message>
+            <source>Changes</source>
+            <translation>変更箇所</translation>
+        </message>
+        <message>
+            <source>Compare and protect</source>
+            <translation>比較と保護</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>校閲</translation>
+        </message>
+        <message>
+            <source>Views</source>
+            <translation>表示モード</translation>
+        </message>
+        <message>
+            <source>Comments pane</source>
+            <translation>コメント ウィンドウ</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>表示</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>ズーム</translation>
+        </message>
+        <message>
+            <source>Window</source>
+            <translation>ウィンドウ</translation>
+        </message>
+        <message>
+            <source>View</source>
+            <translation>表示</translation>
+        </message>
+        <message>
+            <source>Table styles</source>
+            <translation>表のスタイル</translation>
+        </message>
+        <message>
+            <source>Borders</source>
+            <translation>罫線</translation>
+        </message>
+        <message>
+            <source>Table design</source>
+            <translation>テーブル デザイン</translation>
+        </message>
+        <message>
+            <source>Table</source>
+            <translation>表</translation>
+        </message>
+        <message>
+            <source>Rows and columns</source>
+            <translation>行と列</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>結合</translation>
+        </message>
+        <message>
+            <source>Cell size</source>
+            <translation>セルのサイズ</translation>
+        </message>
+        <message>
+            <source>Alignment</source>
+            <translation>配置</translation>
+        </message>
+        <message>
+            <source>Data</source>
+            <translation>データ</translation>
+        </message>
+        <message>
+            <source>Table layout</source>
+            <translation>表のレイアウト</translation>
+        </message>
+        <message>
+            <source>Adjust</source>
+            <translation>調整</translation>
+        </message>
+        <message>
+            <source>Border</source>
+            <translation>枠線</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>回転</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>サイズ</translation>
+        </message>
+        <message>
+            <source>Picture format</source>
+            <translation>図の形式</translation>
+        </message>
+        <message>
+            <source>Insert shapes</source>
+            <translation>図形の挿入</translation>
+        </message>
+        <message>
+            <source>Shape styles</source>
+            <translation>図形のスタイル</translation>
+        </message>
+        <message>
+            <source>Group</source>
+            <translation>グループ化</translation>
+        </message>
+        <message>
+            <source>Shape format</source>
+            <translation>図形の書式</translation>
+        </message>
+        <message>
+            <source>Object format</source>
+            <translation>オブジェクトの書式</translation>
+        </message>
+        <message>
+            <source>Number</source>
+            <translation>数値</translation>
+        </message>
+        <message>
+            <source>Cells</source>
+            <translation>セル</translation>
+        </message>
+        <message>
+            <source>Charts</source>
+            <translation>グラフ</translation>
+        </message>
+        <message>
+            <source>Functions</source>
+            <translation>関数</translation>
+        </message>
+        <message>
+            <source>Page settings</source>
+            <translation>ページの設定</translation>
+        </message>
+        <message>
+            <source>Print area</source>
+            <translation>印刷範囲</translation>
+        </message>
+        <message>
+            <source>Sort and filter</source>
+            <translation>並べ替えとフィルター</translation>
+        </message>
+        <message>
+            <source>Data tools</source>
+            <translation>データ ツール</translation>
+        </message>
+        <message>
+            <source>Outline</source>
+            <translation>アウトライン</translation>
+        </message>
+        <message>
+            <source>Analysis</source>
+            <translation>分析</translation>
+        </message>
+        <message>
+            <source>Ranges</source>
+            <translation>範囲</translation>
+        </message>
+        <message>
+            <source>Compare</source>
+            <translation>比較</translation>
+        </message>
+        <message>
+            <source>Protect</source>
+            <translation>保護</translation>
+        </message>
+        <message>
+            <source>Sheets</source>
+            <translation>シート</translation>
+        </message>
+        <message>
+            <source>Sheet</source>
+            <translation>シート</translation>
+        </message>
+        <message>
+            <source>Chart format</source>
+            <translation>グラフの書式</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>リセット</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>スライド</translation>
+        </message>
+        <message>
+            <source>Slide show</source>
+            <translation>スライドショー</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>画像</translation>
+        </message>
+        <message>
+            <source>Media</source>
+            <translation>メディア</translation>
+        </message>
+        <message>
+            <source>Slide master</source>
+            <translation>スライド マスター</translation>
+        </message>
+        <message>
+            <source>Slide</source>
+            <translation>スライド</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>背景</translation>
+        </message>
+        <message>
+            <source>Design</source>
+            <translation>デザイン</translation>
+        </message>
+        <message>
+            <source>Transition to this slide</source>
+            <translation>このスライドへの切り替え</translation>
+        </message>
+        <message>
+            <source>Timing</source>
+            <translation>タイミング</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>プレビュー</translation>
+        </message>
+        <message>
+            <source>Transitions</source>
+            <translation>画面切り替え</translation>
+        </message>
+        <message>
+            <source>Animation</source>
+            <translation>アニメーション</translation>
+        </message>
+        <message>
+            <source>More</source>
+            <translation>その他</translation>
+        </message>
+        <message>
+            <source>Animations</source>
+            <translation>アニメーション</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>開始</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>設定</translation>
+        </message>
+        <message>
+            <source>Master views</source>
+            <translation>マスター表示</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>カラー</translation>
+        </message>
+        <message>
+            <source>Merge shapes</source>
+            <translation>図形の結合</translation>
         </message>
     </context>
     <context>

@@ -577,6 +577,22 @@
             <source>Add the name of the shared folder too, such as \\%1\Media</source>
             <translation>Adja meg a megosztott mappa nevét is, például: \\%1\Media</translation>
         </message>
+        <message>
+            <source>Blu-ray drive</source>
+            <translation>Blu-ray-meghajtó</translation>
+        </message>
+        <message>
+            <source>DVD drive</source>
+            <translation>DVD-meghajtó</translation>
+        </message>
+        <message>
+            <source>CD drive</source>
+            <translation>CD-meghajtó</translation>
+        </message>
+        <message>
+            <source>There's no disc in this drive. Put one in and it opens here.</source>
+            <translation>Ebben a meghajtóban nincs lemez. Helyezzen be egyet, és itt megnyílik.</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -2203,6 +2219,10 @@
         <message>
             <source>Date unknown</source>
             <translation>Ismeretlen dátum</translation>
+        </message>
+        <message>
+            <source>No disc</source>
+            <translation>Nincs lemez</translation>
         </message>
     </context>
     <context>

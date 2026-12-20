@@ -7329,6 +7329,14 @@
             <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
             <translation type="unfinished" />
         </message>
+        <message>
+            <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>History</name>
@@ -13477,10 +13485,6 @@
             <translation>Nahoře</translation>
         </message>
         <message>
-            <source>Along the bottom of the screen like Windows, along the top, or upright on the left or right</source>
-            <translation>Podél spodního okraje obrazovky jako ve Windows, podél horního, nebo svisle vlevo či vpravo</translation>
-        </message>
-        <message>
             <source>Left</source>
             <comment>taskbar on the left edge of the screen</comment>
             <translation>Vlevo</translation>
@@ -13505,6 +13509,10 @@
         <message>
             <source>The font for menus, windows and text in every app</source>
             <translation>Písmo nabídek, oken a textu ve všech aplikacích</translation>
+        </message>
+        <message>
+            <source>Along the bottom of the screen like Windows, or upright on the left or right</source>
+            <translation>Podél spodního okraje obrazovky jako ve Windows, nebo svisle vlevo či vpravo</translation>
         </message>
     </context>
     <context>
@@ -24283,6 +24291,30 @@
         <message>
             <source>%1 was already running in Windows, in the background</source>
             <translation>%1 už ve Windows běžel na pozadí</translation>
+        </message>
+        <message>
+            <source>Start Windows</source>
+            <translation>Spuštění Windows</translation>
+        </message>
+        <message>
+            <source>Windows starts when you open a Windows app, so the first one takes a little longer to open</source>
+            <translation>Windows se spustí, když otevřete aplikaci pro Windows, takže první z nich se otevírá o něco déle</translation>
+        </message>
+        <message>
+            <source>Windows starts in the background after you sign in, so your first Windows app opens in seconds. Not on battery or when memory is short.</source>
+            <translation>Windows se po přihlášení spustí na pozadí, takže první aplikace pro Windows se otevře během pár sekund. Ne na baterii ani při nedostatku paměti.</translation>
+        </message>
+        <message>
+            <source>With your PC</source>
+            <translation>S počítačem</translation>
+        </message>
+        <message>
+            <source>When you open a Windows app</source>
+            <translation>Když otevřete aplikaci pro Windows</translation>
+        </message>
+        <message>
+            <source>%1, activated</source>
+            <translation>%1, aktivováno</translation>
         </message>
     </context>
     <context>

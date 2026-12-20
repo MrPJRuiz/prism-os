@@ -29,6 +29,77 @@
         </message>
     </context>
     <context>
+        <name>FileMenu</name>
+        <message>
+            <source>New</source>
+            <translation>Uusi</translation>
+        </message>
+        <message>
+            <source>Open…</source>
+            <translation>Avaa…</translation>
+        </message>
+        <message>
+            <source>Recent</source>
+            <translation>Viimeaikaiset</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Tallenna</translation>
+        </message>
+        <message>
+            <source>Save as…</source>
+            <translation>Tallenna nimellä…</translation>
+        </message>
+        <message>
+            <source>Save a copy…</source>
+            <translation>Tallenna kopio…</translation>
+        </message>
+        <message>
+            <source>Export as PDF…</source>
+            <translation>Vie PDF-muodossa…</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>Vie…</translation>
+        </message>
+        <message>
+            <source>Email as PDF…</source>
+            <translation>Lähetä PDF-tiedostona…</translation>
+        </message>
+        <message>
+            <source>Print preview</source>
+            <translation>Tulostuksen esikatselu</translation>
+        </message>
+        <message>
+            <source>Print…</source>
+            <translation>Tulosta…</translation>
+        </message>
+        <message>
+            <source>Properties…</source>
+            <translation>Ominaisuudet…</translation>
+        </message>
+        <message>
+            <source>Digital signatures…</source>
+            <translation>Digitaaliset allekirjoitukset…</translation>
+        </message>
+        <message>
+            <source>Options…</source>
+            <translation>Asetukset…</translation>
+        </message>
+        <message>
+            <source>Help</source>
+            <translation>Ohje</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Sulje</translation>
+        </message>
+        <message>
+            <source>Printer settings…</source>
+            <translation>Tulostimen asetukset…</translation>
+        </message>
+    </context>
+    <context>
         <name>Main</name>
         <message>
             <source>Start</source>
@@ -360,6 +431,405 @@
         <message>
             <source>The quarter's figures in a table and chart, what went well and the plan for next.</source>
             <translation>Neljänneksen luvut taulukossa ja kaaviossa, mikä meni hyvin ja suunnitelma seuraavalle.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Ribbon</name>
+        <message>
+            <source>File</source>
+            <translation>Tiedosto</translation>
+        </message>
+        <message>
+            <source>Find a command</source>
+            <translation>Etsi komento</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>Kumoa</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>Leikepöytä</translation>
+        </message>
+        <message>
+            <source>Font</source>
+            <translation>Fontti</translation>
+        </message>
+        <message>
+            <source>Paragraph</source>
+            <translation>Kappale</translation>
+        </message>
+        <message>
+            <source>Styles</source>
+            <translation>Tyylit</translation>
+        </message>
+        <message>
+            <source>Editing</source>
+            <translation>Muokkaaminen</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Aloitus</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Sivut</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Taulukot</translation>
+        </message>
+        <message>
+            <source>Illustrations</source>
+            <translation>Kuvitukset</translation>
+        </message>
+        <message>
+            <source>Links</source>
+            <translation>Linkit</translation>
+        </message>
+        <message>
+            <source>Comments</source>
+            <translation>Kommentit</translation>
+        </message>
+        <message>
+            <source>Header and footer</source>
+            <translation>Ylä- ja alatunniste</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Teksti</translation>
+        </message>
+        <message>
+            <source>Symbols</source>
+            <translation>Symbolit</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>Lisää</translation>
+        </message>
+        <message>
+            <source>Page setup</source>
+            <translation>Sivun asetukset</translation>
+        </message>
+        <message>
+            <source>Breaks</source>
+            <translation>Vaihdot</translation>
+        </message>
+        <message>
+            <source>Page</source>
+            <translation>Sivu</translation>
+        </message>
+        <message>
+            <source>Arrange</source>
+            <translation>Järjestä</translation>
+        </message>
+        <message>
+            <source>Layout</source>
+            <translation>Asettelu</translation>
+        </message>
+        <message>
+            <source>Table of contents</source>
+            <translation>Sisällysluettelo</translation>
+        </message>
+        <message>
+            <source>Footnotes</source>
+            <translation>Alaviitteet</translation>
+        </message>
+        <message>
+            <source>Citations</source>
+            <translation>Lähdeviitteet</translation>
+        </message>
+        <message>
+            <source>Captions</source>
+            <translation>Kuvatekstit</translation>
+        </message>
+        <message>
+            <source>Index</source>
+            <translation>Hakemisto</translation>
+        </message>
+        <message>
+            <source>References</source>
+            <translation>Viittaukset</translation>
+        </message>
+        <message>
+            <source>Proofing</source>
+            <translation>Tekstin tarkistus</translation>
+        </message>
+        <message>
+            <source>Speech</source>
+            <translation>Puhe</translation>
+        </message>
+        <message>
+            <source>Language</source>
+            <translation>Kieli</translation>
+        </message>
+        <message>
+            <source>Track changes</source>
+            <translation>Muutosten jäljitys</translation>
+        </message>
+        <message>
+            <source>Changes</source>
+            <translation>Muutokset</translation>
+        </message>
+        <message>
+            <source>Compare and protect</source>
+            <translation>Vertaa ja suojaa</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Tarkista</translation>
+        </message>
+        <message>
+            <source>Views</source>
+            <translation>Näkymät</translation>
+        </message>
+        <message>
+            <source>Comments pane</source>
+            <translation>Kommenttiruutu</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>Näytä</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>Zoomaus</translation>
+        </message>
+        <message>
+            <source>Window</source>
+            <translation>Ikkuna</translation>
+        </message>
+        <message>
+            <source>View</source>
+            <translation>Näytä</translation>
+        </message>
+        <message>
+            <source>Table styles</source>
+            <translation>Taulukkotyylit</translation>
+        </message>
+        <message>
+            <source>Borders</source>
+            <translation>Reunat</translation>
+        </message>
+        <message>
+            <source>Table design</source>
+            <translation>Taulukon rakenne</translation>
+        </message>
+        <message>
+            <source>Table</source>
+            <translation>Taulukko</translation>
+        </message>
+        <message>
+            <source>Rows and columns</source>
+            <translation>Rivit ja sarakkeet</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>Yhdistä</translation>
+        </message>
+        <message>
+            <source>Cell size</source>
+            <translation>Solun koko</translation>
+        </message>
+        <message>
+            <source>Alignment</source>
+            <translation>Tasaus</translation>
+        </message>
+        <message>
+            <source>Data</source>
+            <translation>Tiedot</translation>
+        </message>
+        <message>
+            <source>Table layout</source>
+            <translation>Taulukon asettelu</translation>
+        </message>
+        <message>
+            <source>Adjust</source>
+            <translation>Säädä</translation>
+        </message>
+        <message>
+            <source>Border</source>
+            <translation>Reuna</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>Kierrä</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Koko</translation>
+        </message>
+        <message>
+            <source>Picture format</source>
+            <translation>Kuvan muotoilu</translation>
+        </message>
+        <message>
+            <source>Insert shapes</source>
+            <translation>Lisää muotoja</translation>
+        </message>
+        <message>
+            <source>Shape styles</source>
+            <translation>Muotojen tyylit</translation>
+        </message>
+        <message>
+            <source>Group</source>
+            <translation>Ryhmittele</translation>
+        </message>
+        <message>
+            <source>Shape format</source>
+            <translation>Muodon muotoilu</translation>
+        </message>
+        <message>
+            <source>Object format</source>
+            <translation>Objektin muotoilu</translation>
+        </message>
+        <message>
+            <source>Number</source>
+            <translation>Luku</translation>
+        </message>
+        <message>
+            <source>Cells</source>
+            <translation>Solut</translation>
+        </message>
+        <message>
+            <source>Charts</source>
+            <translation>Kaaviot</translation>
+        </message>
+        <message>
+            <source>Functions</source>
+            <translation>Funktiot</translation>
+        </message>
+        <message>
+            <source>Page settings</source>
+            <translation>Sivuasetukset</translation>
+        </message>
+        <message>
+            <source>Print area</source>
+            <translation>Tulostusalue</translation>
+        </message>
+        <message>
+            <source>Sort and filter</source>
+            <translation>Lajittele ja suodata</translation>
+        </message>
+        <message>
+            <source>Data tools</source>
+            <translation>Datatyökalut</translation>
+        </message>
+        <message>
+            <source>Outline</source>
+            <translation>Jäsennys</translation>
+        </message>
+        <message>
+            <source>Analysis</source>
+            <translation>Analyysi</translation>
+        </message>
+        <message>
+            <source>Ranges</source>
+            <translation>Alueet</translation>
+        </message>
+        <message>
+            <source>Compare</source>
+            <translation>Vertaa</translation>
+        </message>
+        <message>
+            <source>Protect</source>
+            <translation>Suojaa</translation>
+        </message>
+        <message>
+            <source>Sheets</source>
+            <translation>Laskentataulukot</translation>
+        </message>
+        <message>
+            <source>Sheet</source>
+            <translation>Taulukko</translation>
+        </message>
+        <message>
+            <source>Chart format</source>
+            <translation>Kaavion muotoilu</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>Palauta</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Diat</translation>
+        </message>
+        <message>
+            <source>Slide show</source>
+            <translation>Diaesitys</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Kuvat</translation>
+        </message>
+        <message>
+            <source>Media</source>
+            <translation>Media</translation>
+        </message>
+        <message>
+            <source>Slide master</source>
+            <translation>Diaesityksen pohja</translation>
+        </message>
+        <message>
+            <source>Slide</source>
+            <translation>Dia</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>Tausta</translation>
+        </message>
+        <message>
+            <source>Design</source>
+            <translation>Rakenne</translation>
+        </message>
+        <message>
+            <source>Transition to this slide</source>
+            <translation>Siirtymä tähän diaan</translation>
+        </message>
+        <message>
+            <source>Timing</source>
+            <translation>Ajoitus</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>Esikatselu</translation>
+        </message>
+        <message>
+            <source>Transitions</source>
+            <translation>Siirtymät</translation>
+        </message>
+        <message>
+            <source>Animation</source>
+            <translation>Animaatio</translation>
+        </message>
+        <message>
+            <source>More</source>
+            <translation>Muut</translation>
+        </message>
+        <message>
+            <source>Animations</source>
+            <translation>Animaatiot</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>Aloita</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Määritä</translation>
+        </message>
+        <message>
+            <source>Master views</source>
+            <translation>Pohjanäkymät</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Väri</translation>
+        </message>
+        <message>
+            <source>Merge shapes</source>
+            <translation>Yhdistä muodot</translation>
         </message>
     </context>
     <context>

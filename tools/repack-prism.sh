@@ -19,6 +19,7 @@ if [[ $PRISM_NEXT == 1 ]]; then bash /src/build/prism-next/refresh.sh; fi
 bash /src/build/prism-stage.sh
 if [[ $PRISM_NEXT == 1 ]]; then
     bash /src/build/prism-next/install.sh
+    python3 /src/tools/check-apps.py --rootfs /work/root
     export PRISM_VERSION=1.0-refraction-rc4-dev
     export PRISM_DISPLAY_VERSION="1.0 — Refraction (RC4)"
 fi

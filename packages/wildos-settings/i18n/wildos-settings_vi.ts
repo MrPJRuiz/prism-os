@@ -7321,6 +7321,14 @@
             <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
             <translation type="unfinished" />
         </message>
+        <message>
+            <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>History</name>
@@ -13461,10 +13469,6 @@
             <translation>Trên</translation>
         </message>
         <message>
-            <source>Along the bottom of the screen like Windows, along the top, or upright on the left or right</source>
-            <translation>Dọc cạnh dưới màn hình như Windows, dọc cạnh trên, hoặc đứng ở bên trái hay bên phải</translation>
-        </message>
-        <message>
             <source>Left</source>
             <comment>taskbar on the left edge of the screen</comment>
             <translation>Trái</translation>
@@ -13489,6 +13493,10 @@
         <message>
             <source>The font for menus, windows and text in every app</source>
             <translation>Phông chữ cho menu, cửa sổ và văn bản trong mọi ứng dụng</translation>
+        </message>
+        <message>
+            <source>Along the bottom of the screen like Windows, or upright on the left or right</source>
+            <translation>Dọc cạnh dưới màn hình như Windows, hoặc đứng ở bên trái hay bên phải</translation>
         </message>
     </context>
     <context>
@@ -24247,6 +24255,30 @@
         <message>
             <source>%1 was already running in Windows, in the background</source>
             <translation>%1 đã đang chạy nền trong Windows</translation>
+        </message>
+        <message>
+            <source>Start Windows</source>
+            <translation>Khởi động Windows</translation>
+        </message>
+        <message>
+            <source>Windows starts when you open a Windows app, so the first one takes a little longer to open</source>
+            <translation>Windows khởi động khi bạn mở một ứng dụng Windows, nên ứng dụng đầu tiên mất thêm chút thời gian để mở</translation>
+        </message>
+        <message>
+            <source>Windows starts in the background after you sign in, so your first Windows app opens in seconds. Not on battery or when memory is short.</source>
+            <translation>Windows khởi động ở chế độ nền sau khi bạn đăng nhập, nên ứng dụng Windows đầu tiên mở trong vài giây. Không khởi động khi dùng pin hoặc khi thiếu bộ nhớ.</translation>
+        </message>
+        <message>
+            <source>With your PC</source>
+            <translation>Cùng với PC</translation>
+        </message>
+        <message>
+            <source>When you open a Windows app</source>
+            <translation>Khi bạn mở một ứng dụng Windows</translation>
+        </message>
+        <message>
+            <source>%1, activated</source>
+            <translation>%1, đã kích hoạt</translation>
         </message>
     </context>
     <context>

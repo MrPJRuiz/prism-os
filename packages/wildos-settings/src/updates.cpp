@@ -1246,6 +1246,7 @@ void Updates::installApps()
     }
     m_appRuns = int(m_appQueue.size());
     m_appsFailed = false;
+    m_appsFailure.clear();
     if (m_state != QLatin1String("installing")) {
         setState(QStringLiteral("installing"));
     }
@@ -1266,6 +1267,8 @@ void Updates::installNextApps()
         loadHistory();
         if (m_appsFailed) {
             setState(QStringLiteral("error"), tr("Some apps could not be updated. Try again, or update them from the Store."));
+            m_errorDetails = m_appsFailure.trimmed();
+            Q_EMIT stateChanged();
             readApps(false);
             return;
         }
@@ -1317,6 +1320,16 @@ void Updates::installNextApps()
         if (status != QProcess::NormalExit || code != 0) {
             m_appsFailed = true;
             qWarning().noquote() << "Updating Flatpak apps" << option << "failed:" << output->trimmed();
+            // Progress redraws its line with carriage returns; only the
+            // lines flatpak finished say anything.
+            QStringList lines;
+            for (const QString &line : output->split(QLatin1Char('\n'))) {
+                const QString last = line.section(QLatin1Char('\r'), -1).trimmed();
+                if (!last.isEmpty()) {
+                    lines << last;
+                }
+            }
+            m_appsFailure += QStringLiteral("flatpak update %1 (exit %2)\n%3\n\n").arg(option).arg(code).arg(lines.mid(std::max<qsizetype>(0, lines.size() - 30)).join(QLatin1Char('\n')));
         }
         installNextApps();
     });

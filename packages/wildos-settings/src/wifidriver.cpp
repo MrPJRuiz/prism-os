@@ -72,7 +72,7 @@ bool WifiDriver::needed() const
         return false;
     }
     const QString driver = driverInUse();
-    return driver.isEmpty() || driver == QLatin1String("bcma-pci-bridge") || driver == QLatin1String("ssb");
+    return driver.isEmpty() || driver == QLatin1String("bcma-pci-bridge") || driver == QLatin1String("b43-pci-bridge") || driver == QLatin1String("ssb");
 }
 
 bool WifiDriver::installed() const

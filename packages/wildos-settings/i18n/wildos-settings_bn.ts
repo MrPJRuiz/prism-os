@@ -7325,6 +7325,14 @@
             <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
             <translation type="unfinished" />
         </message>
+        <message>
+            <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>History</name>
@@ -13469,10 +13477,6 @@
             <translation>উপরে</translation>
         </message>
         <message>
-            <source>Along the bottom of the screen like Windows, along the top, or upright on the left or right</source>
-            <translation>Windows-এর মতো স্ক্রিনের নিচ বরাবর, উপর বরাবর, বা বামে বা ডানে খাড়াভাবে</translation>
-        </message>
-        <message>
             <source>Left</source>
             <comment>taskbar on the left edge of the screen</comment>
             <translation>বামে</translation>
@@ -13497,6 +13501,10 @@
         <message>
             <source>The font for menus, windows and text in every app</source>
             <translation>প্রতিটি অ্যাপের মেনু, উইন্ডো ও লেখার ফন্ট</translation>
+        </message>
+        <message>
+            <source>Along the bottom of the screen like Windows, or upright on the left or right</source>
+            <translation>Windows-এর মতো স্ক্রিনের নিচ বরাবর, বা বামে বা ডানে খাড়াভাবে</translation>
         </message>
     </context>
     <context>
@@ -24265,6 +24273,30 @@
         <message>
             <source>%1 was already running in Windows, in the background</source>
             <translation>%1 আগে থেকেই Windows-এ, পটভূমিতে চলছিল</translation>
+        </message>
+        <message>
+            <source>Start Windows</source>
+            <translation>Windows চালু করুন</translation>
+        </message>
+        <message>
+            <source>Windows starts when you open a Windows app, so the first one takes a little longer to open</source>
+            <translation>আপনি কোনো Windows অ্যাপ খুললে Windows চালু হয়, তাই প্রথম অ্যাপটি খুলতে একটু বেশি সময় লাগে</translation>
+        </message>
+        <message>
+            <source>Windows starts in the background after you sign in, so your first Windows app opens in seconds. Not on battery or when memory is short.</source>
+            <translation>সাইন ইন করার পর Windows পটভূমিতে চালু হয়, তাই আপনার প্রথম Windows অ্যাপ কয়েক সেকেন্ডে খোলে। ব্যাটারিতে চললে বা মেমরি কম থাকলে নয়।</translation>
+        </message>
+        <message>
+            <source>With your PC</source>
+            <translation>আপনার পিসির সঙ্গে</translation>
+        </message>
+        <message>
+            <source>When you open a Windows app</source>
+            <translation>যখন আপনি কোনো Windows অ্যাপ খোলেন</translation>
+        </message>
+        <message>
+            <source>%1, activated</source>
+            <translation>%1, সক্রিয়</translation>
         </message>
     </context>
     <context>

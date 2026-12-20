@@ -1,3 +1,96 @@
+wildos-branding (0.1.266+prism1) trixie; urgency=medium
+
+  * Integrate upstream 0.1.266 with Prism OS customizations.
+
+ -- Prism OS <updates@sysvoid.com>  Sun, 20 Dec 2026 17:00:00 +0000
+
+wildos-branding (0.1.266) trixie; urgency=medium
+
+  * USB 3 memory sticks and drives work as soon as they are plugged in,
+    instead of being held back as unknown devices and not showing in
+    Files (#381).
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 15:54:49 +0000
+
+wildos-branding (0.1.265) trixie; urgency=medium
+
+  * Quick settings stays open while the volume or a brightness slider is
+    dragged, instead of closing in the middle of it now and then (#373).
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 15:06:52 +0000
+
+wildos-branding (0.1.264) trixie; urgency=medium
+
+  * Quick settings grows to fit when a monitor's brightness slider turns up
+    after it was first sized, instead of the sliders spilling over Power
+    mode and the volume going out of sight (#373).
+  * With a taskbar on every display, notifications pop up once, on the main
+    display, instead of again on the other display (#373).
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 13:23:45 +0000
+
+wildos-branding (0.1.263) trixie; urgency=medium
+
+  * Picking the current output again in the taskbar's sound menu keeps it
+    as the default when another one is plugged back in (#355).
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 10:34:49 +0000
+wildos-branding (0.1.262) trixie; urgency=medium
+
+  * DVD, CD and Blu-ray drives are found again, and DVD and Blu-ray discs
+    open (#360). Kicksecure's hardening kept the drive driver and the UDF
+    disc file system from loading.
+  * Pictures in shared folders on another PC or a NAS get thumbnails in
+    every app, up to 50 MB each (#354).
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 10:27:02 +0000
+wildos-branding (0.1.261) trixie; urgency=medium
+
+  * Settings pages opened from the clock, Arrange, Phone, the camera and
+    microphone lights, the input indicator, the shield, Updates and Windows
+    mode flyouts also bring an open Settings to the front (#351).
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 10:28:49 +0000
+
+wildos-branding (0.1.260) trixie; urgency=medium
+
+  * The Updates icon no longer fetches the app lists while updates
+    install, so it cannot get in the way of updating apps installed for
+    everyone, which ask for the password (#364).
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 10:26:34 +0000
+
+wildos-branding (0.1.259) trixie; urgency=medium
+
+  * A Settings page picked from Start, the top bar, Task View or a taskbar
+    button's menu brings Settings to the front when it is already open,
+    instead of changing page behind other windows (#351). kstart could not
+    pass on an activation token; the shell's launcher does.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 10:25:28 +0000
+
+wildos-branding (0.1.258) trixie; urgency=medium
+
+  * Num Lock carries between the sign-in screen and the session for "As it
+    was", and the disk unlock prompt follows the last state too (#349).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 22:55:30 +0000
+
+wildos-branding (0.1.257) trixie; urgency=medium
+
+  * The start-up animation and its hand-over to the sign-in screen sit in
+    the middle of every screen when two screens of different sizes are
+    connected, instead of towards the bottom right, and the W keeps the
+    same size through the hand-over on each screen (#348).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 22:41:25 +0000
+
+wildos-branding (0.1.256) trixie; urgency=medium
+
+  * Start's default pins no longer list Mullvad Browser, which left the
+    default apps in November; Start skipped it on every new account (#344).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 22:40:00 +0000
 wildos-branding (0.1.255+prism1) trixie; urgency=medium
 
   * Keep the time-of-day wallpaper during sign-in and reveal the ready desktop.

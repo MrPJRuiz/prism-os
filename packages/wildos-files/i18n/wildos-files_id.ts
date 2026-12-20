@@ -577,6 +577,22 @@
             <source>Add the name of the shared folder too, such as \\%1\Media</source>
             <translation>Tambahkan juga nama folder bersama, seperti \\%1\Media</translation>
         </message>
+        <message>
+            <source>Blu-ray drive</source>
+            <translation>Drive Blu-ray</translation>
+        </message>
+        <message>
+            <source>DVD drive</source>
+            <translation>Drive DVD</translation>
+        </message>
+        <message>
+            <source>CD drive</source>
+            <translation>Drive CD</translation>
+        </message>
+        <message>
+            <source>There's no disc in this drive. Put one in and it opens here.</source>
+            <translation>Tidak ada disk di drive ini. Masukkan disk dan disk akan terbuka di sini.</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -2203,6 +2219,10 @@
         <message>
             <source>Date unknown</source>
             <translation>Tanggal tidak diketahui</translation>
+        </message>
+        <message>
+            <source>No disc</source>
+            <translation>Tidak ada disk</translation>
         </message>
     </context>
     <context>

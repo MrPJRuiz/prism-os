@@ -74,7 +74,7 @@ bash tools/test-prism-qt.sh out/phase-1/implementation/packages/wildos-ui_*.deb
 
 ### A free, private Linux desktop laid out like Windows, with real Windows apps when you need them.
 
-**[Website](https://wildos.io)** · **[Watch the film](https://www.youtube.com/watch?v=rSHQM93AHvI)** · **[Features](https://wildos.io/features/)** · **[Windows mode](https://wildos.io/windows-mode/)** · **[Benchmarks](https://wildos.io/benchmarks/)** · **[Help](https://help.wildos.io/)** · **[Download](https://wildos.io/download/)**
+**[Website](https://wildos.io)** · **[Watch the film](https://www.youtube.com/watch?v=rSHQM93AHvI)** · **[Features](https://wildos.io/features/)** · **[Windows mode](https://wildos.io/windows-mode/)** · **[Benchmarks](https://wildos.io/benchmarks/)** · **[Help](https://help.wildos.io/)** · **[Discord](https://discord.gg/N58PBYKJDv)** · **[Download](https://wildos.io/download/)**
 
 [![Release](https://img.shields.io/github/v/release/wildorigins/wildos?include_prereleases&label=release&style=flat-square)](https://github.com/wildorigins/wildos/releases)
 [![Licence](https://img.shields.io/badge/licence-GPL--3.0--or--later-3a56c4?style=flat-square)](LICENSE)
@@ -491,6 +491,7 @@ Help is welcome, and so are reports of how Wild OS runs on your hardware.
 
 - Ask questions, suggest ideas and show off your setup in [Discussions](https://github.com/wildorigins/wildos/discussions).
 - Report bugs and compatibility results through [Issues](https://github.com/wildorigins/wildos/issues).
+- Chat with other Wild OS users, share your setup and talk games on [Discord](https://discord.gg/N58PBYKJDv). Bugs aren't tracked or fixed there, so report them through Issues.
 - Found a security problem? Please don't open a public issue. [Report it privately](https://github.com/wildorigins/wildos/security/advisories/new) instead.
 
 ## Credits

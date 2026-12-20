@@ -70,6 +70,7 @@ public:
     /// [{ number, title, paragraphs }], number -1 for the title page and
     /// preamble. The words are the file's own; only the line breaks of its
     /// fixed-width layout are undone, so paragraphs wrap to the window.
+    /// It ends at END OF TERMS AND CONDITIONS, without the appendix.
     Q_INVOKABLE QVariantList licenceSections() const;
     /// Asks where to save the licence file and copies it there unchanged.
     /// @p window is the licence window, so the file dialog opens above it.

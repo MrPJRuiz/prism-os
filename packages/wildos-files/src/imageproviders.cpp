@@ -247,7 +247,11 @@ public:
             static const QStringList plugins = KIO::PreviewJob::defaultPlugins();
             auto job = KIO::filePreview(KFileItemList{item}, size.isValid() ? size : QSize(256, 256), &plugins);
             job->setScaleType(KIO::PreviewJob::ScaledAndCached);
-            job->setIgnoreMaximumSize(false);
+            // Files already leaves out what is too big to draw. KIO's own
+            // limit would also skip every file on a mapped network drive,
+            // which it counts as remote although it is read in place, so
+            // only files reached by a network address keep it (#354).
+            job->setIgnoreMaximumSize(item.isLocalFile());
             m_job = job;
             QObject::connect(job, &KIO::PreviewJob::gotPreview, job, [guard](const KFileItem &, const QPixmap &pixmap) {
                 if (guard) {

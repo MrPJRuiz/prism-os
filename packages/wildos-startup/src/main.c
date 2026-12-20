@@ -416,13 +416,21 @@ static void run(bool counting)
     double ends = 0;
     if (counting && config.wait > 0) {
         ui.countdown_total = config.wait;
-        ends = now() + config.wait;
+        /* When the monitor has just been given a new mode it may still be
+         * dark: the countdown holds at its full length until the picture
+         * is surely showing, so it is seen for all of it (#348). */
+        double from = sm_screen_ready_at(screen);
+        if (from < now())
+            from = now();
+        ends = from + config.wait;
         ui.countdown = config.wait;
     }
     int blocks = block_count();
     for (;;) {
         if (ui.countdown >= 0) {
             ui.countdown = ends - now();
+            if (ui.countdown > config.wait)
+                ui.countdown = config.wait;
             if (ui.countdown <= 0) {
                 const struct sm_target *t = &ui.targets[ui.default_index];
                 if (t->kind == K_WILDOS)

@@ -1,3 +1,16 @@
+wildos-office (0.1.22) trixie; urgency=medium
+
+  * The ribbon's tabs and group names, File, Find a command and the File
+    menu are translated into every Wild OS language, and Save's tooltip
+    and other renamed buttons' tooltips follow the display language.
+  * File > Close, Ctrl+W and Ctrl+F4 close the document and bring back the
+    app's start screen instead of LibreOffice's Start Center.
+  * The menu bar no longer appears above the ribbon after full screen.
+  * Long translations of the start screen's rail buttons are cut short
+    with a tooltip instead of running past the rail.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 10:50:00 +0000
+
 wildos-office (0.1.21) trixie; urgency=medium
 
   * The start screen's Recent list writes dates in the regional format

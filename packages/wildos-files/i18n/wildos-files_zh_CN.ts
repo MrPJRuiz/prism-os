@@ -577,6 +577,22 @@
             <source>Add the name of the shared folder too, such as \\%1\Media</source>
             <translation>请同时添加共享文件夹的名称，例如 \\%1\Media</translation>
         </message>
+        <message>
+            <source>Blu-ray drive</source>
+            <translation>蓝光驱动器</translation>
+        </message>
+        <message>
+            <source>DVD drive</source>
+            <translation>DVD 驱动器</translation>
+        </message>
+        <message>
+            <source>CD drive</source>
+            <translation>CD 驱动器</translation>
+        </message>
+        <message>
+            <source>There's no disc in this drive. Put one in and it opens here.</source>
+            <translation>此驱动器中没有光盘。放入光盘后会在这里打开。</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -2203,6 +2219,10 @@
         <message>
             <source>Date unknown</source>
             <translation>日期未知</translation>
+        </message>
+        <message>
+            <source>No disc</source>
+            <translation>无光盘</translation>
         </message>
     </context>
     <context>

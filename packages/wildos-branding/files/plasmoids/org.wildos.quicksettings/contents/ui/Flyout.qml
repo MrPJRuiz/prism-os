@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import QtQuick.Templates as T
 import org.kde.ksvg as KSvg
 import WildOS.UI as UI
+import org.wildos.shell as WildOS
 
 // The quick settings flyout. Plasma's theme draws the glass, so this item
 // stays transparent and only paints what sits on it. Sizes come from the
@@ -55,7 +56,134 @@ FocusScope {
     Layout.maximumHeight: contentHeight
     UI.NoPopupResize {}
 
+    // Plasma reopens a pop-up at the size it had when it last closed and
+    // did not always follow a height that changed later: a monitor's
+    // brightness found a few seconds after sign-in (DDC is slow) left the
+    // window one row short, the sliders spilled over Power mode and the
+    // volume went out of sight. As Start does, the window is set itself.
+    function fitWindow(): void {
+        const popupWindow = flyout.Window.window;
+        if (!popupWindow || contentHeight <= 0) {
+            return;
+        }
+        const w = Math.round(contentWidth + edgeLeft + edgeRight);
+        const h = Math.round(contentHeight + edgeTop + edgeBottom);
+        if (popupWindow.width !== w) {
+            popupWindow.width = w;
+        }
+        if (popupWindow.height !== h) {
+            popupWindow.height = h;
+        }
+    }
+    onContentHeightChanged: fitWindow()
+    onContentWidthChanged: fitWindow()
+    Window.onWindowChanged: fitWindow()
+    onVisibleChanged: {
+        if (visible) {
+            fitWindow();
+        }
+    }
+
     focus: true
+
+    // A volume or brightness change can take the keyboard from the flyout
+    // for a moment (a monitor's brightness goes through the display setup,
+    // and the level pill shows on the main display), and Plasma closes a
+    // pop-up whenever it loses the keyboard, so the flyout shut in the middle
+    // of a drag (#373). While a slider is held, and for a moment after the
+    // last change, losing the keyboard with the pointer still on the flyout
+    // leaves it open, and it takes the keyboard back afterwards. A click
+    // anywhere else still closes it at once.
+    readonly property bool levelHeld: brightnessRow.held || volumeSlider.pressed
+    readonly property bool keepOpen: levelHeld || levelSettle.running
+    // The keyboard went while a level was being set.
+    property bool keyboardTaken: false
+
+    function levelAdjusted(): void {
+        levelSettle.restart();
+    }
+
+    onLevelHeldChanged: levelSettle.restart()
+
+    Timer {
+        id: levelSettle
+        interval: 1500
+    }
+
+    HoverHandler {
+        id: pointerOn
+    }
+
+    Binding {
+        target: flyout.quick
+        property: "hideOnWindowDeactivate"
+        value: !flyout.keepOpen
+        restoreMode: Binding.RestoreBindingOrValue
+    }
+
+    Connections {
+        target: flyout.Window.window
+        enabled: flyout.keepOpen && flyout.quick.expanded
+        function onActiveChanged() {
+            const popupWindow = flyout.Window.window;
+            if (popupWindow.active) {
+                flyout.keyboardTaken = false;
+            } else if (flyout.levelHeld || pointerOn.hovered) {
+                flyout.keyboardTaken = true;
+            } else {
+                flyout.quick.expanded = false;
+            }
+        }
+    }
+
+    onKeepOpenChanged: {
+        const popupWindow = flyout.Window.window;
+        if (keepOpen || !keyboardTaken) {
+            return;
+        }
+        keyboardTaken = false;
+        if (!flyout.quick.expanded || !popupWindow || popupWindow.active) {
+            return;
+        }
+        // Moved away since, or another window of the shell has the keyboard
+        // (Start, say): closed, as it would have been.
+        if (!pointerOn.hovered || Qt.application.state === Qt.ApplicationActive) {
+            flyout.quick.expanded = false;
+            return;
+        }
+        popupWindow.requestActivate();
+        regainCheck.restart();
+    }
+
+    // If the keyboard cannot be had back, the flyout closes.
+    Timer {
+        id: regainCheck
+        interval: 400
+        onTriggered: {
+            const popupWindow = flyout.Window.window;
+            if (!flyout.keepOpen && flyout.quick.expanded && popupWindow && !popupWindow.active) {
+                flyout.quick.expanded = false;
+            }
+        }
+    }
+
+    // Plasma's own close on a press outside waits on the setting held off
+    // above, so it is done here meanwhile.
+    Connections {
+        target: WildOS.Session
+        enabled: flyout.keepOpen && flyout.quick.expanded
+        function onPressed(window, x, y) {
+            if (WildOS.Session.windowWithin(window, flyout.Window.window)) {
+                return;
+            }
+            // The tray button opens and closes the flyout by itself.
+            const button = flyout.quick.compactRepresentationItem;
+            if (button && window === button.Window.window && button.contains(button.mapFromItem(null, x, y))) {
+                return;
+            }
+            flyout.quick.expanded = false;
+        }
+    }
 
     // Tiles for hardware the computer does not have are left out, as Windows
     // does, rather than shown greyed out (EmptyStates.dc): on a desktop PC
@@ -589,6 +717,7 @@ FocusScope {
                 width: parent.width
                 power: flyout.power
                 quick: flyout.quick
+                onAdjusted: flyout.levelAdjusted()
             }
 
             Item {
@@ -620,6 +749,7 @@ FocusScope {
                 }
 
                 UI.Slider {
+                    id: volumeSlider
                     anchors.left: parent.left
                     anchors.leftMargin: 32
                     anchors.right: parent.right
@@ -631,7 +761,10 @@ FocusScope {
                     accessibleName: qsTr("Volume")
                     dimmed: flyout.hasVolume && flyout.audio.muted
                     value: flyout.hasVolume ? flyout.audio.percent : 0
-                    onMoved: flyout.audio.setPercent(value)
+                    onMoved: {
+                        flyout.audio.setPercent(value);
+                        flyout.levelAdjusted();
+                    }
                 }
 
                 // Speakers or headphones: the list of where sound can play,

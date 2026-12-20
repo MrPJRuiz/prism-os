@@ -577,6 +577,22 @@
             <source>Add the name of the shared folder too, such as \\%1\Media</source>
             <translation>பகிரப்பட்ட கோப்புறையின் பெயரையும் சேர்க்கவும், எடுத்துக்காட்டாக \\%1\Media</translation>
         </message>
+        <message>
+            <source>Blu-ray drive</source>
+            <translation>ப்ளூ-ரே இயக்கி</translation>
+        </message>
+        <message>
+            <source>DVD drive</source>
+            <translation>DVD இயக்கி</translation>
+        </message>
+        <message>
+            <source>CD drive</source>
+            <translation>CD இயக்கி</translation>
+        </message>
+        <message>
+            <source>There's no disc in this drive. Put one in and it opens here.</source>
+            <translation>இந்த இயக்கியில் வட்டு இல்லை. ஒன்றைச் செருகினால் அது இங்கே திறக்கும்.</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -2206,6 +2222,10 @@
         <message>
             <source>Date unknown</source>
             <translation>தேதி தெரியவில்லை</translation>
+        </message>
+        <message>
+            <source>No disc</source>
+            <translation>வட்டு இல்லை</translation>
         </message>
     </context>
     <context>

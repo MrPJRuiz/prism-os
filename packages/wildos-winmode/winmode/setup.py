@@ -883,6 +883,7 @@ class Setup:
         # The partition goes back to Wild OS whenever Windows is off, so it
         # shuts down when no Windows app is open rather than staying paused.
         self.svc.state["when_idle"] = "shutdown"
+        self.svc.state.setdefault("start_windows", "app")
         self.svc.save_state()
         self.launch()
         return ""
@@ -966,6 +967,10 @@ class Setup:
                   background=bool(request.get("background")),
                   stages={}, done=[], problem=None, failed=None, paused=False)
         self.svc.state["when_idle"] = {"memory": "keep", "disk": "save"}.get(options["whenIdle"], "automatic")
+        if self.svc.state["when_idle"] in ("save", "shutdown"):
+            # As these always were: Windows waits for an app (Settings can
+            # change that).
+            self.svc.state.setdefault("start_windows", "app")
         self.svc.save_state()
         # Graphics chosen in setup: Off, a spare device or a slice. Automatic is the
         # service's own default. Windows gets it from its first start after

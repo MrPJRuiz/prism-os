@@ -73,3 +73,10 @@ kcm_feedback=false
 # Wild OS's own sounds (/usr/share/sounds/wildos), in place of KDE's Ocean.
 [Sounds]
 Theme=wildos
+
+# Pictures in shared folders on another PC or a NAS get thumbnails, as in
+# File Explorer (#354). KIO's default draws none for anything on the
+# network, mapped drives included. Files on the network are copied over
+# whole to draw them, so only those up to 50 MB, the size of a large photo.
+[PreviewSettings]
+MaximumRemoteSize=52428800

@@ -577,6 +577,22 @@
             <source>Add the name of the shared folder too, such as \\%1\Media</source>
             <translation>共有フォルダーの名前も入力してください (例: \\%1\Media)</translation>
         </message>
+        <message>
+            <source>Blu-ray drive</source>
+            <translation>Blu-ray ドライブ</translation>
+        </message>
+        <message>
+            <source>DVD drive</source>
+            <translation>DVD ドライブ</translation>
+        </message>
+        <message>
+            <source>CD drive</source>
+            <translation>CD ドライブ</translation>
+        </message>
+        <message>
+            <source>There's no disc in this drive. Put one in and it opens here.</source>
+            <translation>このドライブにディスクが入っていません。ディスクを入れると、ここで開きます。</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -2203,6 +2219,10 @@
         <message>
             <source>Date unknown</source>
             <translation>日付不明</translation>
+        </message>
+        <message>
+            <source>No disc</source>
+            <translation>ディスクなし</translation>
         </message>
     </context>
     <context>

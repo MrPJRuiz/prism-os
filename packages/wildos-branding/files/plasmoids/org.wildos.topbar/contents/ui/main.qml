@@ -222,16 +222,19 @@ PlasmoidItem {
             const url = path.startsWith("file:") ? path : "file://" + path.split("/").map(encodeURIComponent).join("/");
             Qt.openUrlExternally(url);
         }
+        // Through the shell's launcher, which brings an activation token, so
+        // an app that is already open comes to the front on the page asked
+        // for instead of changing page behind other windows (#351).
         function openTaskManager(page: string): void {
             if (page && root.safeName(page)) {
-                root.run("kstart --desktopfile org.wildos.taskmanager -- wildos-taskmanager --page " + page);
+                WildOS.AppLauncher.start(root, "org.wildos.taskmanager", ["wildos-taskmanager", "--page", page]);
             } else {
-                root.run("kstart --application org.wildos.taskmanager");
+                WildOS.AppLauncher.start(root, "org.wildos.taskmanager", ["wildos-taskmanager"]);
             }
         }
         function openSettings(page: string): void {
             if (root.safeName(page)) {
-                root.run("kstart --desktopfile org.wildos.settings -- wildos-settings --page " + page);
+                WildOS.AppLauncher.start(root, "org.wildos.settings", ["wildos-settings", "--page", page]);
             }
         }
         function launch(desktopId: string): void {

@@ -37,7 +37,7 @@ PlasmoidItem {
     }
 
     function openSettings(): void {
-        runner.connectSource("kstart --desktopfile org.wildos.settings -- wildos-settings --page multitasking");
+        WildOS.AppLauncher.start(root, "org.wildos.settings", ["wildos-settings", "--page", "multitasking"]);
     }
 
     P5Support.DataSource {
