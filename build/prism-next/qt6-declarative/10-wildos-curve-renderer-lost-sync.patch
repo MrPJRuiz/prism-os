@@ -1,0 +1,33 @@
+Description: Shapes drawn by the curve renderer no longer go missing
+ A Shape with the curve renderer that synced twice before the scene graph
+ picked up the first result kept the first result and dropped the second:
+ the outdated run was still there, so the new path was set aside for a
+ later sync that never came. A Shape built by an asynchronous Loader syncs
+ while it is still being completed (its window doesn't take its paint node
+ until then), so the icons on a page built in the background sometimes
+ stayed blank for the life of the app. The outdated run is now thrown away
+ and its work done again with the new changes, as upstream does from Qt
+ 6.9.3, keeping the outdated run's dirty flags so nothing it was asked for
+ is lost.
+ .
+ Two further upstream fixes in the same place: a stroke-only path that
+ changes gets its colour again (QTBUG-144907), and a colour change reaches
+ every node of the path, not only the ones made in that round
+ (QTBUG-148598).
+Origin: upstream, https://code.qt.io/cgit/qt/qtdeclarative.git/commit/?id=b09b103736 https://code.qt.io/cgit/qt/qtdeclarative.git/commit/?id=dc10dc19f3 https://code.qt.io/cgit/qt/qtdeclarative.git/commit/?id=66aabeb8c6
+Bug: https://bugreports.qt.io/browse/QTBUG-133267
+Bug: https://github.com/wildorigins/wildos/issues/316
+Author: Wild OS Developers <dev@wildos.io>
+Forwarded: not-needed
+Last-Update: 2026-12-19
+
+--- a/src/quickshapes/qquickshapecurverenderer.cpp
++++ b/src/quickshapes/qquickshapecurverenderer.cpp
+@@ -415,6 +415,7 @@
+                 continue;
+             } else {
+                 // Throw away outdated results and start a new processing
++                pathData.m_dirty |= pathData.currentRunner->pathData.m_dirty;
+                 delete pathData.currentRunner;
+                 pathData.currentRunner = nullptr;
+             }

@@ -43,7 +43,7 @@ T.ScrollBar {
             NumberAnimation {
                 duration: Style.motionNormal
                 easing.type: fade.targetValue > 0 ? Easing.BezierSpline : Style.easeExit
-                easing.bezierCurve: Style.easeOutCurve
+                easing.bezierCurve: Style.easeOutCurve ?? []
             }
         }
         transform: Scale {

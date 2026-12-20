@@ -1,0 +1,180 @@
+Description: Hold back touchpad scrolling of less than a pixel
+ Fingers moving slowly on a touchpad move less than a pixel between frames.
+ Such a frame was sent on as a wheel event with an angle but no pixels, and
+ Qt Quick's Flickable takes an event with no pixels for a mouse wheel and
+ flicks the list on from it. The next frame, with pixels again, dragged the
+ list back to the fingers, so slow scrolling shook, and a flick that reached
+ the end of the list made the Flickable forget the drag, so the list jumped
+ back to where the stroke began. A movement of less than 1/24 pixel was
+ dropped altogether. The movement is now held back until it adds up to a
+ whole pixel and its angle is reported with that event. A frame with no
+ scrolling of its own, such as the pointer leaving the window, drops what
+ is held back rather than sending it on to a window the pointer has left
+ (Wild OS #255: that crashed the app).
+Author: Wild OS Developers <dev@wildos.io>
+Bug: https://github.com/wildorigins/wildos/issues/246
+Forwarded: no
+Last-Update: 2026-12-18
+
+--- a/src/plugins/platforms/wayland/qwaylandinputdevice.cpp
++++ b/src/plugins/platforms/wayland/qwaylandinputdevice.cpp
+@@ -897,6 +897,7 @@
+         mFocus = nullptr;
+     }
+     mEnterSerial = 0;
++    mPendingFingerDelta = QPointF();
+ }
+ 
+ void QWaylandInputDevice::Pointer::releaseButtons()
+@@ -1141,6 +1142,20 @@
+ 
+ void QWaylandInputDevice::Pointer::flushScrollEvent()
+ {
++    // Keep fractional finger movement until both deltas can be delivered.
++    // Let axis_stop run even if its final frame has no whole pixel.
++    if (mFrameData.axisSource == axis_source_finger && mFrameData.delta120.isNull()
++        && !mFrameData.delta.isNull()) {
++        mFrameData.delta += mPendingFingerDelta;
++        mPendingFingerDelta = {};
++        const QPointF remainder = mScrollBeginSent ? mScrollDeltaRemainder : QPointF();
++        if ((mFrameData.delta + remainder).toPoint().isNull() || mFrameData.angleDelta().isNull()) {
++            mPendingFingerDelta = mFrameData.delta;
++            mFrameData.delta = {};
++        }
++    } else if (!mFrameData.delta120.isNull() || !mFrameData.delta.isNull()) {
++        mPendingFingerDelta = {};
++    }
+     QPoint angleDelta = mFrameData.angleDelta();
+ 
+     // The wayland protocol has separate horizontal and vertical axes, Qt has just the one inverted flag
+@@ -1201,6 +1216,7 @@
+             // indication that this compositor will in fact send axis_stop events for these sources
+             // and send a ScrollBegin the next time an axis_source event with this type is encountered.
+         }
++        mPendingFingerDelta = {};
+         mScrollEnd = false;
+         mScrollTarget.clear();
+     }
+--- a/src/plugins/platforms/wayland/qwaylandinputdevice_p.h
++++ b/src/plugins/platforms/wayland/qwaylandinputdevice_p.h
+@@ -390,6 +390,7 @@
+     bool mScrollBeginSent = false;
+     bool mScrollEnd = false;
+     QPointF mScrollDeltaRemainder;
++    QPointF mPendingFingerDelta;
+     QPointer<QWaylandSurface> mScrollTarget;
+ 
+     QWaylandEventCompressionPrivate mEventCompression;
+--- a/tests/auto/wayland/seat/tst_seat.cpp
++++ b/tests/auto/wayland/seat/tst_seat.cpp
+@@ -38,6 +38,8 @@
+     void simpleAxis();
+     void fingerScroll();
+     void fingerScrollSlow();
++    void fingerScrollSlowWholePixels();
++    void fingerScrollSlowThenLeave();
+     void continuousScroll();
+     void highResolutionScroll();
+ 
+@@ -328,6 +330,101 @@
+     QCOMPARE(accumulated.y(), -1);
+ }
+ 
++// Slow fingers move less than a pixel a frame. Every update must carry
++// pixels: one with only an angle is taken for a mouse wheel by Qt Quick's
++// Flickable, which flicks on from it, so the list shakes and jumps back.
++void tst_seat::fingerScrollSlowWholePixels()
++{
++    WheelWindow window;
++    QCOMPOSITOR_TRY_VERIFY(xdgSurface() && xdgSurface()->m_committedConfigureSerial);
++
++    exec([&] {
++        auto *p = pointer();
++        auto *c = client();
++        p->sendEnter(xdgToplevel()->surface(), {32, 32});
++        p->sendFrame(c);
++        for (int i = 0; i < 30; ++i) {
++            p->sendAxisSource(c, Pointer::axis_source_finger);
++            p->sendAxis(c, Pointer::axis_vertical_scroll, 0.3);
++            p->sendFrame(c);
++        }
++        // Too little to make an angle of its own: still counted.
++        for (int i = 0; i < 20; ++i) {
++            p->sendAxisSource(c, Pointer::axis_source_finger);
++            p->sendAxis(c, Pointer::axis_vertical_scroll, 0.03);
++            p->sendFrame(c);
++        }
++        p->sendAxisStop(c, Pointer::axis_vertical_scroll);
++        p->sendFrame(c);
++    });
++
++    QTRY_VERIFY(!window.m_events.empty());
++    QPoint pixels;
++    QPoint angle;
++    int updates = 0;
++    int withoutPixels = 0;
++    while (window.m_events.first().phase != Qt::ScrollEnd) {
++        auto e = window.m_events.takeFirst();
++        if (e.phase == Qt::ScrollUpdate) {
++            ++updates;
++            withoutPixels += e.pixelDelta.isNull();
++            QVERIFY(!e.angleDelta.isNull());
++        }
++        pixels += e.pixelDelta;
++        angle += e.angleDelta;
++        QTRY_VERIFY(!window.m_events.empty());
++    }
++    // What the fingers moved, in the protocol's 1/256 pixel steps: whole
++    // pixels of it arrive, the part of one left over may not.
++    const double moved = 30 * wl_fixed_to_double(wl_fixed_from_double(0.3))
++        + 20 * wl_fixed_to_double(wl_fixed_from_double(0.03));
++    qInfo() << "moved" << moved << "pixels" << pixels.y() << "angle" << angle.y() << "updates" << updates
++            << "without pixels" << withoutPixels;
++    QCOMPARE(withoutPixels, 0);
++    QVERIFY(updates >= 9);
++    QVERIFY(qAbs(pixels.y() + moved) < 1.0);
++    // Twelve to a pixel, as for any finger scroll, give or take rounding.
++    QVERIFY(qAbs(angle.y() - 12 * pixels.y()) <= 12);
++}
++
++// Less than a pixel held back when the pointer leaves the window, with no
++// axis_stop first: the leave's own frame has no scrolling and must not send
++// the held back movement on, since no window has the pointer any more.
++void tst_seat::fingerScrollSlowThenLeave()
++{
++    WheelWindow window;
++    QCOMPOSITOR_TRY_VERIFY(xdgSurface() && xdgSurface()->m_committedConfigureSerial);
++
++    exec([&] {
++        auto *p = pointer();
++        auto *c = client();
++        p->sendEnter(xdgToplevel()->surface(), {32, 32});
++        p->sendFrame(c);
++        p->sendAxisSource(c, Pointer::axis_source_finger);
++        p->sendAxis(c, Pointer::axis_vertical_scroll, 1.5);
++        p->sendFrame(c);
++        p->sendAxisSource(c, Pointer::axis_source_finger);
++        p->sendAxis(c, Pointer::axis_vertical_scroll, 0.3);
++        p->sendFrame(c);
++        p->sendLeave(xdgToplevel()->surface());
++        p->sendFrame(c);
++    });
++
++    QTRY_VERIFY(!window.m_events.empty());
++    exec([&] {
++        auto *p = pointer();
++        auto *c = client();
++        p->sendEnter(xdgToplevel()->surface(), {32, 32});
++        p->sendFrame(c);
++        p->sendAxisSource(c, Pointer::axis_source_finger);
++        p->sendAxis(c, Pointer::axis_vertical_scroll, 3);
++        p->sendFrame(c);
++        p->sendAxisStop(c, Pointer::axis_vertical_scroll);
++        p->sendFrame(c);
++    });
++    QTRY_VERIFY(!window.m_events.isEmpty() && window.m_events.last().phase == Qt::ScrollEnd);
++}
++
+ void tst_seat::highResolutionScroll()
+ {
+     WheelWindow window;

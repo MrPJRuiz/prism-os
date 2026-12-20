@@ -43,11 +43,11 @@ SaverBase {
             // it fades in.
             readonly property int shown: (saver.step % 2 === index) ? saver.step : saver.step + 1
             readonly property real u: saver.time - (shown * saver.every - saver.fade)
-            readonly property real progress: Math.max(0, u) / (saver.every + saver.fade)
+            readonly property real slideProgress: Math.max(0, u) / (saver.every + saver.fade)
             readonly property real cover: implicitWidth > 0 ? Math.max(saver.width / implicitWidth, saver.height / implicitHeight) : 1
-            readonly property real zoom: 1.07 + 0.12 * progress
+            readonly property real zoom: 1.07 + 0.12 * slideProgress
             readonly property int direction: shown % 2 ? 1 : -1
-            readonly property real pan: progress * 2 - 1
+            readonly property real pan: slideProgress * 2 - 1
 
             visible: saver.count > 0 && u >= 0
             z: shown === saver.step ? 0 : 1

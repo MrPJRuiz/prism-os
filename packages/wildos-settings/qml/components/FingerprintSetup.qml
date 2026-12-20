@@ -227,7 +227,7 @@ T.Popup {
                 // bottom as touches count (y = 43 - 38 * progress on the 48
                 // grid).
                 Item {
-                    id: print
+                    id: fingerprintShape
 
                     readonly property real unit: 120 / 48
                     readonly property real clipTop: (43 - 38 * Math.min(ring.shown, 1)) * unit
@@ -242,8 +242,8 @@ T.Popup {
                         height: 48
                         preferredRendererType: Shape.CurveRenderer
                         transform: Scale {
-                            xScale: print.unit
-                            yScale: print.unit
+                            xScale: fingerprintShape.unit
+                            yScale: fingerprintShape.unit
                         }
 
                         ShapePath {
@@ -257,19 +257,19 @@ T.Popup {
                     }
 
                     Item {
-                        y: print.clipTop
+                        y: fingerprintShape.clipTop
                         width: 120
-                        height: 120 - print.clipTop
+                        height: 120 - fingerprintShape.clipTop
                         clip: true
 
                         Shape {
-                            y: -print.clipTop
+                            y: -fingerprintShape.clipTop
                             width: 48
                             height: 48
                             preferredRendererType: Shape.CurveRenderer
                             transform: Scale {
-                                xScale: print.unit
-                                yScale: print.unit
+                                xScale: fingerprintShape.unit
+                                yScale: fingerprintShape.unit
                             }
 
                             ShapePath {

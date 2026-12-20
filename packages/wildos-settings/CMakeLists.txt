@@ -43,6 +43,11 @@ set_source_files_properties(qml/components/Protection.qml PROPERTIES QT_QML_SING
 set_source_files_properties(qml/components/HistoryWords.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 set_source_files_properties(qml/components/WhatsNew.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 set_source_files_properties(qml/protect/ProtectSetup.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
+# Qt 6.12.1 qmlcachegen crashes compiling this page. Keep its QML in
+# the module and let the engine compile it on demand.
+if(Qt6_VERSION VERSION_EQUAL "6.12.1")
+    set_source_files_properties(qml/pages/ScreenSaverPage.qml PROPERTIES QT_QML_SKIP_CACHEGEN TRUE)
+endif()
 
 qt_add_qml_module(wildos-settings
     URI WildOS.Settings

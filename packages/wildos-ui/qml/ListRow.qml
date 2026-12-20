@@ -116,10 +116,16 @@ T.AbstractButton {
     // Layouts size a wrapped description by its one-line height, so the
     // laid-out text height is counted too; without it larger text or a
     // narrow row overflows into the next row.
-    readonly property real textHeight: titleLabel.contentHeight
-        + (descriptionLabel.visible ? 2 + descriptionLabel.contentHeight : 0)
-        + (belowFlow.visible ? 4 + belowFlow.height : 0)
-        + (wrapped ? layout.rowSpacing + endRow.implicitHeight + 2 : 0)
+    // Qt 6.12 can recalculate the label width while evaluating the row
+    // height. Apply the measured height after the layout pass completes.
+    property real textHeight: 0
+    Binding on textHeight {
+        delayed: true
+        value: titleLabel.contentHeight
+            + (descriptionLabel.visible ? 2 + descriptionLabel.contentHeight : 0)
+            + (belowFlow.visible ? 4 + belowFlow.implicitHeight : 0)
+            + (row.wrapped ? layout.rowSpacing + endRow.implicitHeight + 2 : 0)
+    }
     implicitHeight: Math.max(minHeight, layout.implicitHeight, textHeight + 20)
     width: parent ? parent.width : implicitWidth
     padding: 0

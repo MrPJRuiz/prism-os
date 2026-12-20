@@ -1,0 +1,2479 @@
+diff --git a/wildos-branding/files/look-and-feel/contents/lockscreen/LockScreenUi.qml b/wildos-branding/files/look-and-feel/contents/lockscreen/LockScreenUi.qml
+index 2935381..8aa0f9b 100755
+--- a/wildos-branding/files/look-and-feel/contents/lockscreen/LockScreenUi.qml
++++ b/wildos-branding/files/look-and-feel/contents/lockscreen/LockScreenUi.qml
+@@ -6,7 +6,7 @@ import org.kde.plasma.workspace.components as PW
+ import org.kde.plasma.private.keyboardindicator as KeyboardIndicator
+ import org.kde.plasma.private.sessions
+ import org.kde.plasma.private.battery
+-import org.kde.breeze.components as Breeze
++import org.kde.plasma.workspace.keyboardlayout as Keyboards
+ import WildOS.UI as UI
+ 
+ import "components"
+@@ -120,7 +120,7 @@ Item {
+         mainBlock.mainPasswordBox.focus = false;
+         Qt.callLater(() => {
+             mainBlock.mainPasswordBox.forceActiveFocus();
+-            if (inputPanel.state !== "visible") {
++            if (!inputPanel.keyboardActive) {
+                 inputPanel.showHide();
+             }
+         });
+@@ -240,11 +240,8 @@ Item {
+         property bool uiVisible: false
+         property bool seenPositionChange: false
+         property bool blockUI: inputPanel.keyboardActive || (containsMouse && (mainStack.depth > 1 || mainBlock.mainPasswordBox.text.length > 0))
+-        // Breeze's loader lifts the sign-in block by the keyboard's height,
+-        // which Qt only knows over the older text input protocol. When it
+-        // doesn't, the password box rises above the top half of the screen,
+-        // which the on-screen keyboard stays below.
+-        property real keyboardLift: inputPanel.keyboardActive && inputPanel.item && inputPanel.item.height <= 0
++        // KWin manages the keyboard surface. Keep the password field above it.
++        property real keyboardLift: inputPanel.keyboardActive
+             ? Math.min(0, Math.round(height / 2) - mainBlock.visibleBoundary) : 0
+         Behavior on keyboardLift { NumberAnimation { duration: UI.Style.motionNormal; easing: UI.Style.easeOut } }
+ 
+@@ -437,15 +434,19 @@ Item {
+             }
+         }
+ 
+-        Breeze.VirtualKeyboardLoader {
++        QtObject {
+             id: inputPanel
+-
+-            z: 1
+-
+-            screenRoot: lockScreenRoot
+-            mainStack: mainStack
+-            mainBlock: mainBlock
+-            passwordField: mainBlock.mainPasswordBox
++            readonly property bool keyboardActive: Keyboards.KWinVirtualKeyboard.visible
++            readonly property bool available: Keyboards.KWinVirtualKeyboard.available
++
++            function showHide() {
++                if (keyboardActive) {
++                    Keyboards.KWinVirtualKeyboard.active = false
++                } else {
++                    mainBlock.mainPasswordBox.forceActiveFocus()
++                    Keyboards.KWinVirtualKeyboard.forceActivate()
++                }
++            }
+         }
+ 
+         Loader {
+@@ -517,7 +518,7 @@ Item {
+ 
+             RoundButton {
+                 id: keyboardButton
+-                visible: inputPanel.status === Loader.Ready
++                visible: inputPanel.available
+                 backdrop: lockScreenUi.backdrop
+                 checked: inputPanel.keyboardActive
+                 iconName: "accessibility"
+@@ -588,7 +589,7 @@ Item {
+     UI.AccessShortcuts {
+         id: access
+         onKeyboardRequested: {
+-            if (inputPanel.status !== Loader.Ready)
++            if (!inputPanel.available)
+                 return;
+             lockScreenUi.showHideKeyboard();
+         }
+@@ -599,7 +600,7 @@ Item {
+         running: access.keyboardOn
+         interval: 300
+         onTriggered: {
+-            if (inputPanel.status === Loader.Ready) {
++            if (inputPanel.available) {
+                 lockScreenUi.showKeyboard();
+             }
+         }
+diff --git a/wildos-branding/files/plasmoids/org.wildos.clock/contents/ui/main.qml b/wildos-branding/files/plasmoids/org.wildos.clock/contents/ui/main.qml
+index 9cc0d1c..87fd3ec 100755
+--- a/wildos-branding/files/plasmoids/org.wildos.clock/contents/ui/main.qml
++++ b/wildos-branding/files/plasmoids/org.wildos.clock/contents/ui/main.qml
+@@ -1,6 +1,7 @@
+ pragma ComponentBehavior: Bound
+ 
+ import QtQuick
++import org.kde.plasma.clock as PlasmaClock
+ import org.kde.plasma.plasmoid
+ import org.kde.plasma.core as PlasmaCore
+ import org.kde.plasma.plasma5support as P5Support
+@@ -17,17 +18,11 @@ import "Formats.js" as Formats
+ PlasmoidItem {
+     id: clock
+ 
+-    // Plasma's time engine follows time zone changes, which a plain Date in
+-    // this process would not notice until plasmashell restarts.
+-    P5Support.DataSource {
++    PlasmaClock.Clock {
+         id: timeSource
+-        engine: "time"
+-        connectedSources: ["Local"]
+-        interval: WildOS.TaskbarStyle.clockSeconds ? 1000 : 60000
+-        intervalAlignment: WildOS.TaskbarStyle.clockSeconds ? P5Support.Types.NoAlignment : P5Support.Types.AlignToMinute
++        trackSeconds: WildOS.TaskbarStyle.clockSeconds
+     }
+-
+-    readonly property date now: timeSource.data.Local ? timeSource.data.Local.DateTime : new Date()
++    readonly property date now: timeSource.dateTime
+ 
+     NotificationManager.Settings {
+         id: settings
+diff --git a/wildos-branding/files/plasmoids/org.wildos.quicksettings/contents/ui/PowerBackend.qml b/wildos-branding/files/plasmoids/org.wildos.quicksettings/contents/ui/PowerBackend.qml
+index 3d157ab..4af60ce 100755
+--- a/wildos-branding/files/plasmoids/org.wildos.quicksettings/contents/ui/PowerBackend.qml
++++ b/wildos-branding/files/plasmoids/org.wildos.quicksettings/contents/ui/PowerBackend.qml
+@@ -1,4 +1,5 @@
+ import QtQuick
++import org.kde.plasma.workspace.dbus as DBus
+ import org.kde.plasma.private.battery
+ import org.kde.plasma.private.brightnesscontrolplugin
+ import org.kde.plasma.private.batterymonitor as BatteryMonitor
+@@ -27,18 +28,18 @@ Item {
+     readonly property QtObject primaryDisplay: screens.length > 0 ? screens[0] : null
+     readonly property int brightnessPercent: primaryDisplay ? primaryDisplay.percent : 0
+ 
+-    readonly property bool nightLightAvailable: nightLight.available
+-    readonly property bool nightLightEnabled: nightLight.enabled
+-    readonly property bool nightLightInhibited: nightLight.inhibited
++    readonly property bool nightLightAvailable: !!nightLight.available
++    readonly property bool nightLightEnabled: !!nightLight.enabled
++    readonly property bool nightLightInhibited: !!nightLight.inhibited
+     // KWin counts a schedule as running all day long, so this only says
+     // night light is on and not paused.
+-    readonly property bool nightLightRunning: nightLight.running
++    readonly property bool nightLightRunning: !!nightLight.running
+     // Whether the screen is warmer right now: at night, all the time, or by
+     // day too when a day colour is set (KWin's DayTemperature below 6500K).
+-    readonly property bool nightLightWarm: nightLight.running && !nightLight.inhibited
+-        && !(nightLight.daylight && nightLight.targetTemperature >= 6500)
+-    readonly property bool nightLightInhibitedHere: nightLight.inhibitedFromApplet
+-    readonly property int nightLightMode: nightLight.mode
++    readonly property bool nightLightWarm: !!nightLight.running && !nightLight.inhibited
++        && !(nightLight.daylight && (nightLight.targetTemperature?.value ?? 6500) >= 6500)
++    readonly property bool nightLightInhibitedHere: NightLightInhibitor.inhibited
++    readonly property int nightLightMode: nightLight.mode?.value ?? 0
+ 
+     BatteryControlModel { id: battery }
+ 
+@@ -65,7 +66,13 @@ Item {
+         isSilent: false
+     }
+ 
+-    NightLightControl { id: nightLight }
++    DBus.Properties {
++        id: nightService
++        service: "org.kde.KWin"
++        path: "/org/kde/KWin/NightLight"
++        iface: "org.kde.KWin.NightLight"
++    }
++    readonly property var nightLight: nightService.properties
+ 
+     // Keep awake holds powerdevil's manual block, the same one the stock
+     // Power applet's "Manually block sleep" sets, so the screen stays on and
+@@ -229,6 +236,6 @@ Item {
+     }
+ 
+     function toggleNightLightInhibition(): void {
+-        nightLight.toggleInhibition();
++        NightLightInhibitor.toggleInhibition();
+     }
+ }
+diff --git a/wildos-branding/files/plasmoids/org.wildos.tasks/contents/ui/Task.qml b/wildos-branding/files/plasmoids/org.wildos.tasks/contents/ui/Task.qml
+index 1154266..d00c198 100755
+--- a/wildos-branding/files/plasmoids/org.wildos.tasks/contents/ui/Task.qml
++++ b/wildos-branding/files/plasmoids/org.wildos.tasks/contents/ui/Task.qml
+@@ -197,7 +197,7 @@ Item {
+     Component.onCompleted: {
+         arriveQuietly = !tasksRoot.loaded || tasksRoot.launchedRecently(launchKeys);
+         if (!isStartup) {
+-            const component = Qt.createComponent("org.kde.plasma.private.taskmanager", "SmartLauncherItem");
++            const component = Qt.createComponent("Prism.Tasks", "SmartLauncherItem");
+             if (component.status === Component.Ready) {
+                 smartLauncher = component.createObject(task);
+                 smartLauncher.launcherUrl = Qt.binding(() => task.model.LauncherUrlWithoutIcon);
+diff --git a/wildos-branding/files/plasmoids/org.wildos.tasks/contents/ui/main.qml b/wildos-branding/files/plasmoids/org.wildos.tasks/contents/ui/main.qml
+index 8132c19..d35ec3b 100755
+--- a/wildos-branding/files/plasmoids/org.wildos.tasks/contents/ui/main.qml
++++ b/wildos-branding/files/plasmoids/org.wildos.tasks/contents/ui/main.qml
+@@ -6,7 +6,7 @@
+ 
+     Prism OS fork of the Plasma 6.3.6 task manager (org.kde.plasma.taskmanager).
+     The task models and backend are Plasma's own C++ (org.kde.taskmanager and
+-    org.kde.plasma.private.taskmanager); the buttons, launch feedback, the
++    Prism.Tasks); the buttons, launch feedback, the
+     right-click menu and the window previews are redrawn to the Prism OS
+     Taskbar design, and the options Prism OS never shows (text labels,
+     stripes, tooltips, activities) are gone.
+@@ -23,7 +23,8 @@ import org.kde.plasma.core as PlasmaCore
+ import org.kde.plasma.private.mpris as Mpris
+ 
+ import org.kde.taskmanager as TaskManager
+-import org.kde.plasma.private.taskmanager as TaskManagerApplet
++import Prism.Tasks as TaskManagerApplet
++import org.kde.plasma.workspace.dbus as DBus
+ import org.wildos.shell as WildOS
+ 
+ import "AudioOwners.js" as AudioOwners
+@@ -528,7 +529,21 @@ PlasmoidItem {
+         id: backend
+         // Only the window previews ask for it: pointing at one shows that
+         // window full size and fades the others.
+-        highlightWindows: true
++        property var highlighted: []
++        function windowsHovered(ids, hovered) {
++            const names = ids.map(id => String(id))
++            if (!hovered && names.join() !== highlighted.join())
++                return
++            highlighted = hovered ? names : []
++            DBus.SessionBus.asyncCall({
++                service: "org.kde.KWin.HighlightWindow", path: "/org/kde/KWin/HighlightWindow",
++                iface: "org.kde.KWin.HighlightWindow", member: "highlightWindows",
++                arguments: [highlighted], signature: "(as)"
++            })
++        }
++        function cancelHighlightWindows() {
++            windowsHovered(highlighted, false)
++        }
+ 
+         onAddLauncher: url => tasks.addLauncher(url)
+     }
+diff --git a/wildos-branding/files/plasmoids/org.wildos.tray/contents/ui/TrayPopup.qml b/wildos-branding/files/plasmoids/org.wildos.tray/contents/ui/TrayPopup.qml
+index 8e6c2ed..9b32385 100755
+--- a/wildos-branding/files/plasmoids/org.wildos.tray/contents/ui/TrayPopup.qml
++++ b/wildos-branding/files/plasmoids/org.wildos.tray/contents/ui/TrayPopup.qml
+@@ -5,7 +5,6 @@ import QtQuick.Layouts
+ import QtQuick.Window
+ import WildOS.UI as UI
+ import org.kde.ksvg as KSvg
+-import org.kde.plasma.private.devicenotifier as DeviceNotifier
+ import org.wildos.shell as WildOS
+ 
+ // The popup above the tray, in one of two forms, as on Windows 11: a small
+@@ -204,8 +203,9 @@ FocusScope {
+                 required property int deviceOperationResult
+                 required property var deviceActions
+ 
+-                readonly property bool busy: deviceOperationResult === DeviceNotifier.DevicesStateMonitor.Working
+-                readonly property bool failed: deviceOperationResult === DeviceNotifier.DevicesStateMonitor.Unsuccessful
++                required property bool deviceIsBusy
++                readonly property bool busy: deviceIsBusy
++                readonly property bool failed: !busy && deviceOperationResult !== 0
+                 readonly property bool showFocus: activeFocus && Nav.keyboard
+ 
+                 function eject(): void {
+diff --git a/wildos-branding/files/plasmoids/org.wildos.tray/contents/ui/main.qml b/wildos-branding/files/plasmoids/org.wildos.tray/contents/ui/main.qml
+index e965806..5979b36 100755
+--- a/wildos-branding/files/plasmoids/org.wildos.tray/contents/ui/main.qml
++++ b/wildos-branding/files/plasmoids/org.wildos.tray/contents/ui/main.qml
+@@ -6,7 +6,7 @@ import org.kde.plasma.plasmoid
+ import org.kde.plasma.core as PlasmaCore
+ import org.kde.kitemmodels as KItemModels
+ import org.kde.plasma.private.systemtray as SystemTray
+-import org.kde.plasma.private.devicenotifier as DeviceNotifier
++import Prism.Devices as DeviceNotifier
+ import org.wildos.shell as WildOS
+ 
+ // The Windows 11 style corner of the taskbar: the arrow that opens the hidden
+diff --git a/wildos-overlays/debian/control b/wildos-overlays/debian/control
+index e8e69eb..19c5351 100755
+--- a/wildos-overlays/debian/control
++++ b/wildos-overlays/debian/control
+@@ -35,8 +35,8 @@ Depends:
+  wildos-shell,
+  kwin-wayland,
+  layer-shell-qt,
+- plasma-workspace (>= 4:6.3),
+- plasma-workspace (<< 4:6.4),
++ plasma-workspace (>= 4:6.8.4),
++ plasma-workspace (<< 4:6.8.5),
+  libqt6sql6-sqlite,
+  qml6-module-qtquick,
+  qml6-module-qtquick-effects,
+diff --git a/wildos-shell/autoscroll/CMakeLists.txt b/wildos-shell/autoscroll/CMakeLists.txt
+index e604068..3e89e2f 100755
+--- a/wildos-shell/autoscroll/CMakeLists.txt
++++ b/wildos-shell/autoscroll/CMakeLists.txt
+@@ -2,7 +2,7 @@
+ find_package(ECM 6.0 REQUIRED NO_MODULE)
+ list(APPEND CMAKE_MODULE_PATH ${ECM_MODULE_PATH} ${ECM_FIND_MODULE_DIR})
+ find_package(Qt6 6.8 REQUIRED COMPONENTS Gui Quick Widgets)
+-find_package(KWin 6.3 REQUIRED)
++find_package(KWin 6.8.4 EXACT REQUIRED)
+ 
+ add_library(wildos_autoscroll MODULE main.cpp autoscroll.cpp autoscroll.h)
+ set_target_properties(wildos_autoscroll PROPERTIES AUTOMOC ON PREFIX "")
+diff --git a/wildos-shell/autoscroll/autoscroll.cpp b/wildos-shell/autoscroll/autoscroll.cpp
+index 6d262fa..4f3a531 100755
+--- a/wildos-shell/autoscroll/autoscroll.cpp
++++ b/wildos-shell/autoscroll/autoscroll.cpp
+@@ -160,8 +160,8 @@ void Autoscroll::stop()
+         const auto time = std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now().time_since_epoch());
+         KWin::PointerInputRedirection *pointer = KWin::input()->pointer();
+         m_sending = true;
+-        pointer->processAxis(KWin::PointerAxis::Vertical, 0, 0, KWin::PointerAxisSource::Continuous, false, time);
+-        pointer->processAxis(KWin::PointerAxis::Horizontal, 0, 0, KWin::PointerAxisSource::Continuous, false, time);
++        pointer->processAxis(KWin::PointerAxis::Vertical, 0, 0, KWin::PointerAxisSource::Continuous, false, true, time);
++        pointer->processAxis(KWin::PointerAxis::Horizontal, 0, 0, KWin::PointerAxisSource::Continuous, false, true, time);
+         pointer->processFrame();
+         m_sending = false;
+     }
+@@ -198,10 +198,10 @@ void Autoscroll::tick()
+     KWin::PointerInputRedirection *pointer = KWin::input()->pointer();
+     m_sending = true;
+     if (whole.y() != 0) {
+-        pointer->processAxis(KWin::PointerAxis::Vertical, whole.y(), 0, KWin::PointerAxisSource::Continuous, false, time);
++        pointer->processAxis(KWin::PointerAxis::Vertical, whole.y(), 0, KWin::PointerAxisSource::Continuous, false, true, time);
+     }
+     if (whole.x() != 0) {
+-        pointer->processAxis(KWin::PointerAxis::Horizontal, whole.x(), 0, KWin::PointerAxisSource::Continuous, false, time);
++        pointer->processAxis(KWin::PointerAxis::Horizontal, whole.x(), 0, KWin::PointerAxisSource::Continuous, false, true, time);
+     }
+     pointer->processFrame();
+     m_sending = false;
+diff --git a/wildos-shell/autoscroll/main.cpp b/wildos-shell/autoscroll/main.cpp
+index db179de..3539291 100755
+--- a/wildos-shell/autoscroll/main.cpp
++++ b/wildos-shell/autoscroll/main.cpp
+@@ -18,9 +18,6 @@ class KWIN_EXPORT AutoscrollFactory : public KWin::PluginFactory
+ public:
+     std::unique_ptr<KWin::Plugin> create() const override
+     {
+-        if (KWin::kwinApp()->operationMode() != KWin::Application::OperationModeWayland) {
+-            return nullptr;
+-        }
+         return std::make_unique<WildOS::Autoscroll>();
+     }
+ };
+diff --git a/wildos-shell/camerakey/CMakeLists.txt b/wildos-shell/camerakey/CMakeLists.txt
+index eb63cdf..c4a4e36 100755
+--- a/wildos-shell/camerakey/CMakeLists.txt
++++ b/wildos-shell/camerakey/CMakeLists.txt
+@@ -3,7 +3,7 @@
+ find_package(ECM 6.0 REQUIRED NO_MODULE)
+ list(APPEND CMAKE_MODULE_PATH ${ECM_MODULE_PATH} ${ECM_FIND_MODULE_DIR})
+ find_package(Qt6 6.8 REQUIRED COMPONENTS DBus Quick Widgets)
+-find_package(KWin 6.3 REQUIRED)
++find_package(KWin 6.8.4 EXACT REQUIRED)
+ 
+ add_library(wildos_camerakey MODULE main.cpp camerakey.cpp camerakey.h)
+ set_target_properties(wildos_camerakey PROPERTIES AUTOMOC ON PREFIX "")
+diff --git a/wildos-shell/camerakey/main.cpp b/wildos-shell/camerakey/main.cpp
+index 1c298e1..7869c4b 100755
+--- a/wildos-shell/camerakey/main.cpp
++++ b/wildos-shell/camerakey/main.cpp
+@@ -18,9 +18,6 @@ class KWIN_EXPORT CameraKeyFactory : public KWin::PluginFactory
+ public:
+     std::unique_ptr<KWin::Plugin> create() const override
+     {
+-        if (KWin::kwinApp()->operationMode() != KWin::Application::OperationModeWayland) {
+-            return nullptr;
+-        }
+         // The sign-in screen has no Plasma to show it.
+         if (qEnvironmentVariable("XDG_SESSION_CLASS") == QLatin1String("greeter")) {
+             return nullptr;
+diff --git a/wildos-shell/debian/control b/wildos-shell/debian/control
+index 8d0c853..5c9cc4f 100755
+--- a/wildos-shell/debian/control
++++ b/wildos-shell/debian/control
+@@ -3,7 +3,7 @@ Section: x11
+ Priority: optional
+ Maintainer: Wild OS Developers <dev@wildos.io>
+ Build-Depends: debhelper-compat (= 13), cmake, qt6-base-dev, qt6-declarative-dev,
+- extra-cmake-modules, kwin-dev (>= 4:6.3), kwin-dev (<< 4:6.4), libkf6config-dev,
++ extra-cmake-modules, kwin-dev (>= 4:6.8.4), kwin-dev (<< 4:6.8.5), libkf6config-dev,
+  libkscreen-dev | libkf6screen-dev, libkf6windowsystem-dev, libkf6kio-dev, libkf6globalaccel-dev, libinput-dev (>= 1.27), pkgconf,
+  qt6-tools-dev, qt6-l10n-tools, qt6-shadertools-dev
+ Standards-Version: 4.7.0
+@@ -14,10 +14,10 @@ Architecture: any
+ Depends: qml6-module-qtcore,
+  ${shlibs:Depends},
+  ${misc:Depends},
+- plasma-workspace (>= 4:6.3),
+- plasma-workspace (<< 4:6.4),
+- kwin-data (>= 4:6.3),
+- kwin-data (<< 4:6.4),
++ plasma-workspace (>= 4:6.8.4),
++ plasma-workspace (<< 4:6.8.5),
++ kwin-data (>= 4:6.8.4),
++ kwin-data (<< 4:6.8.5),
+  libkwin6 (= ${kwin:Version}),
+  qml6-module-qt5compat-graphicaleffects,
+  qml6-module-qt-labs-folderlistmodel,
+diff --git a/wildos-shell/docked/CMakeLists.txt b/wildos-shell/docked/CMakeLists.txt
+index 0144402..7bebb5e 100755
+--- a/wildos-shell/docked/CMakeLists.txt
++++ b/wildos-shell/docked/CMakeLists.txt
+@@ -2,7 +2,7 @@
+ find_package(ECM 6.0 REQUIRED NO_MODULE)
+ list(APPEND CMAKE_MODULE_PATH ${ECM_MODULE_PATH} ${ECM_FIND_MODULE_DIR})
+ find_package(Qt6 6.8 REQUIRED COMPONENTS DBus Qml Quick Widgets)
+-find_package(KWin 6.3 REQUIRED)
++find_package(KWin 6.8.4 EXACT REQUIRED)
+ find_package(KF6 6.10 REQUIRED COMPONENTS Config GlobalAccel)
+ 
+ add_library(wildos_docked MODULE main.cpp docked.cpp docked.h dockedbus.h layout.cpp layout.h)
+diff --git a/wildos-shell/docked/docked.cpp b/wildos-shell/docked/docked.cpp
+index 6663939..e38a17a 100755
+--- a/wildos-shell/docked/docked.cpp
++++ b/wildos-shell/docked/docked.cpp
+@@ -5,6 +5,7 @@
+ */
+ 
+ #include "docked.h"
++#include <core/renderviewport.h>
+ #include "dockedbus.h"
+ 
+ #include <core/output.h>
+@@ -222,7 +223,7 @@ void DockedBus::SetTrailGeometry(const QString &screen, double panelWidth, doubl
+ DockedEffect::DockedEffect()
+     // Ahead of the global shortcuts, so Super + Page Up and Page Down step
+     // out and in while this is on instead of KWin's maximise and minimise.
+-    : KWin::InputEventFilter(KWin::InputFilterOrder::TabBox)
++    : PrismPointerFilter(KWin::InputFilterOrder::TabBox)
+     , m_easing(QEasingCurve::BezierSpline)
+ {
+     // The model's cubic-bezier(.22, 1, .3, 1): fast out, settling without
+@@ -408,12 +409,12 @@ QString DockedEffect::appIdOf(KWin::Window *window) const
+     return desktop.isEmpty() ? window->resourceClass() : desktop;
+ }
+ 
+-QString DockedEffect::treeKey(KWin::VirtualDesktop *desktop, KWin::Output *output) const
++QString DockedEffect::treeKey(KWin::VirtualDesktop *desktop, KWin::LogicalOutput *output) const
+ {
+     return desktop->id() + QLatin1Char('|') + output->name();
+ }
+ 
+-DockedEffect::Tree *DockedEffect::treeFor(KWin::VirtualDesktop *desktop, KWin::Output *output, bool create)
++DockedEffect::Tree *DockedEffect::treeFor(KWin::VirtualDesktop *desktop, KWin::LogicalOutput *output, bool create)
+ {
+     if (!desktop || !output) {
+         return nullptr;
+@@ -450,7 +451,7 @@ DockedEffect::Tree *DockedEffect::treeAt(const QPointF &pos)
+ 
+ QRectF DockedEffect::workArea(const Tree &tree) const
+ {
+-    return KWin::workspace()->clientArea(KWin::MaximizeArea, tree.output, tree.desktop);
++    return KWin::workspace()->clientArea(KWin::MaximizeArea, tree.output);
+ }
+ 
+ QString DockedEffect::focusLevel(const Tree &tree) const
+@@ -1398,7 +1399,7 @@ DockedEffect::Affine DockedEffect::camera(const Tree &tree, const QString &level
+     return {1 / chain.scale, -chain.offset / chain.scale};
+ }
+ 
+-KWin::EffectWindow *DockedEffect::desktopWindow(KWin::Output *output) const
++KWin::EffectWindow *DockedEffect::desktopWindow(KWin::LogicalOutput *output) const
+ {
+     for (KWin::Window *w : KWin::workspace()->windows()) {
+         if (w->isDesktop() && w->output() == output && w->effectWindow()) {
+@@ -1502,7 +1503,7 @@ void DockedEffect::updateVisibleRefs()
+                     if (!it->clip.isNull()) {
+                         r = r.intersected(it->clip);
+                     }
+-                    KWin::effects->addRepaint(r.toAlignedRect());
++                    KWin::effects->addRepaint(KWin::Rect(r.toAlignedRect()));
+                 }
+             });
+         }
+@@ -1618,8 +1619,9 @@ void DockedEffect::glideFrom(KWin::EffectWindow *w, const QRectF &from, const QR
+     KWin::effects->addRepaintFull();
+ }
+ 
+-void DockedEffect::prePaintScreen(KWin::ScreenPrePaintData &data, std::chrono::milliseconds presentTime)
++void DockedEffect::prePaintScreen(KWin::ScreenPrePaintData &data)
+ {
++    const auto presentTime = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch());
+     m_lastPresent = presentTime;
+     for (auto it = m_motions.begin(); it != m_motions.end();) {
+         if (it->start.count() < 0) {
+@@ -1648,7 +1650,7 @@ void DockedEffect::prePaintScreen(KWin::ScreenPrePaintData &data, std::chrono::m
+     if (!m_placements.isEmpty() || !m_panes.isEmpty() || m_zoom.running || !m_motions.isEmpty()) {
+         data.mask |= PAINT_SCREEN_WITH_TRANSFORMED_WINDOWS;
+     }
+-    KWin::effects->prePaintScreen(data, presentTime);
++    KWin::effects->prePaintScreen(data);
+ }
+ 
+ void DockedEffect::postPaintScreen()
+@@ -1669,17 +1671,18 @@ void DockedEffect::postPaintScreen()
+     KWin::effects->postPaintScreen();
+ }
+ 
+-void DockedEffect::prePaintWindow(KWin::EffectWindow *w, KWin::WindowPrePaintData &data, std::chrono::milliseconds presentTime)
++void DockedEffect::prePaintWindow(KWin::RenderView *view, KWin::EffectWindow *w, KWin::WindowPrePaintData &data)
+ {
+     if (m_placements.contains(w) || m_motions.contains(w)) {
+         data.setTransformed();
+     }
+-    KWin::effects->prePaintWindow(w, data, presentTime);
++    KWin::effects->prePaintWindow(view, w, data);
+ }
+ 
+-void DockedEffect::paintWindow(const KWin::RenderTarget &renderTarget, const KWin::RenderViewport &viewport, KWin::EffectWindow *w, int mask, QRegion region,
++bool DockedEffect::paintWindow(const KWin::RenderTarget &renderTarget, const KWin::RenderViewport &viewport, KWin::EffectWindow *w, int mask, const KWin::Region &inputRegion,
+                                KWin::WindowPaintData &data)
+ {
++    auto region = inputRegion;
+     const auto motion = m_motions.constFind(w);
+     QRectF motionClip;
+     if (motion != m_motions.constEnd()) {
+@@ -1720,10 +1723,10 @@ void DockedEffect::paintWindow(const KWin::RenderTarget &renderTarget, const KWi
+         clipRect = clipRect.isNull() ? a.map(motionClip) : clipRect.intersected(a.map(motionClip));
+     }
+     if (!clipRect.isNull()) {
+-        const QRegion clip(clipRect.toAlignedRect());
++        const KWin::Region clip(viewport.mapToDeviceCoordinatesAligned(clipRect));
+         region = (mask & PAINT_WINDOW_TRANSFORMED) ? clip : region & clip;
+     }
+-    KWin::effects->paintWindow(renderTarget, viewport, w, mask, region, data);
++    bool painted = KWin::effects->paintWindow(renderTarget, viewport, w, mask, region, data);
+ 
+     // A group's pane: the desktop picture behind its windows, as the little
+     // screen it is.
+@@ -1739,9 +1742,10 @@ void DockedEffect::paintWindow(const KWin::RenderTarget &renderTarget, const KWi
+             d.setXTranslation(target.x() - pos.x());
+             d.setYTranslation(target.y() - pos.y());
+             const QRectF picture = pane->picture;
+-            KWin::effects->drawWindow(renderTarget, viewport, desktop, mask | PAINT_WINDOW_TRANSFORMED, QRegion(picture.toAlignedRect()), d);
++            painted &= KWin::effects->drawWindow(renderTarget, viewport, desktop, mask | PAINT_WINDOW_TRANSFORMED, KWin::Region(viewport.mapToDeviceCoordinatesAligned(picture)), d);
+         }
+     }
++    return painted;
+ }
+ 
+ bool DockedEffect::isActive() const
+@@ -1925,7 +1929,7 @@ void DockedEffect::setTrailGeometry(const QString &outputName, const QSizeF &pan
+     m_trailGeometry[outputName] = {panelSize, rects};
+ }
+ 
+-int DockedEffect::trailIndexAt(KWin::Output *output, const QPointF &pos) const
++int DockedEffect::trailIndexAt(KWin::LogicalOutput *output, const QPointF &pos) const
+ {
+     if (!output) {
+         return -1;
+@@ -2271,7 +2275,7 @@ void DockedEffect::updateDrag(const QPointF &pos)
+     }
+     m_drag->pos = pos;
+     m_drag->hit = {};
+-    KWin::Output *output = KWin::workspace()->outputAt(pos);
++    KWin::LogicalOutput *output = KWin::workspace()->outputAt(pos);
+     if (output != m_overlayOutput) {
+         showOverlay(output);
+     }
+@@ -2366,7 +2370,7 @@ void DockedEffect::updateFloatDrag(const QPointF &pos)
+         return;
+     }
+     m_floatDrag->pos = pos;
+-    KWin::Output *output = KWin::workspace()->outputAt(pos);
++    KWin::LogicalOutput *output = KWin::workspace()->outputAt(pos);
+     if (output != m_overlayOutput) {
+         showOverlay(output);
+     }
+@@ -2583,7 +2587,7 @@ std::optional<Gutter> DockedEffect::gutterAt(const QPointF &pos)
+     return std::nullopt;
+ }
+ 
+-bool DockedEffect::pointerMotion(KWin::PointerMotionEvent *event)
++bool DockedEffect::filterPointerMotion(KWin::PointerMotionEvent *event)
+ {
+     const QPointF pos = event->position;
+     if (m_resize) {
+@@ -2633,7 +2637,7 @@ bool DockedEffect::pointerMotion(KWin::PointerMotionEvent *event)
+     return false;
+ }
+ 
+-bool DockedEffect::pointerButton(KWin::PointerButtonEvent *event)
++bool DockedEffect::filterPointerButton(KWin::PointerButtonEvent *event)
+ {
+     const bool pressed = event->state == KWin::PointerButtonState::Pressed;
+     if (m_drag) {
+@@ -2765,7 +2769,7 @@ void DockedEffect::giveBackActions()
+     m_takenActions.clear();
+ }
+ 
+-void DockedEffect::showOverlay(KWin::Output *output)
++void DockedEffect::showOverlay(KWin::LogicalOutput *output)
+ {
+     if (!output) {
+         return;
+diff --git a/wildos-shell/docked/docked.h b/wildos-shell/docked/docked.h
+index 22f7f85..0eb4541 100755
+--- a/wildos-shell/docked/docked.h
++++ b/wildos-shell/docked/docked.h
+@@ -6,6 +6,8 @@
+ 
+ #pragma once
+ 
++#include "../prismfilter.h"
++
+ #include "layout.h"
+ 
+ #include <effect/effect.h>
+@@ -29,7 +31,7 @@ class QQuickWindow;
+ 
+ namespace KWin
+ {
+-class Output;
++class LogicalOutput;
+ class VirtualDesktop;
+ class Window;
+ }
+@@ -49,7 +51,7 @@ class DockedBus;
+ // on the gaps, the keys) needs KWin's own window API, which the effect has
+ // through libkwin like the other Wild OS effects. Tab rows are internal QML
+ // windows so they draw with WildOS.UI and take the pointer the usual way.
+-class DockedEffect : public KWin::Effect, public KWin::InputEventFilter
++class DockedEffect : public KWin::Effect, public PrismPointerFilter<DockedEffect>
+ {
+     Q_OBJECT
+ 
+@@ -58,17 +60,17 @@ public:
+     ~DockedEffect() override;
+ 
+     void reconfigure(ReconfigureFlags flags) override;
+-    void prePaintScreen(KWin::ScreenPrePaintData &data, std::chrono::milliseconds presentTime) override;
++    void prePaintScreen(KWin::ScreenPrePaintData &data) override;
+     void postPaintScreen() override;
+-    void prePaintWindow(KWin::EffectWindow *w, KWin::WindowPrePaintData &data, std::chrono::milliseconds presentTime) override;
+-    void paintWindow(const KWin::RenderTarget &renderTarget, const KWin::RenderViewport &viewport, KWin::EffectWindow *w, int mask, QRegion region,
++    void prePaintWindow(KWin::RenderView *view, KWin::EffectWindow *w, KWin::WindowPrePaintData &data) override;
++    bool paintWindow(const KWin::RenderTarget &renderTarget, const KWin::RenderViewport &viewport, KWin::EffectWindow *w, int mask, const KWin::Region &inputRegion,
+                      KWin::WindowPaintData &data) override;
+     bool isActive() const override;
+     int requestedEffectChainPosition() const override;
+     bool blocksDirectScanout() const override;
+ 
+-    bool pointerMotion(KWin::PointerMotionEvent *event) override;
+-    bool pointerButton(KWin::PointerButtonEvent *event) override;
++    bool filterPointerMotion(KWin::PointerMotionEvent *event);
++    bool filterPointerButton(KWin::PointerButtonEvent *event);
+     bool keyboardKey(KWin::KeyboardKeyEvent *event) override;
+ 
+     // From the tab rows.
+@@ -127,7 +129,7 @@ private:
+     {
+         Affine desktop;
+         QRectF picture;
+-        QPointer<KWin::Output> output;
++        QPointer<KWin::LogicalOutput> output;
+     };
+ 
+     // A real window in the layout.
+@@ -215,7 +217,7 @@ private:
+     {
+         QString rootId;
+         QPointer<KWin::VirtualDesktop> desktop;
+-        QPointer<KWin::Output> output;
++        QPointer<KWin::LogicalOutput> output;
+         QStringList path;
+         // A row filling the room by itself (a double click on its title).
+         QString alone;
+@@ -224,8 +226,8 @@ private:
+     // Which windows join the layout and which stay floating; see the
+     // comment at the definition.
+     bool dockable(KWin::Window *window) const;
+-    QString treeKey(KWin::VirtualDesktop *desktop, KWin::Output *output) const;
+-    Tree *treeFor(KWin::VirtualDesktop *desktop, KWin::Output *output, bool create);
++    QString treeKey(KWin::VirtualDesktop *desktop, KWin::LogicalOutput *output) const;
++    Tree *treeFor(KWin::VirtualDesktop *desktop, KWin::LogicalOutput *output, bool create);
+     Tree *treeOf(const QString &rootId);
+     Tree *activeTree();
+     Tree *treeAt(const QPointF &pos);
+@@ -270,7 +272,7 @@ private:
+     Affine camera(const Tree &tree, const QString &levelId) const;
+     QList<KWin::Window *> windowsOfLevel(const QString &levelId, bool shownOnly) const;
+     void forEachLevel(const QString &levelId, const std::function<void(const QString &)> &visit) const;
+-    KWin::EffectWindow *desktopWindow(KWin::Output *output) const;
++    KWin::EffectWindow *desktopWindow(KWin::LogicalOutput *output) const;
+ 
+     void setPath(Tree &tree, const QStringList &path, bool animate);
+     void finishZoom();
+@@ -302,10 +304,10 @@ private:
+     void setDwell(const QString &key, int ms, std::function<void()> action);
+     void clearDwell();
+     std::optional<Docked::Gutter> gutterAt(const QPointF &pos);
+-    int trailIndexAt(KWin::Output *output, const QPointF &pos) const;
++    int trailIndexAt(KWin::LogicalOutput *output, const QPointF &pos) const;
+     void setOverrideCursor(Qt::CursorShape shape);
+     void clearOverrideCursor();
+-    void showOverlay(KWin::Output *output);
++    void showOverlay(KWin::LogicalOutput *output);
+     void hideOverlay();
+     void updateOverlay();
+ 
+@@ -351,7 +353,7 @@ private:
+ 
+     std::unique_ptr<QQmlEngine> m_engine;
+     QQuickWindow *m_overlay = nullptr;
+-    QPointer<KWin::Output> m_overlayOutput;
++    QPointer<KWin::LogicalOutput> m_overlayOutput;
+ 
+     std::optional<Drag> m_drag;
+     std::optional<Resize> m_resize;
+diff --git a/wildos-shell/edgedoubleclick/CMakeLists.txt b/wildos-shell/edgedoubleclick/CMakeLists.txt
+index 99501bc..38bf276 100755
+--- a/wildos-shell/edgedoubleclick/CMakeLists.txt
++++ b/wildos-shell/edgedoubleclick/CMakeLists.txt
+@@ -3,7 +3,7 @@
+ find_package(ECM 6.0 REQUIRED NO_MODULE)
+ list(APPEND CMAKE_MODULE_PATH ${ECM_MODULE_PATH} ${ECM_FIND_MODULE_DIR})
+ find_package(Qt6 6.8 REQUIRED COMPONENTS Gui Quick Widgets)
+-find_package(KWin 6.3 REQUIRED)
++find_package(KWin 6.8.4 EXACT REQUIRED)
+ 
+ add_library(wildos_edgedoubleclick MODULE main.cpp edgedoubleclick.cpp edgedoubleclick.h)
+ set_target_properties(wildos_edgedoubleclick PROPERTIES AUTOMOC ON PREFIX "")
+diff --git a/wildos-shell/edgedoubleclick/main.cpp b/wildos-shell/edgedoubleclick/main.cpp
+index 5af7ce0..b96396f 100755
+--- a/wildos-shell/edgedoubleclick/main.cpp
++++ b/wildos-shell/edgedoubleclick/main.cpp
+@@ -18,9 +18,6 @@ class KWIN_EXPORT EdgeDoubleClickFactory : public KWin::PluginFactory
+ public:
+     std::unique_ptr<KWin::Plugin> create() const override
+     {
+-        if (KWin::kwinApp()->operationMode() != KWin::Application::OperationModeWayland) {
+-            return nullptr;
+-        }
+         return std::make_unique<WildOS::EdgeDoubleClick>();
+     }
+ };
+diff --git a/wildos-shell/effects/blurinactive/CMakeLists.txt b/wildos-shell/effects/blurinactive/CMakeLists.txt
+index 090be69..f9fca67 100755
+--- a/wildos-shell/effects/blurinactive/CMakeLists.txt
++++ b/wildos-shell/effects/blurinactive/CMakeLists.txt
+@@ -2,7 +2,7 @@
+ find_package(ECM 6.0 REQUIRED NO_MODULE)
+ list(APPEND CMAKE_MODULE_PATH ${ECM_MODULE_PATH} ${ECM_FIND_MODULE_DIR})
+ find_package(Qt6 6.8 REQUIRED COMPONENTS DBus Quick Widgets)
+-find_package(KWin 6.3 REQUIRED)
++find_package(KWin 6.8.4 EXACT REQUIRED)
+ find_package(KF6 6.10 REQUIRED COMPONENTS Config)
+ 
+ add_library(wildos_blurinactive MODULE blurinactive.cpp blurinactive.h ../focus/focus.h blurinactive.qrc)
+diff --git a/wildos-shell/effects/blurinactive/blurinactive.cpp b/wildos-shell/effects/blurinactive/blurinactive.cpp
+index 09792ba..9c71617 100755
+--- a/wildos-shell/effects/blurinactive/blurinactive.cpp
++++ b/wildos-shell/effects/blurinactive/blurinactive.cpp
+@@ -20,7 +20,7 @@
+ #include <opengl/glshadermanager.h>
+ #include <opengl/gltexture.h>
+ #include <opengl/glvertexbuffer.h>
+-#include <opengl/openglcontext.h>
++#include <opengl/eglcontext.h>
+ #include <scene/windowitem.h>
+ #include <window.h>
+ 
+@@ -81,7 +81,7 @@ static const QString s_crossFade = QStringLiteral("blendchanges");
+ static void repaintWithOutline(EffectWindow *w)
+ {
+     w->addRepaintFull();
+-    effects->addRepaint(w->frameGeometry().adjusted(-8, -8, 8, 8).toAlignedRect());
++    effects->addRepaint(KWin::Rect(w->frameGeometry().adjusted(-8, -8, 8, 8).toAlignedRect()));
+ }
+ 
+ BlurInactiveEffect::BlurInactiveEffect()
+@@ -164,7 +164,7 @@ void BlurInactiveEffect::reconfigure(ReconfigureFlags flags)
+     m_iterations = strength.iterations;
+     m_offset = strength.offset;
+     m_dim = strength.dim;
+-    m_duration = animationTime(std::chrono::milliseconds(250));
++    m_duration = animationTime(std::chrono::milliseconds(250)).count();
+ 
+     for (auto &[w, state] : m_windows) {
+         state->dirty = true;
+@@ -260,8 +260,9 @@ void BlurInactiveEffect::forget(EffectWindow *w)
+     }
+ }
+ 
+-void BlurInactiveEffect::prePaintScreen(ScreenPrePaintData &data, std::chrono::milliseconds presentTime)
++void BlurInactiveEffect::prePaintScreen(ScreenPrePaintData &data)
+ {
++    const auto presentTime = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch());
+     const bool crossFading = effects->isEffectActive(s_crossFade);
+     if (m_crossFading && !crossFading) {
+         // The windows are drawn afresh in their new colours.
+@@ -290,7 +291,7 @@ void BlurInactiveEffect::prePaintScreen(ScreenPrePaintData &data, std::chrono::m
+         }
+         m_lastPresent = presentTime;
+     }
+-    effects->prePaintScreen(data, presentTime);
++    effects->prePaintScreen(data);
+ }
+ 
+ void BlurInactiveEffect::postPaintScreen()
+@@ -330,10 +331,10 @@ bool BlurInactiveEffect::ensureShaders()
+     ensureResources();
+ 
+     // Same choice of dialect as KWin's own generated shaders.
+-    const auto context = OpenGlContext::currentContext();
++    const auto context = EglContext::currentContext();
+     QByteArray header;
+     bool modern;
+-    if (context->isOpenGLES()) {
++    if (context->openglVersionString().startsWith("OpenGL ES")) {
+         modern = context->glslVersion() >= Version(3, 0);
+         header = modern ? QByteArrayLiteral("#version 300 es\n") : QByteArray();
+         header += QByteArrayLiteral("precision highp float;\n");
+@@ -354,7 +355,7 @@ bool BlurInactiveEffect::ensureShaders()
+             return nullptr;
+         }
+         auto shader = ShaderManager::instance()->generateCustomShader(traits, QByteArray(), header + file.readAll());
+-        if (!shader || !shader->isValid()) {
++        if (!shader) {
+             qCWarning(WILDOS_BLURINACTIVE) << name << "failed to build";
+             return nullptr;
+         }
+@@ -390,7 +391,7 @@ bool BlurInactiveEffect::ensureShaders()
+ 
+ bool BlurInactiveEffect::render(EffectWindow *w, State &state)
+ {
+-    const Output *screen = w->screen();
++    const LogicalOutput *screen = w->screen();
+     const qreal scale = screen ? screen->scale() : 1.0;
+     const QRectF logical = snapToPixels(w->expandedGeometry(), scale);
+     const QSize size = (logical.size() * scale).toSize();
+@@ -429,7 +430,7 @@ bool BlurInactiveEffect::render(EffectWindow *w, State &state)
+     // chain would draw now is the fade's snapshot, made of this blur.
+     if (state.dirty && !w->isDeleted() && !(m_crossFading && state.drawn)) {
+         RenderTarget renderTarget(state.framebuffers[0].get());
+-        RenderViewport viewport(logical, scale, renderTarget);
++        RenderViewport viewport(logical, scale, renderTarget, {});
+         GLFramebuffer::pushFramebuffer(state.framebuffers[0].get());
+         glClearColor(0.0, 0.0, 0.0, 0.0);
+         glClear(GL_COLOR_BUFFER_BIT);
+@@ -438,7 +439,7 @@ bool BlurInactiveEffect::render(EffectWindow *w, State &state)
+         // Called from inside this effect's drawWindow, so the window is drawn
+         // by the effects after this one (the rounded corners) and not by the
+         // ones before it, such as KWin's blur behind translucent windows.
+-        effects->drawWindow(renderTarget, viewport, w, PAINT_WINDOW_TRANSFORMED | PAINT_WINDOW_TRANSLUCENT, infiniteRegion(), data);
++        effects->drawWindow(renderTarget, viewport, w, PAINT_WINDOW_TRANSFORMED | PAINT_WINDOW_TRANSLUCENT, KWin::Region::infinite(), data);
+         GLFramebuffer::popFramebuffer();
+         blur(state);
+         state.dirty = false;
+@@ -502,7 +503,7 @@ void BlurInactiveEffect::blur(State &state)
+     vbo->unbindArrays();
+ }
+ 
+-void BlurInactiveEffect::composite(const RenderTarget &renderTarget, const RenderViewport &viewport, EffectWindow *w, const QRegion &region, const WindowPaintData &data, State &state)
++void BlurInactiveEffect::composite(const RenderTarget &renderTarget, const RenderViewport &viewport, EffectWindow *w, const KWin::Region &region, const WindowPaintData &data, State &state)
+ {
+     const qreal scale = viewport.scale();
+     const QRectF expanded = snapToPixels(w->expandedGeometry(), scale);
+@@ -544,7 +545,7 @@ void BlurInactiveEffect::composite(const RenderTarget &renderTarget, const Rende
+     const GLTexture *blurred = state.textures[1].get();
+     const qreal rgb = data.brightness() * data.opacity();
+     const qreal a = data.opacity();
+-    const auto toXYZ = renderTarget.colorDescription().containerColorimetry().toXYZ();
++    const auto toXYZ = renderTarget.colorDescription()->containerColorimetry().toXYZ();
+ 
+     ShaderBinder binder(m_composite.get());
+     QMatrix4x4 mvp = viewport.projectionMatrix();
+@@ -565,8 +566,8 @@ void BlurInactiveEffect::composite(const RenderTarget &renderTarget, const Rende
+     m_composite->setUniform(m_frameSizeLocation, QVector2D(frame.width(), frame.height()));
+     m_composite->setUniform(m_radiusLocation, float(radius));
+ 
+-    const bool clipping = region != infiniteRegion();
+-    const QRegion clipRegion = clipping ? viewport.mapToRenderTarget(region) : infiniteRegion();
++    const bool clipping = region != KWin::Region::infinite();
++    const KWin::Region clipRegion = clipping ? region : KWin::Region::infinite();
+     if (clipping) {
+         glEnable(GL_SCISSOR_TEST);
+     }
+@@ -590,14 +591,14 @@ void BlurInactiveEffect::composite(const RenderTarget &renderTarget, const Rende
+     vbo->unbindArrays();
+ }
+ 
+-void BlurInactiveEffect::drawWindow(const RenderTarget &renderTarget, const RenderViewport &viewport, EffectWindow *w, int mask, const QRegion &region, WindowPaintData &data)
++bool BlurInactiveEffect::drawWindow(const RenderTarget &renderTarget, const RenderViewport &viewport, EffectWindow *w, int mask, const KWin::Region &region, WindowPaintData &data)
+ {
+     const auto it = m_windows.find(w);
+     if (it == m_windows.end() || it->second->progress <= 0.0 || !ensureShaders() || !render(w, *it->second)) {
+-        effects->drawWindow(renderTarget, viewport, w, mask, region, data);
+-        return;
++        return effects->drawWindow(renderTarget, viewport, w, mask, region, data);
+     }
+     composite(renderTarget, viewport, w, region, data, *it->second);
++    return true;
+ }
+ 
+ bool BlurInactiveEffect::isActive() const
+diff --git a/wildos-shell/effects/blurinactive/blurinactive.h b/wildos-shell/effects/blurinactive/blurinactive.h
+index 1b48e42..cf2f41a 100755
+--- a/wildos-shell/effects/blurinactive/blurinactive.h
++++ b/wildos-shell/effects/blurinactive/blurinactive.h
+@@ -45,8 +45,8 @@ public:
+     static bool supported();
+ 
+     void reconfigure(ReconfigureFlags flags) override;
+-    void prePaintScreen(ScreenPrePaintData &data, std::chrono::milliseconds presentTime) override;
+-    void drawWindow(const RenderTarget &renderTarget, const RenderViewport &viewport, EffectWindow *w, int mask, const QRegion &region, WindowPaintData &data) override;
++    void prePaintScreen(ScreenPrePaintData &data) override;
++    bool drawWindow(const RenderTarget &renderTarget, const RenderViewport &viewport, EffectWindow *w, int mask, const KWin::Region &region, WindowPaintData &data) override;
+     void postPaintScreen() override;
+     bool isActive() const override;
+     int requestedEffectChainPosition() const override;
+@@ -77,7 +77,7 @@ private:
+     bool ensureShaders();
+     bool render(EffectWindow *w, State &state);
+     void blur(State &state);
+-    void composite(const RenderTarget &renderTarget, const RenderViewport &viewport, EffectWindow *w, const QRegion &region, const WindowPaintData &data, State &state);
++    void composite(const RenderTarget &renderTarget, const RenderViewport &viewport, EffectWindow *w, const KWin::Region &region, const WindowPaintData &data, State &state);
+ 
+     std::map<EffectWindow *, std::unique_ptr<State>> m_windows;
+     EffectWindow *m_focus = nullptr;
+diff --git a/wildos-shell/effects/crossfade/CMakeLists.txt b/wildos-shell/effects/crossfade/CMakeLists.txt
+index 6b50b76..073afa3 100755
+--- a/wildos-shell/effects/crossfade/CMakeLists.txt
++++ b/wildos-shell/effects/crossfade/CMakeLists.txt
+@@ -2,7 +2,7 @@
+ find_package(ECM 6.0 REQUIRED NO_MODULE)
+ list(APPEND CMAKE_MODULE_PATH ${ECM_MODULE_PATH} ${ECM_FIND_MODULE_DIR})
+ find_package(Qt6 6.8 REQUIRED COMPONENTS DBus Quick Widgets)
+-find_package(KWin 6.3 REQUIRED)
++find_package(KWin 6.8.4 EXACT REQUIRED)
+ 
+ add_library(wildos_crossfade MODULE crossfade.cpp crossfade.h crossfade.qrc)
+ set_target_properties(wildos_crossfade PROPERTIES AUTOMOC ON AUTORCC ON PREFIX "")
+diff --git a/wildos-shell/effects/crossfade/crossfade.cpp b/wildos-shell/effects/crossfade/crossfade.cpp
+index 575a8d0..0707e01 100755
+--- a/wildos-shell/effects/crossfade/crossfade.cpp
++++ b/wildos-shell/effects/crossfade/crossfade.cpp
+@@ -18,7 +18,7 @@
+ #include <opengl/glshadermanager.h>
+ #include <opengl/gltexture.h>
+ #include <opengl/glvertexbuffer.h>
+-#include <opengl/openglcontext.h>
++#include <opengl/eglcontext.h>
+ #include <scene/windowitem.h>
+ 
+ #include <QDBusConnection>
+@@ -105,13 +105,13 @@ bool ColourFadeEffect::allocate(const QSize &size, std::unique_ptr<GLTexture> &t
+ void ColourFadeEffect::render(EffectWindow *w, const QRectF &geometry, qreal scale, GLFramebuffer *target)
+ {
+     RenderTarget renderTarget(target);
+-    RenderViewport viewport(geometry, scale, renderTarget);
++    RenderViewport viewport(geometry, scale, renderTarget, {});
+     GLFramebuffer::pushFramebuffer(target);
+     glClearColor(0.0, 0.0, 0.0, 0.0);
+     glClear(GL_COLOR_BUFFER_BIT);
+     WindowPaintData data;
+     data.setOpacity(1.0);
+-    effects->drawWindow(renderTarget, viewport, w, PAINT_WINDOW_TRANSFORMED | PAINT_WINDOW_TRANSLUCENT, infiniteRegion(), data);
++    effects->drawWindow(renderTarget, viewport, w, PAINT_WINDOW_TRANSFORMED | PAINT_WINDOW_TRANSLUCENT, KWin::Region::infinite(), data);
+     GLFramebuffer::popFramebuffer();
+ }
+ 
+@@ -129,7 +129,7 @@ void ColourFadeEffect::start(int delay)
+         if (w->isFullScreen() || w->isDeleted()) {
+             continue;
+         }
+-        const Output *screen = w->screen();
++        const LogicalOutput *screen = w->screen();
+         const qreal scale = screen ? screen->scale() : 1.0;
+         const QRectF geometry = snapToPixels(w->expandedGeometry(), scale);
+         const QSize size = (geometry.size() * scale).toSize();
+@@ -167,7 +167,7 @@ void ColourFadeEffect::start(int delay)
+             return;
+         }
+         m_timeline.reset();
+-        m_timeline.setDuration(std::chrono::milliseconds(std::lround(animationTime(std::chrono::milliseconds(400)))));
++        m_timeline.setDuration(animationTime(std::chrono::milliseconds(400)));
+         m_state = State::Fading;
+         effects->addRepaintFull();
+     });
+@@ -182,12 +182,13 @@ void ColourFadeEffect::finish()
+     effects->addRepaintFull();
+ }
+ 
+-void ColourFadeEffect::prePaintScreen(ScreenPrePaintData &data, std::chrono::milliseconds presentTime)
++void ColourFadeEffect::prePaintScreen(ScreenPrePaintData &data)
+ {
++    const auto presentTime = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch());
+     if (m_state == State::Fading) {
+         m_timeline.advance(presentTime);
+     }
+-    effects->prePaintScreen(data, presentTime);
++    effects->prePaintScreen(data);
+ }
+ 
+ void ColourFadeEffect::postPaintScreen()
+@@ -211,10 +212,10 @@ bool ColourFadeEffect::ensureShader()
+     ensureResources();
+ 
+     // Same choice of dialect as KWin's own generated shaders.
+-    const auto context = OpenGlContext::currentContext();
++    const auto context = EglContext::currentContext();
+     QByteArray header;
+     bool modern;
+-    if (context->isOpenGLES()) {
++    if (context->openglVersionString().startsWith("OpenGL ES")) {
+         modern = context->glslVersion() >= Version(3, 0);
+         header = modern ? QByteArrayLiteral("#version 300 es\n") : QByteArray();
+         header += QByteArrayLiteral("precision highp float;\n");
+@@ -236,7 +237,7 @@ bool ColourFadeEffect::ensureShader()
+     }
+     m_shader = ShaderManager::instance()->generateCustomShader(ShaderTrait::MapTexture | ShaderTrait::Modulate | ShaderTrait::AdjustSaturation | ShaderTrait::TransformColorspace,
+                                                               QByteArray(), header + file.readAll());
+-    if (!m_shader || !m_shader->isValid()) {
++    if (!m_shader) {
+         qCWarning(WILDOS_CROSSFADE) << "The shader failed to build";
+         m_shader.reset();
+         m_shaderFailed = true;
+@@ -246,12 +247,11 @@ bool ColourFadeEffect::ensureShader()
+     return true;
+ }
+ 
+-void ColourFadeEffect::drawWindow(const RenderTarget &renderTarget, const RenderViewport &viewport, EffectWindow *w, int mask, const QRegion &region, WindowPaintData &data)
++bool ColourFadeEffect::drawWindow(const RenderTarget &renderTarget, const RenderViewport &viewport, EffectWindow *w, int mask, const KWin::Region &region, WindowPaintData &data)
+ {
+     const auto it = m_windows.find(w);
+     if (it == m_windows.end() || !ensureShader()) {
+-        effects->drawWindow(renderTarget, viewport, w, mask, region, data);
+-        return;
++        return effects->drawWindow(renderTarget, viewport, w, mask, region, data);
+     }
+     Snapshot &snapshot = *it->second;
+ 
+@@ -263,8 +263,7 @@ void ColourFadeEffect::drawWindow(const RenderTarget &renderTarget, const Render
+     const QSize size = (expanded.size() * scale).toSize();
+     if (scale != snapshot.scale || size != snapshot.before->size()) {
+         m_windows.erase(it);
+-        effects->drawWindow(renderTarget, viewport, w, mask, region, data);
+-        return;
++        return effects->drawWindow(renderTarget, viewport, w, mask, region, data);
+     }
+ 
+     const qreal progress = m_state == State::Fading ? m_timeline.value() : 0.0;
+@@ -284,7 +283,7 @@ void ColourFadeEffect::drawWindow(const RenderTarget &renderTarget, const Render
+     vbo->setAttribLayout(std::span(GLVertexBuffer::GLVertex2DLayout), sizeof(GLVertex2D));
+     const auto map = vbo->map<GLVertex2D>(6);
+     if (!map) {
+-        return;
++        return true;
+     }
+     // Offscreen textures are the GL way up: y runs bottom to top.
+     const float x0 = visible.left() * scale;
+@@ -302,7 +301,7 @@ void ColourFadeEffect::drawWindow(const RenderTarget &renderTarget, const Render
+ 
+     const qreal rgb = data.brightness() * data.opacity();
+     const qreal a = data.opacity();
+-    const auto toXYZ = renderTarget.colorDescription().containerColorimetry().toXYZ();
++    const auto toXYZ = renderTarget.colorDescription()->containerColorimetry().toXYZ();
+ 
+     ShaderBinder binder(m_shader.get());
+     QMatrix4x4 mvp = viewport.projectionMatrix();
+@@ -316,8 +315,8 @@ void ColourFadeEffect::drawWindow(const RenderTarget &renderTarget, const Render
+     m_shader->setColorspaceUniforms(ColorDescription::sRGB, renderTarget.colorDescription(), RenderingIntent::Perceptual);
+     m_shader->setUniform(m_progressLocation, float(progress));
+ 
+-    const bool clipping = region != infiniteRegion();
+-    const QRegion clipRegion = clipping ? viewport.mapToRenderTarget(region) : infiniteRegion();
++    const bool clipping = region != KWin::Region::infinite();
++    const KWin::Region clipRegion = clipping ? region : KWin::Region::infinite();
+     if (clipping) {
+         glEnable(GL_SCISSOR_TEST);
+     }
+@@ -339,6 +338,7 @@ void ColourFadeEffect::drawWindow(const RenderTarget &renderTarget, const Render
+         glDisable(GL_SCISSOR_TEST);
+     }
+     vbo->unbindArrays();
++    return true;
+ }
+ 
+ bool ColourFadeEffect::isActive() const
+diff --git a/wildos-shell/effects/crossfade/crossfade.h b/wildos-shell/effects/crossfade/crossfade.h
+index 7be2f4d..4df5980 100755
+--- a/wildos-shell/effects/crossfade/crossfade.h
++++ b/wildos-shell/effects/crossfade/crossfade.h
+@@ -46,8 +46,8 @@ public:
+ 
+     static bool supported();
+ 
+-    void prePaintScreen(ScreenPrePaintData &data, std::chrono::milliseconds presentTime) override;
+-    void drawWindow(const RenderTarget &renderTarget, const RenderViewport &viewport, EffectWindow *w, int mask, const QRegion &region, WindowPaintData &data) override;
++    void prePaintScreen(ScreenPrePaintData &data) override;
++    bool drawWindow(const RenderTarget &renderTarget, const RenderViewport &viewport, EffectWindow *w, int mask, const KWin::Region &region, WindowPaintData &data) override;
+     void postPaintScreen() override;
+     bool isActive() const override;
+     int requestedEffectChainPosition() const override;
+diff --git a/wildos-shell/effects/edges/CMakeLists.txt b/wildos-shell/effects/edges/CMakeLists.txt
+index f0eec08..d896b32 100755
+--- a/wildos-shell/effects/edges/CMakeLists.txt
++++ b/wildos-shell/effects/edges/CMakeLists.txt
+@@ -2,7 +2,7 @@
+ find_package(ECM 6.0 REQUIRED NO_MODULE)
+ list(APPEND CMAKE_MODULE_PATH ${ECM_MODULE_PATH} ${ECM_FIND_MODULE_DIR})
+ find_package(Qt6 6.8 REQUIRED COMPONENTS DBus Quick Widgets)
+-find_package(KWin 6.3 REQUIRED)
++find_package(KWin 6.8.4 EXACT REQUIRED)
+ 
+ add_library(wildos_edges MODULE edges.cpp edges.h)
+ set_target_properties(wildos_edges PROPERTIES AUTOMOC ON PREFIX "")
+diff --git a/wildos-shell/effects/edges/edges.cpp b/wildos-shell/effects/edges/edges.cpp
+index 7a697cd..bcb5c86 100755
+--- a/wildos-shell/effects/edges/edges.cpp
++++ b/wildos-shell/effects/edges/edges.cpp
+@@ -108,7 +108,7 @@ Qt::CursorShape shapeFor(Qt::Edges edges)
+ }
+ 
+ EdgesEffect::EdgesEffect()
+-    : KWin::InputEventFilter(KWin::InputFilterOrder::GlobalShortcut)
++    : PrismPointerFilter(KWin::InputFilterOrder::GlobalShortcut)
+ {
+     connect(KWin::workspace(), &KWin::Workspace::windowRemoved, this, [this](KWin::Window *window) {
+         if (window == m_window) {
+@@ -219,7 +219,7 @@ void EdgesEffect::release()
+     }
+ }
+ 
+-bool EdgesEffect::pointerMotion(KWin::PointerMotionEvent *event)
++bool EdgesEffect::filterPointerMotion(KWin::PointerMotionEvent *event)
+ {
+     // Something else has the pointer: a drag, a resize under way, Task view,
+     // another effect's own interception.
+@@ -239,7 +239,7 @@ bool EdgesEffect::pointerMotion(KWin::PointerMotionEvent *event)
+     return false;
+ }
+ 
+-bool EdgesEffect::pointerButton(KWin::PointerButtonEvent *event)
++bool EdgesEffect::filterPointerButton(KWin::PointerButtonEvent *event)
+ {
+     if (!m_intercepting || event->state != KWin::PointerButtonState::Pressed) {
+         return false;
+diff --git a/wildos-shell/effects/edges/edges.h b/wildos-shell/effects/edges/edges.h
+index 3a202ba..fb20c68 100755
+--- a/wildos-shell/effects/edges/edges.h
++++ b/wildos-shell/effects/edges/edges.h
+@@ -6,6 +6,8 @@
+ 
+ #pragma once
+ 
++#include "../../prismfilter.h"
++
+ #include <effect/effect.h>
+ #include <input.h>
+ 
+@@ -38,7 +40,7 @@ namespace WildOS
+ // this effect draws that one too. Anything above the window at that point
+ // (another window, a menu, the taskbar) keeps the pointer, and neither a
+ // maximised side nor the outer side of a tiled window has a band.
+-class EdgesEffect : public KWin::Effect, public KWin::InputEventFilter
++class EdgesEffect : public KWin::Effect, public PrismPointerFilter<EdgesEffect>
+ {
+     Q_OBJECT
+ 
+@@ -46,8 +48,8 @@ public:
+     EdgesEffect();
+     ~EdgesEffect() override;
+ 
+-    bool pointerMotion(KWin::PointerMotionEvent *event) override;
+-    bool pointerButton(KWin::PointerButtonEvent *event) override;
++    bool filterPointerMotion(KWin::PointerMotionEvent *event);
++    bool filterPointerButton(KWin::PointerButtonEvent *event);
+ 
+     int requestedEffectChainPosition() const override
+     {
+diff --git a/wildos-shell/effects/gestures/CMakeLists.txt b/wildos-shell/effects/gestures/CMakeLists.txt
+index 8132636..ec09693 100755
+--- a/wildos-shell/effects/gestures/CMakeLists.txt
++++ b/wildos-shell/effects/gestures/CMakeLists.txt
+@@ -2,7 +2,7 @@
+ find_package(ECM 6.0 REQUIRED NO_MODULE)
+ list(APPEND CMAKE_MODULE_PATH ${ECM_MODULE_PATH} ${ECM_FIND_MODULE_DIR})
+ find_package(Qt6 6.8 REQUIRED COMPONENTS DBus Quick Widgets)
+-find_package(KWin 6.3 REQUIRED)
++find_package(KWin 6.8.4 EXACT REQUIRED)
+ find_package(KF6 6.10 REQUIRED COMPONENTS Config GlobalAccel)
+ find_package(PkgConfig REQUIRED)
+ # Three-finger drag arrived in libinput 1.27.
+@@ -10,8 +10,8 @@ pkg_check_modules(Libinput REQUIRED IMPORTED_TARGET libinput>=1.27)
+ 
+ add_library(wildos_gestures MODULE gestures.cpp gestures.h)
+ # KWin does not install its window switcher's headers; the ones in
+-# kwin-6.3.6 come from the release the package is built against.
+-target_include_directories(wildos_gestures PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/kwin-6.3.6)
++# PRISM_KWIN_HEADERS come from the release the package is built against.
++target_include_directories(wildos_gestures PRIVATE ${PRISM_KWIN_HEADERS})
+ set_target_properties(wildos_gestures PROPERTIES AUTOMOC ON PREFIX "")
+ # The factory macro declares the Q_OBJECT plugin class, so moc has to see it.
+ set_property(TARGET wildos_gestures APPEND PROPERTY AUTOMOC_MACRO_NAMES KWIN_EFFECT_FACTORY)
+diff --git a/wildos-shell/effects/gestures/gestures.cpp b/wildos-shell/effects/gestures/gestures.cpp
+index 3822f28..7dd49f1 100755
+--- a/wildos-shell/effects/gestures/gestures.cpp
++++ b/wildos-shell/effects/gestures/gestures.cpp
+@@ -6,12 +6,9 @@
+ 
+ #include "gestures.h"
+ 
+-// KWin 6.3 has no setting for libinput's three-finger drag, and does not
+-// install its libinput device header. This is that header from the same
+-// KWin release, for the one accessor that hands over the libinput device;
+-// the package depends on exactly the libkwin6 it was built against.
+-#include "kwin-6.3.6/backends/libinput/device.h"
+-#include "kwin-6.3.6/tabbox/tabbox.h"
++// Private header from the exact KWin source used for the compositor.
++#include <backends/libinput/device.h>
++#include <tabbox/tabbox.h>
+ 
+ #include <core/output.h>
+ #include <effect/effecthandler.h>
+@@ -97,7 +94,7 @@ qreal lerp(qreal a, qreal b, qreal t)
+ }
+ 
+ GesturesEffect::GesturesEffect()
+-    : KWin::InputEventFilter(KWin::InputFilterOrder::GlobalShortcut)
++    : PrismPointerFilter(KWin::InputFilterOrder::GlobalShortcut)
+     , m_configWatcher(KConfigWatcher::create(KSharedConfig::openConfig(configFile)))
+     , m_showDesktopAction(std::make_unique<QAction>())
+ {
+@@ -244,8 +241,10 @@ bool GesturesEffect::taskViewOpen() const
+     return state && state->status() == KWin::EffectTogglableState::Status::Active;
+ }
+ 
+-bool GesturesEffect::swipeGestureBegin(int fingerCount, std::chrono::microseconds time)
++bool GesturesEffect::swipeGestureBegin(KWin::PointerSwipeGestureBeginEvent *event)
+ {
++    const auto fingerCount = event->fingerCount;
++    const auto time = event->time;
+     if (fingerCount < 3) {
+         return false;
+     }
+@@ -253,8 +252,10 @@ bool GesturesEffect::swipeGestureBegin(int fingerCount, std::chrono::microsecond
+     return true;
+ }
+ 
+-bool GesturesEffect::swipeGestureUpdate(const QPointF &delta, std::chrono::microseconds time)
++bool GesturesEffect::swipeGestureUpdate(KWin::PointerSwipeGestureUpdateEvent *event)
+ {
++    const auto delta = event->delta;
++    const auto time = event->time;
+     if (!m_tracking) {
+         return false;
+     }
+@@ -285,8 +286,9 @@ bool GesturesEffect::swipeGestureUpdate(const QPointF &delta, std::chrono::micro
+     return true;
+ }
+ 
+-bool GesturesEffect::swipeGestureEnd(std::chrono::microseconds time)
++bool GesturesEffect::swipeGestureEnd(KWin::PointerSwipeGestureEndEvent *event)
+ {
++    const auto time = event->time;
+     if (!m_tracking) {
+         return false;
+     }
+@@ -294,8 +296,9 @@ bool GesturesEffect::swipeGestureEnd(std::chrono::microseconds time)
+     return true;
+ }
+ 
+-bool GesturesEffect::swipeGestureCancelled(std::chrono::microseconds time)
++bool GesturesEffect::swipeGestureCancelled(KWin::PointerSwipeGestureCancelEvent *event)
+ {
++    const auto time = event->time;
+     if (!m_tracking) {
+         return false;
+     }
+@@ -309,8 +312,10 @@ bool GesturesEffect::swipeGestureCancelled(std::chrono::microseconds time)
+ // four-finger pinch arrive. A gesture that works some of the time is worse
+ // than none, so pinches of three or more fingers are taken and do nothing,
+ // as KWin's own would have.
+-bool GesturesEffect::pinchGestureBegin(int fingerCount, std::chrono::microseconds time)
++bool GesturesEffect::pinchGestureBegin(KWin::PointerPinchGestureBeginEvent *event)
+ {
++    const auto fingerCount = event->fingerCount;
++    const auto time = event->time;
+     if (fingerCount < 3) {
+         return false;
+     }
+@@ -318,18 +323,24 @@ bool GesturesEffect::pinchGestureBegin(int fingerCount, std::chrono::microsecond
+     return true;
+ }
+ 
+-bool GesturesEffect::pinchGestureUpdate(qreal scale, qreal angleDelta, const QPointF &delta, std::chrono::microseconds time)
++bool GesturesEffect::pinchGestureUpdate(KWin::PointerPinchGestureUpdateEvent *event)
+ {
++    const auto scale = event->scale;
++    const auto angleDelta = event->angleDelta;
++    const auto delta = event->delta;
++    const auto time = event->time;
+     return m_pinching;
+ }
+ 
+-bool GesturesEffect::pinchGestureEnd(std::chrono::microseconds time)
++bool GesturesEffect::pinchGestureEnd(KWin::PointerPinchGestureEndEvent *event)
+ {
++    const auto time = event->time;
+     return std::exchange(m_pinching, false);
+ }
+ 
+-bool GesturesEffect::pinchGestureCancelled(std::chrono::microseconds time)
++bool GesturesEffect::pinchGestureCancelled(KWin::PointerPinchGestureCancelEvent *event)
+ {
++    const auto time = event->time;
+     return std::exchange(m_pinching, false);
+ }
+ 
+@@ -341,16 +352,19 @@ constexpr auto tapAge = 30ms;
+ // A four-finger hold that ends sooner than this after it began is a tap.
+ constexpr auto fourFingerTapLength = 300ms;
+ 
+-bool GesturesEffect::holdGestureBegin(int fingerCount, std::chrono::microseconds time)
++bool GesturesEffect::holdGestureBegin(KWin::PointerHoldGestureBeginEvent *event)
+ {
++    const auto fingerCount = event->fingerCount;
++    const auto time = event->time;
+     m_holdFingers = fingerCount;
+     m_holdStart = time;
+     return false;
+ }
+ 
+ // Holds go on to the app as well: they only stop kinetic scrolling there.
+-bool GesturesEffect::holdGestureEnd(std::chrono::microseconds time)
++bool GesturesEffect::holdGestureEnd(KWin::PointerHoldGestureEndEvent *event)
+ {
++    const auto time = event->time;
+     const int fingers = std::exchange(m_holdFingers, 0);
+     if (m_fourFingerTap && fingers >= 4 && time - m_holdStart <= fourFingerTapLength && !KWin::effects->isScreenLocked()) {
+         openOnShell(QStringLiteral("calendar"));
+@@ -358,13 +372,14 @@ bool GesturesEffect::holdGestureEnd(std::chrono::microseconds time)
+     return false;
+ }
+ 
+-bool GesturesEffect::holdGestureCancelled(std::chrono::microseconds time)
++bool GesturesEffect::holdGestureCancelled(KWin::PointerHoldGestureCancelEvent *event)
+ {
++    const auto time = event->time;
+     m_holdFingers = 0;
+     return false;
+ }
+ 
+-bool GesturesEffect::pointerButton(KWin::PointerButtonEvent *event)
++bool GesturesEffect::filterPointerButton(KWin::PointerButtonEvent *event)
+ {
+     if (m_tapButton != 0 && event->nativeButton == m_tapButton && event->state == KWin::PointerButtonState::Released) {
+         m_tapButton = 0;
+@@ -721,7 +736,7 @@ int GesturesEffect::onStrip() const
+ {
+     KWin::Workspace *ws = KWin::workspace();
+     KWin::VirtualDesktop *desktop = KWin::VirtualDesktopManager::self()->currentDesktop();
+-    KWin::Output *output = ws->activeOutput();
++    KWin::LogicalOutput *output = ws->activeOutput();
+     if (!desktop || !output) {
+         return 0;
+     }
+@@ -939,7 +954,7 @@ void GesturesEffect::slideDesktops(qreal offset)
+ {
+     auto desktops = KWin::VirtualDesktopManager::self();
+     if (desktops->grid().width() > 1) {
+-        Q_EMIT desktops->currentChanging(desktops->currentDesktop(), QPointF(offset, 0));
++        Q_EMIT desktops->currentChanging(desktops->currentDesktop(), QPointF(offset, 0), KWin::workspace()->activeOutput());
+     }
+ }
+ 
+@@ -967,7 +982,7 @@ void GesturesEffect::endSlide(bool commit, qreal offset)
+ // taskbar of the screen in use, or the main screen's when that has none.
+ void GesturesEffect::openOnShell(const QString &what)
+ {
+-    const KWin::Output *screen = KWin::effects->activeScreen();
++    const KWin::LogicalOutput *screen = KWin::effects->activeScreen();
+     QDBusMessage call = QDBusMessage::createMethodCall(QStringLiteral("org.kde.plasmashell"), QStringLiteral("/org/wildos/Shell"),
+                                                        QStringLiteral("org.wildos.Shell"), QStringLiteral("Open"));
+     call << what << (screen ? screen->name() : QString());
+@@ -996,8 +1011,9 @@ void GesturesEffect::clickHistory(bool back, std::chrono::microseconds time)
+     pointer->processFrame();
+ }
+ 
+-void GesturesEffect::prePaintScreen(KWin::ScreenPrePaintData &data, std::chrono::milliseconds presentTime)
++void GesturesEffect::prePaintScreen(KWin::ScreenPrePaintData &data)
+ {
++    const auto presentTime = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch());
+     if (m_animation.running) {
+         if (m_animation.start.count() < 0) {
+             m_animation.start = presentTime;
+@@ -1012,7 +1028,7 @@ void GesturesEffect::prePaintScreen(KWin::ScreenPrePaintData &data, std::chrono:
+     if (!m_transformed.isEmpty()) {
+         data.mask |= PAINT_SCREEN_WITH_TRANSFORMED_WINDOWS;
+     }
+-    KWin::effects->prePaintScreen(data, presentTime);
++    KWin::effects->prePaintScreen(data);
+ }
+ 
+ void GesturesEffect::postPaintScreen()
+@@ -1025,19 +1041,20 @@ void GesturesEffect::postPaintScreen()
+     KWin::effects->postPaintScreen();
+ }
+ 
+-void GesturesEffect::prePaintWindow(EffectWindow *w, KWin::WindowPrePaintData &data, std::chrono::milliseconds presentTime)
++void GesturesEffect::prePaintWindow(KWin::RenderView *view, EffectWindow *w, KWin::WindowPrePaintData &data)
+ {
+     if (m_transformed.contains(w)) {
+         data.setTransformed();
+     }
+-    KWin::effects->prePaintWindow(w, data, presentTime);
++    KWin::effects->prePaintWindow(view, w, data);
+ }
+ 
+ // Each window shrinks towards its taskbar button and fades as it goes,
+ // keeping its shape, the way Windows minimises.
+-void GesturesEffect::paintWindow(const KWin::RenderTarget &renderTarget, const KWin::RenderViewport &viewport, EffectWindow *w, int mask, QRegion region,
++bool GesturesEffect::paintWindow(const KWin::RenderTarget &renderTarget, const KWin::RenderViewport &viewport, EffectWindow *w, int mask, const KWin::Region &inputRegion,
+                                  KWin::WindowPaintData &data)
+ {
++    auto region = inputRegion;
+     if (m_desktopProgress > 0 && m_transformed.contains(w)) {
+         const QRectF frame = w->frameGeometry();
+         EffectWindow *main = w;
+@@ -1046,7 +1063,7 @@ void GesturesEffect::paintWindow(const KWin::RenderTarget &renderTarget, const K
+         }
+         QRectF icon = main->iconGeometry();
+         if (icon.isEmpty()) {
+-            const QRectF screen = w->screen() ? w->screen()->geometry() : frame;
++            const QRectF screen = w->screen() ? QRectF(w->screen()->geometry()) : frame;
+             icon = QRectF(screen.center().x() - 24, screen.bottom() - 40, 48, 32);
+         }
+         if (!frame.isEmpty()) {
+@@ -1060,7 +1077,8 @@ void GesturesEffect::paintWindow(const KWin::RenderTarget &renderTarget, const K
+             data.multiplyOpacity(1.0 - 0.8 * p);
+         }
+     }
+-    KWin::effects->paintWindow(renderTarget, viewport, w, mask, region, data);
++    const bool painted = KWin::effects->paintWindow(renderTarget, viewport, w, mask, region, data);
++    return painted;
+ }
+ 
+ bool GesturesEffect::isActive() const
+diff --git a/wildos-shell/effects/gestures/gestures.h b/wildos-shell/effects/gestures/gestures.h
+index a0f619b..9118b5f 100755
+--- a/wildos-shell/effects/gestures/gestures.h
++++ b/wildos-shell/effects/gestures/gestures.h
+@@ -6,6 +6,8 @@
+ 
+ #pragma once
+ 
++#include "../../prismfilter.h"
++
+ #include <effect/effect.h>
+ #include <effect/effectwindow.h>
+ #include <input.h>
+@@ -56,7 +58,7 @@ namespace WildOS
+ // It also owns Windows key + D (Show desktop minimises every window into
+ // the taskbar, as on Windows), because the swipe down has to know which
+ // windows that put away to bring them back on the swipe up.
+-class GesturesEffect : public KWin::Effect, public KWin::InputEventFilter
++class GesturesEffect : public KWin::Effect, public PrismPointerFilter<GesturesEffect>
+ {
+     Q_OBJECT
+ 
+@@ -81,26 +83,26 @@ public:
+     GesturesEffect();
+     ~GesturesEffect() override;
+ 
+-    void prePaintScreen(KWin::ScreenPrePaintData &data, std::chrono::milliseconds presentTime) override;
++    void prePaintScreen(KWin::ScreenPrePaintData &data) override;
+     void postPaintScreen() override;
+-    void prePaintWindow(KWin::EffectWindow *w, KWin::WindowPrePaintData &data, std::chrono::milliseconds presentTime) override;
+-    void paintWindow(const KWin::RenderTarget &renderTarget, const KWin::RenderViewport &viewport, KWin::EffectWindow *w, int mask, QRegion region,
++    void prePaintWindow(KWin::RenderView *view, KWin::EffectWindow *w, KWin::WindowPrePaintData &data) override;
++    bool paintWindow(const KWin::RenderTarget &renderTarget, const KWin::RenderViewport &viewport, KWin::EffectWindow *w, int mask, const KWin::Region &inputRegion,
+                      KWin::WindowPaintData &data) override;
+     bool isActive() const override;
+     int requestedEffectChainPosition() const override;
+ 
+-    bool swipeGestureBegin(int fingerCount, std::chrono::microseconds time) override;
+-    bool swipeGestureUpdate(const QPointF &delta, std::chrono::microseconds time) override;
+-    bool swipeGestureEnd(std::chrono::microseconds time) override;
+-    bool swipeGestureCancelled(std::chrono::microseconds time) override;
+-    bool pinchGestureBegin(int fingerCount, std::chrono::microseconds time) override;
+-    bool pinchGestureUpdate(qreal scale, qreal angleDelta, const QPointF &delta, std::chrono::microseconds time) override;
+-    bool pinchGestureEnd(std::chrono::microseconds time) override;
+-    bool pinchGestureCancelled(std::chrono::microseconds time) override;
+-    bool holdGestureBegin(int fingerCount, std::chrono::microseconds time) override;
+-    bool holdGestureEnd(std::chrono::microseconds time) override;
+-    bool holdGestureCancelled(std::chrono::microseconds time) override;
+-    bool pointerButton(KWin::PointerButtonEvent *event) override;
++    bool swipeGestureBegin(KWin::PointerSwipeGestureBeginEvent *event) override;
++    bool swipeGestureUpdate(KWin::PointerSwipeGestureUpdateEvent *event) override;
++    bool swipeGestureEnd(KWin::PointerSwipeGestureEndEvent *event) override;
++    bool swipeGestureCancelled(KWin::PointerSwipeGestureCancelEvent *event) override;
++    bool pinchGestureBegin(KWin::PointerPinchGestureBeginEvent *event) override;
++    bool pinchGestureUpdate(KWin::PointerPinchGestureUpdateEvent *event) override;
++    bool pinchGestureEnd(KWin::PointerPinchGestureEndEvent *event) override;
++    bool pinchGestureCancelled(KWin::PointerPinchGestureCancelEvent *event) override;
++    bool holdGestureBegin(KWin::PointerHoldGestureBeginEvent *event) override;
++    bool holdGestureEnd(KWin::PointerHoldGestureEndEvent *event) override;
++    bool holdGestureCancelled(KWin::PointerHoldGestureCancelEvent *event) override;
++    bool filterPointerButton(KWin::PointerButtonEvent *event);
+ 
+ private:
+     // What a gesture in progress drives.
+diff --git a/wildos-shell/effects/outline/CMakeLists.txt b/wildos-shell/effects/outline/CMakeLists.txt
+index 89a54fb..292f71d 100755
+--- a/wildos-shell/effects/outline/CMakeLists.txt
++++ b/wildos-shell/effects/outline/CMakeLists.txt
+@@ -2,7 +2,7 @@
+ find_package(ECM 6.0 REQUIRED NO_MODULE)
+ list(APPEND CMAKE_MODULE_PATH ${ECM_MODULE_PATH} ${ECM_FIND_MODULE_DIR})
+ find_package(Qt6 6.8 REQUIRED COMPONENTS DBus Quick Widgets)
+-find_package(KWin 6.3 REQUIRED)
++find_package(KWin 6.8.4 EXACT REQUIRED)
+ find_package(KF6 6.10 REQUIRED COMPONENTS Config)
+ 
+ add_library(wildos_outline MODULE outline.cpp outline.h ../focus/focus.h outline.qrc)
+diff --git a/wildos-shell/effects/outline/outline.cpp b/wildos-shell/effects/outline/outline.cpp
+index 1f850a2..d85103b 100755
+--- a/wildos-shell/effects/outline/outline.cpp
++++ b/wildos-shell/effects/outline/outline.cpp
+@@ -18,7 +18,7 @@
+ #include <opengl/glshader.h>
+ #include <opengl/glshadermanager.h>
+ #include <opengl/glvertexbuffer.h>
+-#include <opengl/openglcontext.h>
++#include <opengl/eglcontext.h>
+ #include <window.h>
+ 
+ #include <KConfigGroup>
+@@ -151,7 +151,7 @@ void OutlineEffect::track(EffectWindow *w)
+     connect(w, &EffectWindow::windowFrameGeometryChanged, this, [this](EffectWindow *w, const QRectF &old) {
+         // A window without a shadow has nothing of its own painted where
+         // its outline was, so the old place is cleared by hand.
+-        effects->addRepaint(ringRect(w, old).toAlignedRect());
++        effects->addRepaint(KWin::Rect(ringRect(w, old).toAlignedRect()));
+         repaintRing(w);
+     });
+     connect(w, &EffectWindow::windowFullScreenChanged, this, &OutlineEffect::repaintRing);
+@@ -176,7 +176,7 @@ bool OutlineEffect::supported()
+ void OutlineEffect::reconfigure(ReconfigureFlags flags)
+ {
+     Q_UNUSED(flags)
+-    m_duration = animationTime(std::chrono::milliseconds(150));
++    m_duration = animationTime(std::chrono::milliseconds(150)).count();
+     KSharedConfig::Ptr config = KSharedConfig::openConfig(QStringLiteral("kwinrc"));
+     config->reparseConfiguration();
+     m_fillingScreen = config->group(QStringLiteral("Effect-wildos_outline")).readEntry("Maximised", true);
+@@ -233,7 +233,7 @@ bool OutlineEffect::fillsScreen(EffectWindow *w) const
+     if (window && window->maximizeMode() == MaximizeFull) {
+         return true;
+     }
+-    const Output *screen = w->screen();
++    const LogicalOutput *screen = w->screen();
+     return screen && w->frameGeometry().toAlignedRect().contains(screen->geometry());
+ }
+ 
+@@ -258,7 +258,7 @@ QRectF OutlineEffect::ringRect(EffectWindow *w, const QRectF &frame) const
+ void OutlineEffect::repaintRing(EffectWindow *w)
+ {
+     if (w) {
+-        effects->addRepaint(ringRect(w, w->frameGeometry()).toAlignedRect());
++        effects->addRepaint(KWin::Rect(ringRect(w, w->frameGeometry()).toAlignedRect()));
+     }
+ }
+ 
+@@ -276,8 +276,9 @@ void OutlineEffect::setFocus(EffectWindow *w)
+     m_animating = true;
+ }
+ 
+-void OutlineEffect::prePaintScreen(ScreenPrePaintData &data, std::chrono::milliseconds presentTime)
++void OutlineEffect::prePaintScreen(ScreenPrePaintData &data)
+ {
++    const auto presentTime = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch());
+     if (m_animating) {
+         const qreal elapsed = m_lastPresent.count() ? qreal((presentTime - m_lastPresent).count()) : 0.0;
+         const qreal step = m_duration > 0 ? elapsed / m_duration : 1.0;
+@@ -294,7 +295,7 @@ void OutlineEffect::prePaintScreen(ScreenPrePaintData &data, std::chrono::millis
+         m_animating = moving;
+         m_lastPresent = presentTime;
+     }
+-    effects->prePaintScreen(data, presentTime);
++    effects->prePaintScreen(data);
+ }
+ 
+ void OutlineEffect::postPaintScreen()
+@@ -316,7 +317,7 @@ void OutlineEffect::postPaintScreen()
+     effects->postPaintScreen();
+ }
+ 
+-void OutlineEffect::prePaintWindow(EffectWindow *w, WindowPrePaintData &data, std::chrono::milliseconds presentTime)
++void OutlineEffect::prePaintWindow(KWin::RenderView *view, EffectWindow *w, WindowPrePaintData &data)
+ {
+     // The ring's own repaints are asked for when it changes (focus, moves,
+     // the animation), so nothing is added to the window's damage here.
+@@ -329,7 +330,7 @@ void OutlineEffect::prePaintWindow(EffectWindow *w, WindowPrePaintData &data, st
+             data.mask |= PAINT_WINDOW_TRANSFORMED;
+         }
+     }
+-    effects->prePaintWindow(w, data, presentTime);
++    effects->prePaintWindow(view, w, data);
+ }
+ 
+ bool OutlineEffect::ensureShader()
+@@ -348,10 +349,10 @@ bool OutlineEffect::ensureShader()
+         return false;
+     }
+     // Same choice of dialect as KWin's own generated shaders.
+-    const auto context = OpenGlContext::currentContext();
++    const auto context = EglContext::currentContext();
+     QByteArray header;
+     bool modern;
+-    if (context->isOpenGLES()) {
++    if (context->openglVersionString().startsWith("OpenGL ES")) {
+         modern = context->glslVersion() >= Version(3, 0);
+         header = modern ? QByteArrayLiteral("#version 300 es\n") : QByteArray();
+         header += QByteArrayLiteral("precision highp float;\n");
+@@ -367,7 +368,7 @@ bool OutlineEffect::ensureShader()
+     // MapTexture only for the generated vertex shader's texcoord, which
+     // carries each point's place relative to the frame.
+     m_shader = ShaderManager::instance()->generateCustomShader(ShaderTrait::MapTexture | ShaderTrait::TransformColorspace, QByteArray(), header + file.readAll());
+-    if (!m_shader || !m_shader->isValid()) {
++    if (!m_shader) {
+         qCWarning(WILDOS_OUTLINE) << "The outline shader failed to build";
+         m_shader.reset();
+         m_shaderFailed = true;
+@@ -399,9 +400,9 @@ static void appendRect(GLVertex2D *map, int &index, const QRectF &r, qreal scale
+     }
+ }
+ 
+-void OutlineEffect::drawWindow(const RenderTarget &renderTarget, const RenderViewport &viewport, EffectWindow *w, int mask, const QRegion &region, WindowPaintData &data)
++bool OutlineEffect::drawWindow(const RenderTarget &renderTarget, const RenderViewport &viewport, EffectWindow *w, int mask, const KWin::Region &region, WindowPaintData &data)
+ {
+-    effects->drawWindow(renderTarget, viewport, w, mask, region, data);
++    const bool painted = effects->drawWindow(renderTarget, viewport, w, mask, region, data);
+ 
+     // A window blurred in the background loses its outline as it blurs:
+     // a sharp line round a soft window draws the eye away from the window
+@@ -409,7 +410,7 @@ void OutlineEffect::drawWindow(const RenderTarget &renderTarget, const RenderVie
+     const qreal opacity = data.opacity() * (1.0 - std::clamp(w->data(WildOS::BlurProgressRole).toReal(), 0.0, 1.0));
+ 
+     if (!outlined(w) || opacity <= 0 || !ensureShader()) {
+-        return;
++        return painted;
+     }
+ 
+     const qreal scale = viewport.scale();
+@@ -432,7 +433,7 @@ void OutlineEffect::drawWindow(const RenderTarget &renderTarget, const RenderVie
+     vbo->setAttribLayout(std::span(GLVertexBuffer::GLVertex2DLayout), sizeof(GLVertex2D));
+     const auto map = vbo->map<GLVertex2D>(24);
+     if (!map) {
+-        return;
++        return painted;
+     }
+     int count = 0;
+     appendRect(map->data(), count, QRectF(outer.left(), outer.top(), outer.width(), inner.top() - outer.top()), scale);
+@@ -458,8 +459,8 @@ void OutlineEffect::drawWindow(const RenderTarget &renderTarget, const RenderVie
+     m_shader->setUniform(m_edgeColourLocation, QVector4D(m_edge.x(), m_edge.y(), m_edge.z(), m_edge.w() * opacity));
+     m_shader->setUniform(m_devicePixelLocation, float(1.0 / scale));
+ 
+-    const bool clipping = region != infiniteRegion();
+-    const QRegion clipRegion = clipping ? viewport.mapToRenderTarget(region) : infiniteRegion();
++    const bool clipping = region != KWin::Region::infinite();
++    const KWin::Region clipRegion = clipping ? region : KWin::Region::infinite();
+     if (clipping) {
+         glEnable(GL_SCISSOR_TEST);
+     }
+@@ -471,6 +472,7 @@ void OutlineEffect::drawWindow(const RenderTarget &renderTarget, const RenderVie
+         glDisable(GL_SCISSOR_TEST);
+     }
+     vbo->unbindArrays();
++    return painted;
+ }
+ 
+ bool OutlineEffect::isActive() const
+diff --git a/wildos-shell/effects/outline/outline.h b/wildos-shell/effects/outline/outline.h
+index 0159217..4996ef5 100755
+--- a/wildos-shell/effects/outline/outline.h
++++ b/wildos-shell/effects/outline/outline.h
+@@ -43,9 +43,9 @@ public:
+     static bool supported();
+ 
+     void reconfigure(ReconfigureFlags flags) override;
+-    void prePaintScreen(ScreenPrePaintData &data, std::chrono::milliseconds presentTime) override;
+-    void prePaintWindow(EffectWindow *w, WindowPrePaintData &data, std::chrono::milliseconds presentTime) override;
+-    void drawWindow(const RenderTarget &renderTarget, const RenderViewport &viewport, EffectWindow *w, int mask, const QRegion &region, WindowPaintData &data) override;
++    void prePaintScreen(ScreenPrePaintData &data) override;
++    void prePaintWindow(KWin::RenderView *view, EffectWindow *w, WindowPrePaintData &data) override;
++    bool drawWindow(const RenderTarget &renderTarget, const RenderViewport &viewport, EffectWindow *w, int mask, const KWin::Region &region, WindowPaintData &data) override;
+     void postPaintScreen() override;
+     bool isActive() const override;
+     int requestedEffectChainPosition() const override;
+diff --git a/wildos-shell/effects/roundcorners/CMakeLists.txt b/wildos-shell/effects/roundcorners/CMakeLists.txt
+index cad34bc..8170432 100755
+--- a/wildos-shell/effects/roundcorners/CMakeLists.txt
++++ b/wildos-shell/effects/roundcorners/CMakeLists.txt
+@@ -4,12 +4,12 @@ find_package(ECM 6.0 REQUIRED NO_MODULE)
+ list(APPEND CMAKE_MODULE_PATH ${ECM_MODULE_PATH} ${ECM_FIND_MODULE_DIR})
+ # KWin::kwin links these but its config file does not look for them.
+ find_package(Qt6 6.8 REQUIRED COMPONENTS DBus Quick Widgets)
+-find_package(KWin 6.3 REQUIRED)
++find_package(KWin 6.8.4 EXACT REQUIRED)
+ find_package(KF6 6.10 REQUIRED COMPONENTS Config)
+ 
+ # KWin loads binary effects with QPluginLoader and refuses one whose IID names
+ # another KWin version, so this must be built against the KWin it runs under.
+-# debian/control pins kwin-data to 6.3 for that reason.
++# debian/control pins kwin-data to 6.8 for that reason.
+ add_library(wildos_roundcorners MODULE roundcorners.cpp roundcorners.h roundcorners.qrc)
+ set_target_properties(wildos_roundcorners PROPERTIES AUTOMOC ON AUTORCC ON PREFIX "")
+ # The factory macro declares the Q_OBJECT plugin class, so moc has to see it.
+diff --git a/wildos-shell/effects/roundcorners/roundcorners.cpp b/wildos-shell/effects/roundcorners/roundcorners.cpp
+index 18fc559..b1b0d2e 100755
+--- a/wildos-shell/effects/roundcorners/roundcorners.cpp
++++ b/wildos-shell/effects/roundcorners/roundcorners.cpp
+@@ -14,7 +14,7 @@
+ #include <opengl/glplatform.h>
+ #include <opengl/glshader.h>
+ #include <opengl/glshadermanager.h>
+-#include <opengl/openglcontext.h>
++#include <opengl/eglcontext.h>
+ #include <wayland/surface.h>
+ #include <window.h>
+ 
+@@ -166,7 +166,6 @@ void RoundCornersEffect::track(EffectWindow *w)
+         };
+         connections << connect(window, &Window::tileChanged, this, refresh);
+         connections << connect(window, &Window::quickTileModeChanged, this, refresh);
+-        connections << connect(window, &Window::shadeChanged, this, refresh);
+         connections << connect(window, &Window::windowClassChanged, this, refresh);
+         connections << connect(window, &Window::desktopFileNameChanged, this, refresh);
+         connections << connect(window, &Window::surfaceChanged, this, [this, w]() {
+@@ -212,7 +211,7 @@ RoundCornersEffect::Shape RoundCornersEffect::shapeFor(EffectWindow *w) const
+         return Shape::Untouched;
+     }
+     const Window *window = w->window();
+-    if (!window || window->isShade() || w->isFullScreen()) {
++    if (!window || w->isFullScreen()) {
+         return Shape::Untouched;
+     }
+     if (!w->hasDecoration() && isWindowsApp(window)) {
+@@ -285,10 +284,10 @@ bool RoundCornersEffect::ensureShader()
+         return false;
+     }
+     // Same choice of dialect as KWin's own generated shaders.
+-    const auto context = OpenGlContext::currentContext();
++    const auto context = EglContext::currentContext();
+     QByteArray header;
+     bool modern;
+-    if (context->isOpenGLES()) {
++    if (context->openglVersionString().startsWith("OpenGL ES")) {
+         modern = context->glslVersion() >= Version(3, 0);
+         header = modern ? QByteArrayLiteral("#version 300 es\n") : QByteArray();
+         header += QByteArrayLiteral("precision highp float;\n");
+@@ -304,7 +303,7 @@ bool RoundCornersEffect::ensureShader()
+ 
+     const ShaderTraits traits = ShaderTrait::MapTexture | ShaderTrait::Modulate | ShaderTrait::AdjustSaturation | ShaderTrait::TransformColorspace;
+     m_shader = ShaderManager::instance()->generateCustomShader(traits, QByteArray(), header + file.readAll());
+-    if (!m_shader || !m_shader->isValid()) {
++    if (!m_shader) {
+         qCWarning(WILDOS_ROUNDCORNERS) << "The corner shader failed to build";
+         m_shader.reset();
+         m_shaderFailed = true;
+@@ -326,25 +325,18 @@ bool RoundCornersEffect::ensureShader()
+     return true;
+ }
+ 
+-void RoundCornersEffect::prePaintWindow(EffectWindow *w, WindowPrePaintData &data, std::chrono::milliseconds presentTime)
++void RoundCornersEffect::prePaintWindow(KWin::RenderView *view, EffectWindow *w, WindowPrePaintData &data)
+ {
+     // Without this KWin would skip painting whatever is behind the cut
+     // corners, because it takes the client to be opaque there.
+     const Shape shape = m_shapes.value(w, Shape::Untouched);
+     if (shape == Shape::Rounded || shape == Shape::RoundedAll) {
+-        const QRect frame = w->frameGeometry().toAlignedRect();
+-        const int r = int(std::ceil(s_radius)) + 1;
+-        data.opaque -= QRect(frame.left(), frame.bottom() - r + 1, r, r);
+-        data.opaque -= QRect(frame.right() - r + 1, frame.bottom() - r + 1, r, r);
+-        if (shape == Shape::RoundedAll) {
+-            data.opaque -= QRect(frame.left(), frame.top(), r, r);
+-            data.opaque -= QRect(frame.right() - r + 1, frame.top(), r, r);
+-        }
++        data.setTranslucent();
+     }
+-    effects->prePaintWindow(w, data, presentTime);
++    effects->prePaintWindow(view, w, data);
+ }
+ 
+-void RoundCornersEffect::drawWindow(const RenderTarget &renderTarget, const RenderViewport &viewport, EffectWindow *w, int mask, const QRegion &region, WindowPaintData &data)
++bool RoundCornersEffect::drawWindow(const RenderTarget &renderTarget, const RenderViewport &viewport, EffectWindow *w, int mask, const KWin::Region &region, WindowPaintData &data)
+ {
+     const Shape shape = m_shapes.value(w, Shape::Untouched);
+     if (shape != Shape::Untouched && m_shader) {
+@@ -372,7 +364,8 @@ void RoundCornersEffect::drawWindow(const RenderTarget &renderTarget, const Rend
+         m_shader->setUniform(m_shadowOffsetYLocation, float(s_shadowOffsetY));
+         ShaderManager::instance()->popShader();
+     }
+-    OffscreenEffect::drawWindow(renderTarget, viewport, w, mask, region, data);
++    const bool painted = OffscreenEffect::drawWindow(renderTarget, viewport, w, mask, region, data);
++    return painted;
+ }
+ 
+ bool RoundCornersEffect::isActive() const
+diff --git a/wildos-shell/effects/roundcorners/roundcorners.h b/wildos-shell/effects/roundcorners/roundcorners.h
+index d6ed361..5d554a4 100755
+--- a/wildos-shell/effects/roundcorners/roundcorners.h
++++ b/wildos-shell/effects/roundcorners/roundcorners.h
+@@ -37,8 +37,8 @@ public:
+     static bool supported();
+ 
+     void reconfigure(ReconfigureFlags flags) override;
+-    void prePaintWindow(EffectWindow *w, WindowPrePaintData &data, std::chrono::milliseconds presentTime) override;
+-    void drawWindow(const RenderTarget &renderTarget, const RenderViewport &viewport, EffectWindow *w, int mask, const QRegion &region, WindowPaintData &data) override;
++    void prePaintWindow(KWin::RenderView *view, EffectWindow *w, WindowPrePaintData &data) override;
++    bool drawWindow(const RenderTarget &renderTarget, const RenderViewport &viewport, EffectWindow *w, int mask, const KWin::Region &region, WindowPaintData &data) override;
+     bool isActive() const override;
+     int requestedEffectChainPosition() const override;
+ 
+diff --git a/wildos-shell/hotcorners/CMakeLists.txt b/wildos-shell/hotcorners/CMakeLists.txt
+index b8dbce0..0f63e02 100755
+--- a/wildos-shell/hotcorners/CMakeLists.txt
++++ b/wildos-shell/hotcorners/CMakeLists.txt
+@@ -3,12 +3,14 @@
+ find_package(ECM 6.0 REQUIRED NO_MODULE)
+ list(APPEND CMAKE_MODULE_PATH ${ECM_MODULE_PATH} ${ECM_FIND_MODULE_DIR})
+ find_package(Qt6 6.8 REQUIRED COMPONENTS DBus Qml Quick Widgets)
+-find_package(KWin 6.3 REQUIRED)
++find_package(KWin 6.8.4 EXACT REQUIRED)
++find_package(KF6GlobalAccel REQUIRED)
++find_package(KGlobalAccelD REQUIRED)
+ find_package(KF6 6.10 REQUIRED COMPONENTS Config)
+ 
+ add_library(wildos_hotcorners MODULE main.cpp hotcorners.cpp hotcorners.h)
+ qt_add_resources(wildos_hotcorners hotcornersqml PREFIX /wildos/hotcorners FILES Toast.qml)
+ set_target_properties(wildos_hotcorners PROPERTIES AUTOMOC ON PREFIX "")
+-target_link_libraries(wildos_hotcorners PRIVATE KWin::kwin KF6::ConfigCore Qt6::Core Qt6::Gui Qt6::DBus Qt6::Qml Qt6::Quick)
++target_link_libraries(wildos_hotcorners PRIVATE K::KGlobalAccelD KWin::kwin KF6::ConfigCore Qt6::Core Qt6::Gui Qt6::DBus Qt6::Qml Qt6::Quick)
+ 
+ install(TARGETS wildos_hotcorners LIBRARY DESTINATION ${QT6_INSTALL_PLUGINS}/kwin/plugins)
+diff --git a/wildos-shell/hotcorners/hotcorners.cpp b/wildos-shell/hotcorners/hotcorners.cpp
+index 4d4dd38..5a90ac2 100755
+--- a/wildos-shell/hotcorners/hotcorners.cpp
++++ b/wildos-shell/hotcorners/hotcorners.cpp
+@@ -9,6 +9,7 @@
+ #include <core/output.h>
+ #include <cursor.h>
+ #include <globalshortcuts.h>
++#include <kglobalacceld.h>
+ #include <input.h>
+ #include <input_event.h>
+ #include <main.h>
+@@ -111,14 +112,11 @@ QDBusMessage call(const QString &service, const QString &path, const QString &in
+     return QDBusMessage::createMethodCall(service, path, interface, method);
+ }
+ 
+-// Letting go of the Windows key on its own opens Start: the shortcut
+-// service watches for it through KWin's input hook, and forgets it once a
+-// pointer button is pressed, which a corner counts as. KWin keeps that hook
+-// private with no getter, so it is read through the one access C++ allows to
+-// a private member, an explicit template instantiation. The plugin is built
+-// against the exact KWin it is loaded by, so the member is the one KWin has.
++// KWin 6.8 owns KGlobalAccelD directly. processPointerPressed is
++// hidden in libkwin, so use the same exact-version member access as
++// the previous implementation and call the exported daemon method.
+ struct AccelHook {
+-    using type = KGlobalAccelInterface *KWin::GlobalShortcutsManager::*;
++    using type = std::unique_ptr<KGlobalAccelD> KWin::GlobalShortcutsManager::*;
+     friend type hookMember(AccelHook);
+ };
+ template<typename Tag, typename Tag::type Member>
+@@ -128,20 +126,15 @@ struct ReadPrivate {
+         return Member;
+     }
+ };
+-template struct ReadPrivate<AccelHook, &KWin::GlobalShortcutsManager::m_kglobalAccelInterface>;
++template struct ReadPrivate<AccelHook, &KWin::GlobalShortcutsManager::m_kglobalAccel>;
+ 
+ void forgetModifierOnlyPress()
+ {
+-    KWin::GlobalShortcutsManager *shortcuts = KWin::input()->shortcuts();
+-    if (!shortcuts) {
+-        return;
+-    }
+-    // KGlobalAccelInterface is a QObject subclass that KWin only declares.
+-    auto hook = reinterpret_cast<QObject *>(shortcuts->*hookMember(AccelHook()));
+-    if (hook) {
+-        bool handled = false;
+-        QMetaObject::invokeMethod(hook, "checkPointerPressed", Qt::DirectConnection, Q_RETURN_ARG(bool, handled),
+-                                  Q_ARG(Qt::MouseButtons, Qt::LeftButton));
++    if (auto shortcuts = KWin::input()->shortcuts()) {
++        const auto &accelerator = shortcuts->*hookMember(AccelHook());
++        if (accelerator) {
++            accelerator->pointerPressed(Qt::LeftButton);
++        }
+     }
+ }
+ 
+@@ -317,11 +310,11 @@ void HotCorners::keepKWinCornersOff()
+ // each end that belongs to the corner.
+ void HotCorners::updateSpots()
+ {
+-    const QList<KWin::Output *> outputs = KWin::workspace()->outputs();
++    const QList<KWin::LogicalOutput *> outputs = KWin::workspace()->outputs();
+     // QRect::contains would count the pixel just past the right and bottom
+     // edges as inside.
+     auto covered = [&outputs](const QPointF &point) {
+-        for (KWin::Output *output : outputs) {
++        for (KWin::LogicalOutput *output : outputs) {
+             const QRect g = output->geometry();
+             if (point.x() >= g.x() && point.x() < g.x() + g.width() && point.y() >= g.y() && point.y() < g.y() + g.height()) {
+                 return true;
+@@ -331,8 +324,8 @@ void HotCorners::updateSpots()
+     };
+ 
+     m_spots.clear();
+-    for (KWin::Output *output : outputs) {
+-        const QRectF g = output->geometry();
++    for (KWin::LogicalOutput *output : outputs) {
++        const QRectF g = output->geometryF();
+         const qreal left = g.x();
+         const qreal top = g.y();
+         const qreal right = g.x() + g.width() - 1;
+@@ -623,11 +616,7 @@ void HotCorners::startScreenSaver()
+ // movement brings them back (KWin's own wake-up on input).
+ void HotCorners::turnScreenOff()
+ {
+-    for (KWin::Output *output : KWin::workspace()->outputs()) {
+-        if (output->capabilities() & KWin::Output::Capability::Dpms) {
+-            output->setDpmsMode(KWin::Output::DpmsMode::Off);
+-        }
+-    }
++    KWin::workspace()->requestDpmsState(KWin::Workspace::DpmsState::Off);
+ }
+ 
+ void HotCorners::toggleKeepAwake(const Spot &spot)
+@@ -750,7 +739,7 @@ void HotCorners::showToast(const char *text, const Spot &spot)
+         m_toast.reset(view);
+     }
+     // Inside the taskbar, so the bottom corners' message sits above it.
+-    const QRectF area = KWin::workspace()->clientArea(KWin::MaximizeArea, spot.output, KWin::VirtualDesktopManager::self()->currentDesktop());
++    const QRectF area = KWin::workspace()->clientArea(KWin::MaximizeArea, spot.output);
+     // Across: 0 left, 1 middle, 2 right; down the same, top to bottom.
+     static constexpr int across[] = {0, 2, 0, 2, 1, 1, 0, 2};
+     static constexpr int down[] = {0, 0, 2, 2, 0, 2, 1, 1};
+diff --git a/wildos-shell/hotcorners/hotcorners.h b/wildos-shell/hotcorners/hotcorners.h
+index 03bd966..b9591c3 100755
+--- a/wildos-shell/hotcorners/hotcorners.h
++++ b/wildos-shell/hotcorners/hotcorners.h
+@@ -23,7 +23,7 @@ class QQuickWindow;
+ 
+ namespace KWin
+ {
+-class Output;
++class LogicalOutput;
+ }
+ 
+ namespace WildOS
+@@ -84,7 +84,7 @@ private:
+         // runs along the edge.
+         qreal from = 0;
+         qreal to = 0;
+-        QPointer<KWin::Output> output;
++        QPointer<KWin::LogicalOutput> output;
+     };
+ 
+     static bool isEdge(Place place)
+diff --git a/wildos-shell/hotcorners/main.cpp b/wildos-shell/hotcorners/main.cpp
+index 581bde2..96fc8fd 100755
+--- a/wildos-shell/hotcorners/main.cpp
++++ b/wildos-shell/hotcorners/main.cpp
+@@ -18,9 +18,6 @@ class KWIN_EXPORT HotCornersFactory : public KWin::PluginFactory
+ public:
+     std::unique_ptr<KWin::Plugin> create() const override
+     {
+-        if (KWin::kwinApp()->operationMode() != KWin::Application::OperationModeWayland) {
+-            return nullptr;
+-        }
+         // The sign-in screen runs KWin too, with nothing for a corner to open.
+         if (qEnvironmentVariable("XDG_SESSION_CLASS") == QLatin1String("greeter")) {
+             return nullptr;
+diff --git a/wildos-shell/keyboardlight/CMakeLists.txt b/wildos-shell/keyboardlight/CMakeLists.txt
+index 0ab15ad..108f470 100755
+--- a/wildos-shell/keyboardlight/CMakeLists.txt
++++ b/wildos-shell/keyboardlight/CMakeLists.txt
+@@ -3,7 +3,7 @@
+ find_package(ECM 6.0 REQUIRED NO_MODULE)
+ list(APPEND CMAKE_MODULE_PATH ${ECM_MODULE_PATH} ${ECM_FIND_MODULE_DIR})
+ find_package(Qt6 6.8 REQUIRED COMPONENTS DBus Quick Widgets)
+-find_package(KWin 6.3 REQUIRED)
++find_package(KWin 6.8.4 EXACT REQUIRED)
+ find_package(KF6 6.10 REQUIRED COMPONENTS Config)
+ 
+ add_library(wildos_keyboardlight MODULE main.cpp keyboardlight.cpp keyboardlight.h)
+diff --git a/wildos-shell/keyboardlight/keyboardlight.cpp b/wildos-shell/keyboardlight/keyboardlight.cpp
+index 435e109..13006d0 100755
+--- a/wildos-shell/keyboardlight/keyboardlight.cpp
++++ b/wildos-shell/keyboardlight/keyboardlight.cpp
+@@ -132,7 +132,7 @@ void KeyboardLight::keyboardKey(KWin::KeyboardKeyEvent *)
+     activity();
+ }
+ 
+-void KeyboardLight::touchDown(qint32, const QPointF &, std::chrono::microseconds)
++void KeyboardLight::touchDown(KWin::TouchDownEvent *)
+ {
+     activity();
+ }
+diff --git a/wildos-shell/keyboardlight/keyboardlight.h b/wildos-shell/keyboardlight/keyboardlight.h
+index e8de90d..a3869b0 100755
+--- a/wildos-shell/keyboardlight/keyboardlight.h
++++ b/wildos-shell/keyboardlight/keyboardlight.h
+@@ -36,7 +36,7 @@ public:
+     void pointerButton(KWin::PointerButtonEvent *event) override;
+     void pointerAxis(KWin::PointerAxisEvent *event) override;
+     void keyboardKey(KWin::KeyboardKeyEvent *event) override;
+-    void touchDown(qint32 id, const QPointF &pos, std::chrono::microseconds time) override;
++    void touchDown(KWin::TouchDownEvent *) override;
+ 
+ private:
+     void loadConfig();
+diff --git a/wildos-shell/keyboardlight/main.cpp b/wildos-shell/keyboardlight/main.cpp
+index ac3c366..dec4103 100755
+--- a/wildos-shell/keyboardlight/main.cpp
++++ b/wildos-shell/keyboardlight/main.cpp
+@@ -18,9 +18,6 @@ class KWIN_EXPORT KeyboardLightFactory : public KWin::PluginFactory
+ public:
+     std::unique_ptr<KWin::Plugin> create() const override
+     {
+-        if (KWin::kwinApp()->operationMode() != KWin::Application::OperationModeWayland) {
+-            return nullptr;
+-        }
+         return std::make_unique<WildOS::KeyboardLight>();
+     }
+ };
+diff --git a/wildos-shell/panel/Panel.qml b/wildos-shell/panel/Panel.qml
+index e627ca5..21237ec 100755
+--- a/wildos-shell/panel/Panel.qml
++++ b/wildos-shell/panel/Panel.qml
+@@ -14,7 +14,7 @@ import org.kde.ksvg 1.0 as KSvg
+ import org.kde.taskmanager 0.1 as TaskManager
+ import org.kde.kwindowsystem 1.0
+ import org.kde.kirigami 2.20 as Kirigami
+-import org.kde.plasma.shell.panel 0.1 as Panel
++import org.kde.plasma.shell
+ 
+ import org.kde.plasma.plasmoid 2.0
+ 
+@@ -709,7 +709,7 @@ Item {
+ 
+         Binding on regionGeometry {
+             delayed: true
+-            value: panel.width, panel.height, panel.x, panel.y, panel.dogdeGeometryByDistance(panel.visibilityMode === Panel.Global.DodgeWindows ? -1 : 1) // +1 is for overlap detection, -1 is for snapping to panel
++            value: panel.width, panel.height, panel.x, panel.y, panel.dogdeGeometryByDistance(panel.visibilityMode === Panel.DodgeWindows ? -1 : 1) // +1 is for overlap detection, -1 is for snapping to panel
+         }
+     }
+ 
+@@ -775,12 +775,12 @@ Item {
+         root.parent.focus = false
+     }
+ 
+-    property bool isOpaque: panel.opacityMode === Panel.Global.Opaque
+-    property bool isTransparent: panel.opacityMode === Panel.Global.Translucent
+-    property bool isAdaptive: panel.opacityMode === Panel.Global.Adaptive
++    property bool isOpaque: panel.opacityMode === Panel.Opaque
++    property bool isTransparent: panel.opacityMode === Panel.Translucent
++    property bool isAdaptive: panel.opacityMode === Panel.Adaptive
+     property bool floating: panel.floating
+     property bool hasCompositing: KWindowSystem.isPlatformX11 ? KX11Extras.compositingActive : true
+-    readonly property bool screenCovered: touchingWindow && panel.visibilityMode == Panel.Global.NormalPanel
++    readonly property bool screenCovered: touchingWindow && panel.visibilityMode == Panel.NormalPanel
+     property var stateTriggers: [floating, screenCovered, isOpaque, isAdaptive, isTransparent, hasCompositing, containment, topBar]
+     onStateTriggersChanged: {
+         // The pills stay glass and keep their place whether or not a window
+@@ -880,7 +880,7 @@ Item {
+             }
+             if (verticalPanel) {
+                 if (containment.Layout.fillHeight) {
+-                    if (panel.lengthMode == Panel.Global.Custom) {
++                    if (panel.lengthMode == Panel.Custom) {
+                         return panel.maximumHeight
+                     } else {
+                         return panel.screenGeometry.height
+@@ -889,7 +889,7 @@ Item {
+                 return containment.Layout.preferredHeight
+             } else {
+                 if (containment.Layout.fillWidth) {
+-                    if (panel.lengthMode == Panel.Global.Custom) {
++                    if (panel.lengthMode == Panel.Custom) {
+                         return panel.maximumWidth
+                     } else {
+                         return panel.screenGeometry.width
+diff --git a/wildos-shell/prismfilter.h b/wildos-shell/prismfilter.h
+new file mode 100644
+index 0000000..194d52e
+--- /dev/null
++++ b/wildos-shell/prismfilter.h
+@@ -0,0 +1,22 @@
++#pragma once
++#include <input.h>
++
++// KWin 6.8 Effect has void pointer callbacks. Keep the consuming bool
++// callbacks on a separate input-filter base to avoid the name collision.
++template<class Derived>
++class PrismPointerFilter : public KWin::InputEventFilter
++{
++public:
++    using KWin::InputEventFilter::InputEventFilter;
++    bool pointerButton(KWin::PointerButtonEvent *event) override
++    {
++        return static_cast<Derived *>(this)->filterPointerButton(event);
++    }
++    bool pointerMotion(KWin::PointerMotionEvent *event) override
++    {
++        if constexpr (requires(Derived *d) { d->filterPointerMotion(event); }) {
++            return static_cast<Derived *>(this)->filterPointerMotion(event);
++        }
++        return false;
++    }
++};
+diff --git a/wildos-shell/restoreapps/CMakeLists.txt b/wildos-shell/restoreapps/CMakeLists.txt
+index f5509c6..25cf766 100755
+--- a/wildos-shell/restoreapps/CMakeLists.txt
++++ b/wildos-shell/restoreapps/CMakeLists.txt
+@@ -3,7 +3,7 @@
+ find_package(ECM 6.0 REQUIRED NO_MODULE)
+ list(APPEND CMAKE_MODULE_PATH ${ECM_MODULE_PATH} ${ECM_FIND_MODULE_DIR})
+ find_package(Qt6 6.8 REQUIRED COMPONENTS DBus Widgets)
+-find_package(KWin 6.3 REQUIRED)
++find_package(KWin 6.8.4 EXACT REQUIRED)
+ find_package(KF6 6.10 REQUIRED COMPONENTS Config)
+ 
+ add_library(wildos_restoreapps MODULE main.cpp restoreapps.cpp restoreapps.h)
+diff --git a/wildos-shell/restoreapps/main.cpp b/wildos-shell/restoreapps/main.cpp
+index 9e559d7..776c23f 100755
+--- a/wildos-shell/restoreapps/main.cpp
++++ b/wildos-shell/restoreapps/main.cpp
+@@ -18,9 +18,6 @@ class KWIN_EXPORT RestoreAppsFactory : public KWin::PluginFactory
+ public:
+     std::unique_ptr<KWin::Plugin> create() const override
+     {
+-        if (KWin::kwinApp()->operationMode() != KWin::Application::OperationModeWayland) {
+-            return nullptr;
+-        }
+         if (qEnvironmentVariable("XDG_SESSION_CLASS") == QLatin1String("greeter")) {
+             return nullptr;
+         }
+diff --git a/wildos-shell/screensaver/effect/CMakeLists.txt b/wildos-shell/screensaver/effect/CMakeLists.txt
+index c0b563b..7e95c00 100755
+--- a/wildos-shell/screensaver/effect/CMakeLists.txt
++++ b/wildos-shell/screensaver/effect/CMakeLists.txt
+@@ -4,7 +4,7 @@
+ find_package(ECM 6.0 REQUIRED NO_MODULE)
+ list(APPEND CMAKE_MODULE_PATH ${ECM_MODULE_PATH} ${ECM_FIND_MODULE_DIR})
+ find_package(Qt6 6.8 REQUIRED COMPONENTS DBus Quick Widgets)
+-find_package(KWin 6.3 REQUIRED)
++find_package(KWin 6.8.4 EXACT REQUIRED)
+ find_package(KF6 6.10 REQUIRED COMPONENTS Config GlobalAccel)
+ 
+ add_library(wildos_screensaver MODULE screensaver.cpp screensaver.h screensaver.qrc)
+diff --git a/wildos-shell/screensaver/effect/screensaver.cpp b/wildos-shell/screensaver/effect/screensaver.cpp
+index 537f5cc..f53fbb7 100755
+--- a/wildos-shell/screensaver/effect/screensaver.cpp
++++ b/wildos-shell/screensaver/effect/screensaver.cpp
+@@ -11,6 +11,7 @@
+ #include <effect/effectwindow.h>
+ #include <idledetector.h>
+ #include <input.h>
++#include <workspace.h>
+ #include <input_event.h>
+ #include <input_event_spy.h>
+ 
+@@ -79,11 +80,11 @@ public:
+             m_effect->input();
+         }
+     }
+-    void touchDown(qint32, const QPointF &, std::chrono::microseconds) override
++    void touchDown(KWin::TouchDownEvent *) override
+     {
+         m_effect->input();
+     }
+-    void tabletToolTipEvent(KWin::TabletEvent *) override
++    void tabletToolTipEvent(KWin::TabletToolTipEvent *) override
+     {
+         m_effect->input();
+     }
+@@ -162,7 +163,7 @@ ScreenSaverEffect::~ScreenSaverEffect()
+     }
+ }
+ 
+-QVariantMap ScreenSaverEffect::initialProperties(KWin::Output *screen)
++QVariantMap ScreenSaverEffect::initialProperties(KWin::LogicalOutput *screen)
+ {
+     Q_UNUSED(screen)
+     return {{QStringLiteral("effect"), QVariant::fromValue(this)}};
+@@ -197,7 +198,7 @@ void ScreenSaverEffect::loadConfig()
+     }
+     // KWin's idle timer: KWin marks it as held while any app is keeping the
+     // screen awake.
+-    m_idle = std::make_unique<KWin::IdleDetector>(std::chrono::minutes(m_minutes));
++    m_idle = std::make_unique<KWin::IdleDetector>(std::chrono::minutes(m_minutes), KWin::IdleDetector::OperatingMode::FollowsInhibitors);
+     connect(m_idle.get(), &KWin::IdleDetector::idle, this, &ScreenSaverEffect::becameIdle);
+     connect(m_idle.get(), &KWin::IdleDetector::resumed, this, [this]() {
+         m_idleNow = false;
+@@ -355,28 +356,13 @@ void ScreenSaverEffect::finish()
+ 
+ void ScreenSaverEffect::watchScreens()
+ {
+-    const auto hook = [this](KWin::Output *screen) {
+-        connect(screen, &KWin::Output::dpmsModeChanged, this, &ScreenSaverEffect::updateScreensOn);
+-    };
+-    const auto screens = KWin::effects->screens();
+-    for (KWin::Output *screen : screens) {
+-        hook(screen);
+-    }
+-    connect(KWin::effects, &KWin::EffectsHandler::screenAdded, this, [this, hook](KWin::Output *screen) {
+-        hook(screen);
+-        updateScreensOn();
+-    });
+-    connect(KWin::effects, &KWin::EffectsHandler::screenRemoved, this, &ScreenSaverEffect::updateScreensOn);
++    connect(KWin::workspace(), &KWin::Workspace::dpmsStateChanged, this, &ScreenSaverEffect::updateScreensOn);
+     updateScreensOn();
+ }
+ 
+ void ScreenSaverEffect::updateScreensOn()
+ {
+-    bool on = false;
+-    const auto screens = KWin::effects->screens();
+-    for (KWin::Output *screen : screens) {
+-        on = on || screen->dpmsMode() == KWin::Output::DpmsMode::On;
+-    }
++    const bool on = KWin::workspace()->dpmsState() == KWin::Workspace::DpmsState::On;
+     if (on != m_screensOn) {
+         m_screensOn = on;
+         Q_EMIT screensOnChanged();
+diff --git a/wildos-shell/screensaver/effect/screensaver.h b/wildos-shell/screensaver/effect/screensaver.h
+index 0045c52..efe70f9 100755
+--- a/wildos-shell/screensaver/effect/screensaver.h
++++ b/wildos-shell/screensaver/effect/screensaver.h
+@@ -91,7 +91,7 @@ Q_SIGNALS:
+     void screensOnChanged();
+ 
+ protected:
+-    QVariantMap initialProperties(KWin::Output *screen) override;
++    QVariantMap initialProperties(KWin::LogicalOutput *screen) override;
+ 
+ private Q_SLOTS:
+     void batteryPropertiesChanged(const QString &interface, const QVariantMap &changed, const QStringList &invalidated);
+diff --git a/wildos-shell/slowkeys/CMakeLists.txt b/wildos-shell/slowkeys/CMakeLists.txt
+index 7737123..871cd9f 100755
+--- a/wildos-shell/slowkeys/CMakeLists.txt
++++ b/wildos-shell/slowkeys/CMakeLists.txt
+@@ -4,7 +4,7 @@
+ find_package(ECM 6.0 REQUIRED NO_MODULE)
+ list(APPEND CMAKE_MODULE_PATH ${ECM_MODULE_PATH} ${ECM_FIND_MODULE_DIR})
+ find_package(Qt6 6.8 REQUIRED COMPONENTS DBus Quick Widgets)
+-find_package(KWin 6.3 REQUIRED)
++find_package(KWin 6.8.4 EXACT REQUIRED)
+ find_package(KF6 6.10 REQUIRED COMPONENTS Config)
+ 
+ add_library(wildos_slowkeys MODULE main.cpp slowkeys.cpp slowkeys.h)
+diff --git a/wildos-shell/slowkeys/main.cpp b/wildos-shell/slowkeys/main.cpp
+index c3db8ac..45878ff 100755
+--- a/wildos-shell/slowkeys/main.cpp
++++ b/wildos-shell/slowkeys/main.cpp
+@@ -18,9 +18,6 @@ class KWIN_EXPORT SlowKeysFactory : public KWin::PluginFactory
+ public:
+     std::unique_ptr<KWin::Plugin> create() const override
+     {
+-        if (KWin::kwinApp()->operationMode() != KWin::Application::OperationModeWayland) {
+-            return nullptr;
+-        }
+         return std::make_unique<WildOS::SlowKeys>();
+     }
+ };
+diff --git a/wildos-shell/stickyshortcut/CMakeLists.txt b/wildos-shell/stickyshortcut/CMakeLists.txt
+index bb35151..6eeec99 100755
+--- a/wildos-shell/stickyshortcut/CMakeLists.txt
++++ b/wildos-shell/stickyshortcut/CMakeLists.txt
+@@ -4,7 +4,7 @@
+ find_package(ECM 6.0 REQUIRED NO_MODULE)
+ list(APPEND CMAKE_MODULE_PATH ${ECM_MODULE_PATH} ${ECM_FIND_MODULE_DIR})
+ find_package(Qt6 6.8 REQUIRED COMPONENTS DBus Quick Widgets)
+-find_package(KWin 6.3 REQUIRED)
++find_package(KWin 6.8.4 EXACT REQUIRED)
+ find_package(KF6 6.10 REQUIRED COMPONENTS Config)
+ 
+ add_library(wildos_stickyshortcut MODULE main.cpp stickyshortcut.cpp stickyshortcut.h)
+diff --git a/wildos-shell/stickyshortcut/main.cpp b/wildos-shell/stickyshortcut/main.cpp
+index 532dcc3..c1da8ee 100755
+--- a/wildos-shell/stickyshortcut/main.cpp
++++ b/wildos-shell/stickyshortcut/main.cpp
+@@ -18,9 +18,6 @@ class KWIN_EXPORT StickyShortcutFactory : public KWin::PluginFactory
+ public:
+     std::unique_ptr<KWin::Plugin> create() const override
+     {
+-        if (KWin::kwinApp()->operationMode() != KWin::Application::OperationModeWayland) {
+-            return nullptr;
+-        }
+         // The sign-in screen counts Shift itself (WildOS.UI AccessShortcuts)
+         // and has no prompt to show.
+         if (qEnvironmentVariable("XDG_SESSION_CLASS") == QLatin1String("greeter")) {
+diff --git a/wildos-shell/tiling/CMakeLists.txt b/wildos-shell/tiling/CMakeLists.txt
+index cd45949..e8216e3 100755
+--- a/wildos-shell/tiling/CMakeLists.txt
++++ b/wildos-shell/tiling/CMakeLists.txt
+@@ -3,7 +3,7 @@
+ find_package(ECM 6.0 REQUIRED NO_MODULE)
+ list(APPEND CMAKE_MODULE_PATH ${ECM_MODULE_PATH} ${ECM_FIND_MODULE_DIR})
+ find_package(Qt6 6.8 REQUIRED COMPONENTS DBus Widgets)
+-find_package(KWin 6.3 REQUIRED)
++find_package(KWin 6.8.4 EXACT REQUIRED)
+ find_package(KF6 6.10 REQUIRED COMPONENTS Config GlobalAccel)
+ 
+ add_library(wildos_tiling MODULE main.cpp tiling.cpp tiling.h tilingbus.h arrange.cpp arrange.h loadingwindows.cpp loadingwindows.h)
+diff --git a/wildos-shell/tiling/main.cpp b/wildos-shell/tiling/main.cpp
+index 0e680b0..163f397 100755
+--- a/wildos-shell/tiling/main.cpp
++++ b/wildos-shell/tiling/main.cpp
+@@ -18,9 +18,6 @@ class KWIN_EXPORT TilingFactory : public KWin::PluginFactory
+ public:
+     std::unique_ptr<KWin::Plugin> create() const override
+     {
+-        if (KWin::kwinApp()->operationMode() != KWin::Application::OperationModeWayland) {
+-            return nullptr;
+-        }
+         // The sign-in screen runs KWin too, with nothing to arrange.
+         if (qEnvironmentVariable("XDG_SESSION_CLASS") == QLatin1String("greeter")) {
+             return nullptr;
+diff --git a/wildos-shell/tiling/tiling.cpp b/wildos-shell/tiling/tiling.cpp
+index a6209df..261c08f 100755
+--- a/wildos-shell/tiling/tiling.cpp
++++ b/wildos-shell/tiling/tiling.cpp
+@@ -490,7 +490,7 @@ bool Tiling::takesPart(KWin::Window *window) const
+     return !window->isMinimized() && !window->isFullScreen() && window->maximizeMode() != KWin::MaximizeFull && !window->isHiddenByShowDesktop();
+ }
+ 
+-QString Tiling::areaKey(const KWin::VirtualDesktop *desktop, const KWin::Output *output) const
++QString Tiling::areaKey(const KWin::VirtualDesktop *desktop, const KWin::LogicalOutput *output) const
+ {
+     if (!desktop || !output) {
+         return {};
+@@ -524,10 +524,10 @@ Tiling::Area &Tiling::area(const QString &key)
+     return it->second;
+ }
+ 
+-KWin::Output *Tiling::outputOf(const QString &key) const
++KWin::LogicalOutput *Tiling::outputOf(const QString &key) const
+ {
+     const QString name = key.section(QLatin1Char('|'), 1);
+-    for (KWin::Output *output : KWin::workspace()->outputs()) {
++    for (KWin::LogicalOutput *output : KWin::workspace()->outputs()) {
+         if (output->name() == name) {
+             return output;
+         }
+@@ -542,12 +542,12 @@ KWin::VirtualDesktop *Tiling::desktopOf(const QString &key) const
+ 
+ QRectF Tiling::roomOf(const QString &key) const
+ {
+-    KWin::Output *output = outputOf(key);
++    KWin::LogicalOutput *output = outputOf(key);
+     KWin::VirtualDesktop *desktop = desktopOf(key);
+     if (!output || !desktop) {
+         return {};
+     }
+-    return KWin::workspace()->clientArea(KWin::MaximizeArea, output, desktop);
++    return KWin::workspace()->clientArea(KWin::MaximizeArea, output);
+ }
+ 
+ bool Tiling::dockedOn() const
+@@ -801,7 +801,7 @@ void Tiling::placeStrip(Area &a, const QRectF &room)
+     // on a vertical strip.
+     bool screenBefore = false;
+     bool screenAfter = false;
+-    for (KWin::Output *output : KWin::workspace()->outputs()) {
++    for (KWin::LogicalOutput *output : KWin::workspace()->outputs()) {
+         const QRectF g = output->geometryF();
+         bottom = std::max(bottom, g.bottom());
+         if (shown.vertical) {
+@@ -1027,7 +1027,7 @@ KWin::Window *Tiling::partakerAt(const QPointF &pos, KWin::Window *except) const
+             continue;
+         }
+         const QRectF slot = slotOf(window);
+-        if ((slot.isValid() ? slot : window->frameGeometry()).contains(pos)) {
++        if ((slot.isValid() ? slot : QRectF(window->frameGeometry())).contains(pos)) {
+             return window;
+         }
+     }
+@@ -1076,7 +1076,7 @@ void Tiling::moveFinished(KWin::Window *window)
+     }
+     // Let go at the left or right edge of the screen (KWin's edge snap
+     // waits during the drag): to that end of the layout.
+-    if (KWin::Output *output = KWin::workspace()->outputAt(pos)) {
++    if (KWin::LogicalOutput *output = KWin::workspace()->outputAt(pos)) {
+         const QRectF g = output->geometryF();
+         const bool atLeft = pos.x() <= g.left() + 2;
+         const bool atRight = pos.x() >= g.right() - 2;
+@@ -1547,7 +1547,7 @@ void Tiling::setLayoutFor(const QString &desktopId, const QString &outputName, c
+ void Tiling::setActiveLayout(const QString &name, bool show)
+ {
+     KWin::VirtualDesktop *desktop = KWin::VirtualDesktopManager::self()->currentDesktop();
+-    KWin::Output *output = KWin::workspace()->activeOutput();
++    KWin::LogicalOutput *output = KWin::workspace()->activeOutput();
+     if (!desktop || !output) {
+         return;
+     }
+diff --git a/wildos-shell/tiling/tiling.h b/wildos-shell/tiling/tiling.h
+index 9b47c49..4b193ba 100755
+--- a/wildos-shell/tiling/tiling.h
++++ b/wildos-shell/tiling/tiling.h
+@@ -24,7 +24,7 @@ class QAction;
+ 
+ namespace KWin
+ {
+-class Output;
++class LogicalOutput;
+ class VirtualDesktop;
+ class Window;
+ }
+@@ -121,11 +121,11 @@ private:
+     void askLoading(KWin::Window *window);
+     bool tileable(KWin::Window *window) const;
+     bool takesPart(KWin::Window *window) const;
+-    QString areaKey(const KWin::VirtualDesktop *desktop, const KWin::Output *output) const;
++    QString areaKey(const KWin::VirtualDesktop *desktop, const KWin::LogicalOutput *output) const;
+     QString areaKeyOf(KWin::Window *window) const;
+     QString activeAreaKey() const;
+     Area &area(const QString &key);
+-    KWin::Output *outputOf(const QString &key) const;
++    KWin::LogicalOutput *outputOf(const QString &key) const;
+     KWin::VirtualDesktop *desktopOf(const QString &key) const;
+     QRectF roomOf(const QString &key) const;
+     bool dockedOn() const;
+diff --git a/wildos-shell/windowmenu/CMakeLists.txt b/wildos-shell/windowmenu/CMakeLists.txt
+index 4830f62..cca2263 100755
+--- a/wildos-shell/windowmenu/CMakeLists.txt
++++ b/wildos-shell/windowmenu/CMakeLists.txt
+@@ -3,7 +3,7 @@
+ find_package(ECM 6.0 REQUIRED NO_MODULE)
+ list(APPEND CMAKE_MODULE_PATH ${ECM_MODULE_PATH} ${ECM_FIND_MODULE_DIR})
+ find_package(Qt6 6.8 REQUIRED COMPONENTS DBus Qml Quick Widgets)
+-find_package(KWin 6.3 REQUIRED)
++find_package(KWin 6.8.4 EXACT REQUIRED)
+ 
+ add_library(wildos_windowmenu MODULE main.cpp windowmenu.cpp windowmenu.h)
+ qt_add_resources(wildos_windowmenu windowmenuqml PREFIX /wildos/windowmenu FILES WindowMenu.qml)
+diff --git a/wildos-shell/windowmenu/main.cpp b/wildos-shell/windowmenu/main.cpp
+index bd28a11..611de64 100755
+--- a/wildos-shell/windowmenu/main.cpp
++++ b/wildos-shell/windowmenu/main.cpp
+@@ -18,10 +18,6 @@ class KWIN_EXPORT WindowMenuFactory : public KWin::PluginFactory
+ public:
+     std::unique_ptr<KWin::Plugin> create() const override
+     {
+-        // Wild OS runs on Wayland only; on X11 KWin keeps its own menu.
+-        if (KWin::kwinApp()->operationMode() != KWin::Application::OperationModeWayland) {
+-            return nullptr;
+-        }
+         return std::make_unique<WildOS::WindowMenu>();
+     }
+ };
+diff --git a/wildos-shell/windowmenu/windowmenu.cpp b/wildos-shell/windowmenu/windowmenu.cpp
+index 3fdf654..13fa45a 100755
+--- a/wildos-shell/windowmenu/windowmenu.cpp
++++ b/wildos-shell/windowmenu/windowmenu.cpp
+@@ -249,7 +249,7 @@ void WindowMenu::show(KWin::Window *window, const QPointF &position)
+     if (!window || window->isDesktop() || window->isDock() || !ensureView()) {
+         return;
+     }
+-    KWin::Output *output = KWin::workspace()->outputAt(position);
++    KWin::LogicalOutput *output = KWin::workspace()->outputAt(position);
+     if (!output) {
+         return;
+     }

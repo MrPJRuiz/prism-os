@@ -11,7 +11,12 @@ class SecretWiper;
 // its history, the secret wiper and the QML, created in whatever engine it
 // is given. wildos-clipboard runs it on its own; wildos-session loads it as
 // a part beside the other helpers.
-class Q_DECL_EXPORT ClipboardCore : public QObject
+#if defined(WILDOS_BUILD_CLIPBOARD)
+#define WILDOS_CLIPBOARD_API Q_DECL_EXPORT
+#else
+#define WILDOS_CLIPBOARD_API Q_DECL_IMPORT
+#endif
+class WILDOS_CLIPBOARD_API ClipboardCore : public QObject
 {
     Q_OBJECT
 

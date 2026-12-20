@@ -1,4 +1,5 @@
 import QtQuick
+import org.kde.plasma.workspace.dbus as DBus
 import QtQuick.Layouts
 import WildOS.Settings
 import WildOS.UI as UI
@@ -37,10 +38,11 @@ PageScroll {
         settings = read();
     }
 
-    NightLightControl {
-        onEnabledChanged: page.refresh()
-        onModeChanged: page.refresh()
-        onTargetTemperatureChanged: page.refresh()
+    DBus.Properties {
+        service: "org.kde.KWin"
+        path: "/org/kde/KWin/NightLight"
+        iface: "org.kde.KWin.NightLight"
+        onPropertiesChanged: page.refresh()
     }
 
     readonly property bool active: settings.active

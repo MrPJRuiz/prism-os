@@ -24,6 +24,28 @@ namespace
 // Windows gives a new resolution 15 seconds before it switches back.
 constexpr int previewSeconds = 15;
 
+template<typename T>
+bool writableConfig(const T &config)
+{
+    if constexpr (requires { config.supportedFeatures(); }) {
+        return config.supportedFeatures().testFlag(T::Feature::Writable);
+    } else {
+        return config.isValid();
+    }
+}
+
+// Preserve duplicate monitors and distinguish a cable moving to another port.
+QStringList connectedScreens(const ConfigPtr &config)
+{
+    QStringList screens;
+    const auto connected = config->connectedOutputs();
+    for (const auto &output : connected) {
+        screens.append(output->name() + QLatin1Char('/') + output->hash());
+    }
+    screens.sort();
+    return screens;
+}
+
 // KScreen treats rates this close as the same, so 59.94 and 60 Hz are one
 // choice.
 bool sameRate(float a, float b)
@@ -183,7 +205,7 @@ Displays::Displays(QObject *parent)
 
 bool Displays::available() const
 {
-    return m_config && m_config->supportedFeatures().testFlag(Config::Feature::Writable) && !m_outputs.isEmpty();
+    return m_config && writableConfig(*m_config) && !m_outputs.isEmpty();
 }
 
 void Displays::reload()
@@ -209,7 +231,7 @@ void Displays::reload()
         }
         // A screen plugged in or out mid-countdown would make the old
         // settings name screens that are no longer there.
-        if (m_revert && (!m_config || m_config->connectedOutputsHash() != m_revert->connectedOutputsHash())) {
+        if (m_revert && (!m_config || connectedScreens(m_config) != connectedScreens(m_revert))) {
             stopCountdown();
         }
         refresh();

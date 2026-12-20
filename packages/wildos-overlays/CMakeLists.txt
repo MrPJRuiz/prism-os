@@ -93,6 +93,7 @@ qt_add_qml_module(wildos-clipboard-core
 )
 set_source_files_properties(${CMAKE_CURRENT_BINARY_DIR}/emoji.json PROPERTIES QT_RESOURCE_ALIAS emoji.json)
 qt_add_resources(wildos-clipboard-core emojidata PREFIX /wildos FILES ${CMAKE_CURRENT_BINARY_DIR}/emoji.json)
+target_compile_definitions(wildos-clipboard-core PRIVATE WILDOS_BUILD_CLIPBOARD)
 target_include_directories(wildos-clipboard-core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/clipboard)
 target_link_libraries(wildos-clipboard-core PUBLIC
     Qt6::Widgets Qt6::DBus Qt6::Qml Qt6::Quick Qt6::QuickControls2

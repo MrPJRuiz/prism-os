@@ -1,4 +1,5 @@
 import QtQuick
+import org.kde.plasma.workspace.dbus as DBus
 import QtQuick.Layouts
 import QtQuick.Templates as T
 import QtQuick.Window
@@ -637,9 +638,13 @@ PageScroll {
         isSilent: true
     }
 
-    NightLightControl {
-        id: nightLight
+    DBus.Properties {
+        service: "org.kde.KWin"
+        path: "/org/kde/KWin/NightLight"
+        iface: "org.kde.KWin.NightLight"
+        id: nightService
     }
+    readonly property var nightLight: nightService.properties
 
     property var dimmable: []
 
