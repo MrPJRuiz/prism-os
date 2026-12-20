@@ -24266,6 +24266,26 @@
             <source>%1 was already running in Windows, in the background</source>
             <translation>%1 juba töötas Windowsis taustal</translation>
         </message>
+        <message>
+            <source>Start Windows</source>
+            <translation>Windowsi käivitamine</translation>
+        </message>
+        <message>
+            <source>Windows starts when you open a Windows app, so the first one takes a little longer to open</source>
+            <translation>Windows käivitub, kui avate Windowsi rakenduse, nii et esimese avamine võtab veidi kauem aega</translation>
+        </message>
+        <message>
+            <source>Windows starts in the background after you sign in, so your first Windows app opens in seconds. Not on battery or when memory is short.</source>
+            <translation>Windows käivitub pärast sisselogimist taustal, nii et esimene Windowsi rakendus avaneb mõne sekundiga. Mitte akutoitel ega siis, kui mälu on vähe.</translation>
+        </message>
+        <message>
+            <source>With your PC</source>
+            <translation>Koos arvutiga</translation>
+        </message>
+        <message>
+            <source>When you open a Windows app</source>
+            <translation>Kui avate Windowsi rakenduse</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

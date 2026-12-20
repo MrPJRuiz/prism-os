@@ -24266,6 +24266,26 @@
             <source>%1 was already running in Windows, in the background</source>
             <translation>%1 আগে থেকেই Windows-এ, পটভূমিতে চলছিল</translation>
         </message>
+        <message>
+            <source>Start Windows</source>
+            <translation>Windows চালু করুন</translation>
+        </message>
+        <message>
+            <source>Windows starts when you open a Windows app, so the first one takes a little longer to open</source>
+            <translation>আপনি কোনো Windows অ্যাপ খুললে Windows চালু হয়, তাই প্রথম অ্যাপটি খুলতে একটু বেশি সময় লাগে</translation>
+        </message>
+        <message>
+            <source>Windows starts in the background after you sign in, so your first Windows app opens in seconds. Not on battery or when memory is short.</source>
+            <translation>সাইন ইন করার পর Windows পটভূমিতে চালু হয়, তাই আপনার প্রথম Windows অ্যাপ কয়েক সেকেন্ডে খোলে। ব্যাটারিতে চললে বা মেমরি কম থাকলে নয়।</translation>
+        </message>
+        <message>
+            <source>With your PC</source>
+            <translation>আপনার পিসির সঙ্গে</translation>
+        </message>
+        <message>
+            <source>When you open a Windows app</source>
+            <translation>যখন আপনি কোনো Windows অ্যাপ খোলেন</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

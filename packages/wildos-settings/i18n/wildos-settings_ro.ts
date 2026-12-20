@@ -24284,6 +24284,26 @@
             <source>%1 was already running in Windows, in the background</source>
             <translation>%1 rula deja în Windows, în fundal</translation>
         </message>
+        <message>
+            <source>Start Windows</source>
+            <translation>Pornirea Windows</translation>
+        </message>
+        <message>
+            <source>Windows starts when you open a Windows app, so the first one takes a little longer to open</source>
+            <translation>Windows pornește când deschideți o aplicație Windows, așa că prima se deschide puțin mai greu</translation>
+        </message>
+        <message>
+            <source>Windows starts in the background after you sign in, so your first Windows app opens in seconds. Not on battery or when memory is short.</source>
+            <translation>Windows pornește în fundal după ce vă conectați, astfel încât prima aplicație Windows se deschide în câteva secunde. Nu pe baterie sau când memoria e insuficientă.</translation>
+        </message>
+        <message>
+            <source>With your PC</source>
+            <translation>Odată cu PC-ul</translation>
+        </message>
+        <message>
+            <source>When you open a Windows app</source>
+            <translation>Când deschideți o aplicație Windows</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

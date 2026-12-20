@@ -24248,6 +24248,26 @@
             <source>%1 was already running in Windows, in the background</source>
             <translation>%1 已在 Windows 后台运行</translation>
         </message>
+        <message>
+            <source>Start Windows</source>
+            <translation>启动 Windows</translation>
+        </message>
+        <message>
+            <source>Windows starts when you open a Windows app, so the first one takes a little longer to open</source>
+            <translation>打开 Windows 应用时才启动 Windows，因此第一个应用打开得稍慢一些</translation>
+        </message>
+        <message>
+            <source>Windows starts in the background after you sign in, so your first Windows app opens in seconds. Not on battery or when memory is short.</source>
+            <translation>登录后 Windows 会在后台启动，这样你的第一个 Windows 应用几秒钟就能打开。使用电池或内存不足时不会启动。</translation>
+        </message>
+        <message>
+            <source>With your PC</source>
+            <translation>随电脑启动</translation>
+        </message>
+        <message>
+            <source>When you open a Windows app</source>
+            <translation>打开 Windows 应用时</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

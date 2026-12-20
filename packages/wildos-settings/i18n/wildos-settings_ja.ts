@@ -24248,6 +24248,26 @@
             <source>%1 was already running in Windows, in the background</source>
             <translation>%1 は Windows のバックグラウンドで既に実行中でした</translation>
         </message>
+        <message>
+            <source>Start Windows</source>
+            <translation>Windows の起動</translation>
+        </message>
+        <message>
+            <source>Windows starts when you open a Windows app, so the first one takes a little longer to open</source>
+            <translation>Windows アプリを開いたときに Windows が起動するため、最初のアプリは開くまで少し時間がかかります</translation>
+        </message>
+        <message>
+            <source>Windows starts in the background after you sign in, so your first Windows app opens in seconds. Not on battery or when memory is short.</source>
+            <translation>サインイン後に Windows がバックグラウンドで起動するので、最初の Windows アプリが数秒で開きます。バッテリー駆動中やメモリが不足しているときは起動しません。</translation>
+        </message>
+        <message>
+            <source>With your PC</source>
+            <translation>PC と一緒に</translation>
+        </message>
+        <message>
+            <source>When you open a Windows app</source>
+            <translation>Windows アプリを開いたとき</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

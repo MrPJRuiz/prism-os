@@ -24266,6 +24266,26 @@
             <source>%1 was already running in Windows, in the background</source>
             <translation>%1 вече работеше в Windows, във фонов режим</translation>
         </message>
+        <message>
+            <source>Start Windows</source>
+            <translation>Стартиране на Windows</translation>
+        </message>
+        <message>
+            <source>Windows starts when you open a Windows app, so the first one takes a little longer to open</source>
+            <translation>Windows стартира, когато отворите приложение за Windows, затова първото се отваря малко по-бавно</translation>
+        </message>
+        <message>
+            <source>Windows starts in the background after you sign in, so your first Windows app opens in seconds. Not on battery or when memory is short.</source>
+            <translation>Windows стартира във фонов режим, след като влезете, така че първото ви приложение за Windows се отваря за секунди. Не и на батерия или при недостиг на памет.</translation>
+        </message>
+        <message>
+            <source>With your PC</source>
+            <translation>С компютъра</translation>
+        </message>
+        <message>
+            <source>When you open a Windows app</source>
+            <translation>Когато отворите приложение за Windows</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

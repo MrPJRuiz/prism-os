@@ -24266,6 +24266,26 @@
             <source>%1 was already running in Windows, in the background</source>
             <translation>%1 ja s'estava executant a Windows, en segon pla</translation>
         </message>
+        <message>
+            <source>Start Windows</source>
+            <translation>Inicia el Windows</translation>
+        </message>
+        <message>
+            <source>Windows starts when you open a Windows app, so the first one takes a little longer to open</source>
+            <translation>El Windows s'inicia quan obres una aplicació del Windows, així que la primera triga una mica més a obrir-se</translation>
+        </message>
+        <message>
+            <source>Windows starts in the background after you sign in, so your first Windows app opens in seconds. Not on battery or when memory is short.</source>
+            <translation>El Windows s'inicia en segon pla després d'iniciar la sessió, així la primera aplicació del Windows s'obre en segons. No amb bateria ni quan falta memòria.</translation>
+        </message>
+        <message>
+            <source>With your PC</source>
+            <translation>Amb l'ordinador</translation>
+        </message>
+        <message>
+            <source>When you open a Windows app</source>
+            <translation>Quan obris una aplicació del Windows</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

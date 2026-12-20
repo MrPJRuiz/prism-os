@@ -24266,6 +24266,26 @@
             <source>%1 was already running in Windows, in the background</source>
             <translation>%1 draaide al op de achtergrond in Windows</translation>
         </message>
+        <message>
+            <source>Start Windows</source>
+            <translation>Windows starten</translation>
+        </message>
+        <message>
+            <source>Windows starts when you open a Windows app, so the first one takes a little longer to open</source>
+            <translation>Windows start als je een Windows-app opent, dus de eerste doet er iets langer over om te openen</translation>
+        </message>
+        <message>
+            <source>Windows starts in the background after you sign in, so your first Windows app opens in seconds. Not on battery or when memory is short.</source>
+            <translation>Windows start na het aanmelden op de achtergrond, zodat je eerste Windows-app binnen enkele seconden opent. Niet op de accu of als het geheugen krap is.</translation>
+        </message>
+        <message>
+            <source>With your PC</source>
+            <translation>Met je pc</translation>
+        </message>
+        <message>
+            <source>When you open a Windows app</source>
+            <translation>Als je een Windows-app opent</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

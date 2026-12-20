@@ -528,8 +528,9 @@ class Agent:
         # Shortly after sign-in, once the desktop and its startup apps have
         # settled, Windows is started ahead of time (with a small share of the
         # processor) and signed in to, so the first Windows app opens from
-        # memory into a session that is ready. The service declines on battery,
-        # without enough free memory, or when Windows is already up.
+        # memory into a session that is ready. The service declines when
+        # Settings says to start Windows only for an app, on battery, without
+        # enough free memory, or when Windows is already up.
         GLib.timeout_add_seconds(PRESTART_DELAY, lambda: (self.prestart(), False)[1])
         # Work kept as Wild OS last shut down (board 9.9) comes back a moment
         # after sign-in, once the desktop is up.
@@ -2402,6 +2403,7 @@ class Agent:
         options = dict(setup.get("options") or {})
         # In Settings' words (board 9.8).
         options["whenIdle"] = {"keep": "memory", "save": "disk"}.get(h.get("when_idle"), h.get("when_idle"))
+        options["startWindows"] = h.get("start_windows") or "signin"
         options["folders"] = self.shared_folders()
         options["devices"] = self.options.get("devices") if self.options.get("devices") in CAMERA_MIC else "ask"
         options["printers"] = self.devices()["printers"]
@@ -2994,7 +2996,7 @@ class Agent:
                 return "Windows mode couldn't save that. Try again."
             self.changed()
             return ""
-        if key in ("memoryGb", "graphics"):
+        if key in ("memoryGb", "graphics", "startWindows"):
             # The system service changes the virtual PC itself.
             self.call("SetOption", (key, value), "(ss)",
                       lambda r: defer.done(r if isinstance(r, str) else "That setting couldn't be changed."))

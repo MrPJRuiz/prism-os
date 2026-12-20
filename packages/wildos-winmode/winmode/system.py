@@ -208,6 +208,14 @@ def log(*parts):
     print(*parts, file=sys.stderr, flush=True)
 
 
+def keep_start_choice(state):
+    """Before Start Windows was its own choice, Save to disk and Shut down
+    never started Windows ahead of time. They keep that, written down, so
+    a later change to what happens when no app is open leaves it be."""
+    if "start_windows" not in state and state.get("when_idle") in ("save", "shutdown"):
+        state["start_windows"] = "app"
+
+
 def end_program_script(pid, image):
     """PowerShell that ends process `pid` if it is still `image` in a
     person's session; None for anything that cannot be named safely."""
@@ -384,6 +392,7 @@ class Service:
         saved = config.read_json(config.state_file(), {}) or {}
         self.state = saved if isinstance(saved, dict) else {}
         self.state.setdefault("when_idle", self.cfg["when_idle"])
+        keep_start_choice(self.state)
         self.memory = virsh.defined_memory(self.domain)
         self.last_wake = 0.0
         self.life = lifecycle.Lifecycle(self.cfg["idle_seconds"])
@@ -2024,6 +2033,7 @@ class Service:
             "busy": sorted(self.life.busy_reasons),
             "idle_in": None if d is None else max(0, round(d - time.monotonic(), 1)),
             "when_idle": self.state["when_idle"],
+            "start_windows": self.start_windows(),
             "on_battery": self.power.on_battery,
             "guest": {"connected": self.link.connected, "version": (self.link.hello or {}).get("version"),
                       "sessions": (self.link.hello or {}).get("sessions")},
@@ -2134,20 +2144,30 @@ class Service:
         dbusutil.in_thread(work, done=finished)
         return defer
 
+    def start_windows(self):
+        """signin or app, as chosen in Settings. Unchosen, the person's own
+        Windows waits for an app: starting it takes its partition away
+        from Wild OS, which shouldn't happen behind their back."""
+        chosen = self.state.get("start_windows")
+        if chosen in config.OPTION_KEYS["start_windows"]:
+            return chosen
+        return "app" if self.state.get("existing") else "signin"
+
     def prestart_blocker(self):
         """Why Windows shouldn't be started ahead of time now, or None. Only
-        on mains, with room for it to stay paused in memory afterwards
-        (where the Automatic idle policy would otherwise save it straight
-        to disk), and only from switched off or saved."""
+        when Settings says to start it with the PC, on mains, with room for
+        it to stay paused in memory afterwards (where the Automatic idle
+        policy would otherwise save it straight to disk), and only from
+        switched off or saved. What happens when no app is open is a
+        separate choice: Save to disk then still leaves a Windows that
+        loads back in seconds instead of booting."""
         st = virsh.state(self.domain)
         if st not in ("shut off", "saved"):
             return f"it is {st or 'not set up'}"
         if self.state.get("setting_up"):
             return "it is being set up"
-        if self.state["when_idle"] == "save":
-            return "it is set to go to disk when idle"
-        if self.state["when_idle"] == "shutdown":
-            return "it is set to shut down when not in use"
+        if self.start_windows() == "app":
+            return "it is set to start when a Windows app opens"
         if self.power.on_battery:
             return "the PC is on battery"
         if hostinfo.under_pressure():
@@ -2396,6 +2416,8 @@ class Service:
             return self.claim(sender) or self.set_graphics(value)
         if key == "whenIdle":
             key = "when_idle"
+        if key == "startWindows":
+            key = "start_windows"
         allowed = config.OPTION_KEYS.get(key)
         if not allowed or value not in allowed:
             return "That setting isn't available."

@@ -24284,6 +24284,26 @@
             <source>%1 was already running in Windows, in the background</source>
             <translation>Aplikacja %1 była już uruchomiona w systemie Windows, w tle</translation>
         </message>
+        <message>
+            <source>Start Windows</source>
+            <translation>Uruchamianie systemu Windows</translation>
+        </message>
+        <message>
+            <source>Windows starts when you open a Windows app, so the first one takes a little longer to open</source>
+            <translation>System Windows uruchamia się po otwarciu aplikacji systemu Windows, więc pierwsza otwiera się nieco dłużej</translation>
+        </message>
+        <message>
+            <source>Windows starts in the background after you sign in, so your first Windows app opens in seconds. Not on battery or when memory is short.</source>
+            <translation>System Windows uruchamia się w tle po zalogowaniu, więc pierwsza aplikacja systemu Windows otwiera się w kilka sekund. Nie na baterii ani przy braku pamięci.</translation>
+        </message>
+        <message>
+            <source>With your PC</source>
+            <translation>Razem z komputerem</translation>
+        </message>
+        <message>
+            <source>When you open a Windows app</source>
+            <translation>Po otwarciu aplikacji systemu Windows</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

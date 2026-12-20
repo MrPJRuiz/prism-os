@@ -204,6 +204,25 @@ PageScroll {
 
             UI.ListRow {
                 minHeight: 54
+                title: qsTr("Start Windows")
+                description: page.options.startWindows === "app"
+                    ? qsTr("Windows starts when you open a Windows app, so the first one takes a little longer to open")
+                    : qsTr("Windows starts in the background after you sign in, so your first Windows app opens in seconds. Not on battery or when memory is short.")
+
+                UI.ComboBox {
+                    anchors.verticalCenter: parent.verticalCenter
+                    Accessible.name: qsTr("Start Windows")
+                    model: [
+                        { value: "signin", text: qsTr("With your PC") },
+                        { value: "app", text: qsTr("When you open a Windows app") }
+                    ]
+                    currentIndex: model.findIndex(o => o.value === (page.options.startWindows || "signin"))
+                    onActivated: index => page.show(WindowsMode.setOption("startWindows", model[index].value))
+                }
+            }
+
+            UI.ListRow {
+                minHeight: 54
                 title: qsTr("Memory Windows mode can use")
                 // Windows only takes a new limit when it starts from off, so
                 // until then the row says plainly that the change is waiting.

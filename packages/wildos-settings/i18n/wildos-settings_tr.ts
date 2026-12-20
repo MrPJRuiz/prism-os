@@ -24248,6 +24248,26 @@
             <source>%1 was already running in Windows, in the background</source>
             <translation>%1 Windows'ta zaten arka planda çalışıyordu</translation>
         </message>
+        <message>
+            <source>Start Windows</source>
+            <translation>Windows'u başlat</translation>
+        </message>
+        <message>
+            <source>Windows starts when you open a Windows app, so the first one takes a little longer to open</source>
+            <translation>Windows bir Windows uygulaması açtığınızda başlar, bu yüzden ilk uygulamanın açılması biraz daha uzun sürer</translation>
+        </message>
+        <message>
+            <source>Windows starts in the background after you sign in, so your first Windows app opens in seconds. Not on battery or when memory is short.</source>
+            <translation>Windows oturum açtıktan sonra arka planda başlar, böylece ilk Windows uygulamanız saniyeler içinde açılır. Pilde çalışırken veya bellek azken başlamaz.</translation>
+        </message>
+        <message>
+            <source>With your PC</source>
+            <translation>Bilgisayarla birlikte</translation>
+        </message>
+        <message>
+            <source>When you open a Windows app</source>
+            <translation>Bir Windows uygulaması açtığınızda</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

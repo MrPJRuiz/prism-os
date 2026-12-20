@@ -47,7 +47,10 @@ DEFAULTS = {
 # The folders Settings offers to share, in the order it lists them.
 FOLDER_CHOICES = ("Documents", "Downloads", "Pictures", "Desktop", "Music", "Videos")
 
-OPTION_KEYS = {"when_idle": ("keep", "save", "automatic", "shutdown")}
+OPTION_KEYS = {"when_idle": ("keep", "save", "automatic", "shutdown"),
+               # signin: started ahead of time after sign-in (prestart);
+               # app: only when a Windows app is opened.
+               "start_windows": ("signin", "app")}
 
 
 def load():

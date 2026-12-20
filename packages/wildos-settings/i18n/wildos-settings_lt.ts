@@ -24284,6 +24284,26 @@
             <source>%1 was already running in Windows, in the background</source>
             <translation>%1 jau veikė „Windows“ fone</translation>
         </message>
+        <message>
+            <source>Start Windows</source>
+            <translation>„Windows“ paleidimas</translation>
+        </message>
+        <message>
+            <source>Windows starts when you open a Windows app, so the first one takes a little longer to open</source>
+            <translation>„Windows“ pasileidžia, kai atidarote „Windows“ programą, todėl pirmoji atsidaro šiek tiek ilgiau</translation>
+        </message>
+        <message>
+            <source>Windows starts in the background after you sign in, so your first Windows app opens in seconds. Not on battery or when memory is short.</source>
+            <translation>Prisijungus „Windows“ pasileidžia fone, todėl pirmoji „Windows“ programa atsidaro per kelias sekundes. Ne naudojant akumuliatorių ir ne trūkstant atminties.</translation>
+        </message>
+        <message>
+            <source>With your PC</source>
+            <translation>Kartu su kompiuteriu</translation>
+        </message>
+        <message>
+            <source>When you open a Windows app</source>
+            <translation>Kai atidarote „Windows“ programą</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

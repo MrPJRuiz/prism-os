@@ -24248,6 +24248,26 @@
             <source>%1 was already running in Windows, in the background</source>
             <translation>%1 sudah berjalan dalam Windows, di latar belakang</translation>
         </message>
+        <message>
+            <source>Start Windows</source>
+            <translation>Mulakan Windows</translation>
+        </message>
+        <message>
+            <source>Windows starts when you open a Windows app, so the first one takes a little longer to open</source>
+            <translation>Windows bermula apabila anda membuka apl Windows, jadi apl pertama mengambil masa sedikit lebih lama untuk dibuka</translation>
+        </message>
+        <message>
+            <source>Windows starts in the background after you sign in, so your first Windows app opens in seconds. Not on battery or when memory is short.</source>
+            <translation>Windows bermula di latar belakang selepas anda log masuk, jadi apl Windows pertama anda dibuka dalam beberapa saat. Tidak semasa menggunakan bateri atau apabila memori kurang.</translation>
+        </message>
+        <message>
+            <source>With your PC</source>
+            <translation>Bersama PC anda</translation>
+        </message>
+        <message>
+            <source>When you open a Windows app</source>
+            <translation>Apabila anda membuka apl Windows</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

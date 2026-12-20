@@ -24284,6 +24284,26 @@
             <source>%1 was already running in Windows, in the background</source>
             <translation>%1 već je radio u sustavu Windows, u pozadini</translation>
         </message>
+        <message>
+            <source>Start Windows</source>
+            <translation>Pokretanje sustava Windows</translation>
+        </message>
+        <message>
+            <source>Windows starts when you open a Windows app, so the first one takes a little longer to open</source>
+            <translation>Windows se pokreće kada otvorite Windows aplikaciju pa se prva otvara malo dulje</translation>
+        </message>
+        <message>
+            <source>Windows starts in the background after you sign in, so your first Windows app opens in seconds. Not on battery or when memory is short.</source>
+            <translation>Windows se pokreće u pozadini nakon prijave pa se vaša prva Windows aplikacija otvara za nekoliko sekundi. Ne na bateriji ni kad nedostaje memorije.</translation>
+        </message>
+        <message>
+            <source>With your PC</source>
+            <translation>S računalom</translation>
+        </message>
+        <message>
+            <source>When you open a Windows app</source>
+            <translation>Kada otvorite Windows aplikaciju</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

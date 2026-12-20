@@ -24266,6 +24266,26 @@
             <source>%1 was already running in Windows, in the background</source>
             <translation>%1 आधीच Windows मध्ये, पार्श्वभूमीत चालू होते</translation>
         </message>
+        <message>
+            <source>Start Windows</source>
+            <translation>Windows सुरू करा</translation>
+        </message>
+        <message>
+            <source>Windows starts when you open a Windows app, so the first one takes a little longer to open</source>
+            <translation>तुम्ही Windows ॲप उघडता तेव्हा Windows सुरू होते, त्यामुळे पहिले ॲप उघडायला थोडा जास्त वेळ लागतो</translation>
+        </message>
+        <message>
+            <source>Windows starts in the background after you sign in, so your first Windows app opens in seconds. Not on battery or when memory is short.</source>
+            <translation>साइन इन केल्यानंतर Windows पार्श्वभूमीत सुरू होते, त्यामुळे तुमचे पहिले Windows ॲप काही सेकंदांत उघडते. बॅटरीवर किंवा मेमरी कमी असताना नाही.</translation>
+        </message>
+        <message>
+            <source>With your PC</source>
+            <translation>तुमच्या PC सोबत</translation>
+        </message>
+        <message>
+            <source>When you open a Windows app</source>
+            <translation>तुम्ही Windows ॲप उघडता तेव्हा</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

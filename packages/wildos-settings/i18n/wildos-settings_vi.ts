@@ -24248,6 +24248,26 @@
             <source>%1 was already running in Windows, in the background</source>
             <translation>%1 đã đang chạy nền trong Windows</translation>
         </message>
+        <message>
+            <source>Start Windows</source>
+            <translation>Khởi động Windows</translation>
+        </message>
+        <message>
+            <source>Windows starts when you open a Windows app, so the first one takes a little longer to open</source>
+            <translation>Windows khởi động khi bạn mở một ứng dụng Windows, nên ứng dụng đầu tiên mất thêm chút thời gian để mở</translation>
+        </message>
+        <message>
+            <source>Windows starts in the background after you sign in, so your first Windows app opens in seconds. Not on battery or when memory is short.</source>
+            <translation>Windows khởi động ở chế độ nền sau khi bạn đăng nhập, nên ứng dụng Windows đầu tiên mở trong vài giây. Không khởi động khi dùng pin hoặc khi thiếu bộ nhớ.</translation>
+        </message>
+        <message>
+            <source>With your PC</source>
+            <translation>Cùng với PC</translation>
+        </message>
+        <message>
+            <source>When you open a Windows app</source>
+            <translation>Khi bạn mở một ứng dụng Windows</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

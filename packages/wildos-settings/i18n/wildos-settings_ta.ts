@@ -24266,6 +24266,26 @@
             <source>%1 was already running in Windows, in the background</source>
             <translation>%1 ஏற்கெனவே Windows-இல் பின்னணியில் இயங்கிக்கொண்டிருந்தது</translation>
         </message>
+        <message>
+            <source>Start Windows</source>
+            <translation>Windows ஐத் தொடங்கு</translation>
+        </message>
+        <message>
+            <source>Windows starts when you open a Windows app, so the first one takes a little longer to open</source>
+            <translation>Windows பயன்பாட்டைத் திறக்கும்போது Windows தொடங்குவதால், முதல் பயன்பாடு திறக்க சற்று அதிக நேரம் எடுக்கும்</translation>
+        </message>
+        <message>
+            <source>Windows starts in the background after you sign in, so your first Windows app opens in seconds. Not on battery or when memory is short.</source>
+            <translation>நீங்கள் உள்நுழைந்த பிறகு Windows பின்னணியில் தொடங்குவதால், உங்கள் முதல் Windows பயன்பாடு சில நொடிகளில் திறக்கும். பேட்டரியில் இயங்கும்போதோ நினைவகம் குறைவாக இருக்கும்போதோ அல்ல.</translation>
+        </message>
+        <message>
+            <source>With your PC</source>
+            <translation>உங்கள் PC உடன்</translation>
+        </message>
+        <message>
+            <source>When you open a Windows app</source>
+            <translation>Windows பயன்பாட்டைத் திறக்கும்போது</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

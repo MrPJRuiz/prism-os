@@ -24248,6 +24248,26 @@
             <source>%1 was already running in Windows, in the background</source>
             <translation>A(z) %1 már futott a Windowsban, a háttérben</translation>
         </message>
+        <message>
+            <source>Start Windows</source>
+            <translation>Windows indítása</translation>
+        </message>
+        <message>
+            <source>Windows starts when you open a Windows app, so the first one takes a little longer to open</source>
+            <translation>A Windows akkor indul el, amikor megnyit egy Windows-alkalmazást, ezért az első kicsit lassabban nyílik meg</translation>
+        </message>
+        <message>
+            <source>Windows starts in the background after you sign in, so your first Windows app opens in seconds. Not on battery or when memory is short.</source>
+            <translation>A Windows a bejelentkezés után a háttérben elindul, így az első Windows-alkalmazás másodpercek alatt megnyílik. Akkumulátorról vagy kevés memória esetén nem.</translation>
+        </message>
+        <message>
+            <source>With your PC</source>
+            <translation>A számítógéppel együtt</translation>
+        </message>
+        <message>
+            <source>When you open a Windows app</source>
+            <translation>Amikor megnyit egy Windows-alkalmazást</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

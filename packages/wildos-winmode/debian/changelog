@@ -1,3 +1,14 @@
+wildos-winmode (0.3.69) trixie; urgency=medium
+
+  * New Start Windows choice (D341, #340): with your PC, as before, or
+    only when a Windows app is opened. It no longer depends on what
+    happens when no Windows app is open; PCs set to Save to disk or Shut
+    down keep waiting for an app until it is changed. The Windows already
+    on this PC waits for an app unless chosen otherwise, since starting it
+    takes its drive away from Wild OS.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 10:36:24 +0000
+
 wildos-winmode (0.3.68) trixie; urgency=medium
 
   * OneDrive opens in Windows mode (#320). Windows mode had turned it off

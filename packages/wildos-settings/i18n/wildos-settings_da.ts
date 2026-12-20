@@ -24266,6 +24266,26 @@
             <source>%1 was already running in Windows, in the background</source>
             <translation>%1 kørte allerede i Windows i baggrunden</translation>
         </message>
+        <message>
+            <source>Start Windows</source>
+            <translation>Start Windows</translation>
+        </message>
+        <message>
+            <source>Windows starts when you open a Windows app, so the first one takes a little longer to open</source>
+            <translation>Windows starter, når du åbner en Windows-app, så den første tager lidt længere tid at åbne</translation>
+        </message>
+        <message>
+            <source>Windows starts in the background after you sign in, so your first Windows app opens in seconds. Not on battery or when memory is short.</source>
+            <translation>Windows starter i baggrunden, når du har logget ind, så din første Windows-app åbner på få sekunder. Ikke på batteri, eller når hukommelsen er knap.</translation>
+        </message>
+        <message>
+            <source>With your PC</source>
+            <translation>Sammen med din pc</translation>
+        </message>
+        <message>
+            <source>When you open a Windows app</source>
+            <translation>Når du åbner en Windows-app</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

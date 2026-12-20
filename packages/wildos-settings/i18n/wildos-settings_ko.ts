@@ -24248,6 +24248,26 @@
             <source>%1 was already running in Windows, in the background</source>
             <translation>%1이(가) Windows 백그라운드에서 이미 실행 중이었습니다</translation>
         </message>
+        <message>
+            <source>Start Windows</source>
+            <translation>Windows 시작</translation>
+        </message>
+        <message>
+            <source>Windows starts when you open a Windows app, so the first one takes a little longer to open</source>
+            <translation>Windows 앱을 열 때 Windows가 시작되므로 첫 앱은 열리는 데 조금 더 오래 걸립니다</translation>
+        </message>
+        <message>
+            <source>Windows starts in the background after you sign in, so your first Windows app opens in seconds. Not on battery or when memory is short.</source>
+            <translation>로그인 후 Windows가 백그라운드에서 시작되므로 첫 Windows 앱이 몇 초 만에 열립니다. 배터리 사용 중이거나 메모리가 부족할 때는 시작하지 않습니다.</translation>
+        </message>
+        <message>
+            <source>With your PC</source>
+            <translation>PC와 함께</translation>
+        </message>
+        <message>
+            <source>When you open a Windows app</source>
+            <translation>Windows 앱을 열 때</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

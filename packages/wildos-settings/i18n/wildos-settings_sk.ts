@@ -24284,6 +24284,26 @@
             <source>%1 was already running in Windows, in the background</source>
             <translation>%1 už vo Windows bežal na pozadí</translation>
         </message>
+        <message>
+            <source>Start Windows</source>
+            <translation>Spustenie Windows</translation>
+        </message>
+        <message>
+            <source>Windows starts when you open a Windows app, so the first one takes a little longer to open</source>
+            <translation>Windows sa spustí, keď otvoríte aplikáciu pre Windows, takže prvá sa otvára o niečo dlhšie</translation>
+        </message>
+        <message>
+            <source>Windows starts in the background after you sign in, so your first Windows app opens in seconds. Not on battery or when memory is short.</source>
+            <translation>Windows sa po prihlásení spustí na pozadí, takže prvá aplikácia pre Windows sa otvorí za pár sekúnd. Nie na batérii ani pri nedostatku pamäte.</translation>
+        </message>
+        <message>
+            <source>With your PC</source>
+            <translation>S počítačom</translation>
+        </message>
+        <message>
+            <source>When you open a Windows app</source>
+            <translation>Keď otvoríte aplikáciu pre Windows</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>

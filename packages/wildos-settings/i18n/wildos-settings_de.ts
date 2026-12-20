@@ -24266,6 +24266,26 @@
             <source>%1 was already running in Windows, in the background</source>
             <translation>%1 lief bereits in Windows im Hintergrund</translation>
         </message>
+        <message>
+            <source>Start Windows</source>
+            <translation>Windows starten</translation>
+        </message>
+        <message>
+            <source>Windows starts when you open a Windows app, so the first one takes a little longer to open</source>
+            <translation>Windows startet, wenn Sie eine Windows-App öffnen, daher dauert das Öffnen der ersten etwas länger</translation>
+        </message>
+        <message>
+            <source>Windows starts in the background after you sign in, so your first Windows app opens in seconds. Not on battery or when memory is short.</source>
+            <translation>Windows startet nach der Anmeldung im Hintergrund, sodass Ihre erste Windows-App in Sekunden geöffnet ist. Nicht im Akkubetrieb oder bei knappem Arbeitsspeicher.</translation>
+        </message>
+        <message>
+            <source>With your PC</source>
+            <translation>Mit dem PC</translation>
+        </message>
+        <message>
+            <source>When you open a Windows app</source>
+            <translation>Beim Öffnen einer Windows-App</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>
