@@ -4523,6 +4523,14 @@
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
             <translation>బ్లూటూత్ మరియు పరికరాలు &gt; Thunderbolt లోని Thunderbolt మరియు USB4 స్విచ్‌ను ఉపయోగించండి.</translation>
         </message>
+        <message>
+            <source>Not used on this Mac</source>
+            <translation>ఈ Macలో వాడటం లేదు</translation>
+        </message>
+        <message>
+            <source>This Mac's screens are all connected to its other graphics card, so the Intel graphics has nothing to do and Linux leaves it off.</source>
+            <translation>ఈ Mac స్క్రీన్‌లన్నీ దాని మరో గ్రాఫిక్స్ కార్డ్‌కు కనెక్ట్ అయి ఉన్నాయి, కాబట్టి Intel గ్రాఫిక్స్‌కు పని లేదు, Linux దాన్ని ఆఫ్‌లోనే ఉంచుతుంది.</translation>
+        </message>
     </context>
     <context>
         <name>DevicesPage</name>

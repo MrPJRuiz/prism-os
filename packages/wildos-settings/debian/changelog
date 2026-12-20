@@ -1,3 +1,10 @@
+wildos-settings (0.1.285) trixie; urgency=medium
+
+  * The Mac graphics line and its explanation in Devices are translated in
+    every language (#390).
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 18:14:42 +0000
+
 wildos-settings (0.1.284) trixie; urgency=medium
 
   * The speakers, headphones and microphone work on the 2011 Mac mini with

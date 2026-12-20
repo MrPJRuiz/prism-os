@@ -4526,6 +4526,14 @@
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
             <translation>Użyj przełącznika Thunderbolt i USB4 w obszarze Bluetooth i urządzenia &gt; Thunderbolt.</translation>
         </message>
+        <message>
+            <source>Not used on this Mac</source>
+            <translation>Nieużywana na tym Macu</translation>
+        </message>
+        <message>
+            <source>This Mac's screens are all connected to its other graphics card, so the Intel graphics has nothing to do and Linux leaves it off.</source>
+            <translation>Wszystkie ekrany tego Maca są podłączone do jego drugiej karty graficznej, więc grafika Intel nie ma nic do roboty i Linux zostawia ją wyłączoną.</translation>
+        </message>
     </context>
     <context>
         <name>DevicesPage</name>

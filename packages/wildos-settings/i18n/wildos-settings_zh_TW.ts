@@ -4520,6 +4520,14 @@
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
             <translation>使用「Bluetooth 與裝置 &gt; Thunderbolt」中的 Thunderbolt 和 USB4 開關。</translation>
         </message>
+        <message>
+            <source>Not used on this Mac</source>
+            <translation>此 Mac 上未使用</translation>
+        </message>
+        <message>
+            <source>This Mac's screens are all connected to its other graphics card, so the Intel graphics has nothing to do and Linux leaves it off.</source>
+            <translation>這台 Mac 的所有螢幕都連接在它的另一張顯示卡上，因此 Intel 顯示晶片無事可做，Linux 讓它保持關閉。</translation>
+        </message>
     </context>
     <context>
         <name>DevicesPage</name>

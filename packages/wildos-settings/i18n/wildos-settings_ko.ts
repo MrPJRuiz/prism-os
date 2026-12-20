@@ -4520,6 +4520,14 @@
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
             <translation>Bluetooth 및 장치 &gt; Thunderbolt에서 Thunderbolt 및 USB4 스위치를 사용하세요.</translation>
         </message>
+        <message>
+            <source>Not used on this Mac</source>
+            <translation>이 Mac에서는 사용하지 않음</translation>
+        </message>
+        <message>
+            <source>This Mac's screens are all connected to its other graphics card, so the Intel graphics has nothing to do and Linux leaves it off.</source>
+            <translation>이 Mac의 모든 화면이 다른 그래픽 카드에 연결되어 있어 Intel 그래픽은 할 일이 없으므로 Linux가 꺼 둡니다.</translation>
+        </message>
     </context>
     <context>
         <name>DevicesPage</name>
