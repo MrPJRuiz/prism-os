@@ -8,7 +8,8 @@ import WildOS.UI as UI
 // driver Wild OS ships, or NVIDIA's driver as NVIDIA builds it in a series
 // of the person's choosing that drives the card (Graphics,
 // settings-graphics-driver). Debian's build (550) only where no such series
-// exists, or where it is installed already. Everything happens here; with Secure Boot on,
+// exists, where it is installed already, or where NVIDIA's own build could
+// not be installed on this PC (#368). Everything happens here; with Secure Boot on,
 // the one step outside Wild OS is typing a code into the firmware's own blue
 // screen at the next restart, so the page shows that code and what to press.
 PageScroll {
@@ -21,10 +22,13 @@ PageScroll {
     // A card NVIDIA's build drives starts on it, with no NVIDIA driver yet or
     // with Debian's 550 installed: that has no explicit sync, so Xwayland
     // games flicker on it. Picked only; nothing changes until the button.
-    // Not after the trial put the open driver back.
+    // Not after the trial put the open driver back, nor after NVIDIA's build
+    // failed to install here, when Debian's is offered in its place.
     property string choice: (page.installed === "nvidia" || (page.installed === "open" && !Graphics.trialFailed))
-        && Graphics.canUseNvidiaBuild ? "nvidia-own" : page.installed
-    readonly property bool offerDebian: page.installed === "nvidia" || (!Graphics.canUseNvidiaBuild && Graphics.canUseDebianBuild)
+        && Graphics.canUseNvidiaBuild && !page.debianFallback ? "nvidia-own" : page.installed
+    readonly property bool debianFallback: Graphics.nvidiaBuildRefused && Graphics.canUseDebianBuild && page.installed !== "nvidia-own"
+    readonly property bool offerDebian: page.installed === "nvidia" || page.debianFallback
+        || (!Graphics.canUseNvidiaBuild && Graphics.canUseDebianBuild)
     // The series of NVIDIA's own build picked: the one installed, else the newest.
     property string series: Graphics.nvidiaSeries.length > 0 ? Graphics.nvidiaSeries : Graphics.nvidiaSeriesList[0]
     readonly property bool changing: page.choice !== page.installed
@@ -37,7 +41,9 @@ PageScroll {
     component DebianCard: UI.ChoiceCard {
         Layout.fillWidth: true
         title: qsTr("NVIDIA's driver, built by Debian")
-        description: Graphics.canUseNvidiaBuild
+        description: page.debianFallback
+            ? qsTr("NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.")
+            : Graphics.canUseNvidiaBuild
             ? qsTr("Installed now. Version 550 as Debian ships it, which Wild OS no longer offers for this card: it is buggier, particularly with VSync. With VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. NVIDIA's own build above fixes that.")
             : qsTr("Faster in games and 3D than the open driver. Version 550 as Debian ships it, the one NVIDIA driver on offer for this card. It is buggier than NVIDIA's own build, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.")
         showIndicator: true
@@ -56,7 +62,8 @@ PageScroll {
         target: Graphics
         function onChanged() {
             if (!Graphics.busy && Graphics.error.length > 0) {
-                notice.show(qsTr("The driver was not changed"), Graphics.error, true);
+                notice.show(qsTr("The driver was not changed"), page.debianFallback && page.installed === "open"
+                    ? qsTr("%1 Debian's build of NVIDIA's driver is below to try instead.").arg(Graphics.error) : Graphics.error, true);
                 page.choice = page.installed;
                 page.series = Graphics.nvidiaSeries.length > 0 ? Graphics.nvidiaSeries : Graphics.nvidiaSeriesList[0];
             }

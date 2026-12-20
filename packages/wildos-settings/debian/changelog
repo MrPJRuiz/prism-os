@@ -1,3 +1,11 @@
+wildos-settings (0.1.276) trixie; urgency=medium
+
+  * When NVIDIA's own build of its driver can't be installed on a PC (its
+    packages don't resolve or its module doesn't build), Settings remembers
+    it and offers Debian's build of the driver in its place, for cards
+    Debian's build supports (#368).
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 10:25:52 +0000
 wildos-settings (0.1.275) trixie; urgency=medium
 
   * Windows PCs and NAS boxes show up when Files and Dolphin look for them

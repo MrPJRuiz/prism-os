@@ -66,6 +66,9 @@ class Graphics : public QObject
     // The desktop never appeared on the first start-up with NVIDIA's driver,
     // so graphics-driver-trial put the open one back.
     Q_PROPERTY(bool trialFailed READ trialFailed NOTIFY changed)
+    // NVIDIA's own build could not be installed on this PC (its packages did
+    // not resolve, or its module did not build), so Debian's is offered.
+    Q_PROPERTY(bool nvidiaBuildRefused READ nvidiaBuildRefused NOTIFY changed)
 
 public:
     explicit Graphics(QObject *parent = nullptr);
@@ -94,6 +97,7 @@ public:
     QString enrolCode() const { return m_code; }
     QString error() const { return m_error; }
     bool trialFailed() const;
+    bool nvidiaBuildRefused() const;
 
     // "open", "nvidia" (Debian's build) or "nvidia-own" with a series from
     // nvidiaSeriesList.

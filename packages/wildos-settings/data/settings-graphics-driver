@@ -42,7 +42,9 @@
 # started it, so it carries on showing with Settings closed. Everything apt,
 # dkms and dracut say also goes to /var/log/wildos/graphics-driver.log.
 # Which build is installed is kept in /var/lib/wildos/graphics-driver/build
-# ("debian", or "nvidia <series>").
+# ("debian", or "nvidia <series>"). When NVIDIA's own build of a series
+# could not be installed, own-refused there names that series, and Settings
+# offers Debian's build in its place (#368).
 #
 # The next start-up after an install is a trial (graphics-driver-trial): if
 # the desktop does not appear, the open driver is put back without anyone
@@ -335,12 +337,21 @@ not_changed() {
         code=6
     else
         code=8
-        REASON=$(sed -n 's/^E: //p' "$OUT" | tail -n 1)
+        # apt 3's solver ends with a line that only introduces its notes.
+        REASON=$(sed -n 's/^E: //p' "$OUT" | grep -v 'may provide additional context:$' | tail -n 1)
     fi
     log "install: $1${REASON:+: $REASON}"
     [ -n "$REASON" ] && say "reason $REASON"
+    [ "$code" = 8 ] && own_refused
     put_back_sources
     exit "$code"
+}
+
+# NVIDIA's own build would not go on this PC, for a reason a retry won't
+# change: apt could not resolve its packages, or the module did not build.
+own_refused() {
+    [ -n "${branch:-}" ] || return 0
+    echo "$branch" > "$STATE/own-refused"
 }
 
 secure_boot() {
@@ -717,9 +728,11 @@ nvidia | nvidia-own)
     if ! run $APT -o APT::Status-Fd=1 install --allow-downgrades $packages; then
         log "install: apt failed, putting the open driver back"
         remove_nvidia
+        own_refused
         exit 5
     fi
     echo "$build" > "$STATE/build"
+    rm -f "$STATE/own-refused"
 
     # Wayland needs the kernel's mode setting from NVIDIA's module. Not its
     # console (fbdev=1): on Linux 7.2 this driver's console crashes the
@@ -801,6 +814,7 @@ nvidia | nvidia-own)
         step "Putting the open driver back"
         remove_nvidia
         rebuild_initramfs || true
+        own_refused
         exit 5
     fi
 
