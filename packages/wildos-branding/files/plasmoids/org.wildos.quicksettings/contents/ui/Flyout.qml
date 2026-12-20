@@ -55,6 +55,34 @@ FocusScope {
     Layout.maximumHeight: contentHeight
     UI.NoPopupResize {}
 
+    // Plasma reopens a pop-up at the size it had when it last closed and
+    // did not always follow a height that changed later: a monitor's
+    // brightness found a few seconds after sign-in (DDC is slow) left the
+    // window one row short, the sliders spilled over Power mode and the
+    // volume went out of sight. As Start does, the window is set itself.
+    function fitWindow(): void {
+        const popupWindow = flyout.Window.window;
+        if (!popupWindow || contentHeight <= 0) {
+            return;
+        }
+        const w = Math.round(contentWidth + edgeLeft + edgeRight);
+        const h = Math.round(contentHeight + edgeTop + edgeBottom);
+        if (popupWindow.width !== w) {
+            popupWindow.width = w;
+        }
+        if (popupWindow.height !== h) {
+            popupWindow.height = h;
+        }
+    }
+    onContentHeightChanged: fitWindow()
+    onContentWidthChanged: fitWindow()
+    Window.onWindowChanged: fitWindow()
+    onVisibleChanged: {
+        if (visible) {
+            fitWindow();
+        }
+    }
+
     focus: true
 
     // Tiles for hardware the computer does not have are left out, as Windows

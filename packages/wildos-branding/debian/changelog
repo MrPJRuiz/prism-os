@@ -1,3 +1,13 @@
+wildos-branding (0.1.264) trixie; urgency=medium
+
+  * Quick settings grows to fit when a monitor's brightness slider turns up
+    after it was first sized, instead of the sliders spilling over Power
+    mode and the volume going out of sight (#373).
+  * With a taskbar on every display, notifications pop up once, on the main
+    display, instead of again on the other display (#373).
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 13:23:45 +0000
+
 wildos-branding (0.1.263) trixie; urgency=medium
 
   * Picking the current output again in the taskbar's sound menu keeps it
