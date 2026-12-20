@@ -91,3 +91,13 @@ The media integrity check and signed recovery verification passed. QEMU/KVM inst
 After a disk-only restart and password login, Secure Boot remained enabled with zero failed system and user units. Plasma 6.8.4 loaded Frameworks 6.33.0 and Qt 6.12.1. GRUB reported 2.14-5. Tests also covered 24 wallpaper selections and current stable and beta package index signatures and preferences.
 
 Known observations include a transient missing /boot/ message on the USB serial console before GRUB and the upstream W mark in Settings > System > About. Neither blocked installation. Physical GPU, controller, suspend, networking, anti-cheat and game compatibility still need hardware tests. Windows Mode was not installed in this offline run.
+
+### Prism OS 1.0 Refraction RC2
+
+    c26a972c041b5318af9f512c6d20f31900684d1b3fb8060565f0ca24c2502406  prism-os-1.0-refraction-rc2-amd64.iso
+
+The EFI partition forwards GRUB to the ISO menu. A virtual USB boot no longer logged the missing /boot/ message. USB and optical media reached the menu under UEFI Secure Boot. The signed checksum, media check, signed recovery files and installed recovery verification passed.
+
+A clean offline QEMU/KVM installation to a blank 64 GiB disk completed. On the first disk boot the firmware restored the Debian EFI entry under EFI/wildos and restarted once. The following restart went directly to login. Secure Boot remained enabled and no system or user services failed. Settings and Store showed the Prism mark using the packaged Plasma runtime 6.8.4-1+prism9.
+
+Run python3 tools/prism-hardware-check.py as the desktop user for local checks. The VM reported software Vulkan, KVM access, 32-bit support, TPM 2.0, IOMMU, kernel lockdown and signed drivers. The Epic service was absent and its startup configuration inactive. No game, real GPU or Windows guest was tested. Windows Mode generated setup media with the US keyboard, US English and Eastern time using the image’s setup code.

@@ -45,6 +45,13 @@ mcopy -i "$efi_img" "$shim" ::/EFI/boot/bootx64.efi
 mcopy -i "$efi_img" "$grub" ::/EFI/boot/grubx64.efi
 mcopy -i "$efi_img" "$mok" ::/EFI/boot/mmx64.efi
 
+# The signed GRUB probes the USB EFI partition before the ISO filesystem.
+# Chain to the real menu on the ISO instead of leaving a missing prefix.
+mmd -i "$efi_img" ::/boot ::/boot/grub
+printf '%s\n' 'search --no-floppy --file --set=root /.disk/info' \
+    'set prefix=($root)/boot/grub' 'configfile $prefix/grub.cfg' \
+    | mcopy -i "$efi_img" - ::/boot/grub/grub.cfg
+
 # The same files as plain ISO files: Windows tools such as Rufus, in their
 # default mode, copy the ISO's files to a FAT stick, which then boots from
 # /EFI/boot on that copy rather than from efi.img.

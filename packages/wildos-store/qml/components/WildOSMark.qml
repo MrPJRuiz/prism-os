@@ -2,8 +2,7 @@ import QtQuick
 import QtQuick.Shapes
 import WildOS.UI as UI
 
-// The Wild OS mark, filled, as the Wild OS section's sidebar item and its
-// summary bar draw it.
+// Prism OS mark from branding/logo/wild-os-icon.svg
 Item {
     id: mark
 
@@ -23,19 +22,14 @@ Item {
         ]
 
         ShapePath {
-            strokeColor: "transparent"
+            strokeWidth: -1
             fillColor: mark.color
-            PathSvg {
-                path: "M37 17 L50.34 40 L64.75 64.84 L79.16 40 L92.5 17 L105.84 40 L134.26 89 L120.76 112.28 L92.5 63.55 L64.91 111.12 L23.66 40Z"
-            }
+            PathSvg { path: "M42 17 Q42 14 45 15 L71 28 V116 L42 132 Z M45 12 L74 -2 Q77 -4 80 -2 L138 26 Q141 28 138 30 L112 44 Z M74 65 L141 32 V62 L74 97 Z" }
         }
-
         ShapePath {
-            strokeColor: "transparent"
-            fillColor: mark.color
-            PathSvg {
-                path: "M148.5 17 L162 40 L148.5 63 L135 40Z"
-            }
+            strokeWidth: -1
+            fillColor: "#d9ff00"
+            PathSvg { path: "M93 103 H135 V116 H93 Z" }
         }
     }
 }

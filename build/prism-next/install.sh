@@ -14,6 +14,13 @@ for entry in usr/lib/{dri,gbm,pipewire-0.3,spa-0.2,wildos-session,kf6/kioworker}
         exit 1
     fi
 done
+# A valid checksum can still identify a previous build of the private desktop.
+expected=$(awk '/^Version: / {print $2; exit}' /src/build/prism-next/package.sh)
+actual=$(dpkg-deb -f /out/prism-plasma68.deb Version)
+if [[ -z $expected || $actual != "$expected" ]]; then
+    echo "Expected Prism desktop $expected, found $actual. Rebuild the SDK package." >&2
+    exit 1
+fi
 cp /out/prism-plasma68.deb root/tmp/
 chroot root dpkg -i /tmp/prism-plasma68.deb
 chroot root test -x /usr/lib/kscreenlocker_worker

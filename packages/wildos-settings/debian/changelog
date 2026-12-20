@@ -1,3 +1,9 @@
+wildos-settings (0.1.272+prism4) trixie; urgency=medium
+
+  * Use the Prism mark on the About page.
+
+ -- Prism OS <updates@sysvoid.com>  Sun, 20 Dec 2026 13:30:00 +0000
+
 wildos-settings (0.1.272+prism3) trixie; urgency=medium
 
   * Show the project name for GitHub links.
