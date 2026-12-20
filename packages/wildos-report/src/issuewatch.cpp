@@ -14,7 +14,7 @@ Posted find(const QByteArray &json, const QString &zipName, const QDateTime &sin
     }
     const QDateTime earliest = since.toUTC().addSecs(-120);
     // Only ever opened in the browser, so it must be an issue page of ours.
-    static const QString prefix = QStringLiteral("https://github.com/wildorigins/wildos/issues/");
+    static const QString prefix = QStringLiteral("https://github.com/MrPJRuiz/prism-os/issues/");
     for (const QJsonValue &value : QJsonDocument::fromJson(json).array()) {
         const QJsonObject issue = value.toObject();
         // The issues list includes pull requests.

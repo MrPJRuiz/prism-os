@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
 Name=Welcome to Prism OS
-Comment=Set up your taskbar, colours, privacy and apps, and bring your files across from Windows
+Comment=Set up your taskbar, colors, privacy and apps, and bring your files across from Windows
 Exec=wildos-welcome
 Icon=wildos
 Categories=System;

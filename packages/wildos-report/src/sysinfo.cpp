@@ -180,7 +180,7 @@ namespace SysInfo
 QString version()
 {
     const auto values = osRelease();
-    if (values.value(QStringLiteral("ID")) != QLatin1String("wildos")) {
+    if (values.value(QStringLiteral("ID")) != QLatin1String("prismos")) {
         return {};
     }
     return values.value(QStringLiteral("VERSION"), values.value(QStringLiteral("VERSION_ID")));

@@ -1,5 +1,5 @@
 // Picking this report's issue out of GitHub's list of the newest ones. The
-// replies are trimmed copies of what /repos/wildorigins/wildos/issues sends.
+// replies are trimmed copies of what /repos/MrPJRuiz/prism-os/issues sends.
 
 #include "issuewatch.h"
 
@@ -19,7 +19,7 @@ private:
     {
         QJsonObject object{{QStringLiteral("number"), number},
                            {QStringLiteral("html_url"),
-                            QStringLiteral("https://github.com/wildorigins/wildos/%1/%2").arg(pull ? QStringLiteral("pull") : QStringLiteral("issues")).arg(number)},
+                            QStringLiteral("https://github.com/MrPJRuiz/prism-os/%1/%2").arg(pull ? QStringLiteral("pull") : QStringLiteral("issues")).arg(number)},
                            {QStringLiteral("created_at"), created},
                            {QStringLiteral("body"), body}};
         if (pull) {
@@ -44,7 +44,7 @@ private Q_SLOTS:
                                        issue(57, QStringLiteral("2026-11-14T10:03:00Z"), QStringLiteral("Files froze. Drag `wildos-report-1000.zip` here."))});
         const IssueWatch::Posted posted = IssueWatch::find(reply, zip, opened);
         QCOMPARE(posted.number, 57);
-        QCOMPARE(posted.url, QStringLiteral("https://github.com/wildorigins/wildos/issues/57"));
+        QCOMPARE(posted.url, QStringLiteral("https://github.com/MrPJRuiz/prism-os/issues/57"));
     }
 
     void findsItByTheAttachedFile()
@@ -70,7 +70,7 @@ private Q_SLOTS:
     {
         QVERIFY(IssueWatch::hasZip(QStringLiteral("[wildos-report-1541.zip](https://github.com/user-attachments/files/36508241/wildos-report-1541.zip)")));
         QVERIFY(IssueWatch::hasZip(QStringLiteral("Here https://github.com/user-attachments/files/1/renamed.ZIP")));
-        QVERIFY(IssueWatch::hasZip(QStringLiteral("[x.zip](https://github.com/wildorigins/wildos/files/123/x.zip)")));
+        QVERIFY(IssueWatch::hasZip(QStringLiteral("[x.zip](https://github.com/MrPJRuiz/prism-os/files/123/x.zip)")));
         QVERIFY(IssueWatch::hasZip(QStringLiteral("<a href=\"https://github.com/user-attachments/files/9/wildos-report-1000-2.zip\">zip</a>")));
     }
 
@@ -109,6 +109,13 @@ private Q_SLOTS:
     {
         const QByteArray reply = list({issue(57, QStringLiteral("2026-11-14T09:59:00Z"), QStringLiteral("wildos-report-1000.zip"))});
         QCOMPARE(IssueWatch::find(reply, zip, opened).number, 57);
+    }
+
+    void ignoresAnotherRepository()
+    {
+        auto other = issue(57, QStringLiteral("2026-11-14T10:03:00Z"), zip);
+        other.replace("MrPJRuiz/prism-os", "other/project");
+        QCOMPARE(IssueWatch::find(list({other}), zip, opened).number, 0);
     }
 
     void ignoresPullRequests()

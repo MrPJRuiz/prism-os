@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import WildOS.Settings
 import WildOS.UI as UI
 
 // What shows when a Wild OS page can't load. It used to fall back to KDE's
@@ -22,7 +23,10 @@ PageScroll {
 
         UI.Button {
             text: qsTr("Report the problem")
-            onClicked: Qt.openUrlExternally("https://help.wildos.io/troubleshooting/report-a-problem/")
+            onClicked: {
+                if (!Devices.openReport())
+                    Qt.openUrlExternally("https://github.com/MrPJRuiz/prism-os/issues/new")
+            }
         }
 
         UI.Button {

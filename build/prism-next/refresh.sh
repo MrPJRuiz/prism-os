@@ -6,7 +6,7 @@ cd /work
 export LANG=C.UTF-8
 mkdir -p native
 bash /src/build/prism-next/windows-mode.sh
-for name in ui helpers base system-dialogs store settings; do
+for name in ui helpers base system-dialogs store settings report; do
     cp -r "/src/packages/wildos-$name" native/
     (
         cd "native/wildos-$name"

@@ -25,9 +25,22 @@ void loadWildOSTranslations()
     // regional format (LANG), so this goes by uiLanguages, not language().
     const QLocale locale;
     const QStringList languages = locale.uiLanguages();
-    if (languages.isEmpty() || languages.first().startsWith(QLatin1String("en"))
-        || languages.first() == QLatin1String("C"))
+    if (languages.isEmpty() || languages.first() == QLatin1String("C"))
         return;
+
+    // Prism's US catalog covers the shared shell and individual applications.
+    // Do not use an English fallback for other explicitly selected locales.
+    if (languages.first().startsWith(QLatin1String("en"))) {
+        const QLocale english(languages.first());
+        if (english.territory() == QLocale::UnitedStates) {
+            // The QML loader may import this plugin on a worker thread.
+            // Keep the catalog alive without parenting across threads.
+            static QTranslator us;
+            if (us.load(QStringLiteral("wildos-ui_en_US.qm"), QString::fromLatin1(kDir)))
+                QCoreApplication::installTranslator(&us);
+        }
+        return;
+    }
 
     QSet<QString> packages;
     const auto files = QDir(QString::fromLatin1(kDir)).entryList({QStringLiteral("*.qm")}, QDir::Files);

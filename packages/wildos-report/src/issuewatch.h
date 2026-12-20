@@ -17,7 +17,7 @@ struct Posted {
     bool attached = false;
 };
 
-// `json` is a reply from /repos/wildorigins/wildos/issues. An issue counts
+// `json` is a reply from /repos/MrPJRuiz/prism-os/issues. An issue counts
 // when its body names `zipName` and it was opened after `since`, less a
 // couple of minutes for a clock that is slightly out.
 Posted find(const QByteArray &json, const QString &zipName, const QDateTime &since);
@@ -27,7 +27,7 @@ Posted find(const QByteArray &json, const QString &zipName, const QDateTime &sin
 // uploading, or one that failed, leaves only "[Uploading x.zip...]()".
 bool hasZip(const QString &markdown);
 
-// `json` is /repos/wildorigins/wildos/issues/N (one object) or its
+// `json` is /repos/MrPJRuiz/prism-os/issues/N (one object) or its
 // /comments (a list): whether any body in it has an attached zip.
 bool attachedIn(const QByteArray &json);
 }

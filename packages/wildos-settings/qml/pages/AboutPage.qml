@@ -359,7 +359,10 @@ PageScroll {
                 title: qsTr("Report a problem")
                 description: qsTr("Tell us what went wrong so it can be fixed")
                 external: true
-                onClicked: Devices.openReport()
+                onClicked: {
+                    if (!Devices.openReport())
+                        Qt.openUrlExternally("https://github.com/MrPJRuiz/prism-os/issues/new")
+                }
             }
 
             UI.SettingRow {
@@ -375,7 +378,7 @@ PageScroll {
                 title: qsTr("Source code")
                 description: qsTr("Read it, build it or take part on GitHub")
                 external: true
-                onClicked: Qt.openUrlExternally("https://github.com/wildorigins/wildos")
+                onClicked: Qt.openUrlExternally("https://github.com/MrPJRuiz/prism-os")
             }
         }
     }

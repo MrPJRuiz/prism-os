@@ -12,7 +12,7 @@ UI.AppWindow {
 
     property int step: 0
     property int reached: 0
-    readonly property string helpUrl: "https://help.wildos.io/troubleshooting/report-a-problem/"
+    readonly property string helpUrl: "https://github.com/MrPJRuiz/prism-os/issues"
 
     width: 1204
     height: 760

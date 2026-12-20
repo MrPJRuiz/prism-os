@@ -94,7 +94,7 @@ const QDBusArgument &operator>>(const QDBusArgument &arg, PickerFilter &filter)
 
 namespace
 {
-const QString issuesUrl = QStringLiteral("https://github.com/wildorigins/wildos/issues");
+const QString issuesUrl = QStringLiteral("https://github.com/MrPJRuiz/prism-os/issues");
 // GitHub turns away longer addresses; under 8 KB is safe in every browser.
 constexpr int urlBudget = 8000;
 
@@ -454,7 +454,7 @@ QString Report::readEvent(const QString &path)
     Q_EMIT whenChanged();
     Q_EMIT itemsChanged();
 
-    // The part of Wild OS the event is about, so the logs gathered are its.
+    // The part of Prism OS the event is about, so the logs gathered are its.
     const QString kind = o.value(QStringLiteral("kind")).toString();
     const QString program = o.value(QStringLiteral("program")).toString();
     if (!program.isEmpty()) {
@@ -1683,7 +1683,7 @@ QString Report::issueBody(const QString &zipName, int budget) const
         lines << QStringLiteral("| Happens | %1 |").arg(repeatText());
     }
     const QString v = SysInfo::version();
-    lines << QStringLiteral("| Wild OS | %1, %2 |").arg(v.isEmpty() ? QStringLiteral("unknown") : v, SysInfo::channel());
+    lines << QStringLiteral("| Prism OS | %1, %2 |").arg(v.isEmpty() ? QStringLiteral("unknown") : v, SysInfo::channel());
     const Section *about = section(QStringLiteral("about"));
     if (about && about->included && !SysInfo::model().isEmpty()) {
         lines << QStringLiteral("| PC | %1 |").arg(SysInfo::model());
@@ -1842,8 +1842,8 @@ void Report::watchOnce()
     if (!m_net) {
         m_net = new QNetworkAccessManager(this);
     }
-    QNetworkRequest request(QUrl(QStringLiteral("https://api.github.com/repos/wildorigins/wildos/issues?state=all&sort=created&direction=desc&per_page=30")));
-    request.setHeader(QNetworkRequest::UserAgentHeader, QByteArrayLiteral("Wild OS Report a problem"));
+    QNetworkRequest request(QUrl(QStringLiteral("https://api.github.com/repos/MrPJRuiz/prism-os/issues?state=all&sort=created&direction=desc&per_page=30")));
+    request.setHeader(QNetworkRequest::UserAgentHeader, QByteArrayLiteral("Prism OS Report a problem"));
     request.setRawHeader("Accept", "application/vnd.github+json");
     request.setRawHeader("X-GitHub-Api-Version", "2022-11-28");
     if (!m_watchTag.isEmpty()) {
@@ -1895,8 +1895,8 @@ void Report::checkAttached()
     }
     const int serial = m_handoffSerial;
     const auto ask = [this](const QString &path, const QByteArray &tag) {
-        QNetworkRequest request(QUrl(QStringLiteral("https://api.github.com/repos/wildorigins/wildos/issues/%1%2").arg(m_postedNumber).arg(path)));
-        request.setHeader(QNetworkRequest::UserAgentHeader, QByteArrayLiteral("Wild OS Report a problem"));
+        QNetworkRequest request(QUrl(QStringLiteral("https://api.github.com/repos/MrPJRuiz/prism-os/issues/%1%2").arg(m_postedNumber).arg(path)));
+        request.setHeader(QNetworkRequest::UserAgentHeader, QByteArrayLiteral("Prism OS Report a problem"));
         request.setRawHeader("Accept", "application/vnd.github+json");
         request.setRawHeader("X-GitHub-Api-Version", "2022-11-28");
         if (!tag.isEmpty()) {
