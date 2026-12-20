@@ -1651,7 +1651,9 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
 # monitor's brightness over DDC/CI is written as soon as it changes instead of
 # a second after the last change, so a click shows at once and a drag follows
 # the slider, and the power mode picked by hand is no longer put back to
-# balanced at every sign-in and every saved power setting.
+# balanced at every sign-in and every saved power setting, and at the lock
+# screen the power button set to ask what to do sleeps the PC (or shuts down
+# one that cannot sleep) instead of opening a prompt behind the lock.
 (
     cd "$WORK"
     version=$(apt-cache policy powerdevil | sed -n 's/^  Candidate: //p')
