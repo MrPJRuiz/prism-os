@@ -7325,6 +7325,14 @@
             <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
             <translation type="unfinished" />
         </message>
+        <message>
+            <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>History</name>
@@ -13469,10 +13477,6 @@
             <translation>Överkant</translation>
         </message>
         <message>
-            <source>Along the bottom of the screen like Windows, along the top, or upright on the left or right</source>
-            <translation>Längs skärmens nederkant som i Windows, längs överkanten eller stående till vänster eller höger</translation>
-        </message>
-        <message>
             <source>Left</source>
             <comment>taskbar on the left edge of the screen</comment>
             <translation>Vänster</translation>
@@ -13497,6 +13501,10 @@
         <message>
             <source>The font for menus, windows and text in every app</source>
             <translation>Teckensnittet för menyer, fönster och text i alla appar</translation>
+        </message>
+        <message>
+            <source>Along the bottom of the screen like Windows, or upright on the left or right</source>
+            <translation>Längs skärmens nederkant som i Windows eller stående till vänster eller höger</translation>
         </message>
     </context>
     <context>
@@ -24285,6 +24293,10 @@
         <message>
             <source>When you open a Windows app</source>
             <translation>När du öppnar en Windows-app</translation>
+        </message>
+        <message>
+            <source>%1, activated</source>
+            <translation>%1, aktiverad</translation>
         </message>
     </context>
     <context>

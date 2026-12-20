@@ -7321,6 +7321,14 @@
             <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
             <translation type="unfinished" />
         </message>
+        <message>
+            <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>History</name>
@@ -13461,10 +13469,6 @@
             <translation>頂部</translation>
         </message>
         <message>
-            <source>Along the bottom of the screen like Windows, along the top, or upright on the left or right</source>
-            <translation>像 Windows 一樣沿著螢幕底部、沿著頂端，或直立在左側或右側</translation>
-        </message>
-        <message>
             <source>Left</source>
             <comment>taskbar on the left edge of the screen</comment>
             <translation>左側</translation>
@@ -13489,6 +13493,10 @@
         <message>
             <source>The font for menus, windows and text in every app</source>
             <translation>所有應用程式中功能表、視窗和文字所用的字型</translation>
+        </message>
+        <message>
+            <source>Along the bottom of the screen like Windows, or upright on the left or right</source>
+            <translation>像 Windows 一樣沿著螢幕底部，或直立在左側或右側</translation>
         </message>
     </context>
     <context>
@@ -24267,6 +24275,10 @@
         <message>
             <source>When you open a Windows app</source>
             <translation>開啟 Windows 應用程式時</translation>
+        </message>
+        <message>
+            <source>%1, activated</source>
+            <translation>%1，已啟用</translation>
         </message>
     </context>
     <context>

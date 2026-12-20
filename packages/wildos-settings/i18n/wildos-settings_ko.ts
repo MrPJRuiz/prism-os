@@ -7321,6 +7321,14 @@
             <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
             <translation type="unfinished" />
         </message>
+        <message>
+            <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>History</name>
@@ -13461,10 +13469,6 @@
             <translation>위쪽</translation>
         </message>
         <message>
-            <source>Along the bottom of the screen like Windows, along the top, or upright on the left or right</source>
-            <translation>Windows처럼 화면 아래쪽, 위쪽, 또는 왼쪽이나 오른쪽에 세로로</translation>
-        </message>
-        <message>
             <source>Left</source>
             <comment>taskbar on the left edge of the screen</comment>
             <translation>왼쪽</translation>
@@ -13489,6 +13493,10 @@
         <message>
             <source>The font for menus, windows and text in every app</source>
             <translation>모든 앱의 메뉴, 창, 텍스트에 쓰이는 글꼴</translation>
+        </message>
+        <message>
+            <source>Along the bottom of the screen like Windows, or upright on the left or right</source>
+            <translation>Windows처럼 화면 아래쪽, 또는 왼쪽이나 오른쪽에 세로로</translation>
         </message>
     </context>
     <context>
@@ -24267,6 +24275,10 @@
         <message>
             <source>When you open a Windows app</source>
             <translation>Windows 앱을 열 때</translation>
+        </message>
+        <message>
+            <source>%1, activated</source>
+            <translation>%1, 정품 인증됨</translation>
         </message>
     </context>
     <context>
