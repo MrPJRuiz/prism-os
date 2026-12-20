@@ -1,3 +1,9 @@
+wildos-proton (0.1.7+prism1) trixie; urgency=medium
+
+  * Pin GE-Proton11-19 for x86-64 and match the Steam display name to Settings.
+
+ -- Prism OS <build@prism.invalid>  Sun, 20 Dec 2026 19:36:00 +0000
+
 wildos-proton (0.1.6) trixie; urgency=medium
 
   * Starting a Steam game shuts Windows mode down first if it is running or

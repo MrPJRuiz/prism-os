@@ -29,7 +29,7 @@ CONFIG = os.path.join(os.environ.get("XDG_CONFIG_HOME", os.path.join(HOME, ".con
 STATE = os.path.join(os.environ.get("XDG_STATE_HOME", os.path.join(HOME, ".local", "state")), "wildos-proton")
 CACHE = os.path.join(os.environ.get("XDG_CACHE_HOME", os.path.join(HOME, ".cache")), "wildos-proton")
 TOOL_NAME = "wildos-proton"
-DISPLAY_NAME = "Wild OS Proton"
+DISPLAY_NAME = "Prism OS Proton"
 
 # Windows-only runtimes and tools a Windows Steam library holds; Linux Steam
 # brings its own.
