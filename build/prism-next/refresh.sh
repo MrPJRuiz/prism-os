@@ -28,6 +28,11 @@ for name in branding recovery desktop installer settings office setup speech; do
     dpkg-deb -R "${deb[0]}" "$dir"
     if [[ $name == branding ]]; then
         install -m644 "$files/sddm/wildos/Main.qml" "$dir/usr/share/sddm/themes/wildos/"
+        install -m644 "$files/look-and-feel/contents/splash/Splash.qml" "$dir/usr/share/plasma/look-and-feel/org.wildos.desktop/contents/splash/"
+        install -Dm644 "$files/systemd-user/plasma-kwin_wayland.service.d/prism-login.conf" "$dir/usr/lib/systemd/user/plasma-kwin_wayland.service.d/prism-login.conf"
+        install -m644 "$files/systemd-user/prism-login-frame.service" "$dir/usr/lib/systemd/user/"
+        install -m755 "$files/libexec/prism-login-frame" "$dir/usr/libexec/wildos/"
+        grep -q '^Depends: .*python3-pil' "$dir/DEBIAN/control" || sed -i '/^Depends: /s/$/, python3-pil/' "$dir/DEBIAN/control"
         install -m755 "$files/libexec/update-status" "$dir/usr/libexec/wildos/"
     elif [[ $name == office ]]; then
         (cd /src/packages/wildos-office/templates
@@ -52,7 +57,7 @@ for name in branding recovery desktop installer settings office setup speech; do
         install -m755 "$files/reset-copy" "$files/recovery-env" "$dir/usr/libexec/wildos/"
     fi
     (cd "$dir"; find . -type f ! -path './DEBIAN/*' -printf '%P\0' | sort -z | xargs -0 md5sum >DEBIAN/md5sums)
-    if [[ $name == recovery || $name == installer ]]; then
+    if [[ $name == branding || $name == recovery || $name == installer ]]; then
         version=$(dpkg-parsechangelog -l"/src/packages/wildos-$name/debian/changelog" -SVersion)
         sed -i "s/^Version:.*/Version: $version/" "$dir/DEBIAN/control"
         arch=$(dpkg-deb -f "${deb[0]}" Architecture)

@@ -632,7 +632,7 @@ Item {
         target: stage
         property: "opacity"
         to: 0
-        duration: UI.Style.motionNormal
+        duration: Math.min(100, UI.Style.motionNormal)
         easing.type: UI.Style.easeExit
     }
 

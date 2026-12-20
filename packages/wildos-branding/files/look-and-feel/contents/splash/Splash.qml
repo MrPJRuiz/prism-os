@@ -6,7 +6,7 @@
 import QtQuick
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.workspace.dbus as DBus
-import WildOS.UI as UI
+import "file:///usr/share/plasma/wallpapers/org.kde.image/contents/ui/PrismScene.js" as Prism
 
 // Shown by ksplashqml between signing in and the desktop.
 //
@@ -32,6 +32,7 @@ Item {
     // By stage 6 Plasma has drawn the desktop, so the splash clears early and
     // the last step lands on the desktop instead of a hard cut.
     readonly property int readyStage: 6
+    readonly property string scene: Prism.period(new Date().getHours())
     readonly property string wallpaper: "/usr/share/wallpapers/WildOS/contents/images/3840x2160.jpg"
     readonly property bool booting: handoff.status === Loader.Ready && handoff.item.active
     // Stays set once the animation has played, so the frame it ends on (the
@@ -78,7 +79,7 @@ Item {
     readonly property int photoDecodeWidth: Math.ceil(1.18 * Math.max(width * dpr, height * dpr * 16 / 9))
 
     function reveal() {
-        if ((stage < readyStage && !stagesStalled) || booting || fadeOut.running || content.opacity <= 0)
+        if (!complete || (stage < readyStage && !stagesStalled && (!live || played)) || booting || fadeOut.running || content.opacity <= 0)
             return;
         if (played) {
             // The desktop is showing through: nothing left to uncover. Until
@@ -130,7 +131,9 @@ Item {
     }
 
     onStageChanged: reveal()
-    onLiveChanged: reveal()
+    onLiveChanged: if (complete) reveal()
+    property bool complete: false
+    Component.onCompleted: { complete = true; reveal(); }
     onBootingChanged: {
         if (booting) {
             played = true;
@@ -186,7 +189,7 @@ Item {
 
             Rectangle {
                 anchors.fill: parent
-                color: "#000000"
+                color: "#10182b"
             }
 
             Image {
@@ -201,7 +204,10 @@ Item {
                 height: implicitHeight * coverScale
                 x: (root.width - width) / 2
                 y: (root.height - height) * (root.played ? 0.5 : 0.45)
-                source: "file://" + root.wallpaper
+                property bool useDefault: false
+                source: useDefault || bootMarker.status === Image.Ready ? "file://" + root.wallpaper
+                    : "file:///usr/share/wallpapers/PrismCity/" + root.scene + "-clear-4K.png"
+                onStatusChanged: if (status === Image.Error) useDefault = true
                 sourceSize.width: root.photoDecodeWidth
                 // After the sign-in screen it must be there at once, as that
                 // screen's photo carries on. Straight after boot the start-up
@@ -218,49 +224,13 @@ Item {
                 color: Qt.rgba(15 / 255, 17 / 255, 21 / 255, 0.22)
             }
 
-            // After the sign-in screen, "Welcome" under the Updates icon's
-            // Orbit ring until the desktop is there, so the wait looks like
-            // the rest of Wild OS. Not after a boot, where the start-up
-            // animation is the wait. It fades with the photo.
-            Column {
-                id: welcome
-
-                anchors.centerIn: parent
-                spacing: 20
-                visible: !root.played && !root.booting && bootMarker.status !== Image.Ready
-                opacity: 0
-
-                NumberAnimation on opacity {
-                    running: welcome.visible
-                    from: 0
-                    to: 1
-                    duration: UI.Style.motionSlow
-                    easing: UI.Style.easeOut
-                }
-
-                UI.UpdateOrbit {
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    width: 44
-                    height: 44
-                    color: UI.Style.inkOnWallpaper
-                    stage: "checking"
-                    running: welcome.visible
-                }
-
-                UI.Label {
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    text: qsTr("Welcome")
-                    size: 28
-                    color: UI.Style.inkOnWallpaper
-                }
-            }
         }
 
         // Installed with the sign-in screen by the same package.
         Loader {
             id: handoff
             anchors.fill: parent
-            Component.onCompleted: setSource("file:///usr/share/sddm/themes/wildos/components/BootHandoff.qml", {
+            Component.onCompleted: if (bootMarker.status === Image.Ready) setSource("file:///usr/share/sddm/themes/wildos/components/BootHandoff.qml", {
                 marker: "file:///run/wildos/boot-handoff-session.png",
                 photoSource: photo.source,
                 photoItem: photo,
@@ -297,13 +267,13 @@ Item {
     SequentialAnimation {
         id: fadeOut
         PauseAnimation {
-            duration: 300
+            duration: root.played ? 300 : 0
         }
         NumberAnimation {
             target: content
             property: "opacity"
             to: 0
-            duration: 450
+            duration: root.played ? 450 : Math.min(140, Kirigami.Units.longDuration)
             easing.type: Easing.BezierSpline; easing.bezierCurve: [0.22, 1, 0.3, 1, 1, 1]
         }
     }

@@ -36,6 +36,7 @@ Depends:
  plymouth-label,
  libglib2.0-bin,
  python3-gi,
+ python3-pil,
  sddm,
  qt-style-kvantum,
  kwin-wayland,

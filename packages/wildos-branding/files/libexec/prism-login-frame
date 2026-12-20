@@ -1,0 +1,50 @@
+#!/usr/bin/python3 -I
+"""Paint the public login background once while Wayland takes over the VT."""
+import array
+import fcntl
+import os
+from pathlib import Path
+import time
+
+
+def active():
+    vt = os.getenv("XDG_VTNR", "")
+    return (os.getenv("XDG_SESSION_TYPE") == "wayland"
+            and os.getenv("XDG_SEAT") == "seat0" and vt.isdecimal()
+            and Path("/sys/class/tty/tty0/active").read_text().strip() == "tty" + vt)
+
+
+def paint():
+    if not active() or Path("/run/wildos/boot-handoff-session.png").exists():
+        return
+    fb = Path("/sys/class/graphics/fb0")
+    width, height = map(int, (fb / "virtual_size").read_text().split(","))
+    if not (640 <= width <= 5120 and 480 <= height <= 2880
+            and int((fb / "stride").read_text()) == width * 4):
+        return
+    from PIL import Image, ImageOps
+    hour = time.localtime().tm_hour
+    scene = next(name for end, name in ((5, "night"), (7, "sunrise"), (11, "morning"),
+                 (17, "day"), (19, "sunset"), (21, "dusk"), (24, "night")) if hour < end)
+    with Image.open(f"/usr/share/wallpapers/PrismCity/{scene}-clear-4K.png") as photo:
+        frame = ImageOps.fit(photo, (width, height), method=Image.Resampling.BILINEAR,
+                             centering=(0.5, 0.45)).convert("RGB")
+    frame = Image.blend(frame, Image.new("RGB", frame.size, (15, 17, 21)), 0.22)
+    pixels = frame.tobytes("raw", "BGRX")
+    with os.fdopen(os.open("/dev/fb0", os.O_WRONLY), "wb", buffering=0) as device:
+        # FBIOGET_VSCREENINFO. Never change modes or copy any screen contents.
+        v = array.array("I", [0] * 40)
+        fcntl.ioctl(device, 0x4600, v)
+        if (list(v[:8]) != [width, height, width, height, 0, 0, 32, 0]
+                or list(v[8:17]) != [16, 8, 0, 8, 8, 0, 0, 8, 0] or not active()):
+            return
+        if device.write(pixels) == len(pixels):
+            print(f"Prism login background {scene} {width}x{height}")
+
+
+if __name__ == "__main__":
+    try:
+        paint()
+    except (OSError, ValueError, ImportError):
+        # Some graphics drivers don't expose a writable console framebuffer.
+        pass
