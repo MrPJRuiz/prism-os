@@ -8,6 +8,7 @@ wildos-desktop
 # Kernel and firmware. dracut is listed explicitly so apt never falls back to
 # initramfs-tools, which Kicksecure's boot setup does not support.
 linux-image-amd64
+dkms
 dracut
 amd64-microcode
 intel-microcode

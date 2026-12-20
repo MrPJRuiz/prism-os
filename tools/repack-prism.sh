@@ -5,6 +5,10 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 echo '3a67fbb813b1ff82eb04f2479417db6938d18de6986af61223cc10ea80347d17  out/wildos-amd64.iso' | sha256sum -c -
 (cd out/prism-build && sha256sum -c SHA256SUMS)
+if [[ ! -f out/dkms-3.5.1.tar.gz ]]; then
+    docker run --rm -v "$PWD/build":/build:ro -v "$PWD/out":/out \
+        wildos-builder bash /build/prism-dkms.sh /out --fetch
+fi
 if [[ ${PRISM_NEXT:-0} == 1 ]]; then
     (cd out && sha256sum -c prism-plasma68.deb.sha256)
 fi

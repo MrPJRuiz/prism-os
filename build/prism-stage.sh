@@ -17,12 +17,15 @@ mount -o remount,ro,bind root/sys
 run_target() {
     chroot root /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin LANG=C.UTF-8 DEBIAN_FRONTEND=noninteractive "$@"
 }
+bash /src/build/prism-dkms.sh /out /work/debs
 for f in debs/*.deb p/libefi*.deb p/grub-common_*.deb p/grub2-common_*.deb; do
     case "$f" in *-dbgsym_*|*winmode-runtime_*) continue;; esac
     cp "$f" root/tmp/prism-debs/
 done
 run_target bash -ec 'dpkg --force-confnew --unpack /tmp/prism-debs/wildos-speech_*.deb && dpkg --force-confnew --auto-deconfigure --install /tmp/prism-debs/*.deb'
 run_target dpkg --configure --pending
+run_target dkms --version | grep -Fx dkms-3.5.1
+run_target apt-mark manual dkms
 if [[ ${PRISM_NEXT:-0} == 1 ]]; then
     # Let APT configure libc6:i386 before unpacking its reverse pre-dependencies.
     (cd /out/vulkan-pool && sha256sum -c /src/build/prism-next/vulkan.sha256)

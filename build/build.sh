@@ -2218,6 +2218,10 @@ ks_repacks() {
 }
 [ "$ks_online" = 0 ] || ks_repacks
 rm -rf "$KS_APT"
+if [ "$PACKAGES_ONLY" = 0 ]; then
+    bash "$SRC/build/prism-dkms.sh" "$OUT" --fetch
+    bash "$SRC/build/prism-dkms.sh" "$OUT" "$WORK/repo"
+fi
 (cd "$WORK/repo" && apt-ftparchive packages . > Packages)
 ls -1 "$WORK/repo"/*.deb
 # What the update repository publishes: the Wild OS packages and the Debian
@@ -2327,6 +2331,7 @@ fi
 # Every pinned and default app is really in the image, starts a program that
 # is there, and survives the installer removing the live-session packages.
 log "Checking the apps Prism OS comes with"
+chroot "$ROOTFS" dkms --version | grep -Fx dkms-3.5.1
 python3 "$SRC/tools/check-apps.py" --rootfs "$ROOTFS" --packages "$PACKAGES"
 
 # The installer adds exactly one GRUB integration package to the target. If the

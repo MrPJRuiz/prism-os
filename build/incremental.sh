@@ -32,7 +32,7 @@ SQUASH_LEVEL=${WILDOS_SQUASH_LEVEL:-6}
 inc_base_stamp() {
     (
         cd "$SRC/build"
-        find packages.list Dockerfile build.sh run-hooks.sh hooks keys patches -type f -print0 \
+        find packages.list Dockerfile build.sh prism-dkms.sh run-hooks.sh hooks keys patches -type f -print0 \
             | sort -z | xargs -0 sha256sum
         dpkg-query -W | sha256sum
     ) | sha256sum | cut -c1-16

@@ -42,6 +42,8 @@ PRISM_NEXT=1 bash tools/repack-prism.sh
 docker stop prism-68-build
 ```
 
+The image includes DKMS 3.5.1. Both ISO build paths use `build/prism-dkms.sh` to verify the upstream source archive and build the Debian package. To prepare an offline build, run `bash build/prism-dkms.sh out --fetch` on a connected machine with Python 3 and copy `out/dkms-3.5.1.tar.gz` into the offline build's `out` directory. The image contains no machine signing key. Driver setup uses the installed machine's key or generates one when needed.
+
 The package step checks the SDK versions, copies the compiled Prism components over the SDK desktop files and sets the ELF interpreter, library paths and Qt directories under /opt/prism68. The installer checks the package database and desktop versions before the ISO is produced. Do not set LD_LIBRARY_PATH globally. The installed user session selects KWin, Plasma Shell, KDED, PowerDevil and the Prism session host using systemd user drop-ins. The session environment prioritizes the new apps and shell data. Mesa, PipeWire and several helpers need compatibility links for paths compiled into the SDK. Debian uses separate multiarch paths.
 
 This is a development bridge. The runtime uses Arch SDK binaries and a private C library. Debian's installer, login infrastructure, startplasma and some services continue to use the Debian stack. Debian package queries still list the 6.3.6 base packages. Check the running session separately.
