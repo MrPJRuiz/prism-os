@@ -1,0 +1,12 @@
+# Touchpads scroll the way Windows' precision touchpads do, with the content
+# following the fingers. KDE's default is the opposite, which feels inverted
+# to anyone coming from Windows. KWin applies these to any touchpad that
+# has no setting of its own, so a change made in Settings still wins. Mice
+# keep the usual direction, as on Windows.
+[Libinput][Defaults][Touchpad]
+NaturalScroll=true
+
+# A white pointer with a dark edge, as on Windows. Settings > Accessibility >
+# Pointer colour changes it for your account.
+[Mouse]
+cursorTheme=Breeze_Light

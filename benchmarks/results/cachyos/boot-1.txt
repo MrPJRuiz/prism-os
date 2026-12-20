@@ -1,0 +1,44 @@
+Startup finished in 1.032s (firmware) + 5.247s (loader) + 872ms (kernel) + 1.195s (initrd) + 6.488s (userspace) = 14.836s 
+graphical.target reached after 6.488s in userspace.
+== seconds since kernel start (monotonic)
+plasmashell 9.761520
+workspace_ready 10.277512
+splash_end 11.173089
+shell_start plasmashell 9.04
+graphical_target 8.556215
+== critical chain
+The time when unit became active or started is printed after the "@" character.
+The time the unit took to start is printed after the "+" character.
+
+graphical.target @6.488s
+└─plasmalogin.service @6.471s +15ms
+  └─drm-module-load.target @6.470s
+    └─plymouth-quit.service @1.689s +4.777s
+      └─systemd-user-sessions.service @1.679s +8ms
+        └─network.target @1.678s
+          └─NetworkManager.service @1.544s +133ms
+            └─basic.target @1.543s
+              └─dbus-broker.service @1.518s +25ms
+                └─dbus.socket @1.515s +31us
+                  └─sysinit.target @1.514s
+                    └─plymouth-read-write.service @1.238s +276ms
+                      └─local-fs.target @1.235s
+                        └─boot.mount @1.215s +20ms
+                          └─systemd-fsck@dev-disk-by\x2duuid-5C8A\x2d6557.service @471ms +57ms
+                            └─dev-disk-by\x2duuid-5C8A\x2d6557.device
+== blame
+4.779s plymouth-quit-wait.service
+4.777s plymouth-quit.service
+1.572s sys-devices-pci0000:00-0000:00:05.0-virtio3-virtio\x2dports-vport3p1.device
+1.572s dev-vport3p1.device
+1.571s dev-virtio\x2dports-org.qemu.guest_agent.0.device
+1.562s dev-vda1.device
+1.562s dev-disk-by\x2duuid-5C8A\x2d6557.device
+1.562s dev-disk-by\x2ddesignator-esp.device
+1.562s dev-disk-by\x2ddiskseq-1\x2dpart1.device
+1.562s dev-disk-by\x2dpath-pci\x2d0000:00:01.0\x2dpart-by\x2dpartuuid-dfbc619d\x2d4847\x2d4afb\x2d808e\x2d31d97cc76514.device
+1.562s dev-disk-by\x2dpath-pci\x2d0000:00:01.0\x2dpart1.device
+1.562s dev-disk-by\x2dpath-pci\x2d0000:00:01.0\x2dpart-by\x2duuid-5C8A\x2d6557.device
+1.562s dev-disk-by\x2dpartuuid-dfbc619d\x2d4847\x2d4afb\x2d808e\x2d31d97cc76514.device
+1.562s dev-disk-by\x2dpath-virtio\x2dpci\x2d0000:00:01.0\x2dpart1.device
+1.562s dev-disk-by\x2dpath-pci\x2d0000:00:01.0\x2dpart-by\x2dpartnum-1.device

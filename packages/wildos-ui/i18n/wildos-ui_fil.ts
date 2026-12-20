@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="fil">
+    <context>
+        <name>ComboBox</name>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>LayoutChooser</name>
+        <message>
+            <source>Main and side</source>
+            <translation>Pangunahin at gilid</translation>
+        </message>
+        <message>
+            <source>Columns</source>
+            <translation>Mga column</translation>
+        </message>
+        <message>
+            <source>Centre focus</source>
+            <translation>Pokus sa gitna</translation>
+        </message>
+        <message>
+            <source>Stacked</source>
+            <translation>Nakasalansan</translation>
+        </message>
+        <message>
+            <source>One at a time</source>
+            <translation>Isa-isa</translation>
+        </message>
+        <message>
+            <source>Grid</source>
+            <translation>Grid</translation>
+        </message>
+        <message>
+            <source>Arrange by hand</source>
+            <translation>Ayusin nang mano-mano</translation>
+        </message>
+        <message>
+            <source>Scrolling strip</source>
+            <translation>Scrolling strip</translation>
+        </message>
+    </context>
+    <context>
+        <name>PrintDialog</name>
+        <message>
+            <source>Print</source>
+            <translation>I-print</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation>Printer</translation>
+        </message>
+        <message>
+            <source>Copies</source>
+            <translation>Mga kopya</translation>
+        </message>
+        <message>
+            <source>Portrait</source>
+            <translation>Portrait</translation>
+        </message>
+        <message>
+            <source>Landscape</source>
+            <translation>Landscape</translation>
+        </message>
+        <message>
+            <source>Orientation</source>
+            <translation>Orientation</translation>
+        </message>
+        <message>
+            <source>All pages</source>
+            <translation>Lahat ng pahina</translation>
+        </message>
+        <message>
+            <source>Custom range</source>
+            <translation>Custom na range</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Mga Pahina</translation>
+        </message>
+        <message>
+            <source>For example 1-3, 5</source>
+            <translation>Halimbawa 1-3, 5</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Kulay</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>Itim at puti</translation>
+        </message>
+        <message>
+            <source>Colour mode</source>
+            <translation>Color mode</translation>
+        </message>
+        <message>
+            <source>Paper size</source>
+            <translation>Laki ng papel</translation>
+        </message>
+        <message>
+            <source>Print on one side</source>
+            <translation>I-print sa isang panig</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on long edge</source>
+            <translation>Magkabilang panig, i-flip sa mahabang gilid</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on short edge</source>
+            <translation>Magkabilang panig, i-flip sa maikling gilid</translation>
+        </message>
+        <message>
+            <source>Print on both sides</source>
+            <translation>I-print sa magkabilang panig</translation>
+        </message>
+        <message>
+            <source>More settings</source>
+            <translation>Higit pang setting</translation>
+        </message>
+        <message>
+            <source>Previous page</source>
+            <translation>Nakaraang pahina</translation>
+        </message>
+        <message>
+            <source>Next page</source>
+            <translation>Susunod na pahina</translation>
+        </message>
+        <message>
+            <source>Save as PDF</source>
+            <translation>I-save bilang PDF</translation>
+        </message>
+        <message>
+            <source>This document has 1 page.</source>
+            <translation>May 1 pahina ang dokumentong ito.</translation>
+        </message>
+        <message>
+            <source>Type page numbers from 1 to %1, like 1-3, 5</source>
+            <translation>I-type ang mga numero ng pahina mula 1 hanggang %1, gaya ng 1-3, 5</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 sa %2</translation>
+        </message>
+        <message>
+            <source>1 page</source>
+            <translation>1 pahina</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n pages</source>
+            <translation>
+                <numerusform>%n pahina</numerusform>
+                <numerusform>%n pahina</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 sheet of paper</source>
+            <translation>1 sheet ng papel</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n sheets of paper</source>
+            <translation>
+                <numerusform>%n sheet ng papel</numerusform>
+                <numerusform>%n sheet ng papel</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Document</source>
+            <translation>Dokumento</translation>
+        </message>
+        <message>
+            <source>PDF document (*.pdf)</source>
+            <translation>PDF na dokumento (*.pdf)</translation>
+        </message>
+        <message>
+            <source>More sizes</source>
+            <translation>Higit pang laki</translation>
+        </message>
+        <message>
+            <source>Current page</source>
+            <translation>Kasalukuyang pahina</translation>
+        </message>
+        <message>
+            <source>Selection</source>
+            <translation>Pinili</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchField</name>
+        <message>
+            <source>Clear</source>
+            <translation>I-clear</translation>
+        </message>
+    </context>
+    <context>
+        <name>ShortcutKeys</name>
+        <message>
+            <source>Shortcut: %1</source>
+            <translation>Shortcut: %1</translation>
+        </message>
+        <message>
+            <source> plus </source>
+            <translation> plus </translation>
+        </message>
+    </context>
+    <context>
+        <name>Style</name>
+        <message>
+            <source>Glacier</source>
+            <translation>Glacier</translation>
+        </message>
+        <message>
+            <source>Sea glass</source>
+            <translation>Sea glass</translation>
+        </message>
+        <message>
+            <source>Moss</source>
+            <translation>Moss</translation>
+        </message>
+        <message>
+            <source>Sand</source>
+            <translation>Sand</translation>
+        </message>
+        <message>
+            <source>Dusk</source>
+            <translation>Dusk</translation>
+        </message>
+        <message>
+            <source>Heather</source>
+            <translation>Heather</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabBar</name>
+        <message>
+            <source>New tab (Ctrl+T)</source>
+            <translation>Bagong tab (Ctrl+T)</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabButton</name>
+        <message>
+            <source>Close tab</source>
+            <translation>Isara ang tab</translation>
+        </message>
+    </context>
+    <context>
+        <name>TextField</name>
+        <message>
+            <source>Hide password</source>
+            <translation>Itago ang password</translation>
+        </message>
+        <message>
+            <source>Show password</source>
+            <translation>Ipakita ang password</translation>
+        </message>
+    </context>
+    <context>
+        <name>TextMenu</name>
+        <message>
+            <source>Undo</source>
+            <translation>I-undo</translation>
+        </message>
+        <message>
+            <source>Cut</source>
+            <translation>I-cut</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Kopyahin</translation>
+        </message>
+        <message>
+            <source>Paste</source>
+            <translation>I-paste</translation>
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation>Piliin lahat</translation>
+        </message>
+        <message>
+            <source>Emoji</source>
+            <translation>Emoji</translation>
+        </message>
+        <message>
+            <source>Paste as plain text</source>
+            <translation>I-paste bilang plain text</translation>
+        </message>
+    </context>
+    <context>
+        <name>TitleBar</name>
+        <message>
+            <source>Back</source>
+            <translation>Bumalik</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowButton</name>
+        <message>
+            <source>Minimise</source>
+            <translation>I-minimize</translation>
+        </message>
+        <message>
+            <source>Maximise</source>
+            <translation>I-maximize</translation>
+        </message>
+        <message>
+            <source>Restore</source>
+            <translation>I-restore</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Isara</translation>
+        </message>
+    </context>
+</TS>

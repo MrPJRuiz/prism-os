@@ -1,0 +1,22 @@
+{
+    "id": "orchard",
+    "name": "Orchard",
+    "order": 2,
+    "default": false,
+    "description": "Bright, soft and clean. For daytime and creative work.",
+    "mode": "light",
+    "accent": {
+        "name": "Sky",
+        "colour": "#1f7aec"
+    },
+    "textOnAccent": "#0b1020",
+    "accentText": "#0f55ad",
+    "glass": {
+        "colour": "#f3f3f3",
+        "alpha": 0.96
+    },
+    "taskbarGlass": {"colour": "#eeeeee", "alpha": 0.94},
+    "wallpaper": "/usr/share/wallpapers/WildOS-golden-haze",
+    "underglow": false,
+    "desktopTheme": "wildos-light"
+}

@@ -1,0 +1,513 @@
+wildos-mail (0.2.53) trixie; urgency=medium
+
+  * The last update card at the foot of Mail's folders lines up with the
+    bottom of the message list, as Tasks' card does, and keeps its hover over
+    its words as well as its icon.
+  * Working offline, the card says so, and a click goes back online instead of
+    looking like it checks. Offline with no network it is only a note.
+  * The folder, contact and task columns sit as far from the app bar as from
+    the list beside them, so a highlighted row lines up with the ribbon.
+  * Sync, Send and receive and the sync cards share one sync icon, two arrows
+    in a circle as Outlook draws it, in place of the old refresh arrow whose
+    tip was bent the wrong way. The repeat loop stays for repeating tasks.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 12:41:32 +0000
+
+wildos-mail (0.2.52) trixie; urgency=medium
+
+  * Translations for the newest strings.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 11:46:48 +0000
+
+wildos-mail (0.2.51) trixie; urgency=medium
+
+  * Print's Paper size lists the everyday sizes first (A4, Letter, Legal, A3,
+    A5, B5, Executive, Envelope DL, Envelope #10, Tabloid and the printer's
+    own default), with the printer's other sizes under More sizes, as on
+    Windows.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 10:14:19 +0000
+
+wildos-mail (0.2.50) trixie; urgency=medium
+
+  * Print shows a live preview of the message or calendar beside the
+    choices, as on Windows 11, and a message can be printed in part with
+    a page range like 1-3, 5 (#308).
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 09:47:09 +0000
+
+wildos-mail (0.2.49) trixie; urgency=medium
+
+  * Mail no longer closes when a website it asks for a picture or a
+    sender's logo keeps redirecting, or redirects from a secure address
+    to an insecure one. Qt 6.8 wrote the end of that answer into a reply
+    it had already deleted over HTTP/2, so those requests now use
+    HTTP/1.1.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 09:45:15 +0000
+
+wildos-mail (0.2.48) trixie; urgency=medium
+
+  * Mail's "Updated" line at the foot of the folder pane sits in the same
+    card as Tasks' sync note, on one line with a sync icon, and still
+    checks for new mail when clicked.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 09:37:37 +0000
+
+wildos-mail (0.2.47) trixie; urgency=medium
+
+  * Dates and times follow the formats chosen in Settings at once,
+    including in the calendar's date pickers, the custom date filter, the
+    Outbox's send time and read receipts, which also take the 12 or
+    24-hour clock chosen in Settings.
+  * Calendar starts the week on the regional format's first day until one
+    is chosen in its settings, and every small month picker follows that
+    choice; This week in search starts on the same day.
+  * People, address books, task lists and task titles sort in the order
+    of the regional format chosen in Settings.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 18 Dec 2026 14:58:21 +0000
+
+wildos-mail (0.2.46) trixie; urgency=medium
+
+  * The newest strings are translated into all 43 languages.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 18 Dec 2026 14:51:36 +0000
+
+wildos-mail (0.2.45) trixie; urgency=medium
+
+  * Mail shows its icon in the taskbar's corner while it runs, out on the
+    taskbar while it checks mail with its window closed, with Open Mail,
+    Work offline and Quit Mail in its menu. Quit Mail ends it until Mail is
+    opened again or the next sign-in.
+  * Work offline, on the new Send / Receive tab of Mail, Calendar, People
+    and Tasks and in the tray icon's menu, stops every connection they make,
+    evolution-data-server's calendar and contact syncing included, until it
+    is turned off. What is sent waits in the Outbox. It is kept across
+    restarts.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 18 Dec 2026 13:43:03 +0000
+
+wildos-mail (0.2.44) trixie; urgency=medium
+
+  * Sync in Mail, Calendar, People and Tasks turns with the Updates orbit,
+    the ring the taskbar's Updates icon draws, and closes into a tick for
+    a moment when the sync finishes.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 18 Dec 2026 12:58:53 +0000
+
+wildos-mail (0.2.43) trixie; urgency=medium
+
+  * Selected text in a subject, a recipient and a message's source shows
+    clearly in dark mode and stays readable.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 17 Dec 2026 19:22:59 +0000
+
+wildos-mail (0.2.42) trixie; urgency=medium
+
+  * Mail, Calendar, People and Tasks share one look in light mode: white
+    panes on the grey window, the same side column on every page, and a
+    white new message that stands out from the window around it.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 17 Dec 2026 16:30:00 +0000
+
+wildos-mail (0.2.41) trixie; urgency=medium
+
+  * The ribbon in Calendar, People and Tasks is the same colour as Mail's.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 17 Dec 2026 15:10:00 +0000
+
+wildos-mail (0.2.40) trixie; urgency=medium
+
+  * Tasks names its Sync button too, like Mail, Calendar and People.
+  * Sync in Calendar, People and Tasks is greyed out when there is no
+    account there to sync, and says so when pointed at, instead of
+    spinning with nothing to check.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 17 Dec 2026 12:02:13 +0000
+
+wildos-mail (0.2.39) trixie; urgency=medium
+
+  * Calendar and People name their Sync button too, as Mail does, so the
+    button to check for changes reads the same in every part of the app.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 17 Dec 2026 11:30:00 +0000
+
+wildos-mail (0.2.38) trixie; urgency=medium
+
+  * Sync is always on the ribbon, whatever the window's width or the
+    language: the less used commands fold to icons first instead of
+    pushing it off the end. Clicking "Updated ... ago" checks for mail too,
+    and Ctrl+M and F9 check as F5 does.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 17 Dec 2026 10:13:56 +0000
+
+wildos-mail (0.2.37) trixie; urgency=medium
+
+  * Conversations group replies properly, open in the list and stack in
+    the reading pane; Reply opens right in the reading pane.
+  * The Inbox can be split into Focused and Other (off by default), and
+    message text search is instant from a local index.
+  * Designed mail in dark mode opens dark and readable, as in Outlook.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 16 Dec 2026 12:08:11 +0000
+
+wildos-mail (0.2.36) trixie; urgency=medium
+
+  * Opening a message no longer flashes the reading pane; newsletters
+    keep their fonts and sharp pictures; pictures can always show for a
+    sender; Unsubscribe link.
+  * The message list looks and works more like Outlook, big folders no
+    longer stall, new mail arrives sooner and sync problems show.
+  * Drafts keep what you typed; Mail opens instantly after closing; read
+    other mail while replying; resizable panes; search suggestions.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 16 Dec 2026 11:30:06 +0000
+
+wildos-mail (0.2.35) trixie; urgency=medium
+
+  * The names under Mail, Calendar, People and Tasks in the rail on the
+    left shrink to fit their button instead of running into the next
+    panel, as Contactpersonen did in Dutch. Dutch now says Contacten there.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 14 Dec 2026 10:30:00 +0000
+
+wildos-mail (0.2.34) trixie; urgency=medium
+
+  * The compose menu draws its shadow directly instead of keeping blurred
+    copies in graphics memory. It looks the same.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 10 Dec 2026 18:00:00 +0000
+
+wildos-mail (0.2.33) trixie; urgency=medium
+
+  * Calendar reminders stay out of memory on PCs with no calendar account
+    and no reminders set. Adding an event, task or calendar starts them
+    straight away, so no reminder is missed.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 10 Dec 2026 12:30:00 +0000
+
+wildos-mail (0.2.32) trixie; urgency=medium
+
+  * A draft can be written in again: double-click it in Drafts, or choose
+    Edit draft on the bar that says it has not been sent. Its people,
+    words, pictures and attachments come back, and saving or sending it
+    replaces the old draft.
+  * Selecting text in a message by dragging past the top or bottom of the
+    reading pane scrolls it, as on Windows.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 08 Dec 2026 16:00:55 +0000
+
+wildos-mail (0.2.31) trixie; urgency=medium
+
+  * Other programs on this PC, such as an assistant, can read and search
+    mail, send it, and see and change events, contacts and tasks without
+    Mail's window open (org.wildos.Mail.Data on the session bus).
+  * Calendar's own copy for these questions never moves the days the
+    Calendar window is showing.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 07 Dec 2026 19:23:15 +0000
+
+wildos-mail (0.2.30) trixie; urgency=medium
+
+  * Mail shows the folders and the mail kept on this PC the moment it opens,
+    instead of waiting for the first sync with the server.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 13:23:25 +0000
+
+wildos-mail (0.2.29) trixie; urgency=medium
+
+  * List, compose and settings animations keep pace with the rest of the
+    system's animation speed.
+  * Dialog buttons follow Windows 11's order, with Cancel last.
+  * Mail fits half a small screen: the folder pane folds behind a menu button, the ribbon shows its icons, and a narrow window shows the list or the open message, with a back arrow to the list. Calendar folds its small month away and picks its view from one button.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 18:00:00 +0000
+
+wildos-mail (0.2.28) trixie; urgency=medium
+
+  * Bullets and numbering go on the line the cursor is on, or the lines
+    selected, instead of every line of a reply, draft or pasted text.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 10:30:00 +0000
+
+wildos-mail (0.2.27) trixie; urgency=medium
+
+  * Reply and message windows no longer vanish a few seconds after they
+    open: nothing held on to them, so they were cleared away as unused.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 03 Dec 2026 20:38:08 +0000
+
+wildos-mail (0.2.26) trixie; urgency=medium
+
+  * The message being written uses the full width of the pane or window
+    instead of wrapping two thirds of the way across.
+  * Bullets, numbering and the other formatting buttons work on the line
+    or selection the cursor is in, never on stale positions.
+  * A reply nobody wrote in is no longer saved to Drafts, and a draft
+    still being saved when a reply window sends is deleted when it lands.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 03 Dec 2026 20:22:48 +0000
+
+wildos-mail (0.2.25) trixie; urgency=medium
+
+  * Mail's page in the Store has a description and screenshots.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 03 Dec 2026 19:44:32 +0000
+
+wildos-mail (0.2.24) trixie; urgency=medium
+
+  * A message being written can pop out into a window of its own, and
+    replying from an opened message writes the reply in its own window
+    instead of the main one, so the message stays on screen.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 03 Dec 2026 19:30:48 +0000
+
+wildos-mail (0.2.23) trixie; urgency=medium
+
+  * Mail opens again. The last update stopped its window from loading.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 03 Dec 2026 16:20:00 +0000
+
+wildos-mail (0.2.22) trixie; urgency=medium
+
+  * The rule editor and quick steps windows are wide enough for their
+    contents in every language, instead of spilling past their edge.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 03 Dec 2026 15:10:00 +0000
+
+wildos-mail (0.2.21) trixie; urgency=medium
+
+  * Sort any folder by date, sender, subject, size, flagged or unread, and
+    each folder remembers its own order.
+  * Pointing at a message shows quick buttons (Archive, Delete, Flag, Read
+    by default), chosen in Settings.
+  * Categories: coloured labels on messages and events, set from the
+    right-click menu, shown in the list and kept on the mail server.
+  * Settings has a Layout page: reading pane on the right, at the bottom or
+    hidden, Roomy, Cosy or Compact rows, text size, undo send, quick
+    actions, and a light or dark theme for Mail alone.
+  * A deleted, archived or moved message goes at once and the rest close
+    the gap quickly, with nothing left behind on screen.
+  * Sweep clears out a sender's mail now or from now on, Block sender and
+    Never block sender keep Junk email lists, and follow-up flags carry a
+    date that shows the message in Tasks.
+  * Snooze and flags can be set to any date and time from a small card
+    beside the menu.
+  * Quick steps run several actions in one click, including categorise and
+    move, and rules can look at message text, size and date.
+  * Any folder can go in Favourites, folders can have subfolders and be
+    moved, and a message can be dragged onto Calendar or Tasks.
+  * View message source shows a message's headers and raw text.
+  * New messages suggest people as you type, can go from extra addresses,
+    and have a formatting bar with fonts, colours, lists, pictures, tables,
+    emoji and templates.
+  * Schedule send, undo send, importance, read and delivery receipts, and a
+    Reply to field. A message stopped while another is being written waits
+    in Drafts.
+  * Search looks inside messages, marks the words found, and narrows by
+    sender, date, folder, attachments, unread and flagged, in Deleted items
+    and Junk and on the server too.
+  * Events have a meeting link with a Join button, a category, their own
+    time zone and attachments; Calendar has an Agenda view, a second time
+    zone and printing; invitations can be forwarded or answered with a new
+    time.
+  * People can email a whole group, set a contact's photo and link
+    duplicate contacts.
+  * Settings > Layout chooses when a message counts as read and what opens
+    after deleting or archiving, as in Outlook.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 03 Dec 2026 19:00:00 +0000
+
+wildos-mail (0.2.20) trixie; urgency=medium
+
+  * Mail kept on this PC shows straight away, without waiting for accounts
+    to connect and download.
+  * How far back each account keeps mail on this PC is an Outlook-style
+    slider, from 3 days to all mail.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 03 Dec 2026 15:30:00 +0000
+
+wildos-mail (0.2.19) trixie; urgency=medium
+
+  * Mail no longer crashes a few seconds after opening while a large
+    mailbox syncs, and the message list redraws only the rows that
+    changed.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 03 Dec 2026 10:40:00 +0000
+
+wildos-mail (0.2.18) trixie; urgency=medium
+
+  * Animations use one ease out and settle on their target without
+    overshooting or springing back.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 13:18:44 +0000
+
+wildos-mail (0.2.17) trixie; urgency=medium
+
+  * The loading screen no longer repeats a privacy promise.
+  * The folder pane no longer has the trackers blocked card, People no
+    longer has the Kept on this PC card, and the first screen no longer
+    repeats where mail is kept.
+  * Search results no longer end with Searched on this PC.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 13:28:07 +0000
+
+wildos-mail (0.2.16) trixie; urgency=medium
+
+  * Text in a message can be chosen with the mouse (drag, double-click for
+    a word, three clicks for a line) and copied with Ctrl+C or the menu's
+    Copy; Ctrl+A and the menu choose all of it.
+  * Clicking a new mail notification in the notification list opens the
+    message, also after its pop-up timed out or Mail's window opened since,
+    and Mail's window comes to the front.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 20:53:44 +0000
+
+wildos-mail (0.2.15) trixie; urgency=medium
+
+  * Opening a message from a new mail notification shows Mail's window.
+    It used to open where it couldn't be seen, and Mail then wouldn't open
+    from Start until the next sign-in.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 17:46:01 +0000
+
+wildos-mail (0.2.14) trixie; urgency=medium
+
+  * In light mode a hover highlight fades in cleanly, without a grey
+    flicker as it starts.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 26 Nov 2026 10:24:59 +0000
+
+wildos-mail (0.2.13) trixie; urgency=medium
+
+  * Moving the pointer along a list or menu lights one row at a time; the
+    row it leaves clears at once instead of fading out beside the next.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 23 Nov 2026 15:52:08 +0000
+
+wildos-mail (0.2.12) trixie; urgency=medium
+
+  * Outlook.com, Hotmail and Microsoft 365 accounts sign in with Microsoft,
+    and bring their calendars, contacts and task lists with them.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 20 Nov 2026 09:09:38 +0000
+
+wildos-mail (0.2.11) trixie; urgency=medium
+
+  * Now also in Bengali, Bulgarian, Catalan, Croatian, Danish, Estonian,
+    Filipino, Finnish, Latvian, Lithuanian, Malay, Marathi, Norwegian,
+    Serbian, Slovak, Slovenian, Tamil, Telugu and Thai.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 20 Nov 2026 02:00:00 +0000
+
+wildos-mail (0.2.10) trixie; urgency=medium
+
+  * Now also in Arabic, Chinese (Simplified and Traditional), Czech, Greek,
+    Hindi, Hungarian, Indonesian, Japanese, Korean, Brazilian Portuguese,
+    Romanian, Russian, Swedish, Turkish, Ukrainian and Vietnamese.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 19 Nov 2026 20:00:00 +0000
+
+wildos-mail (0.2.9) trixie; urgency=medium
+
+  * Now also in Dutch, German, Spanish, Italian, Portuguese and Polish:
+    the display language chosen in Settings > Time and language applies
+    to this app.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 19 Nov 2026 14:00:00 +0000
+
+wildos-mail (0.2.8) trixie; urgency=medium
+
+  * Calendar accounts (iCloud, Fastmail, Nextcloud and other CalDAV
+    servers) list their calendars straight after being added, instead of
+    only after the next sign-in.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 15 Nov 2026 21:50:00 +0000
+
+wildos-mail (0.2.7) trixie; urgency=medium
+
+  * The eye button on password boxes shows the password again.
+  * French: clearer wording when a calendar account is added or removed.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 15 Nov 2026 21:15:00 +0000
+
+wildos-mail (0.2.6) trixie; urgency=medium
+
+  * Translatable, and in French: the display language chosen in
+    Settings > Time and language now applies to this app.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 15 Nov 2026 00:15:00 +0000
+
+wildos-mail (0.2.5) trixie; urgency=medium
+
+  * Every text box in Mail has the right-click menu with Cut, Copy,
+    Paste and Select all: the subject, the message and the recipients,
+    signatures, event and contact notes, and task titles, steps and
+    notes. The Menu key and Shift+F10 open it too. Opening it in an
+    account's name boxes no longer saves and closes the box early.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 14 Nov 2026 08:54:22 +0000
+
+wildos-mail (0.2.4) trixie; urgency=medium
+
+  * Report a problem on the Help tab opens Report a problem with Mail chosen,
+    or Calendar in Calendar.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 12 Nov 2026 00:10:00 +0000
+
+wildos-mail (0.2.3) trixie; urgency=medium
+
+  * No navy left: surfaces, glass, shadows and the logo tile use the
+    same neutral greys as the rest of Wild OS.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 11 Nov 2026 22:40:26 +0000
+
+wildos-mail (0.2.2) trixie; urgency=medium
+
+  * Times, the calendar's hours, working hours and the event time choices
+    follow the 12-hour or 24-hour clock chosen in Settings > Date and
+    time.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 11 Nov 2026 14:31:15 +0000
+
+wildos-mail (0.2.1) trixie; urgency=medium
+
+  * Calendar is a tab of Mail's window; Open in new window on the rail.
+  * Gmail accounts bring their calendar.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 09 Nov 2026 23:10:00 +0000
+
+wildos-mail (0.2.0) trixie; urgency=medium
+
+  * Calendar (wildos-calendar), on evolution-data-server's calendar service:
+    day, work week, week and month, events with people, repeats, reminders
+    and notes, Google, iCloud, CalDAV and web calendars, and reminders shown
+    as notifications from sign-in.
+  * Mail answers invitations: Accept, Maybe and Decline, with the day the
+    event is on beside them.
+  * Mail and Calendar share the app rail.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 09 Nov 2026 22:20:00 +0000
+
+wildos-mail (0.1.2) trixie; urgency=medium
+
+  * Camel's IMAP and SMTP modules come from evolution-data-server-camel-providers,
+    split out of Wild OS's rebuild of evolution-data-server, instead of copies
+    carried by Mail, so they get Debian's fixes.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 09 Nov 2026 21:10:00 +0000
+
+wildos-mail (0.1.1) trixie; urgency=medium
+
+  * Carry Camel's IMAP and SMTP modules, copied at build time from
+    evolution-data-server, which Wild OS doesn't install. Temporary until a
+    split evolution-data-server-camel-providers package exists.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 09 Nov 2026 20:40:00 +0000
+
+wildos-mail (0.1.0) trixie; urgency=medium
+
+  * Initial release.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 09 Nov 2026 18:00:00 +0000

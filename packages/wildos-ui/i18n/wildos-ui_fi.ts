@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="fi">
+    <context>
+        <name>ComboBox</name>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>LayoutChooser</name>
+        <message>
+            <source>Main and side</source>
+            <translation>Pääikkuna ja sivu</translation>
+        </message>
+        <message>
+            <source>Columns</source>
+            <translation>Sarakkeet</translation>
+        </message>
+        <message>
+            <source>Centre focus</source>
+            <translation>Keskitetty</translation>
+        </message>
+        <message>
+            <source>Stacked</source>
+            <translation>Allekkain</translation>
+        </message>
+        <message>
+            <source>One at a time</source>
+            <translation>Yksi kerrallaan</translation>
+        </message>
+        <message>
+            <source>Grid</source>
+            <translation>Ruudukko</translation>
+        </message>
+        <message>
+            <source>Arrange by hand</source>
+            <translation>Järjestä käsin</translation>
+        </message>
+        <message>
+            <source>Scrolling strip</source>
+            <translation>Vierivä nauha</translation>
+        </message>
+    </context>
+    <context>
+        <name>PrintDialog</name>
+        <message>
+            <source>Print</source>
+            <translation>Tulosta</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation>Tulostin</translation>
+        </message>
+        <message>
+            <source>Copies</source>
+            <translation>Kopiot</translation>
+        </message>
+        <message>
+            <source>Portrait</source>
+            <translation>Pysty</translation>
+        </message>
+        <message>
+            <source>Landscape</source>
+            <translation>Vaaka</translation>
+        </message>
+        <message>
+            <source>Orientation</source>
+            <translation>Suunta</translation>
+        </message>
+        <message>
+            <source>All pages</source>
+            <translation>Kaikki sivut</translation>
+        </message>
+        <message>
+            <source>Custom range</source>
+            <translation>Mukautettu alue</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Sivut</translation>
+        </message>
+        <message>
+            <source>For example 1-3, 5</source>
+            <translation>Esimerkiksi 1-3, 5</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Väri</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>Mustavalkoinen</translation>
+        </message>
+        <message>
+            <source>Colour mode</source>
+            <translation>Väritila</translation>
+        </message>
+        <message>
+            <source>Paper size</source>
+            <translation>Paperikoko</translation>
+        </message>
+        <message>
+            <source>Print on one side</source>
+            <translation>Tulosta yksipuolisena</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on long edge</source>
+            <translation>Molemmat puolet, käännä pitkän reunan suuntaan</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on short edge</source>
+            <translation>Molemmat puolet, käännä lyhyen reunan suuntaan</translation>
+        </message>
+        <message>
+            <source>Print on both sides</source>
+            <translation>Tulosta molemmille puolille</translation>
+        </message>
+        <message>
+            <source>More settings</source>
+            <translation>Lisää asetuksia</translation>
+        </message>
+        <message>
+            <source>Previous page</source>
+            <translation>Edellinen sivu</translation>
+        </message>
+        <message>
+            <source>Next page</source>
+            <translation>Seuraava sivu</translation>
+        </message>
+        <message>
+            <source>Save as PDF</source>
+            <translation>Tallenna PDF-tiedostona</translation>
+        </message>
+        <message>
+            <source>This document has 1 page.</source>
+            <translation>Tässä asiakirjassa on 1 sivu.</translation>
+        </message>
+        <message>
+            <source>Type page numbers from 1 to %1, like 1-3, 5</source>
+            <translation>Kirjoita sivunumerot väliltä 1-%1, esimerkiksi 1-3, 5</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 / %2</translation>
+        </message>
+        <message>
+            <source>1 page</source>
+            <translation>1 sivu</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n pages</source>
+            <translation>
+                <numerusform>%n sivu</numerusform>
+                <numerusform>%n sivua</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 sheet of paper</source>
+            <translation>1 paperiarkki</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n sheets of paper</source>
+            <translation>
+                <numerusform>%n paperiarkki</numerusform>
+                <numerusform>%n paperiarkkia</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Document</source>
+            <translation>Asiakirja</translation>
+        </message>
+        <message>
+            <source>PDF document (*.pdf)</source>
+            <translation>PDF-asiakirja (*.pdf)</translation>
+        </message>
+        <message>
+            <source>More sizes</source>
+            <translation>Lisää kokoja</translation>
+        </message>
+        <message>
+            <source>Current page</source>
+            <translation>Nykyinen sivu</translation>
+        </message>
+        <message>
+            <source>Selection</source>
+            <translation>Valinta</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchField</name>
+        <message>
+            <source>Clear</source>
+            <translation>Tyhjennä</translation>
+        </message>
+    </context>
+    <context>
+        <name>ShortcutKeys</name>
+        <message>
+            <source>Shortcut: %1</source>
+            <translation>Pikanäppäin: %1</translation>
+        </message>
+        <message>
+            <source> plus </source>
+            <translation> +</translation>
+        </message>
+    </context>
+    <context>
+        <name>Style</name>
+        <message>
+            <source>Glacier</source>
+            <translation>Jäätikkö</translation>
+        </message>
+        <message>
+            <source>Sea glass</source>
+            <translation>Merilasi</translation>
+        </message>
+        <message>
+            <source>Moss</source>
+            <translation>Sammal</translation>
+        </message>
+        <message>
+            <source>Sand</source>
+            <translation>Hiekka</translation>
+        </message>
+        <message>
+            <source>Dusk</source>
+            <translation>Hämärä</translation>
+        </message>
+        <message>
+            <source>Heather</source>
+            <translation>Kanerva</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabBar</name>
+        <message>
+            <source>New tab (Ctrl+T)</source>
+            <translation>Uusi välilehti (Ctrl+T)</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabButton</name>
+        <message>
+            <source>Close tab</source>
+            <translation>Sulje välilehti</translation>
+        </message>
+    </context>
+    <context>
+        <name>TextField</name>
+        <message>
+            <source>Hide password</source>
+            <translation>Piilota salasana</translation>
+        </message>
+        <message>
+            <source>Show password</source>
+            <translation>Näytä salasana</translation>
+        </message>
+    </context>
+    <context>
+        <name>TextMenu</name>
+        <message>
+            <source>Undo</source>
+            <translation>Kumoa</translation>
+        </message>
+        <message>
+            <source>Cut</source>
+            <translation>Leikkaa</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Kopioi</translation>
+        </message>
+        <message>
+            <source>Paste</source>
+            <translation>Liitä</translation>
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation>Valitse kaikki</translation>
+        </message>
+        <message>
+            <source>Emoji</source>
+            <translation>Emoji</translation>
+        </message>
+        <message>
+            <source>Paste as plain text</source>
+            <translation>Liitä pelkkänä tekstinä</translation>
+        </message>
+    </context>
+    <context>
+        <name>TitleBar</name>
+        <message>
+            <source>Back</source>
+            <translation>Takaisin</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowButton</name>
+        <message>
+            <source>Minimise</source>
+            <translation>Pienennä</translation>
+        </message>
+        <message>
+            <source>Maximise</source>
+            <translation>Suurenna</translation>
+        </message>
+        <message>
+            <source>Restore</source>
+            <translation>Palauta</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Sulje</translation>
+        </message>
+    </context>
+</TS>

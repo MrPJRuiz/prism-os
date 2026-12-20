@@ -1,0 +1,35 @@
+{
+    "id": "overclock",
+    "name": "Overclock",
+    "order": 4,
+    "default": false,
+    "description": "Black and neon green for gaming setups, with lighting that follows your accent.",
+    "mode": "dark",
+    "accent": {
+        "name": "Neon",
+        "colour": "#3dff7a"
+    },
+    "textOnAccent": "#06120a",
+    "accentText": "#8bffaf",
+    "glass": {
+        "colour": "#0e100f",
+        "alpha": 0.95
+    },
+    "panelGlass": {
+        "colour": "#141715",
+        "alpha": 0.96
+    },
+    "taskbarGlass": {
+        "colour": "#0a0c0b",
+        "alpha": 0.92
+    },
+    "wallpaper": "/usr/share/wallpapers/WildOS-warp",
+    "wallpaperPlugin": "org.wildos.warp",
+    "moreWallpapers": [
+        "/usr/share/wallpapers/WildOS-green-lines",
+        "/usr/share/wallpapers/WildOS-green-ribbons",
+        "/usr/share/wallpapers/WildOS-spectrum"
+    ],
+    "underglow": true,
+    "desktopTheme": "wildos-overclock"
+}

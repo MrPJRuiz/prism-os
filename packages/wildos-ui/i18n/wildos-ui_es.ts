@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="es">
+    <context>
+        <name>ComboBox</name>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>LayoutChooser</name>
+        <message>
+            <source>Main and side</source>
+            <translation>Principal y laterales</translation>
+        </message>
+        <message>
+            <source>Columns</source>
+            <translation>Columnas</translation>
+        </message>
+        <message>
+            <source>Centre focus</source>
+            <translation>Enfoque central</translation>
+        </message>
+        <message>
+            <source>Stacked</source>
+            <translation>Apiladas</translation>
+        </message>
+        <message>
+            <source>One at a time</source>
+            <translation>Una a la vez</translation>
+        </message>
+        <message>
+            <source>Grid</source>
+            <translation>Cuadrícula</translation>
+        </message>
+        <message>
+            <source>Arrange by hand</source>
+            <translation>Organizar a mano</translation>
+        </message>
+        <message>
+            <source>Scrolling strip</source>
+            <translation>Tira desplazable</translation>
+        </message>
+    </context>
+    <context>
+        <name>PrintDialog</name>
+        <message>
+            <source>Print</source>
+            <translation>Imprimir</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation>Impresora</translation>
+        </message>
+        <message>
+            <source>Copies</source>
+            <translation>Copias</translation>
+        </message>
+        <message>
+            <source>Portrait</source>
+            <translation>Vertical</translation>
+        </message>
+        <message>
+            <source>Landscape</source>
+            <translation>Horizontal</translation>
+        </message>
+        <message>
+            <source>Orientation</source>
+            <translation>Orientación</translation>
+        </message>
+        <message>
+            <source>All pages</source>
+            <translation>Todas las páginas</translation>
+        </message>
+        <message>
+            <source>Custom range</source>
+            <translation>Intervalo personalizado</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Páginas</translation>
+        </message>
+        <message>
+            <source>For example 1-3, 5</source>
+            <translation>Por ejemplo 1-3, 5</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Color</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>Blanco y negro</translation>
+        </message>
+        <message>
+            <source>Colour mode</source>
+            <translation>Modo de color</translation>
+        </message>
+        <message>
+            <source>Paper size</source>
+            <translation>Tamaño de papel</translation>
+        </message>
+        <message>
+            <source>Print on one side</source>
+            <translation>Imprimir a una cara</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on long edge</source>
+            <translation>Ambas caras, voltear en el borde largo</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on short edge</source>
+            <translation>Ambas caras, voltear en el borde corto</translation>
+        </message>
+        <message>
+            <source>Print on both sides</source>
+            <translation>Imprimir a doble cara</translation>
+        </message>
+        <message>
+            <source>More settings</source>
+            <translation>Más opciones de configuración</translation>
+        </message>
+        <message>
+            <source>Previous page</source>
+            <translation>Página anterior</translation>
+        </message>
+        <message>
+            <source>Next page</source>
+            <translation>Página siguiente</translation>
+        </message>
+        <message>
+            <source>Save as PDF</source>
+            <translation>Guardar como PDF</translation>
+        </message>
+        <message>
+            <source>This document has 1 page.</source>
+            <translation>Este documento tiene 1 página.</translation>
+        </message>
+        <message>
+            <source>Type page numbers from 1 to %1, like 1-3, 5</source>
+            <translation>Escribe números de página del 1 al %1, como 1-3, 5</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 de %2</translation>
+        </message>
+        <message>
+            <source>1 page</source>
+            <translation>1 página</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n pages</source>
+            <translation>
+                <numerusform>%n página</numerusform>
+                <numerusform>%n páginas</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 sheet of paper</source>
+            <translation>1 hoja de papel</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n sheets of paper</source>
+            <translation>
+                <numerusform>%n hoja de papel</numerusform>
+                <numerusform>%n hojas de papel</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Document</source>
+            <translation>Documento</translation>
+        </message>
+        <message>
+            <source>PDF document (*.pdf)</source>
+            <translation>Documento PDF (*.pdf)</translation>
+        </message>
+        <message>
+            <source>More sizes</source>
+            <translation>Más tamaños</translation>
+        </message>
+        <message>
+            <source>Current page</source>
+            <translation>Página actual</translation>
+        </message>
+        <message>
+            <source>Selection</source>
+            <translation>Selección</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchField</name>
+        <message>
+            <source>Clear</source>
+            <translation>Borrar</translation>
+        </message>
+    </context>
+    <context>
+        <name>ShortcutKeys</name>
+        <message>
+            <source>Shortcut: %1</source>
+            <translation>Atajo: %1</translation>
+        </message>
+        <message>
+            <source> plus </source>
+            <translation> más </translation>
+        </message>
+    </context>
+    <context>
+        <name>Style</name>
+        <message>
+            <source>Glacier</source>
+            <translation>Glaciar</translation>
+        </message>
+        <message>
+            <source>Sea glass</source>
+            <translation>Cristal marino</translation>
+        </message>
+        <message>
+            <source>Moss</source>
+            <translation>Musgo</translation>
+        </message>
+        <message>
+            <source>Sand</source>
+            <translation>Arena</translation>
+        </message>
+        <message>
+            <source>Dusk</source>
+            <translation>Anochecer</translation>
+        </message>
+        <message>
+            <source>Heather</source>
+            <translation>Brezo</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabBar</name>
+        <message>
+            <source>New tab (Ctrl+T)</source>
+            <translation>Nueva pestaña (Ctrl+T)</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabButton</name>
+        <message>
+            <source>Close tab</source>
+            <translation>Cerrar pestaña</translation>
+        </message>
+    </context>
+    <context>
+        <name>TextField</name>
+        <message>
+            <source>Hide password</source>
+            <translation>Ocultar contraseña</translation>
+        </message>
+        <message>
+            <source>Show password</source>
+            <translation>Mostrar contraseña</translation>
+        </message>
+    </context>
+    <context>
+        <name>TextMenu</name>
+        <message>
+            <source>Undo</source>
+            <translation>Deshacer</translation>
+        </message>
+        <message>
+            <source>Cut</source>
+            <translation>Cortar</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Copiar</translation>
+        </message>
+        <message>
+            <source>Paste</source>
+            <translation>Pegar</translation>
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation>Seleccionar todo</translation>
+        </message>
+        <message>
+            <source>Emoji</source>
+            <translation>Emoji</translation>
+        </message>
+        <message>
+            <source>Paste as plain text</source>
+            <translation>Pegar como texto sin formato</translation>
+        </message>
+    </context>
+    <context>
+        <name>TitleBar</name>
+        <message>
+            <source>Back</source>
+            <translation>Atrás</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowButton</name>
+        <message>
+            <source>Minimise</source>
+            <translation>Minimizar</translation>
+        </message>
+        <message>
+            <source>Maximise</source>
+            <translation>Maximizar</translation>
+        </message>
+        <message>
+            <source>Restore</source>
+            <translation>Restaurar</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Cerrar</translation>
+        </message>
+    </context>
+</TS>

@@ -1,0 +1,250 @@
+#pragma once
+
+#include <QDateTime>
+#include <QElapsedTimer>
+#include <QObject>
+#include <QPointer>
+#include <QStringList>
+#include <QTimer>
+#include <QUrl>
+#include <QVariantList>
+#include <QtQml/qqmlregistration.h>
+
+#include <memory>
+#include <optional>
+
+class QQmlEngine;
+class QJSEngine;
+
+// The messages with a reply set aside under them (Composer::park), for the
+// list to mark "[Draft]" as Outlook does: keys holds each message's key.
+class ParkedReplies : public QObject
+{
+    Q_OBJECT
+    QML_ELEMENT
+    QML_SINGLETON
+
+    Q_PROPERTY(QStringList keys READ keys NOTIFY changed)
+
+public:
+    static ParkedReplies *instance();
+    static ParkedReplies *create(QQmlEngine *, QJSEngine *);
+    QStringList keys() const;
+    Q_INVOKABLE bool has(const QString &key) const
+    {
+        return keys().contains(key);
+    }
+
+Q_SIGNALS:
+    void changed();
+
+private:
+    using QObject::QObject;
+};
+
+// A message being written. QML fills in the fields; send() builds the
+// message, puts it in the Outbox and lets the engine send it, so a message
+// written offline simply waits there. Drafts save themselves to this PC a
+// moment after each change and reach the server's Drafts at most every 30
+// seconds, and at once on close and on quit. Reading files and building the
+// message happen on a worker thread, in order, so typing never waits.
+class Composer : public QObject
+{
+    Q_OBJECT
+    QML_ELEMENT
+
+    Q_PROPERTY(QString accountId MEMBER m_accountId NOTIFY changed)
+    // "Name <address>" to send as: the account's own address or one of its
+    // extra From addresses. Empty is the account's own.
+    Q_PROPERTY(QString fromAddress MEMBER m_fromAddress NOTIFY changed)
+    Q_PROPERTY(QString replyTo MEMBER m_replyTo NOTIFY changed)
+    // "high", "low" or empty for normal.
+    Q_PROPERTY(QString importance MEMBER m_importance NOTIFY changed)
+    Q_PROPERTY(bool readReceipt MEMBER m_readReceipt NOTIFY changed)
+    Q_PROPERTY(bool deliveryReceipt MEMBER m_deliveryReceipt NOTIFY changed)
+    Q_PROPERTY(QString to MEMBER m_to NOTIFY changed)
+    Q_PROPERTY(QString cc MEMBER m_cc NOTIFY changed)
+    Q_PROPERTY(QString bcc MEMBER m_bcc NOTIFY changed)
+    Q_PROPERTY(QString subject MEMBER m_subject NOTIFY changed)
+    Q_PROPERTY(QString bodyHtml MEMBER m_bodyHtml NOTIFY changed)
+    Q_PROPERTY(QString bodyText MEMBER m_bodyText NOTIFY changed)
+    Q_PROPERTY(QString quoteHeader MEMBER m_quoteHeader NOTIFY changed)
+    Q_PROPERTY(QString quote MEMBER m_quote NOTIFY changed)
+    Q_PROPERTY(QString inReplyTo MEMBER m_inReplyTo NOTIFY changed)
+    Q_PROPERTY(QString references MEMBER m_references NOTIFY changed)
+    // An answer to an invitation, as iCalendar (METHOD:REPLY), sent as a
+    // version of the message calendar programs read.
+    Q_PROPERTY(QString calendarReply MEMBER m_calendarReply NOTIFY changed)
+    // An automatic reply: marked so (RFC 3834) other programs don't answer it.
+    Q_PROPERTY(bool autoReply MEMBER m_autoReply NOTIFY changed)
+    Q_PROPERTY(QVariantList attachments READ attachments NOTIFY attachmentsChanged)
+    Q_PROPERTY(QString savedAt READ savedAt NOTIFY savedAtChanged)
+    Q_PROPERTY(bool sending READ sending NOTIFY sendingChanged)
+
+public:
+    explicit Composer(QObject *parent = nullptr);
+    ~Composer() override;
+
+    QVariantList attachments() const;
+    QString savedAt() const
+    {
+        return m_savedAt;
+    }
+    bool sending() const
+    {
+        return m_sending;
+    }
+
+    // Starts from a reply or forward (MessageView.replyData) or empty.
+    Q_INVOKABLE void start(const QVariantMap &data);
+    Q_INVOKABLE void addAttachment(const QUrl &file);
+    Q_INVOKABLE void removeAttachment(int index);
+    // Checks the addresses first; answers through problem() when one won't
+    // do.
+    Q_INVOKABLE bool send();
+    // Schedule send: the message waits in the Outbox until then.
+    Q_INVOKABLE bool sendAt(const QDateTime &when);
+    // Send with Undo: the message waits delaySeconds in the Outbox, and
+    // undoSend() takes it back and puts everything back here as a draft.
+    Q_INVOKABLE bool sendWithUndo(int delaySeconds);
+    Q_INVOKABLE bool undoSend();
+    // Undo send while another new message is open: the stopped one goes to
+    // Drafts instead of replacing it.
+    Q_INVOKABLE bool undoSendToDrafts();
+    // Saved message templates, kept on this PC: [{id, name, html, subject}].
+    Q_INVOKABLE QVariantList templates() const;
+    Q_INVOKABLE void saveTemplate(const QString &name, const QString &subject, const QString &html);
+    Q_INVOKABLE void removeTemplate(const QString &id);
+    Q_INVOKABLE void discard();
+    Q_INVOKABLE void touch();
+    // Files the draft on the server now if anything changed since it was
+    // last filed there: closing the message, Ctrl+S and quitting.
+    Q_INVOKABLE void flushDraft();
+    // Reading another message while replying, as in Outlook: the reply is
+    // filed in Drafts and set aside under the message it answers, and
+    // resume() carries on with it when that message is picked again.
+    Q_INVOKABLE void park(const QString &key);
+    Q_INVOKABLE bool resume(const QString &key);
+    // Drafts a crash or power cut left on this PC before they reached the
+    // server: filed in Drafts now.
+    static void recoverDrafts();
+    // Files every open draft on the server and waits for it, for quitting
+    // and the session ending, when the event loop no longer runs.
+    static void flushAll();
+    // Carries on the message another composer was writing (Pop out): the
+    // fields, attachments and its draft, which isn't saved twice.
+    Q_INVOKABLE void takeOver(Composer *from);
+
+Q_SIGNALS:
+    void changed();
+    // Just before a draft is built: the window copies what is in the editor
+    // into the fields, so the draft is what was typed.
+    void aboutToSave();
+    void attachmentsChanged();
+    void savedAtChanged();
+    void sendingChanged();
+    void sent();
+    void templatesChanged();
+    // A message sent with Undo is back as a draft.
+    void restored();
+    void problem(const QString &text);
+
+private:
+    friend class ParkedReplies;
+    // A message on its way to the Outbox, which Undo send can stop.
+    struct SendTicket;
+    // Filled on the worker thread, which also builds the message after it,
+    // so a message sent straight after adding a file still carries it. The
+    // GUI thread reads one only once it is ready.
+    struct Attachment {
+        QString name;
+        QString mimeType;
+        QByteArray data;
+        bool photoCleaned = false;
+        // A photo whose details couldn't be taken out, said so on its tile.
+        bool photoUncleaned = false;
+        bool ready = false;
+        bool failed = false;
+    };
+    using Attachments = QList<std::shared_ptr<Attachment>>;
+
+    // Everything building the message needs, copied on the GUI thread.
+    struct Parts {
+        QString accountId, accountName, accountEmail, fromAddress, replyTo, importance, to, cc, bcc, subject, bodyHtml, bodyText,
+            quoteHeader, quote, inReplyTo, references, calendarReply;
+        bool fromAllowed = false;
+        bool readReceipt = false;
+        bool deliveryReceipt = false;
+        bool autoReply = false;
+        bool plainOnly = false;
+        Attachments attachments;
+    };
+
+    // One message's draft as it goes from this PC to the server. It
+    // outlives the composer, so a draft still being filed when the window
+    // closes or another message starts lands where it should.
+    struct Draft {
+        QPointer<Composer> owner;
+        QString localName;
+        // Built but not yet on the server, and which account it is for.
+        QByteArray pending;
+        QString pendingAccount;
+        // The copy on the server, replaced by the next one filed.
+        QString uid;
+        QString uidAccount;
+        int building = 0;
+        bool uploading = false;
+        bool uploadAgain = false;
+        bool uploadScheduled = false;
+        bool forceUpload = false;
+        bool flushWanted = false;
+        bool failed = false;
+        // Sent or thrown away: a copy still being filed is deleted when it
+        // lands.
+        bool finished = false;
+        QElapsedTimer lastUpload;
+    };
+
+    // The message as bytes, ready to send or file as a draft.
+    static QByteArray build(const Parts &parts, bool draft, int *cleanedPhotos);
+    Parts parts() const;
+    bool check();
+    bool queue(const QDateTime &when, std::shared_ptr<SendTicket> *ticket);
+    void saveDraft();
+    void newDraft();
+    static void read(Attachment &a, const QString &path);
+    static void track(const std::shared_ptr<Draft> &draft);
+    static void upload(const std::shared_ptr<Draft> &draft, bool force);
+    static void writeMeta(const std::shared_ptr<Draft> &draft);
+    static void removeLocal(const std::shared_ptr<Draft> &draft);
+    static QString localDir();
+
+    QString m_accountId;
+    QString m_fromAddress, m_replyTo, m_importance;
+    bool m_readReceipt = false;
+    bool m_deliveryReceipt = false;
+    // What was sent with Undo, to put back if asked.
+    struct Snapshot {
+        QString accountId, fromAddress, replyTo, importance, to, cc, bcc, subject, bodyHtml, bodyText, quoteHeader, quote, inReplyTo,
+            references;
+        bool readReceipt = false;
+        bool deliveryReceipt = false;
+        Attachments attachments;
+        std::shared_ptr<SendTicket> ticket;
+    };
+    bool takeBack();
+    std::optional<Snapshot> m_undo;
+    void applySnapshot(const Snapshot &snap);
+    QString m_to, m_cc, m_bcc, m_subject, m_bodyHtml, m_bodyText, m_quoteHeader, m_quote, m_inReplyTo, m_references;
+    QString m_calendarReply;
+    Attachments m_attachments;
+    QString m_savedAt;
+    bool m_sending = false;
+    bool m_started = false;
+    bool m_autoReply = false;
+    // Changed since the draft was last built.
+    bool m_dirty = false;
+    QTimer m_draftTimer;
+    std::shared_ptr<Draft> m_draft;
+    static void deleteDraftIn(const QString &account, const QString &uid);
+};

@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="sv">
+    <context>
+        <name>ComboBox</name>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>LayoutChooser</name>
+        <message>
+            <source>Main and side</source>
+            <translation>Huvudfönster och sida</translation>
+        </message>
+        <message>
+            <source>Columns</source>
+            <translation>Kolumner</translation>
+        </message>
+        <message>
+            <source>Centre focus</source>
+            <translation>Fokus i mitten</translation>
+        </message>
+        <message>
+            <source>Stacked</source>
+            <translation>Staplade</translation>
+        </message>
+        <message>
+            <source>One at a time</source>
+            <translation>Ett i taget</translation>
+        </message>
+        <message>
+            <source>Grid</source>
+            <translation>Rutnät</translation>
+        </message>
+        <message>
+            <source>Arrange by hand</source>
+            <translation>Ordna manuellt</translation>
+        </message>
+        <message>
+            <source>Scrolling strip</source>
+            <translation>Rullande remsa</translation>
+        </message>
+    </context>
+    <context>
+        <name>PrintDialog</name>
+        <message>
+            <source>Print</source>
+            <translation>Skriv ut</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation>Skrivare</translation>
+        </message>
+        <message>
+            <source>Copies</source>
+            <translation>Kopior</translation>
+        </message>
+        <message>
+            <source>Portrait</source>
+            <translation>Stående</translation>
+        </message>
+        <message>
+            <source>Landscape</source>
+            <translation>Liggande</translation>
+        </message>
+        <message>
+            <source>Orientation</source>
+            <translation>Orientering</translation>
+        </message>
+        <message>
+            <source>All pages</source>
+            <translation>Alla sidor</translation>
+        </message>
+        <message>
+            <source>Custom range</source>
+            <translation>Anpassat intervall</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Sidor</translation>
+        </message>
+        <message>
+            <source>For example 1-3, 5</source>
+            <translation>Till exempel 1-3, 5</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Färg</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>Svartvitt</translation>
+        </message>
+        <message>
+            <source>Colour mode</source>
+            <translation>Färgläge</translation>
+        </message>
+        <message>
+            <source>Paper size</source>
+            <translation>Pappersstorlek</translation>
+        </message>
+        <message>
+            <source>Print on one side</source>
+            <translation>Skriv ut på en sida</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on long edge</source>
+            <translation>Båda sidor, vänd längs långsidan</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on short edge</source>
+            <translation>Båda sidor, vänd längs kortsidan</translation>
+        </message>
+        <message>
+            <source>Print on both sides</source>
+            <translation>Skriv ut på båda sidor</translation>
+        </message>
+        <message>
+            <source>More settings</source>
+            <translation>Fler inställningar</translation>
+        </message>
+        <message>
+            <source>Previous page</source>
+            <translation>Föregående sida</translation>
+        </message>
+        <message>
+            <source>Next page</source>
+            <translation>Nästa sida</translation>
+        </message>
+        <message>
+            <source>Save as PDF</source>
+            <translation>Spara som PDF</translation>
+        </message>
+        <message>
+            <source>This document has 1 page.</source>
+            <translation>Det här dokumentet har 1 sida.</translation>
+        </message>
+        <message>
+            <source>Type page numbers from 1 to %1, like 1-3, 5</source>
+            <translation>Skriv sidnummer från 1 till %1, till exempel 1-3, 5</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 av %2</translation>
+        </message>
+        <message>
+            <source>1 page</source>
+            <translation>1 sida</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n pages</source>
+            <translation>
+                <numerusform>%n sida</numerusform>
+                <numerusform>%n sidor</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 sheet of paper</source>
+            <translation>1 pappersark</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n sheets of paper</source>
+            <translation>
+                <numerusform>%n pappersark</numerusform>
+                <numerusform>%n pappersark</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Document</source>
+            <translation>Dokument</translation>
+        </message>
+        <message>
+            <source>PDF document (*.pdf)</source>
+            <translation>PDF-dokument (*.pdf)</translation>
+        </message>
+        <message>
+            <source>More sizes</source>
+            <translation>Fler storlekar</translation>
+        </message>
+        <message>
+            <source>Current page</source>
+            <translation>Aktuell sida</translation>
+        </message>
+        <message>
+            <source>Selection</source>
+            <translation>Markering</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchField</name>
+        <message>
+            <source>Clear</source>
+            <translation>Rensa</translation>
+        </message>
+    </context>
+    <context>
+        <name>ShortcutKeys</name>
+        <message>
+            <source>Shortcut: %1</source>
+            <translation>Kortkommando: %1</translation>
+        </message>
+        <message>
+            <source> plus </source>
+            <translation> plus </translation>
+        </message>
+    </context>
+    <context>
+        <name>Style</name>
+        <message>
+            <source>Glacier</source>
+            <translation>Glaciär</translation>
+        </message>
+        <message>
+            <source>Sea glass</source>
+            <translation>Havsglas</translation>
+        </message>
+        <message>
+            <source>Moss</source>
+            <translation>Mossa</translation>
+        </message>
+        <message>
+            <source>Sand</source>
+            <translation>Sand</translation>
+        </message>
+        <message>
+            <source>Dusk</source>
+            <translation>Skymning</translation>
+        </message>
+        <message>
+            <source>Heather</source>
+            <translation>Ljung</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabBar</name>
+        <message>
+            <source>New tab (Ctrl+T)</source>
+            <translation>Ny flik (Ctrl+T)</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabButton</name>
+        <message>
+            <source>Close tab</source>
+            <translation>Stäng fliken</translation>
+        </message>
+    </context>
+    <context>
+        <name>TextField</name>
+        <message>
+            <source>Hide password</source>
+            <translation>Dölj lösenord</translation>
+        </message>
+        <message>
+            <source>Show password</source>
+            <translation>Visa lösenord</translation>
+        </message>
+    </context>
+    <context>
+        <name>TextMenu</name>
+        <message>
+            <source>Undo</source>
+            <translation>Ångra</translation>
+        </message>
+        <message>
+            <source>Cut</source>
+            <translation>Klipp ut</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Kopiera</translation>
+        </message>
+        <message>
+            <source>Paste</source>
+            <translation>Klistra in</translation>
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation>Markera allt</translation>
+        </message>
+        <message>
+            <source>Emoji</source>
+            <translation>Emoji</translation>
+        </message>
+        <message>
+            <source>Paste as plain text</source>
+            <translation>Klistra in som oformaterad text</translation>
+        </message>
+    </context>
+    <context>
+        <name>TitleBar</name>
+        <message>
+            <source>Back</source>
+            <translation>Bakåt</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowButton</name>
+        <message>
+            <source>Minimise</source>
+            <translation>Minimera</translation>
+        </message>
+        <message>
+            <source>Maximise</source>
+            <translation>Maximera</translation>
+        </message>
+        <message>
+            <source>Restore</source>
+            <translation>Återställ</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Stäng</translation>
+        </message>
+    </context>
+</TS>

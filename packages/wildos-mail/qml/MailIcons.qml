@@ -1,0 +1,98 @@
+pragma Singleton
+
+import QtQuick
+import WildOS.UI as UI
+
+// Mail's own line icons, drawn on the same 24px grid and stroke as the
+// system set (WildOS.UI Icons), taken from the Mail and Calendar artboards.
+QtObject {
+    // A favourite's or an important task's star: warm gold, not the accent,
+    // as the People and Tasks boards draw it in each mode.
+    readonly property color star: UI.Style.dark ? "#ffc46a" : "#9e7941"
+
+    readonly property var paths: ({
+        "inbox": "M3 13l3-8h12l3 8v6H3zM3 13h5l1 3h6l1-3h5",
+        // The handle that drags an account or rule into order.
+        "grip": "M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01",
+        "arrow-up": "M12 19V5M5 12l7-7 7 7",
+        "edit": "M4 20h4L18.5 9.5a2.1 2.1 0 0 0-4-4L4 16zM13.5 6.5l4 4",
+        "sent": "M21 3L10 14M21 3l-7 18-4-7-7-4z",
+        "drafts": "M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h4",
+        "archive": "M3 4h18v4H3zM5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4",
+        "trash": "M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4h6v3",
+        "junk": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM5.7 5.7l12.6 12.6",
+        "folder": "M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z",
+        "outbox": "M12 15V3M7 8l5-5 5 5M4 13v7h16v-7",
+        "star": "M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z",
+        "flag": "M5 21V4M5 4h12l-2.5 4.5L17 13H5",
+        "clock": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2",
+        "paperclip": "M20 11.5l-8.5 8.5a5 5 0 0 1-7-7L13 4.5a3.4 3.4 0 0 1 4.8 4.8l-8.4 8.4a1.7 1.7 0 0 1-2.4-2.4L15 7.3",
+        "shield-check": "M12 3l8 3v6c0 4.5-3.5 8-8 9-4.5-1-8-4.5-8-9V6zM8.5 12l2.5 2.5 4.5-5",
+        "shield": "M12 3l8 3v6c0 4.5-3.5 8-8 9-4.5-1-8-4.5-8-9V6z",
+        "filter": "M4 6h16M7 12h10M10 18h4",
+        "reply": "M9 17l-5-5 5-5M4 12h11a5 5 0 0 1 5 5v2",
+        "reply-all": "M8 17l-5-5 5-5M13 17l-5-5 5-5M8 12h7a5 5 0 0 1 5 5v2",
+        "forward": "M15 17l5-5-5-5M20 12H9a5 5 0 0 0-5 5v2",
+        "search": "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4",
+        "new-mail": "M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z",
+        "apps": "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
+        "bell": "M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0",
+        "settings": "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z",
+        "mail": "M3 5h18v14H3zM3 6l9 7 9-7",
+        "read-unread": "M3 9l9-6 9 6v11H3zM3 9l9 6 9-6",
+        "pin": "M12 16v5M6 16h12l-2-4V5h1V3H7v2h1v7z",
+        "move": "M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM10 13h6M13 10l3 3-3 3",
+        "report": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8v5M12 16h.01",
+        "calendar": "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
+        "grid": "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+        "repeat": "M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4",
+        "notes": "M4 6h16M4 12h16M4 18h10",
+        "people": "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 12 0v1M16 3.5a4 4 0 0 1 0 7.5M22 21v-1a6 6 0 0 0-4-5.6",
+        "tasks": "M4 6l2 2 3-3M4 13l2 2 3-3M12 7h8M12 14h8M12 20h8",
+        "more": "M5 12h.01M12 12h.01M19 12h.01",
+        "chevron-down": "M6 9l6 6 6-6",
+        "chevron-right": "M9 6l6 6-6 6",
+        "plus": "M12 5v14M5 12h14",
+        "picture": "M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6",
+        "link": "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1",
+        "emoji": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8.5 14a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01",
+        "table": "M3 5h18v14H3zM3 10h18M3 14.5h18M9 5v14M15 5v14",
+        "template": "M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM8.5 8h7M8.5 12h7M8.5 16h4",
+        "importance-high": "M12 4v11M12 19.5h.01",
+        "importance-low": "M12 5v14M6.5 13.5L12 19l5.5-5.5",
+        "bold": "M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z",
+        "italic": "M14 5h-4M14 19h-4M14 5l-4 14",
+        "underline": "M7 4v7a5 5 0 0 0 10 0V4M5 20h14",
+        "bullets": "M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01",
+        "numbering": "M10 6h10M10 12h10M10 18h10M4 5h1v4M4 9h2M4 15h2l-2 3h2",
+        "lock": "M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4",
+        "offline": "M2 8.8a15 15 0 0 1 4.2-2.6M10.7 5.1A15 15 0 0 1 22 8.8M5 12.5a10 10 0 0 1 5.2-2.7M16.8 10.7a10 10 0 0 1 2.2 1.8M8.5 16a5 5 0 0 1 7 0M12 20h.01M3 3l18 18",
+        "key": "M15 7a3 3 0 1 0 0 .01M13 9.5L4 18.5V21h3v-2h2v-2h2l2.5-2.5",
+        "server": "M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01",
+        // Sync, Send and receive and the last update card: two arrows
+        // chasing round, as Outlook's Send/Receive draws it. "repeat" is a
+        // task's or an event's repeating, so it isn't used for syncing.
+        "sync": "M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5",
+        "download": "M12 3v12M7 10l5 5 5-5M5 21h14",
+        "layout": "M3 4h18v16H3zM9 4v16M9 12h21",
+        "signature": "M3 17c3-6 5-9 6-9s-1 8 1 8 3-5 4-5-1 5 1 5 3-2 6-2M3 21h18",
+        "palette": "M12 21a9 9 0 1 1 9-9c0 2-1.5 3-3 3h-2a2 2 0 0 0-1.5 3.3A1.6 1.6 0 0 1 12 21zM7.5 11h.01M10 7h.01M15 7.5h.01",
+        "check": "M5 12l5 5L20 7",
+        "close": "M6 6l12 12M18 6L6 18",
+        "file": "M14 3H6v18h12V7zM14 3v4h4",
+        "user-plus": "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM19 8v6M22 11h-6",
+        "tag": "M3 3h8l10 10-8 8L3 11zM7.5 7.5h.01",
+        "share-out": "M4 12v8h16v-8M12 3v13M7 8l5-5 5 5",
+        "upload": "M12 15V3M7 8l5-5 5 5M5 21h14",
+        "group": "M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8",
+        "sort-down": "M7 4v16M3 16l4 4 4-4M14 6h7M14 12h5M14 18h3",
+        "phone": "M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z",
+        "cake": "M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1M2 21h20M7 8v3M12 8v3M17 8v3M7 4h.01M12 4h.01M17 4h.01",
+        "moon": "M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z",
+        "sun": "M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4",
+        "cart": "M3 4h2l2.5 11h11L21 7H6.5M9 20h.01M18 20h.01",
+        "circle": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z",
+        "check-circle": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12l3 3 5-6",
+        "home": "M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"
+    })
+}

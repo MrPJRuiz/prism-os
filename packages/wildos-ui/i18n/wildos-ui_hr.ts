@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="hr">
+    <context>
+        <name>ComboBox</name>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>LayoutChooser</name>
+        <message>
+            <source>Main and side</source>
+            <translation>Glavni i bočni</translation>
+        </message>
+        <message>
+            <source>Columns</source>
+            <translation>Stupci</translation>
+        </message>
+        <message>
+            <source>Centre focus</source>
+            <translation>Fokus u sredini</translation>
+        </message>
+        <message>
+            <source>Stacked</source>
+            <translation>Jedan ispod drugog</translation>
+        </message>
+        <message>
+            <source>One at a time</source>
+            <translation>Jedan po jedan</translation>
+        </message>
+        <message>
+            <source>Grid</source>
+            <translation>Rešetka</translation>
+        </message>
+        <message>
+            <source>Arrange by hand</source>
+            <translation>Ručno raspoređivanje</translation>
+        </message>
+        <message>
+            <source>Scrolling strip</source>
+            <translation>Klizna traka</translation>
+        </message>
+    </context>
+    <context>
+        <name>PrintDialog</name>
+        <message>
+            <source>Print</source>
+            <translation>Ispiši</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation>Pisač</translation>
+        </message>
+        <message>
+            <source>Copies</source>
+            <translation>Kopije</translation>
+        </message>
+        <message>
+            <source>Portrait</source>
+            <translation>Okomito</translation>
+        </message>
+        <message>
+            <source>Landscape</source>
+            <translation>Vodoravno</translation>
+        </message>
+        <message>
+            <source>Orientation</source>
+            <translation>Orijentacija</translation>
+        </message>
+        <message>
+            <source>All pages</source>
+            <translation>Sve stranice</translation>
+        </message>
+        <message>
+            <source>Custom range</source>
+            <translation>Prilagođeni raspon</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Stranice</translation>
+        </message>
+        <message>
+            <source>For example 1-3, 5</source>
+            <translation>Na primjer 1-3, 5</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Boja</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>Crno-bijelo</translation>
+        </message>
+        <message>
+            <source>Colour mode</source>
+            <translation>Način boje</translation>
+        </message>
+        <message>
+            <source>Paper size</source>
+            <translation>Veličina papira</translation>
+        </message>
+        <message>
+            <source>Print on one side</source>
+            <translation>Jednostrani ispis</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on long edge</source>
+            <translation>Obostrano, okretanje po dužem rubu</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on short edge</source>
+            <translation>Obostrano, okretanje po kraćem rubu</translation>
+        </message>
+        <message>
+            <source>Print on both sides</source>
+            <translation>Obostrani ispis</translation>
+        </message>
+        <message>
+            <source>More settings</source>
+            <translation>Više postavki</translation>
+        </message>
+        <message>
+            <source>Previous page</source>
+            <translation>Prethodna stranica</translation>
+        </message>
+        <message>
+            <source>Next page</source>
+            <translation>Sljedeća stranica</translation>
+        </message>
+        <message>
+            <source>Save as PDF</source>
+            <translation>Spremi kao PDF</translation>
+        </message>
+        <message>
+            <source>This document has 1 page.</source>
+            <translation>Ovaj dokument ima 1 stranicu.</translation>
+        </message>
+        <message>
+            <source>Type page numbers from 1 to %1, like 1-3, 5</source>
+            <translation>Upišite brojeve stranica od 1 do %1, na primjer 1-3, 5</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 od %2</translation>
+        </message>
+        <message>
+            <source>1 page</source>
+            <translation>1 stranica</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n pages</source>
+            <translation>
+                <numerusform>%n stranica</numerusform>
+                <numerusform>%n stranice</numerusform>
+                <numerusform>%n stranica</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 sheet of paper</source>
+            <translation>1 list papira</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n sheets of paper</source>
+            <translation>
+                <numerusform>%n list papira</numerusform>
+                <numerusform>%n lista papira</numerusform>
+                <numerusform>%n listova papira</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Document</source>
+            <translation>Dokument</translation>
+        </message>
+        <message>
+            <source>PDF document (*.pdf)</source>
+            <translation>PDF dokument (*.pdf)</translation>
+        </message>
+        <message>
+            <source>More sizes</source>
+            <translation>Više veličina</translation>
+        </message>
+        <message>
+            <source>Current page</source>
+            <translation>Trenutačna stranica</translation>
+        </message>
+        <message>
+            <source>Selection</source>
+            <translation>Odabir</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchField</name>
+        <message>
+            <source>Clear</source>
+            <translation>Očisti</translation>
+        </message>
+    </context>
+    <context>
+        <name>ShortcutKeys</name>
+        <message>
+            <source>Shortcut: %1</source>
+            <translation>Prečac: %1</translation>
+        </message>
+        <message>
+            <source> plus </source>
+            <translation> +</translation>
+        </message>
+    </context>
+    <context>
+        <name>Style</name>
+        <message>
+            <source>Glacier</source>
+            <translation>Glacijer</translation>
+        </message>
+        <message>
+            <source>Sea glass</source>
+            <translation>Morsko staklo</translation>
+        </message>
+        <message>
+            <source>Moss</source>
+            <translation>Mahovina</translation>
+        </message>
+        <message>
+            <source>Sand</source>
+            <translation>Pijesak</translation>
+        </message>
+        <message>
+            <source>Dusk</source>
+            <translation>Sumrak</translation>
+        </message>
+        <message>
+            <source>Heather</source>
+            <translation>Vrijesak</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabBar</name>
+        <message>
+            <source>New tab (Ctrl+T)</source>
+            <translation>Nova kartica (Ctrl+T)</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabButton</name>
+        <message>
+            <source>Close tab</source>
+            <translation>Zatvori karticu</translation>
+        </message>
+    </context>
+    <context>
+        <name>TextField</name>
+        <message>
+            <source>Hide password</source>
+            <translation>Sakrij zaporku</translation>
+        </message>
+        <message>
+            <source>Show password</source>
+            <translation>Prikaži zaporku</translation>
+        </message>
+    </context>
+    <context>
+        <name>TextMenu</name>
+        <message>
+            <source>Undo</source>
+            <translation>Poništi</translation>
+        </message>
+        <message>
+            <source>Cut</source>
+            <translation>Izreži</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Kopiraj</translation>
+        </message>
+        <message>
+            <source>Paste</source>
+            <translation>Zalijepi</translation>
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation>Odaberi sve</translation>
+        </message>
+        <message>
+            <source>Emoji</source>
+            <translation>Emoji</translation>
+        </message>
+        <message>
+            <source>Paste as plain text</source>
+            <translation>Zalijepi kao običan tekst</translation>
+        </message>
+    </context>
+    <context>
+        <name>TitleBar</name>
+        <message>
+            <source>Back</source>
+            <translation>Natrag</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowButton</name>
+        <message>
+            <source>Minimise</source>
+            <translation>Minimiziraj</translation>
+        </message>
+        <message>
+            <source>Maximise</source>
+            <translation>Maksimiziraj</translation>
+        </message>
+        <message>
+            <source>Restore</source>
+            <translation>Vrati</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Zatvori</translation>
+        </message>
+    </context>
+</TS>

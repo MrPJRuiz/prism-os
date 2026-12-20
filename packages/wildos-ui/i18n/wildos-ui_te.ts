@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="te">
+    <context>
+        <name>ComboBox</name>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>LayoutChooser</name>
+        <message>
+            <source>Main and side</source>
+            <translation>ప్రధానం మరియు పక్క</translation>
+        </message>
+        <message>
+            <source>Columns</source>
+            <translation>నిలువు వరుసలు</translation>
+        </message>
+        <message>
+            <source>Centre focus</source>
+            <translation>మధ్యలో ఫోకస్</translation>
+        </message>
+        <message>
+            <source>Stacked</source>
+            <translation>ఒకదాని కింద ఒకటి</translation>
+        </message>
+        <message>
+            <source>One at a time</source>
+            <translation>ఒకసారి ఒకటి</translation>
+        </message>
+        <message>
+            <source>Grid</source>
+            <translation>గ్రిడ్</translation>
+        </message>
+        <message>
+            <source>Arrange by hand</source>
+            <translation>చేతితో అమరిక</translation>
+        </message>
+        <message>
+            <source>Scrolling strip</source>
+            <translation>స్క్రోలింగ్ స్ట్రిప్</translation>
+        </message>
+    </context>
+    <context>
+        <name>PrintDialog</name>
+        <message>
+            <source>Print</source>
+            <translation>ప్రింట్ చేయి</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation>ప్రింటర్</translation>
+        </message>
+        <message>
+            <source>Copies</source>
+            <translation>కాపీలు</translation>
+        </message>
+        <message>
+            <source>Portrait</source>
+            <translation>పోర్ట్రెయిట్</translation>
+        </message>
+        <message>
+            <source>Landscape</source>
+            <translation>ల్యాండ్‌స్కేప్</translation>
+        </message>
+        <message>
+            <source>Orientation</source>
+            <translation>ఓరియంటేషన్</translation>
+        </message>
+        <message>
+            <source>All pages</source>
+            <translation>అన్ని పేజీలు</translation>
+        </message>
+        <message>
+            <source>Custom range</source>
+            <translation>అనుకూల పరిధి</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>పేజీలు</translation>
+        </message>
+        <message>
+            <source>For example 1-3, 5</source>
+            <translation>ఉదాహరణకు 1-3, 5</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>రంగు</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>నలుపు మరియు తెలుపు</translation>
+        </message>
+        <message>
+            <source>Colour mode</source>
+            <translation>రంగు మోడ్</translation>
+        </message>
+        <message>
+            <source>Paper size</source>
+            <translation>కాగితం పరిమాణం</translation>
+        </message>
+        <message>
+            <source>Print on one side</source>
+            <translation>ఒక వైపు ప్రింట్ చేయి</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on long edge</source>
+            <translation>రెండు వైపులా, పొడవైన అంచుపై తిప్పు</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on short edge</source>
+            <translation>రెండు వైపులా, చిన్న అంచుపై తిప్పు</translation>
+        </message>
+        <message>
+            <source>Print on both sides</source>
+            <translation>రెండు వైపులా ప్రింట్ చేయి</translation>
+        </message>
+        <message>
+            <source>More settings</source>
+            <translation>మరిన్ని సెట్టింగ్‌లు</translation>
+        </message>
+        <message>
+            <source>Previous page</source>
+            <translation>మునుపటి పేజీ</translation>
+        </message>
+        <message>
+            <source>Next page</source>
+            <translation>తదుపరి పేజీ</translation>
+        </message>
+        <message>
+            <source>Save as PDF</source>
+            <translation>PDFగా సేవ్ చేయి</translation>
+        </message>
+        <message>
+            <source>This document has 1 page.</source>
+            <translation>ఈ పత్రంలో 1 పేజీ ఉంది.</translation>
+        </message>
+        <message>
+            <source>Type page numbers from 1 to %1, like 1-3, 5</source>
+            <translation>1 నుండి %1 వరకు పేజీ సంఖ్యలను టైప్ చేయండి, ఉదా. 1-3, 5</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%2లో %1</translation>
+        </message>
+        <message>
+            <source>1 page</source>
+            <translation>1 పేజీ</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n pages</source>
+            <translation>
+                <numerusform>%n పేజీ</numerusform>
+                <numerusform>%n పేజీలు</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 sheet of paper</source>
+            <translation>1 కాగితం షీట్</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n sheets of paper</source>
+            <translation>
+                <numerusform>%n కాగితం షీట్</numerusform>
+                <numerusform>%n కాగితం షీట్లు</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Document</source>
+            <translation>పత్రం</translation>
+        </message>
+        <message>
+            <source>PDF document (*.pdf)</source>
+            <translation>PDF పత్రం (*.pdf)</translation>
+        </message>
+        <message>
+            <source>More sizes</source>
+            <translation>మరిన్ని పరిమాణాలు</translation>
+        </message>
+        <message>
+            <source>Current page</source>
+            <translation>ప్రస్తుత పేజీ</translation>
+        </message>
+        <message>
+            <source>Selection</source>
+            <translation>ఎంపిక</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchField</name>
+        <message>
+            <source>Clear</source>
+            <translation>క్లియర్ చేయి</translation>
+        </message>
+    </context>
+    <context>
+        <name>ShortcutKeys</name>
+        <message>
+            <source>Shortcut: %1</source>
+            <translation>షార్ట్‌కట్: %1</translation>
+        </message>
+        <message>
+            <source> plus </source>
+            <translation> + </translation>
+        </message>
+    </context>
+    <context>
+        <name>Style</name>
+        <message>
+            <source>Glacier</source>
+            <translation>హిమానీనదం</translation>
+        </message>
+        <message>
+            <source>Sea glass</source>
+            <translation>సీ గ్లాస్</translation>
+        </message>
+        <message>
+            <source>Moss</source>
+            <translation>నాచు</translation>
+        </message>
+        <message>
+            <source>Sand</source>
+            <translation>ఇసుక</translation>
+        </message>
+        <message>
+            <source>Dusk</source>
+            <translation>సంధ్య</translation>
+        </message>
+        <message>
+            <source>Heather</source>
+            <translation>హీథర్</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabBar</name>
+        <message>
+            <source>New tab (Ctrl+T)</source>
+            <translation>కొత్త ట్యాబ్ (Ctrl+T)</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabButton</name>
+        <message>
+            <source>Close tab</source>
+            <translation>ట్యాబ్‌ను మూసివేయి</translation>
+        </message>
+    </context>
+    <context>
+        <name>TextField</name>
+        <message>
+            <source>Hide password</source>
+            <translation>పాస్‌వర్డ్‌ను దాచు</translation>
+        </message>
+        <message>
+            <source>Show password</source>
+            <translation>పాస్‌వర్డ్‌ను చూపించు</translation>
+        </message>
+    </context>
+    <context>
+        <name>TextMenu</name>
+        <message>
+            <source>Undo</source>
+            <translation>చర్యరద్దు</translation>
+        </message>
+        <message>
+            <source>Cut</source>
+            <translation>కట్ చేయి</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>కాపీ చేయి</translation>
+        </message>
+        <message>
+            <source>Paste</source>
+            <translation>అతికించు</translation>
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation>అన్నీ ఎంచుకో</translation>
+        </message>
+        <message>
+            <source>Emoji</source>
+            <translation>ఎమోజీ</translation>
+        </message>
+        <message>
+            <source>Paste as plain text</source>
+            <translation>సాదా వచనంగా అతికించు</translation>
+        </message>
+    </context>
+    <context>
+        <name>TitleBar</name>
+        <message>
+            <source>Back</source>
+            <translation>వెనుకకు</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowButton</name>
+        <message>
+            <source>Minimise</source>
+            <translation>కుదించు</translation>
+        </message>
+        <message>
+            <source>Maximise</source>
+            <translation>పెద్దది చేయి</translation>
+        </message>
+        <message>
+            <source>Restore</source>
+            <translation>పునరుద్ధరించు</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>మూసివేయి</translation>
+        </message>
+    </context>
+</TS>

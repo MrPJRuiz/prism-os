@@ -1,0 +1,21 @@
+Source: wildos-validity-data
+Section: misc
+Priority: optional
+Maintainer: Wild OS Developers <dev@wildos.io>
+Build-Depends: debhelper-compat (= 13), python3
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: wildos-validity-data
+Architecture: all
+Depends: ${misc:Depends}
+Enhances: libfprint-2-2
+Description: Data for the Synaptics/Validity fingerprint readers in ThinkPads
+ The validity driver in Wild OS's libfprint drives the Synaptics 06cb:009a
+ reader found in ThinkPads such as the T480, T480s, T580, X280 and X1 Carbon
+ 6th generation, and the 138a:00ab reader in some HP laptops. These readers
+ talk to the PC over an encrypted, paired link, and the driver needs the
+ sensor's command payloads and the public keys it pairs with, which are here.
+ .
+ They are inert on a PC without one of those readers. Nothing is downloaded
+ and no firmware is written to the reader.

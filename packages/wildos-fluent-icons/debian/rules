@@ -1,0 +1,72 @@
+#!/usr/bin/make -f
+
+COMMIT := c8a244f571ef8fb47812bdc9dbce76546cedce69
+TARBALL := Fluent-icon-theme-$(COMMIT).tar.gz
+SHA256 := 07b6b593ab557e07f0a7cdb232cda99214af13fb74ad6ce1e77d666057647767
+ICONS := debian/wildos-fluent-icons/usr/share/icons
+# Fluent's folder colours (install.sh's theme_color), yellow being Wild OS's own.
+FOLDER_COLOURS := blue:198ee6 green:67cb6b grey:808080 orange:ff9c33 pink:ff5c93 purple:dc63ee red:ff6666 teal:32c8ba
+
+%:
+	dh $@
+
+# Upstream's own install.sh lays the theme out (the shared bases, the colour
+# and brightness variants and their links), so the result is what the
+# project ships. The tarball is GitHub's archive of the pinned commit,
+# checked before it is used.
+override_dh_auto_build:
+	echo "$(SHA256)  $(TARBALL)" | sha256sum -c -
+	rm -rf build && mkdir build
+	tar -xzf $(TARBALL) -C build
+
+override_dh_auto_install:
+	mkdir -p $(ICONS)
+	bash build/Fluent-icon-theme-$(COMMIT)/install.sh --dest $(CURDIR)/$(ICONS) yellow
+	# Brave keeps its own logo: Fluent redraws it (and its web-app
+	# shortcuts), and Wild OS never shipped that look.
+	find $(ICONS) -name 'brave*' -delete
+	# Steam too: Fluent's flat redraw drops Valve's coloured circle, and its
+	# redraws of Steam games' shortcuts (steam_icon_<game>) replace the
+	# games' own art. App icons only; the tray glyph and the Steam folder
+	# keep Fluent's look, which matches the taskbar.
+	find $(ICONS) -path '*/apps/*' \( -name 'steam*' -o -name 'com.valvesoftware.Steam*' \) -delete
+	# Names that pointed at them (com.brave.Browser and so on) would be
+	# broken links.
+	find $(ICONS) -xtype l -delete
+	# Folder colours for Settings > Colours: per colour, a hidden theme with
+	# only Fluent's folders in that colour, recoloured as install.sh does,
+	# on top of the light or dark Wild OS theme (WildOS-blue, WildOS-dark-blue).
+	# From 32 px up only, so the small plain folder glyphs stay as they are.
+	# Names that link to other links (folder-home to user-home to
+	# default-user-home) only find their target once that link is there, so
+	# the links are copied in a few passes.
+	set -e; places=build/Fluent-icon-theme-$(COMMIT)/src/scalable/places; \
+	for pair in $(FOLDER_COLOURS); do \
+		name=$${pair%%:*}; hex=$${pair#*:}; \
+		mkdir -p $(ICONS)/WildOS-$$name/scalable/places $(ICONS)/WildOS-dark-$$name; \
+		for svg in $$(grep -l '#198ee6' $$places/*.svg); do \
+			sed "s/#198ee6/#$$hex/g" $$svg > $(ICONS)/WildOS-$$name/scalable/places/$${svg##*/}; \
+		done; \
+		for pass in 1 2 3 4; do \
+			for link in build/Fluent-icon-theme-$(COMMIT)/links/scalable/places/*.svg; do \
+				[ -e $(ICONS)/WildOS-$$name/scalable/places/$$(readlink $$link) ] && cp -P $$link $(ICONS)/WildOS-$$name/scalable/places/ || true; \
+			done; \
+		done; \
+		ln -s ../WildOS-$$name/scalable $(ICONS)/WildOS-dark-$$name/scalable; \
+		for base in WildOS WildOS-dark; do \
+			printf '%s\n' '[Icon Theme]' "Name=Wild OS, $$name folders" "Inherits=$$base" 'Hidden=true' \
+				'Directories=scalable/places' '' '[scalable/places]' 'Context=Places' 'Size=64' \
+				'MinSize=32' 'MaxSize=512' 'Type=Scalable' > $(ICONS)/$$base-$$name/index.theme; \
+		done; \
+	done
+	# install.sh builds a cache per theme; dh_icons rebuilds them on the
+	# installed system instead.
+	rm -f $(ICONS)/*/icon-theme.cache
+	# GPL-3.0 travels with the icons. Package documentation is left out of
+	# Wild OS images, so the licence sits beside the themes, where Settings
+	# > About links to it.
+	install -m644 build/Fluent-icon-theme-$(COMMIT)/COPYING $(ICONS)/Fluent-yellow/COPYING
+	install -m644 build/Fluent-icon-theme-$(COMMIT)/AUTHORS $(ICONS)/Fluent-yellow/AUTHORS
+
+override_dh_auto_clean:
+	rm -rf build

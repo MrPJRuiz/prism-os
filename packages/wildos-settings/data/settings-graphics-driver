@@ -1,0 +1,887 @@
+#!/bin/sh
+# Switches an NVIDIA graphics card between the open driver Wild OS ships
+# (nouveau) and NVIDIA's own driver, for Settings > System > Display >
+# Graphics driver. Runs as root through pkexec
+# (org.wildos.settings.graphics-driver).
+#
+#   nvidia          NVIDIA's driver as Debian builds it (550). Settings
+#                   offers it only for a card no series of NVIDIA's own build
+#                   drives: it has no explicit sync, so games flicker and
+#                   crash more. Exit 4 when Debian's driver doesn't support
+#                   this card (nvidia-detect decides).
+#   nvidia-own VER  NVIDIA's driver as NVIDIA builds it, from NVIDIA's own
+#                   repository, kept to the VER series (one of BRANCHES
+#                   below). Exit 7 when that series doesn't drive this card
+#                   (nvidia-branches.tsv, from NVIDIA's own list per series).
+#   series          print the series of NVIDIA's own build on offer for this
+#                   PC's card, newest first, one per line (any user).
+#   open            remove NVIDIA's driver; nouveau is back from the next
+#                   start-up.
+#
+# Exit 5 when the driver did not build or install whole (the open driver is
+# put back), 6 when the download failed (nothing was changed), 8 when apt
+# refused for another reason (nothing was changed; "reason" says apt's own
+# words). With Secure
+# Boot on, the module is built here, so it is signed with this PC's own key
+# (dkms makes one), and that key is queued for enrolment: the firmware asks
+# for the code printed here at the next restart.
+#
+# Settings reads the lines this prints:
+#   plan install|remove      which list of stages follows (five, or two)
+#   version <series>         the driver series being installed
+#   stage <n> active|done|failed
+#   hint <n> <key>           the line under stage n (keys in hint_text)
+#   progress <percent>       how far the active stage has got, when apt
+#                            can say (bytes downloaded, packages set up)
+#   bytes <n> <done> <total>, files <n> <done> <total>
+#   log <text>               a line of what apt, dkms and dracut say
+#   step <what is happening>, and "code <digits>" when the key needs
+#   enrolling.
+#   reason <text>            apt's error, before exit 8
+# The same job goes to org.wildos.Installs (the install card) when Settings
+# started it, so it carries on showing with Settings closed. Everything apt,
+# dkms and dracut say also goes to /var/log/wildos/graphics-driver.log.
+# Which build is installed is kept in /var/lib/wildos/graphics-driver/build
+# ("debian", or "nvidia <series>").
+#
+# The next start-up after an install is a trial (graphics-driver-trial): if
+# the desktop does not appear, the open driver is put back without anyone
+# having to find start-up recovery on a black screen.
+
+set -eu
+export DEBIAN_FRONTEND=noninteractive
+# The key dkms signs with: this PC's own once Anti-cheat has set it up
+# (settings-anticheat), else the one dkms makes for itself.
+MOK_PUB=/var/lib/dkms/mok.pub
+if [ -s /etc/dkms/framework.conf.d/50-wildos-driver-signing.conf ] && [ -s /var/lib/wildos/driver-signing/cert.der ]; then
+    MOK_PUB=/var/lib/wildos/driver-signing/cert.der
+fi
+APT="apt-get -y -q -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold"
+LOG=/var/log/wildos/graphics-driver.log
+STATE=/var/lib/wildos/graphics-driver
+MODPROBE=/etc/modprobe.d/60-wildos-nvidia.conf
+TMPFILES=/etc/tmpfiles.d/wildos-nvidia.conf
+UDEV=/etc/udev/rules.d/60-wildos-nvidia.rules
+UNIT=/etc/systemd/system/wildos-nvidia-drm.service
+UNIT_WANTS=/etc/systemd/system/sysinit.target.wants/wildos-nvidia-drm.service
+# The code the firmware asks for to trust this PC's key, until it does.
+CODE_FILE=$STATE/enrol-code
+NVMODPROBE=/usr/bin/nvidia-modprobe
+HARDEN=/etc/permission-hardener.d/40_wildos-nvidia.conf
+# The same name as security-misc's file in /usr/lib/sysctl.d, which this
+# stands in for while a trial is pending.
+SYSCTL=/etc/sysctl.d/30_security-misc_ptrace-disable.conf
+LIBS=/usr/lib/x86_64-linux-gnu
+# NVIDIA's own repository, its key (shipped with Settings) and the pin that
+# lets only the driver come from there, at the chosen series.
+OWN_URL=https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64/
+OWN_KEY=/usr/share/wildos/nvidia/nvidia-debian13.gpg
+OWN_SOURCES=/etc/apt/sources.list.d/wildos-nvidia-own.sources
+OWN_PREF=/etc/apt/preferences.d/wildos-nvidia-own.pref
+# The series offered, newest first: each one's newest release was built for
+# Wild OS's kernel before it was listed here, and Settings shows a card only
+# those that drive it.
+BRANCHES="620 615 610 595 580"
+# Series for cards before Turing (GTX 900, GTX 10, Titan V), which NVIDIA's
+# open kernel module does not drive: the closed module. Of NVIDIA's own
+# repositories only the Debian 12 one carries 580, signed with a key bound
+# by SHA-1, which apt on Debian 13 refuses. Wild OS passes those packages
+# on unchanged at dl.wildos.io/nvidia as suite nvidia-<series>, checked
+# against NVIDIA's signature and signed with Wild OS's update key
+# (tools/publish-nvidia.sh).
+CLOSED_BRANCHES="580"
+CLOSED_URL=https://dl.wildos.io/nvidia
+CLOSED_KEY=/usr/share/keyrings/wildos-updates-keyring.asc
+# Which series drive which card, by PCI device ID (tools/drivers/make-tables.sh).
+SERIES_TABLE=/usr/share/wildos/nvidia-branches.tsv
+
+# Wild OS installs without Recommends, and the parts a Wayland desktop draws
+# with are only Recommends of nvidia-driver: without the two GBM packages
+# the desktop is a pointer on a black screen. So every package is named.
+PACKAGES="nvidia-driver nvidia-kernel-dkms
+    libnvidia-allocator1 libnvidia-egl-gbm1
+    nvidia-vulkan-icd libgles-nvidia1 libgles-nvidia2
+    libnvidia-cfg1 libnvidia-encode1 nvidia-smi
+    firmware-misc-nonfree nvidia-suspend-common"
+
+# NVIDIA's own build: nvidia-open brings the open kernel module and the
+# driver. nvidia-smi and the suspend scripts are inside its own packages
+# there (separate ones conflict), and its firmware comes with the module.
+OWN_LIBS="libnvidia-allocator1 libnvidia-egl-gbm1
+    nvidia-vulkan-icd libgles-nvidia1 libgles-nvidia2
+    libnvidia-cfg1 libnvidia-encode1"
+OWN_PACKAGES="nvidia-open $OWN_LIBS"
+# The closed module has no meta package of its own: the same set nvidia-open
+# brings, with nvidia-kernel-dkms in place of the open module.
+CLOSED_PACKAGES="nvidia-driver nvidia-kernel-dkms nvidia-driver-cuda
+    libnvidia-fbc1 nvidia-settings nvidia-xconfig $OWN_LIBS"
+
+# Closing Settings must not stop an install halfway: dpkg and dkms killed
+# mid-build left a driver half installed and never built for a new kernel.
+# So the hang-up and broken pipe a closed window sends are ignored, and the
+# progress lines below carry on quietly once nobody is reading them.
+trap '' HUP PIPE
+
+say() { printf '%s\n' "$*" 2>/dev/null || true; }
+
+step() { say "step $*"; }
+
+log() { echo "$(date '+%F %T') $*" >> "$LOG"; }
+
+# The install card (org.wildos.Installs, wildos-installs). Best effort: with
+# no service on the bus every call fails fast and nothing else changes.
+JOB=
+INSTALLS="org.wildos.Installs /org/wildos/Installs org.wildos.Installs1"
+
+installs() {
+    [ -n "$JOB" ] || return 0
+    # shellcheck disable=SC2086
+    timeout 5 busctl --system --timeout=3 call $INSTALLS "$@" </dev/null >/dev/null 2>&1 || true
+}
+
+job_begin() {
+    # Only for a person's own switch from Settings: the start-up trial's
+    # going back happens before anyone has signed in.
+    [ -n "${PKEXEC_UID:-}" ] || return 0
+    command -v busctl >/dev/null 2>&1 || return 0
+    # shellcheck disable=SC2086
+    JOB=$(timeout 8 busctl --system --timeout=5 call $INSTALLS Begin 'a{sv}' 7 \
+        app s "$1" icon s cpu owner u "$PKEXEC_UID" source s helper state s setup retryable b false \
+        note s "Save your work while this runs. Once it finishes, apps may not open until the PC restarts." \
+        </dev/null 2>/dev/null | sed -n 's/^s "\(.*\)"$/\1/p') || JOB=
+}
+
+# The stages, as titled on the install card; Settings shows its own words.
+STAGES=0
+CUR=0
+plan() {
+    if [ "$1" = install ]; then
+        STAGES=5
+        T1="Download the driver" T2="Check the download" T3="Build it for this PC"
+        T4="Sign it for Secure Boot" T5="Set it to start with the PC"
+    else
+        STAGES=2
+        T1="Remove NVIDIA's driver" T2="Set the open driver to start with the PC"
+    fi
+    i=1
+    while [ "$i" -le "$STAGES" ]; do
+        eval "S$i=pending H$i="
+        i=$((i + 1))
+    done
+    say "plan $1"
+}
+
+hint_text() {
+    case $1 in
+    long) echo "The long step. About 5 minutes on most PCs." ;;
+    replace) echo "Taking out the driver installed now first" ;;
+    startup) echo "Updating the start-up files" ;;
+    store) echo "Updating Store apps for the new driver" ;;
+    sb-off) echo "Not needed, Secure Boot is off" ;;
+    sb-trusted) echo "Not needed again, this PC already trusts its key" ;;
+    sb-code) echo "Your PC asks for a code at the next restart" ;;
+    esac
+}
+
+# The card's bar: finished stages, and the active one as far as apt can
+# say. $1 is the active stage's percent, or -1 when it cannot.
+job_update() {
+    [ -n "$JOB" ] && [ "$STAGES" -gt 0 ] && [ "$CUR" -gt 0 ] || return 0
+    finished=0
+    i=1
+    while [ "$i" -le "$STAGES" ]; do
+        eval "state=\$S$i"
+        if [ "$state" = done ]; then finished=$((finished + 1)); fi
+        i=$((i + 1))
+    done
+    pct=${1:--1}
+    [ "$pct" -ge 0 ] 2>/dev/null || pct=0
+    eval "state=\$S$CUR"
+    [ "$state" = active ] || pct=0
+    permille=$(((finished * 100 + pct) * 10 / STAGES))
+    [ "$permille" -le 1000 ] || permille=1000
+    eval "left=\${A$CUR:-\${H$CUR:-\$T$CUR}}"
+    set -- "$STAGES"
+    i=1
+    while [ "$i" -le "$STAGES" ]; do
+        eval "set -- \"\$@\" \"\$T$i\" \"\$S$i\""
+        i=$((i + 1))
+    done
+    eval "stage_hint=\$H$CUR"
+    installs Update 'sa{sv}' "$JOB" 5 \
+        progress d "$(printf '%d.%03d' $((permille / 1000)) $((permille % 1000)))" \
+        left s "$left" right s "$CUR of $STAGES" stageHint s "$stage_hint" \
+        stages 'a(ss)' "$@"
+}
+
+stage() {
+    eval "S$1=$2"
+    if [ "$2" = active ]; then
+        CUR=$1
+        eval "A$1="
+    fi
+    say "stage $1 $2"
+    job_update
+}
+
+hint() {
+    eval "H$1=\$(hint_text \"\$2\")"
+    say "hint $1 $2"
+    job_update
+}
+
+# Plain words for how much is done, for the card ("128 MB of 305 MB").
+amount() {
+    say "$2 $1 $3 $4"
+    if [ "$2" = bytes ]; then
+        eval "A$1=\"$(($3 / 1000000)) MB of $(($4 / 1000000)) MB\""
+    else
+        eval "A$1=\"$3 of $4 files\""
+    fi
+}
+
+# What apt, dkms and dracut say goes to the log, to Settings and to the card
+# line by line. apt's own progress lines (APT::Status-Fd=1 below) become the
+# active stage's progress instead: dlstatus counts bytes downloaded,
+# pmstatus packages unpacked and set up.
+BYTES_TOTAL=0
+relay() {
+    last=
+    while IFS= read -r line; do
+        case $line in
+        dlstatus:* | pmstatus:*)
+            oldifs=$IFS
+            IFS=:
+            set -f
+            # shellcheck disable=SC2086
+            set -- $line
+            set +f
+            IFS=$oldifs
+            # dlstatus:<item>:<percent>:<what>
+            # pmstatus:<package>[:<arch>]:<percent>:<what>
+            pct=${3:-}
+            if [ "$1" = pmstatus ]; then
+                case $pct in '' | *[!0-9.]*) pct=${4:-} ;; esac
+            fi
+            pct=${pct%%.*}
+            case $pct in '' | *[!0-9]*) continue ;; esac
+            [ "$pct" = "$last" ] && continue
+            last=$pct
+            say "progress $pct"
+            if [ "$1" = dlstatus ] && [ "$BYTES_TOTAL" -gt 0 ]; then
+                amount "$CUR" bytes $((BYTES_TOTAL / 100 * pct)) "$BYTES_TOTAL"
+            fi
+            job_update "$pct"
+            continue
+            ;;
+        esac
+        printf '%s\n' "$line" >> "$LOG"
+        printf '%s\n' "$line" >> "$OUT"
+        say "log $line"
+        installs AppendLog ss "$JOB" "$line
+"
+    done
+}
+
+RC=$(mktemp)
+# What the last run said, to tell a download that failed from apt refusing.
+OUT=$(mktemp)
+run() {
+    : > "$OUT"
+    {
+        if "$@" 2>&1; then rc=0; else rc=$?; fi
+        echo "$rc" > "$RC"
+    } | relay
+    return "$(cat "$RC" 2>/dev/null || echo 1)"
+}
+
+# The card ends with the job, whichever way the script ends.
+job_finish() {
+    rc=$?
+    rm -f "$RC" "$OUT"
+    [ -n "$JOB" ] || return 0
+    if [ "$rc" = 0 ]; then
+        message="Restart the PC to finish."
+        [ -n "${ENROL_CODE:-}" ] && message="Restart the PC to finish. When it starts, it asks for this code to trust the driver: $ENROL_CODE"
+        installs Finish sbs "$JOB" true "$message"
+        return 0
+    fi
+    if [ "$CUR" -gt 0 ]; then
+        eval "S$CUR=failed"
+        job_update
+    fi
+    case $rc in
+    4) message="Debian's NVIDIA driver doesn't support this graphics card, so it keeps the open driver." ;;
+    5) message="NVIDIA's driver could not be installed whole on this PC, so the open driver was kept." ;;
+    7) message="This version of NVIDIA's driver doesn't support this graphics card, so the driver was not changed." ;;
+    8) message="The package manager stopped before changing anything.${REASON:+ It said: $REASON}" ;;
+    *) message="The driver could not be changed. Check the internet connection and try again." ;;
+    esac
+    installs Finish sbs "$JOB" false "$message"
+}
+trap job_finish EXIT
+
+# A run of apt failed before anything was changed. Only a download that
+# could not be made is put down to the internet: apt refusing to go ahead
+# (#265: packages a revert had left behind needed a downgrade) said so in
+# plain words, and "check the internet connection" sent people looking in
+# the wrong place.
+REASON=
+UPDATE_FAILED=
+not_changed() {
+    if grep -qE 'Failed to fetch|Temporary failure resolving|Could not resolve|Unable to connect|Could not connect|Connection (timed out|failed|refused)|Network is unreachable|No route to host|Unable to fetch some archives|Hash Sum mismatch|File has unexpected size|^Err:' "$OUT"; then
+        code=6
+    elif [ -n "$UPDATE_FAILED" ] && grep -qE 'Unable to locate package|has no installation candidate' "$OUT"; then
+        code=6
+    else
+        code=8
+        REASON=$(sed -n 's/^E: //p' "$OUT" | tail -n 1)
+    fi
+    log "install: $1${REASON:+: $REASON}"
+    [ -n "$REASON" ] && say "reason $REASON"
+    put_back_sources
+    exit "$code"
+}
+
+secure_boot() {
+    mokutil --sb-state 2>/dev/null | grep -q "SecureBoot enabled"
+}
+
+rebuild_initramfs() {
+    # The nouveau blacklist must be in the start-up image.
+    step "Updating the start-up files"
+    if command -v dracut >/dev/null 2>&1; then
+        run dracut --force --regenerate-all
+    else
+        run update-initramfs -u -k all
+    fi
+}
+
+# Every package of either build, of every architecture: with 32-bit apps on
+# the driver brings its 32-bit half (:i386), and apt takes a bare name for
+# this PC's own architecture only. Left behind, those blocked installing
+# any older series afterwards (#265). Some of the driver's libraries carry
+# no "nvidia-" prefix (libglx-nvidia0, libcuda1, libnvcuvid1...). Firmware
+# stays: firmware-nvidia-graphics is what the open driver runs the card
+# with, and autoremove takes the driver's own GSP firmware as before.
+nvidia_installed() {
+    dpkg-query -W -f='${db:Status-Status} ${binary:Package}\n' 2>/dev/null |
+        awk '$1 == "installed" || $1 == "config-files" { print $2 }' |
+        grep -E '^([^:]*nvidia[^:]*|libcuda1|libcudadebugger1|libnvcuvid1|libnvoptix1|libnvidia-[^:]*|libxnvctrl0)(:[a-z0-9]+)?$' |
+        grep -v -E '^(nvidia-detect|firmware-[^:]*)(:|$)' || true
+}
+
+remove_nvidia() {
+    # shellcheck disable=SC2046
+    run $APT purge $(nvidia_installed) || true
+    run $APT autoremove || true
+    leftover=$(nvidia_installed | tr '\n' ' ')
+    [ -z "${leftover% }" ] || log "remove: still installed: $leftover"
+    rm -f "$MODPROBE" "$TMPFILES" "$UDEV" "$UNIT" "$UNIT_WANTS" "$STATE/trial"
+    rm -f "$HARDEN" "$OWN_SOURCES" "$OWN_PREF" "$STATE/build"
+    rm -f "$CODE_FILE"
+    dpkg-statoverride --remove "$NVMODPROBE" >/dev/null 2>&1 || true
+    if grep -qs "graphics driver trial" "$SYSCTL"; then
+        rm -f "$SYSCTL"
+    fi
+}
+
+# What must be on disk before a restart can be asked for. Anything missing
+# here was a black screen on the first PC this was tried on.
+installed_whole() {
+    kernel=$(uname -r)
+    # Debian's build names its module nvidia-current, NVIDIA's nvidia.
+    module=
+    for ko in "/lib/modules/$kernel/updates/dkms/"nvidia-current.ko* "/lib/modules/$kernel/updates/dkms/"nvidia.ko*; do
+        [ -e "$ko" ] && module=$ko
+    done
+    if [ -z "$module" ]; then
+        log "check: no NVIDIA module was built for kernel $kernel"
+        return 1
+    fi
+    for file in "$LIBS/gbm/nvidia-drm_gbm.so" \
+        /usr/share/egl/egl_external_platform.d/15_nvidia_gbm.json \
+        /usr/share/glvnd/egl_vendor.d/10_nvidia.json; do
+        if [ ! -e "$file" ]; then
+            log "check: $file is missing"
+            return 1
+        fi
+    done
+    for file in "$MODPROBE" "$TMPFILES" "$UNIT" "$UNIT_WANTS"; do
+        if [ ! -s "$file" ]; then
+            log "check: $file is missing or empty"
+            return 1
+        fi
+    done
+    # Runnable by root only is the one state that hangs the desktop (see
+    # where the mode is set).
+    if [ "$(stat -c %a "$NVMODPROBE" 2>/dev/null)" != 755 ]; then
+        log "check: $NVMODPROBE is not mode 755"
+        return 1
+    fi
+    return 0
+}
+
+# Store apps from Flathub draw with NVIDIA's libraries from a runtime of
+# their own, which has to be the very version of the driver or the app does
+# not start (Steam did not). Flatpak picks it by the driver that is loaded,
+# and until the restart that is still the open one, so an update here would
+# fetch nothing: the runtime is asked for by name. Store apps belong to the
+# person who installed them, so it goes where each person's apps are, and
+# system-wide if anything is installed there.
+store_apps_driver() {
+    version=$(dpkg-query -W -f='${Version}' nvidia-driver 2>/dev/null | sed -e 's/^[0-9]*://' -e 's/-[^-]*$//')
+    [ -n "$version" ] || return 0
+    name=nvidia-$(echo "$version" | tr . -)
+    getent passwd | while IFS=: read -r user _ uid _ _ home _; do
+        [ "$uid" -ge 1000 ] && [ "$uid" -lt 60000 ] || continue
+        [ -d "$home/.local/share/flatpak/runtime/org.freedesktop.Platform.GL.default" ] || continue
+        refs="org.freedesktop.Platform.GL.$name//1.4"
+        if [ -d "$home/.local/share/flatpak/runtime/org.freedesktop.Platform.GL32.default" ]; then
+            refs="$refs org.freedesktop.Platform.GL32.$name//1.4"
+        fi
+        # shellcheck disable=SC2086
+        run runuser -u "$user" -- flatpak install --user -y --noninteractive flathub $refs ||
+            log "install: the Store apps' driver for $user did not install"
+    done
+    if [ -d /var/lib/flatpak/runtime/org.freedesktop.Platform.GL.default ]; then
+        refs="org.freedesktop.Platform.GL.$name//1.4"
+        if [ -d /var/lib/flatpak/runtime/org.freedesktop.Platform.GL32.default ]; then
+            refs="$refs org.freedesktop.Platform.GL32.$name//1.4"
+        fi
+        # shellcheck disable=SC2086
+        run flatpak install --system -y --noninteractive flathub $refs ||
+            log "install: the system-wide Store apps' driver did not install"
+    fi
+}
+
+# NVIDIA's repository holds CUDA and much else besides; nothing of it may
+# replace Debian's packages. Only the driver's own source packages come from
+# there, kept to the chosen series, and the libraries they need newer than
+# Debian's. 1001 lets a change of series go down as well as up.
+own_repo() {
+    branch=$1
+    if closed "$branch"; then
+        own_repo_closed "$branch"
+        return
+    fi
+    printf '%s\n' '# Written by Wild OS Settings: NVIDIA'"'"'s own build of its driver.' \
+        'Types: deb' \
+        "URIs: $OWN_URL" \
+        'Suites: /' \
+        "Signed-By: $OWN_KEY" > "$OWN_SOURCES"
+    printf '%s\n' "# Written by Wild OS Settings: NVIDIA's driver from NVIDIA, the $branch series." \
+        'Package: src:nvidia-graphics-drivers src:nvidia-graphics-drivers:i386 src:nvidia-kmod-open src:nvidia-open src:nvidia-settings src:nvidia-xconfig src:nvidia-persistenced src:nvidia-modprobe' \
+        "Pin: version $branch.*" \
+        'Pin-Priority: 1001' \
+        '' \
+        'Package: src:egl-wayland2 src:egl-wayland2:i386 src:egl-x11 src:egl-x11:i386 src:nvidia-egl-gbm src:nvidia-egl-gbm:i386' \
+        'Pin: origin developer.download.nvidia.com' \
+        'Pin-Priority: 1001' \
+        '' \
+        'Package: *' \
+        'Pin: origin developer.download.nvidia.com' \
+        'Pin-Priority: -1' > "$OWN_PREF"
+}
+
+# A closed-module series comes from its suite on dl.wildos.io,
+# which holds that series and the EGL libraries it needs newer than Debian
+# 13's (egl-wayland), and nothing else. Above 1000, so they win over any
+# other version of the same packages, Debian's own builds of other series
+# included, and going down from a newer series works.
+own_repo_closed() {
+    branch=$1
+    printf '%s\n' "# Written by Wild OS Settings: NVIDIA's driver from NVIDIA, the $branch series, from Wild OS's copy." \
+        'Types: deb' \
+        "URIs: $CLOSED_URL" \
+        "Suites: nvidia-$branch" \
+        'Components: main' \
+        'Architectures: amd64 i386' \
+        "Signed-By: $CLOSED_KEY" > "$OWN_SOURCES"
+    printf '%s\n' "# Written by Wild OS Settings: NVIDIA's driver from NVIDIA, the $branch series." \
+        'Package: src:nvidia-graphics-drivers src:nvidia-graphics-drivers:i386 src:nvidia-settings src:nvidia-xconfig src:nvidia-persistenced src:nvidia-modprobe' \
+        "Pin: release n=nvidia-$branch" \
+        'Pin-Priority: 1001' \
+        '' \
+        'Package: src:egl-wayland src:egl-wayland:i386 src:egl-x11 src:egl-x11:i386 src:nvidia-egl-gbm src:nvidia-egl-gbm:i386' \
+        "Pin: release n=nvidia-$branch" \
+        'Pin-Priority: 1001' > "$OWN_PREF"
+}
+
+# Steam and other 32-bit games draw with the 32-bit half of the driver,
+# which must be the very same version, so it comes along when 32-bit apps
+# are on.
+own_packages() {
+    list=$OWN_PACKAGES
+    closed "$1" && list=$CLOSED_PACKAGES
+    if dpkg --print-foreign-architectures | grep -qx i386; then
+        list="$list nvidia-driver-libs:i386"
+    fi
+    echo "$list"
+}
+
+closed() {
+    case " $CLOSED_BRANCHES " in *" $1 "*) return 0 ;; esac
+    return 1
+}
+
+# The series on offer that drive this PC's NVIDIA card(s), newest first.
+# NVIDIA's own list for each series says which cards it drives; a card one
+# series doesn't know may be new since that series came out, or handed on
+# to a legacy driver.
+series_for_card() {
+    for dev in /sys/bus/pci/devices/*; do
+        [ "$(cat "$dev/vendor" 2>/dev/null)" = 0x10de ] || continue
+        case $(cat "$dev/class" 2>/dev/null) in 0x03*) ;; *) continue ;; esac
+        id=$(sed 's/^0x//' "$dev/device" 2>/dev/null)
+        known=$(awk -F '\t' -v id="$id" '$1 == id { print $2 }' "$SERIES_TABLE" 2>/dev/null || true)
+        for branch in $BRANCHES; do
+            case " $known " in *" $branch "*) echo "$branch" ;; esac
+        done
+        return 0
+    done
+}
+
+own_supported() {
+    series_for_card | grep -qx "$1"
+}
+
+if [ "${1:-}" = series ]; then
+    series_for_card
+    exit 0
+fi
+
+mkdir -p "$(dirname "$LOG")" "$STATE"
+
+# The restore point apt's hook takes first (wildos-recovery) is named for
+# what this does, so Settings > System > Recovery can say what going back
+# undoes.
+case "${1:-}" in
+nvidia | nvidia-own) export WILDOS_RESTORE_LABEL="Before installing the graphics driver" ;;
+open) export WILDOS_RESTORE_LABEL="Before changing the graphics driver" ;;
+esac
+
+case "${1:-}" in
+nvidia | nvidia-own)
+    build=debian
+    branch=
+    if [ "$1" = nvidia-own ]; then
+        branch=${2:-}
+        case " $BRANCHES " in
+        *" $branch "*) ;;
+        *)
+            echo "usage: $0 nvidia-own <one of: $BRANCHES>" >&2
+            exit 2
+            ;;
+        esac
+        build="nvidia $branch"
+        if ! own_supported "$branch"; then
+            echo "NVIDIA's driver $branch doesn't support this graphics card." >&2
+            exit 7
+        fi
+    fi
+    log "install: start, $build, kernel $(uname -r)"
+    plan install
+    job_begin "NVIDIA's driver"
+    [ -n "$branch" ] && say "version $branch"
+    stage 1 active
+    rm -f "$STATE/failed"
+    before=$(cat "$STATE/build" 2>/dev/null || { [ -e /var/lib/dpkg/info/nvidia-driver.list ] && echo debian; } || true)
+
+    # Where the driver comes from. Kept as it was until the download is
+    # known to be whole, so a failed download changes nothing.
+    keep_sources=$(mktemp -d)
+    cp -p "$OWN_SOURCES" "$OWN_PREF" "$keep_sources/" 2>/dev/null || true
+    put_back_sources() {
+        rm -f "$OWN_SOURCES" "$OWN_PREF"
+        [ -e "$keep_sources/${OWN_SOURCES##*/}" ] && cp -p "$keep_sources/${OWN_SOURCES##*/}" "$OWN_SOURCES"
+        [ -e "$keep_sources/${OWN_PREF##*/}" ] && cp -p "$keep_sources/${OWN_PREF##*/}" "$OWN_PREF"
+        run apt-get -q update || true
+    }
+    if [ -n "$branch" ]; then
+        own_repo "$branch"
+        packages=$(own_packages "$branch")
+    else
+        rm -f "$OWN_SOURCES" "$OWN_PREF"
+        packages=$PACKAGES
+    fi
+
+    step "Checking for updates"
+    UPDATE_FAILED=
+    run apt-get -q update || UPDATE_FAILED=1
+    grep -qE '^(Err:|W: Failed to fetch|E: Failed to fetch)' "$OUT" && UPDATE_FAILED=1
+
+    if [ -z "$branch" ]; then
+        step "Checking this graphics card"
+        run $APT install nvidia-detect || not_changed "nvidia-detect did not install"
+        # It recommends a package per card; only the current one, nvidia-driver,
+        # is what this installs (legacy cards are told to use older ones).
+        if ! nvidia-detect 2>/dev/null | grep -qx '[[:space:]]*nvidia-driver'; then
+            echo "Debian's NVIDIA driver doesn't support this graphics card." >&2
+            put_back_sources
+            exit 4
+        fi
+    fi
+
+    if [ -z "$branch" ]; then
+        candidate=$(apt-cache policy nvidia-driver 2>/dev/null | sed -n 's/^ *Candidate: //p')
+        candidate=${candidate#*:}
+        case $candidate in [0-9]*) say "version ${candidate%%.*}" ;; esac
+    fi
+
+    step "Downloading NVIDIA's driver"
+    # Headers for every installed kernel, so dkms can build the module for
+    # the one running now and the one that starts next.
+    headers="linux-headers-amd64"
+    if apt-cache show "linux-headers-$(uname -r)" >/dev/null 2>&1; then
+        headers="$headers linux-headers-$(uname -r)"
+    fi
+    # What is still to fetch, with each file's size and checksum: the size
+    # gives the download its "MB of MB", the checksum the next stage.
+    fetch=$(mktemp)
+    # shellcheck disable=SC2086
+    apt-get -qq --print-uris install --allow-downgrades $headers dkms mokutil $packages > "$fetch" 2>> "$LOG" || true
+    BYTES_TOTAL=$(awk '$3 ~ /^[0-9]+$/ { s += $3 } END { printf "%d", s }' "$fetch")
+    # Going down a series is a downgrade, and apt refuses one under -y
+    # unless told, the download included (#265).
+    # shellcheck disable=SC2086
+    run $APT -o APT::Status-Fd=1 install --download-only --allow-downgrades $headers dkms mokutil $packages ||
+        { rm -f "$fetch"; not_changed "download failed"; }
+    BYTES_TOTAL=0
+    stage 1 done
+
+    # apt checked each file against the signed index as it came in; this
+    # checks them again as they are about to be used, so a file cut short or
+    # changed on disk since stops here, before anything is taken out.
+    stage 2 active
+    step "Checking the download"
+    total=$(grep -c . "$fetch" || true)
+    n=0
+    bad=
+    while read -r _ file _ sum; do
+        n=$((n + 1))
+        amount 2 files "$n" "$total"
+        say "progress $((n * 100 / total))"
+        job_update $((n * 100 / total))
+        path=/var/cache/apt/archives/$file
+        case $sum in
+        SHA512:*) have=$(sha512sum "$path" 2>/dev/null | cut -d' ' -f1) ;;
+        SHA256:*) have=$(sha256sum "$path" 2>/dev/null | cut -d' ' -f1) ;;
+        MD5Sum:*) have=$(md5sum "$path" 2>/dev/null | cut -d' ' -f1) ;;
+        *) have=${sum#*:} ;;
+        esac
+        if [ "$have" != "${sum#*:}" ]; then
+            log "check: $file does not match its checksum"
+            rm -f "$path"
+            bad=1
+        fi
+    done < "$fetch"
+    rm -f "$fetch"
+    if [ -n "$bad" ]; then
+        put_back_sources
+        exit 6
+    fi
+    stage 2 done
+
+    stage 3 active
+    hint 3 long
+    step "Installing NVIDIA's driver"
+    # shellcheck disable=SC2086
+    run $APT install $headers dkms mokutil || not_changed "headers or dkms did not install"
+    rm -rf "$keep_sources"
+
+    # One kernel module at a time: Debian's, NVIDIA's open one and NVIDIA's
+    # closed one each come in their own packages, and two would both claim
+    # the card. A change of series with the same module is an upgrade or
+    # downgrade in place.
+    module_of() {
+        case $1 in
+        "") ;;
+        "nvidia "*) if closed "${1#nvidia }"; then echo closed; else echo open; fi ;;
+        *) echo debian ;;
+        esac
+    }
+    was=$(module_of "$before")
+    if [ -n "$was" ] && [ "$was" != "$(module_of "$build")" ]; then
+        step "Removing the driver installed now"
+        hint 3 replace
+        remove_nvidia
+        [ -n "$branch" ] && own_repo "$branch"
+        hint 3 long
+    fi
+
+    step "Installing NVIDIA's driver"
+    # Unpacking, then dkms compiling the kernel module as the module's
+    # package is set up: the long part.
+    # shellcheck disable=SC2086
+    if ! run $APT -o APT::Status-Fd=1 install --allow-downgrades $packages; then
+        log "install: apt failed, putting the open driver back"
+        remove_nvidia
+        exit 5
+    fi
+    echo "$build" > "$STATE/build"
+
+    # Wayland needs the kernel's mode setting from NVIDIA's module. Not its
+    # console (fbdev=1): on Linux 7.2 this driver's console crashes the
+    # kernel in about one start-up in three, and the boot screen is drawn
+    # on the firmware's screen, which the console would take away. Newer
+    # drivers switch it on unless told not to, so it is said outright.
+    mkdir -p /etc/modprobe.d
+    printf '%s\n' '# Written by Wild OS Settings: NVIDIA driver for the desktop (Wayland).' \
+        'options nvidia-drm modeset=1 fbdev=0' > "$MODPROBE"
+
+    # The driver's device files. NVIDIA's libraries make them by running
+    # nvidia-modprobe as root, and Wild OS takes that program's setuid away,
+    # so the desktop would find none. Four cards' worth, made at start-up.
+    printf '%s\n' '# Written by Wild OS Settings: NVIDIA device files (nvidia-modprobe has no setuid here).' \
+        'c /dev/nvidiactl      0666 root root - 195:255' \
+        'c /dev/nvidia0        0666 root root - 195:0' \
+        'c /dev/nvidia1        0666 root root - 195:1' \
+        'c /dev/nvidia2        0666 root root - 195:2' \
+        'c /dev/nvidia3        0666 root root - 195:3' \
+        'c /dev/nvidia-modeset 0666 root root - 195:254' > "$TMPFILES"
+    # The compute device (video encoding, CUDA) gets its number when its
+    # module loads, so root makes that one then.
+    printf '%s\n' '# Written by Wild OS Settings: NVIDIA compute device file.' \
+        'ACTION=="add", SUBSYSTEM=="module", KERNEL=="nvidia_uvm", RUN+="/usr/bin/nvidia-modprobe -c 0 -u"' > "$UDEV"
+
+    # NVIDIA's libraries also run nvidia-modprobe from inside every program
+    # that starts drawing, the desktop included. permission-hardener takes
+    # its setuid away and leaves it mode 744: there, but not runnable by
+    # anyone except root. The library sees the file, forks, cannot run it,
+    # and the fork then calls exit(), which runs the desktop's own shutdown
+    # code inside the copy; KWin's waits for a thread the copy does not have,
+    # so it never ends, and the real KWin waits for it for ever: a black
+    # screen at "Attempting to load the OpenGL scene". Runnable by everyone,
+    # still without setuid, it just starts, finds the device files above
+    # already made, and ends. permission-hardener runs again after every
+    # package change and would put 744 back, so it is told in its own
+    # words: not one of the setuid programs to lock, and mode 755.
+    mkdir -p "$(dirname "$HARDEN")"
+    printf '%s\n' '## Written by Wild OS Settings: NVIDIA libraries hang the desktop if this cannot be run.' \
+        "$NVMODPROBE exactwhitelist" \
+        "$NVMODPROBE 0755 root root" > "$HARDEN"
+    if command -v permission-hardener >/dev/null 2>&1; then
+        run permission-hardener enable || log "install: permission-hardener did not run"
+    fi
+    if [ "$(stat -c %a "$NVMODPROBE" 2>/dev/null)" != 755 ]; then
+        dpkg-statoverride --remove "$NVMODPROBE" >/dev/null 2>&1 || true
+        run dpkg-statoverride --update --add root root 0755 "$NVMODPROBE" || chmod 0755 "$NVMODPROBE"
+    fi
+
+    # The display part of the driver (nvidia-drm) is not loaded by the card
+    # being found, only the core module is. Debian asks for it in
+    # /etc/modules-load.d/nvidia.conf, but systemd-modules-load runs in the
+    # start-up image, where NVIDIA's modules are not, and is not run again
+    # in the real system unless that first run failed. So it is loaded here
+    # by name, before the sign-in screen. Without it the card has no screen
+    # and the desktop starts on nothing.
+    mkdir -p "$(dirname "$UNIT_WANTS")"
+    printf '%s\n' "# Written by Wild OS Settings: loads the display part of NVIDIA's driver." \
+        '[Unit]' \
+        "Description=Load NVIDIA's display driver" \
+        'DefaultDependencies=no' \
+        'ConditionPathExists=!/etc/initrd-release' \
+        "ConditionPathExists=$MODPROBE" \
+        'After=systemd-modules-load.service' \
+        'Before=sysinit.target display-manager.service shutdown.target' \
+        'Conflicts=shutdown.target' \
+        '' \
+        '[Service]' \
+        'Type=oneshot' \
+        'RemainAfterExit=yes' \
+        'ExecStart=/sbin/modprobe nvidia-drm' \
+        '' \
+        '[Install]' \
+        'WantedBy=sysinit.target' > "$UNIT"
+    ln -sf "$UNIT" "$UNIT_WANTS"
+
+    if ! installed_whole; then
+        log "install: incomplete, putting the open driver back"
+        step "Putting the open driver back"
+        remove_nvidia
+        rebuild_initramfs || true
+        exit 5
+    fi
+
+    stage 3 done
+
+    # dkms signed the module as it built it, with the key named at the top.
+    # With Secure Boot on the firmware has to be told to trust that key once:
+    # it asks for a code at the next restart.
+    stage 4 active
+    if [ -z "$(modinfo -F signer "$module" 2>/dev/null)" ]; then
+        log "sign: $module carries no signature"
+    fi
+    if ! secure_boot; then
+        hint 4 sb-off
+    elif [ -f "$MOK_PUB" ] && mokutil --test-key "$MOK_PUB" 2>/dev/null | grep -q "already enrolled"; then
+        rm -f "$CODE_FILE"
+        hint 4 sb-trusted
+    elif [ -f "$MOK_PUB" ]; then
+        step "Preparing Secure Boot"
+        # Eight digits: typed once into the firmware's own screen, which
+        # shows nothing as you type. Kept until the key is trusted, so
+        # Settings and the notice at sign-in can show it again, and the
+        # request is made again with it at each start-up the blue screen
+        # went by (graphics-driver-fallback).
+        code=$(od -An -N4 -tu4 /dev/urandom | tr -d ' ' | cut -c1-8)
+        while [ "${#code}" -lt 8 ]; do code="${code}0"; done
+        mokutil --revoke-import >/dev/null 2>&1 || true
+        printf '%s\n%s\n' "$code" "$code" | mokutil --import "$MOK_PUB" >/dev/null 2>&1
+        printf '%s\n' "$code" > "$CODE_FILE"
+        chmod 644 "$CODE_FILE"
+        ENROL_CODE=$code
+        say "code $code"
+        hint 4 sb-code
+    else
+        log "sign: Secure Boot is on but there is no key at $MOK_PUB"
+    fi
+    stage 4 done
+
+    stage 5 active
+    # Wild OS lets nothing look inside another program, root included, and
+    # the kernel will not relax that once a start-up has set it, which the
+    # start-up image does first. For the trial start-up alone root may, so
+    # that a desktop that hangs can be recorded; graphics-driver-trial puts
+    # the rule back the moment the desktop appears. Written before the
+    # start-up image is rebuilt, so the image carries it.
+    if [ "$(sysctl -n kernel.yama.ptrace_scope 2>/dev/null)" = 3 ] && [ ! -e "$SYSCTL" ]; then
+        printf '%s\n' '# Written by Wild OS Settings for the graphics driver trial; removed when it ends.' \
+            'kernel.yama.ptrace_scope=2' > "$SYSCTL"
+    fi
+
+    hint 5 startup
+    rebuild_initramfs || log "install: the start-up files did not rebuild"
+
+    if command -v flatpak >/dev/null 2>&1; then
+        hint 5 store
+        step "Updating Store apps for the new driver"
+        store_apps_driver
+    fi
+
+    # The next start-up is the trial.
+    echo 0 > "$STATE/trial"
+    stage 5 done
+    log "install: done"
+    step "Done"
+    ;;
+open)
+    log "remove: start"
+    plan remove
+    job_begin "Open graphics driver"
+    stage 1 active
+    step "Removing NVIDIA's driver"
+    remove_nvidia
+    stage 1 done
+    stage 2 active
+    rebuild_initramfs || log "remove: the start-up files did not rebuild"
+    stage 2 done
+    log "remove: done"
+    step "Done"
+    ;;
+*)
+    echo "usage: $0 nvidia | nvidia-own <series> | series | open" >&2
+    exit 2
+    ;;
+esac

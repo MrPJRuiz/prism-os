@@ -1,0 +1,426 @@
+wildos-store (0.1.50) trixie; urgency=medium
+
+  * Settings > Sources follows apps and sources changing outside the
+    Store, so a file's source goes from the list as soon as its app is
+    uninstalled, in Terminal or anywhere else.
+  * A source an app installed from a file left behind with nothing using
+    it is listed with Remove. The Store also tidies away such sources in
+    the person's own installation after its own installs and uninstalls,
+    as Flatpak does.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 14:30:00 +0000
+
+wildos-store (0.1.49) trixie; urgency=medium
+
+  * Settings > Sources lists the source of every installed Flatpak app,
+    including apps installed for everyone and apps installed from a
+    .flatpakref or .flatpak file, each named after its app. An app whose
+    .flatpak file named no place for updates says so plainly, as Flatpak
+    can't update it.
+  * Updates from a file's source show the site they come from rather than
+    the file's name.
+  * Opening a newer .flatpak file of an app installed for everyone updates
+    that copy instead of installing a second one for this account.
+  * Sources kept as OCI images, such as ArtCraft's
+    getartcraft.com/artcraft-oci.flatpakrepo, can be added in Settings.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 12:30:00 +0000
+
+wildos-store (0.1.48) trixie; urgency=medium
+
+  * Updates > Updated recently has a Clear link that empties the list.
+    Apps updated after that appear as usual, and entries still leave the
+    list after a month.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 11:50:04 +0000
+
+wildos-store (0.1.47) trixie; urgency=medium
+
+  * Translations for the newest strings.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 11:46:48 +0000
+
+wildos-store (0.1.46) trixie; urgency=medium
+
+  * Updates > Updated recently lists every app updated in the last month,
+    not just the latest five, including apps installed for everyone and
+    apps no catalogue lists, and shows the version each one is on now.
+  * An app page shows the version of the Flatpak app that is installed.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 18 Dec 2026 22:12:24 +0000
+
+wildos-store (0.1.45) trixie; urgency=medium
+
+  * App names and descriptions are read in the display language chosen in
+    Settings, not the regional format's language, and app lists sort in
+    the regional format's order; dates and sizes follow its formats.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 18 Dec 2026 14:58:21 +0000
+
+wildos-store (0.1.44) trixie; urgency=medium
+
+  * The newest strings are translated into all 43 languages.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 18 Dec 2026 14:51:36 +0000
+
+wildos-store (0.1.43) trixie; urgency=medium
+
+  * The Updates page lists every Flatpak app with an update, from any
+    source on the PC (a source added with the flatpak command too) and
+    installed for everyone as well as for you, with the source each comes
+    from. Apps the Store's catalogue doesn't list show the name and icon
+    they installed. Apps installed for everyone update after the
+    administrator password, and overnight with Update automatically.
+    Apps held back with flatpak mask are left alone (#261).
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 18 Dec 2026 12:23:01 +0000
+
+wildos-store (0.1.42) trixie; urgency=medium
+
+  * Writes down which Flatpak apps its catalogue lists, so Settings >
+    Updates only counts app updates the Store can show (#261).
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 18 Dec 2026 08:25:57 +0000
+
+wildos-store (0.1.41) trixie; urgency=medium
+
+  * An app on the PC both as the Wild OS version and from Flathub (KeePassXC
+    after Discover or the flatpak command added the Flathub one) says so on
+    its page, and Uninstall asks which copy to remove, or both. A Flathub
+    copy installed for everyone is now seen and can be removed too.
+  * Removing a Wild OS app also removes the transitional package that pulls
+    it in. Uninstalling KeePassXC took keepassxc-full away and apt put
+    keepassxc-minimal in its place, so the app never left.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 17 Dec 2026 15:08:53 +0000
+
+wildos-store (0.1.40) trixie; urgency=medium
+
+  * Translations for the newest text in every language.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 17 Dec 2026 11:29:42 +0000
+
+wildos-store (0.1.39) trixie; urgency=medium
+
+  * Get on Steam installs Valve's own Steam with everything it needs to
+    start, behind one password and with progress on the button: it turns
+    on 32-bit packages and Steam and 32-bit apps, and fetches Valve's
+    32-bit libraries, which a fresh install was missing. Before, Get sent
+    people to Valve's download, and the Steam that came from it stopped at
+    its first start asking for sudo in a terminal. Opening a downloaded
+    steam_latest.deb does the same. When 32-bit apps were off, the Store
+    asks for a restart before Steam opens (#230).
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 17 Dec 2026 09:19:58 +0000
+
+wildos-store (0.1.38) trixie; urgency=medium
+
+  * Apps installed from the Store come with the extras their makers
+    recommend, as on any Debian system, so GNOME Boxes can show its
+    virtual machines. Extras that can't be installed are skipped, and
+    uninstalling the app removes the ones nothing else needs.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 16 Dec 2026 17:21:43 +0000
+
+wildos-store (0.1.37) trixie; urgency=medium
+
+  * The Store has a Settings page that lists where apps come from:
+    Flathub, any other Flatpak source, and Wild OS's and Debian's own
+    repositories, which Wild OS manages. Flatpak sources other than
+    Flathub can be switched off or removed, keeping or uninstalling the
+    apps that came from them.
+  * Add a source from its .flatpakrepo address or file, with Flathub Beta
+    one click away. The Store shows what it is and asks first, adds only
+    signed sources, and opening a .flatpakrepo now leads there.
+  * Apps from every source are in the Store's lists and search. An app
+    in several sources has one page that says where it comes from and
+    lets you pick, with Flathub as the default.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 16 Dec 2026 14:00:35 +0000
+
+wildos-store (0.1.36) trixie; urgency=medium
+
+  * Install on flathub.org opens the app's page in the Store with Install
+    ready, from any browser. The Store now opens Flathub's
+    flatpak+https: links, and a .flatpakref for a Flathub app goes
+    straight to that app's page. A .flatpakref link from another site is
+    downloaded and shown on its own install page.
+  * Opening Flathub's .flatpakrepo opens the Store, where Flathub is
+    already set up. Another site's .flatpakrepo says the Store gets apps
+    from Flathub only and how to install that site's app instead.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 16 Dec 2026 11:26:55 +0000
+
+wildos-store (0.1.35) trixie; urgency=medium
+
+  * The selection mark in the sidebar slides to the page you pick.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 16 Dec 2026 11:30:06 +0000
+
+wildos-store (0.1.34) trixie; urgency=medium
+
+  * The install consent dialog draws its shadow directly instead of
+    keeping blurred copies in graphics memory. It looks the same.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 10 Dec 2026 18:00:00 +0000
+
+wildos-store (0.1.33) trixie; urgency=medium
+
+  * Opening a .flatpak file and pressing Install installs the app. It
+    showed the progress and said it was installed without installing
+    anything.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 06 Dec 2026 09:30:00 +0000
+
+wildos-store (0.1.32) trixie; urgency=medium
+
+  * Get on the Epic Games Launcher opens Epic's download page instead of
+    installing the Flathub version, which can't start Fortnite and other
+    games with anti-cheat.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 05 Dec 2026 13:30:00 +0000
+
+wildos-store (0.1.31) trixie; urgency=medium
+
+  * Get on Steam opens Valve's download page instead of installing the
+    Flathub version, which can stop controllers, overlays and anti-cheat
+    games working. A Flathub Steam already installed stays as it is.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 05 Dec 2026 13:00:00 +0000
+
+wildos-store (0.1.30) trixie; urgency=medium
+
+  * Steam's page recommends Valve's own Steam: the Flathub version runs games
+    in a sandbox, which can stop Steam Input reaching controllers and some
+    overlays from working.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 13:44:17 +0000
+
+wildos-store (0.1.29) trixie; urgency=medium
+
+  * The Store fits half a small screen: the sidebar folds to its icons, with buttons for the menu and search, and Discover stacks its cards.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 18:00:00 +0000
+
+wildos-store (0.1.28) trixie; urgency=medium
+
+  * Screenshots and icons of the apps the Store shows first are fetched in
+    the background a few minutes after signing in, so app pages open with
+    their pictures in place, even the first time. Kept until an app's
+    pictures change; skipped on metered connections.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 04 Dec 2026 10:59:14 +0000
+
+wildos-store (0.1.27) trixie; urgency=medium
+
+  * Animations use one ease out and settle on their target without
+    overshooting or springing back.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 13:18:44 +0000
+
+wildos-store (0.1.26) trixie; urgency=medium
+
+  * Small labels read in sentence case with ordinary letter spacing,
+    instead of spaced-out capitals.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 13:13:44 +0000
+
+wildos-store (0.1.25) trixie; urgency=medium
+
+  * Wild OS apps has a shorter introduction.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 13:30:05 +0000
+
+wildos-store (0.1.24) trixie; urgency=medium
+
+  * A .deb that would replace a part of Wild OS other parts need says so
+    and names it, rather than asking to try again after the next update,
+    which would never help.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 16:00:58 +0000
+
+wildos-store (0.1.23) trixie; urgency=medium
+
+  * The "No account needed" card is gone from the sidebar.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 28 Nov 2026 16:01:53 +0000
+
+wildos-store (0.1.22) trixie; urgency=medium
+
+  * In light mode a hover highlight fades in cleanly, without a grey
+    flicker as it starts.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 26 Nov 2026 10:24:59 +0000
+
+wildos-store (0.1.21) trixie; urgency=medium
+
+  * An install that has to wait for another one to finish says so,
+    instead of "Waiting for the password" with no password box to answer.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 25 Nov 2026 16:05:00 +0000
+
+wildos-store (0.1.20) trixie; urgency=medium
+
+  * Moving the pointer along a list or menu lights one row at a time; the
+    row it leaves clears at once instead of fading out beside the next.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 23 Nov 2026 15:52:08 +0000
+
+wildos-store (0.1.19) trixie; urgency=medium
+
+  * Now also in Bengali, Bulgarian, Catalan, Croatian, Danish, Estonian,
+    Filipino, Finnish, Latvian, Lithuanian, Malay, Marathi, Norwegian,
+    Serbian, Slovak, Slovenian, Tamil, Telugu and Thai.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 20 Nov 2026 02:00:00 +0000
+
+wildos-store (0.1.18) trixie; urgency=medium
+
+  * Now also in Arabic, Chinese (Simplified and Traditional), Czech, Greek,
+    Hindi, Hungarian, Indonesian, Japanese, Korean, Brazilian Portuguese,
+    Romanian, Russian, Swedish, Turkish, Ukrainian and Vietnamese.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 19 Nov 2026 20:00:00 +0000
+
+wildos-store (0.1.17) trixie; urgency=medium
+
+  * Now also in Dutch, German, Spanish, Italian, Portuguese and Polish:
+    the display language chosen in Settings > Time and language applies
+    to this app.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 19 Nov 2026 14:00:00 +0000
+
+wildos-store (0.1.16) trixie; urgency=medium
+
+  * Cooler is in the Wild OS section: the screen, pump and fans of an NZXT
+    Kraken liquid cooler. Offered with Get, never installed by Reinstall
+    all.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 18 Nov 2026 12:45:00 +0000
+
+wildos-store (0.1.15) trixie; urgency=medium
+
+  * Ganger shows in the Store straight after the update that brings its
+    repository. The Store read a newly added source only at its hourly
+    refresh and never looked again while open.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 18 Nov 2026 12:30:00 +0000
+
+wildos-store (0.1.14) trixie; urgency=medium
+
+  * Ganger, our app for running AI coding agents, is in the Wild OS
+    section as a beta. It is offered with Get and is never installed by
+    Reinstall all.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 18 Nov 2026 14:00:00 +0000
+
+wildos-store (0.1.13) trixie; urgency=medium
+
+  * Closing the Store while it is still loading no longer brings up
+    "Store closed unexpectedly", and opening it again straight after
+    closing it works.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 18 Nov 2026 10:00:00 +0000
+
+wildos-store (0.1.12) trixie; urgency=medium
+
+  * Slides is listed with the other Wild OS apps, so it can be removed and
+    put back like Write and Tables.
+  * LibreOffice is no longer suggested in place of PowerPoint: Write,
+    Tables and Slides open Word, Excel and PowerPoint files.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 17 Nov 2026 16:00:00 +0000
+
+wildos-store (0.1.11) trixie; urgency=medium
+
+  * Uninstall from Start on an app installed from a package file opens
+    its Uninstall in Settings. The Store has no page for such an app and
+    showed "Nothing matches". Searching the Store for one now says where
+    to remove it.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 17 Nov 2026 14:03:35 +0000
+
+wildos-store (0.1.10) trixie; urgency=medium
+
+  * Translatable, and in French: the display language chosen in
+    Settings > Time and language now applies to this app.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 15 Nov 2026 00:15:00 +0000
+
+wildos-store (0.1.9) trixie; urgency=medium
+
+  * An app from a repository only some PCs use is listed only where that
+    repository is set up.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 14 Nov 2026 14:30:00 +0000
+
+wildos-store (0.1.8) trixie; urgency=medium
+
+  * The Wild OS section lists only the apps that can be removed and put
+    back, so the Store and Settings are no longer in it.
+  * Reinstall all sits beside the section's title, in place of the
+    summary box.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 13 Nov 2026 14:37:24 +0000
+
+wildos-store (0.1.7) trixie; urgency=medium
+
+  * New Wild OS section: every app we make, with Reinstall for any
+    that were removed and Reinstall all.
+  * The Store can't be removed, even from a terminal.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 13 Nov 2026 14:12:36 +0000
+
+wildos-store (0.1.6) trixie; urgency=medium
+
+  * Apps installed from a .flatpakref file, such as the Install button on
+    flathub.org, are really installed. The Store said they were installed
+    without downloading anything.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 13 Nov 2026 13:47:46 +0000
+
+wildos-store (0.1.5) trixie; urgency=medium
+
+  * New Store and Settings icons: a white shopping bag with the Wild OS
+    mark, and a grey cog.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 12 Nov 2026 09:07:51 +0000
+
+wildos-store (0.1.4) trixie; urgency=medium
+
+  * No navy left: surfaces, glass, shadows and the logo tile use the
+    same neutral greys as the rest of Wild OS.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 11 Nov 2026 22:40:26 +0000
+
+wildos-store (0.1.3) trixie; urgency=medium
+
+  * The Store has its new icon.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 11 Nov 2026 16:10:00 +0000
+
+wildos-store (0.1.2) trixie; urgency=medium
+
+  * The time of the last check follows the 12-hour or 24-hour clock
+    chosen in Settings > Date and time.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 11 Nov 2026 14:31:15 +0000
+
+wildos-store (0.1.1) trixie; urgency=medium
+
+  * Opening a .deb, .flatpakref or .flatpak file shows its own install
+    page: what the file says it is, its version against the installed one
+    (Already installed, Newer version installed, Update), what it needs
+    and what it would remove, and plainly that nothing has checked it. A
+    .deb installs through PackageKit, which fetches what it depends on from
+    the Wild OS repositories and asks for the password; a package made for
+    another system or another kind of computer says so before anything is
+    installed. Flatpak files install for the signed-in user.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 10 Nov 2026 07:50:00 +0000
+
+wildos-store (0.1.0) trixie; urgency=medium
+
+  * Initial release.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 07 Nov 2026 12:00:00 +0000

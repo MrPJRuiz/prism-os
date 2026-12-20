@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="ms">
+    <context>
+        <name>ComboBox</name>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>LayoutChooser</name>
+        <message>
+            <source>Main and side</source>
+            <translation>Utama dan sisi</translation>
+        </message>
+        <message>
+            <source>Columns</source>
+            <translation>Lajur</translation>
+        </message>
+        <message>
+            <source>Centre focus</source>
+            <translation>Fokus tengah</translation>
+        </message>
+        <message>
+            <source>Stacked</source>
+            <translation>Bertindan</translation>
+        </message>
+        <message>
+            <source>One at a time</source>
+            <translation>Satu demi satu</translation>
+        </message>
+        <message>
+            <source>Grid</source>
+            <translation>Grid</translation>
+        </message>
+        <message>
+            <source>Arrange by hand</source>
+            <translation>Susun secara manual</translation>
+        </message>
+        <message>
+            <source>Scrolling strip</source>
+            <translation>Jalur tatal</translation>
+        </message>
+    </context>
+    <context>
+        <name>PrintDialog</name>
+        <message>
+            <source>Print</source>
+            <translation>Cetak</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation>Pencetak</translation>
+        </message>
+        <message>
+            <source>Copies</source>
+            <translation>Salinan</translation>
+        </message>
+        <message>
+            <source>Portrait</source>
+            <translation>Potret</translation>
+        </message>
+        <message>
+            <source>Landscape</source>
+            <translation>Landskap</translation>
+        </message>
+        <message>
+            <source>Orientation</source>
+            <translation>Orientasi</translation>
+        </message>
+        <message>
+            <source>All pages</source>
+            <translation>Semua halaman</translation>
+        </message>
+        <message>
+            <source>Custom range</source>
+            <translation>Julat tersuai</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Halaman</translation>
+        </message>
+        <message>
+            <source>For example 1-3, 5</source>
+            <translation>Contohnya 1-3, 5</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Warna</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>Hitam putih</translation>
+        </message>
+        <message>
+            <source>Colour mode</source>
+            <translation>Mod warna</translation>
+        </message>
+        <message>
+            <source>Paper size</source>
+            <translation>Saiz kertas</translation>
+        </message>
+        <message>
+            <source>Print on one side</source>
+            <translation>Cetak pada satu sisi</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on long edge</source>
+            <translation>Kedua-dua sisi, balik pada sisi panjang</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on short edge</source>
+            <translation>Kedua-dua sisi, balik pada sisi pendek</translation>
+        </message>
+        <message>
+            <source>Print on both sides</source>
+            <translation>Cetak pada kedua-dua sisi</translation>
+        </message>
+        <message>
+            <source>More settings</source>
+            <translation>Lagi tetapan</translation>
+        </message>
+        <message>
+            <source>Previous page</source>
+            <translation>Halaman sebelumnya</translation>
+        </message>
+        <message>
+            <source>Next page</source>
+            <translation>Halaman seterusnya</translation>
+        </message>
+        <message>
+            <source>Save as PDF</source>
+            <translation>Simpan sebagai PDF</translation>
+        </message>
+        <message>
+            <source>This document has 1 page.</source>
+            <translation>Dokumen ini mempunyai 1 halaman.</translation>
+        </message>
+        <message>
+            <source>Type page numbers from 1 to %1, like 1-3, 5</source>
+            <translation>Taip nombor halaman dari 1 hingga %1, contohnya 1-3, 5</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 daripada %2</translation>
+        </message>
+        <message>
+            <source>1 page</source>
+            <translation>1 halaman</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n pages</source>
+            <translation>
+                <numerusform>%n halaman</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 sheet of paper</source>
+            <translation>1 helai kertas</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n sheets of paper</source>
+            <translation>
+                <numerusform>%n helai kertas</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Document</source>
+            <translation>Dokumen</translation>
+        </message>
+        <message>
+            <source>PDF document (*.pdf)</source>
+            <translation>Dokumen PDF (*.pdf)</translation>
+        </message>
+        <message>
+            <source>More sizes</source>
+            <translation>Lagi saiz</translation>
+        </message>
+        <message>
+            <source>Current page</source>
+            <translation>Halaman semasa</translation>
+        </message>
+        <message>
+            <source>Selection</source>
+            <translation>Pilihan</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchField</name>
+        <message>
+            <source>Clear</source>
+            <translation>Kosongkan</translation>
+        </message>
+    </context>
+    <context>
+        <name>ShortcutKeys</name>
+        <message>
+            <source>Shortcut: %1</source>
+            <translation>Pintasan: %1</translation>
+        </message>
+        <message>
+            <source> plus </source>
+            <translation> +</translation>
+        </message>
+    </context>
+    <context>
+        <name>Style</name>
+        <message>
+            <source>Glacier</source>
+            <translation>Glasier</translation>
+        </message>
+        <message>
+            <source>Sea glass</source>
+            <translation>Kaca laut</translation>
+        </message>
+        <message>
+            <source>Moss</source>
+            <translation>Lumut</translation>
+        </message>
+        <message>
+            <source>Sand</source>
+            <translation>Pasir</translation>
+        </message>
+        <message>
+            <source>Dusk</source>
+            <translation>Senja</translation>
+        </message>
+        <message>
+            <source>Heather</source>
+            <translation>Erika</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabBar</name>
+        <message>
+            <source>New tab (Ctrl+T)</source>
+            <translation>Tab baharu (Ctrl+T)</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabButton</name>
+        <message>
+            <source>Close tab</source>
+            <translation>Tutup tab</translation>
+        </message>
+    </context>
+    <context>
+        <name>TextField</name>
+        <message>
+            <source>Hide password</source>
+            <translation>Sembunyikan kata laluan</translation>
+        </message>
+        <message>
+            <source>Show password</source>
+            <translation>Tunjukkan kata laluan</translation>
+        </message>
+    </context>
+    <context>
+        <name>TextMenu</name>
+        <message>
+            <source>Undo</source>
+            <translation>Buat asal</translation>
+        </message>
+        <message>
+            <source>Cut</source>
+            <translation>Potong</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Salin</translation>
+        </message>
+        <message>
+            <source>Paste</source>
+            <translation>Tampal</translation>
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation>Pilih semua</translation>
+        </message>
+        <message>
+            <source>Emoji</source>
+            <translation>Emoji</translation>
+        </message>
+        <message>
+            <source>Paste as plain text</source>
+            <translation>Tampal sebagai teks biasa</translation>
+        </message>
+    </context>
+    <context>
+        <name>TitleBar</name>
+        <message>
+            <source>Back</source>
+            <translation>Kembali</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowButton</name>
+        <message>
+            <source>Minimise</source>
+            <translation>Minimumkan</translation>
+        </message>
+        <message>
+            <source>Maximise</source>
+            <translation>Maksimumkan</translation>
+        </message>
+        <message>
+            <source>Restore</source>
+            <translation>Pulihkan</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Tutup</translation>
+        </message>
+    </context>
+</TS>

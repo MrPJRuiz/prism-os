@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="bn">
+    <context>
+        <name>ComboBox</name>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>LayoutChooser</name>
+        <message>
+            <source>Main and side</source>
+            <translation>প্রধান ও পাশে</translation>
+        </message>
+        <message>
+            <source>Columns</source>
+            <translation>কলাম</translation>
+        </message>
+        <message>
+            <source>Centre focus</source>
+            <translation>মাঝখানে ফোকাস</translation>
+        </message>
+        <message>
+            <source>Stacked</source>
+            <translation>একের নিচে এক</translation>
+        </message>
+        <message>
+            <source>One at a time</source>
+            <translation>একবারে একটি</translation>
+        </message>
+        <message>
+            <source>Grid</source>
+            <translation>গ্রিড</translation>
+        </message>
+        <message>
+            <source>Arrange by hand</source>
+            <translation>হাতে সাজানো</translation>
+        </message>
+        <message>
+            <source>Scrolling strip</source>
+            <translation>স্ক্রোলিং স্ট্রিপ</translation>
+        </message>
+    </context>
+    <context>
+        <name>PrintDialog</name>
+        <message>
+            <source>Print</source>
+            <translation>প্রিন্ট করুন</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation>প্রিন্টার</translation>
+        </message>
+        <message>
+            <source>Copies</source>
+            <translation>কপি</translation>
+        </message>
+        <message>
+            <source>Portrait</source>
+            <translation>পোর্ট্রেট</translation>
+        </message>
+        <message>
+            <source>Landscape</source>
+            <translation>ল্যান্ডস্কেপ</translation>
+        </message>
+        <message>
+            <source>Orientation</source>
+            <translation>ওরিয়েন্টেশন</translation>
+        </message>
+        <message>
+            <source>All pages</source>
+            <translation>সব পৃষ্ঠা</translation>
+        </message>
+        <message>
+            <source>Custom range</source>
+            <translation>কাস্টম পরিসর</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>পৃষ্ঠা</translation>
+        </message>
+        <message>
+            <source>For example 1-3, 5</source>
+            <translation>উদাহরণ: 1-3, 5</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>রঙিন</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>সাদাকালো</translation>
+        </message>
+        <message>
+            <source>Colour mode</source>
+            <translation>রঙের মোড</translation>
+        </message>
+        <message>
+            <source>Paper size</source>
+            <translation>কাগজের আকার</translation>
+        </message>
+        <message>
+            <source>Print on one side</source>
+            <translation>এক পাশে প্রিন্ট করুন</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on long edge</source>
+            <translation>দুই পাশে, লম্বা প্রান্তে উল্টান</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on short edge</source>
+            <translation>দুই পাশে, ছোট প্রান্তে উল্টান</translation>
+        </message>
+        <message>
+            <source>Print on both sides</source>
+            <translation>দুই পাশে প্রিন্ট করুন</translation>
+        </message>
+        <message>
+            <source>More settings</source>
+            <translation>আরও সেটিংস</translation>
+        </message>
+        <message>
+            <source>Previous page</source>
+            <translation>আগের পৃষ্ঠা</translation>
+        </message>
+        <message>
+            <source>Next page</source>
+            <translation>পরের পৃষ্ঠা</translation>
+        </message>
+        <message>
+            <source>Save as PDF</source>
+            <translation>PDF হিসেবে সংরক্ষণ করুন</translation>
+        </message>
+        <message>
+            <source>This document has 1 page.</source>
+            <translation>এই ডকুমেন্টে 1টি পৃষ্ঠা আছে।</translation>
+        </message>
+        <message>
+            <source>Type page numbers from 1 to %1, like 1-3, 5</source>
+            <translation>1 থেকে %1 পর্যন্ত পৃষ্ঠা নম্বর লিখুন, যেমন 1-3, 5</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%2-এর মধ্যে %1</translation>
+        </message>
+        <message>
+            <source>1 page</source>
+            <translation>1টি পৃষ্ঠা</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n pages</source>
+            <translation>
+                <numerusform>%nটি পৃষ্ঠা</numerusform>
+                <numerusform>%nটি পৃষ্ঠা</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 sheet of paper</source>
+            <translation>1টি কাগজ</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n sheets of paper</source>
+            <translation>
+                <numerusform>%nটি কাগজ</numerusform>
+                <numerusform>%nটি কাগজ</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Document</source>
+            <translation>ডকুমেন্ট</translation>
+        </message>
+        <message>
+            <source>PDF document (*.pdf)</source>
+            <translation>PDF ডকুমেন্ট (*.pdf)</translation>
+        </message>
+        <message>
+            <source>More sizes</source>
+            <translation>আরও আকার</translation>
+        </message>
+        <message>
+            <source>Current page</source>
+            <translation>বর্তমান পৃষ্ঠা</translation>
+        </message>
+        <message>
+            <source>Selection</source>
+            <translation>নির্বাচন</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchField</name>
+        <message>
+            <source>Clear</source>
+            <translation>মুছে দিন</translation>
+        </message>
+    </context>
+    <context>
+        <name>ShortcutKeys</name>
+        <message>
+            <source>Shortcut: %1</source>
+            <translation>শর্টকাট: %1</translation>
+        </message>
+        <message>
+            <source> plus </source>
+            <translation> +</translation>
+        </message>
+    </context>
+    <context>
+        <name>Style</name>
+        <message>
+            <source>Glacier</source>
+            <translation>হিমবাহ</translation>
+        </message>
+        <message>
+            <source>Sea glass</source>
+            <translation>সি গ্লাস</translation>
+        </message>
+        <message>
+            <source>Moss</source>
+            <translation>শ্যাওলা</translation>
+        </message>
+        <message>
+            <source>Sand</source>
+            <translation>বালি</translation>
+        </message>
+        <message>
+            <source>Dusk</source>
+            <translation>গোধূলি</translation>
+        </message>
+        <message>
+            <source>Heather</source>
+            <translation>হিদার</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabBar</name>
+        <message>
+            <source>New tab (Ctrl+T)</source>
+            <translation>নতুন ট্যাব (Ctrl+T)</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabButton</name>
+        <message>
+            <source>Close tab</source>
+            <translation>ট্যাব বন্ধ করুন</translation>
+        </message>
+    </context>
+    <context>
+        <name>TextField</name>
+        <message>
+            <source>Hide password</source>
+            <translation>পাসওয়ার্ড লুকান</translation>
+        </message>
+        <message>
+            <source>Show password</source>
+            <translation>পাসওয়ার্ড দেখান</translation>
+        </message>
+    </context>
+    <context>
+        <name>TextMenu</name>
+        <message>
+            <source>Undo</source>
+            <translation>পূর্বাবস্থায় ফিরুন</translation>
+        </message>
+        <message>
+            <source>Cut</source>
+            <translation>কাট করুন</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>কপি করুন</translation>
+        </message>
+        <message>
+            <source>Paste</source>
+            <translation>পেস্ট করুন</translation>
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation>সবকিছু নির্বাচন করুন</translation>
+        </message>
+        <message>
+            <source>Emoji</source>
+            <translation>ইমোজি</translation>
+        </message>
+        <message>
+            <source>Paste as plain text</source>
+            <translation>সাধারণ টেক্সট হিসেবে পেস্ট করুন</translation>
+        </message>
+    </context>
+    <context>
+        <name>TitleBar</name>
+        <message>
+            <source>Back</source>
+            <translation>পিছনে</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowButton</name>
+        <message>
+            <source>Minimise</source>
+            <translation>ছোট করুন</translation>
+        </message>
+        <message>
+            <source>Maximise</source>
+            <translation>বড় করুন</translation>
+        </message>
+        <message>
+            <source>Restore</source>
+            <translation>পুনরুদ্ধার করুন</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>বন্ধ করুন</translation>
+        </message>
+    </context>
+</TS>

@@ -1,0 +1,58 @@
+Source: wildos-store
+Section: admin
+Priority: optional
+Maintainer: Wild OS Developers <dev@wildos.io>
+Build-Depends:
+ debhelper-compat (= 13),
+ cmake,
+ pkgconf,
+ qt6-base-dev,
+ qt6-declarative-dev,
+ libkf6kio-dev,
+ libkf6service-dev,
+ libpackagekitqt6-dev,
+ libappstreamqt-dev,
+ libflatpak-dev,
+ qt6-tools-dev,
+ qt6-l10n-tools,
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: wildos-store
+Architecture: any
+# Where apps come from, and the only way back for one that was removed:
+# apt refuses to remove it, even from a terminal, unless told
+# --allow-remove-essential.
+Protected: yes
+# Takes over the Wild OS theme's Ganger icon from older Ganger packages.
+Replaces: ganger (<< 0.16.0~beta.2+r1)
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+ qml6-module-qtquick,
+ qml6-module-qtquick-controls,
+ qml6-module-qtquick-templates,
+ qml6-module-qtquick-layouts,
+ qml6-module-qtquick-shapes,
+ qml6-module-qtquick-effects,
+ qml6-module-qtquick-window,
+ qml6-module-qtquick-dialogs,
+ qml6-module-qtqml-workerscript,
+ wildos-ui (>= 0.1.54),
+ packagekit,
+ appstream,
+ flatpak,
+ polkitd,
+Recommends:
+# settings-steam, which Get on Steam runs.
+ wildos-settings (>= 0.1.231),
+ plasma-integration,
+Description: Wild OS Store
+ The app store of Wild OS, laid out the way the Microsoft Store is: a home
+ page of free apps that replace the ones people used on Windows, browsing by
+ category, search that understands Windows app names, and an Installed and
+ Updates view.
+ .
+ Apps come from the Wild OS package repositories through PackageKit and from
+ Flathub through libflatpak. Flathub apps install for the signed-in user and
+ their sandbox permissions can be changed on the app's page.

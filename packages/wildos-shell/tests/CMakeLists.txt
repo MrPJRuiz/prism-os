@@ -1,0 +1,43 @@
+find_package(Qt6 6.8 REQUIRED COMPONENTS Test)
+
+add_executable(underglowtest underglowtest.cpp ../src/underglowsettings.cpp)
+target_include_directories(underglowtest PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../src)
+target_link_libraries(underglowtest PRIVATE Qt6::Core Qt6::Gui Qt6::Test)
+add_test(NAME underglow COMMAND underglowtest)
+
+add_executable(nvidiagputest nvidiagputest.cpp ../src/nvidiagpu.cpp ../src/nvidiagpu.h)
+set_target_properties(nvidiagputest PROPERTIES AUTOMOC ON)
+target_include_directories(nvidiagputest PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../src)
+target_link_libraries(nvidiagputest PRIVATE Qt6::Core Qt6::Qml Qt6::Test KF6::ConfigCore)
+add_test(NAME nvidiagpu COMMAND nvidiagputest)
+
+add_executable(dockedlayouttest dockedlayouttest.cpp ../docked/layout.cpp ../docked/layout.h)
+set_target_properties(dockedlayouttest PROPERTIES AUTOMOC ON)
+target_include_directories(dockedlayouttest PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../docked)
+target_link_libraries(dockedlayouttest PRIVATE Qt6::Core Qt6::Test)
+add_test(NAME dockedlayout COMMAND dockedlayouttest)
+
+add_executable(launchtimestest launchtimestest.cpp ../src/launchtimes.cpp ../src/launchtimes.h)
+set_target_properties(launchtimestest PROPERTIES AUTOMOC ON)
+target_include_directories(launchtimestest PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../src)
+target_link_libraries(launchtimestest PRIVATE Qt6::Core Qt6::Qml Qt6::Test)
+add_test(NAME launchtimes COMMAND launchtimestest)
+
+add_executable(tilingarrangetest tilingarrangetest.cpp ../tiling/arrange.cpp ../tiling/arrange.h)
+set_target_properties(tilingarrangetest PROPERTIES AUTOMOC ON)
+target_include_directories(tilingarrangetest PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../tiling)
+target_link_libraries(tilingarrangetest PRIVATE Qt6::Core Qt6::Test)
+add_test(NAME tilingarrange COMMAND tilingarrangetest)
+
+# Needs a session bus of its own, so it runs under dbus-run-session.
+find_package(Qt6 6.8 REQUIRED COMPONENTS DBus)
+find_program(DBUS_RUN_SESSION dbus-run-session)
+add_executable(tilingloadingtest tilingloadingtest.cpp ../tiling/loadingwindows.cpp ../tiling/loadingwindows.h)
+set_target_properties(tilingloadingtest PROPERTIES AUTOMOC ON)
+target_include_directories(tilingloadingtest PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../tiling)
+target_link_libraries(tilingloadingtest PRIVATE Qt6::Core Qt6::DBus Qt6::Test)
+if(DBUS_RUN_SESSION)
+    add_test(NAME tilingloading COMMAND ${DBUS_RUN_SESSION} -- $<TARGET_FILE:tilingloadingtest>)
+else()
+    add_test(NAME tilingloading COMMAND tilingloadingtest)
+endif()

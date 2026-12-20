@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="bg">
+    <context>
+        <name>ComboBox</name>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>LayoutChooser</name>
+        <message>
+            <source>Main and side</source>
+            <translation>Основен и странични</translation>
+        </message>
+        <message>
+            <source>Columns</source>
+            <translation>Колони</translation>
+        </message>
+        <message>
+            <source>Centre focus</source>
+            <translation>Фокус в центъра</translation>
+        </message>
+        <message>
+            <source>Stacked</source>
+            <translation>Един под друг</translation>
+        </message>
+        <message>
+            <source>One at a time</source>
+            <translation>По един наведнъж</translation>
+        </message>
+        <message>
+            <source>Grid</source>
+            <translation>Решетка</translation>
+        </message>
+        <message>
+            <source>Arrange by hand</source>
+            <translation>Ръчно подреждане</translation>
+        </message>
+        <message>
+            <source>Scrolling strip</source>
+            <translation>Плъзгаща се лента</translation>
+        </message>
+    </context>
+    <context>
+        <name>PrintDialog</name>
+        <message>
+            <source>Print</source>
+            <translation>Отпечатване</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation>Принтер</translation>
+        </message>
+        <message>
+            <source>Copies</source>
+            <translation>Копия</translation>
+        </message>
+        <message>
+            <source>Portrait</source>
+            <translation>Портрет</translation>
+        </message>
+        <message>
+            <source>Landscape</source>
+            <translation>Пейзаж</translation>
+        </message>
+        <message>
+            <source>Orientation</source>
+            <translation>Ориентация</translation>
+        </message>
+        <message>
+            <source>All pages</source>
+            <translation>Всички страници</translation>
+        </message>
+        <message>
+            <source>Custom range</source>
+            <translation>Потребителски диапазон</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Страници</translation>
+        </message>
+        <message>
+            <source>For example 1-3, 5</source>
+            <translation>Например 1-3, 5</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Цветно</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>Черно и бяло</translation>
+        </message>
+        <message>
+            <source>Colour mode</source>
+            <translation>Цветови режим</translation>
+        </message>
+        <message>
+            <source>Paper size</source>
+            <translation>Размер на хартията</translation>
+        </message>
+        <message>
+            <source>Print on one side</source>
+            <translation>Печат от едната страна</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on long edge</source>
+            <translation>От двете страни, обръщане по дългия ръб</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on short edge</source>
+            <translation>От двете страни, обръщане по късия ръб</translation>
+        </message>
+        <message>
+            <source>Print on both sides</source>
+            <translation>Двустранен печат</translation>
+        </message>
+        <message>
+            <source>More settings</source>
+            <translation>Още настройки</translation>
+        </message>
+        <message>
+            <source>Previous page</source>
+            <translation>Предишна страница</translation>
+        </message>
+        <message>
+            <source>Next page</source>
+            <translation>Следваща страница</translation>
+        </message>
+        <message>
+            <source>Save as PDF</source>
+            <translation>Запазване като PDF</translation>
+        </message>
+        <message>
+            <source>This document has 1 page.</source>
+            <translation>Този документ има 1 страница.</translation>
+        </message>
+        <message>
+            <source>Type page numbers from 1 to %1, like 1-3, 5</source>
+            <translation>Въведете номера на страници от 1 до %1, например 1-3, 5</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 от %2</translation>
+        </message>
+        <message>
+            <source>1 page</source>
+            <translation>1 страница</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n pages</source>
+            <translation>
+                <numerusform>%n страница</numerusform>
+                <numerusform>%n страници</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 sheet of paper</source>
+            <translation>1 лист хартия</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n sheets of paper</source>
+            <translation>
+                <numerusform>%n лист хартия</numerusform>
+                <numerusform>%n листа хартия</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Document</source>
+            <translation>Документ</translation>
+        </message>
+        <message>
+            <source>PDF document (*.pdf)</source>
+            <translation>PDF документ (*.pdf)</translation>
+        </message>
+        <message>
+            <source>More sizes</source>
+            <translation>Още размери</translation>
+        </message>
+        <message>
+            <source>Current page</source>
+            <translation>Текуща страница</translation>
+        </message>
+        <message>
+            <source>Selection</source>
+            <translation>Селекция</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchField</name>
+        <message>
+            <source>Clear</source>
+            <translation>Изчистване</translation>
+        </message>
+    </context>
+    <context>
+        <name>ShortcutKeys</name>
+        <message>
+            <source>Shortcut: %1</source>
+            <translation>Пряк път: %1</translation>
+        </message>
+        <message>
+            <source> plus </source>
+            <translation> плюс </translation>
+        </message>
+    </context>
+    <context>
+        <name>Style</name>
+        <message>
+            <source>Glacier</source>
+            <translation>Глетчер</translation>
+        </message>
+        <message>
+            <source>Sea glass</source>
+            <translation>Морско стъкло</translation>
+        </message>
+        <message>
+            <source>Moss</source>
+            <translation>Мъх</translation>
+        </message>
+        <message>
+            <source>Sand</source>
+            <translation>Пясък</translation>
+        </message>
+        <message>
+            <source>Dusk</source>
+            <translation>Здрач</translation>
+        </message>
+        <message>
+            <source>Heather</source>
+            <translation>Здравец</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabBar</name>
+        <message>
+            <source>New tab (Ctrl+T)</source>
+            <translation>Нов раздел (Ctrl+T)</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabButton</name>
+        <message>
+            <source>Close tab</source>
+            <translation>Затваряне на раздела</translation>
+        </message>
+    </context>
+    <context>
+        <name>TextField</name>
+        <message>
+            <source>Hide password</source>
+            <translation>Скриване на паролата</translation>
+        </message>
+        <message>
+            <source>Show password</source>
+            <translation>Показване на паролата</translation>
+        </message>
+    </context>
+    <context>
+        <name>TextMenu</name>
+        <message>
+            <source>Undo</source>
+            <translation>Отмяна</translation>
+        </message>
+        <message>
+            <source>Cut</source>
+            <translation>Изрязване</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Копиране</translation>
+        </message>
+        <message>
+            <source>Paste</source>
+            <translation>Поставяне</translation>
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation>Избиране на всички</translation>
+        </message>
+        <message>
+            <source>Emoji</source>
+            <translation>Емоджита</translation>
+        </message>
+        <message>
+            <source>Paste as plain text</source>
+            <translation>Поставяне като обикновен текст</translation>
+        </message>
+    </context>
+    <context>
+        <name>TitleBar</name>
+        <message>
+            <source>Back</source>
+            <translation>Назад</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowButton</name>
+        <message>
+            <source>Minimise</source>
+            <translation>Минимизиране</translation>
+        </message>
+        <message>
+            <source>Maximise</source>
+            <translation>Максимизиране</translation>
+        </message>
+        <message>
+            <source>Restore</source>
+            <translation>Възстановяване</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Затваряне</translation>
+        </message>
+    </context>
+</TS>

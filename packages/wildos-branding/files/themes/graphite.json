@@ -1,0 +1,33 @@
+{
+    "id": "graphite",
+    "name": "Graphite",
+    "order": 3,
+    "default": false,
+    "description": "Minimal and quiet, so nothing competes with your work.",
+    "mode": "dark",
+    "accent": {
+        "name": "Silver",
+        "colour": "#c9ced8"
+    },
+    "textOnAccent": "#06120a",
+    "accentText": "#dfe2e8",
+    "glass": {
+        "colour": "#1a1a1e",
+        "alpha": 0.95
+    },
+    "panelGlass": {
+        "colour": "#202025",
+        "alpha": 0.96
+    },
+    "taskbarGlass": {
+        "colour": "#141418",
+        "alpha": 0.92
+    },
+    "wallpaper": "/usr/share/wallpapers/WildOS-black-curve",
+    "moreWallpapers": [
+        "/usr/share/wallpapers/WildOS-dark-waves",
+        "/usr/share/wallpapers/WildOS-storm-lake"
+    ],
+    "underglow": false,
+    "desktopTheme": "wildos-graphite"
+}

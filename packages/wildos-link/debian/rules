@@ -1,0 +1,18 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	dh_auto_configure -- -Wno-dev -DBUILD_TESTING=ON
+
+# The service starts on D-Bus activation, so a PC that never pairs a phone
+# never runs it; installing it enables nothing.
+override_dh_installsystemduser:
+	dh_installsystemduser --no-enable
+
+# dh_fixperms would make the NetworkManager profile world-readable, and
+# NetworkManager skips profiles that are.
+override_dh_fixperms:
+	dh_fixperms
+	chmod 0600 debian/wildos-link/usr/lib/NetworkManager/system-connections/phone-link-usb.nmconnection

@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="zh_TW">
+    <context>
+        <name>ComboBox</name>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1，%2</translation>
+        </message>
+    </context>
+    <context>
+        <name>LayoutChooser</name>
+        <message>
+            <source>Main and side</source>
+            <translation>主視窗和側邊</translation>
+        </message>
+        <message>
+            <source>Columns</source>
+            <translation>分欄</translation>
+        </message>
+        <message>
+            <source>Centre focus</source>
+            <translation>置中焦點</translation>
+        </message>
+        <message>
+            <source>Stacked</source>
+            <translation>上下堆疊</translation>
+        </message>
+        <message>
+            <source>One at a time</source>
+            <translation>一次一個</translation>
+        </message>
+        <message>
+            <source>Grid</source>
+            <translation>格線</translation>
+        </message>
+        <message>
+            <source>Arrange by hand</source>
+            <translation>手動排列</translation>
+        </message>
+        <message>
+            <source>Scrolling strip</source>
+            <translation>捲動長條</translation>
+        </message>
+    </context>
+    <context>
+        <name>PrintDialog</name>
+        <message>
+            <source>Print</source>
+            <translation>列印</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation>印表機</translation>
+        </message>
+        <message>
+            <source>Copies</source>
+            <translation>份數</translation>
+        </message>
+        <message>
+            <source>Portrait</source>
+            <translation>直向</translation>
+        </message>
+        <message>
+            <source>Landscape</source>
+            <translation>橫向</translation>
+        </message>
+        <message>
+            <source>Orientation</source>
+            <translation>方向</translation>
+        </message>
+        <message>
+            <source>All pages</source>
+            <translation>所有頁面</translation>
+        </message>
+        <message>
+            <source>Custom range</source>
+            <translation>自訂範圍</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>頁面</translation>
+        </message>
+        <message>
+            <source>For example 1-3, 5</source>
+            <translation>例如 1-3, 5</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>彩色</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>黑白</translation>
+        </message>
+        <message>
+            <source>Colour mode</source>
+            <translation>色彩模式</translation>
+        </message>
+        <message>
+            <source>Paper size</source>
+            <translation>紙張大小</translation>
+        </message>
+        <message>
+            <source>Print on one side</source>
+            <translation>單面列印</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on long edge</source>
+            <translation>雙面列印，沿長邊翻頁</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on short edge</source>
+            <translation>雙面列印，沿短邊翻頁</translation>
+        </message>
+        <message>
+            <source>Print on both sides</source>
+            <translation>雙面列印</translation>
+        </message>
+        <message>
+            <source>More settings</source>
+            <translation>更多設定</translation>
+        </message>
+        <message>
+            <source>Previous page</source>
+            <translation>上一頁</translation>
+        </message>
+        <message>
+            <source>Next page</source>
+            <translation>下一頁</translation>
+        </message>
+        <message>
+            <source>Save as PDF</source>
+            <translation>儲存為 PDF</translation>
+        </message>
+        <message>
+            <source>This document has 1 page.</source>
+            <translation>此文件共有 1 頁。</translation>
+        </message>
+        <message>
+            <source>Type page numbers from 1 to %1, like 1-3, 5</source>
+            <translation>輸入 1 到 %1 的頁碼，例如 1-3, 5</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 / %2</translation>
+        </message>
+        <message>
+            <source>1 page</source>
+            <translation>1 頁</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n pages</source>
+            <translation>
+                <numerusform>%n 頁</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 sheet of paper</source>
+            <translation>1 張紙</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n sheets of paper</source>
+            <translation>
+                <numerusform>%n 張紙</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Document</source>
+            <translation>文件</translation>
+        </message>
+        <message>
+            <source>PDF document (*.pdf)</source>
+            <translation>PDF 文件 (*.pdf)</translation>
+        </message>
+        <message>
+            <source>More sizes</source>
+            <translation>更多大小</translation>
+        </message>
+        <message>
+            <source>Current page</source>
+            <translation>目前頁面</translation>
+        </message>
+        <message>
+            <source>Selection</source>
+            <translation>選取範圍</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchField</name>
+        <message>
+            <source>Clear</source>
+            <translation>清除</translation>
+        </message>
+    </context>
+    <context>
+        <name>ShortcutKeys</name>
+        <message>
+            <source>Shortcut: %1</source>
+            <translation>快速鍵：%1</translation>
+        </message>
+        <message>
+            <source> plus </source>
+            <translation> 加 </translation>
+        </message>
+    </context>
+    <context>
+        <name>Style</name>
+        <message>
+            <source>Glacier</source>
+            <translation>冰河</translation>
+        </message>
+        <message>
+            <source>Sea glass</source>
+            <translation>海玻璃</translation>
+        </message>
+        <message>
+            <source>Moss</source>
+            <translation>苔蘚</translation>
+        </message>
+        <message>
+            <source>Sand</source>
+            <translation>沙色</translation>
+        </message>
+        <message>
+            <source>Dusk</source>
+            <translation>暮色</translation>
+        </message>
+        <message>
+            <source>Heather</source>
+            <translation>石楠</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabBar</name>
+        <message>
+            <source>New tab (Ctrl+T)</source>
+            <translation>新增索引標籤 (Ctrl+T)</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabButton</name>
+        <message>
+            <source>Close tab</source>
+            <translation>關閉索引標籤</translation>
+        </message>
+    </context>
+    <context>
+        <name>TextField</name>
+        <message>
+            <source>Hide password</source>
+            <translation>隱藏密碼</translation>
+        </message>
+        <message>
+            <source>Show password</source>
+            <translation>顯示密碼</translation>
+        </message>
+    </context>
+    <context>
+        <name>TextMenu</name>
+        <message>
+            <source>Undo</source>
+            <translation>復原</translation>
+        </message>
+        <message>
+            <source>Cut</source>
+            <translation>剪下</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>複製</translation>
+        </message>
+        <message>
+            <source>Paste</source>
+            <translation>貼上</translation>
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation>全選</translation>
+        </message>
+        <message>
+            <source>Emoji</source>
+            <translation>表情符號</translation>
+        </message>
+        <message>
+            <source>Paste as plain text</source>
+            <translation>貼上為純文字</translation>
+        </message>
+    </context>
+    <context>
+        <name>TitleBar</name>
+        <message>
+            <source>Back</source>
+            <translation>返回</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowButton</name>
+        <message>
+            <source>Minimise</source>
+            <translation>最小化</translation>
+        </message>
+        <message>
+            <source>Maximise</source>
+            <translation>最大化</translation>
+        </message>
+        <message>
+            <source>Restore</source>
+            <translation>還原</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>關閉</translation>
+        </message>
+    </context>
+</TS>

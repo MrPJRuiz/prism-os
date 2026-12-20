@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="ca">
+    <context>
+        <name>ComboBox</name>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>LayoutChooser</name>
+        <message>
+            <source>Main and side</source>
+            <translation>Principal i laterals</translation>
+        </message>
+        <message>
+            <source>Columns</source>
+            <translation>Columnes</translation>
+        </message>
+        <message>
+            <source>Centre focus</source>
+            <translation>Focus al centre</translation>
+        </message>
+        <message>
+            <source>Stacked</source>
+            <translation>Apilades</translation>
+        </message>
+        <message>
+            <source>One at a time</source>
+            <translation>Una cada vegada</translation>
+        </message>
+        <message>
+            <source>Grid</source>
+            <translation>Quadrícula</translation>
+        </message>
+        <message>
+            <source>Arrange by hand</source>
+            <translation>Organització a mà</translation>
+        </message>
+        <message>
+            <source>Scrolling strip</source>
+            <translation>Tira desplaçable</translation>
+        </message>
+    </context>
+    <context>
+        <name>PrintDialog</name>
+        <message>
+            <source>Print</source>
+            <translation>Imprimeix</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation>Impressora</translation>
+        </message>
+        <message>
+            <source>Copies</source>
+            <translation>Còpies</translation>
+        </message>
+        <message>
+            <source>Portrait</source>
+            <translation>Vertical</translation>
+        </message>
+        <message>
+            <source>Landscape</source>
+            <translation>Horitzontal</translation>
+        </message>
+        <message>
+            <source>Orientation</source>
+            <translation>Orientació</translation>
+        </message>
+        <message>
+            <source>All pages</source>
+            <translation>Totes les pàgines</translation>
+        </message>
+        <message>
+            <source>Custom range</source>
+            <translation>Interval personalitzat</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Pàgines</translation>
+        </message>
+        <message>
+            <source>For example 1-3, 5</source>
+            <translation>Per exemple, 1-3, 5</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Color</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>Blanc i negre</translation>
+        </message>
+        <message>
+            <source>Colour mode</source>
+            <translation>Mode de color</translation>
+        </message>
+        <message>
+            <source>Paper size</source>
+            <translation>Mida del paper</translation>
+        </message>
+        <message>
+            <source>Print on one side</source>
+            <translation>Imprimeix en una cara</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on long edge</source>
+            <translation>Dues cares, gira per la vora llarga</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on short edge</source>
+            <translation>Dues cares, gira per la vora curta</translation>
+        </message>
+        <message>
+            <source>Print on both sides</source>
+            <translation>Imprimeix a doble cara</translation>
+        </message>
+        <message>
+            <source>More settings</source>
+            <translation>Més opcions de configuració</translation>
+        </message>
+        <message>
+            <source>Previous page</source>
+            <translation>Pàgina anterior</translation>
+        </message>
+        <message>
+            <source>Next page</source>
+            <translation>Pàgina següent</translation>
+        </message>
+        <message>
+            <source>Save as PDF</source>
+            <translation>Desa com a PDF</translation>
+        </message>
+        <message>
+            <source>This document has 1 page.</source>
+            <translation>Aquest document té 1 pàgina.</translation>
+        </message>
+        <message>
+            <source>Type page numbers from 1 to %1, like 1-3, 5</source>
+            <translation>Escriu números de pàgina de l'1 al %1, com ara 1-3, 5</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 de %2</translation>
+        </message>
+        <message>
+            <source>1 page</source>
+            <translation>1 pàgina</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n pages</source>
+            <translation>
+                <numerusform>%n pàgina</numerusform>
+                <numerusform>%n pàgines</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 sheet of paper</source>
+            <translation>1 full de paper</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n sheets of paper</source>
+            <translation>
+                <numerusform>%n full de paper</numerusform>
+                <numerusform>%n fulls de paper</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Document</source>
+            <translation>Document</translation>
+        </message>
+        <message>
+            <source>PDF document (*.pdf)</source>
+            <translation>Document PDF (*.pdf)</translation>
+        </message>
+        <message>
+            <source>More sizes</source>
+            <translation>Més mides</translation>
+        </message>
+        <message>
+            <source>Current page</source>
+            <translation>Pàgina actual</translation>
+        </message>
+        <message>
+            <source>Selection</source>
+            <translation>Selecció</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchField</name>
+        <message>
+            <source>Clear</source>
+            <translation>Esborra</translation>
+        </message>
+    </context>
+    <context>
+        <name>ShortcutKeys</name>
+        <message>
+            <source>Shortcut: %1</source>
+            <translation>Drecera: %1</translation>
+        </message>
+        <message>
+            <source> plus </source>
+            <translation> més </translation>
+        </message>
+    </context>
+    <context>
+        <name>Style</name>
+        <message>
+            <source>Glacier</source>
+            <translation>Glacera</translation>
+        </message>
+        <message>
+            <source>Sea glass</source>
+            <translation>Vidre marí</translation>
+        </message>
+        <message>
+            <source>Moss</source>
+            <translation>Molsa</translation>
+        </message>
+        <message>
+            <source>Sand</source>
+            <translation>Sorra</translation>
+        </message>
+        <message>
+            <source>Dusk</source>
+            <translation>Crepuscle</translation>
+        </message>
+        <message>
+            <source>Heather</source>
+            <translation>Bruc</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabBar</name>
+        <message>
+            <source>New tab (Ctrl+T)</source>
+            <translation>Pestanya nova (Ctrl+T)</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabButton</name>
+        <message>
+            <source>Close tab</source>
+            <translation>Tanca la pestanya</translation>
+        </message>
+    </context>
+    <context>
+        <name>TextField</name>
+        <message>
+            <source>Hide password</source>
+            <translation>Amaga la contrasenya</translation>
+        </message>
+        <message>
+            <source>Show password</source>
+            <translation>Mostra la contrasenya</translation>
+        </message>
+    </context>
+    <context>
+        <name>TextMenu</name>
+        <message>
+            <source>Undo</source>
+            <translation>Desfés</translation>
+        </message>
+        <message>
+            <source>Cut</source>
+            <translation>Retalla</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Copia</translation>
+        </message>
+        <message>
+            <source>Paste</source>
+            <translation>Enganxa</translation>
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation>Selecciona-ho tot</translation>
+        </message>
+        <message>
+            <source>Emoji</source>
+            <translation>Emojis</translation>
+        </message>
+        <message>
+            <source>Paste as plain text</source>
+            <translation>Enganxa com a text sense format</translation>
+        </message>
+    </context>
+    <context>
+        <name>TitleBar</name>
+        <message>
+            <source>Back</source>
+            <translation>Enrere</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowButton</name>
+        <message>
+            <source>Minimise</source>
+            <translation>Minimitza</translation>
+        </message>
+        <message>
+            <source>Maximise</source>
+            <translation>Maximitza</translation>
+        </message>
+        <message>
+            <source>Restore</source>
+            <translation>Restaura</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Tanca</translation>
+        </message>
+    </context>
+</TS>

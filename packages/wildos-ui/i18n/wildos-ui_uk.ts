@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="uk">
+    <context>
+        <name>ComboBox</name>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>LayoutChooser</name>
+        <message>
+            <source>Main and side</source>
+            <translation>Головне й бічні</translation>
+        </message>
+        <message>
+            <source>Columns</source>
+            <translation>Стовпці</translation>
+        </message>
+        <message>
+            <source>Centre focus</source>
+            <translation>Фокус у центрі</translation>
+        </message>
+        <message>
+            <source>Stacked</source>
+            <translation>Одне під одним</translation>
+        </message>
+        <message>
+            <source>One at a time</source>
+            <translation>По одному</translation>
+        </message>
+        <message>
+            <source>Grid</source>
+            <translation>Сітка</translation>
+        </message>
+        <message>
+            <source>Arrange by hand</source>
+            <translation>Ручна розстановка</translation>
+        </message>
+        <message>
+            <source>Scrolling strip</source>
+            <translation>Прокручувана стрічка</translation>
+        </message>
+    </context>
+    <context>
+        <name>PrintDialog</name>
+        <message>
+            <source>Print</source>
+            <translation>Друк</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation>Принтер</translation>
+        </message>
+        <message>
+            <source>Copies</source>
+            <translation>Копії</translation>
+        </message>
+        <message>
+            <source>Portrait</source>
+            <translation>Портретна</translation>
+        </message>
+        <message>
+            <source>Landscape</source>
+            <translation>Альбомна</translation>
+        </message>
+        <message>
+            <source>Orientation</source>
+            <translation>Орієнтація</translation>
+        </message>
+        <message>
+            <source>All pages</source>
+            <translation>Усі сторінки</translation>
+        </message>
+        <message>
+            <source>Custom range</source>
+            <translation>Настроюваний діапазон</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Сторінки</translation>
+        </message>
+        <message>
+            <source>For example 1-3, 5</source>
+            <translation>Наприклад, 1-3, 5</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Колір</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>Чорно-біле</translation>
+        </message>
+        <message>
+            <source>Colour mode</source>
+            <translation>Режим кольору</translation>
+        </message>
+        <message>
+            <source>Paper size</source>
+            <translation>Розмір паперу</translation>
+        </message>
+        <message>
+            <source>Print on one side</source>
+            <translation>Друк з одного боку</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on long edge</source>
+            <translation>З обох боків, перевертати по довгому краю</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on short edge</source>
+            <translation>З обох боків, перевертати по короткому краю</translation>
+        </message>
+        <message>
+            <source>Print on both sides</source>
+            <translation>Двосторонній друк</translation>
+        </message>
+        <message>
+            <source>More settings</source>
+            <translation>Інші параметри</translation>
+        </message>
+        <message>
+            <source>Previous page</source>
+            <translation>Попередня сторінка</translation>
+        </message>
+        <message>
+            <source>Next page</source>
+            <translation>Наступна сторінка</translation>
+        </message>
+        <message>
+            <source>Save as PDF</source>
+            <translation>Зберегти як PDF</translation>
+        </message>
+        <message>
+            <source>This document has 1 page.</source>
+            <translation>Цей документ містить 1 сторінку.</translation>
+        </message>
+        <message>
+            <source>Type page numbers from 1 to %1, like 1-3, 5</source>
+            <translation>Введіть номери сторінок від 1 до %1, наприклад 1-3, 5</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 з %2</translation>
+        </message>
+        <message>
+            <source>1 page</source>
+            <translation>1 сторінка</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n pages</source>
+            <translation>
+                <numerusform>%n сторінка</numerusform>
+                <numerusform>%n сторінки</numerusform>
+                <numerusform>%n сторінок</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 sheet of paper</source>
+            <translation>1 аркуш паперу</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n sheets of paper</source>
+            <translation>
+                <numerusform>%n аркуш паперу</numerusform>
+                <numerusform>%n аркуші паперу</numerusform>
+                <numerusform>%n аркушів паперу</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Document</source>
+            <translation>Документ</translation>
+        </message>
+        <message>
+            <source>PDF document (*.pdf)</source>
+            <translation>Документ PDF (*.pdf)</translation>
+        </message>
+        <message>
+            <source>More sizes</source>
+            <translation>Інші розміри</translation>
+        </message>
+        <message>
+            <source>Current page</source>
+            <translation>Поточна сторінка</translation>
+        </message>
+        <message>
+            <source>Selection</source>
+            <translation>Виділений фрагмент</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchField</name>
+        <message>
+            <source>Clear</source>
+            <translation>Очистити</translation>
+        </message>
+    </context>
+    <context>
+        <name>ShortcutKeys</name>
+        <message>
+            <source>Shortcut: %1</source>
+            <translation>Комбінація клавіш: %1</translation>
+        </message>
+        <message>
+            <source> plus </source>
+            <translation> плюс</translation>
+        </message>
+    </context>
+    <context>
+        <name>Style</name>
+        <message>
+            <source>Glacier</source>
+            <translation>Льодовик</translation>
+        </message>
+        <message>
+            <source>Sea glass</source>
+            <translation>Морське скло</translation>
+        </message>
+        <message>
+            <source>Moss</source>
+            <translation>Мох</translation>
+        </message>
+        <message>
+            <source>Sand</source>
+            <translation>Пісок</translation>
+        </message>
+        <message>
+            <source>Dusk</source>
+            <translation>Присмерк</translation>
+        </message>
+        <message>
+            <source>Heather</source>
+            <translation>Верес</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabBar</name>
+        <message>
+            <source>New tab (Ctrl+T)</source>
+            <translation>Нова вкладка (Ctrl+T)</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabButton</name>
+        <message>
+            <source>Close tab</source>
+            <translation>Закрити вкладку</translation>
+        </message>
+    </context>
+    <context>
+        <name>TextField</name>
+        <message>
+            <source>Hide password</source>
+            <translation>Приховати пароль</translation>
+        </message>
+        <message>
+            <source>Show password</source>
+            <translation>Показати пароль</translation>
+        </message>
+    </context>
+    <context>
+        <name>TextMenu</name>
+        <message>
+            <source>Undo</source>
+            <translation>Скасувати</translation>
+        </message>
+        <message>
+            <source>Cut</source>
+            <translation>Вирізати</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Копіювати</translation>
+        </message>
+        <message>
+            <source>Paste</source>
+            <translation>Вставити</translation>
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation>Вибрати все</translation>
+        </message>
+        <message>
+            <source>Emoji</source>
+            <translation>Емодзі</translation>
+        </message>
+        <message>
+            <source>Paste as plain text</source>
+            <translation>Вставити як звичайний текст</translation>
+        </message>
+    </context>
+    <context>
+        <name>TitleBar</name>
+        <message>
+            <source>Back</source>
+            <translation>Назад</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowButton</name>
+        <message>
+            <source>Minimise</source>
+            <translation>Згорнути</translation>
+        </message>
+        <message>
+            <source>Maximise</source>
+            <translation>Розгорнути</translation>
+        </message>
+        <message>
+            <source>Restore</source>
+            <translation>Відновити</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Закрити</translation>
+        </message>
+    </context>
+</TS>

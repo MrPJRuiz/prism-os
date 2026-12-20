@@ -1,0 +1,225 @@
+Description: Linux-only files hidden from Windows, and no stray stream files
+ Windows mode shares the person's folders (the Desktop among them) through
+ the drive channel, and Windows showed everything in them: Linux launchers
+ (.desktop), AppImages, packages, scripts and programs, none of which do
+ anything in Windows. Those now reach Windows with FILE_ATTRIBUTE_HIDDEN, so
+ Explorer and the Windows desktop leave them out as they do Windows' own
+ hidden files; "Hidden items" in Explorer still shows them. Only files
+ without an extension (or with a Linux program's) are opened to look for an
+ ELF header or a #! line, so a Windows-formatted drive, where every file has
+ the execute bit, isn't read file by file.
+ .
+ Windows also asked for named streams (Explorer's Thumbs.db:encryptable, a
+ download's :Zone.Identifier). The channel has no streams, so each became a
+ file with a colon in its name, shown on the Wild OS desktop. A path with a
+ colon is now refused, as a FAT drive refuses it, and Windows carries on
+ without the stream. Names with a colon already on disk are hidden from
+ Windows, which can't open them anyway.
+ .
+ Explorer's own files (Thumbs.db, desktop.ini, $RECYCLE.BIN) are marked
+ hidden and system by Windows as it makes them, but a Linux folder can't
+ keep those marks, so Thumbs.db showed on the Windows desktop. They are
+ reported hidden and system, as Windows keeps them.
+Author: Wild OS Developers <dev@wildos.io>
+Forwarded: not-needed
+
+--- a/channels/drive/client/drive_file.c
++++ b/channels/drive/client/drive_file.c
+@@ -31,7 +31,11 @@
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
++#include <strings.h>
+ #include <time.h>
++#include <fcntl.h>
++#include <unistd.h>
++#include <sys/stat.h>
+ 
+ #include <winpr/wtypes.h>
+ #include <winpr/crt.h>
+@@ -92,6 +96,119 @@ static BOOL drive_file_fix_path(WCHAR* path, size_t length)
+ 	return TRUE;
+ }
+ 
++/* Files only Linux can use: launchers, AppImages, packages, scripts and
++ * programs. They go to Windows with FILE_ATTRIBUTE_HIDDEN, so Explorer and
++ * the Windows desktop leave them out the way they leave out Windows' own
++ * hidden files, and "Hidden items" still shows them. Names Windows can't
++ * have (a colon) are hidden the same way. */
++static const char* const drive_linux_only_suffixes[] = {
++	".desktop", ".appimage", ".sh", ".run", ".deb", ".rpm", ".snap", ".flatpak", ".flatpakref",
++	".flatpakrepo"
++};
++
++/* Only extensionless files (and the usual names for Linux binaries) are read:
++ * on a Windows-formatted drive every file has the execute bit, and opening
++ * each one would slow every folder listing. */
++static const char* const drive_program_suffixes[] = { ".bin", ".elf", ".x86_64", ".x86",
++	                                                  ".aarch64" };
++
++static BOOL drive_file_has_suffix(const char* name, const char* const* list, size_t count)
++{
++	const size_t len = strlen(name);
++	for (size_t i = 0; i < count; i++)
++	{
++		const size_t n = strlen(list[i]);
++		if ((len > n) && (strcasecmp(name + len - n, list[i]) == 0))
++			return TRUE;
++	}
++	return FALSE;
++}
++
++static BOOL drive_file_is_linux_program(const char* path, const char* name, const struct stat* st)
++{
++	if (!S_ISREG(st->st_mode) || !(st->st_mode & S_IXUSR) || (st->st_size < 4))
++		return FALSE;
++
++	const char* dot = strrchr(name, '.');
++	if (dot && (dot != name) &&
++	    !drive_file_has_suffix(name, drive_program_suffixes, ARRAYSIZE(drive_program_suffixes)))
++		return FALSE;
++
++	const int fd = open(path, O_RDONLY | O_CLOEXEC | O_NONBLOCK);
++	if (fd < 0)
++		return FALSE;
++
++	unsigned char magic[4] = WINPR_C_ARRAY_INIT;
++	const ssize_t got = read(fd, magic, sizeof(magic));
++	close(fd);
++	if (got < 4)
++		return FALSE;
++	return (memcmp(magic, "\x7f" "ELF", 4) == 0) || ((magic[0] == '#') && (magic[1] == '!'));
++}
++
++/* Files Explorer keeps in every folder it shows (the thumbnail cache, folder
++ * settings, the recycle bin). Windows marks them hidden and system as it
++ * makes them, but a Linux folder can't keep those marks, so they showed on
++ * the Windows desktop as ordinary files. They are reported as Windows
++ * keeps them, and stay out of sight even with "Hidden items" on. */
++static const char* const drive_windows_own_names[] = { "Thumbs.db", "ehthumbs.db",
++	                                                   "ehthumbs_vista.db", "desktop.ini",
++	                                                   "$RECYCLE.BIN" };
++
++static BOOL drive_file_is_windows_own(const char* name)
++{
++	for (size_t i = 0; i < ARRAYSIZE(drive_windows_own_names); i++)
++	{
++		if (strcasecmp(name, drive_windows_own_names[i]) == 0)
++			return TRUE;
++	}
++	return FALSE;
++}
++
++WINPR_ATTR_NODISCARD
++static DWORD drive_file_wildos_hidden(const WCHAR* fullpath)
++{
++	if (!fullpath)
++		return 0;
++
++	char* path = ConvertWCharToUtf8Alloc(fullpath, nullptr);
++	if (!path)
++		return 0;
++
++	DWORD attributes = 0;
++	const char* slash = strrchr(path, '/');
++	const char* name = slash ? slash + 1 : path;
++	struct stat st = WINPR_C_ARRAY_INIT;
++	if ((*name == '\0') || (strcmp(name, ".") == 0) || (strcmp(name, "..") == 0))
++		attributes = 0;
++	else if (drive_file_is_windows_own(name))
++		attributes = FILE_ATTRIBUTE_HIDDEN | FILE_ATTRIBUTE_SYSTEM;
++	else if (strchr(name, ':'))
++		attributes = FILE_ATTRIBUTE_HIDDEN;
++	else if ((stat(path, &st) == 0) && !S_ISDIR(st.st_mode) &&
++	         (drive_file_has_suffix(name, drive_linux_only_suffixes,
++	                                ARRAYSIZE(drive_linux_only_suffixes)) ||
++	          drive_file_is_linux_program(path, name, &st)))
++		attributes = FILE_ATTRIBUTE_HIDDEN;
++	free(path);
++	return attributes;
++}
++
++/* A path naming a stream (Thumbs.db:encryptable, a download's
++ * :Zone.Identifier) has nowhere to go on a Linux folder: it would become a
++ * file of that name, shown on both sides. Refused as a FAT drive refuses
++ * it, so Windows carries on without the stream. */
++WINPR_ATTR_NODISCARD
++static BOOL drive_file_names_stream(const WCHAR* path, size_t length)
++{
++	for (size_t i = 0; path && (i < length) && (path[i] != 0); i++)
++	{
++		if (path[i] == L':')
++			return TRUE;
++	}
++	return FALSE;
++}
++
+ WINPR_ATTR_MALLOC(free, 1)
+ static WCHAR* drive_file_combine_fullpath(const WCHAR* base_path, const WCHAR* path,
+                                           size_t PathWCharLength)
+@@ -313,6 +430,12 @@ DRIVE_FILE* drive_file_new(const WCHAR* base_path, const WCHAR* path, UINT32 Pat
+ 	if (!base_path || (!path && (PathWCharLength > 0)))
+ 		return nullptr;
+ 
++	if (drive_file_names_stream(path, PathWCharLength))
++	{
++		SetLastError(ERROR_INVALID_NAME);
++		return nullptr;
++	}
++
+ 	DRIVE_FILE* file = (DRIVE_FILE*)calloc(1, sizeof(DRIVE_FILE));
+ 
+ 	if (!file)
+@@ -606,8 +729,11 @@ BOOL drive_file_query_information(DRIVE_FILE* file, UINT32 FsInformationClass, w
+ 
+ 	if ((file->file_handle != INVALID_HANDLE_VALUE) &&
+ 	    GetFileInformationByHandle(file->file_handle, &fileInformation))
++	{
++		fileInformation.dwFileAttributes |= drive_file_wildos_hidden(file->fullpath);
+ 		return drive_file_query_from_handle_information(file, &fileInformation, FsInformationClass,
+ 		                                                output);
++	}
+ 
+ 	if (!file->is_dir)
+ 	{
+@@ -620,6 +746,8 @@ BOOL drive_file_query_information(DRIVE_FILE* file, UINT32 FsInformationClass, w
+ 			if (!status)
+ 				goto out_fail;
+ 
++			fileInformation.dwFileAttributes |= drive_file_wildos_hidden(file->fullpath);
++
+ 			if (!drive_file_query_from_handle_information(file, &fileInformation,
+ 			                                              FsInformationClass, output))
+ 				goto out_fail;
+@@ -635,6 +763,8 @@ BOOL drive_file_query_information(DRIVE_FILE* file, UINT32 FsInformationClass, w
+ 		if (!GetFileAttributesExW(file->fullpath, GetFileExInfoStandard, &fileAttributes))
+ 			goto out_fail;
+ 
++		fileAttributes.dwFileAttributes |= drive_file_wildos_hidden(file->fullpath);
++
+ 		if (!drive_file_query_from_attributes(file, &fileAttributes, FsInformationClass, output))
+ 			goto out_fail;
+ 	}
+@@ -1073,6 +1203,22 @@ BOOL drive_file_query_directory(DRIVE_FILE* file, UINT32 FsInformationClass, BYT
+ 
+ 	length = _wcslen(file->find_data.cFileName) * sizeof(WCHAR);
+ 
++	{
++		const WCHAR sep[] = { PathGetSeparatorW(PATH_STYLE_UNIX), '\0' };
++		const size_t dirlen = file->fullpath ? _wcslen(file->fullpath) : 0;
++		const size_t namelen = _wcslen(file->find_data.cFileName);
++		WCHAR* entry = (WCHAR*)calloc(dirlen + namelen + 2, sizeof(WCHAR));
++		if (entry)
++		{
++			if (dirlen > 0)
++				CopyMemory(entry, file->fullpath, dirlen * sizeof(WCHAR));
++			entry[dirlen] = sep[0];
++			CopyMemory(&entry[dirlen + 1], file->find_data.cFileName, namelen * sizeof(WCHAR));
++			file->find_data.dwFileAttributes |= drive_file_wildos_hidden(entry);
++			free(entry);
++		}
++	}
++
+ 	switch (FsInformationClass)
+ 	{
+ 		case FileDirectoryInformation:

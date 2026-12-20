@@ -1,0 +1,515 @@
+#!/usr/bin/python3
+"""Speech Dispatcher output module for Wild OS's voices.
+
+Speech Dispatcher finds this file by its sd_ name and talks to it on
+stdin/stdout (the output module protocol in its manual). It is the default
+module for every language, so the voice and speed picked in Settings >
+Accessibility > Voice apply wherever an app speaks:
+
+  Kokoro speaks the languages it has voices for once its model has been
+  downloaded. The model runs in worker.py, started on the first message and
+  gone again when speech has been idle, so nothing heavy sits in memory.
+  Everything else goes to eSpeak NG's own module, sd_espeak-ng, which this
+  one starts when first needed and talks to as Speech Dispatcher would,
+  with the picked voice type and speed put into its settings. It stops
+  again when idle too.
+"""
+
+import html
+import json
+import os
+import queue
+import re
+import struct
+import subprocess
+import sys
+import threading
+import time
+
+sys.path.insert(0, os.environ.get('WILDOS_SPEECH_LIB', '/usr/lib/wildos-speech'))
+
+import layout  # noqa: E402
+
+FAILED = 0xFFFFFFFF
+ESPEAK = os.environ.get('WILDOS_SPEECH_ESPEAK', '/usr/lib/speech-dispatcher-modules/sd_espeak-ng')
+ESPEAK_CONF = '/etc/speech-dispatcher/modules/espeak-ng.conf'
+ESPEAK_IDLE = 120
+VOICE_TYPES = {voice_type for voice_type, _ in layout.ESPEAK_TYPES}
+PLAYER = ['pw-play', '--raw', '--format', 's16', '--rate', '24000', '--channels', '1', '-']
+
+out_lock = threading.Lock()
+voices = {name: (kokoro, lang, gender) for name, kokoro, lang, gender in layout.VOICE_TABLE}
+kokoro_groups = {layout.group(lang) for _, _, lang, _ in layout.VOICE_TABLE}
+settings = {'rate': 0, 'volume': 100, 'voice': 'male1', 'synthesis_voice': None, 'language': 'en-GB'}
+# Every setting as Speech Dispatcher sent it, for passing on to eSpeak.
+raw_settings = {}
+# The audio and log settings, for an eSpeak module started later.
+module_setup = {}
+
+
+def send(*lines):
+    send_raw(''.join(line + '\n' for line in lines).encode())
+
+
+def send_raw(data):
+    with out_lock:
+        sys.stdout.buffer.write(data)
+        sys.stdout.buffer.flush()
+
+
+def read_block():
+    """Lines up to the closing dot, with the protocol's dot escaping undone."""
+    lines = []
+    for line in sys.stdin:
+        line = line.rstrip('\n')
+        if line == '.':
+            break
+        lines.append(line[1:] if line.startswith('.') else line)
+    return lines
+
+
+class Job:
+    """One message being spoken: its player, and whether Speech Dispatcher
+    has been told it ended, which it must hear exactly once."""
+
+    def __init__(self, rid, player):
+        self.rid = rid
+        self.player = player
+        self.worker = None
+        self.stopped = False
+        self.reported = False
+
+
+class Speaker:
+    """Kokoro's side. One thread reads the worker's audio for every message,
+    so frames are never split between readers when a message is stopped and
+    the next one starts before the worker has caught up."""
+
+    def __init__(self):
+        self.worker = None
+        self.next_id = 0
+        self.job = None
+        self.lock = threading.Lock()
+
+    def _worker(self):
+        if self.worker is None or self.worker.poll() is not None:
+            python = os.environ.get('WILDOS_SPEECH_PYTHON', sys.executable)
+            self.worker = subprocess.Popen(
+                [python, '-I', os.path.join(layout.LIB, 'worker.py')],
+                stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                cwd=layout.LIB)
+            threading.Thread(target=self._read, args=(self.worker,), daemon=True).start()
+        return self.worker
+
+    def _report(self, job, event):
+        """Tells Speech Dispatcher the message ended or stopped, once."""
+        with self.lock:
+            if job.reported:
+                return
+            job.reported = True
+            if self.job is job:
+                self.job = None
+            # Sent under the lock so a stop and a natural end can never both
+            # reach Speech Dispatcher, nor arrive after the next message began.
+            send(event)
+
+    def speak(self, text, name, rate):
+        voice, lang = voices[name][0], voices[name][1].lower()
+        # -100 is silent and 100 full, in a straight line between, as
+        # eSpeak NG's module and the apps that set a volume take it.
+        volume = max(-100, min(100, int(settings['volume'] if settings['volume'] is not None else 100)))
+        self.stop()
+        self.next_id += 1
+        rid = self.next_id
+        player = subprocess.Popen(PLAYER, stdin=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        job = Job(rid, player)
+        with self.lock:
+            self.job = job
+        send('701 BEGIN')
+        request = {'id': rid, 'text': text, 'voice': voice, 'lang': lang,
+                   'speed': 2 ** (rate / 100), 'volume': (100 + volume) / 200}
+        try:
+            worker = job.worker = self._worker()
+            worker.stdin.write((json.dumps(request) + '\n').encode())
+            worker.stdin.flush()
+        except (BrokenPipeError, OSError):
+            self._finish(job, failed=True)
+
+    def _read(self, worker):
+        """Every frame the worker sends, handed to the message it belongs to.
+        Frames for a message that was stopped are dropped."""
+        while True:
+            head = worker.stdout.read(8)
+            if len(head) < 8:
+                break
+            got, count = struct.unpack('<II', head)
+            data = b''
+            if count not in (0, FAILED):
+                data = worker.stdout.read(count)
+                if len(data) < count:
+                    break
+            with self.lock:
+                job = self.job if self.job is not None and self.job.rid == got else None
+            if job is None:
+                continue
+            if count in (0, FAILED):
+                threading.Thread(target=self._finish, args=(job, count == FAILED), daemon=True).start()
+            elif not job.stopped:
+                try:
+                    job.player.stdin.write(data)
+                except (BrokenPipeError, OSError, ValueError):
+                    pass
+        # The worker is gone: what it was saying for this message will not
+        # come. A message already given to a newer worker is left alone.
+        with self.lock:
+            job = self.job if self.job is not None and self.job.worker is worker else None
+        if job is not None:
+            self._finish(job, failed=True)
+
+    def _finish(self, job, failed=False):
+        """The audio is all with the player: wait for it to be heard, then
+        report the end."""
+        try:
+            job.player.stdin.close()
+        except (BrokenPipeError, OSError):
+            pass
+        job.player.wait()
+        self._report(job, '703 STOP' if failed or job.stopped else '702 END')
+
+    def stop(self):
+        with self.lock:
+            job = self.job
+        if job is None:
+            return
+        job.stopped = True
+        # Silence at once, and say so at once: Speech Dispatcher waits for
+        # this before anything else is spoken.
+        job.player.kill()
+        self._report(job, '703 STOP')
+        try:
+            self.worker.stdin.write((json.dumps({'cancel': job.rid}) + '\n').encode())
+            self.worker.stdin.flush()
+        except (BrokenPipeError, OSError, AttributeError):
+            pass
+
+    def quit(self):
+        self.stop()
+        if self.worker and self.worker.poll() is None:
+            self.worker.terminate()
+
+
+class Espeak:
+    """eSpeak NG's Speech Dispatcher module, run as a child and spoken to
+    the same way. Its replies come back here; its events and audio go
+    straight on to Speech Dispatcher."""
+
+    def __init__(self):
+        self.proc = None
+        self.replies = queue.Queue()
+        self.lock = threading.Lock()
+        self.events = threading.Lock()
+        self.held = None
+        self.speaking = False
+        self.last_used = time.monotonic()
+        threading.Thread(target=self._reaper, daemon=True).start()
+
+    def _read(self, proc):
+        for line in proc.stdout:
+            if line[:2] == b'70':
+                if line.startswith(b'701 '):
+                    self.speaking = True
+                elif line.startswith((b'702 ', b'703 ')):
+                    self.speaking = False
+                    self.last_used = time.monotonic()
+                with self.events:
+                    # Held while a message is being handed over, so Speech
+                    # Dispatcher hears "speaking" before the first event.
+                    if self.held is not None:
+                        self.held.append(line)
+                        continue
+                send_raw(line)
+            else:
+                self.replies.put(line)
+        self.speaking = False
+        self.replies.put(None)
+
+    def _reply(self):
+        """The code of the module's next reply, after its continuation lines."""
+        while True:
+            try:
+                line = self.replies.get(timeout=10)
+            except queue.Empty:
+                return 0
+            if line is None:
+                return 0
+            if line[3:4] != b'-':
+                try:
+                    return int(line[:3])
+                except ValueError:
+                    return 0
+
+    def _write(self, *lines):
+        self.proc.stdin.write(''.join(line + '\n' for line in lines).encode())
+        self.proc.stdin.flush()
+
+    def _command(self, head, block=None):
+        try:
+            self._write(head)
+            code = self._reply()
+            if block is not None and code:
+                self._write(*['.' + line if line.startswith('.') else line for line in block], '.')
+                code = self._reply()
+            return code
+        except (BrokenPipeError, OSError):
+            return 0
+
+    def _start(self):
+        if self.proc and self.proc.poll() is None:
+            return True
+        self.replies = queue.Queue()
+        try:
+            self.proc = subprocess.Popen([ESPEAK, ESPEAK_CONF], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+        except OSError:
+            self.proc = None
+            return False
+        threading.Thread(target=self._read, args=(self.proc,), daemon=True).start()
+        if self._command('INIT') != 299:
+            self._quit()
+            return False
+        for head, block in module_setup.items():
+            self._command(head, block)
+        return True
+
+    def setup(self, head, block):
+        with self.lock:
+            if self.proc and self.proc.poll() is None:
+                self._command(head, block)
+
+    def speak(self, kind, block, values):
+        with self.lock:
+            self.last_used = time.monotonic()
+            if not self._start():
+                return False
+            self._command('SET', [f'{key}={value}' for key, value in values.items()])
+            with self.events:
+                self.held = []
+            return self._command(kind, block) == 200
+
+    def release(self):
+        """Let events through again, once Speech Dispatcher has its reply."""
+        with self.events:
+            held, self.held = self.held or [], None
+            for line in held:
+                send_raw(line)
+
+    def stop(self, command='STOP'):
+        with self.lock:
+            if self.proc and self.proc.poll() is None:
+                try:
+                    self._write(command)
+                except (BrokenPipeError, OSError):
+                    pass
+
+    def _quit(self):
+        if not self.proc:
+            return
+        if self.proc.poll() is None:
+            self._command('QUIT')
+            try:
+                self.proc.wait(timeout=2)
+            except subprocess.TimeoutExpired:
+                self.proc.kill()
+        self.proc = None
+
+    def quit(self):
+        with self.lock:
+            self._quit()
+
+    def _reaper(self):
+        while True:
+            time.sleep(15)
+            with self.lock:
+                if self.proc and not self.speaking and time.monotonic() - self.last_used > ESPEAK_IDLE:
+                    self._quit()
+
+
+def default_voice(lang, gender):
+    grp = layout.group(lang)
+    key = ('en-US' if lang.startswith('en-us') else 'en-GB') if grp == 'en' else grp
+    other = 'female' if gender == 'male' else 'male'
+    return layout.DEFAULTS.get((key, gender)) or layout.DEFAULTS.get((key, other))
+
+
+def route(chosen):
+    """Who speaks the next message: ('kokoro', voice name) or ('espeak',
+    voice type, or None to keep the app's own).
+
+    The language the app asks for decides: a Kokoro voice, picked or named
+    by the app, is only used for its own language, so an Italian voice
+    never reads a German page and eSpeak is never left without a voice."""
+    lang = (settings['language'] or 'en').lower()
+    grp = layout.group(lang)
+    named = settings['synthesis_voice'] or ''
+    if named.upper() in VOICE_TYPES:
+        return 'espeak', named.upper()
+    if named in voices and layout.group(voices[named][1]) == grp:
+        name = named
+    else:
+        # The voice picked in Settings outranks the voice type, which every
+        # app sends (MALE1 unless it asks for another) whether it cares or not.
+        picked = chosen.get(grp, '')
+        if picked in voices and layout.group(voices[picked][1]) == grp:
+            name = picked
+        elif picked.upper() in VOICE_TYPES and grp not in kokoro_groups:
+            return 'espeak', picked.upper()
+        elif grp in kokoro_groups:
+            gender = 'female' if (settings['voice'] or '').lower().startswith('female') else 'male'
+            name = default_voice(lang, gender)
+        else:
+            return 'espeak', None
+    if layout.ready():
+        return 'kokoro', name
+    # Until the model is downloaded, eSpeak reads in the same language with
+    # the same kind of voice.
+    return 'espeak', 'FEMALE1' if voices[name][2] == 'female' else 'MALE1'
+
+
+def espeak_settings(voice_type, rate):
+    values = dict(raw_settings)
+    values['rate'] = str(rate)
+    if voice_type:
+        values['voice'] = voice_type.lower()
+        values['synthesis_voice'] = 'NULL'
+    elif values.get('synthesis_voice', 'NULL') in voices:
+        values['synthesis_voice'] = 'NULL'
+    return values
+
+
+def plain(ssml):
+    """Speech Dispatcher sends SSML; Kokoro wants the words."""
+    text = re.sub(r'<[^>]*>', '', ssml)
+    return html.unescape(text).strip()
+
+
+def spoken(kind, text):
+    if kind == 'CHAR':
+        return text.upper() + '.' if text.isalpha() else text
+    if kind == 'KEY':
+        return text.replace('_', ' ')
+    return text
+
+
+def ordered_voices():
+    """The voice table with each language's picked voice first. Apps that
+    choose a voice by language from the list, as Brave does, take the first
+    match, so they start with the voice picked in Settings."""
+    chosen = set(layout.user_choice()['voices'].items())
+    return sorted(layout.VOICE_TABLE, key=lambda v: (layout.group(v[2]), v[0]) not in chosen)
+
+
+def list_voices(args):
+    want_lang = args[0].lower() if args else None
+    lines = []
+    for name, _, lang, _ in ordered_voices():
+        if want_lang and want_lang not in (lang.lower(), lang.split('-')[0].lower()):
+            continue
+        lines.append(f'200-{name}\t{lang}\tnone')
+    if lines:
+        send(*lines, '200 OK VOICE LIST SENT')
+    else:
+        send('304 CANT LIST VOICES')
+
+
+def describe():
+    """What Settings shows: the voices, the sample each plays, and whether
+    the voices have been downloaded (eSpeak speaks until they have)."""
+    json.dump({
+        'ready': layout.ready(),
+        'voices': [{'name': name, 'title': layout.title(name), 'language': lang, 'group': layout.group(lang),
+                    'gender': gender, 'engine': 'kokoro'} for name, _, lang, gender in layout.VOICE_TABLE]
+        + [{'name': voice_type, 'title': '', 'language': lang, 'group': lang, 'gender': gender, 'engine': 'espeak'}
+           for lang in layout.ESPEAK_LANGUAGES for voice_type, gender in layout.ESPEAK_TYPES],
+        # Until one is picked: Speech Dispatcher's own default voice type
+        # is MALE1, so an app that asks for nothing hears these.
+        'defaults': {**{grp: default_voice('en-gb' if grp == 'en' else grp, 'male') for grp in kokoro_groups},
+                     **{lang: 'MALE1' for lang in layout.ESPEAK_LANGUAGES}},
+        'samples': layout.SAMPLES,
+        'choice': layout.choice_path(),
+    }, sys.stdout, ensure_ascii=False)
+    sys.stdout.write('\n')
+    return 0
+
+
+def main():
+    if sys.argv[1:] == ['--list-voices']:
+        return describe()
+    line = sys.stdin.readline()
+    if line != 'INIT\n':
+        print('sd_wildos: server did not start with INIT', file=sys.stderr)
+        return 3
+    send('299-Wild OS voices ready.', '299 OK LOADED SUCCESSFULLY')
+
+    speaker = Speaker()
+    espeak = Espeak()
+    for line in sys.stdin:
+        command = line.rstrip('\n')
+        if command in ('SPEAK', 'CHAR', 'KEY', 'SOUND_ICON'):
+            send('202 OK RECEIVING MESSAGE')
+            block = read_block()
+            choice = layout.user_choice()
+            # Settings' speed adds to the app's own rate, so apps that set
+            # one (screen readers, web pages) still go faster or slower.
+            rate = max(-100, min(100, int(settings['rate'] or 0) + choice['rate']))
+            engine, voice = route(choice['voices'])
+            if engine == 'espeak':
+                ok = espeak.speak(command, block, espeak_settings(voice, rate))
+                send('200 OK SPEAKING' if ok else '301 ERROR CANT SPEAK')
+                espeak.release()
+                continue
+            text = spoken(command, plain('\n'.join(block)))
+            if not text or command == 'SOUND_ICON':
+                send('301 ERROR CANT SPEAK')
+                continue
+            send('200 OK SPEAKING')
+            speaker.speak(text, voice, rate)
+        elif command == 'STOP':
+            speaker.stop()
+            espeak.stop()
+        elif command == 'PAUSE':
+            # Kokoro reports no index marks, so a pause is a stop there;
+            # Speech Dispatcher starts the message again on resume.
+            speaker.stop()
+            espeak.stop('PAUSE')
+        elif command.startswith('LIST VOICES'):
+            list_voices(command.split()[2:])
+        elif command == 'SET':
+            send('203 OK RECEIVING SETTINGS')
+            for item in read_block():
+                key, _, value = item.partition('=')
+                raw_settings[key] = value
+                if key in settings:
+                    settings[key] = None if value == 'NULL' else value
+            send('203 OK SETTINGS RECEIVED')
+        elif command in ('AUDIO', 'LOGLEVEL'):
+            send(f'207 OK RECEIVING {command} SETTINGS')
+            block = read_block()
+            module_setup[command] = block
+            espeak.setup(command, block)
+            send('203 OK AUDIO INITIALIZED' if command == 'AUDIO' else '203 OK LOGLEVEL SET')
+        elif command.startswith('DEBUG'):
+            parts = command.split()
+            send(f'200 OK DEBUGGING {parts[1] if len(parts) > 1 else "OFF"}')
+        elif command == 'QUIT':
+            speaker.quit()
+            espeak.quit()
+            send('210 OK QUIT')
+            return 0
+        else:
+            send('300 ERR UNKNOWN COMMAND')
+    speaker.quit()
+    espeak.quit()
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

@@ -1,0 +1,18 @@
+#!/bin/sh
+# Usage: check-pinned DIR SUMS
+# DIR must hold exactly the files SUMS lists, each with its pinned SHA-256.
+set -eu
+dir=$1
+sums=$(cd "$(dirname "$2")" && pwd)/$(basename "$2")
+cd "$dir"
+sha256sum --quiet --strict -c "$sums"
+expected=$(awk '{print $2}' "$sums" | sort)
+found=$(find . -type f | sed 's|^\./||' | sort)
+if [ "$expected" != "$found" ]; then
+    echo "Files differ from the pinned list. Pinned:" >&2
+    printf '%s\n' "$expected" >&2
+    echo "Generated:" >&2
+    printf '%s\n' "$found" >&2
+    exit 1
+fi
+echo "pinned: $(printf '%s\n' "$found" | wc -l) files match"

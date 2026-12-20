@@ -1,0 +1,180 @@
+# Brave is the default browser. PDFs open in Wild OS PDF even though Brave
+# also claims them.
+[Default Applications]
+x-scheme-handler/http=brave-browser.desktop
+x-scheme-handler/https=brave-browser.desktop
+text/html=brave-browser.desktop
+application/xhtml+xml=brave-browser.desktop
+x-scheme-handler/about=brave-browser.desktop
+x-scheme-handler/unknown=brave-browser.desktop
+application/pdf=org.wildos.pdf.desktop
+
+# Songs and playlists open in Wild OS Music.
+audio/mpeg=org.wildos.music.desktop
+audio/mp3=org.wildos.music.desktop
+audio/x-mp3=org.wildos.music.desktop
+audio/flac=org.wildos.music.desktop
+audio/x-flac=org.wildos.music.desktop
+audio/ogg=org.wildos.music.desktop
+audio/x-vorbis+ogg=org.wildos.music.desktop
+audio/vorbis=org.wildos.music.desktop
+audio/x-opus+ogg=org.wildos.music.desktop
+audio/opus=org.wildos.music.desktop
+audio/mp4=org.wildos.music.desktop
+audio/x-m4a=org.wildos.music.desktop
+audio/m4a=org.wildos.music.desktop
+audio/aac=org.wildos.music.desktop
+audio/x-aac=org.wildos.music.desktop
+audio/wav=org.wildos.music.desktop
+audio/x-wav=org.wildos.music.desktop
+audio/vnd.wave=org.wildos.music.desktop
+audio/aiff=org.wildos.music.desktop
+audio/x-aiff=org.wildos.music.desktop
+audio/x-ms-wma=org.wildos.music.desktop
+audio/x-ape=org.wildos.music.desktop
+audio/x-wavpack=org.wildos.music.desktop
+audio/x-musepack=org.wildos.music.desktop
+audio/x-mpegurl=org.wildos.music.desktop
+audio/mpegurl=org.wildos.music.desktop
+application/vnd.apple.mpegurl=org.wildos.music.desktop
+
+# Videos open in Wild OS Videos.
+video/mp4=org.wildos.videos.desktop
+video/x-m4v=org.wildos.videos.desktop
+video/quicktime=org.wildos.videos.desktop
+video/x-matroska=org.wildos.videos.desktop
+video/webm=org.wildos.videos.desktop
+video/x-msvideo=org.wildos.videos.desktop
+video/avi=org.wildos.videos.desktop
+video/msvideo=org.wildos.videos.desktop
+video/x-ms-wmv=org.wildos.videos.desktop
+video/x-ms-asf=org.wildos.videos.desktop
+video/x-flv=org.wildos.videos.desktop
+video/mpeg=org.wildos.videos.desktop
+video/x-mpeg=org.wildos.videos.desktop
+video/x-mpeg2=org.wildos.videos.desktop
+video/mp2t=org.wildos.videos.desktop
+video/vnd.mpegurl=org.wildos.videos.desktop
+video/3gpp=org.wildos.videos.desktop
+video/3gpp2=org.wildos.videos.desktop
+video/ogg=org.wildos.videos.desktop
+video/x-ogm+ogg=org.wildos.videos.desktop
+video/x-theora+ogg=org.wildos.videos.desktop
+video/dv=org.wildos.videos.desktop
+video/x-matroska-3d=org.wildos.videos.desktop
+video/vnd.avi=org.wildos.videos.desktop
+video/x-flic=org.wildos.videos.desktop
+video/x-nsv=org.wildos.videos.desktop
+video/x-anim=org.wildos.videos.desktop
+application/x-matroska=org.wildos.videos.desktop
+
+# Archives open in Wild OS Archive.
+application/zip=org.wildos.archive.desktop
+application/x-zip-compressed=org.wildos.archive.desktop
+application/x-7z-compressed=org.wildos.archive.desktop
+application/vnd.rar=org.wildos.archive.desktop
+application/x-rar=org.wildos.archive.desktop
+application/x-rar-compressed=org.wildos.archive.desktop
+application/x-tar=org.wildos.archive.desktop
+application/x-gtar=org.wildos.archive.desktop
+application/x-compressed-tar=org.wildos.archive.desktop
+application/x-bzip-compressed-tar=org.wildos.archive.desktop
+application/x-bzip2-compressed-tar=org.wildos.archive.desktop
+application/x-xz-compressed-tar=org.wildos.archive.desktop
+application/x-zstd-compressed-tar=org.wildos.archive.desktop
+application/x-lzma-compressed-tar=org.wildos.archive.desktop
+application/x-lzip-compressed-tar=org.wildos.archive.desktop
+application/x-tarz=org.wildos.archive.desktop
+application/gzip=org.wildos.archive.desktop
+application/x-gzip=org.wildos.archive.desktop
+application/x-bzip=org.wildos.archive.desktop
+application/x-bzip2=org.wildos.archive.desktop
+application/x-xz=org.wildos.archive.desktop
+application/zstd=org.wildos.archive.desktop
+application/x-zstd=org.wildos.archive.desktop
+application/x-lzma=org.wildos.archive.desktop
+application/x-lzip=org.wildos.archive.desktop
+application/x-cpio=org.wildos.archive.desktop
+application/vnd.ms-cab-compressed=org.wildos.archive.desktop
+application/x-lha=org.wildos.archive.desktop
+
+# Text files open in the Text editor (KWrite), the Notepad of Wild OS, not
+# Kate, which is hidden and meant for code. Markdown is listed because Kate
+# claims it by name, which beats the plain text default; logs, readmes and
+# .nfo files are listed so no other editor can do the same.
+text/plain=org.kde.kwrite.desktop
+text/x-log=org.kde.kwrite.desktop
+text/markdown=org.kde.kwrite.desktop
+text/x-markdown=org.kde.kwrite.desktop
+text/x-nfo=org.kde.kwrite.desktop
+text/x-readme=org.kde.kwrite.desktop
+
+# Email links open in Wild OS Mail.
+x-scheme-handler/mailto=org.wildos.mail.desktop
+
+# Folders open in Wild OS Files, links to apps in the Wild OS Store.
+inode/directory=org.wildos.files.desktop
+x-scheme-handler/appstream=org.wildos.store.desktop
+# Flathub's Install button hands its .flatpakref over as a flatpak+https:
+# link, which the Store opens on the app's page.
+x-scheme-handler/flatpak+https=org.wildos.store.desktop
+
+# Package files open on their own install page in the Store, which says
+# plainly that nothing has checked them.
+application/vnd.debian.binary-package=org.wildos.store.desktop
+application/x-deb=org.wildos.store.desktop
+application/vnd.flatpak.ref=org.wildos.store.desktop
+application/x-flatpak-ref=org.wildos.store.desktop
+application/vnd.flatpak.repo=org.wildos.store.desktop
+application/x-flatpak-repo=org.wildos.store.desktop
+application/vnd.flatpak=org.wildos.store.desktop
+application/x-flatpak=org.wildos.store.desktop
+
+# Windows programs open in the App Bridge, which explains what will happen
+# and runs them in a sandbox.
+application/x-ms-dos-executable=org.wildos.run.desktop
+application/x-msi=org.wildos.run.desktop
+application/x-msdownload=org.wildos.run.desktop
+application/vnd.microsoft.portable-executable=org.wildos.run.desktop
+# Shortcuts Windows apps put on the shared Desktop open in Windows mode.
+application/x-ms-shortcut=org.wildos.winmode.shortcut.desktop
+
+# AppImages open in their installer, which puts them in Start or runs them
+# once.
+application/vnd.appimage=org.wildos.appimage.desktop
+application/x-iso9660-appimage=org.wildos.appimage.desktop
+
+# Documents, spreadsheets and presentations open in Write, Tables and Slides,
+# under LibreOffice's
+# launcher ids. Windows mode's "Open Windows files in Windows apps" writes
+# its own lines to the person's mimeapps.list, which win over these.
+application/vnd.openxmlformats-officedocument.wordprocessingml.document=libreoffice-writer.desktop
+application/vnd.openxmlformats-officedocument.wordprocessingml.template=libreoffice-writer.desktop
+application/vnd.ms-word.document.macroEnabled.12=libreoffice-writer.desktop
+application/vnd.ms-word.template.macroEnabled.12=libreoffice-writer.desktop
+application/msword=libreoffice-writer.desktop
+application/rtf=libreoffice-writer.desktop
+text/rtf=libreoffice-writer.desktop
+application/vnd.oasis.opendocument.text=libreoffice-writer.desktop
+application/vnd.oasis.opendocument.text-template=libreoffice-writer.desktop
+application/vnd.oasis.opendocument.text-flat-xml=libreoffice-writer.desktop
+application/vnd.openxmlformats-officedocument.spreadsheetml.sheet=libreoffice-calc.desktop
+application/vnd.openxmlformats-officedocument.spreadsheetml.template=libreoffice-calc.desktop
+application/vnd.ms-excel.sheet.macroEnabled.12=libreoffice-calc.desktop
+application/vnd.ms-excel.template.macroEnabled.12=libreoffice-calc.desktop
+application/vnd.ms-excel=libreoffice-calc.desktop
+application/vnd.oasis.opendocument.spreadsheet=libreoffice-calc.desktop
+application/vnd.oasis.opendocument.spreadsheet-template=libreoffice-calc.desktop
+application/vnd.oasis.opendocument.spreadsheet-flat-xml=libreoffice-calc.desktop
+text/csv=libreoffice-calc.desktop
+application/vnd.openxmlformats-officedocument.presentationml.presentation=libreoffice-impress.desktop
+application/vnd.openxmlformats-officedocument.presentationml.slideshow=libreoffice-impress.desktop
+application/vnd.openxmlformats-officedocument.presentationml.template=libreoffice-impress.desktop
+application/vnd.ms-powerpoint.presentation.macroEnabled.12=libreoffice-impress.desktop
+application/vnd.ms-powerpoint.slideshow.macroEnabled.12=libreoffice-impress.desktop
+application/vnd.ms-powerpoint.template.macroEnabled.12=libreoffice-impress.desktop
+application/vnd.ms-powerpoint=libreoffice-impress.desktop
+application/mspowerpoint=libreoffice-impress.desktop
+application/vnd.oasis.opendocument.presentation=libreoffice-impress.desktop
+application/vnd.oasis.opendocument.presentation-template=libreoffice-impress.desktop
+application/vnd.oasis.opendocument.presentation-flat-xml=libreoffice-impress.desktop

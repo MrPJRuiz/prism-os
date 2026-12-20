@@ -1,0 +1,26 @@
+#!/bin/sh
+set -e
+
+# Sessions already running started security-misc's fm-shim before Files
+# stood it aside, and it keeps org.freedesktop.FileManager1 until sign-out.
+# Stopping it lets the next "Show in folder" start Files at once. An explicit
+# stop is not restarted, and the drop-in keeps it from starting again.
+if [ "$1" = "configure" ] && [ -d /run/systemd/system ]; then
+    for dir in /run/user/*; do
+        uid=${dir##*/}
+        user=$(getent passwd "$uid" | cut -d: -f1) || continue
+        [ -n "$user" ] || continue
+        systemctl --user --machine="$user@.host" daemon-reload >/dev/null 2>&1 || true
+        systemctl --user --machine="$user@.host" stop fm-shim.service >/dev/null 2>&1 || true
+    done
+fi
+
+# Mapped network drives and their passwords moved from /etc to /var/lib
+# after the first test builds: they are data the system keeps, not settings.
+if [ "$1" = "configure" ] && [ -d /etc/wildos/network-drives ] && [ ! -e /var/lib/wildos/network-drives ]; then
+    mkdir -p /var/lib/wildos
+    mv /etc/wildos/network-drives /var/lib/wildos/network-drives
+    chmod 700 /var/lib/wildos/network-drives
+fi
+
+#DEBHELPER#

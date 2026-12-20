@@ -1,0 +1,1173 @@
+--- a/framework/source/uielement/recentfilesmenucontroller.cxx
++++ b/framework/source/uielement/recentfilesmenucontroller.cxx
+@@ -37,6 +37,12 @@
+ #include <vcl/settings.hxx>
+ #include <vcl/svapp.hxx>
+ #include <o3tl/string_view.hxx>
++#include <osl/file.hxx>
++#include <com/sun/star/i18n/CalendarItem2.hpp>
++#include <tools/date.hxx>
++#include <tools/datetime.hxx>
++#include <unotools/localedatawrapper.hxx>
++#include <unotools/syslocale.hxx>
+ 
+ #include <officecfg/Office/Common.hxx>
+ 
+@@ -152,6 +158,51 @@ void InsertItem(const css::uno::Reference<css::awt::XPopupMenu>& rPopupMenu,
+ 
+ 
+ // private function
++namespace
++{
++// Wild OS: a recent file's folder and when it last changed, "Documents ·
++// Today", shown at the right of its row as on the OfficeFileMenu board.
++OUString lcl_wildosWhereAndWhen(const INetURLObject& rURL)
++{
++    INetURLObject aFolder(rURL);
++    aFolder.removeSegment();
++    OUString aWhere = aFolder.GetLastName(INetURLObject::DecodeMechanism::WithCharset);
++    if (aWhere.isEmpty())
++        aWhere = aFolder.getFSysPath(FSysStyle::Detect);
++
++    osl::DirectoryItem aItem;
++    osl::FileStatus aStatus(osl_FileStatus_Mask_ModifyTime);
++    if (osl::DirectoryItem::get(rURL.GetMainURL(INetURLObject::DecodeMechanism::NONE), aItem)
++            != osl::FileBase::E_None
++        || aItem.getFileStatus(aStatus) != osl::FileBase::E_None)
++        return aWhere;
++
++    TimeValue aModified = aStatus.getModifyTime();
++    ::DateTime aWhen(::DateTime::CreateFromUnixTime(aModified.Seconds));
++    aWhen.ConvertToLocalTime();
++    const ::Date aToday(::Date::SYSTEM);
++    const sal_Int32 nDaysAgo = aToday - ::Date(aWhen);
++    OUString aDay;
++    if (nDaysAgo == 0)
++        aDay = u"Today"_ustr;
++    else if (nDaysAgo == 1)
++        aDay = u"Yesterday"_ustr;
++    else
++    {
++        const LocaleDataWrapper& rLocale = SvtSysLocale().GetLocaleData();
++        const css::uno::Sequence<css::i18n::CalendarItem2> aMonths
++            = rLocale.getDefaultCalendarMonths();
++        const sal_uInt16 nMonth = aWhen.GetMonth();
++        aDay = OUString::number(aWhen.GetDay()) + " "
++               + (nMonth >= 1 && nMonth <= aMonths.getLength() ? aMonths[nMonth - 1].AbbrevName
++                                                              : OUString::number(nMonth));
++        if (aWhen.GetYear() != aToday.GetYear())
++            aDay += " " + OUString::number(aWhen.GetYear());
++    }
++    return aWhere + u" · "_ustr + aDay;
++}
++}
++
+ void RecentFilesMenuController::fillPopupMenu(std::unique_lock<std::mutex>& /*rGuard*/, Reference<css::awt::XPopupMenu> const & rPopupMenu)
+ {
+     SolarMutexGuard aSolarMutexGuard;
+@@ -242,21 +293,8 @@ void RecentFilesMenuController::fillPopupMenu(std::unique_lock<std::mutex>& /*rG
+         for ( sal_uInt32 i = 0; i < nCount; i++ )
+         {
+ 
++            // Wild OS: the name alone, no number before it, as on the boards.
+             OUStringBuffer aMenuShortCut;
+-            if ( i <= 9 )
+-            {
+-                if ( i == 9 )
+-                    aMenuShortCut.append( "1~0. " );
+-                else
+-                {
+-                    aMenuShortCut.append( "~N. " );
+-                    aMenuShortCut[ 1 ] = sal_Unicode( i + '1' );
+-                }
+-            }
+-            else
+-            {
+-                aMenuShortCut.append( OUString::number(sal_Int32( i + 1 ) ) + ". " );
+-            }
+ 
+             OUString aURLString = "vnd.sun.star.popup:RecentFileList?entry=" + OUString::number(i);
+ 
+@@ -278,6 +316,10 @@ void RecentFilesMenuController::fillPopupMenu(std::unique_lock<std::mutex>& /*rG
+             }
+ 
+             aMenuShortCut.append( aMenuTitle );
++            // The folder and date at the row's right, where a menu shows a
++            // shortcut.
++            if (aURL.GetProtocol() == INetProtocol::File)
++                aMenuShortCut.append("\t" + lcl_wildosWhereAndWhen(aURL));
+ 
+             rPopupMenu->insertItem(sal_uInt16( i+1 ), aMenuShortCut.makeStringAndClear(), 0, -1);
+ 
+@@ -302,15 +344,13 @@ void RecentFilesMenuController::fillPopupMenu(std::unique_lock<std::mutex>& /*rG
+ 
+         rPopupMenu->insertSeparator(-1);
+         // Clear List menu entry
+-        rPopupMenu->insertItem(sal_uInt16(nCount + 1), FwkResId(STR_CLEAR_RECENT_FILES), 0, -1);
++        rPopupMenu->insertItem(sal_uInt16(nCount + 1), u"Clear the list"_ustr, 0, -1);
+         rPopupMenu->setCommand(sal_uInt16(nCount + 1), CMD_CLEAR_LIST);
+         rPopupMenu->setHelpText(sal_uInt16(nCount + 1), FwkResId(STR_CLEAR_RECENT_FILES_HELP));
+ 
+-        // Toggle current module only
+-        rPopupMenu->insertItem(sal_uInt16(nCount + 2), FwkResId(STR_TOGGLE_CURRENT_MODULE), 0, -1);
+-        rPopupMenu->checkItem(sal_uInt16(nCount + 2), bShowCurrentModuleOnly);
+-        rPopupMenu->setCommand(sal_uInt16(nCount + 2), CMD_TOGGLE_CURRENTMODULE);
+-        rPopupMenu->setHelpText(sal_uInt16(nCount + 2), FwkResId(STR_TOGGLE_CURRENT_MODULE_HELP));
++        // Wild OS: no "current module only" toggle; the list holds Write and
++        // Tables files alike, each with its app's icon.
++        (void)bShowCurrentModuleOnly;
+ 
+         // Open remote menu entry
+         if ( m_bShowToolbarEntries )
+--- a/include/vcl/tabctrl.hxx
++++ b/include/vcl/tabctrl.hxx
+@@ -205,6 +205,7 @@ public:
+     virtual bool set_property( const OUString& rKey, const OUString& rValue ) override;
+     virtual void StateChanged( StateChangedType nType ) override;
+     virtual void DataChanged( const DataChangedEvent& rDCEvt ) override;
++    virtual void MouseButtonDown( const MouseEvent& rMEvt ) override;
+ 
+ protected:
+     virtual bool ImplPlaceTabs( tools::Long nWidth ) override;
+@@ -212,6 +213,10 @@ protected:
+ 
+ private:
+     bool m_bWildOS = false;
++    // The ribbon folded to its tab row by the chevron at its far right;
++    // picking a tab unfolds it.
++    bool m_bWildOSCollapsed = false;
++    SAL_DLLPRIVATE tools::Rectangle ImplWildOSChevronRect() const;
+     OUString m_aWildOSFileMenu;
+     VclPtr<PushButton> m_pWildOSFile;
+     VclPtr<PushButton> m_pWildOSSearch;
+--- a/sc/sdi/docsh.sdi
++++ b/sc/sdi/docsh.sdi
+@@ -31,6 +31,7 @@ interface TableSelection
+     SID_AUTO_OUTLINE        [ ExecMethod = Execute; StateMethod = GetState; ]
+     SID_OUTLINE_DELETEALL   [ ExecMethod = Execute; StateMethod = GetState; ]
+     SID_FORMATPAGE          [ ExecMethod = Execute; StateMethod = GetState; ]
++    SID_PREVIEW_MARGIN      [ ExecMethod = Execute; StateMethod = GetState; ]
+     SID_HFEDIT              [ ExecMethod = Execute; StateMethod = GetState; ]
+     SID_DETECTIVE_DEL_ALL   [ ExecMethod = Execute; StateMethod = GetState; ]
+     FID_TABLE_VISIBLE   [ ExecMethod = ExecuteTable; StateMethod = GetStateTable; ]
+--- a/sc/source/ui/docshell/docsh4.cxx
++++ b/sc/source/ui/docshell/docsh4.cxx
+@@ -2164,6 +2164,9 @@ void ScDocShell::ExecutePageStyle( const SfxViewShell& rCaller,
+     {
+         case SID_STATUS_PAGESTYLE:  // click on StatusBar control
+         case SID_FORMATPAGE:
++        // Wild OS: the ribbon's Margins outside print preview, where Calc
++        // has no margins command of its own; margins are on the Page tab.
++        case SID_PREVIEW_MARGIN:
+             {
+                 if ( pReqArgs == nullptr )
+                 {
+@@ -2187,6 +2190,8 @@ void ScDocShell::ExecutePageStyle( const SfxViewShell& rCaller,
+                         ScAbstractDialogFactory* pFact = ScAbstractDialogFactory::Create();
+ 
+                         VclPtr<SfxAbstractTabDialog> pDlg(pFact->CreateScStyleDlg(GetActiveDialogParent(), *pStyleSheet, true));
++                        if (rReq.GetSlot() == SID_PREVIEW_MARGIN)
++                            pDlg->SetCurPageId(u"page"_ustr);
+ 
+                         auto xRequest = std::make_shared<SfxRequest>(rReq);
+                         rReq.Ignore(); // the 'old' request is not relevant any more
+--- a/sc/source/ui/view/tabvwsh3.cxx
++++ b/sc/source/ui/view/tabvwsh3.cxx
+@@ -482,6 +482,7 @@ void ScTabViewShell::Execute( SfxRequest& rReq )
+             break;
+ 
+         case SID_FORMATPAGE:
++        case SID_PREVIEW_MARGIN:
+         case SID_STATUS_PAGESTYLE:
+         case SID_HFEDIT:
+             GetViewData().GetDocShell()->
+--- a/sc/source/ui/view/tabvwsha.cxx
++++ b/sc/source/ui/view/tabvwsha.cxx
+@@ -533,6 +533,7 @@ void ScTabViewShell::GetState( SfxItemSet& rSet )
+                 break;
+ 
+             case SID_FORMATPAGE:
++            case SID_PREVIEW_MARGIN:
+                 // in protected tables
+                 if ( pDocShell && ( pDocShell->IsReadOnly() || pDocShell->IsDocShared() ) )
+                     rSet.DisableItem( nWhich );
+--- a/sfx2/source/doc/objserv.cxx
++++ b/sfx2/source/doc/objserv.cxx
+@@ -1551,10 +1551,10 @@ void SfxObjectShell::GetState_Impl(SfxItemSet &rSet)
+                     rSet.DisableItem( nWhich );
+                     break;
+                 }
++                // Wild OS: no label of its own here, so the File menu keeps
++                // the command's label ("Save as...") from the registry.
+                 if ( /*!pCombinedFilters ||*/ !GetMedium() )
+                     rSet.DisableItem( nWhich );
+-                else
+-                    rSet.Put( SfxStringItem( nWhich, SfxResId(STR_SAVEASDOC) ) );
+                 break;
+             }
+ 
+@@ -1565,10 +1565,10 @@ void SfxObjectShell::GetState_Impl(SfxItemSet &rSet)
+                     rSet.DisableItem( nWhich );
+                     break;
+                 }
++                // Wild OS: no label of its own here, so the File menu keeps
++                // the command's label ("Save as...") from the registry.
+                 if ( /*!pCombinedFilters ||*/ !GetMedium() )
+                     rSet.DisableItem( nWhich );
+-                else
+-                    rSet.Put( SfxStringItem( nWhich, SfxResId(STR_SAVEACOPY) ) );
+                 break;
+             }
+ 
+--- a/vcl/Library_vclplug_qt5.mk
++++ b/vcl/Library_vclplug_qt5.mk
+@@ -37,6 +37,9 @@ $(eval $(call gb_Library_add_defs,vclplug_qt5,\
+ 
+ $(eval $(call gb_Library_use_sdk_api,vclplug_qt5))
+ 
++# Wild OS: the file picker talks to the desktop portal.
++$(eval $(call gb_Library_add_libs,vclplug_qt5,-lQt5DBus))
++
+ $(eval $(call gb_Library_use_libraries,vclplug_qt5,\
+     tl \
+     utl \
+--- a/vcl/Library_vclplug_qt6.mk
++++ b/vcl/Library_vclplug_qt6.mk
+@@ -36,6 +36,9 @@ $(eval $(call gb_Library_add_defs,vclplug_qt6,\
+ 
+ $(eval $(call gb_Library_use_sdk_api,vclplug_qt6))
+ 
++# Wild OS: the file picker talks to the desktop portal.
++$(eval $(call gb_Library_add_libs,vclplug_qt6,-lQt6DBus))
++
+ $(eval $(call gb_Library_use_libraries,vclplug_qt6,\
+     tl \
+     utl \
+--- a/vcl/inc/qt5/QtFilePicker.hxx
++++ b/vcl/inc/qt5/QtFilePicker.hxx
+@@ -42,6 +42,8 @@ SAL_WNODEPRECATED_DECLARATIONS_POP
+ #include <QtCore/QString>
+ #include <QtCore/QStringList>
+ #include <QtCore/QHash>
++#include <QtCore/QUrl>
++#include <QtCore/QVariantMap>
+ #include <QtWidgets/QFileDialog>
+ 
+ #include <memory>
+@@ -82,6 +84,16 @@ private:
+ 
+     QWidget* m_pParentWidget;
+ 
++    // Wild OS: the dialog runs through the desktop portal (the Wild OS
++    // Open and Save dialog) when the session asks for portals.
++    QString m_aDefaultName;
++    bool m_bPortalUsed = false;
++    QList<QUrl> m_aPortalUrls;
++    class QEventLoop* m_pPortalLoop = nullptr;
++    uint m_nPortalResponse = 2;
++    QVariantMap m_aPortalResults;
++    bool execPortal(int& rResult);
++
+ protected:
+     std::unique_ptr<QFileDialog> m_pFileDialog; ///< the file picker dialog
+     QWidget* m_pExtraControls; ///< widget to contain extra custom controls
+@@ -184,6 +196,7 @@ private Q_SLOTS:
+     // (un)set automatic file extension
+     virtual void updateAutomaticFileExtension();
+     void finished(int);
++    void portalResponse(uint nResponse, const QVariantMap& rResults);
+ };
+ 
+ /* vim:set shiftwidth=4 softtabstop=4 expandtab cinoptions=b1,g0,N-s cinkeys+=0=break: */
+--- a/vcl/inc/toolbox.h
++++ b/vcl/inc/toolbox.h
+@@ -125,6 +125,10 @@ struct ImplToolBoxPrivateData
+     // Wild OS: the .ui's wildos-no-arrows. Items lose their drop-down
+     // arrows and menus, and a click runs the command itself.
+     bool mbWildOSNoArrows = false;
++    // Wild OS: the .ui's wildos-row-height (pixels at 100 %) and
++    // wildos-checks (toggles drawn as a checkbox with their label).
++    tools::Long mnWildOSRowHeight = 0;
++    bool mbWildOSChecks = false;
+     Timer   maDropdownTimer { "vcl::ToolBox mpData->maDropdownTimer" }; // for opening dropdown items on "long click"
+ 
+     // large or small buttons ?
+--- a/vcl/qt5/QtFilePicker.cxx
++++ b/vcl/qt5/QtFilePicker.cxx
+@@ -60,6 +60,15 @@
+ #include <QtWidgets/QMessageBox>
+ #include <QtWidgets/QPushButton>
+ #include <QtWidgets/QWidget>
++#include <QtCore/QEventLoop>
++#include <QtCore/QFile>
++#include <QtCore/QRandomGenerator>
++#include <QtDBus/QDBusArgument>
++#include <QtDBus/QDBusConnection>
++#include <QtDBus/QDBusConnectionInterface>
++#include <QtDBus/QDBusMessage>
++#include <QtDBus/QDBusMetaType>
++#include <QtDBus/QDBusObjectPath>
+ 
+ #include <utility>
+ 
+@@ -137,6 +146,361 @@ void SAL_CALL QtFilePicker::setTitle(const OUString& title)
+         [this, &title]() { m_pFileDialog->setWindowTitle(toQString(title)); });
+ }
+ 
++// Wild OS: Open, Save as, Export and Insert picture use the Wild OS Open and
++// Save dialog, the one every other app gets through the desktop portal
++// (PLASMA_INTEGRATION_USE_PORTAL=1 in a Wild OS session). LibreOffice's own
++// options (Save with password, Edit filter settings, Insert as link, an
++// image's anchor) travel as the portal's choices. Without a portal, or with
++// a control the portal can't carry, LibreOffice's own dialog is used.
++namespace wildosportal
++{
++struct FilterRule
++{
++    uint type = 0;
++    QString pattern;
++};
++struct Filter
++{
++    QString name;
++    QList<FilterRule> rules;
++};
++struct ChoiceOption
++{
++    QString id;
++    QString label;
++};
++struct Choice
++{
++    QString id;
++    QString label;
++    QList<ChoiceOption> options;
++    QString selected;
++};
++}
++Q_DECLARE_METATYPE(wildosportal::FilterRule)
++Q_DECLARE_METATYPE(wildosportal::Filter)
++Q_DECLARE_METATYPE(QList<wildosportal::Filter>)
++Q_DECLARE_METATYPE(wildosportal::ChoiceOption)
++Q_DECLARE_METATYPE(wildosportal::Choice)
++Q_DECLARE_METATYPE(QList<wildosportal::Choice>)
++
++namespace wildosportal
++{
++QDBusArgument& operator<<(QDBusArgument& a, const FilterRule& r)
++{
++    a.beginStructure();
++    a << r.type << r.pattern;
++    a.endStructure();
++    return a;
++}
++const QDBusArgument& operator>>(const QDBusArgument& a, FilterRule& r)
++{
++    a.beginStructure();
++    a >> r.type >> r.pattern;
++    a.endStructure();
++    return a;
++}
++QDBusArgument& operator<<(QDBusArgument& a, const Filter& f)
++{
++    a.beginStructure();
++    a << f.name;
++    a.beginArray(qMetaTypeId<FilterRule>());
++    for (const FilterRule& r : f.rules)
++        a << r;
++    a.endArray();
++    a.endStructure();
++    return a;
++}
++const QDBusArgument& operator>>(const QDBusArgument& a, Filter& f)
++{
++    a.beginStructure();
++    a >> f.name;
++    a.beginArray();
++    f.rules.clear();
++    while (!a.atEnd())
++    {
++        FilterRule r;
++        a >> r;
++        f.rules.append(r);
++    }
++    a.endArray();
++    a.endStructure();
++    return a;
++}
++QDBusArgument& operator<<(QDBusArgument& a, const ChoiceOption& o)
++{
++    a.beginStructure();
++    a << o.id << o.label;
++    a.endStructure();
++    return a;
++}
++const QDBusArgument& operator>>(const QDBusArgument& a, ChoiceOption& o)
++{
++    a.beginStructure();
++    a >> o.id >> o.label;
++    a.endStructure();
++    return a;
++}
++QDBusArgument& operator<<(QDBusArgument& a, const Choice& c)
++{
++    a.beginStructure();
++    a << c.id << c.label;
++    a.beginArray(qMetaTypeId<ChoiceOption>());
++    for (const ChoiceOption& o : c.options)
++        a << o;
++    a.endArray();
++    a << c.selected;
++    a.endStructure();
++    return a;
++}
++const QDBusArgument& operator>>(const QDBusArgument& a, Choice& c)
++{
++    a.beginStructure();
++    a >> c.id >> c.label;
++    a.beginArray();
++    c.options.clear();
++    while (!a.atEnd())
++    {
++        ChoiceOption o;
++        a >> o;
++        c.options.append(o);
++    }
++    a.endArray();
++    a >> c.selected;
++    a.endStructure();
++    return a;
++}
++
++void registerTypes()
++{
++    static bool bDone = false;
++    if (bDone)
++        return;
++    bDone = true;
++    qDBusRegisterMetaType<FilterRule>();
++    qDBusRegisterMetaType<Filter>();
++    qDBusRegisterMetaType<QList<Filter>>();
++    qDBusRegisterMetaType<ChoiceOption>();
++    qDBusRegisterMetaType<Choice>();
++    qDBusRegisterMetaType<QList<Choice>>();
++}
++
++// "Word 2007 (*.docx)" -> its name and patterns, as appendFilter built it.
++Filter toFilter(const QString& rNamed)
++{
++    Filter f;
++    const int nOpen = rNamed.lastIndexOf(QStringLiteral(" ("));
++    f.name = nOpen > 0 ? rNamed.left(nOpen) : rNamed;
++    const QString sGlobs = nOpen > 0 ? rNamed.mid(nOpen + 2).chopped(1) : QString();
++    for (const QString& sGlob : sGlobs.split(u' ', Qt::SkipEmptyParts))
++        f.rules.append(FilterRule{ 0, sGlob });
++    f.name.replace(QStringLiteral("\\/"), QStringLiteral("/"));
++    return f;
++}
++
++QString plainLabel(QString s)
++{
++    s.remove(u'&');
++    s.remove(u'~');
++    return s;
++}
++}
++
++bool QtFilePicker::execPortal(int& rResult)
++{
++    using namespace wildosportal;
++    // Wild OS: every Open and Save goes through the desktop portal, the one
++    // dialog all apps share, whenever the portal is running.
++    m_bPortalUsed = false;
++    if (m_bIsFolderPicker)
++        return false;
++    QDBusConnection aBus = QDBusConnection::sessionBus();
++    if (!aBus.isConnected() || !aBus.interface()
++        || !aBus.interface()->isServiceRegistered(QStringLiteral("org.freedesktop.portal.Desktop")))
++        return false;
++    registerTypes();
++
++    const bool bSave = m_pFileDialog->acceptMode() == QFileDialog::AcceptSave;
++    QVariantMap aOptions;
++    const QString sToken = QStringLiteral("wildos%1").arg(QRandomGenerator::global()->generate());
++    aOptions[QStringLiteral("handle_token")] = sToken;
++    aOptions[QStringLiteral("modal")] = true;
++    if (!bSave)
++        aOptions[QStringLiteral("multiple")] = m_pFileDialog->fileMode() == QFileDialog::ExistingFiles;
++
++    QList<Filter> aFilters;
++    const QString sCurrent = !m_aCurrentFilter.isEmpty() ? m_aCurrentFilter
++                                                         : m_pFileDialog->selectedNameFilter();
++    for (const QString& rNamed : std::as_const(m_aNamedFilterList))
++    {
++        aFilters.append(toFilter(rNamed));
++        if (rNamed == sCurrent)
++            aOptions[QStringLiteral("current_filter")] = QVariant::fromValue(aFilters.constLast());
++    }
++    if (!aFilters.isEmpty())
++        aOptions[QStringLiteral("filters")] = QVariant::fromValue(aFilters);
++
++    // LibreOffice's options as choices: its checkboxes (bar the automatic
++    // extension, which the dialog keeps in step with the type itself, and
++    // a preview the dialog can't show) and its lists.
++    QList<Choice> aChoices;
++    for (auto it = m_aCustomWidgetsMap.cbegin(); it != m_aCustomWidgetsMap.cend(); ++it)
++    {
++        QWidget* pWidget = it.value();
++        if (pWidget->isHidden())
++            continue;
++        if (QCheckBox* pBox = qobject_cast<QCheckBox*>(pWidget))
++        {
++            if (it.key() == CHECKBOX_AUTOEXTENSION || it.key() == CHECKBOX_PREVIEW)
++                continue;
++            if (!pBox->isEnabled())
++                continue;
++            aChoices.append(Choice{ QString::number(it.key()), plainLabel(pBox->text()), {},
++                                    pBox->isChecked() ? QStringLiteral("true")
++                                                      : QStringLiteral("false") });
++        }
++        else if (QComboBox* pList = qobject_cast<QComboBox*>(pWidget))
++        {
++            if (pList->count() == 0)
++                continue;
++            Choice aChoice;
++            aChoice.id = QString::number(it.key());
++            for (auto lit = m_aCustomWidgetsMap.cbegin(); lit != m_aCustomWidgetsMap.cend(); ++lit)
++            {
++                QLabel* pLabel = qobject_cast<QLabel*>(lit.value());
++                if (pLabel && pLabel->buddy() == pList)
++                    aChoice.label = plainLabel(pLabel->text());
++            }
++            for (int i = 0; i < pList->count(); ++i)
++                aChoice.options.append(ChoiceOption{ QString::number(i), pList->itemText(i) });
++            aChoice.selected = QString::number(std::max(pList->currentIndex(), 0));
++            aChoices.append(aChoice);
++        }
++        else if (!qobject_cast<QLabel*>(pWidget))
++            return false; // a control the portal can't carry: LibreOffice's own dialog
++    }
++    if (!aChoices.isEmpty())
++        aOptions[QStringLiteral("choices")] = QVariant::fromValue(aChoices);
++
++    if (bSave && !m_aDefaultName.isEmpty())
++        aOptions[QStringLiteral("current_name")] = m_aDefaultName;
++    const QString sFolder = m_pFileDialog->directory().absolutePath();
++    if (!sFolder.isEmpty())
++        aOptions[QStringLiteral("current_folder")] = QByteArray(QFile::encodeName(sFolder) + '\0');
++
++    // The request's object, known before the call so its answer can't be missed.
++    QString sSender = aBus.baseService().mid(1);
++    sSender.replace(u'.', u'_');
++    QString sRequest = QStringLiteral("/org/freedesktop/portal/desktop/request/%1/%2").arg(sSender, sToken);
++    const QString sDesktop = QStringLiteral("org.freedesktop.portal.Desktop");
++    const QString sRequestIface = QStringLiteral("org.freedesktop.portal.Request");
++    aBus.connect(sDesktop, sRequest, sRequestIface, QStringLiteral("Response"), this,
++                 SLOT(portalResponse(uint, QVariantMap)));
++
++    QDBusMessage aCall = QDBusMessage::createMethodCall(
++        sDesktop, QStringLiteral("/org/freedesktop/portal/desktop"),
++        QStringLiteral("org.freedesktop.portal.FileChooser"),
++        bSave ? QStringLiteral("SaveFile") : QStringLiteral("OpenFile"));
++    aCall << QString() << m_pFileDialog->windowTitle() << aOptions;
++    const QDBusMessage aReply = aBus.call(aCall);
++    if (aReply.type() != QDBusMessage::ReplyMessage || aReply.arguments().isEmpty())
++    {
++        aBus.disconnect(sDesktop, sRequest, sRequestIface, QStringLiteral("Response"), this,
++                        SLOT(portalResponse(uint, QVariantMap)));
++        return false;
++    }
++    const QString sHandle = qvariant_cast<QDBusObjectPath>(aReply.arguments().constFirst()).path();
++    if (!sHandle.isEmpty() && sHandle != sRequest)
++    {
++        aBus.disconnect(sDesktop, sRequest, sRequestIface, QStringLiteral("Response"), this,
++                        SLOT(portalResponse(uint, QVariantMap)));
++        sRequest = sHandle;
++        aBus.connect(sDesktop, sRequest, sRequestIface, QStringLiteral("Response"), this,
++                     SLOT(portalResponse(uint, QVariantMap)));
++    }
++
++    m_nPortalResponse = 2;
++    m_aPortalResults.clear();
++    QEventLoop aLoop;
++    m_pPortalLoop = &aLoop;
++    {
++        SolarMutexReleaser aReleaser;
++        aLoop.exec();
++    }
++    m_pPortalLoop = nullptr;
++    aBus.disconnect(sDesktop, sRequest, sRequestIface, QStringLiteral("Response"), this,
++                    SLOT(portalResponse(uint, QVariantMap)));
++
++    m_bPortalUsed = true;
++    m_aPortalUrls.clear();
++    rResult = QFileDialog::Rejected;
++    if (m_nPortalResponse != 0)
++        return true;
++
++    for (const QString& sUri : m_aPortalResults.value(QStringLiteral("uris")).toStringList())
++        m_aPortalUrls.append(QUrl(sUri));
++
++    const QVariant aChosen = m_aPortalResults.value(QStringLiteral("choices"));
++    if (aChosen.canConvert<QDBusArgument>())
++    {
++        const QDBusArgument aArg = aChosen.value<QDBusArgument>();
++        aArg.beginArray();
++        while (!aArg.atEnd())
++        {
++            QString sId, sValue;
++            aArg.beginStructure();
++            aArg >> sId >> sValue;
++            aArg.endStructure();
++            QWidget* pWidget = m_aCustomWidgetsMap.value(sId.toShort());
++            if (QCheckBox* pBox = qobject_cast<QCheckBox*>(pWidget))
++                pBox->setChecked(sValue == u"true");
++            else if (QComboBox* pList = qobject_cast<QComboBox*>(pWidget))
++                pList->setCurrentIndex(sValue.toInt());
++        }
++        aArg.endArray();
++    }
++    if (QCheckBox* pAuto = qobject_cast<QCheckBox*>(m_aCustomWidgetsMap.value(CHECKBOX_AUTOEXTENSION)))
++        pAuto->setChecked(true);
++
++    // The type the file is saved as: the one chosen in the dialog, else the
++    // one LibreOffice offered (the portal need not say when it is unchanged),
++    // else the only or first one. getCurrentFilter reports it; without it
++    // Export as PDF wrote the document in its own format under a .pdf name.
++    QString sChosen = sCurrent;
++    const QVariant aFilter = m_aPortalResults.value(QStringLiteral("current_filter"));
++    if (aFilter.canConvert<QDBusArgument>())
++    {
++        Filter aChosenFilter;
++        aFilter.value<QDBusArgument>() >> aChosenFilter;
++        for (const QString& rNamed : std::as_const(m_aNamedFilterList))
++        {
++            if (toFilter(rNamed).name == aChosenFilter.name)
++            {
++                sChosen = rNamed;
++                break;
++            }
++        }
++    }
++    if (!m_aNamedFilterList.contains(sChosen) && !m_aNamedFilterList.isEmpty())
++        sChosen = m_aNamedFilterList.constFirst();
++    m_aCurrentFilter = sChosen;
++    if (!m_aNamedFilterList.isEmpty())
++    {
++        m_pFileDialog->setNameFilters(m_aNamedFilterList);
++        m_pFileDialog->selectNameFilter(sChosen);
++    }
++    rResult = m_aPortalUrls.isEmpty() ? QFileDialog::Rejected : QFileDialog::Accepted;
++    return true;
++}
++
++void QtFilePicker::portalResponse(uint nResponse, const QVariantMap& rResults)
++{
++    m_nPortalResponse = nResponse;
++    m_aPortalResults = rResults;
++    if (m_pPortalLoop)
++        m_pPortalLoop->quit();
++}
++
+ void QtFilePicker::prepareExecute()
+ {
+     QWidget* pTransientParent = m_pParentWidget;
+@@ -195,8 +559,12 @@ sal_Int16 SAL_CALL QtFilePicker::execute()
+         return ret;
+     }
+ 
+-    prepareExecute();
+-    int result = m_pFileDialog->exec();
++    int result;
++    if (!execPortal(result))
++    {
++        prepareExecute();
++        result = m_pFileDialog->exec();
++    }
+ 
+     if (QFileDialog::Rejected == result)
+         return ExecutableDialogResults::CANCEL;
+@@ -210,6 +578,12 @@ void SAL_CALL
+ QtFilePicker::startExecuteModal(const Reference<css::ui::dialogs::XDialogClosedListener>& xListener)
+ {
+     m_xClosedListener = xListener;
++    int nPortalResult;
++    if (execPortal(nPortalResult))
++    {
++        finished(nPortalResult);
++        return;
++    }
+     prepareExecute();
+     m_pFileDialog->show();
+ }
+@@ -229,6 +603,7 @@ void SAL_CALL QtFilePicker::setMultiSelectionMode(sal_Bool multiSelect)
+ void SAL_CALL QtFilePicker::setDefaultName(const OUString& name)
+ {
+     SolarMutexGuard g;
++    m_aDefaultName = toQString(name);
+     GetQtInstance().RunInMainThread(
+         [this, &name]() { m_pFileDialog->selectFile(toQString(name)); });
+ }
+@@ -263,7 +638,10 @@ uno::Sequence<OUString> SAL_CALL QtFilePicker::getSelectedFiles()
+ {
+     SolarMutexGuard g;
+     QList<QUrl> urls;
+-    GetQtInstance().RunInMainThread([&urls, this]() { urls = m_pFileDialog->selectedUrls(); });
++    if (m_bPortalUsed)
++        urls = m_aPortalUrls;
++    else
++        GetQtInstance().RunInMainThread([&urls, this]() { urls = m_pFileDialog->selectedUrls(); });
+ 
+     uno::Sequence<OUString> seq(urls.size());
+     auto seqRange = asNonConstRange(seq);
+@@ -344,7 +722,10 @@ OUString SAL_CALL QtFilePicker::getCurrentFilter()
+     QString filter;
+     QtInstance& rQtInstance = GetQtInstance();
+     rQtInstance.RunInMainThread([&filter, this]() {
+-        filter = m_aTitleToFilterMap.key(m_pFileDialog->selectedNameFilter());
++        // Wild OS: after the portal's dialog, the type chosen there; the
++        // QFileDialog itself was never shown.
++        filter = m_aTitleToFilterMap.key(m_bPortalUsed ? m_aCurrentFilter
++                                                       : m_pFileDialog->selectedNameFilter());
+     });
+ 
+     if (filter.isEmpty())
+--- a/vcl/qt5/QtFrame.cxx
++++ b/vcl/qt5/QtFrame.cxx
+@@ -986,6 +986,14 @@ void QtFrame::UpdateSettings(AllSettings& rSettings)
+         style.SetDefaultActionButtonPressedRolloverTextColor(aButn);
+         style.SetActionButtonPressedRolloverTextColor(aButn);
+         style.SetFlatButtonPressedRolloverTextColor(aButn);
++        // Wild OS: the default button is filled with the accent by the style, so
++        // its label takes the text-on-accent colour, as Kvantum's own does.
++        style.SetDefaultButtonTextColor(aHighText);
++        style.SetDefaultActionButtonTextColor(aHighText);
++        style.SetDefaultButtonRolloverTextColor(aHighText);
++        style.SetDefaultActionButtonRolloverTextColor(aHighText);
++        style.SetDefaultButtonPressedRolloverTextColor(aHighText);
++        style.SetDefaultActionButtonPressedRolloverTextColor(aHighText);
+ 
+         // Tabs
+         style.SetTabTextColor(aButn);
+--- a/vcl/qt5/QtGraphics_Controls.cxx
++++ b/vcl/qt5/QtGraphics_Controls.cxx
+@@ -783,6 +783,15 @@ bool QtGraphics_Controls::getNativeControlRegion(
+                     boundingRect.adjust(-size, -size, size, size);
+                     retVal = true;
+                 }
++                // Wild OS: dialog buttons are 32 px tall (DialogKit).
++                const int nMinHeight = upscale(32, Round::Ceil);
++                if (boundingRect.height() < nMinHeight)
++                {
++                    const int nGrow = nMinHeight - boundingRect.height();
++                    boundingRect.adjust(0, -nGrow / 2, 0, nGrow - nGrow / 2);
++                    contentRect = boundingRect;
++                    retVal = true;
++                }
+             }
+             else if (part == ControlPart::Focus)
+                 retVal = true;
+@@ -831,6 +840,15 @@ bool QtGraphics_Controls::getNativeControlRegion(
+                 boundingRect.setHeight(boundingRect.height() + nDiff);
+                 contentRect.setHeight(contentRect.height() + nDiff);
+             }
++            // Wild OS: single-line fields are 32 px tall (DialogKit), the
++            // extra split above and below the text.
++            const int nWildOSField = upscale(32, Round::Ceil);
++            if (type == ControlType::Editbox && boundingRect.height() < nWildOSField)
++            {
++                const int nDiff = nWildOSField - boundingRect.height();
++                boundingRect.adjust(0, -(nDiff / 2), 0, nDiff - nDiff / 2);
++                contentRect.adjust(0, -(nDiff / 2), 0, nDiff - nDiff / 2);
++            }
+ 
+             retVal = true;
+             break;
+--- a/vcl/qt5/QtInstance.cxx
++++ b/vcl/qt5/QtInstance.cxx
+@@ -300,6 +300,8 @@ QtInstance::QtInstance()
+     pSVData->maNWFData.mbRolloverMenubar = true;
+     pSVData->maNWFData.mbNoFocusRects = true;
+     pSVData->maNWFData.mbNoFocusRectsForFlatButtons = true;
++    // Wild OS: shortcut letters are underlined only while Alt is held.
++    pSVData->maNWFData.mbAutoAccel = true;
+     QStyle* style = QApplication::style();
+     pSVData->maNWFData.mnMenuFormatBorderX = style->pixelMetric(QStyle::PM_MenuPanelWidth)
+                                              + style->pixelMetric(QStyle::PM_MenuHMargin);
+--- a/vcl/source/control/tabctrl.cxx
++++ b/vcl/source/control/tabctrl.cxx
+@@ -2266,8 +2266,19 @@ void NotebookbarTabControlBase::SetContext( vcl::EnumContext::Context eContext )
+     Resize();
+ }
+ 
++namespace
++{
++vcl::Window* lcl_wildosChevron(const vcl::Window& rTabControl);
++}
++
+ void NotebookbarTabControlBase::dispose()
+ {
++    if (vcl::Window* pChevron = lcl_wildosChevron(*this))
++    {
++        VclPtr<vcl::Window> xChevron(pChevron);
++        pChevron->release();
++        xChevron.disposeAndClear();
++    }
+     m_pWildOSFile.disposeAndClear();
+     m_pWildOSSearch.disposeAndClear();
+     m_pShortcuts.disposeAndClear();
+@@ -2339,15 +2350,19 @@ Color lcl_mix(const Color& a, const Color& b, double f)
+     return aColor;
+ }
+ 
+-// In dark mode the tab row is the window colour, so it runs on from the
+-// title bar, which the window decoration draws in that colour, instead of
+-// a darker stripe between the title and the band. In light mode it sits a
+-// shade into the ink.
++// The tab row is the window colour, so it runs on from the title bar,
++// which the window decoration draws in that colour.
+ Color lcl_wildosRowColor(const StyleSettings& rStyle)
++{
++    return rStyle.GetDialogColor();
++}
++
++// The band under the tab row: a shade lighter than the window, white 6 %
++// over it in dark mode and nearly white in light mode.
++Color lcl_wildosBandColor(const StyleSettings& rStyle)
+ {
+     const Color& rWindow = rStyle.GetDialogColor();
+-    return rWindow.IsDark() ? rWindow
+-                            : lcl_mix(rWindow, rStyle.GetDialogTextColor(), 0.035);
++    return lcl_mix(rWindow, COL_WHITE, rWindow.IsDark() ? 0.06 : 0.8);
+ }
+ 
+ // File and the search field draw themselves to the boards rather than as
+@@ -2499,10 +2514,20 @@ public:
+         aHandle.append(basegfx::B2DPoint(fX + lcl_wpxf(this, 6.5), fY + lcl_wpxf(this, 6.5)));
+         rRenderContext.DrawPolyLine(aHandle, fLine);
+ 
++        // The shortcut, Alt+Q as in Word, quieter at the field's right end.
++        rRenderContext.SetFont(LabelFont(0.85, WEIGHT_NORMAL));
++        rRenderContext.SetTextColor(lcl_mix(aRow, rInk, 0.45));
++        const OUString aShortcut(u"Alt+Q"_ustr);
++        const tools::Long nShortcut = rRenderContext.GetTextWidth(aShortcut);
++        rRenderContext.DrawText(
++            tools::Rectangle(Point(aSize.Width() - lcl_wpx(this, 10) - nShortcut, 0), Size(nShortcut, aSize.Height())),
++            aShortcut, DrawTextFlags::Right | DrawTextFlags::VCenter);
++
+         rRenderContext.SetFont(LabelFont(0.96, WEIGHT_NORMAL));
+         rRenderContext.SetTextColor(aQuiet);
+         rRenderContext.DrawText(
+-            tools::Rectangle(Point(lcl_wpx(this, 31), 0), Size(aSize.Width() - lcl_wpx(this, 41), aSize.Height())), GetText(),
++            tools::Rectangle(Point(lcl_wpx(this, 31), 0),
++                             Size(aSize.Width() - lcl_wpx(this, 51) - nShortcut, aSize.Height())), GetText(),
+             DrawTextFlags::Left | DrawTextFlags::VCenter | DrawTextFlags::EndEllipsis);
+         DrawFocusRing(rRenderContext, rStyle.GetAccentColor());
+         rRenderContext.Pop();
+@@ -2510,6 +2535,61 @@ public:
+ };
+ }
+ 
++namespace
++{
++constexpr OUString WILDOS_CHEVRON_ID = u"wildos-collapse-chevron"_ustr;
++
++// The collapse chevron at the band's far right. The ribbon's page window
++// lies over the band, so the chevron is its own window on top of the page,
++// and hands its click to the tab control.
++class WildOSChevronCatcher final : public vcl::Window
++{
++public:
++    explicit WildOSChevronCatcher(vcl::Window* pParent)
++        : vcl::Window(pParent, 0)
++    {
++        SetHelpId(WILDOS_CHEVRON_ID);
++    }
++
++    virtual void Paint(vcl::RenderContext& rRenderContext, const tools::Rectangle&) override
++    {
++        const StyleSettings& rStyle = rRenderContext.GetSettings().GetStyleSettings();
++        const Size aSize(GetOutputSizePixel());
++        rRenderContext.Push(vcl::PushFlags::LINECOLOR | vcl::PushFlags::FILLCOLOR);
++        rRenderContext.SetAntialiasing(rRenderContext.GetAntialiasing() | AntialiasingFlags::Enable);
++        rRenderContext.SetLineColor();
++        rRenderContext.SetFillColor(lcl_wildosBandColor(rStyle));
++        rRenderContext.DrawRect(tools::Rectangle(Point(0, 0), aSize));
++        const double fHalf = aSize.Width() * 0.28, fRise = aSize.Width() * 0.16;
++        const double fX = aSize.Width() / 2.0, fY = aSize.Height() / 2.0;
++        basegfx::B2DPolygon aChevron;
++        aChevron.append(basegfx::B2DPoint(fX - fHalf, fY + fRise));
++        aChevron.append(basegfx::B2DPoint(fX, fY - fRise));
++        aChevron.append(basegfx::B2DPoint(fX + fHalf, fY + fRise));
++        rRenderContext.SetLineColor(lcl_mix(rStyle.GetDialogColor(), rStyle.GetDialogTextColor(), 0.55));
++        rRenderContext.SetFillColor();
++        rRenderContext.DrawPolyLine(aChevron, std::max(1.0, 1.5 * GetDPIScaleFactor()));
++        rRenderContext.Pop();
++    }
++
++    virtual void MouseButtonDown(const MouseEvent& rMEvt) override
++    {
++        const MouseEvent aEvt(rMEvt.GetPosPixel() + GetPosPixel(), rMEvt.GetClicks(),
++                              rMEvt.GetMode(), rMEvt.GetButtons(), rMEvt.GetModifier());
++        GetParent()->MouseButtonDown(aEvt);
++    }
++};
++
++vcl::Window* lcl_wildosChevron(const vcl::Window& rTabControl)
++{
++    for (vcl::Window* pChild = rTabControl.GetWindow(GetWindowType::FirstChild); pChild;
++         pChild = pChild->GetWindow(GetWindowType::Next))
++        if (pChild->GetHelpId() == WILDOS_CHEVRON_ID)
++            return pChild;
++    return nullptr;
++}
++}
++
+ void NotebookbarTabControlBase::ImplWildOSEnable()
+ {
+     if (m_bWildOS)
+@@ -2517,6 +2597,9 @@ void NotebookbarTabControlBase::ImplWildOSEnable()
+     m_bWildOS = true;
+     // The search field takes the menu button's place.
+     m_pOpenMenu->Hide();
++    // Held by its own reference until dispose(), found again by its help id.
++    VclPtr<WildOSChevronCatcher> pChevron = VclPtr<WildOSChevronCatcher>::Create(this);
++    pChevron->acquire();
+ }
+ 
+ bool NotebookbarTabControlBase::set_property(const OUString& rKey, const OUString& rValue)
+@@ -2774,9 +2857,65 @@ Size NotebookbarTabControlBase::calculateRequisition() const
+     // not inset in a tab pane's frame.
+     if (m_bWildOS)
+         aSize.AdjustHeight(lcl_wpx(this, WILDOS_ROW_HEIGHT) + 1 - (m_nHeaderHeight + TAB_OFFSET * 2));
++    if (m_bWildOS && m_bWildOSCollapsed)
++        aSize.setHeight(lcl_wpx(this, WILDOS_ROW_HEIGHT) + 1);
+     return aSize;
+ }
+ 
++// The collapse chevron: 16 px square, 12 px in from the band's right edge
++// and 6 px up from its foot.
++tools::Rectangle NotebookbarTabControlBase::ImplWildOSChevronRect() const
++{
++    const Size aSize(GetOutputSizePixel());
++    const tools::Long nBox = lcl_wpx(this, 16);
++    return tools::Rectangle(Point(aSize.Width() - lcl_wpx(this, 12) - nBox,
++                                  aSize.Height() - lcl_wpx(this, 6) - nBox),
++                            Size(nBox, nBox));
++}
++
++namespace
++{
++// The notebook bar keeps the height it was given, and the frame lays out
++// round it; after folding or unfolding, give it its new height and lay the
++// frame out again.
++void lcl_wildosRefit(vcl::Window& rTabControl)
++{
++    rTabControl.queue_resize();
++    rTabControl.Invalidate();
++    for (vcl::Window* pWin = rTabControl.GetParent(); pWin; pWin = pWin->GetParent())
++    {
++        if (NotebookBar* pBar = dynamic_cast<NotebookBar*>(pWin))
++        {
++            const Size aOptimal(pBar->GetOptimalSize());
++            pBar->setPosSizePixel(0, 0, pBar->GetSizePixel().Width(), aOptimal.Height(),
++                                  PosSizeFlags::Height);
++            if (vcl::Window* pBorder = pBar->GetParent())
++                pBorder->Resize();
++            break;
++        }
++    }
++}
++}
++
++void NotebookbarTabControlBase::MouseButtonDown(const MouseEvent& rMEvt)
++{
++    if (m_bWildOS && rMEvt.IsLeft())
++    {
++        if (!m_bWildOSCollapsed && ImplWildOSChevronRect().Contains(rMEvt.GetPosPixel()))
++        {
++            m_bWildOSCollapsed = true;
++            lcl_wildosRefit(*this);
++            return;
++        }
++        if (m_bWildOSCollapsed && rMEvt.GetPosPixel().Y() < lcl_wpx(this, WILDOS_ROW_HEIGHT))
++        {
++            m_bWildOSCollapsed = false;
++            lcl_wildosRefit(*this);
++        }
++    }
++    TabControl::MouseButtonDown(rMEvt);
++}
++
+ void NotebookbarTabControlBase::Paint(vcl::RenderContext& rRenderContext, const tools::Rectangle& rRect)
+ {
+     if (!m_bWildOS)
+@@ -2799,14 +2938,27 @@ void NotebookbarTabControlBase::Paint(vcl::RenderContext& rRenderContext, const
+     rRenderContext.SetLineColor();
+     rRenderContext.SetFillColor(lcl_wildosRowColor(rStyle));
+     rRenderContext.DrawRect(tools::Rectangle(Point(0, 0), Size(aSize.Width(), lcl_wpx(this, WILDOS_ROW_HEIGHT))));
+-    rRenderContext.SetFillColor(rWindow);
++    rRenderContext.SetFillColor(lcl_wildosBandColor(rStyle));
+     rRenderContext.DrawRect(tools::Rectangle(
+         Point(0, lcl_wpx(this, WILDOS_ROW_HEIGHT)), Size(aSize.Width(), aSize.Height() - lcl_wpx(this, WILDOS_ROW_HEIGHT))));
+     rRenderContext.SetFillColor(lcl_mix(rWindow, rInk, 0.08));
+     rRenderContext.DrawRect(tools::Rectangle(Point(0, aSize.Height() - 1), Size(aSize.Width(), 1)));
+-    if (TabPage* pPage = GetTabPage(mnCurPageId))
++    if (TabPage* pPage = m_bWildOSCollapsed ? nullptr : GetTabPage(mnCurPageId))
+         lcl_wildosDividers(*this, pPage, rRenderContext, lcl_wpx(this, WILDOS_ROW_HEIGHT), aSize.Height() - lcl_wpx(this, 6));
+ 
++    // The collapse chevron at the band's far right.
++    if (vcl::Window* pChevron = lcl_wildosChevron(*this))
++    {
++        const tools::Rectangle aBox(ImplWildOSChevronRect());
++        if (pChevron->GetPosPixel() != aBox.TopLeft() || pChevron->GetSizePixel() != aBox.GetSize())
++            pChevron->SetPosSizePixel(aBox.TopLeft(), aBox.GetSize());
++        if (pChevron->IsVisible() == m_bWildOSCollapsed)
++        {
++            pChevron->Show(!m_bWildOSCollapsed);
++            pChevron->SetZOrder(nullptr, ZOrderFlags::First);
++        }
++    }
++
+     const Point aPointer(GetPointerPosPixel());
+     for (const auto& item : mpTabCtrlData->maItemList)
+     {
+--- a/vcl/source/window/builder.cxx
++++ b/vcl/source/window/builder.cxx
+@@ -1691,6 +1691,15 @@ VclPtr<vcl::Window> VclBuilder::makeObject(vcl::Window *pParent, const OUString
+                 aRequest = Size(aRequest.Width() * fScale, aRequest.Height() * fScale);
+                 pToolBox->InsertItem(aCommand, m_xFrame, nBits, aRequest);
+                 nItemId = pToolBox->GetItemId(aCommand);
++                // Wild OS: a label in the .ui gives this button its own words
++                // where its command sits elsewhere under another name
++                // (Comments pane on View, Show comments on Review).
++                OUString sOwnLabel(extractLabel(rMap));
++                if (!sOwnLabel.isEmpty())
++                {
++                    pToolBox->SetItemText(nItemId, sOwnLabel);
++                    pToolBox->SetQuickHelpText(nItemId, sOwnLabel);
++                }
+             }
+             else
+             {
+--- a/vcl/source/window/layout.cxx
++++ b/vcl/source/window/layout.cxx
+@@ -1483,6 +1483,20 @@ void VclFrame::setAllocation(const Size &rAllocation)
+ 
+     if (pLabel && pLabel->IsVisible())
+     {
++        // Wild OS: the group's heading is regular weight in the muted ink.
++        if (pLabel->IsControlFont() && pLabel->GetControlFont().GetWeight() > WEIGHT_NORMAL)
++        {
++            vcl::Font aFont(pLabel->GetControlFont());
++            aFont.SetWeight(WEIGHT_NORMAL);
++            pLabel->SetControlFont(aFont);
++        }
++        if (!pLabel->IsControlForeground())
++        {
++            const StyleSettings& rStyle = pLabel->GetSettings().GetStyleSettings();
++            Color aMuted(rStyle.GetLabelTextColor());
++            aMuted.Merge(rStyle.GetDialogColor(), 255 * 0.62);
++            pLabel->SetControlForeground(aMuted);
++        }
+         Size aLabelSize = getLayoutRequisition(*pLabel);
+         aLabelSize.setHeight( std::min(aLabelSize.Height(), aAllocation.Height()) );
+         aLabelSize.setWidth( std::min(aLabelSize.Width(), aAllocation.Width()) );
+--- a/vcl/source/window/toolbox.cxx
++++ b/vcl/source/window/toolbox.cxx
+@@ -1631,6 +1631,20 @@ bool ToolBox::ImplCalcItem()
+             nMaxWidth = nFixedWidth;
+     }
+ 
++    // Wild OS ribbon rows: the board's height, and no room kept for a
++    // drop-down box when the row has none.
++    if (mpData->mnWildOSRowHeight > 0 && mbHorz)
++    {
++        bool bWindows = false;
++        for (const auto& item : mpData->m_aItems)
++            bWindows = bWindows || item.mpWindow;
++        if (!bWindows)
++        {
++            mnWinHeight = 0;
++            nMaxHeight = std::lround(mpData->mnWildOSRowHeight * GetDPIScaleFactor());
++        }
++    }
++
+     mbCalc = false;
+     mbFormat = true;
+ 
+@@ -2625,12 +2639,17 @@ void ToolBox::ImplDrawItem(vcl::RenderContext& rRenderContext, ImplToolItems::si
+             if ( meTextPosition == ToolBoxTextPosition::Right )
+                 nImageOffY += (nBtnHeight-aImageSize.Height())/2;
+         }
+-        if ( nHighlight != 0 || (pItem->meState == TRISTATE_TRUE) )
++        // Wild OS: in a toolbox with wildos-checks (View > Show) a toggle is
++        // a checkbox and its label, so its state shows in the box, not as a
++        // pressed button.
++        const bool bWildOSCheck = mpData->mbWildOSChecks;
++        if ( nHighlight != 0 || (pItem->meState == TRISTATE_TRUE && !bWildOSCheck) )
+         {
+             if( bHasOpenPopup )
+                 ImplDrawFloatwinBorder(rRenderContext, pItem);
+             else
+-                ImplDrawButton(rRenderContext, aButtonRect, nHighlight, pItem->meState == TRISTATE_TRUE,
++                ImplDrawButton(rRenderContext, aButtonRect, nHighlight,
++                               pItem->meState == TRISTATE_TRUE && !bWildOSCheck,
+                                pItem->mbEnabled && IsEnabled(), pItem->mbShowWindow);
+         }
+ 
+@@ -2641,7 +2660,25 @@ void ToolBox::ImplDrawItem(vcl::RenderContext& rRenderContext, ImplToolItems::si
+         else if ( !pItem->mbEnabled || !IsEnabled() )
+             nImageStyle |= DrawImageFlags::Disable;
+ 
+-        rRenderContext.DrawImage(Point( nImageOffX, nImageOffY ), *pImage, nImageStyle);
++        if (bWildOSCheck)
++        {
++            const tools::Rectangle aBox(Point(nImageOffX, nImageOffY), aImageSize);
++            ControlState nState = ControlState::NONE;
++            if (pItem->mbEnabled && IsEnabled())
++                nState |= ControlState::ENABLED;
++            ImplControlValue aValue(pItem->meState == TRISTATE_TRUE ? ButtonValue::On : ButtonValue::Off);
++            if (!rRenderContext.DrawNativeControl(ControlType::Checkbox, ControlPart::Entire, aBox,
++                                                  nState, aValue, OUString()))
++            {
++                DecorationView aDecoView(&rRenderContext);
++                aDecoView.DrawFrame(aBox, DrawFrameStyle::In);
++                if (pItem->meState == TRISTATE_TRUE)
++                    aDecoView.DrawSymbol(aBox, SymbolType::CHECKMARK,
++                                         rRenderContext.GetSettings().GetStyleSettings().GetButtonTextColor());
++            }
++        }
++        else
++            rRenderContext.DrawImage(Point( nImageOffX, nImageOffY ), *pImage, nImageStyle);
+     }
+ 
+     // draw the text
+@@ -2693,7 +2730,7 @@ void ToolBox::ImplDrawItem(vcl::RenderContext& rRenderContext, ImplToolItems::si
+         }
+ 
+         // draw selection only if not already drawn during image output (see above)
+-        if ( !bImage && (nHighlight != 0 || (pItem->meState == TRISTATE_TRUE) ) )
++        if ( !bImage && (nHighlight != 0 || (pItem->meState == TRISTATE_TRUE && !mpData->mbWildOSChecks) ) )
+         {
+             if( bHasOpenPopup )
+                 ImplDrawFloatwinBorder(rRenderContext, pItem);
+--- a/vcl/source/window/window2.cxx
++++ b/vcl/source/window/window2.cxx
+@@ -1614,6 +1614,16 @@ bool Window::set_property(const OUString &rKey, const OUString &rValue)
+         if (ToolBox* pToolBox = dynamic_cast<ToolBox*>(this))
+             pToolBox->ImplGetToolBoxPrivateData()->mbWildOSNoArrows = toBool(rValue);
+     }
++    else if (rKey == "wildos-row-height")
++    {
++        if (ToolBox* pToolBox = dynamic_cast<ToolBox*>(this))
++            pToolBox->ImplGetToolBoxPrivateData()->mnWildOSRowHeight = rValue.toInt32();
++    }
++    else if (rKey == "wildos-checks")
++    {
++        if (ToolBox* pToolBox = dynamic_cast<ToolBox*>(this))
++            pToolBox->ImplGetToolBoxPrivateData()->mbWildOSChecks = toBool(rValue);
++    }
+     else if (rKey == "width-request")
+         set_width_request(rValue.toInt32());
+     else if (rKey == "hexpand")

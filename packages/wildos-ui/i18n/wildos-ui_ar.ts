@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="ar">
+    <context>
+        <name>ComboBox</name>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1، %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>LayoutChooser</name>
+        <message>
+            <source>Main and side</source>
+            <translation>رئيسية وجانبية</translation>
+        </message>
+        <message>
+            <source>Columns</source>
+            <translation>أعمدة</translation>
+        </message>
+        <message>
+            <source>Centre focus</source>
+            <translation>تركيز في المنتصف</translation>
+        </message>
+        <message>
+            <source>Stacked</source>
+            <translation>مكدسة</translation>
+        </message>
+        <message>
+            <source>One at a time</source>
+            <translation>واحدة في كل مرة</translation>
+        </message>
+        <message>
+            <source>Grid</source>
+            <translation>شبكة</translation>
+        </message>
+        <message>
+            <source>Arrange by hand</source>
+            <translation>ترتيب يدوي</translation>
+        </message>
+        <message>
+            <source>Scrolling strip</source>
+            <translation>شريط متمرر</translation>
+        </message>
+    </context>
+    <context>
+        <name>PrintDialog</name>
+        <message>
+            <source>Print</source>
+            <translation>طباعة</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation>طابعة</translation>
+        </message>
+        <message>
+            <source>Copies</source>
+            <translation>النسخ</translation>
+        </message>
+        <message>
+            <source>Portrait</source>
+            <translation>عمودي</translation>
+        </message>
+        <message>
+            <source>Landscape</source>
+            <translation>أفقي</translation>
+        </message>
+        <message>
+            <source>Orientation</source>
+            <translation>الاتجاه</translation>
+        </message>
+        <message>
+            <source>All pages</source>
+            <translation>كل الصفحات</translation>
+        </message>
+        <message>
+            <source>Custom range</source>
+            <translation>نطاق مخصص</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>الصفحات</translation>
+        </message>
+        <message>
+            <source>For example 1-3, 5</source>
+            <translation>على سبيل المثال 1-3, 5</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>ملوّن</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>أبيض وأسود</translation>
+        </message>
+        <message>
+            <source>Colour mode</source>
+            <translation>وضع الألوان</translation>
+        </message>
+        <message>
+            <source>Paper size</source>
+            <translation>حجم الورق</translation>
+        </message>
+        <message>
+            <source>Print on one side</source>
+            <translation>الطباعة على وجه واحد</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on long edge</source>
+            <translation>على الوجهين، القلب على الحافة الطويلة</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on short edge</source>
+            <translation>على الوجهين، القلب على الحافة القصيرة</translation>
+        </message>
+        <message>
+            <source>Print on both sides</source>
+            <translation>الطباعة على الوجهين</translation>
+        </message>
+        <message>
+            <source>More settings</source>
+            <translation>مزيد من الإعدادات</translation>
+        </message>
+        <message>
+            <source>Previous page</source>
+            <translation>الصفحة السابقة</translation>
+        </message>
+        <message>
+            <source>Next page</source>
+            <translation>الصفحة التالية</translation>
+        </message>
+        <message>
+            <source>Save as PDF</source>
+            <translation>حفظ كملف PDF</translation>
+        </message>
+        <message>
+            <source>This document has 1 page.</source>
+            <translation>يحتوي هذا المستند على صفحة واحدة.</translation>
+        </message>
+        <message>
+            <source>Type page numbers from 1 to %1, like 1-3, 5</source>
+            <translation>اكتب أرقام الصفحات من 1 إلى %1، مثل 1-3, 5</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1 من %2</translation>
+        </message>
+        <message>
+            <source>1 page</source>
+            <translation>صفحة واحدة</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n pages</source>
+            <translation>
+                <numerusform>%n صفحة</numerusform>
+                <numerusform>%n صفحة</numerusform>
+                <numerusform>%n صفحتان</numerusform>
+                <numerusform>%n صفحات</numerusform>
+                <numerusform>%n صفحة</numerusform>
+                <numerusform>%n صفحة</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 sheet of paper</source>
+            <translation>ورقة واحدة</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n sheets of paper</source>
+            <translation>
+                <numerusform>%n ورقة</numerusform>
+                <numerusform>%n ورقة</numerusform>
+                <numerusform>%n ورقتان</numerusform>
+                <numerusform>%n أوراق</numerusform>
+                <numerusform>%n ورقة</numerusform>
+                <numerusform>%n ورقة</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Document</source>
+            <translation>مستند</translation>
+        </message>
+        <message>
+            <source>PDF document (*.pdf)</source>
+            <translation>مستند PDF (*.pdf)</translation>
+        </message>
+        <message>
+            <source>More sizes</source>
+            <translation>مزيد من الأحجام</translation>
+        </message>
+        <message>
+            <source>Current page</source>
+            <translation>الصفحة الحالية</translation>
+        </message>
+        <message>
+            <source>Selection</source>
+            <translation>التحديد</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchField</name>
+        <message>
+            <source>Clear</source>
+            <translation>مسح</translation>
+        </message>
+    </context>
+    <context>
+        <name>ShortcutKeys</name>
+        <message>
+            <source>Shortcut: %1</source>
+            <translation>الاختصار: %1</translation>
+        </message>
+        <message>
+            <source> plus </source>
+            <translation> + </translation>
+        </message>
+    </context>
+    <context>
+        <name>Style</name>
+        <message>
+            <source>Glacier</source>
+            <translation>جليدي</translation>
+        </message>
+        <message>
+            <source>Sea glass</source>
+            <translation>زجاج البحر</translation>
+        </message>
+        <message>
+            <source>Moss</source>
+            <translation>طحلبي</translation>
+        </message>
+        <message>
+            <source>Sand</source>
+            <translation>رملي</translation>
+        </message>
+        <message>
+            <source>Dusk</source>
+            <translation>غسقي</translation>
+        </message>
+        <message>
+            <source>Heather</source>
+            <translation>خزامي</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabBar</name>
+        <message>
+            <source>New tab (Ctrl+T)</source>
+            <translation>علامة تبويب جديدة (Ctrl+T)</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabButton</name>
+        <message>
+            <source>Close tab</source>
+            <translation>إغلاق علامة التبويب</translation>
+        </message>
+    </context>
+    <context>
+        <name>TextField</name>
+        <message>
+            <source>Hide password</source>
+            <translation>إخفاء كلمة المرور</translation>
+        </message>
+        <message>
+            <source>Show password</source>
+            <translation>إظهار كلمة المرور</translation>
+        </message>
+    </context>
+    <context>
+        <name>TextMenu</name>
+        <message>
+            <source>Undo</source>
+            <translation>تراجع</translation>
+        </message>
+        <message>
+            <source>Cut</source>
+            <translation>قص</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>نسخ</translation>
+        </message>
+        <message>
+            <source>Paste</source>
+            <translation>لصق</translation>
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation>تحديد الكل</translation>
+        </message>
+        <message>
+            <source>Emoji</source>
+            <translation>الرموز التعبيرية</translation>
+        </message>
+        <message>
+            <source>Paste as plain text</source>
+            <translation>لصق كنص عادي</translation>
+        </message>
+    </context>
+    <context>
+        <name>TitleBar</name>
+        <message>
+            <source>Back</source>
+            <translation>رجوع</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowButton</name>
+        <message>
+            <source>Minimise</source>
+            <translation>تصغير</translation>
+        </message>
+        <message>
+            <source>Maximise</source>
+            <translation>تكبير</translation>
+        </message>
+        <message>
+            <source>Restore</source>
+            <translation>استعادة</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>إغلاق</translation>
+        </message>
+    </context>
+</TS>

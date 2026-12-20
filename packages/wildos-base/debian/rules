@@ -1,0 +1,16 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+# The build normalises every source file to 0644; grub-mkconfig only runs the
+# scripts in /etc/grub.d that are executable.
+execute_after_dh_fixperms:
+	chmod 0755 debian/wildos-base/usr/lib/wildos/grub.d/*
+	chmod 0755 debian/wildos-base/usr/libexec/wildos/crypttab-speed
+	chmod 0755 debian/wildos-base/usr/libexec/wildos/windows-clock
+	chmod 0755 debian/wildos-base/usr/libexec/wildos/memory-mode
+	chmod 0755 debian/wildos-base/usr/libexec/wildos/live-mode-apparmor-needed
+	chmod 0755 debian/wildos-base/usr/libexec/wildos/update-grub
+	chmod 0755 debian/wildos-base/usr/libexec/wildos/guest-account
+	chmod 0755 debian/wildos-base/usr/lib/wildos/advanced-protection.d/guest

@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="vi">
+    <context>
+        <name>ComboBox</name>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>LayoutChooser</name>
+        <message>
+            <source>Main and side</source>
+            <translation>Chính và bên cạnh</translation>
+        </message>
+        <message>
+            <source>Columns</source>
+            <translation>Cột</translation>
+        </message>
+        <message>
+            <source>Centre focus</source>
+            <translation>Tập trung ở giữa</translation>
+        </message>
+        <message>
+            <source>Stacked</source>
+            <translation>Xếp chồng</translation>
+        </message>
+        <message>
+            <source>One at a time</source>
+            <translation>Từng cửa sổ một</translation>
+        </message>
+        <message>
+            <source>Grid</source>
+            <translation>Lưới</translation>
+        </message>
+        <message>
+            <source>Arrange by hand</source>
+            <translation>Sắp xếp thủ công</translation>
+        </message>
+        <message>
+            <source>Scrolling strip</source>
+            <translation>Dải cuộn</translation>
+        </message>
+    </context>
+    <context>
+        <name>PrintDialog</name>
+        <message>
+            <source>Print</source>
+            <translation>In</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation>Máy in</translation>
+        </message>
+        <message>
+            <source>Copies</source>
+            <translation>Số bản</translation>
+        </message>
+        <message>
+            <source>Portrait</source>
+            <translation>Dọc</translation>
+        </message>
+        <message>
+            <source>Landscape</source>
+            <translation>Ngang</translation>
+        </message>
+        <message>
+            <source>Orientation</source>
+            <translation>Hướng</translation>
+        </message>
+        <message>
+            <source>All pages</source>
+            <translation>Tất cả các trang</translation>
+        </message>
+        <message>
+            <source>Custom range</source>
+            <translation>Phạm vi tùy chỉnh</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Trang</translation>
+        </message>
+        <message>
+            <source>For example 1-3, 5</source>
+            <translation>Ví dụ: 1-3, 5</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Màu</translation>
+        </message>
+        <message>
+            <source>Black and white</source>
+            <translation>Đen trắng</translation>
+        </message>
+        <message>
+            <source>Colour mode</source>
+            <translation>Chế độ màu</translation>
+        </message>
+        <message>
+            <source>Paper size</source>
+            <translation>Khổ giấy</translation>
+        </message>
+        <message>
+            <source>Print on one side</source>
+            <translation>In một mặt</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on long edge</source>
+            <translation>Hai mặt, lật theo cạnh dài</translation>
+        </message>
+        <message>
+            <source>Both sides, flip on short edge</source>
+            <translation>Hai mặt, lật theo cạnh ngắn</translation>
+        </message>
+        <message>
+            <source>Print on both sides</source>
+            <translation>In hai mặt</translation>
+        </message>
+        <message>
+            <source>More settings</source>
+            <translation>Cài đặt khác</translation>
+        </message>
+        <message>
+            <source>Previous page</source>
+            <translation>Trang trước</translation>
+        </message>
+        <message>
+            <source>Next page</source>
+            <translation>Trang tiếp theo</translation>
+        </message>
+        <message>
+            <source>Save as PDF</source>
+            <translation>Lưu dưới dạng PDF</translation>
+        </message>
+        <message>
+            <source>This document has 1 page.</source>
+            <translation>Tài liệu này có 1 trang.</translation>
+        </message>
+        <message>
+            <source>Type page numbers from 1 to %1, like 1-3, 5</source>
+            <translation>Nhập số trang từ 1 đến %1, ví dụ 1-3, 5</translation>
+        </message>
+        <message>
+            <source>%1 of %2</source>
+            <translation>%1/%2</translation>
+        </message>
+        <message>
+            <source>1 page</source>
+            <translation>1 trang</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n pages</source>
+            <translation>
+                <numerusform>%n trang</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>1 sheet of paper</source>
+            <translation>1 tờ giấy</translation>
+        </message>
+        <message numerus="yes">
+            <source>%n sheets of paper</source>
+            <translation>
+                <numerusform>%n tờ giấy</numerusform>
+            </translation>
+        </message>
+        <message>
+            <source>Document</source>
+            <translation>Tài liệu</translation>
+        </message>
+        <message>
+            <source>PDF document (*.pdf)</source>
+            <translation>Tài liệu PDF (*.pdf)</translation>
+        </message>
+        <message>
+            <source>More sizes</source>
+            <translation>Khổ khác</translation>
+        </message>
+        <message>
+            <source>Current page</source>
+            <translation>Trang hiện tại</translation>
+        </message>
+        <message>
+            <source>Selection</source>
+            <translation>Vùng chọn</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchField</name>
+        <message>
+            <source>Clear</source>
+            <translation>Xóa</translation>
+        </message>
+    </context>
+    <context>
+        <name>ShortcutKeys</name>
+        <message>
+            <source>Shortcut: %1</source>
+            <translation>Phím tắt: %1</translation>
+        </message>
+        <message>
+            <source> plus </source>
+            <translation> + </translation>
+        </message>
+    </context>
+    <context>
+        <name>Style</name>
+        <message>
+            <source>Glacier</source>
+            <translation>Sông băng</translation>
+        </message>
+        <message>
+            <source>Sea glass</source>
+            <translation>Xanh thủy tinh</translation>
+        </message>
+        <message>
+            <source>Moss</source>
+            <translation>Rêu</translation>
+        </message>
+        <message>
+            <source>Sand</source>
+            <translation>Cát</translation>
+        </message>
+        <message>
+            <source>Dusk</source>
+            <translation>Chạng vạng</translation>
+        </message>
+        <message>
+            <source>Heather</source>
+            <translation>Thạch nam</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabBar</name>
+        <message>
+            <source>New tab (Ctrl+T)</source>
+            <translation>Tab mới (Ctrl+T)</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabButton</name>
+        <message>
+            <source>Close tab</source>
+            <translation>Đóng tab</translation>
+        </message>
+    </context>
+    <context>
+        <name>TextField</name>
+        <message>
+            <source>Hide password</source>
+            <translation>Ẩn mật khẩu</translation>
+        </message>
+        <message>
+            <source>Show password</source>
+            <translation>Hiện mật khẩu</translation>
+        </message>
+    </context>
+    <context>
+        <name>TextMenu</name>
+        <message>
+            <source>Undo</source>
+            <translation>Hoàn tác</translation>
+        </message>
+        <message>
+            <source>Cut</source>
+            <translation>Cắt</translation>
+        </message>
+        <message>
+            <source>Copy</source>
+            <translation>Sao chép</translation>
+        </message>
+        <message>
+            <source>Paste</source>
+            <translation>Dán</translation>
+        </message>
+        <message>
+            <source>Select all</source>
+            <translation>Chọn tất cả</translation>
+        </message>
+        <message>
+            <source>Emoji</source>
+            <translation>Biểu tượng cảm xúc</translation>
+        </message>
+        <message>
+            <source>Paste as plain text</source>
+            <translation>Dán dưới dạng văn bản thuần</translation>
+        </message>
+    </context>
+    <context>
+        <name>TitleBar</name>
+        <message>
+            <source>Back</source>
+            <translation>Quay lại</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowButton</name>
+        <message>
+            <source>Minimise</source>
+            <translation>Thu nhỏ</translation>
+        </message>
+        <message>
+            <source>Maximise</source>
+            <translation>Phóng to</translation>
+        </message>
+        <message>
+            <source>Restore</source>
+            <translation>Khôi phục</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Đóng</translation>
+        </message>
+    </context>
+</TS>
