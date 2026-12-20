@@ -1,3 +1,11 @@
+wildos-settings (0.1.281) trixie; urgency=medium
+
+  * Older Broadcom Wi-Fi in laptops from before about 2013 (BCM4312 and the
+    like) now gets offered its driver too. Settings fetches the firmware the
+    built-in driver needs and Wi-Fi starts with no restart (#375).
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 13:26:35 +0000
+
 wildos-settings (0.1.280) trixie; urgency=medium
 
   * Settings > Windows apps > Windows mode no longer says "not activated"
