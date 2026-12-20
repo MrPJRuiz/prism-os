@@ -1,9 +1,9 @@
 {
     "id": "dawn",
-    "name": "Dawn",
+    "name": "Prism City",
     "order": 1,
     "default": true,
-    "description": "The Wild OS look. Calm and easy on the eyes, day or night.",
+    "description": "Prism OS by sysVoid. The skyline follows local time and available weather.",
     "mode": "dark",
     "accent": {
         "name": "Glacier",

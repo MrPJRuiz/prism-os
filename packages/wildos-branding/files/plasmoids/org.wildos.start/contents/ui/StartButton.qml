@@ -83,7 +83,11 @@ MouseArea {
         const session = start.session;
         const has = id => start.appRow(id) >= 0;
         const entries = [];
+        if (has("org.sysvoid.PrismSteam.desktop")) {
+            entries.push({ text: qsTr("Steam"), icon: "applications-games", run: () => start.launchApp("org.sysvoid.PrismSteam.desktop", "") });
+        }
         if (start.hasWildSettings) {
+            entries.push({ text: qsTr("Gaming"), icon: "games", run: () => start.openSettingsPage("gaming") });
             entries.push({ text: qsTr("Apps"), icon: "menu-apps", accessKey: "P", run: () => start.openSettingsPage("installedapps") });
         }
         if (has("org.wildos.taskmanager.desktop")) {

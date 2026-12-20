@@ -86,8 +86,9 @@ bool liveMarker(const QStringList &mounts)
 {
     for (const QString &m : mounts) {
         QFile info(m + QStringLiteral("/.disk/info"));
-        if (info.open(QIODevice::ReadOnly) && info.read(256).startsWith("Wild OS")) {
-            return true;
+        if (info.open(QIODevice::ReadOnly)) {
+            const auto name = info.read(256);
+            if (name.startsWith("Wild OS") || name.startsWith("Prism OS")) return true;
         }
     }
     return false;
@@ -188,7 +189,8 @@ QList<DriveInfo> DriveClass::classify(const Objects &objects)
                 if (discLabel.isEmpty() || path == whole) {
                     discLabel = label;
                 }
-                installer = installer || label.compare(installerLabel, Qt::CaseInsensitive) == 0 || liveMarker(mounts);
+                installer = installer || label.compare(installerLabel, Qt::CaseInsensitive) == 0
+                    || label.compare(QStringLiteral("PRISMOS"), Qt::CaseInsensitive) == 0 || liveMarker(mounts);
             }
         }
         const bool shown = (removable || hotPlugged) && !onSystem;
@@ -313,7 +315,7 @@ void DriveClass::judge(DriveInfo &d, qint64 needed)
         }
     }
     if (d.reason == QLatin1String("installer")) {
-        d.reasonText = QCoreApplication::translate("Drives", "This is a Wild OS installer stick, so it can't hold backups.");
+        d.reasonText = QCoreApplication::translate("Drives", "This is a Prism OS installer stick, so it can't hold backups.");
     } else if (d.reason == QLatin1String("image")) {
         d.reasonText = QCoreApplication::translate("Drives", "This drive holds a disc image, so it can't hold backups.");
     } else if (d.reason == QLatin1String("readOnly")) {

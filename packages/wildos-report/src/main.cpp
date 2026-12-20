@@ -171,7 +171,7 @@ int main(int argc, char *argv[])
     app.setQuitOnLastWindowClosed(false);
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Wild OS Report a problem"));
+    parser.setApplicationDescription(QStringLiteral("Prism OS Report a problem"));
     parser.addHelpOption();
     parser.addVersionOption();
     parser.addOption({QStringLiteral("part"), QStringLiteral("The part of Wild OS to report a problem with."), QStringLiteral("part")});

@@ -1,7 +1,7 @@
 #!/usr/bin/make -f
 
 WALL := debian/wildos-branding/usr/share/wallpapers/WildOS
-SRC_WALL := branding/wallpaper/misty-lake.jpg
+SRC_WALL := branding/prism-city/day-clear-4K.png
 LOGO := branding/logo
 AVATAR_DIR := debian/wildos-branding/usr/share/wildos
 
@@ -18,6 +18,8 @@ execute_after_dh_install:
 		[ -e "$$ts" ] || continue; \
 		/usr/lib/qt6/bin/lrelease -silent "$$ts" -qm debian/wildos-branding/usr/share/wildos/translations/$$(basename "$$ts" .ts).qm; \
 	done
+	install -Dm644 -t $(WALL)/../PrismCity/ branding/prism-city/*-4K.png
+	install -Dm644 branding/prism-blue-sky.png $(WALL)/../PrismCity/setup.png
 	install -d $(WALL)/contents/images
 	for size in 7680x4320 5120x2880 3840x2160 2560x1600 2560x1440 1920x1200 1920x1080 1680x1050 1366x768 1280x800; do \
 		magick $(SRC_WALL) -resize "$$size^" -gravity center -extent $$size \
@@ -31,13 +33,11 @@ execute_after_dh_install:
 	python3 tools/wallpapers.py branding debian/wildos-branding/usr/share/wallpapers
 	# A Plasma style per theme glass, for Start, the flyouts and tooltips.
 	python3 tools/theme-variants.py files/desktoptheme files/themes 		debian/wildos-branding/usr/share/plasma/desktoptheme
-	# The default account picture is a square of the same photo centred on
-	# the island, so it stays a proper picture when cropped to a circle.
-	# The offsets are the island's place in misty-lake.jpg (7792x5197).
+	# Center the default avatar on sysVoid.
 	install -d $(AVATAR_DIR)
-	magick $(SRC_WALL) -crop 2600x2600+2320+2000 +repage -resize 512x512 \
+	magick $(SRC_WALL) -crop 1500x1500+2220+340 +repage -resize 512x512 \
 		-strip $(AVATAR_DIR)/avatar-default.png
-	magick $(SRC_WALL) -crop 2600x2600+2320+2000 +repage -resize 256x256 \
+	magick $(SRC_WALL) -crop 1500x1500+2220+340 +repage -resize 256x256 \
 		-strip $(AVATAR_DIR)/avatar-default-256.png
 	# New accounts start with it as their picture: the desktop reads
 	# ~/.face.icon and AccountsService falls back to ~/.face. A copy rather
@@ -92,6 +92,7 @@ execute_after_dh_install:
 	# the logo masters and Albert Sans at each screen scale (see the tool for why).
 	python3 tools/render-boot-assets.py debian/wildos-branding/usr/share/plymouth/themes/wildos \
 		debian/wildos-branding/usr/share/wildos/boot-handoff
+	install -m644 branding/prism/sunrise.png branding/prism/day.png branding/prism/sunset.png branding/prism/night.png debian/wildos-branding/usr/share/plymouth/themes/wildos/
 	# The start-up menu, drawn by the same generator as the USB stick's so
 	# the two cannot drift apart. GRUB reads it from /boot: the installer
 	# leaves /boot unencrypted, and the root file system may not be.

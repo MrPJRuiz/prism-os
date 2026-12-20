@@ -869,7 +869,7 @@ QString Report::describe() const
     const auto [since, until] = window();
     QStringList lines;
     lines << QStringLiteral("# Problem report") << QString();
-    lines << QStringLiteral("Part of Wild OS: %1").arg(partName());
+    lines << QStringLiteral("Part of Prism OS: %1").arg(partName());
     if (m_crashTime.isValid()) {
         lines << QStringLiteral("Closed unexpectedly at: %1").arg(m_crashTime.toString(QStringLiteral("d MMMM yyyy, HH:mm:ss")));
     }
@@ -1013,8 +1013,8 @@ QVariantList Report::items() const
     }
     const QString v = SysInfo::version();
     add(QStringLiteral("about"), tr("About this PC"),
-        v.isEmpty() ? tr("Wild OS version, the PC's model, graphics and memory")
-                    : tr("Wild OS %1, the PC's model, graphics and memory").arg(v),
+        v.isEmpty() ? tr("Prism OS version, the PC's model, graphics and memory")
+                    : tr("Prism OS %1, the PC's model, graphics and memory").arg(v),
         QStringLiteral("cpu"));
     if (!waiting && !m_raw.crash.isEmpty()) {
         const QString app = m_crashApp.isEmpty() ? Parts::shownName(Parts::byId(m_part)) : m_crashApp;
@@ -1226,7 +1226,7 @@ QByteArray Report::zip(const QList<Section> &sections, const QStringList &shots,
                     files << QStringLiteral("- ") + other.file;
                 }
             }
-            text += QStringLiteral("\n\n## In this report\n\n%1\n\nWritten with Report a problem in Wild OS. Personal details were replaced "
+            text += QStringLiteral("\n\n## In this report\n\n%1\n\nWritten with Report a problem in Prism OS. Personal details were replaced "
                                    "with placeholders such as [user] and [wifi-1] before anyone saw the report: %2 in all.\n")
                         .arg(files.join(QLatin1Char('\n')))
                         .arg(total);
@@ -1674,7 +1674,7 @@ QString Report::issueBody(const QString &zipName, int budget) const
     }
     const auto [since, until] = window();
     lines << words << QString() << QStringLiteral("| | |") << QStringLiteral("|---|---|");
-    lines << QStringLiteral("| Part of Wild OS | %1 |").arg(partName());
+    lines << QStringLiteral("| Part of Prism OS | %1 |").arg(partName());
     lines << QStringLiteral("| When | %1 |").arg(m_crashTime.isValid() ? m_crashTime.toString(QStringLiteral("d MMMM yyyy, HH:mm"))
                                                   : m_eventTime.isValid() ? m_eventTime.toString(QStringLiteral("d MMMM yyyy, HH:mm"))
                                                                         : QStringLiteral("%1 to %2").arg(since.toString(QStringLiteral("d MMMM yyyy, HH:mm")),

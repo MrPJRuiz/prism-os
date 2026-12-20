@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the Wild OS start-up animation and disk unlock artwork.
+"""Render the Prism OS start-up animation and disk unlock artwork.
 
 Plymouth cannot blur, draw soft gradients or render text reliably inside the
 initramfs, so every frame of the boot screen is drawn here, from the logo
@@ -127,7 +127,7 @@ GRADIENT = ('<linearGradient id="bia" gradientUnits="userSpaceOnUse" x1="0" y1="
 # The 240px logo box (artboard 600,230) and the spark's centre inside the mark
 # (148.5,40 in the mark's 150 unit viewBox).
 BOX_X, BOX_Y = -120, -220
-SPARK_CX, SPARK_CY = 148.5, 40
+SPARK_CX, SPARK_CY = 114, 109.5
 
 
 def logo(body):
@@ -167,8 +167,8 @@ def light_path(width, dasharray, offset, filt):
 
 
 # Canvases: (x, y, width, height) from the screen centre.
-W_CANVAS = (-115, -180, 185, 160)
-SPARK_CANVAS = (35, -195, 110, 110)
+W_CANVAS = (-115, -220, 200, 240)
+SPARK_CANVAS = (-25, -85, 120, 115)
 FLASH_SIZE = 210
 WORD_CANVAS = (-150, 45, 300, 45)
 
@@ -181,8 +181,8 @@ POSE_U = (1.1287, 615.22 - 720, 367.04 - 450)
 TILE_POSE = (0.4933333 * 0.88, -44 + 4.12 * 0.88, -200 + 18.18 * 0.88)
 
 # The glass W, its running light and the final trace, with room for the glow.
-GLASS = {"i": (-135, -200, 225, 200), "u": (-100, -85, 190, 150)}
-SPARK_U_CANVAS = (40, -75, 75, 75)
+GLASS = {"i": (-135, -230, 245, 265), "u": (-100, -95, 190, 175)}
+SPARK_U_CANVAS = (-10, 20, 80, 50)
 # The stroke widths and glows of each artboard, in the mark's units: CSS
 # drop-shadow(0 0 3px) is a Gaussian with a 1.5 unit deviation.
 LIGHT = {"i": (1.3, 1.5, 5.0), "u": (1.8, 1.5, 4.5)}
@@ -267,7 +267,7 @@ def spark_state(t):
 def spark_svg(opacity, scale_, rotate):
     t = (f"translate({SPARK_CX} {SPARK_CY}) rotate({rotate:.4f}) scale({scale_:.5f}) "
          f"translate({-SPARK_CX} {-SPARK_CY})")
-    return logo(f'<path d="{SPARK_PATH}" fill="url(#bia)" opacity="{opacity:.4f}" transform="{t}"/>')
+    return logo(f'<path d="{SPARK_PATH}" fill="#d9ff00" opacity="{opacity:.4f}" transform="{t}"/>')
 
 
 def jobs_for_scale(scale, dest):
@@ -304,13 +304,13 @@ def jobs_for_scale(scale, dest):
         + stops([(0, (255, 255, 255, 0.95)), (0.45, (185, 207, 255, 0.4)), (1, (185, 207, 255, 0))])
         + '</radialGradient>')
 
-    # "Wild OS" settling from wide to its final tracking as it fades in, per
+    # "Prism OS" settling from wide to its final tracking as it fades in, per
     # step of its eased progress.
     for k in range(WORD_FRAMES):
         e = k / (WORD_FRAMES - 1)
         tracking = 0.3 + (0.02 - 0.3) * e
         add(f"word-{k:02d}", WORD_CANVAS,
-            f'<g opacity="{e:.4f}">{text_el("Wild OS", 30, 480, INK, 50, tracking)}</g>')
+            f'<g opacity="{e:.4f}">{text_el("Prism OS", 30, 480, INK, 50, tracking)}</g>')
 
     # The glass W and its running light, for each place the W appears.
     for g, pose in (("i", POSE_I), ("u", POSE_U)):
@@ -328,7 +328,7 @@ def jobs_for_scale(scale, dest):
                 at(pose, light_path(width, f"{DASH} {STROKE_DASH - DASH}", offset, "lg")),
                 LIGHT_DEFS + glow("lg", near, far))
         add(f"status-{g}", STATUS_CANVAS[g], text_el("Starting securely", 14, 400, LABEL, STATUS_TOP[g]))
-    add("spark-u", SPARK_U_CANVAS, at(POSE_U, f'<path d="{SPARK_PATH}" fill="url(#bia)"/>'), GRADIENT)
+    add("spark-u", SPARK_U_CANVAS, at(POSE_U, f'<path d="{SPARK_PATH}" fill="#d9ff00"/>'), GRADIENT)
 
     # The glide out of the unlock screen's tile (AfterUnlockD, 1.6 s to
     # 2.6 s): the tile's ground fades, the W dims to glass as its outline
@@ -345,7 +345,7 @@ def jobs_for_scale(scale, dest):
                 + f'<path d="{W_PATH}" fill="url(#bia)" opacity="{fill_op:.4f}"/>'
                 + f'<path d="{W_PATH}" fill="none" stroke="rgb(201,216,255)" stroke-opacity="{0.22 * base_op:.4f}" '
                   f'stroke-width="{BASE_WIDTH["u"]}" stroke-linejoin="round"/>'
-                + f'<path d="{SPARK_PATH}" fill="url(#bia)"/>')
+                + f'<path d="{SPARK_PATH}" fill="#d9ff00"/>')
         add(f"glide-{k:02d}", GLIDE_CANVAS, at(pose, body), GRADIENT)
 
     # The disk unlock column from Boot.dc.html, its top at artboard 250.
@@ -353,8 +353,10 @@ def jobs_for_scale(scale, dest):
         tile = f.read()
     tile = re.sub(r'<svg xmlns="http://www.w3.org/2000/svg" width="\d+" height="\d+"',
                   '<svg x="-44" y="-200" width="88" height="88"', tile, count=1)
+    if '<svg x="-44"' not in tile:
+        raise ValueError("Unlock tile must have a positioned SVG root")
     add("tile", TILE_CANVAS, tile)
-    add("name", NAME_CANVAS, text_el("Wild OS", 22, 550, INK, -94, -0.02))
+    add("name", NAME_CANVAS, text_el("Prism OS", 22, 550, INK, -94, -0.02))
     add("prompt", PROMPT_CANVAS, text_el("Enter your disk password to start", 14, 400, LABEL, -31))
     add("prompt-retry", PROMPT_CANVAS,
         text_el("That password did not work. Try again.", 14, 400, LABEL, -31))

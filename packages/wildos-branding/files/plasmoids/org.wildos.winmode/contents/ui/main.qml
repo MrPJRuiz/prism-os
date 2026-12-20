@@ -539,7 +539,7 @@ PlasmoidItem {
     function openSettings(): void {
         const quoted = text => "'" + text.replace(/'/g, "'\\''") + "'";
         run("if command -v wildos-settings >/dev/null; then setsid -f wildos-settings --page windowsmode >/dev/null 2>&1; "
-            + "else notify-send -a 'Wild OS' -i preferences-system " + quoted(qsTr("Settings is missing")) + " "
+            + "else notify-send -a 'Prism OS' -i preferences-system " + quoted(qsTr("Settings is missing")) + " "
             + quoted(qsTr("Reinstall it from the Store to change this.")) + "; fi");
         expanded = false;
     }

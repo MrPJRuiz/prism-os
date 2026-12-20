@@ -89,7 +89,7 @@ int main(int argc, char *argv[])
     app.setWindowIcon(QIcon::fromTheme(QStringLiteral("wildos-notes")));
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Wild OS Notes"));
+    parser.setApplicationDescription(QStringLiteral("Prism OS Notes"));
     parser.addHelpOption();
     parser.addVersionOption();
     parser.addOption({QStringLiteral("quick"), QStringLiteral("Open a quick note.")});

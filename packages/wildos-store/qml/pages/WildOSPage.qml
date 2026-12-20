@@ -21,8 +21,8 @@ PageFlick {
     readonly property var removed: revision >= 0 ? apps.filter(a => !a.installed && !a.busy && !a.queued && !Catalog.isOptional(a.key)) : []
 
     PageTitle {
-        title: "Wild OS"
-        subtitle: qsTr("The apps we make. They come with Wild OS.")
+        title: "Prism OS"
+        subtitle: qsTr("The apps we make. They come with Prism OS.")
 
         PillButton {
             visible: page.removed.length > 0 || page.putting.length > 0

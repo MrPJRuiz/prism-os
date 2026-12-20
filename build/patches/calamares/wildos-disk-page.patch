@@ -414,7 +414,7 @@ Forwarded: no
 +            {
 +                return { Calamares::job_ptr( new StopJob(
 +                    tr( "None of the new partitions can be encrypted. Go back and turn off encryption, "
-+                        "or make a new Wild OS system partition.",
++                        "or make a new Prism OS system partition.",
 +                        "@info" ) ) ) };
 +            }
 +            cDebug() << "Encrypting" << count << "new partitions the disk editor left unencrypted";
@@ -1687,7 +1687,7 @@ Forwarded: no
 +    roleLayout->addWidget( useFor );
 +    auto* chips = new QGridLayout;
 +    chips->setSpacing( 6 );
-+    const QStringList roleNames { tr( "Wild OS system" ), tr( "Your files" ), tr( "Swap" ),
++    const QStringList roleNames { tr( "Prism OS system" ), tr( "Your files" ), tr( "Swap" ),
 +                                  tr( "Shared with Windows" ), tr( "Don't use" ) };
 +    for ( int i = 0; i < pickableRoles.count(); ++i )
 +    {
@@ -1894,11 +1894,11 @@ Forwarded: no
 +    const bool small = p->capacity() < 3 * GB;
 +    if ( role == "system" )
 +    {
-+        return tr( "Wild OS system" );
++        return tr( "Prism OS system" );
 +    }
 +    if ( role == "boot" )
 +    {
-+        return tr( "Wild OS start-up files" );
++        return tr( "Prism OS start-up files" );
 +    }
 +    if ( role == "biosboot" )
 +    {
@@ -2058,7 +2058,7 @@ Forwarded: no
 +            }
 +            else if ( fs->type() == FileSystem::Unknown || fs->type() == FileSystem::Unformatted )
 +            {
-+                fsName = tr( "no file system Wild OS knows" );
++                fsName = tr( "no file system Prism OS knows" );
 +            }
 +            e.detail = encrypted ? tr( "%1, encrypted" ).arg( fsName ) : fsName;
 +        }
@@ -2176,17 +2176,17 @@ Forwarded: no
 +    m_panelNote->setVisible( fixed || sel->role.isEmpty() );
 +    if ( sel->role == "esp" )
 +    {
-+        m_panelNote->setText( tr( "Windows and Wild OS both start from here. Wild OS adds its own start-up "
++        m_panelNote->setText( tr( "Windows and Prism OS both start from here. Prism OS adds its own start-up "
 +                                  "entry and changes nothing else." ) );
 +    }
 +    else if ( sel->role == "biosboot" )
 +    {
-+        m_panelNote->setText( tr( "Made with the Wild OS system partition on this BIOS computer. The start-up "
++        m_panelNote->setText( tr( "Made with the Prism OS system partition on this BIOS computer. The start-up "
 +                                  "program keeps a part of itself here." ) );
 +    }
 +    else if ( sel->role == "boot" )
 +    {
-+        m_panelNote->setText( tr( "Made with the Wild OS system partition. It holds what the computer needs "
++        m_panelNote->setText( tr( "Made with the Prism OS system partition. It holds what the computer needs "
 +                                  "before the disk password is typed, so it is never encrypted." ) );
 +    }
 +    else if ( sel->role == "windows" )

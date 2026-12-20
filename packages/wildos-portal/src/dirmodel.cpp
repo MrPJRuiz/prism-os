@@ -86,7 +86,7 @@ QList<Volume> volumes()
 {
     QList<Volume> list;
     const QStorageInfo root(QStringLiteral("/"));
-    list.append({QStringLiteral("Wild OS"), QStringLiteral("/"), QCoreApplication::translate("DirModel", "Local disk"), root.bytesTotal(), root.bytesAvailable()});
+    list.append({QStringLiteral("Prism OS"), QStringLiteral("/"), QCoreApplication::translate("DirModel", "Local disk"), root.bytesTotal(), root.bytesAvailable()});
     static const QStringList mountRoots = {QStringLiteral("/media/"), QStringLiteral("/run/media/"), QStringLiteral("/mnt/")};
     // Network drives mapped in Files are mounted at Network in the home
     // folder, where Store apps that may open the home folder reach them

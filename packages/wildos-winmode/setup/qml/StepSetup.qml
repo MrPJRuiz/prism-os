@@ -166,7 +166,7 @@ Page {
         visible: !page.waitingForWindows && !page.status.notice && !page.offline
         iconName: "monitor"
         title: qsTr("Carry on while it works")
-        text: qsTr("Close this window and Wild OS tells you when it's ready. Setup only uses spare capacity.")
+        text: qsTr("Close this window and Prism OS tells you when it's ready. Setup only uses spare capacity.")
     }
 
     FileDialog {

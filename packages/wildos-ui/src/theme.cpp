@@ -7,6 +7,8 @@
 #include <KSharedConfig>
 
 #include <QEvent>
+#include <QTime>
+#include <KConfig>
 #include <QFile>
 #include <QFont>
 #include <QGuiApplication>
@@ -54,6 +56,8 @@ QColor jsonColour(const QJsonValue &value)
 Theme::Theme(QObject *parent)
     : QObject(parent)
 {
+    m_prismClock.setSingleShot(true);
+    connect(&m_prismClock, &QTimer::timeout, this, &Theme::read);
     read();
     qGuiApp->installEventFilter(this);
     HistorySwipe::install();
@@ -112,6 +116,24 @@ void Theme::read()
     if (!colour.isValid()) {
         colour = glacier;
     }
+    // Only tint the inherited Prism palette. A personal accent always wins.
+    m_prismClock.stop();
+    const QString scheme = general.readEntry("ColorScheme", QStringLiteral("WildOS"));
+    if (colour == glacier && (scheme == QLatin1String("WildOS") || scheme == QLatin1String("WildOSLight"))) {
+        const KConfig personal(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation)
+                               + QStringLiteral("/kdeglobals"), KConfig::SimpleConfig);
+        if (!personal.group(QStringLiteral("General")).hasKey("AccentColor")) {
+            const QTime now = QTime::currentTime();
+            const int h = now.hour();
+            if (h < 5 || h >= 21) colour = QColor(157, 163, 255);
+            else if (h < 7) colour = QColor(255, 183, 136);
+            else if (h < 11) colour = QColor(125, 217, 255);
+            else if (h < 17) colour = QColor(115, 187, 255);
+            else if (h < 19) colour = QColor(255, 154, 119);
+            else colour = QColor(197, 161, 255);
+            m_prismClock.start(3600000 - now.msecsSinceStartOfDay() % 3600000);
+        }
+    }
     if (colour != m_accent) {
         m_accent = colour;
         Q_EMIT accentChanged();
@@ -122,7 +144,6 @@ void Theme::read()
     // desktop agrees. The scheme's name is only a label and can be missing
     // while its colours are there; it is the fallback when they are not.
     // The variable is for previews and the gallery.
-    const QString scheme = general.readEntry("ColorScheme", QStringLiteral("WildOS"));
     bool dark = true;
     const QByteArray forced = qgetenv("WILDOS_UI_THEME");
     const QColor window = parseColour(config->group(QStringLiteral("Colors:Window")).readEntry("BackgroundNormal"));

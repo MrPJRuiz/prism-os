@@ -105,7 +105,7 @@ int main(int argc, char *argv[])
     app.setWindowIcon(QIcon::fromTheme(QStringLiteral("wildos-videos")));
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Wild OS Videos"));
+    parser.setApplicationDescription(QStringLiteral("Prism OS Videos"));
     parser.addHelpOption();
     parser.addVersionOption();
     parser.addPositionalArgument(QStringLiteral("file"), QStringLiteral("The video to play."), QStringLiteral("[file]"));

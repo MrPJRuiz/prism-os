@@ -13,12 +13,13 @@ import WildOS.UI as UI
 
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Controls.Basic as Controls
 
 WPage {
     id: page
 
     property bool recovery: true
-    property bool dontEncrypt: false
+    property bool dontEncrypt: true
     readonly property string pw: password.text
     readonly property bool longEnough: pw.length >= 8
     readonly property bool matching: pw !== "" && confirm.text === pw
@@ -32,15 +33,15 @@ WPage {
     }
     readonly property bool ready: dontEncrypt || (longEnough && matching)
 
-    title: qsTr("Protect your files")
-    subtitle: qsTr("Wild OS encrypts the whole of its disk space. You will type this password each time the computer starts, before anything else loads.")
+    title: qsTr("Disk encryption")
+    subtitle: qsTr("Choose whether to protect your files with a disk password.")
     gap: 18
 
     function store() {
         Global.insert("wildosEncrypt", !dontEncrypt);
         Global.insert("wildosDiskPassword", dontEncrypt ? "" : Installer.obscure(pw));
         Global.insert("wildosRecovery", !dontEncrypt && recovery);
-        Global.insert("wildosRecoveryKey", Installer.obscure(Installer.recoveryKey));
+        Global.insert("wildosRecoveryKey", !dontEncrypt && recovery ? Installer.obscure(Installer.recoveryKey) : "");
         Installer.encryptionReady = ready;
     }
     onReadyChanged: store()
@@ -55,13 +56,61 @@ WPage {
     }
     function onLeave() { store(); }
 
+    ColumnLayout {
+        Layout.fillWidth: true
+        spacing: 10
+        Repeater {
+            model: 2
+            delegate: Rectangle {
+                required property int index
+                readonly property bool selected: page.dontEncrypt === (index === 0)
+                Layout.fillWidth: true
+                implicitHeight: 64
+                radius: UI.Style.radiusMd
+                color: selected ? UI.Style.accentTint : UI.Style.surfaceRaised
+                border.color: selected || option.activeFocus ? UI.Style.accentText : UI.Style.borderSubtle
+                Controls.RadioButton {
+                    id: option
+                    anchors.fill: parent
+                    anchors.margins: 10
+                    objectName: "diskOption" + parent.index
+                    indicator: Rectangle {
+                        width: 20
+                        height: 20
+                        x: 6
+                        y: (option.height - height) / 2
+                        radius: 10
+                        color: "transparent"
+                        border.width: 2
+                        border.color: option.checked ? UI.Style.accentText : UI.Style.inkMuted
+                        Rectangle {
+                            anchors.centerIn: parent
+                            width: 10
+                            height: 10
+                            radius: 5
+                            visible: option.checked
+                            color: UI.Style.accentText
+                        }
+                    }
+                    checked: parent.selected
+                    font.family: UI.Style.fontFamily
+                    font.pixelSize: 15
+                    palette.windowText: UI.Style.ink
+                    palette.text: UI.Style.ink
+                    text: parent.index === 0 ? qsTr("No disk encryption (default)") : qsTr("Encrypt the disk")
+                    onClicked: page.dontEncrypt = parent.index === 0
+                }
+            }
+        }
+    }
+
     GridLayout {
         Layout.fillWidth: true
         columns: 2
         rowSpacing: 16
         columnSpacing: 18
         enabled: !page.dontEncrypt
-        opacity: enabled ? 1 : 0.5
+        visible: enabled
 
         ColumnLayout {
             Layout.fillWidth: true
@@ -138,6 +187,7 @@ WPage {
 
     Rectangle {
         Layout.fillWidth: true
+        visible: !page.dontEncrypt
         implicitHeight: switches.implicitHeight + 2
         radius: UI.Style.radiusMd
         color: UI.Style.surfaceRaised
@@ -188,48 +238,6 @@ WPage {
                         accessibleName: qsTr("Create a recovery key")
                         checked: page.recovery && !page.dontEncrypt
                         onToggled: function(on) { page.recovery = on; }
-                    }
-                }
-            }
-            Rectangle {
-                Layout.fillWidth: true
-                height: 1
-                color: UI.Style.divider
-            }
-            Item {
-                Layout.fillWidth: true
-                implicitHeight: Math.max(64, plainText.implicitHeight + 24)
-                RowLayout {
-                    anchors.fill: parent
-                    anchors.leftMargin: 18
-                    anchors.rightMargin: 18
-                    spacing: 16
-                    ColumnLayout {
-                        id: plainText
-                        Layout.fillWidth: true
-                        spacing: 2
-                        Text {
-                            text: qsTr("Don't encrypt")
-                            color: UI.Style.ink
-                            font.family: UI.Style.fontFamily
-                            font.letterSpacing: UI.Style.tracking(14)
-                            font.pixelSize: 14
-                        }
-                        Text {
-                            Layout.fillWidth: true
-                            text: qsTr("Faster to start, but anyone with your laptop can read your files. Not recommended.")
-                            color: UI.Style.inkMuted
-                            font.family: UI.Style.fontFamily
-                            font.letterSpacing: UI.Style.tracking(12)
-                            font.pixelSize: 12
-                            lineHeight: 1.5
-                            wrapMode: Text.WordWrap
-                        }
-                    }
-                    WSwitch {
-                        accessibleName: qsTr("Don't encrypt")
-                        checked: page.dontEncrypt
-                        onToggled: function(on) { page.dontEncrypt = on; }
                     }
                 }
             }

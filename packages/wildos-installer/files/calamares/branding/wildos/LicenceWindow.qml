@@ -311,7 +311,7 @@ Window {
                         anchors.centerIn: parent
                         width: parent.width - 80
                         visible: win.sections.length === 0
-                        text: qsTr("The licence file is missing from this system. The GNU General Public License is at gnu.org/licenses/gpl-3.0.")
+                        text: qsTr("The license file is missing from this system. The GNU General Public License is at gnu.org/licenses/gpl-3.0.")
                         horizontalAlignment: Text.AlignHCenter
                         wrapMode: Text.WordWrap
                         color: UI.Style.inkMuted
@@ -345,7 +345,7 @@ Window {
                     Text {
                         Layout.fillWidth: true
                         text: win.saveProblem !== "" ? win.saveProblem
-                              : qsTr("Sections 15 and 16 cover warranty and liability. A copy is installed with Wild OS.")
+                              : qsTr("Sections 15 and 16 cover warranty and liability. A copy is installed with Prism OS.")
                         elide: Text.ElideRight
                         color: win.saveProblem !== "" ? win.amber : UI.Style.inkMuted
                         font.family: UI.Style.fontFamily

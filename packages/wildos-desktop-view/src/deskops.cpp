@@ -332,7 +332,7 @@ void DeskUntrustedAsker::showUntrustedProgramWarning(KJob *, const QString &prog
     QVariantMap prompt;
     prompt[QStringLiteral("kind")] = QStringLiteral("confirm");
     prompt[QStringLiteral("title")] = QCoreApplication::translate("DeskOps", "Run %1?").arg(programName);
-    prompt[QStringLiteral("text")] = QCoreApplication::translate("DeskOps", "This shortcut starts a program and did not come with Wild OS or the Store. Only run it if you know where it came from.");
+    prompt[QStringLiteral("text")] = QCoreApplication::translate("DeskOps", "This shortcut starts a program and did not come with Prism OS or the Store. Only run it if you know where it came from.");
     prompt[QStringLiteral("primary")] = QCoreApplication::translate("DeskOps", "Run");
     DeskOps::instance()->ask(prompt, [this](const QString &choice, bool) {
         Q_EMIT result(choice == QStringLiteral("primary"));
@@ -617,7 +617,7 @@ bool DeskOps::runLenientShortcut(const QUrl &url)
     QVariantMap prompt;
     prompt[QStringLiteral("kind")] = QStringLiteral("confirm");
     prompt[QStringLiteral("title")] = QCoreApplication::translate("DeskOps", "Run %1?").arg(name.isEmpty() ? url.fileName() : name);
-    prompt[QStringLiteral("text")] = QCoreApplication::translate("DeskOps", "This shortcut starts a program and did not come with Wild OS or the Store. Only run it if you know where it came from.");
+    prompt[QStringLiteral("text")] = QCoreApplication::translate("DeskOps", "This shortcut starts a program and did not come with Prism OS or the Store. Only run it if you know where it came from.");
     prompt[QStringLiteral("primary")] = QCoreApplication::translate("DeskOps", "Run");
     prompt[QStringLiteral("cancelDefault")] = true;
     ask(prompt, [path, start](const QString &choice, bool) {
@@ -659,7 +659,7 @@ void DeskOps::askToRun(const QUrl &url)
     QVariantMap prompt;
     prompt[QStringLiteral("kind")] = QStringLiteral("confirm");
     prompt[QStringLiteral("title")] = QCoreApplication::translate("DeskOps", "Run %1?").arg(name);
-    prompt[QStringLiteral("text")] = QCoreApplication::translate("DeskOps", "This is a program that did not come with Wild OS or the Store, and nothing has checked it. "
+    prompt[QStringLiteral("text")] = QCoreApplication::translate("DeskOps", "This is a program that did not come with Prism OS or the Store, and nothing has checked it. "
                                                     "It can open and change any of your files. Only run it if you trust where it came from.");
     prompt[QStringLiteral("primary")] = QCoreApplication::translate("DeskOps", "Run");
     prompt[QStringLiteral("cancelDefault")] = true;
@@ -1272,7 +1272,7 @@ void DeskOps::reportLaunch(KJob *job)
         if (job->error() == KIO::ERR_DOES_NOT_EXIST) {
             message = QCoreApplication::translate("DeskOps", "The item is no longer there. It may have been moved or deleted.");
         } else if (message.isEmpty()) {
-            message = QCoreApplication::translate("DeskOps", "Wild OS could not open this.");
+            message = QCoreApplication::translate("DeskOps", "Prism OS could not open this.");
         }
         Q_EMIT failed(message);
     });

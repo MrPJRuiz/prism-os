@@ -148,7 +148,7 @@ Item {
     readonly property var pose: afterUnlock ? { s: 1.1287, x: 615.22 - 720, y: 367.04 - 450 }
                                             : { s: 1.6, x: -120 - 18 * 1.6, y: -220 + 10.5 * 1.6 }
     readonly property string g: afterUnlock ? "u" : "i"
-    readonly property var glass: afterUnlock ? { x: -100, y: -85 } : { x: -135, y: -200 }
+    readonly property var glass: afterUnlock ? { x: -100, y: -95 } : { x: -135, y: -230 }
 
     // Plymouth's scale choice and rounding, in device pixels.
     // Real pixels per scene unit. Qt's Screen.devicePixelRatio is the
@@ -272,7 +272,7 @@ Item {
         }
     }
 
-    // The cover with a W-shaped hole: the wallpaper shows through the W, then
+    // The cover with a P-shaped hole: the wallpaper shows through the P, then
     // the hole grows past the edges of the screen.
     Shape {
         id: cover
@@ -287,8 +287,8 @@ Item {
             Scale { xScale: handoff.pose.s * handoff.s / handoff.dpr; yScale: xScale },
             Translate { x: handoff.markX(0); y: handoff.markY(0) },
             Scale {
-                origin.x: handoff.markX(92.5)
-                origin.y: handoff.markY(42)
+                origin.x: handoff.markX(57)
+                origin.y: handoff.markY(64)
                 xScale: cover.zoomFactor
                 yScale: cover.zoomFactor
             }
@@ -299,7 +299,7 @@ Item {
             strokeColor: "transparent"
             fillRule: ShapePath.OddEvenFill
             PathSvg {
-                path: "M-3000 -3000 H4000 V4000 H-3000Z M37 17 L50.34 40 L64.75 64.84 L79.16 40 L92.5 17 L105.84 40 L134.26 89 L120.76 112.28 L92.5 63.55 L64.91 111.12 L23.66 40Z"
+                path: "M-3000 -3000 H4000 V4000 H-3000Z M42 17 Q42 14 45 15 L71 28 V116 L42 132 Z M45 12 L74 -2 Q77 -4 80 -2 L138 26 Q141 28 138 30 L112 44 Z M74 65 L141 32 V62 L74 97 Z"
             }
         }
     }
@@ -324,7 +324,7 @@ Item {
         // glass canvas.
         source: handoff.active ? handoff.dir + (handoff.afterUnlock ? "fill-u.png" : "fill.png") : ""
         ax: handoff.afterUnlock ? handoff.glass.x : -115
-        ay: handoff.afterUnlock ? handoff.glass.y : -180
+        ay: handoff.afterUnlock ? handoff.glass.y : -220
         opacity: handoff.f < handoff.k.fillHold
             ? handoff.fillWait + (1 - handoff.fillWait) * handoff.fin(handoff.k.fillUp)
             : 1 - handoff.fin(handoff.k.fillOff)
@@ -379,8 +379,8 @@ Item {
         visible: handoff.f >= 0
         width: size
         height: size
-        x: handoff.markX(148.5) - size / 2
-        y: handoff.markY(40) - size / 2
+        x: handoff.markX(114) - size / 2
+        y: handoff.markY(109.5) - size / 2
         opacity: handoff.f < t0 ? 0 : handoff.f < peak ? 0.95 * handoff.segment(handoff.f, t0, peak)
                                                        : 0.95 * (1 - handoff.segment(handoff.f, peak, t1))
     }
@@ -395,13 +395,13 @@ Item {
                                      : handoff.f < p[2] ? 1.3 - 0.3 * handoff.segment(handoff.f, p[1], p[2])
                                      : 1 - 0.4 * away
         source: handoff.active ? handoff.dir + (handoff.afterUnlock ? "spark-u.png" : "spark-13.png") : ""
-        ax: handoff.afterUnlock ? 40 : 35
-        ay: handoff.afterUnlock ? -75 : -195
+        ax: handoff.afterUnlock ? -10 : -25
+        ay: handoff.afterUnlock ? 20 : -85
         opacity: 1 - away
         transform: [
             Scale {
-                origin.x: handoff.markX(148.5) - spark.x
-                origin.y: handoff.markY(40) - spark.y
+                origin.x: handoff.markX(114) - spark.x
+                origin.y: handoff.markY(109.5) - spark.y
                 xScale: spark.grow
                 yScale: spark.grow
             },

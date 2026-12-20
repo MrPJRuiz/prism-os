@@ -2,11 +2,10 @@
     "KPlugin": {
         "Authors": [
             {
-                "Name": "Quang Nguyen Vinh"
+                "Name": "sysVoid"
             }
         ],
         "Id": "WildOS",
-        "License": "Pexels License",
-        "Name": "Dawn"
+        "Name": "Prism City"
     }
 }

@@ -92,7 +92,7 @@ PlasmoidItem {
 
     function openSettings(page: string): void {
         shell.connectSource("if command -v wildos-settings >/dev/null; then setsid -f wildos-settings --page " + page + " >/dev/null 2>&1; "
-            + "else notify-send -a 'Wild OS' -i preferences-system " + shellQuote(qsTr("Settings is missing")) + " "
+            + "else notify-send -a 'Prism OS' -i preferences-system " + shellQuote(qsTr("Settings is missing")) + " "
             + shellQuote(qsTr("Reinstall it from the Store to change this.")) + "; fi");
         clock.expanded = false;
     }

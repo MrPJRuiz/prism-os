@@ -306,12 +306,12 @@ PageFlick {
 
         ReachCard {
             visible: page.flathubKey.length === 0
-            title: page.isDeb ? qsTr("Not from Wild OS, and not checked") : qsTr("Not from the Store, and not checked")
+            title: page.isDeb ? qsTr("Not from Prism OS, and not checked") : qsTr("Not from the Store, and not checked")
             iconName: "info"
             tint: Metrics.danger
             text: {
                 if (page.isDeb) {
-                    return qsTr("Wild OS didn't make this package and nothing has checked it. Installing it runs its own setup with full access to your computer, and the app it installs can open any of your files. Wild OS won't update it, unless the package adds its own source of updates. Only install it if you trust where it came from.");
+                    return qsTr("Prism OS didn't make this package and nothing has checked it. Installing it runs its own setup with full access to your computer, and the app it installs can open any of your files. Prism OS won't update it, unless the package adds its own source of updates. Only install it if you trust where it came from.");
                 }
                 const updates = pkg.origin.length > 0 ? qsTr("It downloads from %1, and its updates come from there too.").arg(pkg.origin) : qsTr("It won't get updates.");
                 return qsTr("Nothing has checked this app. It runs in a sandbox, but the app itself decides how much that sandbox lets it reach. %1 Only install it if you trust where it came from.").arg(updates);
@@ -334,7 +334,7 @@ PageFlick {
             readonly property string needs: qsTr("It asks for %1.").arg(pkg.depends.join(", "))
             title: pkg.checkingDepends ? qsTr("Checking what it needs")
                 : !page.installable ? qsTr("Parts it needs")
-                : pkg.extras.length > 0 ? (pkg.extras.length === 1 ? qsTr("Also installs 1 part from Wild OS") : qsTr("Also installs %1 parts from Wild OS").arg(pkg.extras.length))
+                : pkg.extras.length > 0 ? (pkg.extras.length === 1 ? qsTr("Also installs 1 part from Prism OS") : qsTr("Also installs %1 parts from Prism OS").arg(pkg.extras.length))
                 : qsTr("Everything it needs is already here")
             iconName: pkg.state === "blocked" ? "close" : "tick"
             tint: pkg.state === "blocked" ? Metrics.danger : Metrics.success

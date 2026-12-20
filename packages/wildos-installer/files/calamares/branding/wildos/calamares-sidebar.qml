@@ -31,7 +31,7 @@ Rectangle {
     readonly property int installStep: 7
     readonly property int finishedStep: 8
     readonly property var steps: [
-        { label: qsTr("Licence"), first: 0, last: 0 },
+        { label: qsTr("License"), first: 0, last: 0 },
         { label: qsTr("Before we start"), first: 1, last: 2 },
         { label: qsTr("Keyboard"), first: 3, last: 3 },
         { label: qsTr("Where to install"), first: 4, last: 4 },
@@ -68,7 +68,7 @@ Rectangle {
                 mipmap: true
             }
             Text {
-                text: qsTr("Install Wild OS")
+                text: qsTr("Install Prism OS")
                 color: "#eef1f8"
                 font.family: "Albert Sans"
                 font.pixelSize: 17

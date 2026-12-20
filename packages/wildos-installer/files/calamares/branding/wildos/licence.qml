@@ -22,7 +22,7 @@ WPage {
     readonly property color amber: "#f5c27a"
 
     title: qsTr("Free software, with no warranty")
-    subtitle: qsTr("Wild OS is free and open source. Please read what that means before you install it.")
+    subtitle: qsTr("Prism OS is free and open source. Please read what that means before you install it.")
     gap: 18
 
     function store() {
@@ -38,13 +38,13 @@ WPage {
 
     readonly property var rows: [
         { title: qsTr("Yours to use, copy, change and share"),
-          body: qsTr("Wild OS is released under the GNU General Public License, version 3 or later. There is no fee and no account."),
+          body: qsTr("Prism OS is released under the GNU General Public License, version 3 or later. There is no fee and no account."),
           icon: "M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5 M10 16h5", warn: false, link: true },
         { title: qsTr("It comes as it is, with no warranty"),
-          body: qsTr("Nobody promises that Wild OS will work on this PC, suit a particular job or be free of faults."),
+          body: qsTr("Nobody promises that Prism OS will work on this PC, suit a particular job or be free of faults."),
           icon: "M12 4L2.8 20h18.4L12 4z M12 10v4.5 M12 17.1v0.4", warn: true, link: false },
         { title: qsTr("The people who make it are not liable"),
-          body: qsTr("If something goes wrong, including lost files, lost work or a PC that will not start, the Wild OS project and its contributors are not responsible, as far as the law allows."),
+          body: qsTr("If something goes wrong, including lost files, lost work or a PC that will not start, the Prism OS project and its contributors are not responsible, as far as the law allows."),
           icon: "M12 4L2.8 20h18.4L12 4z M12 10v4.5 M12 17.1v0.4", warn: true, link: false },
         { title: qsTr("Back up before you carry on"),
           body: qsTr("Installing changes your disk. Copy anything you cannot afford to lose somewhere safe first."),
@@ -127,7 +127,7 @@ WPage {
                             T.AbstractButton {
                                 id: readLink
                                 visible: entry.modelData.link
-                                text: qsTr("Read the full licence")
+                                text: qsTr("Read the full license")
                                 implicitWidth: linkText.implicitWidth
                                 implicitHeight: linkText.implicitHeight + 6
                                 hoverEnabled: true
@@ -155,7 +155,7 @@ WPage {
 
     Text {
         Layout.fillWidth: true
-        text: qsTr("Other software keeps its own terms: Brave, hardware drivers and anything you add from the Store. Windows mode needs your own Windows licence and Microsoft's terms.")
+        text: qsTr("Other software keeps its own terms: Brave, hardware drivers and anything you add from the Store. Windows mode needs your own Windows license and Microsoft's terms.")
         color: UI.Style.inkMuted
         font.family: UI.Style.fontFamily
         font.letterSpacing: UI.Style.tracking(12)
@@ -201,7 +201,7 @@ WPage {
             Text {
                 id: acceptText
                 Layout.fillWidth: true
-                text: qsTr("I have read this. I accept that Wild OS comes with no warranty and that I install it at my own risk.")
+                text: qsTr("I have read this. I accept that Prism OS comes with no warranty and that I install it at my own risk.")
                 color: UI.Style.ink
                 font.family: UI.Style.fontFamily
                 font.letterSpacing: UI.Style.tracking(14)

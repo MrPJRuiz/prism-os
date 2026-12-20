@@ -268,7 +268,7 @@ Item {
         id: confirm
         property string key
         property bool tree: false
-        text: qsTr("Wild OS uses this to run. Ending it can make part of the system stop working until you restart.")
+        text: qsTr("Prism OS uses this to run. Ending it can make part of the system stop working until you restart.")
 
         buttons: [
             UI.Button {

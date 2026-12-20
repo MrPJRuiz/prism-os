@@ -315,7 +315,7 @@ PageFlick {
                         UI.Label {
                             anchors.verticalCenter: parent.verticalCenter
                             width: parent.width - 30
-                            text: qsTr("Wild OS updates")
+                            text: qsTr("Prism OS updates")
                             size: 15
                             font.weight: UI.Style.weightBold
                         }

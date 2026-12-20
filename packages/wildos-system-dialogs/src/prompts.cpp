@@ -905,7 +905,7 @@ void Prompts::checkRestart()
         if (now < at) {
             if (now.secsTo(at) <= noticeMinutes * 60 && m_noticeFor != at) {
                 m_noticeFor = at;
-                notifyRestart(tr("Wild OS will restart at %1").arg(ClockFormat::time(at.time())),
+                notifyRestart(tr("Prism OS will restart at %1").arg(ClockFormat::time(at.time())),
                               tr("To finish updating, at the time you chose. Save your work before then."));
             }
             return;
@@ -947,7 +947,7 @@ bool Prompts::checkAutoRestart(const QDateTime &now)
     }
     if (!m_autoNoticeAt.isValid()) {
         m_autoNoticeAt = now;
-        notifyRestart(tr("Wild OS will restart in %1 minutes").arg(noticeMinutes),
+        notifyRestart(tr("Prism OS will restart in %1 minutes").arg(noticeMinutes),
                       tr("To finish updating, as no one is using the PC. Using it again puts the restart off."));
         return true;
     }

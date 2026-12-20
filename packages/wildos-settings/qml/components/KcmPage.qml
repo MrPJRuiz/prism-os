@@ -120,8 +120,8 @@ Item {
             warning: true
             title: qsTr("This setting isn't available")
             description: KcmHost.available(page.pluginId)
-                ? qsTr("Wild OS could not open it. Restarting Settings may help.")
-                : qsTr("The part of Wild OS that provides it is not installed on this computer.")
+                ? qsTr("Prism OS could not open it. Restarting Settings may help.")
+                : qsTr("The part of Prism OS that provides it is not installed on this computer.")
         }
 
         // The reason the module gave, for anyone helping to fix it.

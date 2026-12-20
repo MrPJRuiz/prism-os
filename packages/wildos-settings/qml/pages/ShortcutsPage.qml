@@ -461,7 +461,7 @@ PageScroll {
     UI.Dialog {
         id: resetDialog
         title: qsTr("Put every shortcut back?")
-        text: qsTr("Wild OS's shortcuts go back to the keys they came with. Your own shortcuts stay.")
+        text: qsTr("Prism OS's shortcuts go back to the keys they came with. Your own shortcuts stay.")
 
         buttons: [
             UI.Button {

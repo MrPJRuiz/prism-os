@@ -54,7 +54,7 @@ Item {
 
         UI.Label {
             width: parent.width
-            text: qsTr("Wild OS can run many Windows programs in a sandbox. Open the .exe file from Files and Wild OS will offer to install it.")
+            text: qsTr("Prism OS can run many Windows programs in a sandbox. Open the .exe file from Files and Prism OS will offer to install it.")
             size: 13
             lineHeight: 1.45
             color: Metrics.inkSecondary

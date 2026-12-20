@@ -295,10 +295,10 @@ enum class Subject { Request, Program, App, Script };
 QString unknownTo(Subject what)
 {
     switch (what) {
-    case Subject::Request: return QCoreApplication::translate("Verifier", "The request isn't part of Wild OS.");
-    case Subject::Program: return QCoreApplication::translate("Verifier", "The program isn't part of Wild OS.");
-    case Subject::App: return QCoreApplication::translate("Verifier", "The app isn't part of Wild OS.");
-    case Subject::Script: return QCoreApplication::translate("Verifier", "The script isn't part of Wild OS.");
+    case Subject::Request: return QCoreApplication::translate("Verifier", "The request isn't part of Prism OS.");
+    case Subject::Program: return QCoreApplication::translate("Verifier", "The program isn't part of Prism OS.");
+    case Subject::App: return QCoreApplication::translate("Verifier", "The app isn't part of Prism OS.");
+    case Subject::Script: return QCoreApplication::translate("Verifier", "The script isn't part of Prism OS.");
     }
     return {};
 }
@@ -317,10 +317,10 @@ QString changedSince(Subject what)
 QString fromOutside(Subject what)
 {
     switch (what) {
-    case Subject::Request: return QCoreApplication::translate("Verifier", "The request comes from outside Wild OS.");
-    case Subject::Program: return QCoreApplication::translate("Verifier", "The program comes from outside Wild OS.");
-    case Subject::App: return QCoreApplication::translate("Verifier", "The app comes from outside Wild OS.");
-    case Subject::Script: return QCoreApplication::translate("Verifier", "The script comes from outside Wild OS.");
+    case Subject::Request: return QCoreApplication::translate("Verifier", "The request comes from outside Prism OS.");
+    case Subject::Program: return QCoreApplication::translate("Verifier", "The program comes from outside Prism OS.");
+    case Subject::App: return QCoreApplication::translate("Verifier", "The app comes from outside Prism OS.");
+    case Subject::Script: return QCoreApplication::translate("Verifier", "The script comes from outside Prism OS.");
     }
     return {};
 }
@@ -328,10 +328,10 @@ QString fromOutside(Subject what)
 QString fromOther(Subject what, const QString &origin)
 {
     switch (what) {
-    case Subject::Request: return QCoreApplication::translate("Verifier", "The request comes from %1, not from Wild OS.").arg(origin);
-    case Subject::Program: return QCoreApplication::translate("Verifier", "The program comes from %1, not from Wild OS.").arg(origin);
-    case Subject::App: return QCoreApplication::translate("Verifier", "The app comes from %1, not from Wild OS.").arg(origin);
-    case Subject::Script: return QCoreApplication::translate("Verifier", "The script comes from %1, not from Wild OS.").arg(origin);
+    case Subject::Request: return QCoreApplication::translate("Verifier", "The request comes from %1, not from Prism OS.").arg(origin);
+    case Subject::Program: return QCoreApplication::translate("Verifier", "The program comes from %1, not from Prism OS.").arg(origin);
+    case Subject::App: return QCoreApplication::translate("Verifier", "The app comes from %1, not from Prism OS.").arg(origin);
+    case Subject::Script: return QCoreApplication::translate("Verifier", "The script comes from %1, not from Prism OS.").arg(origin);
     }
     return {};
 }
@@ -480,8 +480,8 @@ const QHash<QString, Wording> &wordings()
         {QStringLiteral("org.freedesktop.packagekit.system-update"), {QT_TRANSLATE_NOOP("Verifier", "Wants to install updates for the system."), QT_TRANSLATE_NOOP("Verifier", "Updates"), "wildos-updates"}},
         {QStringLiteral("org.freedesktop.packagekit.trigger-offline-update"), {QT_TRANSLATE_NOOP("Verifier", "Wants to install updates the next time the computer restarts."), QT_TRANSLATE_NOOP("Verifier", "Updates"), "wildos-updates"}},
         {QStringLiteral("org.freedesktop.packagekit.clear-offline-update"), {QT_TRANSLATE_NOOP("Verifier", "Wants to cancel updates waiting for a restart."), QT_TRANSLATE_NOOP("Verifier", "Updates"), "wildos-updates"}},
-        {QStringLiteral("org.freedesktop.packagekit.trigger-offline-upgrade"), {QT_TRANSLATE_NOOP("Verifier", "Wants to upgrade Wild OS the next time the computer restarts."), QT_TRANSLATE_NOOP("Verifier", "Updates"), "wildos-updates"}},
-        {QStringLiteral("org.freedesktop.packagekit.upgrade-system"), {QT_TRANSLATE_NOOP("Verifier", "Wants to upgrade Wild OS to a new version."), QT_TRANSLATE_NOOP("Verifier", "Updates"), "wildos-updates"}},
+        {QStringLiteral("org.freedesktop.packagekit.trigger-offline-upgrade"), {QT_TRANSLATE_NOOP("Verifier", "Wants to upgrade Prism OS the next time the computer restarts."), QT_TRANSLATE_NOOP("Verifier", "Updates"), "wildos-updates"}},
+        {QStringLiteral("org.freedesktop.packagekit.upgrade-system"), {QT_TRANSLATE_NOOP("Verifier", "Wants to upgrade Prism OS to a new version."), QT_TRANSLATE_NOOP("Verifier", "Updates"), "wildos-updates"}},
         {QStringLiteral("org.freedesktop.packagekit.package-install"), {QT_TRANSLATE_NOOP("Verifier", "Wants to install an app for everyone on this computer.")}},
         {QStringLiteral("org.freedesktop.packagekit.package-install-untrusted"), {QT_TRANSLATE_NOOP("Verifier", "Wants to install a package from a file. Its setup runs with full access to this computer.")}},
         {QStringLiteral("org.freedesktop.packagekit.package-reinstall"), {QT_TRANSLATE_NOOP("Verifier", "Wants to repair an app by installing it again.")}},
@@ -604,12 +604,12 @@ const QHash<QString, Wording> &wordings()
         {QStringLiteral("org.opensuse.cupspkhelper.mechanism.devices-get"), {QT_TRANSLATE_NOOP("Verifier", "Wants to look for printers.")}},
 
         {QStringLiteral("org.wildos.appbridge.enable-32bit"), {QT_TRANSLATE_NOOP("Verifier", "Wants to install Windows app support."), QT_TRANSLATE_NOOP("Verifier", "Windows apps"), "wildos-windows-app"}},
-        {QStringLiteral("org.wildos.usb.allow-device"), {QT_TRANSLATE_NOOP("Verifier", "Wants to allow a USB device Wild OS blocked, until you unplug it.")}},
+        {QStringLiteral("org.wildos.usb.allow-device"), {QT_TRANSLATE_NOOP("Verifier", "Wants to allow a USB device Prism OS blocked, until you unplug it.")}},
         {QStringLiteral("org.wildos.camera-mic.block"), {QT_TRANSLATE_NOOP("Verifier", "Wants to turn off the camera or microphone for every app."), QT_TRANSLATE_NOOP("Verifier", "Camera and microphone"), "camera-web"}},
         {QStringLiteral("org.wildos.camera-mic.unblock"), {QT_TRANSLATE_NOOP("Verifier", "Wants to turn the camera or microphone back on for every app."), QT_TRANSLATE_NOOP("Verifier", "Camera and microphone"), "camera-web"}},
         {QStringLiteral("org.wildos.camera-mic.release"), {QT_TRANSLATE_NOOP("Verifier", "Wants to stop an app using the camera."), QT_TRANSLATE_NOOP("Verifier", "Camera and microphone"), "camera-web"}},
         {QStringLiteral("org.wildos.update-checks"), {QT_TRANSLATE_NOOP("Verifier", "Wants to change how this computer checks for updates."), QT_TRANSLATE_NOOP("Verifier", "Updates"), "wildos-updates"}},
-        {QStringLiteral("org.wildos.settings.update-policy"), {QT_TRANSLATE_NOOP("Verifier", "Wants to change how Wild OS installs updates."), QT_TRANSLATE_NOOP("Verifier", "Updates"), "wildos-updates"}},
+        {QStringLiteral("org.wildos.settings.update-policy"), {QT_TRANSLATE_NOOP("Verifier", "Wants to change how Prism OS installs updates."), QT_TRANSLATE_NOOP("Verifier", "Updates"), "wildos-updates"}},
         {QStringLiteral("org.wildos.settings.users"), {QT_TRANSLATE_NOOP("Verifier", "Wants to change who can use this computer.")}},
         {QStringLiteral("org.wildos.settings.locale"), {QT_TRANSLATE_NOOP("Verifier", "Wants to set up a new language on this computer.")}},
         {QStringLiteral("org.wildos.setup.create-account"), {QT_TRANSLATE_NOOP("Verifier", "Wants to create the first account on this computer.")}},
@@ -625,8 +625,8 @@ QString programPurpose(const QString &program)
     static const QHash<QString, const char *> helpers = {
         {QStringLiteral("/usr/libexec/wildos/settings-users"), QT_TRANSLATE_NOOP("Verifier", "Wants to change who can use this computer.")},
         {QStringLiteral("/usr/libexec/wildos/settings-locale"), QT_TRANSLATE_NOOP("Verifier", "Wants to set up a new language on this computer.")},
-        {QStringLiteral("/usr/libexec/wildos/settings-update-policy"), QT_TRANSLATE_NOOP("Verifier", "Wants to change how Wild OS installs updates.")},
-        {QStringLiteral("/usr/libexec/wildos/usb-allow"), QT_TRANSLATE_NOOP("Verifier", "Wants to allow a USB device Wild OS blocked, until you unplug it.")},
+        {QStringLiteral("/usr/libexec/wildos/settings-update-policy"), QT_TRANSLATE_NOOP("Verifier", "Wants to change how Prism OS installs updates.")},
+        {QStringLiteral("/usr/libexec/wildos/usb-allow"), QT_TRANSLATE_NOOP("Verifier", "Wants to allow a USB device Prism OS blocked, until you unplug it.")},
         {QStringLiteral("/usr/libexec/wildos/camera-mic-block"), QT_TRANSLATE_NOOP("Verifier", "Wants to turn the camera or microphone on or off for every app.")},
         {QStringLiteral("/usr/libexec/wildos/update-checks"), QT_TRANSLATE_NOOP("Verifier", "Wants to change how this computer checks for updates.")},
         {QStringLiteral("/usr/libexec/wildos/appbridge-enable-32bit"), QT_TRANSLATE_NOOP("Verifier", "Wants to install Windows app support.")},
@@ -737,7 +737,7 @@ Verdict Verifier::check(const QString &actionId, const QString &message, const Q
     QStringList reasons;
     const FileCheck policyCheck = checkFile(policy.file, Subject::Request);
     if (policy.file.isEmpty()) {
-        reasons << QCoreApplication::translate("Verifier", "Wild OS doesn't know this request.");
+        reasons << QCoreApplication::translate("Verifier", "Prism OS doesn't know this request.");
     } else if (!policyCheck.ok) {
         reasons << policyCheck.why;
     }
@@ -764,7 +764,7 @@ Verdict Verifier::check(const QString &actionId, const QString &message, const Q
     const bool fromFile = actionId == QLatin1String("org.freedesktop.packagekit.package-install-untrusted")
         || details.value(QStringLiteral("role")) == QLatin1String("install-files");
     if (fromFile) {
-        reasons.prepend(QCoreApplication::translate("Verifier", "It installs a package from a file, from outside Wild OS, and nothing has checked it."));
+        reasons.prepend(QCoreApplication::translate("Verifier", "It installs a package from a file, from outside Prism OS, and nothing has checked it."));
     }
     verdict.verified = reasons.isEmpty();
     verdict.why = reasons.isEmpty() ? QString() : reasons.constFirst();

@@ -235,7 +235,7 @@ PageFlick {
                             UI.Label {
                                 visible: row.system || row.noUpdates
                                 anchors.verticalCenter: parent.verticalCenter
-                                text: row.system ? qsTr("Managed by Wild OS") : qsTr("No updates")
+                                text: row.system ? qsTr("Managed by Prism OS") : qsTr("No updates")
                                 size: 12.5
                                 color: Metrics.inkTertiary
                             }
@@ -403,7 +403,7 @@ PageFlick {
         UI.Label {
             Layout.fillWidth: true
             Layout.maximumWidth: 760
-            text: qsTr("Package repositories, such as PPAs, can't be added here. They can stop Wild OS from updating.")
+            text: qsTr("Package repositories, such as PPAs, can't be added here. They can stop Prism OS from updating.")
             size: 12.5
             lineHeight: 1.45
             color: Metrics.inkTertiary
@@ -518,7 +518,7 @@ PageFlick {
                     UI.Label {
                         id: warning
                         width: parent.width - 26
-                        text: qsTr("Apps from here aren't checked by Wild OS. Only add sources you trust.")
+                        text: qsTr("Apps from here aren't checked by Prism OS. Only add sources you trust.")
                         size: 13
                         font.weight: UI.Style.weightSemiBold
                         wrapMode: Text.Wrap

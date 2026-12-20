@@ -10,29 +10,7 @@ case ":${XDG_DATA_DIRS:-}:" in
     *) export XDG_DATA_DIRS="/usr/share/wildos:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}" ;;
 esac
 
-# Wild OS is written in UK English. KDE treats en_US as its source language
-# and never reads a translation for it, so English locales read the en_GB
-# text, which is where Wild OS's wording lives. Other languages are left alone.
-if [ -z "${LANGUAGE:-}" ]; then
-    case "${LANG:-C}" in
-        en_*|C|C.*|POSIX) export LANGUAGE=en_GB:en ;;
-    esac
-fi
-
-# Times use the 24-hour clock and dates are day-first everywhere in Wild OS.
-# Accounts on the US English or plain C locale that have not picked their own
-# date format get the UK one, so file dates read 06/11/2026 13:10 rather than
-# 11/6/26 1:10 PM.
-if [ -z "${LC_TIME:-}" ] && [ -z "${LC_ALL:-}" ]; then
-    case "${LANG:-C}" in
-        en_US*|C|C.*|POSIX)
-            if locale -a 2>/dev/null | grep -qix 'en_GB\.utf-\{0,1\}8'; then
-                export LC_TIME=en_GB.UTF-8
-            fi
-            ;;
-    esac
-fi
-
+# Keep the selected regional formats. Never override a US session with UK dates.
 # The Files sidebar for a new account: the personal folders in File
 # Explorer's order, without KDE's Network, Recent and Search sections. Files
 # would otherwise write KDE's own list on first start.

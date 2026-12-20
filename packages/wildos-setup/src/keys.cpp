@@ -408,7 +408,7 @@ bool WalletKeys::callerUid(uint *uid)
     m_idle.start();
     const QDBusReply<uint> caller = connection().interface()->serviceUid(message().service());
     if (!caller.isValid()) {
-        return refuse(QStringLiteral("NotAllowed"), QStringLiteral("Wild OS could not tell which account is asking."));
+        return refuse(QStringLiteral("NotAllowed"), QStringLiteral("Prism OS could not tell which account is asking."));
     }
     *uid = caller.value();
     return true;
@@ -432,7 +432,7 @@ void WalletKeys::Store(const QString &password)
     if (result == StoreResult::WrongPassword) {
         refuse(QStringLiteral("WrongPassword"), QStringLiteral("That password isn't right."));
     } else if (result == StoreResult::Failed) {
-        refuse(QStringLiteral("Failed"), QStringLiteral("Wild OS could not keep the key that opens your saved passwords."));
+        refuse(QStringLiteral("Failed"), QStringLiteral("Prism OS could not keep the key that opens your saved passwords."));
     } else {
         WalletKey::forgetOthers();
     }
@@ -504,7 +504,7 @@ QByteArray WalletKeys::Key()
     ::mkdir(givenDir, 0700);
     const int fd = ::open(marker.constData(), O_WRONLY | O_CREAT | O_CLOEXEC | O_NOFOLLOW, 0600);
     if (fd < 0) {
-        refuse(QStringLiteral("Failed"), QStringLiteral("Wild OS could not hand over the key."));
+        refuse(QStringLiteral("Failed"), QStringLiteral("Prism OS could not hand over the key."));
         return {};
     }
     ::close(fd);

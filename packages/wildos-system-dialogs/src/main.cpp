@@ -111,12 +111,12 @@ int main(int argc, char *argv[])
     QGuiApplication app(argc, argv);
     app.setApplicationName(QStringLiteral("wildos-dialogs"));
     app.setOrganizationDomain(QStringLiteral("wildos.io"));
-    app.setApplicationDisplayName(QStringLiteral("Wild OS"));
+    app.setApplicationDisplayName(QStringLiteral("Prism OS"));
     app.setApplicationVersion(QStringLiteral(WILDOS_DIALOGS_VERSION));
     app.setQuitOnLastWindowClosed(false);
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Wild OS system dialogs"));
+    parser.setApplicationDescription(QStringLiteral("Prism OS system dialogs"));
     parser.addHelpOption();
     parser.addVersionOption();
     parser.addPositionalArgument(QStringLiteral("mode"), QStringLiteral("security, restart, windows-mode or not-responding"));

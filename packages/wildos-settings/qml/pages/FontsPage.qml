@@ -61,8 +61,8 @@ PageScroll {
 
             UI.SettingRow {
                 visible: System.fontFamily !== System.defaultFontFamily
-                title: qsTr("Reset to Wild OS default")
-                description: qsTr("Go back to %1, the font Wild OS is designed in").arg(System.defaultFontFamily)
+                title: qsTr("Reset to Prism OS default")
+                description: qsTr("Go back to %1, the font Prism OS is designed in").arg(System.defaultFontFamily)
 
                 UI.Button {
                     anchors.verticalCenter: parent.verticalCenter

@@ -5,7 +5,7 @@
 
     SPDX-License-Identifier: GPL-2.0-or-later
 
-    Wild OS fork of the Plasma 6.3.6 task manager's Task.qml. One app button
+    Prism OS fork of the Plasma 6.3.6 task manager's Task.qml. One app button
     from the Taskbar artboard (48 px square, 12 px corners, 34 px icon) with
     the four states of the LaunchStates artboard: the icon dips the moment it
     is pressed; a starting app gets a pale line that stretches and a faint

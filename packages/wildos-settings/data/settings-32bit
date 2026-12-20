@@ -5,7 +5,7 @@
 # through pkexec (org.wildos.settings.32bit), and from settings-protection,
 # which turns them off at Strict and Maximum.
 #
-# Wild OS ships with them off: Kicksecure's ia32_emulation=0 removes the
+# Prism OS enables these on new images. Without the override, Kicksecure's ia32_emulation=0 removes the
 # kernel's 32-bit compatibility layer, a part of the kernel that has had
 # more than its share of security bugs. Steam's client and many older games
 # are 32-bit and cannot start without it. Turning it on drops that option,
@@ -181,10 +181,11 @@ devices() {
     # still have it open. Kernels without it skip it quietly.
     if [ -e "$CHOICE" ]; then
         echo ntsync > "$NTSYNC"
-        modprobe -q ntsync 2>/dev/null || true
+        [ "$image" = yes ] || modprobe -q ntsync 2>/dev/null || true
     else
         rm -f "$NTSYNC"
     fi
+    [ "$image" = no ] || return 0
     if [ -e "$CHOICE" ]; then
         modprobe -q uinput 2>/dev/null || true
     elif [ -c /dev/uinput ]; then
@@ -197,8 +198,14 @@ devices() {
     fi
 }
 
+image=no
 case "${1:-}" in
-on)
+image-defaults | on)
+    if [ "$1" = image-defaults ]; then
+        # Only the image hook sets this marker in the disposable chroot.
+        [ -f /run/prism-image-build ] || exit 2
+        image=yes
+    fi
     # Strict and Maximum keep the 32-bit layer out of the kernel; Settings
     # greys the switch out there, and this refuses in case anything else asks.
     case "$(cat "$LEVEL_FILE" 2>/dev/null || true)" in
@@ -208,8 +215,10 @@ on)
         ;;
     esac
     mkdir -p /etc/wildos
-    rm -f "$PTRACE.wildos-old"
-    [ -e "$PTRACE" ] && cp -p "$PTRACE" "$PTRACE.wildos-old"
+    if [ "$image" = no ]; then
+        rm -f "$PTRACE.wildos-old"
+        [ -e "$PTRACE" ] && cp -p "$PTRACE" "$PTRACE.wildos-old"
+    fi
     # Sorts after 40_kernel_hardening.cfg, so it edits what that file added,
     # whatever an update of it changes around these two options.
     dropin
@@ -224,6 +233,12 @@ abi.vsyscall32 = 1
 -kernel.split_lock_mitigate = 0
 EOF
     ptrace_own
+    if [ "$image" = yes ]; then
+        # Calamares builds the target GRUB menu and initramfs later.
+        echo on > "$CHOICE"
+        devices
+        exit 0
+    fi
     # The menu first, before the minutes the start-up images take, and the
     # choice only once it is done: a Settings window closed or a restart in
     # the middle leaves either a menu that starts 32-bit apps or the switch

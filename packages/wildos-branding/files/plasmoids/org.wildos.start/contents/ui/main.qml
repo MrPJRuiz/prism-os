@@ -229,7 +229,7 @@ PlasmoidItem {
         onTriggered: start.checkUpdateWaiting()
     }
 
-    onExpandedChanged: if (expanded) checkUpdateWaiting()
+    onExpandedChanged: if (start.expanded) checkUpdateWaiting()
 
     // Plain Shut down and Restart stay Plasma's; with an update waiting the
     // helper also tells an update prepared for start-up which to do.
@@ -286,7 +286,7 @@ PlasmoidItem {
     // Settings ships with Wild OS; if it has gone, say so rather than open
     // KDE's own settings, which Wild OS never shows.
     function settingsMissing(): void {
-        executable.connectSource("notify-send -a 'Wild OS' -i preferences-system " + Helpers.shellQuote(qsTr("Settings is missing"))
+        executable.connectSource("notify-send -a 'Prism OS' -i preferences-system " + Helpers.shellQuote(qsTr("Settings is missing"))
             + " " + Helpers.shellQuote(qsTr("Reinstall it from the Store to change this.")));
         start.close();
     }

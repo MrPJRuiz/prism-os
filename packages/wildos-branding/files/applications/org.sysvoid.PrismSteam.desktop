@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Steam
+Comment=Play games or set up Steam on Prism OS
+Exec=/usr/libexec/wildos/prism-steam
+Icon=applications-games
+Categories=Game;
+StartupWMClass=Steam
+Keywords=Steam;Proton;Gaming;

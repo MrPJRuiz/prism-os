@@ -50,9 +50,9 @@ BUILD_THREADS=$(( mem_kib / 1572864 ))
 [ "$BUILD_THREADS" -lt 2 ] && BUILD_THREADS=2
 OUT=/out
 SUITE=trixie
-VOLID=WILDOS
+VOLID=PRISMOS
 VERSION=$(sed -n '1s/.*(\(.*\)).*/\1/p' "$SRC/packages/wildos-base/debian/changelog")
-ISO_NAME="wildos-${VERSION}-amd64.iso"
+ISO_NAME="prism-os-${VERSION}-amd64.iso"
 KICKSECURE_KEY=/usr/share/keyrings/kicksecure-derivative.asc
 
 log() { printf '\n==> [%s] %s\n' "$(date +%T)" "$*"; }
@@ -107,7 +107,7 @@ echo "${WILDOS_ONLY:-every package} from ${WILDOS_CHECKOUT:-a checkout}, since $
 # deleted worktrees can be found and removed.
 [ -n "${WILDOS_CHECKOUT:-}" ] && echo "$WILDOS_CHECKOUT" > "$WORK/.checkout"
 
-log "Wild OS $VERSION"
+log "Prism OS by sysVoid $VERSION"
 rm -rf "$WORK/pkgsrc" "$WORK/repo" "$WORK/rootfs" "$WORK/iso"
 mkdir -p "$WORK/pkgsrc" "$WORK/repo" "$WORK/iso" "$CACHE" "$OUT"
 
@@ -117,6 +117,9 @@ cp -r "$SRC/packages/." "$WORK/pkgsrc/"
 # their sizes and formats from it.
 rm -rf "$WORK/pkgsrc/wildos-branding/branding"
 cp -r "$SRC/branding" "$WORK/pkgsrc/wildos-branding/branding"
+cp -r "$SRC/assets/backgrounds/prism-city" "$WORK/pkgsrc/wildos-branding/branding/"
+cp "$SRC/assets/artwork/prism-blue-sky.png" "$WORK/pkgsrc/wildos-branding/branding/"
+cp -r "$SRC/boot/prism" "$WORK/pkgsrc/wildos-branding/branding/"
 # Remote is built on Windows mode's Remote Desktop engine. Its own copy
 # makes its build stand alone and changes the package's hash whenever the
 # engine changes, so an incremental build rebuilds it too.

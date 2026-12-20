@@ -22,14 +22,14 @@ once="${XDG_RUNTIME_DIR:-/tmp}/wildos-installer-opened"
 # alone in KWin, with the installed PC's keyboard layout, and never the
 # desktop.
 if [ "$mode" = recovery ] && [ -x /usr/libexec/wildos/recovery-session ]; then
-    layout=gb
+    layout=us
     for keyboard in /run/initramfs/live/@/etc/default/keyboard /run/initramfs/live/etc/default/keyboard; do
         if [ -r "$keyboard" ]; then
             layout=$(sed -n 's/^XKBLAYOUT="\{0,1\}\([^",]*\).*/\1/p' "$keyboard" | head -n 1)
             break
         fi
     done
-    layout=${layout:-gb}
+    layout=${layout:-us}
     layouts=$layout
     if [ "$layout" != us ]; then layouts="$layout,us"; fi
     mkdir -p "$HOME/.config"

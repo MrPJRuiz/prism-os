@@ -674,7 +674,7 @@ void NetworkSettings::setKillSwitch(bool on)
         if (code == 126 || code == 127) {
             Q_EMIT failed(tr("The kill switch was not changed"), tr("The password was not given."));
         } else if (code != 0) {
-            Q_EMIT failed(tr("The kill switch was not changed"), tr("Wild OS could not change it. Try again."));
+            Q_EMIT failed(tr("The kill switch was not changed"), tr("Prism OS could not change it. Try again."));
         }
         // Whatever happened, the switch shows the file again.
         Q_EMIT killSwitchChanged();
@@ -741,7 +741,7 @@ void NetworkSettings::addWireGuard(const QVariantMap &details)
     QTemporaryDir dir;
     QFile file(dir.filePath(QStringLiteral("typed.conf")));
     if (!dir.isValid() || !file.open(QIODevice::WriteOnly)) {
-        Q_EMIT failed(tr("The VPN was not added"), tr("Wild OS could not write its details down. Try again."));
+        Q_EMIT failed(tr("The VPN was not added"), tr("Prism OS could not write its details down. Try again."));
         return;
     }
     file.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner);

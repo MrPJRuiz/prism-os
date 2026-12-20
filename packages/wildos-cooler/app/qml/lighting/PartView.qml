@@ -207,8 +207,8 @@ Column {
         iconName: "eye"
         title: qsTr("Seen, not controlled")
         text: view.part.why === "bus"
-            ? qsTr("Wild OS can see this part is here, but it does not control its lights. They are reached over a connection inside the PC where a wrong message can damage hardware, so Cooler never uses it and leaves these lights exactly as they are.")
-            : qsTr("Wild OS can see this part is here, but it has no safe way to set its lights, so Cooler leaves them exactly as they are.")
+            ? qsTr("Prism OS can see this part is here, but it does not control its lights. They are reached over a connection inside the PC where a wrong message can damage hardware, so Cooler never uses it and leaves these lights exactly as they are.")
+            : qsTr("Prism OS can see this part is here, but it has no safe way to set its lights, so Cooler leaves them exactly as they are.")
     }
 
     SyncCard {

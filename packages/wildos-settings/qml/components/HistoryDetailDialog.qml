@@ -29,7 +29,7 @@ RecoveryDialog {
     Repeater {
         model: [
             { heading: qsTr("What happened"), text: dialog.words.happened || "" },
-            { heading: qsTr("What Wild OS did"), text: dialog.words.did || "" },
+            { heading: qsTr("What Prism OS did"), text: dialog.words.did || "" },
             { heading: qsTr("What you can do"), text: dialog.words.todo || "" }
         ]
 

@@ -34,7 +34,7 @@ ProtectPage {
     readonly property var place: places.find(p => p.key === vendorKey) || null
 
     heading: qsTr("Turn on Secure Boot")
-    intro: qsTr("Makes sure only Wild OS's own start-up files can run, so nobody can quietly swap them while you're away.")
+    intro: qsTr("Makes sure only Prism OS's own start-up files can run, so nobody can quietly swap them while you're away.")
     skipStep: on ? "" : "secure-boot"
     primaryText: on || !uefi ? qsTr("Continue") : qsTr("I've switched it on")
     primaryBusy: checking.running
@@ -123,7 +123,7 @@ ProtectPage {
 
                     ProtectCheckLine {
                         Layout.fillWidth: true
-                        text: qsTr("Wild OS start-up files are signed")
+                        text: qsTr("Prism OS start-up files are signed")
                         kind: "ready"
                         statusText: qsTr("Done")
                     }
@@ -133,7 +133,7 @@ ProtectPage {
                     ProtectCheckLine {
                         visible: page.nvidia
                         Layout.fillWidth: true
-                        text: qsTr("Wild OS key added to this PC's firmware list")
+                        text: qsTr("Prism OS key added to this PC's firmware list")
                         kind: "todo"
                         statusText: qsTr("To do")
                     }
@@ -258,7 +258,7 @@ ProtectPage {
             Layout.alignment: Qt.AlignTop
             protects: [
                 qsTr("Someone changing the start-up files while the PC is out of your sight, so the next time you type your password, they get a copy of it"),
-                qsTr("Malware that hides below Wild OS and loads before it")
+                qsTr("Malware that hides below Prism OS and loads before it")
             ]
             how: qsTr("When the PC starts, the firmware checks every start-up file carries a trusted signature before running it. A changed file has no valid signature, so it never runs. It also lets the security chip check start-up later in this set-up.")
             limit: qsTr("Rare and targeted, but it's the one attack that beats a strong password. Without Secure Boot, the TPM step later is not offered.")

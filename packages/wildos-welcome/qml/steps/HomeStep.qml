@@ -40,7 +40,7 @@ StepPage {
 
             Repeater {
                 model: [
-                    { layout: 0, name: qsTr("Centred"), hint: qsTr("Like Windows 11") },
+                    { layout: 0, name: qsTr("Centered"), hint: qsTr("Like Windows 11") },
                     { layout: 1, name: qsTr("Left-aligned"), hint: qsTr("Like Windows 10") }
                 ]
 
@@ -74,7 +74,7 @@ StepPage {
         UI.Label {
             Layout.fillWidth: true
             visible: !Setup.taskbarLayoutKnown
-            text: qsTr("Wild OS couldn't reach the taskbar, so its layout can't be changed right now. You can change it later in Settings > Personalisation > Taskbar.")
+            text: qsTr("Prism OS couldn't reach the taskbar, so its layout can't be changed right now. You can change it later in Settings > Personalisation > Taskbar.")
             size: 12
             color: UI.Style.inkMuted
             wrapMode: Text.WordWrap
@@ -185,7 +185,7 @@ StepPage {
         spacing: 10
 
         UI.Label {
-            text: qsTr("Accent colour")
+            text: qsTr("Accent color")
             size: 14
             font.weight: UI.Style.weightSemiBold
             Accessible.role: Accessible.Heading
@@ -194,7 +194,7 @@ StepPage {
         Row {
             spacing: 12
             Accessible.role: Accessible.Grouping
-            Accessible.name: qsTr("Accent colour")
+            Accessible.name: qsTr("Accent color")
 
             Repeater {
                 model: UI.Style.accents

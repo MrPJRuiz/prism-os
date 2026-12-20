@@ -31,7 +31,7 @@ mok=$work/debs/usr/lib/shim/mmx64.efi.signed
 grub=$work/debs/usr/lib/grub/x86_64-efi-signed/gcdx64.efi.signed
 
 mkdir -p "$tree/.disk"
-echo "Wild OS live" > "$tree/.disk/info"
+echo "Prism OS by sysVoid live" > "$tree/.disk/info"
 
 # The EFI system partition image the firmware boots from.
 efi_dir=$tree/boot/grub
@@ -56,9 +56,9 @@ cp "$mok" "$tree/EFI/boot/mmx64.efi"
 # Legacy BIOS: a GRUB core for CD booting plus its modules, and the console
 # font UEFI GRUB carries inside its signed image.
 mkdir -p "$tree/boot/grub/i386-pc" "$tree/boot/grub/fonts"
-cp /usr/lib/grub/i386-pc/*.mod /usr/lib/grub/i386-pc/*.lst "$tree/boot/grub/i386-pc/"
-cp /usr/share/grub/unicode.pf2 "$tree/boot/grub/fonts/"
-grub-mkimage -O i386-pc-eltorito -p /boot/grub -o "$tree/boot/grub/i386-pc/eltorito.img" \
+cp "${GRUB_ROOT:-}"/usr/lib/grub/i386-pc/*.mod "${GRUB_ROOT:-}"/usr/lib/grub/i386-pc/*.lst "$tree/boot/grub/i386-pc/"
+cp "${GRUB_ROOT:-}"/usr/share/grub/unicode.pf2 "$tree/boot/grub/fonts/"
+"${GRUB_ROOT:-}"/usr/bin/grub-mkimage -d "${GRUB_ROOT:-}"/usr/lib/grub/i386-pc -O i386-pc-eltorito -p /boot/grub -o "$tree/boot/grub/i386-pc/eltorito.img" \
     biosdisk iso9660 normal search search_label configfile gfxterm gfxmenu \
     all_video png font echo test halt
 
@@ -89,7 +89,7 @@ fi
 xorriso -as mkisofs -o "$out" -V "$volid" -iso-level 3 -r -J \
     -partition_offset 16 \
     -b boot/grub/i386-pc/eltorito.img -no-emul-boot -boot-load-size 4 -boot-info-table \
-    --grub2-boot-info --grub2-mbr /usr/lib/grub/i386-pc/boot_hybrid.img \
+    --grub2-boot-info --grub2-mbr "${GRUB_ROOT:-}"/usr/lib/grub/i386-pc/boot_hybrid.img \
     -eltorito-alt-boot -e boot/grub/efi.img -no-emul-boot \
     -append_partition 2 0xef "$efi_img" -appended_part_as_gpt \
     "$tree" 2>&1 | grep -vE "^xorriso : (UPDATE|NOTE)" || true

@@ -14,7 +14,7 @@ PageFlick {
 
     PageTitle {
         title: qsTr("Windows apps")
-        subtitle: qsTr("For the programs nothing here replaces, Wild OS can run the Windows version.")
+        subtitle: qsTr("For the programs nothing here replaces, Prism OS can run the Windows version.")
     }
 
     ColumnLayout {

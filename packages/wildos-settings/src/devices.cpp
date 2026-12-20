@@ -726,7 +726,7 @@ QVariantList scanAll(const QJsonObject &root, bool rootAnswered)
             d.driver = QStringLiteral("libfprint");
             if (fprint.unsupported.contains(id)) {
                 d.state = QStringLiteral("attention");
-                d.problem = QCoreApplication::translate("Devices", "Wild OS has no driver for this reader yet.");
+                d.problem = QCoreApplication::translate("Devices", "Prism OS has no driver for this reader yet.");
                 d.badge = QCoreApplication::translate("Devices", "Needs a driver");
                 d.action = QStringLiteral("report");
                 d.actionLabel = QCoreApplication::translate("Devices", "Report it");
@@ -1245,7 +1245,7 @@ QVariantList scanAll(const QJsonObject &root, bool rootAnswered)
                 d.action = QStringLiteral("restart");
                 d.actionLabel = QCoreApplication::translate("Devices", "Restart now");
             } else if (!QFile::exists(QStringLiteral("/var/lib/dpkg/info/wildos-facetimehd-dkms.list"))) {
-                d.problem = QCoreApplication::translate("Devices", "Linux has no driver for it. Wild OS can download one, with the camera's own software from Apple.");
+                d.problem = QCoreApplication::translate("Devices", "Linux has no driver for it. Prism OS can download one, with the camera's own software from Apple.");
                 d.action = QStringLiteral("cameradriver");
                 d.actionLabel = QCoreApplication::translate("Devices", "Install the driver");
             } else {
@@ -1291,7 +1291,7 @@ QVariantList scanAll(const QJsonObject &root, bool rootAnswered)
                 d.line = QCoreApplication::translate("Devices", "Switched off for security");
                 d.badge = QCoreApplication::translate("Devices", "Off");
                 d.extra << QVariantMap{{QStringLiteral("label"), QCoreApplication::translate("Devices", "Why it's off")},
-                                       {QStringLiteral("value"), QCoreApplication::translate("Devices", "Wild OS keeps its driver, %1, switched off: it is rarely needed and has been used to attack PCs.").arg(security)}};
+                                       {QStringLiteral("value"), QCoreApplication::translate("Devices", "Prism OS keeps its driver, %1, switched off: it is rarely needed and has been used to attack PCs.").arg(security)}};
                 if (security == QLatin1String("thunderbolt")) {
                     d.extra << QVariantMap{{QStringLiteral("label"), QCoreApplication::translate("Devices", "To turn it on")},
                                            {QStringLiteral("value"), QCoreApplication::translate("Devices", "Use the Thunderbolt and USB4 switch in Bluetooth and devices > Thunderbolt.")}};
@@ -1314,9 +1314,9 @@ QVariantList scanAll(const QJsonObject &root, bool rootAnswered)
                     d.problem = d.kind == QLatin1String("graphics") ? QCoreApplication::translate("Devices", "No driver is running it, so the screen runs on a basic stand-in.")
                                                                     : QCoreApplication::translate("Devices", "No driver is running it.");
                 } else if (d.kind == QLatin1String("graphics")) {
-                    d.problem = QCoreApplication::translate("Devices", "Wild OS has no driver for it, so the screen runs on a basic stand-in.");
+                    d.problem = QCoreApplication::translate("Devices", "Prism OS has no driver for it, so the screen runs on a basic stand-in.");
                 } else {
-                    d.problem = QCoreApplication::translate("Devices", "Wild OS has no driver for it yet.");
+                    d.problem = QCoreApplication::translate("Devices", "Prism OS has no driver for it yet.");
                 }
             }
         } else if (d.functionMissing) {

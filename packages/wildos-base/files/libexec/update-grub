@@ -1,9 +1,9 @@
 #!/bin/sh
-# update-grub for Wild OS, in place of Debian's, which wildos-base diverts to
+# update-grub for Prism OS, in place of Debian's, which wildos-base diverts to
 # /usr/sbin/update-grub.debian.
 #
 # Debian's grub-mkconfig writes grub.cfg.new and then copies it over
-# grub.cfg in place. Wild OS runs it from many places: each Wild OS package
+# grub.cfg in place. Prism OS runs it from many places: each Prism OS package
 # during an update, the restore point tidy after it, the driver check, the
 # reset copy, Settings. Two runs at once share grub.cfg.new, and the first
 # to finish copies the other's half-written file over grub.cfg: a menu with
@@ -40,19 +40,19 @@ starts_linux() {
 esp_tail() {
     # shellcheck disable=SC2016 # $prefix is GRUB's, not the shell's
     echo 'configfile $prefix/grub.cfg.wildos-prev'
-    echo '# Wild OS: reached only when neither menu above started anything.'
+    echo '# Prism OS: reached only when neither menu above started anything.'
     echo 'set timeout_style=menu'
     echo 'set timeout=-1'
-    echo "menuentry 'Wild OS start-up menu' --unrestricted {"
+    echo "menuentry 'Prism OS start-up menu' --unrestricted {"
     # shellcheck disable=SC2016
     printf '\t%s\n' 'configfile $prefix/grub.cfg'
     echo "}"
-    echo "menuentry 'Wild OS start-up menu (before the last change)' --unrestricted {"
+    echo "menuentry 'Prism OS start-up menu (before the last change)' --unrestricted {"
     # shellcheck disable=SC2016
     printf '\t%s\n' 'configfile $prefix/grub.cfg.wildos-prev'
     echo "}"
     # The first entry's own kernel and initramfs lines, from the menu just
-    # written: the same start of Wild OS, without the menu around it.
+    # written: the same start of Prism OS, without the menu around it.
     awk '
         /^menuentry / { n++ }
         n == 1 && /^[[:space:]]*(linux|initrd)[[:space:]]/ { sub(/^[[:space:]]+/, ""); print }
@@ -61,7 +61,7 @@ esp_tail() {
         lines=$(cat)
         case "$lines" in
         *linux*initrd*)
-            echo "menuentry 'Wild OS (start directly)' --unrestricted {"
+            echo "menuentry 'Prism OS (start directly)' --unrestricted {"
             printf '%s\n' "$lines" | sed 's/^/\t/'
             echo "}"
             ;;

@@ -651,7 +651,7 @@ void Agent::onCompleted(bool gained)
         // failed, not the person. Started again a few times, then left for
         // the next Yes, with any password already typed kept for it.
         ++m_brokenRuns;
-        m_error = !m_sessionMessage.isEmpty() ? m_sessionMessage : tr("Wild OS couldn't check passwords just now. Select Yes to try again.");
+        m_error = !m_sessionMessage.isEmpty() ? m_sessionMessage : tr("Prism OS couldn't check passwords just now. Select Yes to try again.");
         dropSession();
         if (m_brokenRuns < brokenRunsBeforeStop) {
             const int serial = m_serial;
@@ -687,7 +687,7 @@ void Agent::onCompleted(bool gained)
         } else if (m_quickFailures >= 2) {
             m_error = tr("This request can't be approved any more, whatever the password. Select No, then try again in the app that asked.");
         } else {
-            m_error = tr("Wild OS couldn't check that password, so it wasn't counted as wrong. Try again.");
+            m_error = tr("Prism OS couldn't check that password, so it wasn't counted as wrong. Try again.");
         }
         Q_EMIT stateChanged();
         startSession();

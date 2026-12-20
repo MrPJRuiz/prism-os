@@ -7,12 +7,32 @@
 */
 
 import QtQuick
+import QtCore as Core
+import "PrismScene.js" as Prism
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.wallpapers.image as Wallpaper
 import org.kde.plasma.plasmoid
 
 WallpaperItem {
     id: root
+    readonly property bool prismActive: root.pluginName === "org.kde.image"
+        && /^(file:\/\/)?\/usr\/share\/wallpapers\/WildOS\/?$/.test(String(root.configuration.Image))
+    property string prismImage: ""
+    Core.Settings {
+        id: reports
+        location: Core.StandardPaths.writableLocation(Core.StandardPaths.GenericCacheLocation) + "/prism-weather.ini"
+    }
+    Timer {
+        interval: 60000
+        running: root.prismActive
+        repeat: true
+        triggeredOnStart: true
+        onTriggered: {
+            reports.sync();
+            const file = Prism.scene(Date.now(), [reports.value("topbar", ""), reports.value("widget", "")]);
+            root.prismImage = "file:///usr/share/wallpapers/PrismCity/" + file;
+        }
+    }
 
     // Wild OS: the window's real scale, made here rather than declared so
     // the wallpaper still loads, at Plasma's size, if the running shell
@@ -87,7 +107,7 @@ WallpaperItem {
             if (root.configuration.PreviewImage !== "null") {
                 return root.configuration.PreviewImage;
             }
-            return root.configuration.Image;
+            return root.prismActive && root.prismImage ? root.prismImage : root.configuration.Image;
         }
         // Wild OS: sized with the window's real scale. Screen.devicePixelRatio
         // is the whole-number Wayland scale (3 at 225%), which made the

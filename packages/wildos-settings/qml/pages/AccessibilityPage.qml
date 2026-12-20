@@ -296,7 +296,7 @@ PageScroll {
 
                     UI.SettingRow {
                         title: qsTr("Stronger text on glass")
-                        description: qsTr("Solid backing and brighter text on the taskbar, Start, flyouts and Wild OS apps")
+                        description: qsTr("Solid backing and brighter text on the taskbar, Start, flyouts and Prism OS apps")
                         status: page.onOff(Accessibility.strongerText)
 
                         UI.Toggle {

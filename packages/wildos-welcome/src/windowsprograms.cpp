@@ -372,19 +372,19 @@ void WindowsPrograms::classify(const Scan &scan)
             // what is installed instead, so it stays.
             QString native = theirs.value(QStringLiteral("native")).toString();
             if (native.startsWith(theirs.value(QStringLiteral("name")).toString() + QStringLiteral(" has a Wild OS version"))) {
-                native = QCoreApplication::translate("WindowsPrograms", "Its Wild OS version, from the Store");
+                native = QCoreApplication::translate("WindowsPrograms", "Its Prism OS version, from the Store");
             }
             if (storeAppInstalled(storeId)) {
-                set(QStringLiteral("desktop"), QString(), native.isEmpty() ? QCoreApplication::translate("WindowsPrograms", "Already on Wild OS") : native);
+                set(QStringLiteral("desktop"), QString(), native.isEmpty() ? QCoreApplication::translate("WindowsPrograms", "Already on Prism OS") : native);
             } else {
                 set(QStringLiteral("desktop"), QStringLiteral("store"), native);
             }
         } else if (runs == QLatin1String("no")) {
             set(QStringLiteral("unsupported"), QString(), theirs.value(QStringLiteral("reason")).toString());
         } else if (runs == QLatin1String("well") || runs == QLatin1String("some")) {
-            set(QStringLiteral("desktop"), QString(), QCoreApplication::translate("WindowsPrograms", "Open its Windows installer on Wild OS to set it up"));
+            set(QStringLiteral("desktop"), QString(), QCoreApplication::translate("WindowsPrograms", "Open its Windows installer on Prism OS to set it up"));
         } else {
-            set(QStringLiteral("unknown"), QString(), size.isEmpty() ? QCoreApplication::translate("WindowsPrograms", "Wild OS hasn't tried this one yet") : QCoreApplication::translate("WindowsPrograms", "%1 · Wild OS hasn't tried this one yet").arg(size));
+            set(QStringLiteral("unknown"), QString(), size.isEmpty() ? QCoreApplication::translate("WindowsPrograms", "Prism OS hasn't tried this one yet") : QCoreApplication::translate("WindowsPrograms", "%1 · Prism OS hasn't tried this one yet").arg(size));
         }
         rows << row;
     }
@@ -474,7 +474,7 @@ void WindowsPrograms::checkLicence()
                            .arg(m_product.isEmpty() ? QStringLiteral("Windows") : m_product, m_productKeyEnd));
         } else {
             setLicence(QStringLiteral("none"),
-                       QCoreApplication::translate("WindowsPrograms", "Windows mode needs a Windows licence, and Wild OS didn't find one in this computer or on its Windows drive. "
+                       QCoreApplication::translate("WindowsPrograms", "Windows mode needs a Windows licence, and Prism OS didn't find one in this computer or on its Windows drive. "
                                       "Nothing was set up."));
         }
     };

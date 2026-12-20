@@ -193,7 +193,7 @@ PageScroll {
     property string startIcon: "wildos-start"
     readonly property var startIcons: [
         { icon: "wildos-start", title: qsTr("App grid") },
-        { icon: "wildos-start-logo", title: qsTr("Wild OS logo") }
+        { icon: "wildos-start-logo", title: qsTr("Prism OS logo") }
     ]
     readonly property string startScript:
         "var s = []; panels().forEach(function (p) { s = s.concat(p.widgets('org.wildos.start')); });"

@@ -504,7 +504,7 @@ QString SetupService::CreateAccount(const QString &realName, const QString &pass
         return {};
     }
     if (!groupExists(QStringLiteral("console"))) {
-        refuse(QStringLiteral("Broken"), QStringLiteral("Wild OS is missing the console group, so a new account could not sign in."));
+        refuse(QStringLiteral("Broken"), QStringLiteral("Prism OS is missing the console group, so a new account could not sign in."));
         return {};
     }
 
@@ -512,7 +512,7 @@ QString SetupService::CreateAccount(const QString &realName, const QString &pass
 
     const QString userName = userNameFor(name);
     if (!writeAtomically(stateFile, userName.toUtf8() + '\n', 0600)) {
-        refuse(QStringLiteral("Failed"), QStringLiteral("Wild OS could not save its progress. The disk may be full."));
+        refuse(QStringLiteral("Failed"), QStringLiteral("Prism OS could not save its progress. The disk may be full."));
         return {};
     }
 
@@ -634,7 +634,7 @@ void SetupService::Finish(const QString &plan)
     // Steps 4 to 7 were chosen before the account could sign in; its own
     // welcome applies them, as itself, the first time it does.
     if (!plan.isEmpty() && !writePlan(pw, plan.toUtf8())) {
-        refuse(QStringLiteral("Failed"), QStringLiteral("Wild OS could not save your choices. The disk may be full."));
+        refuse(QStringLiteral("Failed"), QStringLiteral("Prism OS could not save your choices. The disk may be full."));
         return;
     }
 
@@ -642,7 +642,7 @@ void SetupService::Finish(const QString &plan)
     // file already does that, every time.
     if (!namesUser(autoLoginConf, userName)
         && !writeAtomically(firstSignIn, autoLoginFile(userName, "Written by Wild OS setup for the first sign-in only. Removed once it has happened."), 0644)) {
-        refuse(QStringLiteral("Failed"), QStringLiteral("Wild OS could not sign you in. Restart the computer to try again."));
+        refuse(QStringLiteral("Failed"), QStringLiteral("Prism OS could not sign you in. Restart the computer to try again."));
         return;
     }
     removeDurably(setupConf);
@@ -703,7 +703,7 @@ bool SetupService::SetLocale(const QString &language, const QString &formats)
         return refuse(QStringLiteral("NotAllowed"), QStringLiteral("Only the setup screen can change the language here."));
     }
     if (!supportedLocale(language) || !supportedLocale(formats)) {
-        return refuse(QStringLiteral("InvalidLocale"), QStringLiteral("Wild OS doesn't have that language or region."));
+        return refuse(QStringLiteral("InvalidLocale"), QStringLiteral("Prism OS doesn't have that language or region."));
     }
 
     // locale.gen lists every locale the computer can use; locale-gen makes
@@ -735,7 +735,7 @@ bool SetupService::SetLocale(const QString &language, const QString &formats)
     const Result made = run(QStringLiteral("locale-gen"), {});
     if (made.code != 0) {
         qWarning("locale-gen failed: %s", qPrintable(made.error));
-        return refuse(QStringLiteral("Failed"), QStringLiteral("Wild OS could not prepare that language."));
+        return refuse(QStringLiteral("Failed"), QStringLiteral("Prism OS could not prepare that language."));
     }
 
     // The formats are written even when they are the language's: without

@@ -4,11 +4,11 @@
 
     SPDX-License-Identifier: GPL-2.0-or-later
 
-    Wild OS fork of the Plasma 6.3.6 task manager (org.kde.plasma.taskmanager).
+    Prism OS fork of the Plasma 6.3.6 task manager (org.kde.plasma.taskmanager).
     The task models and backend are Plasma's own C++ (org.kde.taskmanager and
     org.kde.plasma.private.taskmanager); the buttons, launch feedback, the
-    right-click menu and the window previews are redrawn to the Wild OS
-    Taskbar design, and the options Wild OS never shows (text labels,
+    right-click menu and the window previews are redrawn to the Prism OS
+    Taskbar design, and the options Prism OS never shows (text labels,
     stripes, tooltips, activities) are gone.
 */
 
@@ -906,7 +906,7 @@ PlasmoidItem {
 
     function showMenu(task: Item, fromKeyboard: bool): void {
         if (menuComponent.status !== Component.Ready) {
-            console.warn("Wild OS taskbar menu:", menuComponent.errorString());
+            console.warn("Prism OS taskbar menu:", menuComponent.errorString());
             return;
         }
         const menu = menuComponent.createObject(task, {
@@ -928,7 +928,7 @@ PlasmoidItem {
 
     function showWindowMenu(task: Item, winId: string, title: string, icon: var, fromKeyboard: bool): void {
         if (windowMenuComponent.status !== Component.Ready) {
-            console.warn("Wild OS taskbar window menu:", windowMenuComponent.errorString());
+            console.warn("Prism OS taskbar window menu:", windowMenuComponent.errorString());
             return;
         }
         const menu = windowMenuComponent.createObject(task, {

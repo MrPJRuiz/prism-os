@@ -123,13 +123,13 @@ PageScroll {
     // apps by their own names, everything else by the part of the system it
     // belongs to, as Windows Update words its entries.
     readonly property var groupNames: ({
-        "wildos": "Wild OS", "core": qsTr("Core system"), "browser": qsTr("Web browser"), "desktop": qsTr("Desktop and graphics"),
+        "wildos": "Prism OS", "core": qsTr("Core system"), "browser": qsTr("Web browser"), "desktop": qsTr("Desktop and graphics"),
         "library": qsTr("System libraries"), "other": qsTr("System tools")
     })
 
     function groupTitle(group, security) {
         switch (group) {
-        case "wildos": return qsTr("Wild OS update");
+        case "wildos": return qsTr("Prism OS update");
         case "core": return security ? qsTr("Core system security fixes") : qsTr("Core system updates");
         case "browser": return security ? qsTr("Security fixes for the browser") : qsTr("Browser update");
         case "desktop": return security ? qsTr("Desktop security fixes") : qsTr("Desktop updates");
@@ -192,7 +192,7 @@ PageScroll {
                 return qsTr("Updates that did not finish");
             }
             if (groups.some(g => g.group === "wildos")) {
-                return entry.build > 0 ? qsTr("Wild OS build %1").arg(entry.build) : qsTr("Wild OS update");
+                return entry.build > 0 ? qsTr("Prism OS build %1").arg(entry.build) : qsTr("Prism OS update");
             }
             if (groups.length === 1) {
                 return groups[0].group === "app" ? qsTr("Update to %1").arg(groups[0].app) : groupTitle(groups[0].group, false);
@@ -290,7 +290,7 @@ PageScroll {
                     : (Updates.count === 1 ? qsTr("1 update is ready to install") : qsTr("%1 updates are ready to install").arg(Updates.count));
             case "installed": return Updates.restartNeeded ? qsTr("Restart to finish updating") : qsTr("Updates installed");
             case "uptodate": return unchecked ? qsTr("Not checked for updates yet") : qsTr("You're up to date");
-            case "error": return Updates.count > 0 && !Updates.checkFailed ? qsTr("The updates were not installed") : qsTr("Wild OS could not check for updates");
+            case "error": return Updates.count > 0 && !Updates.checkFailed ? qsTr("The updates were not installed") : qsTr("Prism OS could not check for updates");
             default: return Updates.available ? qsTr("Updates") : qsTr("Updates are not available");
             }
         }
@@ -302,7 +302,7 @@ PageScroll {
             case "checking":
                 if (Updates.clockWaiting)
                     return (Updates.clockBehind.length > 0 ? qsTr("The clock on this computer is at least %1 behind.").arg(Updates.clockBehind) + " " : "")
-                        + qsTr("Wild OS is setting it through Tor, which can take a few minutes after start-up, and checks again as soon as it has.");
+                        + qsTr("Prism OS is setting it through Tor, which can take a few minutes after start-up, and checks again as soon as it has.");
                 return Updates.waiting ? qsTr("Waiting for another install to finish first, such as the automatic security updates.")
                                        : qsTr("This can take a minute on a slow connection.");
             case "installing":
@@ -314,7 +314,7 @@ PageScroll {
                 return (Updates.securityCount > 0 ? qsTr("Install them now to stay protected.") + " " : "") + page.version + " " + page.lastChecked;
             case "installed":
                 return Updates.restartNeeded
-                    ? (page.restartAt.length > 0 ? qsTr("Wild OS will restart %1, as you chose.").arg(page.restartAt.charAt(0).toLowerCase() + page.restartAt.slice(1)) : qsTr("Some updates only take effect after a restart."))
+                    ? (page.restartAt.length > 0 ? qsTr("Prism OS will restart %1, as you chose.").arg(page.restartAt.charAt(0).toLowerCase() + page.restartAt.slice(1)) : qsTr("Some updates only take effect after a restart."))
                     : page.version + " " + page.lastChecked;
             case "error": return Updates.error;
             case "uptodate": return unchecked ? page.version + " " + qsTr("Check now to see what's new.") : page.version + " " + page.lastChecked;
@@ -447,7 +447,7 @@ PageScroll {
                         readonly property bool wildos: modelData.group === "wildos"
                         // A Wild OS package left over from an older build (one an
                         // update could not install) is not a new build to name.
-                        title: wildos && Updates.pendingBuild > Updates.installedBuild ? qsTr("Wild OS build %1").arg(Updates.pendingBuild)
+                        title: wildos && Updates.pendingBuild > Updates.installedBuild ? qsTr("Prism OS build %1").arg(Updates.pendingBuild)
                             : modelData.group === "app" ? modelData.app : page.groupTitle(modelData.group, modelData.security)
                         description: wildos && page.pendingSummary.length > 0 ? page.sentence(page.pendingSummary)
                             : modelData.group === "app" ? qsTr("App update") : (modelData.count === 1 ? qsTr("1 update") : qsTr("%1 updates").arg(modelData.count))
@@ -497,8 +497,8 @@ PageScroll {
 
             UI.SettingRow {
                 title: qsTr("Install updates automatically")
-                description: page.policy.autoInstall === true ? qsTr("Wild OS checks for updates every few hours and installs them in the background, at any time of day. Only the restart waits for you.")
-                    : qsTr("Wild OS finds updates and waits for you to install them.")
+                description: page.policy.autoInstall === true ? qsTr("Prism OS checks for updates every few hours and installs them in the background, at any time of day. Only the restart waits for you.")
+                    : qsTr("Prism OS finds updates and waits for you to install them.")
                 enabled: page.policy.available === true
                 status: page.policy.autoInstall === true ? qsTr("On") : qsTr("Off")
 
@@ -530,7 +530,7 @@ PageScroll {
 
             UI.SettingRow {
                 title: qsTr("When a restart is needed")
-                description: qsTr("Wild OS will never restart in the middle of your work")
+                description: qsTr("Prism OS will never restart in the middle of your work")
 
                 UI.ComboBox {
                     anchors.verticalCenter: parent.verticalCenter
@@ -551,12 +551,12 @@ PageScroll {
             UI.SettingRow {
                 title: qsTr("Active hours")
                 description: {
-                    const span = qsTr("Updates still install, but Wild OS won't restart for them between %1 and %2.").arg(page.hourText(page.activeStart)).arg(page.hourText(page.activeEnd));
+                    const span = qsTr("Updates still install, but Prism OS won't restart for them between %1 and %2.").arg(page.hourText(page.activeStart)).arg(page.hourText(page.activeEnd));
                     if (page.policy.activeAuto !== true) {
                         return span;
                     }
                     return page.policy.activeLearned === true ? span + " " + qsTr("Set from when you use this PC.")
-                        : span + " " + qsTr("These change once Wild OS learns when you use this PC.");
+                        : span + " " + qsTr("These change once Prism OS learns when you use this PC.");
                 }
                 enabled: page.scheduleAvailable
 
@@ -684,14 +684,14 @@ PageScroll {
                 UI.SettingRow {
                     visible: Updates.history.length > 0
                     title: qsTr("Update history")
-                    description: qsTr("Every update installed, Wild OS, apps and system parts, with versions")
+                    description: qsTr("Every update installed, Prism OS, apps and system parts, with versions")
                     chevron: true
                     onClicked: Navigator.open("updatehistory")
                 }
 
                 UI.SettingRow {
                     visible: WhatsNew.builds.length > 0
-                    title: qsTr("What's new in Wild OS")
+                    title: qsTr("What's new in Prism OS")
                     description: WhatsNew.builds.length > 0 ? qsTr("You have build %1. See what recent builds changed.").arg(Updates.installedBuild) : ""
                     chevron: true
                     onClicked: Navigator.open("whatsnew")

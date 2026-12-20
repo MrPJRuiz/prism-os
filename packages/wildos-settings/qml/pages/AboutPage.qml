@@ -142,7 +142,7 @@ PageScroll {
     Repeater {
         model: [
             { title: qsTr("Device specifications"), rows: page.deviceSpecs, licence: false },
-            { title: qsTr("Wild OS specifications"), rows: page.osSpecs, licence: true }
+            { title: qsTr("Prism OS by sysVoid"), rows: page.osSpecs, licence: true }
         ]
 
         ColumnLayout {
@@ -251,7 +251,7 @@ PageScroll {
 
                         UI.Label {
                             Layout.fillWidth: true
-                            text: qsTr("Wild OS is free and open source. You are free to use it, share it and change it under the terms of its licences.")
+                            text: qsTr("Prism OS is free and open source. You are free to use it, share it and change it under the terms of its licences.")
                             size: 12.5
                             color: UI.Style.inkMuted
                             wrapMode: Text.Wrap
@@ -346,7 +346,7 @@ PageScroll {
                     size: 20
                 }
                 title: qsTr("Get help")
-                description: qsTr("Guides for using and fixing Wild OS at help.wildos.io")
+                description: qsTr("Upstream Wild OS guides at help.wildos.io")
                 external: true
                 onClicked: Qt.openUrlExternally("https://help.wildos.io/")
             }
@@ -364,10 +364,10 @@ PageScroll {
 
             UI.SettingRow {
                 iconName: "globe"
-                title: qsTr("Wild OS website")
-                description: "wildos.io"
+                title: qsTr("Prism OS website")
+                description: "sysvoid.com"
                 external: true
-                onClicked: Qt.openUrlExternally("https://wildos.io/")
+                onClicked: Qt.openUrlExternally("https://sysvoid.com/")
             }
 
             UI.SettingRow {

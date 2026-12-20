@@ -1,4 +1,5 @@
 import QtQuick
+import QtCore as Core
 import org.kde.plasma.plasma5support as P5Support
 import org.kde.plasma.private.weather as Weather
 import WildOS.UI as UI
@@ -11,6 +12,25 @@ import org.wildos.edgewidgets
 // districts and wards) comes from Open-Meteo instead, in the same shape.
 Item {
     id: weather
+    // Share only a timestamp, weather icon and speed with the local wallpaper.
+    Core.Settings {
+        id: sceneCache
+        location: Core.StandardPaths.writableLocation(Core.StandardPaths.GenericCacheLocation) + "/prism-weather.ini"
+    }
+    onReportChanged: publishScene.restart()
+    onWeatherSourceChanged: publishScene.restart()
+    Timer {
+        id: publishScene
+        interval: 50
+        onTriggered: {
+            const r = weather.report;
+            const icon = r ? String(r["Condition Icon"] || "") : "";
+            if (weather.weatherSource && !/^weather-[a-z-]+$/.test(icon)) return;
+            sceneCache.setValue("widget", weather.weatherSource
+                ? [Date.now(), icon, Number(r["Wind Kmh"]) || 0].join("|") : "");
+            sceneCache.sync();
+        }
+    }
 
     property string weatherSource: ""
     // "c" or "f" from the widget's own setting; empty follows the measurement

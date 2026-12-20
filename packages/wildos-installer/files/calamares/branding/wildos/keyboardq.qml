@@ -67,8 +67,8 @@ WPage {
 
     function pickFromLanguage() {
         var conf = Global.value("localeConf");
-        var lang = conf && conf.LANG ? String(conf.LANG).split(".")[0] : "en_GB";
-        var candidates = [layoutFor[lang], lang.split("_")[1], lang.split("_")[0], "gb"];
+        var lang = conf && conf.LANG ? String(conf.LANG).split(".")[0] : "en_US";
+        var candidates = [layoutFor[lang], lang.split("_")[1], lang.split("_")[0], "us"];
         for (var i = 0; i < candidates.length; ++i) {
             var key = candidates[i] ? String(candidates[i]).toLowerCase() : "";
             for (var r = 0; key !== "" && r < layouts.rowCount(); ++r) {

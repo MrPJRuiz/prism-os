@@ -154,7 +154,7 @@ PlasmaCore.ToolTipArea {
             // (wildos-shell's org.wildos.unseendraw effect), and it opens
             // and closes without KWin's slide (#267).
             dialog.shownTitle = dialog.title;
-            dialog.title = "Wild OS unseen draw";
+            dialog.title = "Prism OS unseen draw";
             dialog.slides = dialog.animated;
             dialog.animated = false;
             root.warming = true;

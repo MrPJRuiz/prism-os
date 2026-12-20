@@ -91,7 +91,7 @@ PageScroll {
                 title: qsTr("Set time automatically")
                 // sdwdate asks onion sites through Tor, so none of them sees
                 // this computer's address, and no time server is asked.
-                description: page.throughTor ? qsTr("Wild OS keeps the clock right by asking several sites through Tor, so none of them sees your address")
+                description: page.throughTor ? qsTr("Prism OS keeps the clock right by asking several sites through Tor, so none of them sees your address")
                     : Clock.canAutomatic ? qsTr("Keeps the clock right using a time server on the internet")
                     : qsTr("No time service is installed, so the clock is set by hand")
                 enabled: Clock.canAutomatic && !page.throughTor

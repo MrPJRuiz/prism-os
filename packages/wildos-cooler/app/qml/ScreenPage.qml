@@ -363,7 +363,7 @@ Page {
                 contentItem: Column {
                     OptionRow {
                         iconName: "mark"
-                        title: qsTr("Show the Wild OS mark")
+                        title: qsTr("Show the Prism OS mark")
                         description: qsTr("A small W on the face")
 
                         UI.Toggle {

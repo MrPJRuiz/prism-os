@@ -40,7 +40,7 @@ Item {
     readonly property var stages: [
         { label: qsTr("Prepare disk"), doing: qsTr("Preparing the disk"),
           modules: ["partition"] },
-        { label: qsTr("Encryption"), doing: qsTr("Locking the disk with your password"),
+        { label: qsTr("Encryption"), doing: show.encrypted ? qsTr("Locking the disk with your password") : qsTr("Mounting the disk"),
           modules: ["wildosrecovery", "mount"] },
         { label: qsTr("System files"), doing: qsTr("Copying system files"),
           modules: ["unpackfs", "machineid", "removeuser", "fstab"] },
@@ -149,7 +149,7 @@ Item {
 
             Text {
                 Layout.fillWidth: true
-                text: qsTr("Installing Wild OS")
+                text: qsTr("Installing Prism OS")
                 color: UI.Style.ink
                 font.family: UI.Style.fontFamily
                 font.pixelSize: 28
@@ -324,8 +324,8 @@ Item {
                             icon: "M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6z M9 12l2 2 4-4"
                         },
                         {
-                            title: qsTr("Runs Windows apps"),
-                            body: qsTr("Double-click a Windows installer and Wild OS builds a sandbox for it."),
+                            title: qsTr("Ready for gaming"),
+                            body: qsTr("GameMode and 32-bit support are on. Open Steam to set up your games."),
                             icon: "M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M3 9h18"
                         },
                         show.keptWindows ? {

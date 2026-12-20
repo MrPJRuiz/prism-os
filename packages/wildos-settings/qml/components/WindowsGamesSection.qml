@@ -31,7 +31,7 @@ ColumnLayout {
             UI.SettingRow {
                 iconName: "games"
                 minHeight: 64
-                title: qsTr("Wild OS Proton")
+                title: qsTr("Prism OS Proton")
                 description: !WindowsGames.steamInstalled
                     ? qsTr("Install Steam from the Store and open it once first.")
                     : section.downloading
@@ -68,14 +68,14 @@ ColumnLayout {
                 title: qsTr("Use it for every Windows game")
                 description: WindowsGames.useByDefault && !WindowsGames.defaultApplied && WindowsGames.steamRunning
                     ? qsTr("Steam picks this up once you close it.")
-                    : qsTr("Steam runs every Windows game with Wild OS Proton unless you choose another in a game's Properties.")
+                    : qsTr("Steam runs every Windows game with Prism OS Proton unless you choose another in a game's Properties.")
                 status: useToggle.checked ? qsTr("On") : qsTr("Off")
 
                 UI.Toggle {
                     id: useToggle
                     anchors.verticalCenter: parent.verticalCenter
                     checked: WindowsGames.useByDefault
-                    Accessible.name: qsTr("Use Wild OS Proton for every Windows game")
+                    Accessible.name: qsTr("Use Prism OS Proton for every Windows game")
                     onToggled: WindowsGames.setUseByDefault(checked)
                 }
             }

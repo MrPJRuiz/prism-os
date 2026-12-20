@@ -761,7 +761,7 @@ void MailEngine::startAccount(const Account &account)
     const QString id = account.id;
     m_store.readPassword(id, [this, id](const QString &password) {
         if (password.isEmpty()) {
-            setProblem(id, QStringLiteral("password"), tr("Wild OS Mail needs your password again."));
+            setProblem(id, QStringLiteral("password"), tr("Prism OS Mail needs your password again."));
             return;
         }
         Session::instance().setPassword(id, password);

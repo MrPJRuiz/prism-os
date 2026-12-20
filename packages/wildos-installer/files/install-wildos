@@ -8,7 +8,7 @@ set -e
 # line (locale.LANG=). The installer speaks it, and picks the keyboard and
 # time zone from it.
 boot_lang=$(tr ' ' '\n' < /proc/cmdline | sed -n 's/^locale\.LANG=//p' | tail -n 1)
-lang=${boot_lang:-${LANG:-en_GB.UTF-8}}
+lang=${boot_lang:-${LANG:-en_US.UTF-8}}
 
 # Started with the session (install mode), XWayland may still be coming
 # up; give it a few seconds rather than failing and dropping to the desktop.

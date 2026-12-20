@@ -332,7 +332,7 @@ PageScroll {
 
             UI.Label {
                 Layout.fillWidth: true
-                text: qsTr("There is no registry to clean and nothing to defragment on Wild OS. This page is only about getting space back.")
+                text: qsTr("There is no registry to clean and nothing to defragment on Prism OS. This page is only about getting space back.")
                 size: 12.5
                 color: UI.Style.inkMuted
                 wrapMode: Text.Wrap

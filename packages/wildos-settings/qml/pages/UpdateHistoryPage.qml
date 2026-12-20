@@ -48,8 +48,8 @@ PageScroll {
     }
 
     readonly property var wildos: updates.filter(e => e.packages.some(isWildOs)).map(e => ({
-        title: !e.succeeded ? qsTr("Wild OS update that did not finish")
-            : e.build > 0 ? qsTr("Wild OS build %1").arg(e.build) : qsTr("Wild OS update"),
+        title: !e.succeeded ? qsTr("Prism OS update that did not finish")
+            : e.build > 0 ? qsTr("Prism OS build %1").arg(e.build) : qsTr("Prism OS update"),
         description: whenText(e),
         details: packageLines(e, e.packages.filter(isWildOs))
     }))
@@ -115,7 +115,7 @@ PageScroll {
 
     Repeater {
         model: [
-            { title: qsTr("Wild OS updates"), rows: page.wildos },
+            { title: qsTr("Prism OS updates"), rows: page.wildos },
             { title: qsTr("App updates"), rows: page.apps },
             { title: qsTr("Other updates"), rows: page.others }
         ]

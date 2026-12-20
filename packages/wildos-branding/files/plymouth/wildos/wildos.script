@@ -24,7 +24,7 @@
 # from the centre of the screen, and must stay in step with that script and
 # with BootHandoff.qml.
 
-INTRO_BG_R = 0; INTRO_BG_G = 0; INTRO_BG_B = 0;
+INTRO_BG_R = 0; INTRO_BG_G = 1 / 255; INTRO_BG_B = 23 / 255;
 UNLOCK_BG_R = 0; UNLOCK_BG_G = 0; UNLOCK_BG_B = 0;
 Window.SetBackgroundTopColor(INTRO_BG_R, INTRO_BG_G, INTRO_BG_B);
 Window.SetBackgroundBottomColor(INTRO_BG_R, INTRO_BG_G, INTRO_BG_B);
@@ -145,13 +145,13 @@ flash.SetOpacity(0);
 flash_size = -1;
 
 # The start-up animation's W, in the 240px logo box.
-fill = place("fill.png", -115, -180, 4);
-base_i = place("base-i.png", -135, -200, 5);
-stroke = place("", -115, -180, 6);
+fill = place("fill.png", -115, -220, 4);
+base_i = place("base-i.png", -135, -230, 5);
+stroke = place("", -115, -220, 6);
 stroke_k = -1;
-light_i = place("", -135, -200, 7);
+light_i = place("", -135, -230, 7);
 light_i_k = -1;
-spark = place("", 35, -195, 8);
+spark = place("", -25, -85, 8);
 spark_k = -1;
 word = place("", -150, 45, 9);
 word_k = -1;
@@ -171,11 +171,11 @@ for (i = 0; i < BULLET_MAX; i++)
 # The W after unlocking: the glide out of the tile, then its own loop.
 glide = place("", -85, -205, 22);
 glide_k = -1;
-fill_u = place("fill-u.png", -100, -85, 22);
-base_u = place("base-u.png", -100, -85, 23);
-light_u = place("", -100, -85, 24);
+fill_u = place("fill-u.png", -100, -95, 22);
+base_u = place("base-u.png", -100, -95, 23);
+light_u = place("", -100, -95, 24);
 light_u_k = -1;
-spark_u = place("spark-u.png", 40, -75, 25);
+spark_u = place("spark-u.png", -10, 20, 25);
 status_u = place("status-u.png", -100, 95, 25);
 
 # The screen often changes size during boot, when the graphics driver takes
@@ -221,6 +221,7 @@ submitted = 0;
 last_prompt = "";
 last_kind = "";
 typed = 0;
+question_active = 0;
 question_sprite = NULL;
 answer_sprite = NULL;
 # Set once the password has been entered: the time it was, on the splash
@@ -261,8 +262,8 @@ fun draw_flash(grow, glow) {
         flash.SetImage(flash_image.Scale(edge, edge));
         global.flash_size = edge;
     }
-    flash.SetX(cx + px(88.8) - Math.Int(edge / 2));
-    flash.SetY(cy + px(-139.2) - Math.Int(edge / 2));
+    flash.SetX(cx + px(33.6) - Math.Int(edge / 2));
+    flash.SetY(cy + px(-28) - Math.Int(edge / 2));
     flash.SetOpacity(glow);
 }
 
@@ -439,6 +440,27 @@ fun draw_after_unlock(a) {
     status_u.SetOpacity(0.75 * e);
 }
 
+# Cross-fade the four approved city scenes during normal startup.
+city_names[0] = "sunrise"; city_names[1] = "day";
+city_names[2] = "sunset"; city_names[3] = "night";
+for (i = 0; i < 4; i++) {
+    city[i] = place("", -140, -235, 4 + i);
+    city_image[i] = Image(city_names[i] + ".png");
+}
+city_scale = 0;
+fun draw_city(t, alpha) {
+    if (global.city_scale != global.s) {
+        for (j = 0; j < 4; j++)
+            city[j].SetImage(city_image[j].Scale(px(280), px(280)));
+        global.city_scale = global.s;
+    }
+    for (j = 0; j < 4; j++) {
+        fade = segment(t, j * 1.4, j * 1.4 + 0.55);
+        if (j < 3)
+            fade = fade * (1 - segment(t, (j + 1) * 1.4, (j + 1) * 1.4 + 0.55));
+        city[j].SetOpacity(alpha * fade);
+    }
+}
 fun refresh_callback() {
     if (global.quitting)
         return;
@@ -456,6 +478,7 @@ fun refresh_callback() {
         accepted();
 
     if (global.unlocked) {
+        draw_city(0, 0);
         draw_after_unlock(global.t - global.unlocked_at + 1.6);
         return;
     }
@@ -468,7 +491,15 @@ fun refresh_callback() {
         global.unlock_alpha = approach(global.unlock_alpha, 0, step / 0.25);
 
     shown = global.brand * (1 - global.unlock_alpha);
-    draw_intro(global.t, shown);
+    if (global.booting) {
+        draw_city(global.t, shown * (1 - global.question_active));
+        draw_intro(global.t, 0);
+        # Each city frame already contains the Prism OS wordmark.
+        word.SetOpacity(0);
+        status_i.SetOpacity(shown * segment(global.t, 1, 1.3));
+    } else {
+        draw_intro(global.t, shown);
+    }
     if (global.unlock_alpha > 0 || global.unlock_bg > 0)
         draw_unlock(global.unlock_alpha);
 }
@@ -595,6 +626,7 @@ fun message_callback(text) {
 Plymouth.SetMessageFunction(message_callback);
 
 fun clear_question() {
+    global.question_active = 0;
     if (global.question_sprite) {
         global.question_sprite.SetOpacity(0);
         global.answer_sprite.SetOpacity(0);
@@ -604,6 +636,7 @@ fun clear_question() {
 # Questions are rare at boot and their text is not known in advance, so they
 # use Plymouth's own text rendering in the prompt's place.
 fun question_callback(prompt_text, entry) {
+    global.question_active = 1;
     global.want_unlock = 0;
     q = Image.Text(prompt_text, 1, 1, 1, 0.85, "Albert Sans " + Math.Int(14 * s));
     a = Image.Text(entry + " ", 1, 1, 1, 1, "Albert Sans " + Math.Int(14 * s));

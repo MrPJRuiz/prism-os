@@ -166,7 +166,7 @@ int main(int argc, char *argv[])
     app.setWindowIcon(QIcon::fromTheme(QStringLiteral("wildos-backup")));
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Wild OS Backup"));
+    parser.setApplicationDescription(QStringLiteral("Prism OS Backup"));
     parser.addHelpOption();
     parser.addVersionOption();
     parser.addOption({QStringLiteral("run"), QStringLiteral("Back up now, with no window.")});

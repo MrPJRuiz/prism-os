@@ -18,7 +18,7 @@ PageScroll {
         warning: true
         iconName: "warning"
         title: page.pageTitle.length > 0 ? qsTr("%1 couldn't open").arg(page.pageTitle) : qsTr("This page couldn't open")
-        description: qsTr("Something this page needs is missing or broken. Updating Wild OS usually fixes it. If it doesn't, please tell us what you were doing.")
+        description: qsTr("Something this page needs is missing or broken. Updating Prism OS usually fixes it. If it doesn't, please tell us what you were doing.")
 
         UI.Button {
             text: qsTr("Report the problem")

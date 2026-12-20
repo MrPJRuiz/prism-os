@@ -4,9 +4,28 @@ Prism OS is a gaming-focused Debian distribution in development based on
 [Wild OS](https://github.com/wildorigins/wildos). The initial import uses
 [upstream revision 5d3dc4fd](https://github.com/wildorigins/wildos/commit/5d3dc4fd400b26529679329947eb461f53411baf).
 
-The build still produces Wild OS. Prism branding, Steam and Proton integration,
-removal of Windows mode and independent updates are planned. The upstream
-download links and support information below apply to Wild OS.
+Phase 1 is local development work. The image recipe builds Prism-branded packages
+with the existing wildos-* package IDs, D-Bus interfaces and EFI directory.
+Windows mode stays optional. The download links below belong to upstream Wild OS.
+The [development ISO](docs/prism-development-image.md) pins its rebuilt packages
+against replacement from the upstream repository.
+Do not distribute these development packages as a release.
+
+## Fresh installations
+
+- US English and a US keyboard are selected first. Eastern time is the initial US zone.
+- Disk encryption starts off. Select encryption during setup to protect the disk
+  with a password and optionally generate a recovery key.
+- Steam and 32-bit apps and GameMode start enabled under normal protection.
+  This relaxes the inherited 32-bit and process tracing restrictions. Strict and
+  Maximum protection keep the compatibility layer off. The Steam shortcut opens
+  the client when installed or its setup page otherwise. Games can request
+  GameMode with the Steam launch option `gamemoderun %command%`.
+- Prism City uses local time. Sunrise starts at 05:00, morning at 07:00, day at
+  11:00, sunset at 17:00, dusk at 19:00 and night at 21:00. The wallpaper reads
+  a local cache from the existing weather widgets. Reports expire after 90 minutes.
+  Snow and rain take priority over wind. Missing weather gives clear skies.
+  Selecting another wallpaper or a slideshow disables scene switching.
 
 ## Desktop
 
@@ -22,7 +41,18 @@ and document any version exceptions.
 - [Boot and setup artwork](assets/artwork/) and [desktop wallpaper](assets/backgrounds/)
 
 Run `node tools/test-boot.mjs` to check the standalone Plymouth simulation.
-The prototype files are separate from the upstream ISO build.
+The ISO uses the city artwork in the packaged Plymouth theme and keeps the
+upstream disk unlock flow. The VM image uses Debian’s signed GRUB 2.14
+EFI package. The shell, KWin and overlays currently require Plasma 6.3.
+
+Run the following from the checkout in WSL with the wildos-builder Docker image.
+The Qt test takes the path to the built UI package.
+
+~~~sh
+node tools/test-prism-scenes.mjs
+bash tools/test-prism-gaming.sh
+bash tools/test-prism-qt.sh out/phase-1/implementation/packages/wildos-ui_*.deb
+~~~
 
 ## Upstream Wild OS README
 

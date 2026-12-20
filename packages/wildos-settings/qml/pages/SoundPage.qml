@@ -799,7 +799,7 @@ PageScroll {
                         anchors.verticalCenter: parent.verticalCenter
                         Accessible.name: qsTr("Sound scheme")
                         model: [
-                            { value: "wildos", text: "Wild OS" },
+                            { value: "wildos", text: "Prism OS" },
                             { value: "ocean", text: "Ocean (KDE)" },
                             { value: "none", text: qsTr("No sounds") }
                         ]
@@ -810,7 +810,7 @@ PageScroll {
 
                 UI.SettingRow {
                     iconName: "power"
-                    title: qsTr("Play a sound when Wild OS starts")
+                    title: qsTr("Play a sound when Prism OS starts")
                     description: qsTr("When the desktop appears after you sign in")
                     status: SoundTheme.startupSound ? qsTr("On") : qsTr("Off")
                     enabled: SoundTheme.scheme !== "none"
@@ -818,7 +818,7 @@ PageScroll {
                     UI.Toggle {
                         anchors.verticalCenter: parent.verticalCenter
                         checked: SoundTheme.startupSound
-                        Accessible.name: qsTr("Play a sound when Wild OS starts")
+                        Accessible.name: qsTr("Play a sound when Prism OS starts")
                         onToggled: {
                             SoundTheme.setStartupSound(checked);
                             if (checked) {
@@ -830,15 +830,15 @@ PageScroll {
 
                 UI.SettingRow {
                     iconName: "power"
-                    title: qsTr("Play a sound when Wild OS shuts down")
-                    description: qsTr("When you sign out, restart or shut down. Wild OS waits for it to finish, which adds about 3 seconds.")
+                    title: qsTr("Play a sound when Prism OS shuts down")
+                    description: qsTr("When you sign out, restart or shut down. Prism OS waits for it to finish, which adds about 3 seconds.")
                     status: SoundTheme.shutdownSound ? qsTr("On") : qsTr("Off")
                     enabled: SoundTheme.scheme !== "none"
 
                     UI.Toggle {
                         anchors.verticalCenter: parent.verticalCenter
                         checked: SoundTheme.shutdownSound
-                        Accessible.name: qsTr("Play a sound when Wild OS shuts down")
+                        Accessible.name: qsTr("Play a sound when Prism OS shuts down")
                         onToggled: {
                             SoundTheme.setShutdownSound(checked);
                             if (checked) {

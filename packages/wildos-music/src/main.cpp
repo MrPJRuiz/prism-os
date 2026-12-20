@@ -92,7 +92,7 @@ int main(int argc, char *argv[])
     app.setWindowIcon(QIcon::fromTheme(QStringLiteral("wildos-music")));
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Wild OS Music"));
+    parser.setApplicationDescription(QStringLiteral("Prism OS Music"));
     parser.addHelpOption();
     parser.addVersionOption();
     parser.addPositionalArgument(QStringLiteral("files"), QStringLiteral("Songs or playlists to play."), QStringLiteral("[files...]"));

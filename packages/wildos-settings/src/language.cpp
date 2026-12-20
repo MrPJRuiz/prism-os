@@ -21,8 +21,8 @@
 namespace
 {
 const QString helper = QStringLiteral("/usr/libexec/wildos/settings-locale");
-const QString fallbackFormat = QStringLiteral("en_GB.UTF-8");
-const QString fallbackLanguage = QStringLiteral("en_GB");
+const QString fallbackFormat = QStringLiteral("en_US.UTF-8");
+const QString fallbackLanguage = QStringLiteral("en_US");
 
 // Every format variable the installer writes to /etc/default/locale and
 // startplasma reads from plasma-localerc; choosing a regional format here
@@ -110,7 +110,7 @@ Language::Language(QObject *parent)
     : QObject(parent)
 {
     // What this session started with, which is what apps use until the
-    // next sign-in; wildos.sh gives English sessions UK English text.
+    // next sign-in.
     m_sessionLanguage = firstLanguage(qEnvironmentVariable("LANGUAGE"));
     m_sessionFormat = canonical(qEnvironmentVariable("LANG"));
     if (m_sessionFormat.isEmpty()) {
@@ -246,12 +246,9 @@ QVariantList Language::languages() const
     // both translated into it. KDE has about 80 languages to our 43, and the
     // others gave a desktop half in English. US English has no translation
     // because it is the language KDE is written in, so it is added by hand.
-    // Its list still falls back to UK English (see setLanguage), which keeps
-    // Wild OS's own wording, while apps with a US English translation, such
-    // as the browser, use it. A language chosen before this rule stays
-    // listed, so the box never shows a bare code.
+    // Keep UK English selectable alongside the US default.
     const QString ours = QStringLiteral("/usr/share/wildos/translations/wildos-settings_%1.qm");
-    QSet<QString> codes = {fallbackLanguage, QStringLiteral("en_US")};
+    QSet<QString> codes = {fallbackLanguage, QStringLiteral("en_GB")};
     if (!m_language.isEmpty()) {
         codes.insert(m_language);
     }
@@ -269,8 +266,6 @@ QVariantList Language::languages() const
         if (locale.language() == QLocale::C || code.size() > 5) {
             continue;
         }
-        // Qt names UK English "British English", which would then read
-        // "British English (United Kingdom)" with the territory.
         QString text = locale.language() == QLocale::English ? QStringLiteral("English") : capitalised(locale.nativeLanguageName());
         if (code.contains(QLatin1Char('_'))) {
             text += QStringLiteral(" (") + locale.nativeTerritoryName() + QLatin1Char(')');
@@ -394,9 +389,9 @@ void Language::setLanguage(const QString &code)
     // UTF-8 locale for them, which the regional format already is.
     auto config = KSharedConfig::openConfig(QStringLiteral("plasma-localerc"), KConfig::NoGlobals);
     KConfigGroup translations(config, QStringLiteral("Translations"));
-    // UK English stands behind every other language, so anything a
+    // US English stands behind every other language, so anything a
     // translation lacks reads in Wild OS's own words.
-    const QString list = code == fallbackLanguage ? QStringLiteral("en_GB:en") : code + QStringLiteral(":en_GB:en");
+    const QString list = code == fallbackLanguage ? QStringLiteral("en_US:en") : code + QStringLiteral(":en_US:en");
     translations.writeEntry("LANGUAGE", list, KConfig::Notify);
     config->sync();
     const bool follows = m_followsLanguage;

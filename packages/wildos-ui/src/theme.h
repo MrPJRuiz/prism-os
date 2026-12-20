@@ -123,6 +123,7 @@ private:
     KConfigWatcher::Ptr m_watcher;
     KConfigWatcher::Ptr m_wildosWatcher;
     QTimer m_settle;
+    QTimer m_prismClock;
     QColor m_accent;
     bool m_dark = true;
     QString m_appScheme;

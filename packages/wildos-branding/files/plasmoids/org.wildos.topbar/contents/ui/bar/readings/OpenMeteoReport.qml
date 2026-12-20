@@ -94,7 +94,7 @@ Item {
             }
         };
         request.open("GET", "https://api.open-meteo.com/v1/forecast?latitude=" + parts[1] + "&longitude=" + parts[2]
-            + "&current=temperature_2m,relative_humidity_2m,weather_code,is_day"
+            + "&current=temperature_2m,relative_humidity_2m,weather_code,is_day,wind_speed_10m&wind_speed_unit=kmh"
             + "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max"
             + "&timezone=auto&forecast_days=5");
         request.send();
@@ -110,6 +110,7 @@ Item {
             "Humidity": data.current.relative_humidity_2m,
             "Current Conditions": now.text,
             "Condition Icon": now.icon,
+            "Wind Kmh": data.current.wind_speed_10m,
             "Credit Url": "https://open-meteo.com/"
         };
         const daily = data.daily;

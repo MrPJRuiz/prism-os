@@ -118,7 +118,7 @@ QString Bridge::windowsModeReason() const
         return {};
     }
     if (m_windowsAction == QLatin1String("home")) {
-        return tr("This PC has Windows 11 Home, which can't run Windows apps on Wild OS yet. "
+        return tr("This PC has Windows 11 Home, which can't run Windows apps on Prism OS yet. "
                   "Microsoft's upgrade to Windows 11 Pro uses this PC's licence, or use the Wild OS version or Office on the web.");
     }
     if (m_windowsAction == QLatin1String("cannot") && !m_windowsReason.isEmpty()) {

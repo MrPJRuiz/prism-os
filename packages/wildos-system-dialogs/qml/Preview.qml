@@ -26,7 +26,7 @@ Window {
     height: 900
     visible: true
     color: UI.Style.lakeNavy
-    title: "Wild OS preview"
+    title: "Prism OS preview"
 
     Image {
         id: picture

@@ -50,7 +50,7 @@ struct Drive {
 };
 
 // The drives a person would recognise, labelled as ThisComputer.dc.html
-// does: the system disk is "Wild OS", the Windows system partition is
+// does: the system disk is "Prism OS", the Windows system partition is
 // "Windows (C:)", others go by their label or size.
 // Boot, swap, loop and other plumbing mounts never appear, except a disc
 // image the person opened.

@@ -350,7 +350,7 @@ void UntrustedAsker::showUntrustedProgramWarning(KJob *, const QString &programN
     QVariantMap prompt;
     prompt[QStringLiteral("kind")] = QStringLiteral("confirm");
     prompt[QStringLiteral("title")] = QCoreApplication::translate("FileOps", "Run %1?").arg(programName);
-    prompt[QStringLiteral("text")] = QCoreApplication::translate("FileOps", "This shortcut starts a program and did not come with Wild OS or the Store. Only run it if you know where it came from.");
+    prompt[QStringLiteral("text")] = QCoreApplication::translate("FileOps", "This shortcut starts a program and did not come with Prism OS or the Store. Only run it if you know where it came from.");
     prompt[QStringLiteral("primary")] = QCoreApplication::translate("FileOps", "Run");
     FileOps::instance()->ask(prompt, [this](const QString &choice, bool) {
         Q_EMIT result(choice == QStringLiteral("primary"));
@@ -455,7 +455,7 @@ void FileOps::watchJob(KJob *job, const QString &verb)
             Q_EMIT failed(QCoreApplication::translate("FileOps", "The item is no longer there. It may have been moved or deleted."));
             break;
         default:
-            Q_EMIT failedInDetail(QCoreApplication::translate("FileOps", "Wild OS could not %1.").arg(verb), job->errorString());
+            Q_EMIT failedInDetail(QCoreApplication::translate("FileOps", "Prism OS could not %1.").arg(verb), job->errorString());
             break;
         }
     });
@@ -564,7 +564,7 @@ bool FileOps::runLenientShortcut(const QUrl &url)
     QVariantMap prompt;
     prompt[QStringLiteral("kind")] = QStringLiteral("confirm");
     prompt[QStringLiteral("title")] = QCoreApplication::translate("FileOps", "Run %1?").arg(name.isEmpty() ? url.fileName() : name);
-    prompt[QStringLiteral("text")] = QCoreApplication::translate("FileOps", "This shortcut starts a program and did not come with Wild OS or the Store. Only run it if you know where it came from.");
+    prompt[QStringLiteral("text")] = QCoreApplication::translate("FileOps", "This shortcut starts a program and did not come with Prism OS or the Store. Only run it if you know where it came from.");
     prompt[QStringLiteral("primary")] = QCoreApplication::translate("FileOps", "Run");
     prompt[QStringLiteral("cancelDefault")] = true;
     ask(prompt, [path, start](const QString &choice, bool) {
@@ -610,7 +610,7 @@ void FileOps::askToRun(const QUrl &url)
     QVariantMap prompt;
     prompt[QStringLiteral("kind")] = QStringLiteral("confirm");
     prompt[QStringLiteral("title")] = QCoreApplication::translate("FileOps", "Run %1?").arg(name);
-    prompt[QStringLiteral("text")] = QCoreApplication::translate("FileOps", "This is a program that did not come with Wild OS or the Store, and nothing has checked it. "
+    prompt[QStringLiteral("text")] = QCoreApplication::translate("FileOps", "This is a program that did not come with Prism OS or the Store, and nothing has checked it. "
                                                                             "It can open and change any of your files. Only run it if you trust where it came from.");
     prompt[QStringLiteral("primary")] = QCoreApplication::translate("FileOps", "Run");
     // With the safe box on, it can be tried sealed off first.
@@ -1463,7 +1463,7 @@ void FileOps::reportLaunch(KJob *job)
         if (job->error() == KIO::ERR_DOES_NOT_EXIST) {
             Q_EMIT failed(QCoreApplication::translate("FileOps", "The item is no longer there. It may have been moved or deleted."));
         } else {
-            Q_EMIT failedInDetail(QCoreApplication::translate("FileOps", "Wild OS could not open this."), job->errorString());
+            Q_EMIT failedInDetail(QCoreApplication::translate("FileOps", "Prism OS could not open this."), job->errorString());
         }
     });
 }
