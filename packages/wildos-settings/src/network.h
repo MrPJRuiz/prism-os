@@ -40,8 +40,10 @@ class NetworkSettings : public QObject
     Q_PROPERTY(QVariantList savedWifi READ savedWifi NOTIFY savedWifiChanged)
     // The Wi-Fi or Ethernet connection in use, or empty: uuid, name, wifi,
     // address, prefix, gateway, manual, dns, dnsServers, dnsCustom,
-    // dnsEncrypted, privateAddress, metered, speed (kbit/s), frequency (MHz),
-    // ipv6 (list), mac, permanentMac, interface.
+    // dnsEncrypted, privateAddress, privateKept (the private address is the
+    // same every time, or would be once switched on), oneAddress (Wi-Fi
+    // that keeps one private address), metered, speed (kbit/s), frequency
+    // (MHz), ipv6 (list), mac, permanentMac, interface.
     Q_PROPERTY(QVariantMap current READ current NOTIFY currentChanged)
     Q_PROPERTY(bool killSwitch READ killSwitch NOTIFY killSwitchChanged)
     // "" (off or nothing to guard), "protecting", "blocking" (a VPN dropped

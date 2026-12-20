@@ -445,7 +445,7 @@ PageScroll {
                             visible: page.connected
                             minHeight: 52
                             title: qsTr("Private hardware address")
-                            description: page.current.wifi ? qsTr("A new random address every time you connect") : qsTr("A random address of its own for this network")
+                            description: page.current.privateKept ? qsTr("A random address of its own for this network") : qsTr("A new random address every time you connect")
                             status: page.current.privateAddress ? qsTr("On") : qsTr("Off")
 
                             UI.Toggle {

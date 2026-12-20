@@ -10,6 +10,10 @@
 // servers is left as it is, and so is anything the person changes
 // afterwards: each profile is only ever defaulted once.
 //
+// Wi-Fi networks with a password of their own are given one private
+// hardware address each in the same way, once (stampAddresses), in place of
+// a new one on every connect that their router runs out of addresses for.
+//
 // Settings > Privacy and security > Advanced protection's Encrypted DNS
 // (dns, dns_strict and dns_provider in /etc/wildos/advanced-protection).
 // On is the default above, with the chosen provider in Quad9's place.
@@ -88,6 +92,7 @@ const QString runDir = QStringLiteral("/run/wildos");
 const QString stateFile = QStringLiteral("/run/wildos/kill-switch");
 const QString armedFile = QStringLiteral("/run/wildos/kill-switch.armed");
 const QString defaultedFile = QStringLiteral("/var/lib/wildos/network-dns-defaulted");
+const QString addressedFile = QStringLiteral("/var/lib/wildos/network-address-defaulted");
 const QString heldFile = QStringLiteral("/var/lib/wildos/network-dns-held");
 const QString advancedFile = QStringLiteral("/etc/wildos/advanced-protection");
 const QString table = QStringLiteral("wildos_kill_switch");
@@ -218,6 +223,9 @@ public:
 
         for (const QString &uuid : readLines(defaultedFile)) {
             m_defaulted.insert(uuid.trimmed());
+        }
+        for (const QString &uuid : readLines(addressedFile)) {
+            m_addressed.insert(uuid.trimmed());
         }
         for (const QString &line : readLines(heldFile)) {
             const QStringList parts = line.split(QLatin1Char(' '), Qt::SkipEmptyParts);
@@ -365,6 +373,7 @@ private Q_SLOTS:
     {
         readActive();
         const auto all = readAll();
+        stampAddresses(all);
         stampDefaults(all);
         advancedDns(all);
         killSwitch(all);
@@ -410,6 +419,47 @@ private:
             }
         }
         return all;
+    }
+
+    // Wi-Fi networks with a password of their own get one private address
+    // each (NetShared::keepsOneAddress), once per profile like the DNS
+    // default, so a choice made in Settings afterwards stays. Only while the
+    // network is not in use: NetworkManager cannot change the address of a
+    // connection that is up, and the reapply that brings in new DNS servers
+    // would fail on it. The address is used from the next time it joins.
+    void stampAddresses(const QHash<QString, QPair<QString, QString>> &all)
+    {
+        const int before = m_addressed.size();
+        for (auto it = all.cbegin(); it != all.cend(); ++it) {
+            const QString &uuid = it.key();
+            if (it.value().first != wifiType || m_addressed.contains(uuid)) {
+                continue;
+            }
+            bool inUse = false;
+            for (const Active &a : std::as_const(m_active)) {
+                inUse = inUse || a.uuid == uuid;
+            }
+            if (inUse || (connectionFlags(it.value().second) & externalFlag)) {
+                continue;
+            }
+            const NetShared::Profile p = NetShared::profile(it.value().second);
+            if (p.isEmpty()) {
+                continue;
+            }
+            m_addressed.insert(uuid);
+            // Empty means the default, a new address every time; anything
+            // else was chosen in Settings or by hand.
+            if (!p.value(wifiType).value(QStringLiteral("assigned-mac-address")).toString().isEmpty() || !NetShared::keepsOneAddress(p)) {
+                continue;
+            }
+            nmcli({QStringLiteral("connection"), QStringLiteral("modify"), uuid, QStringLiteral("802-11-wireless.cloned-mac-address"),
+                   QStringLiteral("stable-ssid")});
+        }
+        if (m_addressed.size() != before) {
+            QStringList lines(m_addressed.cbegin(), m_addressed.cend());
+            lines.sort();
+            writeFile(addressedFile, lines.join(QLatin1Char('\n')) + QLatin1Char('\n'));
+        }
     }
 
     void stampDefaults(const QHash<QString, QPair<QString, QString>> &all)
@@ -869,6 +919,7 @@ private:
     QList<Active> m_active;
     QHash<QString, QString> m_pathToUuid;
     QSet<QString> m_defaulted;
+    QSet<QString> m_addressed;
     QSet<QString> m_reapply;
     // Profiles Encrypted DNS's strict or off choice changed: uuid to what
     // they had, "default" or "automatic".

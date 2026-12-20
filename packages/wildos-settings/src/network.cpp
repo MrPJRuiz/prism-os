@@ -396,10 +396,17 @@ QVariantMap NetworkSettings::readCurrent()
 
     // An empty choice means the default (NetworkManager.conf.d): Wi-Fi gets
     // a new random address every time it connects, as GrapheneOS does, and
-    // Ethernet an address of its own for each network.
+    // Ethernet an address of its own for each network. wildos-network gives
+    // Wi-Fi with a password of its own one address for good (stable-ssid,
+    // NetShared::keepsOneAddress) once it has disconnected.
     const QString assigned = str(p.value(wifi ? wifiType : wiredType), "assigned-mac-address");
-    current.insert(QStringLiteral("privateAddress"),
-                   assigned == QLatin1String("stable") || assigned == QLatin1String("random") || assigned.isEmpty());
+    const bool kept = assigned == QLatin1String("stable") || assigned == QLatin1String("stable-ssid");
+    const bool isPrivate = kept || assigned == QLatin1String("random") || assigned.isEmpty();
+    const bool oneAddress = wifi && NetShared::keepsOneAddress(p);
+    current.insert(QStringLiteral("privateAddress"), isPrivate);
+    current.insert(QStringLiteral("oneAddress"), oneAddress);
+    // Switched off, what switching it on would give.
+    current.insert(QStringLiteral("privateKept"), isPrivate ? kept || (!wifi && assigned.isEmpty()) : !wifi || oneAddress);
 
     NetworkManager::Device::Ptr device;
     if (!chosen->devices().isEmpty()) {
@@ -599,8 +606,10 @@ void NetworkSettings::setPrivateAddress(bool on)
     const bool wifi = m_current.value(QStringLiteral("wifi")).toBool();
     const QString key = wifi ? QStringLiteral("802-11-wireless.cloned-mac-address") : QStringLiteral("802-3-ethernet.cloned-mac-address");
     const QString off = wifi ? QStringLiteral("permanent") : QStringLiteral("preserve");
+    const bool kept = !wifi || m_current.value(QStringLiteral("oneAddress")).toBool();
     m_current.insert(QStringLiteral("privateAddress"), on);
-    const QString private_ = wifi ? QStringLiteral("random") : QStringLiteral("stable");
+    m_current.insert(QStringLiteral("privateKept"), kept);
+    const QString private_ = !wifi ? QStringLiteral("stable") : kept ? QStringLiteral("stable-ssid") : QStringLiteral("random");
     modifyCurrent(QStringLiteral("private"), {key, on ? private_ : off}, true, tr("The hardware address was not changed"));
 }
 

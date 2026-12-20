@@ -230,6 +230,24 @@ inline QStringList vpnServers(const Profile &p)
     return hosts;
 }
 
+// A Wi-Fi network joined with a password of its own (WPA or WPA3 Personal,
+// WEP): a home, an office, a friend's flat. Its router lends addresses by
+// hardware address, and a new random one on every connect, wake from sleep
+// and restart fills its list until it has nothing left for this computer:
+// Wi-Fi stays connected but nothing loads (#386). These keep one private
+// address each, as Windows, Android and iPhones do. Open networks and
+// company or campus logins (eduroam is the same name on every campus) keep
+// a new address every time.
+inline bool keepsOneAddress(const Profile &p)
+{
+    const QString mode = p.value(QStringLiteral("802-11-wireless")).value(QStringLiteral("mode")).toString();
+    if (!mode.isEmpty() && mode != QLatin1String("infrastructure")) {
+        return false;
+    }
+    const QString keys = p.value(QStringLiteral("802-11-wireless-security")).value(QStringLiteral("key-mgmt")).toString();
+    return keys == QLatin1String("wpa-psk") || keys == QLatin1String("sae") || keys == QLatin1String("none");
+}
+
 // Splits one line of "nmcli -t" output, where a literal colon or backslash
 // inside a field is escaped with a backslash.
 inline QStringList terseFields(const QString &line)
