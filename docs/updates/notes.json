@@ -1,0 +1,13 @@
+{
+  "builds": [
+    {
+      "build": 1666,
+      "date": "2026-12-20T11:00:00Z",
+      "items": [
+        {"category": "new", "text": "The Prism OS preview changes the sign-in background with the time of day."},
+        {"category": "improved", "text": "Steam support and 32-bit game support are enabled by default on fresh Prism OS installations.", "settings": "gaming"},
+        {"category": "improved", "text": "In the RC4 preview, new Windows Mode installations default to US English, a US keyboard and Eastern time."}
+      ]
+    }
+  ]
+}

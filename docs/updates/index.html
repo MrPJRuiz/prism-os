@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-US">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prism OS updates | sysVoid</title>
+<meta name="description" content="Check for Prism OS updates, choose Stable or Beta, and verify the sysVoid archive key.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080f1d;color:#f7faff;font:17px/1.55 system-ui,sans-serif}
+main,header,footer{width:min(1120px,91%);margin:auto}
+a{color:#8fcaff;text-underline-offset:4px}
+a:hover{color:#deff36}
+header,footer,.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{padding:24px 0;font-size:15px}
+.brand{font-size:21px;font-weight:700;text-decoration:none;color:white}
+section{padding:36px 0;border-bottom:1px solid #2b394e}
+.hero{background:linear-gradient(90deg,#061125 0%,#061125ee 29%,#06112500 75%),url(rooftop.webp) right center/cover no-repeat;border-radius:22px;border:1px solid #31456a;padding:clamp(24px,5vw,66px)}
+.hero p{max-width:390px;color:#eef5ff}
+small{font:bold 13px/1.5 monospace;letter-spacing:.12em;color:#daff32}
+h1,h2,h3{line-height:1.08;letter-spacing:-.04em;margin:0 0 .5em}
+h1{font-size:clamp(44px,6vw,74px);margin:.27em 0}
+h2{font-size:32px}
+h3{font-size:23px}
+p{color:#c4d2e7;margin:10px 0 16px}
+.button{display:inline-block;background:#daff32;color:#071423;padding:11px 19px;font-weight:700;border-radius:10px;text-decoration:none;margin-top:8px}
+.button:hover{background:white;color:#071423}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+article{background:#111f34;border:1px solid #263955;border-radius:16px;padding:24px}
+code{overflow-wrap:anywhere;font-size:15px;color:#dbe9ff}
+summary{cursor:pointer;font-weight:600}
+footer{flex-wrap:wrap;color:#b6c7df}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.hero{padding-top:53vw;background:linear-gradient(0deg,#08172e 0%,#08172e 52%,transparent 74%),url(rooftop.webp) top right/100% auto no-repeat,#08172e}header a:last-child{font-size:14px}}
+</style>
+<header><a class="brand" href="https://www.sysvoid.com/prism-os/">
+<svg width="30" height="36" viewBox="0 0 30 36" aria-hidden="true" fill="white"><path d="M2 6L12 1 28 9 20 13ZM2 7L9 10V31L2 35ZM10 19L28 10V17L10 26Z"/><path fill="#daff32" d="M15 29H27V32H15Z"/></svg>Prism OS</a>
+<a href="https://www.sysvoid.com/">sysVoid ↗</a></header>
+<main>
+<section class="hero">
+<small>PRISM OS &nbsp; / &nbsp; SOFTWARE</small>
+<h1>Updates</h1>
+<p>Open <strong>Settings → Updates</strong> in Prism OS and select <strong>Check now</strong>. Review the available updates, install them, and restart if prompted.</p>
+<a class="button" href="#channels">Choose a channel ↓</a>
+</section>
+<section id="channels">
+<h2>Update channels</h2>
+<p>Choose your channel in Settings. Prism OS gets its custom packages from sysVoid. Debian security updates continue automatically on both channels.</p>
+<div class="grid">
+<article><h3>Stable</h3>For everyday gaming and work. This is the default channel for tested releases.<p><a href="dists/stable/InRelease">View signed Stable index ↗</a></p></article>
+<article><h3>Beta</h3>For testing changes before they reach Stable. Back up your files before switching.<p><a href="dists/beta/InRelease">View signed Beta index ↗</a></p></article>
+</div>
+</section>
+<section>
+<small>DEVELOPER PREVIEW</small>
+<h2>Prism OS 0.2 RC4</h2>
+<p>New Windows Mode installations default to US English, a US keyboard and Eastern time. The preview includes a time-aware sign-in background and gaming options for Steam and 32-bit games.</p>
+<p>RC4 is a test image. It hasn’t been published to either update channel. Online recovery images are also pending.</p>
+<a href="https://www.sysvoid.com/prism-os/">Explore Prism OS ↗</a>
+</section>
+<section>
+<h2>Verify the archive</h2>
+<p>Prism OS checks the signature on each package index automatically. The signing key and repository still use the original “sysVoid OS” name for compatibility.</p>
+<a href="sysvoid-archive.asc">Download the public key</a>
+<p>Key fingerprint<br><code>76B2 07E7 222E FDC2 B70B 3185 6B31 83B7 7E13 85D3</code></p>
+<details><summary>Earlier sysVoid OS sources and signatures</summary>
+<p>These files are for earlier installations based on <a href="https://github.com/wildorigins/wildos/tree/8234aaff132d1ba0a2c238a57967819c479213d7">Wild OS</a>. License files are included in the archives.</p>
+<ul>
+<li><a href="source/sysVoid-0.1.34-sysvoid7.tar.gz">0.1.34+sysvoid7</a> · <a href="source/sysVoid-0.1.34-sysvoid7.tar.gz.asc">Signature</a></li>
+<li><a href="source/sysVoid-guide-sysvoid5.tar.gz">sysvoid5 guide</a> · <a href="source/sysVoid-guide-sysvoid5.tar.gz.asc">Signature</a></li>
+<li><a href="source/sysVoid-base-0.1.34-sysvoid4.tar.gz">sysvoid4 base package</a> · <a href="source/sysVoid-base-0.1.34-sysvoid4.tar.gz.asc">Signature</a></li>
+<li><a href="source/sysVoid-0.1.34-sysvoid3.tar.gz">0.1.34+sysvoid3</a> · <a href="source/sysVoid-0.1.34-sysvoid3.tar.gz.asc">Signature</a></li>
+</ul></details>
+</section>
+</main>
+<footer>Prism OS by sysVoid <a href="https://github.com/MrPJRuiz/prism-os/tree/plasma-next">Source code ↗</a></footer>
+</html>
