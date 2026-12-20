@@ -28,6 +28,8 @@ while read -r hash file; do
 done < /src/build/prism-next/ssh.sha256
 cp /out/prism-plasma68.deb root/tmp/
 chroot root dpkg -i /tmp/prism-plasma68.deb
+chroot root test -r /usr/lib/gbm/dri_gbm.so
+[[ $(chroot root readlink /usr/lib/gbm/nvidia-drm_gbm.so) == /usr/lib/x86_64-linux-gnu/gbm/nvidia-drm_gbm.so ]]
 chroot root test -x /usr/lib/kscreenlocker_worker
 chroot root /opt/prism68/lib/ld-linux-x86-64.so.2 --list /usr/lib/kscreenlocker_worker | grep -F /usr/lib/x86_64-linux-gnu/libpam.so.0
 chroot root permission-hardener enable

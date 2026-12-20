@@ -12,6 +12,10 @@ for item in gbm dri spa-0.2 pipewire-0.3 wildos-session kwin_dialog_helper kwin_
     test -e "pkg/opt/prism68/lib/$item"
     ln -s "/opt/prism68/lib/$item" "pkg/usr/lib/$item"
 done
+# The private libgbm searches /usr/lib/gbm (linked above). Follow the
+# driver's version-independent Debian link only for NVIDIA. It is expected
+# to be absent on Nouveau and after a driver rollback.
+ln -s /usr/lib/x86_64-linux-gnu/gbm/nvidia-drm_gbm.so pkg/opt/prism68/lib/gbm/nvidia-drm_gbm.so
 ln -s /opt/prism68/share/xkeyboard-config-2 pkg/usr/share/xkeyboard-config-2
 ln -s /opt/prism68/bin/plasma-setup-xwayland pkg/usr/lib/plasma-setup-xwayland
 # Give the portal valid desktop IDs for the two background services.
@@ -29,7 +33,7 @@ NoDisplay=true
 EOF
 cat >pkg/DEBIAN/control <<EOF
 Package: prism-plasma68
-Version: 6.8.4-1+prism14
+Version: 6.8.4-1+prism15
 Architecture: amd64
 Maintainer: Prism OS <build@prism.invalid>
 Depends: wildos-ui (>= 0.1.78+prism1), plasma-workspace, kwin-wayland, libpam0g
