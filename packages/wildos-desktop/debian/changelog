@@ -1,3 +1,14 @@
+wildos-desktop (0.1.75) trixie; urgency=medium
+
+  * Sound moves to a USB or Bluetooth speaker or headset only the first time
+    it connects. A device the PC has had before no longer takes sound away
+    from the output picked in Settings when it is plugged back in, wakes
+    from sleep or changes profile (#355).
+  * The digital output (S/PDIF) stays picked after a restart and when
+    headphones go into the front socket (#355).
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 10:34:49 +0000
+
 wildos-desktop (0.1.74) trixie; urgency=medium
 
   * Brings in wildos-validity-data, so the Synaptics fingerprint reader in

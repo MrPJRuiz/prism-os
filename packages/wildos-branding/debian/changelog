@@ -1,3 +1,9 @@
+wildos-branding (0.1.263) trixie; urgency=medium
+
+  * Picking the current output again in the taskbar's sound menu keeps it
+    as the default when another one is plugged back in (#355).
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 10:34:49 +0000
 wildos-branding (0.1.262) trixie; urgency=medium
 
   * DVD, CD and Blu-ray drives are found again, and DVD and Blu-ray discs

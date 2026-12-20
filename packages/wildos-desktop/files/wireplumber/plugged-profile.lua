@@ -30,7 +30,9 @@
 -- that a desktop whose line out has a socket went back to it on every boot,
 -- and the HDMI picked in the sound list was lost each time (#309). A
 -- desktop counts as split too, as its line out and front headphone sockets
--- belong to only some of its profiles.
+-- belong to only some of its profiles. The digital output (S/PDIF) is the
+-- same: it has no socket that can tell, so it is only ever picked by hand,
+-- and a headset in the front socket took sound off it (#355).
 
 cutils = require ("common-utils")
 log = Log.open_topic ("s-device")
@@ -38,6 +40,7 @@ log = Log.open_topic ("s-device")
 local function external (route)
   local name = string.lower ((route.name or "") .. " " .. (route.description or ""))
   return name:find ("hdmi", 1, true) or name:find ("displayport", 1, true)
+      or name:find ("iec958", 1, true) or name:find ("s/pdif", 1, true)
 end
 
 -- WirePlumber's own record of the profile picked last on each card

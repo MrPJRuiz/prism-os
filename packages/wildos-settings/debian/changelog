@@ -1,3 +1,11 @@
+wildos-settings (0.1.277) trixie; urgency=medium
+
+  * Settings > Sound highlights the default output and microphone, with a
+    tick, rather than whichever one an app happens to be using, and picking
+    the highlighted one keeps it as the default across unplugging and
+    restarts (#355).
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 10:34:49 +0000
 wildos-settings (0.1.276) trixie; urgency=medium
 
   * When NVIDIA's own build of its driver can't be installed on a PC (its

@@ -416,8 +416,39 @@ PageScroll {
         onObjectRemoved: page.eventSounds = collect()[0] || null
     }
 
-    readonly property var output: PreferredDevice.sink && PreferredDevice.sink.name !== "auto_null" ? PreferredDevice.sink : null
-    readonly property var input: PreferredDevice.source
+    // The default output and microphone, as Windows lists them here. Plasma's
+    // preferred device is whichever is busy, so an app playing through
+    // another output (OBS, a game, a call) moved the highlight to that one,
+    // and picking the real default looked like it did nothing (#355). The
+    // preferred device is left for a default that is not a physical one,
+    // such as Mono audio.
+    readonly property var output: {
+        const chosen = outputs.find(s => s && s.default);
+        if (chosen) {
+            return chosen;
+        }
+        return PreferredDevice.sink && PreferredDevice.sink.name !== "auto_null" ? PreferredDevice.sink : null;
+    }
+    readonly property var input: inputs.find(s => s && s.default) || PreferredDevice.source
+
+    // Makes a device the default and keeps it as the one picked. The device
+    // playing now is not always the one picked: with that unplugged,
+    // PipeWire plays through the next best until it is back. plasma-pa does
+    // nothing when asked to make the current device the default, so picking
+    // it again would not keep it; wpctl records it as the one picked.
+    function makeDefault(device) {
+        if (!device) {
+            return;
+        }
+        if (!device.default) {
+            device.default = true;
+            return;
+        }
+        const id = parseInt(props(device)["object.id"]);
+        if (id >= 0) {
+            System.launch("wpctl", ["set-default", String(id)]);
+        }
+    }
     // The microphone is only opened while someone tests it, never just
     // because the page is open.
     property bool testingMic: false
@@ -683,10 +714,7 @@ PageScroll {
                         readonly property var choice: page.input ? page.input.index : -1
                         currentIndex: model ? model.findIndex(o => o.value === choice) : -1
                         onActivated: index => {
-                            const device = page.byIndex(page.inputs, model[index].value);
-                            if (device) {
-                                device.default = true;
-                            }
+                            page.makeDefault(page.byIndex(page.inputs, model[index].value));
                         }
                     }
                 }
@@ -860,9 +888,10 @@ PageScroll {
         font.features: ({ "tnum": 1 })
     }
 
-    // One output device as a card (SettingsSound.dc): the chosen one has
-    // the accent edge. Choosing one makes it the default, so apps that have
-    // no output of their own move to it, as in the volume flyout.
+    // One output device as a card (SettingsSound.dc): the default one has
+    // the accent edge and a tick. Choosing one makes it the default, so apps
+    // that have no output of their own move to it, as in the volume flyout.
+    // Choosing the default again keeps it as the one picked.
     component OutputCard: T.AbstractButton {
         id: card
 
@@ -882,13 +911,13 @@ PageScroll {
         Accessible.checked: chosen
 
         onClicked: {
-            if (!device || chosen) {
+            if (!device) {
                 return;
             }
             if (device.idle) {
                 page.switchProfile(device.card, device.position);
             } else {
-                device.default = true;
+                page.makeDefault(device);
             }
         }
 
@@ -945,6 +974,15 @@ PageScroll {
                     size: 11
                     color: UI.Style.inkMuted
                 }
+            }
+
+            // A tick as well as the accent edge, so the default reads at a
+            // glance among several outputs that look alike.
+            UI.Icon {
+                visible: card.chosen
+                name: "check"
+                size: 16
+                color: UI.Style.accent
             }
         }
     }
