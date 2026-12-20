@@ -1,3 +1,10 @@
+wildos-mail (0.2.54) trixie; urgency=medium
+
+  * Right-clicking selected text in a message keeps it selected, so Cut and
+    Paste in the menu act on it (#376).
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 14:56:36 +0000
+
 wildos-mail (0.2.53) trixie; urgency=medium
 
   * The last update card at the foot of Mail's folders lines up with the

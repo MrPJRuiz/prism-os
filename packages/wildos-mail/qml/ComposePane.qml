@@ -1058,7 +1058,11 @@ Rectangle {
                     }
                     TapHandler {
                         acceptedButtons: Qt.RightButton
+                        // The press also moves the caret; Cut and Paste
+                        // act on the selection it had, as in Outlook.
+                        onPressedChanged: if (pressed) editorMenu.keepSelection()
                         onTapped: function (eventPoint) {
+                            editorMenu.restoreSelection();
                             const p = eventPoint.position;
                             if (!pane.spellingMenu(editor.positionAt(p.x, p.y), p.x, p.y, true)) {
                                 editorMenu.open(p.x, p.y);

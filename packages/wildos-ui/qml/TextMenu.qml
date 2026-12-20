@@ -121,9 +121,41 @@ TapHandler {
         return event.key === Qt.Key_Menu || (event.key === Qt.Key_F10 && (event.modifiers & Qt.ShiftModifier));
     }
 
+    // A right press reaches the field as well, and a TextInput or TextEdit
+    // moves its caret there, dropping the selection. On Windows a right
+    // click leaves both alone, so Paste, Cut and Delete in the menu act on
+    // what was selected (a rename's selected name is replaced, not added to).
+    property var heldSelection: null
+
+    function keepSelection(): void {
+        const f = field;
+        heldSelection = f ? { start: f.selectionStart, end: f.selectionEnd, caret: f.cursorPosition } : null;
+    }
+
+    function restoreSelection(): void {
+        const f = field;
+        const s = heldSelection;
+        heldSelection = null;
+        if (!f || !s || s.end > f.length) {
+            return;
+        }
+        if (s.start === s.end) {
+            f.cursorPosition = s.caret;
+        } else if (s.caret === s.start) {
+            f.select(s.end, s.start);
+        } else {
+            f.select(s.start, s.end);
+        }
+    }
+
     enabled: field !== null && field.enabled
     acceptedButtons: Qt.RightButton
-    onTapped: eventPoint => open(eventPoint.position.x, eventPoint.position.y)
+    onPressedChanged: if (pressed) keepSelection()
+    onCanceled: heldSelection = null
+    onTapped: eventPoint => {
+        restoreSelection();
+        open(eventPoint.position.x, eventPoint.position.y);
+    }
 
     property Connections closing: Connections {
         target: handler.menu
