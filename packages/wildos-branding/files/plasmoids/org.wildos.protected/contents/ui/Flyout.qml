@@ -133,9 +133,9 @@ FocusScope {
                 Layout.fillWidth: true
                 implicitHeight: Math.max(44, bannerText.implicitHeight) + 32
                 radius: UI.Style.radiusLg
-                color: flyout.attention ? UI.Style.warningSoft : UI.Style.accentSoft
+                color: Qt.alpha(flyout.security.shieldColor, 0.08)
                 border.width: 1
-                border.color: flyout.attention ? Qt.rgba(UI.Style.warning.r, UI.Style.warning.g, UI.Style.warning.b, 0.28) : UI.Style.accentBorder
+                border.color: Qt.alpha(flyout.security.shieldColor, 0.28)
 
                 Rectangle {
                     id: badge
@@ -144,7 +144,7 @@ FocusScope {
                     width: 44
                     height: 44
                     radius: 22
-                    color: flyout.attention ? UI.Style.warning : UI.Style.accent
+                    color: Qt.alpha(flyout.security.shieldColor, 0.10)
 
                     ShieldGlyph {
                         anchors.centerIn: parent
@@ -152,7 +152,7 @@ FocusScope {
                         height: 24
                         mark: flyout.security.level === "protected" ? "tick"
                             : flyout.attention ? "bang" : ""
-                        color: UI.Style.textOnAccent
+                        color: flyout.security.shieldColor
                         strokeWidth: 2.2
                     }
                 }

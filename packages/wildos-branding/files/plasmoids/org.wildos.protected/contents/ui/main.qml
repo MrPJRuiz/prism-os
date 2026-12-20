@@ -54,6 +54,10 @@ PlasmoidItem {
     // has one.
     readonly property string level: !checked ? "checking" : warnings.length > 0 ? "attention"
         : updatesUnchecked ? "unchecked" : "protected"
+    // Keep status independent of the accent, with darker shades on light panels.
+    readonly property color shieldColor: level === "protected" ? (UI.Style.dark ? "#4ade80" : "#15803d")
+        : level === "attention" ? (UI.Style.dark ? "#ff963b" : "#bf5000")
+        : (UI.Style.dark ? "#b0b8c4" : "#596475")
     readonly property string chipText: level === "attention" ? qsTr("Action needed")
         : level === "checking" ? qsTr("Checking")
         : level === "unchecked" ? qsTr("Check updates") : qsTr("Protected")

@@ -7,7 +7,7 @@ import org.wildos.shell as WildOS
 // The taskbar button: a 16 px shield in a 32 px cell with a 30 by 40 hover,
 // the same as the tray's icons and the Updates button, so the gaps between
 // them all match. No label. The
-// shield carries the state: accent with a tick when all is well, sand with
+// shield carries the state: green with a tick when all is well, orange with
 // "!" when something needs doing, and plain while the first check runs (so
 // login never flashes a warning) or while updates have not been checked.
 MouseArea {
@@ -109,6 +109,6 @@ MouseArea {
         height: Math.round(16 * chip.s)
         mark: chip.security.level === "protected" ? "tick"
             : chip.security.level === "attention" ? "bang" : ""
-        color: chip.security.level === "attention" ? UI.Style.warning : UI.Style.accent
+        color: chip.security.shieldColor
     }
 }
