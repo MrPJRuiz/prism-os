@@ -31,7 +31,7 @@ mok=$work/debs/usr/lib/shim/mmx64.efi.signed
 grub=$work/debs/usr/lib/grub/x86_64-efi-signed/gcdx64.efi.signed
 
 mkdir -p "$tree/.disk"
-echo "Prism OS by sysVoid live" > "$tree/.disk/info"
+echo "${PRISM_MEDIA_NAME:-Prism OS by sysVoid live}" > "$tree/.disk/info"
 
 # The EFI system partition image the firmware boots from.
 efi_dir=$tree/boot/grub

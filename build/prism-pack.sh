@@ -24,10 +24,11 @@ grep -v '^#' "$LANGUAGES" | awk -F '\t' '{
 sed "s/@VOLID@/$VOLID/g; s/@VERSION@/$VERSION/g" "$SRC/build/iso/grub.cfg" \
     | sed -e "/^@LANGUAGES@\$/{r $WORK/grub-languages.cfg" -e 'd}' > "$stage/boot/grub/grub.cfg"
 bash "$SRC/packages/wildos-branding/tools/grub-theme.sh" usb "$stage/boot/grub/themes/wildos" \
-    "$SRC/branding/logo/wild-os-icon.svg" "$VERSION" "$LANGUAGES"
+    "$SRC/branding/logo/wild-os-icon.svg" "${PRISM_DISPLAY_VERSION:-$VERSION}" "$LANGUAGES"
 mksquashfs root "$stage/LiveOS/squashfs.img" -no-progress -noappend -processors 8 -comp zstd -Xcompression-level 5 -b 1M \
     -wildcards -e 'proc/*' 'sys/*' 'dev/*' 'run/*' 'tmp/*'
 name=prism-os-$VERSION-amd64.iso
+export PRISM_MEDIA_NAME="Prism OS ${PRISM_DISPLAY_VERSION:-$VERSION} by sysVoid"
 bash /src/build/iso/make-iso.sh "$stage" "$stage.iso" "$VOLID"
 checkisomd5 "$stage.iso" </dev/null
 hash=$(sha256sum "$stage.iso")

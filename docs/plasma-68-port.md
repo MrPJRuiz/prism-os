@@ -79,3 +79,15 @@ RC3 passed a clean Secure Boot install with Microsoft keys in OVMF, password rej
 The RC4 image bundles the Windows Mode runtime and RDP packages for on-demand installation. Connect to the internet for the remaining Debian dependencies. With Prism defaults, Windows Mode selects Microsoft English (US), the US keyboard, United States home region and Eastern Standard Time. Supported host overrides still apply. A supplied Windows image keeps its own language. Existing guests are left alone.
 
 The test image prism-os-0.2-rc4-amd64.iso has SHA-256 13991ffcf3c7142ec8ee3bd3a28a9598c04ebb81861b84dccaa8720fcae3c842. It passed a clean offline UEFI Secure Boot installation and reboot. After installing the bundled packages online, run python3 tools/test-prism-winmode.py on the installed desktop to generate and inspect temporary setup media. An optional local copy of the Microsoft Windows 11 download page enables the US and UK checksum comparison. This test does not install Windows or execute the guest PowerShell script.
+
+### Prism OS 1.0 Refraction RC1
+
+The local hardware test image is signed through its SHA256SUMS manifest. The public recovery endpoint is separate. RC1 skips the known 0.2 RC4.1 ISO digest to avoid replacing the new recovery copy with that preview.
+
+    605506382b48a5a415144b51c32fa363217b1ab8501b47e81e6305727b371945  prism-os-1.0-refraction-rc1-amd64.iso
+
+The media integrity check and signed recovery verification passed. QEMU/KVM installed offline from a virtual USB device to a blank 64 GiB disk under UEFI Secure Boot. First setup used English (US), America/New_York and no disk encryption. Steam and 32-bit apps and GameMode were enabled. Steam itself still requires installation. The installed recovery copy verified, apt-get check passed and dpkg --audit was empty.
+
+After a disk-only restart and password login, Secure Boot remained enabled with zero failed system and user units. Plasma 6.8.4 loaded Frameworks 6.33.0 and Qt 6.12.1. GRUB reported 2.14-5. Tests also covered 24 wallpaper selections and current stable and beta package index signatures and preferences.
+
+Known observations include a transient missing /boot/ message on the USB serial console before GRUB and the upstream W mark in Settings > System > About. Neither blocked installation. Physical GPU, controller, suspend, networking, anti-cheat and game compatibility still need hardware tests. Windows Mode was not installed in this offline run.

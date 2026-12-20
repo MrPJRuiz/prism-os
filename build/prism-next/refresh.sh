@@ -46,14 +46,18 @@ for name in branding recovery desktop installer settings office setup speech; do
         install -m644 "$data/72-wildos-driver-check.rules" "$dir/usr/lib/udev/rules.d/"
         install -m644 "$data/wildos-driver-check.service" "$data/wildos-driver-hotplug.timer" "$dir/usr/lib/systemd/system/"
     else
-        version=$(dpkg-parsechangelog -l"/src/packages/wildos-recovery/debian/changelog" -SVersion)
-        sed -i "s/^Version:.*/Version: $version/" "$dir/DEBIAN/control"
         install -m755 "$files/reset-copy" "$dir/usr/libexec/wildos/"
     fi
     (cd "$dir"; find . -type f ! -path './DEBIAN/*' -printf '%P\0' | sort -z | xargs -0 md5sum >DEBIAN/md5sums)
-    if [[ $name == recovery && ${deb[0]} != debs/wildos-recovery_${version}_amd64.deb ]]; then
-        mv "${deb[0]}" previous-inputs/
-        deb=("debs/wildos-recovery_${version}_amd64.deb")
+    if [[ $name == recovery || $name == installer ]]; then
+        version=$(dpkg-parsechangelog -l"/src/packages/wildos-$name/debian/changelog" -SVersion)
+        sed -i "s/^Version:.*/Version: $version/" "$dir/DEBIAN/control"
+        arch=$(dpkg-deb -f "${deb[0]}" Architecture)
+        target="debs/wildos-${name}_${version}_${arch}.deb"
+        if [[ ${deb[0]} != "$target" ]]; then
+            mv "${deb[0]}" previous-inputs/
+            deb=("$target")
+        fi
     fi
     dpkg-deb --root-owner-group -Zzstd -z3 -b "$dir" "${deb[0]}"
 done

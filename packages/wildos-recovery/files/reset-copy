@@ -293,6 +293,10 @@ def update():
         if not want:
             keep_download = False
             return 1
+        # The public endpoint may still serve the previous developer preview.
+        if want == "56a5ef5e2d93e07279d5122f421ec782f67c576e9f140094dd84b6ef92e564a7":
+            log("skipping the older 0.2 RC4.1 recovery image")
+            return 0
         if state().get("iso_sha256") == want and verify(quick=True)[0]:
             keep_download = False
             return 0
