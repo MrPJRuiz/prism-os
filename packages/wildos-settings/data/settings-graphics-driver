@@ -68,6 +68,7 @@ UNIT=/etc/systemd/system/wildos-nvidia-drm.service
 UNIT_WANTS=/etc/systemd/system/sysinit.target.wants/wildos-nvidia-drm.service
 # The code the firmware asks for to trust this PC's key, until it does.
 CODE_FILE=$STATE/enrol-code
+TRUSTED_FILE=/run/wildos-nvidia-key-trusted
 NVMODPROBE=/usr/bin/nvidia-modprobe
 HARDEN=/etc/permission-hardener.d/40_wildos-nvidia.conf
 # The same name as security-misc's file in /usr/lib/sysctl.d, which this
@@ -390,7 +391,7 @@ remove_nvidia() {
     [ -z "${leftover% }" ] || log "remove: still installed: $leftover"
     rm -f "$MODPROBE" "$TMPFILES" "$UDEV" "$UNIT" "$UNIT_WANTS" "$STATE/trial"
     rm -f "$HARDEN" "$OWN_SOURCES" "$OWN_PREF" "$STATE/build"
-    rm -f "$CODE_FILE"
+    rm -f "$CODE_FILE" "$TRUSTED_FILE"
     dpkg-statoverride --remove "$NVMODPROBE" >/dev/null 2>&1 || true
     if grep -qs "graphics driver trial" "$SYSCTL"; then
         rm -f "$SYSCTL"
@@ -824,6 +825,7 @@ nvidia | nvidia-own)
     # With Secure Boot on the firmware has to be told to trust that key once:
     # it asks for a code at the next restart.
     stage 4 active
+    rm -f "$TRUSTED_FILE"
     if [ -z "$(modinfo -F signer "$module" 2>/dev/null)" ]; then
         log "sign: $module carries no signature"
     fi
@@ -831,6 +833,7 @@ nvidia | nvidia-own)
         hint 4 sb-off
     elif [ -f "$MOK_PUB" ] && mokutil --test-key "$MOK_PUB" 2>/dev/null | grep -q "already enrolled"; then
         rm -f "$CODE_FILE"
+        touch "$TRUSTED_FILE"
         hint 4 sb-trusted
     elif [ -f "$MOK_PUB" ]; then
         step "Preparing Secure Boot"

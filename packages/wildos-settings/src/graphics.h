@@ -62,6 +62,7 @@ class Graphics : public QObject
     Q_PROPERTY(QString log READ log NOTIFY logChanged)
     // The code to type into the firmware's key enrolment screen, once queued.
     Q_PROPERTY(QString enrolCode READ enrolCode NOTIFY changed)
+    Q_PROPERTY(bool driverKeyTrusted READ driverKeyTrusted NOTIFY changed)
     // Why the last switch failed, in plain words, or empty.
     Q_PROPERTY(QString error READ error NOTIFY changed)
     // The desktop never appeared on the first start-up with NVIDIA's driver,
@@ -96,6 +97,7 @@ public:
     QString installingVersion() const { return m_version; }
     QString log() const { return m_log; }
     QString enrolCode() const { return m_code; }
+    bool driverKeyTrusted() const { return m_keyTrusted; }
     QString error() const { return m_error; }
     bool trialFailed() const;
     bool nvidiaBuildRefused() const;
@@ -127,6 +129,7 @@ private:
     QString m_step;
     QString m_reason;
     QString m_code;
+    bool m_keyTrusted = false;
     QString m_error;
     QString m_plan;
     QList<Stage> m_stages;

@@ -472,9 +472,12 @@ PageScroll {
 
             UI.SettingRow {
                 iconName: "restart"
-                title: qsTr("Restart to finish")
+                title: Graphics.nvidiaInstalled && Graphics.driverKeyTrusted
+                    ? qsTr("Restart to finish · No MOK code needed")
+                    : qsTr("Restart to finish")
                 description: Graphics.nvidiaInstalled
-                    ? qsTr("Restart now: apps may not open until you do. If the desktop does not appear with NVIDIA's driver, leave the PC on. Prism OS puts the open driver back and restarts by itself within a few minutes.")
+                    ? (Graphics.driverKeyTrusted ? qsTr("Secure Boot already trusts this driver key.") + " " : "")
+                        + qsTr("Restart now. Apps may not open until you do. If the desktop does not appear with NVIDIA's driver, leave the PC on. Prism OS puts the open driver back and restarts by itself within a few minutes.")
                     : qsTr("Restart now: apps may not open until you do. The PC starts with the open driver.")
 
                 UI.Button {

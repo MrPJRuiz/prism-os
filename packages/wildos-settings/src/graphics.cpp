@@ -18,6 +18,7 @@ const QString buildFile = QStringLiteral("/var/lib/wildos/graphics-driver/build"
 // The code the firmware asks for to trust this PC's driver key, kept until it
 // does (settings-graphics-driver, graphics-driver-fallback).
 const QString enrolCodeFile = QStringLiteral("/var/lib/wildos/graphics-driver/enrol-code");
+const QString trustedFile = QStringLiteral("/run/wildos-nvidia-key-trusted");
 // PCI device IDs Debian's pinned 550 driver supports (tools/drivers/make-tables.sh).
 const QString debianIds = QStringLiteral("/usr/share/wildos/nvidia-supported.ids");
 
@@ -69,6 +70,7 @@ Graphics::Graphics(QObject *parent)
     // code, so the page shows it until the key is trusted.
     if (nvidiaInstalled()) {
         m_code = QString::fromLatin1(readFile(enrolCodeFile));
+        m_keyTrusted = m_code.isEmpty() && secureBoot() && QFileInfo::exists(trustedFile);
     }
     // The helper keeps the list of series and which cards each drives, so
     // the page and the install can't disagree.
@@ -228,6 +230,9 @@ void Graphics::useDriver(const QString &driver, const QString &series)
                                          : tr("The package manager stopped before changing anything. It said: %1").arg(m_reason);
         } else if (code != 0) {
             m_error = tr("The driver could not be changed. Check the internet connection and try again.");
+        } else {
+            m_code = QString::fromLatin1(readFile(enrolCodeFile));
+            m_keyTrusted = m_code.isEmpty() && secureBoot() && QFileInfo::exists(trustedFile);
         }
         m_process->deleteLater();
         m_process = nullptr;
