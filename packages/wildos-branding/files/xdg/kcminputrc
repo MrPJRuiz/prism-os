@@ -10,3 +10,7 @@ NaturalScroll=true
 # Pointer colour changes it for your account.
 [Mouse]
 cursorTheme=Breeze_Light
+
+# KWin uses 0 for On. Per-account choices in Settings take precedence.
+[Keyboard]
+NumLock=0

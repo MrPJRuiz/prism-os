@@ -149,7 +149,7 @@ fi
 # Num Lock (Settings > Keyboard): 0 on, 1 off, 2 as it was. The sign-in
 # screen's KWin sets it as it starts, so a PIN can be typed on the number
 # pad straight away.
-copy_int kcminputrc Keyboard NumLock 2 0 2
+copy_int kcminputrc Keyboard NumLock 0 0 2
 numlock_setting=$value
 
 # For "As it was", each KWin keeps the last state in
