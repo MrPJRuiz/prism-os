@@ -1,3 +1,9 @@
+wildos-settings (0.1.272+prism3) trixie; urgency=medium
+
+  * Show the project name for GitHub links.
+
+ -- Prism OS <updates@sysvoid.com>  Sun, 20 Dec 2026 13:10:00 +0000
+
 wildos-settings (0.1.272+prism2) trixie; urgency=medium
 
   * Route Settings errors to the Prism OS reporter.

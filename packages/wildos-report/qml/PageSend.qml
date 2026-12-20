@@ -37,7 +37,7 @@ Item {
                 iconName: "github"
                 title: qsTr("Open an issue on GitHub")
                 note: qsTr("Recommended")
-                description: qsTr("Opens a public issue draft in MrPJRuiz/prism-os. Review the title and description, then attach the ZIP from Downloads if you want to share it. You decide when to submit.")
+                description: qsTr("Opens a draft for Prism OS on GitHub. Review it and attach the ZIP from Downloads if you want to share it. Your report becomes public when you submit it.")
                 checked: page.method === "github"
                 onClicked: page.method = "github"
             }

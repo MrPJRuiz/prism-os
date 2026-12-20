@@ -376,7 +376,7 @@ PageScroll {
             UI.SettingRow {
                 iconName: "code"
                 title: qsTr("Source code")
-                description: qsTr("Read it, build it or take part on GitHub")
+                description: qsTr("Prism OS on GitHub")
                 external: true
                 onClicked: Qt.openUrlExternally("https://github.com/MrPJRuiz/prism-os")
             }
