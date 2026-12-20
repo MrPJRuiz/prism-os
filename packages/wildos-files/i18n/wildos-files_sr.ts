@@ -577,6 +577,22 @@
             <source>Add the name of the shared folder too, such as \\%1\Media</source>
             <translation>Додајте и назив дељене фасцикле, на пример \\%1\Media</translation>
         </message>
+        <message>
+            <source>Blu-ray drive</source>
+            <translation>Blu-ray уређај</translation>
+        </message>
+        <message>
+            <source>DVD drive</source>
+            <translation>DVD уређај</translation>
+        </message>
+        <message>
+            <source>CD drive</source>
+            <translation>CD уређај</translation>
+        </message>
+        <message>
+            <source>There's no disc in this drive. Put one in and it opens here.</source>
+            <translation>У овом уређају нема диска. Убаците диск и отвориће се овде.</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -2209,6 +2225,10 @@
         <message>
             <source>Date unknown</source>
             <translation>Датум непознат</translation>
+        </message>
+        <message>
+            <source>No disc</source>
+            <translation>Нема диска</translation>
         </message>
     </context>
     <context>

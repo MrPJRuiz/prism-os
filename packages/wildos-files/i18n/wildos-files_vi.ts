@@ -577,6 +577,22 @@
             <source>Add the name of the shared folder too, such as \\%1\Media</source>
             <translation>Thêm cả tên thư mục dùng chung, ví dụ \\%1\Media</translation>
         </message>
+        <message>
+            <source>Blu-ray drive</source>
+            <translation>Ổ Blu-ray</translation>
+        </message>
+        <message>
+            <source>DVD drive</source>
+            <translation>Ổ DVD</translation>
+        </message>
+        <message>
+            <source>CD drive</source>
+            <translation>Ổ CD</translation>
+        </message>
+        <message>
+            <source>There's no disc in this drive. Put one in and it opens here.</source>
+            <translation>Không có đĩa trong ổ này. Hãy cho đĩa vào và đĩa sẽ mở ở đây.</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -2203,6 +2219,10 @@
         <message>
             <source>Date unknown</source>
             <translation>Không rõ ngày</translation>
+        </message>
+        <message>
+            <source>No disc</source>
+            <translation>Không có đĩa</translation>
         </message>
     </context>
     <context>

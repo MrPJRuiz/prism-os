@@ -577,6 +577,22 @@
             <source>Add the name of the shared folder too, such as \\%1\Media</source>
             <translation>साझा फ़ोल्डर का नाम भी जोड़ें, जैसे \\%1\Media</translation>
         </message>
+        <message>
+            <source>Blu-ray drive</source>
+            <translation>ब्लू-रे ड्राइव</translation>
+        </message>
+        <message>
+            <source>DVD drive</source>
+            <translation>DVD ड्राइव</translation>
+        </message>
+        <message>
+            <source>CD drive</source>
+            <translation>CD ड्राइव</translation>
+        </message>
+        <message>
+            <source>There's no disc in this drive. Put one in and it opens here.</source>
+            <translation>इस ड्राइव में कोई डिस्क नहीं है। एक डिस्क डालें, वह यहाँ खुल जाएगी।</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -2206,6 +2222,10 @@
         <message>
             <source>Date unknown</source>
             <translation>तिथि अज्ञात</translation>
+        </message>
+        <message>
+            <source>No disc</source>
+            <translation>कोई डिस्क नहीं</translation>
         </message>
     </context>
     <context>

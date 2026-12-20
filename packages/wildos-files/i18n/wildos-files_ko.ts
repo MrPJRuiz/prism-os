@@ -577,6 +577,22 @@
             <source>Add the name of the shared folder too, such as \\%1\Media</source>
             <translation>공유 폴더 이름도 추가하세요(예: \\%1\Media)</translation>
         </message>
+        <message>
+            <source>Blu-ray drive</source>
+            <translation>Blu-ray 드라이브</translation>
+        </message>
+        <message>
+            <source>DVD drive</source>
+            <translation>DVD 드라이브</translation>
+        </message>
+        <message>
+            <source>CD drive</source>
+            <translation>CD 드라이브</translation>
+        </message>
+        <message>
+            <source>There's no disc in this drive. Put one in and it opens here.</source>
+            <translation>이 드라이브에 디스크가 없습니다. 디스크를 넣으면 여기에서 열립니다.</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -2203,6 +2219,10 @@
         <message>
             <source>Date unknown</source>
             <translation>날짜 알 수 없음</translation>
+        </message>
+        <message>
+            <source>No disc</source>
+            <translation>디스크 없음</translation>
         </message>
     </context>
     <context>

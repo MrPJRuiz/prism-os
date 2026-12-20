@@ -577,6 +577,22 @@
             <source>Add the name of the shared folder too, such as \\%1\Media</source>
             <translation>Pridėkite ir bendrinamo aplanko pavadinimą, pavyzdžiui, \\%1\Media</translation>
         </message>
+        <message>
+            <source>Blu-ray drive</source>
+            <translation>„Blu-ray“ diskasukis</translation>
+        </message>
+        <message>
+            <source>DVD drive</source>
+            <translation>DVD diskasukis</translation>
+        </message>
+        <message>
+            <source>CD drive</source>
+            <translation>CD diskasukis</translation>
+        </message>
+        <message>
+            <source>There's no disc in this drive. Put one in and it opens here.</source>
+            <translation>Šiame diskasukyje nėra disko. Įdėkite diską ir jis atsidarys čia.</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -2209,6 +2225,10 @@
         <message>
             <source>Date unknown</source>
             <translation>Data nežinoma</translation>
+        </message>
+        <message>
+            <source>No disc</source>
+            <translation>Nėra disko</translation>
         </message>
     </context>
     <context>

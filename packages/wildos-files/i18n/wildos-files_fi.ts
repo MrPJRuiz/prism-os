@@ -577,6 +577,22 @@
             <source>Add the name of the shared folder too, such as \\%1\Media</source>
             <translation>Lisää myös jaetun kansion nimi, esimerkiksi \\%1\Media</translation>
         </message>
+        <message>
+            <source>Blu-ray drive</source>
+            <translation>Blu-ray-asema</translation>
+        </message>
+        <message>
+            <source>DVD drive</source>
+            <translation>DVD-asema</translation>
+        </message>
+        <message>
+            <source>CD drive</source>
+            <translation>CD-asema</translation>
+        </message>
+        <message>
+            <source>There's no disc in this drive. Put one in and it opens here.</source>
+            <translation>Tässä asemassa ei ole levyä. Aseta levy, niin se avautuu tähän.</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -2206,6 +2222,10 @@
         <message>
             <source>Date unknown</source>
             <translation>Päivämäärä tuntematon</translation>
+        </message>
+        <message>
+            <source>No disc</source>
+            <translation>Ei levyä</translation>
         </message>
     </context>
     <context>

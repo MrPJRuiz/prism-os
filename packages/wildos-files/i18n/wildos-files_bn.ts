@@ -577,6 +577,22 @@
             <source>Add the name of the shared folder too, such as \\%1\Media</source>
             <translation>শেয়ার করা ফোল্ডারের নামও যোগ করুন, যেমন \\%1\Media</translation>
         </message>
+        <message>
+            <source>Blu-ray drive</source>
+            <translation>ব্লু-রে ড্রাইভ</translation>
+        </message>
+        <message>
+            <source>DVD drive</source>
+            <translation>DVD ড্রাইভ</translation>
+        </message>
+        <message>
+            <source>CD drive</source>
+            <translation>CD ড্রাইভ</translation>
+        </message>
+        <message>
+            <source>There's no disc in this drive. Put one in and it opens here.</source>
+            <translation>এই ড্রাইভে কোনো ডিস্ক নেই। একটি ডিস্ক ঢোকান, এটি এখানে খুলবে।</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -2206,6 +2222,10 @@
         <message>
             <source>Date unknown</source>
             <translation>তারিখ অজানা</translation>
+        </message>
+        <message>
+            <source>No disc</source>
+            <translation>কোনো ডিস্ক নেই</translation>
         </message>
     </context>
     <context>

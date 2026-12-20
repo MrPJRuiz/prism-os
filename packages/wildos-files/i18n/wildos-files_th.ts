@@ -577,6 +577,22 @@
             <source>Add the name of the shared folder too, such as \\%1\Media</source>
             <translation>เพิ่มชื่อโฟลเดอร์ที่แชร์ด้วย เช่น \\%1\Media</translation>
         </message>
+        <message>
+            <source>Blu-ray drive</source>
+            <translation>ไดรฟ์ Blu-ray</translation>
+        </message>
+        <message>
+            <source>DVD drive</source>
+            <translation>ไดรฟ์ DVD</translation>
+        </message>
+        <message>
+            <source>CD drive</source>
+            <translation>ไดรฟ์ CD</translation>
+        </message>
+        <message>
+            <source>There's no disc in this drive. Put one in and it opens here.</source>
+            <translation>ไม่มีแผ่นดิสก์ในไดรฟ์นี้ ใส่แผ่นแล้วแผ่นจะเปิดที่นี่</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -2203,6 +2219,10 @@
         <message>
             <source>Date unknown</source>
             <translation>ไม่ทราบวันที่</translation>
+        </message>
+        <message>
+            <source>No disc</source>
+            <translation>ไม่มีแผ่นดิสก์</translation>
         </message>
     </context>
     <context>

@@ -577,6 +577,22 @@
             <source>Add the name of the shared folder too, such as \\%1\Media</source>
             <translation>請一併加入共用資料夾的名稱，例如 \\%1\Media</translation>
         </message>
+        <message>
+            <source>Blu-ray drive</source>
+            <translation>藍光光碟機</translation>
+        </message>
+        <message>
+            <source>DVD drive</source>
+            <translation>DVD 光碟機</translation>
+        </message>
+        <message>
+            <source>CD drive</source>
+            <translation>CD 光碟機</translation>
+        </message>
+        <message>
+            <source>There's no disc in this drive. Put one in and it opens here.</source>
+            <translation>這部光碟機中沒有光碟。放入光碟後會在這裡開啟。</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -2203,6 +2219,10 @@
         <message>
             <source>Date unknown</source>
             <translation>日期不明</translation>
+        </message>
+        <message>
+            <source>No disc</source>
+            <translation>沒有光碟</translation>
         </message>
     </context>
     <context>

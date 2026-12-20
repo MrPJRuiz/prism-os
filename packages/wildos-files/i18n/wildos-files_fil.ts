@@ -577,6 +577,22 @@
             <source>Add the name of the shared folder too, such as \\%1\Media</source>
             <translation>Idagdag din ang pangalan ng shared folder, gaya ng \\%1\Media</translation>
         </message>
+        <message>
+            <source>Blu-ray drive</source>
+            <translation>Blu-ray drive</translation>
+        </message>
+        <message>
+            <source>DVD drive</source>
+            <translation>DVD drive</translation>
+        </message>
+        <message>
+            <source>CD drive</source>
+            <translation>CD drive</translation>
+        </message>
+        <message>
+            <source>There's no disc in this drive. Put one in and it opens here.</source>
+            <translation>Walang disc sa drive na ito. Maglagay ng isa at bubukas ito rito.</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -2206,6 +2222,10 @@
         <message>
             <source>Date unknown</source>
             <translation>Hindi alam ang petsa</translation>
+        </message>
+        <message>
+            <source>No disc</source>
+            <translation>Walang disc</translation>
         </message>
     </context>
     <context>

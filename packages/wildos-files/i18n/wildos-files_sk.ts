@@ -577,6 +577,22 @@
             <source>Add the name of the shared folder too, such as \\%1\Media</source>
             <translation>Pridajte aj názov zdieľaného priečinka, napríklad \\%1\Media</translation>
         </message>
+        <message>
+            <source>Blu-ray drive</source>
+            <translation>Jednotka Blu-ray</translation>
+        </message>
+        <message>
+            <source>DVD drive</source>
+            <translation>Jednotka DVD</translation>
+        </message>
+        <message>
+            <source>CD drive</source>
+            <translation>Jednotka CD</translation>
+        </message>
+        <message>
+            <source>There's no disc in this drive. Put one in and it opens here.</source>
+            <translation>V tejto jednotke nie je žiadny disk. Vložte disk a otvorí sa tu.</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -2209,6 +2225,10 @@
         <message>
             <source>Date unknown</source>
             <translation>Dátum neznámy</translation>
+        </message>
+        <message>
+            <source>No disc</source>
+            <translation>Žiadny disk</translation>
         </message>
     </context>
     <context>

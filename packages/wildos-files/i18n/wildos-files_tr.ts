@@ -577,6 +577,22 @@
             <source>Add the name of the shared folder too, such as \\%1\Media</source>
             <translation>Paylaşılan klasörün adını da ekleyin, örneğin \\%1\Media</translation>
         </message>
+        <message>
+            <source>Blu-ray drive</source>
+            <translation>Blu-ray sürücüsü</translation>
+        </message>
+        <message>
+            <source>DVD drive</source>
+            <translation>DVD sürücüsü</translation>
+        </message>
+        <message>
+            <source>CD drive</source>
+            <translation>CD sürücüsü</translation>
+        </message>
+        <message>
+            <source>There's no disc in this drive. Put one in and it opens here.</source>
+            <translation>Bu sürücüde disk yok. Bir disk takın, burada açılır.</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -2203,6 +2219,10 @@
         <message>
             <source>Date unknown</source>
             <translation>Tarih bilinmiyor</translation>
+        </message>
+        <message>
+            <source>No disc</source>
+            <translation>Disk yok</translation>
         </message>
     </context>
     <context>

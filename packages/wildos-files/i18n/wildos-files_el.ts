@@ -577,6 +577,22 @@
             <source>Add the name of the shared folder too, such as \\%1\Media</source>
             <translation>Προσθέστε και το όνομα του κοινόχρηστου φακέλου, για παράδειγμα \\%1\Media</translation>
         </message>
+        <message>
+            <source>Blu-ray drive</source>
+            <translation>Μονάδα Blu-ray</translation>
+        </message>
+        <message>
+            <source>DVD drive</source>
+            <translation>Μονάδα DVD</translation>
+        </message>
+        <message>
+            <source>CD drive</source>
+            <translation>Μονάδα CD</translation>
+        </message>
+        <message>
+            <source>There's no disc in this drive. Put one in and it opens here.</source>
+            <translation>Δεν υπάρχει δίσκος σε αυτή τη μονάδα. Τοποθετήστε έναν και θα ανοίξει εδώ.</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -2206,6 +2222,10 @@
         <message>
             <source>Date unknown</source>
             <translation>Άγνωστη ημερομηνία</translation>
+        </message>
+        <message>
+            <source>No disc</source>
+            <translation>Χωρίς δίσκο</translation>
         </message>
     </context>
     <context>

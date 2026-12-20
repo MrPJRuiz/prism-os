@@ -577,6 +577,22 @@
             <source>Add the name of the shared folder too, such as \\%1\Media</source>
             <translation>Добавете и името на споделената папка, например \\%1\Media</translation>
         </message>
+        <message>
+            <source>Blu-ray drive</source>
+            <translation>Blu-ray устройство</translation>
+        </message>
+        <message>
+            <source>DVD drive</source>
+            <translation>DVD устройство</translation>
+        </message>
+        <message>
+            <source>CD drive</source>
+            <translation>CD устройство</translation>
+        </message>
+        <message>
+            <source>There's no disc in this drive. Put one in and it opens here.</source>
+            <translation>В това устройство няма диск. Поставете диск и той ще се отвори тук.</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -2206,6 +2222,10 @@
         <message>
             <source>Date unknown</source>
             <translation>Неизвестна дата</translation>
+        </message>
+        <message>
+            <source>No disc</source>
+            <translation>Няма диск</translation>
         </message>
     </context>
     <context>

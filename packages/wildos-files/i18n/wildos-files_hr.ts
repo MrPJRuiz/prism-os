@@ -577,6 +577,22 @@
             <source>Add the name of the shared folder too, such as \\%1\Media</source>
             <translation>Dodajte i naziv dijeljene mape, na primjer \\%1\Media</translation>
         </message>
+        <message>
+            <source>Blu-ray drive</source>
+            <translation>Blu-ray pogon</translation>
+        </message>
+        <message>
+            <source>DVD drive</source>
+            <translation>DVD pogon</translation>
+        </message>
+        <message>
+            <source>CD drive</source>
+            <translation>CD pogon</translation>
+        </message>
+        <message>
+            <source>There's no disc in this drive. Put one in and it opens here.</source>
+            <translation>U ovom pogonu nema diska. Umetnite disk i otvorit će se ovdje.</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -2209,6 +2225,10 @@
         <message>
             <source>Date unknown</source>
             <translation>Datum nepoznat</translation>
+        </message>
+        <message>
+            <source>No disc</source>
+            <translation>Nema diska</translation>
         </message>
     </context>
     <context>
