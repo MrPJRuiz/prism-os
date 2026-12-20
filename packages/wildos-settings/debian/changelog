@@ -1,3 +1,11 @@
+wildos-settings (0.1.273) trixie; urgency=medium
+
+  * The Multitasking page opens again (#363, #366). The hot edges rows
+    named a property after one every row already has and may not
+    replace, so Qt refused to load the whole page.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 10:21:33 +0000
+
 wildos-settings (0.1.272) trixie; urgency=medium
 
   * An update never removes an app you installed (#344). PackageKit lists

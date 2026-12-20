@@ -224,8 +224,8 @@ PageScroll {
                     UI.SettingRow {
                         id: edgeRow
                         required property var modelData
-                        readonly property string action: System.hotCorners[modelData.name] ?? "none"
-                        readonly property string key: System.hotCorners[modelData.name + "Key"] ?? "none"
+                        readonly property string edgeAction: System.hotCorners[modelData.name] ?? "none"
+                        readonly property string edgeKey: System.hotCorners[modelData.name + "Key"] ?? "none"
                         title: modelData.text
                         description: qsTr("Push the pointer against the middle of the edge")
 
@@ -238,7 +238,7 @@ PageScroll {
                                 width: 190
                                 Accessible.name: edgeRow.modelData.text
                                 model: corners.actions
-                                currentIndex: Math.max(0, model.findIndex(o => o.value === edgeRow.action))
+                                currentIndex: Math.max(0, model.findIndex(o => o.value === edgeRow.edgeAction))
                                 onActivated: index => System.setHotCorner(edgeRow.modelData.name, model[index].value)
                             }
 
@@ -253,7 +253,7 @@ PageScroll {
                                 anchors.verticalCenter: parent.verticalCenter
                                 Accessible.name: qsTr("%1, key to hold").arg(edgeRow.modelData.text)
                                 model: corners.keys
-                                currentIndex: Math.max(0, model.findIndex(o => o.value === edgeRow.key))
+                                currentIndex: Math.max(0, model.findIndex(o => o.value === edgeRow.edgeKey))
                                 onActivated: index => System.setHotCorner(edgeRow.modelData.name + "Key", model[index].value)
                             }
                         }
