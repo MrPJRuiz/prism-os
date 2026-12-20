@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prism OS · Boot preview</title>
+<style>
+body {margin:0;background:#000117;overflow:hidden}
+img,div {position:absolute;left:50%;top:50%;transform:translate(-50%,-60%);width:min(54vh,100vw)}
+img+img {opacity:0}
+div {top:80%;height:max(2px,.25vh);width:min(40.5vh,75vw);background:#272d46}
+span {display:block;height:100%;background:#8bdaff;transform-origin:left;transform:scaleX(0)}
+</style>
+<img src="prism/sunrise.png" alt="Prism OS">
+<img src="prism/day.png" alt="">
+<img src="prism/sunset.png" alt="">
+<img src="prism/night.png" alt="">
+<div><span></span></div>
+<script>
+const layers = [...document.images].slice(1);
+const bar = document.querySelector('span');
+function render(p) {
+  layers.forEach((image,i) => {
+    const t=Math.min(1,Math.max(0,(p-.08-.30*i)/.21));
+    image.style.opacity=t*t*(3-2*t);
+  });
+  bar.style.transform='scaleX('+p+')';
+}
+let start;
+function play(now) {
+  start ??= now;
+  const elapsed=(now-start)%10000;
+  render(Math.min(1,elapsed/9000));
+  requestAnimationFrame(play);
+}
+window.onload=()=>requestAnimationFrame(play);
+</script>
+</html>

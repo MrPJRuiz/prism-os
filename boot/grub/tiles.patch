@@ -1,0 +1,64 @@
+--- a/grub-core/gfxmenu/gui_list.c
++++ b/grub-core/gfxmenu/gui_list.c
+@@ -24,6 +24,7 @@
+ #include <grub/gfxmenu_view.h>
+ #include <grub/gfxwidgets.h>
+ #include <grub/color.h>
++#include <grub/env.h>
+ 
+ enum scrollbar_slice_mode {
+   SCROLLBAR_SLICE_WEST,
+@@ -388,6 +389,37 @@
+   int tmp_icon_top_offset = (text_box_height - self->icon_height) / 2;
+   int item_icon_top_offset = item_toppad + tmp_icon_top_offset;
+   int sel_icon_top_offset = sel_toppad + tmp_icon_top_offset;
++  /* Prism's installer has three fixed choices. Leave other menus intact. */
++  if (self->view->menu->size == 3 && grub_env_get ("prism_tiles")
++      && oviewport.width >= 600 && oviewport.height >= 158
++      && self->icon_width == 112 && self->icon_height == 112)
++    {
++      int stride = oviewport.width / 3;
++      for (int i = 0; i < 3; ++i)
++        {
++          int selected = i == self->view->selected;
++          int x = stride * i + stride / 2;
++          const char *title = grub_menu_get_entry (self->view->menu, i)->title;
++          grub_font_t font = selected ? self->selected_item_font : self->item_font;
++          struct grub_video_bitmap *icon = get_item_icon (self, i);
++
++          if (selected)
++            {
++              selbox->set_content_size (selbox, 64, 64);
++              selbox->draw (selbox, x - 32 - sel_leftpad, 0);
++            }
++          if (icon)
++            grub_video_blit_bitmap (icon, GRUB_VIDEO_BLIT_BLEND, x - 56,
++                                    10, 0, 0, 112, 112);
++          grub_font_draw_string (title, font, selected ? sel_color : item_color,
++                                 x - grub_font_get_string_width (font, title) / 2,
++                                 156);
++        }
++      grub_video_set_viewport (oviewport.x, oviewport.y,
++                               oviewport.width, oviewport.height);
++      return;
++    }
++
+ 
+   for (visible_index = 0, menu_index = self->first_shown_index;
+        visible_index < num_shown_items && menu_index < self->view->menu->size;
+--- a/grub-core/normal/menu.c
++++ b/grub-core/normal/menu.c
+@@ -702,6 +702,13 @@
+       c = grub_getkey_noblock ();
+ 
+       /* Negative values are returned on error. */
++      if (menu->size == 3 && grub_env_get ("prism_tiles"))
++        {
++          if (c == GRUB_TERM_KEY_LEFT)
++            c = GRUB_TERM_KEY_UP;
++          else if (c == GRUB_TERM_KEY_RIGHT)
++            c = GRUB_TERM_KEY_DOWN;
++        }
+       if ((c != GRUB_TERM_NO_KEY) && (c > 0))
+ 	{
+ 	  if (timeout >= 0)

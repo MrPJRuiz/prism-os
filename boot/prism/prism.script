@@ -1,0 +1,72 @@
+Window.SetBackgroundTopColor(0, 0.003922, 0.090197);
+Window.SetBackgroundBottomColor(0, 0.003922, 0.090197);
+height = Window.GetHeight();
+size = Math.Int(height * 0.54);
+if (size > Window.GetWidth()) size = Window.GetWidth();
+cx = Window.GetX() + Window.GetWidth() / 2;
+cy = Window.GetY() + height / 2;
+fun layer(name, depth) {
+    img = Image(name);
+    sprite = Sprite(img.Scale(size, size));
+    sprite.SetPosition(cx-size/2, cy-size*0.60, depth);
+    if (depth > 0) sprite.SetOpacity(0);
+    return sprite;
+}
+dawn = layer("sunrise.png", 0);
+day = layer("day.png", 1);
+dusk = layer("sunset.png", 2);
+night = layer("night.png", 3);
+width = Math.Int(size * 0.75);
+thickness = Math.Int(height / 400) + 1;
+track = Sprite(Image("track.png").Scale(width, thickness));
+light = Image("light.png");
+bar = Sprite();
+track.SetPosition(cx-width/2, cy+height*0.30, 4);
+bar.SetPosition(cx-width/2, cy+height*0.30, 5);
+target = 0;
+shown = 0;
+pixels = 0;
+fun fade(t) {
+    if (t <= 0) return 0;
+    if (t >= 1) return 1;
+    return t*t*(3-2*t);
+}
+fun progress(seconds, fraction) {
+    if (fraction > 1) fraction = 1;
+    if (fraction > target) global.target = fraction;
+}
+fun refresh() {
+    if (shown >= target) return;
+    global.shown = shown + (target-shown)*0.18 + 0.001;
+    if (shown > target) global.shown = target;
+    day.SetOpacity(fade((shown-0.08)/0.21));
+    dusk.SetOpacity(fade((shown-0.38)/0.21));
+    night.SetOpacity(fade((shown-0.68)/0.21));
+    n = Math.Int(shown*width);
+    if (n > pixels) {
+        bar.SetImage(light.Scale(n,thickness));
+        global.pixels = n;
+    }
+}
+label = Sprite();
+fun message(text) {
+    img = Image.Text(text, 1, 1, 1);
+    label.SetImage(img);
+    label.SetPosition(cx-img.GetWidth()/2, cy+height*0.36, 6);
+    label.SetOpacity(1);
+}
+fun normal() { label.SetOpacity(0); }
+fun hide(text) { normal(); }
+fun password(prompt, count) {
+    mask = "";
+    for (i=0; i<count; i++) mask = mask + "*";
+    message(prompt + " " + mask);
+}
+fun question(prompt, answer) { message(prompt + " " + answer); }
+Plymouth.SetDisplayNormalFunction(normal);
+Plymouth.SetDisplayPasswordFunction(password);
+Plymouth.SetDisplayQuestionFunction(question);
+Plymouth.SetDisplayMessageFunction(message);
+Plymouth.SetHideMessageFunction(hide);
+Plymouth.SetBootProgressFunction(progress);
+Plymouth.SetRefreshFunction(refresh);

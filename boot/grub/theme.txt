@@ -1,0 +1,64 @@
+title-text: ""
+desktop-image: "sky.png"
+desktop-image-scale-method: "stretch"
+terminal-font: "DejaVu Sans Regular 18"
+
++ image {
+  file = "mark.png"
+  left = 50%-22
+  top = 11%
+  width = 44
+  height = 44
+}
++ label {
+  top = 21%
+  width = 100%
+  align = "center"
+  text = "Choose what to start"
+  font = "DejaVu Sans Regular 32"
+  color = "#f6f8ff"
+}
++ label {
+  id = "__timeout__"
+  top = 21%+48
+  width = 100%
+  align = "center"
+  text = "Starting the installer in %d seconds"
+  font = "DejaVu Sans Regular 14"
+  color = "#c0c7e2"
+}
++ boot_menu {
+  left = 50%-300
+  top = 50%-75
+  width = 600
+  height = 172
+  icon_width = 112
+  icon_height = 112
+  item_height = 112
+  item_padding = 0
+  item_spacing = 0
+  item_font = "DejaVu Sans Regular 18"
+  selected_item_font = "DejaVu Sans Regular 18"
+  item_color = "#b4b9d0"
+  selected_item_color = "#ffffff"
+  selected_item_pixmap_style = "focus_*.png"
+  scrollbar = false
+  scrollbar_left_pad = 0
+  scrollbar_right_pad = 0
+}
++ label {
+  top = 86%
+  width = 100%
+  align = "center"
+  text = "Left / Right   to choose          Enter   to start"
+  font = "DejaVu Sans Regular 14"
+  color = "#c4c8db"
+}
++ label {
+  top = 100%-38
+  width = 100%
+  align = "center"
+  text = "Prism OS by sysVoid    /    Debian installer preview"
+  font = "DejaVu Sans Regular 14"
+  color = "#929ab8"
+}

@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Prism OS
+Description=Prism OS by sysVoid
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/prism
+ScriptFile=/usr/share/plymouth/themes/prism/prism.script
