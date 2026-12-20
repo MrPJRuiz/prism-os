@@ -341,6 +341,7 @@ QList<Drive> Drives::scan() const
     system.free = root.bytesAvailable();
     drives.append(system);
 
+    QSet<QString> discDrives;
     const auto devices = Solid::Device::listFromType(Solid::DeviceInterface::StorageAccess);
     for (const Solid::Device &device : devices) {
         auto access = device.as<Solid::StorageAccess>();
@@ -443,6 +444,35 @@ QList<Drive> Drives::scan() const
             : share && networkIcon ? QStringLiteral("network-server")
             : QStringLiteral("drive-harddisk");
         drive.lineIcon = drive.removable ? QStringLiteral("usb") : share ? QStringLiteral("server") : QStringLiteral("drive");
+        if (optical) {
+            discDrives.insert(device.parentUdi());
+        }
+        drives.append(drive);
+    }
+
+    // A DVD or Blu-ray drive with no disc in it is listed too, as File
+    // Explorer lists "DVD RW Drive", so it is plain the PC sees it; its
+    // Eject opens the tray. A disc that can be read takes its place.
+    const auto opticalDrives = Solid::Device::listFromType(Solid::DeviceInterface::OpticalDrive);
+    for (const Solid::Device &device : opticalDrives) {
+        auto optical = device.as<Solid::OpticalDrive>();
+        if (!optical || discDrives.contains(device.udi())) {
+            continue;
+        }
+        const Solid::OpticalDrive::MediumTypes media = optical->supportedMedia();
+        Drive drive;
+        drive.udi = device.udi();
+        drive.kind = QStringLiteral("optical");
+        drive.removable = true;
+        drive.name = media & (Solid::OpticalDrive::Bd | Solid::OpticalDrive::Bdr | Solid::OpticalDrive::Bdre)
+            ? QCoreApplication::translate("Drives", "Blu-ray drive")
+            : media & (Solid::OpticalDrive::Dvd | Solid::OpticalDrive::Dvdr | Solid::OpticalDrive::Dvdrw | Solid::OpticalDrive::Dvdram
+                       | Solid::OpticalDrive::Dvdplusr | Solid::OpticalDrive::Dvdplusrw)
+            ? QCoreApplication::translate("Drives", "DVD drive")
+            : QCoreApplication::translate("Drives", "CD drive");
+        drive.chip = QCoreApplication::translate("Drives", "Removable");
+        drive.themeIcon = QIcon::hasThemeIcon(QStringLiteral("drive-optical")) ? QStringLiteral("drive-optical") : QStringLiteral("media-optical");
+        drive.lineIcon = QStringLiteral("usb");
         drives.append(drive);
     }
 
@@ -1045,6 +1075,10 @@ void Drives::mount(const QString &udi)
     for (const Drive &drive : list()) {
         if (drive.udi == udi && drive.blank) {
             Q_EMIT needsFormat(udi, drive.name);
+            return;
+        }
+        if (drive.udi == udi && drive.kind == QLatin1String("optical")) {
+            Q_EMIT failed(QCoreApplication::translate("Drives", "There's no disc in this drive. Put one in and it opens here."));
             return;
         }
     }

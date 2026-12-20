@@ -1653,6 +1653,8 @@ QList<FolderModel::Entry> FolderModel::driveEntries() const
                 : drive.url.toDisplayString();
         } else if (drive.blank) {
             e.subtitle = QCoreApplication::translate("FolderModel", "%1, needs formatting before it can be used").arg(Format::size(drive.total));
+        } else if (drive.kind == QLatin1String("optical")) {
+            e.subtitle = QCoreApplication::translate("FolderModel", "No disc");
         } else if (drive.free >= 0 && drive.total > 0) {
             e.subtitle = drive.removable
                 ? QCoreApplication::translate("FolderModel", "%1 free of %2, remove safely before unplugging").arg(Format::size(drive.free), Format::size(drive.total))
