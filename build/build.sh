@@ -1694,6 +1694,50 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
     fi
     cp "$cached"/*.deb "$WORK/repo/"
 )
+# KIO's extra workers with the patch from build/patches/kio-extras: Files'
+# Network view asks a NAS for its name the way Windows does, so a UGREEN,
+# ZimaOS or other box running wsdd2 shows by its name instead of as
+# "Unknown Device @ <address>".
+(
+    cd "$WORK"
+    version=$(apt-cache policy kio-extras | sed -n 's/^  Candidate: //p')
+    if [ -z "$version" ] || [ "$version" = "(none)" ]; then
+        apt-get update -qq
+        version=$(apt-cache policy kio-extras | sed -n 's/^  Candidate: //p')
+    fi
+    stamp=$(cat "$SRC"/build/patches/kio-extras/*.patch | sha256sum | cut -c1-12)
+    cached="$REBUILDS/kio-extras/$version$(wildos_suffix kio-extras)-$stamp"
+    if [ ! -d "$cached" ]; then
+        log "Building patched kio-extras $version"
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        apt-get update -qq
+        DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "kio-extras=$version" >/dev/null
+        rm -rf kio-extras-src && mkdir kio-extras-src && cd kio-extras-src
+        apt-get source -qq "kio-extras=$version" >/dev/null
+        cd kio-extras-*/
+        mkdir -p debian/patches
+        for patch in "$SRC"/build/patches/kio-extras/*.patch; do
+            cp "$patch" debian/patches/
+            basename "$patch" >> debian/patches/series
+        done
+        {
+            printf 'kio-extras (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix kio-extras)" "$SUITE"
+            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/kio-extras" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            cat debian/changelog
+        } > debian/changelog.new
+        mv debian/changelog.new debian/changelog
+        DEB_BUILD_OPTIONS="nocheck nodoc parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
+        fill="$cached.part.$BASHPID"
+        rm -rf "$fill" && mkdir -p "$fill"
+        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        rm -f "$fill"/*dbgsym*
+        cd "$WORK" && rm -rf kio-extras-src
+        # Another build may have made the same one meanwhile; either copy is good.
+        mv -T "$fill" "$cached" 2>/dev/null || rm -rf "$fill"
+    fi
+    cp "$cached"/*.deb "$WORK/repo/"
+)
 # Plasma's platform theme for Qt apps with the patch from
 # build/patches/plasma-integration: a Qt or KDE app's Open and Save dialog
 # (Wild OS's, through the desktop portal) is attached to the app's window on
