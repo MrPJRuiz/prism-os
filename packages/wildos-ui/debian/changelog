@@ -1,3 +1,12 @@
+wildos-ui (0.1.82) trixie; urgency=medium
+
+  * When a Wild OS app crashes, it notes the functions it stopped in, never
+    its memory, so Report a problem can say where it stopped. WildOS.UI
+    gives every Wild OS app KDE's crash handler for this, unless the
+    program already has its own.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 21:20:19 +0000
+
 wildos-ui (0.1.81) trixie; urgency=medium
 
   * A row keeps its buttons beside a title that fits, so the Updates

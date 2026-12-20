@@ -1,3 +1,13 @@
+wildos-report (0.1.31) trixie; urgency=medium
+
+  * Crash reports include where the app stopped, without saving any of its
+    memory: the crash details show the functions the app was in when it
+    crashed, written by Wild OS's crash handler since core dumps stay off.
+    They stay on the PC, readable only by the account, and go nowhere
+    unless a report is shared.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 21:20:19 +0000
+
 wildos-report (0.1.30) trixie; urgency=medium
 
   * When the desktop closes unexpectedly, Report a problem names the

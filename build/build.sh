@@ -1110,6 +1110,51 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
     fi
     cp "$cached"/*.deb "$WORK/repo/"
 )
+# KCrash, the crash handler in KDE's programs (Plasma, KWin, KDE apps and,
+# through WildOS.UI, Wild OS's own), with the patch from
+# build/patches/kcrash: on a crash it writes the list of functions the
+# program stopped in, never its memory, for Report a problem. Republished
+# +wildos1 like KIO.
+(
+    cd "$WORK"
+    version=$(apt-cache policy libkf6crash6 | sed -n 's/^  Candidate: //p')
+    if [ -z "$version" ] || [ "$version" = "(none)" ]; then
+        apt-get update -qq
+        version=$(apt-cache policy libkf6crash6 | sed -n 's/^  Candidate: //p')
+    fi
+    stamp=$(cat "$SRC"/build/patches/kcrash/*.patch | sha256sum | cut -c1-12)
+    cached="$REBUILDS/kcrash/$version$(wildos_suffix kcrash)-$stamp"
+    if [ ! -d "$cached" ]; then
+        log "Building patched KCrash $version"
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        apt-get update -qq
+        DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "kf6-kcrash=$version" >/dev/null
+        rm -rf kcrash-src && mkdir kcrash-src && cd kcrash-src
+        apt-get source -qq "kf6-kcrash=$version" >/dev/null
+        cd kf6-kcrash-*/
+        mkdir -p debian/patches
+        for patch in "$SRC"/build/patches/kcrash/*.patch; do
+            cp "$patch" debian/patches/
+            basename "$patch" >> debian/patches/series
+        done
+        {
+            printf 'kf6-kcrash (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix kcrash)" "$SUITE"
+            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/kcrash" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            cat debian/changelog
+        } > debian/changelog.new
+        mv debian/changelog.new debian/changelog
+        DEB_BUILD_OPTIONS="nocheck nodoc parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
+        fill="$cached.part.$BASHPID"
+        rm -rf "$fill" && mkdir -p "$fill"
+        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        rm -f "$fill"/*dbgsym*
+        cd "$WORK" && rm -rf kcrash-src
+        # Another build may have made the same one meanwhile; either copy is good.
+        mv -T "$fill" "$cached" 2>/dev/null || rm -rf "$fill"
+    fi
+    cp "$cached"/*.deb "$WORK/repo/"
+)
 # KWallet with the patch from build/patches/kwallet: kwalletd can change the
 # key a wallet opens with when the account's password changes, without its
 # own dialog, so Settings keeps the wallet opening at sign-in after a

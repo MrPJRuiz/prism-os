@@ -1,0 +1,481 @@
+Description: Wild OS crash traces: where a program stopped, without its memory
+ Wild OS keeps core dumps off: systemd-coredump records which program
+ crashed and stores no core. To still say where it stopped, the crash
+ handler writes the crashing thread's list of functions (library, offset,
+ exported symbol name and the library's build id) to
+ $XDG_STATE_HOME/wildos/crash-traces, mode 0600, at most 10 files of 32 KiB
+ each, none older than 30 days. No memory contents, registers or files are
+ written and nothing is sent; Report a problem shows the trace in the
+ report's crash details, and only a report the person shares carries it.
+ The handler is installed whenever crashes go to a program, not only when
+ DrKonqi is there.
+Author: Wild OS Developers <dev@wildos.io>
+Forwarded: not-needed
+
+diff -ruN a/src/CMakeLists.txt b/src/CMakeLists.txt
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -10,6 +10,8 @@
+ target_sources(KF6Crash PRIVATE
+     coreconfig.cpp
+     coreconfig_p.h
++    crashtrace.cpp
++    crashtrace_p.h
+     kcrash.cpp
+     kcrash.h
+     metadata.cpp
+diff -ruN a/src/crashtrace.cpp b/src/crashtrace.cpp
+--- a/src/crashtrace.cpp
++++ b/src/crashtrace.cpp
+@@ -0,0 +1,372 @@
++/*
++    SPDX-FileCopyrightText: 2026 Wild OS Developers <dev@wildos.io>
++
++    SPDX-License-Identifier: LGPL-2.0-or-later
++*/
++
++#include "crashtrace_p.h"
++
++#include <QDateTime>
++#include <QDir>
++#include <QFile>
++#include <QFileInfo>
++
++#include <cerrno>
++#include <climits>
++#include <cstdint>
++#include <cstring>
++#include <ctime>
++
++#include <dlfcn.h>
++#include <elf.h>
++#include <execinfo.h>
++#include <fcntl.h>
++#include <link.h>
++#include <sys/stat.h>
++#include <unistd.h>
++
++namespace
++{
++constexpr int maxFrames = 64;
++// Enough for every frame and module line; a trace never grows past it.
++constexpr size_t maxBytes = 32 * 1024;
++// Kept at start-up; with the one this run may write, never more than 10.
++constexpr int keepTraces = 9;
++constexpr int keepDays = 30;
++
++char s_dir[PATH_MAX];
++char s_program[PATH_MAX];
++bool s_ready = false;
++
++// write(2) with a small buffer: no stdio, no allocation, nothing that may
++// hold a lock the crashed thread had.
++class Writer
++{
++public:
++    explicit Writer(int fd)
++        : m_fd(fd)
++    {
++    }
++    ~Writer()
++    {
++        flush();
++    }
++
++    void put(char c)
++    {
++        if (m_total >= maxBytes) {
++            return;
++        }
++        m_buffer[m_length++] = c;
++        ++m_total;
++        if (m_length == sizeof(m_buffer)) {
++            flush();
++        }
++    }
++    void raw(const char *s)
++    {
++        while (*s) {
++            put(*s++);
++        }
++    }
++    // One record per line with tab-separated fields, so a name can hold
++    // neither.
++    void text(const char *s, size_t most = 512)
++    {
++        for (size_t i = 0; s && s[i] && i < most; ++i) {
++            const char c = s[i];
++            put(c == '\t' || c == '\n' || c == '\r' ? '?' : c);
++        }
++    }
++    void hex(uintptr_t value)
++    {
++        char digits[2 * sizeof(value)];
++        int n = 0;
++        do {
++            digits[n++] = "0123456789abcdef"[value & 15];
++            value >>= 4;
++        } while (value);
++        put('0');
++        put('x');
++        while (n) {
++            put(digits[--n]);
++        }
++    }
++    void number(long long value)
++    {
++        char digits[24];
++        int n = 0;
++        unsigned long long v = value < 0 ? 0ULL - static_cast<unsigned long long>(value) : static_cast<unsigned long long>(value);
++        do {
++            digits[n++] = char('0' + v % 10);
++            v /= 10;
++        } while (v);
++        if (value < 0) {
++            put('-');
++        }
++        while (n) {
++            put(digits[--n]);
++        }
++    }
++    void bytes(const unsigned char *data, size_t size)
++    {
++        for (size_t i = 0; i < size; ++i) {
++            put("0123456789abcdef"[data[i] >> 4]);
++            put("0123456789abcdef"[data[i] & 15]);
++        }
++    }
++    void flush()
++    {
++        size_t done = 0;
++        while (done < m_length) {
++            const ssize_t n = ::write(m_fd, m_buffer + done, m_length - done);
++            if (n < 0 && errno == EINTR) {
++                continue;
++            }
++            if (n <= 0) {
++                break;
++            }
++            done += size_t(n);
++        }
++        m_length = 0;
++    }
++
++private:
++    int m_fd;
++    char m_buffer[1024];
++    size_t m_length = 0;
++    size_t m_total = 0;
++};
++
++// The loaded file holding an address: its load bias and build id, read
++// from its program headers. Code addresses and the build note are all that
++// is looked at.
++struct Module {
++    uintptr_t pc = 0;
++    bool found = false;
++    uintptr_t bias = 0;
++    const char *name = nullptr;
++    const unsigned char *buildId = nullptr;
++    size_t buildIdSize = 0;
++};
++
++size_t align4(size_t n)
++{
++    return (n + 3) & ~size_t(3);
++}
++
++int findModule(dl_phdr_info *info, size_t, void *data)
++{
++    auto *module = static_cast<Module *>(data);
++    bool inside = false;
++    for (int i = 0; i < info->dlpi_phnum && !inside; ++i) {
++        const auto &header = info->dlpi_phdr[i];
++        const uintptr_t start = info->dlpi_addr + header.p_vaddr;
++        inside = header.p_type == PT_LOAD && module->pc >= start && module->pc - start < header.p_memsz;
++    }
++    if (!inside) {
++        return 0;
++    }
++    module->found = true;
++    module->bias = info->dlpi_addr;
++    module->name = info->dlpi_name;
++    for (int i = 0; i < info->dlpi_phnum && !module->buildId; ++i) {
++        const auto &header = info->dlpi_phdr[i];
++        if (header.p_type != PT_NOTE) {
++            continue;
++        }
++        const auto *note = reinterpret_cast<const unsigned char *>(info->dlpi_addr + header.p_vaddr);
++        size_t offset = 0;
++        while (offset + sizeof(ElfW(Nhdr)) <= header.p_filesz) {
++            const auto *nhdr = reinterpret_cast<const ElfW(Nhdr) *>(note + offset);
++            const size_t name = offset + sizeof(ElfW(Nhdr));
++            const size_t desc = name + align4(nhdr->n_namesz);
++            const size_t next = desc + align4(nhdr->n_descsz);
++            if (next > header.p_filesz) {
++                break;
++            }
++            if (nhdr->n_type == NT_GNU_BUILD_ID && nhdr->n_namesz == 4 && memcmp(note + name, "GNU", 4) == 0 && nhdr->n_descsz <= 64) {
++                module->buildId = note + desc;
++                module->buildIdSize = nhdr->n_descsz;
++                break;
++            }
++            offset = next;
++        }
++    }
++    return 1;
++}
++
++void append(char *to, size_t size, size_t *at, const char *s)
++{
++    while (*s && *at + 1 < size) {
++        to[(*at)++] = *s++;
++    }
++    to[*at] = 0;
++}
++
++void appendNumber(char *to, size_t size, size_t *at, unsigned long long value)
++{
++    char digits[24];
++    int n = 0;
++    do {
++        digits[n++] = char('0' + value % 10);
++        value /= 10;
++    } while (value);
++    char text[24];
++    int i = 0;
++    while (n) {
++        text[i++] = digits[--n];
++    }
++    text[i] = 0;
++    append(to, size, at, text);
++}
++}
++
++void KCrash::Trace::prepare(const char *program)
++{
++    QString base = qEnvironmentVariable("XDG_STATE_HOME");
++    if (base.isEmpty() || !QDir::isAbsolutePath(base)) {
++        base = QDir::homePath() + QStringLiteral("/.local/state");
++    }
++    const QString dir = base + QStringLiteral("/wildos/crash-traces");
++    if (!QDir().mkpath(dir)) {
++        return;
++    }
++    QFile::setPermissions(dir, QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner);
++
++    // The newest few, from the last month: enough to report the crash that
++    // just happened, never a growing history.
++    const QDateTime oldest = QDateTime::currentDateTime().addDays(-keepDays);
++    const auto traces = QDir(dir).entryInfoList({QStringLiteral("*.trace")}, QDir::Files | QDir::Hidden, QDir::Time);
++    for (int i = 0; i < traces.size(); ++i) {
++        if (i >= keepTraces || traces.at(i).lastModified() < oldest) {
++            QFile::remove(traces.at(i).filePath());
++        }
++    }
++
++    const QByteArray path = QFile::encodeName(dir);
++    if (size_t(path.size()) + 64 >= sizeof(s_dir)) {
++        return;
++    }
++    memcpy(s_dir, path.constData(), size_t(path.size()) + 1);
++    if (program && strlen(program) < sizeof(s_program)) {
++        memcpy(s_program, program, strlen(program) + 1);
++    } else {
++        const ssize_t n = readlink("/proc/self/exe", s_program, sizeof(s_program) - 1);
++        s_program[n > 0 ? n : 0] = 0;
++    }
++    // backtrace() loads libgcc's unwinder the first time; done here so the
++    // crash handler never has to load a library.
++    void *warm[1];
++    backtrace(warm, 1);
++    s_ready = true;
++}
++
++void KCrash::Trace::write(int signal)
++{
++    static bool written = false;
++    if (!s_ready || written) {
++        return;
++    }
++    written = true;
++
++    timespec now{};
++    clock_gettime(CLOCK_REALTIME, &now);
++    const pid_t pid = getpid();
++
++    char path[PATH_MAX];
++    size_t at = 0;
++    path[0] = 0;
++    append(path, sizeof(path), &at, s_dir);
++    append(path, sizeof(path), &at, "/");
++    appendNumber(path, sizeof(path), &at, static_cast<unsigned long long>(now.tv_sec));
++    append(path, sizeof(path), &at, "-");
++    appendNumber(path, sizeof(path), &at, static_cast<unsigned long long>(pid));
++    append(path, sizeof(path), &at, ".trace");
++
++    const int fd = open(path, O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW | O_CLOEXEC, 0600);
++    if (fd < 0) {
++        return;
++    }
++    fchmod(fd, 0600);
++
++    void *frames[maxFrames];
++    const int count = backtrace(frames, maxFrames);
++
++    // The handler's own frames come first, then the kernel's signal frame
++    // (libc's return trampoline); the trace starts where the program was
++    // when the signal came.
++    Dl_info self{};
++    dladdr(reinterpret_cast<void *>(&KCrash::Trace::write), &self);
++    int first = 0;
++    for (; first < count; ++first) {
++        Dl_info info{};
++        if (!dladdr(frames[first], &info) || info.dli_fbase != self.dli_fbase) {
++            break;
++        }
++    }
++    if (first + 1 < count) {
++        ++first;
++    }
++
++    {
++        Writer out(fd);
++        out.raw("wildos-crash-trace\t1\nprogram\t");
++        out.text(s_program, sizeof(s_program));
++        out.raw("\npid\t");
++        out.number(pid);
++        out.raw("\nsignal\t");
++        out.number(signal);
++        out.raw("\ntime\t");
++        out.number(now.tv_sec);
++        out.put('\n');
++
++        Module modules[maxFrames];
++        int moduleCount = 0;
++        for (int i = first; i < count; ++i) {
++            const auto pc = reinterpret_cast<uintptr_t>(frames[i]);
++            // Below the faulting frame, each address is where a call returns
++            // to, so the call itself is one byte back.
++            const uintptr_t lookup = (i > first && pc > 0) ? pc - 1 : pc;
++
++            Module module;
++            module.pc = lookup;
++            dl_iterate_phdr(findModule, &module);
++            const char *name = !module.found ? "?" : (module.name && module.name[0]) ? module.name : s_program;
++
++            out.raw("frame\t");
++            out.number(i - first);
++            out.put('\t');
++            out.text(name, PATH_MAX);
++            out.put('\t');
++            out.hex(module.found ? pc - module.bias : pc);
++            Dl_info info{};
++            if (module.found && dladdr(reinterpret_cast<void *>(lookup), &info) && info.dli_sname && info.dli_saddr) {
++                out.put('\t');
++                out.text(info.dli_sname);
++                out.put('\t');
++                out.hex(pc - reinterpret_cast<uintptr_t>(info.dli_saddr));
++            }
++            out.put('\n');
++
++            if (module.found) {
++                bool known = false;
++                for (int m = 0; m < moduleCount && !known; ++m) {
++                    known = modules[m].bias == module.bias && modules[m].name == module.name;
++                }
++                if (!known) {
++                    modules[moduleCount++] = module;
++                }
++            }
++        }
++        for (int m = 0; m < moduleCount; ++m) {
++            const Module &module = modules[m];
++            out.raw("module\t");
++            out.text(module.name && module.name[0] ? module.name : s_program, PATH_MAX);
++            out.put('\t');
++            out.bytes(module.buildId, module.buildId ? module.buildIdSize : 0);
++            out.put('\n');
++        }
++    }
++    close(fd);
++}
+diff -ruN a/src/crashtrace_p.h b/src/crashtrace_p.h
+--- a/src/crashtrace_p.h
++++ b/src/crashtrace_p.h
+@@ -0,0 +1,28 @@
++/*
++    SPDX-FileCopyrightText: 2026 Wild OS Developers <dev@wildos.io>
++
++    SPDX-License-Identifier: LGPL-2.0-or-later
++*/
++
++#pragma once
++
++// Wild OS: where a crashed program stopped, for Report a problem, without
++// a core dump. On a crash the handler writes the list of functions on the
++// crashing thread's stack (library, offset in it, exported symbol name and
++// build id) to $XDG_STATE_HOME/wildos/crash-traces, mode 0600. Nothing from
++// the program's memory, registers or files is written, and nothing is sent
++// anywhere: the file is read only when the person makes a report.
++namespace KCrash
++{
++namespace Trace
++{
++// Called once at start-up, outside the crash: finds and creates the folder,
++// removes old traces and loads the unwinder, so the handler itself only
++// writes.
++void prepare(const char *program);
++
++// Called from the crash handler; async-signal-safe apart from dladdr and
++// dl_iterate_phdr, which take the loader's lock.
++void write(int signal);
++}
++}
+diff -ruN a/src/kcrash.cpp b/src/kcrash.cpp
+--- a/src/kcrash.cpp
++++ b/src/kcrash.cpp
+@@ -53,6 +53,9 @@
+ #endif
+ 
+ #include "coreconfig_p.h"
++#ifdef Q_OS_LINUX
++#include "crashtrace_p.h"
++#endif
+ #include "exception_p.h"
+ #include "metadata_p.h"
+ 
+@@ -212,6 +215,18 @@
+         const QString path = QCoreApplication::applicationFilePath();
+         s_appFilePath.reset(qstrdup(qPrintable(path))); // This intentionally cannot be changed by the application!
+         KCrash::setApplicationFilePath(path);
++#ifdef Q_OS_LINUX
++        // Wild OS: crashes go to systemd-coredump, which keeps no core, so
++        // the handler writes where the program stopped instead. Not after an
++        // automatic restart: the handler comes 10 seconds later there, so a
++        // program crashing at start-up is not restarted for ever.
++        if (s_coreConfig.isProcess()) {
++            KCrash::Trace::prepare(s_appFilePath.get());
++            if (!s_crashHandler && !qEnvironmentVariableIsSet("KCRASH_AUTO_RESTARTED")) {
++                setCrashHandler(defaultCrashHandler);
++            }
++        }
++#endif
+     } else {
+         qWarning() << "This process needs a QCoreApplication instance in order to use KCrash";
+     }
+@@ -439,6 +454,14 @@
+     alarm(3); // Kill me... (in case we deadlock in malloc)
+ #endif
+ 
++#ifdef Q_OS_LINUX
++    // First, before anything that might crash again: if the trace itself
++    // fails, the handler runs again with a higher count and goes on.
++    if (crashRecursionCounter == 1) {
++        KCrash::Trace::write(sig);
++    }
++#endif
++
+     if (crashRecursionCounter < 2) {
+         if (s_emergencySaveFunction) {
+             s_emergencySaveFunction(sig);
