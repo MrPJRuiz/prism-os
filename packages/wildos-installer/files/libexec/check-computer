@@ -27,7 +27,7 @@ MARGIN = 3 * GB
 
 def run(*args):
     try:
-        return subprocess.run(args, capture_output=True, text=True, timeout=60)
+        return subprocess.run(args, capture_output=True, text=True, errors="replace", timeout=60)
     except (OSError, subprocess.TimeoutExpired):
         return None
 
@@ -113,15 +113,41 @@ def is_recovery(part):
         or int(part.get("size") or 0) < 3 * GB
 
 
-def secure_boot():
-    if not os.path.isdir("/sys/firmware/efi"):
-        return None
-    path = "/sys/firmware/efi/efivars/SecureBoot-8be4df61-93ca-11d2-aa0d-00e098032b8c"
-    try:
-        with open(path, "rb") as f:
-            return f.read()[-1] == 1
-    except OSError:
-        return False
+def firmware_boot_state(root):
+    # efivarfs prefixes the UINT8 with four attribute bytes. Shim's
+    # boot-time copy is a raw UINT8 and can survive missing runtime variables.
+    for name, offset in (("efivars/SecureBoot-8be4df61-93ca-11d2-aa0d-00e098032b8c", 4),
+                         ("mok-variables/SecureBoot", 0)):
+        try:
+            with open(os.path.join(root, name), "rb") as f:
+                data = f.read()
+        except OSError:
+            continue
+        if len(data) == offset + 1 and data[offset] in (0, 1):
+            return "on" if data[offset] else "off"
+    return "unknown"
+
+
+def kernel_boot_state():
+    log = run("dmesg", "--kernel", "--notime")
+    if log and log.returncode == 0:
+        states = set(re.findall(r"^secureboot: Secure boot (enabled|disabled)\s*$",
+                                log.stdout, re.MULTILINE))
+        if len(states) == 1:
+            return "on" if "enabled" in states else "off"
+    return "unknown"
+
+
+def secure_boot(root="/sys/firmware/efi"):
+    if not os.path.isdir(root):
+        return "legacy"
+    firmware = firmware_boot_state(root)
+    kernel = kernel_boot_state()
+    if firmware == "unknown":
+        return kernel
+    if kernel != "unknown" and kernel != firmware:
+        return "firmware-" + firmware
+    return firmware
 
 
 def power():
@@ -223,12 +249,20 @@ def main():
                            "steps": [], "help": "space"})
 
     sb = secure_boot()
-    if sb is True:
+    if sb == "on":
         checks.append({"id": "secureboot", "status": "ok", "title": "Secure Boot is on",
                        "detail": "Prism OS works with Secure Boot, so you can leave it on."})
-    elif sb is False:
+    elif sb == "off":
         checks.append({"id": "secureboot", "status": "info", "title": "Secure Boot is off",
-                       "detail": "Prism OS works either way. You don't need to change it."})
+                       "detail": "Secure Boot is inactive for this boot. Prism OS can still install."})
+    elif sb in ("firmware-on", "firmware-off"):
+        detail = ("The firmware reports On, but Linux reports Off for this boot."
+                  if sb == "firmware-on" else "The firmware reports Off, but Linux reports On for this boot.")
+        checks.append({"id": "secureboot", "status": "info", "title": "Secure Boot reports disagree",
+                       "detail": detail})
+    elif sb == "unknown":
+        checks.append({"id": "secureboot", "status": "info", "title": "Could not verify Secure Boot",
+                       "detail": "The installer could not read the Secure Boot status. Check your firmware settings or choose Check again."})
     else:
         checks.append({"id": "secureboot", "status": "info", "title": "This computer starts in legacy BIOS mode",
                        "detail": "Prism OS installs this way too. There is nothing to change."})
