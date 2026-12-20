@@ -112,7 +112,9 @@ public:
     // starts the new program instead. True when it was handed over.
     bool handOffAfterUpdate(const QStringList &arguments, const QString &workingDirectory);
 
-    // The overlay's choices, in each screen's own logical coordinates.
+    // The overlay's choices, in each screen's own logical coordinates,
+    // except an area (picked or taken), which is in the desktop's, as it may
+    // reach over several screens; `screen` is where it was started.
     Q_INVOKABLE void cancel();
     Q_INVOKABLE void pickArea(const QString &screen, const QRectF &area);
     Q_INVOKABLE void pickWindow(const QVariantMap &window);
@@ -180,6 +182,7 @@ private:
     QString nextPath() const;
     void quitWhenIdle();
     QImage crop(const QString &screen, const QRectF &area) const;
+    QImage cropDesktop(const QRectF &area) const;
 
     FrozenImages *m_frozen;
     Grabber *m_grabber;

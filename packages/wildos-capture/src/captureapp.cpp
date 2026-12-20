@@ -63,12 +63,10 @@ void putOnClipboard(const QImage &image)
 }
 
 // Every screen in one picture, laid out as they are arranged, at the
-// sharpest screen's scale.
-QImage joined(const QHash<QString, QImage> &images)
+// sharpest screen's scale. `bounds` and `scale` say where a point of the
+// desktop lands in it.
+QImage joined(const QHash<QString, QImage> &images, QRect *boundsOut = nullptr, qreal *scaleOut = nullptr)
 {
-    if (images.size() == 1) {
-        return images.cbegin().value();
-    }
     QRect bounds;
     qreal scale = 1;
     for (QScreen *screen : QGuiApplication::screens()) {
@@ -78,6 +76,15 @@ QImage joined(const QHash<QString, QImage> &images)
         }
         bounds |= screen->geometry();
         scale = qMax(scale, image.width() / qreal(screen->geometry().width()));
+    }
+    if (boundsOut) {
+        *boundsOut = bounds;
+    }
+    if (scaleOut) {
+        *scaleOut = scale;
+    }
+    if (images.size() == 1) {
+        return images.cbegin().value();
     }
     if (bounds.isEmpty()) {
         return {};
@@ -600,20 +607,63 @@ QImage CaptureApp::crop(const QString &screenName, const QRectF &area) const
     return result;
 }
 
+// An area of the desktop, which may reach over more than one screen, as on
+// Windows (#373). On one screen it is cut from that screen's picture at its
+// own pixels; over several, from all of them joined.
+QImage CaptureApp::cropDesktop(const QRectF &area) const
+{
+    QList<QScreen *> under;
+    for (QScreen *screen : QGuiApplication::screens()) {
+        if (screen->geometry().intersects(area.toAlignedRect())) {
+            under.append(screen);
+        }
+    }
+    if (under.size() == 1) {
+        QScreen *screen = under.constFirst();
+        return crop(screen->name(), area.intersected(screen->geometry()).translated(-screen->geometry().topLeft()));
+    }
+    QHash<QString, QImage> images;
+    for (QScreen *screen : QGuiApplication::screens()) {
+        const QImage image = m_frozen->image(screen->name());
+        if (!image.isNull()) {
+            images.insert(screen->name(), image);
+        }
+    }
+    QRect bounds;
+    qreal scale = 1;
+    const QImage whole = joined(images, &bounds, &scale);
+    if (whole.isNull()) {
+        return {};
+    }
+    const QRectF local = area.translated(-bounds.topLeft());
+    const QRect pixels = QRect(qRound(local.x() * scale), qRound(local.y() * scale), qRound(local.width() * scale), qRound(local.height() * scale)).intersected(whole.rect());
+    QImage result = whole.copy(pixels);
+    result.setDevicePixelRatio(scale);
+    return result;
+}
+
 void CaptureApp::takeArea(const QString &screenName, const QRectF &area)
 {
+    Q_UNUSED(screenName)
     if (area.width() < 1 || area.height() < 1) {
         cancel();
         return;
     }
-    after([this, screenName, area] {
+    after([this, area] {
         if (m_recordMode) {
-            QScreen *screen = screenNamed(screenName);
-            const QRect global = area.translated(screen->geometry().topLeft()).toAlignedRect();
-            m_recorder->recordArea(global, screen->devicePixelRatio());
+            // KWin records any part of the desktop; at the sharpest scale
+            // of the screens it covers.
+            const QRect global = area.toAlignedRect();
+            qreal scale = 1;
+            for (QScreen *screen : QGuiApplication::screens()) {
+                if (screen->geometry().intersects(global)) {
+                    scale = qMax(scale, screen->devicePixelRatio());
+                }
+            }
+            m_recorder->recordArea(global, scale);
             return;
         }
-        finish(crop(screenName, area));
+        finish(cropDesktop(area));
     });
 }
 
