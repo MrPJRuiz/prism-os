@@ -150,8 +150,14 @@ PlasmoidItem {
         restoreMode: Binding.RestoreBinding
     }
 
+    // Only the clock on the main display's taskbar: the clock on another
+    // display's taskbar ("Show my taskbar on all displays") showed every
+    // notification a second time on its own screen. Windows puts them on
+    // the main display.
+    readonly property bool onMainDisplay: !Plasmoid.containment || Plasmoid.containment.screen <= 0
+
     Loader {
-        active: clock.showPopups
+        active: clock.showPopups && clock.onMainDisplay
         sourceComponent: Toasts {
             clock: clock
             settings: settings
