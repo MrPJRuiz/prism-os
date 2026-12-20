@@ -794,9 +794,10 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
 # 533c family, which never writes a key or firmware to the sensor), and Elan
 # swipe readers asking for a swipe again when a calibration slips instead of
 # ending an enrolment, the validity driver for the Synaptics 06cb:009a
-# reader in ThinkPads (its data is in wildos-validity-data), and the egis0575
-# driver for the EgisTec EH575 swipe reader in Acer Swift 3 laptops. Every
-# other reader Debian's libfprint drives is unchanged. Its own test suite
+# reader in ThinkPads and 06cb:00b7 in HP's G6 laptops (their data is in
+# wildos-validity-data), and the egis0575 driver for the EgisTec EH575 swipe
+# reader in Acer Swift 3 laptops. Every other reader Debian's libfprint
+# drives is unchanged. Its own test suite
 # runs once, when the rebuild is made. Republished +wildos1 like KIO, since
 # its packages require each other's exact version. Cached like Calamares.
 (

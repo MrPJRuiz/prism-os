@@ -1238,7 +1238,7 @@ diff --git a/libfprint/fprint-list-udev-hwdb.c b/libfprint/fprint-list-udev-hwdb
 index 6f4f8ee..aa09035 100644
 --- a/libfprint/fprint-list-udev-hwdb.c
 +++ b/libfprint/fprint-list-udev-hwdb.c
-@@ -116,7 +116,6 @@ static const FpIdEntry allowlist_id_table[] = {
+@@ -115,7 +115,6 @@ static const FpIdEntry allowlist_id_table[] = {
    { .vid = 0x1491, .pid = 0x0088 },
    { .vid = 0x16d1, .pid = 0x1027 },
    { .vid = 0x1c7a, .pid = 0x0300 },
