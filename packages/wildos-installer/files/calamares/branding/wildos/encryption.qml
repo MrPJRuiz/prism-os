@@ -217,7 +217,7 @@ WPage {
                         }
                         Text {
                             Layout.fillWidth: true
-                            text: qsTr("Faster to start, but anyone with your laptop can read your files. Not recommended.")
+                            text: qsTr("Faster to start, but anyone who gets hold of this computer or its disk can read your files. Not recommended.")
                             color: UI.Style.inkMuted
                             font.family: UI.Style.fontFamily
                             font.letterSpacing: UI.Style.tracking(12)
