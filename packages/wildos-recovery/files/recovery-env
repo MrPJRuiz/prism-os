@@ -457,8 +457,7 @@ def reset_keep():
                 c.run(["dpkg", "--install"] + debs, check=False)
             shutil.rmtree(staging, ignore_errors=True)
         if os.path.isdir("/sys/firmware/efi"):
-            c.run(["grub-install", "--target=x86_64-efi", "--efi-directory=/boot/efi", "--bootloader-id=wildos",
-                   "--force-extra-removable", "--no-nvram"], check=False)
+            c.run(["/usr/libexec/wildos/prism-efi"])
         started = c.start_files()
         c.run(["/usr/libexec/wildos/reset-copy", "boot-files"], check=False)
         menu = c.run(["update-grub"], check=False)
@@ -569,8 +568,7 @@ def check_disk():
 def repair_startup():
     with Chroot(efi=True) as c:
         if os.path.isdir("/sys/firmware/efi"):
-            c.run(["grub-install", "--target=x86_64-efi", "--efi-directory=/boot/efi", "--bootloader-id=wildos",
-                   "--force-extra-removable", "--no-nvram"], check=False)
+            c.run(["/usr/libexec/wildos/prism-efi"])
         started = c.start_files()
         menu = c.run(["update-grub"], check=False)
     grubenv("unset", "wildos_tries")

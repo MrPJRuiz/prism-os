@@ -40,13 +40,15 @@ for name in branding recovery desktop installer settings office setup speech; do
     elif [[ $name == desktop ]]; then
         install -m644 "$files/chromium-scale/wildos-chromium-scale.path" "$dir/usr/lib/systemd/user/"
     elif [[ $name == installer ]]; then
+        install -m755 "$files/libexec/"{install-bootloader-packages,finalize-target} "$dir/usr/libexec/wildos-installer/"
+        install -m644 "$files/calamares/modules/bootloader.conf" "$dir/etc/calamares/modules/"
         install -m644 "$files/calamares/branding/wildos/branding.desc" "$dir/etc/calamares/branding/wildos/"
     elif [[ $name == settings ]]; then
         data=/src/packages/wildos-settings/data
         install -m644 "$data/72-wildos-driver-check.rules" "$dir/usr/lib/udev/rules.d/"
         install -m644 "$data/wildos-driver-check.service" "$data/wildos-driver-hotplug.timer" "$dir/usr/lib/systemd/system/"
     else
-        install -m755 "$files/reset-copy" "$dir/usr/libexec/wildos/"
+        install -m755 "$files/reset-copy" "$files/recovery-env" "$dir/usr/libexec/wildos/"
     fi
     (cd "$dir"; find . -type f ! -path './DEBIAN/*' -printf '%P\0' | sort -z | xargs -0 md5sum >DEBIAN/md5sums)
     if [[ $name == recovery || $name == installer ]]; then

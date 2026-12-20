@@ -1,0 +1,88 @@
+#!/usr/bin/python3
+"""Install Prism's signed x64 loader and register the actual mounted ESP."""
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+
+ESP = Path("/boot/efi")
+VENDOR = ESP / "EFI/prismos"
+LABEL = "Prism OS"
+LOADER = r"\EFI\prismos\shimx64.efi"
+
+
+def output(*args):
+    return subprocess.check_output(args, text=True).strip()
+
+
+def label_csv():
+    # Debian's shim package ships a UTF-16LE fallback description.
+    csv = VENDOR / "BOOTX64.CSV"
+    data = f"shimx64.efi,{LABEL},,{LABEL}\r\n".encode("utf-16-le")
+    if not csv.exists() or csv.read_bytes() != data:
+        tmp = csv.with_suffix(".new")
+        tmp.write_bytes(data)
+        tmp.replace(csv)
+
+
+def entry_id(listing, partuuid):
+    for line in listing.splitlines():
+        match = re.match(r"^Boot([0-9A-Fa-f]{4})\*\s+Prism OS\s+", line)
+        if match and f",{partuuid},".lower() in line.lower() and LOADER.lower() in line.lower():
+            return match[1].upper()
+
+
+def register():
+    device = output("findmnt", "-nro", "SOURCE", "--mountpoint", str(ESP))
+    parent, number, uuid = output("lsblk", "-dnro", "PKNAME,PARTN,PARTUUID", device).split()
+    if not number.isdigit() or not re.fullmatch(r"[0-9a-fA-F-]+", uuid):
+        raise ValueError("cannot identify EFI partition")
+    disk = "/dev/" + parent
+    listing = output("efibootmgr", "-v")
+    existing = entry_id(listing, uuid)
+    if not existing:
+        subprocess.run(["efibootmgr", "--create", "--disk", disk, "--part", number,
+                        "--label", LABEL, "--loader", LOADER], check=True)
+        listing = output("efibootmgr", "-v")
+    boot = entry_id(listing, uuid)
+    if not boot:
+        raise ValueError("firmware did not retain the Prism OS entry")
+    order = next((line.split(":", 1)[1].strip().upper().split(",")
+                  for line in listing.splitlines() if line.startswith("BootOrder:")), [])
+    if boot not in order:
+        subprocess.run(["efibootmgr", "--bootorder", ",".join([boot] + order)], check=True)
+    print(f"Registered {LABEL} as Boot{boot} on {device}")
+
+
+def main():
+    if not os.path.ismount(ESP):
+        sys.exit("EFI partition is not mounted")
+    if sys.argv[1:] == ["--label-only"]:
+        if (VENDOR / "shimx64.efi").is_file():
+            label_csv()
+        return
+
+    # Let upgrades refresh the binaries without creating a second, unbranded entry.
+    subprocess.run(["debconf-set-selections"], check=True, text=True, input=(
+        "grub-efi-amd64 grub2/force_efi_extra_removable boolean true\n"
+        "grub-efi-amd64 grub2/update_nvram boolean false\n"))
+    subprocess.run(["grub-install", "--target=x86_64-efi", "--efi-directory=/boot/efi",
+                    "--bootloader-id=prismos", "--force-extra-removable", "--no-nvram"], check=True)
+    label_csv()
+    # Shim can run signed GRUB directly if firmware loses the boot entry.
+    # Do not install the CSV restoration program beside the fallback shim.
+    fallback = ESP / "EFI/BOOT"
+    for file in ("shimx64.efi", "grubx64.efi", "grub.cfg"):
+        if not (VENDOR / file).is_file():
+            sys.exit(f"Missing EFI loader file: {file}")
+    shutil.copyfile(VENDOR / "grub.cfg", fallback / "grub.cfg")
+    try:
+        register()
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        print(f"Could not register Prism OS ({error}). Using signed EFI fallback.", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,3 +1,9 @@
+wildos-installer (0.1.16+prism3) trixie; urgency=medium
+
+  * Create the Prism OS boot entry during installation.
+
+ -- Prism OS <updates@sysvoid.com>  Sun, 20 Dec 2026 13:55:00 +0000
+
 wildos-installer (0.1.16+prism2) trixie; urgency=medium
 
   * Identify Refraction RC2.

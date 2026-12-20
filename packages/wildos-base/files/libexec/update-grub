@@ -128,3 +128,6 @@ mv -f "$new" "$cfg"
 sync "$dir" || true
 
 esp_fallback || true
+if [ -f /boot/efi/EFI/prismos/shimx64.efi ]; then
+    /usr/libexec/wildos/prism-efi --label-only || true
+fi

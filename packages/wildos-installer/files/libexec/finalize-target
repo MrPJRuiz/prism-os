@@ -22,24 +22,7 @@ for pkg in wildos-base wildos-desktop wildos-setup kicksecure-baremetal-cli plas
 done
 
 if [ -d /sys/firmware/efi ]; then
-    # Also install shim and GRUB to EFI/BOOT/BOOTX64.EFI. Firmware that loses
-    # its NVRAM boot entries (common on laptops after a BIOS update) falls back
-    # to that path, and it has to be shim there or Secure Boot refuses it.
-    # Setting the debconf flag keeps the fallback copy current on GRUB updates.
-    echo "grub-efi-amd64 grub2/force_efi_extra_removable boolean true" \
-        | in_target debconf-set-selections
-    in_target grub-install --target=x86_64-efi --efi-directory=/boot/efi \
-        --bootloader-id=wildos --force-extra-removable --no-nvram
-
-    # grub-install copies only the binaries to the fallback folder. Shim
-    # started from there looks beside itself for fbx64.efi, which recreates
-    # the lost boot entry from BOOTX64.CSV and reboots into it; failing that,
-    # GRUB looks beside itself for grub.cfg. Without both, the machine stops
-    # at a GRUB prompt (seen with Secure Boot on and fresh firmware settings).
-    esp="$root/boot/efi/EFI"
-    fallback=$(find "$esp" -maxdepth 1 -iname boot -type d | head -1)
-    cp "$esp/wildos/fbx64.efi" "$fallback/"
-    cp "$esp/wildos/grub.cfg" "$fallback/"
+    in_target /usr/libexec/wildos/prism-efi
 fi
 
 # The sign-in and lock screens show "Encrypted and locked" only when this

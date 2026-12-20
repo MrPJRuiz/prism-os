@@ -101,3 +101,13 @@ The EFI partition forwards GRUB to the ISO menu. A virtual USB boot no longer lo
 A clean offline QEMU/KVM installation to a blank 64 GiB disk completed. On the first disk boot the firmware restored the Debian EFI entry under EFI/wildos and restarted once. The following restart went directly to login. Secure Boot remained enabled and no system or user services failed. Settings and Store showed the Prism mark using the packaged Plasma runtime 6.8.4-1+prism9.
 
 Run python3 tools/prism-hardware-check.py as the desktop user for local checks. The VM reported software Vulkan, KVM access, 32-bit support, TPM 2.0, IOMMU, kernel lockdown and signed drivers. The Epic service was absent and its startup configuration inactive. No game, real GPU or Windows guest was tested. Windows Mode generated setup media with the US keyboard, US English and Eastern time using the image’s setup code.
+
+### Prism OS 1.0 Refraction RC3
+
+    21f177f53183a88af0e19fc6fdcb68e994d2660db8e2ec9cfb0896c15c5add4d  prism-os-1.0-refraction-rc3-amd64.iso
+
+A clean offline installation on a blank 64 GiB QEMU/KVM disk with Secure Boot enabled registered Boot0003 Prism OS before the installer restarted. The firmware started EFI/prismos/shimx64.efi once and went directly to first-run setup. No boot entry restoration or second restart occurred. The installed system reported Secure Boot enabled and BootCurrent 0003. The numeric ID depends on the machine.
+
+Running the registration helper again and refreshing GRUB preserved the existing entry and order. Selecting Prism OS in the firmware boot menu returned to login. A second test with an empty OVMF variable store and a disk snapshot reached login using the signed fallback path without a restoration restart. In that case the firmware displayed its generic disk name. This test does not rename entries on existing computers.
+
+Run python3 -B tools/test-prism-efi.py for the simulated registration and fallback tests.
