@@ -1,3 +1,11 @@
+wildos-base (0.1.39) trixie; urgency=medium
+
+  * Scroll Lock turns its keyboard light on and off, so keyboards whose
+    backlight follows that light can be lit up with Scroll Lock, as on
+    Windows (#372).
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 13:26:35 +0000
+
 wildos-base (0.1.38) trixie; urgency=medium
 
   * The start-up menu shown after a start that did not finish counts down

@@ -1,0 +1,13 @@
+// Every keyboard layout, with Scroll Lock working as a lock key. XKB on its
+// own never turns the Scroll Lock light on, and many gaming keyboards only
+// light their backlight while it is on, which is how Scroll Lock switches
+// them on and off in Windows. This is Debian's scrolllock:mod3 option,
+// given to every layout so it doesn't depend on options a person picks.
+// Nothing else uses Mod3 in the usual layouts, so shortcuts are unchanged.
+// KWin builds its keymap from these rules (libxkbcommon reads /etc/xkb
+// before the system's).
+
+! include %S/evdev
+
+! model = symbols
+  * = +scrolllock(mod3)
