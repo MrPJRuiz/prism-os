@@ -7,6 +7,7 @@ include(GNUInstallDirs)
 
 find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui DBus Qml Quick QuickControls2)
 find_package(KF6KIO REQUIRED)
+find_package(KF6Solid REQUIRED)
 find_package(KF6Config REQUIRED)
 find_package(KF6CoreAddons REQUIRED)
 find_package(KF6Service REQUIRED)
@@ -39,6 +40,7 @@ qt_add_qml_module(wildos-portal
 target_include_directories(wildos-portal PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 
 target_link_libraries(wildos-portal PRIVATE
+    KF6::Solid
     Qt6::Gui Qt6::DBus Qt6::Qml Qt6::Quick Qt6::QuickControls2
     KF6::KIOCore KF6::KIOGui KF6::ConfigCore KF6::CoreAddons KF6::Service KF6::WindowSystem
 )

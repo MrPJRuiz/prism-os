@@ -273,7 +273,9 @@ QUrl Chooser::startFolder() const
 {
     const bool saving = m_request.mode == Save || m_request.mode == SaveFiles;
     const auto usable = [saving](const QUrl &url) {
-        if (!url.isValid()) {
+        // A caller's initial folder must never trigger a mount. Only the
+        // drive entries selected inside this dialog use this scheme.
+        if (!url.isValid() || url.scheme() == QStringLiteral("prism-volume")) {
             return false;
         }
         if (!url.isLocalFile()) {

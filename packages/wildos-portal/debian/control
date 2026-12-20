@@ -10,6 +10,7 @@ Build-Depends:
  qt6-tools-dev,
  qt6-l10n-tools,
  libkf6kio-dev,
+ libkf6solid-dev,
  libkf6config-dev,
  libkf6coreaddons-dev,
  libkf6service-dev,

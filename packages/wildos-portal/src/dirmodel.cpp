@@ -22,6 +22,11 @@
 #include <QSocketNotifier>
 #include <QStandardPaths>
 #include <QStorageInfo>
+#include <Solid/Block>
+#include <Solid/Device>
+#include <Solid/DeviceNotifier>
+#include <Solid/StorageAccess>
+#include <Solid/StorageVolume>
 
 namespace
 {
@@ -72,6 +77,16 @@ struct Volume {
     qint64 free = 0;
     bool usb = false;
     bool network = false;
+    QString udi;
+
+    QUrl url() const
+    {
+        if (udi.isEmpty()) return QUrl::fromLocalFile(path);
+        QUrl url;
+        url.setScheme(QStringLiteral("prism-volume"));
+        url.setPath(udi);
+        return url;
+    }
 };
 
 // Whether a mounted device hangs off a USB port, from where the kernel
@@ -82,7 +97,16 @@ bool onUsb(const QByteArray &device)
     return !name.isEmpty() && QFileInfo(QStringLiteral("/sys/class/block/") + name).canonicalFilePath().contains(QStringLiteral("/usb"));
 }
 
-QList<Volume> volumes()
+bool usbFilesystem(const Solid::Device &device)
+{
+    auto volume = device.as<Solid::StorageVolume>();
+    auto block = device.as<Solid::Block>();
+    return volume && block && !volume->isIgnored()
+        && volume->usage() == Solid::StorageVolume::FileSystem
+        && onUsb(QFile::encodeName(block->device()));
+}
+
+QList<Volume> volumes(bool includeUnmounted = false)
 {
     QList<Volume> list;
     const QStorageInfo root(QStringLiteral("/"));
@@ -123,6 +147,18 @@ QList<Volume> volumes()
             name = fs == QStringLiteral("ntfs") || fs == QStringLiteral("ntfs3") ? QStringLiteral("Windows") : QCoreApplication::translate("DirModel", "USB drive");
         }
         list.append({name, path, QCoreApplication::translate("DirModel", "Drive"), info.bytesTotal(), info.bytesAvailable(), onUsb(info.device())});
+    }
+    if (includeUnmounted) {
+        const auto devices = Solid::Device::listFromType(Solid::DeviceInterface::StorageAccess);
+        for (const auto &device : devices) {
+            auto access = device.as<Solid::StorageAccess>();
+            if (!access || access->isAccessible() || !usbFilesystem(device)) continue;
+            const auto volume = device.as<Solid::StorageVolume>();
+            const auto type = QCoreApplication::translate("DirModel", "USB drive");
+            QString name = volume->label();
+            if (name.isEmpty()) name = device.description();
+            list.append({name.isEmpty() ? type : name, {}, type, 0, 0, true, false, device.udi()});
+        }
     }
     return list;
 }
@@ -205,6 +241,15 @@ DirModel::DirModel(QObject *parent)
         setError(job->errorString());
     });
 
+    // A USB device can arrive before it has a mount point.
+    const auto devicesChanged = [this] {
+        Q_EMIT drivesChanged();
+        if (isComputer()) refresh();
+    };
+    auto notifier = Solid::DeviceNotifier::instance();
+    connect(notifier, &Solid::DeviceNotifier::deviceAdded, this, devicesChanged, Qt::QueuedConnection);
+    connect(notifier, &Solid::DeviceNotifier::deviceRemoved, this, devicesChanged, Qt::QueuedConnection);
+
     // The kernel marks its mount table as changed each time something is
     // mounted or unmounted, so a USB stick plugged in while the dialog is
     // open shows up in the places column and in This computer.
@@ -213,12 +258,7 @@ DirModel::DirModel(QObject *parent)
         auto watcher = new QSocketNotifier(mounts->handle(), QSocketNotifier::Exception, this);
         // The file stays open for as long as it is watched, and no longer.
         mounts->setParent(watcher);
-        connect(watcher, &QSocketNotifier::activated, this, [this] {
-            Q_EMIT drivesChanged();
-            if (isComputer()) {
-                refresh();
-            }
-        });
+        connect(watcher, &QSocketNotifier::activated, this, devicesChanged);
     } else {
         delete mounts;
     }
@@ -240,14 +280,14 @@ bool DirModel::showExtensions()
 QVariantList DirModel::drives() const
 {
     QVariantList list;
-    for (const Volume &v : volumes()) {
+    for (const Volume &v : volumes(true)) {
         if (v.path == QStringLiteral("/")) {
             continue;
         }
         list.append(QVariantMap{
             {QStringLiteral("name"), v.name},
             {QStringLiteral("icon"), v.network ? QStringLiteral("server") : v.usb ? QStringLiteral("usb") : QStringLiteral("drive")},
-            {QStringLiteral("url"), QUrl::fromLocalFile(v.path)},
+            {QStringLiteral("url"), v.url()},
         });
     }
     return list;
@@ -490,6 +530,35 @@ void DirModel::setFilter(const Portal::Filter &filter)
 
 void DirModel::openUrl(const QUrl &url)
 {
+    if (url.scheme() == QStringLiteral("prism-volume")) {
+        Solid::Device device(url.path());
+        auto access = device.as<Solid::StorageAccess>();
+        const auto failure = tr("This USB drive could not be opened. Check that it is connected and try again.");
+        if (!access || !usbFilesystem(device)) {
+            setError(failure);
+            return;
+        }
+        if (access->isAccessible()) {
+            if (access->filePath().isEmpty()) setError(failure);
+            else navigate(QUrl::fromLocalFile(access->filePath()), true);
+            return;
+        }
+        // Let Solid/UDisks handle authorization in the current user session.
+        auto done = connect(access, &Solid::StorageAccess::setupDone, this,
+            [this, udi = device.udi(), failure, initial = m_url](Solid::ErrorType error, const QVariant &, const QString &) {
+                if (m_url != initial || error == Solid::UserCanceled) return;
+                const Solid::Device current(udi);
+                auto mounted = current.as<Solid::StorageAccess>();
+                if (error == Solid::NoError && mounted && !mounted->filePath().isEmpty())
+                    navigate(QUrl::fromLocalFile(mounted->filePath()), true);
+                else setError(failure);
+            }, Qt::SingleShotConnection);
+        if (!access->setup()) {
+            disconnect(done);
+            setError(failure);
+        }
+        return;
+    }
     navigate(url, true);
 }
 
@@ -626,9 +695,9 @@ DirModel::Entry DirModel::makeEntry(const KFileItem &item) const
 QList<DirModel::Entry> DirModel::driveEntries() const
 {
     QList<Entry> list;
-    for (const Volume &v : volumes()) {
+    for (const Volume &v : volumes(true)) {
         Entry e;
-        e.url = QUrl::fromLocalFile(v.path);
+        e.url = v.url();
         e.fileName = v.name;
         e.name = v.name;
         e.icon = v.path == QStringLiteral("/") ? QStringLiteral("drive-harddisk")
@@ -636,7 +705,7 @@ QList<DirModel::Entry> DirModel::driveEntries() const
             : QStringLiteral("drive-removable-media");
         e.isDir = true;
         e.type = v.type;
-        e.size = tr("%1 free").arg(Format::size(v.free));
+        if (v.udi.isEmpty()) e.size = tr("%1 free").arg(Format::size(v.free));
         e.sizeKey = v.free;
         list.append(e);
     }

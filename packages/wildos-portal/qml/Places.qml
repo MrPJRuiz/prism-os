@@ -9,7 +9,7 @@ import WildOS.UI as UI
 // icon and the name in 13px, the folder you are in lit with weight 600.
 // The same places as the Files sidebar, in the same order: the Home
 // folders and the folders pinned there, This computer, then the USB sticks
-// and other disks that are mounted.
+// and other disks, including USB volumes that can be mounted on demand.
 Item {
     id: places
 
