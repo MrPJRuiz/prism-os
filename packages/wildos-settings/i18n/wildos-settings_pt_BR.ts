@@ -7335,19 +7335,19 @@
         </message>
         <message>
             <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation type="unfinished" />
+            <translation>A Inicialização Segura está ativada, então seu PC precisa confiar na chave que assinou o driver da NVIDIA. Quando ele reiniciar, uma tela azul aparece antes do Wild OS. Pressione qualquer tecla em até 10 segundos, escolha Enroll MOK, Continue e Yes, digite este código e pressione Enter, depois escolha Reboot.</translation>
         </message>
         <message>
             <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation type="unfinished" />
+            <translation>Nada aparece na tela enquanto você digita. Se a tela azul passar, o Wild OS inicia com o driver aberto e a tela azul volta na próxima reinicialização, com este mesmo código.</translation>
         </message>
         <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
-            <translation type="unfinished" />
+            <translation>Não foi possível instalar neste PC a versão da própria NVIDIA, então esta está aqui no lugar dela. Mais rápido em jogos e 3D do que o driver aberto. Versão 550, como o Debian a distribui. Ele tem mais bugs do que a versão da própria NVIDIA, principalmente com VSync: com o VSync desativado, os jogos podem piscar e apresentar tearing, e os jogos que rodam pelo Xwayland, como o Minecraft Java Edition, podem travar em tela cheia. Ativar o VSync nas configurações de um jogo evita a maior parte disso.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
-            <translation type="unfinished" />
+            <translation>%1 Abaixo está a versão do Debian do driver da NVIDIA para você tentar no lugar.</translation>
         </message>
     </context>
     <context>
@@ -22597,7 +22597,7 @@
         </message>
         <message>
             <source>Some updates were kept back</source>
-            <translation type="unfinished" />
+            <translation>Algumas atualizações foram retidas</translation>
         </message>
     </context>
     <context>
@@ -22760,11 +22760,11 @@
         </message>
         <message>
             <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Instalá-las removeria software instalado neste PC. Uma atualização nunca tira o que você instalou, então elas esperam até poderem ser instaladas sem removê-lo.</translation>
         </message>
         <message>
             <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Instalá-las removeria %1. Uma atualização nunca tira um aplicativo que você instalou, então elas esperam até poderem ser instaladas sem removê-lo.</translation>
         </message>
     </context>
     <context>

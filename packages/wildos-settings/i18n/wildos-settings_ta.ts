@@ -7335,19 +7335,19 @@
         </message>
         <message>
             <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation type="unfinished" />
+            <translation>Secure Boot இயக்கத்தில் உள்ளது, எனவே NVIDIA இயக்கியில் கையொப்பமிட்ட விசையை உங்கள் கணினி நம்ப வேண்டும். அது மறுதொடக்கம் செய்யும்போது, Wild OS க்கு முன் ஒரு நீலத் திரை தோன்றும். 10 வினாடிகளுக்குள் ஏதேனும் ஒரு விசையை அழுத்தி, Enroll MOK, Continue மற்றும் Yes ஐத் தேர்ந்தெடுத்து, இந்தக் குறியீட்டைத் தட்டச்சு செய்து Enter ஐ அழுத்தி, பின்னர் Reboot ஐத் தேர்ந்தெடுக்கவும்.</translation>
         </message>
         <message>
             <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation type="unfinished" />
+            <translation>நீங்கள் தட்டச்சு செய்யும்போது திரையில் எதுவும் தோன்றாது. நீலத் திரை கடந்துவிட்டால், Wild OS திறந்த இயக்கியுடன் தொடங்கும், அடுத்த மறுதொடக்கத்தில் இதே குறியீட்டுடன் நீலத் திரை மீண்டும் வரும்.</translation>
         </message>
         <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
-            <translation type="unfinished" />
+            <translation>NVIDIA இன் சொந்த பதிப்பை இந்தக் கணினியில் நிறுவ முடியவில்லை, எனவே அதற்குப் பதிலாக இது இங்கே உள்ளது. திறந்த இயக்கியை விட விளையாட்டுகளிலும் 3D யிலும் வேகமானது. Debian வழங்கும் பதிப்பு 550. இது NVIDIA இன் சொந்த பதிப்பை விடப் பிழைகள் அதிகம் கொண்டது, குறிப்பாக VSync இல்: VSync முடக்கத்தில் இருந்தால் விளையாட்டுகளில் மினுமினுப்பும் கிழிவும் ஏற்படலாம், Minecraft Java Edition போன்ற Xwayland வழியாக இயங்கும் விளையாட்டுகள் முழுத்திரையில் செயலிழக்கலாம். விளையாட்டின் அமைப்புகளில் VSync ஐ இயக்கினால் பெரும்பாலானவை தவிர்க்கப்படும்.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
-            <translation type="unfinished" />
+            <translation>%1 அதற்குப் பதிலாக முயற்சிக்க, NVIDIA இயக்கியின் Debian பதிப்பு கீழே உள்ளது.</translation>
         </message>
     </context>
     <context>
@@ -22597,7 +22597,7 @@
         </message>
         <message>
             <source>Some updates were kept back</source>
-            <translation type="unfinished" />
+            <translation>சில புதுப்பிப்புகள் நிறுத்தி வைக்கப்பட்டன</translation>
         </message>
     </context>
     <context>
@@ -22760,11 +22760,11 @@
         </message>
         <message>
             <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>இவற்றை நிறுவினால் இந்தக் கணினியில் நிறுவப்பட்ட மென்பொருள் அகற்றப்படும். நீங்கள் நிறுவியதை ஒரு புதுப்பிப்பு ஒருபோதும் அகற்றாது, எனவே அதை அகற்றாமல் நிறுவ முடியும் வரை இவை காத்திருக்கும்.</translation>
         </message>
         <message>
             <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>இவற்றை நிறுவினால் %1 அகற்றப்படும். நீங்கள் நிறுவிய பயன்பாட்டை ஒரு புதுப்பிப்பு ஒருபோதும் அகற்றாது, எனவே அதை அகற்றாமல் நிறுவ முடியும் வரை இவை காத்திருக்கும்.</translation>
         </message>
     </context>
     <context>

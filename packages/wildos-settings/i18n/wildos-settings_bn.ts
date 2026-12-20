@@ -7335,19 +7335,19 @@
         </message>
         <message>
             <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation type="unfinished" />
+            <translation>সিকিউর বুট চালু, তাই আপনার পিসিকে NVIDIA-র ড্রাইভারে স্বাক্ষর করা কী বিশ্বাস করতে হবে। রিস্টার্ট হলে Wild OS-এর আগে একটি নীল স্ক্রিন আসে। 10 সেকেন্ডের মধ্যে যেকোনো কী চাপুন, তারপর Enroll MOK, Continue ও Yes বেছে নিন, এই কোডটি টাইপ করে Enter চাপুন, তারপর Reboot বেছে নিন।</translation>
         </message>
         <message>
             <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation type="unfinished" />
+            <translation>টাইপ করার সময় স্ক্রিনে কিছু দেখা যায় না। নীল স্ক্রিন পেরিয়ে গেলে Wild OS ওপেন ড্রাইভারে চালু হয় এবং পরের রিস্টার্টে একই কোড নিয়ে নীল স্ক্রিন আবার আসে।</translation>
         </message>
         <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
-            <translation type="unfinished" />
+            <translation>NVIDIA-র নিজস্ব বিল্ড এই পিসিতে ইনস্টল করা যায়নি, তাই এর বদলে এটি এখানে আছে। গেম ও 3D-তে ওপেন ড্রাইভারের চেয়ে দ্রুত। সংস্করণ 550, Debian যেভাবে দেয়। এতে NVIDIA-র নিজস্ব বিল্ডের চেয়ে বাগ বেশি, বিশেষ করে VSync-এর সঙ্গে: VSync বন্ধ থাকলে গেম ঝিকমিক করতে ও ছিঁড়ে যেতে পারে, আর Xwayland দিয়ে চলা গেম, যেমন Minecraft Java Edition, ফুল স্ক্রিনে ক্র্যাশ করতে পারে। গেমের সেটিংসে VSync চালু করলে এর বেশিরভাগ এড়ানো যায়।</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
-            <translation type="unfinished" />
+            <translation>%1 এর বদলে চেষ্টা করার জন্য NVIDIA-র ড্রাইভারের Debian বিল্ড নিচে আছে।</translation>
         </message>
     </context>
     <context>
@@ -22597,7 +22597,7 @@
         </message>
         <message>
             <source>Some updates were kept back</source>
-            <translation type="unfinished" />
+            <translation>কিছু আপডেট আটকে রাখা হয়েছে</translation>
         </message>
     </context>
     <context>
@@ -22760,11 +22760,11 @@
         </message>
         <message>
             <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>এগুলো ইনস্টল করলে এই পিসিতে ইনস্টল করা সফটওয়্যার সরে যাবে। কোনো আপডেট কখনো আপনার ইনস্টল করা জিনিস সরিয়ে দেয় না, তাই সেটি না সরিয়ে ইনস্টল করা না যাওয়া পর্যন্ত এগুলো অপেক্ষা করে।</translation>
         </message>
         <message>
             <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>এগুলো ইনস্টল করলে %1 সরে যাবে। কোনো আপডেট কখনো আপনার ইনস্টল করা অ্যাপ সরিয়ে দেয় না, তাই সেটি না সরিয়ে ইনস্টল করা না যাওয়া পর্যন্ত এগুলো অপেক্ষা করে।</translation>
         </message>
     </context>
     <context>

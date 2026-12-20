@@ -7331,19 +7331,19 @@
         </message>
         <message>
             <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation type="unfinished" />
+            <translation>Secure Boot đang bật, nên PC của bạn cần tin cậy khóa đã ký trình điều khiển của NVIDIA. Khi khởi động lại, một màn hình xanh xuất hiện trước Wild OS. Nhấn phím bất kỳ trong vòng 10 giây, rồi chọn Enroll MOK, Continue và Yes, nhập mã này và nhấn Enter, rồi chọn Reboot.</translation>
         </message>
         <message>
             <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation type="unfinished" />
+            <translation>Không có gì hiện trên màn hình khi bạn nhập. Nếu màn hình xanh trôi qua, Wild OS khởi động với trình điều khiển mã nguồn mở và màn hình xanh sẽ quay lại ở lần khởi động lại tiếp theo, với cùng mã này.</translation>
         </message>
         <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
-            <translation type="unfinished" />
+            <translation>Không thể cài bản của chính NVIDIA trên PC này, nên bản này được đặt ở đây thay thế. Nhanh hơn trình điều khiển mã nguồn mở trong trò chơi và đồ họa 3D. Phiên bản 550 do Debian cung cấp. Bản này nhiều lỗi hơn bản của chính NVIDIA, nhất là với VSync: khi tắt VSync, trò chơi có thể bị nhấp nháy và xé hình, còn các trò chơi chạy qua Xwayland, như Minecraft Java Edition, có thể bị treo ở chế độ toàn màn hình. Bật VSync trong cài đặt của trò chơi sẽ tránh được phần lớn sự cố này.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
-            <translation type="unfinished" />
+            <translation>%1 Bản trình điều khiển NVIDIA do Debian dựng có ở bên dưới để bạn thử thay thế.</translation>
         </message>
     </context>
     <context>
@@ -22581,7 +22581,7 @@
         </message>
         <message>
             <source>Some updates were kept back</source>
-            <translation type="unfinished" />
+            <translation>Một số bản cập nhật đã bị giữ lại</translation>
         </message>
     </context>
     <context>
@@ -22744,11 +22744,11 @@
         </message>
         <message>
             <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Cài đặt chúng sẽ gỡ bỏ phần mềm đã cài trên PC này. Bản cập nhật không bao giờ lấy đi những gì bạn đã cài, nên chúng sẽ chờ đến khi có thể cài mà không cần gỡ bỏ.</translation>
         </message>
         <message>
             <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Cài đặt chúng sẽ gỡ bỏ %1. Bản cập nhật không bao giờ lấy đi ứng dụng bạn đã cài, nên chúng sẽ chờ đến khi có thể cài mà không cần gỡ bỏ ứng dụng đó.</translation>
         </message>
     </context>
     <context>

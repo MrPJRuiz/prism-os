@@ -7339,19 +7339,19 @@
         </message>
         <message>
             <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation type="unfinished" />
+            <translation>Безопасная загрузка включена, поэтому компьютер должен доверять ключу, которым подписан драйвер NVIDIA. При перезагрузке перед Wild OS появится синий экран. В течение 10 секунд нажмите любую клавишу, затем выберите «Enroll MOK», «Continue» и «Yes», введите этот код и нажмите Enter, затем выберите «Reboot».</translation>
         </message>
         <message>
             <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation type="unfinished" />
+            <translation>Во время ввода на экране ничего не появляется. Если синий экран пропущен, Wild OS запустится с открытым драйвером, а синий экран появится снова при следующей перезагрузке, с тем же кодом.</translation>
         </message>
         <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
-            <translation type="unfinished" />
+            <translation>Собственную сборку NVIDIA не удалось установить на этот компьютер, поэтому вместо неё здесь эта. Быстрее в играх и 3D, чем открытый драйвер. Версия 550 в том виде, как её поставляет Debian. В ней больше ошибок, чем в сборке от самой NVIDIA, особенно с VSync: при выключенном VSync в играх возможны мерцание и разрывы изображения, а игры, работающие через Xwayland, например Minecraft Java Edition, могут вылетать в полноэкранном режиме. Если включить VSync в параметрах игры, большинства проблем не будет.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
-            <translation type="unfinished" />
+            <translation>%1 Ниже можно попробовать вместо этого сборку драйвера NVIDIA от Debian.</translation>
         </message>
     </context>
     <context>
@@ -22613,7 +22613,7 @@
         </message>
         <message>
             <source>Some updates were kept back</source>
-            <translation type="unfinished" />
+            <translation>Некоторые обновления отложены</translation>
         </message>
     </context>
     <context>
@@ -22776,11 +22776,11 @@
         </message>
         <message>
             <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Их установка удалила бы программы, установленные на этом компьютере. Обновление никогда не удаляет то, что вы установили, поэтому они ждут, пока их можно будет установить, ничего не удаляя.</translation>
         </message>
         <message>
             <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Их установка удалила бы %1. Обновление никогда не удаляет установленные вами приложения, поэтому они ждут, пока их можно будет установить, ничего не удаляя.</translation>
         </message>
     </context>
     <context>

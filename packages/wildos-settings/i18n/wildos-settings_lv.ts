@@ -7339,19 +7339,19 @@
         </message>
         <message>
             <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation type="unfinished" />
+            <translation>Secure Boot ir ieslēgts, tāpēc jūsu datoram jāuzticas atslēgai, kas parakstīja NVIDIA draiveri. Kad dators restartējas, pirms Wild OS parādās zils ekrāns. 10 sekunžu laikā nospiediet jebkuru taustiņu, pēc tam izvēlieties Enroll MOK, Continue un Yes, ierakstiet šo kodu un nospiediet Enter, pēc tam izvēlieties Reboot.</translation>
         </message>
         <message>
             <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation type="unfinished" />
+            <translation>Rakstot ekrānā nekas neparādās. Ja zilais ekrāns paiet garām, Wild OS startē ar atvērto draiveri, un zilais ekrāns atkal parādās nākamajā restartēšanā ar to pašu kodu.</translation>
         </message>
         <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
-            <translation type="unfinished" />
+            <translation>NVIDIA paša būvējumu šajā datorā neizdevās instalēt, tāpēc tā vietā šeit ir šis. Ātrāks spēlēs un 3D nekā atvērtā koda draiveris. Versija 550, kādu piegādā Debian. Tam ir vairāk kļūdu nekā NVIDIA paša būvējumam, īpaši ar VSync: ar izslēgtu VSync spēles var mirgot un rādīt attēla plīsumus, bet spēles, kas darbojas ar Xwayland, piemēram, Minecraft Java Edition, pilnekrāna režīmā var avarēt. Ieslēdzot VSync spēles iestatījumos, lielākā daļa problēmu izzūd.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
-            <translation type="unfinished" />
+            <translation>%1 Tā vietā zemāk varat izmēģināt Debian būvēto NVIDIA draiveri.</translation>
         </message>
     </context>
     <context>
@@ -22613,7 +22613,7 @@
         </message>
         <message>
             <source>Some updates were kept back</source>
-            <translation type="unfinished" />
+            <translation>Daži atjauninājumi tika aizturēti</translation>
         </message>
     </context>
     <context>
@@ -22776,11 +22776,11 @@
         </message>
         <message>
             <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>To instalēšana noņemtu šajā datorā instalētu programmatūru. Atjauninājums nekad nenoņem to, ko esat instalējis, tāpēc tie gaida, līdz tos varēs instalēt, to nenoņemot.</translation>
         </message>
         <message>
             <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>To instalēšana noņemtu %1. Atjauninājums nekad nenoņem jūsu instalētu lietotni, tāpēc tie gaida, līdz tos varēs instalēt, to nenoņemot.</translation>
         </message>
     </context>
     <context>

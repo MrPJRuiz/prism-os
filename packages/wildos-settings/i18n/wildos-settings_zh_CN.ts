@@ -7331,19 +7331,19 @@
         </message>
         <message>
             <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation type="unfinished" />
+            <translation>安全启动已开启，因此你的电脑需要信任为 NVIDIA 驱动程序签名的密钥。重启时，Wild OS 之前会出现蓝屏。请在 10 秒内按任意键，然后依次选择 Enroll MOK、Continue 和 Yes，输入此代码并按 Enter，然后选择 Reboot。</translation>
         </message>
         <message>
             <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation type="unfinished" />
+            <translation>输入时屏幕上不会显示任何内容。如果错过了蓝屏，Wild OS 会使用开源驱动程序启动，下次重启时蓝屏会再次出现，代码不变。</translation>
         </message>
         <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
-            <translation type="unfinished" />
+            <translation>无法在这台电脑上安装 NVIDIA 官方版本，因此这里改为提供这个版本。在游戏和 3D 方面比开源驱动程序更快。这是 Debian 提供的 550 版。它比 NVIDIA 官方版本问题更多，尤其是 VSync 方面：关闭 VSync 后，游戏可能出现闪烁和画面撕裂，通过 Xwayland 运行的游戏（如 Minecraft Java Edition）在全屏时可能崩溃。在游戏设置中打开 VSync 可避免大部分问题。</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
-            <translation type="unfinished" />
+            <translation>%1 你可以改为试用下方 Debian 构建的 NVIDIA 驱动程序。</translation>
         </message>
     </context>
     <context>
@@ -22581,7 +22581,7 @@
         </message>
         <message>
             <source>Some updates were kept back</source>
-            <translation type="unfinished" />
+            <translation>部分更新已暂缓</translation>
         </message>
     </context>
     <context>
@@ -22744,11 +22744,11 @@
         </message>
         <message>
             <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>安装它们会移除这台电脑上已安装的软件。更新绝不会拿走你安装的内容，因此它们会等到无需移除即可安装时再安装。</translation>
         </message>
         <message>
             <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>安装它们会移除 %1。更新绝不会拿走你安装的应用，因此它们会等到无需移除即可安装时再安装。</translation>
         </message>
     </context>
     <context>

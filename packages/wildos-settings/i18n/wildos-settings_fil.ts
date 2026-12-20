@@ -7335,19 +7335,19 @@
         </message>
         <message>
             <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation type="unfinished" />
+            <translation>Naka-on ang Secure Boot, kaya kailangang pagkatiwalaan ng iyong PC ang key na lumagda sa driver ng NVIDIA. Pag-restart nito, may lalabas na asul na screen bago ang Wild OS. Pumindot ng kahit anong key sa loob ng 10 segundo, pagkatapos piliin ang Enroll MOK, Continue at Yes, i-type ang code na ito at pindutin ang Enter, pagkatapos piliin ang Reboot.</translation>
         </message>
         <message>
             <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation type="unfinished" />
+            <translation>Walang lalabas sa screen habang nagta-type ka. Kung lumampas ang asul na screen, magsisimula ang Wild OS gamit ang open driver at babalik ang asul na screen sa susunod na restart, gamit ang parehong code.</translation>
         </message>
         <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
-            <translation type="unfinished" />
+            <translation>Hindi ma-install sa PC na ito ang sariling build ng NVIDIA, kaya ito ang narito sa halip. Mas mabilis sa mga laro at 3D kaysa sa open driver. Bersyon 550 gaya ng ibinibigay ng Debian. Mas marami itong bug kaysa sa sariling build ng NVIDIA, lalo na sa VSync: kapag naka-off ang VSync, puwedeng mag-flicker at mag-tear ang mga laro, at puwedeng mag-crash sa full screen ang mga larong tumatakbo sa Xwayland, tulad ng Minecraft Java Edition. Naiiwasan ang karamihan nito kapag in-on ang VSync sa mga setting ng laro.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
-            <translation type="unfinished" />
+            <translation>%1 Nasa ibaba ang build ng Debian ng driver ng NVIDIA para subukan sa halip.</translation>
         </message>
     </context>
     <context>
@@ -22597,7 +22597,7 @@
         </message>
         <message>
             <source>Some updates were kept back</source>
-            <translation type="unfinished" />
+            <translation>May ilang update na pinigil</translation>
         </message>
     </context>
     <context>
@@ -22760,11 +22760,11 @@
         </message>
         <message>
             <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Kapag in-install ang mga ito, maaalis ang software na naka-install sa PC na ito. Hindi kailanman inaalis ng update ang in-install mo, kaya naghihintay ang mga ito hanggang ma-install nang hindi ito inaalis.</translation>
         </message>
         <message>
             <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Kapag in-install ang mga ito, maaalis ang %1. Hindi kailanman inaalis ng update ang app na in-install mo, kaya naghihintay ang mga ito hanggang ma-install nang hindi ito inaalis.</translation>
         </message>
     </context>
     <context>

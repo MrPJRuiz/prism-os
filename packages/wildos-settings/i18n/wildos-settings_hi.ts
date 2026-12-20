@@ -7335,19 +7335,19 @@
         </message>
         <message>
             <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation type="unfinished" />
+            <translation>Secure Boot चालू है, इसलिए आपके PC को उस कुंजी पर भरोसा करना होगा जिसने NVIDIA के ड्राइवर पर हस्ताक्षर किए। पुनः आरंभ होने पर Wild OS से पहले एक नीली स्क्रीन आती है। 10 सेकंड के अंदर कोई भी कुंजी दबाएँ, फिर Enroll MOK, Continue और Yes चुनें, यह कोड टाइप करके Enter दबाएँ, फिर Reboot चुनें।</translation>
         </message>
         <message>
             <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation type="unfinished" />
+            <translation>टाइप करते समय स्क्रीन पर कुछ नहीं दिखता। नीली स्क्रीन निकल जाए तो Wild OS ओपन ड्राइवर के साथ शुरू होता है और अगली बार पुनः आरंभ करने पर नीली स्क्रीन इसी कोड के साथ फिर आती है।</translation>
         </message>
         <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
-            <translation type="unfinished" />
+            <translation>NVIDIA का अपना बिल्ड इस PC पर इंस्टॉल नहीं हो सका, इसलिए उसकी जगह यह यहाँ है। गेम और 3D में ओपन ड्राइवर से तेज़। संस्करण 550, जैसा Debian देता है। इसमें NVIDIA के अपने बिल्ड से ज़्यादा बग हैं, खासकर VSync के साथ: VSync बंद होने पर गेम में झिलमिलाहट और टियरिंग हो सकती है, और Xwayland से चलने वाले गेम, जैसे Minecraft Java Edition, फ़ुल स्क्रीन में क्रैश हो सकते हैं। गेम की सेटिंग में VSync चालू करने से इनमें से ज़्यादातर से बचाव हो जाता है।</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
-            <translation type="unfinished" />
+            <translation>%1 इसकी जगह आज़माने के लिए NVIDIA के ड्राइवर का Debian बिल्ड नीचे है।</translation>
         </message>
     </context>
     <context>
@@ -22597,7 +22597,7 @@
         </message>
         <message>
             <source>Some updates were kept back</source>
-            <translation type="unfinished" />
+            <translation>कुछ अपडेट रोक दिए गए</translation>
         </message>
     </context>
     <context>
@@ -22760,11 +22760,11 @@
         </message>
         <message>
             <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>इन्हें इंस्टॉल करने से इस PC पर इंस्टॉल किया गया सॉफ़्टवेयर हट जाएगा। कोई अपडेट आपका इंस्टॉल किया हुआ कभी नहीं हटाता, इसलिए ये तब तक इंतज़ार करते हैं जब तक इन्हें उसे हटाए बिना इंस्टॉल न किया जा सके।</translation>
         </message>
         <message>
             <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>इन्हें इंस्टॉल करने से %1 हट जाएगा। कोई अपडेट आपका इंस्टॉल किया हुआ ऐप कभी नहीं हटाता, इसलिए ये तब तक इंतज़ार करते हैं जब तक इन्हें उसे हटाए बिना इंस्टॉल न किया जा सके।</translation>
         </message>
     </context>
     <context>

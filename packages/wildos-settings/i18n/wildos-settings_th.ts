@@ -7331,19 +7331,19 @@
         </message>
         <message>
             <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation type="unfinished" />
+            <translation>Secure Boot เปิดอยู่ พีซีของคุณจึงต้องเชื่อถือคีย์ที่ลงนามไดรเวอร์ของ NVIDIA เมื่อรีสตาร์ต หน้าจอสีน้ำเงินจะปรากฏก่อน Wild OS กดปุ่มใดก็ได้ภายใน 10 วินาที แล้วเลือก Enroll MOK, Continue และ Yes พิมพ์รหัสนี้แล้วกด Enter จากนั้นเลือก Reboot</translation>
         </message>
         <message>
             <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation type="unfinished" />
+            <translation>จะไม่มีอะไรปรากฏบนหน้าจอขณะที่คุณพิมพ์ หากหน้าจอสีน้ำเงินผ่านไป Wild OS จะเริ่มด้วยไดรเวอร์แบบเปิด และหน้าจอสีน้ำเงินจะกลับมาอีกครั้งเมื่อรีสตาร์ตครั้งถัดไป พร้อมรหัสเดิมนี้</translation>
         </message>
         <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
-            <translation type="unfinished" />
+            <translation>ติดตั้งบิลด์ของ NVIDIA เองบนพีซีนี้ไม่ได้ จึงมีตัวนี้ให้แทน เร็วกว่าไดรเวอร์โอเพนซอร์สในเกมและงาน 3D เวอร์ชัน 550 ตามที่ Debian จัดส่งให้ มีข้อบกพร่องมากกว่าบิลด์ของ NVIDIA เอง โดยเฉพาะกับ VSync เมื่อปิด VSync เกมอาจกะพริบและภาพฉีก และเกมที่ทำงานผ่าน Xwayland เช่น Minecraft Java Edition อาจแครชในโหมดเต็มหน้าจอ การเปิด VSync ในการตั้งค่าของเกมช่วยหลีกเลี่ยงปัญหาส่วนใหญ่ได้</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
-            <translation type="unfinished" />
+            <translation>%1 ด้านล่างมีบิลด์ไดรเวอร์ NVIDIA ของ Debian ให้ลองใช้แทน</translation>
         </message>
     </context>
     <context>
@@ -22581,7 +22581,7 @@
         </message>
         <message>
             <source>Some updates were kept back</source>
-            <translation type="unfinished" />
+            <translation>การอัปเดตบางรายการถูกระงับไว้</translation>
         </message>
     </context>
     <context>
@@ -22744,11 +22744,11 @@
         </message>
         <message>
             <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>การติดตั้งจะลบซอฟต์แวร์ที่ติดตั้งอยู่บนพีซีนี้ การอัปเดตจะไม่ลบสิ่งที่คุณติดตั้งไว้ จึงรอจนกว่าจะติดตั้งได้โดยไม่ต้องลบสิ่งนั้น</translation>
         </message>
         <message>
             <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>การติดตั้งจะลบ %1 การอัปเดตจะไม่ลบแอปที่คุณติดตั้งไว้ จึงรอจนกว่าจะติดตั้งได้โดยไม่ต้องลบแอปนั้น</translation>
         </message>
     </context>
     <context>

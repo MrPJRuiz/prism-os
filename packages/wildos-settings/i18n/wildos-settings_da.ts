@@ -7335,19 +7335,19 @@
         </message>
         <message>
             <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation type="unfinished" />
+            <translation>Secure Boot er slået til, så din pc skal stole på den nøgle, der underskrev NVIDIA's driver. Når den genstarter, vises en blå skærm før Wild OS. Tryk på en vilkårlig tast inden for 10 sekunder, vælg derefter Enroll MOK, Continue og Yes, skriv denne kode, og tryk på Enter, og vælg derefter Reboot.</translation>
         </message>
         <message>
             <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation type="unfinished" />
+            <translation>Der vises intet på skærmen, mens du skriver den. Hvis den blå skærm går forbi, starter Wild OS med den åbne driver, og den blå skærm kommer igen ved næste genstart med den samme kode.</translation>
         </message>
         <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
-            <translation type="unfinished" />
+            <translation>NVIDIA's egen version kunne ikke installeres på denne pc, så denne er her i stedet. Hurtigere i spil og 3D end den åbne driver. Version 550, som Debian leverer den. Den har flere fejl end NVIDIA's egen version, især med VSync: med VSync slået fra kan spil flimre og rive, og spil, der kører via Xwayland, som Minecraft Java Edition, kan gå ned i fuld skærm. Hvis du slår VSync til i spillets indstillinger, undgår du det meste.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
-            <translation type="unfinished" />
+            <translation>%1 Debians version af NVIDIA's driver er nedenfor, så du kan prøve den i stedet.</translation>
         </message>
     </context>
     <context>
@@ -22597,7 +22597,7 @@
         </message>
         <message>
             <source>Some updates were kept back</source>
-            <translation type="unfinished" />
+            <translation>Nogle opdateringer blev holdt tilbage</translation>
         </message>
     </context>
     <context>
@@ -22760,11 +22760,11 @@
         </message>
         <message>
             <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Hvis de blev installeret, ville de fjerne software, der er installeret på denne pc. En opdatering fjerner aldrig det, du har installeret, så de venter, til de kan installeres uden at fjerne det.</translation>
         </message>
         <message>
             <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Hvis de blev installeret, ville de fjerne %1. En opdatering fjerner aldrig en app, du har installeret, så de venter, til de kan installeres uden at fjerne den.</translation>
         </message>
     </context>
     <context>

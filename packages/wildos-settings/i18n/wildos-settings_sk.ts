@@ -7339,19 +7339,19 @@
         </message>
         <message>
             <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation type="unfinished" />
+            <translation>Zabezpečené spustenie je zapnuté, takže váš počítač musí dôverovať kľúču, ktorým je podpísaný ovládač NVIDIA. Po reštarte sa pred Wild OS zobrazí modrá obrazovka. Do 10 sekúnd stlačte ľubovoľný kláves, potom vyberte Enroll MOK, Continue a Yes, zadajte tento kód, stlačte Enter a vyberte Reboot.</translation>
         </message>
         <message>
             <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation type="unfinished" />
+            <translation>Pri písaní sa na obrazovke nič nezobrazuje. Ak modrá obrazovka zmizne, Wild OS sa spustí s otvoreným ovládačom a modrá obrazovka sa pri ďalšom reštarte zobrazí znova s rovnakým kódom.</translation>
         </message>
         <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
-            <translation type="unfinished" />
+            <translation>Vlastné zostavenie od NVIDIA sa na tento počítač nepodarilo nainštalovať, preto je tu namiesto neho toto. Rýchlejší v hrách a 3D ako otvorený ovládač. Verzia 550 tak, ako ju dodáva Debian. Má viac chýb ako vlastné zostavenie od NVIDIA, najmä s VSync: pri vypnutom VSync môžu hry blikať a trhať obraz a hry bežiace cez Xwayland, napríklad Minecraft Java Edition, môžu na celej obrazovke padať. Zapnutie VSync v nastaveniach hry väčšine problémov zabráni.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
-            <translation type="unfinished" />
+            <translation>%1 Nižšie môžete namiesto toho vyskúšať zostavenie ovládača NVIDIA od Debianu.</translation>
         </message>
     </context>
     <context>
@@ -22613,7 +22613,7 @@
         </message>
         <message>
             <source>Some updates were kept back</source>
-            <translation type="unfinished" />
+            <translation>Niektoré aktualizácie boli pozdržané</translation>
         </message>
     </context>
     <context>
@@ -22776,11 +22776,11 @@
         </message>
         <message>
             <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Ich inštalácia by odstránila softvér nainštalovaný v tomto počítači. Aktualizácia nikdy neodstráni to, čo ste nainštalovali, preto počkajú, kým sa budú dať nainštalovať bez jeho odstránenia.</translation>
         </message>
         <message>
             <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Ich inštalácia by odstránila %1. Aktualizácia nikdy neodstráni aplikáciu, ktorú ste nainštalovali, preto počkajú, kým sa budú dať nainštalovať bez jej odstránenia.</translation>
         </message>
     </context>
     <context>

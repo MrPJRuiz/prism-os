@@ -7335,19 +7335,19 @@
         </message>
         <message>
             <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation type="unfinished" />
+            <translation>Secure Boot ist aktiviert, daher muss Ihr PC dem Schlüssel vertrauen, mit dem der NVIDIA-Treiber signiert wurde. Beim Neustart erscheint vor Wild OS ein blauer Bildschirm. Drücken Sie innerhalb von 10 Sekunden eine beliebige Taste, wählen Sie dann Enroll MOK, Continue und Yes, geben Sie diesen Code ein, drücken Sie die Eingabetaste und wählen Sie anschließend Reboot.</translation>
         </message>
         <message>
             <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation type="unfinished" />
+            <translation>Beim Eingeben erscheint nichts auf dem Bildschirm. Wenn Sie den blauen Bildschirm verpassen, startet Wild OS mit dem offenen Treiber, und der blaue Bildschirm erscheint beim nächsten Neustart wieder, mit demselben Code.</translation>
         </message>
         <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
-            <translation type="unfinished" />
+            <translation>NVIDIAs eigene Version ließ sich auf diesem PC nicht installieren, deshalb steht hier stattdessen diese. Schneller in Spielen und 3D als der offene Treiber. Version 550, wie Debian sie ausliefert. Er ist fehleranfälliger als die NVIDIA-eigene Version, besonders mit VSync: Bei ausgeschaltetem VSync können Spiele flackern und Bildrisse zeigen, und Spiele, die über Xwayland laufen, wie Minecraft Java Edition, können im Vollbild abstürzen. Wenn Sie VSync in den Einstellungen eines Spiels einschalten, lässt sich das meiste vermeiden.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
-            <translation type="unfinished" />
+            <translation>%1 Unten können Sie stattdessen Debians Version des NVIDIA-Treibers ausprobieren.</translation>
         </message>
     </context>
     <context>
@@ -22597,7 +22597,7 @@
         </message>
         <message>
             <source>Some updates were kept back</source>
-            <translation type="unfinished" />
+            <translation>Einige Updates wurden zurückgehalten</translation>
         </message>
     </context>
     <context>
@@ -22760,11 +22760,11 @@
         </message>
         <message>
             <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Ihre Installation würde Software entfernen, die auf diesem PC installiert ist. Ein Update entfernt nie, was Sie installiert haben, deshalb warten sie, bis sie sich installieren lassen, ohne es zu entfernen.</translation>
         </message>
         <message>
             <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Ihre Installation würde %1 entfernen. Ein Update entfernt nie eine App, die Sie installiert haben, deshalb warten sie, bis sie sich installieren lassen, ohne sie zu entfernen.</translation>
         </message>
     </context>
     <context>

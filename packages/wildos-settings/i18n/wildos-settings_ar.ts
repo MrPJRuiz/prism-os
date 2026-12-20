@@ -7351,19 +7351,19 @@
         </message>
         <message>
             <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation type="unfinished" />
+            <translation>التمهيد الآمن قيد التشغيل، لذا يجب أن يثق كمبيوترك بالمفتاح الذي وقّع برنامج تشغيل NVIDIA. عند إعادة التشغيل، تظهر شاشة زرقاء قبل Wild OS. اضغط أي مفتاح خلال 10 ثوانٍ، ثم اختر Enroll MOK ثم Continue ثم Yes، واكتب هذا الرمز واضغط Enter، ثم اختر Reboot.</translation>
         </message>
         <message>
             <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation type="unfinished" />
+            <translation>لا يظهر شيء على الشاشة أثناء كتابته. إذا مرّت الشاشة الزرقاء، يبدأ Wild OS ببرنامج التشغيل المفتوح وتعود الشاشة الزرقاء عند إعادة التشغيل التالية، بالرمز نفسه.</translation>
         </message>
         <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
-            <translation type="unfinished" />
+            <translation>تعذّر تثبيت إصدار NVIDIA نفسها على هذا الكمبيوتر، لذا يوجد هذا الإصدار بدلًا منه. أسرع في الألعاب والرسومات ثلاثية الأبعاد من برنامج التشغيل المفتوح. الإصدار 550 كما يوفره Debian. فيه أخطاء أكثر من إصدار NVIDIA نفسها، خاصة مع VSync: عند إيقاف VSync قد تومض الألعاب وتتمزق الصورة، وقد تتعطل الألعاب التي تعمل عبر Xwayland، مثل Minecraft Java Edition، في وضع ملء الشاشة. تشغيل VSync من إعدادات اللعبة يتجنب معظم ذلك.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
-            <translation type="unfinished" />
+            <translation>%1 يمكنك تجربة إصدار Debian من برنامج تشغيل NVIDIA أدناه بدلًا منه.</translation>
         </message>
     </context>
     <context>
@@ -22661,7 +22661,7 @@
         </message>
         <message>
             <source>Some updates were kept back</source>
-            <translation type="unfinished" />
+            <translation>تم تأجيل بعض التحديثات</translation>
         </message>
     </context>
     <context>
@@ -22824,11 +22824,11 @@
         </message>
         <message>
             <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>تثبيتها سيزيل برامج مثبتة على هذا الكمبيوتر. لا يزيل أي تحديث ما ثبّته، لذا تنتظر إلى أن يمكن تثبيتها دون إزالته.</translation>
         </message>
         <message>
             <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>تثبيتها سيزيل %1. لا يزيل أي تحديث تطبيقًا ثبّته، لذا تنتظر إلى أن يمكن تثبيتها دون إزالته.</translation>
         </message>
     </context>
     <context>

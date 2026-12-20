@@ -7331,19 +7331,19 @@
         </message>
         <message>
             <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation type="unfinished" />
+            <translation>보안 부팅이 켜져 있어서 PC에서 NVIDIA 드라이버에 서명한 키를 신뢰해야 합니다. 다시 시작하면 Wild OS보다 먼저 파란 화면이 나타납니다. 10초 안에 아무 키나 누른 다음 Enroll MOK, Continue, Yes를 차례로 선택하고 이 코드를 입력한 후 Enter 키를 누르고 Reboot를 선택하세요.</translation>
         </message>
         <message>
             <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation type="unfinished" />
+            <translation>입력해도 화면에는 아무것도 표시되지 않습니다. 파란 화면을 놓치면 Wild OS가 오픈 드라이버로 시작되고, 다음에 다시 시작할 때 같은 코드로 파란 화면이 다시 나타납니다.</translation>
         </message>
         <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
-            <translation type="unfinished" />
+            <translation>NVIDIA 자체 빌드를 이 PC에 설치할 수 없어서 대신 이 드라이버를 제공합니다. 오픈 드라이버보다 게임과 3D에서 더 빠릅니다. Debian에서 제공하는 버전 550입니다. NVIDIA 자체 빌드보다 오류가 많고 특히 VSync에서 두드러집니다. VSync를 끄면 게임에서 깜박임이나 화면 찢어짐이 생길 수 있고, Minecraft Java Edition처럼 Xwayland로 실행되는 게임은 전체 화면에서 충돌할 수 있습니다. 게임 설정에서 VSync를 켜면 대부분 피할 수 있습니다.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
-            <translation type="unfinished" />
+            <translation>%1 대신 사용해 볼 수 있는 NVIDIA 드라이버의 Debian 빌드가 아래에 있습니다.</translation>
         </message>
     </context>
     <context>
@@ -22581,7 +22581,7 @@
         </message>
         <message>
             <source>Some updates were kept back</source>
-            <translation type="unfinished" />
+            <translation>일부 업데이트가 보류되었습니다</translation>
         </message>
     </context>
     <context>
@@ -22744,11 +22744,11 @@
         </message>
         <message>
             <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>설치하면 이 PC에 설치된 소프트웨어가 제거됩니다. 업데이트는 사용자가 설치한 것을 절대 제거하지 않으므로, 제거하지 않고 설치할 수 있을 때까지 기다립니다.</translation>
         </message>
         <message>
             <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>설치하면 %1이(가) 제거됩니다. 업데이트는 사용자가 설치한 앱을 절대 제거하지 않으므로, 제거하지 않고 설치할 수 있을 때까지 기다립니다.</translation>
         </message>
     </context>
     <context>

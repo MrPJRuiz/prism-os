@@ -7335,19 +7335,19 @@
         </message>
         <message>
             <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Wild OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation type="unfinished" />
+            <translation>Secure Boot on sees, seega sinu arvuti peab usaldama võtit, millega NVIDIA draiver allkirjastati. Taaskäivitamisel ilmub enne Wild OS-i sinine ekraan. Vajuta 10 sekundi jooksul suvalist klahvi, seejärel vali Enroll MOK, Continue ja Yes, tipi see kood ja vajuta Enter, seejärel vali Reboot.</translation>
         </message>
         <message>
             <source>Nothing appears on screen as you type it. If the blue screen goes by, Wild OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation type="unfinished" />
+            <translation>Tippimisel ekraanil midagi ei kuvata. Kui sinine ekraan jääb vahele, käivitub Wild OS avatud draiveriga ja sinine ekraan tuleb järgmisel taaskäivitamisel tagasi sama koodiga.</translation>
         </message>
         <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
-            <translation type="unfinished" />
+            <translation>NVIDIA enda versiooni ei õnnestunud sellesse arvutisse paigaldada, seega on siin selle asemel see. Kiirem mängudes ja 3D-s kui avatud draiver. Versioon 550 sellisena, nagu Debian selle tarnib. Selles on rohkem vigu kui NVIDIA enda versioonis, eriti VSynciga: kui VSync on väljas, võivad mängud vilkuda ja rebeneda ning Xwaylandi kaudu töötavad mängud, näiteks Minecraft Java Edition, võivad täisekraanil kokku joosta. VSynci sisselülitamine mängu sätetes väldib enamiku neist.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
-            <translation type="unfinished" />
+            <translation>%1 Allpool saad selle asemel proovida NVIDIA draiveri Debiani versiooni.</translation>
         </message>
     </context>
     <context>
@@ -22597,7 +22597,7 @@
         </message>
         <message>
             <source>Some updates were kept back</source>
-            <translation type="unfinished" />
+            <translation>Mõned värskendused jäeti ootele</translation>
         </message>
     </context>
     <context>
@@ -22760,11 +22760,11 @@
         </message>
         <message>
             <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Nende paigaldamine eemaldaks selles arvutis paigaldatud tarkvara. Värskendus ei võta kunagi ära seda, mille sa paigaldasid, seega ootavad need, kuni neid saab paigaldada seda eemaldamata.</translation>
         </message>
         <message>
             <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Nende paigaldamine eemaldaks %1. Värskendus ei võta kunagi ära rakendust, mille sa paigaldasid, seega ootavad need, kuni neid saab paigaldada seda eemaldamata.</translation>
         </message>
     </context>
     <context>
