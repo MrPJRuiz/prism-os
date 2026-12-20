@@ -1,11 +1,5 @@
 blank_issues_enabled: true
 contact_links:
-  - name: Feature request, idea or change
-    url: https://github.com/wildorigins/wildos/discussions/categories/ideas
-    about: New features, mods and changes to how something works go in Discussions, where they are looked at and approved before anything is built. Issues are only for things that are broken or not working right.
-  - name: Question or stuck installing
-    url: https://github.com/wildorigins/wildos/discussions/categories/q-a
-    about: Ask in Discussions. Issues are for bugs you can reproduce.
-  - name: Help centre
-    url: https://help.wildos.io/
-    about: Guides for installing and using Wild OS.
+  - name: Prism OS updates and recovery
+    url: https://updates.sysvoid.com/
+    about: Check the latest release and download signed recovery media.
