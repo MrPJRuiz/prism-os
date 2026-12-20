@@ -2291,7 +2291,7 @@ log "Bootstrapping root filesystem"
 mmdebstrap \
     --mode=root \
     --variant=apt \
-    --architectures=amd64 \
+    --architectures=amd64,i386 \
     --include="$PACKAGES" \
     --aptopt='APT::Install-Recommends "false"' \
     --skip=download/empty \
@@ -2311,10 +2311,10 @@ mmdebstrap \
     "deb http://deb.debian.org/debian $SUITE-updates $DEBIAN_COMPONENTS" \
     "deb http://deb.debian.org/debian $SUITE-backports $DEBIAN_COMPONENTS" \
     "deb http://security.debian.org/debian-security $SUITE-security $DEBIAN_COMPONENTS" \
-    "deb [signed-by=$KICKSECURE_KEY] https://deb.kicksecure.com $SUITE main contrib non-free" \
+    "deb [signed-by=$KICKSECURE_KEY arch=amd64] https://deb.kicksecure.com $SUITE main contrib non-free" \
     "deb [signed-by=$BRAVE_KEY arch=amd64] https://brave-browser-apt-release.s3.brave.com/ stable main" \
     "deb [signed-by=$MULLVAD_KEY arch=amd64] https://repository.mullvad.net/deb/stable stable main" \
-    "deb [trusted=yes] copy://$WORK/repo ./"
+    "deb [trusted=yes arch=amd64] copy://$WORK/repo ./"
 fi
 
 # systemd refuses to switch root into a tree without os-release, which surfaces

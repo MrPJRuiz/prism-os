@@ -23,6 +23,18 @@ for f in debs/*.deb p/libefi*.deb p/grub-common_*.deb p/grub2-common_*.deb; do
 done
 run_target bash -ec 'dpkg --force-confnew --unpack /tmp/prism-debs/wildos-speech_*.deb && dpkg --force-confnew --auto-deconfigure --install /tmp/prism-debs/*.deb'
 run_target dpkg --configure --pending
+if [[ ${PRISM_NEXT:-0} == 1 ]]; then
+    # Let APT configure libc6:i386 before unpacking its reverse pre-dependencies.
+    (cd /out/vulkan-pool && sha256sum -c /src/build/prism-next/vulkan.sha256)
+    mkdir root/tmp/prism-vulkan
+    while read -r hash package; do
+        cp "/out/vulkan-pool/$package" root/tmp/prism-vulkan/
+    done < /src/build/prism-next/vulkan.sha256
+    run_target dpkg --add-architecture i386
+    run_target bash -ec 'apt-get -y --no-remove --no-install-recommends install /tmp/prism-vulkan/*.deb'
+    rm root/tmp/prism-vulkan/*.deb
+    rmdir root/tmp/prism-vulkan
+fi
 run_target apt-get check
 # An unpacked copy at the pre-diversion path can create a duplicate Linux menu.
 if test -f root/etc/grub.d/10_linux.dpkg-new && test -f root/usr/share/dist-base-files/etc++grub.d++10+-+linux; then

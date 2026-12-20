@@ -57,7 +57,11 @@ fwupd
 fwupd-amd64-signed
 
 # Graphics: Vulkan, and video decoding on the GPU.
+libvulkan1
+libvulkan1:i386
 mesa-vulkan-drivers
+mesa-vulkan-drivers:i386
+vulkan-tools
 mesa-va-drivers
 mesa-vdpau-drivers
 intel-media-va-driver
