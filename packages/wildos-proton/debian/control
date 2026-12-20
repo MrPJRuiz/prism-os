@@ -27,7 +27,7 @@ Depends:
  policykit-1 | polkitd,
 Description: Wild OS Proton: Windows games in Steam, set up the way they run on Windows
  A Steam compatibility tool built on GE-Proton, downloaded at a pinned and
- checked version when it is first turned on in Settings > Gaming. Before
+ checked version on new Prism OS installations or from Settings > Gaming. Before
  each Windows game starts it loads the game's mod loaders first, puts a
  current Microsoft C++ runtime in the game's Windows environment, turns on
  HDR when the desktop is in HDR, and works around a ray tracing hang on

@@ -1,9 +1,12 @@
 import hashlib
+import os
 import runpy
+import shutil
 import tarfile
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 
 class ProtonUpdate(unittest.TestCase):
@@ -15,8 +18,13 @@ class ProtonUpdate(unittest.TestCase):
         (self.root / "steamapps").mkdir(parents=True)
         self.update = runpy.run_path(str(Path(__file__).resolve().parents[1] / "data/wildos-proton"))["update"]
         self.g = self.update.__globals__
+        env = patch.dict(os.environ, XDG_DATA_HOME=str(home / ".local/share"))
+        env.start()
+        self.addCleanup(env.stop)
         self.g.update(HOME=str(home), SHARE=str(home), CACHE=str(home / "cache"),
-                      steam_running=lambda: False, latest_release=lambda: self.release)
+                      CONFIG=str(home / ".config/wildos"), STATE=str(home / "state"),
+                      notify_setup=lambda message: None, steam_running=lambda: False,
+                      latest_release=lambda: self.release)
         self.version = Path(self.g["tool_dir"](self.root)) / "version"
         self.version.parent.mkdir(parents=True)
         self.version.write_text("GE-Proton11-19")
@@ -26,6 +34,53 @@ class ProtonUpdate(unittest.TestCase):
             tar.add(home / "wildos-run", arcname="GE-Proton11-20/proton")
         self.release = dict(version="GE-Proton11-20", file=archive.name, url=archive.as_uri(),
                             sha512=hashlib.sha512(archive.read_bytes()).hexdigest())
+
+    def fresh(self):
+        shutil.rmtree(self.root)
+        home = Path(self.g["HOME"])
+        marker = home / ".config/prism-proton-pending"
+        marker.parent.mkdir()
+        marker.touch()
+        (home / "32bit").touch()
+        self.g["pinned"] = lambda: self.release
+        return marker, lambda: self.g["first_login"](home, "/bin/true")
+
+    def test_first_login_waits_for_steam_then_installs_once(self):
+        marker, login = self.fresh()
+        waiting = Path(self.g["HOME"]) / "prism-steam-pending"
+        waiting.touch()
+        self.assertEqual(login(), 75)
+        self.assertFalse(self.root.exists())
+        waiting.unlink()
+        self.assertEqual(login(), 0)
+        self.assertFalse(marker.exists())
+        cfg = self.g["vdf_read"](self.root / "config/config.vdf")
+        mapping = cfg["InstallConfigStore"]["Software"]["Valve"]["Steam"]["CompatToolMapping"]
+        self.assertEqual(mapping["0"]["name"], "wildos-proton")
+        shutil.rmtree(self.version.parent)
+        self.assertEqual(login(), 0)
+        self.assertFalse(self.version.exists())
+
+    def test_first_login_retry_and_running_client(self):
+        marker, login = self.fresh()
+        url = self.release["url"]
+        self.release["url"] = "file:///missing-prism-test-fixture"
+        self.assertEqual(login(), 75)
+        self.assertTrue(marker.exists())
+        self.release["url"] = url
+        self.g["steam_running"] = lambda: True
+        self.assertEqual(login(), 75)
+        self.assertFalse((self.root / "config/config.vdf").exists())
+        self.g["steam_running"] = lambda: False
+        self.assertEqual(login(), 0)
+        self.assertFalse(marker.exists())
+
+    def test_first_login_respects_protection(self):
+        marker, login = self.fresh()
+        (Path(self.g["HOME"]) / "protection-level").write_text("strict")
+        self.assertEqual(login(), 0)
+        self.assertFalse(marker.exists())
+        self.assertFalse(self.root.exists())
 
     def test_upgrade_then_no_downgrade(self):
         self.assertEqual(self.update(), 0)

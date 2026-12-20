@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+pending=/etc/wildos/prism-steam-pending
+test -f "$pending" || exit 0
+if test ! -e /etc/wildos/32bit || grep -Eq '^(strict|maximum)$' /etc/wildos/protection-level 2>/dev/null; then
+    rm -f "$pending"
+    exit 0
+fi
+# Reuse the Store's Valve installer, including its i386 and GPU libraries.
+# A partial install can have /usr/bin/steam before the libraries are ready.
+/usr/libexec/wildos/settings-steam install || exit 75
+rm -f "$pending"

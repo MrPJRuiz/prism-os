@@ -1,4 +1,5 @@
 data/wildos-proton usr/bin
+data/prism-first-steam usr/libexec/wildos
 data/game-idle usr/libexec/wildos
 data/game-focus.js usr/share/wildos-proton
 data/settings-windows-drives usr/libexec/wildos

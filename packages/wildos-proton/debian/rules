@@ -30,6 +30,7 @@ override_dh_auto_clean:
 
 # Windows checkouts lose the executable bit; these must run.
 execute_after_dh_fixperms:
+	chmod 0755 debian/wildos-proton/usr/libexec/wildos/prism-first-steam
 	chmod 0755 debian/wildos-proton/usr/libexec/wildos/game-idle
 	chmod 0755 debian/wildos-proton/usr/bin/wildos-proton
 	chmod 0755 debian/wildos-proton/usr/libexec/wildos/settings-windows-drives
@@ -39,3 +40,7 @@ override_dh_installsystemduser:
 	dh_installsystemduser
 	dh_installsystemduser --name=wildos-game-performance
 	dh_installsystemduser --name=prism-game-idle
+	dh_installsystemduser --name=prism-first-proton
+
+override_dh_installsystemd:
+	dh_installsystemd --name=prism-first-steam --no-start

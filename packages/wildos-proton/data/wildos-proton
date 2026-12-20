@@ -9,11 +9,13 @@
 #   install           download and set up the pinned version (prints progress N)
 #   update            check the latest stable GE release and install if newer
 #   ensure            what the login service runs: update, sync, apply
+#   first-login       finish new-account setup after Steam is installed
 #   default on|off    Wild OS Proton for every Windows game
 #   hdr auto|off      HDR in games when the desktop is in HDR
 #   sync              link games from Windows drives into Steam
 #   apply [--wait]    write what Steam's config needs (waits for Steam to close)
 
+import fcntl
 import hashlib
 import json
 import os
@@ -108,11 +110,15 @@ def write_json(path, data):
 
 
 def steam_root():
-    for path in (os.path.join(HOME, ".local", "share", "Steam"), os.path.join(HOME, ".steam", "debian-installation"),
+    for path in (steam_default(), os.path.join(HOME, ".steam", "debian-installation"),
                  os.path.join(HOME, ".steam", "steam")):
         if os.path.isfile(os.path.join(path, "steam.sh")) or os.path.isdir(os.path.join(path, "steamapps")):
             return os.path.realpath(path)
     return None
+
+
+def steam_default():
+    return os.path.join(os.environ.get("XDG_DATA_HOME") or os.path.join(HOME, ".local", "share"), "Steam")
 
 
 def steam_running():
@@ -214,6 +220,14 @@ def update():
 
 
 def install(release=None):
+    # Settings and first login share the same archive and staging paths.
+    os.makedirs(CACHE, exist_ok=True)
+    with open(os.path.join(CACHE, "install.lock"), "a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        return install_locked(release)
+
+
+def install_locked(release):
     root = steam_root()
     if not root:
         print("error nosteam", flush=True)
@@ -504,10 +518,59 @@ def status():
     return 0
 
 
+def notify_setup(message):
+    try:
+        subprocess.run(["notify-send", "Prism OS Gaming", message], timeout=5, check=False)
+    except (OSError, subprocess.TimeoutExpired):
+        pass
+
+
+def first_login(system="/etc/wildos", launcher="/usr/bin/steam"):
+    pending = os.path.join(HOME, ".config", "prism-proton-pending")
+    if not os.path.isfile(pending):
+        return 0
+    if os.path.exists(os.path.join(system, "prism-steam-pending")):
+        return 75  # system service is still installing Steam or waiting for Wi-Fi
+    try:
+        with open(os.path.join(system, "protection-level")) as f:
+            restricted = f.read().strip() in ("strict", "maximum")
+    except FileNotFoundError:
+        restricted = False
+    if restricted or not os.path.exists(os.path.join(system, "32bit")) or not os.access(launcher, os.X_OK):
+        os.unlink(pending)
+        return 0
+
+    # Valve expands its bootstrap here on first launch. Register the tool
+    # without starting the client or needing a signed-in Steam account.
+    root = steam_root() or steam_default()
+    os.makedirs(os.path.join(root, "steamapps"), exist_ok=True)
+    new_tool = not installed_version(root)
+    if new_tool and install() != 0:
+        return 75
+    if steam_running():
+        if new_tool:
+            notify_setup("Exit Steam when you're ready so Prism OS can finish setting up Proton.")
+        return 75  # never rewrite a running client's settings
+    path = os.path.join(root, "config", "config.vdf")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    try:
+        with open(path, "x") as f:
+            f.write(vdf_dump({"InstallConfigStore": {}}))
+    except FileExistsError:
+        pass
+    if apply(False) != 0:
+        return 75
+    os.unlink(pending)
+    notify_setup("Steam and Prism OS Proton are ready. Open Steam to sign in.")
+    return 0
+
+
 def main(argv):
     command = argv[1] if len(argv) > 1 else "status"
     if command == "status":
         return status()
+    if command == "first-login":
+        return first_login()
     if command == "update":
         return update()
     if command == "install":
