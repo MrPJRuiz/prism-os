@@ -4531,6 +4531,14 @@
             <source>This Mac's screens are all connected to its other graphics card, so the Intel graphics has nothing to do and Linux leaves it off.</source>
             <translation>ఈ Mac స్క్రీన్‌లన్నీ దాని మరో గ్రాఫిక్స్ కార్డ్‌కు కనెక్ట్ అయి ఉన్నాయి, కాబట్టి Intel గ్రాఫిక్స్‌కు పని లేదు, Linux దాన్ని ఆఫ్‌లోనే ఉంచుతుంది.</translation>
         </message>
+        <message>
+            <source>Off in safe graphics</source>
+            <translation>సురక్షిత గ్రాఫిక్స్‌లో ఆఫ్</translation>
+        </message>
+        <message>
+            <source>Wild OS was started with safe graphics, which leaves graphics drivers off and draws the screen with a basic stand-in. Restart and start Wild OS normally to use this card's driver.</source>
+            <translation>Wild OS సురక్షిత గ్రాఫిక్స్‌తో ప్రారంభించబడింది, ఇది గ్రాఫిక్స్ డ్రైవర్‌లను ఆఫ్‌లో ఉంచి, ఒక సాధారణ ప్రత్యామ్నాయంతో స్క్రీన్‌ను చూపిస్తుంది. ఈ కార్డ్ డ్రైవర్‌ను ఉపయోగించడానికి రీస్టార్ట్ చేసి Wild OS ను సాధారణంగా ప్రారంభించండి.</translation>
+        </message>
     </context>
     <context>
         <name>DevicesPage</name>

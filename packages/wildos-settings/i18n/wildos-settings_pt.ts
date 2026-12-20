@@ -4531,6 +4531,14 @@
             <source>This Mac's screens are all connected to its other graphics card, so the Intel graphics has nothing to do and Linux leaves it off.</source>
             <translation>Todos os ecrãs deste Mac estão ligados à outra placa gráfica, por isso a gráfica Intel não tem nada para fazer e o Linux deixa-a desligada.</translation>
         </message>
+        <message>
+            <source>Off in safe graphics</source>
+            <translation>Desligada em modo gráfico seguro</translation>
+        </message>
+        <message>
+            <source>Wild OS was started with safe graphics, which leaves graphics drivers off and draws the screen with a basic stand-in. Restart and start Wild OS normally to use this card's driver.</source>
+            <translation>O Wild OS foi iniciado em modo gráfico seguro, que deixa os controladores gráficos desligados e desenha o ecrã com um substituto básico. Reinicie e inicie o Wild OS normalmente para usar o controlador desta placa.</translation>
+        </message>
     </context>
     <context>
         <name>DevicesPage</name>

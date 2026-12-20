@@ -1,3 +1,10 @@
+wildos-settings (0.1.287) trixie; urgency=medium
+
+  * The safe graphics line and its explanation in Devices are translated in
+    every language (#353).
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 18:32:35 +0000
+
 wildos-settings (0.1.286) trixie; urgency=medium
 
   * Starting with safe graphics no longer counts as a broken graphics card:

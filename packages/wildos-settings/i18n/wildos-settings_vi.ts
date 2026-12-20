@@ -4528,6 +4528,14 @@
             <source>This Mac's screens are all connected to its other graphics card, so the Intel graphics has nothing to do and Linux leaves it off.</source>
             <translation>Mọi màn hình của máy Mac này đều nối với card đồ họa còn lại, nên đồ họa Intel không có việc gì làm và Linux để nó tắt.</translation>
         </message>
+        <message>
+            <source>Off in safe graphics</source>
+            <translation>Tắt trong chế độ đồ họa an toàn</translation>
+        </message>
+        <message>
+            <source>Wild OS was started with safe graphics, which leaves graphics drivers off and draws the screen with a basic stand-in. Restart and start Wild OS normally to use this card's driver.</source>
+            <translation>Wild OS đã được khởi động ở chế độ đồ họa an toàn, chế độ này để driver đồ họa tắt và vẽ màn hình bằng một trình thay thế cơ bản. Hãy khởi động lại và mở Wild OS như bình thường để dùng driver của card này.</translation>
+        </message>
     </context>
     <context>
         <name>DevicesPage</name>
