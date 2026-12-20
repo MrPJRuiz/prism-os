@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import org.kde.plasma.plasmoid
 import WildOS.UI as UI
+import org.wildos.shell as WildOS
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasma5support as P5Support
 import org.kde.plasma.workspace.dbus as DBus
@@ -535,12 +536,16 @@ PlasmoidItem {
     }
 
     // Settings ships with Wild OS, but if it has gone the click still says
-    // something rather than doing nothing.
+    // something rather than doing nothing. Started through the shell's
+    // launcher, which brings an activation token, so an open Settings comes
+    // to the front on the page instead of changing page behind (#351).
     function openSettings(): void {
         const quoted = text => "'" + text.replace(/'/g, "'\\''") + "'";
-        run("if command -v wildos-settings >/dev/null; then setsid -f wildos-settings --page windowsmode >/dev/null 2>&1; "
-            + "else notify-send -a 'Wild OS' -i preferences-system " + quoted(qsTr("Settings is missing")) + " "
-            + quoted(qsTr("Reinstall it from the Store to change this.")) + "; fi");
+        WildOS.AppLauncher.start(winmode.fullRepresentationItem ?? winmode, "org.wildos.settings", ["sh", "-c",
+            'if command -v wildos-settings >/dev/null; then exec wildos-settings --page "$1"; fi; '
+            + "notify-send -a 'Wild OS' -i preferences-system " + quoted(qsTr("Settings is missing")) + " "
+            + quoted(qsTr("Reinstall it from the Store to change this.")),
+            "sh", "windowsmode"]);
         expanded = false;
     }
 

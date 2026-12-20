@@ -90,10 +90,15 @@ PlasmoidItem {
         return "'" + text.replace(/'/g, "'\\''") + "'";
     }
 
+    // Through the shell's launcher, which brings an activation token, so an
+    // open Settings comes to the front on the page instead of changing
+    // page behind other windows (#351).
     function openSettings(page: string): void {
-        shell.connectSource("if command -v wildos-settings >/dev/null; then setsid -f wildos-settings --page " + page + " >/dev/null 2>&1; "
-            + "else notify-send -a 'Wild OS' -i preferences-system " + shellQuote(qsTr("Settings is missing")) + " "
-            + shellQuote(qsTr("Reinstall it from the Store to change this.")) + "; fi");
+        WildOS.AppLauncher.start(clock.fullRepresentationItem ?? clock, "org.wildos.settings", ["sh", "-c",
+            'if command -v wildos-settings >/dev/null; then exec wildos-settings --page "$1"; fi; '
+            + "notify-send -a 'Wild OS' -i preferences-system " + shellQuote(qsTr("Settings is missing")) + " "
+            + shellQuote(qsTr("Reinstall it from the Store to change this.")),
+            "sh", page]);
         clock.expanded = false;
     }
 

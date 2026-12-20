@@ -5,6 +5,7 @@ import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasma5support as P5Support
 import WildOS.UI as UI
+import org.wildos.shell as WildOS
 
 // The camera and microphone lights (TaskbarCamMic.dc), left of the shield:
 // amber while any app is using the microphone, green while one is using the
@@ -176,10 +177,15 @@ PlasmoidItem {
         return "'" + text.replace(/'/g, "'\\''") + "'";
     }
 
+    // Through the shell's launcher, which brings an activation token, so an
+    // open Settings comes to the front on the page instead of changing
+    // page behind other windows (#351).
     function openHistory(): void {
-        run("if command -v wildos-settings >/dev/null; then setsid -f wildos-settings --page history-camera >/dev/null 2>&1; "
-            + "else notify-send -a 'Wild OS' -i preferences-system " + shellQuote(qsTr("Settings is missing")) + " "
-            + shellQuote(qsTr("Reinstall it from the Store to see History.")) + "; fi");
+        WildOS.AppLauncher.start(lights.fullRepresentationItem ?? lights, "org.wildos.settings", ["sh", "-c",
+            'if command -v wildos-settings >/dev/null; then exec wildos-settings --page "$1"; fi; '
+            + "notify-send -a 'Wild OS' -i preferences-system " + shellQuote(qsTr("Settings is missing")) + " "
+            + shellQuote(qsTr("Reinstall it from the Store to see History.")),
+            "sh", "history-camera"]);
         expanded = false;
     }
 

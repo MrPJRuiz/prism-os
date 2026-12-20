@@ -37,7 +37,7 @@ PlasmoidItem {
     }
 
     function openSettings(): void {
-        shell.connectSource("setsid -f wildos-settings --page keyboard >/dev/null 2>&1 #" + Date.now());
+        WildOS.AppLauncher.start(indicator.fullRepresentationItem ?? indicator, "org.wildos.settings", ["wildos-settings", "--page", "keyboard"]);
         expanded = false;
     }
 
