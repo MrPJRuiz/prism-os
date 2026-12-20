@@ -244,17 +244,20 @@ PageScroll {
 
                 UI.SettingRow {
                     title: qsTr("Taskbar position")
-                    description: qsTr("Along the bottom of the screen like Windows, along the top, or upright on the left or right")
+                    description: qsTr("Along the bottom of the screen like Windows, or upright on the left or right")
 
+                    // The same choices as the Taskbar page and the taskbar's
+                    // own menu: Top only for a taskbar already there, so it
+                    // can be seen and left.
                     UI.ComboBox {
                         anchors.verticalCenter: parent.verticalCenter
                         Accessible.name: qsTr("Taskbar position")
-                        model: [
-                            { value: "bottom", text: qsTr("Bottom") },
-                            { value: "top", text: qsTr("Top") },
-                            { value: "left", text: qsTr("Left", "taskbar on the left edge of the screen") },
-                            { value: "right", text: qsTr("Right", "taskbar on the right edge of the screen") }
-                        ]
+                        model: [{ value: "bottom", text: qsTr("Bottom") }]
+                            .concat(System.taskbarPosition === "top" ? [{ value: "top", text: qsTr("Top") }] : [])
+                            .concat([
+                                { value: "left", text: qsTr("Left", "taskbar on the left edge of the screen") },
+                                { value: "right", text: qsTr("Right", "taskbar on the right edge of the screen") }
+                            ])
                         readonly property string choice: System.taskbarPosition
                         currentIndex: model ? model.findIndex(o => o.value === choice) : -1
                         onActivated: index => System.taskbarPosition = model[index].value
