@@ -57,7 +57,7 @@ private:
     bool m_updateChecks = true;
     bool m_plannedCrashReports = true;
     bool m_webSearch = false;
-    bool m_localWeather = false;
+    bool m_localWeather = true;
     void saveOnline();
     bool m_busy = false;
     QString m_error;

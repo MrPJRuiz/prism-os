@@ -19,6 +19,8 @@ Depends:
  ${misc:Depends},
  ${shlibs:Depends},
  python3,
+ python3-dbus,
+ python3-gi,
  power-profiles-daemon,
  ntfs-3g,
  util-linux,

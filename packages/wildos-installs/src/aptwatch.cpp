@@ -453,7 +453,7 @@ void AptWatch::handleDpkgLine(Run &run, const QByteArray &raw)
         // dpkg run by hand writes nothing to apt's terminal log: its own
         // log gives the Details something to show.
         if (dpkgOnly && job) {
-            const QString bare = AppInfoLookup::bareName(run.current);
+            const QString bare = AppInfoLookup::displayName(run.current);
             const QString line = run.currentAction == QLatin1String("unpack")      ? Text::tr("Unpacking %1").arg(bare)
                                  : run.currentAction == QLatin1String("configure") ? Text::tr("Setting up %1").arg(bare)
                                                                                     : Text::tr("Removing %1").arg(bare);
@@ -574,7 +574,7 @@ void AptWatch::report(Run &run)
     const uint shown = std::min(packages, finished + (run.current.isEmpty() ? 0 : 1));
     QString left;
     if (!run.current.isEmpty()) {
-        const QString bare = AppInfoLookup::bareName(run.current);
+        const QString bare = AppInfoLookup::displayName(run.current);
         left = run.currentAction == QLatin1String("unpack")      ? Text::tr("Unpacking %1").arg(bare)
                : run.currentAction == QLatin1String("configure") ? Text::tr("Setting up %1").arg(bare)
                                                                   : Text::tr("Removing %1").arg(bare);

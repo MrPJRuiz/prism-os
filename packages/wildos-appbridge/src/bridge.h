@@ -61,6 +61,7 @@ class Bridge : public QObject
     Q_PROPERTY(QString windowsModeReason READ windowsModeReason CONSTANT)
     // Windows mode needs setting up before it can run this.
     Q_PROPERTY(bool needsSetup READ needsSetup CONSTANT)
+    Q_PROPERTY(bool canOpenProton READ canOpenProton CONSTANT)
 
 public:
     explicit Bridge(QObject *parent = nullptr);
@@ -110,6 +111,8 @@ public:
     // as windowsModeAnswered: empty once the installer is opening.
     Q_INVOKABLE QString installInWindowsMode();
     Q_INVOKABLE void openSettings();
+    bool canOpenProton() const;
+    Q_INVOKABLE QString openProton();
     Q_INVOKABLE void openApp(int index = 0);
     Q_INVOKABLE void close();
     Q_INVOKABLE void setDialogGeometry(QQuickWindow *window, const QRectF &rect, qreal radius);

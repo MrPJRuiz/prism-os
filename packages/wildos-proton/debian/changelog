@@ -1,3 +1,15 @@
+wildos-proton (0.1.7+prism4) trixie; urgency=medium
+
+  * Use fullscreen and game runtime signals across games and benchmarks.
+
+ -- Prism OS <updates@sysvoid.com>  Sun, 20 Dec 2026 21:55:00 +0000
+
+wildos-proton (0.1.7+prism3) trixie; urgency=medium
+
+  * Pause idle locking while a fullscreen game or benchmark has focus.
+
+ -- Prism OS <updates@sysvoid.com>  Sun, 20 Dec 2026 21:15:00 +0000
+
 wildos-proton (0.1.7+prism2) trixie; urgency=medium
 
   * Check for stable GE-Proton updates and keep newer user installations.

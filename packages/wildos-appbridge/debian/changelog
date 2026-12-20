@@ -1,3 +1,27 @@
+wildos-appbridge (0.1.14+prism4) trixie; urgency=medium
+
+  * Identify supported DXGI monitor caches by format across launchers.
+
+ -- Prism OS <updates@sysvoid.com>  Sun, 20 Dec 2026 21:55:00 +0000
+
+wildos-appbridge (0.1.14+prism3) trixie; urgency=medium
+
+  * Import local Windows launcher shortcuts into Start and the desktop.
+
+ -- Prism OS <updates@sysvoid.com>  Sun, 20 Dec 2026 21:26:00 +0000
+
+wildos-appbridge (0.1.14+prism2) trixie; urgency=medium
+
+  * Extract persistent EXE shortcut icons and clean Evercold display names.
+
+ -- Prism OS <updates@sysvoid.com>  Sun, 20 Dec 2026 21:07:00 +0000
+
+wildos-appbridge (0.1.14+prism1) trixie; urgency=medium
+
+  * Open Windows executables with installed Prism OS Proton and Steam Runtime.
+
+ -- Prism OS <updates@sysvoid.com>  Sun, 20 Dec 2026 21:00:00 +0000
+
 wildos-appbridge (0.1.14) trixie; urgency=medium
 
   * The newest strings are translated into all 43 languages.

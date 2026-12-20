@@ -20,7 +20,8 @@ Window {
     // A calling app with a Wild OS version gets the choice of WinModeCalls.dc
     // instead: 560 wide, the Wild OS version first.
     readonly property bool callsRoute: Bridge.callApp && Bridge.hasNativeVersion && Bridge.state === "ask"
-    readonly property int dialogWidth: callsRoute ? 560 : 640
+    readonly property bool offerProton: !callsRoute && state === "ask" && Bridge.canOpenProton
+    readonly property int dialogWidth: callsRoute ? 560 : offerProton ? Math.max(740, footerRow.implicitWidth + 64) : 640
     property string routeError
 
     Connections {
@@ -209,6 +210,7 @@ Window {
                             : root.state === "installing" ? qsTr("Installing %1").arg(Bridge.appName)
                             : root.notWindows ? qsTr("This file can't be opened")
                             : root.state === "failed" ? qsTr("Couldn't install %1").arg(Bridge.appName)
+                            : root.offerProton ? qsTr("Open %1?").arg(Bridge.appName)
                             : qsTr("Install %1?").arg(Bridge.appName)
                         Accessible.role: Accessible.Heading
                     }
@@ -224,8 +226,10 @@ Window {
 
             UI.Label {
                 Layout.fillWidth: true
-                visible: root.state === "ask" && !root.callsRoute && !root.callsRoute
-                text: Bridge.compat === "no" ? Bridge.compatReason
+                visible: root.state === "ask" && !root.callsRoute
+                text: root.routeError ? root.routeError
+                    : root.offerProton ? qsTr("Proton runs this program without Windows mode. Only open programs you trust.") + (Bridge.compat === "no" ? " " + Bridge.compatReason : "")
+                    : Bridge.compat === "no" ? Bridge.compatReason
                     : Bridge.needsSetup ? qsTr("This is a Windows app. It runs in Windows mode, which needs setting up first.")
                     : qsTr("This is a Windows app. It installs in Windows mode, and then opens in its own window like any other app.")
                 size: 14
@@ -494,6 +498,7 @@ Window {
                 Item {
                     Layout.fillWidth: true
                     implicitHeight: otherWays.implicitHeight
+                    implicitWidth: otherWays.implicitWidth
 
                     UI.LinkButton {
                         id: otherWays
@@ -505,6 +510,12 @@ Window {
                     }
                 }
 
+                UI.Button {
+                    visible: root.offerProton
+                    size: "large"
+                    text: qsTr("Open with Proton")
+                    onClicked: root.routeError = Bridge.openProton()
+                }
                 UI.Button {
                     id: primary
                     visible: !root.busy && !(root.state === "ask" && Bridge.compat === "no" && !root.callsRoute) && !root.notWindows

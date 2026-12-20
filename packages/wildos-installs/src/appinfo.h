@@ -34,6 +34,7 @@ public:
     void release();
 
     static QString bareName(const QString &package);
+    static QString displayName(const QString &package);
     // Of the packages in an install, the one most likely asked for when none
     // is an app: not a library, data or development package.
     static QString mainPackage(const QStringList &packages);

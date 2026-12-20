@@ -403,6 +403,27 @@ void Bridge::openStore()
     close();
 }
 
+bool Bridge::canOpenProton() const
+{
+    if (m_info.kind != PeInfo::Exe || QFileInfo(m_path).suffix().compare(QLatin1String("exe"), Qt::CaseInsensitive) != 0)
+        return false;
+    for (const auto &base : {QStringLiteral("/.local/share/Steam"), QStringLiteral("/.steam/debian-installation"), QStringLiteral("/.steam/steam")}) {
+        const QString tool = QDir::homePath() + base + QStringLiteral("/compatibilitytools.d/wildos-proton/");
+        if (QFileInfo(tool + QStringLiteral("wildos-run")).isExecutable() && QFileInfo(tool + QStringLiteral("ge/proton")).isExecutable())
+            return true;
+    }
+    return false;
+}
+
+QString Bridge::openProton()
+{
+    if (!canOpenProton() || m_state != QLatin1String("ask") || !WinApps::supportEnabled()
+        || !QProcess::startDetached(QStringLiteral("/usr/libexec/wildos/open-with-proton"), {m_path}, QDir::homePath()))
+        return tr("Could not start Prism OS Proton.");
+    close();
+    return {};
+}
+
 void Bridge::openSettings()
 {
     QProcess::startDetached(QStringLiteral("wildos-settings"), {QStringLiteral("--page"), QStringLiteral("windowsapps")});

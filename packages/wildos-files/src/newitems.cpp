@@ -16,6 +16,7 @@
 #include <QDirIterator>
 #include <QFileInfo>
 #include <QMimeDatabase>
+#include <QProcess>
 #include <QStandardPaths>
 
 // The New menu works like the one on Windows: Folder, Shortcut, then one
@@ -381,7 +382,18 @@ void FileOps::newShortcut(const QUrl &folder, const QString &target, const QStri
     QByteArray data = "[Desktop Entry]\nType=Link\n";
     data += "Name=" + label.toUtf8() + '\n';
     data += "URL=" + t.url.toString(QUrl::FullyEncoded).toUtf8() + '\n';
-    data += "Icon=" + t.icon.toUtf8() + '\n';
+    QString icon = t.icon;
+    const QFileInfo exe(t.url.toLocalFile());
+    if (t.url.isLocalFile() && exe.suffix().compare(QLatin1String("exe"), Qt::CaseInsensitive) == 0 && exe.isFile()) {
+        QProcess reader;
+        reader.start(QStringLiteral("/usr/bin/wildos-appbridge"), {QStringLiteral("--shortcut-icon"), exe.absoluteFilePath()});
+        if (reader.waitForFinished(2000) && reader.exitStatus() == QProcess::NormalExit && reader.exitCode() == 0) {
+            const QString path = QString::fromUtf8(reader.readAllStandardOutput()).trimmed();
+            if (QDir::isAbsolutePath(path) && !path.contains(QLatin1Char('\n')) && !path.contains(QLatin1Char('\r')) && QFileInfo(path).isFile())
+                icon = path;
+        }
+    }
+    data += "Icon=" + icon.toUtf8() + '\n';
     putNew(folder, childUrl(folder, uniqueName(folder, label, QStringLiteral(".desktop"))), data, false);
 }
 

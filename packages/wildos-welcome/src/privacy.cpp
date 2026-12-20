@@ -61,7 +61,7 @@ Privacy::Privacy(QObject *parent)
     m_updateChecks = readUpdateChecks();
     QSettings prefs(onlineFile(), QSettings::IniFormat);
     m_webSearch = prefs.value(QStringLiteral("webSearch"), false).toBool();
-    m_localWeather = prefs.value(QStringLiteral("localWeather"), false).toBool();
+    m_localWeather = prefs.value(QStringLiteral("localWeather"), m_localWeather).toBool();
 }
 
 bool Privacy::updateChecksAvailable() const
@@ -227,7 +227,7 @@ void Privacy::apply(const QVariantMap &plan)
 {
     setNotifierHidden(!plan.value(QStringLiteral("updateChecks"), true).toBool());
     m_webSearch = plan.value(QStringLiteral("webSearch")).toBool();
-    m_localWeather = plan.value(QStringLiteral("localWeather")).toBool();
+    m_localWeather = plan.value(QStringLiteral("localWeather"), m_localWeather).toBool();
     saveOnline();
     setCrashReports(plan.value(QStringLiteral("crashReports")).toBool());
 }

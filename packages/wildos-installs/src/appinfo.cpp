@@ -31,6 +31,21 @@ QString AppInfoLookup::bareName(const QString &package)
     return package.section(QLatin1Char(':'), 0, 0);
 }
 
+QString AppInfoLookup::displayName(const QString &package)
+{
+    const QString bare = bareName(package);
+    if (bare == QLatin1String("prism-plasma68"))
+        return QStringLiteral("Prism OS Desktop");
+    if (!bare.startsWith(QLatin1String("wildos-")))
+        return bare;
+    QStringList words = bare.mid(7).split(QLatin1Char('-'), Qt::SkipEmptyParts);
+    for (QString &word : words)
+        word = word == QLatin1String("ui") ? QStringLiteral("UI") : Text::titleCase(word);
+    if (words == QStringList{QStringLiteral("Appbridge")})
+        return QStringLiteral("Prism OS App Bridge");
+    return QStringLiteral("Prism OS ") + words.join(QLatin1Char(' '));
+}
+
 void AppInfoLookup::loadCatalogue()
 {
     if (m_loaded) {
@@ -165,6 +180,8 @@ AppInfo AppInfoLookup::fromInstalled(const QString &package) const
 AppInfo AppInfoLookup::forPackage(const QString &package)
 {
     const QString bare = bareName(package);
+    if (displayName(bare) != bare)
+        return {displayName(bare), QStringLiteral("package-x-generic"), QString()};
     if (bare.isEmpty()) {
         return {};
     }

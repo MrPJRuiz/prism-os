@@ -1,5 +1,11 @@
 #include "appimage.h"
 #include "bridge.h"
+#include "peinfo.h"
+#include <QBuffer>
+#include <QCryptographicHash>
+#include <QDir>
+#include <QSaveFile>
+#include <QStandardPaths>
 #include "runfile.h"
 #include "winapps.h"
 
@@ -53,6 +59,8 @@ int main(int argc, char *argv[])
     QCommandLineOption installOption(QStringLiteral("appimage-install"), QStringLiteral("Install an AppImage without a window."));
     QCommandLineOption runOption(QStringLiteral("run"), QStringLiteral("Ask before running a Linux program, script or installer, then run it."));
     parser.addOptions({listOption, removeOption, tidyOption, backdropOption, appImageOption, safeBoxOption, infoOption, installOption, runOption});
+    QCommandLineOption shortcutIcon(QStringLiteral("shortcut-icon"), QStringLiteral("Save the embedded EXE icon and print its local path."));
+    parser.addOption(shortcutIcon);
 
     // The command-line modes run without a window, so they are handled
     // before a GUI application exists.
@@ -61,6 +69,25 @@ int main(int argc, char *argv[])
         core.setApplicationName(QStringLiteral("wildos-appbridge"));
         core.setApplicationVersion(QStringLiteral(WILDOS_APPBRIDGE_VERSION));
         parser.process(core);
+        if (parser.isSet(shortcutIcon)) {
+            const QFileInfo exe(parser.positionalArguments().value(0));
+            if (!exe.isFile() || exe.suffix().compare(QLatin1String("exe"), Qt::CaseInsensitive) != 0)
+                return 1;
+            const QImage icon = PeInfo::readIcon(exe.absoluteFilePath());
+            QByteArray png;
+            QBuffer buffer(&png);
+            if (icon.isNull() || !buffer.open(QIODevice::WriteOnly) || !icon.save(&buffer, "PNG"))
+                return 1;
+            const QString dir = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/prism/shortcut-icons");
+            if (!QDir().mkpath(dir))
+                return 1;
+            const QString path = dir + QLatin1Char('/') + QString::fromLatin1(QCryptographicHash::hash(png, QCryptographicHash::Sha256).toHex()) + QStringLiteral(".png");
+            QSaveFile out(path);
+            if (!out.open(QIODevice::WriteOnly) || out.write(png) != png.size() || !out.commit())
+                return 1;
+            QTextStream(stdout) << path << Qt::endl;
+            return 0;
+        }
         if (parser.isSet(listOption)) {
             QTextStream(stdout) << QJsonDocument(WinApps::list()).toJson();
             return 0;

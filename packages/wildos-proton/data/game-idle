@@ -1,0 +1,73 @@
+#!/usr/bin/python3 -I
+"""Keep a session-owned screensaver cookie only for foreground games."""
+from pathlib import Path
+import dbus.service
+from dbus.mainloop.glib import DBusGMainLoop
+from gi.repository import GLib
+
+NAME = "org.prismos.GameIdle"
+KWIN = "org.kde.KWin"
+SAVER = "org.freedesktop.ScreenSaver"
+SCRIPT = "prism-game-focus"
+
+
+def playing(pid, fullscreen):
+    if not fullscreen or not pid.isdecimal() or int(pid) <= 0:
+        return False
+    proc = Path("/proc") / pid
+    try:
+        comm = (proc / "comm").read_bytes().strip().lower()
+        if comm == b"gamescope":
+            return True
+        env = (proc / "environ").read_bytes().split(b"\0")
+        if any(e.startswith(b"LD_PRELOAD=") and b"libgamemodeauto.so" in e for e in env):
+            return True
+        # Steam's container can strip STEAM_COMPAT_* before Wine starts.
+        if any(e.startswith(b"WINEPREFIX=") and b"/wildos-proton/programs/" in e for e in env):
+            return True
+        return any(e.startswith((b"STEAM_COMPAT_DATA_PATH=", b"SteamAppId=", b"SteamGameId="))
+                   and e.partition(b"=")[2] not in (b"", b"0") for e in env)
+    except OSError:
+        return False
+
+
+class Guard(dbus.service.Object):
+    def __init__(self, bus):
+        self.bus = bus
+        self.cookie = None
+        self.owner = None
+        super().__init__(dbus.service.BusName(NAME, bus, do_not_queue=True), "/GameIdle")
+        bus.watch_name_owner(KWIN, self.compositor)
+
+    def compositor(self, owner):
+        self.owner = owner
+        self.cookie = None  # KWin also owns ScreenSaver. Its cookies expire on exit.
+        if owner:
+            # KWin overloads loadScript with both one and two arguments.
+            scripting = dbus.Interface(self.bus.get_object(KWIN, "/Scripting", introspect=False),
+                                       "org.kde.kwin.Scripting")
+            if scripting.isScriptLoaded(SCRIPT):
+                scripting.unloadScript(SCRIPT)
+            if scripting.loadScript("/usr/share/wildos-proton/game-focus.js", SCRIPT) < 0:
+                raise RuntimeError("Could not load the game focus script")
+            scripting.start()
+
+    @dbus.service.method(NAME, in_signature="ss", out_signature="", sender_keyword="sender")
+    def Focus(self, pid, mode, sender=None):
+        if sender != self.owner:
+            return
+        active = playing(pid, mode == "full")
+        if active == (self.cookie is not None):
+            return
+        saver = dbus.Interface(self.bus.get_object(SAVER, "/ScreenSaver"), SAVER)
+        if active:
+            self.cookie = saver.Inhibit("Prism OS", "Playing a game or benchmark")
+        else:
+            saver.UnInhibit(self.cookie)
+            self.cookie = None
+
+
+if __name__ == "__main__":
+    DBusGMainLoop(set_as_default=True)
+    guard = Guard(dbus.SessionBus())
+    GLib.MainLoop().run()

@@ -464,6 +464,16 @@ void FileOps::watchJob(KJob *job, const QString &verb)
 void FileOps::open(const QList<QUrl> &urls)
 {
     for (const QUrl &url : urls) {
+        // The private desktop's service cache may lack the Windows MIME
+        // handler. Always ask in App Bridge for local EXEs. Explicit Open
+        // With remains separate and never goes through this default route.
+        if (url.isLocalFile() && url.fileName().endsWith(QLatin1String(".exe"), Qt::CaseInsensitive)
+            && QFileInfo(url.toLocalFile()).isFile() && QFileInfo(QStringLiteral("/usr/bin/wildos-appbridge")).isExecutable()) {
+            auto job = new KIO::CommandLauncherJob(QStringLiteral("/usr/bin/wildos-appbridge"), QStringList{url.toLocalFile()});
+            reportLaunch(job);
+            job->start();
+            continue;
+        }
         // A Windows program goes to the app that runs Windows programs (App
         // Bridge). KIO counts an .exe as something that would run itself and
         // refuses it outright when executables may not run, rather than

@@ -39,6 +39,7 @@ target_link_libraries(wildos-appbridge PRIVATE
 )
 
 install(TARGETS wildos-appbridge RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(PROGRAMS data/open-with-proton DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/wildos)
 install(FILES data/org.wildos.appbridge.desktop data/org.wildos.appimage.desktop data/org.wildos.runfile.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 install(FILES data/alternatives.json DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos-appbridge)
 install(FILES images/windows-app.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps RENAME wildos-windows-app.svg)
