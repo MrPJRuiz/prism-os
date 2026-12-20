@@ -1,6 +1,6 @@
 ---
-# Adds the recovery key to every encrypted partition as a second LUKS key
-# slot. See main.py.
+# Adds the recovery key to the encrypted partitions this install made, as a
+# second LUKS key slot. See main.py.
 type: "job"
 name: "wildosrecovery"
 interface: "python"
