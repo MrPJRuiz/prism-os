@@ -1,3 +1,11 @@
+wildos-shell (0.1.117) trixie; urgency=medium
+
+  * Apps the shell opens with an activation token start in a unit of their
+    own named after the app, as kstart starts them, so Start can open
+    Settings pages this way and still have them counted as Settings (#351).
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 10:25:28 +0000
+
 wildos-shell (0.1.116) trixie; urgency=medium
 
   * Num Lock stays as it was left through restarts and signing in and out,

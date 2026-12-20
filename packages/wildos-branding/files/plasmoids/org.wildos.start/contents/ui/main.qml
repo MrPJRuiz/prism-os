@@ -292,21 +292,20 @@ PlasmoidItem {
     }
 
     // Opens a page of the Wild OS Settings app. Kicker cannot pass arguments,
-    // so the app's own Exec line is run with --page through kstart, which
-    // keeps it attributed to the app. Returns false when the app is missing
-    // so callers can say so.
+    // so Settings is started with --page by the shell's launcher, which asks
+    // KWin for an activation token first. With Settings already open the
+    // token goes along to the open window, which then comes to the front;
+    // started through kstart it had none and stayed behind (#351). Returns
+    // false when the app is missing so callers can say so.
     function openSettingsPage(page: string): bool {
         const row = appRow("org.wildos.settings.desktop");
         if (row < 0) {
             return false;
         }
-        const path = Helpers.localPath(start.appIndex.objectAt(row).url);
-        if (page.length === 0 || path.length === 0) {
+        if (page.length === 0) {
             start.appsModel.trigger(row, "", null);
         } else {
-            const script = 'k=; command -v kstart >/dev/null 2>&1 && k="kstart --desktopfile org.wildos.settings --"; '
-                + 'exec $k $(sed -n "s/^Exec=//p" "$0" | head -n 1 | sed "s/ %[a-zA-Z]//g") --page "$1"';
-            executable.connectSource("sh -c " + Helpers.shellQuote(script) + " " + Helpers.shellQuote(path) + " " + Helpers.shellQuote(page));
+            WildOS.AppLauncher.start(start.fullRepresentationItem ?? start, "org.wildos.settings", ["wildos-settings", "--page", page]);
         }
         start.close();
         return true;

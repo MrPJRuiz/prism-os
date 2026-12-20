@@ -1,3 +1,12 @@
+wildos-branding (0.1.259) trixie; urgency=medium
+
+  * A Settings page picked from Start, the top bar, Task View or a taskbar
+    button's menu brings Settings to the front when it is already open,
+    instead of changing page behind other windows (#351). kstart could not
+    pass on an activation token; the shell's launcher does.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 10:25:28 +0000
+
 wildos-branding (0.1.258) trixie; urgency=medium
 
   * Num Lock carries between the sign-in screen and the session for "As it

@@ -239,8 +239,8 @@ UI.Menu {
         if (windowsApp) {
             list.push({ separator: true },
                 { text: qsTr("Runs in Windows mode"), icon: "menu-windows-mode", enabled: false },
-                { text: qsTr("Windows mode settings"), icon: "menu-settings", run: () => menu.runner.connectSource(
-                    "kstart --desktopfile org.wildos.settings -- wildos-settings --page windowsapps") });
+                { text: qsTr("Windows mode settings"), icon: "menu-settings", run: () => WildOS.AppLauncher.start(menu.task,
+                    "org.wildos.settings", ["wildos-settings", "--page", "windowsapps"]) });
         }
 
         entries = list;
