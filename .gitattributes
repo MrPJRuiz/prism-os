@@ -6,3 +6,5 @@
 *.jpg binary
 *.webp binary
 *.svg text eol=lf
+# Preserve the single-space context lines in the upstream unified diff.
+packages/wildos-desktop/files/prism-nvidia-1572.patch whitespace=-blank-at-eol
