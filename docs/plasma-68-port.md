@@ -1,6 +1,6 @@
 # Prism OS Wayland desktop port
 
-The development profile targets Plasma and KWin 6.8.4, Qt 6.12.1 and Frameworks 6.33.0. The installed Debian 13 release path stays separate. Its existing ISO still contains Plasma 6.3.6. Never extract the SDK stage onto a Debian installation.
+The development profile targets Plasma and KWin 6.8.4, Qt 6.12.1 and Frameworks 6.33.0. The standard Debian 13 build still uses Plasma 6.3.6. The optional image uses a separate desktop runtime. Never extract the SDK stage onto a Debian installation.
 
 ## Rebuild the port
 
@@ -8,7 +8,8 @@ From the checkout in WSL with Docker, run
 
 ```sh
 docker build -t prism-68-sdk -f build/prism-next/Dockerfile build/prism-next
-docker run --name prism-68-build -v "$PWD:/src:ro" prism-68-sdk
+docker run -d --name prism-68-build -v "$PWD:/src:ro" prism-68-sdk sleep infinity
+docker exec prism-68-build bash tools/build-prism-next.sh /work
 docker cp prism-68-build:/work/stage ./out/plasma-68-stage
 ```
 
@@ -23,7 +24,7 @@ The build script accepts a fresh Linux directory. Set PREPARE_ONLY=1 for a sourc
 - Quick settings and Display read Night Light properties from KWin. The lock screen uses the compositor's virtual keyboard. Settings compares connected screen names and hardware identifiers during display rollback.
 - The clipboard library exports symbols only from its producer. The UI library uses typed easing curves and defers row measurements. The screen saver page stays in the resource bundle and loads at runtime because qmlcachegen 6.12.1 crashed on that file.
 
-## Validation and packaging boundary
+## Earlier SDK validation
 
 The lab used QEMU/KVM with a Debian kernel, an isolated Arch userspace, KWin's virtual Wayland output and software rendering. It started the shell directly. It had no normal network, systemd login, real monitor, hardware acceleration or full power and storage services. The lock preview used the greeter's testing mode. Steam and 32-bit support and GameMode were initialized with Prism's existing image hook. No games or Steam client were installed for this test.
 
@@ -31,4 +32,34 @@ Fourteen native Prism components and the two QML backends built in the SDK. The 
 
 Seven source patches applied without fuzz to the pinned KIO, Plasma Workspace, Qt Base and Qt Declarative sources. The fractional scrolling patch now targets Qt Base. Plasma Integration already uses portalWindowIdentifier. The previous HTTP/2 stream implementation no longer exists. The VM used distribution Qt and KDE libraries, so the patched library builds and behavior still need separate tests.
 
-To ship on Debian, package a coherent Qt/KF/Plasma dependency set including private headers and the new applet modules. Rebuild the remaining distribution integrations and all binary plugins against it. Verify the package solver preserves the shell and overlays, then regenerate the installer pool and live filesystem together. Test installation, upgrades, authentication, screen changes, Steam, controller access, VRR, HDR and GPU behavior on target hardware before release.
+## Optional Debian installation image
+
+Use the running build container from the SDK step above. The commands below assume the verified upstream ISO, saved Prism packages and wildos-builder image used by tools/repack-prism.sh are available.
+
+```sh
+bash tools/package-prism-next.sh prism-68-build /work/stage
+PRISM_NEXT=1 bash tools/repack-prism.sh
+docker stop prism-68-build
+```
+
+The package step checks the SDK versions, copies the compiled Prism components over the SDK desktop files and sets the ELF interpreter, library paths and Qt directories under /opt/prism68. The installer checks the package database and desktop versions before the ISO is produced. Do not set LD_LIBRARY_PATH globally. The installed user session selects KWin, Plasma Shell, KDED, PowerDevil and the Prism session host using systemd user drop-ins. The session environment prioritizes the new apps and shell data. Mesa, PipeWire and several helpers need compatibility links for paths compiled into the SDK. Debian uses separate multiarch paths.
+
+This is a development bridge. The runtime uses Arch SDK binaries and a private C library. Debian's installer, login infrastructure, startplasma and some services continue to use the Debian stack. Debian package queries still list the 6.3.6 base packages. Check the running session separately.
+
+```sh
+dpkg-query -W prism-plasma68
+plasmashell --version
+kwin_wayland --version
+qtpaths6 --qt-version
+for app in plasmashell kwin_wayland; do
+    pid=$(pgrep -xo "$app")
+    readlink "/proc/$pid/exe"
+    awk '/libKF6CoreAddons.so|libQt6Core.so/ {print $NF}' "/proc/$pid/maps" | sort -u
+done
+```
+
+The runtime must be rebuilt to receive security updates to bundled libraries. The SDK inventory is in /opt/prism68/sdk-versions. This is an unsigned development image for VM testing. Native package upgrades, the distribution-specific library patches, full driver coverage, sleep, locking, audio, Steam, controllers, VRR and HDR still require validation before release.
+
+## 0.2 preview verification
+
+See [update inputs](prism-updates.md#build-inputs) before repacking. The preview passed the embedded media check and an offline QEMU/KVM installation to a blank 64 GiB UEFI disk. The installed session used US English. After restarting with networking, Settings reported no pending updates. Both system and user service lists showed zero failed units at that check. Emulated USB testing covered the UEFI live desktop and the BIOS installer welcome screen. These tests do not establish hardware support.

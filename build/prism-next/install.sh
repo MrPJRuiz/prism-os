@@ -1,0 +1,38 @@
+#!/bin/bash
+set -euo pipefail
+cd /work
+ulimit -c 0
+if compgen -G "root/core.*" >/dev/null; then exit 1; fi
+test -e /.dockerenv
+mount -t proc -o ro proc root/proc
+trap 'umount root/dev; umount root/proc' EXIT
+mount --bind /dev root/dev
+export DEBIAN_FRONTEND=noninteractive LANG=C.UTF-8
+for entry in usr/lib/{dri,gbm,pipewire-0.3,spa-0.2,wildos-session,kf6/kioworker} usr/share/xkeyboard-config-2; do
+    if [[ -e root/$entry || -L root/$entry ]]; then
+        echo "Unexpected path in base image: $entry" >&2
+        exit 1
+    fi
+done
+cp /out/prism-plasma68.deb root/tmp/
+chroot root dpkg -i /tmp/prism-plasma68.deb
+chroot root permission-hardener enable
+# Retire only the former upstream archive backup in the disposable image.
+if grep -qsF 'deb.wildos.io' root/etc/apt/sources.list.d/wildos.sources.dpkg-old; then
+    rm root/etc/apt/sources.list.d/wildos.sources.dpkg-old
+fi
+chroot root apt-get check
+test -z "$(chroot root dpkg --audit)"
+chroot root bash -eu -s < /src/build/hooks/88-image-manifest.sh
+chroot root /opt/prism68/bin/kwin_wayland --version 2>&1 | grep 6.8.4
+chroot root env QT_QPA_PLATFORM=offscreen /opt/prism68/bin/plasmashell --version 2>&1 | grep 6.8.4
+chroot root /opt/prism68/bin/qtpaths6 --qt-version | grep 6.12.1
+test -r root/opt/prism68/lib/libKF6CoreAddons.so.6.33.0
+for exe in root/opt/prism68/bin/*; do
+    [[ -x $exe ]] || continue
+    resolved=$(chroot root /opt/prism68/lib/ld-linux-x86-64.so.2 --list "${exe#root}")
+    if grep -E '=> /(usr/)?lib(64)?/' <<<"$resolved"; then
+        echo "Host libraries found in $exe" >&2
+        exit 1
+    fi
+done

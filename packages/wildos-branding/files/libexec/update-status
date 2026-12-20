@@ -22,7 +22,7 @@ Keys, in the order printed:
   by=you|auto|background
                      Who is installing or checking: "auto" is apt's daily
                      refresh and the automatic security updates,
-                     "background" Wild OS updates installing by themselves
+                     "background" Prism OS updates installing by themselves
                      (Install updates automatically, in Settings).
   waiting=yes|no     The install is queued, or waiting for apt's lock or
                      the password, so nothing is downloading or installing
@@ -416,12 +416,12 @@ def hosts_in(path):
 
 
 def wildos_hosts():
-    """The servers Wild OS's own packages come from."""
-    return {"deb.wildos.io"} | hosts_in("/etc/apt/sources.list.d/wildos.sources")
+    """The servers Prism OS's own packages come from."""
+    return {"updates.sysvoid.com"} | hosts_in("/etc/apt/sources.list.d/wildos.sources")
 
 
 def own_hosts():
-    """Every server the system itself updates from: Wild OS's, and Debian's
+    """Every server the system itself updates from: Prism OS's, and Debian's
     and Kicksecure's, which Kicksecure lists in debian.sources and the image
     in sources.list, mostly through Tor. Any other source was added by the
     person or by an app's installer (Steam, Chrome, VS Code)."""
@@ -431,7 +431,7 @@ def own_hosts():
     return hosts
 
 
-# Kicksecure's server being down holds nothing back: Wild OS republishes the
+# Kicksecure's server being down holds nothing back: Prism OS republishes the
 # Kicksecure packages it changes, and apt keeps Kicksecure's last lists, so
 # the rest installs and Kicksecure's own updates come with a later check.
 SKIPPABLE_HOSTS = {"deb.kicksecure.com"}
@@ -456,7 +456,7 @@ def about_signing(line):
 def signed_later(line):
     """A signature from after the time the clock shows. Right after start-up
     sdwdate can set the clock back a minute or two, and a source signed in
-    that gap (Wild OS's, right after a release) fails until the clock passes
+    that gap (Prism OS's, right after a release) fails until the clock passes
     the signing time again. Seen as sqv's "created after the --not-after
     date" and "Not live until <time>"; the second is also what a clock
     hours behind gives (a PC whose hardware clock kept local time for
@@ -567,7 +567,7 @@ def why_failed(bus, code, details):
     if behind >= 60:
         return ["The clock on this computer is at least %s behind, so the updates look as if they "
                 "were signed in the future." % duration_text(behind),
-                "Wild OS sets the clock through Tor after start-up and has not managed to yet. "
+                "Prism OS sets the clock through Tor after start-up and has not managed to yet. "
                 "Set the date and time in Settings > Date and time, then try again." if clock_being_set()
                 else "Set the date and time in Settings > Date and time, then try again."]
     wildos = wildos_hosts()
@@ -603,7 +603,7 @@ def why_failed(bus, code, details):
             debian_down = True
     reasons = []
     if wildos_down:
-        reasons.append("Wild OS's update server could not be reached.")
+        reasons.append("Prism OS's update server could not be reached.")
     if tor_down:
         # Long after start-up, waiting for Tor is no longer the likely fix.
         up = seconds_since_start(bus)

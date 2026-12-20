@@ -21,15 +21,15 @@ navigation: qml
 strings:
   productName: Prism OS by sysVoid
   shortProductName: Prism OS
-  version: 0.1
-  shortVersion: 0.1
-  versionedName: Prism OS 0.1
-  shortVersionedName: Prism OS 0.1
+  version: 0.2
+  shortVersion: 0.2
+  versionedName: Prism OS 0.2
+  shortVersionedName: Prism OS 0.2
   bootloaderEntryName: wildos
   productUrl: https://sysvoid.com
-  supportUrl: https://github.com/MrPJRuiz/prism-os-deb/discussions
-  knownIssuesUrl: https://github.com/MrPJRuiz/prism-os-deb/issues
-  releaseNotesUrl: https://github.com/MrPJRuiz/prism-os-deb/releases
+  supportUrl: https://github.com/MrPJRuiz/prism-os/discussions
+  knownIssuesUrl: https://github.com/MrPJRuiz/prism-os/issues
+  releaseNotesUrl: https://github.com/MrPJRuiz/prism-os/releases
   donateUrl: https://sysvoid.com
 
 images:

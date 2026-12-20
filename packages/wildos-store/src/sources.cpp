@@ -189,12 +189,12 @@ QVariantList Sources::list() const
         listed << row;
     }
     QVariantList out = listed + fromFiles;
-    // Wild OS's own repositories, which Wild OS keeps and updates itself.
+    // Prism OS's own repositories, which Prism OS keeps and updates itself.
     out << QVariantMap{
         {QStringLiteral("key"), QStringLiteral("@wildos")},
         {QStringLiteral("name"), QStringLiteral("@wildos")},
-        {QStringLiteral("title"), QStringLiteral("Wild OS")},
-        {QStringLiteral("address"), QStringLiteral("deb.wildos.io")},
+        {QStringLiteral("title"), QStringLiteral("Prism OS")},
+        {QStringLiteral("address"), QStringLiteral("updates.sysvoid.com")},
         {QStringLiteral("comment"), tr("Prism OS itself, the apps we make and their updates")},
         {QStringLiteral("kind"), QStringLiteral("system")},
         {QStringLiteral("everyone"), true},

@@ -8,8 +8,7 @@ After=network-online.target
 
 [Service]
 Type=oneshot
-# A plugged-in device asks for its firmware just after udev starts this.
-ExecStartPre=/bin/sleep 5
+# The hotplug timer coalesces device notifications outside the boot transaction.
 ExecStart=/usr/libexec/wildos/driver-check scan
 Nice=10
 IOSchedulingClass=idle

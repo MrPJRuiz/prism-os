@@ -309,7 +309,7 @@ install(FILES data/firmware-packages.tsv data/nvidia-supported.ids data/nvidia-b
 # NVIDIA's key for its own Debian 13 repository (fingerprint 0218 2E60 104F
 # CDC2 6EAE 1B85 97A5 D4CB 8793 F200), for settings-graphics-driver nvidia-own.
 install(FILES data/nvidia-debian13.gpg DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos/nvidia)
-install(FILES data/wildos-driver-check.service data/wildos-driver-check.timer DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system)
+install(FILES data/wildos-driver-check.service data/wildos-driver-check.timer data/wildos-driver-hotplug.timer DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system)
 install(FILES data/72-wildos-driver-check.rules DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/udev/rules.d)
 
 # The root half of Advanced network settings and the firewall: encrypted DNS

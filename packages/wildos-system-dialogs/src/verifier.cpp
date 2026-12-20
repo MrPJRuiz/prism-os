@@ -179,23 +179,23 @@ const QHash<QString, QString> &imagePackages()
     return packages;
 }
 
-// The hosts whose archives Wild OS trusts. record-package-sources keeps
+// The hosts whose archives Prism OS trusts. record-package-sources keeps
 // the same list.
 bool trustedHost(const QString &host)
 {
     return host == QLatin1String("deb.debian.org") || host == QLatin1String("security.debian.org") || host == QLatin1String("deb.kicksecure.com")
-        || host == QLatin1String("wildos.io") || host.endsWith(QLatin1String(".wildos.io"));
+        || host == QLatin1String("updates.sysvoid.com");
 }
 
 QString originOfHost(const QString &host)
 {
-    return host.contains(QLatin1String("wildos")) ? QStringLiteral("Wild OS") : host.contains(QLatin1String("kicksecure")) ? QStringLiteral("Kicksecure")
+    return host == QLatin1String("updates.sysvoid.com") ? QStringLiteral("Prism OS") : host.contains(QLatin1String("kicksecure")) ? QStringLiteral("Kicksecure")
                                                                                                                             : QStringLiteral("Debian");
 }
 
 // The archive each installed version came from, as record-package-sources
 // noted it when the version was installed: apt itself forgets as soon as
-// the archive lists a newer version, which deb.wildos.io does with every
+// the archive lists a newer version, which updates.sysvoid.com does with every
 // build. Read afresh for each prompt, since updates change it.
 QString recordedHost(const QString &name, const QString &version)
 {
@@ -217,7 +217,7 @@ QString recordedHost(const QString &name, const QString &version)
 // OS when that exact version shipped in the image, which came from the
 // signed build, or when apt says, or said when it was installed, that
 // version comes from Debian (with its security archive), Kicksecure or the
-// Wild OS repository. A package's own Maintainer field is not evidence:
+// Prism OS repository. A package's own Maintainer field is not evidence:
 // any .deb can claim any name.
 Source sourceOf(const QString &package)
 {
@@ -234,7 +234,7 @@ Source sourceOf(const QString &package)
     const auto &image = imagePackages();
     if (!version.isEmpty() && (image.value(package) == version || image.value(name) == version)) {
         source.trusted = true;
-        source.origin = QStringLiteral("Wild OS");
+        source.origin = QStringLiteral("Prism OS");
         cache.insert(cacheKey, source);
         return source;
     }
@@ -618,7 +618,7 @@ const QHash<QString, Wording> &wordings()
     return map;
 }
 
-// Wild OS's own helpers run through pkexec under their own actions; this
+// Prism OS's own helpers run through pkexec under their own actions; this
 // covers the same programs when something runs them with plain pkexec.
 QString programPurpose(const QString &program)
 {
@@ -756,7 +756,7 @@ Verdict Verifier::check(const QString &actionId, const QString &message, const Q
     }
     // A package installed from a file (the Store's install page, or any
     // PackageKit client's InstallFiles). The request and the app asking
-    // check out, both being PackageKit's and Wild OS's own, but what gets
+    // check out, both being PackageKit's and Prism OS's own, but what gets
     // installed is the file, which nothing has vouched for: whatever name
     // or maker it gives is only what its builder typed (see sourceOf). So
     // it is never verified, and the Package line does not name PackageKit

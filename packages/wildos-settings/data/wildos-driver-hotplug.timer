@@ -1,0 +1,8 @@
+[Unit]
+Description=Wait for device firmware requests before checking drivers
+
+[Timer]
+OnActiveSec=5s
+AccuracySec=1s
+Unit=wildos-driver-check.service
+RemainAfterElapse=no

@@ -3,11 +3,11 @@
 # for the permission prompt (verifier.cpp in wildos-dialogs).
 #
 # apt only knows where a version comes from while the archive still lists
-# it. deb.wildos.io lists only the newest build, and Debian drops old point
+# it. updates.sysvoid.com lists only the newest build, and Debian drops old point
 # release versions, so the moment a newer version is published, the one
 # installed shows in apt-cache policy as coming from nowhere but dpkg's own
 # status. The prompt then called Settings, the Store and every other Wild
-# OS app "from outside Wild OS". This runs after every dpkg run (apt's
+# OS app "from outside Prism OS". This runs after every dpkg run (apt's
 # DPkg::Post-Invoke, 80wildos-package-sources) while the lists are still
 # the ones the install used, and keeps the answer.
 #
@@ -47,7 +47,7 @@ if [ -s "$work/new" ]; then
         host=${list##*/}
         host=${host%%_*}
         case $host in
-            deb.debian.org | security.debian.org | deb.kicksecure.com | wildos.io | *.wildos.io) ;;
+            deb.debian.org | security.debian.org | deb.kicksecure.com | updates.sysvoid.com) ;;
             *) continue ;;
         esac
         "$CAT" cat-file "$list" 2>/dev/null \

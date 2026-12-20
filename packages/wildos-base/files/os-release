@@ -1,12 +1,12 @@
 PRETTY_NAME="Prism OS by sysVoid (Development)"
 NAME="Prism OS"
-VERSION_ID="0.1"
-VERSION="0.1 Development"
+VERSION_ID="0.2"
+VERSION="0.2 Development"
 VERSION_CODENAME=trixie
 DEBIAN_CODENAME=trixie
 ID=prismos
 ID_LIKE=debian
 HOME_URL="https://sysvoid.com"
-SUPPORT_URL="https://github.com/MrPJRuiz/prism-os-deb/discussions"
-BUG_REPORT_URL="https://github.com/MrPJRuiz/prism-os-deb/issues"
+SUPPORT_URL="https://github.com/MrPJRuiz/prism-os/discussions"
+BUG_REPORT_URL="https://github.com/MrPJRuiz/prism-os/issues"
 LOGO=wildos

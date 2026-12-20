@@ -11,7 +11,7 @@ mkdir -p "$GRUB_ROOT"
 for f in p/grub{2-common,-pc-bin}_*.deb p/libefi*.deb; do dpkg-deb -x "$f" "$GRUB_ROOT"; done
 export LD_LIBRARY_PATH="$GRUB_ROOT/usr/lib/x86_64-linux-gnu"
 "$GRUB_ROOT/usr/bin/grub-mkimage" --version | grep '2.14'
-SRC=/src WORK=/work VOLID=PRISMOS VERSION=0.1-dev
+SRC=/src WORK=/work VOLID=PRISMOS VERSION=${PRISM_VERSION:-0.1-dev}
 stage=$(mktemp -d /work/iso.XXXXXXXX)
 mkdir -p "$stage"/{boot/grub,LiveOS,pool/{efi,bios}}
 cp -r tree/live "$stage/"
@@ -27,9 +27,15 @@ bash "$SRC/packages/wildos-branding/tools/grub-theme.sh" usb "$stage/boot/grub/t
     "$SRC/branding/logo/wild-os-icon.svg" "$VERSION" "$LANGUAGES"
 mksquashfs root "$stage/LiveOS/squashfs.img" -no-progress -noappend -processors 8 -comp zstd -Xcompression-level 5 -b 1M \
     -wildcards -e 'proc/*' 'sys/*' 'dev/*' 'run/*' 'tmp/*'
-name=prism-os-0.1-dev-amd64.iso
+name=prism-os-$VERSION-amd64.iso
 bash /src/build/iso/make-iso.sh "$stage" "$stage.iso" "$VOLID"
 checkisomd5 "$stage.iso" </dev/null
-cp "$stage.iso" "/out/$name"
-cd /out
-sha256sum "$name" > "$name.sha256"
+hash=$(sha256sum "$stage.iso")
+tmp=$(mktemp "/out/.$name.XXXXXXXX")
+cp "$stage.iso" "$tmp"
+test "$(stat -c %s "$stage.iso")" = "$(stat -c %s "$tmp")"
+# Read the Windows bind mount in bounded chunks under WSL.
+actual=$(dd if="$tmp" bs=1M status=none | sha256sum)
+test "${actual%% *}" = "${hash%% *}"
+mv "$tmp" "/out/$name"
+printf '%s  %s\n' "${hash%% *}" "$name" >"/out/$name.sha256"

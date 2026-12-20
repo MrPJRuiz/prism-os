@@ -21,7 +21,7 @@ for f in debs/*.deb p/libefi*.deb p/grub-common_*.deb p/grub2-common_*.deb; do
     case "$f" in *-dbgsym_*|*winmode-runtime_*) continue;; esac
     cp "$f" root/tmp/prism-debs/
 done
-run_target bash -ec 'dpkg --force-confnew --unpack /tmp/prism-debs/wildos-speech_*.deb && dpkg --force-confnew --install /tmp/prism-debs/*.deb'
+run_target bash -ec 'dpkg --force-confnew --unpack /tmp/prism-debs/wildos-speech_*.deb && dpkg --force-confnew --auto-deconfigure --install /tmp/prism-debs/*.deb'
 run_target dpkg --configure --pending
 run_target apt-get check
 # An unpacked copy at the pre-diversion path can create a duplicate Linux menu.

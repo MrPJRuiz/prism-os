@@ -90,7 +90,7 @@ QString notesCache()
 }
 
 // The notes come from the update site, so they go the way apt goes there:
-// through Tor when Wild OS's source is a tor+https one, through apt's proxy
+// through Tor when Prism OS's source is a tor+https one, through apt's proxy
 // when it has one, and straight there otherwise.
 QNetworkProxy aptProxy()
 {
@@ -104,9 +104,9 @@ QNetworkProxy aptProxy()
     if (!config.waitForFinished(3000) || config.exitCode() != 0) {
         return QNetworkProxy(QNetworkProxy::NoProxy);
     }
-    // apt's settings by key: "https", "https::deb.wildos.io", "http", ...
+    // apt's settings by key: "https", "https::updates.sysvoid.com", "http", ...
     QHash<QString, QString> proxies;
-    static const QRegularExpression line(QStringLiteral("^Acquire::(https?)::Proxy(::deb\\.wildos\\.io)? \"(.*)\";$"));
+    static const QRegularExpression line(QStringLiteral("^Acquire::(https?)::Proxy(::updates\\.sysvoid\\.com)? \"(.*)\";$"));
     const auto lines = QString::fromUtf8(config.readAllStandardOutput()).split(QLatin1Char('\n'));
     for (const QString &text : lines) {
         const auto match = line.match(text);
@@ -117,7 +117,7 @@ QNetworkProxy aptProxy()
     // A proxy for this one host wins over the one for every https site,
     // which wins over the http one apt also uses for https.
     QString chosen;
-    for (const char *key : {"https::deb.wildos.io", "https", "http::deb.wildos.io", "http"}) {
+    for (const char *key : {"https::updates.sysvoid.com", "https", "http::updates.sysvoid.com", "http"}) {
         chosen = proxies.value(QString::fromLatin1(key));
         if (!chosen.isEmpty()) {
             break;
@@ -133,7 +133,7 @@ QNetworkProxy aptProxy()
 }
 
 // Debian rarely says a restart is needed (no /run/reboot-required without
-// update-notifier, and PackageKit only for a few packages), so Wild OS
+// update-notifier, and PackageKit only for a few packages), so Prism OS
 // decides from what was installed: anything that only takes effect at
 // start-up or sign-in. Apps pick their update up the next time they open.
 bool needsRestart(const QStringList &packageIds)
@@ -176,10 +176,10 @@ QStringList hostsIn(const QString &path)
     return hosts;
 }
 
-// The servers Wild OS's own packages come from.
+// The servers Prism OS's own packages come from.
 QStringList wildosHosts()
 {
-    QStringList hosts{QStringLiteral("deb.wildos.io")};
+    QStringList hosts{QStringLiteral("updates.sysvoid.com")};
     for (const QString &host : hostsIn(QStringLiteral("/etc/apt/sources.list.d/wildos.sources"))) {
         if (!hosts.contains(host)) {
             hosts << host;
@@ -188,7 +188,7 @@ QStringList wildosHosts()
     return hosts;
 }
 
-// Every server the system itself updates from: Wild OS's, and Debian's and
+// Every server the system itself updates from: Prism OS's, and Debian's and
 // Kicksecure's, which Kicksecure lists in debian.sources and the image in
 // sources.list, mostly through Tor. Any other source was added by the
 // person or by an app's installer (Steam, Chrome, VS Code).
@@ -235,7 +235,7 @@ bool aboutSigning(const QString &line)
 
 // A signature from after the time the clock shows. Right after start-up
 // sdwdate can set the clock back a minute or two, and a source signed in
-// that gap (Wild OS's, right after a release) fails until the clock passes
+// that gap (Prism OS's, right after a release) fails until the clock passes
 // the signing time again. Seen as sqv's "created after the --not-after
 // date" and "Not live until <time>"; the second is also what a clock hours
 // behind gives (a PC whose hardware clock kept local time for Windows).
@@ -760,11 +760,11 @@ void Updates::applyShared()
 
 // A source someone else added (Steam's, with a signing key Debian no
 // longer accepts) fails the whole refresh in PackageKit, though apt
-// refreshed every other source. That is no reason to say Wild OS could not
+// refreshed every other source. That is no reason to say Prism OS could not
 // check: the check counts, and the page names what was skipped. Only Wild
 // OS's own server failing is an error.
 //
-// Kicksecure's server being down holds nothing back either: Wild OS
+// Kicksecure's server being down holds nothing back either: Prism OS
 // republishes the Kicksecure packages it changes, and apt keeps Kicksecure's
 // last lists, so everything else installs and Kicksecure's own updates come
 // with a later check.
@@ -1868,7 +1868,7 @@ void Updates::readInstalledBuild()
 
 void Updates::fetchNotes()
 {
-    QNetworkRequest request{QUrl(QStringLiteral("https://deb.wildos.io/notes.json"))};
+    QNetworkRequest request{QUrl(QStringLiteral("https://updates.sysvoid.com/notes.json"))};
     request.setTransferTimeout(20000);
     request.setAttribute(QNetworkRequest::CacheLoadControlAttribute, QNetworkRequest::AlwaysNetwork);
     m_network->setProxy(aptProxy());

@@ -4,12 +4,21 @@ Prism OS is a gaming-focused Debian distribution in development based on
 [Wild OS](https://github.com/wildorigins/wildos). The initial import uses
 [upstream revision 5d3dc4fd](https://github.com/wildorigins/wildos/commit/5d3dc4fd400b26529679329947eb461f53411baf).
 
-Phase 1 is local development work. The image recipe builds Prism-branded packages
-with the existing wildos-* package IDs, D-Bus interfaces and EFI directory.
-Windows mode stays optional. The download links below belong to upstream Wild OS.
-The [development ISO](docs/prism-development-image.md) pins its rebuilt packages
-against replacement from the upstream repository.
-Do not distribute these development packages as a release.
+## Prism OS 0.2 developer preview
+
+![Prism City at night](docs/prism/login-night.webp)
+
+The [Plasma Next profile](docs/plasma-68-port.md) runs Plasma and KWin 6.8.4,
+KDE Frameworks 6.33 and Qt 6.12.1 in a private runtime on Debian 13.
+GRUB 2.14 starts the live installer. The sign-in screen follows six local
+time periods. After sign-in, recent weather reports can select rain, snow
+or wind variants from 24 static 4K wallpapers.
+
+The image retains wildos-* IDs for package, D-Bus and EFI compatibility.
+[Prism package updates](docs/prism-updates.md) use the signed sysVoid archive.
+Debian security fixes stay enabled. The installer is under test and there
+is no public Prism installer release. Links to upstream downloads in the
+historical documentation refer to Wild OS.
 
 ## Fresh installations
 

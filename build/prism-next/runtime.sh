@@ -1,0 +1,51 @@
+#!/bin/bash
+# Run in a disposable SDK container, emitting a tar stream on stdout.
+set -euo pipefail
+stage=${1:-/sdk-stage}
+r=$(mktemp -d)
+trap 'rm -rf "$r"' EXIT
+for spec in plasma-workspace:6.8.4 kwin:6.8.4 qt6-base:6.12.1 kcoreaddons:6.33.0 powerdevil:6.8.4; do
+    [[ $(pacman -Q "${spec%:*}") == "${spec%:*} ${spec#*:}-"* ]]
+done
+mkdir -p "$r"/{bin,lib/qt6,share}
+cd /usr
+cp -a lib/*.so* lib/pulseaudio/libpulsecommon*.so lib/{dri,gbm,spa-0.2,pipewire-0.3,kf6,kwin_*,kscreenlocker_greet,ossl-modules,libproxy} "$r/lib/"
+cp -a lib/qt6/{plugins,qml,QtWebEngineProcess} "$r/lib/qt6/"
+cp -a share/{xkeyboard-config-2,libinput,qt6,licenses,plasma,plasma5support,kwin,kf6,kio*,knotifications6,kxmlgui5,krunner} "$r/share/"
+cp -a lib/plasma-setup-xwayland lib/org_kde_powerdevil "$r/bin/"
+cp -a bin/{kwin_wayland*,plasmashell,kbuildsycoca6,kreadconfig6,kwriteconfig6,kded6,kstart,kquitapp6} "$r/bin/"
+cp -L lib/qt6/bin/qtpaths "$r/bin/qtpaths6"
+cp -L lib/qt6/bin/qdbus "$r/bin/qdbus6"
+cp -a "$stage/usr/bin/." "$r/bin/"
+cp -a "$stage/usr/lib/"{qt6,wildos,wildos-session} "$r/lib/"
+cp -a "$stage/usr/share/"{plasma,kwin,aurorae,wildos-ui} "$r/share/"
+mkdir -p "$r/share/applications"
+cp share/applications/org.kde.kded6.desktop "$r/share/applications/"
+pacman -Q > "$r/sdk-versions"
+cd "$r"
+for dir in bin lib lib/kf6 lib/qt6; do
+cat > "$dir/qt.conf" <<'EOF'
+[Paths]
+Prefix=/opt/prism68
+ArchData=lib/qt6
+Libraries=lib
+Plugins=lib/qt6/plugins
+QmlImports=lib/qt6/qml
+LibraryExecutables=lib/qt6
+Binaries=bin
+Data=share/qt6
+Translations=share/qt6/translations
+EOF
+done
+for exe in bin/* lib/kwin_* lib/kscreenlocker_greet lib/kf6/* lib/qt6/QtWebEngineProcess; do
+    [[ -f $exe && -x $exe ]] || continue
+    patchelf --print-interpreter "$exe" >/dev/null 2>&1 || continue
+    patchelf --set-interpreter /opt/prism68/lib/ld-linux-x86-64.so.2 --force-rpath --set-rpath /opt/prism68/lib:/opt/prism68/lib/wildos "$exe"
+done
+find lib -type f -name '*.so*' -print0 | xargs -0 -P8 -n64 bash -c '
+    for file do
+        if [[ -n $(patchelf --print-rpath "$file" 2>/dev/null) ]]; then
+            patchelf --force-rpath --set-rpath /opt/prism68/lib:/opt/prism68/lib/libproxy:/opt/prism68/lib/wildos "$file" || exit 1
+        fi
+    done' _
+tar -cf - .

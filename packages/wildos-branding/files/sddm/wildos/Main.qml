@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Effects
 import WildOS.UI as UI
 
+import "file:///usr/share/plasma/wallpapers/org.kde.image/contents/ui/PrismScene.js" as Prism
 import "components"
 import "components/messages.js" as Messages
 
@@ -216,7 +217,19 @@ Item {
             height: implicitHeight * coverScale
             x: (scenery.width - width) / 2
             y: (scenery.height - height) * 0.45
+            // Use the same local clock as the desktop without reading any user cache.
+            property string period: Prism.period(new Date().getHours())
+            property string failedPeriod: ""
+            Timer {
+                interval: 30000
+                running: true
+                repeat: true
+                onTriggered: wallpaper.period = Prism.period(new Date().getHours())
+            }
+            onStatusChanged: if (status === Image.Error) failedPeriod = period
             source: {
+                if (period !== failedPeriod)
+                    return "file:///usr/share/wallpapers/PrismCity/" + period + "-clear-4K.png";
                 const configured = config.background ? String(config.background) : "";
                 if (configured.length === 0)
                     return "";

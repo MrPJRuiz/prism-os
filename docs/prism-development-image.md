@@ -1,4 +1,6 @@
-# Prism OS development image
+# Prism OS 0.1 legacy development image
+
+The current 0.2 preview uses the [Plasma Next profile](plasma-68-port.md). This page records the original baseline.
 
 The local x86-64 ISO is based on the Wild OS beta image with SHA-256
 `3a67fbb813b1ff82eb04f2479417db6938d18de6986af61223cc10ea80347d17`.
