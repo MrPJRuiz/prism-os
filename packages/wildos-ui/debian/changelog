@@ -1,3 +1,11 @@
+wildos-ui (0.1.81) trixie; urgency=medium
+
+  * A row keeps its buttons beside a title that fits, so the Updates
+    icon's window shows Check now and Install beside "1 update ready"
+    again instead of under it.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 21:15:16 +0000
+
 wildos-ui (0.1.80) trixie; urgency=medium
 
   * Right-clicking selected text in a box you type in keeps it selected, so

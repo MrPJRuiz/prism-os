@@ -67,8 +67,13 @@ T.AbstractButton {
         }
         return total + Math.max(0, count - 1) * 12 + (statusLabel.visible && count > 1 ? 4 : 0);
     }
+    // Words that already fit on their lines in less than wrapBelow, such as
+    // a short title in a 400px taskbar flyout, keep the controls beside them.
+    readonly property real wordsWidth: Math.max(titleLabel.implicitWidth,
+        descriptionLabel.visible ? descriptionLabel.implicitWidth : 0,
+        belowFlow.visible ? wrapBelow : 0)
     readonly property bool wrapped: wrapBelow > 0 && endWidth > 0
-        && wrapRoom - layout.columnSpacing - endWidth < wrapBelow
+        && wrapRoom - layout.columnSpacing - endWidth < Math.min(wrapBelow, wordsWidth)
     // The words keep their 10px above but give up the 10px below once the
     // controls move under them, so the icons, centred in that first line of
     // the grid, take the same 10px above to stay level with the words.
