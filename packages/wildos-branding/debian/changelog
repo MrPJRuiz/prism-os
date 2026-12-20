@@ -1,3 +1,12 @@
+wildos-branding (0.1.262) trixie; urgency=medium
+
+  * DVD, CD and Blu-ray drives are found again, and DVD and Blu-ray discs
+    open (#360). Kicksecure's hardening kept the drive driver and the UDF
+    disc file system from loading.
+  * Pictures in shared folders on another PC or a NAS get thumbnails in
+    every app, up to 50 MB each (#354).
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 10:27:02 +0000
 wildos-branding (0.1.261) trixie; urgency=medium
 
   * Settings pages opened from the clock, Arrange, Phone, the camera and

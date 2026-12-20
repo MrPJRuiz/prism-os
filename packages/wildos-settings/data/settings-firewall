@@ -120,10 +120,16 @@ def usb_link(dev):
 
 
 # mDNS, as Wild OS has always let in: how printers, Chromecasts and AirPlay
-# speakers are found and announce themselves. SSDP and WS-Discovery replies
-# come back to a temporary port that no rule here can open, and Windows PCs
-# find this one through File sharing's own wsdd2 port.
+# speakers are found and announce themselves. Windows PCs find this one
+# through File sharing's own wsdd2 port.
 DISCOVERY = (5353,)
+# Network in Files asks with a multicast (WS-Discovery) or a broadcast
+# (NetBIOS names), and each Windows PC or NAS answers from its own address
+# to the temporary port that asked. Connection tracking cannot pair those
+# answers with the question, so without these every Windows PC stayed out
+# of Network and a bare name like \\nas did not resolve (#354). Only from
+# the network's own addresses, and only answers from those ports.
+DISCOVERY_REPLIES = (3702, 137)
 
 DEFAULT = {"enabled": True, "networks": {}, "discovery": True,
            "services": {"files": False, "remote": False, "ssh": False}, "rules": []}
@@ -389,6 +395,11 @@ def ruleset(cfg, level, nets, session, extras):
                 body += accept_lines(dev, net, proto, port, "network")
         if cfg["discovery"] and level != "maximum":
             body.append('iifname "%s" udp dport { %s } accept' % (dev, ", ".join(str(p) for p in DISCOVERY)))
+            ports = ", ".join(str(p) for p in DISCOVERY_REPLIES)
+            if net["v4"]:
+                body.append('iifname "%s" ip saddr { %s } udp sport { %s } accept' % (dev, ", ".join(net["v4"]), ports))
+            if net["v6"]:
+                body.append('iifname "%s" ip6 saddr { %s } udp sport { %s } accept' % (dev, ", ".join(net["v6"]), ports))
         if trust != "home":
             continue
         if os.path.exists(PHONE_LINK) and os.path.exists(MIRROR_ENGINE):

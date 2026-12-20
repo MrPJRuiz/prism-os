@@ -51,6 +51,7 @@ import subprocess
 import sys
 import syslog
 import threading
+import time
 
 STORE = "/var/lib/wildos/network-drives"
 # Where the first builds of this helper kept them; moved on first run.
@@ -688,12 +689,28 @@ def prepare(uid, record_path):
     return {"server": server, "share": share, "folder": folder}, credentials, user, make_folder(user, folder)
 
 
+# A connection counts as up as soon as it has any address, often an IPv6
+# one, a moment before the router hands out the IPv4 address a NAS is
+# reached on, and that was the only try at start-up: mapped drives stayed
+# disconnected until someone opened them (#354). A server that cannot be
+# reached is tried again for a minute.
+RECONNECT_FOR = 60
+RECONNECT_EVERY = 5
+
+
 def reconnect_one(job, problems):
     record, credentials, user, fd = job
+    give_up = time.monotonic() + RECONNECT_FOR
     try:
-        mount(record, credentials, user, fd)
-    except Failure as e:
-        problems.append("//%s/%s: %s" % (record["server"], record["share"], e))
+        while True:
+            try:
+                mount(record, credentials, user, fd)
+                return
+            except Failure as e:
+                if e.code != NO_SERVER or time.monotonic() + RECONNECT_EVERY > give_up:
+                    problems.append("//%s/%s: %s" % (record["server"], record["share"], e))
+                    return
+            time.sleep(RECONNECT_EVERY)
     finally:
         os.close(fd)
 

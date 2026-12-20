@@ -1565,7 +1565,12 @@ FolderModel::Entry FolderModel::makeEntry(const KFileItem &item, const QString &
     // their size: only the icon is read, not the whole installer.
     const bool program = mime.inherits(QStringLiteral("application/x-msdownload")) || mime.inherits(QStringLiteral("application/vnd.appimage"))
         || mime.inherits(QStringLiteral("application/x-iso9660-appimage"));
-    e.preview = !e.isDir && item.isLocalFile() && previewable(mime) && (program || e.sizeKey < 100LL * 1024 * 1024);
+    // A file in a shared folder opened by its address (\\pc\share) is copied
+    // over whole to draw it, so only one the size of a photo is, as KIO's
+    // own limit for remote files in /etc/xdg/kdeglobals (#354).
+    const bool shared = item.url().scheme() == QLatin1String("smb");
+    e.preview = !e.isDir && (item.isLocalFile() || shared) && previewable(mime)
+        && (shared ? e.sizeKey < 50LL * 1024 * 1024 : program || e.sizeKey < 100LL * 1024 * 1024);
     // Making a preview of an online-only cloud file would download all of
     // it; its icon stands in until it is on this PC.
     if (e.preview && CloudDrives::instance()->onlineOnly(item.localPath())) {

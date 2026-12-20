@@ -1,3 +1,10 @@
+wildos-settings (0.1.275) trixie; urgency=medium
+
+  * Windows PCs and NAS boxes show up when Files and Dolphin look for them
+    on the network, and a bare name like \\nas is found: the firewall
+    turned away their answers (#354).
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 10:27:02 +0000
 wildos-settings (0.1.274) trixie; urgency=medium
 
   * When an app update fails, Copy technical details on Updates gives
