@@ -15,6 +15,9 @@ struct Part {
     QStringList programs;
     // Its package, for the version in About this PC.
     QString package;
+    // Programs in `programs` only for their logs: they belong to another
+    // part, so a crash of one is never put down to this part.
+    QStringList borrowed = {};
 };
 
 namespace Parts
