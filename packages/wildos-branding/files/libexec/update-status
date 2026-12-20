@@ -1048,7 +1048,12 @@ def main():
             write_lines(counts_file, [key, "%d %d" % answer])
 
     apps = count_apps()
-    if not paused:
+    # Not while anything installs or checks: updating the apps for this
+    # person marks their lists as behind, and a fetch from every source of
+    # both installations started then would run beside Settings' update of
+    # the apps for everyone and can make it fail before it asks for the
+    # password.
+    if not paused and not busy:
         fetch_apps_later(pk.bus)
 
     failed = read_lines(failed_file)

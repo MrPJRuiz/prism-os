@@ -201,6 +201,8 @@ private:
     QStringList m_appQueue;
     int m_appRuns = 0;
     bool m_appsFailed = false;
+    // What flatpak said in each run that failed, for Copy technical details.
+    QString m_appsFailure;
     QDateTime m_lastChecked;
     QVariantList m_history;
     QVariantList m_collected;
