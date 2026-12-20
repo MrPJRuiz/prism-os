@@ -271,7 +271,8 @@ private:
         bool selected = false;
     };
 
-    void navigate(const QUrl &url, bool record);
+    void navigate(const QUrl &url, bool record, bool hostFound = false);
+    bool findShareHost(const QUrl &url, bool record);
     Entry makeEntry(const KFileItem &item, const QString &relativeDir = QString()) const;
     QList<Entry> driveEntries() const;
     void applyName(Entry &entry) const;
@@ -354,6 +355,7 @@ private:
     QSet<QString> m_collapsed;
     QStringList m_extra;
     int m_detailsGeneration = 0;
+    int m_hostLookup = 0;
     QPointer<GalleryScan> m_gallery;
     QTimer m_galleryFlush;
     bool m_galleryWatched = false;

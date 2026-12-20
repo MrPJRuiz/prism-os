@@ -1,3 +1,11 @@
+wildos-files (0.1.71) trixie; urgency=medium
+
+  * A NAS or PC typed by its bare name, like \\nas, opens when it only
+    answers as nas.local, as most NAS boxes with NetBIOS turned off do
+    (#379).
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 15:10:17 +0000
+
 wildos-files (0.1.70) trixie; urgency=medium
 
   * The DVD, CD and Blu-ray drive names and the "No disc" note are

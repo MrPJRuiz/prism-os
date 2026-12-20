@@ -25,6 +25,7 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QFontMetricsF>
+#include <QHash>
 #include <QImageReader>
 #include <QLocale>
 #include <QMimeDatabase>
@@ -34,6 +35,8 @@
 #include <QtConcurrentRun>
 
 #include <algorithm>
+#include <netdb.h>
+#include <sys/socket.h>
 #include <cmath>
 
 namespace
@@ -1290,7 +1293,7 @@ bool FolderModel::openText(const QString &input)
     return true;
 }
 
-void FolderModel::navigate(const QUrl &target, bool record)
+void FolderModel::navigate(const QUrl &target, bool record, bool hostFound)
 {
     QUrl url = target.adjusted(QUrl::StripTrailingSlash | QUrl::NormalizePathSegments);
     if (url.isEmpty()) {
@@ -1313,6 +1316,10 @@ void FolderModel::navigate(const QUrl &target, bool record)
         url = QUrl::fromLocalFile(mapped);
     } else if (!driveUdi.isEmpty()) {
         openDrive(driveUdi);
+        return;
+    }
+    ++m_hostLookup;
+    if (!hostFound && findShareHost(url, record)) {
         return;
     }
     if (url == m_url && m_listed) {
@@ -1387,6 +1394,79 @@ void FolderModel::navigate(const QUrl &target, bool record)
     }
     Home::instance()->recordVisit(url);
     m_lister->openUrl(url, KCoreDirLister::NoFlags);
+}
+
+namespace
+{
+bool resolves(const QByteArray &name)
+{
+    addrinfo hints{};
+    hints.ai_socktype = SOCK_STREAM;
+    addrinfo *found = nullptr;
+    const bool ok = ::getaddrinfo(name.constData(), "445", &hints, &found) == 0;
+    if (found) {
+        ::freeaddrinfo(found);
+    }
+    return ok;
+}
+
+// Names already found this session, lower case: the bare name, or the
+// name.local that answered for it.
+QHash<QString, QString> &shareHosts()
+{
+    static QHash<QString, QString> hosts;
+    return hosts;
+}
+}
+
+// A NAS or PC opened by its bare name (\\nas). Windows finds those through
+// the router's DNS, LLMNR or NetBIOS. Here DNS goes to an encrypted provider
+// first, which knows nothing about names on the local network, and a NAS
+// with NetBIOS turned off answers only as nas.local over mDNS, so its shares
+// could not be opened. As the mapped drive helper does, the bare name is
+// tried first and name.local when only that answers; when neither does,
+// Samba's own NetBIOS lookup still gets the bare name (#379). The lookup
+// runs off the window's thread, since an mDNS name that nobody answers
+// takes seconds to give up on.
+bool FolderModel::findShareHost(const QUrl &url, bool record)
+{
+    const QString host = url.host().toLower();
+    if (url.scheme() != QLatin1String("smb") || host.isEmpty() || host.contains(QLatin1Char('.')) || host.contains(QLatin1Char(':'))) {
+        return false;
+    }
+    const auto known = shareHosts().constFind(host);
+    if (known != shareHosts().constEnd()) {
+        if (*known == host) {
+            return false;
+        }
+        QUrl local = url;
+        local.setHost(*known);
+        navigate(local, record, true);
+        return true;
+    }
+    const int lookup = m_hostLookup;
+    setLoading(true);
+    QtConcurrent::run([host] {
+        if (resolves(host.toUtf8())) {
+            return host;
+        }
+        const QString local = host + QStringLiteral(".local");
+        return resolves(local.toUtf8()) ? local : QString();
+    }).then(this, [this, url, record, lookup](const QString &found) {
+        if (lookup != m_hostLookup) {
+            return;
+        }
+        setLoading(false);
+        QUrl target = url;
+        // A name nothing answered for is not kept, so the next visit asks
+        // again once the NAS has woken up.
+        if (!found.isEmpty()) {
+            shareHosts().insert(url.host().toLower(), found);
+            target.setHost(found);
+        }
+        navigate(target, record, true);
+    });
+    return true;
 }
 
 void FolderModel::back()
