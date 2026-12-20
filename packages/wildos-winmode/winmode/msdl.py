@@ -36,7 +36,7 @@ class Changed(RuntimeError):
 def language_name(bcp47):
     """The name Microsoft uses for a display language, in both the SKU list
     and the checksum table."""
-    tag = bcp47 or ""
+    tag = (bcp47 or "").replace("_", "-").split(".")[0]
     exact = {
         "en-GB": "English International", "en-IE": "English International", "en-AU": "English International",
         "en-NZ": "English International", "en-IN": "English International", "en-ZA": "English International",
@@ -53,7 +53,7 @@ def language_name(bcp47):
         "ro": "Romanian", "ru": "Russian", "sk": "Slovak", "sl": "Slovenian", "sr": "Serbian Latin",
         "sv": "Swedish", "th": "Thai", "tr": "Turkish", "uk": "Ukrainian", "zh": "Chinese Simplified",
     }
-    return prefix.get(tag.split("-")[0], "English International")
+    return prefix.get(tag.split("-")[0], "English")
 
 
 def _get(url, referer=None, limit=2 * 1024 * 1024):

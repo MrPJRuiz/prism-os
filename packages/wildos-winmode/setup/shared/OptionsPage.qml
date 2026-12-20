@@ -447,7 +447,7 @@ Page {
                 elide: Text.ElideNone
                 readonly property string windowsLink: page.link("https://www.microsoft.com/en-us/useterms/retail/windows/11/useterms_retail_windows_11_english.htm", "Windows 11")
                 text: Setup.office
-                    ? qsTr("I accept Microsoft's licence terms for %1 and %2").arg(windowsLink).arg(page.link("https://www.microsoft.com/en-gb/useterms", "Office"))
+                    ? qsTr("I accept Microsoft's licence terms for %1 and %2").arg(windowsLink).arg(page.link("https://www.microsoft.com/en-us/useterms", "Office"))
                     : qsTr("I accept Microsoft's licence terms for %1").arg(windowsLink)
                 onLinkActivated: link => Setup.openUrl(link)
 

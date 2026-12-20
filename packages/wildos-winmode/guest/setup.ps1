@@ -202,6 +202,7 @@ Step 'account' $true {
 # and apps are tune.ps1's, which keeps them in place after setup too.
 Step 'tuning' $false {
     if ($existing) { return }
+    if ($settings.language -eq 'en-US') { Set-WinHomeLocation -GeoId 244 }
     Set-Value 'HKCU:\Software\Policies\Microsoft\Windows\Explorer' 'DisableSearchBoxSuggestions' 1
     Set-Value 'HKCU:\Software\Policies\Microsoft\Windows\WindowsCopilot' 'TurnOffWindowsCopilot' 1
     Set-Value 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Search' 'BingSearchEnabled' 0

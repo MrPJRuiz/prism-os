@@ -590,7 +590,11 @@ TIME_ZONES = {
     "GTB Standard Time": ["Europe/Athens", "Europe/Bucharest"],
     "FLE Standard Time": ["Europe/Helsinki", "Europe/Kiev", "Europe/Kyiv", "Europe/Riga", "Europe/Tallinn",
                           "Europe/Vilnius"],
-    "Eastern Standard Time": ["America/New_York", "America/Toronto", "America/Detroit"],
+    "UTC": ["UTC", "Etc/UTC", "Etc/GMT"],
+    "US Mountain Standard Time": ["America/Phoenix"],
+    "Alaskan Standard Time": ["America/Anchorage"],
+    "Hawaiian Standard Time": ["Pacific/Honolulu"],
+    "Eastern Standard Time": ["America/New_York", "US/Eastern", "America/Toronto", "America/Detroit"],
     "Central Standard Time": ["America/Chicago"],
     "Mountain Standard Time": ["America/Denver"],
     "Pacific Standard Time": ["America/Los_Angeles", "America/Vancouver"],
@@ -621,15 +625,19 @@ def host_locale():
     lang = read_kv("/etc/default/locale").get("LANG") or read_kv("/etc/locale.conf").get("LANG") or ""
     tag = lang.split(".")[0].replace("_", "-")
     if not re.fullmatch(r"[a-z]{2,3}-[A-Z]{2}", tag):
-        tag = "en-GB"
+        tag = "en-US"
     xkb = read_kv("/etc/default/keyboard").get("XKBLAYOUT", "").split(",")[0]
-    keyboard = INPUT_LOCALES.get(xkb) or ("0409:00000409" if tag == "en-US" else "0809:00000809")
+    region = tag.split("-")[1].lower()
+    keyboard = INPUT_LOCALES.get(xkb) or INPUT_LOCALES.get(region, INPUT_LOCALES["us"])
     try:
         tz = subprocess.run(["timedatectl", "show", "-p", "Timezone", "--value"], capture_output=True, text=True,
                             timeout=10).stdout.strip()
     except (OSError, subprocess.SubprocessError):
         tz = ""
-    windows_tz = next((w for w, names in TIME_ZONES.items() if tz in names), "UTC")
+    if not tz:
+        # timedated can be unavailable during setup. Keep the installed zone.
+        tz = os.path.realpath("/etc/localtime").partition("/zoneinfo/")[2]
+    windows_tz = next((w for w, names in TIME_ZONES.items() if tz in names), "Eastern Standard Time")
     return tag, keyboard, windows_tz
 
 
@@ -1473,7 +1481,12 @@ class Setup:
             self.wait(5)
         refreshed = self.refresh_lists(apt, env)
         self.check()
-        install = apt + ["install", "-y", "-qq", "--no-install-recommends", "wildos-winmode-runtime"]
+        # The Prism image includes these private packages. Debian supplies
+        # their dependencies on demand, keeping libvirt off non-Windows PCs.
+        bundled = [os.path.join(config.DATA, "runtime", name + ".deb")
+                   for name in ("wildos-winmode-runtime", "wildos-rdp")]
+        packages = bundled if all(os.path.isfile(path) for path in bundled) else ["wildos-winmode-runtime"]
+        install = apt + ["install", "-y", "-qq", "--no-install-recommends", *packages]
         p = self.apt(install, env, 3600, progress=True)
         if p.returncode != 0 and dpkg_interrupted(p):
             # An install cut off part way, by anything: finishing it is what
@@ -1647,9 +1660,9 @@ class Setup:
             # Windows has copied itself to its disk: the installer isn't
             # read again, so a missing one isn't fetched again.
             return
-        if self.done("windows-iso") and is_iso(iso):
-            return
         if self.rec.get("iso"):
+            if self.done("windows-iso") and is_iso(iso):
+                return
             if is_iso(iso) and (_read_json(meta_path) or {}).get("source") == "own":
                 # Checked again after going back a step, without needing
                 # the person's drive to be connected still.
@@ -1662,6 +1675,16 @@ class Setup:
             self.copy_own_iso(iso, meta_path)
             return
         lang, _, _ = host_locale()
+        # A verified download can still be for the wrong language after
+        # a settings change. Only discard managed cache files, never source media.
+        cached = _read_json(meta_path) or {}
+        language = (cached.get("language") or "").removesuffix(" 64-bit")
+        if language != msdl.language_name(lang):
+            forget_windows_iso(own=True)
+            if self.done("windows-iso"):
+                self.unmark("windows-iso")
+        elif self.done("windows-iso") and is_iso(iso):
+            return
         for attempt in range(2):
             meta = _read_json(meta_path)
             if not os.path.exists(iso):
@@ -2100,7 +2123,7 @@ class Setup:
         with open(os.path.join(work, "autounattend.xml"), "w", encoding="utf-8") as f:
             f.write(render("autounattend.xml.in", {
                 "LANG": lang, "INPUT_LOCALE": keyboard, "TIMEZONE": xml_escape(tz), "COMPUTER_NAME": computer,
-                "ACCOUNT": self.cfg["account"], "PASSWORD": xml_escape(pw), "PRODUCT_KEY": key, "FULL_NAME": "Wild OS"}))
+                "ACCOUNT": self.cfg["account"], "PASSWORD": xml_escape(pw), "PRODUCT_KEY": key, "FULL_NAME": "Prism OS"}))
         return lang
 
     def payload_files(self, work, account, lang):
@@ -2115,7 +2138,7 @@ class Setup:
         with open(os.path.join(work, "wildos", "settings.json"), "w", encoding="utf-8") as f:
             json.dump({"host": self.cfg["host_address"], "guest": self.cfg["guest_address"],
                        "account": account, "folders": self.cfg["folders"], "drive": self.cfg["drive"],
-                       "transport": "rdp", "existing": bool(self.existing())}, f)
+                       "transport": "rdp", "language": lang, "existing": bool(self.existing())}, f)
         out = PAYLOAD
         # Windows Setup looks for autounattend.xml at the root of every drive.
         p = subprocess.run(["xorriso", "-as", "mkisofs", "-quiet", "-J", "-joliet-long", "-r", "-V", "WILDOS_SETUP",

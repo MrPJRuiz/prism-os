@@ -9,6 +9,7 @@ import subprocess
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 
 from winmode import setup
 
@@ -161,6 +162,7 @@ class Signature(unittest.TestCase):
         self.meta_path = os.path.join(self.tmp, "windows-iso.json")
         with open(self.meta_path, "w") as f:
             json.dump({"url": "https://example.invalid/w.iso", "file": "w.iso", "fetched": time.time(),
+                       "language": setup.msdl.language_name(setup.host_locale()[0]),
                        "sha256": setup.hashlib.sha256(b"Windows 11" * 1000).hexdigest()}, f)
         self.s = setup.Setup(Svc())
         self.hashed = 0
@@ -174,6 +176,18 @@ class Signature(unittest.TestCase):
     def tearDown(self):
         setup.CACHE, setup.WINDOWS_ISO, setup.is_iso, setup._sha256, setup.log_file = self.saved
         shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_changed_language_replaces_cached_download_even_when_marked_done(self):
+        self.s.mark("windows-iso")
+        with open(self.meta_path, "w") as f:
+            json.dump({"language": "English International", "fetched": time.time()}, f)
+        with patch.object(setup, "host_locale", return_value=("en-US", "0409:00000409", "Eastern Standard Time")), \
+                patch.object(setup.msdl, "fetch", side_effect=setup.msdl.Refused("test")) as fetch:
+            with self.assertRaises(setup.Problem):
+                self.s.windows_iso()
+            fetch.assert_called_once_with("en-US")
+        self.assertFalse(self.s.done("windows-iso"))
+        self.assertFalse(os.path.exists(self.iso))
 
     def test_a_checked_download_isnt_hashed_again_after_going_back(self):
         self.s.windows_iso()

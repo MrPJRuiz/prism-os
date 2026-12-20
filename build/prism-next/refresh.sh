@@ -5,6 +5,7 @@ test -e /.dockerenv
 cd /work
 export LANG=C.UTF-8
 mkdir -p native
+bash /src/build/prism-next/windows-mode.sh
 for name in ui helpers base system-dialogs store settings; do
     cp -r "/src/packages/wildos-$name" native/
     (

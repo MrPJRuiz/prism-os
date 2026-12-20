@@ -1,3 +1,10 @@
+wildos-winmode (0.3.68+prism1) trixie; urgency=medium
+
+  * Default new Windows installations to US English and Eastern time.
+  * Refresh cached Microsoft media when the selected language changes.
+
+ -- Prism OS <build@prism.invalid>  Sun, 20 Dec 2026 11:30:00 +0000
+
 wildos-winmode (0.3.68) trixie; urgency=medium
 
   * OneDrive opens in Windows mode (#320). Windows mode had turned it off

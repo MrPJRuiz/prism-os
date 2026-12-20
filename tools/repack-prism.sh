@@ -19,7 +19,7 @@ if [[ $PRISM_NEXT == 1 ]]; then bash /src/build/prism-next/refresh.sh; fi
 bash /src/build/prism-stage.sh
 if [[ $PRISM_NEXT == 1 ]]; then
     bash /src/build/prism-next/install.sh
-    export PRISM_VERSION=0.2-rc3
+    export PRISM_VERSION=0.2-rc4
 fi
 bash /src/build/prism-pack.sh
 BUILD
