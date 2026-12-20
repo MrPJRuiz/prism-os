@@ -1,3 +1,18 @@
+wildos-settings (0.1.279) trixie; urgency=medium
+
+  * Windows key + Space turns Vietnamese typing on in the window you are
+    typing in at once (#370). Fcitx settings from an earlier Fcitx or Lotus
+    set-up keep one typing state per window, so the switch reached only the
+    window Fcitx saw last and the one in front stayed in English until you
+    switched away and back. Wild OS now sets the shared state in an existing
+    Fcitx config too, as its own config already did.
+  * LibreOffice apps type Vietnamese with Lotus's underlined word (#370).
+    Lotus's usual mode fixes each word with backspaces, and in Tables a
+    backspace first removes the text LibreOffice suggests for the cell, so
+    words came out wrong. Added once to Lotus's app rules; a mode picked
+    later for these apps stays.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 10:59:06 +0000
 wildos-settings (0.1.278) trixie; urgency=medium
 
   * Windows mode has a Start Windows choice (D341, #340): with your PC,

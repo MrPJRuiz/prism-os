@@ -232,20 +232,129 @@ void enableTrayAddon(const QString &path)
     }
 }
 
+// Sets key=value in [section] of an ini file Fcitx or an engine reads,
+// adding the section and the key if they are missing. True if it changed.
+bool setIniValue(const QString &path, const QByteArray &section, const QByteArray &key, const QByteArray &value)
+{
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly)) {
+        return false;
+    }
+    QByteArrayList lines = file.readAll().split('\n');
+    file.close();
+    while (!lines.isEmpty() && lines.last().isEmpty()) {
+        lines.removeLast();
+    }
+    const QByteArray header = '[' + section + ']';
+    const QByteArray wanted = key + '=' + value;
+    int sectionAt = -1;
+    int insertAt = -1;
+    for (int i = 0; i < lines.size(); ++i) {
+        const QByteArray line = lines.at(i).trimmed();
+        if (line.startsWith('[')) {
+            if (sectionAt >= 0) {
+                break;
+            }
+            if (line == header) {
+                sectionAt = i;
+                insertAt = i + 1;
+            }
+            continue;
+        }
+        if (sectionAt < 0) {
+            continue;
+        }
+        if (line.startsWith(key + '=')) {
+            if (line == wanted) {
+                return false;
+            }
+            lines[i] = wanted;
+            return writeFile(path, lines.join('\n') + '\n');
+        }
+        if (!line.isEmpty()) {
+            insertAt = i + 1;
+        }
+    }
+    if (sectionAt < 0) {
+        lines << QByteArray() << header << wanted;
+    } else {
+        lines.insert(insertAt, wanted);
+    }
+    return writeFile(path, lines.join('\n') + '\n');
+}
+
 // Wild OS's Fcitx settings (no switching keys of its own, one state for every
 // window), for someone using a Wild OS typing method. Settings they already
-// have are left alone.
-void ensureConfig()
+// have are left alone, apart from the shared state: Windows key + Space
+// switches the layout for every window, and Fcitx switches typing on or off
+// only for the window it saw last unless the state is shared. A config from
+// an earlier Fcitx or Lotus set-up keeps Fcitx's default of one state per
+// window, so Vietnamese stayed off in the window being typed in until
+// someone switched away and back. True if the file changed.
+bool ensureConfig()
 {
     const QString path = fcitxDir() + QStringLiteral("/config");
     if (QFile::exists(path)) {
         enableTrayAddon(path);
-        return;
+        return setIniValue(path, "Behavior", "ShareInputState", "All");
     }
     QFile source(QStringLiteral("/usr/share/wildos/fcitx5/config"));
     if (source.open(QIODevice::ReadOnly)) {
         writeFile(path, source.readAll());
     }
+    return false;
+}
+
+// LibreOffice apps with the underlined word (Lotus's Preedit mode) in place
+// of Lotus's usual typing straight into the app. That mode corrects each
+// word with backspaces, and in Tables a backspace first takes away the cell
+// text LibreOffice suggests from what is above, so words came out mangled;
+// Lotus's own LibreOffice fix only knows LibreOffice by its X11 name. Added
+// once: a mode the person picks for these apps later, or a rule they remove,
+// stays as they left it.
+bool ensureOfficeRules()
+{
+    KSharedConfigPtr wildos = fresh(QStringLiteral("wildosrc"));
+    KConfigGroup group = wildos->group(QStringLiteral("TypingMethods"));
+    if (group.readEntry("LotusOfficeRules", false)) {
+        return false;
+    }
+    const QString path = fcitxDir() + QStringLiteral("/conf/lotus-app-rules.conf");
+    QByteArray contents;
+    QFile file(path);
+    if (file.open(QIODevice::ReadOnly)) {
+        contents = file.readAll();
+        file.close();
+    }
+    QSet<QByteArray> apps;
+    for (const QByteArray &line : contents.split('\n')) {
+        const int equals = line.indexOf('=');
+        if (equals > 0 && !line.startsWith('#')) {
+            apps.insert(line.left(equals));
+        }
+    }
+    static const QByteArrayList office = {"libreoffice-calc", "libreoffice-writer", "libreoffice-impress", "libreoffice-draw",
+                                          "libreoffice-math", "libreoffice-base", "libreoffice-startcenter"};
+    QByteArray added;
+    for (const QByteArray &app : office) {
+        if (!apps.contains(app)) {
+            // 5 is Lotus's number for its Preedit mode.
+            added += app + "=5\n";
+        }
+    }
+    bool changed = false;
+    if (!added.isEmpty()) {
+        if (!contents.isEmpty() && !contents.endsWith('\n')) {
+            contents += '\n';
+        }
+        changed = writeFile(path, contents + added);
+        if (!changed) {
+            return false;
+        }
+    }
+    group.writeEntry("LotusOfficeRules", true);
+    wildos->sync();
+    return changed;
 }
 
 // Lotus and Bamboo have one method at a time (InputMethod in their own
@@ -381,8 +490,13 @@ void TypingFollower::sync()
         giveBack();
     } else if (wanted) {
         // Those set up before the settings moved out of /etc/xdg.
-        ensureConfig();
+        if (ensureConfig()) {
+            call(QStringLiteral("ReloadConfig"));
+        }
         addEngines();
+        if (enginesWanted().contains(QLatin1String("lotus")) && ensureOfficeRules()) {
+            call(QStringLiteral("ReloadAddonConfig"), {QStringLiteral("lotus")});
+        }
         follow(m_current);
     }
 }
@@ -402,6 +516,9 @@ void TypingFollower::handToFcitx()
 
     writeProfileIfNone(enginesWanted());
     ensureConfig();
+    if (enginesWanted().contains(QLatin1String("lotus"))) {
+        ensureOfficeRules();
+    }
     writeFile(xwaylandFile(), "XMODIFIERS=@im=fcitx\n");
     // KWin watches the key and starts Fcitx at once; fcitxStarted then
     // sets the method for the layout in use.
