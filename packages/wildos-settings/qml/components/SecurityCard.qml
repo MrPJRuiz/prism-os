@@ -59,6 +59,9 @@ HomeCard {
             return qsTr("Couldn't check.");
         }
         const n = Protection.attention.length;
+        if (n === 0 && Protection.ignored.length > 0) {
+            return qsTr("No new warnings.");
+        }
         // 32-bit apps lower protection by choice, so the card says so
         // rather than "All on".
         if (n === 0 && Protection.compat32) {
@@ -117,6 +120,9 @@ HomeCard {
             iconName: rowTone === "ok" ? "status-ok" : rowTone === "warn" ? "status-alert" : "info"
             iconColor: rowTone === "ok" ? UI.Style.success : rowTone === "warn" ? UI.Style.warning : UI.Style.iconMuted
             title: modelData.title
+            actionText: !card.compact && modelData.key === "encryption" && Protection.status.encryption === "off"
+                ? (Protection.ignored.includes("encryption") ? qsTr("Show again") : qsTr("Ignore")) : ""
+            onActionRequested: System.setEncryptionIgnored(!Protection.ignored.includes("encryption"))
             value: card.rowValue(modelData)
             valueColor: rowTone === "warn" ? UI.Style.warning : UI.Style.inkMuted
             // The firewall has a page of its own to change it on.

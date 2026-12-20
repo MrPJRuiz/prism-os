@@ -359,7 +359,7 @@ QStringList FirstBoot::pictures() const
     if (QFile::exists(QStringLiteral("/usr/share/wildos/avatar-default.png"))) {
         list << QStringLiteral("/usr/share/wildos/avatar-default.png");
     }
-    const QDir photos(QStringLiteral("/usr/share/plasma/avatars/photos"));
+    const QDir photos(QStringLiteral("/usr/share/wildos/avatars"));
     const auto names = photos.entryList({QStringLiteral("*.png")}, QDir::Files, QDir::Name);
     for (const QString &name : names) {
         list << photos.filePath(name);

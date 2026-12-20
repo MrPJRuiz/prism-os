@@ -239,6 +239,9 @@ public:
     QString region() const;
 
     Q_INVOKABLE void refreshSecurity();
+    Q_INVOKABLE bool crashReports() const;
+    Q_INVOKABLE void setCrashReports(bool enabled);
+    Q_INVOKABLE void setEncryptionIgnored(bool ignored);
     Q_INVOKABLE void renameHost(const QString &name);
 
     Q_INVOKABLE QVariantList volumes() const;
@@ -366,6 +369,7 @@ private:
     QVariantMap m_security;
     QDateTime m_securityChecked;
     bool m_securityChecking = false;
+    bool m_securityPending = false;
 
     QColor m_accent;
     QString m_folderColour;

@@ -359,7 +359,9 @@ PageScroll {
                             visible: page.connected
                             minHeight: 52
                             title: qsTr("IP address")
-                            description: page.current.manual ? qsTr("%1, set by you").arg(page.current.address || qsTr("No address yet")) : qsTr("%1, set automatically").arg(page.current.address || qsTr("No address yet"))
+                            description: page.current.manual && page.current.manualAddress && page.current.manualAddress !== page.current.address
+                            ? qsTr("Saved %1 · Active %2").arg(page.current.manualAddress).arg(page.current.address || qsTr("None"))
+                            : page.current.manual ? qsTr("%1, set by you").arg(page.current.address || qsTr("No address yet")) : qsTr("%1, set automatically").arg(page.current.address || qsTr("No address yet"))
 
                             UI.Button {
                                 anchors.verticalCenter: parent.verticalCenter

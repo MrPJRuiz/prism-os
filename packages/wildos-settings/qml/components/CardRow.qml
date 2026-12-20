@@ -15,6 +15,8 @@ T.AbstractButton {
     property real iconSize: 16
     property string title
     property string value
+    property string actionText
+    signal actionRequested()
     property color valueColor: UI.Style.inkMuted
     property color titleColor: link ? UI.Style.accentText : UI.Style.ink
     property bool link: false
@@ -84,6 +86,12 @@ T.AbstractButton {
             text: row.value
             size: row.valueSize
             color: row.valueColor
+        }
+
+        UI.Button {
+            visible: row.actionText.length > 0
+            text: row.actionText
+            onClicked: row.actionRequested()
         }
 
         UI.Icon {

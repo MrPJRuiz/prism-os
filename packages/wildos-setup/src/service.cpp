@@ -258,18 +258,14 @@ void setAvatar(const QString &userName, const QString &avatar)
     writeAtomically(users + QLatin1Char('/') + userName, "[User]\nIcon=" + QFile::encodeName(icon) + "\nSystemAccount=false\n", 0600);
 }
 
-// Only the pictures the setup page offers: Wild OS's own and the photos
-// that come with the desktop. Anything else would let the setup account
-// have root copy a file of its choosing.
+// Accept only the built-in default and the bundled picture directory.
 QString allowedPicture(const QString &path)
 {
     const QString real = QFileInfo(path).canonicalFilePath();
-    const QStringList places = {QStringLiteral("/usr/share/wildos/"), QStringLiteral("/usr/share/plasma/avatars/photos/")};
-    for (const QString &place : places) {
-        if (real.startsWith(place) && (real.endsWith(QLatin1String(".png")) || real.endsWith(QLatin1String(".jpg")))
-            && QFileInfo(real).size() < 4 * 1024 * 1024) {
-            return real;
-        }
+    if ((real == QStringLiteral("/usr/share/wildos/avatar-default.png")
+         || QFileInfo(real).absolutePath() == QStringLiteral("/usr/share/wildos/avatars"))
+        && real.endsWith(QLatin1String(".png")) && QFileInfo(real).size() < 4 * 1024 * 1024) {
+        return real;
     }
     return {};
 }

@@ -842,7 +842,13 @@ nvidia | nvidia-own)
         code=$(od -An -N4 -tu4 /dev/urandom | tr -d ' ' | cut -c1-8)
         while [ "${#code}" -lt 8 ]; do code="${code}0"; done
         mokutil --revoke-import >/dev/null 2>&1 || true
-        printf '%s\n%s\n' "$code" "$code" | mokutil --import "$MOK_PUB" >/dev/null 2>&1
+        if ! printf '%s\n%s\n' "$code" "$code" | mokutil --import "$MOK_PUB" >/dev/null 2>&1; then
+            log "sign: could not queue Secure Boot key, restoring the open driver"
+            remove_nvidia
+            rebuild_initramfs || true
+            exit 5
+        fi
+        mokutil --timeout 30 >> "$LOG" 2>&1 || log "sign: using firmware countdown"
         printf '%s\n' "$code" > "$CODE_FILE"
         chmod 644 "$CODE_FILE"
         ENROL_CODE=$code

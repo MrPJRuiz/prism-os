@@ -9,7 +9,7 @@ bash /src/build/prism-next/windows-mode.sh
 # Rebuild changed source packages, including every binary they produce.
 # Keep the private Plasma runtime and Debian's own greeter plugins in sync.
 python3 /src/tools/check-apps.py
-for name in ui helpers base system-dialogs store settings report branding shell desktop desktop-view files installer capture startup mail office; do
+for name in ui helpers base system-dialogs store settings welcome setup report branding shell desktop desktop-view files installer capture startup mail office; do
     cp -r "/src/packages/wildos-$name" native/
     (
         cd "native/wildos-$name"
@@ -31,14 +31,12 @@ for name in ui helpers base system-dialogs store settings report branding shell 
 done
 
 # Refresh data files in the saved package set without rebuilding unchanged binaries.
-for name in recovery setup speech; do
+for name in recovery speech; do
     files=/src/packages/wildos-$name/files
     deb=(debs/wildos-"$name"_*.deb)
     dir=$(mktemp -d)
     dpkg-deb -R "${deb[0]}" "$dir"
-    if [[ $name == setup ]]; then
-        install -m755 /src/packages/wildos-setup/data/wildos-setup-session "$dir/usr/libexec/wildos/"
-    elif [[ $name == speech ]]; then
+    if [[ $name == speech ]]; then
         install -m644 /src/packages/wildos-speech/debian/wildos-speech.wildos-speech-fetch.service "$dir/usr/lib/systemd/system/"
     else
         install -m755 "$files/reset-copy" "$files/recovery-env" "$dir/usr/libexec/wildos/"

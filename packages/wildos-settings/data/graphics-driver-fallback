@@ -76,6 +76,7 @@ queue_enrolment() {
         mokutil --revoke-import >/dev/null 2>&1 || true
     fi
     if printf '%s\n%s\n' "$code" "$code" | mokutil --import "$MOK_PUB" >/dev/null 2>&1; then
+        mokutil --timeout 30 >/dev/null 2>&1 || true
         mkdir -p "$STATE"
         printf '%s\n' "$code" > "$CODE_FILE"
         chmod 644 "$CODE_FILE"

@@ -208,7 +208,9 @@ QtObject {
     property Connections updatesWatch: Connections {
         target: Updates
         function onStateChanged() {
-            if (waitingForUpdates && Updates.state !== "checking") {
+            if (!waitingForUpdates && Updates.state === "uptodate") {
+                System.refreshSecurity();
+            } else if (waitingForUpdates && Updates.state !== "checking") {
                 waitingForUpdates = false;
                 if (Updates.state === "error") {
                     checkNote = Updates.error;

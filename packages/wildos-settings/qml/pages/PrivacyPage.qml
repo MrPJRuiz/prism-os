@@ -1,4 +1,5 @@
 import QtQuick
+import QtCore as Core
 import QtQuick.Layouts
 import WildOS.Settings
 import WildOS.UI as UI
@@ -9,6 +10,10 @@ import WildOS.UI as UI
 // then Steam and 32-bit apps.
 PageScroll {
     id: page
+    Core.Settings {
+        id: online
+        location: Core.StandardPaths.writableLocation(Core.StandardPaths.GenericConfigLocation) + "/prism-online.ini"
+    }
 
     readonly property var perms: AppAccess.summary
     property string usbError
@@ -166,6 +171,55 @@ PageScroll {
                 description: qsTr("When the screen locks and asks for your password")
                 chevron: true
                 onClicked: Navigator.open("screenlock")
+            }
+        }
+    }
+
+    SectionTitle {
+        text: qsTr("Online features and diagnostics")
+    }
+
+    UI.Card {
+        Layout.fillWidth: true
+        Column {
+            width: parent.width
+            UI.SettingRow {
+                title: qsTr("Send crash reports")
+                description: qsTr("Automatically send supported KDE crash reports. Diagnostics may include file paths and system details.")
+                UI.Toggle {
+                    text: checked ? qsTr("On") : qsTr("Off")
+                    Accessible.name: qsTr("Send crash reports")
+                    checked: System.crashReports()
+                    onToggled: System.setCrashReports(checked)
+                }
+            }
+
+            UI.SettingRow {
+                title: qsTr("Local weather for wallpaper")
+                description: qsTr("ipwho.is estimates your area from your IP address. Open-Meteo receives rounded coordinates for the Prism City wallpaper.")
+                UI.Toggle {
+                    text: checked ? qsTr("On") : qsTr("Off")
+                    Accessible.name: qsTr("Local weather for wallpaper")
+                    checked: String(online.value("localWeather", false)) === "true"
+                    onToggled: {
+                        online.setValue("localWeather", checked);
+                        online.sync();
+                    }
+                }
+            }
+
+            UI.SettingRow {
+                title: qsTr("Search the web from Start")
+                description: qsTr("Send your search to DuckDuckGo only when you choose Search web.")
+                UI.Toggle {
+                    text: checked ? qsTr("On") : qsTr("Off")
+                    Accessible.name: qsTr("Search the web from Start")
+                    checked: String(online.value("webSearch", false)) === "true"
+                    onToggled: {
+                        online.setValue("webSearch", checked);
+                        online.sync();
+                    }
+                }
             }
         }
     }

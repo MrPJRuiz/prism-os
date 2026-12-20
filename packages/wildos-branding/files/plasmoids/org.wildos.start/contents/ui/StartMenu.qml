@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtCore as Core
 import QtQuick.Layouts
 import org.kde.ksvg as KSvg
 import org.kde.plasma.plasmoid
@@ -12,6 +13,10 @@ import WildOS.UI as UI
 // the design's outer edge, then the theme's frame margins are subtracted.
 FocusScope {
     id: menu
+    Core.Settings {
+        id: online
+        location: Core.StandardPaths.writableLocation(Core.StandardPaths.GenericConfigLocation) + "/prism-online.ini"
+    }
 
     required property var launcher
 
@@ -514,11 +519,37 @@ FocusScope {
         anchors.topMargin: menu.border + Style.padTop - menu.edgeTop
         anchors.bottomMargin: menu.border + (menu.searching ? 0 : Style.footerHeight) - menu.edgeBottom
 
+        UI.Button {
+            id: web
+            anchors.right: parent.right
+            anchors.top: parent.top
+            height: 46
+            text: qsTr("Search web")
+            visible: menu.launcher.query.trim().length > 0 && allowed
+            property bool allowed: false
+            function reload() {
+                online.sync();
+                allowed = String(online.value("webSearch", false)) === "true";
+            }
+            Component.onCompleted: reload()
+            Connections {
+                target: menu
+                function onSearchingChanged() { web.reload(); }
+                function onVisibleChanged() { web.reload(); }
+            }
+            onClicked: {
+                reload();
+                if (allowed && Qt.openUrlExternally("https://duckduckgo.com/?q=" + encodeURIComponent(menu.launcher.query.trim())))
+                    menu.launcher.close();
+            }
+        }
+
         SearchBox {
             id: searchBox
             anchors.top: parent.top
             anchors.left: parent.left
             anchors.right: parent.right
+            anchors.rightMargin: web.visible ? web.width + 8 : 0
             height: 46
             focus: true
             onTextChanged: menu.launcher.query = text

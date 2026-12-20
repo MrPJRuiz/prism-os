@@ -176,7 +176,9 @@ void Installer::refreshDrives()
             const qint64 size = part.value(QStringLiteral("size")).toVariant().toLongLong();
             m_drives.append(QVariantMap{{QStringLiteral("device"), part.value(QStringLiteral("name")).toString()},
                                         {QStringLiteral("name"), name.isEmpty() ? tr("USB drive") : name},
-                                        {QStringLiteral("size"), QStringLiteral("%1 GB").arg(qMax<qint64>(1, qRound64(size / 1e9)))}});
+                                        {QStringLiteral("size"), size >= 1e12 ? QStringLiteral("%1 TB").arg(qRound64(size / 1e10) / 100.0)
+                                            : size < 1e9 ? QStringLiteral("%1 MB").arg(qRound64(size / 1e6))
+                                                         : QStringLiteral("%1 GB").arg(qRound64(size / 1e9))}});
         }
     }
     Q_EMIT drivesChanged();

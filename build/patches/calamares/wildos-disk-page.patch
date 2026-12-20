@@ -661,7 +661,7 @@ Forwarded: no
 +    {
 +        keptName = part->label().isEmpty() ? part->fileSystem().name() : part->label();
 +    }
-+    const auto gb = []( qint64 bytes ) { return QStringLiteral( "%1 GB" ).arg( qRound64( bytes / 1e9 ) ); };
++    const auto gb = []( qint64 bytes ) { return bytes >= 1e12 ? QStringLiteral( "%1 TB" ).arg( qRound64( bytes / 1e10 ) / 100.0 ) : bytes < 1e9 ? QStringLiteral( "%1 MB" ).arg( qRound64( bytes / 1e6 ) ) : QStringLiteral( "%1 GB" ).arg( qRound64( bytes / 1e9 ) ); };
 +    m_afterPartitionSplitterWidget->setFocusLabels( keptName,
 +                                                    Calamares::Branding::instance()->shortProductName() );
 +    if ( auto* used = m_previewAfterFrame->findChild< QLabel* >( "alongsideUsed" ) )
@@ -1323,7 +1323,7 @@ Forwarded: no
 +    {
 +        return QStringLiteral( "%1 MB" ).arg( qMax< qint64 >( 1, qRound64( bytes / 1e6 ) ) );
 +    }
-+    return QStringLiteral( "%1 GB" ).arg( qRound64( bytes / 1e9 ) );
++    return bytes >= 1e12 ? QStringLiteral( "%1 TB" ).arg( qRound64( bytes / 1e10 ) / 100.0 ) : bytes < 1e9 ? QStringLiteral( "%1 MB" ).arg( qRound64( bytes / 1e6 ) ) : QStringLiteral( "%1 GB" ).arg( qRound64( bytes / 1e9 ) );
 +}
 +
 +/// The roles people pick, in the order of the buttons.
@@ -2219,7 +2219,7 @@ Forwarded: no
 +    const qint64 maxBytes = isNew ? maxSizeFor( *sel ) : sizeBytes;
 +    m_size->setRange( 1, int( qMax< qint64 >( 1, maxBytes / GB ) ) );
 +    m_size->setValue( int( qMax< qint64 >( 1, qRound64( sizeBytes / 1e9 ) ) ) );
-+    m_sizeField->setText( gbText( sizeBytes ) );
++    m_sizeField->setText( QStringLiteral( "%1 GB" ).arg( m_size->value() ) );
 +
 +    const bool encryptable = sel->role == "system" || sel->role == "home" || sel->role == "swap";
 +    m_encryptRow->setVisible( !fixed && encryptable );
@@ -2860,7 +2860,7 @@ Forwarded: no
 +static QString
 +decimalGB( qint64 bytes )
 +{
-+    return QStringLiteral( "%1 GB" ).arg( qRound64( bytes / 1e9 ) );
++    return bytes >= 1e12 ? QStringLiteral( "%1 TB" ).arg( qRound64( bytes / 1e10 ) / 100.0 ) : bytes < 1e9 ? QStringLiteral( "%1 MB" ).arg( qRound64( bytes / 1e6 ) ) : QStringLiteral( "%1 GB" ).arg( qRound64( bytes / 1e9 ) );
 +}
 +
 +QRectF

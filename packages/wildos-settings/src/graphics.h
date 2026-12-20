@@ -21,6 +21,7 @@ class Graphics : public QObject
     QML_ELEMENT
     QML_SINGLETON
 
+    Q_PROPERTY(bool hasAmd MEMBER m_hasAmd CONSTANT)
     Q_PROPERTY(bool hasNvidia READ hasNvidia CONSTANT)
     // The card's name, as lspci knows it.
     Q_PROPERTY(QString nvidiaName READ nvidiaName CONSTANT)
@@ -117,6 +118,7 @@ private:
     };
     void readLine(const QString &line);
 
+    bool m_hasAmd = false;
     QString m_device; // /sys/bus/pci/devices/<address>
     QString m_name;
     QStringList m_series;

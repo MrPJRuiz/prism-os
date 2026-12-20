@@ -33,6 +33,10 @@ def run(*args):
 
 
 def gb(n):
+    if n >= 1000 * GB:
+        return ("%.2f" % (n / (1000 * GB))).rstrip("0").rstrip(".") + " TB"
+    if n < GB:
+        return "%d MB" % round(n / 1_000_000)
     return "%d GB" % round(n / GB)
 
 
@@ -197,7 +201,7 @@ def main():
         free = ntfs_free(windows["name"])
         if free is not None and free >= NEEDED + MARGIN:
             checks.append({"id": "space", "status": "ok", "title": "Enough space",
-                           "detail": "%s free on Windows (C:). Prism OS needs 40 GB." % gb(free)})
+                           "detail": "%s free on Windows (C:). Allow at least 40 GB for Prism OS, apps and updates." % gb(free)})
         elif free is not None:
             blocked = blocked or "space"
             checks.append({
@@ -211,7 +215,7 @@ def main():
         biggest = max((int(d.get("size") or 0) for d in disks), default=0)
         if biggest >= NEEDED:
             checks.append({"id": "space", "status": "ok", "title": "Enough space",
-                           "detail": "Your %s disk has room. Prism OS needs 40 GB." % gb(biggest)})
+                           "detail": "Your %s disk has room. Allow at least 40 GB for Prism OS, apps and updates." % gb(biggest)})
         else:
             checks.append({"id": "space", "status": "warn", "title": "Not enough space",
                            "detail": "Prism OS needs a disk of at least 40 GB. The biggest one here has %s."

@@ -24,6 +24,7 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QHostAddress>
+#include <QNetworkInterface>
 #include <QProcess>
 #include <QRegularExpression>
 #include <QSet>
@@ -417,8 +418,29 @@ QVariantMap NetworkSettings::readCurrent()
         current.insert(QStringLiteral("privateAddress"), false);
     }
 
+    connect(device.data(), &NetworkManager::Device::ipV4ConfigChanged, this, &NetworkSettings::scheduleRefresh, Qt::UniqueConnection);
+    connect(device.data(), &NetworkManager::Device::ipV4AddressChanged, this, &NetworkSettings::scheduleRefresh, Qt::UniqueConnection);
     const NetworkManager::IpConfig v4 = device->ipV4Config();
-    if (!v4.addresses().isEmpty()) {
+    // NetworkManager can retain its previous IP configuration after reapply.
+    // Show the address actually assigned to the interface, preferring the
+    // saved manual address when more than one IPv4 address is active.
+    const auto iface = QNetworkInterface::interfaceFromName(device->interfaceName());
+    for (const auto &entry : iface.addressEntries()) {
+        if (entry.ip().protocol() != QAbstractSocket::IPv4Protocol) {
+            continue;
+        }
+        const auto ip = entry.ip().toString();
+        const bool selected = current.value(QStringLiteral("manual")).toBool()
+            && ip == current.value(QStringLiteral("manualAddress")).toString();
+        if (selected || !current.contains(QStringLiteral("address"))) {
+            current.insert(QStringLiteral("address"), ip);
+            current.insert(QStringLiteral("prefix"), entry.prefixLength());
+        }
+        if (selected) {
+            break;
+        }
+    }
+    if (!iface.isValid() && !v4.addresses().isEmpty()) {
         current.insert(QStringLiteral("address"), v4.addresses().constFirst().ip().toString());
         current.insert(QStringLiteral("prefix"), v4.addresses().constFirst().prefixLength());
     }
@@ -503,6 +525,10 @@ void NetworkSettings::modifyCurrent(const QString &busyKey, const QStringList &s
             setBusy(QString());
             m_profiles.clear();
             refresh();
+            QTimer::singleShot(1200, this, [this] {
+                m_profiles.clear();
+                refresh();
+            });
             if (!up) {
                 Q_EMIT failed(failTitle, tr("The change is saved, but the network did not reconnect with it. Try turning Wi-Fi off and on."));
             }

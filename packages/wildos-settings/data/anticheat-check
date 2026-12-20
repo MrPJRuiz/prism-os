@@ -109,7 +109,16 @@ def startup(vendor):
             and any(arg in args for arg in ("lockdown=integrity", "lockdown=confidentiality"))):
         return "on"
     # A file from before the igfx_off fix needs writing again.
-    return "restart" if "wildos-anticheat 2" in read(STARTUP_FILE) else "off"
+    if "wildos-anticheat 2" not in read(STARTUP_FILE):
+        return "off"
+    # The image ships this file. Only a change since boot warrants a
+    # restart prompt. Otherwise offer to rebuild GRUB (e.g. after a
+    # firmware change enabled Secure Boot).
+    try:
+        boot = int(next(line.split()[1] for line in read("/proc/stat").splitlines() if line.startswith("btime ")))
+        return "restart" if os.stat(STARTUP_FILE).st_mtime >= boot else "off"
+    except (OSError, StopIteration, ValueError):
+        return "off"
 
 
 def service():

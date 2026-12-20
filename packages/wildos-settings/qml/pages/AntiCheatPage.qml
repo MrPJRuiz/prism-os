@@ -1011,7 +1011,7 @@ PageScroll {
                     Layout.alignment: Qt.AlignTop
                     title: qsTr("What to do on the blue screen")
                     lines: [
-                        qsTr("When the blue screen appears, %1. It waits 10 seconds, then carries on without you.").arg(page.bold(qsTr("press any key"))),
+                        qsTr("When the blue screen appears, %1. Act immediately. The requested countdown is 30 seconds.").arg(page.bold(qsTr("press any key"))),
                         qsTr("Choose %1, then %2, then %3.").arg(page.bold("Enroll MOK")).arg(page.bold("Continue")).arg(page.bold("Yes")),
                         qsTr("Type your code, %1, and press Enter. Nothing shows as you type.").arg(page.bold(page.pageCodeText)),
                         qsTr("Choose %1. Prism OS then starts as usual.").arg(page.bold("Reboot"))

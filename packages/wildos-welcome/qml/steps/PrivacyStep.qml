@@ -3,11 +3,6 @@ import QtQuick.Layouts
 import WildOS.Welcome
 import WildOS.UI as UI
 
-// Step 6, from WelcomePrivacy.dc.html (3.8). Every switch reads and writes the
-// real setting. A switch Wild OS cannot change on this computer stays
-// locked at what is actually true and says why; the two things Wild OS has
-// no switch for at all (location, web search from Start) are stated as
-// plain facts rather than drawn as switches that never move.
 StepPage {
     id: page
 
@@ -62,7 +57,7 @@ StepPage {
 
                     UI.Label {
                         Layout.fillWidth: true
-                        text: qsTr("Everything below starts off unless it is needed to keep you safe.")
+                        text: qsTr("Choose which online features to use.")
                         size: 12
                         color: UI.Style.inkMuted
                     }
@@ -93,7 +88,7 @@ StepPage {
 
             UI.SettingRow {
                 title: qsTr("Send crash reports")
-                description: qsTr("Helps fix bugs. Sent only when an app crashes, with nothing personal in it.")
+                description: qsTr("Automatically send supported KDE crash reports. Diagnostics may include file paths and system details.")
 
                 UI.Toggle {
                     text: checked ? qsTr("On") : qsTr("Off")
@@ -106,17 +101,31 @@ StepPage {
             }
 
             UI.SettingRow {
-                title: qsTr("Location for weather and maps")
-                description: Privacy.location
-                    ? qsTr("On. Apps must still ask you before using it. Choose which in Settings, Privacy and security.")
-                    : qsTr("Off. This computer has no location service, so no app can find out where you are.")
-                status: Privacy.location ? qsTr("On") : qsTr("Off")
+                title: qsTr("Location for apps")
+                description: qsTr("Review app permissions in Settings under Privacy and security.")
+                status: Privacy.location ? qsTr("Service installed") : qsTr("Unavailable")
+            }
+
+            UI.SettingRow {
+                title: qsTr("Local weather for wallpaper")
+                description: qsTr("ipwho.is estimates your area from your IP address. Open-Meteo receives rounded coordinates for the Prism City wallpaper.")
+                UI.Toggle {
+                    text: checked ? qsTr("On") : qsTr("Off")
+                    Accessible.name: qsTr("Local weather for wallpaper")
+                    checked: Privacy.localWeather
+                    onToggled: Privacy.setLocalWeather(checked)
+                }
             }
 
             UI.SettingRow {
                 title: qsTr("Search the web from Start")
-                description: qsTr("Start searches this computer only. Nothing you type in Start leaves it.")
-                status: qsTr("Off")
+                description: qsTr("Send your search to DuckDuckGo only when you choose Search web.")
+                UI.Toggle {
+                    text: checked ? qsTr("On") : qsTr("Off")
+                    Accessible.name: qsTr("Search the web from Start")
+                    checked: Privacy.webSearch
+                    onToggled: Privacy.setWebSearch(checked)
+                }
             }
         }
     }

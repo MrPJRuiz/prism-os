@@ -217,6 +217,7 @@ enrol)
         log "enrol: mokutil --import failed"
         exit 5
     fi
+    run mokutil --timeout 30 || log "enrol: using firmware countdown"
     log "enrol: queued for the next start-up"
     step done
     ;;
@@ -268,7 +269,8 @@ CONF
     log "ptrace: scope 1 from the next start-up"
     step done
     ;;
-startup)
+startup | image-defaults)
+    if [ "$1" = image-defaults ]; then [ -f /run/prism-image-build ] || exit 2; fi
     step grub
     # Sorts after 40_wildos.cfg, so Standard's intel_iommu=on,igfx_off
     # rewrite leaves this one alone. Lockdown only while Secure Boot is on
@@ -288,6 +290,7 @@ if [ "$(od -An -tu1 -j4 -N1 /sys/firmware/efi/efivars/SecureBoot-8be4df61-93ca-1
     GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT lockdown=integrity"
 fi
 CFG
+    [ "$1" != image-defaults ] || exit 0
     if command -v update-grub >/dev/null 2>&1; then
         run update-grub || { log "startup: update-grub failed"; exit 5; }
     else

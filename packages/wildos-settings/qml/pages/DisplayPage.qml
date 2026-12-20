@@ -779,7 +779,7 @@ PageScroll {
         // Only PCs with an NVIDIA card have a choice of driver.
         UI.Card {
             Layout.fillWidth: true
-            visible: Graphics.hasNvidia
+            visible: Graphics.hasNvidia || Graphics.hasAmd
 
             Column {
                 width: parent.width
@@ -787,8 +787,8 @@ PageScroll {
                 UI.SettingRow {
                     iconName: "chip"
                     title: qsTr("Graphics driver")
-                    description: Graphics.nvidiaName
-                    status: Graphics.restartNeeded ? qsTr("Restart needed") : Graphics.driverInUse === "nvidia" ? "NVIDIA" : qsTr("Open")
+                    description: Graphics.hasNvidia ? Graphics.nvidiaName : qsTr("AMD graphics")
+                    status: !Graphics.hasNvidia ? qsTr("Included") : Graphics.restartNeeded ? qsTr("Restart needed") : Graphics.driverInUse === "nvidia" ? "NVIDIA" : qsTr("Open")
                     chevron: true
                     onClicked: Navigator.open("graphicsdriver")
                 }

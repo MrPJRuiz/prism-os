@@ -34,6 +34,8 @@ WPage {
     gap: 18
 
     function gb(bytes) {
+        if (bytes >= 1e12) return qsTr("%1 TB").arg(Math.round(bytes / 1e10) / 100);
+        if (bytes < 1e9) return qsTr("%1 MB").arg(Math.round(bytes / 1e6));
         return qsTr("%1 GB").arg(Math.round(bytes / 1e9));
     }
 

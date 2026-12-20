@@ -5,6 +5,9 @@ docker run --rm -i --network none -v "$PWD:/src:ro" wildos-builder bash -es <<'C
 set -eu
 helper=/usr/libexec/wildos/settings-32bit
 install -Dm755 /src/packages/wildos-settings/data/settings-32bit "$helper"
+anti=/usr/libexec/wildos/settings-anticheat
+install -Dm755 /src/packages/wildos-settings/data/settings-anticheat "$anti"
+if "$anti" image-defaults; then exit 1; fi
 mkdir -p /etc/wildos /etc/sysctl.d /usr/share/wildos/{steam-devices,gamemode}
 touch /usr/share/wildos/steam-devices/60-steam-input.rules
 touch /usr/share/wildos/gamemode/50-wildos-gamemode.rules
@@ -17,12 +20,18 @@ if "$helper" image-defaults; then exit 1; fi
 for mode in strict maximum; do
     echo "$mode" > /etc/wildos/protection-level
     bash -euo pipefail "$hook"
+    test ! -e /etc/default/grub.d/90_wildos_anticheat.cfg
     test ! -e /etc/wildos/32bit
     if "$helper" on; then exit 1; fi
 done
 echo standard >/etc/wildos/protection-level
 bash -euo pipefail "$hook"
 test ! -e /run/prism-image-build
+GRUB_CMDLINE_LINUX='quiet intel_iommu=on,igfx_off'
+GRUB_CMDLINE_LINUX_DEFAULT=''
+. /etc/default/grub.d/90_wildos_anticheat.cfg
+test "$GRUB_CMDLINE_LINUX" = 'quiet intel_iommu=on'
+grep -q "iommu.passthrough=0 intel_iommu=on sysctl.kernel.kexec_load_disabled=1" <<< "$GRUB_CMDLINE_LINUX_DEFAULT"
 grep -qx on /etc/wildos/32bit
 grep -qx ntsync /etc/modules-load.d/wildos-ntsync.conf
 GRUB_CMDLINE_LINUX='quiet ia32_emulation=0 vdso32=0 other=1'

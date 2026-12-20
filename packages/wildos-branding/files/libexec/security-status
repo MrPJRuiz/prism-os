@@ -124,9 +124,13 @@ for f in "$lists"/*Release /var/lib/apt/periodic/update-success-stamp; do
     t=$(mtime "$f")
     [ "$t" -gt "$checked" ] && checked=$t
 done
-# apt keeps each index's server timestamp, and Debian re-signs its security
-# index at least weekly, so an index older than a week means no refresh.
 now=$(date +%s)
+# A successful check may leave every repository timestamp unchanged.
+last=$(cat "${XDG_STATE_HOME:-$HOME/.local/state}/wildos/updates-checked" 2>/dev/null || true)
+case "$last" in
+    ""|*[!0-9]*) ;;
+    *) [ "$last" -le "$now" ] && [ "$last" -gt "$checked" ] && checked=$last ;;
+esac
 stale=$((now - checked > 7 * 86400))
 
 sec=0
@@ -143,12 +147,15 @@ else
         counts=$(sed -n 2p "$cache")
     else
         # Each line reads "Inst name [old] (new Origin:Release [arch])".
-        counts=$(apt-get -s -q -o Debug::NoLocking=true \
-                -o APT::Get::Show-User-Simulation-Note=false dist-upgrade 2>/dev/null \
-            | awk '/^Inst / { if ($0 ~ /\(.*(Debian-Security:|-security )/) s++; else o++ }
-                   END { print s + 0, o + 0 }')
-        tmp="$cache.$$"
-        printf '%s\n%s\n' "$key" "$counts" > "$tmp" 2>/dev/null && mv -f "$tmp" "$cache"
+        if simulation=$(apt-get -s -q -o Debug::NoLocking=true \
+                -o APT::Get::Show-User-Simulation-Note=false dist-upgrade 2>/dev/null); then
+            counts=$(printf "%s\n" "$simulation" | awk '/^Inst / { if ($0 ~ /\(.*(Debian-Security:|-security )/) s++; else o++ }
+                       END { print s + 0, o + 0 }')
+            tmp="$cache.$$"
+            printf '%s\n%s\n' "$key" "$counts" > "$tmp" 2>/dev/null && mv -f "$tmp" "$cache"
+        else
+            counts=""
+        fi
     fi
     sec=${counts%% *}
     other=${counts##* }
@@ -156,7 +163,7 @@ else
     case $other in ''|*[!0-9]*) other=0 ;; esac
     if [ "$sec" -gt 0 ]; then
         updates=waiting
-    elif [ "$stale" -eq 1 ]; then
+    elif [ -z "$counts" ] || [ "$stale" -eq 1 ]; then
         updates=unknown
     else
         updates=current

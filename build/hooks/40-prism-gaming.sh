@@ -9,5 +9,6 @@ mkdir -p /etc/default/grub.d /etc/udev/rules.d /etc/polkit-1/rules.d /etc/module
 touch /run/prism-image-build
 trap 'rm -f /run/prism-image-build' EXIT
 /usr/libexec/wildos/settings-32bit image-defaults
+/usr/libexec/wildos/settings-anticheat image-defaults
 test -e /etc/polkit-1/rules.d/50-wildos-gamemode.rules
 test -e /etc/udev/rules.d/60-steam-input.rules

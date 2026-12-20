@@ -35,7 +35,12 @@ Graphics::Graphics(QObject *parent)
     const QDir pci(QStringLiteral("/sys/bus/pci/devices"));
     for (const QString &address : pci.entryList(QDir::Dirs | QDir::NoDotAndDotDot)) {
         const QString path = pci.filePath(address);
-        if (readFile(path + QStringLiteral("/vendor")) == "0x10de" && readFile(path + QStringLiteral("/class")).startsWith("0x03")) {
+        if (!readFile(path + QStringLiteral("/class")).startsWith("0x03")) {
+            continue;
+        }
+        const auto vendor = readFile(path + QStringLiteral("/vendor"));
+        m_hasAmd |= vendor == "0x1002";
+        if (m_device.isEmpty() && vendor == "0x10de") {
             m_device = path;
             QProcess lspci;
             lspci.start(QStringLiteral("lspci"), {QStringLiteral("-s"), address, QStringLiteral("-mm")});
@@ -55,7 +60,6 @@ Graphics::Graphics(QObject *parent)
             if (m_name.isEmpty()) {
                 m_name = tr("NVIDIA graphics");
             }
-            break;
         }
     }
     if (m_device.isEmpty()) {

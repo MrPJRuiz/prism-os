@@ -23,3 +23,30 @@ for (const [hour, period] of Object.entries(periods)) {
     assert.equal(scene(t, [t + "|weather-clear|0", (t - 500) + "|weather-storm|0"]), clear);
 }
 console.log("Passed all 24 UHD scenes and weather fallbacks");
+
+const wallpaper = readFileSync("packages/wildos-shell/wallpaper/plasma-image/main.qml", "utf8");
+const prefs = new Map();
+const state = {
+    root: { prismActive: true }, Prism: { scene }, request: null,
+    online: { sync() {}, value: () => false },
+    reports: { sync() {}, value: (k, fallback) => prefs.get(k) ?? fallback, setValue: (k, v) => prefs.set(k, v) }
+};
+runInNewContext(wallpaper.slice(wallpaper.indexOf("function allowed()"), wallpaper.indexOf("Core.Settings {\n        id: reports")), state);
+const requests = [];
+state.fetchJson = (url, done) => requests.push({url, done});
+state.updateWeather();
+assert.equal(requests.length, 0);
+state.online.value = () => true;
+state.updateWeather();
+assert.equal(requests.length, 1);
+requests[0].done({success: true, latitude: 42.4932, longitude: -82.983});
+assert.match(requests[1].url, /latitude=42\.5&longitude=-83\.0&/);
+requests[1].done({current: {weather_code: 73, wind_speed_10m: 8}});
+assert.match(state.root.prismImage, /-snow-4K.png$/);
+state.updateWeather();
+assert.equal(requests.length, 2);
+state.online.value = () => false;
+state.updateWeather();
+assert.equal(prefs.get("local"), "");
+assert.match(state.root.prismImage, /-clear-4K.png$/);
+console.log("Passed wallpaper consent, rounded coordinates, refresh interval and opt-out");

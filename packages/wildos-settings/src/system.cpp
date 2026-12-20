@@ -545,9 +545,32 @@ bool System::userIsAdmin() const
     return groups.contains(QStringLiteral("sudo")) || groups.contains(QStringLiteral("wheel"));
 }
 
+bool System::crashReports() const
+{
+    return KSharedConfig::openConfig(QStringLiteral("drkonqirc"))->group(QStringLiteral("General")).readEntry("Sentry", false);
+}
+
+void System::setCrashReports(bool enabled)
+{
+    auto config = KSharedConfig::openConfig(QStringLiteral("drkonqirc"));
+    config->group(QStringLiteral("General")).writeEntry("Sentry", enabled);
+    config->sync();
+}
+
+void System::setEncryptionIgnored(bool ignored)
+{
+    auto process = new QProcess(this);
+    connect(process, &QProcess::finished, this, [this, process] {
+        process->deleteLater();
+        refreshSecurity();
+    });
+    process->start(statusTool, {ignored ? QStringLiteral("ignore") : QStringLiteral("unignore"), QStringLiteral("encryption")});
+}
+
 void System::refreshSecurity()
 {
     if (m_securityChecking) {
+        m_securityPending = true;
         return;
     }
     if (!QFileInfo(statusTool).isExecutable()) {
@@ -585,6 +608,11 @@ void System::refreshSecurity()
         m_security = next;
         m_securityChecked = QDateTime::currentDateTime();
         m_securityChecking = false;
+        if (m_securityPending) {
+            m_securityPending = false;
+            refreshSecurity();
+            return;
+        }
         Q_EMIT securityChanged();
         Q_EMIT securityCheckingChanged();
     });

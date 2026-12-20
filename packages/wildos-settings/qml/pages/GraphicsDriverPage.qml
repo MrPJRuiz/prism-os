@@ -30,7 +30,7 @@ PageScroll {
     readonly property bool offerDebian: page.installed === "nvidia" || page.debianFallback
         || (!Graphics.canUseNvidiaBuild && Graphics.canUseDebianBuild)
     // The series of NVIDIA's own build picked: the one installed, else the newest.
-    property string series: Graphics.nvidiaSeries.length > 0 ? Graphics.nvidiaSeries : Graphics.nvidiaSeriesList[0]
+    property string series: Graphics.nvidiaSeries.length > 0 ? Graphics.nvidiaSeries : (Graphics.nvidiaSeriesList[0] || "")
     readonly property bool changing: page.choice !== page.installed
         || (page.choice === "nvidia-own" && page.series !== Graphics.nvidiaSeries)
 
@@ -65,7 +65,45 @@ PageScroll {
                 notice.show(qsTr("The driver was not changed"), page.debianFallback && page.installed === "open"
                     ? qsTr("%1 Debian's build of NVIDIA's driver is below to try instead.").arg(Graphics.error) : Graphics.error, true);
                 page.choice = page.installed;
-                page.series = Graphics.nvidiaSeries.length > 0 ? Graphics.nvidiaSeries : Graphics.nvidiaSeriesList[0];
+                page.series = Graphics.nvidiaSeries.length > 0 ? Graphics.nvidiaSeries : (Graphics.nvidiaSeriesList[0] || "");
+            }
+        }
+    }
+
+    Rectangle {
+        Layout.fillWidth: true
+        visible: !Graphics.busy && Graphics.enrolCode.length > 0
+        onVisibleChanged: if (visible) page.contentY = 0
+        implicitHeight: instructions.implicitHeight + 40
+        color: "#101010"
+        border.color: "#ffdc36"
+        border.width: 4
+        radius: 12
+        ColumnLayout {
+            id: instructions
+            anchors.fill: parent
+            anchors.margins: 20
+            spacing: 10
+            UI.Label {
+                Layout.fillWidth: true
+                text: qsTr("Secure Boot · Save this code before restarting")
+                size: 21
+                color: "#ffdc36"
+                font.weight: UI.Style.weightSemiBold
+                wrapMode: Text.WordWrap
+            }
+            UI.Label {
+                text: Graphics.enrolCode
+                size: 34
+                color: "white"
+                font.letterSpacing: 3
+            }
+            UI.Label {
+                Layout.fillWidth: true
+                text: qsTr("1. On the blue screen, press any key immediately. Prism OS requests 30 seconds, but the countdown may be shorter.\n2. Choose Enroll MOK → Continue → Yes to trust the driver key.\n3. Type the code above and press Enter. Nothing appears as you type.\n4. Choose Reboot. If you miss the screen, restart again with the same code.")
+                size: 16
+                color: "white"
+                wrapMode: Text.WordWrap
             }
         }
     }
@@ -100,6 +138,20 @@ PageScroll {
 
     UI.Card {
         Layout.fillWidth: true
+        visible: Graphics.hasAmd || !Graphics.hasNvidia
+        UI.SettingRow {
+            width: parent.width
+            iconName: "chip"
+            title: Graphics.hasAmd ? qsTr("AMD graphics") : qsTr("System graphics driver")
+            description: Graphics.hasAmd
+                ? qsTr("Prism OS includes AMDGPU and Mesa with RADV Vulkan support for compatible cards. Drivers update with the system.")
+                : qsTr("Prism OS updates built-in graphics drivers with the system. No NVIDIA card was detected.")
+        }
+    }
+
+    UI.Card {
+        Layout.fillWidth: true
+        visible: Graphics.hasNvidia
 
         Column {
             width: parent.width
@@ -118,6 +170,7 @@ PageScroll {
     }
 
     ColumnLayout {
+        visible: Graphics.hasNvidia
         Layout.fillWidth: true
         spacing: 10
 
@@ -409,51 +462,10 @@ PageScroll {
         }
     }
 
-    // Secure Boot: the module was built on this PC, so the firmware has to be
-    // told to trust this PC's key. It asks once, at the next restart.
-    UI.Card {
-        Layout.fillWidth: true
-        visible: !Graphics.busy && Graphics.enrolCode.length > 0
-        padding: 18
-
-        ColumnLayout {
-            width: parent.width
-            spacing: 12
-
-            UI.Label {
-                Layout.fillWidth: true
-                text: qsTr("One more step at the next restart")
-                font.weight: UI.Style.weightSemiBold
-                wrapMode: Text.WordWrap
-            }
-
-            UI.Label {
-                Layout.fillWidth: true
-                text: qsTr("Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Prism OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.")
-                wrapMode: Text.WordWrap
-                color: UI.Style.inkMuted
-            }
-
-            UI.Label {
-                text: Graphics.enrolCode
-                size: 28
-                font.weight: UI.Style.weightSemiBold
-                font.letterSpacing: 3
-            }
-
-            UI.Label {
-                Layout.fillWidth: true
-                text: qsTr("Nothing appears on screen as you type it. If the blue screen goes by, Prism OS starts with the open driver and the blue screen comes back at the next restart, with this same code.")
-                size: 13
-                color: UI.Style.inkMuted
-                wrapMode: Text.WordWrap
-            }
-        }
-    }
 
     UI.Card {
         Layout.fillWidth: true
-        visible: !Graphics.busy && Graphics.restartNeeded
+        visible: Graphics.hasNvidia && !Graphics.busy && Graphics.restartNeeded
 
         Column {
             width: parent.width

@@ -56,6 +56,14 @@ UI.Dialog {
 
     buttons: [
         UI.Button {
+            visible: dialog.item?.key === "encryption" && Protection.status.encryption === "off"
+            text: Protection.ignored.includes("encryption") ? qsTr("Show warning again") : qsTr("Ignore warning")
+            onClicked: {
+                System.setEncryptionIgnored(!Protection.ignored.includes("encryption"));
+                dialog.close();
+            }
+        },
+        UI.Button {
             visible: dialog.action.length > 0
             kind: "primary"
             busy: Protection.busy

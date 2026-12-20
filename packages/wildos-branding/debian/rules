@@ -34,7 +34,8 @@ execute_after_dh_install:
 	# A Plasma style per theme glass, for Start, the flyouts and tooltips.
 	python3 tools/theme-variants.py files/desktoptheme files/themes 		debian/wildos-branding/usr/share/plasma/desktoptheme
 	# Center the default avatar on sysVoid.
-	install -d $(AVATAR_DIR)
+	install -d $(AVATAR_DIR)/avatars
+	install -m644 files/avatars/*.png $(AVATAR_DIR)/avatars/
 	magick $(SRC_WALL) -crop 1500x1500+2220+340 +repage -resize 512x512 \
 		-strip $(AVATAR_DIR)/avatar-default.png
 	magick $(SRC_WALL) -crop 1500x1500+2220+340 +repage -resize 256x256 \

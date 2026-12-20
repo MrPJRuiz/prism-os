@@ -4,6 +4,7 @@
 #include <KConfigGroup>
 #include <KSharedConfig>
 
+#include <QSettings>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -12,6 +13,11 @@
 
 namespace
 {
+QString onlineFile()
+{
+    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/prism-online.ini");
+}
+
 const QString notifierFile = QStringLiteral("org.kde.discover.notifier.desktop");
 // apt-daily refreshes the package lists from the update servers once a day
 // and apt-daily-upgrade installs security fixes from them.
@@ -53,6 +59,9 @@ Privacy::Privacy(QObject *parent)
     : QObject(parent)
 {
     m_updateChecks = readUpdateChecks();
+    QSettings prefs(onlineFile(), QSettings::IniFormat);
+    m_webSearch = prefs.value(QStringLiteral("webSearch"), false).toBool();
+    m_localWeather = prefs.value(QStringLiteral("localWeather"), false).toBool();
 }
 
 bool Privacy::updateChecksAvailable() const
@@ -154,7 +163,7 @@ bool Privacy::crashReportsAvailable() const
 bool Privacy::crashReports() const
 {
     if (Setup::planning()) {
-        return m_plannedCrashReports;
+        return crashReportsAvailable() && m_plannedCrashReports;
     }
     // The crash handler's own "send automatically" choice. With it on, a
     // crash report goes off without the crash dialog asking first.
@@ -181,16 +190,44 @@ bool Privacy::location() const
     return QFileInfo::exists(QStringLiteral("/usr/libexec/geoclue"));
 }
 
+void Privacy::setWebSearch(bool on)
+{
+    m_webSearch = on;
+    saveOnline();
+}
+
+void Privacy::setLocalWeather(bool on)
+{
+    m_localWeather = on;
+    saveOnline();
+}
+
+void Privacy::saveOnline()
+{
+    if (!Setup::planning()) {
+        QSettings prefs(onlineFile(), QSettings::IniFormat);
+        prefs.setValue(QStringLiteral("webSearch"), m_webSearch);
+        prefs.setValue(QStringLiteral("localWeather"), m_localWeather);
+        prefs.sync();
+    }
+    Q_EMIT changed();
+}
+
 QVariantMap Privacy::plan() const
 {
     return {
         {QStringLiteral("updateChecks"), m_updateChecks},
         {QStringLiteral("crashReports"), crashReports()},
+        {QStringLiteral("webSearch"), m_webSearch},
+        {QStringLiteral("localWeather"), m_localWeather},
     };
 }
 
 void Privacy::apply(const QVariantMap &plan)
 {
     setNotifierHidden(!plan.value(QStringLiteral("updateChecks"), true).toBool());
+    m_webSearch = plan.value(QStringLiteral("webSearch")).toBool();
+    m_localWeather = plan.value(QStringLiteral("localWeather")).toBool();
+    saveOnline();
     setCrashReports(plan.value(QStringLiteral("crashReports")).toBool());
 }
