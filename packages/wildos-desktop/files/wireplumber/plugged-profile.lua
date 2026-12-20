@@ -33,6 +33,11 @@
 -- belong to only some of its profiles. The digital output (S/PDIF) is the
 -- same: it has no socket that can tell, so it is only ever picked by hand,
 -- and a headset in the front socket took sound off it (#355).
+--
+-- When every socket on the card says nothing is plugged in, the profile
+-- picked last holds too. Some desktop boards say that about a line out with
+-- speakers in it, and then the card went over to a monitor's HDMI each time
+-- the monitor woke, taking the speakers out of the sound list (#372).
 
 cutils = require ("common-utils")
 log = Log.open_topic ("s-device")
@@ -47,7 +52,7 @@ end
 -- (device/state-profile.lua), read again each time as it saves it.
 local state = State ("default-profile")
 
-local function stored_profile (device, by_name)
+local function stored_profile (device, by_name, even_unplugged)
   if not Settings.get_boolean ("device.restore-profile") then
     return nil
   end
@@ -56,7 +61,7 @@ local function stored_profile (device, by_name)
   local profile = stored and by_name [stored]
   -- find-stored-profile passes over one that cannot play now, and so does
   -- this, so the best plugged-in one is picked instead.
-  if profile == nil or profile.available == "no" then
+  if profile == nil or (profile.available == "no" and not even_unplugged) then
     return nil
   end
   return profile
@@ -135,6 +140,15 @@ SimpleEventHook {
         if route.available == "yes" then
           table.insert (plugged, in_profiles)
         end
+      end
+    end
+
+    if next (present) == nil then
+      local picked = stored_profile (device, by_name, true)
+      if picked and own [picked.index] then
+        log:info (device, string.format ("Wild OS: keeping profile '%s', picked last, though its sockets say nothing is plugged in", picked.name))
+        event:set_data ("selected-profile", picked)
+        return
       end
     end
 
