@@ -68,6 +68,7 @@ EdgeWidget {
             spacing: 10
 
             UI.Label {
+                color: EdgeInk.ink
                 anchors.verticalCenter: parent.verticalCenter
                 size: 34
                 font.weight: UI.Style.weightLight
@@ -81,13 +82,14 @@ EdgeWidget {
                 spacing: 0
 
                 UI.Label {
+                    color: EdgeInk.ink
                     size: 13
                     font.weight: UI.Style.weightMedium
                     text: EdgeLocale.dayName(widget.now.getDay(), Locale.LongFormat)
                 }
                 UI.Label {
                     size: widget.subSize
-                    color: UI.Style.inkMuted
+                    color: EdgeInk.sub
                     text: widget.countText
                 }
             }
@@ -113,6 +115,7 @@ EdgeWidget {
 
             UI.Label {
                 id: stripNumber
+                color: EdgeInk.ink
                 anchors.verticalCenter: parent.verticalCenter
                 size: 34
                 font.weight: UI.Style.weightLight
@@ -130,6 +133,7 @@ EdgeWidget {
                 spacing: 0
 
                 UI.Label {
+                    color: EdgeInk.ink
                     width: parent.width
                     size: 13
                     font.weight: UI.Style.weightMedium
@@ -138,7 +142,7 @@ EdgeWidget {
                 UI.Label {
                     width: parent.width
                     size: widget.subSize
-                    color: UI.Style.inkMuted
+                    color: EdgeInk.sub
                     text: widget.countText
                 }
             }
@@ -172,7 +176,7 @@ EdgeWidget {
                 height: parent.height
                 radius: 2
                 // The event's calendar's colour, as Calendar shows it.
-                color: line.modelData.colour.length > 0 ? line.modelData.colour : UI.Style.accent
+                color: line.modelData.colour.length > 0 ? line.modelData.colour : EdgeInk.accent
             }
 
             UI.Label {
@@ -180,13 +184,14 @@ EdgeWidget {
                 x: 11
                 anchors.baseline: name.baseline
                 size: 12.5
-                color: UI.Style.inkMuted
+                color: EdgeInk.sub
                 font.features: { "tnum": 1 }
                 text: line.modelData.allDay ? qsTr("All day") : Qt.locale(UI.RegionFormat.time).toString(line.modelData.start, UI.TimeFormat.shortFormat)
             }
 
             UI.Label {
                 id: name
+                color: EdgeInk.ink
                 anchors.left: when.right
                 anchors.leftMargin: 8
                 anchors.right: parent.right

@@ -30,7 +30,7 @@ EdgeWidget {
         font.family: UI.Style.fontFamily
         font.pixelSize: 13
         font.features: ({ "tnum": 1 })
-        color: UI.Style.ink
+        color: EdgeInk.ink
         elide: Text.ElideRight
     }
 
@@ -50,8 +50,8 @@ EdgeWidget {
             // The model fills the liquid down to each theme's deeper accent
             // (#3f6fe0 under #8fb4ff): as saturated, about 60% as light.
             // Qt.darker greyed it into navy.
-            readonly property color deep: Qt.hsla(UI.Style.accent.hslHue, Math.min(1, UI.Style.accent.hslSaturation * 0.85),
-                UI.Style.accent.hslLightness * (UI.Style.dark ? 0.62 : 0.72), 1)
+            readonly property color deep: Qt.hsla(EdgeInk.accent.hslHue, Math.min(1, EdgeInk.accent.hslSaturation * 0.85),
+                EdgeInk.accent.hslLightness * (EdgeInk.dark ? 0.62 : 0.72), 1)
             property real time: 0
 
             anchors.verticalCenter: parent.verticalCenter
@@ -77,13 +77,13 @@ EdgeWidget {
                     const inner = r - w * 0.07
 
                     ctx.lineWidth = w * 0.045
-                    ctx.strokeStyle = UI.Style.surfaceTrack
+                    ctx.strokeStyle = EdgeInk.track
                     ctx.beginPath()
                     ctx.arc(cx, cy, r, 0, Math.PI * 2)
                     ctx.stroke()
 
                     if (dial.load > 0) {
-                        ctx.strokeStyle = UI.Style.accent
+                        ctx.strokeStyle = EdgeInk.accent
                         ctx.lineCap = "round"
                         ctx.beginPath()
                         ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * dial.load)
@@ -107,7 +107,7 @@ EdgeWidget {
                         ctx.lineTo(w, h)
                         ctx.closePath()
                         const fill = ctx.createLinearGradient(0, y0, 0, h)
-                        fill.addColorStop(0, UI.Style.accent)
+                        fill.addColorStop(0, EdgeInk.accent)
                         fill.addColorStop(1, dial.deep)
                         ctx.globalAlpha = alpha
                         ctx.fillStyle = fill
@@ -156,7 +156,7 @@ EdgeWidget {
                     anchors.verticalCenter: parent.verticalCenter
                     name: widget.iconName
                     size: 13
-                    color: UI.Style.inkMuted
+                    color: EdgeInk.sub
                 }
 
                 Label {
@@ -164,7 +164,7 @@ EdgeWidget {
                     text: widget.title
                     font.pixelSize: 12
                     font.weight: UI.Style.weightMedium
-                    color: UI.Style.inkMuted
+                    color: EdgeInk.sub
                 }
             }
 
@@ -183,7 +183,7 @@ EdgeWidget {
                     : Graphics.memoryTotal > 0 ? qsTr("%1 GB used").arg((Graphics.memoryUsed / widget.gib).toLocaleString(Qt.locale(UI.RegionFormat.numeric), "f", 1))
                     : ""
                 font.pixelSize: 12
-                color: UI.Style.inkMuted
+                color: EdgeInk.sub
             }
         }
     }

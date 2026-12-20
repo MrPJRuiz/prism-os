@@ -35,7 +35,7 @@ EdgeWidget {
         font.family: UI.Style.fontFamily
         font.pixelSize: 13
         font.features: ({ "tnum": 1 })
-        color: UI.Style.ink
+        color: EdgeInk.ink
         elide: Text.ElideRight
     }
 
@@ -59,7 +59,7 @@ EdgeWidget {
             }
 
             ShapePath {
-                strokeColor: UI.Style.inkMuted
+                strokeColor: arrow.EdgeInk.sub
                 strokeWidth: 2
                 fillColor: "transparent"
                 capStyle: ShapePath.RoundCap
@@ -88,7 +88,7 @@ EdgeWidget {
                 anchors.verticalCenter: parent.verticalCenter
                 name: widget.iconName
                 size: 13
-                color: UI.Style.inkMuted
+                color: EdgeInk.sub
             }
 
             Label {
@@ -96,7 +96,7 @@ EdgeWidget {
                 text: widget.title
                 font.pixelSize: 12
                 font.weight: UI.Style.weightMedium
-                color: UI.Style.inkMuted
+                color: EdgeInk.sub
             }
         }
 
@@ -134,7 +134,7 @@ EdgeWidget {
             Label {
                 text: qsTr("MB/s")
                 font.pixelSize: 12
-                color: UI.Style.inkMuted
+                color: EdgeInk.sub
             }
         }
 
@@ -239,8 +239,8 @@ EdgeWidget {
                             ctx.globalAlpha = 1
                         }
                     }
-                    line(Network.downHistory, UI.Style.accent, true)
-                    line(Network.upHistory, UI.Style.inkMuted, false)
+                    line(Network.downHistory, EdgeInk.accent, true)
+                    line(Network.upHistory, EdgeInk.sub, false)
                 }
             }
 

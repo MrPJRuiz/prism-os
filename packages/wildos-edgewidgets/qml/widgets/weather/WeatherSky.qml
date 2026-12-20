@@ -1,5 +1,6 @@
 import QtQuick
 import WildOS.UI as UI
+import org.wildos.edgewidgets
 
 // The model's little sky (.wx): a sun with a slow glow and a cloud that
 // drifts, 46px square. The provider's condition icon decides what shows:
@@ -35,7 +36,7 @@ Item {
         height: 26
         radius: 13
         // The model's sun, the same warm yellow in every theme.
-        color: sky.night ? UI.Style.inkMuted : "#ffcf5a"
+        color: sky.night ? EdgeInk.sub : "#ffcf5a"
 
         // The glow around it, breathing out and back in.
         Rectangle {
@@ -74,7 +75,7 @@ Item {
         width: 32
         height: 16
 
-        readonly property color fill: Qt.alpha(UI.Style.ink, 0.92)
+        readonly property color fill: Qt.alpha(EdgeInk.ink, 0.92)
 
         Rectangle {
             anchors.fill: parent
@@ -112,7 +113,7 @@ Item {
                 width: sky.snowy ? 3 : 2
                 height: sky.snowy ? 3 : 6
                 radius: width / 2
-                color: Qt.alpha(UI.Style.accent, 0.9)
+                color: Qt.alpha(EdgeInk.accent, 0.9)
             }
         }
     }

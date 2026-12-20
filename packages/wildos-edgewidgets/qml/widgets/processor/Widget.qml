@@ -27,7 +27,7 @@ EdgeWidget {
         font.family: UI.Style.fontFamily
         font.pixelSize: 13
         font.features: ({ "tnum": 1 })
-        color: UI.Style.ink
+        color: EdgeInk.ink
         elide: Text.ElideRight
     }
 
@@ -39,7 +39,7 @@ EdgeWidget {
 
         property var values: []
         property real ceiling: 100
-        property color colour: UI.Style.accent
+        property color colour: EdgeInk.accent
         // Without motion the graph still takes each new reading, it just
         // steps instead of sliding.
         property bool moving: true
@@ -134,7 +134,7 @@ EdgeWidget {
                     anchors.verticalCenter: parent.verticalCenter
                     name: widget.iconName
                     size: 13
-                    color: UI.Style.inkMuted
+                    color: EdgeInk.sub
                 }
 
                 Label {
@@ -142,7 +142,7 @@ EdgeWidget {
                     text: widget.title
                     font.pixelSize: 12
                     font.weight: UI.Style.weightMedium
-                    color: UI.Style.inkMuted
+                    color: EdgeInk.sub
                 }
             }
 
@@ -153,7 +153,7 @@ EdgeWidget {
                 text: qsTr("%1°").arg(Math.round(Processor.temperature))
                 font.pixelSize: 12
                 font.weight: UI.Style.weightMedium
-                color: UI.Style.inkMuted
+                color: EdgeInk.sub
             }
         }
 
@@ -189,7 +189,7 @@ EdgeWidget {
                     width: (cores.width - cores.spacing * (Processor.cores.length - 1)) / Processor.cores.length
                     height: cores.height * Math.max(8, Math.min(100, Processor.cores[index] || 0)) / 100
                     radius: 2
-                    color: UI.Style.accent
+                    color: EdgeInk.accent
                     opacity: 0.85
 
                     Behavior on height {

@@ -36,7 +36,7 @@ EdgeWidget {
         id: line
         property string lead
         property string rest
-        property color color: UI.Style.ink
+        property color color: EdgeInk.ink
         spacing: 4
 
         UI.Label {
@@ -90,7 +90,7 @@ EdgeWidget {
             anchors.fill: parent
             anchors.margins: -1.5
             radius: 7.5
-            color: Qt.alpha(UI.Style.ink, 0.22)
+            color: Qt.alpha(EdgeInk.ink, 0.22)
         }
 
         Rectangle {
@@ -170,7 +170,7 @@ EdgeWidget {
                         width: 3
                         height: [4, 6, 8, 11][index]
                         radius: 1
-                        color: UI.Style.ink
+                        color: EdgeInk.ink
                         opacity: index < phone.signal ? 1 : 0.3
                     }
                 }
@@ -179,7 +179,7 @@ EdgeWidget {
             UI.Label {
                 visible: phone.battery >= 0
                 size: 11.5
-                color: UI.Style.inkMuted
+                color: EdgeInk.sub
                 font.weight: UI.Style.weightMedium
                 font.features: ({ "tnum": 1 })
                 text: qsTr("%1%").arg(phone.battery)
@@ -196,7 +196,7 @@ EdgeWidget {
         Line {
             Layout.fillWidth: true
             visible: phone.callNew
-            color: UI.Style.inkMuted
+            color: EdgeInk.sub
             lead: qsTr("Missed call")
             rest: Qt.locale(UI.RegionFormat.time).toString(phone.callWhen, UI.TimeFormat.shortFormat)
         }
@@ -219,7 +219,7 @@ EdgeWidget {
             Layout.alignment: Qt.AlignVCenter
             path: "M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9zM10 20a2 2 0 0 0 4 0M9.5 11.5l1.8 1.8 3.2-3.3"
             strokeWidth: 2
-            color: UI.Style.inkMuted
+            color: EdgeInk.sub
         }
 
         ColumnLayout {
@@ -227,6 +227,7 @@ EdgeWidget {
             spacing: 0
 
             UI.Label {
+                color: EdgeInk.ink
                 Layout.fillWidth: true
                 size: 12.5
                 font.weight: UI.Style.weightMedium
@@ -240,7 +241,7 @@ EdgeWidget {
                 // out of reach gets a second line.
                 visible: !widget.strip && !phone.reachable
                 size: 12
-                color: UI.Style.inkMuted
+                color: EdgeInk.sub
                 elide: Text.ElideRight
                 text: qsTr("Not connected")
             }

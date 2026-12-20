@@ -73,7 +73,7 @@ EdgeWidget {
             visible: widget.recent.count === 0
             width: parent.width
             size: 12.5
-            color: UI.Style.inkMuted
+            color: EdgeInk.sub
             text: qsTr("No new notifications")
         }
 
@@ -103,6 +103,7 @@ EdgeWidget {
 
                 UI.Label {
                     id: name
+                    color: EdgeInk.ink
                     anchors.left: icon.right
                     anchors.leftMargin: 8
                     anchors.verticalCenter: parent.verticalCenter
@@ -119,7 +120,7 @@ EdgeWidget {
                     anchors.rightMargin: 8
                     anchors.verticalCenter: parent.verticalCenter
                     size: 12.5
-                    color: UI.Style.inkMuted
+                    color: EdgeInk.sub
                     text: line.appName.length > 0 && line.summary.length > 0 && line.summary !== line.appName ? line.summary : line.body
                 }
 
@@ -128,7 +129,7 @@ EdgeWidget {
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
                     size: 12.5
-                    color: UI.Style.inkMuted
+                    color: EdgeInk.sub
                     font.features: { "tnum": 1 }
                     text: widget.ago(line.time)
                 }

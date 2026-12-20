@@ -70,6 +70,7 @@ EdgeWidget {
         spacing: 8
 
         UI.Label {
+            color: EdgeInk.ink
             width: parent.width
             size: 13
             wrapMode: Text.WordWrap
@@ -123,6 +124,7 @@ EdgeWidget {
                 spacing: 1
 
                 UI.Label {
+                    color: EdgeInk.ink
                     visible: forecast.ready
                     size: widget.bigSize
                     font.weight: UI.Style.weightLight
@@ -134,7 +136,7 @@ EdgeWidget {
                 UI.Label {
                     width: parent.width
                     size: widget.subSize
-                    color: UI.Style.inkMuted
+                    color: EdgeInk.sub
                     text: widget.line
                 }
             }
@@ -162,10 +164,11 @@ EdgeWidget {
                     UI.Label {
                         anchors.horizontalCenter: parent.horizontalCenter
                         size: 11.5
-                        color: UI.Style.inkMuted
+                        color: EdgeInk.sub
                         text: day.modelData.name
                     }
                     UI.Label {
+                        color: EdgeInk.ink
                         anchors.horizontalCenter: parent.horizontalCenter
                         size: 12.5
                         font.weight: UI.Style.weightMedium
@@ -186,6 +189,7 @@ EdgeWidget {
         height: 26
         visible: widget.hasPlace && !widget.editing && (hover.hovered || activeFocus || pickerLoader.active)
         iconName: "location"
+        iconColor: EdgeInk.icon
         iconSize: 14
         tip: qsTr("Change the place")
         onClicked: widget.openPicker()
