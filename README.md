@@ -17,9 +17,8 @@ time periods. After sign-in, recent weather reports can select rain, snow
 or wind variants from 24 static 4K wallpapers.
 
 The image retains wildos-* IDs for package, D-Bus and EFI compatibility.
-[Prism package updates](docs/prism-updates.md) use the signed sysVoid archive.
-Debian security fixes stay enabled. The installer is under test and there
-is no public Prism installer release. Links to upstream downloads in the
+[Prism package updates](docs/prism-updates.md) use the signed Prism OS archive.
+Debian security fixes stay enabled. The signed [RC4.1 recovery image](https://updates.sysvoid.com/) is a developer preview. Links to upstream downloads in the
 historical documentation refer to Wild OS.
 
 ## Fresh installations

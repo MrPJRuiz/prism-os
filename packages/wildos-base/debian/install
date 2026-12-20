@@ -10,7 +10,7 @@ files/apt/mullvad.sources etc/apt/sources.list.d/
 files/apt/mullvad-keyring.asc usr/share/keyrings/
 files/apt/wildos.sources etc/apt/sources.list.d/
 files/apt/wildos-apps.sources etc/apt/sources.list.d/
-files/apt/sysvoid-archive.asc usr/share/keyrings/
+files/apt/prism-archive.asc usr/share/keyrings/
 files/apt/wildos-updates-keyring.asc usr/share/keyrings/
 files/apt/wildos.pref etc/apt/preferences.d/
 files/apt/wildos-freerdp.pref etc/apt/preferences.d/

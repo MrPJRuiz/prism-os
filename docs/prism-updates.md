@@ -1,8 +1,12 @@
 # Prism OS update channels
 
-The Updates page changes the suite in /etc/apt/sources.list.d/wildos.sources. Both stable and beta use https://updates.sysvoid.com and the sysVoid archive key scoped to that source. The existing HTTPS redirect to sysvoid.com/updates works with APT. The published archive still uses the historical Origin field "sysVoid OS", which automatic updates match along with the exact site.
+Prism OS 0.2 RC4.1 uses https://updates.sysvoid.com/prism with the stable and beta suites. Both publish Origin and Label as Prism OS. Settings changes the suite in /etc/apt/sources.list.d/wildos.sources. The scoped key is /usr/share/keyrings/prism-archive.asc. Debian security updates keep their own keys.
 
-The public key fingerprint is 76B2 07E7 222E FDC2 B70B 3185 6B31 83B7 7E13 85D3. Keep signing material outside this repository. Renew signed metadata before its Valid-Until date, even when no packages change.
+The Prism OS Archive fingerprint is ECF3 6410 5A17 2B4B 9725 D125 7855 FB39 10C4 CA75. The key expires December 19, 2029. Plan a signed rotation well before then. Never put private keys or unlock material in the repository or in an image.
+
+## Original RC4 installations
+
+The original RC4 lacks the new trust anchor. Use a trusted copy of tools/prism-rc4-migrate.sh. Its SHA-256 is 86048d9dd63323827bc4804c20279c176050f7c2b95ade8b333007469ed00a38. Verify the digest through an independent trusted channel before running sudo bash tools/prism-rc4-migrate.sh. The script checks the exact source, preserves the suite, backs up the earlier source and verifies the downloaded public key by digest. Restart after installation. This procedure is specific to Prism RC4. Leave unrelated distributions and custom mirrors alone.
 
 ## Public updates page
 
@@ -10,13 +14,15 @@ The live directory is static. Deploy docs/updates/index.html and docs/updates/no
 
 Settings reads /notes.json separately from APT. Build 1666 is the highest installed wildos-* +r revision in RC4. Multiple previews can share this number. Qualify preview-specific changes in the text and issue a new build number for distinct upgrade notifications. Entries require a positive build, ISO date and items with a category of new, improved or fixed.
 
-The December 20, 2026 check verified both public indexes through updates.sysvoid.com. Both expire on January 17, 2027. The old renewal task references FedoraLinux-45, which is absent from the current Debian WSL host. Restore the trusted signing environment and approved metadata before renewal. The archive public key and the Windows unlock file alone cannot sign an index. Retain the existing Origin for automatic updates on installed clients.
+The dedicated archive starts under /updates/prism/. The original archive remains separate and its old signatures expire January 17, 2027. The first Prism metadata expires January 19, 2027. The Prism OS Archive Renewal Windows task checks both approved channels every six hours while the builder account is signed in. It refreshes dates within 14 days of expiration. It cannot approve package changes. Keep the builder online and check renew.log and task status.
+
+Install tools/prism-renew.ps1 in the protected local signing directory with the public key, DPAPI unlock.xml, server.txt containing the archive dists path, wsl-user.txt containing the Debian WSL signer account and stable.approved and beta.approved containing the approved Release bytes. The script pins their hashes. After a reviewed promotion, update the corresponding approved file and hash together. Run with -TestSigning to exercise signing and verification locally without publishing. The WSL signing home is ~/.local/share/prism-archive. The encrypted export and account-bound unlock file protect against WSL loss only. Keep an independent offline recovery backup.
 
 ## Release procedure
 
 1. Build a newer version of the affected wildos-* or prism-* package with a +prism revision. Keep the same package IDs so dpkg updates in place. Rebuild the private runtime and plugins together for KDE, Qt or private library updates.
 2. Test the package set in an isolated VM. Check apt-get check, dpkg --audit, a simulated upgrade, a full reboot and sign-in. Test real GPUs before a general release.
-3. Publish packages and signed APT metadata to beta first, using the existing sysVoid archive publisher. Verify a beta installation before promoting identical artifacts to stable. Publishing source to GitHub alone does not update installed computers.
+3. Publish packages and signed APT metadata to beta first, using tools/prism-index.sh on a reviewed staging pool. Sign Release with detached and inline signatures outside the builder. Publish the pool first and InRelease last. Verify a beta installation before promoting identical artifacts to stable. Publishing source to GitHub alone does not update installed computers.
 4. The helper below checks the two signed indexes and tests APT precedence with a synthetic package. It never installs the fixture. Run from the project root with the local Debian builder and curl.
 
 ```sh
@@ -26,14 +32,14 @@ for suite in stable beta; do
         stable) index=InRelease; list=sysvoid-packages ;;
         beta) index=BetaRelease; list=beta-packages ;;
     esac
-    url=https://updates.sysvoid.com/dists/$suite
+    url=https://updates.sysvoid.com/prism/dists/$suite
     curl --proto '=https' --proto-redir '=https' -fsSL "$url/InRelease" -o "out/$index"
     curl --proto '=https' --proto-redir '=https' -fsSL "$url/main/binary-amd64/Packages" -o "out/$list"
 done
 docker run --rm --network none -v "$PWD:/src:ro" -v "$PWD/out:/out:ro" wildos-builder bash /src/tools/test-prism-updates.sh
 ```
 
-The initial archive has legacy +sysvoid versions. A negative pin blocks them. Installed versions remain candidates and upgrades cannot silently downgrade them. Debian updates including security fixes continue using Debian's signatures. Vendor apps, Flatpaks, optional drivers and Windows software have separate sources. The retired Wild OS app source is empty. The optional release notes path is /notes.json. A signed reset image would need to be published under /prism/latest/ as prism-os-amd64.iso with the associated checksums and signatures. These optional files are not included in the APT feed.
+The initial archive has legacy +sysvoid versions. A negative pin blocks them. Installed versions remain candidates and upgrades cannot silently downgrade them. Debian updates including security fixes continue using Debian's signatures. Vendor apps, Flatpaks, optional drivers and Windows software have separate sources. The retired Wild OS app source is empty. Release notes are at /notes.json. The signed recovery image is /prism/latest/prism-os-amd64.iso with SHA256SUMS and SHA256SUMS.sig. The inner LiveOS/reset.sha256 manifest also needs a detached signature before final ISO assembly. A local repack alone produces an unsigned development image.
 
 ## Build inputs
 

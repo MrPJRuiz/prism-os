@@ -1,7 +1,7 @@
 # Settings changes the suite between stable and beta.
 Types: deb
-URIs: https://updates.sysvoid.com
+URIs: https://updates.sysvoid.com/prism
 Suites: stable
 Components: main
 Architectures: amd64
-Signed-By: /usr/share/keyrings/sysvoid-archive.asc
+Signed-By: /usr/share/keyrings/prism-archive.asc

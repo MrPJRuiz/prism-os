@@ -243,7 +243,7 @@ def install():
     if not security_on:
         lines.append("#clear Unattended-Upgrade::Origins-Pattern;")
         lines.append("#clear Unattended-Upgrade::Allowed-Origins;")
-    lines.append('Unattended-Upgrade::Origins-Pattern:: "origin=sysVoid OS,site=updates.sysvoid.com";')
+    lines.append('Unattended-Upgrade::Origins-Pattern:: "origin=Prism OS,site=updates.sysvoid.com";')
     lines.append('Unattended-Upgrade::Automatic-Reboot "false";')
     write_file(main_conf, "\n".join(lines) + "\n")
     write_file(os.path.join(RUN_DIR, "apt.conf"), 'Dir::Etc::main "%s";\n' % main_conf)

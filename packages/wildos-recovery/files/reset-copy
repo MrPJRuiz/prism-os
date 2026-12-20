@@ -30,7 +30,7 @@ import urllib.request
 
 RESET = "/var/lib/wildos/reset"
 BOOT = "/boot/wildos-recovery"
-KEYRING = "/usr/share/keyrings/sysvoid-archive.asc"
+KEYRING = "/usr/share/keyrings/prism-archive.asc"
 MANIFEST = "LiveOS/reset.sha256"
 SIGNATURE = "LiveOS/reset.sha256.sig"
 RELEASE = "https://updates.sysvoid.com/prism/latest/"

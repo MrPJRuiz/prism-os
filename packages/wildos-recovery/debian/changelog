@@ -1,3 +1,9 @@
+wildos-recovery (0.1.21+prism1) trixie; urgency=medium
+
+  * Use the dedicated Prism OS archive and signing identity.
+
+ -- Prism OS <updates@sysvoid.com>  Sun, 20 Dec 2026 12:00:00 +0000
+
 wildos-recovery (0.1.21) trixie; urgency=medium
 
   * Keeping a restore point you were trying from the start-up menu now
