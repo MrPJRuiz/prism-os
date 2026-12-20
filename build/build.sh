@@ -1605,10 +1605,11 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
     fi
     cp "$cached"/*.deb "$WORK/repo/"
 )
-# PowerDevil with the patch from build/patches/powerdevil: an external
+# PowerDevil with the patches from build/patches/powerdevil: an external
 # monitor's brightness over DDC/CI is written as soon as it changes instead of
 # a second after the last change, so a click shows at once and a drag follows
-# the slider.
+# the slider, and the power mode picked by hand is no longer put back to
+# balanced at every sign-in and every saved power setting.
 (
     cd "$WORK"
     version=$(apt-cache policy powerdevil | sed -n 's/^  Candidate: //p')

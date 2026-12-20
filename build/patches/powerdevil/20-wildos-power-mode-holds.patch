@@ -1,0 +1,140 @@
+Description: The power mode picked by hand is kept
+ PowerProfile::onProfileLoad set the profile's configured power mode every
+ time powerdevil loaded a profile, including the forced reloads at every
+ sign-in, after any power setting is saved and when the session becomes
+ active again. Wild OS configures balanced for plugged in so battery saver
+ ends when the charger goes in, which put Best performance back to Balanced
+ every time. The configured mode now applies only on a move between plugged
+ in, battery and low battery, at start-up, or when that setting has just
+ changed; a configured mode other than power-saver only replaces power-saver,
+ and never on a PC without a system battery.
+Author: Wild OS Developers <dev@wildos.io>
+Forwarded: no
+
+diff --git a/daemon/actions/bundled/powerprofile.cpp b/daemon/actions/bundled/powerprofile.cpp
+index fad1b52..ee45e7e 100644
+--- a/daemon/actions/bundled/powerprofile.cpp
++++ b/daemon/actions/bundled/powerprofile.cpp
+@@ -14,6 +14,9 @@
+ #include <PowerDevilProfileSettings.h>
+ #include <powerdevil_debug.h>
+ 
++#include <QDir>
++#include <QFile>
++
+ #include <KActionCollection>
+ #include <KGlobalAccel>
+ #include <KLocalizedString>
+@@ -83,11 +86,70 @@ PowerProfile::PowerProfile(QObject *parent)
+ 
+ PowerProfile::~PowerProfile() = default;
+ 
+-void PowerProfile::onProfileLoad(const QString & /*previousProfile*/, const QString & /*newProfile*/)
++// Wild OS: the power mode picked in Settings or the taskbar holds. Upstream
++// set the profile's configured mode each time a profile loaded: at every
++// sign-in, every time a power setting was saved and every time the session
++// became active again. Wild OS configures balanced for plugged in, to end
++// battery saver once the charger goes in, so Best performance never lasted
++// (#356). Now the configured mode applies when the PC moves between plugged
++// in, battery and low battery, at start-up, or when that setting itself has
++// just changed. A mode other than power-saver is there only to end battery
++// saver, so it replaces nothing but power-saver, and never on a PC without a
++// battery, which has no battery saver to end.
++static const QString powerSaverProfile = QStringLiteral("power-saver");
++
++static bool hasSystemBattery()
++{
++    const QDir supplies(QStringLiteral("/sys/class/power_supply"));
++    const auto entries = supplies.entryList(QDir::Dirs | QDir::NoDotAndDotDot);
++    for (const QString &name : entries) {
++        QFile type(supplies.filePath(name + QStringLiteral("/type")));
++        if (!type.open(QIODevice::ReadOnly) || type.readAll().trimmed() != "Battery") {
++            continue;
++        }
++        // A wireless mouse or headset battery is scope Device.
++        QFile scope(supplies.filePath(name + QStringLiteral("/scope")));
++        if (scope.open(QIODevice::ReadOnly) && scope.readAll().trimmed() == "Device") {
++            continue;
++        }
++        return true;
++    }
++    return false;
++}
++
++void PowerProfile::onProfileLoad(const QString &previousProfile, const QString &newProfile)
++{
++    m_applyPending = false;
++    if (m_configuredProfile.isEmpty()) {
++        return;
++    }
++    if (!previousProfile.isEmpty() && previousProfile == newProfile && !m_configuredProfileChanged) {
++        return;
++    }
++    if (m_configuredProfile != powerSaverProfile && !hasSystemBattery()) {
++        return;
++    }
++    m_applyPending = true;
++    applyConfiguredProfile();
++}
++
++void PowerProfile::applyConfiguredProfile()
+ {
+-    if (!m_configuredProfile.isEmpty()) {
+-        setProfile(m_configuredProfile);
++    if (!m_applyPending) {
++        return;
++    }
++    if (m_configuredProfile != powerSaverProfile) {
++        // At start-up the mode is not known yet; readProperties comes back.
++        if (m_currentProfile.isEmpty()) {
++            return;
++        }
++        if (m_currentProfile != powerSaverProfile) {
++            m_applyPending = false;
++            return;
++        }
+     }
++    m_applyPending = false;
++    setProfile(m_configuredProfile);
+ }
+ 
+ void PowerProfile::triggerImpl(const QVariantMap &args)
+@@ -98,7 +160,8 @@ void PowerProfile::triggerImpl(const QVariantMap &args)
+ bool PowerProfile::loadAction(const PowerDevil::ProfileSettings &profileSettings)
+ {
+     QString newConfiguredProfile = profileSettings.powerProfile();
+-    if (m_configuredProfile != newConfiguredProfile) {
++    m_configuredProfileChanged = m_configuredProfile != newConfiguredProfile;
++    if (m_configuredProfileChanged) {
+         m_configuredProfile = newConfiguredProfile;
+         Q_EMIT configuredProfileChanged(m_configuredProfile);
+     }
+@@ -233,6 +296,7 @@ void PowerProfile::readProperties(const QVariantMap &properties)
+             m_currentProfile = newCurrentProfile;
+             Q_EMIT currentProfileChanged(m_currentProfile);
+         }
++        applyConfiguredProfile();
+     }
+ 
+     if (properties.contains(profilesProperty)) {
+diff --git a/daemon/actions/bundled/powerprofile.h b/daemon/actions/bundled/powerprofile.h
+index bea67ae..8d193f7 100644
+--- a/daemon/actions/bundled/powerprofile.h
++++ b/daemon/actions/bundled/powerprofile.h
+@@ -63,6 +63,7 @@ private Q_SLOTS:
+ private:
+     void readProperties(const QVariantMap &properties);
+     void serviceUnregistered(const QString &name);
++    void applyConfiguredProfile();
+ 
+     OrgFreedesktopUPowerPowerProfilesInterface *m_powerProfilesInterface;
+     OrgFreedesktopDBusPropertiesInterface *m_powerProfilesPropertiesInterface;
+@@ -75,6 +76,8 @@ private:
+     QMultiMap<QString, unsigned int> m_holdMap;
+ 
+     QString m_configuredProfile;
++    bool m_configuredProfileChanged = false;
++    bool m_applyPending = false;
+ };
+ 
+ } // namespace PowerDevil::BundledActions

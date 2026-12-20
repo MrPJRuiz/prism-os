@@ -20,7 +20,9 @@ AutoSuspendAction=0
 # Battery saver ends when the PC is plugged in, as on Windows. powerdevil
 # changes the power mode only for a profile that names one, so without this
 # the PC stayed in power-saver after charging, at a fraction of its speed,
-# and kept it across restarts. Settings > Home still changes the mode by hand.
+# and kept it across restarts. Wild OS's powerdevil only lets this replace
+# power-saver, and not at all on a PC without a battery, so a mode picked by
+# hand in Settings or the taskbar stays (#356).
 [AC][Performance]
 PowerProfile=balanced
 
