@@ -1,0 +1,17 @@
+[Unit]
+Description=Set up Easy Anti-Cheat for the first Prism OS account
+ConditionPathExists=/etc/wildos/prism-eac-pending
+ConditionPathExists=!/run/live/medium
+ConditionPathExists=!/run/initramfs/live
+ConditionKernelCommandLine=!boot=live
+ConditionKernelCommandLine=!rd.live.image
+After=network.target wildos-setup-boot.service
+
+[Service]
+Type=simple
+ExecStart=/usr/libexec/wildos/prism-first-eac
+Restart=on-failure
+RestartSec=2min
+
+[Install]
+WantedBy=multi-user.target

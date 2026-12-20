@@ -1,4 +1,4 @@
-// Notices a game launcher (Steam, Heroic, Lutris) being installed and asks
+// Notices a game launcher (Heroic, Lutris) being installed and asks
 // the session's system dialogs (wildos-system-dialogs, ShowGameReady) to
 // offer what games need that Wild OS keeps off: Steam and 32-bit apps, and
 // anti-cheat support.
@@ -47,12 +47,9 @@ struct Launcher {
     QList<const char *> desktopIds;
 };
 
-// In the order the card names them when several arrive at once. Steam is
-// first because it is the one that needs 32-bit apps for itself. Bottles
-// and ProtonPlus are left out: Bottles is for Windows apps in general, and
-// ProtonPlus only fetches Proton versions for the launchers here.
+// Prism provisions Steam and Easy Anti-Cheat at first boot. Installing or
+// updating either Steam package must never trigger a second setup offer.
 const QList<Launcher> launchers = {
-    {"steam", {"com.valvesoftware.Steam", "steam"}},
     {"heroic", {"com.heroicgameslauncher.hgl", "heroic"}},
     {"lutris", {"net.lutris.Lutris", "lutris"}},
 };

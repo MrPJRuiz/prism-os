@@ -1,3 +1,9 @@
+wildos-helpers (0.1.3+prism1) trixie; urgency=medium
+
+  * Skip the game setup offer for Steam.
+
+ -- Prism OS <updates@sysvoid.com>  Sun, 20 Dec 2026 23:57:00 +0000
+
 wildos-helpers (0.1.3) trixie; urgency=medium
 
   * The game launcher offer keeps watching after an update (#250).

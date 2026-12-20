@@ -1,0 +1,29 @@
+#!/bin/sh
+set -eu
+pending=/etc/wildos/prism-eac-pending
+test -f "$pending" || exit 0
+# Setup can still be creating the first account when networking comes up.
+test ! -e /var/lib/wildos/first-boot-setup || exit 75
+if test ! -e /etc/wildos/32bit || grep -Eq '^(strict|maximum)$' /etc/wildos/protection-level 2>/dev/null; then
+    rm -f "$pending"
+    exit 0
+fi
+
+# Use only local account records. Prism setup adds the first user to sudo.
+# Never infer the account from a writable home directory or assume UID 1000.
+uid=$(awk -F: '
+    NR == FNR {
+        if ($1 == "sudo") {
+            n = split($4, names, ",")
+            for (i = 1; i <= n; i++) admin[names[i]] = 1
+        }
+        next
+    }
+    $1 in admin && $3 >= 1000 && $3 < 60000 { print $3; exit }
+' /etc/group /etc/passwd)
+test -n "$uid" || exit 75
+PKEXEC_UID="$uid" /usr/libexec/wildos/settings-game-ready anticheat || exit 75
+test -x /usr/local/bin/easyanticheat_eos &&
+    test -f /usr/lib/systemd/system/easyanticheat_eos.socket &&
+    test -e "/var/lib/easyanticheat_eos/authorizedusers/$uid" || exit 75
+rm -f "$pending"

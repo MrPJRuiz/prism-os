@@ -13,9 +13,12 @@ trap 'rm -f /run/prism-image-build' EXIT
 test -e /etc/polkit-1/rules.d/50-wildos-gamemode.rules
 test -e /etc/udev/rules.d/60-steam-input.rules
 
-# Only fresh images request automatic setup. Neither marker is a conffile,
+# Only fresh images request automatic setup. These markers are not conffiles,
 # so package upgrades cannot re-arm it after somebody removes Steam.
 test -x /usr/libexec/wildos/settings-steam
 test -x /usr/libexec/wildos/prism-first-steam
+test -x /usr/libexec/wildos/prism-first-eac
+test -x /usr/libexec/wildos/settings-game-ready
+install -Dm644 /dev/null /etc/wildos/prism-eac-pending
 install -Dm644 /dev/null /etc/wildos/prism-steam-pending
 install -Dm644 /dev/null /etc/skel/.config/prism-proton-pending

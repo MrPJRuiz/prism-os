@@ -7,6 +7,10 @@ helper=/usr/libexec/wildos/settings-32bit
 install -Dm755 /src/packages/wildos-settings/data/settings-32bit "$helper"
 anti=/usr/libexec/wildos/settings-anticheat
 install -Dm755 /src/packages/wildos-settings/data/settings-anticheat "$anti"
+for script in wildos-settings/data/settings-steam wildos-settings/data/settings-game-ready \
+              wildos-proton/data/prism-first-steam wildos-proton/data/prism-first-eac; do
+    install -Dm755 "/src/packages/$script" "/usr/libexec/wildos/${script##*/}"
+done
 if "$anti" image-defaults; then exit 1; fi
 mkdir -p /etc/wildos /etc/sysctl.d /usr/share/wildos/{steam-devices,gamemode}
 touch /usr/share/wildos/steam-devices/60-steam-input.rules
@@ -22,10 +26,12 @@ for mode in strict maximum; do
     bash -euo pipefail "$hook"
     test ! -e /etc/default/grub.d/90_wildos_anticheat.cfg
     test ! -e /etc/wildos/32bit
+    test ! -e /etc/wildos/prism-eac-pending
     if "$helper" on; then exit 1; fi
 done
 echo standard >/etc/wildos/protection-level
 bash -euo pipefail "$hook"
+test -f /etc/wildos/prism-eac-pending
 test ! -e /run/prism-image-build
 GRUB_CMDLINE_LINUX='quiet intel_iommu=on,igfx_off'
 GRUB_CMDLINE_LINUX_DEFAULT=''

@@ -1,3 +1,10 @@
+wildos-proton (0.1.7+prism7) trixie; urgency=medium
+
+  * Set up Epic's Easy Anti-Cheat service for the first local administrator
+    on new gaming installations, independently of Steam and Proton.
+
+ -- Prism OS <updates@sysvoid.com>  Sun, 20 Dec 2026 23:57:00 +0000
+
 wildos-proton (0.1.7+prism6) trixie; urgency=medium
 
   * Add Valve's launcher to the user's desktop during first-login setup.
