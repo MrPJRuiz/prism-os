@@ -13,6 +13,9 @@
 // Wi-Fi networks with a password of their own are given one private
 // hardware address each in the same way, once (stampAddresses), in place of
 // a new one on every connect that their router runs out of addresses for.
+// With /etc/wildos/wifi-new-address (Advanced network settings' "Use a new
+// private address every time I connect") they go back to a new one every
+// time, and switching it off gives them one each again.
 //
 // Settings > Privacy and security > Advanced protection's Encrypted DNS
 // (dns, dns_strict and dns_provider in /etc/wildos/advanced-protection).
@@ -93,6 +96,10 @@ const QString stateFile = QStringLiteral("/run/wildos/kill-switch");
 const QString armedFile = QStringLiteral("/run/wildos/kill-switch.armed");
 const QString defaultedFile = QStringLiteral("/var/lib/wildos/network-dns-defaulted");
 const QString addressedFile = QStringLiteral("/var/lib/wildos/network-address-defaulted");
+// Which way addressedFile's profiles were left: "new" when wifiNewFile
+// existed, else (or missing, as before the switch) one address each.
+const QString addressModeFile = QStringLiteral("/var/lib/wildos/network-address-mode");
+const QString wifiNewFile = QStringLiteral("/etc/wildos/wifi-new-address");
 const QString heldFile = QStringLiteral("/var/lib/wildos/network-dns-held");
 const QString advancedFile = QStringLiteral("/etc/wildos/advanced-protection");
 const QString table = QStringLiteral("wildos_kill_switch");
@@ -227,6 +234,7 @@ public:
         for (const QString &uuid : readLines(addressedFile)) {
             m_addressed.insert(uuid.trimmed());
         }
+        m_addressNew = readLines(addressModeFile).value(0).trimmed() == QLatin1String("new");
         for (const QString &line : readLines(heldFile)) {
             const QStringList parts = line.split(QLatin1Char(' '), Qt::SkipEmptyParts);
             if (parts.size() == 2) {
@@ -422,14 +430,26 @@ private:
     }
 
     // Wi-Fi networks with a password of their own get one private address
-    // each (NetShared::keepsOneAddress), once per profile like the DNS
-    // default, so a choice made in Settings afterwards stays. Only while the
+    // each (NetShared::keepsOneAddress), or with wifiNewFile a new one every
+    // time. Each profile is looked at once per choice, so a choice made for
+    // one network in Settings afterwards stays; flipping the switch looks at
+    // them all again. Only profiles still on what Wild OS gives (nothing set,
+    // or stable-ssid) are changed: one switched off, or set to anything
+    // else by hand, is left alone. Only while the
     // network is not in use: NetworkManager cannot change the address of a
     // connection that is up, and the reapply that brings in new DNS servers
     // would fail on it. The address is used from the next time it joins.
     void stampAddresses(const QHash<QString, QPair<QString, QString>> &all)
     {
-        const int before = m_addressed.size();
+        const bool wantNew = QFile::exists(wifiNewFile);
+        bool dirty = false;
+        if (wantNew != m_addressNew) {
+            m_addressNew = wantNew;
+            m_addressed.clear();
+            writeFile(addressModeFile, wantNew ? QStringLiteral("new\n") : QStringLiteral("one\n"));
+            dirty = true;
+        }
+        const QString want = wantNew ? QString() : QStringLiteral("stable-ssid");
         for (auto it = all.cbegin(); it != all.cend(); ++it) {
             const QString &uuid = it.key();
             if (it.value().first != wifiType || m_addressed.contains(uuid)) {
@@ -447,15 +467,15 @@ private:
                 continue;
             }
             m_addressed.insert(uuid);
-            // Empty means the default, a new address every time; anything
-            // else was chosen in Settings or by hand.
-            if (!p.value(wifiType).value(QStringLiteral("assigned-mac-address")).toString().isEmpty() || !NetShared::keepsOneAddress(p)) {
+            dirty = true;
+            const QString assigned = p.value(wifiType).value(QStringLiteral("assigned-mac-address")).toString();
+            if (assigned == want || (!assigned.isEmpty() && assigned != QLatin1String("stable-ssid")) || !NetShared::keepsOneAddress(p)) {
                 continue;
             }
-            nmcli({QStringLiteral("connection"), QStringLiteral("modify"), uuid, QStringLiteral("802-11-wireless.cloned-mac-address"),
-                   QStringLiteral("stable-ssid")});
+            // An empty value is the default, a new address every time.
+            nmcli({QStringLiteral("connection"), QStringLiteral("modify"), uuid, QStringLiteral("802-11-wireless.cloned-mac-address"), want});
         }
-        if (m_addressed.size() != before) {
+        if (dirty) {
             QStringList lines(m_addressed.cbegin(), m_addressed.cend());
             lines.sort();
             writeFile(addressedFile, lines.join(QLatin1Char('\n')) + QLatin1Char('\n'));
@@ -920,6 +940,7 @@ private:
     QHash<QString, QString> m_pathToUuid;
     QSet<QString> m_defaulted;
     QSet<QString> m_addressed;
+    bool m_addressNew = false;
     QSet<QString> m_reapply;
     // Profiles Encrypted DNS's strict or off choice changed: uuid to what
     // they had, "default" or "automatic".

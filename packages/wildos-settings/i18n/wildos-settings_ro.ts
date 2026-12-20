@@ -11703,6 +11703,14 @@
             <source>For example 192.168.1.1</source>
             <translation>De exemplu 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>Folosește o adresă privată nouă de fiecare dată când mă conectez</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>Pentru toate rețelele Wi-Fi. Unele routere de acasă rămân fără adrese când aceasta este activată.</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11944,6 +11952,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>Activați-l din comutatorul lui oricând doriți să îl folosiți.</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>Alegerea adresei private nu a fost modificată</translation>
         </message>
     </context>
     <context>

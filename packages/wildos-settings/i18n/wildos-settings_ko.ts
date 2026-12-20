@@ -11687,6 +11687,14 @@
             <source>For example 192.168.1.1</source>
             <translation>예: 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>연결할 때마다 새 개인 주소 사용</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>모든 Wi-Fi 네트워크에 적용됩니다. 이 기능을 켜면 일부 가정용 공유기의 주소가 부족해집니다.</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11928,6 +11936,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>사용하려면 스위치로 켜세요.</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>개인 주소 설정이 변경되지 않았습니다</translation>
         </message>
     </context>
     <context>

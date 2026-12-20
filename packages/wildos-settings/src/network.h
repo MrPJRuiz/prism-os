@@ -42,16 +42,20 @@ class NetworkSettings : public QObject
     // address, prefix, gateway, manual, dns, dnsServers, dnsCustom,
     // dnsEncrypted, privateAddress, privateKept (the private address is the
     // same every time, or would be once switched on), oneAddress (Wi-Fi
-    // that keeps one private address), metered, speed (kbit/s), frequency
+    // that keeps one private address), passwordWifi (Wi-Fi with a password
+    // of its own, which would keep one if wifiNewAddress were off), metered, speed (kbit/s), frequency
     // (MHz), ipv6 (list), mac, permanentMac, interface.
     Q_PROPERTY(QVariantMap current READ current NOTIFY currentChanged)
     Q_PROPERTY(bool killSwitch READ killSwitch NOTIFY killSwitchChanged)
+    // Every Wi-Fi network gets a new private address every time it
+    // connects, rather than one each for networks with a password.
+    Q_PROPERTY(bool wifiNewAddress READ wifiNewAddress NOTIFY wifiNewAddressChanged)
     // "" (off or nothing to guard), "protecting", "blocking" (a VPN dropped
     // and the internet is held back) or "mullvad" (the Mullvad app's own
     // tunnel is up and its kill switch is in charge).
     Q_PROPERTY(QString killSwitchState READ killSwitchState NOTIFY killSwitchChanged)
     // What is being changed right now: "dns", "address", "private",
-    // "metered", "killswitch", "import", "vpn:<uuid>", "forget:<uuid>".
+    // "metered", "killswitch", "wifinew", "import", "vpn:<uuid>", "forget:<uuid>".
     Q_PROPERTY(QString busy READ busy NOTIFY busyChanged)
     // {mode ("off", "automatic", "script", "manual"), host, port, script}
     Q_PROPERTY(QVariantMap proxy READ proxy NOTIFY proxyChanged)
@@ -63,6 +67,7 @@ public:
     QVariantList savedWifi() const { return m_savedWifi; }
     QVariantMap current() const { return m_current; }
     bool killSwitch() const { return m_killSwitch; }
+    bool wifiNewAddress() const { return m_wifiNewAddress; }
     QString killSwitchState() const { return m_killSwitchState; }
     QString busy() const { return m_busy; }
     QVariantMap proxy() const { return m_proxy; }
@@ -77,6 +82,7 @@ public:
     // A sentence saying what is wrong with typed WireGuard details, or "".
     Q_INVOKABLE QString checkWireGuard(const QVariantMap &details) const;
     Q_INVOKABLE void setKillSwitch(bool on);
+    Q_INVOKABLE void setWifiNewAddress(bool on);
 
     Q_INVOKABLE void forget(const QString &uuid);
 
@@ -100,6 +106,7 @@ Q_SIGNALS:
     void savedWifiChanged();
     void currentChanged();
     void killSwitchChanged();
+    void wifiNewAddressChanged();
     void busyChanged();
     void proxyChanged();
     void done(const QString &title, const QString &message);
@@ -128,6 +135,7 @@ private:
     QVariantMap m_current;
     QVariantMap m_proxy;
     bool m_killSwitch = false;
+    bool m_wifiNewAddress = false;
     QString m_killSwitchState;
     QString m_busy;
     QTimer *m_refreshTimer = nullptr;

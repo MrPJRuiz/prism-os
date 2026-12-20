@@ -38,6 +38,7 @@ namespace
 {
 const QString killSwitchFile = QStringLiteral("/etc/wildos/vpn-kill-switch");
 const QString killSwitchStateFile = QStringLiteral("/run/wildos/kill-switch");
+const QString wifiNewFile = QStringLiteral("/etc/wildos/wifi-new-address");
 const QString networkHelper = QStringLiteral("/usr/libexec/wildos/settings-network");
 
 const QString wifiType = QStringLiteral("802-11-wireless");
@@ -196,6 +197,11 @@ void NetworkSettings::refresh()
     const bool killSwitch = m_killSwitch;
     const QString killSwitchState = m_killSwitchState;
     readKillSwitch();
+    const bool wifiNew = QFile::exists(wifiNewFile);
+    if (wifiNew != m_wifiNewAddress) {
+        m_wifiNewAddress = wifiNew;
+        Q_EMIT wifiNewAddressChanged();
+    }
 
     const auto active = NetworkManager::activeConnections();
     QHash<QString, NetworkManager::ActiveConnection::Ptr> activeByUuid;
@@ -398,13 +404,16 @@ QVariantMap NetworkSettings::readCurrent()
     // a new random address every time it connects, as GrapheneOS does, and
     // Ethernet an address of its own for each network. wildos-network gives
     // Wi-Fi with a password of its own one address for good (stable-ssid,
-    // NetShared::keepsOneAddress) once it has disconnected.
+    // NetShared::keepsOneAddress) once it has disconnected, unless every
+    // network is to get a new one every time (wifiNewFile).
     const QString assigned = str(p.value(wifi ? wifiType : wiredType), "assigned-mac-address");
     const bool kept = assigned == QLatin1String("stable") || assigned == QLatin1String("stable-ssid");
     const bool isPrivate = kept || assigned == QLatin1String("random") || assigned.isEmpty();
-    const bool oneAddress = wifi && NetShared::keepsOneAddress(p);
+    const bool passwordWifi = wifi && NetShared::keepsOneAddress(p);
+    const bool oneAddress = passwordWifi && !m_wifiNewAddress;
     current.insert(QStringLiteral("privateAddress"), isPrivate);
     current.insert(QStringLiteral("oneAddress"), oneAddress);
+    current.insert(QStringLiteral("passwordWifi"), passwordWifi);
     // Switched off, what switching it on would give.
     current.insert(QStringLiteral("privateKept"), isPrivate ? kept || (!wifi && assigned.isEmpty()) : !wifi || oneAddress);
 
@@ -609,7 +618,13 @@ void NetworkSettings::setPrivateAddress(bool on)
     const bool kept = !wifi || m_current.value(QStringLiteral("oneAddress")).toBool();
     m_current.insert(QStringLiteral("privateAddress"), on);
     m_current.insert(QStringLiteral("privateKept"), kept);
-    const QString private_ = !wifi ? QStringLiteral("stable") : kept ? QStringLiteral("stable-ssid") : QStringLiteral("random");
+    QString private_ = !wifi ? QStringLiteral("stable") : kept ? QStringLiteral("stable-ssid") : QStringLiteral("random");
+    // A network with a password, while every network gets a new address
+    // every time, goes back to the default (empty) rather than a fixed
+    // "random", so turning that switch off gives it one address again.
+    if (wifi && !kept && m_current.value(QStringLiteral("passwordWifi")).toBool()) {
+        private_.clear();
+    }
     modifyCurrent(QStringLiteral("private"), {key, on ? private_ : off}, true, tr("The hardware address was not changed"));
 }
 
@@ -692,6 +707,31 @@ void NetworkSettings::setKillSwitch(bool on)
         QTimer::singleShot(1500, this, &NetworkSettings::refresh);
     });
     process->start(QStringLiteral("pkexec"), {networkHelper, QStringLiteral("kill-switch"), on ? QStringLiteral("on") : QStringLiteral("off")});
+}
+
+// wildos-network changes the saved networks still on the default as each
+// one is not in use, so the network in use moves over the next time it
+// joins rather than dropping now.
+void NetworkSettings::setWifiNewAddress(bool on)
+{
+    if (!m_busy.isEmpty() || on == m_wifiNewAddress) {
+        Q_EMIT wifiNewAddressChanged();
+        return;
+    }
+    setBusy(QStringLiteral("wifinew"));
+    auto process = new QProcess(this);
+    connect(process, &QProcess::finished, this, [this, process](int code) {
+        process->deleteLater();
+        setBusy(QString());
+        if (code == 126 || code == 127) {
+            Q_EMIT failed(tr("The private address choice was not changed"), tr("The password was not given."));
+        } else if (code != 0) {
+            Q_EMIT failed(tr("The private address choice was not changed"), tr("Wild OS could not change it. Try again."));
+        }
+        Q_EMIT wifiNewAddressChanged();
+        refresh();
+    });
+    process->start(QStringLiteral("pkexec"), {networkHelper, QStringLiteral("wifi-new-address"), on ? QStringLiteral("on") : QStringLiteral("off")});
 }
 
 QString NetworkSettings::checkWireGuard(const QVariantMap &details) const

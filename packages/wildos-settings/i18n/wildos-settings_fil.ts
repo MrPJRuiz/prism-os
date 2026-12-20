@@ -11695,6 +11695,14 @@
             <source>For example 192.168.1.1</source>
             <translation>Halimbawa 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>Gumamit ng bagong pribadong address tuwing kumokonekta ako</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>Para sa bawat Wi-Fi network. Nauubusan ng address ang ilang router sa bahay kapag naka-on ito.</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11936,6 +11944,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>I-on ito gamit ang switch nito kapag gusto mo itong gamitin.</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>Hindi binago ang pagpili ng pribadong address</translation>
         </message>
     </context>
     <context>

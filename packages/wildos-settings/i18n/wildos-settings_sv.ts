@@ -11695,6 +11695,14 @@
             <source>For example 192.168.1.1</source>
             <translation>Till exempel 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>Använd en ny privat adress varje gång jag ansluter</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>För alla Wi-Fi-nätverk. Vissa hemroutrar får slut på adresser när det här är på.</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11936,6 +11944,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>Aktivera det med dess brytare när du vill använda det.</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>Valet av privat adress ändrades inte</translation>
         </message>
     </context>
     <context>

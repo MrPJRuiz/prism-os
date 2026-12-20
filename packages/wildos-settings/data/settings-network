@@ -6,6 +6,12 @@
 #   kill-switch on    Block the internet whenever a VPN that was connected
 #                     drops, until it reconnects or is switched off.
 #   kill-switch off   Stop blocking.
+#   wifi-new-address on|off
+#                     Every Wi-Fi network gets a new private hardware
+#                     address every time it connects, or (off, the default)
+#                     networks with a password of their own keep one each.
+#                     wildos-network watches /etc/wildos/wifi-new-address
+#                     and changes the saved networks still on the default.
 #
 # The same switch is Advanced protection's "Block everything unless the VPN
 # is on", so the choice goes into its store and its vpn_only hook writes
@@ -17,8 +23,15 @@ case "${1:-} ${2:-}" in
     "kill-switch on" | "kill-switch off")
         exec /usr/libexec/wildos/settings-advanced set vpn_only "$2"
         ;;
+    "wifi-new-address on")
+        mkdir -p /etc/wildos
+        echo on > /etc/wildos/wifi-new-address
+        ;;
+    "wifi-new-address off")
+        rm -f /etc/wildos/wifi-new-address
+        ;;
     *)
-        echo "usage: settings-network kill-switch on|off" >&2
+        echo "usage: settings-network kill-switch on|off | wifi-new-address on|off" >&2
         exit 2
         ;;
 esac

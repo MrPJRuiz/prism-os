@@ -11687,6 +11687,14 @@
             <source>For example 192.168.1.1</source>
             <translation>Örneğin 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>Her bağlandığımda yeni bir özel adres kullan</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>Tüm Wi-Fi ağları için. Bu açıkken bazı ev modemlerinin adresleri tükenir.</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11928,6 +11936,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>Kullanmak istediğinizde anahtarıyla açın.</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>Özel adres seçimi değiştirilmedi</translation>
         </message>
     </context>
     <context>

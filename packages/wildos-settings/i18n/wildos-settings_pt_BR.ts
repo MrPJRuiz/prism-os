@@ -11695,6 +11695,14 @@
             <source>For example 192.168.1.1</source>
             <translation>Por exemplo, 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>Usar um novo endereço privado sempre que eu me conectar</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>Para todas as redes Wi-Fi. Alguns roteadores domésticos ficam sem endereços com isso ativado.</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11936,6 +11944,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>Ative-a com o botão dela sempre que quiser usá-la.</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>A escolha de endereço privado não foi alterada</translation>
         </message>
     </context>
     <context>

@@ -11687,6 +11687,14 @@
             <source>For example 192.168.1.1</source>
             <translation>例: 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>接続するたびに新しいプライベート アドレスを使う</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>すべての Wi-Fi ネットワークが対象です。オンにすると、家庭用ルーターによってはアドレスが足りなくなります。</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11928,6 +11936,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>使いたいときに、スイッチでオンにしてください。</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>プライベート アドレスの設定は変更されませんでした</translation>
         </message>
     </context>
     <context>

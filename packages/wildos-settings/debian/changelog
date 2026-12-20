@@ -1,3 +1,12 @@
+wildos-settings (0.1.289) trixie; urgency=medium
+
+  * Advanced network settings can give Wi-Fi a new private address every
+    time it connects again, for every network, for anyone who prefers that
+    over one address per home network. Off by default, since some home
+    routers run out of addresses with it on.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 20 Dec 2026 21:13:15 +0000
+
 wildos-settings (0.1.288) trixie; urgency=medium
 
   * The NVIDIA driver page's Secure Boot steps, the note about Debian's

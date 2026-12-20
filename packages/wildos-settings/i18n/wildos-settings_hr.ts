@@ -11703,6 +11703,14 @@
             <source>For example 192.168.1.1</source>
             <translation>Na primjer 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>Koristi novu privatnu adresu pri svakom povezivanju</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>Za svaku Wi-Fi mrežu. Nekim kućnim usmjerivačima ponestane adresa kad je ovo uključeno.</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11944,6 +11952,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>Uključite je njezinim prekidačem kad god je želite koristiti.</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>Odabir privatne adrese nije promijenjen</translation>
         </message>
     </context>
     <context>

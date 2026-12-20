@@ -11687,6 +11687,14 @@
             <source>For example 192.168.1.1</source>
             <translation>Contohnya 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>Gunakan alamat peribadi baharu setiap kali saya menyambung</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>Untuk setiap rangkaian Wi-Fi. Sesetengah penghala rumah kehabisan alamat apabila ini dihidupkan.</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11928,6 +11936,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>Hidupkan dengan suisnya bila-bila masa anda mahu menggunakannya.</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>Pilihan alamat peribadi tidak diubah</translation>
         </message>
     </context>
     <context>

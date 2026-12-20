@@ -11687,6 +11687,14 @@
             <source>For example 192.168.1.1</source>
             <translation>例如 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>每次连接时使用新的私有地址</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>适用于所有 Wi-Fi 网络。开启后，部分家用路由器会出现地址不够用的情况。</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11928,6 +11936,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>需要使用时，用其开关将其打开。</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>私有地址设置未更改</translation>
         </message>
     </context>
     <context>

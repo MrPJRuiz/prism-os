@@ -11703,6 +11703,14 @@
             <source>For example 192.168.1.1</source>
             <translation>Napríklad 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>Pri každom pripojení použiť novú súkromnú adresu</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>Pre všetky siete Wi-Fi. Niektorým domácim smerovačom sa pri zapnutí minú adresy.</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11944,6 +11952,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>Zapnite ho prepínačom, kedykoľvek ho chcete použiť.</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>Voľba súkromnej adresy sa nezmenila</translation>
         </message>
     </context>
     <context>

@@ -11687,6 +11687,14 @@
             <source>For example 192.168.1.1</source>
             <translation>เช่น 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>ใช้ที่อยู่ส่วนตัวใหม่ทุกครั้งที่เชื่อมต่อ</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>สำหรับเครือข่าย Wi-Fi ทุกเครือข่าย เราเตอร์ในบ้านบางรุ่นจะมีที่อยู่ไม่พอเมื่อเปิดตัวเลือกนี้</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11928,6 +11936,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>เปิดด้วยสวิตช์เมื่อใดก็ตามที่ต้องการใช้</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>ไม่ได้เปลี่ยนตัวเลือกที่อยู่ส่วนตัว</translation>
         </message>
     </context>
     <context>

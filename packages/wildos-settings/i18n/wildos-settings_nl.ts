@@ -11695,6 +11695,14 @@
             <source>For example 192.168.1.1</source>
             <translation>Bijvoorbeeld 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>Elke keer dat ik verbinding maak een nieuw privéadres gebruiken</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>Voor elk Wi-Fi-netwerk. Sommige thuisrouters raken hiermee door hun adressen heen.</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11936,6 +11944,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>Schakel het in met de schakelaar wanneer je het wilt gebruiken.</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>De keuze voor het privéadres is niet gewijzigd</translation>
         </message>
     </context>
     <context>

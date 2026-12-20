@@ -11695,6 +11695,14 @@
             <source>For example 192.168.1.1</source>
             <translation>ఉదాహరణకు 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>కనెక్ట్ అయిన ప్రతిసారీ కొత్త ప్రైవేట్ చిరునామాను ఉపయోగించు</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>ప్రతి Wi-Fi నెట్‌వర్క్‌కు. ఇది ఆన్‌లో ఉన్నప్పుడు కొన్ని ఇంటి రౌటర్లకు చిరునామాలు అయిపోతాయి.</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11936,6 +11944,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>మీరు దీన్ని ఉపయోగించాలనుకున్నప్పుడల్లా దాని స్విచ్‌తో ఆన్ చేయండి.</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>ప్రైవేట్ చిరునామా ఎంపిక మార్చబడలేదు</translation>
         </message>
     </context>
     <context>

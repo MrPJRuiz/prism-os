@@ -11695,6 +11695,14 @@
             <source>For example 192.168.1.1</source>
             <translation>उदाहरण के लिए 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>हर बार कनेक्ट करने पर नया निजी पता इस्तेमाल करें</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>हर Wi-Fi नेटवर्क के लिए। इसे चालू रखने पर कुछ घरेलू राउटर के पते खत्म हो जाते हैं।</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11936,6 +11944,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>जब भी इसे उपयोग करना चाहें, इसके स्विच से चालू करें।</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>निजी पते का विकल्प नहीं बदला गया</translation>
         </message>
     </context>
     <context>

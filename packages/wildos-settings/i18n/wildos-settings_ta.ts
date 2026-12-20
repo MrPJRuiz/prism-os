@@ -11695,6 +11695,14 @@
             <source>For example 192.168.1.1</source>
             <translation>எ.கா. 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>ஒவ்வொரு முறை இணைக்கும்போதும் புதிய தனிப்பட்ட முகவரியைப் பயன்படுத்து</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>ஒவ்வொரு Wi-Fi நெட்வொர்க்குக்கும். இது இயக்கத்தில் இருக்கும்போது சில வீட்டு ரூட்டர்களில் முகவரிகள் தீர்ந்துவிடும்.</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11936,6 +11944,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>பயன்படுத்த விரும்பும்போது அதன் சுவிட்சால் இயக்கவும்.</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>தனிப்பட்ட முகவரித் தேர்வு மாற்றப்படவில்லை</translation>
         </message>
     </context>
     <context>

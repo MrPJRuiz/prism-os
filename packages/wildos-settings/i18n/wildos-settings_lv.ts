@@ -11703,6 +11703,14 @@
             <source>For example 192.168.1.1</source>
             <translation>Piemēram, 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>Katru reizi, kad pievienojos, izmantot jaunu privāto adresi</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>Visiem Wi-Fi tīkliem. Dažiem mājas maršrutētājiem, kad tas ir ieslēgts, beidzas adreses.</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11944,6 +11952,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>Ieslēdziet to ar tā slēdzi, kad vien vēlaties to izmantot.</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>Privātās adreses izvēle netika mainīta</translation>
         </message>
     </context>
     <context>

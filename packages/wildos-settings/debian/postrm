@@ -40,6 +40,7 @@ fi
 
 if [ "$1" = "purge" ]; then
     rm -f /etc/wildos/vpn-kill-switch /var/lib/wildos/network-dns-defaulted
+    rm -f /etc/wildos/wifi-new-address /var/lib/wildos/network-address-defaulted /var/lib/wildos/network-address-mode
 fi
 
 #DEBHELPER#

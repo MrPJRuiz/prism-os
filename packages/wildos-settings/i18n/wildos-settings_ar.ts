@@ -11727,6 +11727,14 @@
             <source>For example 192.168.1.1</source>
             <translation>مثلًا 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>استخدام عنوان خاص جديد في كل مرة أتصل فيها</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>لكل شبكات Wi-Fi. بعض أجهزة التوجيه المنزلية تنفد منها العناوين عند تشغيل هذا الخيار.</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11968,6 +11976,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>شغّله بمفتاحه كلما أردت استخدامه.</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>لم يتغير اختيار العنوان الخاص</translation>
         </message>
     </context>
     <context>

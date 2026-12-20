@@ -11687,6 +11687,14 @@
             <source>For example 192.168.1.1</source>
             <translation>Például 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>Új privát cím használata minden csatlakozáskor</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>Minden Wi-Fi-hálózatra. Egyes otthoni routereknek elfogynak a címeik, ha ez be van kapcsolva.</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11928,6 +11936,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>Kapcsolja be a kapcsolójával, amikor használni szeretné.</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>A privát cím beállítása nem változott</translation>
         </message>
     </context>
     <context>

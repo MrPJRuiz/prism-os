@@ -11695,6 +11695,14 @@
             <source>For example 192.168.1.1</source>
             <translation>Για παράδειγμα 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>Χρήση νέας ιδιωτικής διεύθυνσης σε κάθε σύνδεση</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>Για κάθε δίκτυο Wi-Fi. Σε ορισμένους οικιακούς δρομολογητές τελειώνουν οι διευθύνσεις όταν είναι ενεργό.</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11936,6 +11944,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>Ενεργοποιήστε το με τον διακόπτη του όποτε θέλετε να το χρησιμοποιήσετε.</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>Η επιλογή ιδιωτικής διεύθυνσης δεν άλλαξε</translation>
         </message>
     </context>
     <context>

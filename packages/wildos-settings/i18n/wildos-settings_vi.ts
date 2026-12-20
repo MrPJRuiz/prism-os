@@ -11687,6 +11687,14 @@
             <source>For example 192.168.1.1</source>
             <translation>Ví dụ 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>Dùng địa chỉ riêng tư mới mỗi lần kết nối</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>Cho mọi mạng Wi-Fi. Một số bộ định tuyến gia đình bị hết địa chỉ khi bật tùy chọn này.</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11928,6 +11936,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>Hãy bật bằng công tắc của nó khi bạn muốn dùng.</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>Lựa chọn địa chỉ riêng tư chưa được thay đổi</translation>
         </message>
     </context>
     <context>

@@ -11703,6 +11703,14 @@
             <source>For example 192.168.1.1</source>
             <translation>Наприклад, 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>Використовувати нову приватну адресу під час кожного підключення</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>Для всіх мереж Wi-Fi. Деяким домашнім роутерам при цьому бракує адрес.</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11944,6 +11952,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>Увімкніть його перемикачем, коли захочете ним скористатися.</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>Вибір приватної адреси не змінено</translation>
         </message>
     </context>
     <context>
