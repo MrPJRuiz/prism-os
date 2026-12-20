@@ -139,6 +139,7 @@ QNetworkProxy aptProxy()
 bool needsRestart(const QStringList &packageIds)
 {
     static const QStringList prefixes = {
+        QStringLiteral("nvidia-driver"), QStringLiteral("nvidia-kernel"), QStringLiteral("libnvidia-"),
         QStringLiteral("linux-image"), QStringLiteral("firmware-"), QStringLiteral("amd64-microcode"), QStringLiteral("intel-microcode"),
         QStringLiteral("systemd"), QStringLiteral("libc6"), QStringLiteral("dbus"), QStringLiteral("dracut"), QStringLiteral("grub"),
         QStringLiteral("plymouth"), QStringLiteral("sddm"), QStringLiteral("kwin"), QStringLiteral("plasma-workspace"),

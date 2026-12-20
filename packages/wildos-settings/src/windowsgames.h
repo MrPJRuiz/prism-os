@@ -25,6 +25,7 @@ class WindowsGames : public QObject
     // Downloading or unpacking: 0 to 100, or -1 when idle.
     Q_PROPERTY(int progress MEMBER m_progress NOTIFY changed)
     Q_PROPERTY(bool unpacking MEMBER m_unpacking NOTIFY changed)
+    Q_PROPERTY(QString updateMessage MEMBER m_updateMessage NOTIFY changed)
     // Chosen, and whether Steam's config says so yet (it waits for Steam to close).
     Q_PROPERTY(bool useByDefault MEMBER m_default NOTIFY changed)
     Q_PROPERTY(bool defaultApplied MEMBER m_defaultApplied NOTIFY changed)
@@ -56,6 +57,7 @@ private:
     bool m_steam = false;
     bool m_steamRunning = false;
     QString m_installed;
+    QString m_updateMessage;
     QString m_pinned;
     int m_sizeMB = 0;
     int m_progress = -1;

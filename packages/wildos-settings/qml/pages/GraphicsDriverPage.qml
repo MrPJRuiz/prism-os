@@ -29,10 +29,19 @@ PageScroll {
     readonly property bool debianFallback: Graphics.nvidiaBuildRefused && Graphics.canUseDebianBuild && page.installed !== "nvidia-own"
     readonly property bool offerDebian: page.installed === "nvidia" || page.debianFallback
         || (!Graphics.canUseNvidiaBuild && Graphics.canUseDebianBuild)
-    // The series of NVIDIA's own build picked: the one installed, else the newest.
-    property string series: Graphics.nvidiaSeries.length > 0 ? Graphics.nvidiaSeries : (Graphics.nvidiaSeriesList[0] || "")
+    readonly property string installedChannel: Graphics.driverChannels.beta
+        && Graphics.nvidiaSeries === Graphics.driverChannels.beta.split(".")[0] ? "beta" : "latest"
+    property string channel: page.installedChannel
+    readonly property string targetVersion: Graphics.driverChannels[page.channel] || ""
+    readonly property bool sameChannel: page.installed === "nvidia-own" && page.channel === page.installedChannel
+    readonly property bool updateAvailable: page.sameChannel && Graphics.newerDriver(page.targetVersion, Graphics.nvidiaVersion)
+    readonly property bool checking: Updates.state === "checking" || Graphics.refreshingChannels
+    readonly property bool updateBusy: page.checking || Updates.state === "installing"
+    property bool requestedCheck: false
+    property string checkMessage: ""
+    onChannelChanged: page.checkMessage = ""
     readonly property bool changing: page.choice !== page.installed
-        || (page.choice === "nvidia-own" && page.series !== Graphics.nvidiaSeries)
+        || (page.choice === "nvidia-own" && page.targetVersion.length > 0 && (!page.sameChannel || page.updateAvailable))
 
     // 550 lacks the explicit sync Xwayland needs (555 and newer), so
     // Minecraft Java and other X11 games flicker, tear or crash in full
@@ -59,13 +68,39 @@ PageScroll {
     }
 
     Connections {
+        target: Updates
+        function onStateChanged() {
+            if (Updates.state === "checking" || Updates.state === "installing")
+                return;
+            if (Updates.state === "error" || Updates.checkFailed || Updates.skippedSources.length > 0) {
+                if (page.requestedCheck)
+                    page.checkMessage = qsTr("The check was incomplete. See Updates for details.");
+                page.requestedCheck = false;
+                return;
+            }
+            if (!Graphics.busy && Graphics.canUseNvidiaBuild)
+                Graphics.refreshChannels();
+        }
+    }
+
+    Connections {
         target: Graphics
+        function onChannelsChecked(success) {
+            if (!page.requestedCheck)
+                return;
+            page.requestedCheck = false;
+            page.checkMessage = !success ? qsTr("Could not read the available NVIDIA releases.")
+                : page.updateAvailable ? qsTr("NVIDIA %1 is available.").arg(page.targetVersion)
+                : Updates.updates.some(item => item.name === "wildos-settings")
+                    ? qsTr("Install the Settings update, then reopen this page to check the latest driver list.")
+                : qsTr("No newer driver is available through Prism OS for this release.");
+        }
         function onChanged() {
             if (!Graphics.busy && Graphics.error.length > 0) {
                 notice.show(qsTr("The driver was not changed"), page.debianFallback && page.installed === "open"
                     ? qsTr("%1 Debian's build of NVIDIA's driver is below to try instead.").arg(Graphics.error) : Graphics.error, true);
                 page.choice = page.installed;
-                page.series = Graphics.nvidiaSeries.length > 0 ? Graphics.nvidiaSeries : (Graphics.nvidiaSeriesList[0] || "");
+                page.channel = page.installedChannel;
             }
         }
     }
@@ -159,7 +194,9 @@ PageScroll {
             UI.SettingRow {
                 iconName: "chip"
                 title: Graphics.nvidiaName
-                description: Graphics.driverInUse === "nvidia" && Graphics.nvidiaVersion.length > 0
+                description: Graphics.restartNeeded && Graphics.nvidiaVersion.length > 0
+                    ? qsTr("NVIDIA %1 is installed. Restart to start using it.").arg(Graphics.nvidiaVersion)
+                    : Graphics.driverInUse === "nvidia" && Graphics.nvidiaVersion.length > 0
                     ? (Graphics.nvidiaBuild === "nvidia" ? qsTr("Using NVIDIA's driver %1, built by NVIDIA").arg(Graphics.nvidiaVersion)
                        : qsTr("Using NVIDIA's driver %1, built by Debian").arg(Graphics.nvidiaVersion))
                     : Graphics.driverInUse === "nvidia" ? qsTr("Using NVIDIA's driver")
@@ -195,7 +232,7 @@ PageScroll {
             title: qsTr("NVIDIA's driver, built by NVIDIA")
             note: Graphics.canUseNvidiaBuild ? qsTr("Recommended") : ""
             description: Graphics.canUseNvidiaBuild
-                ? qsTr("NVIDIA's drivers, straight from NVIDIA. Choose the version below: only the ones that support this card are listed. Updates within it come with Prism OS's.")
+                ? qsTr("Choose a release for this graphics card below. Latest is recommended for games.")
                 : qsTr("None of the versions Prism OS offers support this card, so it can't use it.")
             showIndicator: true
             checkable: false
@@ -214,19 +251,46 @@ PageScroll {
                 UI.SettingRow {
                     id: versionRow
                     iconName: "chip"
-                    title: qsTr("Version")
-                    description: qsTr("The newest is best for recent games and cards. An older one is there if a game or app misbehaves with it.")
+                    title: qsTr("Driver release")
+                    description: page.channel === "beta"
+                        ? qsTr("NVIDIA %1 is a Vulkan developer beta. Some games may crash or run slower. Choose Latest to switch back.").arg(page.targetVersion)
+                        : page.targetVersion.includes(".")
+                            ? qsTr("NVIDIA %1 is the latest stable release available for this card.").arg(page.targetVersion)
+                            : qsTr("Installs the newest compatible stable driver in the %1 series.").arg(page.targetVersion)
 
                     UI.ComboBox {
                         anchors.verticalCenter: parent.verticalCenter
                         Accessible.name: versionRow.title
-                        enabled: !Graphics.busy
-                        model: Graphics.nvidiaSeriesList.map((v, i) => ({
-                            value: v,
-                            text: i === 0 ? qsTr("%1 (newest)").arg(v) : v
-                        }))
-                        currentIndex: model.findIndex(o => o.value === page.series)
-                        onActivated: index => page.series = model[index].value
+                        enabled: !Graphics.busy && !page.updateBusy
+                        model: Graphics.driverChannels.beta
+                            ? [{value: "latest", text: qsTr("Latest")}, {value: "beta", text: qsTr("Beta")}]
+                            : [{value: "latest", text: qsTr("Latest")}]
+                        currentIndex: page.channel === "beta" ? 1 : 0
+                        onActivated: index => page.channel = model[index].value
+                    }
+                }
+
+                UI.SettingRow {
+                    visible: page.sameChannel && !Graphics.restartNeeded && !Graphics.busy
+                    title: qsTr("Driver updates")
+                    description: page.checking ? qsTr("Checking for updates…")
+                        : page.checkMessage || (page.updateAvailable
+                            ? qsTr("NVIDIA %1 is available.").arg(page.targetVersion)
+                            : page.channel === "beta" ? qsTr("New beta versions come with Prism OS updates.")
+                            : qsTr("Check Prism OS and NVIDIA’s package repository for a newer stable driver."))
+                    UI.Button {
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: qsTr("Check for updates")
+                        enabled: Updates.available && !page.updateBusy
+                        onClicked: {
+                            page.checkMessage = "";
+                            page.requestedCheck = true;
+                            Updates.check();
+                            if (page.requestedCheck && !page.checking) {
+                                page.requestedCheck = false;
+                                page.checkMessage = qsTr("Check whether updates are paused in Settings.");
+                            }
+                        }
                     }
                 }
             }
@@ -258,12 +322,13 @@ PageScroll {
 
         UI.Button {
             visible: page.changing && !Graphics.busy
+            enabled: !page.updateBusy
             text: page.choice === "open" ? qsTr("Go back to the open driver")
-                : page.choice === "nvidia-own" && page.installed === "nvidia-own" ? qsTr("Change to version %1").arg(page.series)
-                : page.choice === "nvidia-own" && page.installed === "nvidia" ? qsTr("Switch to NVIDIA's own build, version %1").arg(page.series)
-                : page.choice === "nvidia-own" ? qsTr("Install NVIDIA's driver, version %1").arg(page.series)
+                : page.choice === "nvidia-own" && page.updateAvailable ? qsTr("Update to NVIDIA %1").arg(page.targetVersion)
+                : page.choice === "nvidia-own" && page.channel === "beta" ? qsTr("Install NVIDIA Beta %1").arg(page.targetVersion)
+                : page.choice === "nvidia-own" ? qsTr("Install NVIDIA %1").arg(page.targetVersion)
                 : qsTr("Install Debian's NVIDIA driver")
-            onClicked: Graphics.useDriver(page.choice, page.choice === "nvidia-own" ? page.series : "")
+            onClicked: Graphics.useDriver(page.choice, page.choice === "nvidia-own" ? page.channel : "")
         }
     }
 

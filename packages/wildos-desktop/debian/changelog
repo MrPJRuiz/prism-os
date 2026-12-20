@@ -1,3 +1,10 @@
+wildos-desktop (0.1.76+prism1) trixie; urgency=medium
+
+  * Skip loading NVIDIA settings at login until a profile has been saved
+    and the NVIDIA device is present.
+
+ -- Prism OS <updates@sysvoid.com>  Sun, 20 Dec 2026 20:40:00 +0000
+
 wildos-desktop (0.1.76) trixie; urgency=medium
 
   * Speakers picked in Settings stay the default when the PC's sound card

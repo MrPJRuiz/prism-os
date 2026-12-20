@@ -99,6 +99,8 @@ void WindowsGames::install()
     if (m_installer) {
         return;
     }
+    const bool updating = !m_installed.isEmpty();
+    m_updateMessage = updating ? tr("Checking for updates…") : QString();
     m_progress = 0;
     m_unpacking = false;
     Q_EMIT changed();
@@ -109,6 +111,7 @@ void WindowsGames::install()
             if (line == QLatin1String("progress unpack")) {
                 m_unpacking = true;
             } else if (line.startsWith(QLatin1String("progress "))) {
+                m_updateMessage.clear();
                 bool ok = false;
                 const int value = line.mid(9).toInt(&ok);
                 if (ok) {
@@ -118,21 +121,29 @@ void WindowsGames::install()
             Q_EMIT changed();
         }
     });
-    connect(m_installer, &QProcess::finished, this, [this](int code) {
+    connect(m_installer, &QProcess::finished, this, [this, updating](int code) {
         m_installer->deleteLater();
         m_installer = nullptr;
         m_progress = -1;
         m_unpacking = false;
-        if (code == 3) {
+        if (updating && code == 0) {
+            m_updateMessage = m_updateMessage.isEmpty() ? tr("Update installed.") : tr("You're up to date.");
+        } else {
+            m_updateMessage.clear();
+        }
+        if (code == 7) {
+            Q_EMIT failed(tr("An update is available. Exit Steam and check again to install it."));
+        } else if (code == 3) {
             Q_EMIT failed(tr("Install Steam from the Store and open it once first."));
         } else if (code == 5) {
             Q_EMIT failed(tr("The download did not match what Prism OS expects, so it was not used. Try again later."));
         } else if (code != 0) {
             Q_EMIT failed(tr("Prism OS Proton could not be downloaded. Check you're online and try again."));
         }
+        Q_EMIT changed();
         refresh();
     });
-    m_installer->start(protonTool, {QStringLiteral("install")});
+    m_installer->start(protonTool, {updating ? QStringLiteral("update") : QStringLiteral("install")});
 }
 
 void WindowsGames::setUseByDefault(bool on)

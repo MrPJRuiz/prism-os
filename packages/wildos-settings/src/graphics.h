@@ -36,9 +36,9 @@ class Graphics : public QObject
     // The driver's version as installed ("620.70.10"), or empty.
     Q_PROPERTY(QString nvidiaVersion READ nvidiaVersion NOTIFY changed)
     // Some series of NVIDIA's own build on offer drives this card.
-    Q_PROPERTY(bool canUseNvidiaBuild READ canUseNvidiaBuild CONSTANT)
-    // The series of NVIDIA's own build on offer for this card, newest first.
-    Q_PROPERTY(QStringList nvidiaSeriesList READ nvidiaSeriesList CONSTANT)
+    Q_PROPERTY(bool canUseNvidiaBuild READ canUseNvidiaBuild NOTIFY channelsChanged)
+    Q_PROPERTY(QVariantMap driverChannels READ driverChannels NOTIFY channelsChanged)
+    Q_PROPERTY(bool refreshingChannels READ refreshingChannels NOTIFY channelsChanged)
     // Debian's 550 supports this card.
     Q_PROPERTY(bool canUseDebianBuild READ canUseDebianBuild CONSTANT)
     Q_PROPERTY(bool secureBoot READ secureBoot CONSTANT)
@@ -84,7 +84,10 @@ public:
     QString nvidiaSeries() const;
     QString nvidiaVersion() const;
     bool canUseNvidiaBuild() const;
-    QStringList nvidiaSeriesList() const;
+    QVariantMap driverChannels() const { return m_channels; }
+    bool refreshingChannels() const { return m_refresh != nullptr; }
+    Q_INVOKABLE void refreshChannels();
+    Q_INVOKABLE bool newerDriver(const QString &candidate, const QString &installed) const;
     bool canUseDebianBuild() const;
     bool secureBoot() const;
     bool restartNeeded() const;
@@ -102,13 +105,14 @@ public:
     bool trialFailed() const;
     bool nvidiaBuildRefused() const;
 
-    // "open", "nvidia" (Debian's build) or "nvidia-own" with a series from
-    // nvidiaSeriesList.
-    Q_INVOKABLE void useDriver(const QString &driver, const QString &series = QString());
+    // "open", "nvidia" (Debian's build) or "nvidia-own" with a channel.
+    Q_INVOKABLE void useDriver(const QString &driver, const QString &channel = QString());
     // Restart to finish a switch.
     Q_INVOKABLE void restart();
 
 Q_SIGNALS:
+    void channelsChanged();
+    void channelsChecked(bool success);
     void changed();
     void logChanged();
 
@@ -123,7 +127,8 @@ private:
     bool m_hasAmd = false;
     QString m_device; // /sys/bus/pci/devices/<address>
     QString m_name;
-    QStringList m_series;
+    QVariantMap m_channels;
+    QProcess *m_refresh = nullptr;
     bool m_debianSupported = false;
     QProcess *m_process = nullptr;
     QString m_step;

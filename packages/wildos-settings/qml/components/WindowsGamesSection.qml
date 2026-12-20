@@ -34,18 +34,19 @@ ColumnLayout {
                 title: qsTr("Prism OS Proton")
                 description: !WindowsGames.steamInstalled
                     ? qsTr("Install Steam from the Store and open it once first.")
+                    : WindowsGames.updateMessage.length > 0
+                    ? qsTr("%1 · %2").arg(WindowsGames.installed).arg(WindowsGames.updateMessage)
                     : section.downloading
                     ? (WindowsGames.unpacking ? qsTr("Setting it up…") : qsTr("Downloading… %1%").arg(WindowsGames.progress))
                     : section.ready
-                    ? qsTr("Installed. Mods load, games start with a current Microsoft C++ runtime, and HDR works on an HDR screen, with nothing to type in Steam.")
+                    ? qsTr("%1 installed. Check for updates to download and install the latest stable release.").arg(WindowsGames.installed)
                     : qsTr("Runs Windows games the way they run on Windows: mods load, HDR works on an HDR screen, and known problems are fixed for you. A %1 MB download.").arg(WindowsGames.sizeMB)
-                status: section.ready ? qsTr("Installed") : ""
 
                 UI.Button {
-                    visible: !section.ready && !section.downloading
+                    visible: !section.downloading
                     anchors.verticalCenter: parent.verticalCenter
-                    kind: "primary"
-                    text: qsTr("Install")
+                    kind: section.ready ? "secondary" : "primary"
+                    text: section.ready ? qsTr("Check for updates") : qsTr("Install")
                     enabled: WindowsGames.steamInstalled
                     onClicked: {
                         gamesError.text = "";

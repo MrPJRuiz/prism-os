@@ -64,6 +64,7 @@ SETTLED_SECONDS = 30 * 60
 # What only takes effect after a restart, as Settings decides for the
 # updates it installs (updates.cpp needsRestart).
 RESTART_PREFIXES = (
+    "nvidia-driver", "nvidia-kernel", "libnvidia-",
     "linux-image", "firmware-", "amd64-microcode", "intel-microcode", "systemd", "libc6", "dbus", "dracut",
     "grub", "plymouth", "sddm", "kwin", "plasma-workspace", "plasma-desktop", "libplasma", "libkf6", "libqt6",
     "qt6-base", "qt-style-kvantum", "qt6-style-kvantum", "mesa", "libgl", "libegl", "xwayland", "pipewire",

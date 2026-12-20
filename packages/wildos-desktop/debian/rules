@@ -6,6 +6,8 @@
 # Installed as /etc/pam.d/kde and kde-fingerprint; kept as pam-kde* in the
 # source so they are not mistaken for KDE files.
 execute_after_dh_install:
+	install -Dm644 files/systemd/user/nvidia-settings-autostart.conf \
+		'debian/wildos-desktop/usr/lib/systemd/user/app-nvidia\x2dsettings\x2dautostart@autostart.service.d/90-prism.conf'
 	mv debian/wildos-desktop/etc/pam.d/pam-kde debian/wildos-desktop/etc/pam.d/kde
 	mv debian/wildos-desktop/etc/pam.d/pam-kde-fingerprint debian/wildos-desktop/etc/pam.d/kde-fingerprint
 	# Brave: the managed policy keeps Brave's telemetry off for good; the

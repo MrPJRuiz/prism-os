@@ -9,6 +9,8 @@
 #                   drives: it has no explicit sync, so games flicker and
 #                   crash more. Exit 4 when Debian's driver doesn't support
 #                   this card (nvidia-detect decides).
+#   channels        supported release channels and resolved versions
+#   nvidia-own latest|beta  resolve the channel again at installation
 #   nvidia-own VER  NVIDIA's driver as NVIDIA builds it, from NVIDIA's own
 #                   repository, kept to the VER series (one of BRANCHES
 #                   below). Exit 7 when that series doesn't drive this card
@@ -301,6 +303,7 @@ run() {
 # The card ends with the job, whichever way the script ends.
 job_finish() {
     rc=$?
+    if [ -n "${channel_dir:-}" ]; then rm -rf -- "$channel_dir"; fi
     rm -f "$RC" "$OUT"
     [ -n "$JOB" ] || return 0
     if [ "$rc" = 0 ]; then
@@ -558,6 +561,39 @@ own_supported() {
     series_for_card | grep -qx "$1"
 }
 
+channel_dir=
+channel_tool=/usr/libexec/wildos/nvidia_channel.py
+# Never let a beta become the stable default. The Debian feed can catch
+# up with or overtake a reviewed release between Settings updates.
+repo_version() {
+    url=$OWN_URL
+    if closed "$1"; then url="$CLOSED_URL/"; fi
+    apt-cache madison nvidia-driver | awk -v series="$1" -v url="$url" '
+        index($5 "/",url)==1 && index($3,series ".")==1 {
+            split($3,v,"-"); if (v[1] ~ /^[0-9]+([.][0-9]+)+$/) print v[1]
+        }' | sort -Vr | head -n1
+}
+
+channels() {
+    stable=$(series_for_card | head -n1)
+    [ -n "$stable" ] || return 0
+    if [ "$stable" = 620 ]; then
+        latest=$(python3 -I "$channel_tool" version latest)
+        repo=$(repo_version "$stable")
+        if [ -n "$repo" ] && dpkg --compare-versions "$repo" gt "$latest"; then latest=$repo; fi
+        echo "latest $latest"
+        echo "beta $(python3 -I "$channel_tool" version beta)"
+    else
+        repo=$(repo_version "$stable")
+        echo "latest ${repo:-$stable}"
+    fi
+}
+
+if [ "${1:-}" = channels ]; then
+    channels
+    exit 0
+fi
+
 if [ "${1:-}" = series ]; then
     series_for_card
     exit 0
@@ -577,8 +613,17 @@ case "${1:-}" in
 nvidia | nvidia-own)
     build=debian
     branch=
+    channel=
     if [ "$1" = nvidia-own ]; then
         branch=${2:-}
+        case "$branch" in
+        latest|beta)
+            channel=$branch
+            branch=$(series_for_card | head -n1)
+            [ -n "$branch" ] || exit 7
+            if [ "$channel" = beta ] && [ "$branch" != 620 ]; then exit 7; fi
+            ;;
+        esac
         case " $BRANCHES " in
         *" $branch "*) ;;
         *)
@@ -591,11 +636,15 @@ nvidia | nvidia-own)
             echo "NVIDIA's driver $branch doesn't support this graphics card." >&2
             exit 7
         fi
+        if [ "$channel" = beta ]; then
+            branch=621
+            build="nvidia $branch"
+        fi
     fi
     log "install: start, $build, kernel $(uname -r)"
     plan install
     job_begin "NVIDIA's driver"
-    [ -n "$branch" ] && say "version $branch"
+    if [ -n "$branch" ] && [ -z "$channel" ]; then say "version $branch"; fi
     stage 1 active
     rm -f "$STATE/failed"
     before=$(cat "$STATE/build" 2>/dev/null || { [ -e /var/lib/dpkg/info/nvidia-driver.list ] && echo debian; } || true)
@@ -622,6 +671,44 @@ nvidia | nvidia-own)
     UPDATE_FAILED=
     run apt-get -q update || UPDATE_FAILED=1
     grep -qE '^(Err:|W: Failed to fetch|E: Failed to fetch)' "$OUT" && UPDATE_FAILED=1
+
+    if [ -n "$channel" ] && { [ "$branch" = 620 ] || [ "$channel" = beta ]; }; then
+        target=$(python3 -I "$channel_tool" version "$channel")
+        repo=$(repo_version "$branch")
+        use_repo=
+        if [ "$channel" = latest ] && [ -n "$repo" ] && dpkg --compare-versions "$repo" ge "$target"; then
+            target=$repo
+            use_repo=1
+        fi
+        # A stale package list must never turn a same-channel update into
+        # a downgrade. A deliberate switch from Beta to Latest is separate.
+        installed=$(dpkg-query -W -f='${Version}' nvidia-driver 2>/dev/null || true)
+        if [ "$before" = "$build" ] && [ -n "$installed" ] && dpkg --compare-versions "${installed%-*}" gt "$target"; then
+            say "reason A newer driver is already installed. Check for updates again."
+            put_back_sources
+            exit 8
+        fi
+        if [ -n "$use_repo" ]; then
+            say "version $repo"
+        else
+            say "version $target"
+            step "Preparing NVIDIA $target"
+            channel_dir=$(mktemp -d /var/tmp/prism-driver.XXXXXXXX) || { put_back_sources; exit 8; }
+            prepare_channel() (
+                cd "$channel_dir" || exit 1
+                python3 -I "$channel_tool" prepare "$channel" &&
+                    sha256sum debs/*.deb > packages.sha256
+            )
+            if ! run prepare_channel; then
+                say "reason Could not prepare NVIDIA $target. Check the download and available disk space."
+                put_back_sources
+                exit 8
+            fi
+            # Explicit local files let APT switch in either direction, including
+            # the i386 libraries. Keep the external EGL/GBM bridges from APT.
+            packages="$channel_dir/debs/*.deb libnvidia-egl-gbm1"
+        fi
+    fi
 
     if [ -z "$branch" ]; then
         step "Checking this graphics card"
@@ -653,6 +740,9 @@ nvidia | nvidia-own)
     fetch=$(mktemp)
     # shellcheck disable=SC2086
     apt-get -qq --print-uris install --allow-downgrades $headers dkms mokutil $packages > "$fetch" 2>> "$LOG" || true
+    # Local APT file: entries have no repository hash. Verify the private
+    # staging directory separately, never against /var/cache/apt/archives.
+    if [ -n "$channel_dir" ]; then sed -i "/^'file:/d" "$fetch"; fi
     BYTES_TOTAL=$(awk '$3 ~ /^[0-9]+$/ { s += $3 } END { printf "%d", s }' "$fetch")
     # Going down a series is a downgrade, and apt refuses one under -y
     # unless told, the download included (#265).
@@ -670,6 +760,10 @@ nvidia | nvidia-own)
     total=$(grep -c . "$fetch" || true)
     n=0
     bad=
+    if [ -n "$channel_dir" ] && ! (cd "$channel_dir" && sha256sum --quiet -c packages.sha256); then
+        log "check: staged NVIDIA packages failed verification"
+        bad=1
+    fi
     while read -r _ file _ sum; do
         n=$((n + 1))
         amount 2 files "$n" "$total"
@@ -730,6 +824,11 @@ nvidia | nvidia-own)
         log "install: apt failed, putting the open driver back"
         remove_nvidia
         own_refused
+        exit 5
+    fi
+    if [ -n "$channel_dir" ] && [ "$(dpkg-query -W -f='${Version}' nvidia-driver)" != "$target-0prism1" ]; then
+        log "install: unexpected driver version after the channel switch"
+        remove_nvidia
         exit 5
     fi
     echo "$build" > "$STATE/build"

@@ -10,6 +10,7 @@
 #include <QProcess>
 #include <QRegularExpression>
 #include <QVariantMap>
+#include <QVersionNumber>
 
 namespace
 {
@@ -26,6 +27,19 @@ QByteArray readFile(const QString &path)
 {
     QFile file(path);
     return file.open(QIODevice::ReadOnly) ? file.readAll().trimmed() : QByteArray();
+}
+
+QVariantMap parseChannels(const QByteArray &output)
+{
+    QVariantMap channels;
+    static const QRegularExpression entry(QStringLiteral("^(latest|beta) ([0-9]+(?:\\.[0-9]+)*)$"));
+    const auto lines = QString::fromUtf8(output).split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+    for (const auto &line : lines) {
+        const auto match = entry.match(line);
+        if (match.hasMatch())
+            channels.insert(match.captured(1), match.captured(2));
+    }
+    return channels;
 }
 }
 
@@ -75,9 +89,9 @@ Graphics::Graphics(QObject *parent)
     // The helper keeps the list of series and which cards each drives, so
     // the page and the install can't disagree.
     QProcess series;
-    series.start(helper, {QStringLiteral("series")});
+    series.start(helper, {QStringLiteral("channels")});
     if (series.waitForFinished(3000)) {
-        m_series = QString::fromUtf8(series.readAllStandardOutput()).split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+        m_channels = parseChannels(series.readAllStandardOutput());
     }
     const QByteArray id = readFile(m_device + QStringLiteral("/device")).mid(2);
     QFile ids(debianIds);
@@ -89,6 +103,41 @@ Graphics::Graphics(QObject *parent)
             }
         }
     }
+}
+
+bool Graphics::newerDriver(const QString &candidate, const QString &installed) const
+{
+    return !installed.isEmpty() && QVersionNumber::fromString(candidate) > QVersionNumber::fromString(installed);
+}
+
+void Graphics::refreshChannels()
+{
+    if (!hasNvidia() || busy() || m_refresh)
+        return;
+    auto *check = new QProcess(this);
+    m_refresh = check;
+    Q_EMIT channelsChanged();
+    auto finish = [this, check](bool ok) {
+        if (m_refresh != check)
+            return;
+        const auto channels = parseChannels(check->readAllStandardOutput());
+        ok = ok && channels.contains(QStringLiteral("latest"));
+        if (ok)
+            m_channels = channels;
+        m_refresh = nullptr;
+        check->deleteLater();
+        Q_EMIT channelsChanged();
+        Q_EMIT changed();
+        Q_EMIT channelsChecked(ok);
+    };
+    connect(check, &QProcess::finished, this, [finish](int code, QProcess::ExitStatus status) {
+        finish(code == 0 && status == QProcess::NormalExit);
+    });
+    connect(check, &QProcess::errorOccurred, this, [finish](QProcess::ProcessError error) {
+        if (error == QProcess::FailedToStart)
+            finish(false);
+    });
+    check->start(helper, {QStringLiteral("channels")});
 }
 
 QString Graphics::driverInUse() const
@@ -139,12 +188,7 @@ QString Graphics::nvidiaVersion() const
 
 bool Graphics::canUseNvidiaBuild() const
 {
-    return !m_series.isEmpty();
-}
-
-QStringList Graphics::nvidiaSeriesList() const
-{
-    return m_series;
+    return m_channels.contains(QStringLiteral("latest"));
 }
 
 bool Graphics::canUseDebianBuild() const
@@ -162,20 +206,24 @@ bool Graphics::secureBoot() const
 bool Graphics::restartNeeded() const
 {
     const QString running = driverInUse();
-    return nvidiaInstalled() ? running != QLatin1String("nvidia") : running == QLatin1String("nvidia");
+    if (!nvidiaInstalled())
+        return running == QLatin1String("nvidia");
+    const auto loaded = QString::fromLatin1(readFile(QStringLiteral("/sys/module/nvidia/version")));
+    const auto installed = nvidiaVersion();
+    return running != QLatin1String("nvidia") || (!loaded.isEmpty() && !installed.isEmpty() && loaded != installed);
 }
 
-void Graphics::useDriver(const QString &driver, const QString &series)
+void Graphics::useDriver(const QString &driver, const QString &channel)
 {
-    if (m_process) {
+    if (m_process || m_refresh) {
         return;
     }
     QStringList arguments{helper, driver};
     if (driver == QLatin1String("nvidia-own")) {
-        if (!m_series.contains(series)) {
+        if (!m_channels.contains(channel)) {
             return;
         }
-        arguments << series;
+        arguments << channel;
     } else if (driver != QLatin1String("nvidia") && driver != QLatin1String("open")) {
         return;
     }
@@ -188,7 +236,7 @@ void Graphics::useDriver(const QString &driver, const QString &series)
     m_stages = QList<Stage>(m_plan == QLatin1String("install") ? 5 : 2, Stage{QStringLiteral("pending"), {}, {}});
     m_stageNumber = 0;
     m_stagePercent = -1;
-    m_version = driver == QLatin1String("nvidia-own") ? series : QString();
+    m_version = m_channels.value(channel).toString();
     m_log.clear();
     Q_EMIT logChanged();
     m_process = new QProcess(this);

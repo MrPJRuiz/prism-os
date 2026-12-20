@@ -7,6 +7,7 @@
 #
 #   status            JSON for Settings
 #   install           download and set up the pinned version (prints progress N)
+#   update            check the latest stable GE release and install if newer
 #   ensure            what the login service runs: update, sync, apply
 #   default on|off    Wild OS Proton for every Windows game
 #   hdr auto|off      HDR in games when the desktop is in HDR
@@ -148,10 +149,10 @@ def set_pref(key, value):
 
 # Installing
 
-def write_tool_files(root):
+def write_tool_files(root, tool=None):
     """The parts of the tool that are Wild OS's, copied rather than linked:
     Steam's container sees the host's /usr only under /run/host."""
-    tool = tool_dir(root)
+    tool = tool or tool_dir(root)
     shutil.copy2(os.path.join(SHARE, "wildos-run"), os.path.join(tool, "wildos-run"))
     os.chmod(os.path.join(tool, "wildos-run"), 0o755)
     runtime = "4183110"
@@ -166,14 +167,60 @@ def write_tool_files(root):
                     "from_oslist": "windows", "to_oslist": "linux"}}}}))
 
 
-def install():
+def version_key(tag):
+    match = re.fullmatch(r"GE-Proton(\d+)-(\d+)(?:\.(\d+))?", tag or "")
+    if not match:
+        raise ValueError("Unexpected GE-Proton version")
+    return tuple(int(n or 0) for n in match.groups())
+
+
+def latest_release():
+    repo = "GloriousEggroll/proton-ge-custom"
+    with urllib.request.urlopen("https://api.github.com/repos/" + repo + "/releases/latest", timeout=20) as response:
+        release = json.load(response)
+    tag = release["tag_name"]
+    version_key(tag)
+    if release["draft"] or release["prerelease"]:
+        raise ValueError("Not a stable release")
+    name = tag + "-x86_64.tar.gz"
+    assets = {asset["name"]: asset for asset in release["assets"]}
+    archive = assets[name]
+    prefix = f"https://github.com/{repo}/releases/download/{tag}/"
+    checksum = name.removesuffix(".tar.gz") + ".sha512sum"
+    with urllib.request.urlopen(prefix + checksum, timeout=20) as response:
+        data = response.read(4096)
+    if assets[checksum]["digest"] != "sha256:" + hashlib.sha256(data).hexdigest():
+        raise ValueError("Invalid checksum asset")
+    sha512, filename = data.decode("ascii").split()
+    if filename.lstrip("*") != name or not re.fullmatch("[0-9a-f]{128}", sha512):
+        raise ValueError("Invalid checksum")
+    return dict(version=tag, file=name, url=prefix + name, size=int(archive["size"]), sha512=sha512)
+
+
+def update():
+    root = steam_root()
+    if not root or not installed_version(root):
+        return 3
+    try:
+        release = latest_release()
+        if version_key(release["version"]) <= version_key(installed_version(root)):
+            print("current", flush=True)
+            return 0
+    except (OSError, ValueError, KeyError, TypeError):
+        return 4
+    if steam_running():
+        return 7
+    return install(release)
+
+
+def install(release=None):
     root = steam_root()
     if not root:
         print("error nosteam", flush=True)
         return 3
-    pin = pinned()
+    pin = release or pinned()
     tool = tool_dir(root)
-    if installed_version(root) == pin["version"]:
+    if installed_version(root) and version_key(installed_version(root)) >= version_key(pin["version"]):
         write_tool_files(root)
         return 0
     os.makedirs(CACHE, exist_ok=True)
@@ -218,13 +265,21 @@ def install():
     os.rename(os.path.join(staging, top[0]), os.path.join(staging, "ge"))
     with open(os.path.join(staging, "version"), "w") as f:
         f.write(pin["version"] + "\n")
+    write_tool_files(root, staging)
+    if release and steam_running():
+        shutil.rmtree(staging, ignore_errors=True)
+        return 7
     old = tool + ".wildos-old"
     shutil.rmtree(old, ignore_errors=True)
     if os.path.exists(tool):
         os.rename(tool, old)
-    os.rename(staging, tool)
+    try:
+        os.rename(staging, tool)
+    except OSError:
+        if os.path.exists(old):
+            os.rename(old, tool)
+        raise
     shutil.rmtree(old, ignore_errors=True)
-    write_tool_files(root)
     os.unlink(tarball)
     print("progress done", flush=True)
     return 0
@@ -453,6 +508,8 @@ def main(argv):
     command = argv[1] if len(argv) > 1 else "status"
     if command == "status":
         return status()
+    if command == "update":
+        return update()
     if command == "install":
         code = install()
         if code == 0:
@@ -462,7 +519,7 @@ def main(argv):
         root = steam_root()
         if not root:
             return 0
-        if installed_version(root) and installed_version(root) != pinned()["version"]:
+        if installed_version(root) and version_key(installed_version(root)) < version_key(pinned()["version"]):
             install()
         elif installed_version(root):
             write_tool_files(root)

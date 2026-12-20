@@ -1,3 +1,9 @@
+wildos-proton (0.1.7+prism2) trixie; urgency=medium
+
+  * Check for stable GE-Proton updates and keep newer user installations.
+
+ -- Prism OS <updates@sysvoid.com>  Sun, 20 Dec 2026 21:00:00 +0000
+
 wildos-proton (0.1.7+prism1) trixie; urgency=medium
 
   * Pin GE-Proton11-19 for x86-64 and match the Steam display name to Settings.

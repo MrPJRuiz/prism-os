@@ -306,6 +306,7 @@ install(FILES data/71-wildos-printers.rules DESTINATION ${CMAKE_INSTALL_PREFIX}/
 # Firmware and vendor drivers from the internet for the hardware a PC has
 # (driver-check), a minute after start-up and when a device is plugged in.
 install(PROGRAMS data/driver-check DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/wildos)
+install(FILES data/nvidia_channel.py data/nvidia-templates.sha256 DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/wildos)
 install(FILES data/firmware-packages.tsv data/nvidia-supported.ids data/nvidia-branches.tsv DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos)
 # NVIDIA's key for its own Debian 13 repository (fingerprint 0218 2E60 104F
 # CDC2 6EAE 1B85 97A5 D4CB 8793 F200), for settings-graphics-driver nvidia-own.

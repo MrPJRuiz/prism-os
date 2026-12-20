@@ -8,7 +8,7 @@ Output is for local installation only. No driver is installed by this tool.
 import hashlib
 import os
 from pathlib import Path
-import shutil
+import runpy
 import subprocess
 import tempfile
 
@@ -76,71 +76,15 @@ def templates():
     return packages
 
 
-def replace_text(path):
-    data = path.read_bytes()
-    if OLD.encode() in data:
-        if b'\0' in data:
-            raise ValueError(f'Unmatched binary: {path}')
-        path.write_bytes(data.replace((OLD + '-1').encode(), REV.encode()).replace(OLD.encode(), NEW.encode()))
-
-
-def header(path):
-    with path.open('rb') as stream:
-        return stream.read(5)
-
-
-def rebuild(deb, root):
-    name, _, arch = deb.stem.split('_')
-    run('dpkg-deb', '-R', deb, root)
-    if name == 'nvidia-kernel-open-dkms':
-        src = root / 'usr/src' / ('nvidia-' + OLD)
-        conf = (src / 'dkms.conf').read_bytes()
-        shutil.rmtree(src)
-        src.mkdir()
-        run('tar', 'xf', 'open.tar.gz', '--strip-components=1', '-C', src)
-        (src / 'dkms.conf').write_bytes(conf)
-        replace_text(src / 'dkms.conf')
-    for path in sorted(root.rglob('*'), reverse=True):
-        rel = path.relative_to(root).as_posix()
-        if path.is_symlink():
-            target = os.readlink(path)
-            if OLD in target:
-                path.unlink()
-                path.symlink_to(target.replace(OLD, NEW))
-        elif path.is_file() and not rel.startswith(('usr/src/', 'usr/share/doc/')):
-            filename = path.name.replace(OLD, NEW)
-            base = Path('release/32' if arch == 'i386' else 'release')
-            source = base / filename
-            if filename.endswith('.bin') and 'firmware/' in rel:
-                source = base / 'firmware' / filename
-            if filename == 'nvngx_dlssd.dll':
-                source = base / 'ngx-builtins' / filename
-            # Preserve Debian integration files and maintainer scripts.
-            if source.is_file() and not rel.startswith(('DEBIAN/', 'etc/', 'usr/lib/systemd/', 'usr/share/applications/')):
-                if header(path)[:4] == b'\x7fELF' and header(source) != header(path):
-                    raise ValueError(f'ELF class mismatch: {path}')
-                shutil.copyfile(source, path)
-            else:
-                if header(path)[:4] == b'\x7fELF' or filename.endswith(('.bin', '.dll', '.exe')):
-                    raise ValueError(f'Missing release file: {filename}')
-                replace_text(path)
-        if OLD in path.name:
-            path.rename(path.with_name(path.name.replace(OLD, NEW)))
-    with (root / 'DEBIAN/md5sums').open('w') as sums:
-        for path in sorted(root.rglob('*')):
-            rel = path.relative_to(root).as_posix()
-            if path.is_file() and not path.is_symlink() and not rel.startswith(('DEBIAN/', 'etc/')):
-                print(digest(path, 'md5'), rel, sep='  ', file=sums)
-    run('dpkg-deb', '--root-owner-group', '-Zzstd', '-z2', '-b', root, f'debs/{name}_{REV}_{arch}.deb')
-
-
 if __name__ == '__main__':
     if os.getuid() == 0:
         raise SystemExit('Build as an unprivileged user')
     os.umask(0o022)
+    helper = Path(__file__).resolve().parents[1] / 'packages/wildos-settings/data/nvidia_channel.py'
+    rebuild = runpy.run_path(str(helper))['rebuild']
     packages = templates()
     inputs()
     Path('debs').mkdir()
     for package in packages:
         with tempfile.TemporaryDirectory(dir='.') as tmp:
-            rebuild(package, Path(tmp) / 'pkg')
+            rebuild(package, Path(tmp) / 'pkg', NEW, REV)
