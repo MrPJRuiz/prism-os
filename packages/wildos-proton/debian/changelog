@@ -1,3 +1,9 @@
+wildos-proton (0.1.7+prism6) trixie; urgency=medium
+
+  * Add Valve's launcher to the user's desktop during first-login setup.
+
+ -- Prism OS <updates@sysvoid.com>  Sun, 20 Dec 2026 23:21:00 +0000
+
 wildos-proton (0.1.7+prism5) trixie; urgency=medium
 
   * Set up Valve Steam and verified Prism OS Proton on new installations.

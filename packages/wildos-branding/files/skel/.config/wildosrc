@@ -15,3 +15,7 @@ BottomRight=none
 # until it is asked to. Accounts made before this never see it.
 [Updates]
 OfferAfterInstall=true
+
+# The location agent still asks for each app's permission.
+[Location]
+Enabled=true

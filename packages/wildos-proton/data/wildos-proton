@@ -525,6 +525,25 @@ def notify_setup(message):
         pass
 
 
+def steam_shortcut(entry="/usr/share/applications/steam.desktop"):
+    # Valve normally creates this on first launch. Use the user's localized
+    # desktop and never replace a shortcut they already customized.
+    try:
+        desktop = subprocess.check_output(["xdg-user-dir", "DESKTOP"], text=True, timeout=5).rstrip("\n")
+        if not os.path.isabs(desktop) or os.path.realpath(desktop) == os.path.realpath(HOME):
+            return
+        with open(entry, "rb") as source:
+            os.makedirs(desktop, exist_ok=True)
+            with open(os.path.join(desktop, "steam.desktop"), "xb") as target:
+                shutil.copyfileobj(source, target)
+                target.flush()
+                os.fchmod(target.fileno(), 0o755)
+    except FileExistsError:
+        pass
+    except (OSError, subprocess.SubprocessError) as error:
+        print("Steam desktop shortcut:", error, file=sys.stderr)
+
+
 def first_login(system="/etc/wildos", launcher="/usr/bin/steam"):
     pending = os.path.join(HOME, ".config", "prism-proton-pending")
     if not os.path.isfile(pending):
@@ -540,6 +559,7 @@ def first_login(system="/etc/wildos", launcher="/usr/bin/steam"):
         os.unlink(pending)
         return 0
 
+    steam_shortcut()
     # Valve expands its bootstrap here on first launch. Register the tool
     # without starting the client or needing a signed-in Steam account.
     root = steam_root() or steam_default()

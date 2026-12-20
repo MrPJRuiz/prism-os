@@ -25,6 +25,14 @@ class ProtonUpdate(unittest.TestCase):
                       CONFIG=str(home / ".config/wildos"), STATE=str(home / "state"),
                       notify_setup=lambda message: None, steam_running=lambda: False,
                       latest_release=lambda: self.release)
+        self.shortcut = self.g["steam_shortcut"]
+        self.entry = home / "steam.desktop"
+        self.entry.write_text("[Desktop Entry]\nName=Steam\nExec=/usr/bin/steam %U\nIcon=steam\n")
+        self.desktop = home / "My Desktop"
+        self.g["steam_shortcut"] = lambda: self.shortcut(self.entry)
+        lookup = patch("subprocess.check_output", return_value=str(self.desktop) + "\n")
+        self.lookup = lookup.start()
+        self.addCleanup(lookup.stop)
         self.version = Path(self.g["tool_dir"](self.root)) / "version"
         self.version.parent.mkdir(parents=True)
         self.version.write_text("GE-Proton11-19")
@@ -51,8 +59,13 @@ class ProtonUpdate(unittest.TestCase):
         waiting.touch()
         self.assertEqual(login(), 75)
         self.assertFalse(self.root.exists())
+        shortcut = self.desktop / "steam.desktop"
+        self.assertFalse(shortcut.exists())
         waiting.unlink()
         self.assertEqual(login(), 0)
+        self.assertEqual(shortcut.read_bytes(), self.entry.read_bytes())
+        self.assertTrue(os.access(shortcut, os.X_OK))
+        shortcut.unlink()
         self.assertFalse(marker.exists())
         cfg = self.g["vdf_read"](self.root / "config/config.vdf")
         mapping = cfg["InstallConfigStore"]["Software"]["Valve"]["Steam"]["CompatToolMapping"]
@@ -60,6 +73,19 @@ class ProtonUpdate(unittest.TestCase):
         shutil.rmtree(self.version.parent)
         self.assertEqual(login(), 0)
         self.assertFalse(self.version.exists())
+        self.assertFalse(shortcut.exists())
+
+    def test_disabled_and_custom_desktops(self):
+        self.lookup.return_value = self.g["HOME"] + "\n"
+        self.entry.rename(self.entry.with_suffix(".source"))
+        self.shortcut(self.entry.with_suffix(".source"))
+        self.assertFalse(self.entry.exists())
+        self.lookup.return_value = str(self.desktop)
+        self.desktop.mkdir()
+        shortcut = self.desktop / "steam.desktop"
+        shortcut.write_text("custom")
+        self.shortcut(self.entry.with_suffix(".source"))
+        self.assertEqual(shortcut.read_text(), "custom")
 
     def test_first_login_retry_and_running_client(self):
         marker, login = self.fresh()

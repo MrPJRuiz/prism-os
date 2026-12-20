@@ -1,3 +1,9 @@
+wildos-branding (0.1.266+prism3) trixie; urgency=medium
+
+  * Enable location services for new accounts alongside local wallpaper weather.
+
+ -- Prism OS <updates@sysvoid.com>  Sun, 20 Dec 2026 23:21:00 +0000
+
 wildos-branding (0.1.266+prism2) trixie; urgency=medium
 
   * Enable Prism City local weather in newly created user profiles.

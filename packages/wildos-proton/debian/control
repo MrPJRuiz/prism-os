@@ -21,6 +21,7 @@ Depends:
  python3,
  python3-dbus,
  python3-gi,
+ xdg-user-dirs,
  power-profiles-daemon,
  ntfs-3g,
  util-linux,
