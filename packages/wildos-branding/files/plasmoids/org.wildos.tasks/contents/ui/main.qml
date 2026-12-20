@@ -867,7 +867,11 @@ PlasmoidItem {
     function mendLaunchers(launchers: var): var {
         const mended = [];
         Array.from(launchers ?? []).forEach(launcher => {
-            const url = String(launcher).replace(/^(applications:)+/, "applications:");
+            // Replace the old setup pin in place. Missing apps stay hidden
+            // until installed, and unpinning Steam still removes it for good.
+            const normalized = String(launcher).replace(/^(applications:)+/, "applications:");
+            const url = normalized === "applications:org.sysvoid.PrismSteam.desktop"
+                ? "applications:steam.desktop" : normalized;
             if (!mended.includes(url)) {
                 mended.push(url);
             }

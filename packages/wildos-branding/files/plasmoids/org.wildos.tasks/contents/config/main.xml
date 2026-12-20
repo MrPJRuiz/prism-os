@@ -15,7 +15,7 @@
   <group name="General">
     <entry name="launchers" type="StringList">
       <label>The apps pinned to the taskbar, in order.</label>
-      <default>applications:org.wildos.files.desktop,applications:org.wildos.store.desktop,applications:org.wildos.settings.desktop</default>
+      <default>applications:org.wildos.files.desktop,applications:steam.desktop,applications:org.wildos.store.desktop,applications:org.wildos.settings.desktop</default>
     </entry>
     <entry name="groupingAppIdBlacklist" type="StringList">
       <default></default>
