@@ -2,7 +2,7 @@
 Description=Offer to get the PC ready for games when a game launcher is installed
 Documentation=file:///usr/libexec/wildos/wildos-game-launchers
 PartOf=graphical-session.target
-After=graphical-session.target
+# Path units must precede paths.target, which precedes the session.
 # The sign-in screen's account installs nothing.
 ConditionUser=!@system
 

@@ -9,7 +9,7 @@ for spec in plasma-workspace:6.8.4 kwin:6.8.4 qt6-base:6.12.1 kcoreaddons:6.33.0
 done
 mkdir -p "$r"/{bin,lib/qt6,share}
 cd /usr
-cp -a lib/*.so* lib/pulseaudio/libpulsecommon*.so lib/{dri,gbm,spa-0.2,pipewire-0.3,kf6,kwin_*,kscreenlocker_greet,ossl-modules,libproxy} "$r/lib/"
+cp -a lib/*.so* lib/pulseaudio/libpulsecommon*.so lib/{dri,gbm,spa-0.2,pipewire-0.3,kf6,kwin_*,kscreenlocker_greet,kscreenlocker_worker,ossl-modules,libproxy} "$r/lib/"
 cp -a lib/qt6/{plugins,qml,QtWebEngineProcess} "$r/lib/qt6/"
 cp -a share/{xkeyboard-config-2,libinput,qt6,licenses,plasma,plasma5support,kwin,kf6,kio*,knotifications6,kxmlgui5,krunner} "$r/share/"
 cp -a lib/plasma-setup-xwayland lib/org_kde_powerdevil "$r/bin/"
@@ -37,11 +37,17 @@ Data=share/qt6
 Translations=share/qt6/translations
 EOF
 done
-for exe in bin/* lib/kwin_* lib/kscreenlocker_greet lib/kf6/* lib/qt6/QtWebEngineProcess; do
+for exe in bin/* lib/kwin_* lib/kscreenlocker_greet lib/kscreenlocker_worker lib/kf6/* lib/qt6/QtWebEngineProcess; do
     [[ -f $exe && -x $exe ]] || continue
     patchelf --print-interpreter "$exe" >/dev/null 2>&1 || continue
     patchelf --set-interpreter /opt/prism68/lib/ld-linux-x86-64.so.2 --force-rpath --set-rpath /opt/prism68/lib:/opt/prism68/lib/wildos "$exe"
 done
+# The worker must authenticate against Debian's PAM stack and module directory.
+patchelf --replace-needed libpam.so.0 /usr/lib/x86_64-linux-gnu/libpam.so.0 lib/kscreenlocker_worker
+# Use the 6.8 lock UI in the private shell, leaving the Debian shell unchanged.
+locker=share/plasma/shells/org.kde.plasma.desktop/contents/lockscreen/LockScreen.qml
+sed -i 's|file:///usr/share/plasma/look-and-feel/org.wildos.desktop|file:///opt/prism68/share/plasma/look-and-feel/org.wildos.desktop|' "$locker"
+grep -q 'file:///opt/prism68/share/plasma/look-and-feel/org.wildos.desktop' "$locker"
 find lib -type f -name '*.so*' -print0 | xargs -0 -P8 -n64 bash -c '
     for file do
         if [[ -n $(patchelf --print-rpath "$file" 2>/dev/null) ]]; then

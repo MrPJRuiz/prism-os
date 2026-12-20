@@ -55,7 +55,7 @@ FONTS = """<office:font-face-decls>
   <style:font-face style:name="Carlito" svg:font-family="Carlito" style:font-family-generic="swiss" style:font-pitch="variable"/>
 </office:font-face-decls>"""
 
-LANG = 'fo:language="en" fo:country="GB"'
+LANG = 'fo:language="en" fo:country="US"'
 
 # "10 November 2026", the way a UK letter dates itself.
 DATE_LONG = """<number:date-style style:name="NDateLong">
@@ -66,7 +66,7 @@ DATE_LONG = """<number:date-style style:name="NDateLong">
 def meta(title):
     return f"""<office:meta>
   <dc:title>{escape(title)}</dc:title>
-  <dc:language>en-GB</dc:language>
+  <dc:language>en-US</dc:language>
 </office:meta>"""
 
 
@@ -367,7 +367,7 @@ def report():
         p("July to September 2026", "Subtitle"),
         p("Prepared by Priya Shah for the Eastfield Residents’ Association, 6 October 2026", "PBy"),
         h(1, "Summary"),
-        p("The garden opened to the public on 12 July. In its first three months 41 households signed up for plots, volunteers gave just over 600 hours, and we spent £3,240 of the £5,000 grant. The main problem has been water: the single tap is not enough for a dry summer, and fixing that is our first recommendation."),
+        p("The garden opened to the public on 12 July. In its first three months 41 households signed up for plots, volunteers gave just over 600 hours, and we spent $3,240 of the $5,000 grant. The main problem has been water: the single tap is not enough for a dry summer, and fixing that is our first recommendation."),
         h(1, "Background"),
         p("The council leased us the unused ground behind Eastfield Library in March 2026 for five years. The aim is to give people without gardens somewhere to grow food, and to bring neighbours together. The project is run by volunteers and paid for by a community grant and plot fees."),
         h(1, "What we found"),
@@ -378,7 +378,7 @@ def report():
             ["Households with a plot", "35", "41", "Ahead"],
             ["Volunteer hours", "450", "612", "Ahead"],
             ["Open days held", "4", "3", "Behind"],
-            ["Grant spent", "£3,000", "£3,240", "On track"],
+            ["Grant spent", "$3,000", "$3,240", "On track"],
         ]),
         h(2, "Water and tools"),
         p("On hot days members queued for the tap at the end of the evening, and two plots were given up in August because of it. The tool shed works well, but the wheelbarrows and hoses need replacing sooner than we expected."),
@@ -501,13 +501,13 @@ def col_letter(n):
 
 CALC_NUMBERS = """
   <number:currency-style style:name="NGbpPos" style:volatile="true">
-    <number:currency-symbol number:language="en" number:country="GB">£</number:currency-symbol>
+    <number:currency-symbol number:language="en" number:country="US">$</number:currency-symbol>
     <number:number number:decimal-places="2" number:min-decimal-places="2" number:min-integer-digits="1" number:grouping="true"/>
   </number:currency-style>
   <number:currency-style style:name="NGbp">
     <style:text-properties fo:color="#c5372c"/>
     <number:text>-</number:text>
-    <number:currency-symbol number:language="en" number:country="GB">£</number:currency-symbol>
+    <number:currency-symbol number:language="en" number:country="US">$</number:currency-symbol>
     <number:number number:decimal-places="2" number:min-decimal-places="2" number:min-integer-digits="1" number:grouping="true"/>
     <style:map style:condition="value()&gt;=0" style:apply-style-name="NGbpPos"/>
   </number:currency-style>
@@ -668,7 +668,7 @@ def cell_xml(value, style, kind, formula, span):
         attrs.append(f'table:formula="{escape(formula, {chr(34): "&quot;"})}"')
     text = ""
     if kind == "money":
-        attrs.append(f'office:value-type="currency" office:currency="GBP" office:value="{value or 0}"')
+        attrs.append(f'office:value-type="currency" office:currency="USD" office:value="{value or 0}"')
     elif kind == "number":
         attrs.append(f'office:value-type="float" office:value="{value or 0}"')
     elif kind == "percent":
@@ -1546,7 +1546,7 @@ def pitch():
             (head, d.para(20, INK, bold=True, after=0.25)),
             (body, d.para(15, MUTED, line=120))])
     figures = [("Regular customers", "140", "ordering at least twice a month"),
-               ("Orders a month", "£4,200", "up from £900 in our first month"),
+               ("Orders a month", "$4,200", "up from $900 in our first month"),
                ("Jars back in use", "1,900", "every month, instead of new packaging")]
     numbers = "".join(stat(d, x, 3.9, w, 6.8, NEUTRAL, *f, value_color=BLUE, size=54, note_size=18) for (x, w), f in zip(row(3), figures))
     numbers += text(d, 1.8, 11.4, 24.4, 1.0, [("Figures from our pilot in Bedminster and Southville, July to December 2026.", d.para(15, MUTED))])
@@ -1566,12 +1566,12 @@ def pitch():
         Slide("Content", "title-only", "Six months in", shapes=numbers,
               notes="These are real figures from the pilot. Have the monthly breakdown ready in case someone asks."),
         Slide("Content", "content", "What we are asking for", body=(12.4, 4.0, 13.8, 9.8), bullets=[
-            "£14,000 for two more electric cargo bikes",
-            "£6,000 for a second wash and fill unit",
-            "£5,000 to start rounds in Clifton and Easton",
+            "$14,000 for two more electric cargo bikes",
+            "$6,000 for a second wash and fill unit",
+            "$5,000 to start rounds in Clifton and Easton",
             "Repaid monthly from delivery fees, starting in month four",
         ], shapes=shape(d, "round-rectangle", 1.8, 4.0, 9.4, 7.4, fill=BLUE, pad=0.8, valign="middle", items=[
-            ("£25,000", d.para(54, WHITE, bold=True, after=0.2, line=100)),
+            ("$25,000", d.para(54, WHITE, bold=True, after=0.2, line=100)),
             ("loan over three years", d.para(20, "#dfe5fb"))])),
         Slide("Cover", "title", "Thank you", ["Alex Morgan, founder", "alex@refillrounds.example · 07700 900321"]),
     ]
@@ -1587,7 +1587,7 @@ def project_update():
     content = Master("Content", WHITE, TITLE_BOX, BODY_BOX, 30, INK, INK, BLUE, objects=lambda d: (
         shape(d, "rectangle", 0, 0, SLIDE_W, 0.22, fill=BLUE, layer="backgroundobjects")))
     glance = [("Overall", "On track", "Go live holds, and training began on time.", GREEN),
-              ("Budget", "£38,400", "spent of £52,000, with £4,000 kept back for surprises.", INK),
+              ("Budget", "$38,400", "spent of $52,000, with $4,000 kept back for surprises.", INK),
               ("Go live", "14 April", "Members can book online from 9am that day.", INK),
               ("Risks", "2 open", "One needs a decision today, on slide 5.", INK)]
     at_a_glance = "".join(stat(d, x, 3.9, w, 6.2, NEUTRAL, label, value, note, value_color=colour, size=28)
@@ -1622,7 +1622,7 @@ def project_update():
     ], row_h=1.4)
     risks += shape(d, "round-rectangle", 1.8, 9.0, 24.4, 4.4, fill=TINT_BLUE, pad=0.7, items=[
         ("Decision needed today", d.para(20, BLUE, bold=True, after=0.25)),
-        ("Run the old and new systems side by side for two weeks after go live. It costs £1,200 in licences "
+        ("Run the old and new systems side by side for two weeks after go live. It costs $1,200 in licences "
          "and means no booking is lost if something goes wrong on the day.", d.para(17, INK, line=125))])
     heads = (text(d, 1.8, 3.6, 11.8, 0.9, [("Done since 4 February", d.para(18, GREEN, bold=True))])
              + text(d, 14.6, 3.6, 11.8, 0.9, [("Coming next", d.para(18, BLUE, bold=True))]))
@@ -1764,7 +1764,7 @@ def quarterly_review():
     content = Master("Content", WHITE, TITLE_BOX, BODY_BOX, 30, INK, INK, BLUE, objects=lambda d: (
         shape(d, "rectangle", 1.8, 3.2, 24.4, 0.03, fill=RULE, layer="backgroundobjects")
         + shape(d, "rectangle", 1.8, 3.165, 2.0, 0.1, fill=BLUE, layer="backgroundobjects")))
-    kpis = [("Sales", "£86,400", "Up 12% on last quarter", GREEN),
+    kpis = [("Sales", "$86,400", "Up 12% on last quarter", GREEN),
             ("Repairs", "1,240", "Up 8% on last quarter", GREEN),
             ("New customers", "312", "Up 21% on last quarter", GREEN),
             ("Average review", "4.7 of 5", "From 268 reviews", MUTED)]
@@ -1774,7 +1774,7 @@ def quarterly_review():
         "Our busiest quarter so far, helped by the cycle to work scheme and the new same-day repair slot.",
         d.para(18, INK, line=125))])
     chart = column_chart(d, 1.8, 3.7, 15.4, 10.0, ["July", "August", "September"],
-                         [("2025, £000s", "#b9c6f3", [22.1, 24.8, 20.3]), ("2026, £000s", BLUE, [26.9, 31.2, 28.3])])
+                         [("2025, $000s", "#b9c6f3", [22.1, 24.8, 20.3]), ("2026, $000s", BLUE, [26.9, 31.2, 28.3])])
     plan = ""
     for i, (head, body) in enumerate((
             ("Get ready for Christmas", "40 bikes built and ready to wrap by 1 December. Sam leads."),
@@ -1791,7 +1791,7 @@ def quarterly_review():
               shapes=kicker(d, "Q3 2026", BLUE)),
         Slide("Content", "title-only", "The quarter in numbers", shapes=numbers),
         Slide("Content", "content", "Sales by month", body=(18.2, 4.0, 8.0, 9.8), bullets=[
-            "August was our best month so far, at £31,200",
+            "August was our best month so far, at $31,200",
             "Bike sales up 18% on last summer",
             "September dipped as the school holidays ended",
         ], shapes=chart, notes="Double-click the chart and choose Edit data to put your own figures in."),
@@ -1806,7 +1806,7 @@ def quarterly_review():
         ]], shapes=heads),
         Slide("Content", "title-only", "Figures in detail", shapes=table(d, 1.8, 3.9, [9.4, 5.0, 5.0, 5.0], [
             ["Measure", "Q2 2026", "Q3 2026", "Change"],
-            ["Sales", "£77,100", "£86,400", "12% up"],
+            ["Sales", "$77,100", "$86,400", "12% up"],
             ["Bikes sold", "118", "139", "18% up"],
             ["Repairs", "1,148", "1,240", "8% up"],
             ["New customers", "258", "312", "21% up"],

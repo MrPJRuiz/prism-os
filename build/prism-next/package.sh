@@ -6,7 +6,7 @@ chmod 755 pkg/opt/prism68
 mkdir -p pkg/{DEBIAN,etc/xdg/plasma-workspace/env,usr/lib/systemd/user}
 # SDK libraries dlopen these non-multiarch paths. Debian uses separate multiarch directories.
 mkdir -p pkg/usr/lib/kf6 pkg/usr/share
-for item in gbm dri spa-0.2 pipewire-0.3 wildos-session kwin_dialog_helper kwin_killer_helper kwin_eis_prompter kscreenlocker_greet kf6/{kioworker,kioexec,kiod6,kconf_update}; do
+for item in gbm dri spa-0.2 pipewire-0.3 wildos-session kwin_dialog_helper kwin_killer_helper kwin_eis_prompter kscreenlocker_greet kscreenlocker_worker kf6/{kioworker,kioexec,kiod6,kconf_update}; do
     test -e "pkg/opt/prism68/lib/$item"
     ln -s "/opt/prism68/lib/$item" "pkg/usr/lib/$item"
 done
@@ -27,10 +27,10 @@ NoDisplay=true
 EOF
 cat >pkg/DEBIAN/control <<EOF
 Package: prism-plasma68
-Version: 6.8.4-1+prism5
+Version: 6.8.4-1+prism6
 Architecture: amd64
 Maintainer: Prism OS <build@prism.invalid>
-Depends: plasma-workspace, kwin-wayland
+Depends: plasma-workspace, kwin-wayland, libpam0g
 Installed-Size: $(du -sk pkg/opt | cut -f1)
 Description: Prism experimental Wayland desktop with private Qt and KDE libraries
 EOF

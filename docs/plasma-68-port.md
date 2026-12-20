@@ -63,3 +63,13 @@ The runtime must be rebuilt to receive security updates to bundled libraries. Th
 ## 0.2 preview verification
 
 See [update inputs](prism-updates.md#build-inputs) before repacking. The preview passed the embedded media check and an offline QEMU/KVM installation to a blank 64 GiB UEFI disk. The installed session used US English. After restarting with networking, Settings reported no pending updates. Both system and user service lists showed zero failed units at that check. Emulated USB testing covered the UEFI live desktop and the BIOS installer welcome screen. These tests do not establish hardware support.
+
+### RC3 build notes
+
+The RC3 profile rebuilds the Debian QML controls and helper binaries. This keeps the Office splash in sync with the source artwork. Office templates use US spelling and currency. The temporary first-boot account skips portal discovery on its private display. The speech timer skips offline downloads and tries again on its next run. The game launcher watcher follows the graphical session lifetime without delaying paths.target.
+
+The test image prism-os-0.2-rc3-amd64.iso has SHA-256 bda50fa6ac6506421f035188d084dfcf602766f8283d08958cb170fe863313bd. The digest identifies the tested file only. Repacking with different timestamps or package inputs changes the digest. The APT simulation with the staged package database reported zero outstanding upgrades, removals or deferred packages. The desktop SDK has a separate package inventory and maintenance cycle.
+
+The lock screen loads the ported QML from /opt/prism68. The 6.8 greeter requires a matching kscreenlocker_worker. That executable uses Debian libpam.so.0 to discover the installed authentication modules and honor the system KDE PAM policy. The Debian greeter and PAM configuration are unchanged. Firmware may still list the installed EFI entry as wildos. During the virtual USB test the serial console logged a missing /boot/ path before the graphical menu. GRUB continued and launched the live desktop using the USB image. For each release, check both a wrong and a correct password on a disposable account, then restart and sign in again. Check the journal for fallback QML, worker errors and service ordering cycles.
+
+RC3 passed a clean Secure Boot install with Microsoft keys in OVMF, password rejection and unlock, reboot, sign-in and an online update check. The lock greeter logged two worker readiness messages at initialization, then authenticated correctly. The installed shell loaded Frameworks 6.33.0 and Qt 6.12.1 from the private runtime. No system or user units were failed after reboot. Legacy BIOS testing stopped at the installer.

@@ -1,5 +1,5 @@
 [Unit]
-Description=Download the Kokoro voices for Wild OS's speech
+Description=Download the Kokoro voices for Prism OS speech
 Documentation=file:///usr/libexec/wildos/speech-fetch
 ConditionKernelCommandLine=!rd.live.image
 ConditionKernelCommandLine=!wildos.mode=recovery
@@ -9,6 +9,7 @@ After=network-online.target
 
 [Service]
 Type=oneshot
+ExecCondition=/usr/bin/nm-online --quiet --timeout=3
 ExecStart=/usr/libexec/wildos/speech-fetch
 Nice=10
 IOSchedulingClass=idle

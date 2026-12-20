@@ -22,7 +22,9 @@ Item {
     property Item lockRoot
 
     readonly property bool hasConfig: typeof config !== "undefined" && config !== null
-    readonly property Item backdrop: typeof wallpaper !== "undefined" ? wallpaper : null
+    property Item scene: null
+    readonly property Item backdrop: scene && scene.status === Image.Ready ? scene
+        : (typeof wallpaper !== "undefined" ? wallpaper : null)
     readonly property string userImageUrl: kscreenlocker_userImage !== ""
         ? "file://" + kscreenlocker_userImage.split("/").map(encodeURIComponent).join("/")
         : ""

@@ -16,6 +16,8 @@ for entry in usr/lib/{dri,gbm,pipewire-0.3,spa-0.2,wildos-session,kf6/kioworker}
 done
 cp /out/prism-plasma68.deb root/tmp/
 chroot root dpkg -i /tmp/prism-plasma68.deb
+chroot root test -x /usr/lib/kscreenlocker_worker
+chroot root /opt/prism68/lib/ld-linux-x86-64.so.2 --list /usr/lib/kscreenlocker_worker | grep -F /usr/lib/x86_64-linux-gnu/libpam.so.0
 chroot root permission-hardener enable
 # Retire only the former upstream archive backup in the disposable image.
 if grep -qsF 'deb.wildos.io' root/etc/apt/sources.list.d/wildos.sources.dpkg-old; then

@@ -6,6 +6,8 @@ Prism OS is a gaming-focused Debian distribution in development based on
 
 ## Prism OS 0.2 developer preview
 
+[Explore the desktop](https://www.sysvoid.com/prism-os/) · [Read the VM test notes](docs/plasma-68-port.md#02-preview-verification)
+
 ![Prism City at night](docs/prism/login-night.webp)
 
 The [Plasma Next profile](docs/plasma-68-port.md) runs Plasma and KWin 6.8.4,

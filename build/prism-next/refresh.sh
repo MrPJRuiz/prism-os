@@ -5,7 +5,7 @@ test -e /.dockerenv
 cd /work
 export LANG=C.UTF-8
 mkdir -p native
-for name in base system-dialogs store settings; do
+for name in ui helpers base system-dialogs store settings; do
     cp -r "/src/packages/wildos-$name" native/
     (
         cd "native/wildos-$name"
@@ -17,7 +17,7 @@ for name in base system-dialogs store settings; do
 done
 
 # Refresh data files in the saved package set without rebuilding unchanged binaries.
-for name in branding recovery desktop installer settings; do
+for name in branding recovery desktop installer settings office setup speech; do
     files=/src/packages/wildos-$name/files
     deb=(debs/wildos-"$name"_*.deb)
     dir=$(mktemp -d)
@@ -25,6 +25,15 @@ for name in branding recovery desktop installer settings; do
     if [[ $name == branding ]]; then
         install -m644 "$files/sddm/wildos/Main.qml" "$dir/usr/share/sddm/themes/wildos/"
         install -m755 "$files/libexec/update-status" "$dir/usr/libexec/wildos/"
+    elif [[ $name == office ]]; then
+        (cd /src/packages/wildos-office/templates
+         for template in */*.ot[stp]; do
+             install -m644 "$template" "$dir/usr/share/wildos-office/templates/$template"
+         done)
+    elif [[ $name == setup ]]; then
+        install -m755 /src/packages/wildos-setup/data/wildos-setup-session "$dir/usr/libexec/wildos/"
+    elif [[ $name == speech ]]; then
+        install -m644 /src/packages/wildos-speech/debian/wildos-speech.wildos-speech-fetch.service "$dir/usr/lib/systemd/system/wildos-speech-fetch.service"
     elif [[ $name == desktop ]]; then
         install -m644 "$files/chromium-scale/wildos-chromium-scale.path" "$dir/usr/lib/systemd/user/"
     elif [[ $name == installer ]]; then
