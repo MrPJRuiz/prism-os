@@ -304,7 +304,15 @@ iommu_forced() {
     grep -qE '(^| )(iommu=force|amd_iommu=force_isolation|iommu\.passthrough=0)( |$)' /proc/cmdline
 }
 
+# Safe graphics (nomodeset), or a driver switched off on the start-up line,
+# keeps the card's driver from starting on purpose. Taken for a failure, that
+# switched the IOMMU setting for good and said the card was broken (#353).
+drivers_off() {
+    grep -qE '(^| )(nomodeset|amdgpu\.modeset=0|radeon\.modeset=0)( |$)' /proc/cmdline
+}
+
 graphics() {
+    drivers_off && return 0
     slot=$(broken_amd_gpu) || return 0
     if [ ! -e "$GPU_FALLBACK" ] && iommu_forced; then
         log "graphics: $slot failed to start with the IOMMU forced on, letting it reach memory directly from the next start-up"

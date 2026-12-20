@@ -499,6 +499,15 @@ bool nvidiaSupported(const QString &product)
     return ok && id >= 0x1340;
 }
 
+// "Wild OS (safe graphics)" in the start-up menu adds nomodeset, which keeps
+// every graphics driver from starting. A card without a driver is then
+// expected, not broken, and "Report it" would send people after a problem
+// they don't have (#353).
+bool safeGraphics()
+{
+    return text(QStringLiteral("/proc/cmdline")).split(QLatin1Char(' '), Qt::SkipEmptyParts).contains(QLatin1String("nomodeset"));
+}
+
 // Macs with a second graphics card have a chip (gmux) that switches the
 // screens between the two, and Linux holds Intel's driver back until that
 // chip is ready. The 2011 Mac mini with AMD graphics describes the chip in
@@ -1271,6 +1280,12 @@ QVariantList scanAll(const QJsonObject &root, bool rootAnswered)
                 d.action = QStringLiteral("report");
                 d.actionLabel = QCoreApplication::translate("Devices", "Report it");
             }
+        } else if (d.kind == QLatin1String("graphics") && !bound && safeGraphics()) {
+            d.state = QStringLiteral("off");
+            d.line = QCoreApplication::translate("Devices", "Off in safe graphics");
+            d.badge = QCoreApplication::translate("Devices", "Off");
+            d.extra << QVariantMap{{QStringLiteral("label"), QCoreApplication::translate("Devices", "Why it's off")},
+                                   {QStringLiteral("value"), QCoreApplication::translate("Devices", "Wild OS was started with safe graphics, which leaves graphics drivers off and draws the screen with a basic stand-in. Restart and start Wild OS normally to use this card's driver.")}};
         } else if (d.kind == QLatin1String("graphics") && d.vendorId == QLatin1String("10de") && d.driver != QLatin1String("nvidia")
                    && QFile::exists(QStringLiteral("/var/lib/dpkg/info/nvidia-driver.list"))) {
             d.state = QStringLiteral("attention");
