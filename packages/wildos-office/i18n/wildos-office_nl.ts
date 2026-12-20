@@ -29,6 +29,77 @@
         </message>
     </context>
     <context>
+        <name>FileMenu</name>
+        <message>
+            <source>New</source>
+            <translation>Nieuw</translation>
+        </message>
+        <message>
+            <source>Open…</source>
+            <translation>Openen…</translation>
+        </message>
+        <message>
+            <source>Recent</source>
+            <translation>Recent</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Opslaan</translation>
+        </message>
+        <message>
+            <source>Save as…</source>
+            <translation>Opslaan als…</translation>
+        </message>
+        <message>
+            <source>Save a copy…</source>
+            <translation>Een kopie opslaan…</translation>
+        </message>
+        <message>
+            <source>Export as PDF…</source>
+            <translation>Exporteren als PDF…</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>Exporteren…</translation>
+        </message>
+        <message>
+            <source>Email as PDF…</source>
+            <translation>E-mailen als PDF…</translation>
+        </message>
+        <message>
+            <source>Print preview</source>
+            <translation>Afdrukvoorbeeld</translation>
+        </message>
+        <message>
+            <source>Print…</source>
+            <translation>Afdrukken…</translation>
+        </message>
+        <message>
+            <source>Properties…</source>
+            <translation>Eigenschappen…</translation>
+        </message>
+        <message>
+            <source>Digital signatures…</source>
+            <translation>Digitale handtekeningen…</translation>
+        </message>
+        <message>
+            <source>Options…</source>
+            <translation>Opties…</translation>
+        </message>
+        <message>
+            <source>Help</source>
+            <translation>Help</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Sluiten</translation>
+        </message>
+        <message>
+            <source>Printer settings…</source>
+            <translation>Printerinstellingen…</translation>
+        </message>
+    </context>
+    <context>
         <name>Main</name>
         <message>
             <source>Start</source>
@@ -360,6 +431,405 @@
         <message>
             <source>The quarter's figures in a table and chart, what went well and the plan for next.</source>
             <translation>De cijfers van het kwartaal in een tabel en grafiek, wat goed ging en het plan voor het volgende.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Ribbon</name>
+        <message>
+            <source>File</source>
+            <translation>Bestand</translation>
+        </message>
+        <message>
+            <source>Find a command</source>
+            <translation>Een opdracht zoeken</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>Ongedaan maken</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>Klembord</translation>
+        </message>
+        <message>
+            <source>Font</source>
+            <translation>Lettertype</translation>
+        </message>
+        <message>
+            <source>Paragraph</source>
+            <translation>Alinea</translation>
+        </message>
+        <message>
+            <source>Styles</source>
+            <translation>Stijlen</translation>
+        </message>
+        <message>
+            <source>Editing</source>
+            <translation>Bewerken</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Start</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Pagina's</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Tabellen</translation>
+        </message>
+        <message>
+            <source>Illustrations</source>
+            <translation>Illustraties</translation>
+        </message>
+        <message>
+            <source>Links</source>
+            <translation>Koppelingen</translation>
+        </message>
+        <message>
+            <source>Comments</source>
+            <translation>Opmerkingen</translation>
+        </message>
+        <message>
+            <source>Header and footer</source>
+            <translation>Koptekst en voettekst</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Tekst</translation>
+        </message>
+        <message>
+            <source>Symbols</source>
+            <translation>Symbolen</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>Invoegen</translation>
+        </message>
+        <message>
+            <source>Page setup</source>
+            <translation>Pagina-instelling</translation>
+        </message>
+        <message>
+            <source>Breaks</source>
+            <translation>Einden</translation>
+        </message>
+        <message>
+            <source>Page</source>
+            <translation>Pagina</translation>
+        </message>
+        <message>
+            <source>Arrange</source>
+            <translation>Schikken</translation>
+        </message>
+        <message>
+            <source>Layout</source>
+            <translation>Indeling</translation>
+        </message>
+        <message>
+            <source>Table of contents</source>
+            <translation>Inhoudsopgave</translation>
+        </message>
+        <message>
+            <source>Footnotes</source>
+            <translation>Voetnoten</translation>
+        </message>
+        <message>
+            <source>Citations</source>
+            <translation>Citaten</translation>
+        </message>
+        <message>
+            <source>Captions</source>
+            <translation>Bijschriften</translation>
+        </message>
+        <message>
+            <source>Index</source>
+            <translation>Index</translation>
+        </message>
+        <message>
+            <source>References</source>
+            <translation>Verwijzingen</translation>
+        </message>
+        <message>
+            <source>Proofing</source>
+            <translation>Controle</translation>
+        </message>
+        <message>
+            <source>Speech</source>
+            <translation>Spraak</translation>
+        </message>
+        <message>
+            <source>Language</source>
+            <translation>Taal</translation>
+        </message>
+        <message>
+            <source>Track changes</source>
+            <translation>Wijzigingen bijhouden</translation>
+        </message>
+        <message>
+            <source>Changes</source>
+            <translation>Wijzigingen</translation>
+        </message>
+        <message>
+            <source>Compare and protect</source>
+            <translation>Vergelijken en beveiligen</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Controleren</translation>
+        </message>
+        <message>
+            <source>Views</source>
+            <translation>Weergaven</translation>
+        </message>
+        <message>
+            <source>Comments pane</source>
+            <translation>Opmerkingenvenster</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>Weergeven</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>In- en uitzoomen</translation>
+        </message>
+        <message>
+            <source>Window</source>
+            <translation>Venster</translation>
+        </message>
+        <message>
+            <source>View</source>
+            <translation>Beeld</translation>
+        </message>
+        <message>
+            <source>Table styles</source>
+            <translation>Tabelstijlen</translation>
+        </message>
+        <message>
+            <source>Borders</source>
+            <translation>Randen</translation>
+        </message>
+        <message>
+            <source>Table design</source>
+            <translation>Tabelontwerp</translation>
+        </message>
+        <message>
+            <source>Table</source>
+            <translation>Tabel</translation>
+        </message>
+        <message>
+            <source>Rows and columns</source>
+            <translation>Rijen en kolommen</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>Samenvoegen</translation>
+        </message>
+        <message>
+            <source>Cell size</source>
+            <translation>Celgrootte</translation>
+        </message>
+        <message>
+            <source>Alignment</source>
+            <translation>Uitlijning</translation>
+        </message>
+        <message>
+            <source>Data</source>
+            <translation>Gegevens</translation>
+        </message>
+        <message>
+            <source>Table layout</source>
+            <translation>Tabelindeling</translation>
+        </message>
+        <message>
+            <source>Adjust</source>
+            <translation>Aanpassen</translation>
+        </message>
+        <message>
+            <source>Border</source>
+            <translation>Rand</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>Draaien</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Grootte</translation>
+        </message>
+        <message>
+            <source>Picture format</source>
+            <translation>Afbeeldingsopmaak</translation>
+        </message>
+        <message>
+            <source>Insert shapes</source>
+            <translation>Vormen invoegen</translation>
+        </message>
+        <message>
+            <source>Shape styles</source>
+            <translation>Vormstijlen</translation>
+        </message>
+        <message>
+            <source>Group</source>
+            <translation>Groeperen</translation>
+        </message>
+        <message>
+            <source>Shape format</source>
+            <translation>Vormopmaak</translation>
+        </message>
+        <message>
+            <source>Object format</source>
+            <translation>Objectopmaak</translation>
+        </message>
+        <message>
+            <source>Number</source>
+            <translation>Getal</translation>
+        </message>
+        <message>
+            <source>Cells</source>
+            <translation>Cellen</translation>
+        </message>
+        <message>
+            <source>Charts</source>
+            <translation>Grafieken</translation>
+        </message>
+        <message>
+            <source>Functions</source>
+            <translation>Functies</translation>
+        </message>
+        <message>
+            <source>Page settings</source>
+            <translation>Pagina-instellingen</translation>
+        </message>
+        <message>
+            <source>Print area</source>
+            <translation>Afdrukbereik</translation>
+        </message>
+        <message>
+            <source>Sort and filter</source>
+            <translation>Sorteren en filteren</translation>
+        </message>
+        <message>
+            <source>Data tools</source>
+            <translation>Hulpmiddelen voor gegevens</translation>
+        </message>
+        <message>
+            <source>Outline</source>
+            <translation>Overzicht</translation>
+        </message>
+        <message>
+            <source>Analysis</source>
+            <translation>Analyse</translation>
+        </message>
+        <message>
+            <source>Ranges</source>
+            <translation>Bereiken</translation>
+        </message>
+        <message>
+            <source>Compare</source>
+            <translation>Vergelijken</translation>
+        </message>
+        <message>
+            <source>Protect</source>
+            <translation>Beveiligen</translation>
+        </message>
+        <message>
+            <source>Sheets</source>
+            <translation>Bladen</translation>
+        </message>
+        <message>
+            <source>Sheet</source>
+            <translation>Blad</translation>
+        </message>
+        <message>
+            <source>Chart format</source>
+            <translation>Grafiekopmaak</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>Opnieuw instellen</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Dia's</translation>
+        </message>
+        <message>
+            <source>Slide show</source>
+            <translation>Diavoorstelling</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Afbeeldingen</translation>
+        </message>
+        <message>
+            <source>Media</source>
+            <translation>Media</translation>
+        </message>
+        <message>
+            <source>Slide master</source>
+            <translation>Diamodel</translation>
+        </message>
+        <message>
+            <source>Slide</source>
+            <translation>Dia</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>Achtergrond</translation>
+        </message>
+        <message>
+            <source>Design</source>
+            <translation>Ontwerpen</translation>
+        </message>
+        <message>
+            <source>Transition to this slide</source>
+            <translation>Overgang naar deze dia</translation>
+        </message>
+        <message>
+            <source>Timing</source>
+            <translation>Timing</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>Voorbeeld</translation>
+        </message>
+        <message>
+            <source>Transitions</source>
+            <translation>Overgangen</translation>
+        </message>
+        <message>
+            <source>Animation</source>
+            <translation>Animatie</translation>
+        </message>
+        <message>
+            <source>More</source>
+            <translation>Meer</translation>
+        </message>
+        <message>
+            <source>Animations</source>
+            <translation>Animaties</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>Starten</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Instellen</translation>
+        </message>
+        <message>
+            <source>Master views</source>
+            <translation>Modelweergaven</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Kleur</translation>
+        </message>
+        <message>
+            <source>Merge shapes</source>
+            <translation>Vormen samenvoegen</translation>
         </message>
     </context>
     <context>

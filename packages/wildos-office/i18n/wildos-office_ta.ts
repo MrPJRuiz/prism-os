@@ -29,6 +29,77 @@
         </message>
     </context>
     <context>
+        <name>FileMenu</name>
+        <message>
+            <source>New</source>
+            <translation>புதியது</translation>
+        </message>
+        <message>
+            <source>Open…</source>
+            <translation>திற…</translation>
+        </message>
+        <message>
+            <source>Recent</source>
+            <translation>சமீபத்தியவை</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>சேமி</translation>
+        </message>
+        <message>
+            <source>Save as…</source>
+            <translation>இவ்வாறு சேமி…</translation>
+        </message>
+        <message>
+            <source>Save a copy…</source>
+            <translation>நகலைச் சேமி…</translation>
+        </message>
+        <message>
+            <source>Export as PDF…</source>
+            <translation>PDF ஆக ஏற்றுமதிசெய்…</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>ஏற்றுமதி…</translation>
+        </message>
+        <message>
+            <source>Email as PDF…</source>
+            <translation>PDF ஆக மின்னஞ்சல்செய்…</translation>
+        </message>
+        <message>
+            <source>Print preview</source>
+            <translation>அச்சு முன்னோட்டம்</translation>
+        </message>
+        <message>
+            <source>Print…</source>
+            <translation>அச்சிடு…</translation>
+        </message>
+        <message>
+            <source>Properties…</source>
+            <translation>பண்புகள்…</translation>
+        </message>
+        <message>
+            <source>Digital signatures…</source>
+            <translation>டிஜிட்டல் கையொப்பங்கள்…</translation>
+        </message>
+        <message>
+            <source>Options…</source>
+            <translation>விருப்பங்கள்…</translation>
+        </message>
+        <message>
+            <source>Help</source>
+            <translation>உதவி</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>மூடு</translation>
+        </message>
+        <message>
+            <source>Printer settings…</source>
+            <translation>அச்சுப்பொறி அமைப்புகள்…</translation>
+        </message>
+    </context>
+    <context>
         <name>Main</name>
         <message>
             <source>Start</source>
@@ -360,6 +431,405 @@
         <message>
             <source>The quarter's figures in a table and chart, what went well and the plan for next.</source>
             <translation>அட்டவணை மற்றும் விளக்கப்படத்தில் காலாண்டின் எண்கள், எது நன்றாக நடந்தது, அடுத்த திட்டம்.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Ribbon</name>
+        <message>
+            <source>File</source>
+            <translation>கோப்பு</translation>
+        </message>
+        <message>
+            <source>Find a command</source>
+            <translation>கட்டளையைத் தேடு</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>செயல்தவிர்</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>கிளிப்போர்டு</translation>
+        </message>
+        <message>
+            <source>Font</source>
+            <translation>எழுத்துரு</translation>
+        </message>
+        <message>
+            <source>Paragraph</source>
+            <translation>பத்தி</translation>
+        </message>
+        <message>
+            <source>Styles</source>
+            <translation>நடைகள்</translation>
+        </message>
+        <message>
+            <source>Editing</source>
+            <translation>திருத்துதல்</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>முகப்பு</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>பக்கங்கள்</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>அட்டவணைகள்</translation>
+        </message>
+        <message>
+            <source>Illustrations</source>
+            <translation>சித்திரங்கள்</translation>
+        </message>
+        <message>
+            <source>Links</source>
+            <translation>இணைப்புகள்</translation>
+        </message>
+        <message>
+            <source>Comments</source>
+            <translation>கருத்துகள்</translation>
+        </message>
+        <message>
+            <source>Header and footer</source>
+            <translation>தலைப்பகுதியும் அடிப்பகுதியும்</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>உரை</translation>
+        </message>
+        <message>
+            <source>Symbols</source>
+            <translation>குறியீடுகள்</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>செருகு</translation>
+        </message>
+        <message>
+            <source>Page setup</source>
+            <translation>பக்க அமைவு</translation>
+        </message>
+        <message>
+            <source>Breaks</source>
+            <translation>முறிவுகள்</translation>
+        </message>
+        <message>
+            <source>Page</source>
+            <translation>பக்கம்</translation>
+        </message>
+        <message>
+            <source>Arrange</source>
+            <translation>ஒழுங்கமை</translation>
+        </message>
+        <message>
+            <source>Layout</source>
+            <translation>தளவமைப்பு</translation>
+        </message>
+        <message>
+            <source>Table of contents</source>
+            <translation>உள்ளடக்க அட்டவணை</translation>
+        </message>
+        <message>
+            <source>Footnotes</source>
+            <translation>அடிக்குறிப்புகள்</translation>
+        </message>
+        <message>
+            <source>Citations</source>
+            <translation>மேற்கோள்கள்</translation>
+        </message>
+        <message>
+            <source>Captions</source>
+            <translation>படவிளக்கங்கள்</translation>
+        </message>
+        <message>
+            <source>Index</source>
+            <translation>சொல்லடைவு</translation>
+        </message>
+        <message>
+            <source>References</source>
+            <translation>குறிப்புகள்</translation>
+        </message>
+        <message>
+            <source>Proofing</source>
+            <translation>சரிபார்த்தல்</translation>
+        </message>
+        <message>
+            <source>Speech</source>
+            <translation>பேச்சு</translation>
+        </message>
+        <message>
+            <source>Language</source>
+            <translation>மொழி</translation>
+        </message>
+        <message>
+            <source>Track changes</source>
+            <translation>மாற்றங்களைக் கண்காணி</translation>
+        </message>
+        <message>
+            <source>Changes</source>
+            <translation>மாற்றங்கள்</translation>
+        </message>
+        <message>
+            <source>Compare and protect</source>
+            <translation>ஒப்பீடும் பாதுகாப்பும்</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>மதிப்பாய்வு</translation>
+        </message>
+        <message>
+            <source>Views</source>
+            <translation>காட்சிகள்</translation>
+        </message>
+        <message>
+            <source>Comments pane</source>
+            <translation>கருத்துகள் பலகம்</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>காண்பி</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>பெரிதாக்கு</translation>
+        </message>
+        <message>
+            <source>Window</source>
+            <translation>சாளரம்</translation>
+        </message>
+        <message>
+            <source>View</source>
+            <translation>காட்சி</translation>
+        </message>
+        <message>
+            <source>Table styles</source>
+            <translation>அட்டவணை நடைகள்</translation>
+        </message>
+        <message>
+            <source>Borders</source>
+            <translation>எல்லைகள்</translation>
+        </message>
+        <message>
+            <source>Table design</source>
+            <translation>அட்டவணை வடிவமைப்பு</translation>
+        </message>
+        <message>
+            <source>Table</source>
+            <translation>அட்டவணை</translation>
+        </message>
+        <message>
+            <source>Rows and columns</source>
+            <translation>வரிசைகளும் நெடுவரிசைகளும்</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>ஒன்றிணை</translation>
+        </message>
+        <message>
+            <source>Cell size</source>
+            <translation>கல அளவு</translation>
+        </message>
+        <message>
+            <source>Alignment</source>
+            <translation>சீரமைப்பு</translation>
+        </message>
+        <message>
+            <source>Data</source>
+            <translation>தரவு</translation>
+        </message>
+        <message>
+            <source>Table layout</source>
+            <translation>அட்டவணை தளவமைப்பு</translation>
+        </message>
+        <message>
+            <source>Adjust</source>
+            <translation>சரிசெய்</translation>
+        </message>
+        <message>
+            <source>Border</source>
+            <translation>எல்லை</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>சுழற்று</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>அளவு</translation>
+        </message>
+        <message>
+            <source>Picture format</source>
+            <translation>பட வடிவமைப்பு</translation>
+        </message>
+        <message>
+            <source>Insert shapes</source>
+            <translation>வடிவங்களைச் செருகு</translation>
+        </message>
+        <message>
+            <source>Shape styles</source>
+            <translation>வடிவ நடைகள்</translation>
+        </message>
+        <message>
+            <source>Group</source>
+            <translation>குழு</translation>
+        </message>
+        <message>
+            <source>Shape format</source>
+            <translation>வடிவ வடிவமைப்பு</translation>
+        </message>
+        <message>
+            <source>Object format</source>
+            <translation>பொருள் வடிவமைப்பு</translation>
+        </message>
+        <message>
+            <source>Number</source>
+            <translation>எண்</translation>
+        </message>
+        <message>
+            <source>Cells</source>
+            <translation>கலங்கள்</translation>
+        </message>
+        <message>
+            <source>Charts</source>
+            <translation>விளக்கப்படங்கள்</translation>
+        </message>
+        <message>
+            <source>Functions</source>
+            <translation>செயல்பாடுகள்</translation>
+        </message>
+        <message>
+            <source>Page settings</source>
+            <translation>பக்க அமைப்புகள்</translation>
+        </message>
+        <message>
+            <source>Print area</source>
+            <translation>அச்சுப் பகுதி</translation>
+        </message>
+        <message>
+            <source>Sort and filter</source>
+            <translation>வரிசைப்படுத்தல் மற்றும் வடிகட்டல்</translation>
+        </message>
+        <message>
+            <source>Data tools</source>
+            <translation>தரவுக் கருவிகள்</translation>
+        </message>
+        <message>
+            <source>Outline</source>
+            <translation>சுருக்கவரை</translation>
+        </message>
+        <message>
+            <source>Analysis</source>
+            <translation>பகுப்பாய்வு</translation>
+        </message>
+        <message>
+            <source>Ranges</source>
+            <translation>வரம்புகள்</translation>
+        </message>
+        <message>
+            <source>Compare</source>
+            <translation>ஒப்பிடு</translation>
+        </message>
+        <message>
+            <source>Protect</source>
+            <translation>பாதுகா</translation>
+        </message>
+        <message>
+            <source>Sheets</source>
+            <translation>தாள்கள்</translation>
+        </message>
+        <message>
+            <source>Sheet</source>
+            <translation>தாள்</translation>
+        </message>
+        <message>
+            <source>Chart format</source>
+            <translation>விளக்கப்பட வடிவமைப்பு</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>மீட்டமை</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>ஸ்லைடுகள்</translation>
+        </message>
+        <message>
+            <source>Slide show</source>
+            <translation>ஸ்லைடு காட்சி</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>படங்கள்</translation>
+        </message>
+        <message>
+            <source>Media</source>
+            <translation>ஊடகம்</translation>
+        </message>
+        <message>
+            <source>Slide master</source>
+            <translation>ஸ்லைடு மாஸ்டர்</translation>
+        </message>
+        <message>
+            <source>Slide</source>
+            <translation>ஸ்லைடு</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>பின்புலம்</translation>
+        </message>
+        <message>
+            <source>Design</source>
+            <translation>வடிவமைப்பு</translation>
+        </message>
+        <message>
+            <source>Transition to this slide</source>
+            <translation>இந்த ஸ்லைடுக்கு மாறுதல்</translation>
+        </message>
+        <message>
+            <source>Timing</source>
+            <translation>நேரம்</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>முன்னோட்டம்</translation>
+        </message>
+        <message>
+            <source>Transitions</source>
+            <translation>மாறுதல்கள்</translation>
+        </message>
+        <message>
+            <source>Animation</source>
+            <translation>அசைவூட்டம்</translation>
+        </message>
+        <message>
+            <source>More</source>
+            <translation>மேலும்</translation>
+        </message>
+        <message>
+            <source>Animations</source>
+            <translation>அசைவூட்டங்கள்</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>தொடங்கு</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>அமைவு</translation>
+        </message>
+        <message>
+            <source>Master views</source>
+            <translation>மாஸ்டர் காட்சிகள்</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>நிறம்</translation>
+        </message>
+        <message>
+            <source>Merge shapes</source>
+            <translation>வடிவங்களை ஒன்றிணை</translation>
         </message>
     </context>
     <context>

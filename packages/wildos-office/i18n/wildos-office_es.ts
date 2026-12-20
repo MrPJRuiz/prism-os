@@ -29,6 +29,77 @@
         </message>
     </context>
     <context>
+        <name>FileMenu</name>
+        <message>
+            <source>New</source>
+            <translation>Nuevo</translation>
+        </message>
+        <message>
+            <source>Open…</source>
+            <translation>Abrir…</translation>
+        </message>
+        <message>
+            <source>Recent</source>
+            <translation>Recientes</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Guardar</translation>
+        </message>
+        <message>
+            <source>Save as…</source>
+            <translation>Guardar como…</translation>
+        </message>
+        <message>
+            <source>Save a copy…</source>
+            <translation>Guardar una copia…</translation>
+        </message>
+        <message>
+            <source>Export as PDF…</source>
+            <translation>Exportar como PDF…</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>Exportar…</translation>
+        </message>
+        <message>
+            <source>Email as PDF…</source>
+            <translation>Enviar como PDF…</translation>
+        </message>
+        <message>
+            <source>Print preview</source>
+            <translation>Vista previa de impresión</translation>
+        </message>
+        <message>
+            <source>Print…</source>
+            <translation>Imprimir…</translation>
+        </message>
+        <message>
+            <source>Properties…</source>
+            <translation>Propiedades…</translation>
+        </message>
+        <message>
+            <source>Digital signatures…</source>
+            <translation>Firmas digitales…</translation>
+        </message>
+        <message>
+            <source>Options…</source>
+            <translation>Opciones…</translation>
+        </message>
+        <message>
+            <source>Help</source>
+            <translation>Ayuda</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Cerrar</translation>
+        </message>
+        <message>
+            <source>Printer settings…</source>
+            <translation>Configuración de impresora…</translation>
+        </message>
+    </context>
+    <context>
         <name>Main</name>
         <message>
             <source>Start</source>
@@ -360,6 +431,405 @@
         <message>
             <source>The quarter's figures in a table and chart, what went well and the plan for next.</source>
             <translation>Las cifras del trimestre en una tabla y un gráfico, lo que salió bien y el plan para el siguiente.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Ribbon</name>
+        <message>
+            <source>File</source>
+            <translation>Archivo</translation>
+        </message>
+        <message>
+            <source>Find a command</source>
+            <translation>Buscar un comando</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>Deshacer</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>Portapapeles</translation>
+        </message>
+        <message>
+            <source>Font</source>
+            <translation>Fuente</translation>
+        </message>
+        <message>
+            <source>Paragraph</source>
+            <translation>Párrafo</translation>
+        </message>
+        <message>
+            <source>Styles</source>
+            <translation>Estilos</translation>
+        </message>
+        <message>
+            <source>Editing</source>
+            <translation>Edición</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Inicio</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Páginas</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Tablas</translation>
+        </message>
+        <message>
+            <source>Illustrations</source>
+            <translation>Ilustraciones</translation>
+        </message>
+        <message>
+            <source>Links</source>
+            <translation>Vínculos</translation>
+        </message>
+        <message>
+            <source>Comments</source>
+            <translation>Comentarios</translation>
+        </message>
+        <message>
+            <source>Header and footer</source>
+            <translation>Encabezado y pie de página</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Texto</translation>
+        </message>
+        <message>
+            <source>Symbols</source>
+            <translation>Símbolos</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>Insertar</translation>
+        </message>
+        <message>
+            <source>Page setup</source>
+            <translation>Configurar página</translation>
+        </message>
+        <message>
+            <source>Breaks</source>
+            <translation>Saltos</translation>
+        </message>
+        <message>
+            <source>Page</source>
+            <translation>Página</translation>
+        </message>
+        <message>
+            <source>Arrange</source>
+            <translation>Organizar</translation>
+        </message>
+        <message>
+            <source>Layout</source>
+            <translation>Disposición</translation>
+        </message>
+        <message>
+            <source>Table of contents</source>
+            <translation>Tabla de contenido</translation>
+        </message>
+        <message>
+            <source>Footnotes</source>
+            <translation>Notas al pie</translation>
+        </message>
+        <message>
+            <source>Citations</source>
+            <translation>Citas</translation>
+        </message>
+        <message>
+            <source>Captions</source>
+            <translation>Títulos</translation>
+        </message>
+        <message>
+            <source>Index</source>
+            <translation>Índice</translation>
+        </message>
+        <message>
+            <source>References</source>
+            <translation>Referencias</translation>
+        </message>
+        <message>
+            <source>Proofing</source>
+            <translation>Revisión</translation>
+        </message>
+        <message>
+            <source>Speech</source>
+            <translation>Voz</translation>
+        </message>
+        <message>
+            <source>Language</source>
+            <translation>Idioma</translation>
+        </message>
+        <message>
+            <source>Track changes</source>
+            <translation>Seguimiento</translation>
+        </message>
+        <message>
+            <source>Changes</source>
+            <translation>Cambios</translation>
+        </message>
+        <message>
+            <source>Compare and protect</source>
+            <translation>Comparar y proteger</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Revisar</translation>
+        </message>
+        <message>
+            <source>Views</source>
+            <translation>Vistas</translation>
+        </message>
+        <message>
+            <source>Comments pane</source>
+            <translation>Panel de comentarios</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>Mostrar</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>Zoom</translation>
+        </message>
+        <message>
+            <source>Window</source>
+            <translation>Ventana</translation>
+        </message>
+        <message>
+            <source>View</source>
+            <translation>Vista</translation>
+        </message>
+        <message>
+            <source>Table styles</source>
+            <translation>Estilos de tabla</translation>
+        </message>
+        <message>
+            <source>Borders</source>
+            <translation>Bordes</translation>
+        </message>
+        <message>
+            <source>Table design</source>
+            <translation>Diseño de tabla</translation>
+        </message>
+        <message>
+            <source>Table</source>
+            <translation>Tabla</translation>
+        </message>
+        <message>
+            <source>Rows and columns</source>
+            <translation>Filas y columnas</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>Combinar</translation>
+        </message>
+        <message>
+            <source>Cell size</source>
+            <translation>Tamaño de celda</translation>
+        </message>
+        <message>
+            <source>Alignment</source>
+            <translation>Alineación</translation>
+        </message>
+        <message>
+            <source>Data</source>
+            <translation>Datos</translation>
+        </message>
+        <message>
+            <source>Table layout</source>
+            <translation>Disposición de tabla</translation>
+        </message>
+        <message>
+            <source>Adjust</source>
+            <translation>Ajustar</translation>
+        </message>
+        <message>
+            <source>Border</source>
+            <translation>Borde</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>Girar</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Tamaño</translation>
+        </message>
+        <message>
+            <source>Picture format</source>
+            <translation>Formato de imagen</translation>
+        </message>
+        <message>
+            <source>Insert shapes</source>
+            <translation>Insertar formas</translation>
+        </message>
+        <message>
+            <source>Shape styles</source>
+            <translation>Estilos de forma</translation>
+        </message>
+        <message>
+            <source>Group</source>
+            <translation>Agrupar</translation>
+        </message>
+        <message>
+            <source>Shape format</source>
+            <translation>Formato de forma</translation>
+        </message>
+        <message>
+            <source>Object format</source>
+            <translation>Formato de objeto</translation>
+        </message>
+        <message>
+            <source>Number</source>
+            <translation>Número</translation>
+        </message>
+        <message>
+            <source>Cells</source>
+            <translation>Celdas</translation>
+        </message>
+        <message>
+            <source>Charts</source>
+            <translation>Gráficos</translation>
+        </message>
+        <message>
+            <source>Functions</source>
+            <translation>Funciones</translation>
+        </message>
+        <message>
+            <source>Page settings</source>
+            <translation>Configuración de página</translation>
+        </message>
+        <message>
+            <source>Print area</source>
+            <translation>Área de impresión</translation>
+        </message>
+        <message>
+            <source>Sort and filter</source>
+            <translation>Ordenar y filtrar</translation>
+        </message>
+        <message>
+            <source>Data tools</source>
+            <translation>Herramientas de datos</translation>
+        </message>
+        <message>
+            <source>Outline</source>
+            <translation>Esquema</translation>
+        </message>
+        <message>
+            <source>Analysis</source>
+            <translation>Análisis</translation>
+        </message>
+        <message>
+            <source>Ranges</source>
+            <translation>Rangos</translation>
+        </message>
+        <message>
+            <source>Compare</source>
+            <translation>Comparar</translation>
+        </message>
+        <message>
+            <source>Protect</source>
+            <translation>Proteger</translation>
+        </message>
+        <message>
+            <source>Sheets</source>
+            <translation>Hojas</translation>
+        </message>
+        <message>
+            <source>Sheet</source>
+            <translation>Hoja</translation>
+        </message>
+        <message>
+            <source>Chart format</source>
+            <translation>Formato de gráfico</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>Restablecer</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Diapositivas</translation>
+        </message>
+        <message>
+            <source>Slide show</source>
+            <translation>Presentación con diapositivas</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Imágenes</translation>
+        </message>
+        <message>
+            <source>Media</source>
+            <translation>Multimedia</translation>
+        </message>
+        <message>
+            <source>Slide master</source>
+            <translation>Patrón de diapositivas</translation>
+        </message>
+        <message>
+            <source>Slide</source>
+            <translation>Diapositiva</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>Fondo</translation>
+        </message>
+        <message>
+            <source>Design</source>
+            <translation>Diseño</translation>
+        </message>
+        <message>
+            <source>Transition to this slide</source>
+            <translation>Transición a esta diapositiva</translation>
+        </message>
+        <message>
+            <source>Timing</source>
+            <translation>Intervalos</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>Vista previa</translation>
+        </message>
+        <message>
+            <source>Transitions</source>
+            <translation>Transiciones</translation>
+        </message>
+        <message>
+            <source>Animation</source>
+            <translation>Animación</translation>
+        </message>
+        <message>
+            <source>More</source>
+            <translation>Más</translation>
+        </message>
+        <message>
+            <source>Animations</source>
+            <translation>Animaciones</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>Iniciar</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Configurar</translation>
+        </message>
+        <message>
+            <source>Master views</source>
+            <translation>Vistas patrón</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Color</translation>
+        </message>
+        <message>
+            <source>Merge shapes</source>
+            <translation>Combinar formas</translation>
         </message>
     </context>
     <context>

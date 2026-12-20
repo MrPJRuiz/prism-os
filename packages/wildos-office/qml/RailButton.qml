@@ -36,10 +36,15 @@ T.AbstractButton {
         }
     }
 
+    // The text is cut short with a tooltip when a translation is longer
+    // than the rail is wide.
     contentItem: Row {
+        id: row
         leftPadding: 14
+        rightPadding: 10
         spacing: 12
         UI.Icon {
+            id: glyph
             anchors.verticalCenter: parent.verticalCenter
             name: button.iconName
             size: 17
@@ -47,6 +52,7 @@ T.AbstractButton {
         }
         UI.Label {
             anchors.verticalCenter: parent.verticalCenter
+            width: Math.min(implicitWidth, Math.max(0, button.availableWidth - row.leftPadding - row.rightPadding - row.spacing - glyph.width))
             text: button.text
             size: 13.5
             font.weight: button.current ? UI.Style.weightSemiBold : UI.Style.weightRegular

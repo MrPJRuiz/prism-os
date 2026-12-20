@@ -29,6 +29,77 @@
         </message>
     </context>
     <context>
+        <name>FileMenu</name>
+        <message>
+            <source>New</source>
+            <translation>Új</translation>
+        </message>
+        <message>
+            <source>Open…</source>
+            <translation>Megnyitás…</translation>
+        </message>
+        <message>
+            <source>Recent</source>
+            <translation>Legutóbbiak</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Mentés</translation>
+        </message>
+        <message>
+            <source>Save as…</source>
+            <translation>Mentés másként…</translation>
+        </message>
+        <message>
+            <source>Save a copy…</source>
+            <translation>Másolat mentése…</translation>
+        </message>
+        <message>
+            <source>Export as PDF…</source>
+            <translation>Exportálás PDF-be…</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>Exportálás…</translation>
+        </message>
+        <message>
+            <source>Email as PDF…</source>
+            <translation>Küldés e-mailben PDF-ként…</translation>
+        </message>
+        <message>
+            <source>Print preview</source>
+            <translation>Nyomtatási kép</translation>
+        </message>
+        <message>
+            <source>Print…</source>
+            <translation>Nyomtatás…</translation>
+        </message>
+        <message>
+            <source>Properties…</source>
+            <translation>Tulajdonságok…</translation>
+        </message>
+        <message>
+            <source>Digital signatures…</source>
+            <translation>Digitális aláírások…</translation>
+        </message>
+        <message>
+            <source>Options…</source>
+            <translation>Beállítások…</translation>
+        </message>
+        <message>
+            <source>Help</source>
+            <translation>Súgó</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Bezárás</translation>
+        </message>
+        <message>
+            <source>Printer settings…</source>
+            <translation>Nyomtatóbeállítások…</translation>
+        </message>
+    </context>
+    <context>
         <name>Main</name>
         <message>
             <source>Start</source>
@@ -360,6 +431,405 @@
         <message>
             <source>The quarter's figures in a table and chart, what went well and the plan for next.</source>
             <translation>A negyedév számai táblázatban és diagramon, mi ment jól és a terv a következőre.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Ribbon</name>
+        <message>
+            <source>File</source>
+            <translation>Fájl</translation>
+        </message>
+        <message>
+            <source>Find a command</source>
+            <translation>Parancs keresése</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>Visszavonás</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>Vágólap</translation>
+        </message>
+        <message>
+            <source>Font</source>
+            <translation>Betűtípus</translation>
+        </message>
+        <message>
+            <source>Paragraph</source>
+            <translation>Bekezdés</translation>
+        </message>
+        <message>
+            <source>Styles</source>
+            <translation>Stílusok</translation>
+        </message>
+        <message>
+            <source>Editing</source>
+            <translation>Szerkesztés</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Kezdőlap</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Oldalak</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Táblázatok</translation>
+        </message>
+        <message>
+            <source>Illustrations</source>
+            <translation>Ábrák</translation>
+        </message>
+        <message>
+            <source>Links</source>
+            <translation>Hivatkozások</translation>
+        </message>
+        <message>
+            <source>Comments</source>
+            <translation>Megjegyzések</translation>
+        </message>
+        <message>
+            <source>Header and footer</source>
+            <translation>Élőfej és élőláb</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Szöveg</translation>
+        </message>
+        <message>
+            <source>Symbols</source>
+            <translation>Szimbólumok</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>Beszúrás</translation>
+        </message>
+        <message>
+            <source>Page setup</source>
+            <translation>Oldalbeállítás</translation>
+        </message>
+        <message>
+            <source>Breaks</source>
+            <translation>Törések</translation>
+        </message>
+        <message>
+            <source>Page</source>
+            <translation>Oldal</translation>
+        </message>
+        <message>
+            <source>Arrange</source>
+            <translation>Elrendezés</translation>
+        </message>
+        <message>
+            <source>Layout</source>
+            <translation>Elrendezés</translation>
+        </message>
+        <message>
+            <source>Table of contents</source>
+            <translation>Tartalomjegyzék</translation>
+        </message>
+        <message>
+            <source>Footnotes</source>
+            <translation>Lábjegyzetek</translation>
+        </message>
+        <message>
+            <source>Citations</source>
+            <translation>Idézetek</translation>
+        </message>
+        <message>
+            <source>Captions</source>
+            <translation>Feliratok</translation>
+        </message>
+        <message>
+            <source>Index</source>
+            <translation>Tárgymutató</translation>
+        </message>
+        <message>
+            <source>References</source>
+            <translation>Hivatkozás</translation>
+        </message>
+        <message>
+            <source>Proofing</source>
+            <translation>Nyelvi ellenőrzés</translation>
+        </message>
+        <message>
+            <source>Speech</source>
+            <translation>Beszéd</translation>
+        </message>
+        <message>
+            <source>Language</source>
+            <translation>Nyelv</translation>
+        </message>
+        <message>
+            <source>Track changes</source>
+            <translation>Változások követése</translation>
+        </message>
+        <message>
+            <source>Changes</source>
+            <translation>Változások</translation>
+        </message>
+        <message>
+            <source>Compare and protect</source>
+            <translation>Összehasonlítás és védelem</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Véleményezés</translation>
+        </message>
+        <message>
+            <source>Views</source>
+            <translation>Nézetek</translation>
+        </message>
+        <message>
+            <source>Comments pane</source>
+            <translation>Megjegyzések panel</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>Megjelenítés</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>Nagyítás</translation>
+        </message>
+        <message>
+            <source>Window</source>
+            <translation>Ablak</translation>
+        </message>
+        <message>
+            <source>View</source>
+            <translation>Nézet</translation>
+        </message>
+        <message>
+            <source>Table styles</source>
+            <translation>Táblázatstílusok</translation>
+        </message>
+        <message>
+            <source>Borders</source>
+            <translation>Szegélyek</translation>
+        </message>
+        <message>
+            <source>Table design</source>
+            <translation>Táblázattervezés</translation>
+        </message>
+        <message>
+            <source>Table</source>
+            <translation>Táblázat</translation>
+        </message>
+        <message>
+            <source>Rows and columns</source>
+            <translation>Sorok és oszlopok</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>Egyesítés</translation>
+        </message>
+        <message>
+            <source>Cell size</source>
+            <translation>Cellaméret</translation>
+        </message>
+        <message>
+            <source>Alignment</source>
+            <translation>Igazítás</translation>
+        </message>
+        <message>
+            <source>Data</source>
+            <translation>Adatok</translation>
+        </message>
+        <message>
+            <source>Table layout</source>
+            <translation>Táblázatelrendezés</translation>
+        </message>
+        <message>
+            <source>Adjust</source>
+            <translation>Beállítás</translation>
+        </message>
+        <message>
+            <source>Border</source>
+            <translation>Szegély</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>Forgatás</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Méret</translation>
+        </message>
+        <message>
+            <source>Picture format</source>
+            <translation>Képformátum</translation>
+        </message>
+        <message>
+            <source>Insert shapes</source>
+            <translation>Alakzatok beszúrása</translation>
+        </message>
+        <message>
+            <source>Shape styles</source>
+            <translation>Alakzatstílusok</translation>
+        </message>
+        <message>
+            <source>Group</source>
+            <translation>Csoportosítás</translation>
+        </message>
+        <message>
+            <source>Shape format</source>
+            <translation>Alakzatformátum</translation>
+        </message>
+        <message>
+            <source>Object format</source>
+            <translation>Objektumformátum</translation>
+        </message>
+        <message>
+            <source>Number</source>
+            <translation>Szám</translation>
+        </message>
+        <message>
+            <source>Cells</source>
+            <translation>Cellák</translation>
+        </message>
+        <message>
+            <source>Charts</source>
+            <translation>Diagramok</translation>
+        </message>
+        <message>
+            <source>Functions</source>
+            <translation>Függvények</translation>
+        </message>
+        <message>
+            <source>Page settings</source>
+            <translation>Oldalbeállítások</translation>
+        </message>
+        <message>
+            <source>Print area</source>
+            <translation>Nyomtatási terület</translation>
+        </message>
+        <message>
+            <source>Sort and filter</source>
+            <translation>Rendezés és szűrés</translation>
+        </message>
+        <message>
+            <source>Data tools</source>
+            <translation>Adateszközök</translation>
+        </message>
+        <message>
+            <source>Outline</source>
+            <translation>Tagolás</translation>
+        </message>
+        <message>
+            <source>Analysis</source>
+            <translation>Elemzés</translation>
+        </message>
+        <message>
+            <source>Ranges</source>
+            <translation>Tartományok</translation>
+        </message>
+        <message>
+            <source>Compare</source>
+            <translation>Összehasonlítás</translation>
+        </message>
+        <message>
+            <source>Protect</source>
+            <translation>Védelem</translation>
+        </message>
+        <message>
+            <source>Sheets</source>
+            <translation>Munkalapok</translation>
+        </message>
+        <message>
+            <source>Sheet</source>
+            <translation>Munkalap</translation>
+        </message>
+        <message>
+            <source>Chart format</source>
+            <translation>Diagramformátum</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>Alaphelyzet</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Diák</translation>
+        </message>
+        <message>
+            <source>Slide show</source>
+            <translation>Diavetítés</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Képek</translation>
+        </message>
+        <message>
+            <source>Media</source>
+            <translation>Média</translation>
+        </message>
+        <message>
+            <source>Slide master</source>
+            <translation>Diaminta</translation>
+        </message>
+        <message>
+            <source>Slide</source>
+            <translation>Dia</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>Háttér</translation>
+        </message>
+        <message>
+            <source>Design</source>
+            <translation>Tervezés</translation>
+        </message>
+        <message>
+            <source>Transition to this slide</source>
+            <translation>Áttűnés erre a diára</translation>
+        </message>
+        <message>
+            <source>Timing</source>
+            <translation>Időzítés</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>Előnézet</translation>
+        </message>
+        <message>
+            <source>Transitions</source>
+            <translation>Áttűnések</translation>
+        </message>
+        <message>
+            <source>Animation</source>
+            <translation>Animáció</translation>
+        </message>
+        <message>
+            <source>More</source>
+            <translation>Továbbiak</translation>
+        </message>
+        <message>
+            <source>Animations</source>
+            <translation>Animációk</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>Indítás</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Beállítás</translation>
+        </message>
+        <message>
+            <source>Master views</source>
+            <translation>Mintanézetek</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Szín</translation>
+        </message>
+        <message>
+            <source>Merge shapes</source>
+            <translation>Alakzatok egyesítése</translation>
         </message>
     </context>
     <context>

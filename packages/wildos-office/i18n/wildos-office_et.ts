@@ -29,6 +29,77 @@
         </message>
     </context>
     <context>
+        <name>FileMenu</name>
+        <message>
+            <source>New</source>
+            <translation>Uus</translation>
+        </message>
+        <message>
+            <source>Open…</source>
+            <translation>Ava…</translation>
+        </message>
+        <message>
+            <source>Recent</source>
+            <translation>Hiljutised</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Salvesta</translation>
+        </message>
+        <message>
+            <source>Save as…</source>
+            <translation>Salvesta nimega…</translation>
+        </message>
+        <message>
+            <source>Save a copy…</source>
+            <translation>Salvesta koopia…</translation>
+        </message>
+        <message>
+            <source>Export as PDF…</source>
+            <translation>Ekspordi PDF-ina…</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>Ekspordi…</translation>
+        </message>
+        <message>
+            <source>Email as PDF…</source>
+            <translation>Saada PDF-ina…</translation>
+        </message>
+        <message>
+            <source>Print preview</source>
+            <translation>Prindieelvaade</translation>
+        </message>
+        <message>
+            <source>Print…</source>
+            <translation>Prindi…</translation>
+        </message>
+        <message>
+            <source>Properties…</source>
+            <translation>Atribuudid…</translation>
+        </message>
+        <message>
+            <source>Digital signatures…</source>
+            <translation>Digitaalallkirjad…</translation>
+        </message>
+        <message>
+            <source>Options…</source>
+            <translation>Suvandid…</translation>
+        </message>
+        <message>
+            <source>Help</source>
+            <translation>Spikker</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Sule</translation>
+        </message>
+        <message>
+            <source>Printer settings…</source>
+            <translation>Printeri sätted…</translation>
+        </message>
+    </context>
+    <context>
         <name>Main</name>
         <message>
             <source>Start</source>
@@ -360,6 +431,405 @@
         <message>
             <source>The quarter's figures in a table and chart, what went well and the plan for next.</source>
             <translation>Kvartali numbrid tabelis ja diagrammil, mis läks hästi ja järgmise kvartali plaan.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Ribbon</name>
+        <message>
+            <source>File</source>
+            <translation>Fail</translation>
+        </message>
+        <message>
+            <source>Find a command</source>
+            <translation>Otsi käsku</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>Võta tagasi</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>Lõikelaud</translation>
+        </message>
+        <message>
+            <source>Font</source>
+            <translation>Font</translation>
+        </message>
+        <message>
+            <source>Paragraph</source>
+            <translation>Lõik</translation>
+        </message>
+        <message>
+            <source>Styles</source>
+            <translation>Laadid</translation>
+        </message>
+        <message>
+            <source>Editing</source>
+            <translation>Redigeerimine</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Avaleht</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Leheküljed</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Tabelid</translation>
+        </message>
+        <message>
+            <source>Illustrations</source>
+            <translation>Illustratsioonid</translation>
+        </message>
+        <message>
+            <source>Links</source>
+            <translation>Lingid</translation>
+        </message>
+        <message>
+            <source>Comments</source>
+            <translation>Kommentaarid</translation>
+        </message>
+        <message>
+            <source>Header and footer</source>
+            <translation>Päis ja jalus</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Tekst</translation>
+        </message>
+        <message>
+            <source>Symbols</source>
+            <translation>Sümbolid</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>Lisa</translation>
+        </message>
+        <message>
+            <source>Page setup</source>
+            <translation>Lehekülje häälestus</translation>
+        </message>
+        <message>
+            <source>Breaks</source>
+            <translation>Piirid</translation>
+        </message>
+        <message>
+            <source>Page</source>
+            <translation>Lehekülg</translation>
+        </message>
+        <message>
+            <source>Arrange</source>
+            <translation>Korraldamine</translation>
+        </message>
+        <message>
+            <source>Layout</source>
+            <translation>Paigutus</translation>
+        </message>
+        <message>
+            <source>Table of contents</source>
+            <translation>Sisukord</translation>
+        </message>
+        <message>
+            <source>Footnotes</source>
+            <translation>Allmärkused</translation>
+        </message>
+        <message>
+            <source>Citations</source>
+            <translation>Tsitaadid</translation>
+        </message>
+        <message>
+            <source>Captions</source>
+            <translation>Pealdised</translation>
+        </message>
+        <message>
+            <source>Index</source>
+            <translation>Register</translation>
+        </message>
+        <message>
+            <source>References</source>
+            <translation>Viited</translation>
+        </message>
+        <message>
+            <source>Proofing</source>
+            <translation>Õigekeelsuskontroll</translation>
+        </message>
+        <message>
+            <source>Speech</source>
+            <translation>Kõne</translation>
+        </message>
+        <message>
+            <source>Language</source>
+            <translation>Keel</translation>
+        </message>
+        <message>
+            <source>Track changes</source>
+            <translation>Muudatuste jälitus</translation>
+        </message>
+        <message>
+            <source>Changes</source>
+            <translation>Muudatused</translation>
+        </message>
+        <message>
+            <source>Compare and protect</source>
+            <translation>Võrdlemine ja kaitse</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Läbivaatus</translation>
+        </message>
+        <message>
+            <source>Views</source>
+            <translation>Vaated</translation>
+        </message>
+        <message>
+            <source>Comments pane</source>
+            <translation>Kommentaaride paan</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>Kuva</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>Suum</translation>
+        </message>
+        <message>
+            <source>Window</source>
+            <translation>Aken</translation>
+        </message>
+        <message>
+            <source>View</source>
+            <translation>Vaade</translation>
+        </message>
+        <message>
+            <source>Table styles</source>
+            <translation>Tabelilaadid</translation>
+        </message>
+        <message>
+            <source>Borders</source>
+            <translation>Äärised</translation>
+        </message>
+        <message>
+            <source>Table design</source>
+            <translation>Tabeli kujundus</translation>
+        </message>
+        <message>
+            <source>Table</source>
+            <translation>Tabel</translation>
+        </message>
+        <message>
+            <source>Rows and columns</source>
+            <translation>Read ja veerud</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>Ühendamine</translation>
+        </message>
+        <message>
+            <source>Cell size</source>
+            <translation>Lahtri suurus</translation>
+        </message>
+        <message>
+            <source>Alignment</source>
+            <translation>Joondus</translation>
+        </message>
+        <message>
+            <source>Data</source>
+            <translation>Andmed</translation>
+        </message>
+        <message>
+            <source>Table layout</source>
+            <translation>Tabeli paigutus</translation>
+        </message>
+        <message>
+            <source>Adjust</source>
+            <translation>Kohanda</translation>
+        </message>
+        <message>
+            <source>Border</source>
+            <translation>Ääris</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>Pööramine</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Suurus</translation>
+        </message>
+        <message>
+            <source>Picture format</source>
+            <translation>Pildivorming</translation>
+        </message>
+        <message>
+            <source>Insert shapes</source>
+            <translation>Kujundite lisamine</translation>
+        </message>
+        <message>
+            <source>Shape styles</source>
+            <translation>Kujundilaadid</translation>
+        </message>
+        <message>
+            <source>Group</source>
+            <translation>Rühmitamine</translation>
+        </message>
+        <message>
+            <source>Shape format</source>
+            <translation>Kujundivorming</translation>
+        </message>
+        <message>
+            <source>Object format</source>
+            <translation>Objektivorming</translation>
+        </message>
+        <message>
+            <source>Number</source>
+            <translation>Arv</translation>
+        </message>
+        <message>
+            <source>Cells</source>
+            <translation>Lahtrid</translation>
+        </message>
+        <message>
+            <source>Charts</source>
+            <translation>Diagrammid</translation>
+        </message>
+        <message>
+            <source>Functions</source>
+            <translation>Funktsioonid</translation>
+        </message>
+        <message>
+            <source>Page settings</source>
+            <translation>Lehekülje sätted</translation>
+        </message>
+        <message>
+            <source>Print area</source>
+            <translation>Prindiala</translation>
+        </message>
+        <message>
+            <source>Sort and filter</source>
+            <translation>Sortimine ja filtreerimine</translation>
+        </message>
+        <message>
+            <source>Data tools</source>
+            <translation>Andmeriistad</translation>
+        </message>
+        <message>
+            <source>Outline</source>
+            <translation>Liigendus</translation>
+        </message>
+        <message>
+            <source>Analysis</source>
+            <translation>Analüüs</translation>
+        </message>
+        <message>
+            <source>Ranges</source>
+            <translation>Vahemikud</translation>
+        </message>
+        <message>
+            <source>Compare</source>
+            <translation>Võrdlemine</translation>
+        </message>
+        <message>
+            <source>Protect</source>
+            <translation>Kaitse</translation>
+        </message>
+        <message>
+            <source>Sheets</source>
+            <translation>Lehed</translation>
+        </message>
+        <message>
+            <source>Sheet</source>
+            <translation>Leht</translation>
+        </message>
+        <message>
+            <source>Chart format</source>
+            <translation>Diagrammivorming</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>Lähtesta</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Slaidid</translation>
+        </message>
+        <message>
+            <source>Slide show</source>
+            <translation>Slaidiseanss</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Pildid</translation>
+        </message>
+        <message>
+            <source>Media</source>
+            <translation>Meedium</translation>
+        </message>
+        <message>
+            <source>Slide master</source>
+            <translation>Slaidipatroon</translation>
+        </message>
+        <message>
+            <source>Slide</source>
+            <translation>Slaid</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>Taust</translation>
+        </message>
+        <message>
+            <source>Design</source>
+            <translation>Kujundus</translation>
+        </message>
+        <message>
+            <source>Transition to this slide</source>
+            <translation>Üleminek sellele slaidile</translation>
+        </message>
+        <message>
+            <source>Timing</source>
+            <translation>Ajastus</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>Eelvaade</translation>
+        </message>
+        <message>
+            <source>Transitions</source>
+            <translation>Üleminekud</translation>
+        </message>
+        <message>
+            <source>Animation</source>
+            <translation>Animatsioon</translation>
+        </message>
+        <message>
+            <source>More</source>
+            <translation>Veel</translation>
+        </message>
+        <message>
+            <source>Animations</source>
+            <translation>Animatsioonid</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>Alusta</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Häälestus</translation>
+        </message>
+        <message>
+            <source>Master views</source>
+            <translation>Patroonvaated</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Värv</translation>
+        </message>
+        <message>
+            <source>Merge shapes</source>
+            <translation>Kujundite ühendamine</translation>
         </message>
     </context>
     <context>

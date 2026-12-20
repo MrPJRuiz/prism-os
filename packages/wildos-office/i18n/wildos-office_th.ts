@@ -29,6 +29,77 @@
         </message>
     </context>
     <context>
+        <name>FileMenu</name>
+        <message>
+            <source>New</source>
+            <translation>ใหม่</translation>
+        </message>
+        <message>
+            <source>Open…</source>
+            <translation>เปิด…</translation>
+        </message>
+        <message>
+            <source>Recent</source>
+            <translation>ล่าสุด</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>บันทึก</translation>
+        </message>
+        <message>
+            <source>Save as…</source>
+            <translation>บันทึกเป็น…</translation>
+        </message>
+        <message>
+            <source>Save a copy…</source>
+            <translation>บันทึกสำเนา…</translation>
+        </message>
+        <message>
+            <source>Export as PDF…</source>
+            <translation>ส่งออกเป็น PDF…</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>ส่งออก…</translation>
+        </message>
+        <message>
+            <source>Email as PDF…</source>
+            <translation>ส่งอีเมลเป็น PDF…</translation>
+        </message>
+        <message>
+            <source>Print preview</source>
+            <translation>ตัวอย่างก่อนพิมพ์</translation>
+        </message>
+        <message>
+            <source>Print…</source>
+            <translation>พิมพ์…</translation>
+        </message>
+        <message>
+            <source>Properties…</source>
+            <translation>คุณสมบัติ…</translation>
+        </message>
+        <message>
+            <source>Digital signatures…</source>
+            <translation>ลายเซ็นดิจิทัล…</translation>
+        </message>
+        <message>
+            <source>Options…</source>
+            <translation>ตัวเลือก…</translation>
+        </message>
+        <message>
+            <source>Help</source>
+            <translation>วิธีใช้</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>ปิด</translation>
+        </message>
+        <message>
+            <source>Printer settings…</source>
+            <translation>การตั้งค่าเครื่องพิมพ์…</translation>
+        </message>
+    </context>
+    <context>
         <name>Main</name>
         <message>
             <source>Start</source>
@@ -360,6 +431,405 @@
         <message>
             <source>The quarter's figures in a table and chart, what went well and the plan for next.</source>
             <translation>ตัวเลขของไตรมาสในตารางและแผนภูมิ สิ่งที่ไปได้ดี และแผนสำหรับไตรมาสหน้า</translation>
+        </message>
+    </context>
+    <context>
+        <name>Ribbon</name>
+        <message>
+            <source>File</source>
+            <translation>ไฟล์</translation>
+        </message>
+        <message>
+            <source>Find a command</source>
+            <translation>ค้นหาคำสั่ง</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>เลิกทำ</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>คลิปบอร์ด</translation>
+        </message>
+        <message>
+            <source>Font</source>
+            <translation>ฟอนต์</translation>
+        </message>
+        <message>
+            <source>Paragraph</source>
+            <translation>ย่อหน้า</translation>
+        </message>
+        <message>
+            <source>Styles</source>
+            <translation>สไตล์</translation>
+        </message>
+        <message>
+            <source>Editing</source>
+            <translation>การแก้ไข</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>หน้าแรก</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>หน้า</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>ตาราง</translation>
+        </message>
+        <message>
+            <source>Illustrations</source>
+            <translation>ภาพประกอบ</translation>
+        </message>
+        <message>
+            <source>Links</source>
+            <translation>ลิงก์</translation>
+        </message>
+        <message>
+            <source>Comments</source>
+            <translation>ข้อคิดเห็น</translation>
+        </message>
+        <message>
+            <source>Header and footer</source>
+            <translation>หัวกระดาษและท้ายกระดาษ</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>ข้อความ</translation>
+        </message>
+        <message>
+            <source>Symbols</source>
+            <translation>สัญลักษณ์</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>แทรก</translation>
+        </message>
+        <message>
+            <source>Page setup</source>
+            <translation>ตั้งค่าหน้ากระดาษ</translation>
+        </message>
+        <message>
+            <source>Breaks</source>
+            <translation>ตัวแบ่ง</translation>
+        </message>
+        <message>
+            <source>Page</source>
+            <translation>หน้า</translation>
+        </message>
+        <message>
+            <source>Arrange</source>
+            <translation>จัดเรียง</translation>
+        </message>
+        <message>
+            <source>Layout</source>
+            <translation>เค้าโครง</translation>
+        </message>
+        <message>
+            <source>Table of contents</source>
+            <translation>สารบัญ</translation>
+        </message>
+        <message>
+            <source>Footnotes</source>
+            <translation>เชิงอรรถ</translation>
+        </message>
+        <message>
+            <source>Citations</source>
+            <translation>บรรณานุกรม</translation>
+        </message>
+        <message>
+            <source>Captions</source>
+            <translation>คำอธิบายภาพ</translation>
+        </message>
+        <message>
+            <source>Index</source>
+            <translation>ดัชนี</translation>
+        </message>
+        <message>
+            <source>References</source>
+            <translation>การอ้างอิง</translation>
+        </message>
+        <message>
+            <source>Proofing</source>
+            <translation>การพิสูจน์อักษร</translation>
+        </message>
+        <message>
+            <source>Speech</source>
+            <translation>เสียงพูด</translation>
+        </message>
+        <message>
+            <source>Language</source>
+            <translation>ภาษา</translation>
+        </message>
+        <message>
+            <source>Track changes</source>
+            <translation>การติดตาม</translation>
+        </message>
+        <message>
+            <source>Changes</source>
+            <translation>การเปลี่ยนแปลง</translation>
+        </message>
+        <message>
+            <source>Compare and protect</source>
+            <translation>เปรียบเทียบและป้องกัน</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>รีวิว</translation>
+        </message>
+        <message>
+            <source>Views</source>
+            <translation>มุมมอง</translation>
+        </message>
+        <message>
+            <source>Comments pane</source>
+            <translation>บานหน้าต่างข้อคิดเห็น</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>แสดง</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>ย่อ/ขยาย</translation>
+        </message>
+        <message>
+            <source>Window</source>
+            <translation>หน้าต่าง</translation>
+        </message>
+        <message>
+            <source>View</source>
+            <translation>มุมมอง</translation>
+        </message>
+        <message>
+            <source>Table styles</source>
+            <translation>ลักษณะตาราง</translation>
+        </message>
+        <message>
+            <source>Borders</source>
+            <translation>เส้นขอบ</translation>
+        </message>
+        <message>
+            <source>Table design</source>
+            <translation>ออกแบบตาราง</translation>
+        </message>
+        <message>
+            <source>Table</source>
+            <translation>ตาราง</translation>
+        </message>
+        <message>
+            <source>Rows and columns</source>
+            <translation>แถวและคอลัมน์</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>ผสาน</translation>
+        </message>
+        <message>
+            <source>Cell size</source>
+            <translation>ขนาดเซลล์</translation>
+        </message>
+        <message>
+            <source>Alignment</source>
+            <translation>การจัดแนว</translation>
+        </message>
+        <message>
+            <source>Data</source>
+            <translation>ข้อมูล</translation>
+        </message>
+        <message>
+            <source>Table layout</source>
+            <translation>เค้าโครงตาราง</translation>
+        </message>
+        <message>
+            <source>Adjust</source>
+            <translation>ปรับ</translation>
+        </message>
+        <message>
+            <source>Border</source>
+            <translation>เส้นขอบ</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>หมุน</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>ขนาด</translation>
+        </message>
+        <message>
+            <source>Picture format</source>
+            <translation>รูปแบบรูปภาพ</translation>
+        </message>
+        <message>
+            <source>Insert shapes</source>
+            <translation>แทรกรูปร่าง</translation>
+        </message>
+        <message>
+            <source>Shape styles</source>
+            <translation>สไตล์รูปร่าง</translation>
+        </message>
+        <message>
+            <source>Group</source>
+            <translation>กลุ่ม</translation>
+        </message>
+        <message>
+            <source>Shape format</source>
+            <translation>รูปแบบรูปร่าง</translation>
+        </message>
+        <message>
+            <source>Object format</source>
+            <translation>รูปแบบวัตถุ</translation>
+        </message>
+        <message>
+            <source>Number</source>
+            <translation>ตัวเลข</translation>
+        </message>
+        <message>
+            <source>Cells</source>
+            <translation>เซลล์</translation>
+        </message>
+        <message>
+            <source>Charts</source>
+            <translation>แผนภูมิ</translation>
+        </message>
+        <message>
+            <source>Functions</source>
+            <translation>ฟังก์ชัน</translation>
+        </message>
+        <message>
+            <source>Page settings</source>
+            <translation>ตั้งค่าหน้า</translation>
+        </message>
+        <message>
+            <source>Print area</source>
+            <translation>พื้นที่พิมพ์</translation>
+        </message>
+        <message>
+            <source>Sort and filter</source>
+            <translation>เรียงลำดับและกรอง</translation>
+        </message>
+        <message>
+            <source>Data tools</source>
+            <translation>เครื่องมือข้อมูล</translation>
+        </message>
+        <message>
+            <source>Outline</source>
+            <translation>เค้าร่าง</translation>
+        </message>
+        <message>
+            <source>Analysis</source>
+            <translation>การวิเคราะห์</translation>
+        </message>
+        <message>
+            <source>Ranges</source>
+            <translation>ช่วง</translation>
+        </message>
+        <message>
+            <source>Compare</source>
+            <translation>เปรียบเทียบ</translation>
+        </message>
+        <message>
+            <source>Protect</source>
+            <translation>ป้องกัน</translation>
+        </message>
+        <message>
+            <source>Sheets</source>
+            <translation>แผ่นงาน</translation>
+        </message>
+        <message>
+            <source>Sheet</source>
+            <translation>แผ่นงาน</translation>
+        </message>
+        <message>
+            <source>Chart format</source>
+            <translation>รูปแบบแผนภูมิ</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>รีเซ็ต</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>สไลด์</translation>
+        </message>
+        <message>
+            <source>Slide show</source>
+            <translation>การนำเสนอสไลด์</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>รูปภาพ</translation>
+        </message>
+        <message>
+            <source>Media</source>
+            <translation>สื่อ</translation>
+        </message>
+        <message>
+            <source>Slide master</source>
+            <translation>ต้นแบบสไลด์</translation>
+        </message>
+        <message>
+            <source>Slide</source>
+            <translation>สไลด์</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>พื้นหลัง</translation>
+        </message>
+        <message>
+            <source>Design</source>
+            <translation>ออกแบบ</translation>
+        </message>
+        <message>
+            <source>Transition to this slide</source>
+            <translation>การเปลี่ยนไปยังสไลด์นี้</translation>
+        </message>
+        <message>
+            <source>Timing</source>
+            <translation>การกำหนดเวลา</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>แสดงตัวอย่าง</translation>
+        </message>
+        <message>
+            <source>Transitions</source>
+            <translation>การเปลี่ยน</translation>
+        </message>
+        <message>
+            <source>Animation</source>
+            <translation>ภาพเคลื่อนไหว</translation>
+        </message>
+        <message>
+            <source>More</source>
+            <translation>เพิ่มเติม</translation>
+        </message>
+        <message>
+            <source>Animations</source>
+            <translation>ภาพเคลื่อนไหว</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>เริ่มนำเสนอ</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>ตั้งค่า</translation>
+        </message>
+        <message>
+            <source>Master views</source>
+            <translation>มุมมองต้นแบบ</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>สี</translation>
+        </message>
+        <message>
+            <source>Merge shapes</source>
+            <translation>ผสานรูปร่าง</translation>
         </message>
     </context>
     <context>

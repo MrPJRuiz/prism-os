@@ -29,6 +29,77 @@
         </message>
     </context>
     <context>
+        <name>FileMenu</name>
+        <message>
+            <source>New</source>
+            <translation>Jauns</translation>
+        </message>
+        <message>
+            <source>Open…</source>
+            <translation>Atvērt…</translation>
+        </message>
+        <message>
+            <source>Recent</source>
+            <translation>Nesenie</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Saglabāt</translation>
+        </message>
+        <message>
+            <source>Save as…</source>
+            <translation>Saglabāt kā…</translation>
+        </message>
+        <message>
+            <source>Save a copy…</source>
+            <translation>Saglabāt kopiju…</translation>
+        </message>
+        <message>
+            <source>Export as PDF…</source>
+            <translation>Eksportēt kā PDF…</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>Eksportēt…</translation>
+        </message>
+        <message>
+            <source>Email as PDF…</source>
+            <translation>Sūtīt kā PDF…</translation>
+        </message>
+        <message>
+            <source>Print preview</source>
+            <translation>Drukas priekšskatījums</translation>
+        </message>
+        <message>
+            <source>Print…</source>
+            <translation>Drukāt…</translation>
+        </message>
+        <message>
+            <source>Properties…</source>
+            <translation>Rekvizīti…</translation>
+        </message>
+        <message>
+            <source>Digital signatures…</source>
+            <translation>Ciparparaksti…</translation>
+        </message>
+        <message>
+            <source>Options…</source>
+            <translation>Opcijas…</translation>
+        </message>
+        <message>
+            <source>Help</source>
+            <translation>Palīdzība</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Aizvērt</translation>
+        </message>
+        <message>
+            <source>Printer settings…</source>
+            <translation>Printera iestatījumi…</translation>
+        </message>
+    </context>
+    <context>
         <name>Main</name>
         <message>
             <source>Start</source>
@@ -360,6 +431,405 @@
         <message>
             <source>The quarter's figures in a table and chart, what went well and the plan for next.</source>
             <translation>Ceturkšņa skaitļi tabulā un diagrammā, kas izdevās un plāns nākamajam.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Ribbon</name>
+        <message>
+            <source>File</source>
+            <translation>Fails</translation>
+        </message>
+        <message>
+            <source>Find a command</source>
+            <translation>Meklēt komandu</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>Atsaukt</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>Starpliktuve</translation>
+        </message>
+        <message>
+            <source>Font</source>
+            <translation>Fonts</translation>
+        </message>
+        <message>
+            <source>Paragraph</source>
+            <translation>Rindkopa</translation>
+        </message>
+        <message>
+            <source>Styles</source>
+            <translation>Stili</translation>
+        </message>
+        <message>
+            <source>Editing</source>
+            <translation>Rediģēšana</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Sākums</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Lappuses</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Tabulas</translation>
+        </message>
+        <message>
+            <source>Illustrations</source>
+            <translation>Ilustrācijas</translation>
+        </message>
+        <message>
+            <source>Links</source>
+            <translation>Saites</translation>
+        </message>
+        <message>
+            <source>Comments</source>
+            <translation>Komentāri</translation>
+        </message>
+        <message>
+            <source>Header and footer</source>
+            <translation>Galvene un kājene</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Teksts</translation>
+        </message>
+        <message>
+            <source>Symbols</source>
+            <translation>Simboli</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>Ievietošana</translation>
+        </message>
+        <message>
+            <source>Page setup</source>
+            <translation>Lappuses iestatīšana</translation>
+        </message>
+        <message>
+            <source>Breaks</source>
+            <translation>Pārtraukumi</translation>
+        </message>
+        <message>
+            <source>Page</source>
+            <translation>Lappuse</translation>
+        </message>
+        <message>
+            <source>Arrange</source>
+            <translation>Kārtot</translation>
+        </message>
+        <message>
+            <source>Layout</source>
+            <translation>Izkārtojums</translation>
+        </message>
+        <message>
+            <source>Table of contents</source>
+            <translation>Satura rādītājs</translation>
+        </message>
+        <message>
+            <source>Footnotes</source>
+            <translation>Vēres</translation>
+        </message>
+        <message>
+            <source>Citations</source>
+            <translation>Citāti</translation>
+        </message>
+        <message>
+            <source>Captions</source>
+            <translation>Paraksti</translation>
+        </message>
+        <message>
+            <source>Index</source>
+            <translation>Rādītājs</translation>
+        </message>
+        <message>
+            <source>References</source>
+            <translation>Atsauces</translation>
+        </message>
+        <message>
+            <source>Proofing</source>
+            <translation>Pareizrakstība</translation>
+        </message>
+        <message>
+            <source>Speech</source>
+            <translation>Runa</translation>
+        </message>
+        <message>
+            <source>Language</source>
+            <translation>Valoda</translation>
+        </message>
+        <message>
+            <source>Track changes</source>
+            <translation>Izmaiņu izsekošana</translation>
+        </message>
+        <message>
+            <source>Changes</source>
+            <translation>Izmaiņas</translation>
+        </message>
+        <message>
+            <source>Compare and protect</source>
+            <translation>Salīdzināšana un aizsardzība</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Pārskatīšana</translation>
+        </message>
+        <message>
+            <source>Views</source>
+            <translation>Skati</translation>
+        </message>
+        <message>
+            <source>Comments pane</source>
+            <translation>Komentāru rūts</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>Rādīt</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>Tālummaiņa</translation>
+        </message>
+        <message>
+            <source>Window</source>
+            <translation>Logs</translation>
+        </message>
+        <message>
+            <source>View</source>
+            <translation>Skats</translation>
+        </message>
+        <message>
+            <source>Table styles</source>
+            <translation>Tabulu stili</translation>
+        </message>
+        <message>
+            <source>Borders</source>
+            <translation>Apmales</translation>
+        </message>
+        <message>
+            <source>Table design</source>
+            <translation>Tabulas noformējums</translation>
+        </message>
+        <message>
+            <source>Table</source>
+            <translation>Tabula</translation>
+        </message>
+        <message>
+            <source>Rows and columns</source>
+            <translation>Rindas un kolonnas</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>Sapludināt</translation>
+        </message>
+        <message>
+            <source>Cell size</source>
+            <translation>Šūnas lielums</translation>
+        </message>
+        <message>
+            <source>Alignment</source>
+            <translation>Līdzinājums</translation>
+        </message>
+        <message>
+            <source>Data</source>
+            <translation>Dati</translation>
+        </message>
+        <message>
+            <source>Table layout</source>
+            <translation>Tabulas izkārtojums</translation>
+        </message>
+        <message>
+            <source>Adjust</source>
+            <translation>Pielāgot</translation>
+        </message>
+        <message>
+            <source>Border</source>
+            <translation>Apmale</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>Pagriezt</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Lielums</translation>
+        </message>
+        <message>
+            <source>Picture format</source>
+            <translation>Attēla formāts</translation>
+        </message>
+        <message>
+            <source>Insert shapes</source>
+            <translation>Ievietot formas</translation>
+        </message>
+        <message>
+            <source>Shape styles</source>
+            <translation>Formu stili</translation>
+        </message>
+        <message>
+            <source>Group</source>
+            <translation>Grupēt</translation>
+        </message>
+        <message>
+            <source>Shape format</source>
+            <translation>Formas formāts</translation>
+        </message>
+        <message>
+            <source>Object format</source>
+            <translation>Objekta formāts</translation>
+        </message>
+        <message>
+            <source>Number</source>
+            <translation>Skaitlis</translation>
+        </message>
+        <message>
+            <source>Cells</source>
+            <translation>Šūnas</translation>
+        </message>
+        <message>
+            <source>Charts</source>
+            <translation>Diagrammas</translation>
+        </message>
+        <message>
+            <source>Functions</source>
+            <translation>Funkcijas</translation>
+        </message>
+        <message>
+            <source>Page settings</source>
+            <translation>Lappuses iestatījumi</translation>
+        </message>
+        <message>
+            <source>Print area</source>
+            <translation>Drukas apgabals</translation>
+        </message>
+        <message>
+            <source>Sort and filter</source>
+            <translation>Kārtot un filtrēt</translation>
+        </message>
+        <message>
+            <source>Data tools</source>
+            <translation>Datu rīki</translation>
+        </message>
+        <message>
+            <source>Outline</source>
+            <translation>Struktūra</translation>
+        </message>
+        <message>
+            <source>Analysis</source>
+            <translation>Analīze</translation>
+        </message>
+        <message>
+            <source>Ranges</source>
+            <translation>Diapazoni</translation>
+        </message>
+        <message>
+            <source>Compare</source>
+            <translation>Salīdzināt</translation>
+        </message>
+        <message>
+            <source>Protect</source>
+            <translation>Aizsargāt</translation>
+        </message>
+        <message>
+            <source>Sheets</source>
+            <translation>Darblapas</translation>
+        </message>
+        <message>
+            <source>Sheet</source>
+            <translation>Darblapa</translation>
+        </message>
+        <message>
+            <source>Chart format</source>
+            <translation>Diagrammas formāts</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>Atiestatīt</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Slaidi</translation>
+        </message>
+        <message>
+            <source>Slide show</source>
+            <translation>Slaidrāde</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Attēli</translation>
+        </message>
+        <message>
+            <source>Media</source>
+            <translation>Multivide</translation>
+        </message>
+        <message>
+            <source>Slide master</source>
+            <translation>Slaidu šablons</translation>
+        </message>
+        <message>
+            <source>Slide</source>
+            <translation>Slaids</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>Fons</translation>
+        </message>
+        <message>
+            <source>Design</source>
+            <translation>Noformējums</translation>
+        </message>
+        <message>
+            <source>Transition to this slide</source>
+            <translation>Pāreja uz šo slaidu</translation>
+        </message>
+        <message>
+            <source>Timing</source>
+            <translation>Laiks</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>Priekšskatījums</translation>
+        </message>
+        <message>
+            <source>Transitions</source>
+            <translation>Pārejas</translation>
+        </message>
+        <message>
+            <source>Animation</source>
+            <translation>Animācija</translation>
+        </message>
+        <message>
+            <source>More</source>
+            <translation>Vairāk</translation>
+        </message>
+        <message>
+            <source>Animations</source>
+            <translation>Animācijas</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>Sākt</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Iestatīšana</translation>
+        </message>
+        <message>
+            <source>Master views</source>
+            <translation>Šablonu skati</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Krāsa</translation>
+        </message>
+        <message>
+            <source>Merge shapes</source>
+            <translation>Sapludināt formas</translation>
         </message>
     </context>
     <context>

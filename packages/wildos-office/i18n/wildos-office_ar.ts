@@ -29,6 +29,77 @@
         </message>
     </context>
     <context>
+        <name>FileMenu</name>
+        <message>
+            <source>New</source>
+            <translation>جديد</translation>
+        </message>
+        <message>
+            <source>Open…</source>
+            <translation>فتح…</translation>
+        </message>
+        <message>
+            <source>Recent</source>
+            <translation>الأحدث</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>حفظ</translation>
+        </message>
+        <message>
+            <source>Save as…</source>
+            <translation>حفظ باسم…</translation>
+        </message>
+        <message>
+            <source>Save a copy…</source>
+            <translation>حفظ نسخة…</translation>
+        </message>
+        <message>
+            <source>Export as PDF…</source>
+            <translation>تصدير كـ PDF…</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>تصدير…</translation>
+        </message>
+        <message>
+            <source>Email as PDF…</source>
+            <translation>إرسال كـ PDF بالبريد الإلكتروني…</translation>
+        </message>
+        <message>
+            <source>Print preview</source>
+            <translation>معاينة قبل الطباعة</translation>
+        </message>
+        <message>
+            <source>Print…</source>
+            <translation>طباعة…</translation>
+        </message>
+        <message>
+            <source>Properties…</source>
+            <translation>خصائص…</translation>
+        </message>
+        <message>
+            <source>Digital signatures…</source>
+            <translation>التواقيع الرقمية…</translation>
+        </message>
+        <message>
+            <source>Options…</source>
+            <translation>خيارات…</translation>
+        </message>
+        <message>
+            <source>Help</source>
+            <translation>تعليمات</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>إغلاق</translation>
+        </message>
+        <message>
+            <source>Printer settings…</source>
+            <translation>إعدادات الطابعة…</translation>
+        </message>
+    </context>
+    <context>
         <name>Main</name>
         <message>
             <source>Start</source>
@@ -360,6 +431,405 @@
         <message>
             <source>The quarter's figures in a table and chart, what went well and the plan for next.</source>
             <translation>أرقام الربع في جدول ومخطط، وما سار بشكل جيد، وخطة الربع القادم.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Ribbon</name>
+        <message>
+            <source>File</source>
+            <translation>ملف</translation>
+        </message>
+        <message>
+            <source>Find a command</source>
+            <translation>البحث عن أمر</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>تراجع</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>الحافظة</translation>
+        </message>
+        <message>
+            <source>Font</source>
+            <translation>الخط</translation>
+        </message>
+        <message>
+            <source>Paragraph</source>
+            <translation>فقرة</translation>
+        </message>
+        <message>
+            <source>Styles</source>
+            <translation>الأنماط</translation>
+        </message>
+        <message>
+            <source>Editing</source>
+            <translation>تحرير</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>الرئيسية</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>الصفحات</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>الجداول</translation>
+        </message>
+        <message>
+            <source>Illustrations</source>
+            <translation>الرسومات التوضيحية</translation>
+        </message>
+        <message>
+            <source>Links</source>
+            <translation>الارتباطات</translation>
+        </message>
+        <message>
+            <source>Comments</source>
+            <translation>التعليقات</translation>
+        </message>
+        <message>
+            <source>Header and footer</source>
+            <translation>الرأس والتذييل</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>النص</translation>
+        </message>
+        <message>
+            <source>Symbols</source>
+            <translation>الرموز</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>إدراج</translation>
+        </message>
+        <message>
+            <source>Page setup</source>
+            <translation>إعداد الصفحة</translation>
+        </message>
+        <message>
+            <source>Breaks</source>
+            <translation>الفواصل</translation>
+        </message>
+        <message>
+            <source>Page</source>
+            <translation>الصفحة</translation>
+        </message>
+        <message>
+            <source>Arrange</source>
+            <translation>ترتيب</translation>
+        </message>
+        <message>
+            <source>Layout</source>
+            <translation>تخطيط</translation>
+        </message>
+        <message>
+            <source>Table of contents</source>
+            <translation>جدول المحتويات</translation>
+        </message>
+        <message>
+            <source>Footnotes</source>
+            <translation>الحواشي السفلية</translation>
+        </message>
+        <message>
+            <source>Citations</source>
+            <translation>الاقتباسات</translation>
+        </message>
+        <message>
+            <source>Captions</source>
+            <translation>التسميات التوضيحية</translation>
+        </message>
+        <message>
+            <source>Index</source>
+            <translation>الفهرس</translation>
+        </message>
+        <message>
+            <source>References</source>
+            <translation>مراجع</translation>
+        </message>
+        <message>
+            <source>Proofing</source>
+            <translation>تدقيق</translation>
+        </message>
+        <message>
+            <source>Speech</source>
+            <translation>الكلام</translation>
+        </message>
+        <message>
+            <source>Language</source>
+            <translation>اللغة</translation>
+        </message>
+        <message>
+            <source>Track changes</source>
+            <translation>تعقب</translation>
+        </message>
+        <message>
+            <source>Changes</source>
+            <translation>التغييرات</translation>
+        </message>
+        <message>
+            <source>Compare and protect</source>
+            <translation>مقارنة وحماية</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>مراجعة</translation>
+        </message>
+        <message>
+            <source>Views</source>
+            <translation>طرق العرض</translation>
+        </message>
+        <message>
+            <source>Comments pane</source>
+            <translation>جزء التعليقات</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>إظهار</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>تكبير/تصغير</translation>
+        </message>
+        <message>
+            <source>Window</source>
+            <translation>نافذة</translation>
+        </message>
+        <message>
+            <source>View</source>
+            <translation>عرض</translation>
+        </message>
+        <message>
+            <source>Table styles</source>
+            <translation>أنماط الجداول</translation>
+        </message>
+        <message>
+            <source>Borders</source>
+            <translation>الحدود</translation>
+        </message>
+        <message>
+            <source>Table design</source>
+            <translation>تصميم الجدول</translation>
+        </message>
+        <message>
+            <source>Table</source>
+            <translation>جدول</translation>
+        </message>
+        <message>
+            <source>Rows and columns</source>
+            <translation>الصفوف والأعمدة</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>دمج</translation>
+        </message>
+        <message>
+            <source>Cell size</source>
+            <translation>حجم الخلية</translation>
+        </message>
+        <message>
+            <source>Alignment</source>
+            <translation>محاذاة</translation>
+        </message>
+        <message>
+            <source>Data</source>
+            <translation>بيانات</translation>
+        </message>
+        <message>
+            <source>Table layout</source>
+            <translation>تخطيط الجدول</translation>
+        </message>
+        <message>
+            <source>Adjust</source>
+            <translation>ضبط</translation>
+        </message>
+        <message>
+            <source>Border</source>
+            <translation>حد</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>تدوير</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>الحجم</translation>
+        </message>
+        <message>
+            <source>Picture format</source>
+            <translation>تنسيق الصورة</translation>
+        </message>
+        <message>
+            <source>Insert shapes</source>
+            <translation>إدراج أشكال</translation>
+        </message>
+        <message>
+            <source>Shape styles</source>
+            <translation>أنماط الأشكال</translation>
+        </message>
+        <message>
+            <source>Group</source>
+            <translation>تجميع</translation>
+        </message>
+        <message>
+            <source>Shape format</source>
+            <translation>تنسيق الشكل</translation>
+        </message>
+        <message>
+            <source>Object format</source>
+            <translation>تنسيق الكائن</translation>
+        </message>
+        <message>
+            <source>Number</source>
+            <translation>رقم</translation>
+        </message>
+        <message>
+            <source>Cells</source>
+            <translation>خلايا</translation>
+        </message>
+        <message>
+            <source>Charts</source>
+            <translation>المخططات</translation>
+        </message>
+        <message>
+            <source>Functions</source>
+            <translation>الدالات</translation>
+        </message>
+        <message>
+            <source>Page settings</source>
+            <translation>إعدادات الصفحة</translation>
+        </message>
+        <message>
+            <source>Print area</source>
+            <translation>ناحية الطباعة</translation>
+        </message>
+        <message>
+            <source>Sort and filter</source>
+            <translation>فرز وتصفية</translation>
+        </message>
+        <message>
+            <source>Data tools</source>
+            <translation>أدوات البيانات</translation>
+        </message>
+        <message>
+            <source>Outline</source>
+            <translation>مخطط تفصيلي</translation>
+        </message>
+        <message>
+            <source>Analysis</source>
+            <translation>تحليل</translation>
+        </message>
+        <message>
+            <source>Ranges</source>
+            <translation>النطاقات</translation>
+        </message>
+        <message>
+            <source>Compare</source>
+            <translation>مقارنة</translation>
+        </message>
+        <message>
+            <source>Protect</source>
+            <translation>حماية</translation>
+        </message>
+        <message>
+            <source>Sheets</source>
+            <translation>الأوراق</translation>
+        </message>
+        <message>
+            <source>Sheet</source>
+            <translation>ورقة</translation>
+        </message>
+        <message>
+            <source>Chart format</source>
+            <translation>تنسيق المخطط</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>إعادة تعيين</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>الشرائح</translation>
+        </message>
+        <message>
+            <source>Slide show</source>
+            <translation>عرض الشرائح</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>الصور</translation>
+        </message>
+        <message>
+            <source>Media</source>
+            <translation>الوسائط</translation>
+        </message>
+        <message>
+            <source>Slide master</source>
+            <translation>الشريحة الرئيسية</translation>
+        </message>
+        <message>
+            <source>Slide</source>
+            <translation>شريحة</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>الخلفية</translation>
+        </message>
+        <message>
+            <source>Design</source>
+            <translation>تصميم</translation>
+        </message>
+        <message>
+            <source>Transition to this slide</source>
+            <translation>الانتقال إلى هذه الشريحة</translation>
+        </message>
+        <message>
+            <source>Timing</source>
+            <translation>التوقيت</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>معاينة</translation>
+        </message>
+        <message>
+            <source>Transitions</source>
+            <translation>انتقالات</translation>
+        </message>
+        <message>
+            <source>Animation</source>
+            <translation>حركة</translation>
+        </message>
+        <message>
+            <source>More</source>
+            <translation>المزيد</translation>
+        </message>
+        <message>
+            <source>Animations</source>
+            <translation>حركات</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>بدء</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>إعداد</translation>
+        </message>
+        <message>
+            <source>Master views</source>
+            <translation>طرق العرض الرئيسية</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>اللون</translation>
+        </message>
+        <message>
+            <source>Merge shapes</source>
+            <translation>دمج الأشكال</translation>
         </message>
     </context>
     <context>

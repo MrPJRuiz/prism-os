@@ -29,6 +29,77 @@
         </message>
     </context>
     <context>
+        <name>FileMenu</name>
+        <message>
+            <source>New</source>
+            <translation>Nou</translation>
+        </message>
+        <message>
+            <source>Open…</source>
+            <translation>Obre…</translation>
+        </message>
+        <message>
+            <source>Recent</source>
+            <translation>Recents</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Desa</translation>
+        </message>
+        <message>
+            <source>Save as…</source>
+            <translation>Anomena i desa…</translation>
+        </message>
+        <message>
+            <source>Save a copy…</source>
+            <translation>Desa una còpia…</translation>
+        </message>
+        <message>
+            <source>Export as PDF…</source>
+            <translation>Exporta com a PDF…</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>Exporta…</translation>
+        </message>
+        <message>
+            <source>Email as PDF…</source>
+            <translation>Envia com a PDF…</translation>
+        </message>
+        <message>
+            <source>Print preview</source>
+            <translation>Visualització prèvia d'impressió</translation>
+        </message>
+        <message>
+            <source>Print…</source>
+            <translation>Imprimeix…</translation>
+        </message>
+        <message>
+            <source>Properties…</source>
+            <translation>Propietats…</translation>
+        </message>
+        <message>
+            <source>Digital signatures…</source>
+            <translation>Signatures digitals…</translation>
+        </message>
+        <message>
+            <source>Options…</source>
+            <translation>Opcions…</translation>
+        </message>
+        <message>
+            <source>Help</source>
+            <translation>Ajuda</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Tanca</translation>
+        </message>
+        <message>
+            <source>Printer settings…</source>
+            <translation>Configuració de la impressora…</translation>
+        </message>
+    </context>
+    <context>
         <name>Main</name>
         <message>
             <source>Start</source>
@@ -360,6 +431,405 @@
         <message>
             <source>The quarter's figures in a table and chart, what went well and the plan for next.</source>
             <translation>Les xifres del trimestre en una taula i un gràfic, què ha anat bé i el pla per al següent.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Ribbon</name>
+        <message>
+            <source>File</source>
+            <translation>Fitxer</translation>
+        </message>
+        <message>
+            <source>Find a command</source>
+            <translation>Cerca una ordre</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>Desfés</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>Porta-retalls</translation>
+        </message>
+        <message>
+            <source>Font</source>
+            <translation>Tipus de lletra</translation>
+        </message>
+        <message>
+            <source>Paragraph</source>
+            <translation>Paràgraf</translation>
+        </message>
+        <message>
+            <source>Styles</source>
+            <translation>Estils</translation>
+        </message>
+        <message>
+            <source>Editing</source>
+            <translation>Edició</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Inici</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Pàgines</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Taules</translation>
+        </message>
+        <message>
+            <source>Illustrations</source>
+            <translation>Il·lustracions</translation>
+        </message>
+        <message>
+            <source>Links</source>
+            <translation>Enllaços</translation>
+        </message>
+        <message>
+            <source>Comments</source>
+            <translation>Comentaris</translation>
+        </message>
+        <message>
+            <source>Header and footer</source>
+            <translation>Capçalera i peu de pàgina</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Text</translation>
+        </message>
+        <message>
+            <source>Symbols</source>
+            <translation>Símbols</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>Insereix</translation>
+        </message>
+        <message>
+            <source>Page setup</source>
+            <translation>Configuració de la pàgina</translation>
+        </message>
+        <message>
+            <source>Breaks</source>
+            <translation>Salts</translation>
+        </message>
+        <message>
+            <source>Page</source>
+            <translation>Pàgina</translation>
+        </message>
+        <message>
+            <source>Arrange</source>
+            <translation>Organitza</translation>
+        </message>
+        <message>
+            <source>Layout</source>
+            <translation>Disposició</translation>
+        </message>
+        <message>
+            <source>Table of contents</source>
+            <translation>Taula de contingut</translation>
+        </message>
+        <message>
+            <source>Footnotes</source>
+            <translation>Notes al peu</translation>
+        </message>
+        <message>
+            <source>Citations</source>
+            <translation>Citacions</translation>
+        </message>
+        <message>
+            <source>Captions</source>
+            <translation>Llegendes</translation>
+        </message>
+        <message>
+            <source>Index</source>
+            <translation>Índex</translation>
+        </message>
+        <message>
+            <source>References</source>
+            <translation>Referències</translation>
+        </message>
+        <message>
+            <source>Proofing</source>
+            <translation>Correcció</translation>
+        </message>
+        <message>
+            <source>Speech</source>
+            <translation>Veu</translation>
+        </message>
+        <message>
+            <source>Language</source>
+            <translation>Idioma</translation>
+        </message>
+        <message>
+            <source>Track changes</source>
+            <translation>Seguiment</translation>
+        </message>
+        <message>
+            <source>Changes</source>
+            <translation>Canvis</translation>
+        </message>
+        <message>
+            <source>Compare and protect</source>
+            <translation>Compara i protegeix</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Revisa</translation>
+        </message>
+        <message>
+            <source>Views</source>
+            <translation>Visualitzacions</translation>
+        </message>
+        <message>
+            <source>Comments pane</source>
+            <translation>Subfinestra de comentaris</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>Mostra</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>Zoom</translation>
+        </message>
+        <message>
+            <source>Window</source>
+            <translation>Finestra</translation>
+        </message>
+        <message>
+            <source>View</source>
+            <translation>Visualitza</translation>
+        </message>
+        <message>
+            <source>Table styles</source>
+            <translation>Estils de taula</translation>
+        </message>
+        <message>
+            <source>Borders</source>
+            <translation>Vores</translation>
+        </message>
+        <message>
+            <source>Table design</source>
+            <translation>Disseny de taula</translation>
+        </message>
+        <message>
+            <source>Table</source>
+            <translation>Taula</translation>
+        </message>
+        <message>
+            <source>Rows and columns</source>
+            <translation>Files i columnes</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>Combina</translation>
+        </message>
+        <message>
+            <source>Cell size</source>
+            <translation>Mida de cel·la</translation>
+        </message>
+        <message>
+            <source>Alignment</source>
+            <translation>Alineació</translation>
+        </message>
+        <message>
+            <source>Data</source>
+            <translation>Dades</translation>
+        </message>
+        <message>
+            <source>Table layout</source>
+            <translation>Disposició de taula</translation>
+        </message>
+        <message>
+            <source>Adjust</source>
+            <translation>Ajusta</translation>
+        </message>
+        <message>
+            <source>Border</source>
+            <translation>Vora</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>Gira</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Mida</translation>
+        </message>
+        <message>
+            <source>Picture format</source>
+            <translation>Format d'imatge</translation>
+        </message>
+        <message>
+            <source>Insert shapes</source>
+            <translation>Insereix formes</translation>
+        </message>
+        <message>
+            <source>Shape styles</source>
+            <translation>Estils de forma</translation>
+        </message>
+        <message>
+            <source>Group</source>
+            <translation>Agrupa</translation>
+        </message>
+        <message>
+            <source>Shape format</source>
+            <translation>Format de forma</translation>
+        </message>
+        <message>
+            <source>Object format</source>
+            <translation>Format d'objecte</translation>
+        </message>
+        <message>
+            <source>Number</source>
+            <translation>Nombre</translation>
+        </message>
+        <message>
+            <source>Cells</source>
+            <translation>Cel·les</translation>
+        </message>
+        <message>
+            <source>Charts</source>
+            <translation>Gràfics</translation>
+        </message>
+        <message>
+            <source>Functions</source>
+            <translation>Funcions</translation>
+        </message>
+        <message>
+            <source>Page settings</source>
+            <translation>Configuració de pàgina</translation>
+        </message>
+        <message>
+            <source>Print area</source>
+            <translation>Àrea d'impressió</translation>
+        </message>
+        <message>
+            <source>Sort and filter</source>
+            <translation>Ordena i filtra</translation>
+        </message>
+        <message>
+            <source>Data tools</source>
+            <translation>Eines de dades</translation>
+        </message>
+        <message>
+            <source>Outline</source>
+            <translation>Esquema</translation>
+        </message>
+        <message>
+            <source>Analysis</source>
+            <translation>Anàlisi</translation>
+        </message>
+        <message>
+            <source>Ranges</source>
+            <translation>Intervals</translation>
+        </message>
+        <message>
+            <source>Compare</source>
+            <translation>Compara</translation>
+        </message>
+        <message>
+            <source>Protect</source>
+            <translation>Protegeix</translation>
+        </message>
+        <message>
+            <source>Sheets</source>
+            <translation>Fulls</translation>
+        </message>
+        <message>
+            <source>Sheet</source>
+            <translation>Full</translation>
+        </message>
+        <message>
+            <source>Chart format</source>
+            <translation>Format de gràfic</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>Restableix</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Diapositives</translation>
+        </message>
+        <message>
+            <source>Slide show</source>
+            <translation>Presentació de diapositives</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Imatges</translation>
+        </message>
+        <message>
+            <source>Media</source>
+            <translation>Multimèdia</translation>
+        </message>
+        <message>
+            <source>Slide master</source>
+            <translation>Patró de diapositives</translation>
+        </message>
+        <message>
+            <source>Slide</source>
+            <translation>Diapositiva</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>Fons</translation>
+        </message>
+        <message>
+            <source>Design</source>
+            <translation>Disseny</translation>
+        </message>
+        <message>
+            <source>Transition to this slide</source>
+            <translation>Transició a aquesta diapositiva</translation>
+        </message>
+        <message>
+            <source>Timing</source>
+            <translation>Temporització</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>Visualització prèvia</translation>
+        </message>
+        <message>
+            <source>Transitions</source>
+            <translation>Transicions</translation>
+        </message>
+        <message>
+            <source>Animation</source>
+            <translation>Animació</translation>
+        </message>
+        <message>
+            <source>More</source>
+            <translation>Més</translation>
+        </message>
+        <message>
+            <source>Animations</source>
+            <translation>Animacions</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>Inicia</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Configura</translation>
+        </message>
+        <message>
+            <source>Master views</source>
+            <translation>Visualitzacions de patró</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Color</translation>
+        </message>
+        <message>
+            <source>Merge shapes</source>
+            <translation>Combina formes</translation>
         </message>
     </context>
     <context>

@@ -29,6 +29,77 @@
         </message>
     </context>
     <context>
+        <name>FileMenu</name>
+        <message>
+            <source>New</source>
+            <translation>নতুন</translation>
+        </message>
+        <message>
+            <source>Open…</source>
+            <translation>খুলুন…</translation>
+        </message>
+        <message>
+            <source>Recent</source>
+            <translation>সাম্প্রতিক</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>সংরক্ষণ করুন</translation>
+        </message>
+        <message>
+            <source>Save as…</source>
+            <translation>এই হিসাবে সংরক্ষণ করুন…</translation>
+        </message>
+        <message>
+            <source>Save a copy…</source>
+            <translation>একটি কপি সংরক্ষণ করুন…</translation>
+        </message>
+        <message>
+            <source>Export as PDF…</source>
+            <translation>PDF হিসাবে রপ্তানি করুন…</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>রপ্তানি করুন…</translation>
+        </message>
+        <message>
+            <source>Email as PDF…</source>
+            <translation>PDF হিসাবে ইমেল করুন…</translation>
+        </message>
+        <message>
+            <source>Print preview</source>
+            <translation>মুদ্রণ পূর্বরূপ</translation>
+        </message>
+        <message>
+            <source>Print…</source>
+            <translation>মুদ্রণ করুন…</translation>
+        </message>
+        <message>
+            <source>Properties…</source>
+            <translation>বৈশিষ্ট্য…</translation>
+        </message>
+        <message>
+            <source>Digital signatures…</source>
+            <translation>ডিজিটাল স্বাক্ষর…</translation>
+        </message>
+        <message>
+            <source>Options…</source>
+            <translation>বিকল্প…</translation>
+        </message>
+        <message>
+            <source>Help</source>
+            <translation>সহায়তা</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>বন্ধ করুন</translation>
+        </message>
+        <message>
+            <source>Printer settings…</source>
+            <translation>প্রিন্টার সেটিংস…</translation>
+        </message>
+    </context>
+    <context>
         <name>Main</name>
         <message>
             <source>Start</source>
@@ -360,6 +431,405 @@
         <message>
             <source>The quarter's figures in a table and chart, what went well and the plan for next.</source>
             <translation>টেবিল ও চার্টে ত্রৈমাসিকের পরিসংখ্যান, কী ভালো হয়েছে এবং পরের পরিকল্পনা।</translation>
+        </message>
+    </context>
+    <context>
+        <name>Ribbon</name>
+        <message>
+            <source>File</source>
+            <translation>ফাইল</translation>
+        </message>
+        <message>
+            <source>Find a command</source>
+            <translation>একটি কমান্ড খুঁজুন</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>পূর্বাবস্থা</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>ক্লিপবোর্ড</translation>
+        </message>
+        <message>
+            <source>Font</source>
+            <translation>ফন্ট</translation>
+        </message>
+        <message>
+            <source>Paragraph</source>
+            <translation>অনুচ্ছেদ</translation>
+        </message>
+        <message>
+            <source>Styles</source>
+            <translation>শৈলী</translation>
+        </message>
+        <message>
+            <source>Editing</source>
+            <translation>সম্পাদনা</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>হোম</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>পৃষ্ঠাসমূহ</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>টেবিলসমূহ</translation>
+        </message>
+        <message>
+            <source>Illustrations</source>
+            <translation>চিত্রণ</translation>
+        </message>
+        <message>
+            <source>Links</source>
+            <translation>লিঙ্ক</translation>
+        </message>
+        <message>
+            <source>Comments</source>
+            <translation>মন্তব্য</translation>
+        </message>
+        <message>
+            <source>Header and footer</source>
+            <translation>শীর্ষলেখ ও পাদলেখ</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>পাঠ্য</translation>
+        </message>
+        <message>
+            <source>Symbols</source>
+            <translation>প্রতীক</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>সন্নিবেশ</translation>
+        </message>
+        <message>
+            <source>Page setup</source>
+            <translation>পৃষ্ঠা সেটআপ</translation>
+        </message>
+        <message>
+            <source>Breaks</source>
+            <translation>বিরতি</translation>
+        </message>
+        <message>
+            <source>Page</source>
+            <translation>পৃষ্ঠা</translation>
+        </message>
+        <message>
+            <source>Arrange</source>
+            <translation>সাজান</translation>
+        </message>
+        <message>
+            <source>Layout</source>
+            <translation>লেআউট</translation>
+        </message>
+        <message>
+            <source>Table of contents</source>
+            <translation>সূচিপত্র</translation>
+        </message>
+        <message>
+            <source>Footnotes</source>
+            <translation>পাদটীকা</translation>
+        </message>
+        <message>
+            <source>Citations</source>
+            <translation>উদ্ধৃতি</translation>
+        </message>
+        <message>
+            <source>Captions</source>
+            <translation>ক্যাপশন</translation>
+        </message>
+        <message>
+            <source>Index</source>
+            <translation>নির্ঘণ্ট</translation>
+        </message>
+        <message>
+            <source>References</source>
+            <translation>তথ্যসূত্র</translation>
+        </message>
+        <message>
+            <source>Proofing</source>
+            <translation>প্রুফিং</translation>
+        </message>
+        <message>
+            <source>Speech</source>
+            <translation>বক্তৃতা</translation>
+        </message>
+        <message>
+            <source>Language</source>
+            <translation>ভাষা</translation>
+        </message>
+        <message>
+            <source>Track changes</source>
+            <translation>পরিবর্তন ট্র্যাক</translation>
+        </message>
+        <message>
+            <source>Changes</source>
+            <translation>পরিবর্তন</translation>
+        </message>
+        <message>
+            <source>Compare and protect</source>
+            <translation>তুলনা ও সুরক্ষা</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>পর্যালোচনা</translation>
+        </message>
+        <message>
+            <source>Views</source>
+            <translation>দৃশ্য</translation>
+        </message>
+        <message>
+            <source>Comments pane</source>
+            <translation>মন্তব্য প্যান</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>দেখান</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>জুম</translation>
+        </message>
+        <message>
+            <source>Window</source>
+            <translation>উইন্ডো</translation>
+        </message>
+        <message>
+            <source>View</source>
+            <translation>দেখুন</translation>
+        </message>
+        <message>
+            <source>Table styles</source>
+            <translation>টেবিল শৈলী</translation>
+        </message>
+        <message>
+            <source>Borders</source>
+            <translation>সীমানা</translation>
+        </message>
+        <message>
+            <source>Table design</source>
+            <translation>টেবিল ডিজাইন</translation>
+        </message>
+        <message>
+            <source>Table</source>
+            <translation>টেবিল</translation>
+        </message>
+        <message>
+            <source>Rows and columns</source>
+            <translation>সারি ও কলাম</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>একত্রীকরণ</translation>
+        </message>
+        <message>
+            <source>Cell size</source>
+            <translation>ঘরের আকার</translation>
+        </message>
+        <message>
+            <source>Alignment</source>
+            <translation>প্রান্তিককরণ</translation>
+        </message>
+        <message>
+            <source>Data</source>
+            <translation>ডেটা</translation>
+        </message>
+        <message>
+            <source>Table layout</source>
+            <translation>টেবিল লেআউট</translation>
+        </message>
+        <message>
+            <source>Adjust</source>
+            <translation>সমন্বয়</translation>
+        </message>
+        <message>
+            <source>Border</source>
+            <translation>সীমানা</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>ঘোরান</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>আকার</translation>
+        </message>
+        <message>
+            <source>Picture format</source>
+            <translation>ছবির বিন্যাস</translation>
+        </message>
+        <message>
+            <source>Insert shapes</source>
+            <translation>আকৃতি সন্নিবেশ</translation>
+        </message>
+        <message>
+            <source>Shape styles</source>
+            <translation>আকৃতির শৈলী</translation>
+        </message>
+        <message>
+            <source>Group</source>
+            <translation>গোষ্ঠী</translation>
+        </message>
+        <message>
+            <source>Shape format</source>
+            <translation>আকৃতির বিন্যাস</translation>
+        </message>
+        <message>
+            <source>Object format</source>
+            <translation>অবজেক্টের বিন্যাস</translation>
+        </message>
+        <message>
+            <source>Number</source>
+            <translation>সংখ্যা</translation>
+        </message>
+        <message>
+            <source>Cells</source>
+            <translation>ঘর</translation>
+        </message>
+        <message>
+            <source>Charts</source>
+            <translation>চার্ট</translation>
+        </message>
+        <message>
+            <source>Functions</source>
+            <translation>ফাংশন</translation>
+        </message>
+        <message>
+            <source>Page settings</source>
+            <translation>পৃষ্ঠা সেটিংস</translation>
+        </message>
+        <message>
+            <source>Print area</source>
+            <translation>মুদ্রণ এলাকা</translation>
+        </message>
+        <message>
+            <source>Sort and filter</source>
+            <translation>বাছাই ও ফিল্টার</translation>
+        </message>
+        <message>
+            <source>Data tools</source>
+            <translation>ডেটা সরঞ্জাম</translation>
+        </message>
+        <message>
+            <source>Outline</source>
+            <translation>রূপরেখা</translation>
+        </message>
+        <message>
+            <source>Analysis</source>
+            <translation>বিশ্লেষণ</translation>
+        </message>
+        <message>
+            <source>Ranges</source>
+            <translation>পরিসর</translation>
+        </message>
+        <message>
+            <source>Compare</source>
+            <translation>তুলনা</translation>
+        </message>
+        <message>
+            <source>Protect</source>
+            <translation>সুরক্ষা</translation>
+        </message>
+        <message>
+            <source>Sheets</source>
+            <translation>শিটসমূহ</translation>
+        </message>
+        <message>
+            <source>Sheet</source>
+            <translation>শিট</translation>
+        </message>
+        <message>
+            <source>Chart format</source>
+            <translation>চার্টের বিন্যাস</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>রিসেট</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>স্লাইডসমূহ</translation>
+        </message>
+        <message>
+            <source>Slide show</source>
+            <translation>স্লাইড শো</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>ছবি</translation>
+        </message>
+        <message>
+            <source>Media</source>
+            <translation>মিডিয়া</translation>
+        </message>
+        <message>
+            <source>Slide master</source>
+            <translation>স্লাইড মাস্টার</translation>
+        </message>
+        <message>
+            <source>Slide</source>
+            <translation>স্লাইড</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>পটভূমি</translation>
+        </message>
+        <message>
+            <source>Design</source>
+            <translation>ডিজাইন</translation>
+        </message>
+        <message>
+            <source>Transition to this slide</source>
+            <translation>এই স্লাইডে স্থানান্তর</translation>
+        </message>
+        <message>
+            <source>Timing</source>
+            <translation>সময় নির্ধারণ</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>পূর্বরূপ</translation>
+        </message>
+        <message>
+            <source>Transitions</source>
+            <translation>স্থানান্তর</translation>
+        </message>
+        <message>
+            <source>Animation</source>
+            <translation>অ্যানিমেশন</translation>
+        </message>
+        <message>
+            <source>More</source>
+            <translation>আরও</translation>
+        </message>
+        <message>
+            <source>Animations</source>
+            <translation>অ্যানিমেশনসমূহ</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>শুরু</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>সেটআপ</translation>
+        </message>
+        <message>
+            <source>Master views</source>
+            <translation>মাস্টার ভিউ</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>রঙ</translation>
+        </message>
+        <message>
+            <source>Merge shapes</source>
+            <translation>আকৃতি একত্রীকরণ</translation>
         </message>
     </context>
     <context>

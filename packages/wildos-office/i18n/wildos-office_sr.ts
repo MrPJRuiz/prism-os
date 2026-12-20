@@ -29,6 +29,77 @@
         </message>
     </context>
     <context>
+        <name>FileMenu</name>
+        <message>
+            <source>New</source>
+            <translation>Ново</translation>
+        </message>
+        <message>
+            <source>Open…</source>
+            <translation>Отвори…</translation>
+        </message>
+        <message>
+            <source>Recent</source>
+            <translation>Скорашње</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Сачувај</translation>
+        </message>
+        <message>
+            <source>Save as…</source>
+            <translation>Сачувај као…</translation>
+        </message>
+        <message>
+            <source>Save a copy…</source>
+            <translation>Сачувај копију…</translation>
+        </message>
+        <message>
+            <source>Export as PDF…</source>
+            <translation>Извези као PDF…</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>Извези…</translation>
+        </message>
+        <message>
+            <source>Email as PDF…</source>
+            <translation>Пошаљи е-поштом као PDF…</translation>
+        </message>
+        <message>
+            <source>Print preview</source>
+            <translation>Преглед пре штампања</translation>
+        </message>
+        <message>
+            <source>Print…</source>
+            <translation>Одштампај…</translation>
+        </message>
+        <message>
+            <source>Properties…</source>
+            <translation>Својства…</translation>
+        </message>
+        <message>
+            <source>Digital signatures…</source>
+            <translation>Дигитални потписи…</translation>
+        </message>
+        <message>
+            <source>Options…</source>
+            <translation>Опције…</translation>
+        </message>
+        <message>
+            <source>Help</source>
+            <translation>Помоћ</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Затвори</translation>
+        </message>
+        <message>
+            <source>Printer settings…</source>
+            <translation>Подешавања штампача…</translation>
+        </message>
+    </context>
+    <context>
         <name>Main</name>
         <message>
             <source>Start</source>
@@ -360,6 +431,405 @@
         <message>
             <source>The quarter's figures in a table and chart, what went well and the plan for next.</source>
             <translation>Бројке за тромесечје у табели и графикону, шта је прошло добро и план за следеће.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Ribbon</name>
+        <message>
+            <source>File</source>
+            <translation>Датотека</translation>
+        </message>
+        <message>
+            <source>Find a command</source>
+            <translation>Пронађи команду</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>Опозови</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>Остава</translation>
+        </message>
+        <message>
+            <source>Font</source>
+            <translation>Фонт</translation>
+        </message>
+        <message>
+            <source>Paragraph</source>
+            <translation>Пасус</translation>
+        </message>
+        <message>
+            <source>Styles</source>
+            <translation>Стилови</translation>
+        </message>
+        <message>
+            <source>Editing</source>
+            <translation>Уређивање</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Почетак</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Странице</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Табеле</translation>
+        </message>
+        <message>
+            <source>Illustrations</source>
+            <translation>Илустрације</translation>
+        </message>
+        <message>
+            <source>Links</source>
+            <translation>Везе</translation>
+        </message>
+        <message>
+            <source>Comments</source>
+            <translation>Коментари</translation>
+        </message>
+        <message>
+            <source>Header and footer</source>
+            <translation>Заглавље и подножје</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Текст</translation>
+        </message>
+        <message>
+            <source>Symbols</source>
+            <translation>Симболи</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>Уметање</translation>
+        </message>
+        <message>
+            <source>Page setup</source>
+            <translation>Подешавање странице</translation>
+        </message>
+        <message>
+            <source>Breaks</source>
+            <translation>Преломи</translation>
+        </message>
+        <message>
+            <source>Page</source>
+            <translation>Страница</translation>
+        </message>
+        <message>
+            <source>Arrange</source>
+            <translation>Распоређивање</translation>
+        </message>
+        <message>
+            <source>Layout</source>
+            <translation>Распоред</translation>
+        </message>
+        <message>
+            <source>Table of contents</source>
+            <translation>Садржај</translation>
+        </message>
+        <message>
+            <source>Footnotes</source>
+            <translation>Фусноте</translation>
+        </message>
+        <message>
+            <source>Citations</source>
+            <translation>Цитати</translation>
+        </message>
+        <message>
+            <source>Captions</source>
+            <translation>Натписи</translation>
+        </message>
+        <message>
+            <source>Index</source>
+            <translation>Индекс</translation>
+        </message>
+        <message>
+            <source>References</source>
+            <translation>Референце</translation>
+        </message>
+        <message>
+            <source>Proofing</source>
+            <translation>Провера</translation>
+        </message>
+        <message>
+            <source>Speech</source>
+            <translation>Говор</translation>
+        </message>
+        <message>
+            <source>Language</source>
+            <translation>Језик</translation>
+        </message>
+        <message>
+            <source>Track changes</source>
+            <translation>Праћење промена</translation>
+        </message>
+        <message>
+            <source>Changes</source>
+            <translation>Промене</translation>
+        </message>
+        <message>
+            <source>Compare and protect</source>
+            <translation>Упореди и заштити</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Редиговање</translation>
+        </message>
+        <message>
+            <source>Views</source>
+            <translation>Прикази</translation>
+        </message>
+        <message>
+            <source>Comments pane</source>
+            <translation>Окно коментара</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>Прикажи</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>Зумирање</translation>
+        </message>
+        <message>
+            <source>Window</source>
+            <translation>Прозор</translation>
+        </message>
+        <message>
+            <source>View</source>
+            <translation>Приказ</translation>
+        </message>
+        <message>
+            <source>Table styles</source>
+            <translation>Стилови табеле</translation>
+        </message>
+        <message>
+            <source>Borders</source>
+            <translation>Ивице</translation>
+        </message>
+        <message>
+            <source>Table design</source>
+            <translation>Дизајн табеле</translation>
+        </message>
+        <message>
+            <source>Table</source>
+            <translation>Табела</translation>
+        </message>
+        <message>
+            <source>Rows and columns</source>
+            <translation>Редови и колоне</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>Обједини</translation>
+        </message>
+        <message>
+            <source>Cell size</source>
+            <translation>Величина ћелије</translation>
+        </message>
+        <message>
+            <source>Alignment</source>
+            <translation>Поравнање</translation>
+        </message>
+        <message>
+            <source>Data</source>
+            <translation>Подаци</translation>
+        </message>
+        <message>
+            <source>Table layout</source>
+            <translation>Распоред табеле</translation>
+        </message>
+        <message>
+            <source>Adjust</source>
+            <translation>Прилагоди</translation>
+        </message>
+        <message>
+            <source>Border</source>
+            <translation>Ивица</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>Ротирај</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Величина</translation>
+        </message>
+        <message>
+            <source>Picture format</source>
+            <translation>Формат слике</translation>
+        </message>
+        <message>
+            <source>Insert shapes</source>
+            <translation>Уметни облике</translation>
+        </message>
+        <message>
+            <source>Shape styles</source>
+            <translation>Стилови облика</translation>
+        </message>
+        <message>
+            <source>Group</source>
+            <translation>Групиши</translation>
+        </message>
+        <message>
+            <source>Shape format</source>
+            <translation>Формат облика</translation>
+        </message>
+        <message>
+            <source>Object format</source>
+            <translation>Формат објекта</translation>
+        </message>
+        <message>
+            <source>Number</source>
+            <translation>Број</translation>
+        </message>
+        <message>
+            <source>Cells</source>
+            <translation>Ћелије</translation>
+        </message>
+        <message>
+            <source>Charts</source>
+            <translation>Графикони</translation>
+        </message>
+        <message>
+            <source>Functions</source>
+            <translation>Функције</translation>
+        </message>
+        <message>
+            <source>Page settings</source>
+            <translation>Поставке странице</translation>
+        </message>
+        <message>
+            <source>Print area</source>
+            <translation>Област штампања</translation>
+        </message>
+        <message>
+            <source>Sort and filter</source>
+            <translation>Сортирај и филтрирај</translation>
+        </message>
+        <message>
+            <source>Data tools</source>
+            <translation>Алатке за податке</translation>
+        </message>
+        <message>
+            <source>Outline</source>
+            <translation>Структура</translation>
+        </message>
+        <message>
+            <source>Analysis</source>
+            <translation>Анализа</translation>
+        </message>
+        <message>
+            <source>Ranges</source>
+            <translation>Опсези</translation>
+        </message>
+        <message>
+            <source>Compare</source>
+            <translation>Упореди</translation>
+        </message>
+        <message>
+            <source>Protect</source>
+            <translation>Заштити</translation>
+        </message>
+        <message>
+            <source>Sheets</source>
+            <translation>Листови</translation>
+        </message>
+        <message>
+            <source>Sheet</source>
+            <translation>Лист</translation>
+        </message>
+        <message>
+            <source>Chart format</source>
+            <translation>Формат графикона</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>Ресетуј</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Слајдови</translation>
+        </message>
+        <message>
+            <source>Slide show</source>
+            <translation>Пројекција слајдова</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Слике</translation>
+        </message>
+        <message>
+            <source>Media</source>
+            <translation>Медији</translation>
+        </message>
+        <message>
+            <source>Slide master</source>
+            <translation>Мастер слајд</translation>
+        </message>
+        <message>
+            <source>Slide</source>
+            <translation>Слајд</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>Позадина</translation>
+        </message>
+        <message>
+            <source>Design</source>
+            <translation>Дизајн</translation>
+        </message>
+        <message>
+            <source>Transition to this slide</source>
+            <translation>Прелаз на овај слајд</translation>
+        </message>
+        <message>
+            <source>Timing</source>
+            <translation>Време</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>Преглед</translation>
+        </message>
+        <message>
+            <source>Transitions</source>
+            <translation>Прелази</translation>
+        </message>
+        <message>
+            <source>Animation</source>
+            <translation>Анимација</translation>
+        </message>
+        <message>
+            <source>More</source>
+            <translation>Још</translation>
+        </message>
+        <message>
+            <source>Animations</source>
+            <translation>Анимације</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>Покрени</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Подешавање</translation>
+        </message>
+        <message>
+            <source>Master views</source>
+            <translation>Мастер прикази</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Боја</translation>
+        </message>
+        <message>
+            <source>Merge shapes</source>
+            <translation>Обједини облике</translation>
         </message>
     </context>
     <context>

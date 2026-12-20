@@ -29,6 +29,77 @@
         </message>
     </context>
     <context>
+        <name>FileMenu</name>
+        <message>
+            <source>New</source>
+            <translation>Nou</translation>
+        </message>
+        <message>
+            <source>Open…</source>
+            <translation>Deschidere…</translation>
+        </message>
+        <message>
+            <source>Recent</source>
+            <translation>Recente</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Salvare</translation>
+        </message>
+        <message>
+            <source>Save as…</source>
+            <translation>Salvare ca…</translation>
+        </message>
+        <message>
+            <source>Save a copy…</source>
+            <translation>Salvare copie…</translation>
+        </message>
+        <message>
+            <source>Export as PDF…</source>
+            <translation>Export ca PDF…</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>Export…</translation>
+        </message>
+        <message>
+            <source>Email as PDF…</source>
+            <translation>Trimitere prin e-mail ca PDF…</translation>
+        </message>
+        <message>
+            <source>Print preview</source>
+            <translation>Examinare înaintea imprimării</translation>
+        </message>
+        <message>
+            <source>Print…</source>
+            <translation>Imprimare…</translation>
+        </message>
+        <message>
+            <source>Properties…</source>
+            <translation>Proprietăți…</translation>
+        </message>
+        <message>
+            <source>Digital signatures…</source>
+            <translation>Semnături digitale…</translation>
+        </message>
+        <message>
+            <source>Options…</source>
+            <translation>Opțiuni…</translation>
+        </message>
+        <message>
+            <source>Help</source>
+            <translation>Ajutor</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Închidere</translation>
+        </message>
+        <message>
+            <source>Printer settings…</source>
+            <translation>Setări imprimantă…</translation>
+        </message>
+    </context>
+    <context>
         <name>Main</name>
         <message>
             <source>Start</source>
@@ -360,6 +431,405 @@
         <message>
             <source>The quarter's figures in a table and chart, what went well and the plan for next.</source>
             <translation>Cifrele trimestrului într-un tabel și o diagramă, ce a mers bine și planul pentru următorul.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Ribbon</name>
+        <message>
+            <source>File</source>
+            <translation>Fișier</translation>
+        </message>
+        <message>
+            <source>Find a command</source>
+            <translation>Găsiți o comandă</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>Anulare</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>Clipboard</translation>
+        </message>
+        <message>
+            <source>Font</source>
+            <translation>Font</translation>
+        </message>
+        <message>
+            <source>Paragraph</source>
+            <translation>Paragraf</translation>
+        </message>
+        <message>
+            <source>Styles</source>
+            <translation>Stiluri</translation>
+        </message>
+        <message>
+            <source>Editing</source>
+            <translation>Editare</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Pornire</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Pagini</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Tabele</translation>
+        </message>
+        <message>
+            <source>Illustrations</source>
+            <translation>Ilustrații</translation>
+        </message>
+        <message>
+            <source>Links</source>
+            <translation>Linkuri</translation>
+        </message>
+        <message>
+            <source>Comments</source>
+            <translation>Comentarii</translation>
+        </message>
+        <message>
+            <source>Header and footer</source>
+            <translation>Antet și subsol</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Text</translation>
+        </message>
+        <message>
+            <source>Symbols</source>
+            <translation>Simboluri</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>Inserare</translation>
+        </message>
+        <message>
+            <source>Page setup</source>
+            <translation>Inițializare pagină</translation>
+        </message>
+        <message>
+            <source>Breaks</source>
+            <translation>Întreruperi</translation>
+        </message>
+        <message>
+            <source>Page</source>
+            <translation>Pagină</translation>
+        </message>
+        <message>
+            <source>Arrange</source>
+            <translation>Aranjare</translation>
+        </message>
+        <message>
+            <source>Layout</source>
+            <translation>Aspect</translation>
+        </message>
+        <message>
+            <source>Table of contents</source>
+            <translation>Cuprins</translation>
+        </message>
+        <message>
+            <source>Footnotes</source>
+            <translation>Note de subsol</translation>
+        </message>
+        <message>
+            <source>Citations</source>
+            <translation>Citări</translation>
+        </message>
+        <message>
+            <source>Captions</source>
+            <translation>Legende</translation>
+        </message>
+        <message>
+            <source>Index</source>
+            <translation>Index</translation>
+        </message>
+        <message>
+            <source>References</source>
+            <translation>Referințe</translation>
+        </message>
+        <message>
+            <source>Proofing</source>
+            <translation>Verificare</translation>
+        </message>
+        <message>
+            <source>Speech</source>
+            <translation>Vorbire</translation>
+        </message>
+        <message>
+            <source>Language</source>
+            <translation>Limbă</translation>
+        </message>
+        <message>
+            <source>Track changes</source>
+            <translation>Urmărire modificări</translation>
+        </message>
+        <message>
+            <source>Changes</source>
+            <translation>Modificări</translation>
+        </message>
+        <message>
+            <source>Compare and protect</source>
+            <translation>Comparare și protejare</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Revizuire</translation>
+        </message>
+        <message>
+            <source>Views</source>
+            <translation>Vizualizări</translation>
+        </message>
+        <message>
+            <source>Comments pane</source>
+            <translation>Panou comentarii</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>Afișare</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>Zoom</translation>
+        </message>
+        <message>
+            <source>Window</source>
+            <translation>Fereastră</translation>
+        </message>
+        <message>
+            <source>View</source>
+            <translation>Vizualizare</translation>
+        </message>
+        <message>
+            <source>Table styles</source>
+            <translation>Stiluri de tabel</translation>
+        </message>
+        <message>
+            <source>Borders</source>
+            <translation>Borduri</translation>
+        </message>
+        <message>
+            <source>Table design</source>
+            <translation>Proiectare tabel</translation>
+        </message>
+        <message>
+            <source>Table</source>
+            <translation>Tabel</translation>
+        </message>
+        <message>
+            <source>Rows and columns</source>
+            <translation>Rânduri și coloane</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>Îmbinare</translation>
+        </message>
+        <message>
+            <source>Cell size</source>
+            <translation>Dimensiune celulă</translation>
+        </message>
+        <message>
+            <source>Alignment</source>
+            <translation>Aliniere</translation>
+        </message>
+        <message>
+            <source>Data</source>
+            <translation>Date</translation>
+        </message>
+        <message>
+            <source>Table layout</source>
+            <translation>Aspect tabel</translation>
+        </message>
+        <message>
+            <source>Adjust</source>
+            <translation>Ajustare</translation>
+        </message>
+        <message>
+            <source>Border</source>
+            <translation>Bordură</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>Rotire</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Dimensiune</translation>
+        </message>
+        <message>
+            <source>Picture format</source>
+            <translation>Format imagine</translation>
+        </message>
+        <message>
+            <source>Insert shapes</source>
+            <translation>Inserare forme</translation>
+        </message>
+        <message>
+            <source>Shape styles</source>
+            <translation>Stiluri forme</translation>
+        </message>
+        <message>
+            <source>Group</source>
+            <translation>Grupare</translation>
+        </message>
+        <message>
+            <source>Shape format</source>
+            <translation>Format formă</translation>
+        </message>
+        <message>
+            <source>Object format</source>
+            <translation>Format obiect</translation>
+        </message>
+        <message>
+            <source>Number</source>
+            <translation>Număr</translation>
+        </message>
+        <message>
+            <source>Cells</source>
+            <translation>Celule</translation>
+        </message>
+        <message>
+            <source>Charts</source>
+            <translation>Diagrame</translation>
+        </message>
+        <message>
+            <source>Functions</source>
+            <translation>Funcții</translation>
+        </message>
+        <message>
+            <source>Page settings</source>
+            <translation>Setări pagină</translation>
+        </message>
+        <message>
+            <source>Print area</source>
+            <translation>Zonă de imprimare</translation>
+        </message>
+        <message>
+            <source>Sort and filter</source>
+            <translation>Sortare și filtrare</translation>
+        </message>
+        <message>
+            <source>Data tools</source>
+            <translation>Instrumente de date</translation>
+        </message>
+        <message>
+            <source>Outline</source>
+            <translation>Schiță</translation>
+        </message>
+        <message>
+            <source>Analysis</source>
+            <translation>Analiză</translation>
+        </message>
+        <message>
+            <source>Ranges</source>
+            <translation>Zone</translation>
+        </message>
+        <message>
+            <source>Compare</source>
+            <translation>Comparare</translation>
+        </message>
+        <message>
+            <source>Protect</source>
+            <translation>Protejare</translation>
+        </message>
+        <message>
+            <source>Sheets</source>
+            <translation>Foi</translation>
+        </message>
+        <message>
+            <source>Sheet</source>
+            <translation>Foaie</translation>
+        </message>
+        <message>
+            <source>Chart format</source>
+            <translation>Format diagramă</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>Resetare</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Diapozitive</translation>
+        </message>
+        <message>
+            <source>Slide show</source>
+            <translation>Expunere diapozitive</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Imagini</translation>
+        </message>
+        <message>
+            <source>Media</source>
+            <translation>Media</translation>
+        </message>
+        <message>
+            <source>Slide master</source>
+            <translation>Coordonator de diapozitive</translation>
+        </message>
+        <message>
+            <source>Slide</source>
+            <translation>Diapozitiv</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>Fundal</translation>
+        </message>
+        <message>
+            <source>Design</source>
+            <translation>Proiectare</translation>
+        </message>
+        <message>
+            <source>Transition to this slide</source>
+            <translation>Tranziție la acest diapozitiv</translation>
+        </message>
+        <message>
+            <source>Timing</source>
+            <translation>Temporizare</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>Examinare</translation>
+        </message>
+        <message>
+            <source>Transitions</source>
+            <translation>Tranziții</translation>
+        </message>
+        <message>
+            <source>Animation</source>
+            <translation>Animație</translation>
+        </message>
+        <message>
+            <source>More</source>
+            <translation>Mai multe</translation>
+        </message>
+        <message>
+            <source>Animations</source>
+            <translation>Animații</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>Începere</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Configurare</translation>
+        </message>
+        <message>
+            <source>Master views</source>
+            <translation>Vizualizări coordonator</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Culoare</translation>
+        </message>
+        <message>
+            <source>Merge shapes</source>
+            <translation>Îmbinare forme</translation>
         </message>
     </context>
     <context>

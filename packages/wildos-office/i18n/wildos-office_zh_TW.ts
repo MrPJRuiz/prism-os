@@ -29,6 +29,77 @@
         </message>
     </context>
     <context>
+        <name>FileMenu</name>
+        <message>
+            <source>New</source>
+            <translation>新增</translation>
+        </message>
+        <message>
+            <source>Open…</source>
+            <translation>開啟…</translation>
+        </message>
+        <message>
+            <source>Recent</source>
+            <translation>最近</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>儲存</translation>
+        </message>
+        <message>
+            <source>Save as…</source>
+            <translation>另存新檔…</translation>
+        </message>
+        <message>
+            <source>Save a copy…</source>
+            <translation>儲存複本…</translation>
+        </message>
+        <message>
+            <source>Export as PDF…</source>
+            <translation>匯出為 PDF…</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>匯出…</translation>
+        </message>
+        <message>
+            <source>Email as PDF…</source>
+            <translation>以 PDF 格式寄送郵件…</translation>
+        </message>
+        <message>
+            <source>Print preview</source>
+            <translation>預覽列印</translation>
+        </message>
+        <message>
+            <source>Print…</source>
+            <translation>列印…</translation>
+        </message>
+        <message>
+            <source>Properties…</source>
+            <translation>內容…</translation>
+        </message>
+        <message>
+            <source>Digital signatures…</source>
+            <translation>數位簽章…</translation>
+        </message>
+        <message>
+            <source>Options…</source>
+            <translation>選項…</translation>
+        </message>
+        <message>
+            <source>Help</source>
+            <translation>說明</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>關閉</translation>
+        </message>
+        <message>
+            <source>Printer settings…</source>
+            <translation>印表機設定…</translation>
+        </message>
+    </context>
+    <context>
         <name>Main</name>
         <message>
             <source>Start</source>
@@ -360,6 +431,405 @@
         <message>
             <source>The quarter's figures in a table and chart, what went well and the plan for next.</source>
             <translation>以表格和圖表呈現本季數據、做得好的地方，以及下一季的計畫。</translation>
+        </message>
+    </context>
+    <context>
+        <name>Ribbon</name>
+        <message>
+            <source>File</source>
+            <translation>檔案</translation>
+        </message>
+        <message>
+            <source>Find a command</source>
+            <translation>搜尋命令</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>復原</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>剪貼簿</translation>
+        </message>
+        <message>
+            <source>Font</source>
+            <translation>字型</translation>
+        </message>
+        <message>
+            <source>Paragraph</source>
+            <translation>段落</translation>
+        </message>
+        <message>
+            <source>Styles</source>
+            <translation>樣式</translation>
+        </message>
+        <message>
+            <source>Editing</source>
+            <translation>編輯</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>常用</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>頁面</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>表格</translation>
+        </message>
+        <message>
+            <source>Illustrations</source>
+            <translation>圖例</translation>
+        </message>
+        <message>
+            <source>Links</source>
+            <translation>連結</translation>
+        </message>
+        <message>
+            <source>Comments</source>
+            <translation>註解</translation>
+        </message>
+        <message>
+            <source>Header and footer</source>
+            <translation>頁首及頁尾</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>文字</translation>
+        </message>
+        <message>
+            <source>Symbols</source>
+            <translation>符號</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>插入</translation>
+        </message>
+        <message>
+            <source>Page setup</source>
+            <translation>版面設定</translation>
+        </message>
+        <message>
+            <source>Breaks</source>
+            <translation>分隔設定</translation>
+        </message>
+        <message>
+            <source>Page</source>
+            <translation>頁面</translation>
+        </message>
+        <message>
+            <source>Arrange</source>
+            <translation>排列</translation>
+        </message>
+        <message>
+            <source>Layout</source>
+            <translation>版面配置</translation>
+        </message>
+        <message>
+            <source>Table of contents</source>
+            <translation>目錄</translation>
+        </message>
+        <message>
+            <source>Footnotes</source>
+            <translation>註腳</translation>
+        </message>
+        <message>
+            <source>Citations</source>
+            <translation>引文</translation>
+        </message>
+        <message>
+            <source>Captions</source>
+            <translation>標號</translation>
+        </message>
+        <message>
+            <source>Index</source>
+            <translation>索引</translation>
+        </message>
+        <message>
+            <source>References</source>
+            <translation>參考資料</translation>
+        </message>
+        <message>
+            <source>Proofing</source>
+            <translation>校訂</translation>
+        </message>
+        <message>
+            <source>Speech</source>
+            <translation>語音</translation>
+        </message>
+        <message>
+            <source>Language</source>
+            <translation>語言</translation>
+        </message>
+        <message>
+            <source>Track changes</source>
+            <translation>追蹤</translation>
+        </message>
+        <message>
+            <source>Changes</source>
+            <translation>變更</translation>
+        </message>
+        <message>
+            <source>Compare and protect</source>
+            <translation>比較與保護</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>校閱</translation>
+        </message>
+        <message>
+            <source>Views</source>
+            <translation>檢視</translation>
+        </message>
+        <message>
+            <source>Comments pane</source>
+            <translation>註解窗格</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>顯示</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>縮放</translation>
+        </message>
+        <message>
+            <source>Window</source>
+            <translation>視窗</translation>
+        </message>
+        <message>
+            <source>View</source>
+            <translation>檢視</translation>
+        </message>
+        <message>
+            <source>Table styles</source>
+            <translation>表格樣式</translation>
+        </message>
+        <message>
+            <source>Borders</source>
+            <translation>框線</translation>
+        </message>
+        <message>
+            <source>Table design</source>
+            <translation>表格設計</translation>
+        </message>
+        <message>
+            <source>Table</source>
+            <translation>表格</translation>
+        </message>
+        <message>
+            <source>Rows and columns</source>
+            <translation>列與欄</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>合併</translation>
+        </message>
+        <message>
+            <source>Cell size</source>
+            <translation>儲存格大小</translation>
+        </message>
+        <message>
+            <source>Alignment</source>
+            <translation>對齊方式</translation>
+        </message>
+        <message>
+            <source>Data</source>
+            <translation>資料</translation>
+        </message>
+        <message>
+            <source>Table layout</source>
+            <translation>表格版面配置</translation>
+        </message>
+        <message>
+            <source>Adjust</source>
+            <translation>調整</translation>
+        </message>
+        <message>
+            <source>Border</source>
+            <translation>框線</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>旋轉</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>大小</translation>
+        </message>
+        <message>
+            <source>Picture format</source>
+            <translation>圖片格式</translation>
+        </message>
+        <message>
+            <source>Insert shapes</source>
+            <translation>插入圖案</translation>
+        </message>
+        <message>
+            <source>Shape styles</source>
+            <translation>圖案樣式</translation>
+        </message>
+        <message>
+            <source>Group</source>
+            <translation>群組</translation>
+        </message>
+        <message>
+            <source>Shape format</source>
+            <translation>圖案格式</translation>
+        </message>
+        <message>
+            <source>Object format</source>
+            <translation>物件格式</translation>
+        </message>
+        <message>
+            <source>Number</source>
+            <translation>數值</translation>
+        </message>
+        <message>
+            <source>Cells</source>
+            <translation>儲存格</translation>
+        </message>
+        <message>
+            <source>Charts</source>
+            <translation>圖表</translation>
+        </message>
+        <message>
+            <source>Functions</source>
+            <translation>函數</translation>
+        </message>
+        <message>
+            <source>Page settings</source>
+            <translation>頁面設定</translation>
+        </message>
+        <message>
+            <source>Print area</source>
+            <translation>列印範圍</translation>
+        </message>
+        <message>
+            <source>Sort and filter</source>
+            <translation>排序與篩選</translation>
+        </message>
+        <message>
+            <source>Data tools</source>
+            <translation>資料工具</translation>
+        </message>
+        <message>
+            <source>Outline</source>
+            <translation>大綱</translation>
+        </message>
+        <message>
+            <source>Analysis</source>
+            <translation>分析</translation>
+        </message>
+        <message>
+            <source>Ranges</source>
+            <translation>範圍</translation>
+        </message>
+        <message>
+            <source>Compare</source>
+            <translation>比較</translation>
+        </message>
+        <message>
+            <source>Protect</source>
+            <translation>保護</translation>
+        </message>
+        <message>
+            <source>Sheets</source>
+            <translation>工作表</translation>
+        </message>
+        <message>
+            <source>Sheet</source>
+            <translation>工作表</translation>
+        </message>
+        <message>
+            <source>Chart format</source>
+            <translation>圖表格式</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>重設</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>投影片</translation>
+        </message>
+        <message>
+            <source>Slide show</source>
+            <translation>投影片放映</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>圖片</translation>
+        </message>
+        <message>
+            <source>Media</source>
+            <translation>媒體</translation>
+        </message>
+        <message>
+            <source>Slide master</source>
+            <translation>投影片母片</translation>
+        </message>
+        <message>
+            <source>Slide</source>
+            <translation>投影片</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>背景</translation>
+        </message>
+        <message>
+            <source>Design</source>
+            <translation>設計</translation>
+        </message>
+        <message>
+            <source>Transition to this slide</source>
+            <translation>切換到此投影片</translation>
+        </message>
+        <message>
+            <source>Timing</source>
+            <translation>預存時間</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>預覽</translation>
+        </message>
+        <message>
+            <source>Transitions</source>
+            <translation>轉場</translation>
+        </message>
+        <message>
+            <source>Animation</source>
+            <translation>動畫</translation>
+        </message>
+        <message>
+            <source>More</source>
+            <translation>更多</translation>
+        </message>
+        <message>
+            <source>Animations</source>
+            <translation>動畫</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>開始放映</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>設定</translation>
+        </message>
+        <message>
+            <source>Master views</source>
+            <translation>母片檢視</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>色彩</translation>
+        </message>
+        <message>
+            <source>Merge shapes</source>
+            <translation>合併圖案</translation>
         </message>
     </context>
     <context>

@@ -29,6 +29,77 @@
         </message>
     </context>
     <context>
+        <name>FileMenu</name>
+        <message>
+            <source>New</source>
+            <translation>Nový</translation>
+        </message>
+        <message>
+            <source>Open…</source>
+            <translation>Otevřít…</translation>
+        </message>
+        <message>
+            <source>Recent</source>
+            <translation>Nedávné</translation>
+        </message>
+        <message>
+            <source>Save</source>
+            <translation>Uložit</translation>
+        </message>
+        <message>
+            <source>Save as…</source>
+            <translation>Uložit jako…</translation>
+        </message>
+        <message>
+            <source>Save a copy…</source>
+            <translation>Uložit kopii…</translation>
+        </message>
+        <message>
+            <source>Export as PDF…</source>
+            <translation>Exportovat jako PDF…</translation>
+        </message>
+        <message>
+            <source>Export…</source>
+            <translation>Exportovat…</translation>
+        </message>
+        <message>
+            <source>Email as PDF…</source>
+            <translation>Odeslat e-mailem jako PDF…</translation>
+        </message>
+        <message>
+            <source>Print preview</source>
+            <translation>Náhled tisku</translation>
+        </message>
+        <message>
+            <source>Print…</source>
+            <translation>Tisk…</translation>
+        </message>
+        <message>
+            <source>Properties…</source>
+            <translation>Vlastnosti…</translation>
+        </message>
+        <message>
+            <source>Digital signatures…</source>
+            <translation>Digitální podpisy…</translation>
+        </message>
+        <message>
+            <source>Options…</source>
+            <translation>Možnosti…</translation>
+        </message>
+        <message>
+            <source>Help</source>
+            <translation>Nápověda</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Zavřít</translation>
+        </message>
+        <message>
+            <source>Printer settings…</source>
+            <translation>Nastavení tiskárny…</translation>
+        </message>
+    </context>
+    <context>
         <name>Main</name>
         <message>
             <source>Start</source>
@@ -360,6 +431,405 @@
         <message>
             <source>The quarter's figures in a table and chart, what went well and the plan for next.</source>
             <translation>Čísla za čtvrtletí v tabulce a grafu, co se povedlo a plán na další.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Ribbon</name>
+        <message>
+            <source>File</source>
+            <translation>Soubor</translation>
+        </message>
+        <message>
+            <source>Find a command</source>
+            <translation>Najít příkaz</translation>
+        </message>
+        <message>
+            <source>Undo</source>
+            <translation>Zpět</translation>
+        </message>
+        <message>
+            <source>Clipboard</source>
+            <translation>Schránka</translation>
+        </message>
+        <message>
+            <source>Font</source>
+            <translation>Písmo</translation>
+        </message>
+        <message>
+            <source>Paragraph</source>
+            <translation>Odstavec</translation>
+        </message>
+        <message>
+            <source>Styles</source>
+            <translation>Styly</translation>
+        </message>
+        <message>
+            <source>Editing</source>
+            <translation>Úpravy</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Domů</translation>
+        </message>
+        <message>
+            <source>Pages</source>
+            <translation>Stránky</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Tabulky</translation>
+        </message>
+        <message>
+            <source>Illustrations</source>
+            <translation>Ilustrace</translation>
+        </message>
+        <message>
+            <source>Links</source>
+            <translation>Odkazy</translation>
+        </message>
+        <message>
+            <source>Comments</source>
+            <translation>Komentáře</translation>
+        </message>
+        <message>
+            <source>Header and footer</source>
+            <translation>Záhlaví a zápatí</translation>
+        </message>
+        <message>
+            <source>Text</source>
+            <translation>Text</translation>
+        </message>
+        <message>
+            <source>Symbols</source>
+            <translation>Symboly</translation>
+        </message>
+        <message>
+            <source>Insert</source>
+            <translation>Vložení</translation>
+        </message>
+        <message>
+            <source>Page setup</source>
+            <translation>Vzhled stránky</translation>
+        </message>
+        <message>
+            <source>Breaks</source>
+            <translation>Konce</translation>
+        </message>
+        <message>
+            <source>Page</source>
+            <translation>Stránka</translation>
+        </message>
+        <message>
+            <source>Arrange</source>
+            <translation>Uspořádat</translation>
+        </message>
+        <message>
+            <source>Layout</source>
+            <translation>Rozložení</translation>
+        </message>
+        <message>
+            <source>Table of contents</source>
+            <translation>Obsah</translation>
+        </message>
+        <message>
+            <source>Footnotes</source>
+            <translation>Poznámky pod čarou</translation>
+        </message>
+        <message>
+            <source>Citations</source>
+            <translation>Citace</translation>
+        </message>
+        <message>
+            <source>Captions</source>
+            <translation>Titulky</translation>
+        </message>
+        <message>
+            <source>Index</source>
+            <translation>Rejstřík</translation>
+        </message>
+        <message>
+            <source>References</source>
+            <translation>Reference</translation>
+        </message>
+        <message>
+            <source>Proofing</source>
+            <translation>Kontrola pravopisu</translation>
+        </message>
+        <message>
+            <source>Speech</source>
+            <translation>Řeč</translation>
+        </message>
+        <message>
+            <source>Language</source>
+            <translation>Jazyk</translation>
+        </message>
+        <message>
+            <source>Track changes</source>
+            <translation>Sledování</translation>
+        </message>
+        <message>
+            <source>Changes</source>
+            <translation>Změny</translation>
+        </message>
+        <message>
+            <source>Compare and protect</source>
+            <translation>Porovnat a chránit</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Revize</translation>
+        </message>
+        <message>
+            <source>Views</source>
+            <translation>Zobrazení</translation>
+        </message>
+        <message>
+            <source>Comments pane</source>
+            <translation>Podokno komentářů</translation>
+        </message>
+        <message>
+            <source>Show</source>
+            <translation>Zobrazit</translation>
+        </message>
+        <message>
+            <source>Zoom</source>
+            <translation>Lupa</translation>
+        </message>
+        <message>
+            <source>Window</source>
+            <translation>Okno</translation>
+        </message>
+        <message>
+            <source>View</source>
+            <translation>Zobrazení</translation>
+        </message>
+        <message>
+            <source>Table styles</source>
+            <translation>Styly tabulky</translation>
+        </message>
+        <message>
+            <source>Borders</source>
+            <translation>Ohraničení</translation>
+        </message>
+        <message>
+            <source>Table design</source>
+            <translation>Návrh tabulky</translation>
+        </message>
+        <message>
+            <source>Table</source>
+            <translation>Tabulka</translation>
+        </message>
+        <message>
+            <source>Rows and columns</source>
+            <translation>Řádky a sloupce</translation>
+        </message>
+        <message>
+            <source>Merge</source>
+            <translation>Sloučit</translation>
+        </message>
+        <message>
+            <source>Cell size</source>
+            <translation>Velikost buňky</translation>
+        </message>
+        <message>
+            <source>Alignment</source>
+            <translation>Zarovnání</translation>
+        </message>
+        <message>
+            <source>Data</source>
+            <translation>Data</translation>
+        </message>
+        <message>
+            <source>Table layout</source>
+            <translation>Rozložení tabulky</translation>
+        </message>
+        <message>
+            <source>Adjust</source>
+            <translation>Upravit</translation>
+        </message>
+        <message>
+            <source>Border</source>
+            <translation>Ohraničení</translation>
+        </message>
+        <message>
+            <source>Rotate</source>
+            <translation>Otočit</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Velikost</translation>
+        </message>
+        <message>
+            <source>Picture format</source>
+            <translation>Formát obrázku</translation>
+        </message>
+        <message>
+            <source>Insert shapes</source>
+            <translation>Vložit obrazce</translation>
+        </message>
+        <message>
+            <source>Shape styles</source>
+            <translation>Styly obrazců</translation>
+        </message>
+        <message>
+            <source>Group</source>
+            <translation>Seskupit</translation>
+        </message>
+        <message>
+            <source>Shape format</source>
+            <translation>Formát obrazce</translation>
+        </message>
+        <message>
+            <source>Object format</source>
+            <translation>Formát objektu</translation>
+        </message>
+        <message>
+            <source>Number</source>
+            <translation>Číslo</translation>
+        </message>
+        <message>
+            <source>Cells</source>
+            <translation>Buňky</translation>
+        </message>
+        <message>
+            <source>Charts</source>
+            <translation>Grafy</translation>
+        </message>
+        <message>
+            <source>Functions</source>
+            <translation>Funkce</translation>
+        </message>
+        <message>
+            <source>Page settings</source>
+            <translation>Nastavení stránky</translation>
+        </message>
+        <message>
+            <source>Print area</source>
+            <translation>Oblast tisku</translation>
+        </message>
+        <message>
+            <source>Sort and filter</source>
+            <translation>Seřadit a filtrovat</translation>
+        </message>
+        <message>
+            <source>Data tools</source>
+            <translation>Datové nástroje</translation>
+        </message>
+        <message>
+            <source>Outline</source>
+            <translation>Osnova</translation>
+        </message>
+        <message>
+            <source>Analysis</source>
+            <translation>Analýza</translation>
+        </message>
+        <message>
+            <source>Ranges</source>
+            <translation>Oblasti</translation>
+        </message>
+        <message>
+            <source>Compare</source>
+            <translation>Porovnat</translation>
+        </message>
+        <message>
+            <source>Protect</source>
+            <translation>Chránit</translation>
+        </message>
+        <message>
+            <source>Sheets</source>
+            <translation>Listy</translation>
+        </message>
+        <message>
+            <source>Sheet</source>
+            <translation>List</translation>
+        </message>
+        <message>
+            <source>Chart format</source>
+            <translation>Formát grafu</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>Obnovit</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Snímky</translation>
+        </message>
+        <message>
+            <source>Slide show</source>
+            <translation>Prezentace</translation>
+        </message>
+        <message>
+            <source>Pictures</source>
+            <translation>Obrázky</translation>
+        </message>
+        <message>
+            <source>Media</source>
+            <translation>Média</translation>
+        </message>
+        <message>
+            <source>Slide master</source>
+            <translation>Předloha snímků</translation>
+        </message>
+        <message>
+            <source>Slide</source>
+            <translation>Snímek</translation>
+        </message>
+        <message>
+            <source>Background</source>
+            <translation>Pozadí</translation>
+        </message>
+        <message>
+            <source>Design</source>
+            <translation>Návrh</translation>
+        </message>
+        <message>
+            <source>Transition to this slide</source>
+            <translation>Přechod na tento snímek</translation>
+        </message>
+        <message>
+            <source>Timing</source>
+            <translation>Časování</translation>
+        </message>
+        <message>
+            <source>Preview</source>
+            <translation>Náhled</translation>
+        </message>
+        <message>
+            <source>Transitions</source>
+            <translation>Přechody</translation>
+        </message>
+        <message>
+            <source>Animation</source>
+            <translation>Animace</translation>
+        </message>
+        <message>
+            <source>More</source>
+            <translation>Další</translation>
+        </message>
+        <message>
+            <source>Animations</source>
+            <translation>Animace</translation>
+        </message>
+        <message>
+            <source>Start</source>
+            <translation>Spustit</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Nastavit</translation>
+        </message>
+        <message>
+            <source>Master views</source>
+            <translation>Zobrazení předloh</translation>
+        </message>
+        <message>
+            <source>Colour</source>
+            <translation>Barva</translation>
+        </message>
+        <message>
+            <source>Merge shapes</source>
+            <translation>Sloučit obrazce</translation>
         </message>
     </context>
     <context>
