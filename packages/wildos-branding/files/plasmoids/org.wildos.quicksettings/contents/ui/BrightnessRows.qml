@@ -28,6 +28,12 @@ Item {
 
     implicitHeight: pitch - 32 + 44
 
+    // How many sliders the pointer or a finger holds now.
+    property int holding: 0
+    readonly property bool held: holding > 0
+
+    signal adjusted()
+
     readonly property string linkGlyph: "M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"
 
     Repeater {
@@ -88,6 +94,7 @@ Item {
                 onWheel: wheel => {
                     const delta = wheel.angleDelta.y !== 0 ? wheel.angleDelta.y : -wheel.angleDelta.x;
                     rows.quick.stepBrightness(delta, entry.modelData ? entry.modelData.displayName : "");
+                    rows.adjusted();
                 }
 
                 UI.Glyph {
@@ -111,7 +118,15 @@ Item {
                 wheelEnabled: true
                 accessibleName: rows.several ? qsTr("Brightness of %1").arg(entry.title) : qsTr("Brightness")
                 from: 1
+                onPressedChanged: rows.holding += pressed ? 1 : -1
+                // A screen can drop out of the list while its slider is held.
+                Component.onDestruction: {
+                    if (pressed) {
+                        rows.holding -= 1;
+                    }
+                }
                 onMoved: {
+                    rows.adjusted();
                     if (entry.modelData) {
                         rows.power.setScreenPercent(entry.modelData.displayName, Math.round(value));
                     } else {
