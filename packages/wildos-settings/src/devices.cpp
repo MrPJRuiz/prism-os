@@ -499,6 +499,24 @@ bool nvidiaSupported(const QString &product)
     return ok && id >= 0x1340;
 }
 
+// Macs with a second graphics card have a chip (gmux) that switches the
+// screens between the two, and Linux holds Intel's driver back until that
+// chip is ready. The 2011 Mac mini with AMD graphics describes the chip in
+// its firmware but doesn't have it, so Intel's driver waits for ever. Its
+// screens are all wired to the AMD card, so the Intel graphics
+// has nothing to do there and nothing is lost (#390).
+bool intelHeldByMissingGmux(const QString &path)
+{
+    if (text(path + QStringLiteral("/boot_vga")) != QLatin1String("0")) {
+        return false;
+    }
+    if (QDir(QStringLiteral("/sys/bus/acpi/devices")).entryList({QStringLiteral("APP000B:*")}, QDir::Dirs | QDir::System).isEmpty()) {
+        return false;
+    }
+    const QStringList gmux = QDir(QStringLiteral("/sys/bus/pnp/drivers/apple-gmux")).entryList({QStringLiteral("*:*")}, QDir::Dirs | QDir::System);
+    return gmux.isEmpty();
+}
+
 QVariantList scanAll(const QJsonObject &root, bool rootAnswered)
 {
     Udev udev;
@@ -1286,7 +1304,14 @@ QVariantList scanAll(const QJsonObject &root, bool rootAnswered)
             }
             const QString security = why.value(QStringLiteral("security")).toString();
             const QString blacklist = why.value(QStringLiteral("blacklisted")).toString();
-            if (!security.isEmpty() && blacklist.isEmpty()) {
+            if (d.kind == QLatin1String("graphics") && d.vendorId == QLatin1String("8086") && blacklist.isEmpty()
+                && intelHeldByMissingGmux(d.key)) {
+                d.state = QStringLiteral("off");
+                d.line = QCoreApplication::translate("Devices", "Not used on this Mac");
+                d.badge = QCoreApplication::translate("Devices", "Off");
+                d.extra << QVariantMap{{QStringLiteral("label"), QCoreApplication::translate("Devices", "Why it's off")},
+                                       {QStringLiteral("value"), QCoreApplication::translate("Devices", "This Mac's screens are all connected to its other graphics card, so the Intel graphics has nothing to do and Linux leaves it off.")}};
+            } else if (!security.isEmpty() && blacklist.isEmpty()) {
                 d.state = QStringLiteral("off");
                 d.line = QCoreApplication::translate("Devices", "Switched off for security");
                 d.badge = QCoreApplication::translate("Devices", "Off");

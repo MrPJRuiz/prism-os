@@ -11,6 +11,9 @@
 #                   and whoever is signed in is told to restart;
 #                 - a sound chip whose DSP fails to start is switched to
 #                   the older driver, which works after a restart;
+#                 - a Mac's sound chip held back by Intel graphics that
+#                   never start (the 2011 Mac mini with AMD graphics) is started now and
+#                   at every start-up after;
 #                 - an AMD graphics card that fails to start with the IOMMU
 #                   forced on gets direct memory access after a restart;
 #                 - an NVIDIA card a driver in Settings supports, still on
@@ -186,6 +189,67 @@ EOF
     done
 }
 
+# Intel's sound driver waits for Intel's graphics driver before it starts,
+# to send sound over the Intel graphics' own screens. On Macs with a second
+# graphics card, Linux holds Intel's graphics driver back until the chip
+# that switches the screens between the cards (gmux) is ready. The 2011 Mac
+# mini with AMD graphics describes that chip in its firmware but doesn't
+# have it, so the graphics driver waits for ever, and the sound
+# driver with it: no speaker, headphones or microphone, only sound over
+# HDMI from the AMD card (#390). Its screens are all on the AMD card, so
+# the Intel graphics has no sound to carry and the sound driver can start
+# without it. Applied once per Mac: delete the file and restart to go back.
+MAC_SOUND=/etc/modprobe.d/wildos-mac-sound.conf
+
+# The Intel sound controller held back that way: prints its PCI slot.
+held_mac_sound() {
+    ls -d /sys/bus/acpi/devices/APP000B:* > /dev/null 2>&1 || return 1
+    ls -d /sys/bus/pnp/drivers/apple-gmux/*:* > /dev/null 2>&1 && return 1
+    held=
+    for dev in /sys/bus/pci/devices/*; do
+        [ "$(cat "$dev/vendor" 2>/dev/null)" = 0x8086 ] || continue
+        case $(cat "$dev/class" 2>/dev/null) in 0x03*) ;; *) continue ;; esac
+        [ -e "$dev/driver" ] && continue
+        [ "$(cat "$dev/boot_vga" 2>/dev/null)" = 0 ] || continue
+        held=1
+    done
+    [ -n "$held" ] || return 1
+    for dev in /sys/bus/pci/devices/*; do
+        [ "$(cat "$dev/vendor" 2>/dev/null)" = 0x8086 ] || continue
+        case $(cat "$dev/class" 2>/dev/null) in 0x0403*) ;; *) continue ;; esac
+        [ -e "$dev/driver" ] && continue
+        basename "$dev"
+        return 0
+    done
+    return 1
+}
+
+mac_sound() {
+    slot=$(held_mac_sound) || return 0
+    if [ ! -e "$MAC_SOUND" ]; then
+        log "sound: $slot is waiting for Intel graphics that never start, starting it without them"
+        cat > "$MAC_SOUND" <<'EOF'
+# Written by Wild OS's driver check: this Mac's Intel graphics never start
+# (its firmware describes a graphics switch it doesn't have), so its sound
+# starts without waiting for them. Delete this file and restart to go back.
+options snd_hda_core gpu_bind=0
+EOF
+    fi
+    # Started now as well, so there is sound without a restart.
+    param=/sys/module/snd_hda_core/parameters/gpu_bind
+    if [ -e "$param" ]; then
+        echo 0 > "$param" 2>> "$LOG" || return 0
+        echo "$slot" > /sys/bus/pci/drivers_probe 2>> "$LOG" || true
+    else
+        modprobe snd_hda_intel >> "$LOG" 2>&1 || true
+    fi
+    if [ -e "/sys/bus/pci/devices/$slot/driver" ]; then
+        log "sound: $slot started"
+    else
+        log "sound: $slot still not started"
+    fi
+}
+
 # Kicksecure forces every device's memory access through the IOMMU
 # (iommu=force, amd_iommu=force_isolation, iommu.passthrough=0). Boards from
 # around 2008 to 2013 often describe their IOMMU wrongly, or only have AMD's
@@ -312,6 +376,7 @@ scan)
     flock 9
     firmware
     sound
+    mac_sound
     graphics
     offers
     ;;
