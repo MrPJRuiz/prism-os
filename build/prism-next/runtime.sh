@@ -21,6 +21,8 @@ cp -a "$stage/usr/lib/"{qt6,wildos,wildos-session} "$r/lib/"
 cp -a "$stage/usr/share/"{plasma,kwin,aurorae,wildos-ui} "$r/share/"
 # wildos-branding owns Start in both locations so it can update independently.
 rm -rf -- "${r:?}/share/plasma/plasmoids/org.wildos.start"
+rm -f -- "$r/share/plasma/plasmoids/org.wildos.tray/contents/ui/TrayIcon.qml"
+rm -f -- "$r/share/plasma/look-and-feel/org.wildos.desktop/contents/lockscreen/LockScreen.qml"
 # The component packages own these files from Beta 1679 onwards.
 rm -f -- "$r/bin/"wildos-{settings,welcome,auto-theme} \
     "$r/share/plasma/wallpapers/org.kde.image/contents/ui/main.qml"

@@ -1,3 +1,9 @@
+wildos-shell (0.1.117+prism2) trixie; urgency=medium
+
+  * Support Time of Day appearance with four Prism Idle scenes.
+
+ -- Prism OS <updates@sysvoid.com>  Mon, 21 Dec 2026 18:01:00 +0000
+
 wildos-shell (0.1.117+prism1) trixie; urgency=medium
 
   * Match Prism Idle to the appearance and ship the Plasma 6.8 Weather Report plugin.

@@ -109,7 +109,8 @@ StepPage {
                     // preview of the scheme itself.
                     { name: qsTr("Dark"), scheme: "WildOS", swatch: ["#16181c"] },
                     { name: qsTr("Light"), scheme: "WildOSLight", swatch: ["#eef1f7"] },
-                    { name: qsTr("Automatic"), scheme: "", swatch: ["#eef1f7", "#16181c"] }
+                    { name: qsTr("Automatic"), scheme: "", swatch: ["#eef1f7", "#16181c"] },
+                    { name: qsTr("Time of Day"), scheme: "", timed: true, swatch: ["#ec8b9d", "#a692ff"] }
                 ]
 
                 Item {
@@ -139,11 +140,11 @@ StepPage {
                         padding: 14
                         radius: UI.Style.radiusMd
                         checkable: false
-                        checked: mode.automatic ? Setup.automaticTheme : !Setup.automaticTheme && Setup.colourScheme === mode.modelData.scheme
+                        checked: mode.automatic ? Setup.automaticTheme && Setup.timeOfDay === !!mode.modelData.timed : !Setup.automaticTheme && Setup.colourScheme === mode.modelData.scheme
                         enabled: mode.available
                         Accessible.name: mode.modelData.name
                         Accessible.description: mode.available ? "" : mode.reason
-                        onClicked: mode.automatic ? Setup.setAutomaticTheme() : Setup.setColourScheme(mode.modelData.scheme)
+                        onClicked: mode.modelData.timed ? Setup.setTimeOfDay() : mode.automatic ? Setup.setAutomaticTheme() : Setup.setColourScheme(mode.modelData.scheme)
 
                         RowLayout {
                             Layout.fillWidth: true

@@ -14,6 +14,8 @@ execute_after_dh_install:
 	# Plasma looks in the private SDK first. Own both copies together from RC5 beta.
 	install -d debian/wildos-branding/opt/prism68/share/plasma/plasmoids
 	cp -a debian/wildos-branding/usr/share/plasma/plasmoids/org.wildos.start debian/wildos-branding/opt/prism68/share/plasma/plasmoids/
+	install -Dm644 files/plasmoids/org.wildos.tray/contents/ui/TrayIcon.qml debian/wildos-branding/opt/prism68/share/plasma/plasmoids/org.wildos.tray/contents/ui/TrayIcon.qml
+	install -Dm644 files/look-and-feel/contents/lockscreen/LockScreen.qml debian/wildos-branding/opt/prism68/share/plasma/look-and-feel/org.wildos.desktop/contents/lockscreen/LockScreen.qml
 	python3 tools/install-prism-icons.py debian/wildos-branding/usr/share/icons/WildOS/scalable
 	# Translations for Start, the taskbar applets and the other Wild OS QML
 	# here, loaded by WildOS.UI like every Wild OS package's (docs/i18n.md).

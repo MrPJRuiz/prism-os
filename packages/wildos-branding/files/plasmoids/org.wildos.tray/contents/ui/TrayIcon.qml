@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Window
+import QtQuick.Controls as Controls
 import WildOS.UI as UI
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.core as PlasmaCore
@@ -22,6 +23,33 @@ MouseArea {
     property bool inOverflow: false
     readonly property bool showFocus: activeFocus && Nav.keyboard
     readonly property string title: model.Title || model.ToolTipTitle || ""
+    // Steam's Ayatana indicator has no Activate method. Its desktop actions
+    // also work on Plasma versions without the old Service job interface.
+    readonly property bool steam: String(model.itemId || "").toLowerCase() === "steam"
+        || model.IconName === "steam_tray_mono"
+
+    function showSteam(uri: string): void {
+        WildOS.AppLauncher.start(icon, "steam", ["gio", "open", uri])
+        used()
+    }
+
+    Component {
+        id: steamActions
+        Controls.Menu {
+            id: steamMenu
+            required property var trayItem
+            popupType: Controls.Popup.Window
+            onAboutToShow: steamMenu.trayItem.menuShown()
+            onClosed: { steamMenu.trayItem.menuHidden(); steamMenu.destroy() }
+            Controls.MenuItem { text: qsTr("Library"); onTriggered: steamMenu.trayItem.showSteam("steam://open/games") }
+            Controls.MenuItem { text: qsTr("Store"); onTriggered: steamMenu.trayItem.showSteam("steam://store") }
+            Controls.MenuItem { text: qsTr("Friends"); onTriggered: steamMenu.trayItem.showSteam("steam://open/friends") }
+            Controls.MenuItem { text: qsTr("Downloads"); onTriggered: steamMenu.trayItem.showSteam("steam://open/downloads") }
+            Controls.MenuItem { text: qsTr("Settings"); onTriggered: steamMenu.trayItem.showSteam("steam://open/settings") }
+            Controls.MenuSeparator {}
+            Controls.MenuItem { text: qsTr("Exit Steam"); onTriggered: steamMenu.trayItem.showSteam("steam://exit") }
+        }
+    }
     // Where an app is told its icon is when it opens something without a
     // click to go by: the top middle over a bar along the bottom, the side
     // facing the screen's middle on a rail, so what it opens stays off
@@ -62,6 +90,10 @@ MouseArea {
     }
 
     function activate(): void {
+        if (steam) {
+            showSteam("steam://open/games")
+            return
+        }
         if (model.ItemIsMenu) {
             openMenu(icon.pointX, icon.pointY);
             return;
@@ -83,6 +115,11 @@ MouseArea {
     // above the icon, or beside it on a rail, kept on the screen. Apps
     // without one draw their own menu themselves.
     function openMenu(x: real, y: real): void {
+        if (steam) {
+            const actions = steamActions.createObject(icon, {trayItem: icon})
+            actions.popup(icon, x, y)
+            return
+        }
         const job = call("ContextMenu", x, y);
         if (!job) {
             return;

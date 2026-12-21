@@ -8,6 +8,14 @@ import WildOS.UI as UI
 Rectangle {
     id: preview
 
+    property string scene: System.currentScene()
+    Timer {
+        running: System.timeOfDay && preview.visible
+        repeat: true
+        triggeredOnStart: true
+        interval: 30000
+        onTriggered: preview.scene = System.currentScene()
+    }
     property string wallpaper: System.wallpaper
     // The window and taskbar drawn over the picture.
     property bool sketch: true
@@ -23,7 +31,7 @@ Rectangle {
         id: picture
         anchors.fill: parent
         source: /^(file:\/\/)?\/usr\/share\/wallpapers\/WildOS\/?$/.test(preview.wallpaper)
-            ? "file:///usr/share/wallpapers/PrismIdle/" + (System.colourScheme.includes("Light") ? "day" : "night") + "-4K.png"
+            ? "file:///usr/share/wallpapers/PrismIdle/" + (System.timeOfDay ? preview.scene : System.colourScheme.includes("Light") ? "day" : "night") + "-4K.png"
             : System.thumbnail(preview.wallpaper)
         fillMode: Image.PreserveAspectCrop
         sourceSize.width: 640

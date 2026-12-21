@@ -26,6 +26,10 @@ WallpaperItem {
         location: Core.StandardPaths.writableLocation(Core.StandardPaths.ConfigLocation) + "/wildosrc"
         category: "Theme"
     }
+    Core.Settings {
+        id: colors
+        location: Core.StandardPaths.writableLocation(Core.StandardPaths.ConfigLocation) + "/kdeglobals"
+    }
     property string prismImage: ""
     Timer {
         interval: 2000
@@ -35,7 +39,9 @@ WallpaperItem {
         onTriggered: {
             appearance.sync()
             const mode = appearance.value("Mode", "automatic")
-            root.prismImage = Prism.image(mode === "dark" ? "night" : mode === "light" ? "day" : Prism.period(solar))
+            if (mode === "automatic") colors.sync()
+            const light = mode === "light" || (mode === "automatic" && String(colors.value("ColorScheme", "")).includes("Light"))
+            root.prismImage = Prism.image(mode === "time-of-day" ? Prism.period(solar) : light ? "day" : "night")
         }
     }
 

@@ -138,6 +138,14 @@ QString Setup::wallpaper() const
         QSettings sun(QStringLiteral("/run/prism-idle/sun.ini"), QSettings::IniFormat);
         if (sun.value(QStringLiteral("expires")).toLongLong() > now.toMSecsSinceEpoch()) {
             const auto events = sun.value(QStringLiteral("events")).toString().split(QLatin1Char(' '));
+            if (m_timeOfDay) {
+                for (auto it = events.crbegin(); it != events.crend(); ++it) {
+                    const auto scene = it->section(QLatin1Char(':'), 1, 1);
+                    if (it->section(QLatin1Char(':'), 0, 0).toLongLong() <= now.toMSecsSinceEpoch()
+                        && (scene == QLatin1String("day") || scene == QLatin1String("night") || scene == QLatin1String("sunset") || scene == QLatin1String("dawn")))
+                        return QStringLiteral("file:///usr/share/wallpapers/PrismIdle/%1-4K.png").arg(scene);
+                }
+            }
             for (const auto &event : events) {
                 if (event.section(QLatin1Char(':'), 0, 0).toLongLong() <= now.toMSecsSinceEpoch())
                     light = event.endsWith(QLatin1String(":day")) || event.endsWith(QLatin1String(":dawn"));
@@ -227,7 +235,9 @@ void Setup::readColourScheme()
     if (!s_planning) {
         KSharedConfigPtr wildos = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
         wildos->reparseConfiguration();
-        m_automaticTheme = wildos->group(QStringLiteral("Theme")).readEntry("Mode", QStringLiteral("automatic")) == QLatin1String("automatic");
+        const auto mode = wildos->group(QStringLiteral("Theme")).readEntry("Mode", QStringLiteral("automatic"));
+        m_timeOfDay = mode == QLatin1String("time-of-day");
+        m_automaticTheme = m_timeOfDay || mode == QLatin1String("automatic");
     }
 }
 
@@ -242,8 +252,16 @@ void Setup::writeThemeMode(const QString &mode)
 
 // While planning, the choice only goes into the plan: the helper runs in the
 // new account's own session, where apply() writes the key.
+void Setup::setTimeOfDay()
+{
+    m_timeOfDay = m_automaticTheme = true;
+    if (!s_planning) writeThemeMode(QStringLiteral("time-of-day"));
+    Q_EMIT colourSchemeChanged();
+}
+
 void Setup::setAutomaticTheme()
 {
+    m_timeOfDay = false;
     if (!hasColourScheme(QStringLiteral("WildOSLight"))) {
         return;
     }
@@ -269,7 +287,7 @@ void Setup::setColourScheme(const QString &name)
         return;
     }
     if (m_automaticTheme || !s_planning) {
-        m_automaticTheme = false;
+        m_timeOfDay = m_automaticTheme = false;
         if (!s_planning) {
             writeThemeMode(name == QLatin1String("WildOSLight") ? QStringLiteral("light") : QStringLiteral("dark"));
         }
@@ -406,6 +424,7 @@ QVariantMap Setup::plan() const
         {QStringLiteral("accent"), m_accent.name(QColor::HexRgb)},
         {QStringLiteral("colourScheme"), m_colourScheme},
         {QStringLiteral("automaticTheme"), m_automaticTheme},
+        {QStringLiteral("timeOfDay"), m_timeOfDay},
         {QStringLiteral("taskbarLeft"), m_taskbarLayout == LeftAligned},
     };
 }
@@ -423,7 +442,9 @@ void Setup::apply(const QVariantMap &plan, std::function<void()> done)
     } else if (accent.isValid() && accent != m_accent) {
         setAccent(accent);
     }
-    if (plan.value(QStringLiteral("automaticTheme"), true).toBool()) {
+    if (plan.value(QStringLiteral("timeOfDay")).toBool()) {
+        setTimeOfDay();
+    } else if (plan.value(QStringLiteral("automaticTheme"), true).toBool()) {
         setAutomaticTheme();
     }
 

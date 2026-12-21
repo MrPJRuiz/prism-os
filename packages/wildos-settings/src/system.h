@@ -57,6 +57,7 @@ class System : public QObject
     Q_PROPERTY(QColor folderCustomColour READ folderCustomColour NOTIFY folderColourChanged)
     Q_PROPERTY(QString colourScheme READ colourScheme NOTIFY colourSchemeChanged)
     // On while wildos-auto-theme picks the theme by time of day.
+    Q_PROPERTY(bool timeOfDay READ timeOfDay NOTIFY colourSchemeChanged)
     Q_PROPERTY(bool automaticTheme READ automaticTheme NOTIFY colourSchemeChanged)
     Q_PROPERTY(QString wallpaper READ wallpaper NOTIFY wallpaperChanged)
     Q_PROPERTY(QString lockWallpaper READ lockWallpaper NOTIFY lockWallpaperChanged)
@@ -164,6 +165,7 @@ public:
     QString folderColour() const { return m_folderColour; }
     QColor folderCustomColour() const;
     QString colourScheme() const { return m_colourScheme; }
+    bool timeOfDay() const { return m_timeOfDay; }
     bool automaticTheme() const { return m_automaticTheme; }
     QString wallpaper() const { return m_wallpaper; }
     QString lockWallpaper() const { return m_lockWallpaper; }
@@ -261,6 +263,8 @@ public:
     Q_INVOKABLE void setColours(const QString &name, const QColor &accent);
     Q_INVOKABLE void setFolderColour(const QString &colour);
     Q_INVOKABLE void setFolderCustomColour(const QColor &colour);
+    Q_INVOKABLE void setTimeOfDay();
+    Q_INVOKABLE QString currentScene() const;
     Q_INVOKABLE void setAutomaticTheme();
     Q_INVOKABLE void setTaskbarHiding(int mode);
     Q_INVOKABLE void setTaskbarCentred(bool centred);
@@ -375,6 +379,7 @@ private:
     QColor m_accent;
     QString m_folderColour;
     QString m_colourScheme;
+    bool m_timeOfDay = false;
     bool m_automaticTheme = false;
     QString m_wallpaper;
     QString m_lockWallpaper;

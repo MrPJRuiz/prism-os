@@ -6,6 +6,7 @@
 // with every session.
 
 #include "sun.h"
+#include "../scene.h"
 
 #include <KConfig>
 #include <KConfigGroup>
@@ -57,11 +58,11 @@ bool schemeIsLight(const KSharedConfigPtr &globals)
     return globals->group(QStringLiteral("General")).readEntry("ColorScheme").contains(QLatin1String("Light"));
 }
 
-bool automatic()
+QString appearanceMode()
 {
     KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
     config->reparseConfiguration();
-    return config->group(QStringLiteral("Theme")).readEntry("Mode", QStringLiteral("automatic")) == QLatin1String("automatic");
+    return config->group(QStringLiteral("Theme")).readEntry("Mode", QStringLiteral("automatic"));
 }
 
 class Switcher : public QObject
@@ -294,10 +295,15 @@ public:
 
     Q_SLOT void check()
     {
-        if (m_applying || !automatic()) {
+        const auto mode = appearanceMode();
+        const bool timed = mode == QLatin1String("time-of-day");
+        if (m_applying || (!timed && mode != QLatin1String("automatic"))) {
             return;
         }
-        const QString wanted = Sun::isLight(QDateTime::currentDateTime()) ? lightScheme : darkScheme;
+        const QString scene = timed ? prismScene() : QString();
+        const bool light = timed ? (scene == QLatin1String("day") || scene == QLatin1String("dawn"))
+                                 : Sun::isLight(QDateTime::currentDateTime());
+        const QString wanted = light ? lightScheme : darkScheme;
         if (QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("color-schemes/%1.colors").arg(wanted)).isEmpty()) {
             return;
         }
@@ -309,10 +315,18 @@ public:
         if (globals->group(QStringLiteral("General")).readEntry("ColorScheme") == contrastScheme) {
             return;
         }
-        if (schemeIsLight(globals) == (wanted == lightScheme)) {
+        const QString current = globals->group(QStringLiteral("General")).readEntry("AccentColor");
+        QString accent = current;
+        if (timed) {
+            if (scene == QLatin1String("dawn")) accent = QStringLiteral("236,139,157");
+            else if (scene == QLatin1String("day")) accent = QStringLiteral("91,156,239");
+            else if (scene == QLatin1String("sunset")) accent = QStringLiteral("255,153,91");
+            else accent = QStringLiteral("166,146,255");
+        }
+        if (schemeIsLight(globals) == light && current == accent) {
             return;
         }
-        apply(wanted, globals->group(QStringLiteral("General")).readEntry("AccentColor"));
+        apply(wanted, accent);
     }
 
 private:

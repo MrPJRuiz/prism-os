@@ -114,7 +114,7 @@ void Themes::loadThemes()
             {QStringLiteral("id"), id},
             {QStringLiteral("name"), theme.value(QStringLiteral("name")).toString()},
             {QStringLiteral("description"), theme.value(QStringLiteral("description")).toString()},
-            {QStringLiteral("mode"), theme.value(QStringLiteral("mode")).toString()},
+            {QStringLiteral("mode"), theme.value(QStringLiteral("automatic")).toBool() ? QStringLiteral("automatic") : theme.value(QStringLiteral("mode")).toString()},
             {QStringLiteral("accent"), jsonColour(accent.value(QStringLiteral("colour")))},
             {QStringLiteral("accentName"), accent.value(QStringLiteral("name")).toString()},
             {QStringLiteral("textOnAccent"), jsonColour(theme.value(QStringLiteral("textOnAccent")))},

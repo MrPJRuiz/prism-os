@@ -7,6 +7,12 @@ import "file:///usr/share/plasma/wallpapers/org.kde.image/contents/ui/PrismScene
 Item {
     id: root
     Core.Settings { id: solar; location: "file:///run/prism-idle/sun.ini" }
+    // QSettings reads the first section of KConfig's nested Greeter group.
+    Core.Settings {
+        id: lockSettings
+        location: Core.StandardPaths.writableLocation(Core.StandardPaths.ConfigLocation) + "/kscreenlockerrc"
+        category: "Greeter"
+    }
 
     property bool debug: false
     property string notification
@@ -32,11 +38,14 @@ Item {
         anchors.fill: parent
         fillMode: Image.PreserveAspectCrop
         property string period: Prism.period(solar)
-        source: Prism.image(period)
+        readonly property string chosen: String(lockSettings.value("Image", ""))
+        readonly property bool fixedPicture: chosen.startsWith("file:///")
+            && !chosen.startsWith("file:///usr/share/wallpapers/WildOS/")
+        source: fixedPicture ? chosen : Prism.image(period)
         Timer {
             interval: 60000
             repeat: true
-            running: true
+            running: !sky.fixedPicture
             onTriggered: sky.period = Prism.period(solar)
         }
     }

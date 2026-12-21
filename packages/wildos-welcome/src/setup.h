@@ -20,6 +20,7 @@ class Setup : public QObject
     Q_PROPERTY(QColor accent READ accent NOTIFY accentChanged)
     // WildOS (dark) or WildOSLight, as Settings > Personalisation sets it.
     Q_PROPERTY(QString colourScheme READ colourScheme NOTIFY colourSchemeChanged)
+    Q_PROPERTY(bool timeOfDay READ timeOfDay NOTIFY colourSchemeChanged)
     Q_PROPERTY(bool automaticTheme READ automaticTheme NOTIFY colourSchemeChanged)
     Q_PROPERTY(QString wallpaper READ wallpaper NOTIFY colourSchemeChanged)
     Q_PROPERTY(int taskbarLayout READ taskbarLayout NOTIFY taskbarLayoutChanged)
@@ -34,6 +35,7 @@ public:
 
     QColor accent() const { return m_accent; }
     QString colourScheme() const { return m_colourScheme; }
+    bool timeOfDay() const { return m_timeOfDay; }
     bool automaticTheme() const { return m_automaticTheme; }
     QString wallpaper() const;
     int taskbarLayout() const { return m_taskbarLayout; }
@@ -43,6 +45,7 @@ public:
     Q_INVOKABLE void setAccent(const QColor &colour);
     Q_INVOKABLE bool hasColourScheme(const QString &name) const;
     Q_INVOKABLE void setColourScheme(const QString &name);
+    Q_INVOKABLE void setTimeOfDay();
     Q_INVOKABLE void setAutomaticTheme();
     Q_INVOKABLE void setTaskbarLayout(int layout);
     Q_INVOKABLE void finish();
@@ -78,6 +81,7 @@ private:
 
     QColor m_accent;
     QString m_colourScheme;
+    bool m_timeOfDay = false;
     bool m_automaticTheme = true;
     QString m_wallpaper;
     int m_taskbarLayout = Centred;

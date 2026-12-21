@@ -1,4 +1,5 @@
 #include "system.h"
+#include "scene.h"
 #include "osbuild.h"
 #include "updateschedule.h"
 
@@ -700,6 +701,13 @@ void System::emptyBin()
 QVariantList System::wallpapers() const
 {
     QVariantList list;
+    for (const QString &scene : {QStringLiteral("dawn"), QStringLiteral("day"), QStringLiteral("sunset"), QStringLiteral("night")}) {
+        const QString path = QStringLiteral("/usr/share/wallpapers/PrismIdle/%1-4K.png").arg(scene);
+        if (!QFileInfo(path).isFile()) continue;
+        list.append(QVariantMap{{QStringLiteral("path"), path},
+                                {QStringLiteral("name"), QStringLiteral("Prism Idle / ") + scene.left(1).toUpper() + scene.mid(1)},
+                                {QStringLiteral("thumbnail"), thumbnailFor(path)}});
+    }
     QSet<QString> seen;
     QStringList roots = QStandardPaths::locateAll(QStandardPaths::GenericDataLocation, QStringLiteral("wallpapers"), QStandardPaths::LocateDirectory);
     if (!roots.contains(QStringLiteral("/usr/share/wallpapers"))) {
@@ -785,6 +793,7 @@ QString System::wallpaperName() const
 
 void System::setWallpaper(const QString &path)
 {
+    if (m_timeOfDay && localPath(path) != defaultWallpaper) setAutomaticTheme();
     const QString local = localPath(path);
     const QString plugin = wallpaperPluginFor(local);
     const QString url = scriptString(QUrl::fromLocalFile(local).toString());
@@ -862,8 +871,11 @@ void System::readColourScheme()
     const QString scheme = config->group(QStringLiteral("General")).readEntry("ColorScheme", QStringLiteral("WildOS"));
     KSharedConfigPtr wildos = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
     wildos->reparseConfiguration();
-    const bool automatic = wildos->group(QStringLiteral("Theme")).readEntry("Mode", QStringLiteral("automatic")) == QLatin1String("automatic");
-    if (scheme != m_colourScheme || automatic != m_automaticTheme) {
+    const auto mode = wildos->group(QStringLiteral("Theme")).readEntry("Mode", QStringLiteral("automatic"));
+    const bool timed = mode == QLatin1String("time-of-day");
+    const bool automatic = timed || mode == QLatin1String("automatic");
+    if (scheme != m_colourScheme || automatic != m_automaticTheme || timed != m_timeOfDay) {
+        m_timeOfDay = timed;
         m_colourScheme = scheme;
         m_automaticTheme = automatic;
         Q_EMIT colourSchemeChanged();
@@ -877,8 +889,18 @@ void System::setThemeMode(const QString &mode)
     KSharedConfigPtr wildos = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
     wildos->group(QStringLiteral("Theme")).writeEntry("Mode", mode, KConfig::Notify);
     wildos->sync();
-    m_automaticTheme = mode == QLatin1String("automatic");
+    m_timeOfDay = mode == QLatin1String("time-of-day");
+    m_automaticTheme = m_timeOfDay || mode == QLatin1String("automatic");
     Q_EMIT colourSchemeChanged();
+}
+
+QString System::currentScene() const { return prismScene(); }
+
+void System::setTimeOfDay()
+{
+    if (!hasColourScheme(QStringLiteral("WildOSLight"))) return;
+    setWallpaper(QStringLiteral("/usr/share/wallpapers/WildOS"));
+    setThemeMode(QStringLiteral("time-of-day"));
 }
 
 void System::setAutomaticTheme()

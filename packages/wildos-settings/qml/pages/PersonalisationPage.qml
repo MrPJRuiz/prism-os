@@ -42,16 +42,19 @@ PageScroll {
                 // Light and Automatic need the light colour scheme installed;
                 // without it they are held back with the reason on hover.
                 // Automatic switches at sunrise and sunset (wildos-auto-theme).
-                RowLayout {
+                GridLayout {
                     Layout.fillWidth: true
-                    spacing: 8
+                    columns: width >= 600 ? 4 : 2
+                    columnSpacing: 8
+                    rowSpacing: 8
 
                     Repeater {
                         model: [
                             // Each theme's page ground, as UI.Style draws it.
                             { name: qsTr("Dark"), scheme: "WildOS", swatch: ["#16181c"] },
                             { name: qsTr("Light"), scheme: "WildOSLight", swatch: ["#eef1f7"] },
-                            { name: qsTr("Automatic"), scheme: "", swatch: ["#eef1f7", "#16181c"] }
+                            { name: qsTr("Automatic"), scheme: "", swatch: ["#eef1f7", "#16181c"] },
+                            { name: qsTr("Time of Day"), scheme: "", timed: true, swatch: ["#ec8b9d", "#a692ff"] }
                         ]
 
                         Item {
@@ -79,13 +82,13 @@ PageScroll {
                                 padding: 13
                                 radius: 10
                                 checkable: false
-                                checked: theme.automatic ? System.automaticTheme
+                                checked: theme.automatic ? System.automaticTheme && System.timeOfDay === !!theme.modelData.timed
                                     : !System.automaticTheme && (System.colourScheme === theme.modelData.scheme
                                         || (theme.modelData.scheme === "WildOS" && System.colourScheme.length === 0))
                                 enabled: theme.available
                                 Accessible.name: theme.modelData.name
                                 Accessible.description: theme.available ? "" : theme.reason
-                                onClicked: theme.automatic ? System.setAutomaticTheme() : System.setColourScheme(theme.modelData.scheme)
+                                onClicked: theme.modelData.timed ? System.setTimeOfDay() : theme.automatic ? System.setAutomaticTheme() : System.setColourScheme(theme.modelData.scheme)
 
                                 Row {
                                     spacing: 10
@@ -131,7 +134,14 @@ PageScroll {
                     Accessible.role: Accessible.Heading
                 }
 
+                UI.Label {
+                    visible: System.timeOfDay
+                    Layout.fillWidth: true
+                    wrapMode: Text.WordWrap
+                    text: qsTr("The wallpaper and accent change at dawn, day, sunset and night.")
+                }
                 AccentPicker {
+                    visible: !System.timeOfDay
                     Layout.leftMargin: 5
                     Layout.topMargin: 5
                 }

@@ -1,3 +1,9 @@
+wildos-welcome (0.1.13+prism4) trixie; urgency=medium
+
+  * Support Time of Day appearance with four Prism Idle scenes.
+
+ -- Prism OS <updates@sysvoid.com>  Mon, 21 Dec 2026 18:01:00 +0000
+
 wildos-welcome (0.1.13+prism3) trixie; urgency=medium
 
   * Default to Automatic and preview the selected Prism wallpaper.
