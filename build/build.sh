@@ -1384,10 +1384,13 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
     fi
     cp "$cached"/*.deb "$WORK/repo/"
 )
-# Qt's Wayland support with the patch from build/patches/qt6-wayland: slow
+# Qt's Wayland support with the patches from build/patches/qt6-wayland: slow
 # two-finger scrolling on a touchpad reached apps as wheel events with no
 # pixels, which Qt Quick flicks on from, so slow scrolling shook and jumped
-# back up near the end of a list, in every Qt app and the shell (#246).
+# back up near the end of a list, in every Qt app and the shell (#246). And
+# a new window with two monitors could keep the screen it first touched
+# instead of the one it opened on, so full screen went to the other monitor
+# (#408).
 (
     cd "$WORK"
     version=$(apt-cache policy libqt6waylandclient6 | sed -n 's/^  Candidate: //p')
