@@ -30,13 +30,13 @@ Install tools/prism-renew.ps1 in the protected local signing directory with the 
 
 ## Incremental releases starting with RC5
 
-For the first Beta, build 1678 updates wildos-base, wildos-branding, wildos-desktop and wildos-proton. The RC5 downloads stay at 1677. The Start applet shipped twice in RC5. The branding package now owns both copies through a versioned Replaces. The next private Plasma package must be built at revision 20 or later with the applet excluded.
+For the first Beta, build 1678 updates wildos-base, wildos-branding, wildos-desktop and wildos-proton. The original RC5 images contain build 1677. RC5.1 includes Beta updates through build 1680. The Start applet shipped twice in RC5. The branding package now owns both copies through a versioned Replaces. The next private Plasma package must be built at revision 20 or later with the applet excluded.
 
 Use PowerShell 7.5 on the signing workstation. The Debian builder needs the reviewed tree at /src, the output directory at /out, and a package status file from the target installation. Keep signing material outside those mounts. Run the numbered notes preparation above once, review the entries, and check package revisions against the previous release. Commit all package sources, including new files. Pass -Baseline with the last published commit if an intervening notes commit was never released.
 
 ```powershell
 ./tools/prism-channel.ps1 -Action Build
-./tools/prism-channel.ps1 -Action Stage -ReferenceStatus /work/r1677/root/var/lib/dpkg/status
+./tools/prism-channel.ps1 -Action Stage -ReferenceStatus /work/r1680/root/var/lib/dpkg/status
 ```
 
 The tool detects changes under packages and builds the matching primary binary for each changed source package. Review secondary binaries, shared libraries, external assets and SDK changes separately. Stop if they need additional packages. Check the simulation, staged Packages and Release, version numbers, and maintainer scripts before signing. For a retry, archive the previous output outside the staging directory first.
