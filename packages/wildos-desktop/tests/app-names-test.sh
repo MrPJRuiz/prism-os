@@ -59,11 +59,27 @@ Exec=kate %U
 MimeType=text/plain;inode/directory;
 DESKTOP
 
+cat > "$tmp/src/dist-virtual-keyboard.desktop" <<'DESKTOP'
+[Desktop Entry]
+Type=Application
+Name=Virtual Keyboard
+Exec=/usr/bin/dist-virtual-keyboard
+Comment=Launch the wvkbd virtual keyboard
+
+[Desktop Action configure]
+Exec=configure-keyboard
+DESKTOP
+
 WILDOS_APPS_SRC="$tmp/src" WILDOS_APPS_DST="$tmp/dst" \
     WILDOS_APP_KEYWORDS="$here/../files/app-keywords" \
     sh "$here/../files/wildos-app-names"
 
 failed=0
+
+keyboard="$tmp/dst/dist-virtual-keyboard.desktop"
+grep -Fxq 'Exec=/usr/libexec/wildos/show-keyboard' "$keyboard"
+grep -Fxq 'Exec=configure-keyboard' "$keyboard"
+grep -Fxq 'Exec=/usr/bin/dist-virtual-keyboard' "$tmp/src/dist-virtual-keyboard.desktop"
 
 # keywords_for <id> <lang>: the line KService would hand the runner.
 keywords_for() {

@@ -1,3 +1,10 @@
+wildos-desktop (0.1.76+prism3) trixie; urgency=medium
+
+  * Launch the on-screen keyboard through KWin on Plasma Wayland.
+  * Include the fixed fonts used by XTerm and UXTerm.
+
+ -- Prism OS <updates@sysvoid.com>  Mon, 21 Dec 2026 11:33:00 +0000
+
 wildos-desktop (0.1.76+prism2) trixie; urgency=medium
 
   * Backport NVIDIA open-gpu-kernel-modules PR 1572 for 620.85.02 to

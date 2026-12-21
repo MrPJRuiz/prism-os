@@ -131,6 +131,7 @@ Recommends:
 # Settings recommended them before, but the image left them out (fixed in
 # build.sh); new here, so the next update brings them to those PCs.
  maliit-keyboard,
+ xfonts-base,
  orca,
  speech-dispatcher-espeak-ng,
  wildos-mail,
