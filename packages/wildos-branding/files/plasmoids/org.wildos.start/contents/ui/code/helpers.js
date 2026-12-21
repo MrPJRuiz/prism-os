@@ -4,7 +4,7 @@
 // pinned grid reads "Files" rather than "Dolphin". Keyed by desktop file id.
 const friendlyNames = {
     "org.kde.dolphin": QT_TR_NOOP("Files"),
-    "brave-browser": "Brave",
+    "chromium": "Chromium",
     "mullvad-browser": "Mullvad Browser",
     "org.kde.discover": QT_TR_NOOP("Store"),
     "org.wildos.files": QT_TR_NOOP("Files"),
@@ -32,6 +32,7 @@ const pinsBeforeOffice = ["org.wildos.mail.desktop", "org.wildos.files.desktop",
 // that still has the old one pinned gets the new one in its place, once.
 // The Text editor was drawn as the generic notes app until Notes came.
 const replacesPin = {
+    "chromium.desktop": "brave-browser.desktop",
     "org.wildos.notes.desktop": "org.kde.kwrite.desktop",
 };
 
@@ -257,7 +258,7 @@ function isImage(url) {
 
 // KDE ships some action labels in title case. The design system wants sentence
 // case, so known labels are rewritten and common words lowered in the rest,
-// leaving names such as "Brave" alone.
+// leaving names such as "Chromium" alone.
 const actionLabels = {
     "openParentFolder": QT_TR_NOOP("Open file location"),
     "_kicker_fileItem_properties": QT_TR_NOOP("Properties"),

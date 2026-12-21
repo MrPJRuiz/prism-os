@@ -6,13 +6,15 @@ import os
 from pathlib import Path
 import re
 import shlex
+import subprocess
+import tempfile
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGES = ROOT / "packages"
 BRAND = PACKAGES / "wildos-branding/files"
 EXTERNAL = {
-    "brave-browser": "brave-browser",
+    "chromium": "chromium",
     "libreoffice-calc": "wildos-tables",
     "libreoffice-impress": "wildos-slides",
     "libreoffice-writer": "wildos-write",
@@ -77,6 +79,37 @@ def check_image(root, app):
     return f"{app} needs executable {command[0]}"
 
 
+def check_browser(directory):
+    """Check first-login defaults before any browser has created a profile."""
+    errors = []
+    for filename, group, keys in (
+        ("kdeglobals", "General", ["BrowserApplication"]),
+        ("mimeapps.list", "Default Applications",
+         ["x-scheme-handler/http", "x-scheme-handler/https", "text/html", "application/xhtml+xml"]),
+    ):
+        config = configparser.ConfigParser(interpolation=None, strict=False)
+        config.read(directory / filename)
+        for key in keys:
+            if config.get(group, key, fallback="").split(";")[0] != "chromium.desktop":
+                errors.append(f"{directory / filename}: expected Chromium for {key}")
+    return errors
+
+
+def check_guide(helper):
+    # Both newly installed launchers and existing copies use this helper.
+    with tempfile.TemporaryDirectory() as tmp:
+        opener = Path(tmp) / "xdg-open"
+        opener.write_text('#!/bin/sh\nprintf "%s\\n" "$@"\n')
+        opener.chmod(0o755)
+        for args in ([], ["getting-started/quick-guide/"]):
+            result = subprocess.check_output(
+                ["/bin/sh", helper, *args], text=True,
+                env={"PATH": tmp + ":/usr/bin:/bin", "LANGUAGE": "es:en", "HOME": tmp})
+            if result.strip() != "https://sysvoid.com/guide/prism-os/":
+                return [f"{helper}: unexpected Prism guide URL {result!r}"]
+    return []
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rootfs", type=Path)
@@ -89,7 +122,11 @@ def main():
     planned.update(args.packages.split(","))
     installer = PACKAGES / "wildos-installer/files/calamares/modules/packages.conf"
     removed = set(re.findall(r"^\s+- (wildos-[\w-]+)\s*$", installer.read_text().split("- remove:")[-1], re.M))
-    errors = []
+    errors = check_browser(BRAND / "xdg")
+    errors += check_guide(PACKAGES / "wildos-report/data/wildos-help")
+    if args.rootfs:
+        errors += check_browser(args.rootfs / "etc/xdg")
+        errors += check_guide(args.rootfs / "usr/bin/wildos-help")
     for app in sorted(apps):
         provider = EXTERNAL.get(app.removesuffix(".desktop"), providers.get(app))
         if not app.endswith(".desktop") or not provider or provider not in planned or provider in removed:

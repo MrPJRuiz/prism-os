@@ -1,3 +1,9 @@
+wildos-base (0.1.39+prism4+r1675) trixie; urgency=medium
+
+  * Use Debian browser packages and retire the bundled Brave repository.
+
+ -- Prism OS <updates@sysvoid.com>  Mon, 21 Dec 2026 13:00:00 +0000
+
 wildos-base (0.1.39+prism3+r1675) trixie; urgency=medium
 
   * Publish Prism OS build 1675 and its release notes.

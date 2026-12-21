@@ -105,14 +105,14 @@ int runCopy(const QString &jobFile)
             lines << (names.size() == 1 ? QCoreApplication::translate("Background", "%1 is in your Home folder.") : QCoreApplication::translate("Background", "%1 are in your Home folder.")).arg(joinNames(names));
         }
         if (copy->bookmarksAdded() > 0 && copy->historyAdded() > 0) {
-            lines << QCoreApplication::translate("Background", "Your bookmarks are in Brave, on the bookmarks bar, and so is your history.");
+            lines << QCoreApplication::translate("Background", "Your bookmarks are in Chromium, on the bookmarks bar, and so is your history.");
         } else if (copy->bookmarksAdded() > 0) {
-            lines << QCoreApplication::translate("Background", "Your bookmarks are in Brave, on the bookmarks bar.");
+            lines << QCoreApplication::translate("Background", "Your bookmarks are in Chromium, on the bookmarks bar.");
         } else if (copy->historyAdded() > 0) {
-            lines << QCoreApplication::translate("Background", "Your browsing history is in Brave.");
+            lines << QCoreApplication::translate("Background", "Your browsing history is in Chromium.");
         }
         if (copy->bookmarksAdded() == -1 || copy->historyAdded() == -1) {
-            lines << QCoreApplication::translate("Background", "Some of your browser's bookmarks or history couldn't be added to Brave.");
+            lines << QCoreApplication::translate("Background", "Some of your browser's bookmarks or history couldn't be added to Chromium.");
         }
         // Edge and Chrome lock saved passwords to the Windows account, so
         // they can't be read from here.
@@ -314,23 +314,23 @@ void CopyJob::importBookmarks()
         emitResult();
         return;
     }
-    // Brave writes its whole bookmarks file back when it closes, so ours
-    // would be lost if it went in while Brave was open, and it keeps its
+    // Chromium writes its whole bookmarks file back when it closes, so ours
+    // would be lost if it went in while Chromium was open, and it keeps its
     // history locked. Wait for it.
-    if (Bookmarks::braveRunning()) {
-        Q_EMIT infoMessage(this, QCoreApplication::translate("Background", "Waiting for Brave to close to add your bookmarks and history"));
+    if (Bookmarks::chromiumRunning()) {
+        Q_EMIT infoMessage(this, QCoreApplication::translate("Background", "Waiting for Chromium to close to add your bookmarks and history"));
         QTimer::singleShot(10000, this, &CopyJob::importBookmarks);
         return;
     }
-    // History goes into Brave's own history file, which only exists once
-    // Brave has run. Done before the bookmarks, because Brave writes its
+    // History goes into Chromium's own history file, which only exists once
+    // Chromium has run. Done before the bookmarks, because Chromium writes its
     // bookmarks file when it quits.
-    if (!QFileInfo::exists(History::braveHistoryFile())) {
-        Q_EMIT infoMessage(this, QCoreApplication::translate("Background", "Getting Brave ready for your bookmarks and history"));
-        History::createBraveProfile();
+    if (!QFileInfo::exists(History::chromiumHistoryFile())) {
+        Q_EMIT infoMessage(this, QCoreApplication::translate("Background", "Getting Chromium ready for your bookmarks and history"));
+        History::createChromiumProfile();
     }
-    m_history = History::importInto(History::braveHistoryFile(), profiles);
-    m_bookmarks = Bookmarks::importInto(Bookmarks::braveBookmarksFile(), profiles);
+    m_history = History::importInto(History::chromiumHistoryFile(), profiles);
+    m_bookmarks = Bookmarks::importInto(Bookmarks::chromiumBookmarksFile(), profiles);
     emitResult();
 }
 

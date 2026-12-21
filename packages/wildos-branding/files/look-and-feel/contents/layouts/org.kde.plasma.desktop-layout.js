@@ -63,7 +63,7 @@ var tasks = bar.addWidget("org.wildos.tasks");
 tasks.currentConfigGroup = ["General"];
 tasks.writeConfig("launchers", [
     "applications:org.wildos.files.desktop",
-    "applications:brave-browser.desktop",
+    "applications:chromium.desktop",
     "applications:steam.desktop",
     "applications:org.wildos.store.desktop",
     "applications:org.wildos.settings.desktop"

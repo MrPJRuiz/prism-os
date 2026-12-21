@@ -1,3 +1,9 @@
+wildos-store (0.1.50+prism2) trixie; urgency=medium
+
+  * Feature Chromium in the browser catalog.
+
+ -- Prism OS <updates@sysvoid.com>  Mon, 21 Dec 2026 13:00:00 +0000
+
 wildos-store (0.1.50+prism1) trixie; urgency=medium
 
   * Use the Prism mark in navigation and settings.

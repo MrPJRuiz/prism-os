@@ -34,53 +34,7 @@ disarm_hidden_scripts() {
     done
 }
 
-# wildos-base's brave.sources is the one source for Brave's repository. A
-# second one with another key file (Brave's install guide adds
-# brave-browser-release.sources) makes apt refuse every source with
-# "Conflicting values set for option Signed-By", so updates would stop.
-# Other Brave entries are switched off, not deleted: a .list line is
-# commented out, a .sources file renamed so apt skips it.
-retire_other_brave_sources() {
-    for f in /etc/apt/sources.list /etc/apt/sources.list.d/*.list; do
-        [ -f "$f" ] || continue
-        if grep -q '^[[:space:]]*deb[^#]*brave-browser-apt-release\.s3\.brave\.com' "$f"; then
-            sed -i 's|^\([[:space:]]*deb[^#]*brave-browser-apt-release\.s3\.brave\.com.*\)$|# Wild OS: brave.sources has this now. \1|' "$f"
-        fi
-    done
-    for f in /etc/apt/sources.list.d/*.sources; do
-        [ -f "$f" ] && [ "$f" != /etc/apt/sources.list.d/brave.sources ] || continue
-        if grep -qi '^URIs:.*brave-browser-apt-release\.s3\.brave\.com' "$f"; then
-            mv -f "$f" "$f.wildos-off"
-        fi
-    done
-}
-
-# Brave's Beta and Nightly .deb packages add their own source and key file,
-# and removing the package takes the key file but leaves the source, so apt
-# warns about it on every check from then on. Only a source whose key file is
-# gone is switched off: one that still works is someone's Brave Beta.
-retire_orphaned_brave_sources() {
-    for f in /etc/apt/sources.list.d/*.sources; do
-        [ -f "$f" ] || continue
-        grep -qiE '^URIs:.*brave-browser-apt-(beta|nightly)\.s3\.brave\.com' "$f" || continue
-        key=$(sed -n 's/^Signed-By:[[:space:]]*\(\/[^[:space:]]*\)[[:space:]]*$/\1/Ip' "$f" | head -n 1)
-        if [ -n "$key" ] && [ ! -e "$key" ]; then
-            mv -f "$f" "$f.wildos-off"
-        fi
-    done
-    for f in /etc/apt/sources.list.d/*.list; do
-        [ -f "$f" ] || continue
-        grep -qE '^[[:space:]]*deb[^#]*brave-browser-apt-(beta|nightly)\.s3\.brave\.com' "$f" || continue
-        key=$(sed -n 's/^[[:space:]]*deb[^#]*signed-by=\([^] ]*\).*brave-browser-apt-\(beta\|nightly\)\.s3\.brave\.com.*$/\1/p' "$f" | head -n 1)
-        if [ -n "$key" ] && [ ! -e "$key" ]; then
-            sed -i 's@^\([[:space:]]*deb[^#]*brave-browser-apt-\(beta\|nightly\)\.s3\.brave\.com.*\)$@# Wild OS: its key file was removed with Brave. \1@' "$f"
-        fi
-    done
-}
-
 if [ "$1" = "configure" ]; then
-    retire_other_brave_sources
-    retire_orphaned_brave_sources
     # The Prism archive publishes amd64. Debian provides the i386 libraries.
     # base-files owns /usr/lib/os-release. A diversion keeps its copy on disk
     # under another name, so base-files upgrades never overwrite the Wild OS

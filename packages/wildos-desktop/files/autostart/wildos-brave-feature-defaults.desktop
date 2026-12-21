@@ -1,7 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Prism OS Brave defaults
-Exec=/usr/libexec/wildos/brave-feature-defaults
-OnlyShowIn=KDE;
-NoDisplay=true
-X-KDE-autostart-phase=2

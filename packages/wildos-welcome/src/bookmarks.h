@@ -8,36 +8,36 @@ struct BrowserProfile {
     QString path;
 };
 
-// Edge, Chrome and Brave all keep bookmarks in the same Chromium JSON file,
-// so Windows bookmarks can go straight into Brave's own file as a folder
+// Edge, Chrome and Chromium all keep bookmarks in the same Chromium JSON file,
+// so Windows bookmarks can go straight into Chromium's own file as a folder
 // per browser, with fresh ids so nothing clashes.
 namespace Bookmarks
 {
 QList<BrowserProfile> findWindowsProfiles(const QString &windowsHome);
-bool braveInstalled();
-bool braveRunning();
-QString braveBookmarksFile();
+bool chromiumInstalled();
+bool chromiumRunning();
+QString chromiumBookmarksFile();
 
-// Adds a "From Edge" or "From Chrome" folder to Brave's bookmarks bar for
+// Adds a "From Edge" or "From Chrome" folder to Chromium's bookmarks bar for
 // each browser found. Returns the number of bookmarks added, or -1 if
-// Brave's file could not be written. Brave must not be running, or it
+// Chromium's file could not be written. Chromium must not be running, or it
 // would write its own copy over ours when it closes.
-int importInto(const QString &braveFile, const QList<BrowserProfile> &profiles);
+int importInto(const QString &chromiumFile, const QList<BrowserProfile> &profiles);
 }
 
 // Browsing history comes across too: Edge and Chrome keep it in the same
-// Chromium SQLite file as Brave, beside the bookmarks.
+// Chromium SQLite file as Chromium, beside the bookmarks.
 namespace History
 {
-QString braveHistoryFile();
+QString chromiumHistoryFile();
 
-// Creates Brave's profile by starting Brave once without a window, for when
-// Brave has never been opened and so has no history file to add to.
-bool createBraveProfile();
+// Creates Chromium's profile by starting Chromium once without a window, for when
+// Chromium has never been opened and so has no history file to add to.
+bool createChromiumProfile();
 
-// Adds every web page from each profile's history that Brave doesn't
+// Adds every web page from each profile's history that Chromium doesn't
 // already have, with its visits. Returns the number of pages added, or -1
-// if Brave's history could not be written. Brave must not be running: it
+// if Chromium's history could not be written. Chromium must not be running: it
 // keeps the file locked.
-int importInto(const QString &braveHistory, const QList<BrowserProfile> &profiles);
+int importInto(const QString &chromiumHistory, const QList<BrowserProfile> &profiles);
 }

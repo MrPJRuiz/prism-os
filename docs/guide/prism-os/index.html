@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prism OS user guide · sysVoid</title>
+<meta name="description" content="Set up Prism OS, find your apps, install games with Steam and Prism OS Proton, use Windows mode and troubleshoot your desktop.">
+<link rel="canonical" href="https://sysvoid.com/guide/prism-os/">
+<style>
+*{box-sizing:border-box}
+html{color-scheme:dark;scroll-padding-top:6rem;background:#0e101a}
+body{margin:0;color:#c9cee0;font:16px/1.65 system-ui,sans-serif}
+a{color:#80dfff;text-underline-offset:4px}
+a:hover{color:white}
+:focus-visible{outline:3px solid #78e4ff;outline-offset:4px}
+header{position:sticky;top:0;background:#10121ef7;border-bottom:1px solid #282c40;z-index:1}
+header div,main,footer{width:min(1100px,92%);margin:auto}
+header div,header a{display:flex;align-items:center;gap:12px}
+header div{justify-content:space-between;height:64px}
+header a,nav a{text-decoration:none;font-weight:550;font-size:.92rem}
+header a:first-child{color:white;font-size:1.1rem}
+main{display:grid;grid-template-columns:210px minmax(0,1fr);gap:44px;padding:36px 0 56px}
+nav{position:sticky;top:96px;align-self:start;max-height:calc(100vh - 115px);overflow:auto}
+nav a{padding:8px 10px;display:block;color:#bdc6df;border-radius:8px}
+nav a:hover,nav a[aria-current]{background:#232d48;color:#97e5ff}
+small{font-size:.72rem;letter-spacing:.14em;font-weight:700;text-transform:uppercase;color:#89dfff}
+nav small{display:block;margin:0 10px 12px}
+.hero{background:linear-gradient(90deg,#12142afc,#161635dc 40%,#17143209 82%),url(idle.webp) center/cover;border-radius:22px;padding:clamp(22px,4vw,46px);border:1px solid #424569}
+h1,h2,h3,strong{color:#f5f6ff}
+h1,h2,h3{line-height:1.18;letter-spacing:-.035em}
+h1{font-size:clamp(2.4rem,5vw,4rem);margin:12px 0 18px}
+.hero p{max-width:23em;margin:0;color:#e4e7ff}
+h2{font-size:clamp(1.6rem,3.4vw,2.1rem);margin:0 0 20px}
+h3{margin:1.5rem 0 .3rem;font-size:1.15rem}
+p{margin:.5em 0 1em}
+section{padding:40px 0 24px;border-bottom:1px solid #303448}
+li{margin:.5em 0;padding-left:4px}
+ol,ul{padding-left:1.4em}
+li::marker{color:#89dcff;font-weight:bold}
+aside{background:#192337;border-left:3px solid #7ed9f7;border-radius:0 12px 12px 0;padding:15px 20px;margin:20px 0}
+img{width:100%;border-radius:16px;display:block}
+figure{margin:24px 0 16px}
+figcaption,footer{font-size:.86rem;color:#abb4cc}
+figcaption{margin-top:8px}
+table{width:100%;border-collapse:collapse;text-align:left}
+td,th{border-bottom:1px solid #2c3144;padding:10px 6px}
+td:first-child{width:45%}
+kbd,code{font: .92em ui-monospace,monospace;background:#252b40;color:#e0ecff;padding:3px 6px;border-radius:5px}
+kbd{white-space:nowrap;line-height:2}
+footer{padding:0 0 36px}
+@media(max-width:800px){
+main{display:block;padding:16px 0 30px}
+nav{position:static;display:flex;flex-wrap:wrap;gap:5px;margin-bottom:18px;max-height:none}
+nav small{display:none}nav a{background:#1b2032;font-size:.8rem;padding:5px 9px}
+.hero{background:linear-gradient(0deg,#12162afa 8%,#12162ac9 45%,transparent 83%),url(idle.webp) 78% top/cover;padding-top:138px}
+header a{font-size:.8rem}td{font-size:.91rem}
+}
+</style>
+</head>
+<body id="top">
+<header><div>
+<a href="https://www.sysvoid.com/prism-os/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="brand" x2="1" y2="1"><stop stop-color="#af65ff"/><stop offset=".55" stop-color="#437bff"/><stop offset="1" stop-color="#42eacf"/></linearGradient></defs><path d="M5 26 16 6l11 20Z" fill="none" stroke="url(#brand)" stroke-width="6" stroke-linejoin="round"/><path d="M6 26H26" stroke="#45e6df" stroke-width="5" stroke-linecap="round"/></svg>Prism OS</a>
+<a href="https://updates.sysvoid.com/#preview">Downloads &amp; updates ↗</a>
+</div></header>
+<main>
+<nav aria-label="Guide topics"><small>On this page</small>
+<a href="#start">First sign-in</a>
+<a href="#desktop">Desktop &amp; Task View</a>
+<a href="#shortcuts">Keyboard shortcuts</a>
+<a href="#apps">Apps &amp; files</a>
+<a href="#browser">Web browser</a>
+<a href="#gaming">Gaming setup</a>
+<a href="#windows">Windows mode</a>
+<a href="#updates">Updates &amp; drivers</a>
+<a href="#help">Troubleshooting</a>
+</nav>
+<article>
+<div class="hero"><small>sysVoid · Refraction</small><h1>Prism OS<br>user guide</h1><p>Find your way around the desktop, get your first game running and know where to look when something goes wrong.</p></div>
+<section id="start"><h2>First sign-in</h2>
+<p>After installation, restart from the drive where you installed Prism OS. Confirm your language, keyboard and time zone, then create a local account. You can connect to Wi-Fi now or return to <strong>Settings → Network and internet</strong> later.</p>
+<p>When the desktop appears, you can start using Files or explore Settings while <a href="#gaming">gaming setup</a> runs in the background. Keep your password handy for changes that require administrator access.</p>
+<aside><strong>Trying Prism from a USB drive?</strong> Choose <strong>Try Prism OS</strong> to explore the desktop. Automatic gaming setup runs on the installed system. Back up important files before installing. The default “Replace everything” option erases the selected drive.</aside>
+</section>
+<section id="desktop"><h2>Desktop &amp; Task View</h2>
+<p>The triangle on the taskbar opens <strong>Start</strong>. Type the name of an app to find it. Right-click a result to pin it to Start or the taskbar. The overlapping windows beside Start open <strong>Task View</strong>. Select a window there to bring it forward.</p>
+<p>Look beside the clock for network, sound, power and notification controls. Press <kbd>Win</kbd> + <kbd>I</kbd> to open Settings from anywhere.</p>
+<h3>Why does my wallpaper change?</h3>
+<p>Prism Idle cycles through four 4K scenes for dawn, day, sunset and night. It estimates sunrise and sunset from your time zone, without downloading weather data. Check your time zone if a scene changes too early. Choose a fixed wallpaper or slideshow in Personalization to stop the automatic changes.</p>
+</section>
+<section id="shortcuts"><h2>Keyboard shortcuts</h2>
+<p><kbd>Win</kbd> means the Windows logo key, also called Super or Meta.</p>
+<table><thead><tr><th>Keys</th><th>Action</th></tr></thead><tbody>
+<tr><td><kbd>Win</kbd></td><td>Open Start and search</td></tr>
+<tr><td><kbd>Win + E</kbd></td><td>Open Files</td></tr>
+<tr><td><kbd>Win + I</kbd></td><td>Open Settings</td></tr>
+<tr><td><kbd>Win + Tab</kbd></td><td>Open Task View</td></tr>
+<tr><td><kbd>Alt + Tab</kbd></td><td>Switch windows</td></tr>
+<tr><td><kbd>Win + D</kbd></td><td>Show the desktop</td></tr>
+<tr><td><kbd>Win + V</kbd></td><td>View clipboard history</td></tr>
+<tr><td><kbd>Print Screen</kbd> or <kbd>Win + Shift + S</kbd></td><td>Capture the screen</td></tr>
+<tr><td><kbd>Win + L</kbd></td><td>Lock your session</td></tr>
+<tr><td><kbd>Ctrl + Shift + Esc</kbd></td><td>Open Task Manager</td></tr>
+</tbody></table>
+<p>For touch input, search Start for <strong>On-screen keyboard</strong>.</p>
+</section>
+<section id="apps"><h2>Apps &amp; files</h2>
+<p>Use <strong>Store</strong> to find and install apps. If you only know the name of a Windows program, try searching for it to find an alternative. Check the publisher and source before installing.</p>
+<p>Open <strong>Files</strong> to find Downloads, Documents, Pictures, Music and Videos. Use <strong>Write</strong> for documents, <strong>Tables</strong> for spreadsheets and <strong>Slides</strong> for presentations. Save a copy before editing an important file from another computer.</p>
+</section>
+<section id="browser"><h2>Web browser</h2>
+<p>On images that ship with <strong>Chromium</strong>, you can open the Prism OS guide directly from the desktop, even before starting the browser yourself. You need an internet connection to load this page.</p>
+<p>To use a different browser, install it first. Open Settings, search for <strong>Default apps</strong> and choose the browser you want. Older previews shipped with Brave. If a shortcut on an older installation still takes you to the upstream help site, bookmark <a href="https://sysvoid.com/guide/prism-os/">this guide</a>.</p>
+</section>
+<section id="gaming"><h2>Gaming setup</h2>
+<p>Under normal protection, Prism starts gaming setup automatically on a fresh install. The panel may already show a completed step by the time you sign in. Choose <strong>Hide</strong> to keep working and select the taskbar icon to see progress again.</p>
+<ol>
+<li><strong>Easy Anti-Cheat fix.</strong> Prism requests the service from Epic for the first administrator. Game publishers decide which titles support Linux.</li>
+<li><strong>Steam.</strong> Prism installs the launcher and the 32-bit libraries it needs.</li>
+<li><strong>Prism OS Proton.</strong> Prism configures its GE-Proton-based compatibility tool for Windows games. If Steam is already running, exit it completely so setup can finish.</li>
+</ol>
+<figure><img src="gaming.png" loading="lazy" width="1280" height="800" style="height:auto" alt="Gaming setup with Easy Anti-Cheat ready, Steam installing and Proton waiting"><figcaption>Steam installation on a fresh Standard system.</figcaption></figure>
+<aside><strong>Offline edition</strong> includes Steam and Proton. If Epic’s download fails, the panel shows “Deferred” and continues with the bundled files. Reconnect to let Prism retry automatically. Standard needs a connection for gaming setup.</aside>
+<p>Once setup finishes, open Steam, let the client update, then sign in to your Steam account. You need internet for these steps and game downloads. If setup did not appear, check <strong>Settings → Gaming</strong>. Strict and Maximum protection keep 32-bit compatibility disabled.</p>
+</section>
+<section id="windows"><h2>Windows mode</h2>
+<p>For a Windows desktop program, first check Store for a native version. If you need the Windows version, open <strong>Windows mode</strong> from Start and follow the setup prompts. You’ll need your own Windows license. Once it’s configured, open a trusted Windows installer from Files.</p>
+<p>For a Windows game in your Steam library, start with <a href="#gaming">Prism OS Proton</a>. You don’t need to set up Windows mode to try a Steam game with Proton.</p>
+</section>
+<section id="updates"><h2>Updates &amp; drivers</h2>
+<p>Open <strong>Settings → Updates</strong> to check for fixes. Save your work before restarting. Read the <a href="https://updates.sysvoid.com/#whats-new">release notes</a> to see what changed in your build.</p>
+<p>For graphics drivers, search Settings for <strong>Graphics Driver</strong>. The Offline edition includes an NVIDIA driver for supported hardware and the bundled kernel. Other versions may require internet access.</p>
+</section>
+<section id="help"><h2>Troubleshooting</h2>
+<h3>An app has stopped responding</h3><p>Try closing it normally first. If it stays frozen, open Task Manager with <kbd>Ctrl + Shift + Esc</kbd>, select the app and choose <strong>End process</strong>. Unsaved work in that app may be lost.</p>
+<h3>Setup is waiting or retrying</h3><p>Check whether Chromium can load a website. For a pending Proton step, exit Steam from its menu. Leave the PC on and give the installer time to retry. You can return to Settings → Gaming to check the installed components.</p>
+<h3>A problem started after an update</h3><p>Restart once, check for newer fixes, then look in <strong>Settings → System → History</strong> for the first failure. Back up important files before using a restore point in <strong>System → Recovery</strong>. If the PC won’t boot, try the installation USB in live mode to inspect the system before considering a reinstall.</p>
+<h3>Still need help?</h3><p>Open <strong>Report a problem</strong> from Start. Include your build number, what you were doing and the exact error. Review the report for private information before sharing it.</p>
+<a href="#top">Back to top ↑</a></section>
+</article></main>
+<footer>Prism OS by <a href="https://www.sysvoid.com/">sysVoid</a> · Based on Wild OS · <a href="https://help.wildos.io/getting-started/quick-guide/">Upstream guide</a></footer>
+<script>
+const links=[...document.querySelectorAll('nav a')];
+function highlight(){
+ const active=links.filter(link=>document.querySelector(link.hash).getBoundingClientRect().top<155).pop()||links[0];
+ for(const link of links)if(link===active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');
+}
+addEventListener('scroll',highlight,{passive:true});highlight();
+</script>
+</body></html>

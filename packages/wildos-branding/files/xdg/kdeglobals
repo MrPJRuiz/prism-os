@@ -2,6 +2,7 @@
 # Settings are written to ~/.config and win over these.
 
 [General]
+BrowserApplication=chromium.desktop
 ColorScheme=WildOS
 AccentColor=143,180,255
 # Fonts use the older ten-field form because Qt 5 apps cannot parse the Qt 6

@@ -60,7 +60,7 @@ qint64 highestId(const QJsonValue &node)
 
 // Copies a bookmark or folder with new ids and guids, keeping only the
 // fields every Chromium version understands. Sync and per-browser metadata
-// from Edge would mean nothing to Brave.
+// from Edge would mean nothing to Chromium.
 QJsonObject renumber(const QJsonObject &node, qint64 &nextId, int &count)
 {
     QJsonObject out;
@@ -140,12 +140,12 @@ QList<BrowserProfile> findWindowsProfiles(const QString &windowsHome)
     return found;
 }
 
-bool braveInstalled()
+bool chromiumInstalled()
 {
-    return !QStandardPaths::findExecutable(QStringLiteral("brave-browser")).isEmpty() || QFileInfo::exists(QStringLiteral("/opt/brave.com/brave/brave"));
+    return !QStandardPaths::findExecutable(QStringLiteral("chromium")).isEmpty();
 }
 
-bool braveRunning()
+bool chromiumRunning()
 {
     const auto pids = QDir(QStringLiteral("/proc")).entryList(QDir::Dirs | QDir::NoDotAndDotDot);
     for (const QString &pid : pids) {
@@ -153,22 +153,22 @@ bool braveRunning()
             continue;
         }
         QFile comm(QStringLiteral("/proc/%1/comm").arg(pid));
-        if (comm.open(QIODevice::ReadOnly) && comm.readAll().trimmed() == "brave" && QFileInfo(QStringLiteral("/proc/") + pid).ownerId() == getuid()) {
+        if (comm.open(QIODevice::ReadOnly) && comm.readAll().trimmed() == "chromium" && QFileInfo(QStringLiteral("/proc/") + pid).ownerId() == getuid()) {
             return true;
         }
     }
     return false;
 }
 
-QString braveBookmarksFile()
+QString chromiumBookmarksFile()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/BraveSoftware/Brave-Browser/Default/Bookmarks");
+    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/chromium/Default/Bookmarks");
 }
 
-int importInto(const QString &braveFile, const QList<BrowserProfile> &profiles)
+int importInto(const QString &chromiumFile, const QList<BrowserProfile> &profiles)
 {
     QJsonObject document;
-    QFile existing(braveFile);
+    QFile existing(chromiumFile);
     if (existing.open(QIODevice::ReadOnly)) {
         document = QJsonDocument::fromJson(existing.readAll()).object();
         existing.close();
@@ -254,12 +254,12 @@ int importInto(const QString &braveFile, const QList<BrowserProfile> &profiles)
     // log a mismatch, a missing one is simply not checked.
     document.remove(QStringLiteral("checksum"));
 
-    QDir().mkpath(QFileInfo(braveFile).absolutePath());
-    QSaveFile out(braveFile);
+    QDir().mkpath(QFileInfo(chromiumFile).absolutePath());
+    QSaveFile out(chromiumFile);
     if (!out.open(QIODevice::WriteOnly)) {
         return -1;
     }
-    // Owner only, as Brave keeps it.
+    // Owner only, as Chromium keeps it.
     out.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner);
     out.write(QJsonDocument(document).toJson(QJsonDocument::Indented));
     return out.commit() ? added : -1;
@@ -268,37 +268,37 @@ int importInto(const QString &braveFile, const QList<BrowserProfile> &profiles)
 
 namespace History
 {
-QString braveHistoryFile()
+QString chromiumHistoryFile()
 {
-    return QFileInfo(Bookmarks::braveBookmarksFile()).absolutePath() + QStringLiteral("/History");
+    return QFileInfo(Bookmarks::chromiumBookmarksFile()).absolutePath() + QStringLiteral("/History");
 }
 
-bool createBraveProfile()
+bool createChromiumProfile()
 {
-    const QString userData = QFileInfo(QFileInfo(braveHistoryFile()).absolutePath()).absolutePath();
-    QProcess brave;
-    brave.start(QStringLiteral("/opt/brave.com/brave/brave"),
+    const QString userData = QFileInfo(QFileInfo(chromiumHistoryFile()).absolutePath()).absolutePath();
+    QProcess chromium;
+    chromium.start(QStringLiteral("/usr/bin/chromium"),
                 {QStringLiteral("--headless=new"), QStringLiteral("--user-data-dir=") + userData, QStringLiteral("about:blank")});
-    if (!brave.waitForStarted(10000)) {
+    if (!chromium.waitForStarted(10000)) {
         return false;
     }
-    for (int i = 0; i < 60 && !QFileInfo::exists(braveHistoryFile()); ++i) {
-        brave.waitForFinished(500);
+    for (int i = 0; i < 60 && !QFileInfo::exists(chromiumHistoryFile()); ++i) {
+        chromium.waitForFinished(500);
     }
-    // A moment more, so Brave finishes setting the file up before it is
+    // A moment more, so Chromium finishes setting the file up before it is
     // asked to quit.
-    brave.waitForFinished(3000);
-    brave.terminate();
-    if (!brave.waitForFinished(10000)) {
-        brave.kill();
-        brave.waitForFinished(5000);
+    chromium.waitForFinished(3000);
+    chromium.terminate();
+    if (!chromium.waitForFinished(10000)) {
+        chromium.kill();
+        chromium.waitForFinished(5000);
     }
-    return QFileInfo::exists(braveHistoryFile());
+    return QFileInfo::exists(chromiumHistoryFile());
 }
 
-int importInto(const QString &braveHistory, const QList<BrowserProfile> &profiles)
+int importInto(const QString &chromiumHistory, const QList<BrowserProfile> &profiles)
 {
-    if (!QFileInfo::exists(braveHistory)) {
+    if (!QFileInfo::exists(chromiumHistory)) {
         return -1;
     }
     QTemporaryDir scratch;
@@ -309,7 +309,7 @@ int importInto(const QString &braveHistory, const QList<BrowserProfile> &profile
     const QString connection = QStringLiteral("wildos-history");
     {
         QSqlDatabase db = QSqlDatabase::addDatabase(QStringLiteral("QSQLITE"), connection);
-        db.setDatabaseName(braveHistory);
+        db.setDatabaseName(chromiumHistory);
         if (!db.open()) {
             QSqlDatabase::removeDatabase(connection);
             return -1;
@@ -331,7 +331,7 @@ int importInto(const QString &braveHistory, const QList<BrowserProfile> &profile
                 continue;
             }
             // Pages added from here on have ids above this, and only their
-            // visits are copied, so a page Brave already had gains nothing.
+            // visits are copied, so a page Chromium already had gains nothing.
             const qint64 lastId = query.exec(QStringLiteral("SELECT coalesce(max(id), 0) FROM main.urls")) && query.next()
                 ? query.value(0).toLongLong() : 0;
             db.transaction();

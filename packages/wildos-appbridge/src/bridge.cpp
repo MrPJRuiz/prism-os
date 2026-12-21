@@ -199,7 +199,7 @@ void Bridge::installNative()
             QStringLiteral("[Desktop Entry]"),
             QStringLiteral("Type=Application"),
             QStringLiteral("Name=") + m_appName,
-            QStringLiteral("Exec=brave-browser --app=%1 --class=wildos-webapp-%2").arg(m_webApp, id),
+            QStringLiteral("Exec=chromium --app=%1 --class=wildos-webapp-%2").arg(m_webApp, id),
             QStringLiteral("Icon=web-browser"),
             QStringLiteral("StartupWMClass=wildos-webapp-") + id,
             QStringLiteral("Categories=Network;VideoConference;"),
@@ -207,7 +207,7 @@ void Bridge::installNative()
         entry.write(lines.join(QLatin1Char('\n')).toUtf8() + '\n');
         entry.close();
     }
-    QProcess::startDetached(QStringLiteral("brave-browser"), {QStringLiteral("--app=") + m_webApp, QStringLiteral("--class=wildos-webapp-") + id});
+    QProcess::startDetached(QStringLiteral("chromium"), {QStringLiteral("--app=") + m_webApp, QStringLiteral("--class=wildos-webapp-") + id});
     close();
 }
 

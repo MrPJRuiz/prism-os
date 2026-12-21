@@ -474,16 +474,16 @@ void WindowsImport::buildFolders()
         }
         files.append(QVariantMap{{QStringLiteral("browser"), profile.browser}, {QStringLiteral("path"), profile.path}});
     }
-    const bool brave = Bookmarks::braveInstalled();
+    const bool chromium = Bookmarks::chromiumInstalled();
     QString detail;
-    if (!brave) {
-        detail = QCoreApplication::translate("WindowsImport", "Needs Brave, which isn't installed");
+    if (!chromium) {
+        detail = QCoreApplication::translate("WindowsImport", "Needs Chromium, which isn't installed");
     } else if (browserNames.isEmpty()) {
         detail = QCoreApplication::translate("WindowsImport", "None found in Edge or Chrome");
     } else {
         detail = QCoreApplication::translate("WindowsImport", "From %1").arg(browserNames.join(QCoreApplication::translate("WindowsImport", " and ")));
     }
-    const bool usable = brave && !browserNames.isEmpty();
+    const bool usable = chromium && !browserNames.isEmpty();
     m_folders.append(QVariantMap{
         {QStringLiteral("key"), QStringLiteral("bookmarks")},
         {QStringLiteral("name"), QCoreApplication::translate("WindowsImport", "Browser bookmarks and history")},
@@ -699,7 +699,7 @@ QString WindowsImport::estimate() const
         time = hours < 1.75 ? QCoreApplication::translate("WindowsImport", "about an hour") : QCoreApplication::translate("WindowsImport", "about %1 hours").arg(qRound(hours));
     }
     if (bytes == 0) {
-        return QCoreApplication::translate("WindowsImport", "Your bookmarks and history will be ready in Brave in a moment.");
+        return QCoreApplication::translate("WindowsImport", "Your bookmarks and history will be ready in Chromium in a moment.");
     }
     return QCoreApplication::translate("WindowsImport", "Copying %1, %2. You can start using Prism OS while it runs.").arg(formatBytes(bytes, true), time);
 }

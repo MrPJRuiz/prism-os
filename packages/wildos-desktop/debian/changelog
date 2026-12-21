@@ -1,3 +1,9 @@
+wildos-desktop (0.1.76+prism4) trixie; urgency=medium
+
+  * Install Chromium and its sandbox and retire the Brave wrapper.
+
+ -- Prism OS <updates@sysvoid.com>  Mon, 21 Dec 2026 13:00:00 +0000
+
 wildos-desktop (0.1.76+prism3) trixie; urgency=medium
 
   * Launch the on-screen keyboard through KWin on Plasma Wayland.

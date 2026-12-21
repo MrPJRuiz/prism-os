@@ -188,7 +188,7 @@ else
 fi
 rename org.kde.partitionmanager "Disks" "Disk manager"
 rename org.kde.kinfocenter "About this computer" "System information"
-rename brave-browser "Brave" "Web browser"
+rename chromium "Chromium" "Web browser"
 rename mullvad-browser "Mullvad Browser" "Private web browser"
 rename firefox-esr "Firefox" "Web browser"
 rename dist-virtual-keyboard "On-screen keyboard" "On-screen keyboard"

@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=Brave spelling languages
-Comment=Gives Brave the spelling languages chosen in Settings
+Name=Chromium spelling languages
+Comment=Gives Chromium the spelling languages chosen in Settings
 Exec=/usr/libexec/wildos/wildos-brave-spelling
 NoDisplay=true
 OnlyShowIn=KDE;

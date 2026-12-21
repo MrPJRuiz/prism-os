@@ -44,7 +44,7 @@ Recommends:
  wildos-appbridge,
  ntfs-3g,
  flatpak,
- brave-browser,
+ chromium,
  wildos-winmode,
 Description: Wild OS first run
  The seven first run steps. In the first boot setup session (wildos-setup)

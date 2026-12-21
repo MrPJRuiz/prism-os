@@ -6,8 +6,8 @@ if [ -f /etc/apt/sources.list.d/debian.sources ]; then
     sed -i -e '/deb\.debian\.org/d' -e '/security\.debian\.org/d' /etc/apt/sources.list
 fi
 # The browsers' build-time sources are replaced by their permanent ones,
-# brave.sources and mullvad.sources from wildos-base.
-sed -i -e '/brave-browser-apt-release/d' -e '/repository\.mullvad\.net/d' /etc/apt/sources.list
+# mullvad.sources from wildos-base.
+sed -i -e '/repository\.mullvad\.net/d' /etc/apt/sources.list
 sed -i '/^\s*$/d' /etc/apt/sources.list
 
 rm -f /var/lib/security-misc/skip_install_check

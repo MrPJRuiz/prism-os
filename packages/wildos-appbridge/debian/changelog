@@ -1,3 +1,9 @@
+wildos-appbridge (0.1.14+prism5) trixie; urgency=medium
+
+  * Use Chromium for web app shortcuts.
+
+ -- Prism OS <updates@sysvoid.com>  Mon, 21 Dec 2026 13:00:00 +0000
+
 wildos-appbridge (0.1.14+prism4) trixie; urgency=medium
 
   * Identify supported DXGI monitor caches by format across launchers.

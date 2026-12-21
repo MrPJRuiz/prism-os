@@ -43,7 +43,7 @@ Depends:
  wildos-startup,
  wildos-report,
  wildos-overlays (>= 0.1.3),
-# Kokoro voices for everything that speaks (Brave's web speech included).
+# Kokoro voices for everything that speaks (Chromium's web speech included).
  wildos-speech,
  wildos-installs,
  kde-plasma-desktop,
@@ -92,7 +92,7 @@ Depends:
  xdg-user-dirs,
 # Shows the PC's details in a terminal, handy when diagnosing a problem.
  fastfetch,
-# kwalletd's Secret Service (secret-tool, Brave, Windows mode's keyring)
+# kwalletd's Secret Service (secret-tool, Chromium, Windows mode's keyring)
 # needs QCA's OpenSSL plugin for its encrypted sessions, and without it
 # every libsecret call fails. QCA only recommends it, and recommends are
 # not installed.
@@ -163,7 +163,8 @@ Recommends:
  kwalletmanager,
  kde-config-flatpak,
  flatpak,
- brave-browser,
+ chromium,
+ chromium-sandbox,
  keepassxc,
  print-manager,
  cups,
@@ -171,4 +172,4 @@ Recommends:
 Description: Wild OS desktop
  KDE Plasma 6 on Wayland with the Wild OS default application set: file
  manager, terminal, document and image viewers, the Wild OS Store with Flathub,
- the Brave browser, password manager and printing.
+ the Chromium browser, password manager and printing.

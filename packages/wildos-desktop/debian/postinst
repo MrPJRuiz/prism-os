@@ -43,9 +43,12 @@ if [ "$1" = "configure" ]; then
         dpkg-divert --package wildos-desktop --add --rename \
             --divert "$DISABLED/$f" "/etc/xdg/autostart/$f" >/dev/null
     done
-    # Brave's graphics setting for this card now, not only from the next
-    # start-up.
-    /usr/libexec/wildos/brave-gpu-policy || true
+    # Older desktop packages replaced the browser launcher
+    # path with a Brave wrapper. Restore the distributor's file on upgrade.
+    if [ "$(dpkg-divert --listpackage /usr/bin/brave-browser-stable)" = wildos-desktop ]; then
+        dpkg-divert --package wildos-desktop --remove --rename \
+            --divert /usr/bin/brave-browser-stable.brave /usr/bin/brave-browser-stable
+    fi
     # Bluetooth batteries and the trackpad click for devices already
     # connected, not only from the next time they connect.
     if [ -d /run/udev ]; then

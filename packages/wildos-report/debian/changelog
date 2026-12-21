@@ -1,3 +1,9 @@
+wildos-report (0.1.29+prism3) trixie; urgency=medium
+
+  * Open the Prism OS user guide on sysvoid.com.
+
+ -- Prism OS <updates@sysvoid.com>  Mon, 21 Dec 2026 13:00:00 +0000
+
 wildos-report (0.1.29+prism2) trixie; urgency=medium
 
   * Show the project name for GitHub links.

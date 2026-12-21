@@ -13,7 +13,7 @@
         "org.kde.spectacle"
     ],
     "essentials": [
-        "brave",
+        "chromium",
         "thunderbird",
         "vlc",
         "krita",
@@ -21,7 +21,7 @@
     ],
     "featured": {
         "popular": [
-            "brave",
+            "chromium",
             "vlc",
             "thunderbird",
             "gimp",
@@ -134,19 +134,19 @@
             "category": "media"
         },
         {
-            "key": "brave",
+            "key": "chromium",
             "ids": [
-                "com.brave.Browser",
-                "brave-browser.desktop"
+                "org.chromium.Chromium",
+                "chromium.desktop"
             ],
             "packages": [
-                "brave-browser"
+                "chromium"
             ],
             "prefer": "apt",
-            "desktop": "brave-browser",
-            "name": "Brave",
-            "summary": "A fast web browser that blocks ads and trackers",
-            "tagline": "A private web browser",
+            "desktop": "chromium",
+            "name": "Chromium",
+            "summary": "The default web browser in Prism OS",
+            "tagline": "Browse the web with Chromium",
             "insteadOf": "Microsoft Edge",
             "aliases": [
                 "edge",
@@ -157,12 +157,12 @@
                 "browser",
                 "web browser"
             ],
-            "cardNote": "Free, blocks ads and trackers",
-            "chip": "Blocks ads",
+            "cardNote": "Free and open source",
+            "chip": "Web browser",
             "swapTitle": "A good swap for Edge and Chrome",
-            "swapText": "Built on the same engine as Chrome, so your sites and extensions work, without the tracking.",
-            "description": "Brave is a fast web browser built on the same engine as Chrome, so websites and Chrome extensions work as you expect. It blocks ads and trackers out of the box and can import your bookmarks and passwords from Edge or Chrome.",
-            "icon": "brave-browser",
+            "swapText": "Use familiar keyboard shortcuts and install compatible Chrome extensions.",
+            "description": "Chromium opens web links in Prism OS. Organize tabs, save bookmarks and import browser data from a previous installation.",
+            "icon": "chromium",
             "category": "internet"
         },
         {

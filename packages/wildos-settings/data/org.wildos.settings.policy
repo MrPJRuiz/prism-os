@@ -374,11 +374,11 @@
     <annotate key="org.freedesktop.policykit.exec.argv1">auto-system</annotate>
   </action>
 
-  <!-- No password: it only sets which languages Brave checks spelling in,
+  <!-- No password: it only sets which languages Chromium checks spelling in,
        from a fixed list, in one file of its own. -->
   <action id="org.wildos.settings.brave-spelling">
-    <description>Set the languages Brave checks spelling in</description>
-    <message>Change the languages Brave checks spelling in?</message>
+    <description>Set the languages Chromium checks spelling in</description>
+    <message>Change the languages Chromium checks spelling in?</message>
     <icon_name>tools-check-spelling</icon_name>
     <defaults>
       <allow_any>no</allow_any>

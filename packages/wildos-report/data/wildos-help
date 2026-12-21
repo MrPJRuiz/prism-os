@@ -4,6 +4,12 @@
 # The help centre keeps each language in a folder of its own and English at
 # the top level; a language it doesn't have yet gets English.
 article=${1:-getting-started/quick-guide/}
+# Existing desktop copies invoke this same route. Keep other help articles
+# on the localized upstream site until a Prism-specific article exists.
+case "$article" in
+    getting-started/quick-guide|getting-started/quick-guide/)
+        exec xdg-open 'https://sysvoid.com/guide/prism-os/' ;;
+esac
 folder=
 for tag in $(printf '%s' "${LANGUAGE:-}" | tr ':' ' ') "${LC_ALL:-}" "${LC_MESSAGES:-}" "${LANG:-}"; do
     tag=${tag%%.*}

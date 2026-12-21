@@ -2253,13 +2253,8 @@ fi
 # because apt resolves signed-by against whichever root it is running in.
 install -Dm644 "$SRC/build/keys/kicksecure.asc" "$KICKSECURE_KEY"
 
-# The browsers come from their makers' own repositories. Paths match what the
-# installed system uses: wildos-base ships both browsers' sources and keys
-# (Brave's own key file goes with brave-keyring, and its package adds no
-# source on a PC without cron).
-BRAVE_KEY=/usr/share/keyrings/wildos-brave-keyring.gpg
+# Chromium comes from Debian and trixie-security.
 MULLVAD_KEY=/usr/share/keyrings/mullvad-keyring.asc
-install -Dm644 "$SRC/build/keys/brave-browser.gpg" "$BRAVE_KEY"
 install -Dm644 "$SRC/build/keys/mullvad.asc" "$MULLVAD_KEY"
 
 DEBIAN_COMPONENTS="main contrib non-free non-free-firmware"
@@ -2315,7 +2310,7 @@ mmdebstrap \
     --essential-hook='APT_CONFIG="$MMDEBSTRAP_APT_CONFIG" apt-get install --yes -qq adduser >/dev/null' \
     --setup-hook='touch "$1/var/lib/security-misc/skip_install_check"' \
     --setup-hook="sync-in $CACHE /var/cache/apt/archives/" \
-    --setup-hook="copy-in $KICKSECURE_KEY $BRAVE_KEY $MULLVAD_KEY /usr/share/keyrings/" \
+    --setup-hook="copy-in $KICKSECURE_KEY $MULLVAD_KEY /usr/share/keyrings/" \
     --customize-hook="sync-out /var/cache/apt/archives $CACHE" \
     --customize-hook="bash $SRC/build/run-hooks.sh \"\$1\" $SRC/build/hooks" \
     "$SUITE" "$ROOTFS" \
@@ -2324,7 +2319,6 @@ mmdebstrap \
     "deb http://deb.debian.org/debian $SUITE-backports $DEBIAN_COMPONENTS" \
     "deb http://security.debian.org/debian-security $SUITE-security $DEBIAN_COMPONENTS" \
     "deb [signed-by=$KICKSECURE_KEY arch=amd64] https://deb.kicksecure.com $SUITE main contrib non-free" \
-    "deb [signed-by=$BRAVE_KEY arch=amd64] https://brave-browser-apt-release.s3.brave.com/ stable main" \
     "deb [signed-by=$MULLVAD_KEY arch=amd64] https://repository.mullvad.net/deb/stable stable main" \
     "deb [trusted=yes arch=amd64] copy://$WORK/repo ./"
 fi

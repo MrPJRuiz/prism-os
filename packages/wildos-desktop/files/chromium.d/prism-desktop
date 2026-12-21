@@ -1,0 +1,6 @@
+# Sourced by Debian's Chromium launcher. Keep speech and wheel scrolling
+# available without replacing the browser's executable or its sandbox.
+export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --enable-speech-dispatcher --enable-blink-features=MiddleClickAutoscroll"
+if grep -qs '^InputMethod=.*org\.fcitx\.Fcitx5\.desktop' "${XDG_CONFIG_HOME:-$HOME/.config}/kwinrc"; then
+    export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --enable-wayland-ime --wayland-text-input-version=3"
+fi

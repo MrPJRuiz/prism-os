@@ -155,7 +155,7 @@ WPage {
 
     Text {
         Layout.fillWidth: true
-        text: qsTr("Other software keeps its own terms: Brave, hardware drivers and anything you add from the Store. Windows mode needs your own Windows license and Microsoft's terms.")
+        text: qsTr("Other software keeps its own terms: Chromium, hardware drivers and anything you add from the Store. Windows mode needs your own Windows license and Microsoft's terms.")
         color: UI.Style.inkMuted
         font.family: UI.Style.fontFamily
         font.letterSpacing: UI.Style.tracking(12)
