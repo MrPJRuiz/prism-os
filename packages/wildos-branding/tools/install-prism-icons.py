@@ -12,6 +12,7 @@ ICONS = {
         "TaskView": "wildos-task-view wildos-task-view-light",
         "Files": "system-file-manager org.wildos.files org.kde.dolphin dolphin",
         "Browser": "internet-web-browser web-browser",
+        "Chromium": "chromium chromium-browser org.chromium.Chromium",
         "Store": "org.wildos.store system-software-install org.kde.discover plasmadiscover",
         "Settings": "preferences-system org.wildos.settings systemsettings org.kde.systemsettings",
         "Terminal": "utilities-terminal org.wildos.terminal wildos-terminal konsole org.kde.konsole",

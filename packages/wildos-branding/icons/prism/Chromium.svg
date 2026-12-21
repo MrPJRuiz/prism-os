@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64">
+  <title>Chromium</title>
+  <defs>
+    <linearGradient id="mint" x1="0" y1="0.65" x2="0.95" y2="0.1">
+      <stop stop-color="#0085ae"/>
+      <stop offset="0.48" stop-color="#13cdbd"/>
+      <stop offset="1" stop-color="#83ffda"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0.06" y1="0.15" x2="0.65" y2="1">
+      <stop stop-color="#80ebff"/>
+      <stop offset="0.52" stop-color="#249ff7"/>
+      <stop offset="1" stop-color="#064bd4"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="0.25" y1="0" x2="0.85" y2="1">
+      <stop stop-color="#409bff"/>
+      <stop offset="0.58" stop-color="#5551ef"/>
+      <stop offset="1" stop-color="#3421aa"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0.3" y1="0" x2="0.65" y2="1">
+      <stop stop-color="#71ddff"/>
+      <stop offset="0.46" stop-color="#168aff"/>
+      <stop offset="1" stop-color="#2035bd"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="27" fill="url(#violet)"/>
+  <path fill="url(#mint)" d="M8.617 18.5A27 27 0 0 1 55.383 18.5H32A13.5 13.5 0 0 0 20.309 38.75Z"/>
+  <path fill="url(#blue)" d="M55.383 18.5A27 27 0 0 1 32 59L43.691 38.75A13.5 13.5 0 0 0 32 18.5Z"/>
+  <path fill="#14278a" opacity=".19" d="M32 18.5H55.383L56.5 20.65H38ZM32 59L43.691 38.75L38 44L29.6 58.89ZM8.617 18.5L20.309 38.75L18.5 31L9.95 16.44Z"/>
+  <circle cx="32" cy="32" r="13.6" fill="#f4fcff"/>
+  <circle cx="32" cy="32" r="10.3" fill="url(#glass)"/>
+</svg>

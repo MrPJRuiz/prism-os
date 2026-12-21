@@ -1,3 +1,9 @@
+wildos-branding (0.1.266+prism9) trixie; urgency=medium
+
+  * Use Prism artwork for Chromium in the desktop icon theme.
+
+ -- Prism OS <updates@sysvoid.com>  Mon, 21 Dec 2026 17:12:00 +0000
+
 wildos-branding (0.1.266+prism8) trixie; urgency=medium
 
   * Resolve Start shortcuts across Plasma ID formats and add SSH search.
