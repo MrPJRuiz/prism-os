@@ -1,3 +1,11 @@
+wildos-settings (0.1.291) trixie; urgency=medium
+
+  * Settings lets go of the fingerprint reader as soon as a finger is set
+    up, so the lock screen takes the new finger straight away instead of
+    turning it down while the setup dialog is still open (#361).
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 21 Dec 2026 10:42:59 +0000
+
 wildos-settings (0.1.290) trixie; urgency=medium
 
   * Settings, Accessibility lists pointer themes installed the Linux way,

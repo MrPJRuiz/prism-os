@@ -646,8 +646,12 @@ void Fingerprint::onEnrollStatus(const QString &result, bool done)
     stopEnroll([this, failure, gone, finger = m_finger] {
         readFingers();
         Q_EMIT changed();
+        // The reader is let go as soon as the finger is done, not when the
+        // dialog closes. While Settings held it, the lock screen and the
+        // sign-in screen could not claim it, so locking straight away to try
+        // the new finger turned it down. Another finger claims it again.
+        release();
         if (gone) {
-            release();
             reload();
         }
         if (failure.isEmpty()) {
