@@ -12,6 +12,11 @@ case ${4:?prepare or pack} in
 prepare)
     test ! -e "$dir"
     test ! -e root/usr/share/prism-offline
+    # The Wi-Fi chooser must work before Steam or network access is available.
+    test -x root/usr/bin/zenity
+    test -s root/usr/libexec/wildos/prism_network.py
+    test -s root/usr/libexec/wildos/prism_dns.py
+    (cd root/usr/share/prism-ssh; sha256sum -c /src/build/prism-next/ssh.sha256)
     mkdir -p "$dir/LiveOS" "$dir/.disk"
     cp -a tree/{pool,live,boot,EFI} "$dir/"
     printf 'Prism OS 1.0 — Refraction (RC4 · %s · %s) by sysVoid\n' "$rev" "$edition" >"$dir/.disk/info"

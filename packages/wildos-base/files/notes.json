@@ -1,6 +1,33 @@
 {
   "builds": [
     {
+      "build": 1669,
+      "date": "2026-12-21T02:50:21Z",
+      "source": "8d655f1382496686ae8bd7fa47174921091f7384",
+      "items": [
+        {
+          "category": "new",
+          "text": "Choose Home or Public when joining Wi-Fi. Prism recognizes a private wired network used during installation and treats it as Home.",
+          "settings": "networkadvanced"
+        },
+        {
+          "category": "fixed",
+          "text": "Location services and local wallpaper weather start enabled on new accounts. Prism remembers when you turn either off.",
+          "settings": "privacy"
+        },
+        {
+          "category": "improved",
+          "text": "Enabling SSH checks for the latest compatible Debian OpenSSH packages and can use the bundled version offline.",
+          "settings": "ssh"
+        },
+        {
+          "category": "new",
+          "text": "Compare verified DNS over TLS response times and choose Cloudflare Security or the recommended Quad9 default.",
+          "settings": "networkadvanced"
+        }
+      ]
+    },
+    {
       "build": 1668,
       "date": "2026-12-21T02:13:52Z",
       "source": "4ff2280444bce26c5b03b5d1ab1cb2ca40305813",
