@@ -1,0 +1,8 @@
+# Music CDs (kio-audiocd) are named from this PC's own cache only. Out of
+# the box libkcddb sends every disc's track list to gnudb.org to look up
+# album and song names; Wild OS sends nothing about what someone plays
+# unless they ask, as Music never looks anything up online either.
+[Lookup]
+CacheLookupEnabled=true
+FreedbLookupEnabled=false
+MusicBrainzLookupEnabled=false

@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>In diesem Laufwerk ist keine Disc. Legen Sie eine ein, dann wird sie hier geöffnet.</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -2226,6 +2230,10 @@
         <message>
             <source>No disc</source>
             <translation>Keine Disc</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

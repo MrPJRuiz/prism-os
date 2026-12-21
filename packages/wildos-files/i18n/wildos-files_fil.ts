@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>Walang disc sa drive na ito. Maglagay ng isa at bubukas ito rito.</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -2226,6 +2230,10 @@
         <message>
             <source>No disc</source>
             <translation>Walang disc</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>V tem pogonu ni diska. Vstavite disk in odprl se bo tukaj.</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -2232,6 +2236,10 @@
         <message>
             <source>No disc</source>
             <translation>Ni diska</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

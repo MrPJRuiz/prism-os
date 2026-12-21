@@ -133,6 +133,7 @@ install(PROGRAMS data/advanced-protection/scrub_files data/advanced-protection/s
 install(FILES data/org.wildos.files.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 install(FILES data/org.wildos.Files.service data/org.wildos.files.FileManager1.service DESTINATION ${CMAKE_INSTALL_DATADIR}/dbus-1/services)
 install(FILES data/fm-shim-wildos-files.conf DESTINATION lib/systemd/user/fm-shim.service.d RENAME 50-wildos-files.conf)
+install(FILES data/kcmcddbrc DESTINATION /etc/xdg)
 
 # Translations: i18n/<package>_<lang>.ts, compiled to .qm and loaded by
 # WildOS.UI for the language chosen in Settings.

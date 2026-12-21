@@ -56,6 +56,24 @@ const QString loopIface = QStringLiteral("org.freedesktop.UDisks2.Loop");
 const QString filesystemIface = QStringLiteral("org.freedesktop.UDisks2.Filesystem");
 const QString propertiesIface = QStringLiteral("org.freedesktop.DBus.Properties");
 
+// audiocd:/ for the music CD in an optical drive, as KDE's own places
+// open one; empty when there is none or kio-audiocd is missing.
+QUrl audioCdUrl(const QString &driveUdi)
+{
+    if (!KProtocolInfo::isKnownProtocol(QStringLiteral("audiocd"))) {
+        return {};
+    }
+    const auto discs = Solid::Device::listFromType(Solid::DeviceInterface::OpticalDisc, driveUdi);
+    for (const Solid::Device &disc : discs) {
+        auto optical = disc.as<Solid::OpticalDisc>();
+        auto block = disc.as<Solid::Block>();
+        if (optical && block && (optical->availableContent() & Solid::OpticalDisc::Audio)) {
+            return QUrl(QStringLiteral("audiocd:/?device=") + QString::fromLatin1(QUrl::toPercentEncoding(block->device())));
+        }
+    }
+    return {};
+}
+
 QVariant udisksProperty(const QString &object, const QString &iface, const QString &name)
 {
     QDBusMessage get = QDBusMessage::createMethodCall(udisks, object, propertiesIface, QStringLiteral("Get"));
@@ -473,6 +491,19 @@ QList<Drive> Drives::scan() const
         drive.chip = QCoreApplication::translate("Drives", "Removable");
         drive.themeIcon = QIcon::hasThemeIcon(QStringLiteral("drive-optical")) ? QStringLiteral("drive-optical") : QStringLiteral("media-optical");
         drive.lineIcon = QStringLiteral("usb");
+        // A music CD has no file system, so it never comes up with the
+        // discs above and the drive read as empty (#400). File Explorer
+        // shows it as "Audio CD" with a file per song; kio-audiocd does the
+        // same here, so the songs play or copy to Music like any file. The
+        // drive keeps its udi, so Eject still opens the tray.
+        const QUrl audio = audioCdUrl(device.udi());
+        if (!audio.isEmpty()) {
+            drive.kind = QStringLiteral("audiocd");
+            drive.name = QCoreApplication::translate("Drives", "Audio CD");
+            drive.url = audio;
+            drive.mounted = true;
+            drive.themeIcon = QIcon::hasThemeIcon(QStringLiteral("media-optical-audio")) ? QStringLiteral("media-optical-audio") : QStringLiteral("media-optical");
+        }
         drives.append(drive);
     }
 

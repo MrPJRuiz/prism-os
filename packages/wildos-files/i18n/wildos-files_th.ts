@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>ไม่มีแผ่นดิสก์ในไดรฟ์นี้ ใส่แผ่นแล้วแผ่นจะเปิดที่นี่</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -2223,6 +2227,10 @@
         <message>
             <source>No disc</source>
             <translation>ไม่มีแผ่นดิสก์</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>

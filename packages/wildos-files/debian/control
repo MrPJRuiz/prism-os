@@ -42,6 +42,8 @@ Depends:
  fonts-jetbrains-mono,
  kio6,
  kio-admin,
+# Music CDs open in Files as Audio CD, a file per song (#400).
+ kio-audiocd,
  libimage-exiftool-perl,
  ntfs-3g,
  python3,

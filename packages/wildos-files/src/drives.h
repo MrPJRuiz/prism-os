@@ -34,7 +34,8 @@ struct Drive {
     // "cloud" for a cloud drive (udi "cloud:<remote>"), "phone" for a phone
     // or tablet plugged in by USB, which opens at url through KIO's mtp:/ or
     // afc:/, "optical" for a DVD, CD or Blu-ray drive with no readable disc
-    // in it. Empty for everything else.
+    // in it, "audiocd" for a drive with a music CD in it, which opens at url
+    // through kio-audiocd. Empty for everything else.
     QString kind;
 
     // Where opening the drive goes; empty while it is not mounted.
