@@ -2,3 +2,8 @@
 # accounts start on the Wild OS one, as their settings.ini does.
 [org.gnome.desktop.interface]
 gtk-theme='WildOS'
+
+# Match KWin's IAX and the GTK settings.ini defaults for clients such as
+# Chromium that read the desktop preference on Wayland.
+[org.gnome.desktop.wm.preferences]
+button-layout=':minimize,maximize,close'

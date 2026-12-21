@@ -1,3 +1,9 @@
+wildos-branding (0.1.266+prism11) trixie; urgency=medium
+
+  * Match Chromium and GTK window controls to the Prism title bar.
+
+ -- Prism OS <updates@sysvoid.com>  Mon, 21 Dec 2026 17:50:47 +0000
+
 wildos-branding (0.1.266+prism10) trixie; urgency=medium
 
   * Use Automatic for the Prism Idle theme.
