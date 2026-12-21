@@ -1,6 +1,21 @@
 {
   "builds": [
     {
+      "build": 1674,
+      "date": "2026-12-21T11:42:42Z",
+      "source": "ced1765658d7c6652a21951397823cd692ecc5c7",
+      "items": [
+        {
+          "category": "fixed",
+          "text": "On-screen keyboard now opens the Plasma keyboard from Start."
+        },
+        {
+          "category": "fixed",
+          "text": "XTerm and UXTerm now include their default fixed-width fonts."
+        }
+      ]
+    },
+    {
       "build": 1673,
       "date": "2026-12-21T11:13:05Z",
       "source": "0ace5486bd86891ae3a480b7999c0e48f2377671",
