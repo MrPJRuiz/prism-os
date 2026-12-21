@@ -53,9 +53,10 @@ class NamespaceTests(unittest.TestCase):
             (base / "control").write_text("Package: " + old.lower() + "-desktop")
             (base / "catalog.qm").write_bytes(b"x" * (1024**2 - 4) + old.encode("utf-16-be"))
             (base / "guest.exe").write_bytes(old.encode("utf-16-le"))
+            (base / "driver.patch").write_text(", ".join(map(repr, old.lower())))
             (base / "copyright").write_text("Copyright: 2026 " + old)
             with redirect_stderr(StringIO()), redirect_stdout(StringIO()):
-                self.assertEqual(audit["check"](base, False), 5)
+                self.assertEqual(audit["check"](base, False), 6)
 
 
 if __name__ == "__main__":

@@ -9,6 +9,7 @@ import sys
 
 
 LEGACY = re.compile(rb"wild[ _-]?os", re.I)
+CHAR_ARRAY = re.compile(rb"'w'\s*,\s*'i'\s*,\s*'l'\s*,\s*'d'\s*,\s*'o'\s*,\s*'s'", re.I)
 NOTICE = re.compile(rb"copyright|^Bug: https://github\.com/wildorigins/[^ /]+/issues/\d+$", re.I)
 VIRTUAL = {"dev", "proc", "sys", "run", "tmp"}
 
@@ -16,6 +17,8 @@ VIRTUAL = {"dev", "proc", "sys", "run", "tmp"}
 def stale(data):
     # Qt and Windows also store UTF-16 literals. Check both byte orders.
     lower = data.lower()
+    if b"'w'" in lower and CHAR_ARRAY.search(data):
+        return True
     if b"wild" not in lower and b"w\0i\0l\0d" not in lower:
         return False
     if b"\0" in data:

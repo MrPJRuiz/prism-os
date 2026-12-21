@@ -176,7 +176,7 @@
 + * kept on disk so the first open after a restart needs no empty sensor.
 + * Keyed by the same sensor identity as the preprocessing state. */
 +#define GOODIX_KEPT_PREFIX "goodix53x5-kept-"
-+static const guint8 goodix_kept_magic[16] = { 'w', 'i', 'l', 'd', 'o', 's', '-', 'k', 'e', 'p', 't', '-', 'v', '1', 0, 0 };
++static const guint8 goodix_kept_magic[16] = "prismos-kept-v1";
 +#define GOODIX_KEPT_SIZE (sizeof (goodix_kept_magic) + GOODIX_SENSOR_PIXELS * sizeof (guint16) +                           3 * GOODIX_FDT_BASE_LEN + GOODIX_PROFILE9_FDT_AREA_COUNT * sizeof (guint16) + 1)
 +
 +void
