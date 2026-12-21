@@ -66,6 +66,8 @@ public:
     Q_INVOKABLE QString nameOf(const QString &id) const;
     Q_INVOKABLE QString iconOf(const QString &id) const;
     Q_INVOKABLE bool isWindowsApp(const QString &id) const;
+    Q_INVOKABLE bool isProtonApp(const QString &id) const;
+    Q_INVOKABLE bool canRemoveProtonData(const QString &id) const;
     Q_INVOKABLE bool canUninstall(const QString &id) const;
 
 Q_SIGNALS:
@@ -105,6 +107,7 @@ private:
         bool homeApp = false;
         // Runs in Windows mode: Windows itself uninstalls it.
         bool windowsApp = false;
+        bool protonApp = false;
         // When it was installed or last updated, where that can be told.
         QDateTime changed;
         QStringList files;

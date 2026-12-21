@@ -1,3 +1,9 @@
+wildos-appbridge (0.1.14+prism6) trixie; urgency=medium
+
+  * Publish desktop and menu launchers and isolate new Proton installers.
+
+ -- Prism OS <updates@sysvoid.com>  Mon, 21 Dec 2026 16:04:41 +0000
+
 wildos-appbridge (0.1.14+prism5) trixie; urgency=medium
 
   * Use Chromium for web app shortcuts.

@@ -371,7 +371,13 @@ void AppsModel::reload()
         // put there by the app's own installer. Windows mode writes its
         // apps' launchers there too.
         const QString entry = QFileInfo(service->entryPath()).canonicalFilePath();
-        if (id.startsWith(QLatin1String("wildos-winmode-")) && service->property<QString>(QStringLiteral("X-WildOS-Engine")) == QLatin1String("windows-mode")) {
+        static const QRegularExpression protonId(QStringLiteral("^prism-proton-[0-9a-f]{24}-[0-9a-f]{16}$"));
+        if (protonId.match(id).hasMatch()
+            && entry == QStandardPaths::writableLocation(QStandardPaths::ApplicationsLocation) + QLatin1Char('/') + id + QStringLiteral(".desktop")
+            && service->exec().startsWith(QStringLiteral("/usr/libexec/wildos/open-with-proton --installed "))) {
+            app.protonApp = true;
+            app.protectedApp = false;
+        } else if (id.startsWith(QLatin1String("wildos-winmode-")) && service->property<QString>(QStringLiteral("X-WildOS-Engine")) == QLatin1String("windows-mode")) {
             app.windowsApp = true;
             app.protectedApp = false;
         } else if (app.flatpak.isEmpty() && app.package.isEmpty() && !service->property<QString>(QStringLiteral("X-WildOS-AppImage")).isEmpty()
@@ -531,7 +537,7 @@ QStringList AppsModel::copiesOf(const QString &id) const
         if (app.id != id && app.id + QStringLiteral(".desktop") != id) {
             continue;
         }
-        if (app.protectedApp || app.homeApp || app.windowsApp) {
+        if (app.protectedApp || app.homeApp || app.windowsApp || app.protonApp) {
             break;
         }
         if (app.flatpakUser) {
@@ -546,6 +552,21 @@ QStringList AppsModel::copiesOf(const QString &id) const
         break;
     }
     return copies;
+}
+
+bool AppsModel::isProtonApp(const QString &id) const
+{
+    return std::any_of(m_all.cbegin(), m_all.cend(), [&id](const App &app) { return app.id == id && app.protonApp; });
+}
+
+bool AppsModel::canRemoveProtonData(const QString &id) const
+{
+    if (!isProtonApp(id))
+        return false;
+    const QString key = id.section(QLatin1Char('-'), 2, 2);
+    const QDir apps(QStandardPaths::writableLocation(QStandardPaths::ApplicationsLocation));
+    return QFileInfo::exists(homePath() + QStringLiteral("/.local/share/wildos-proton/programs/") + key + QStringLiteral("/.prism-installer"))
+        && apps.entryList({QStringLiteral("prism-proton-%1-*.desktop").arg(key)}, QDir::Files).size() == 1;
 }
 
 bool AppsModel::isWindowsApp(const QString &id) const
@@ -650,6 +671,7 @@ QVariant AppsModel::data(const QModelIndex &index, int role) const
     case IdRole:
         return app.id;
     case SourceRole:
+        if (app.protonApp) return QStringLiteral("proton");
         return app.windowsApp ? QStringLiteral("windows") : app.homeApp ? QStringLiteral("home") : app.flatpak.isEmpty() ? QStringLiteral("system") : QStringLiteral("store");
     case PackageRole:
         return app.flatpak.isEmpty() ? app.package : app.flatpak;
@@ -689,6 +711,22 @@ void AppsModel::uninstall(const QString &id, bool withData, const QStringList &c
     m_busyId = id;
     Q_EMIT busyChanged();
 
+    if (app.protonApp) {
+        auto *process = new QProcess(this);
+        connect(process, &QProcess::finished, this, [this, process, app](int code, QProcess::ExitStatus status) {
+            process->deleteLater();
+            finishUninstall(app, status == QProcess::NormalExit && code == 0, QString::fromUtf8(process->readAllStandardError()).trimmed());
+        });
+        connect(process, &QProcess::errorOccurred, this, [this, process, app](QProcess::ProcessError error) {
+            if (error == QProcess::FailedToStart) {
+                process->deleteLater();
+                finishUninstall(app, false, tr("Could not start the Proton uninstaller."));
+            }
+        });
+        process->start(QStringLiteral("/usr/libexec/wildos/open-with-proton"),
+                       {withData ? QStringLiteral("--remove-prefix") : QStringLiteral("--uninstall"), app.id});
+        return;
+    }
     if (app.windowsApp) {
         uninstallWindowsApp(app);
         return;

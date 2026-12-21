@@ -1,6 +1,7 @@
 #!/usr/bin/python3 -I
 """Run a local Windows executable in its own folder with Prism OS Proton."""
 import base64
+import fcntl
 import hashlib
 import os
 from pathlib import Path
@@ -58,49 +59,104 @@ def shortcuts(data):
                 yield link, desktop
 
 
-def publish(data, link, desktop):
-    name = link.stem.strip()
-    if not name.isprintable() or not name or chr(92) in name or re.search(r"unins|remove|repair|setup", name, re.I):
+def applications():
+    return Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share") / "applications"
+
+
+def desktop_dir():
+    try:
+        dest = Path(subprocess.check_output(["xdg-user-dir", "DESKTOP"], text=True, timeout=3).strip())
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if dest.is_absolute() and dest.resolve() != Path.home().resolve() and dest.is_dir():
+        return dest
+
+
+def launcher_id(data, relative):
+    slot = hashlib.sha256(os.fsencode(relative)).hexdigest()[:16]
+    return f"prism-proton-{data.name}-{slot}"
+
+
+def publish(data, name, exe):
+    name = name.strip()
+    if not name.isprintable() or not name or "/" in name or chr(92) in name or re.search(r"unins|remove|repair|setup", name, re.I):
         return
-    exe = link_program(data, link)
-    if not exe or re.search(r"unins|setup", exe.name, re.I):
+    if not exe or re.search(r"unins|setup|crashreport|updater", exe.name, re.I):
         return
     relative = exe.relative_to(data / "pfx/drive_c")
     token = base64.urlsafe_b64encode(os.fsencode(relative)).decode("ascii").rstrip("=")
-    folder = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share") / "applications"
-    slot = hashlib.sha256(os.fsencode(relative)).hexdigest()[:16]
-    filename = f"prism-proton-{data.name}-{slot}.desktop"
-    if desktop:
-        dest = subprocess.check_output(["xdg-user-dir", "DESKTOP"], text=True, timeout=3).strip()
-        folder = Path(dest)
-        if not folder.is_absolute() or folder == Path.home() or not folder.is_dir():
-            return
-        filename = name + ".desktop"
+    folder = applications()
+    ident = launcher_id(data, relative)
     folder.mkdir(parents=True, exist_ok=True)
-    entry = folder / filename
-    if entry.exists():
-        return
-    icon = subprocess.run(["/usr/bin/wildos-appbridge", "--shortcut-icon", exe],
-                          capture_output=True, text=True, timeout=5).stdout.strip()
+    entry = folder / (ident + ".desktop")
+    command = f"Exec=/usr/libexec/wildos/open-with-proton --installed {data.name} {token}"
+    # Desktop Exec contains only a fixed helper and opaque safe tokens.
+    icon = ""
+    try:
+        icon = subprocess.run(["/usr/bin/wildos-appbridge", "--shortcut-icon", exe],
+                              capture_output=True, text=True, timeout=5).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        pass
     if not icon.startswith("/") or not icon.isprintable():
         icon = "wildos-windows-app"
-    # Desktop Exec contains only a fixed helper and opaque safe tokens.
-    with entry.open("x") as out:
-        out.write(f"[Desktop Entry]\nType=Application\nName={name}\n"
-                  f"Exec=/usr/libexec/wildos/open-with-proton --installed {data.name} {token}\n"
-                  f"Icon={icon}\nTerminal=false\nCategories=Game;\n")
-        if desktop:
-            os.fchmod(out.fileno(), 0o700)
+    text = (f"[Desktop Entry]\nType=Application\nName={name}\n{command}\n"
+            f"Icon={icon}\nTerminal=false\nCategories=Game;\nX-Prism-Proton={ident}\n")
+    if not entry.exists():
+        with entry.open("x") as out:
+            out.write(text)
+    desktop = desktop_dir()
+    if desktop:
+        target = desktop / (name + ".desktop")
+        if target.exists():
+            if target.is_file() and not target.is_symlink() and command in target.read_text(errors="replace").splitlines():
+                return
+            target = desktop / (name + " (Proton).desktop")
+        if not target.exists():
+            with target.open("x") as out:
+                out.write(text)
+                os.fchmod(out.fileno(), 0o700)
+
+
+def installed_launchers(data):
+    # Many launchers suppress Wine shortcuts, or write a link with Windows
+    # arguments. Prefer the stable top-level launcher over versioned helpers.
+    drive = data / "pfx/drive_c"
+    for base in ("Program Files (x86)", "Program Files"):
+        root = drive / base
+        if not root.is_dir() or root.resolve() != root:
+            continue
+        for folder in root.iterdir():
+            if not folder.is_dir() or folder.is_symlink():
+                continue
+            for stem in (folder.name + " Launcher", folder.name + "Launcher", folder.name):
+                path = folder / (stem + ".exe")
+                if path.is_file() and path.resolve() == path:
+                    yield local_program(data, path.relative_to(drive))
+                    break
 
 
 def sync_links(data, seen):
     try:
+        launchers = {exe.parent: exe for exe in installed_launchers(data)}
+        for folder, exe in launchers.items():
+            if exe not in seen:
+                try:
+                    publish(data, folder.name, exe)
+                    seen.add(exe)
+                except (OSError, ValueError, subprocess.SubprocessError) as error:
+                    print(error, file=sys.stderr)
         for link, desktop in shortcuts(data):
             if link in seen:
                 continue
             try:
-                publish(data, link, desktop)
-                seen.add(link)
+                exe = link_program(data, link)
+                if exe and exe.stem.casefold() == exe.parent.name.casefold():
+                    exe = launchers.get(exe.parent, exe)
+                if exe and exe not in seen:
+                    publish(data, link.stem, exe)
+                    seen.add(exe)
+                if exe:
+                    seen.add(link)
             except (OSError, ValueError, subprocess.SubprocessError) as error:
                 print(error, file=sys.stderr)
     except (OSError, RuntimeError) as error:
@@ -165,12 +221,94 @@ def refresh_display(fd, exe, process):
 
 def fail(message):
     print(message, file=sys.stderr)
-    subprocess.run(["/usr/bin/notify-send", "Prism OS Proton", message], check=False)
+    if Path("/usr/bin/notify-send").is_file():
+        subprocess.run(["/usr/bin/notify-send", "Prism OS Proton", message], check=False)
     return 1
 
 
-def main(exe, installed=None):
-    if not exe.is_absolute() or exe.suffix.lower() != ".exe" or not exe.is_file():
+def program_dir(exe):
+    # Keep portable programs with their sibling tools. Installers in the
+    # same Downloads directory must not share one removable environment.
+    setup = re.search(r"setup|install|bootstrap|launcher", exe.stem, re.I)
+    source = exe if setup else exe.parent
+    key = hashlib.sha256(os.fsencode(source.resolve())).hexdigest()[:24]
+    data = PROGRAMS / key
+    if setup and not data.exists():
+        data.mkdir(mode=0o700, parents=True)
+        (data / ".prism-installer").touch(mode=0o600, exist_ok=False)
+    return data
+
+
+def lock_program(data, exclusive=False):
+    if data.parent != PROGRAMS or data.resolve() != data:
+        raise ValueError("Invalid program directory")
+    fd = os.open(data, os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_NB | (fcntl.LOCK_EX if exclusive else fcntl.LOCK_SH))
+    except OSError:
+        os.close(fd)
+        raise
+    return fd
+
+
+def uninstall(ident, remove_prefix=False):
+    match = re.fullmatch(r"prism-proton-([a-f0-9]{24})-[a-f0-9]{16}", ident)
+    if not match:
+        raise ValueError
+    data = PROGRAMS / match[1]
+    entry = applications() / (ident + ".desktop")
+    if not entry.is_file() or entry.is_symlink():
+        raise ValueError
+    command = next((line for line in entry.read_text().splitlines() if line.startswith("Exec=")), "")
+    prefix = f"Exec=/usr/libexec/wildos/open-with-proton --installed {data.name} "
+    token = command.removeprefix(prefix)
+    if not re.fullmatch("[a-zA-Z0-9_-]+", token):
+        raise ValueError
+    relative = Path(os.fsdecode(base64.urlsafe_b64decode(token + "===")))
+    if (launcher_id(data, relative) != ident or relative.is_absolute() or ".." in relative.parts
+            or relative.suffix.lower() != ".exe"):
+        raise ValueError
+    try:
+        fd = lock_program(data, True)
+    except BlockingIOError:
+        print("Close the app, its tray icon and any running games first.", file=sys.stderr)
+        return 1
+    try:
+        desktop = desktop_dir()
+        copies = []
+        if desktop:
+            for path in desktop.glob("*.desktop"):
+                if (not path.is_symlink() and path.is_file() and path.stat().st_size < 65536
+                        and command in path.read_text(errors="replace").splitlines()):
+                    copies.append(path)
+        others = any(p != entry for p in applications().glob(f"prism-proton-{data.name}-*.desktop"))
+        if remove_prefix:
+            if not (data / ".prism-installer").is_file() or others:
+                print("This installation may be shared. Use the Windows uninstaller instead.", file=sys.stderr)
+                return 1
+            # gio moves the directory itself to the user's trash, without
+            # traversing Wine drive mappings or following them into home.
+            if subprocess.run(["gio", "trash", str(data)]).returncode:
+                print("Could not move the Proton installation to the Recycle Bin.", file=sys.stderr)
+                return 1
+        else:
+            # Legacy prefixes were shared by all installers in a directory.
+            # Let Wine remove a single app. Never trash the whole prefix.
+            if (data / "pfx/drive_c" / relative).exists():
+                if main(None, data, locked=True) or (data / "pfx/drive_c" / relative).exists():
+                    print("The app is still installed. Select it in the Windows uninstaller and finish removal.", file=sys.stderr)
+                    return 1
+        for path in copies + [entry]:
+            if (not path.is_symlink() and path.is_file()
+                    and command in path.read_text(errors="replace").splitlines()):
+                path.unlink(missing_ok=True)
+        return 0
+    finally:
+        os.close(fd)
+
+
+def main(exe, installed=None, locked=False):
+    if exe is not None and (not exe.is_absolute() or exe.suffix.lower() != ".exe" or not exe.is_file()):
         return fail("Choose a local Windows .exe file.")
     home = Path.home()
     for steam in (home / ".local/share/Steam", home / ".steam/debian-installation", home / ".steam/steam"):
@@ -179,6 +317,12 @@ def main(exe, installed=None):
             break
     else:
         return fail("Install Prism OS Proton in Settings → Gaming → Steam and games first.")
+    if exe is None:
+        # Use GE's own uninstaller. The system32 copy in the prefix can
+        # be a symlink, and installer-controlled files are not trusted.
+        exe = tool / "ge/files/lib/wine/x86_64-windows/uninstaller.exe"
+        if not exe.is_file():
+            return fail("This Proton installation is missing the Windows uninstaller.")
     manifest = tool / "ge/toolmanifest.vdf"
     if not manifest.is_file():
         return fail("The Proton installation is incomplete. Check for updates in Settings.")
@@ -188,9 +332,17 @@ def main(exe, installed=None):
         return fail("This Proton version needs a different Steam runtime. Try opening the program through Steam.")
     if not runtime.is_file():
         return fail("This version needs a compatible Steam Linux Runtime. Install Steam Linux Runtime 4 in Steam for GE-Proton 11.")
-    key = hashlib.sha256(os.fsencode(exe.parent.resolve())).hexdigest()[:24]
-    data = installed or PROGRAMS / key
+    data = installed or program_dir(exe)
     data.mkdir(mode=0o700, parents=True, exist_ok=True)
+    lock = None if locked else lock_program(data)
+    try:
+        return launch(exe, data, installed, steam, tool, runtime)
+    finally:
+        if lock is not None:
+            os.close(lock)
+
+
+def launch(exe, data, installed, steam, tool, runtime):
     seen = {link for link, _ in shortcuts(data)} if not installed else set()
     env = dict(os.environ, STEAM_COMPAT_DATA_PATH=str(data),
                STEAM_COMPAT_CLIENT_INSTALL_PATH=str(steam.resolve()),
@@ -236,6 +388,8 @@ if __name__ == "__main__":
     try:
         if len(sys.argv) == 2:
             sys.exit(main(Path(sys.argv[1])))
+        if len(sys.argv) == 3 and sys.argv[1] in ("--uninstall", "--remove-prefix"):
+            sys.exit(uninstall(sys.argv[2], sys.argv[1] == "--remove-prefix"))
         if len(sys.argv) in (3, 4) and re.fullmatch("[0-9a-f]{24}", sys.argv[2]):
             data = PROGRAMS / sys.argv[2]
             if sys.argv[1] == "--sync" and len(sys.argv) == 3:

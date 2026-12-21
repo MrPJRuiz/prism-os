@@ -48,6 +48,8 @@ PageScroll {
         confirm.files = apps.homeFiles(id);
         confirm.data = apps.homeData(id);
         confirm.windows = apps.isWindowsApp(id);
+        confirm.proton = apps.isProtonApp(id);
+        confirm.privateInstall = apps.canRemoveProtonData(id);
         confirm.withData = false;
         confirm.copies = apps.copiesOf(id);
         confirm.picked = confirm.copies.slice();
@@ -138,7 +140,7 @@ PageScroll {
                     themeIcon: appIcon.length > 0 ? appIcon : "application-x-executable"
                     status: apps.sort === "date" && Format.isValid(lastChanged) ? Format.dayTitle(lastChanged) : ""
                     title: name
-                    description: canUninstall && apps.copiesOf(appId).length > 1 ? qsTr("Installed more than once") : source === "store" ? qsTr("From the Store") : source === "home" ? qsTr("Installed in your home folder") : source === "windows" ? qsTr("Runs in Windows mode") : canUninstall ? qsTr("Installed app") : qsTr("Part of Prism OS")
+                    description: source === "proton" ? qsTr("Runs with Prism OS Proton") : canUninstall && apps.copiesOf(appId).length > 1 ? qsTr("Installed more than once") : source === "store" ? qsTr("From the Store") : source === "home" ? qsTr("Installed in your home folder") : source === "windows" ? qsTr("Runs in Windows mode") : canUninstall ? qsTr("Installed app") : qsTr("Part of Prism OS")
 
                     UI.Button {
                         anchors.verticalCenter: parent.verticalCenter
@@ -161,6 +163,8 @@ PageScroll {
         property var data: []
         property bool withData: false
         property bool windows: false
+        property bool proton: false
+        property bool privateInstall: false
         readonly property bool home: files.length > 0
         // An app on this PC more than once, as the Wild OS version and a
         // Flathub one sharing a launcher: which copies go. All are ticked
@@ -178,7 +182,10 @@ PageScroll {
         }
 
         title: qsTr("Uninstall %1?").arg(appName)
-        text: windows
+        text: proton
+              ? (withData ? qsTr("Prism will move the entire Proton installation for %1 to the Recycle Bin, including any games, saves and settings inside it.").arg(appName)
+                          : qsTr("Close %1 and its games first. Select %1 in the Windows uninstaller and follow the prompts. Prism removes its shortcuts when removal finishes.").arg(appName))
+              : windows
               ? qsTr("Windows uninstalls %1. If it has an uninstaller of its own, that opens in a window to finish. If it came as part of a bigger program, like Word in Microsoft 365, the whole program goes. Files you saved in your folders stay.").arg(appName)
               : home
               ? qsTr("%1 installed itself in your home folder. These go to the Recycle Bin, so you can put them back:").arg(appName)
@@ -210,8 +217,8 @@ PageScroll {
         }
 
         UI.CheckBox {
-            visible: confirm.home && confirm.data.length > 0
-            text: qsTr("Also remove its settings and data")
+            visible: confirm.privateInstall || (confirm.home && confirm.data.length > 0)
+            text: confirm.proton ? qsTr("Remove the entire installation and its data instead") : qsTr("Also remove its settings and data")
             checked: confirm.withData
             onToggled: confirm.withData = checked
         }
