@@ -11,7 +11,7 @@ After=network.target wildos-setup-boot.service
 Type=simple
 ExecStart=/usr/libexec/wildos/prism-first-eac
 Restart=on-failure
-RestartSec=2min
+RestartSec=30s
 
 [Install]
 WantedBy=multi-user.target

@@ -558,10 +558,13 @@ def first_login(system="/etc/wildos", launcher="/usr/bin/steam"):
             restricted = f.read().strip() in ("strict", "maximum")
     except FileNotFoundError:
         restricted = False
-    if restricted or not os.path.exists(os.path.join(system, "32bit")) or not os.access(launcher, os.X_OK):
+    if restricted or not os.path.exists(os.path.join(system, "32bit")):
         os.unlink(pending)
         return 0
+    if not os.access(launcher, os.X_OK):
+        return 75
 
+    print("Setting up Prism OS Proton", flush=True)
     steam_shortcut()
     # Valve expands its bootstrap here on first launch. Register the tool
     # without starting the client or needing a signed-in Steam account.
@@ -583,6 +586,7 @@ def first_login(system="/etc/wildos", launcher="/usr/bin/steam"):
         pass
     if apply(False) != 0:
         return 75
+    print("Prism OS Proton ready", flush=True)
     os.unlink(pending)
     notify_setup("Steam and Prism OS Proton are ready. Open Steam to sign in.")
     return 0

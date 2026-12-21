@@ -1,0 +1,14 @@
+[Unit]
+Description=Show Prism OS gaming setup progress
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionPathExists=%h/.config/prism-proton-pending
+ConditionPathExists=/etc/wildos/32bit
+ConditionUser=!wildos-setup
+ConditionPathExists=!/run/live/medium
+ConditionPathExists=!/run/initramfs/live
+ConditionKernelCommandLine=!boot=live
+ConditionKernelCommandLine=!rd.live.image
+
+[Service]
+ExecStart=/usr/libexec/wildos/prism-gaming-progress

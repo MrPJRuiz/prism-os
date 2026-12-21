@@ -1,6 +1,9 @@
 data/wildos-proton usr/bin
 data/prism-first-steam usr/libexec/wildos
 data/prism-first-eac usr/libexec/wildos
+data/prism-gaming-progress usr/libexec/wildos
+data/gaming-icons/*.svg usr/share/wildos-proton/gaming-icons
+data/prism-gaming-progress.service usr/lib/systemd/user
 data/game-idle usr/libexec/wildos
 data/game-focus.js usr/share/wildos-proton
 data/settings-windows-drives usr/libexec/wildos

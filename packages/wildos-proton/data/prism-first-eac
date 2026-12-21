@@ -22,8 +22,19 @@ uid=$(awk -F: '
     $1 in admin && $3 >= 1000 && $3 < 60000 { print $3; exit }
 ' /etc/group /etc/passwd)
 test -n "$uid" || exit 75
-PKEXEC_UID="$uid" /usr/libexec/wildos/settings-game-ready anticheat || exit 75
+echo "Applying Easy Anti-Cheat for UID $uid"
+if ! result=$(PKEXEC_UID="$uid" /usr/libexec/wildos/settings-game-ready anticheat); then
+    echo "$result"
+    # Only a failed Epic download permits the bundled installers to proceed.
+    # Keep the persistent marker so systemd retries even after a reboot.
+    if test -f /usr/share/prism-offline/apt.conf && echo "$result" | grep -qx 'failed service 6'; then
+        touch /run/prism-eac-deferred
+        echo "Easy Anti-Cheat download deferred"
+    fi
+    exit 75
+fi
 test -x /usr/local/bin/easyanticheat_eos &&
     test -f /usr/lib/systemd/system/easyanticheat_eos.socket &&
     test -e "/var/lib/easyanticheat_eos/authorizedusers/$uid" || exit 75
+echo "Easy Anti-Cheat ready"
 rm -f "$pending"

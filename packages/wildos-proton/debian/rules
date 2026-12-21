@@ -30,6 +30,7 @@ override_dh_auto_clean:
 
 # Windows checkouts lose the executable bit; these must run.
 execute_after_dh_fixperms:
+	chmod 0755 debian/wildos-proton/usr/libexec/wildos/prism-gaming-progress
 	chmod 0755 debian/wildos-proton/usr/libexec/wildos/prism-first-steam
 	chmod 0755 debian/wildos-proton/usr/libexec/wildos/prism-first-eac
 	chmod 0755 debian/wildos-proton/usr/libexec/wildos/game-idle

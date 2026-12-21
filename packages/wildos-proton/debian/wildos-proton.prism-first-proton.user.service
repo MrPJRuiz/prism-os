@@ -6,12 +6,13 @@ ConditionPathExists=!/run/initramfs/live
 ConditionKernelCommandLine=!boot=live
 ConditionKernelCommandLine=!rd.live.image
 ConditionUser=!wildos-setup
-After=graphical-session.target wildos-proton.service
+Wants=prism-gaming-progress.service
+After=graphical-session.target wildos-proton.service prism-gaming-progress.service
 PartOf=graphical-session.target
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/wildos-proton first-login
+ExecStart=/bin/sh -c 'while test -e /etc/wildos/prism-steam-pending; do sleep 2; done; exec /usr/bin/wildos-proton first-login'
 Restart=on-failure
 RestartSec=1min
 Nice=10
