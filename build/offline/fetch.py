@@ -13,6 +13,7 @@ drivers = packages / "wildos-settings/data"
 channel = runpy.run_path(str(drivers / "nvidia_channel.py"))
 version, base, binary, source = channel["RELEASES"]["latest"]
 target = Path(sys.argv[1])
+(target / "nvidia").mkdir(parents=True, exist_ok=True)
 pin = json.loads((packages / "wildos-proton/data/pinned.json").read_text())
 jobs = [
     (pin["file"], pin["url"], pin["sha512"]),
