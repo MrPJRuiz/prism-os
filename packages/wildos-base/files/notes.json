@@ -1,6 +1,21 @@
 {
   "builds": [
     {
+      "build": 1673,
+      "date": "2026-12-21T11:13:05Z",
+      "source": "0ace5486bd86891ae3a480b7999c0e48f2377671",
+      "items": [
+        {
+          "category": "fixed",
+          "text": "Settings and Welcome now launch with the matching Prism libraries."
+        },
+        {
+          "category": "fixed",
+          "text": "Task View now shows overlapping windows beside the Start logo."
+        }
+      ]
+    },
+    {
       "build": 1672,
       "date": "2026-12-21T10:58:07Z",
       "source": "d4938b94fade800a1b784d3b5ab180766dd6492e",
