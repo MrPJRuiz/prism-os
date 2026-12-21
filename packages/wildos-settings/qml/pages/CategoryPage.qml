@@ -38,6 +38,7 @@ PageScroll {
     }
 
     UI.Card {
+        clipContent: GraphicsInfo.api !== GraphicsInfo.Software
         Layout.fillWidth: true
 
         Column {

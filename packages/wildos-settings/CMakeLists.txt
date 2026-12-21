@@ -103,6 +103,7 @@ qt_add_qml_module(wildos-settings
         src/protectprint.cpp src/protectprint.h
         src/printdialog.cpp src/printdialog.h
         src/display.cpp src/display.h
+        src/hardwaretools.cpp src/hardwaretools.h
         src/monitorcontrol.cpp src/monitorcontrol.h
         src/filesearch.cpp src/filesearch.h
         src/activityhistory.cpp src/activityhistory.h
@@ -139,6 +140,7 @@ qt_add_resources(wildos-settings "fluent"
     FILES data/fluent/fingerprint_48_regular.svg
 )
 
+qt_add_resources(wildos-settings "hardware" PREFIX "/hardware" BASE data FILES data/hardware_tools.py)
 target_link_libraries(wildos-settings PRIVATE
     Qt6::Widgets Qt6::DBus Qt6::Network Qt6::Qml Qt6::Quick Qt6::QuickControls2 Qt6::PrintSupport
     KF6::KCMUtils KF6::KCMUtilsQuick KF6::ConfigCore KF6::CoreAddons KF6::Service KF6::I18n KF6::ColorScheme KF6::SonnetCore

@@ -6,9 +6,7 @@ import WildOS.Settings
 // Every page Settings can show, under the names Windows 11 uses. A page is
 // either a Wild OS page ("component"), a KDE module shown inside the window
 // ("kcm") or a KDE module that is still built from widgets and opens in a
-// window of its own ("window"). KDE-only modules such as Plasma Search,
-// User Feedback or Desktop Effects are deliberately absent, so neither the
-// navigation nor search can reach them.
+// window of its own ("window"). Only registered modules appear in search.
 //
 // Keywords are what people type, not what the page calls things: Windows'
 // names ("control panel", "night light", "default apps"), both spellings
@@ -21,6 +19,16 @@ QtObject {
         "windowsapps", "accounts", "time", "gaming", "accessibility", "privacy", "update"]
 
     readonly property var all: ({
+        "gamingtools": { title: QT_TR_NOOP("Game profiles and readiness"), parent: "gaming", icon: "games", component: "GamingToolsPage",
+            description: QT_TR_NOOP("Steam launch options, Proton, shader cache, HDR and controller tests"), keywords: "steam launch options, proton, shader cache, hdr and controller tests" },
+        "networktools": { title: QT_TR_NOOP("Adapter and speed tests"), parent: "network", icon: "globe", component: "NetworkToolsPage",
+            description: QT_TR_NOOP("Link speed, Wake on LAN, Wi-Fi power saving and download test"), keywords: "link speed, wake on lan, wi-fi power saving and download test" },
+        "storagetools": { title: QT_TR_NOOP("Drive health and maintenance"), parent: "storage", icon: "storage", component: "StorageToolsPage",
+            description: QT_TR_NOOP("SMART, NVMe wear, temperature, TRIM, firmware and write speed"), keywords: "smart, nvme wear, temperature, trim, firmware and write speed" },
+        "powertools": { title: QT_TR_NOOP("Performance and cooling"), parent: "power", icon: "battery", component: "PowerToolsPage",
+            description: QT_TR_NOOP("CPU and GPU sensors, fans, charging limits and game performance"), keywords: "cpu and gpu sensors, fans, charging limits and game performance" },
+        "desktoptools": { title: QT_TR_NOOP("Window rules and effects"), parent: "multitasking", icon: "multitasking", component: "DesktopToolsPage",
+            description: QT_TR_NOOP("Animations, desktop effects and always on top"), keywords: "animations, desktop effects and always on top" },
         "home": { title: QT_TR_NOOP("Home"), icon: "home", component: "HomePage",
             keywords: "start overview recommended welcome control panel all settings" },
 
@@ -239,7 +247,7 @@ QtObject {
         // controllers under Bluetooth and devices, Steam in Privacy and
         // security, Power under System).
         "gaming": { title: QT_TR_NOOP("Gaming"), icon: "games", component: "CategoryPage",
-            children: ["steamgames", "graphicsdriver", "gamecontrollers", "power", "anticheat"],
+            children: ["gamingtools", "steamgames", "graphicsdriver", "gamecontrollers", "power", "anticheat"],
             keywords: "gaming games game steam play gamer gamemode game mode performance fps gamescope upscale fsr" },
         "steamgames": { title: QT_TR_NOOP("Steam and games"), parent: "gaming", icon: "games", component: "SteamGamesPage",
             description: QT_TR_NOOP("Steam, Windows games, GameMode and the performance overlay"),

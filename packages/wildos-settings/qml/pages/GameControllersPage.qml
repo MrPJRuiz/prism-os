@@ -36,6 +36,19 @@ PageScroll {
 
     XboxAdapterCard {}
 
+    UI.Card {
+        Layout.fillWidth: true
+        clipContent: false
+        visible: page.controllers.length > 0 && KcmHost.available("kcm_gamecontroller")
+        UI.SettingRow {
+            width: parent.width
+            title: qsTr("Controller settings")
+            description: qsTr("Inspect axes and calibration options for supported controllers")
+            external: true
+            onClicked: KcmHost.openWindow("kcm_gamecontroller", title)
+        }
+    }
+
     StatusCard {
         visible: page.controllers.length === 0
         iconName: "games"

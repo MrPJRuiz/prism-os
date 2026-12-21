@@ -15,6 +15,8 @@ PageScroll {
     // Steam may have been installed since Settings last looked.
     Component.onCompleted: Compat32.refresh()
 
+    ToolLink { destination: "gamingtools" }
+
     SteamGamingSection {
         title: qsTr("Steam and 32-bit games")
     }

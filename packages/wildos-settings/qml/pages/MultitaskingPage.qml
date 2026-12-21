@@ -14,6 +14,8 @@ PageScroll {
 
     Component.onCompleted: System.readTaskbarDesktops()
 
+    ToolLink { destination: "desktoptools" }
+
     UI.Card {
         Layout.fillWidth: true
 

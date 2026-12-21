@@ -53,6 +53,7 @@ PageScroll {
             : qsTr("Turn on Wi-Fi to see networks nearby.")
     }
 
+    ToolLink { destination: "networktools" }
     WifiDriverCard {}
 
     UI.Card {

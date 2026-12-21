@@ -82,6 +82,8 @@ PageScroll {
             description: qsTr("Kept free by the drive so the system can still start when it is full") }
     })
 
+    ToolLink { destination: "storagetools"; visible: page.categoryKey.length === 0 }
+
     // The system drive or an opened drive, with its breakdown.
     ColumnLayout {
         Layout.fillWidth: true

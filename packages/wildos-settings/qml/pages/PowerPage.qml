@@ -155,6 +155,8 @@ PageScroll {
         }
     }
 
+    ToolLink { destination: "powertools" }
+
     UI.Card {
         Layout.fillWidth: true
         visible: System.powerProfiles.length > 0
