@@ -50,6 +50,8 @@ private:
     static bool counts(const KWin::Window *window);
     static bool restoringPreviousLogout();
 
+    static void forgetNeverRestored();
+
     void checkRestoreDone();
     void ready();
     void schedule();
