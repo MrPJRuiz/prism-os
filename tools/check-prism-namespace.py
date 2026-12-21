@@ -9,7 +9,7 @@ import sys
 
 
 LEGACY = re.compile(rb"wild[ _-]?os", re.I)
-NOTICE = re.compile(rb"copyright|github\.com/wildorigins/|wildorigins/[^ ]+#\d+", re.I)
+NOTICE = re.compile(rb"copyright|^Bug: https://github\.com/wildorigins/[^ /]+/issues/\d+$", re.I)
 VIRTUAL = {"dev", "proc", "sys", "run", "tmp"}
 
 

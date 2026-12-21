@@ -5,7 +5,7 @@ Chromium before version 152 draws a Wayland window wrongly when the display
 scale is below 1: it renders the right number of pixels but then tells the
 compositor the window is that many points across, so at 75% the picture
 fills only the top-left three quarters of the window and clicks land in the
-wrong place (wildorigins/wildos#188). VS Code, VSCodium and most other
+wrong place (upstream issue #188). VS Code, VSCodium and most other
 Electron apps still ship such a Chromium.
 
 Started with --disable-features=WaylandFractionalScaleV1 those apps draw at

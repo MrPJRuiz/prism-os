@@ -3,7 +3,7 @@ import PrismOS.UI as UI
 
 // A small mark after an app's name saying where it runs, so a Windows app
 // and a Linux app with the same name can be told apart in search and All
-// apps (wildorigins/wildos#227). Ordinary apps have no source and no mark.
+// apps (upstream issue #227). Ordinary apps have no source and no mark.
 // Each source has a glyph on a 12px grid and a word that screen readers
 // say after the name.
 UI.Glyph {
