@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QObject>
+#include <QUrl>
 #include <QVariantMap>
 #include <QtQml/qqmlregistration.h>
 
@@ -19,6 +20,7 @@ public:
     bool busy() const { return m_busy; }
     QString message() const { return m_message; }
     Q_INVOKABLE void run(const QString &area, const QString &action = {}, const QString &target = {}, const QString &value = {});
+    Q_INVOKABLE void saveReport(const QUrl &url);
     Q_INVOKABLE void copyOptions(const QString &text);
 
 Q_SIGNALS:

@@ -184,6 +184,80 @@ def power():
                 nvidia=bool(shutil.which("nvidia-settings") and nvidia.is_dir()))
 
 
+def link_speed(device):
+    speed = read(device / "current_link_speed")
+    width = read(device / "current_link_width")
+    if not speed or not width.isdigit() or "Unknown" in speed:
+        return ""
+    result = f"PCIe ×{width} at {speed}"
+    maximum = read(device / "max_link_speed")
+    lanes = read(device / "max_link_width")
+    if maximum and lanes.isdigit() and "Unknown" not in maximum:
+        result += f" · device maximum ×{lanes} at {maximum}"
+    return result
+
+
+def inventory(sysroot=Path("/sys"), proc=Path("/proc")):
+    rows = []
+    dmi = sysroot / "class/dmi/id"
+    cpu = re.search(r"^(?:model name|Hardware|Processor)\s*:\s*(.+)$", read(proc / "cpuinfo"), re.M)
+    threads = os.cpu_count()
+    cores = set()
+    for topology in (sysroot / "devices/system/cpu").glob("cpu[0-9]*/topology"):
+        core = read(topology / "core_id")
+        package = read(topology / "physical_package_id")
+        if core.isdigit() and package.isdigit():
+            cores.add((package, core))
+    rows.append(row("Processor", " · ".join(filter(None, [
+        cpu[1] if cpu else os.uname().machine, f"{len(cores)} cores" if cores else "",
+        f"{threads} logical CPUs" if threads else ""]))))
+    memory = {key: int(kb) / 1048576 for key, kb in
+              re.findall(r"^(MemTotal|MemAvailable|SwapTotal):\s+(\d+)", read(proc / "meminfo"), re.M)}
+    if memory:
+        rows.append(row("Memory", " · ".join(f"{memory[key]:.1f} GiB {label}" for key, label in
+            [("MemTotal", "usable"), ("MemAvailable", "available"), ("SwapTotal", "swap")] if key in memory)))
+    for label, keys in [("Motherboard", ("board_vendor", "board_name")),
+                        ("System firmware", ("bios_vendor", "bios_version", "bios_date"))]:
+        values = [read(dmi / key) for key in keys]
+        if any(values):
+            rows.append(row(label, " · ".join(filter(None, values))))
+    rows.append(row("Kernel", os.uname().release + " · " + os.uname().machine))
+    # Join PCI names by slot locally. Do not include machine IDs or bus addresses in exports.
+    names = {}
+    for line in query("lspci", "-D").splitlines():
+        slot, _, label = line.partition(" ")
+        names[slot] = label.partition(": ")[2]
+    for device in sorted((sysroot / "bus/pci/devices").glob("*")):
+        kind = read(device / "class")[2:4]
+        if kind not in ("03", "01", "02"):
+            continue
+        label = {"03": "Graphics", "01": "Storage controller", "02": "Network adapter"}[kind]
+        name = names.get(device.name) or label + " · " + read(device / "vendor") + " " + read(device / "device")
+        driver = (device / "driver").resolve().name if (device / "driver").is_symlink() else ""
+        details = [label, driver or "No driver reported", link_speed(device)]
+        vram = read(device / "mem_info_vram_total")
+        if vram.isdigit() and int(vram):
+            details.append(f"{int(vram)/1073741824:.1f} GiB VRAM")
+        rows.append(row(name, " · ".join(filter(None, details))))
+    if (proc / "driver/nvidia/gpus").is_dir():
+        for line in query("nvidia-smi", "--query-gpu=name,memory.total,driver_version",
+                          "--format=csv,noheader").splitlines():
+            rows.append(row("NVIDIA graphics, memory and driver", line))
+    return rows
+
+
+def center():
+    sections = []
+    for title, probe in [("This PC", inventory), ("Temperature, fans and power", lambda: power()["rows"]),
+                         ("Drive health", lambda: storage()["rows"])]:
+        try:
+            rows = probe()
+        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
+            rows = []
+        sections.append(dict(title=title, rows=rows or [row(title, "No readings available on this PC")]))
+    return dict(sections=sections, captured=time.strftime("%Y-%m-%d %H:%M:%S"))
+
+
 def gaming():
     rows = []
     cache = Path(os.getenv("XDG_CACHE_HOME") or Path.home() / ".cache")
@@ -247,7 +321,7 @@ def perform(info, area, action, target, value):
 
 
 def main(area, action="", target="", value=""):
-    probe = {"network": network, "storage": storage, "power": power, "gaming": gaming}[area]
+    probe = {"center": center, "network": network, "storage": storage, "power": power, "gaming": gaming}[area]
     info = probe()
     if action:
         try:

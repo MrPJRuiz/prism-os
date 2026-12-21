@@ -14,8 +14,14 @@ PageScroll {
     readonly property bool network: area === "network"
     readonly property bool steam: Compat32.steamDeb || Compat32.steamInstalled || WindowsGames.steamInstalled
     HardwareTools { id: tools }
+    HardwareTools { id: library }
+    readonly property var titles: library.data.games || []
+    readonly property var matches: titles.filter(g => (g.title + " " + g.source).toLowerCase().includes(search.text.trim().toLowerCase()))
+    readonly property var picked: matches[games.currentIndex]
+    readonly property var runs: library.data.runs || []
     function refresh() {
         if (gaming) {
+            library.run("steam", "library");
             Compat32.refresh();
             WindowsGames.refresh();
             Displays.reload();
@@ -121,7 +127,145 @@ PageScroll {
         }
     }
 
-    GameProfileCard { tools: tools; visible: page.gaming && page.steam }
+    SectionTitle { visible: page.gaming; text: qsTr("Game library") }
+    UI.Card {
+        Layout.fillWidth: true
+        visible: page.gaming
+        clipContent: false
+        Column {
+            width: parent.width
+            UI.SettingRow {
+                title: library.busy ? qsTr("Looking for games…") : page.titles.length === 1 ? qsTr("1 game found") : qsTr("%1 games found").arg(page.titles.length)
+                description: library.message || (page.titles.length ? qsTr("Local Steam, Heroic and Lutris libraries. Choose a game to see its details.")
+                    : qsTr("Install a game in Steam, Heroic or Lutris, then refresh. External libraries need to be mounted."))
+                UI.SearchField {
+                    id: search
+                    visible: page.titles.length > 0
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: 210
+                    accessibleName: qsTr("Find a game or launcher")
+                    placeholderText: accessibleName
+                    onTextChanged: games.currentIndex = 0
+                }
+            }
+            ListView {
+                id: games
+                visible: count > 0
+                width: parent.width
+                height: visible ? 146 : 0
+                leftMargin: 14
+                rightMargin: 14
+                orientation: ListView.Horizontal
+                clip: true
+                spacing: 10
+                model: page.matches
+                keyNavigationEnabled: true
+                delegate: UI.Button {
+                    id: tile
+                    required property var modelData
+                    required property int index
+                    width: 182
+                    height: 134
+                    kind: games.currentIndex === index ? "primary" : "secondary"
+                    Accessible.name: modelData.title + " · " + modelData.source
+                    Accessible.selected: games.currentIndex === index
+                    onClicked: games.currentIndex = index
+                    contentItem: Column {
+                        spacing: 3
+                        Rectangle {
+                            width: parent.width
+                            height: 68
+                            color: UI.Style.surfaceTile
+                            radius: 6
+                            UI.Label {
+                                anchors.centerIn: parent
+                                visible: art.status !== Image.Ready
+                                text: tile.modelData.title.slice(0, 1).toUpperCase()
+                                size: 28
+                            }
+                            Image {
+                                id: art
+                                anchors.fill: parent
+                                source: tile.modelData.art
+                                asynchronous: true
+                                sourceSize.width: 340
+                                fillMode: Image.PreserveAspectCrop
+                                clip: true
+                            }
+                        }
+                        UI.Label { width: parent.width; text: tile.modelData.title; color: tile.textColor; font.weight: UI.Style.weightSemiBold }
+                        UI.Label { width: parent.width; text: tile.modelData.source; color: tile.primary ? tile.textColor : UI.Style.inkMuted; size: 12 }
+                    }
+                }
+            }
+            UI.SettingRow {
+                visible: page.titles.length > 0
+                title: page.picked ? page.picked.title : qsTr("No matching games")
+                description: page.picked ? [page.picked.source, page.picked.app ? qsTr("App %1").arg(page.picked.app) : page.picked.detail].filter(Boolean).join(" · ") : qsTr("Try a different name or launcher.")
+                UI.Button {
+                    anchors.verticalCenter: parent.verticalCenter
+                    visible: page.steam && !!page.picked && !!page.picked.app
+                    enabled: !profile.locked && !library.busy
+                    text: qsTr("Play in Steam")
+                    onClicked: Qt.openUrlExternally("steam://rungameid/" + page.picked.app)
+                }
+                UI.Button {
+                    anchors.verticalCenter: parent.verticalCenter
+                    visible: page.steam && !!page.picked && !!page.picked.app
+                    enabled: !profile.locked
+                    text: qsTr("Choose for preset")
+                    onClicked: {
+                        profile.selectApp(page.picked.app, page.picked.source.includes("Flatpak"));
+                        page.contentY = Math.max(0, Math.min(page.contentHeight - page.height, profile.y - 12));
+                    }
+                }
+            }
+            UI.SettingRow {
+                visible: !!page.picked && !!page.picked.app
+                title: qsTr("Game compatibility")
+                description: page.picked && page.picked.detail ? qsTr("Steam tool override: %1").arg(page.picked.detail)
+                    : qsTr("No per-game tool override detected. Check player reports before choosing Proton.")
+                UI.LinkButton {
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: qsTr("View on ProtonDB")
+                    onClicked: Qt.openUrlExternally("https://www.protondb.com/app/" + page.picked.app)
+                }
+            }
+        }
+    }
+    SectionTitle { visible: page.gaming; text: qsTr("Performance history") }
+    UI.Card {
+        visible: page.gaming
+        Layout.fillWidth: true
+        clipContent: false
+        Column {
+            width: parent.width
+            UI.SettingRow {
+                title: page.runs.length ? qsTr("Recent recordings") : qsTr("No recordings yet")
+                description: page.runs.length ? qsTr("Average FPS and sampled frame times. Lower 99th percentile times mean fewer long frames.")
+                    : qsTr("For native Steam with MangoHud, select a game, enable Record performance, apply the preset and play. Refresh here after exiting.")
+                UI.Button {
+                    anchors.verticalCenter: parent.verticalCenter
+                    visible: !!library.data.folder
+                    text: qsTr("Open logs")
+                    onClicked: Qt.openUrlExternally(library.data.folder)
+                }
+            }
+            Repeater {
+                model: page.runs
+                UI.SettingRow {
+                    required property var modelData
+                    title: modelData.title + " · " + modelData.stamp
+                    status: modelData.fps + " FPS"
+                    description: qsTr("%1 ms average · %2 ms at the 99th percentile · %3 samples").arg(modelData.ms).arg(modelData.p99).arg(modelData.count)
+                }
+            }
+        }
+    }
+    SectionTitle { visible: page.gaming && page.steam; text: qsTr("Steam game profiles") }
+    GameProfileCard { id: profile; tools: tools; visible: page.gaming && page.steam }
+    ToolLink { destination: "steamgames"; visible: page.gaming }
+    ToolLink { destination: "hardwarecenter"; visible: page.gaming }
 
     UI.Card {
         Layout.fillWidth: true

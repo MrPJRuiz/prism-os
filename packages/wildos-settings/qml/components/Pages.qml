@@ -20,8 +20,10 @@ QtObject {
         "windowsapps", "accounts", "time", "gaming", "accessibility", "privacy", "update"]
 
     readonly property var all: ({
-        "gamingtools": { title: QT_TR_NOOP("Game profiles and readiness"), parent: "gaming", icon: "games", component: "GamingToolsPage",
-            description: QT_TR_NOOP("Steam launch options, Proton, shader cache, HDR and controller tests"), keywords: "steam launch options, proton, shader cache, hdr and controller tests" },
+        "hardwarecenter": { title: QT_TR_NOOP("Hardware Center"), parent: "system", icon: "chip", component: "HardwareCenterPage",
+            description: QT_TR_NOOP("Processor, memory, graphics, temperatures, drives and system report"), keywords: "hardware center cpu ram gpu pcie motherboard bios firmware fan smart diagnostic export health" },
+        "gamingtools": { title: QT_TR_NOOP("Gaming Center"), parent: "gaming", icon: "games", component: "GamingToolsPage",
+            description: QT_TR_NOOP("Game library, performance history, Steam presets and Proton"), keywords: "steam launch options, proton, shader cache, hdr and controller tests" },
         "networktools": { title: QT_TR_NOOP("Adapter and speed tests"), parent: "network", icon: "globe", component: "NetworkToolsPage",
             description: QT_TR_NOOP("Link speed, Wake on LAN, Wi-Fi power saving and download test"), keywords: "link speed, wake on lan, wi-fi power saving and download test" },
         "storagetools": { title: QT_TR_NOOP("Drive health and maintenance"), parent: "storage", icon: "storage", component: "StorageToolsPage",
@@ -34,7 +36,7 @@ QtObject {
             keywords: "start overview recommended welcome control panel all settings" },
 
         "system": { title: QT_TR_NOOP("System"), icon: "system", component: "CategoryPage",
-            children: ["display", "sound", "notifications", "power", "storage", "hardware", "multitasking", "startupdisk", "backuprewind", "recovery", "history", "about"],
+            children: ["display", "sound", "notifications", "power", "storage", "hardwarecenter", "hardware", "multitasking", "startupdisk", "backuprewind", "recovery", "history", "about"],
             keywords: "system computer pc" },
         "display": { title: QT_TR_NOOP("Display"), parent: "system", icon: "display", component: "DisplayPage", fallback: "kcm_kscreen",
             description: QT_TR_NOOP("Monitors, brightness, resolution and scale"),

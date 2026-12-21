@@ -5,8 +5,20 @@
 #include <QGuiApplication>
 #include <QJsonDocument>
 #include <QProcess>
+#include <QSaveFile>
 #include <QTimer>
 #include <QUrl>
+
+void HardwareTools::saveReport(const QUrl &url)
+{
+    if (!url.isLocalFile() || m_busy || !m_data.contains("sections"))
+        return;
+    QSaveFile file(url.toLocalFile());
+    const auto report = QJsonDocument::fromVariant(m_data).toJson();
+    const bool ok = file.open(QIODevice::WriteOnly) && file.write(report) == report.size() && file.commit();
+    m_message = ok ? tr("Hardware report saved.") : tr("Could not save the report. Choose a writable local folder.");
+    Q_EMIT changed();
+}
 
 void HardwareTools::copyOptions(const QString &text)
 {

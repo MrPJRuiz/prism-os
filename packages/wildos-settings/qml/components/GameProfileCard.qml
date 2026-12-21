@@ -11,7 +11,21 @@ UI.Card {
     clipContent: false
     property int cap: 0
     property bool overlay: false
-    property bool boost: false
+    property bool boost: canBoost
+    property bool record: false
+    onGameIdChanged: record = false
+    readonly property var display: Displays.outputs.find(o => o.enabled && o.primary) || Displays.outputs.find(o => o.enabled)
+    readonly property int hz: display ? Math.round(Number(display.rate)) || 0 : 0
+    readonly property int suggested: hz > 0 ? Math.min(360, hz) : 0
+    readonly property var limits: [...new Set([0, 30, 40, 60, 75, 90, 120, 144, 165, 180, 240, 360, suggested, cap])].sort((a,b) => a-b)
+    function selectApp(app, flatpak) {
+        const matches = accounts.filter(a => a.flatpak === flatpak && a.games.some(g => g.app === app));
+        const owner = matches.find(a => a.value === accountId) || (matches.length === 1 ? matches[0] : null);
+        gameId = "";
+        accountId = owner ? owner.value : "";
+        if (owner)
+            gameId = owner.games.find(g => g.app === app).value;
+    }
     property bool compatibility: false
     property bool bypass: false
     property string accountId: ""
@@ -64,8 +78,11 @@ UI.Card {
             flags.push("PROTON_USE_WINED3D=1");
         if (nvidia && bypass)
             flags.push("__GL_SHADER_DISK_CACHE=0");
-        if (mango && overlay && !compatibility)
+        if (mango && !compatibility && (overlay || (record && selected && selected.record))) {
             flags.push("MANGOHUD=1");
+            if (record && selected && selected.record)
+                flags.push(selected.record);
+        }
         if (boost && canBoost)
             flags.push(tools.data.booster);
         flags.push("%command%");
@@ -122,6 +139,22 @@ UI.Card {
             width: parent.width
             enabled: !profile.locked
             UI.SettingRow {
+                title: qsTr("Recommended starting point")
+                description: (profile.suggested ? qsTr("Match the primary display at %1 Hz for DXVK and VKD3D games.").arg(profile.hz) : qsTr("No refresh rate reported. Keep the game’s frame limit."))
+                    + " " + (profile.canBoost ? qsTr("Request GameMode during play.") : qsTr("Keep the current power policy."))
+                UI.Button {
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: qsTr("Use suggestion")
+                    enabled: !!profile.suggested || profile.canBoost
+                    onClicked: {
+                        profile.cap = profile.suggested;
+                        profile.boost = profile.canBoost;
+                        profile.compatibility = false;
+                        profile.bypass = false;
+                    }
+                }
+            }
+            UI.SettingRow {
                 title: qsTr("Steam launch options")
                 description: qsTr("Pick a saved preset or adjust the options below. Apply updates only the selected game.")
                 UI.ComboBox {
@@ -146,7 +179,7 @@ UI.Card {
                 UI.ComboBox {
                     anchors.verticalCenter: parent.verticalCenter
                     Accessible.name: qsTr("Frame limit")
-                    model: [0, 30, 40, 60, 75, 90, 120, 144, 165, 180, 240, 360].map(v => ({value:v, text:v ? v + " FPS" : qsTr("Default")}))
+                    model: profile.limits.map(v => ({value:v, text:v ? v + " FPS" : qsTr("Default")}))
                     currentIndex: model.findIndex(p => p.value === profile.cap)
                     onActivated: i => profile.cap = model[i].value
                 }
@@ -156,6 +189,7 @@ UI.Card {
                     {key:"compatibility", title:qsTr("Use OpenGL for older games"), detail:qsTr("Proton WineD3D compatibility mode. Can reduce performance."), show:true},
                     {key:"boost", title:qsTr("Request GameMode"), detail:qsTr("Boost performance while the game runs"), show:profile.canBoost},
                     {key:"overlay", title:qsTr("Performance overlay"), detail:qsTr("MangoHud for Vulkan games"), show:profile.mango && !profile.compatibility},
+                    {key:"record", title:qsTr("Record performance"), detail:qsTr("MangoHud records 60 seconds on each Vulkan launch until you apply without recording or restore. This overrides custom MangoHud settings."), show:profile.mango && !profile.compatibility && !!profile.selected && !!profile.selected.record},
                     {key:"bypass", title:qsTr("Bypass NVIDIA shader cache"), detail:qsTr("Troubleshoot rendering without deleting cached files"), show:profile.nvidia}
                 ]
                 UI.SettingRow {

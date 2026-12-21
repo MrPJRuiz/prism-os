@@ -333,12 +333,14 @@ def atomic(path, data, check=None):
             tmp.unlink(missing_ok=True)
 
 
-def merge(options, original):
+def merge(options, original, app=""):
     # Only known launch tokens may come from the preset. Never evaluate a
     # command from a manifest, a saved preset name or Steam's existing options.
     prefix = options.removesuffix(" %command%")
     allowed = {"PROTON_USE_WINED3D=1", "__GL_SHADER_DISK_CACHE=0", "MANGOHUD=1",
                "/usr/games/gamemoderun", "/usr/bin/gamemoderun"}
+    if re.fullmatch(r"[1-9][0-9]{0,9}", app) and recording(app) and "MANGOHUD=1" in prefix.split():
+        allowed.add(recording(app))
     if prefix == options or not all(t in allowed or re.fullmatch(r"(?:DXVK|VKD3D)_FRAME_RATE=[1-9][0-9]{0,2}", t)
                                     for t in prefix.split(" ")):
         raise ValueError("Choose at least one supported game option.")
@@ -369,11 +371,13 @@ def change(config, app, backup, action, options, preview=False):
             original = saved["original"]
         elif action == "restore":
             raise ValueError("No saved launch options for this game.")
-        new = original if action == "restore" else merge(options, original)
+        new = original if action == "restore" else merge(options, original, app)
         if preview:
             if current == new and action == "apply":
                 raise ValueError("This preset is already applied.")
             return
+        if action == "apply" and recording(app) and recording(app) in options.split():
+            (log_root() / app).mkdir(mode=0o700, parents=True, exist_ok=True)
         if new != current:
             updated = edit(text, app, new)
             result = location(updated, app)[2]
@@ -399,7 +403,149 @@ def change(config, app, backup, action, options, preview=False):
             backup.unlink()
 
 
+def log_root():
+    return Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local/state") / "prism/game-logs"
+
+
+def recording(app):
+    folder = log_root() / app
+    if not folder.is_absolute() or not re.fullmatch(r"/[A-Za-z0-9_./-]+", str(folder)):
+        return ""
+    return f"MANGOHUD_CONFIG=autostart_log=1,log_duration=60,log_interval=100,output_folder={folder}"
+
+
+def history():
+    import csv
+    import math
+    samples = []
+    root = log_root()
+    for path in root.glob("[0-9]*/*.csv"):
+        try:
+            if (not path.parent.name.isdecimal() or path.is_symlink() or path.parent.is_symlink()
+                    or not path.is_file() or path.name.endswith("_summary.csv")):
+                continue
+            stat = path.stat()
+            if 0 < stat.st_size <= 8 * 1024 * 1024:
+                samples.append((stat.st_mtime, path))
+        except OSError:
+            continue
+    runs = []
+    for stamp, path in sorted(samples, reverse=True)[:20]:
+        try:
+            with path.open(encoding="utf-8-sig", errors="replace") as stream:
+                reader = csv.reader(stream)
+                for line in reader:
+                    keys = [v.strip().lower() for v in line]
+                    if "fps" in keys and "frametime" in keys:
+                        break
+                else:
+                    continue
+                frames = []
+                for line in reader:
+                    try:
+                        fps, ms = (float(line[keys.index(k)]) for k in ("fps", "frametime"))
+                    except (ValueError, IndexError):
+                        continue
+                    if 0 < fps < 10000 and 0 < ms < 60000:
+                        frames.append((fps, ms))
+                if frames:
+                    times = sorted(ms for _, ms in frames)
+                    runs.append(dict(app=path.parent.name, stamp=time.strftime("%Y-%m-%d %H:%M", time.localtime(stamp)),
+                                     fps=round(sum(f for f, _ in frames) / len(frames), 1),
+                                     ms=round(sum(times) / len(times), 2),
+                                     p99=round(times[math.ceil(len(times)*0.99)-1], 2), count=len(times)))
+        except (OSError, ValueError, csv.Error):
+            continue
+    return runs
+
+
+def other_games():
+    """Read launcher indexes only. Never execute commands stored by launchers."""
+    import contextlib
+    import sqlite3
+    home = Path.home()
+    config = Path(os.getenv("XDG_CONFIG_HOME") or home / ".config")
+    data = Path(os.getenv("XDG_DATA_HOME") or home / ".local/share")
+    flat = home / ".var/app"
+    for folder in [config / "heroic", flat / "com.heroicgameslauncher.hgl/config/heroic"]:
+        for file in [folder / "legendaryConfig/legendary/installed.json",
+                     folder / "gog_store/installed.json", folder / "sideload_apps/installed.json"]:
+            try:
+                if file.stat().st_size > 16777216:
+                    continue
+                index = json.loads(file.read_text())
+                if isinstance(index, dict):
+                    index = index.get("installed", index)
+                entries = index.values() if isinstance(index, dict) else index
+                for game in entries:
+                    if isinstance(game, dict) and isinstance(game.get("title"), str):
+                        yield "Heroic", game["title"], str(game.get("platform") or "")
+            except (OSError, ValueError, TypeError):
+                continue
+    for folder in [data / "lutris", flat / "net.lutris.Lutris/data/lutris"]:
+        path = folder / "pga.db"
+        if not path.is_file():
+            continue
+        try:
+            with contextlib.closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=0.5)) as db:
+                db.execute("PRAGMA trusted_schema=OFF")
+                for title, runner in db.execute("SELECT name,runner FROM games WHERE installed=1 LIMIT 5000"):
+                    if isinstance(title, str):
+                        yield "Lutris", title, runner if isinstance(runner, str) else ""
+        except (sqlite3.Error, ValueError):
+            continue
+
+
+def compatibility(root):
+    """Only report explicit per-title choices. A prefix alone can be stale."""
+    result = {}
+    try:
+        node = parse((root / "config/config.vdf").read_text())
+        for key in ("installconfigstore", "software", "valve", "steam", "compattoolmapping"):
+            node = get(node, key)
+            if not node or not isinstance(node.value, dict):
+                return {}
+        for app, entries in node.value.items():
+            if app.isdecimal() and app != "0" and len(entries) == 1:
+                name = scalar(entries[0], "name")
+                if name:
+                    result[app] = name
+    except (ValueError, OSError):
+        pass
+    return result
+
+
+def library():
+    titles = {}
+    entries = []
+    for kind, root in roots():
+        cache = root / "appcache/librarycache"
+        choices = compatibility(root)
+        for app, name in games(root).items():
+            titles[app] = name
+            artwork = ""
+            for cover in (cache / app / "header.jpg", cache / (app + "_header.jpg"),
+                          cache / app / "library_600x900.jpg", cache / (app + "_library_600x900.jpg")):
+                try:
+                    if cover.is_file() and cover.resolve().is_relative_to(cache.resolve()):
+                        artwork = cover.as_uri()
+                        break
+                except (OSError, RuntimeError):
+                    continue
+            entries.append(dict(title=name, app=app, source="Steam" if kind == "Steam" else "Steam · Flatpak",
+                                art=artwork, detail=choices.get(app, "")))
+    for source, title, detail in sorted(set(other_games())):
+        entries.append(dict(title=title, app="", source=source, art="", detail=detail))
+    runs = history()
+    for run in runs:
+        run["title"] = titles.get(run["app"], "Steam App " + run["app"])
+    return dict(games=sorted(entries, key=lambda game: game["title"].casefold()), runs=runs,
+                folder=log_root().as_uri() if runs else "")
+
+
 def main(action="", target="", options=""):
+    if action == "library":
+        return library()
     directory = Path(os.getenv("XDG_STATE_HOME") or Path.home() / ".local/state") / "prism/steam-presets"
     result = dict(accounts=[], running=running())
     selected = None
@@ -414,7 +560,7 @@ def main(action="", target="", options=""):
             for app, name in sorted(titles.items(), key=lambda item: item[1].casefold()):
                 key = token + "-" + app
                 backup = directory / (key + ".json")
-                entries.append(dict(value=key, text=f"{name} ({app})", applied=backup.exists()))
+                entries.append(dict(value=key, app=app, record=recording(app) if kind == "Steam" else "", text=f"{name} ({app})", applied=backup.exists()))
                 if target == key:
                     selected = config, app, backup
                     client = kind, root
