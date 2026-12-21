@@ -595,6 +595,18 @@
             <source>Shaking the mouse makes the pointer bigger for a moment</source>
             <translation>При встряхивании мыши указатель ненадолго увеличивается</translation>
         </message>
+        <message>
+            <source>Installed pointers</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Other pointer sets on this PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Choose a pointer set</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>AccountsPage</name>

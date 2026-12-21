@@ -1,3 +1,13 @@
+wildos-settings (0.1.290) trixie; urgency=medium
+
+  * Settings, Accessibility lists pointer themes installed the Linux way,
+    in ~/.icons, ~/.local/share/icons or for the whole PC, under Installed
+    pointers, so a theme such as Bibata can be chosen there. Before, only
+    the four colours and Your own were offered, and KDE's pointer page
+    opens this one, so an installed theme could not be picked anywhere.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 21 Dec 2026 12:00:00 +0000
+
 wildos-settings (0.1.289) trixie; urgency=medium
 
   * Advanced network settings can give Wi-Fi a new private address every

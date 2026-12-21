@@ -63,6 +63,7 @@ QList<int> Accessibility::pointerSizes() const
 
 void Accessibility::refresh()
 {
+    m_installedPointers = AccessCore::installedPointers();
     m_pointerColour = AccessCore::pointerColour();
     m_pointerSize = AccessCore::pointerSize();
     m_screenReader = AccessCore::screenReader();

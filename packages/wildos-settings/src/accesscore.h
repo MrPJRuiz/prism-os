@@ -73,7 +73,12 @@ void setOnScreenKeyboard(bool on, QObject *context, const std::function<void()> 
 
 // The pointer colours Settings offers, as { id, name, colour, theme }.
 QVariantList pointerColours();
-// "custom" while the pointer is the account's own (customPointerTheme).
+// Pointer themes installed on the PC beyond those colours, from the
+// account's ~/.icons and ~/.local/share/icons and the system's, as
+// { value, text } for a drop-down; value is "theme:" and the folder name.
+QVariantList installedPointers();
+// "custom" while the pointer is the account's own (customPointerTheme),
+// "theme:" and its folder name for an installed theme.
 QString pointerColour();
 // The account's own pointer, made by pointer-import from a Windows pointer
 // or a picture, in ~/.local/share/icons/WildOS-Custom.

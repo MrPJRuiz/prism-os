@@ -595,6 +595,18 @@
             <source>Shaking the mouse makes the pointer bigger for a moment</source>
             <translation>Fareyi sallamak işaretçiyi bir an için büyütür</translation>
         </message>
+        <message>
+            <source>Installed pointers</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Other pointer sets on this PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Choose a pointer set</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>AccountsPage</name>

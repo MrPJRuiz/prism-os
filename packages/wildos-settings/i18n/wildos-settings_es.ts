@@ -595,6 +595,18 @@
             <source>Shaking the mouse makes the pointer bigger for a moment</source>
             <translation>Al agitar el ratón, el puntero se agranda un momento</translation>
         </message>
+        <message>
+            <source>Installed pointers</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Other pointer sets on this PC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <source>Choose a pointer set</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>AccountsPage</name>

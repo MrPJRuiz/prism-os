@@ -152,7 +152,8 @@ target_link_libraries(wildos-settings PRIVATE
 )
 
 # The Storage page's scanner against a tree made by the test, and About's
-# build number against a made-up dpkg status file:
+# build number against a made-up dpkg status file, and the installed
+# pointer themes Accessibility offers:
 # cmake -DWILDOS_SETTINGS_TESTS=ON, then ctest.
 option(WILDOS_SETTINGS_TESTS "Build the unit tests" OFF)
 if(WILDOS_SETTINGS_TESTS)
@@ -172,6 +173,11 @@ if(WILDOS_SETTINGS_TESTS)
     target_include_directories(suntimes-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
     target_link_libraries(suntimes-test PRIVATE Qt6::Core Qt6::Test)
     add_test(NAME suntimes COMMAND suntimes-test)
+
+    qt_add_executable(pointerthemes-test tests/pointerthemes_test.cpp src/accesscore.cpp src/osklangs.cpp)
+    target_include_directories(pointerthemes-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+    target_link_libraries(pointerthemes-test PRIVATE Qt6::Core Qt6::Gui Qt6::DBus Qt6::Test KF6::ConfigCore)
+    add_test(NAME pointerthemes COMMAND pointerthemes-test)
 endif()
 
 install(TARGETS wildos-settings RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
