@@ -59,7 +59,13 @@ def icon(name, size):
 
 class Panel(Gtk.Window):
     def __init__(self):
-        super().__init__(title="Prism OS gaming setup", decorated=False, resizable=False)
+        super().__init__(title="Prism OS gaming setup", resizable=False)
+        # Claim client-side decorations before mapping the Wayland window.
+        # Otherwise KWin can still supply its own frame around the panel.
+        titlebar = Gtk.Box()
+        titlebar.set_no_show_all(True)
+        self.set_titlebar(titlebar)
+        self.set_decorated(False)
         self.set_position(Gtk.WindowPosition.CENTER)
         self.set_icon_name("applications-games")
         screen = self.get_screen()
