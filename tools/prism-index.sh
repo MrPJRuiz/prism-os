@@ -9,7 +9,7 @@ for suite in "${@:2}"; do
     dst=$dist/main/binary-amd64
     mkdir -p "$dst"
     apt-ftparchive packages pool/main > "$dst/Packages"
-    grep -q '^Package: wildos-base$' "$dst/Packages"
+    grep -q '^Package: prismos-base$' "$dst/Packages"
     gzip -9n < "$dst/Packages" > "$dst/Packages.gz"
     (
         cd "$dist"

@@ -1,0 +1,29 @@
+Description: Open Windows programs in their app, even where executables may not run
+ KIO refused to open a .exe or .msi from a browser's downloads ("For
+ security reasons, launching executables is not allowed in this
+ context") before reaching its own rule that opens Windows programs in
+ their associated app. A Windows program cannot run on Linux by itself;
+ on Prism OS it opens in the App Bridge, which says what will happen and
+ asks before anything runs. The exception is moved ahead of the refusal;
+ native programs are refused exactly as before.
+Author: Prism OS Developers <updates@sysvoid.com>
+Forwarded: not-needed
+
+--- a/src/gui/openurljob.cpp
++++ b/src/gui/openurljob.cpp
+@@ -503,6 +503,15 @@
+     }
+ #endif
+ 
++    // Prism OS: a Windows program cannot run on Linux by itself; it is a
++    // document its associated app opens (Prism OS's App Bridge, which says
++    // what will happen and asks first). So it opens there even where
++    // launching executables is not allowed, as from a browser's downloads.
++    if (!isNativeBinary) {
++        openInPreferredApp();
++        return;
++    }
++
+     if (m_showOpenOrExecuteDialog) {
+         auto dialogFinished = [this, localPath, isNativeBinary](bool shouldExecute) {
+             if (shouldExecute) {

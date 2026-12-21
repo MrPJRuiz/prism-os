@@ -11,7 +11,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from xml.etree import ElementTree as ET
 
-sys.path.insert(0, "/usr/lib/wildos/winmode")
+sys.path.insert(0, "/usr/lib/prismos/winmode")
 from winmode import config, msdl, setup  # noqa: E402
 
 
@@ -41,7 +41,7 @@ def check():
             values = [e.text for e in xml.findall(".//{*}" + field)]
             assert values == [expected] * n, (field, values)
             print(f"{field:15} {expected}")
-        guest = dest / "wildos"
+        guest = dest / "prismos"
         options = json.loads((guest / "settings.json").read_text())
         assert not options["existing"] and options["language"] == lang
         assert "Set-WinHomeLocation -GeoId 244" in (guest / "setup.ps1").read_text()

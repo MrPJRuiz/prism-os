@@ -1,5 +1,5 @@
 # Generate every selectable language, defaulting to US English.
-for code in $(grep -v '^#' /usr/share/wildos-live/languages | cut -f 1); do
+for code in $(grep -v '^#' /usr/share/prismos-live/languages | cut -f 1); do
     sed -i "s/^# *\($code\.UTF-8 UTF-8\)/\1/" /etc/locale.gen
 done
 locale-gen

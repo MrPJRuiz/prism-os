@@ -1,0 +1,890 @@
+Description: Lay the print dialog out with a live page preview
+ An app that hands QPrintDialog a hidden QPrintPreviewWidget named
+ "prismos-print-preview", connected to the code that draws its pages, gets
+ the dialog laid out as Windows 11's and as Prism OS's own apps' Print
+ dialog: the choices down the left and a live picture of the pages on the
+ right (GitHub issue 308 on wildorigins/prismos). Text editor, Image viewer
+ and Screenshot are patched to hand it over. Without that widget, as with
+ stock Qt, nothing changes. More settings opens the stock dialog with the
+ app's own tabs.
+Author: Prism OS Developers <updates@sysvoid.com>
+Forwarded: not-needed
+
+--- a/src/printsupport/dialogs/qprintdialog_unix.cpp
++++ b/src/printsupport/dialogs/qprintdialog_unix.cpp
+@@ -42,6 +42,25 @@
+ #include "ui_qprintsettingsoutput.h"
+ #include "ui_qprintwidget.h"
+ 
++#if QT_CONFIG(printpreviewwidget)
++#include <QtCore/qlocale.h>
++#include <QtCore/qpointer.h>
++#include <QtCore/qstandardpaths.h>
++#include <QtCore/qtimer.h>
++#include <QtCore/qtranslator.h>
++#include <QtGui/qpainter.h>
++#include <QtGui/qpainterpath.h>
++#include <QtGui/qpicture.h>
++#include <QtPrintSupport/qprinterinfo.h>
++#include <QtPrintSupport/qprintpreviewwidget.h>
++#include <QtWidgets/qboxlayout.h>
++#include <QtWidgets/qgraphicseffect.h>
++#include <QtWidgets/qlineedit.h>
++#include <QtWidgets/qspinbox.h>
++#include <QtWidgets/qtoolbutton.h>
++#include <private/qprinter_p.h>
++#endif
++
+ #if QT_CONFIG(cups)
+ Q_DECLARE_METATYPE(const ppd_option_t *)
+ #include <private/qcups_p.h>
+@@ -92,6 +111,10 @@ QT_BEGIN_NAMESPACE
+ 
+ using namespace Qt::StringLiterals;
+ 
++#if QT_CONFIG(printpreviewwidget)
++class QPrintPreviewPanel;
++#endif
++
+ class QPrintPropertiesDialog : public QDialog
+ {
+     Q_OBJECT
+@@ -216,6 +239,16 @@ public:
+ 
+     virtual void setTabs(const QList<QWidget*> &tabs) override;
+ 
++#if QT_CONFIG(printpreviewwidget)
++    QPrintPreviewWidget *previewSource() const;
++    void showPreviewLayout(QPrintPreviewWidget *source);
++    bool openStockDialog();
++    static QList<const QPicture *> drawPreview(QPrinter *preview, QPrintPreviewWidget *source);
++
++    QPrintPreviewPanel *previewPanel = nullptr;
++    QList<QPointer<QWidget>> appTabs;
++#endif
++
+     Ui::QPrintSettingsOutput options;
+     QUnixPrintWidget *top;
+     QWidget *bottom;
+@@ -231,6 +264,780 @@ private:
+ ////////////////////////////////////////////////////////////////////////////////
+ ////////////////////////////////////////////////////////////////////////////////
+ 
++#if QT_CONFIG(printpreviewwidget)
++
++/*
++
++    QPrintPreviewPanel (Prism OS)
++
++    An app that can draw its pages for a preview hands the dialog a hidden
++    QPrintPreviewWidget named "prismos-print-preview", its paintRequested
++    connected to that drawing code, as for QPrintPreviewDialog. The dialog
++    then lays itself out as Windows 11's and as Prism OS's own apps' Print
++    dialog: printer, copies, orientation, pages, colour, paper and two-sided
++    down the left and a live picture of the pages on the right. Without that
++    widget, as with stock Qt, nothing changes. More settings opens the stock
++    dialog, with the app's own tabs, and its Print button prints.
++
++    The strings are those of the Print dialog in Prism OS's own apps and are
++    looked up in its catalogue (prismos-ui), which an app from elsewhere
++    doesn't load.
++
++*/
++
++namespace {
++
++QString prismosText(const char *source, int n = -1)
++{
++    static QTranslator *catalogue = [] {
++        QTranslator *translator = new QTranslator(QCoreApplication::instance());
++        const QLocale locale;
++        const QStringList languages = locale.uiLanguages();
++        if (languages.isEmpty() || languages.first().startsWith("en"_L1) || languages.first() == "C"_L1
++            || !translator->load(locale, u"prismos-ui"_s, u"_"_s, u"/usr/share/prismos/translations"_s)) {
++            delete translator;
++            return static_cast<QTranslator *>(nullptr);
++        }
++        return translator;
++    }();
++    QString text = catalogue ? catalogue->translate("PrintDialog", source, nullptr, n) : QString();
++    if (text.isEmpty())
++        text = QString::fromUtf8(source);
++    if (n >= 0)
++        text.replace("%n"_L1, QLocale().toString(n));
++    return text;
++}
++
++// One page at a time, scaled to fit, on the grey of Qt's own preview.
++class QPrintPageView : public QWidget
++{
++public:
++    explicit QPrintPageView(QWidget *parent)
++        : QWidget(parent)
++    {
++        setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
++        setMinimumSize(240, 240);
++    }
++
++    void setPages(const QList<const QPicture *> &pictures, const QSize &paper, const QRect &page)
++    {
++        m_pictures = pictures;
++        m_paper = paper;
++        m_page = page;
++        update();
++    }
++
++    void showPage(int index)
++    {
++        m_index = index;
++        update();
++    }
++
++protected:
++    void paintEvent(QPaintEvent *) override
++    {
++        QPainter painter(this);
++        painter.fillRect(rect(), QColor(Qt::gray));
++        if (m_paper.isEmpty())
++            return;
++        const QRectF area = QRectF(rect()).adjusted(16, 16, -16, -16);
++        const qreal scale = qMin(area.width() / m_paper.width(), area.height() / m_paper.height());
++        if (scale <= 0)
++            return;
++        const QSizeF shown = QSizeF(m_paper) * scale;
++        const QRectF paper(area.center() - QPointF(shown.width() / 2, shown.height() / 2), shown);
++        painter.fillRect(paper.translated(3, 3), QColor(0, 0, 0, 60));
++        painter.fillRect(paper, Qt::white);
++        if (m_index < 0 || m_index >= m_pictures.size())
++            return;
++        painter.setRenderHints(QPainter::Antialiasing | QPainter::TextAntialiasing | QPainter::SmoothPixmapTransform);
++        painter.setClipRect(paper);
++        painter.translate(paper.topLeft());
++        painter.scale(scale, scale);
++        painter.drawPicture(m_page.topLeft(), *m_pictures.at(m_index));
++        // Anything drawn in the margins looks washed out, as in Qt's preview.
++        QPainterPath margins;
++        margins.addRect(QRectF(QPointF(0, 0), QSizeF(m_paper)));
++        margins.addRect(m_page);
++        painter.setPen(Qt::NoPen);
++        painter.setBrush(QColor(255, 255, 255, 180));
++        painter.drawPath(margins);
++    }
++
++private:
++    QList<const QPicture *> m_pictures;
++    QSize m_paper;
++    QRect m_page;
++    int m_index = -1;
++};
++
++} // namespace
++
++class QPrintPreviewPanel : public QWidget
++{
++public:
++    QPrintPreviewPanel(QPrintDialog *q, QPrintDialogPrivate *dialog, QPrintPreviewWidget *source);
++    ~QPrintPreviewPanel() override;
++
++    void start();
++    bool commit();
++
++private:
++    QWidget *field(const QString &label, QWidget *control, QWidget *below = nullptr);
++    void fillPrinters();
++    void printerChosen();
++    void fillPaper(const QPageSize &select);
++    void paperChosen(int index);
++    QPageSize chosenSize() const;
++    QPrinter::PrintRange chosenRange() const;
++    bool isCustom() const { return chosenRange() == QPrinter::PageRange; }
++    void refresh(bool recount);
++    void apply(QPrinter *printer, bool preview) const;
++    void showPage(int position);
++    void updateSummary();
++    void moreSettings();
++    static QPageRanges parseRanges(const QString &text, int last, bool *ok);
++
++    QPrintDialog *m_q;
++    QPrintDialogPrivate *m_dialog;
++    QPointer<QPrintPreviewWidget> m_source;
++    QPrinter *m_printer;
++    QPrinter *m_preview;
++    QPrintPageView *m_view = nullptr;
++    QComboBox *m_printers = nullptr;
++    QSpinBox *m_copies = nullptr;
++    QComboBox *m_orientation = nullptr;
++    QComboBox *m_pages = nullptr;
++    QLineEdit *m_range = nullptr;
++    QLabel *m_rangeHint = nullptr;
++    QComboBox *m_colour = nullptr;
++    QComboBox *m_paper = nullptr;
++    QComboBox *m_duplex = nullptr;
++    QWidget *m_rangeField = nullptr;
++    QWidget *m_duplexField = nullptr;
++    QTimer *m_typing = nullptr;
++    QToolButton *m_back = nullptr;
++    QToolButton *m_forward = nullptr;
++    QLabel *m_position = nullptr;
++    QLabel *m_summary = nullptr;
++    QPushButton *m_print = nullptr;
++    QList<QPageSize> m_sizes;
++    QPageSize m_chosenSize;
++    QPageSize m_defaultSize;
++    bool m_allSizes = false;
++    QPageRanges m_ranges;
++    // The pages of the last drawing, and which of them are shown: all, or
++    // those in a custom range.
++    int m_total = 0;
++    QList<int> m_shown;
++    QPrinter::PrintRange m_drawn = QPrinter::AllPages;
++    int m_at = 0;
++    bool m_rangeValid = true;
++    bool m_settling = false;
++    bool m_started = false;
++};
++
++QPrintPreviewPanel::QPrintPreviewPanel(QPrintDialog *q, QPrintDialogPrivate *dialog, QPrintPreviewWidget *source)
++    : QWidget(q)
++    , m_q(q)
++    , m_dialog(dialog)
++    , m_source(source)
++    , m_printer(q->printer())
++    , m_preview(new QPrinter(QPrinter::HighResolution))
++{
++    auto *options = new QWidget(this);
++    options->setFixedWidth(300);
++    auto *column = new QVBoxLayout(options);
++    column->setContentsMargins(0, 0, 0, 0);
++    column->setSpacing(12);
++
++    m_printers = new QComboBox(options);
++    m_printers->setObjectName("printer"_L1);
++    column->addWidget(field(prismosText("Printer"), m_printers));
++
++    m_copies = new QSpinBox(options);
++    m_copies->setObjectName("copies"_L1);
++    m_copies->setRange(1, 999);
++    m_copies->setValue(qMax(1, m_printer->copyCount()));
++    column->addWidget(field(prismosText("Copies"), m_copies));
++
++    m_orientation = new QComboBox(options);
++    m_orientation->setObjectName("orientation"_L1);
++    m_orientation->addItems({prismosText("Portrait"), prismosText("Landscape")});
++    m_orientation->setCurrentIndex(m_printer->pageLayout().orientation() == QPageLayout::Landscape ? 1 : 0);
++    column->addWidget(field(prismosText("Orientation"), m_orientation));
++
++    // The choices the app offers, as in the stock dialog's Print range.
++    m_pages = new QComboBox(options);
++    m_pages->setObjectName("pages"_L1);
++    m_pages->addItem(prismosText("All pages"), int(QPrinter::AllPages));
++    if (q->testOption(QAbstractPrintDialog::PrintCurrentPage))
++        m_pages->addItem(prismosText("Current page"), int(QPrinter::CurrentPage));
++    if (q->testOption(QAbstractPrintDialog::PrintSelection))
++        m_pages->addItem(prismosText("Selection"), int(QPrinter::Selection));
++    if (q->testOption(QAbstractPrintDialog::PrintPageRange))
++        m_pages->addItem(prismosText("Custom range"), int(QPrinter::PageRange));
++    column->addWidget(field(prismosText("Pages"), m_pages));
++    m_range = new QLineEdit(options);
++    m_range->setObjectName("range"_L1);
++    m_range->setPlaceholderText(prismosText("For example 1-3, 5"));
++    m_rangeHint = new QLabel(options);
++    m_rangeHint->setWordWrap(true);
++    m_rangeField = field(QString(), m_range, m_rangeHint);
++    column->addWidget(m_rangeField);
++    const int preset = m_pages->findData(int(m_printer->printRange()));
++    if (preset > 0)
++        m_pages->setCurrentIndex(preset);
++    if (isCustom() && !m_printer->pageRanges().isEmpty())
++        m_range->setText(m_printer->pageRanges().toString());
++    m_rangeField->setVisible(isCustom());
++
++    m_colour = new QComboBox(options);
++    m_colour->setObjectName("colour"_L1);
++    m_colour->addItems({prismosText("Colour"), prismosText("Black and white")});
++    m_colour->setCurrentIndex(m_printer->colorMode() == QPrinter::GrayScale ? 1 : 0);
++    column->addWidget(field(prismosText("Colour mode"), m_colour));
++
++    m_paper = new QComboBox(options);
++    m_paper->setObjectName("paper"_L1);
++    column->addWidget(field(prismosText("Paper size"), m_paper));
++
++    m_duplex = new QComboBox(options);
++    m_duplex->setObjectName("duplex"_L1);
++    m_duplex->addItems({prismosText("Print on one side"), prismosText("Both sides, flip on long edge"),
++                        prismosText("Both sides, flip on short edge")});
++    if (m_printer->duplex() == QPrinter::DuplexLongSide || m_printer->duplex() == QPrinter::DuplexAuto)
++        m_duplex->setCurrentIndex(1);
++    else if (m_printer->duplex() == QPrinter::DuplexShortSide)
++        m_duplex->setCurrentIndex(2);
++    m_duplexField = field(prismosText("Print on both sides"), m_duplex);
++    column->addWidget(m_duplexField);
++
++    auto *more = new QLabel(u"<a href=\"more\">%1</a>"_s.arg(prismosText("More settings").toHtmlEscaped()), options);
++    more->setTextInteractionFlags(Qt::TextBrowserInteraction);
++    QObject::connect(more, &QLabel::linkActivated, this, [this] { moreSettings(); });
++    column->addWidget(more);
++    column->addStretch(1);
++
++    auto *buttons = new QDialogButtonBox(options);
++    m_print = buttons->addButton(prismosText("Print"), QDialogButtonBox::AcceptRole);
++    m_print->setDefault(true);
++    buttons->addButton(QDialogButtonBox::Cancel);
++    QObject::connect(buttons, &QDialogButtonBox::accepted, q, &QPrintDialog::accept);
++    QObject::connect(buttons, &QDialogButtonBox::rejected, q, &QDialog::reject);
++    column->addWidget(buttons);
++
++    m_view = new QPrintPageView(this);
++
++    m_back = new QToolButton(this);
++    m_back->setIcon(QIcon::fromTheme(u"go-previous"_s, style()->standardIcon(QStyle::SP_ArrowBack)));
++    m_back->setToolTip(prismosText("Previous page"));
++    m_back->setAutoRaise(true);
++    QObject::connect(m_back, &QToolButton::clicked, this, [this] { showPage(m_at - 1); });
++    m_forward = new QToolButton(this);
++    m_forward->setIcon(QIcon::fromTheme(u"go-next"_s, style()->standardIcon(QStyle::SP_ArrowForward)));
++    m_forward->setToolTip(prismosText("Next page"));
++    m_forward->setAutoRaise(true);
++    QObject::connect(m_forward, &QToolButton::clicked, this, [this] { showPage(m_at + 1); });
++    m_position = new QLabel(this);
++    m_summary = new QLabel(this);
++    m_summary->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
++
++    auto *steps = new QHBoxLayout;
++    steps->addWidget(m_back);
++    steps->addWidget(m_position);
++    steps->addWidget(m_forward);
++    steps->addStretch(1);
++    steps->addWidget(m_summary);
++
++    auto *previewSide = new QVBoxLayout;
++    previewSide->addWidget(m_view, 1);
++    previewSide->addLayout(steps);
++
++    auto *outer = new QHBoxLayout(this);
++    outer->setContentsMargins(0, 0, 0, 0);
++    outer->setSpacing(20);
++    outer->addWidget(options);
++    outer->addLayout(previewSide, 1);
++
++    fillPrinters();
++
++    // Typing a range redraws once the typing pauses, not on every key.
++    m_typing = new QTimer(this);
++    m_typing->setSingleShot(true);
++    m_typing->setInterval(350);
++    QObject::connect(m_typing, &QTimer::timeout, this, [this] { refresh(false); });
++    QObject::connect(m_range, &QLineEdit::textEdited, m_typing, qOverload<>(&QTimer::start));
++
++    QObject::connect(m_printers, &QComboBox::currentIndexChanged, this, [this] { printerChosen(); });
++    QObject::connect(m_copies, &QSpinBox::valueChanged, this, [this] { updateSummary(); });
++    QObject::connect(m_duplex, &QComboBox::currentIndexChanged, this, [this] { updateSummary(); });
++    QObject::connect(m_orientation, &QComboBox::currentIndexChanged, this, [this] { refresh(true); });
++    QObject::connect(m_paper, &QComboBox::currentIndexChanged, this, [this](int index) { paperChosen(index); });
++    QObject::connect(m_colour, &QComboBox::currentIndexChanged, this, [this] { refresh(false); });
++    QObject::connect(m_pages, &QComboBox::currentIndexChanged, this, [this] {
++        m_rangeField->setVisible(isCustom());
++        if (isCustom())
++            m_range->setFocus();
++        refresh(false);
++    });
++}
++
++QPrintPreviewPanel::~QPrintPreviewPanel()
++{
++    m_view->setPages({}, QSize(), QRect());
++    delete m_preview;
++}
++
++void QPrintPreviewPanel::start()
++{
++    m_started = true;
++    refresh(true);
++}
++
++QWidget *QPrintPreviewPanel::field(const QString &label, QWidget *control, QWidget *below)
++{
++    auto *box = new QWidget(control->parentWidget());
++    auto *layout = new QVBoxLayout(box);
++    layout->setContentsMargins(0, 0, 0, 0);
++    layout->setSpacing(4);
++    if (!label.isEmpty()) {
++        auto *name = new QLabel(label, box);
++        name->setBuddy(control);
++        layout->addWidget(name);
++    }
++    layout->addWidget(control);
++    if (below)
++        layout->addWidget(below);
++    return box;
++}
++
++void QPrintPreviewPanel::fillPrinters()
++{
++    const QSignalBlocker blocker(m_printers);
++    QString chosen;
++    if (m_printer->outputFormat() == QPrinter::NativeFormat)
++        chosen = m_printer->printerName().isEmpty() ? QPrinterInfo::defaultPrinterName() : m_printer->printerName();
++    const QList<QPrinterInfo> printers = QPrinterInfo::availablePrinters();
++    for (const QPrinterInfo &info : printers)
++        m_printers->addItem(info.description().isEmpty() ? info.printerName() : info.description(), info.printerName());
++    if (m_q->testOption(QAbstractPrintDialog::PrintToFile) || m_printers->count() == 0)
++        m_printers->addItem(prismosText("Save as PDF"), QString());
++    const int found = chosen.isEmpty() ? -1 : m_printers->findData(chosen);
++    m_printers->setCurrentIndex(found >= 0 ? found : (m_printer->outputFormat() == QPrinter::PdfFormat ? m_printers->count() - 1 : 0));
++    printerChosen();
++}
++
++void QPrintPreviewPanel::printerChosen()
++{
++    m_settling = true;
++    const QString name = m_printers->currentData().toString();
++    const QPageSize was = m_chosenSize.isValid() ? m_chosenSize : m_printer->pageLayout().pageSize();
++
++    QPageSize fallback;
++    QList<QPrinter::DuplexMode> duplex;
++    if (name.isEmpty()) {
++        m_sizes = {QPageSize(QPageSize::A4), QPageSize(QPageSize::Letter), QPageSize(QPageSize::Legal), QPageSize(QPageSize::A3),
++                   QPageSize(QPageSize::A5)};
++        fallback = m_printer->pageLayout().pageSize();
++    } else {
++        const QPrinterInfo info = QPrinterInfo::printerInfo(name);
++        m_sizes = info.supportedPageSizes();
++        fallback = info.defaultPageSize();
++        duplex = info.supportedDuplexModes();
++    }
++    if (m_sizes.isEmpty())
++        m_sizes = {QPageSize(QPageSize::A4), QPageSize(QPageSize::Letter)};
++
++    m_defaultSize = fallback;
++    m_allSizes = false;
++    fillPaper(was);
++
++    m_duplexField->setVisible(duplex.contains(QPrinter::DuplexLongSide) || duplex.contains(QPrinter::DuplexShortSide));
++    m_settling = false;
++    refresh(true);
++}
++
++// A printer can list 65 sizes, nearly all of them for someone else, so as
++// on Windows the everyday ones come first and the rest wait under More
++// sizes. The printer's own default and the size already chosen are always
++// among the first, so the list opens on them.
++void QPrintPreviewPanel::fillPaper(const QPageSize &select)
++{
++    // DLE is Envelope DL, Comm10E Envelope #10. Executive is 7.25 by 10.5
++    // inches to CUPS and 7.5 by 10 to Qt, so either counts.
++    static const QList<QList<QPageSize::PageSizeId>> common = {
++        {QPageSize::A4},  {QPageSize::Letter},    {QPageSize::Legal},     {QPageSize::A3},
++        {QPageSize::A5},  {QPageSize::B5},        {QPageSize::ExecutiveStandard, QPageSize::Executive},
++        {QPageSize::DLE}, {QPageSize::Comm10E},   {QPageSize::Tabloid}};
++    // A printer can list one size twice ("11x17" and "Tabloid"); the one
++    // under the usual name is the one shown.
++    const auto findNamed = [this](QPageSize::PageSizeId id) {
++        const QPageSize size(id);
++        const QString word = size.name().section(u' ', 0, 0);
++        int best = -1;
++        int bestScore = -1;
++        for (int i = 0; i < m_sizes.size(); ++i) {
++            if (!m_sizes.at(i).isEquivalentTo(size))
++                continue;
++            const QString name = m_sizes.at(i).name();
++            const int score = name == size.name() ? 2 : name.contains(word) ? 1 : 0;
++            if (score > bestScore) {
++                best = i;
++                bestScore = score;
++            }
++        }
++        return best;
++    };
++    QList<int> everyday;
++    for (const QList<QPageSize::PageSizeId> &ids : common) {
++        for (const QPageSize::PageSizeId id : ids) {
++            const int i = findNamed(id);
++            if (i >= 0 && !everyday.contains(i)) {
++                everyday.append(i);
++                break;
++            }
++        }
++    }
++    const auto find = [this, &everyday](const QPageSize &size) {
++        for (const int i : std::as_const(everyday)) {
++            if (size.isValid() && m_sizes.at(i).isEquivalentTo(size))
++                return i;
++        }
++        for (int i = 0; size.isValid() && i < m_sizes.size(); ++i) {
++            if (m_sizes.at(i).isEquivalentTo(size))
++                return i;
++        }
++        return -1;
++    };
++    // The default, then the size chosen before, lead when they are not
++    // everyday sizes themselves.
++    QList<int> first;
++    const int lead = find(m_defaultSize);
++    if (lead >= 0 && !everyday.contains(lead))
++        first.append(lead);
++    const int kept = m_allSizes ? -1 : find(select);
++    if (kept >= 0 && !everyday.contains(kept) && !first.contains(kept))
++        first.append(kept);
++    first.append(everyday);
++    if (first.isEmpty())
++        first.append(0);
++
++    const QSignalBlocker blocker(m_paper);
++    m_paper->clear();
++    for (const int i : std::as_const(first))
++        m_paper->addItem(m_sizes.at(i).name(), i);
++    if (first.size() < m_sizes.size()) {
++        m_paper->insertSeparator(m_paper->count());
++        if (m_allSizes) {
++            for (int i = 0; i < m_sizes.size(); ++i) {
++                if (!first.contains(i))
++                    m_paper->addItem(m_sizes.at(i).name(), i);
++            }
++        } else {
++            m_paper->addItem(prismosText("More sizes"), -1);
++        }
++    }
++    const int picked = find(select);
++    int at = picked >= 0 ? m_paper->findData(picked) : -1;
++    if (at < 0)
++        at = m_paper->findData(lead >= 0 ? lead : first.first());
++    m_paper->setCurrentIndex(at);
++    m_chosenSize = m_sizes.value(m_paper->currentData().toInt());
++}
++
++void QPrintPreviewPanel::paperChosen(int index)
++{
++    if (m_paper->itemData(index).toInt() == -1) {
++        // The list opens again with every size, the one chosen before still
++        // picked, rather than More sizes standing in the box.
++        m_allSizes = true;
++        fillPaper(m_chosenSize);
++        QTimer::singleShot(0, m_paper, &QComboBox::showPopup);
++        return;
++    }
++    m_chosenSize = chosenSize();
++    refresh(true);
++}
++
++QPageSize QPrintPreviewPanel::chosenSize() const
++{
++    const QVariant data = m_paper->currentData();
++    return data.isValid() && data.toInt() >= 0 ? m_sizes.value(data.toInt()) : QPageSize();
++}
++
++QPrinter::PrintRange QPrintPreviewPanel::chosenRange() const
++{
++    return QPrinter::PrintRange(m_pages->currentData().toInt());
++}
++
++QPageRanges QPrintPreviewPanel::parseRanges(const QString &text, int last, bool *ok)
++{
++    *ok = false;
++    QPageRanges out;
++    const QStringList parts = text.split(u',', Qt::SkipEmptyParts);
++    for (const QString &part : parts) {
++        const QString piece = part.trimmed();
++        if (piece.isEmpty())
++            continue;
++        const qsizetype dash = piece.indexOf(u'-');
++        bool fromOk = false;
++        bool toOk = true;
++        const int from = (dash < 0 ? piece : piece.left(dash)).trimmed().toInt(&fromOk);
++        const int to = dash < 0 ? from : piece.mid(dash + 1).trimmed().toInt(&toOk);
++        if (!fromOk || !toOk || from < 1 || to < from || (last > 0 && to > last))
++            return {};
++        out.addRange(from, to);
++    }
++    *ok = !out.isEmpty();
++    return out;
++}
++
++// Apps keep to a page range in different ways: some print just the pages
++// in printer->pageRanges(), some everything from its first page to its
++// last, some ignore it. So the preview always asks for every page and shows
++// those in the range, and a printer is sent every page with the range for
++// CUPS to pick out, as the stock dialog does. A PDF has no CUPS behind it,
++// so there the app gets the range itself.
++void QPrintPreviewPanel::apply(QPrinter *printer, bool preview) const
++{
++    const QString name = m_printers->currentData().toString();
++    if (name.isEmpty()) {
++        if (printer->outputFormat() != QPrinter::PdfFormat)
++            printer->setOutputFormat(QPrinter::PdfFormat);
++    } else {
++        if (printer->outputFormat() != QPrinter::NativeFormat)
++            printer->setOutputFormat(QPrinter::NativeFormat);
++        if (printer->printerName() != name)
++            printer->setPrinterName(name);
++    }
++    const QPageSize size = chosenSize();
++    if (size.isValid())
++        printer->setPageSize(size);
++    printer->setPageOrientation(m_orientation->currentIndex() == 1 ? QPageLayout::Landscape : QPageLayout::Portrait);
++    printer->setColorMode(m_colour->currentIndex() == 1 ? QPrinter::GrayScale : QPrinter::Color);
++
++    const bool custom = isCustom() && m_rangeValid && !m_ranges.isEmpty();
++    const QPrinter::PrintRange range = isCustom() ? QPrinter::AllPages : chosenRange();
++    if (preview) {
++        printer->setDocName(m_printer->docName());
++        printer->setFullPage(m_printer->fullPage());
++        const QPageLayout layout = m_printer->pageLayout();
++        printer->setPageMargins(layout.margins(), layout.units());
++        printer->setResolution(m_printer->resolution());
++        printer->setPrintRange(range);
++        printer->setPageRanges(QPageRanges());
++        return;
++    }
++
++    static const QPrinter::DuplexMode modes[] = {QPrinter::DuplexNone, QPrinter::DuplexLongSide, QPrinter::DuplexShortSide};
++    printer->setDuplex(m_duplexField->isVisibleTo(this) ? modes[m_duplex->currentIndex()] : QPrinter::DuplexNone);
++    printer->setCopyCount(m_copies->value());
++    if (custom && name.isEmpty()) {
++        printer->setPrintRange(QPrinter::PageRange);
++        printer->setPageRanges(m_ranges);
++        return;
++    }
++    printer->setPrintRange(range);
++    printer->setPageRanges(QPageRanges());
++#if QT_CONFIG(cups)
++    if (!name.isEmpty()) {
++        if (custom)
++            QCUPSSupport::setPageRange(printer, m_ranges.toString());
++        else
++            QCUPSSupport::clearCupsOption(printer, u"page-ranges"_s);
++    }
++#endif
++}
++
++void QPrintPreviewPanel::refresh(bool recount)
++{
++    if (m_settling || !m_started)
++        return;
++    m_typing->stop();
++    const bool custom = isCustom();
++
++    // Every page is drawn again when the paper, orientation or what the app
++    // draws can change them, and a selection or the current page is drawn on
++    // its own; a range only changes which pages are shown.
++    const QPrinter::PrintRange drawing = custom ? QPrinter::AllPages : chosenRange();
++    if (recount || m_total == 0 || drawing != m_drawn) {
++        m_drawn = drawing;
++        m_view->setPages({}, QSize(), QRect());
++        if (m_source) {
++            apply(m_preview, true);
++            const QList<const QPicture *> pictures = QPrintDialogPrivate::drawPreview(m_preview, m_source);
++            m_view->setPages(pictures, m_preview->pageLayout().fullRectPixels(m_preview->resolution()).size(),
++                             m_preview->pageLayout().paintRectPixels(m_preview->resolution()));
++            m_total = int(pictures.size());
++        }
++    }
++
++    m_shown.clear();
++    if (custom) {
++        bool ok = false;
++        m_ranges = parseRanges(m_range->text(), m_total, &ok);
++        m_rangeValid = ok;
++        if (!ok && !m_range->text().trimmed().isEmpty()) {
++            m_rangeHint->setText(m_total == 1 ? prismosText("This document has 1 page.")
++                                              : prismosText("Type page numbers from 1 to %1, like 1-3, 5").arg(m_total));
++        } else {
++            m_rangeHint->clear();
++        }
++        if (ok) {
++            for (int page = 1; page <= m_total; ++page) {
++                if (m_ranges.contains(page))
++                    m_shown.append(page - 1);
++            }
++        }
++    } else {
++        m_rangeValid = true;
++        m_ranges = QPageRanges();
++        m_rangeHint->clear();
++    }
++    // A bad range keeps showing every page until it is put right.
++    if (m_shown.isEmpty()) {
++        for (int page = 0; page < m_total; ++page)
++            m_shown.append(page);
++    }
++    m_rangeHint->setVisible(!m_rangeHint->text().isEmpty());
++
++    // Black and white shows as grey, as it will come out. Colorize with
++    // black and full strength leaves only the grey.
++    if (m_colour->currentIndex() == 1) {
++        if (!m_view->graphicsEffect()) {
++            auto *grey = new QGraphicsColorizeEffect(m_view);
++            grey->setColor(Qt::black);
++            grey->setStrength(1.0);
++            m_view->setGraphicsEffect(grey);
++        }
++    } else if (m_view->graphicsEffect()) {
++        m_view->setGraphicsEffect(nullptr);
++    }
++
++    m_print->setEnabled(!custom || (m_rangeValid && !m_ranges.isEmpty()));
++    showPage(m_at);
++    updateSummary();
++}
++
++void QPrintPreviewPanel::showPage(int position)
++{
++    const int count = qMax(1, int(m_shown.size()));
++    m_at = qBound(0, position, count - 1);
++    m_view->showPage(m_shown.value(m_at, -1));
++    m_position->setText(prismosText("%1 of %2").arg(m_at + 1).arg(count));
++    m_back->setEnabled(m_at > 0);
++    m_forward->setEnabled(m_at < count - 1);
++}
++
++void QPrintPreviewPanel::updateSummary()
++{
++    const int pages = qMax(1, int(m_shown.size()));
++    const bool bothSides = m_duplexField->isVisibleTo(this) && m_duplex->currentIndex() > 0;
++    const int sheets = (bothSides ? (pages + 1) / 2 : pages) * m_copies->value();
++    if (m_printers->currentData().toString().isEmpty())
++        m_summary->setText(pages == 1 ? prismosText("1 page") : prismosText("%n pages", pages));
++    else
++        m_summary->setText(sheets == 1 ? prismosText("1 sheet of paper") : prismosText("%n sheets of paper", sheets));
++}
++
++// The stock dialog, for what this one leaves out: pages per sheet, page
++// order, margins, the printer's own features and the app's own tabs. Its
++// Print button prints. Coming back from it draws again, as the app's tabs
++// can change what it draws.
++void QPrintPreviewPanel::moreSettings()
++{
++    if (isCustom() && !m_rangeValid)
++        return;
++    apply(m_printer, false);
++    if (m_dialog->openStockDialog()) {
++        m_q->QDialog::accept();
++        return;
++    }
++    refresh(true);
++}
++
++bool QPrintPreviewPanel::commit()
++{
++    if (isCustom() && (!m_rangeValid || m_ranges.isEmpty()))
++        return false;
++    if (m_printers->currentData().toString().isEmpty()) {
++#if QT_CONFIG(filedialog)
++        QString name = m_printer->docName().trimmed();
++        name.replace(u'/', u' ');
++        if (name.isEmpty())
++            name = prismosText("Document");
++        const QString folder = QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation);
++        const QString file = QFileDialog::getSaveFileName(this, prismosText("Save as PDF"), QDir(folder).filePath(name + ".pdf"_L1),
++                                                          prismosText("PDF document (*.pdf)"));
++        if (file.isEmpty())
++            return false;
++        apply(m_printer, false);
++        m_printer->setOutputFileName(file.endsWith(".pdf"_L1, Qt::CaseInsensitive) ? file : file + ".pdf"_L1);
++#else
++        return false;
++#endif
++    } else {
++        apply(m_printer, false);
++    }
++    return true;
++}
++
++QPrintPreviewWidget *QPrintDialogPrivate::previewSource() const
++{
++    Q_Q(const QPrintDialog);
++    return q->findChild<QPrintPreviewWidget *>("prismos-print-preview"_L1, Qt::FindDirectChildrenOnly);
++}
++
++QList<const QPicture *> QPrintDialogPrivate::drawPreview(QPrinter *preview, QPrintPreviewWidget *source)
++{
++    QPrinterPrivate *printer = preview->d_func();
++    if (printer->previewMode())
++        return {};
++    printer->setPreviewMode(true);
++    Q_EMIT source->paintRequested(preview);
++    printer->setPreviewMode(false);
++    return printer->previewPages();
++}
++
++// The stock widgets stay, hidden, for the settings an app reads back from
++// them; the app's own tabs move to the stock dialog that More settings opens
++// and come back to this one after it.
++void QPrintDialogPrivate::showPreviewLayout(QPrintPreviewWidget *source)
++{
++    Q_Q(QPrintDialog);
++    source->hide();
++    top->hide();
++    bottom->hide();
++    buttons->hide();
++    previewPanel = new QPrintPreviewPanel(q, this, source);
++    auto *layout = static_cast<QBoxLayout *>(q->layout());
++    layout->setContentsMargins(20, 20, 20, 16);
++    layout->addWidget(previewPanel, 1);
++    q->resize(980, 660);
++}
++
++bool QPrintDialogPrivate::openStockDialog()
++{
++    Q_Q(QPrintDialog);
++    QPrintDialog stock(q->printer(), q);
++    stock.setWindowTitle(q->windowTitle());
++    stock.setOptions(q->options());
++    stock.setMinMax(q->minPage(), q->maxPage());
++    QList<QWidget *> tabs;
++    for (const QPointer<QWidget> &tab : std::as_const(appTabs)) {
++        if (tab)
++            tabs.append(tab);
++    }
++    stock.setOptionTabs(tabs);
++    const bool printed = stock.exec() == QDialog::Accepted;
++    for (QWidget *tab : std::as_const(tabs))
++        options.tabs->addTab(tab, tab->windowTitle());
++    return printed;
++}
++
++#endif // QT_CONFIG(printpreviewwidget)
++
+ /*
+ 
+     QPrintPropertiesDialog
+@@ -930,6 +1737,10 @@ void QPrintDialogPrivate::updateWidgets()
+ 
+ void QPrintDialogPrivate::setTabs(const QList<QWidget*> &tabWidgets)
+ {
++#if QT_CONFIG(printpreviewwidget)
++    for (QWidget *tab : tabWidgets)
++        appTabs.append(tab);
++#endif
+     QList<QWidget*>::ConstIterator iter = tabWidgets.begin();
+     while(iter != tabWidgets.constEnd()) {
+         QWidget *tab = *iter;
+@@ -977,6 +1788,15 @@ void QPrintDialog::setVisible(bool visible)
+     if (visible)
+         d->updateWidgets();
+ 
++#if QT_CONFIG(printpreviewwidget)
++    if (visible && !d->previewPanel) {
++        if (QPrintPreviewWidget *source = d->previewSource())
++            d->showPreviewLayout(source);
++    }
++    if (visible && d->previewPanel)
++        d->previewPanel->start();
++#endif
++
+     QAbstractPrintDialog::setVisible(visible);
+ }
+ 
+@@ -988,6 +1808,13 @@ int QPrintDialog::exec()
+ void QPrintDialog::accept()
+ {
+     Q_D(QPrintDialog);
++#if QT_CONFIG(printpreviewwidget)
++    if (d->previewPanel) {
++        if (d->previewPanel->commit())
++            QDialog::accept();
++        return;
++    }
++#endif
+ #if QT_CONFIG(cups) && QT_CONFIG(messagebox)
+     if (d->options.pagesRadioButton->isChecked()) {
+         const QString rangesText = d->options.pagesLineEdit->text();

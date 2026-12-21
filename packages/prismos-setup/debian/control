@@ -1,0 +1,36 @@
+Source: prismos-setup
+Section: admin
+Priority: optional
+Maintainer: Prism OS Developers <updates@sysvoid.com>
+Build-Depends:
+ debhelper-compat (= 13),
+ cmake,
+ qt6-base-dev,
+ libpam0g-dev,
+ qt6-tools-dev,
+ qt6-l10n-tools,
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: prismos-setup
+Architecture: any
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+ prismos-welcome,
+ kwin-wayland,
+ sddm,
+ dbus-daemon | dbus,
+ polkitd,
+ network-manager,
+ accountsservice,
+ passwd,
+ libpam-runtime,
+ procps,
+ systemd,
+Description: Prism OS first boot setup
+ The one-time session a newly installed computer starts in: it joins
+ Wi-Fi, sets the time zone and creates the first account, then signs in to
+ it. Runs as a locked system user in a compositor showing nothing but the
+ setup pages, with a small root service, checked by polkit, for the steps
+ that need root.

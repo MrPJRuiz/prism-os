@@ -1,0 +1,3 @@
+// Keeps where each installed package version came from, for the permission
+// prompt, while apt's lists still say (prismos-system-dialogs).
+DPkg::Post-Invoke { "if [ -x /usr/libexec/prismos/record-package-sources ]; then /usr/libexec/prismos/record-package-sources || true; fi"; };

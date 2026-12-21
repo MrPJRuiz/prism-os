@@ -1,0 +1,22 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "updates@sysvoid.com",
+                "Name": "Prism OS"
+            }
+        ],
+        "Category": "Appearance",
+        "Description": "Windows shrink into the taskbar when minimised and grow back from it, and maximise and restore with a quick glide, as on Windows 11",
+        "EnabledByDefault": true,
+        "Id": "org.prismos.windowmotion",
+        "License": "GPL-3.0-or-later",
+        "Name": "Window motion",
+        "Version": "0.1.0",
+        "Website": "https://www.sysvoid.com/prism-os/"
+    },
+    "X-KDE-Ordering": 60,
+    "X-KWin-Exclusive-Category": "minimize",
+    "X-Plasma-API": "javascript"
+}

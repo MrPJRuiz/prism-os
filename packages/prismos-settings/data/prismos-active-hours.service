@@ -1,0 +1,9 @@
+[Unit]
+Description=Note whether this PC is in use, for automatic active hours
+Documentation=file:///usr/libexec/prismos/updates-background
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/prismos/updates-background learn
+Nice=10
+IOSchedulingClass=idle

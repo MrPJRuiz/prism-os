@@ -1,0 +1,63 @@
+#!/bin/sh
+# Brings a taskbar made before an update up to date, each change once per
+# account, from the session's autostart, and at every sign-in makes sure the
+# taskbar is on the main display, with one on each other display. It waits
+# for the shell to be up and its bar laid out, because changing a locked bar
+# while Plasma is still starting leaves it undrawn.
+
+set -u
+
+state=${XDG_STATE_HOME:-$HOME/.local/state}/prismos
+changes="winmode-added:taskbar-winmode.js winmode-left:taskbar-winmode-left.js updates-added:taskbar-updates.js lights-added:taskbar-lights.js phone-added:taskbar-phone.js phone-moved:taskbar-phone-moved.js installs-added:taskbar-installs.js input-added:taskbar-input.js arrange-added:taskbar-arrange.js"
+
+# The widget each change puts on the bar.
+widget() {
+    case $1 in
+        winmode-*) echo org.prismos.winmode ;;
+        phone-*) echo org.prismos.phone ;;
+        input-*) echo org.prismos.inputindicator ;;
+        *) echo "org.prismos.${1%-*}" ;;
+    esac
+}
+# Each change: its marker and its script.
+pending=""
+for change in $changes; do
+    [ -e "$state/taskbar-${change%%:*}" ] || pending="$pending $change"
+done
+
+i=0
+until busctl --user status org.kde.plasmashell >/dev/null 2>&1; do
+    i=$((i + 1))
+    [ "$i" -ge 120 ] && exit 0
+    sleep 1
+done
+sleep 5
+
+busctl --user call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell evaluateScript s "$(cat /usr/libexec/prismos/taskbar-main.js)" >/dev/null 2>&1
+
+# A widget whose package went is taken off (taskbar-missing.js), and its
+# change is forgotten so it is made again once the package is back.
+missing=$(busctl --user --json=short call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell evaluateScript s "$(cat /usr/libexec/prismos/taskbar-missing.js)" 2>/dev/null | sed -n 's/.*"data":\["\(.*\)"\].*/\1/p' | sed 's/\\n/ /g')
+for change in $changes; do
+    case " $missing " in
+        *" $(widget "${change%%:*}") "*) rm -f "$state/taskbar-${change%%:*}" ;;
+    esac
+done
+
+if [ -n "$pending" ] && mkdir -p "$state"; then
+    for change in $pending; do
+        # Not installed (Stable can be behind Beta): left for a later sign-in.
+        [ -d "/usr/share/plasma/plasmoids/$(widget "${change%%:*}")" ] || continue
+        # The phone scripts share the code that places the icon.
+        case $change in
+            phone-*) script=$(cat /usr/libexec/prismos/taskbar-phone-place.js "/usr/libexec/prismos/${change#*:}") || continue ;;
+            *) script=$(cat "/usr/libexec/prismos/${change#*:}") || continue ;;
+        esac
+        busctl --user call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell evaluateScript s "$script" >/dev/null 2>&1 || continue
+        : > "$state/taskbar-${change%%:*}"
+    done
+fi
+
+# The other displays' taskbars are made from the main one, so they come
+# after it is brought up to date.
+exec /usr/libexec/prismos/taskbar-screens

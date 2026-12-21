@@ -1,0 +1,1 @@
+usr/lib/systemd/system/prismos-live-language.service etc/systemd/system/multi-user.target.wants/prismos-live-language.service

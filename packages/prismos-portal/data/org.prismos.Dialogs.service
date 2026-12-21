@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.prismos.Dialogs
+Exec=/usr/libexec/prismos/prismos-portal
+SystemdService=prismos-portal.service

@@ -21,8 +21,8 @@ TestCase {
         page.onActivate()
         wait(120)
         grabImage(page).save("/tmp/encryption-default.png")
-        compare(globalStub.state.wildosEncrypt,false)
-        compare(globalStub.state.wildosRecovery,false)
+        compare(globalStub.state.prismosEncrypt,false)
+        compare(globalStub.state.prismosRecovery,false)
         verify(installerStub.encryptionReady)
         mouseClick(findChild(page, "diskOption1"))
         compare(page.dontEncrypt,false)
@@ -34,12 +34,12 @@ TestCase {
         verify(!installerStub.encryptionReady)
         page.confirmInput = "long enough"
         verify(installerStub.encryptionReady)
-        compare(globalStub.state.wildosEncrypt,true)
-        compare(globalStub.state.wildosRecovery,true)
+        compare(globalStub.state.prismosEncrypt,true)
+        compare(globalStub.state.prismosRecovery,true)
         mouseClick(findChild(page, "diskOption0"))
         compare(page.dontEncrypt,true)
         page.onLeave()
-        compare(globalStub.state.wildosDiskPassword,"")
-        compare(globalStub.state.wildosRecoveryKey,"")
+        compare(globalStub.state.prismosDiskPassword,"")
+        compare(globalStub.state.prismosRecoveryKey,"")
     }
 }

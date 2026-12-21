@@ -1,0 +1,14 @@
+[Unit]
+Description=Prism OS first boot setup helper
+
+[Service]
+Type=dbus
+BusName=org.prismos.Setup1
+ExecStart=/usr/libexec/prismos/prismos-setup-helper
+Environment=LANG=C.UTF-8
+PrivateTmp=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictRealtime=yes
+LockPersonality=yes

@@ -1,4 +1,0 @@
-[D-BUS Service]
-Name=org.wildos.Session
-Exec=/usr/bin/wildos-session
-SystemdService=wildos-session.service

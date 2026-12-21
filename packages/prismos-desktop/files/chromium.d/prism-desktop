@@ -1,0 +1,21 @@
+# Sourced by Debian's Chromium launcher. Chromium warns on every launch
+# when its experimental Speech Dispatcher integration is forced on.
+if [ "${PRISM_CHROMIUM_SPEECH:-0}" = 1 ]; then
+    export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --enable-speech-dispatcher"
+fi
+if grep -qs '^InputMethod=.*org\.fcitx\.Fcitx5\.desktop' "${XDG_CONFIG_HOME:-$HOME/.config}/kwinrc"; then
+    export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --enable-wayland-ime --wayland-text-input-version=3"
+fi
+
+# Only initialize the ordinary desktop profile. Never pass URLs to the helper.
+prism_initialize_chromium() {
+    [ -z "${CHROME_USER_DATA_DIR:-}${CHROME_CONFIG_HOME:-}" ] || return 0
+    [ ! -e "${XDG_CONFIG_HOME:-$HOME/.config}/chromium/Local State" ] || return 0
+    for arg do
+        case "$arg" in
+            --guest|--incognito|--temp-profile|--user-data-dir*|--profile-directory*|--headless*|--version|-version|-h|--help|--dump-dom|--no-startup-window) return 0 ;;
+        esac
+    done
+    /usr/libexec/prismos/prism-chromium-profile || :
+}
+prism_initialize_chromium "$@"

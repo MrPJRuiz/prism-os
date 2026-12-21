@@ -1,0 +1,306 @@
+#!/bin/sh
+# Settings > Gaming > Anti-cheat: signs the drivers built on this PC (NVIDIA's
+# above all) with a key made for this PC, and asks the firmware to trust that
+# key. Runs as root through pkexec (org.prismos.settings.anticheat).
+#
+#   sign    make the key if there is none, tell dkms to sign with it, and
+#           build every dkms driver again for the installed kernels so each
+#           carries the new signature. Exit 3 when a driver did not build.
+#   service install Easy Anti-Cheat's own service with Epic's setup,
+#           fetched from Epic, for every game ("standalone"), and let the
+#           person who asked use it. Games install it themselves on first
+#           launch, but when that prompt fails they only say "Unexpected
+#           error".
+#   ptrace  let a program watch the programs it started (ptrace scope 1, as
+#           Debian and Ubuntu ship), which Easy Anti-Cheat needs: at
+#           Kicksecure's 3 games stop with "Unexpected error". Kept when
+#           Steam and 32-bit apps, which sets the same, is turned off.
+#           Applies from the next start-up.
+#   startup add what Epic's Debian setup puts on the start-up line
+#           (lockdown, IOMMU translation, kexec off) and update GRUB.
+#           Offered once everything else passes; takes a restart.
+#   key     make the key if there is none and tell dkms to sign with it,
+#           building nothing again: for a PC where dkms has built nothing
+#           yet, before a driver is installed.
+#   enrol   queue the key for the firmware's MOK Manager (the blue screen at
+#           the next start-up). The one-time code is read from stdin, so it
+#           never shows in the process list. A request for this key that is
+#           already waiting is replaced, so a new code always wins.
+#
+# Settings reads "step key|nvidia|driver|startup|enrol|done" lines while it
+# works and says each in the person's language. dkms and mokutil's output
+# goes to /var/log/prismos/anticheat.log.
+#
+# Why not dkms's own key in /var/lib/dkms: it is made by whichever dkms run
+# first needs one, beside dkms's build trees, and is named "DKMS module
+# signing key" on the blue screen and in the firmware's key list. This one is
+# made here, on purpose, readable by root alone, and says whose it is where
+# the person approves it.
+
+set -eu
+umask 077
+export LC_ALL=C.UTF-8
+
+DIR=/var/lib/prismos/driver-signing
+KEY=$DIR/key.priv
+CERT=$DIR/cert.der
+CONF=/etc/dkms/framework.conf.d/50-prismos-driver-signing.conf
+LOG=/var/log/prismos/anticheat.log
+
+# Closing Settings must not stop a rebuild halfway: a driver unbuilt and not
+# yet built again is a black screen at the next start-up.
+trap '' HUP PIPE
+
+step() { echo "step $*" 2>/dev/null || true; }
+log() { echo "$(date '+%F %T') $*" >> "$LOG"; }
+run() { "$@" >> "$LOG" 2>&1; }
+
+mkdir -p "$(dirname "$LOG")"
+
+make_key() {
+    mkdir -p "$DIR"
+    # Settings reads the certificate as the person signed in, to compare
+    # it with the firmware's list; the folder can be passed through but not
+    # listed, and the key itself is root's alone.
+    chmod 711 "$DIR"
+    if [ -s "$KEY" ] && [ -s "$CERT" ]; then
+        return 0
+    fi
+    # The name shows on the blue screen and in the firmware's key list. It
+    # says whose key it is without naming the PC or the person.
+    run openssl req -new -x509 -nodes -days 36500 -sha256 \
+        -subj "/CN=Prism OS drivers built on this PC" \
+        -newkey rsa:2048 -keyout "$KEY.new" -outform DER -out "$CERT.new"
+    chmod 600 "$KEY.new"
+    chmod 644 "$CERT.new"
+    mv "$KEY.new" "$KEY"
+    mv "$CERT.new" "$CERT"
+    log "sign: new key, serial $(openssl x509 -inform DER -in "$CERT" -noout -serial 2>/dev/null)"
+}
+
+# Tell dkms to sign every driver it builds from now on with this PC's key.
+use_key() {
+    mkdir -p "$(dirname "$CONF")"
+    (
+        umask 022
+        printf '%s\n' '# Written by Prism OS Settings (Anti-cheat): drivers built here are signed' \
+            '# with this PC'"'"'s own key, which the firmware is asked to trust.' \
+            "mok_signing_key=$KEY" \
+            "mok_certificate=$CERT" > "$CONF"
+    )
+}
+
+# Every module and version dkms holds, once each.
+dkms_modules() {
+    dkms status 2>/dev/null | sed -n 's|^\([^/,]*\)/\([^,]*\),.*|\1 \2|p' | sort -u
+}
+
+case "${1:-}" in
+sign)
+    if ! command -v dkms >/dev/null 2>&1; then
+        echo "Nothing on this PC is built by dkms." >&2
+        exit 4
+    fi
+    log "sign: start, kernel $(uname -r)"
+    step key
+    make_key
+    use_key
+    umask 022
+
+    failed=0
+    rm -f "$DIR/failed" "$DIR/startup"
+    # Every kernel dkms built for, so the next one to start is signed too.
+    for kernel in $(ls /lib/modules); do
+        [ -d "/lib/modules/$kernel/build" ] || [ -d "/usr/src/linux-headers-$kernel" ] || continue
+        dkms_modules | while read -r module version; do
+            if ! dkms status -m "$module" -v "$version" -k "$kernel" 2>/dev/null | grep -q installed; then
+                continue
+            fi
+            case $module in
+            nvidia*) step nvidia ;;
+            *) step driver ;;
+            esac
+            log "sign: $module $version for $kernel"
+            # dkms signs while it builds and won't build over a build it
+            # keeps, so the old one has to go first. A copy of it stays
+            # here until the new one is in: a driver that fails to build
+            # must leave the PC with the one that worked, not with none.
+            tree=/var/lib/dkms/$module/$version/$kernel
+            keep=$DIR/previous/$module-$version-$kernel
+            rm -rf "$keep"
+            if [ -d "$tree" ]; then
+                mkdir -p "$DIR/previous"
+                cp -a "$tree" "$keep"
+            fi
+            run dkms unbuild -m "$module" -v "$version" -k "$kernel" || true
+            if run dkms install -m "$module" -v "$version" -k "$kernel" --force; then
+                rebuilt=1
+            else
+                log "sign: $module $version did not build for $kernel"
+                echo "$module" >> "$DIR/failed"
+                rebuilt=0
+                if [ -d "$keep" ]; then
+                    run dkms unbuild -m "$module" -v "$version" -k "$kernel" || true
+                    rm -rf "$tree"
+                    cp -a "$keep" "$tree"
+                    # With the build already there, install only copies it
+                    # back into place.
+                    if run dkms install -m "$module" -v "$version" -k "$kernel"; then
+                        log "sign: put back the $module that was there before"
+                        rebuilt=1
+                    else
+                        log "sign: could not put back the $module that was there before"
+                    fi
+                fi
+            fi
+            rm -rf "$keep"
+            case $module in
+            nvidia*) [ "$rebuilt" = 0 ] || echo "$kernel" >> "$DIR/startup" ;;
+            esac
+        done
+    done
+    rmdir "$DIR/previous" 2>/dev/null || true
+    if [ -s "$DIR/failed" ]; then
+        failed=1
+    fi
+    rm -f "$DIR/failed"
+
+    # NVIDIA's driver goes into the start-up image (it draws the start-up
+    # screen with it), so the image is made again with the signed copy, for
+    # the kernels it was built for and no others: making every installed
+    # kernel's image again takes minutes for each.
+    if [ -s "$DIR/startup" ]; then
+        step startup
+        for kernel in $(sort -u "$DIR/startup"); do
+            if command -v dracut >/dev/null 2>&1; then
+                run dracut --force --kver "$kernel" || log "sign: the start-up files for $kernel did not rebuild"
+            else
+                run update-initramfs -u -k "$kernel" || log "sign: the start-up files for $kernel did not rebuild"
+            fi
+        done
+    fi
+    rm -f "$DIR/startup"
+    log "sign: done, failed=$failed"
+    step done
+    [ "$failed" = 0 ] || exit 3
+    ;;
+key)
+    # For a driver installed on a PC where dkms has built nothing yet
+    # (settings-xbox-adapter): the key and dkms's setting alone, as there is
+    # nothing to build again.
+    log "key: start"
+    make_key
+    use_key
+    log "key: done"
+    ;;
+enrol)
+    if [ ! -s "$CERT" ]; then
+        echo "There is no key to approve yet." >&2
+        exit 4
+    fi
+    IFS= read -r code || true
+    case $code in
+    "" | *[!0-9]*)
+        echo "The code has to be digits." >&2
+        exit 2
+        ;;
+    esac
+    step enrol
+    # A request already waiting for this key keeps its old code unless it
+    # is withdrawn first. mokutil can only withdraw the whole request, so a
+    # key some other program queued would go with it; that is rare enough
+    # (and that program can ask again) to accept.
+    if mokutil --test-key "$CERT" 2>/dev/null | grep -q "enrollment request"; then
+        run mokutil --revoke-import || true
+    fi
+    if ! printf '%s\n%s\n' "$code" "$code" | mokutil --import "$CERT" >> "$LOG" 2>&1; then
+        log "enrol: mokutil --import failed"
+        exit 5
+    fi
+    run mokutil --timeout 30 || log "enrol: using firmware countdown"
+    log "enrol: queued for the next start-up"
+    step done
+    ;;
+service)
+    step service
+    # Epic's setup writes the service and its unit files; the 077 above
+    # would leave them unreadable to everyone but root.
+    umask 022
+    uid=${PKEXEC_UID:-}
+    case $uid in
+    "" | *[!0-9]*)
+        echo "Run this through pkexec, so it knows whose account to allow." >&2
+        exit 2
+        ;;
+    esac
+    tmp=$(mktemp -d /var/tmp/prismos-eac.XXXXXX)
+    trap 'rm -rf "$tmp"' EXIT
+    if ! curl -fsSL --proto =https --tlsv1.2 --max-time 120 --retry 2         -o "$tmp/easyanticheat_eos_setup"         https://modules-cdn.eac-prod.on.epicgames.com/service/linux_x64/easyanticheat_eos_setup >> "$LOG" 2>&1; then
+        log "service: download failed"
+        exit 6
+    fi
+    chmod 700 "$tmp/easyanticheat_eos_setup"
+    if ! run "$tmp/easyanticheat_eos_setup" install standalone "--uid=$uid"; then
+        log "service: Epic's setup failed"
+        exit 5
+    fi
+    log "service: installed for $uid"
+    step done
+    ;;
+ptrace)
+    step ptrace
+    umask 022
+    mkdir -p /etc/prismos
+    : > /etc/prismos/anticheat-ptrace
+    cat > /etc/sysctl.d/30_security-misc_ptrace-disable.conf <<'CONF'
+# Written by Prism OS Settings: anti-cheat (or Steam and 32-bit apps) is set
+# up, so a program may watch the programs it started itself. Kicksecure's
+# own file, which this one stands in for, allows none.
+kernel.yama.ptrace_scope = 1
+CONF
+    # The start-up image applies its own copy of these settings before the
+    # disk opens, so it has to be made again (a minute or two).
+    if [ ! -d /run/initramfs/live ] && command -v dracut >/dev/null 2>&1; then
+        for kernel in /boot/vmlinuz-*; do
+            [ -e "$kernel" ] || continue
+            run dracut --force --kver "${kernel#/boot/vmlinuz-}" || log "ptrace: the start-up image for ${kernel#/boot/vmlinuz-} did not rebuild"
+        done
+    fi
+    log "ptrace: scope 1 from the next start-up"
+    step done
+    ;;
+startup | image-defaults)
+    if [ "$1" = image-defaults ]; then [ -f /run/prism-image-build ] || exit 2; fi
+    step grub
+    # Sorts after 40_prismos.cfg, so Standard's intel_iommu=on,igfx_off
+    # rewrite leaves this one alone. Lockdown only while Secure Boot is on
+    # when GRUB's menu is written (every kernel update writes it again):
+    # without Secure Boot the kernel may not trust this PC's driver key,
+    # and lockdown would then refuse a signed NVIDIA driver.
+    umask 022
+    cat > /etc/default/grub.d/90_prismos_anticheat.cfg <<'CFG'
+# Written by Prism OS Settings (Anti-cheat): what Easy Anti-Cheat looks for on
+# the start-up line, as in Epic's setup for Debian. Delete this file and run
+# update-grub to undo it.
+# prismos-anticheat 2
+# The anti-cheat reads the first intel_iommu= and wants exactly "on".
+GRUB_CMDLINE_LINUX="$(printf '%s\n' "$GRUB_CMDLINE_LINUX" | sed 's/intel_iommu=on,igfx_off/intel_iommu=on/g')"
+GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT iommu.passthrough=0 intel_iommu=on sysctl.kernel.kexec_load_disabled=1"
+if [ "$(od -An -tu1 -j4 -N1 /sys/firmware/efi/efivars/SecureBoot-8be4df61-93ca-11d2-aa0d-00e098032b8c 2>/dev/null | tr -d ' ')" = 1 ]; then
+    GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT lockdown=integrity"
+fi
+CFG
+    [ "$1" != image-defaults ] || exit 0
+    if command -v update-grub >/dev/null 2>&1; then
+        run update-grub || { log "startup: update-grub failed"; exit 5; }
+    else
+        run grub-mkconfig -o /boot/grub/grub.cfg || { log "startup: grub-mkconfig failed"; exit 5; }
+    fi
+    log "startup: start-up line set"
+    step done
+    ;;
+*)
+    echo "usage: $0 sign | key | enrol | startup | service | ptrace" >&2
+    exit 2
+    ;;
+esac

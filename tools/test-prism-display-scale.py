@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 
 helper = runpy.run_path(str(Path(__file__).resolve().parents[1] /
-                           "packages/wildos-desktop/files/chromium-scale/chromium-scale"))
+                           "packages/prismos-desktop/files/chromium-scale/chromium-scale"))
 parse = helper["kwin_scale"]
 detect = helper["scale_below_one"]
 
@@ -22,7 +22,7 @@ class ScaleTest(unittest.TestCase):
         self.assertIsNone(parse(report.replace("0.75", "invalid")))
         self.assertIsNone(parse(report.replace("Enabled: 1", "Enabled: 0")))
 
-    @patch.dict("os.environ", WILDOS_CHROMIUM_SCALE_BELOW="")
+    @patch.dict("os.environ", PRISMOS_CHROMIUM_SCALE_BELOW="")
     @patch("subprocess.run")
     def test_bounded_fallback(self, run):
         timeout = subprocess.TimeoutExpired("qdbus6", 1)

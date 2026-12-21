@@ -1,0 +1,12 @@
+data/prismos-proton usr/bin
+data/prism-first-steam usr/libexec/prismos
+data/prism-first-eac usr/libexec/prismos
+data/prism-gaming-progress usr/libexec/prismos
+data/gaming-icons/*.svg usr/share/prismos-proton/gaming-icons
+data/prism-gaming-progress.service usr/lib/systemd/user
+data/game-idle usr/libexec/prismos
+data/game-focus.js usr/share/prismos-proton
+data/settings-windows-drives usr/libexec/prismos
+data/pinned.json usr/share/prismos-proton
+tool/prismos-run usr/share/prismos-proton
+data/org.prismos.windows-drives.policy usr/share/polkit-1/actions

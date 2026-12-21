@@ -1,0 +1,12 @@
+[Unit]
+Description=Huge pages for apps only in the Best performance power mode
+# Also run by prismos-memory-mode.path whenever the power mode changes.
+# Read the persisted profile now. The path unit handles later changes.
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/prismos/memory-mode
+
+[Install]
+WantedBy=multi-user.target

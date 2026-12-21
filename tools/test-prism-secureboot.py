@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 
 probe = runpy.run_path(str(Path(__file__).resolve().parents[1] /
-                          "packages/wildos-installer/files/libexec/check-computer"))["secure_boot"]
+                          "packages/prismos-installer/files/libexec/check-computer"))["secure_boot"]
 
 
 class SecureBootTest(unittest.TestCase):

@@ -1,0 +1,6 @@
+files/calamares/* etc/calamares/
+files/install-prismos usr/bin/
+files/install-prismos.desktop usr/share/applications/
+files/libexec/* usr/libexec/prismos-installer/
+files/calamares/lang/*.qm usr/share/calamares/lang/
+files/modules/* usr/share/prismos-installer/modules/

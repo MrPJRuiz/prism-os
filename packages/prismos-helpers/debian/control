@@ -1,0 +1,28 @@
+Source: prismos-helpers
+Section: admin
+Priority: optional
+Maintainer: Prism OS Developers <updates@sysvoid.com>
+Build-Depends:
+ debhelper-compat (= 13),
+ cmake,
+ qt6-base-dev,
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: prismos-helpers
+Architecture: any
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+# Its programs were scripts in these packages before.
+Replaces:
+ prismos-settings (<< 0.1.115),
+ prismos-branding (<< 0.1.128),
+Breaks:
+ prismos-settings (<< 0.1.115),
+ prismos-branding (<< 0.1.128),
+Description: Prism OS background helpers
+ The small programs behind Advanced protection's USB lock and session
+ options, finishing lid and power button shutdowns, the camera and
+ microphone lights on the taskbar, and the offer to get the PC ready for
+ games when a game launcher is installed.

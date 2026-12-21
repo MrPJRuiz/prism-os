@@ -1,0 +1,12 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@ --buildsystem=cmake --sourcedirectory=plugin
+
+# dh_fixperms would otherwise leave the helpers non-executable, because the
+# build normalises every source file to 0644.
+execute_after_dh_fixperms:
+	chmod 0755 debian/prismos-installer/usr/bin/install-prismos
+	chmod 0755 debian/prismos-installer/usr/libexec/prismos-installer/*
+	chmod 0755 debian/prismos-installer/usr/share/prismos-installer/modules/prismosrecovery/main.py
+	chmod 0755 debian/prismos-installer/usr/share/prismos-installer/modules/prismoslicence/main.py

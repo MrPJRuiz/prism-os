@@ -8,7 +8,7 @@ mount -t proc -o ro proc root/proc
 trap 'umount root/dev; umount root/proc' EXIT
 mount --bind /dev root/dev
 export DEBIAN_FRONTEND=noninteractive LANG=C.UTF-8
-for entry in usr/lib/{dri,gbm,pipewire-0.3,spa-0.2,wildos-session,kf6/kioworker} usr/share/xkeyboard-config-2; do
+for entry in usr/lib/{dri,gbm,pipewire-0.3,spa-0.2,prismos-session,kf6/kioworker} usr/share/xkeyboard-config-2; do
     if [[ -e root/$entry || -L root/$entry ]]; then
         echo "Unexpected path in base image: $entry" >&2
         exit 1
@@ -26,7 +26,7 @@ mkdir -p root/usr/share/prism-ssh
 while read -r hash file; do
     install -m644 "/out/ssh-pool/$file" root/usr/share/prism-ssh/
 done < /src/build/prism-next/ssh.sha256
-for component in bin/wildos-{settings,welcome,auto-theme} \
+for component in bin/prismos-{settings,welcome,auto-theme} \
     share/plasma/wallpapers/org.kde.image/contents/ui/main.qml \
     lib/qt6/plugins/plasma/applets/org.kde.plasma.weather.so; do
     test -s "root/opt/prism68/$component" || {
@@ -41,10 +41,6 @@ chroot root test -r /usr/lib/gbm/dri_gbm.so
 chroot root test -x /usr/lib/kscreenlocker_worker
 chroot root /opt/prism68/lib/ld-linux-x86-64.so.2 --list /usr/lib/kscreenlocker_worker | grep -F /usr/lib/x86_64-linux-gnu/libpam.so.0
 chroot root permission-hardener enable
-# Retire only the former upstream archive backup in the disposable image.
-if grep -qsF 'deb.wildos.io' root/etc/apt/sources.list.d/wildos.sources.dpkg-old; then
-    rm root/etc/apt/sources.list.d/wildos.sources.dpkg-old
-fi
 chroot root apt-get check
 test -z "$(chroot root dpkg --audit)"
 chroot root bash -eu -s < /src/build/hooks/88-image-manifest.sh

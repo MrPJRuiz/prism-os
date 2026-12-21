@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+    http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+    <kcfgfile name=""/>
+    <group name="General">
+        <entry name="icon" type="String">
+            <label>Icon shown on the Start button.</label>
+            <default>prismos-start</default>
+        </entry>
+        <entry name="favorites" type="StringList">
+            <label>Apps pinned the first time this Start menu runs. Afterwards the pins live in the activity manager, so changing this has no effect once favoritesPortedToKAstats is true. Apps that are not installed are skipped.</label>
+            <default>org.sysvoid.PrismSteam.desktop,org.sysvoid.PrismGaming.desktop,org.prismos.files.desktop,org.prismos.store.desktop,chromium.desktop,org.prismos.settings.desktop,org.prismos.terminal.desktop,org.prismos.mail.desktop,org.prismos.calendar.desktop,libreoffice-writer.desktop,libreoffice-calc.desktop,libreoffice-impress.desktop,org.kde.kcalc.desktop,org.prismos.notes.desktop,org.prismos.music.desktop,org.prismos.videos.desktop,org.kde.okular.desktop,org.kde.gwenview.desktop,org.keepassxc.KeePassXC.desktop,org.kde.kpat.desktop,org.prismos.guide.desktop,org.prismos.report.desktop</default>
+        </entry>
+        <entry name="pinsOffered" type="StringList">
+            <label>Default pins this account has already been given. A default added in an update is pinned once, at the end; one the user later unpins stays unpinned.</label>
+            <default></default>
+        </entry>
+        <entry name="pinFolders" type="String">
+            <label>Folders on the pinned grid, as JSON: a list of {id, name, apps}, apps being favourite ids in the folder's order. The apps stay pinned; a folder sits where its first app is among the pins.</label>
+            <default></default>
+        </entry>
+        <entry name="resizable" type="Bool">
+            <label>Whether Start's top and side edges can be dragged to make it bigger. Off, Start keeps the size it has, including one dragged earlier.</label>
+            <default>false</default>
+        </entry>
+        <entry name="extraColumns" type="Int">
+            <label>Pinned columns Start has been dragged wider by, past its own six.</label>
+            <default>0</default>
+            <min>0</min>
+        </entry>
+        <entry name="extraRows" type="Int">
+            <label>Pinned rows Start has been dragged taller by, past its own three.</label>
+            <default>0</default>
+            <min>0</min>
+        </entry>
+        <entry name="favoritesPortedToKAstats" type="Bool">
+            <label>Whether the default pins have been copied into the activity manager.</label>
+            <default>false</default>
+        </entry>
+    </group>
+</kcfg>

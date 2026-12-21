@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.prismos.write</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later AND MPL-2.0</project_license>
+  <name>Write</name>
+  <summary>Write letters, reports and CVs, and open and save Word files</summary>
+  <description>
+    <p>
+      Write is for letters, reports, CVs and anything else on a page.
+      Start from a blank document or one of the templates, and pick up
+      recent files from the start screen.
+    </p>
+    <p>
+      Word files open in Write and save back as .docx unless you
+      choose otherwise, so they still open in Word. It also saves
+      OpenDocument, rich text and plain text, and exports PDFs. Write
+      is LibreOffice Writer with the Prism OS start screen, ribbon and
+      defaults.
+    </p>
+  </description>
+  <launchable type="desktop-id">libreoffice-writer.desktop</launchable>
+  <icon type="stock">org.prismos.write</icon>
+  <categories>
+    <category>Office</category>
+    <category>WordProcessor</category>
+  </categories>
+  <provides>
+    <binary>prismos-write</binary>
+  </provides>
+  <pkgname>prismos-write</pkgname>
+  <url type="homepage">https://www.sysvoid.com/prism-os/</url>
+  <developer id="io.prismos">
+    <name>Prism OS</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.13" date="2026-12-03"/>
+  </releases>
+</component>

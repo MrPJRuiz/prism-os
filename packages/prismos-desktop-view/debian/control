@@ -1,0 +1,53 @@
+Source: prismos-desktop-view
+Section: x11
+Priority: optional
+Maintainer: Prism OS Developers <updates@sysvoid.com>
+Build-Depends:
+ debhelper-compat (= 13),
+ cmake,
+ qt6-base-dev,
+ qt6-declarative-dev,
+ qt6-tools-dev,
+ qt6-l10n-tools,
+ libkf6kio-dev,
+ libkf6config-dev,
+ libkf6coreaddons-dev,
+ libkf6service-dev,
+ libkf6windowsystem-dev,
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: prismos-desktop-view
+Architecture: any
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+ prismos-ui (>= 0.1.44),
+ plasma-workspace (>= 4:6.3),
+ kio6,
+ qml6-module-qtquick,
+ qml6-module-qtquick-effects,
+ qml6-module-qtquick-layouts,
+ qml6-module-qtquick-templates,
+ qml6-module-qtquick-window,
+ qt6-svg-plugins,
+# The widgets KDE ships beside Plasma (weather, dictionary, notes...), for
+# "Widgets on the desktop" in Settings.
+ plasma-widgets-addons,
+Recommends:
+ prismos-files,
+ prismos-settings,
+ prismos-terminal,
+ kio-extras,
+Description: Prism OS desktop icons and right-click menu
+ The Prism OS desktop: This computer, the Home folder, the Recycle Bin and
+ everything in the Desktop folder as icons down the left of the screen,
+ with extensions hidden as in Files. Icons open with a double click, can
+ be dragged anywhere or onto folders and the Recycle Bin, renamed with F2,
+ selected with a rubber band and moved between with the arrow keys. The
+ right-click menus are Prism OS's own: View, Sort by, New, Display
+ settings, Personalise and Open in Terminal on the desktop, and Files'
+ own item menu on the icons.
+ .
+ It is a Plasma desktop containment (org.prismos.desktop) and keeps
+ Plasma's wallpaper underneath.

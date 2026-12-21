@@ -1,0 +1,2315 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="hr">
+    <context>
+        <name>AppListRecent</name>
+        <message>
+            <source>%1, updated %2</source>
+            <translation>%1, ažurirano %2</translation>
+        </message>
+        <message>
+            <source>%1, version %2, updated %3</source>
+            <translation>%1, verzija %2, ažurirano: %3</translation>
+        </message>
+        <message>
+            <source>Version %1</source>
+            <translation>Verzija %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>AppListRow</name>
+        <message>
+            <source>More options</source>
+            <translation>Više mogućnosti</translation>
+        </message>
+    </context>
+    <context>
+        <name>AppPage</name>
+        <message>
+            <source>Opens the website</source>
+            <translation>Otvara web-mjesto</translation>
+        </message>
+        <message>
+            <source>Waiting</source>
+            <translation>Čekanje</translation>
+        </message>
+        <message>
+            <source>Getting ready</source>
+            <translation>Priprema</translation>
+        </message>
+        <message>
+            <source>Installing</source>
+            <translation>Instalacija</translation>
+        </message>
+        <message>
+            <source>Uninstalling</source>
+            <translation>Deinstalacija</translation>
+        </message>
+        <message>
+            <source>Paused</source>
+            <translation>Pauzirano</translation>
+        </message>
+        <message>
+            <source>Downloading the update</source>
+            <translation>Preuzimanje ažuriranja</translation>
+        </message>
+        <message>
+            <source>Downloading</source>
+            <translation>Preuzimanje</translation>
+        </message>
+        <message>
+            <source>It starts when the apps before it finish.</source>
+            <translation>Počinje kada završe aplikacije prije nje.</translation>
+        </message>
+        <message>
+            <source>Press play to carry on.</source>
+            <translation>Pritisnite reprodukciju za nastavak.</translation>
+        </message>
+        <message>
+            <source>%1. You can keep browsing.</source>
+            <translation>%1. Možete nastaviti pregledavati.</translation>
+        </message>
+        <message>
+            <source>You can keep browsing.</source>
+            <translation>Možete nastaviti pregledavati.</translation>
+        </message>
+        <message>
+            <source>Free</source>
+            <translation>Besplatno</translation>
+        </message>
+        <message>
+            <source>Dismiss</source>
+            <translation>Odbaci</translation>
+        </message>
+        <message>
+            <source>Copy link</source>
+            <translation>Kopiraj poveznicu</translation>
+        </message>
+        <message>
+            <source>Price</source>
+            <translation>Cijena</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Veličina</translation>
+        </message>
+        <message>
+            <source>Installed</source>
+            <translation>Instalirano</translation>
+        </message>
+        <message>
+            <source>Download</source>
+            <translation>Preuzmi</translation>
+        </message>
+        <message>
+            <source>Category</source>
+            <translation>Kategorija</translation>
+        </message>
+        <message>
+            <source>Made by</source>
+            <translation>Izradio</translation>
+        </message>
+        <message>
+            <source>Licence</source>
+            <translation>Licenca</translation>
+        </message>
+        <message>
+            <source>Open source</source>
+            <translation>Otvoreni kod</translation>
+        </message>
+        <message>
+            <source>Free to use</source>
+            <translation>Besplatno za korištenje</translation>
+        </message>
+        <message>
+            <source>Safety</source>
+            <translation>Sigurnost</translation>
+        </message>
+        <message>
+            <source>Checked and sandboxed</source>
+            <translation>Provjereno i izolirano</translation>
+        </message>
+        <message>
+            <source>Sandboxed</source>
+            <translation>Izolirano</translation>
+        </message>
+        <message>
+            <source>Screenshot %1</source>
+            <translation>Snimka zaslona %1</translation>
+        </message>
+        <message>
+            <source>What it can reach</source>
+            <translation>Što može doseći</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>Pojedinosti</translation>
+        </message>
+        <message>
+            <source>Can reach</source>
+            <translation>Može doseći</translation>
+        </message>
+        <message>
+            <source>Can't reach</source>
+            <translation>Ne može doseći</translation>
+        </message>
+        <message>
+            <source>Good to know</source>
+            <translation>Dobro je znati</translation>
+        </message>
+        <message>
+            <source>Works fully offline</source>
+            <translation>Potpuno radi izvan mreže</translation>
+        </message>
+        <message>
+            <source>Couldn't check what it asks for</source>
+            <translation>Nije bilo moguće provjeriti što traži</translation>
+        </message>
+        <message>
+            <source>Checking what it asks for</source>
+            <translation>Provjera onoga što traži</translation>
+        </message>
+        <message>
+            <source>The app library can't be reached right now. Try again when you're online.</source>
+            <translation>Knjižnica aplikacija trenutno nije dostupna. Pokušajte ponovno kada budete na mreži.</translation>
+        </message>
+        <message>
+            <source>Runs without a sandbox</source>
+            <translation>Radi bez izoliranog okruženja</translation>
+        </message>
+        <message>
+            <source>%1 runs like any program on your computer, so it can open any of your files. It is updated along with the rest of Prism OS.</source>
+            <translation>%1 radi kao svaki program na vašem računalu pa može otvoriti bilo koju vašu datoteku. Ažurira se zajedno s ostatkom sustava Prism OS.</translation>
+        </message>
+        <message>
+            <source>About</source>
+            <translation>O aplikaciji</translation>
+        </message>
+        <message>
+            <source>Show less</source>
+            <translation>Prikaži manje</translation>
+        </message>
+        <message>
+            <source>Read more</source>
+            <translation>Pročitaj više</translation>
+        </message>
+        <message>
+            <source>Website</source>
+            <translation>Web-mjesto</translation>
+        </message>
+        <message>
+            <source>Uninstall</source>
+            <translation>Deinstaliraj</translation>
+        </message>
+        <message>
+            <source>Version %1</source>
+            <translation>Verzija %1</translation>
+        </message>
+        <message>
+            <source>Installing the sandboxed version, from Flathub</source>
+            <translation>Instalacija izolirane verzije, s Flathuba</translation>
+        </message>
+        <message>
+            <source>Installing the Prism OS version, from Debian</source>
+            <translation>Instalacija verzije za Prism OS, iz Debiana</translation>
+        </message>
+        <message>
+            <source>Usually the newest release. It runs in a sandbox, so it only reaches what you allow. It updates on its own, separately from Prism OS.</source>
+            <translation>Obično najnovije izdanje. Izvodi se u izoliranom okruženju pa dosegne samo ono što dopustite. Ažurira se samostalno, odvojeno od sustava Prism OS.</translation>
+        </message>
+        <message>
+            <source>Tested with Prism OS and updated with the rest of your system. It isn't sandboxed, so it can reach everything your account can. Often an older release.</source>
+            <translation>Testirano sa sustavom Prism OS i ažurira se s ostatkom vašeg sustava. Nije izolirano pa može doseći sve što može i vaš račun. Često starije izdanje.</translation>
+        </message>
+        <message>
+            <source>Install the Prism OS version instead</source>
+            <translation>Umjesto toga instaliraj verziju za Prism OS</translation>
+        </message>
+        <message>
+            <source>Install the sandboxed version instead</source>
+            <translation>Umjesto toga instaliraj izoliranu verziju</translation>
+        </message>
+        <message>
+            <source>What %1 can reach</source>
+            <translation>Što %1 može doseći</translation>
+        </message>
+        <message>
+            <source>Changes apply the next time %1 opens. %1 will ask if it ever needs something new.</source>
+            <translation>Promjene se primjenjuju pri sljedećem otvaranju aplikacije %1. %1 će pitati ako ikad treba nešto novo.</translation>
+        </message>
+        <message>
+            <source>This is what %1 asks for. You can change it once it's installed.</source>
+            <translation>Ovo traži %1. Možete to promijeniti nakon instalacije.</translation>
+        </message>
+        <message>
+            <source>Always</source>
+            <translation>Uvijek</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Uključeno</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Isključeno</translation>
+        </message>
+        <message>
+            <source>Change this once the app is installed</source>
+            <translation>Promijenite ovo nakon instalacije aplikacije</translation>
+        </message>
+        <message>
+            <source>Done</source>
+            <translation>Gotovo</translation>
+        </message>
+        <message>
+            <source>We recommend a different version</source>
+            <translation>Preporučujemo drugu verziju</translation>
+        </message>
+        <message>
+            <source>Installing the sandboxed version, from %1</source>
+            <translation>Instalacija izolirane verzije, s %1</translation>
+        </message>
+        <message>
+            <source>Installed from %1</source>
+            <translation>Instalirano s %1</translation>
+        </message>
+        <message>
+            <source>From %1</source>
+            <translation>S %1</translation>
+        </message>
+        <message>
+            <source>%1 is in %2 sources. Each has its own version, and updates come from the one you install it from.</source>
+            <translation>%1 se nalazi u %2 izvora. Svaki ima svoju verziju, a ažuriranja dolaze iz izvora s kojeg ste je instalirali.</translation>
+        </message>
+        <message>
+            <source>Install from %1 instead</source>
+            <translation>Umjesto toga instaliraj s %1</translation>
+        </message>
+        <message>
+            <source>Restart to finish setting up Steam</source>
+            <translation>Ponovno pokrenite za dovršetak postavljanja Steama</translation>
+        </message>
+        <message>
+            <source>Installing Steam from Valve</source>
+            <translation>Instalacija Steama s Valvea</translation>
+        </message>
+        <message>
+            <source>Steam opens once your PC has restarted with 32-bit apps on.</source>
+            <translation>Steam se otvara nakon što se PC ponovno pokrene s uključenim 32-bitnim aplikacijama.</translation>
+        </message>
+        <message>
+            <source>Get installs Valve's own Steam and turns on Steam and 32-bit apps, which it needs, all with one password. If 32-bit apps were off, Steam opens after a restart. The Flathub version isn't used, as its sandbox can stop controllers, overlays and games with anti-cheat from working.</source>
+            <translation>Preuzmi instalira Valveov Steam i uključuje Steam i 32-bitne aplikacije, koje su mu potrebne, sve s jednom zaporkom. Ako su 32-bitne aplikacije bile isključene, Steam se otvara nakon ponovnog pokretanja. Verzija s Flathuba ne koristi se jer njezina izolacija može spriječiti rad kontrolera, preklopa i igara sa zaštitom od varanja.</translation>
+        </message>
+        <message>
+            <source>Restart now</source>
+            <translation>Ponovno pokreni sada</translation>
+        </message>
+        <message>
+            <source>Installed more than once</source>
+            <translation>Instalirano više puta</translation>
+        </message>
+        <message>
+            <source>%1 is on this PC as both the Prism OS version and the Flathub version. Uninstall lets you pick which to remove.</source>
+            <translation>%1 je na ovom računalu i kao verzija za Prism OS i kao verzija s Flathuba. U Deinstaliraj birate koju ukloniti.</translation>
+        </message>
+        <message>
+            <source>%1 is on this PC twice from Flathub, once for you and once for everyone. Uninstall lets you pick which to remove.</source>
+            <translation>%1 je na ovom računalu dvaput s Flathuba, jednom za vas i jednom za sve. U Deinstaliraj birate koju ukloniti.</translation>
+        </message>
+    </context>
+    <context>
+        <name>BrowsePage</name>
+        <message>
+            <source>Games</source>
+            <translation>Igre</translation>
+        </message>
+        <message>
+            <source>All apps</source>
+            <translation>Sve aplikacije</translation>
+        </message>
+        <message>
+            <source>Getting the list of apps</source>
+            <translation>Dohvaćanje popisa aplikacija</translation>
+        </message>
+        <message>
+            <source>1 game</source>
+            <translation>1 igra</translation>
+        </message>
+        <message>
+            <source>1 app</source>
+            <translation>1 aplikacija</translation>
+        </message>
+        <message>
+            <source>%1 games</source>
+            <translation>Igre: %1</translation>
+        </message>
+        <message>
+            <source>%1 apps</source>
+            <translation>Aplikacija: %1</translation>
+        </message>
+        <message>
+            <source>All games</source>
+            <translation>Sve igre</translation>
+        </message>
+    </context>
+    <context>
+        <name>Catalog</name>
+        <message>
+            <source>Office</source>
+            <translation>Office</translation>
+        </message>
+        <message>
+            <source>Internet</source>
+            <translation>Internet</translation>
+        </message>
+        <message>
+            <source>Photos and graphics</source>
+            <translation>Fotografije i grafika</translation>
+        </message>
+        <message>
+            <source>Music and video</source>
+            <translation>Glazba i videozapisi</translation>
+        </message>
+        <message>
+            <source>Learning</source>
+            <translation>Učenje</translation>
+        </message>
+        <message>
+            <source>Developer tools</source>
+            <translation>Alati za razvojne programere</translation>
+        </message>
+        <message>
+            <source>Utilities</source>
+            <translation>Uslužni programi</translation>
+        </message>
+        <message>
+            <source>System</source>
+            <translation>Sustav</translation>
+        </message>
+        <message>
+            <source>Action</source>
+            <translation>Akcija</translation>
+        </message>
+        <message>
+            <source>Adventure</source>
+            <translation>Avantura</translation>
+        </message>
+        <message>
+            <source>Arcade</source>
+            <translation>Arkadne</translation>
+        </message>
+        <message>
+            <source>Puzzles</source>
+            <translation>Slagalice</translation>
+        </message>
+        <message>
+            <source>Board and cards</source>
+            <translation>Društvene igre i karte</translation>
+        </message>
+        <message>
+            <source>Strategy</source>
+            <translation>Strategija</translation>
+        </message>
+        <message>
+            <source>Sports and racing</source>
+            <translation>Sport i utrke</translation>
+        </message>
+        <message>
+            <source>Emulators</source>
+            <translation>Emulatori</translation>
+        </message>
+        <message>
+            <source>Games</source>
+            <translation>Igre</translation>
+        </message>
+        <message>
+            <source>All apps</source>
+            <translation>Sve aplikacije</translation>
+        </message>
+        <message>
+            <source>Today</source>
+            <translation>Danas</translation>
+        </message>
+        <message>
+            <source>Yesterday</source>
+            <translation>Jučer</translation>
+        </message>
+        <message>
+            <source>The Flathub version installed for everyone on this PC wasn't removed. Removing it needs the administrator password.</source>
+            <translation>Verzija s Flathuba instalirana za sve na ovom računalu nije uklonjena. Za uklanjanje treba administratorska lozinka.</translation>
+        </message>
+    </context>
+    <context>
+        <name>CategoriesPage</name>
+        <message>
+            <source>Categories</source>
+            <translation>Kategorije</translation>
+        </message>
+        <message>
+            <source>Every app and game in the Store, by what it does.</source>
+            <translation>Sve aplikacije i igre u Storeu, prema namjeni.</translation>
+        </message>
+        <message>
+            <source>Apps</source>
+            <translation>Aplikacije</translation>
+        </message>
+        <message>
+            <source>All apps</source>
+            <translation>Sve aplikacije</translation>
+        </message>
+        <message>
+            <source>Games</source>
+            <translation>Igre</translation>
+        </message>
+        <message>
+            <source>All games</source>
+            <translation>Sve igre</translation>
+        </message>
+    </context>
+    <context>
+        <name>CategoryPage</name>
+        <message>
+            <source>Work</source>
+            <translation>Posao</translation>
+        </message>
+        <message>
+            <source>Documents, email, calls and money.</source>
+            <translation>Dokumenti, e-pošta, pozivi i novac.</translation>
+        </message>
+        <message>
+            <source>All</source>
+            <translation>Sve</translation>
+        </message>
+        <message>
+            <source>Documents</source>
+            <translation>Dokumenti</translation>
+        </message>
+        <message>
+            <source>Email and calls</source>
+            <translation>E-pošta i pozivi</translation>
+        </message>
+        <message>
+            <source>Planning</source>
+            <translation>Planiranje</translation>
+        </message>
+        <message>
+            <source>Money</source>
+            <translation>Novac</translation>
+        </message>
+        <message>
+            <source>Office files</source>
+            <translation>Office datoteke</translation>
+        </message>
+        <message>
+            <source>Open Word, Excel and PowerPoint files</source>
+            <translation>Otvorite Word, Excel i PowerPoint datoteke</translation>
+        </message>
+        <message>
+            <source>Write, Tables and Slides open them and save back to them, so you can keep working with people who use Office.</source>
+            <translation>Write, Tables i Slides ih otvaraju i spremaju natrag u njih, pa možete nastaviti raditi s ljudima koji koriste Office.</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Igra</translation>
+        </message>
+        <message>
+            <source>Free games, and Steam for the ones you bought on Windows.</source>
+            <translation>Besplatne igre i Steam za one koje ste kupili na Windowsu.</translation>
+        </message>
+        <message>
+            <source>Action</source>
+            <translation>Akcija</translation>
+        </message>
+        <message>
+            <source>Adventure</source>
+            <translation>Avantura</translation>
+        </message>
+        <message>
+            <source>Puzzles</source>
+            <translation>Slagalice</translation>
+        </message>
+        <message>
+            <source>Strategy</source>
+            <translation>Strategija</translation>
+        </message>
+        <message>
+            <source>Racing and sports</source>
+            <translation>Utrke i sport</translation>
+        </message>
+        <message>
+            <source>Board and cards</source>
+            <translation>Društvene igre i karte</translation>
+        </message>
+        <message>
+            <source>Your Steam games</source>
+            <translation>Vaše Steam igre</translation>
+        </message>
+        <message>
+            <source>Bring your Steam library</source>
+            <translation>Donesite svoju Steam biblioteku</translation>
+        </message>
+        <message>
+            <source>Steam plays most Windows games here. Sign in and your library is there.</source>
+            <translation>Steam ovdje pokreće većinu Windows igara. Prijavite se i vaša biblioteka je tu.</translation>
+        </message>
+        <message>
+            <source>Develop</source>
+            <translation>Razvoj</translation>
+        </message>
+        <message>
+            <source>Code editors, version control and the tools around them.</source>
+            <translation>Uređivači koda, kontrola verzija i alati oko njih.</translation>
+        </message>
+        <message>
+            <source>Editors</source>
+            <translation>Uređivači</translation>
+        </message>
+        <message>
+            <source>Version control</source>
+            <translation>Kontrola verzija</translation>
+        </message>
+        <message>
+            <source>Debugging</source>
+            <translation>Otklanjanje pogrešaka</translation>
+        </message>
+        <message>
+            <source>Databases</source>
+            <translation>Baze podataka</translation>
+        </message>
+        <message>
+            <source>Web</source>
+            <translation>Web</translation>
+        </message>
+        <message>
+            <source>Start here</source>
+            <translation>Počnite ovdje</translation>
+        </message>
+        <message>
+            <source>Write code in a proper editor</source>
+            <translation>Pišite kod u pravom uređivaču</translation>
+        </message>
+        <message>
+            <source>Free code editors, from quick and simple to full development environments.</source>
+            <translation>Besplatni uređivači koda, od brzih i jednostavnih do punih razvojnih okruženja.</translation>
+        </message>
+        <message>
+            <source>Create</source>
+            <translation>Izradi</translation>
+        </message>
+        <message>
+            <source>Paint, edit photos, cut video, make music.</source>
+            <translation>Crtajte, uređujte fotografije, montirajte videozapise, stvarajte glazbu.</translation>
+        </message>
+        <message>
+            <source>Photo</source>
+            <translation>Fotografija</translation>
+        </message>
+        <message>
+            <source>Drawing</source>
+            <translation>Crtež</translation>
+        </message>
+        <message>
+            <source>Video</source>
+            <translation>Videozapisi</translation>
+        </message>
+        <message>
+            <source>Audio</source>
+            <translation>Zvuk</translation>
+        </message>
+        <message>
+            <source>Get started</source>
+            <translation>Počnite</translation>
+        </message>
+        <message>
+            <source>Make your first video tonight</source>
+            <translation>Napravite svoj prvi videozapis večeras</translation>
+        </message>
+        <message>
+            <source>Kdenlive and Shotcut are free and never put a watermark on your videos.</source>
+            <translation>Kdenlive i Shotcut su besplatni i nikad ne stavljaju vodeni žig na vaše videozapise.</translation>
+        </message>
+        <message>
+            <source>Top picks</source>
+            <translation>Najbolji izbori</translation>
+        </message>
+        <message>
+            <source>Nothing here yet.</source>
+            <translation>Ovdje još nema ničega.</translation>
+        </message>
+        <message>
+            <source>Getting the list of apps</source>
+            <translation>Dohvaćanje popisa aplikacija</translation>
+        </message>
+        <message>
+            <source>More in %1</source>
+            <translation>Više u kategoriji %1</translation>
+        </message>
+        <message>
+            <source>More games</source>
+            <translation>Više igara</translation>
+        </message>
+        <message>
+            <source>More apps</source>
+            <translation>Više aplikacija</translation>
+        </message>
+    </context>
+    <context>
+        <name>ConsentDialog</name>
+        <message>
+            <source>Before %1 installs</source>
+            <translation>Prije instalacije aplikacije %1</translation>
+        </message>
+        <message>
+            <source>Choose what it can reach. Anything you leave off, it simply can't see. You can change this later in Settings.</source>
+            <translation>Odaberite što može doseći. Sve što ostavite isključeno jednostavno ne vidi. To možete promijeniti kasnije u Postavkama.</translation>
+        </message>
+        <message>
+            <source>Required</source>
+            <translation>Obavezno</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Odustani</translation>
+        </message>
+        <message>
+            <source>Install</source>
+            <translation>Instaliraj</translation>
+        </message>
+    </context>
+    <context>
+        <name>DiscoverPage</name>
+        <message>
+            <source>Discover</source>
+            <translation>Otkrijte</translation>
+        </message>
+        <message>
+            <source>The big swap</source>
+            <translation>Velika zamjena</translation>
+        </message>
+        <message>
+            <source>Leave Windows behind.
+Keep everything you do.</source>
+            <translation>Ostavite Windows iza sebe.
+Zadržite sve što radite.</translation>
+        </message>
+        <message>
+            <source>Free apps that open your Office and Photoshop files, picked by us.</source>
+            <translation>Besplatne aplikacije koje otvaraju vaše Office i Photoshop datoteke, po našem izboru.</translation>
+        </message>
+        <message>
+            <source>Make something</source>
+            <translation>Napravite nešto</translation>
+        </message>
+        <message>
+            <source>Paint, edit and record</source>
+            <translation>Crtajte, uređujte i snimajte</translation>
+        </message>
+        <message>
+            <source>Free tools for pictures, video and sound.</source>
+            <translation>Besplatni alati za slike, videozapise i zvuk.</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Igra</translation>
+        </message>
+        <message>
+            <source>Games, free and on Steam</source>
+            <translation>Igre, besplatne i na Steamu</translation>
+        </message>
+        <message>
+            <source>Free games to start with, and Steam for the ones you own.</source>
+            <translation>Besplatne igre za početak i Steam za one koje posjedujete.</translation>
+        </message>
+        <message>
+            <source>Essentials for a new PC</source>
+            <translation>Osnovno za novo računalo</translation>
+        </message>
+        <message>
+            <source>See all</source>
+            <translation>Prikaži sve</translation>
+        </message>
+        <message>
+            <source>Getting the list of apps</source>
+            <translation>Dohvaćanje popisa aplikacija</translation>
+        </message>
+    </context>
+    <context>
+        <name>FilePage</name>
+        <message>
+            <source>From the file %1</source>
+            <translation>Iz datoteke %1</translation>
+        </message>
+        <message>
+            <source>Waiting for the password</source>
+            <translation>Čekanje zaporke</translation>
+        </message>
+        <message>
+            <source>Downloading</source>
+            <translation>Preuzimanje</translation>
+        </message>
+        <message>
+            <source>Installing</source>
+            <translation>Instalacija</translation>
+        </message>
+        <message>
+            <source>Getting ready</source>
+            <translation>Priprema</translation>
+        </message>
+        <message>
+            <source>Its own setup runs as part of this, which can take a minute.</source>
+            <translation>Njezino vlastito postavljanje pokreće se kao dio ovoga, što može potrajati minutu.</translation>
+        </message>
+        <message>
+            <source>You can keep browsing.</source>
+            <translation>Možete nastaviti pregledavati.</translation>
+        </message>
+        <message>
+            <source>Reading the file</source>
+            <translation>Čitanje datoteke</translation>
+        </message>
+        <message>
+            <source>Version %1 is installed. This file has %2.</source>
+            <translation>Instalirana je verzija %1. Ova datoteka ima %2.</translation>
+        </message>
+        <message>
+            <source>This version is installed.</source>
+            <translation>Ova verzija je instalirana.</translation>
+        </message>
+        <message>
+            <source>A newer version is installed (%1).</source>
+            <translation>Instalirana je novija verzija (%1).</translation>
+        </message>
+        <message>
+            <source>Installed. It's in Start too.</source>
+            <translation>Instalirano. Nalazi se i u Startu.</translation>
+        </message>
+        <message>
+            <source>Installed.</source>
+            <translation>Instalirano.</translation>
+        </message>
+        <message>
+            <source>Version</source>
+            <translation>Verzija</translation>
+        </message>
+        <message>
+            <source>You have %1</source>
+            <translation>Imate %1</translation>
+        </message>
+        <message>
+            <source>Size</source>
+            <translation>Veličina</translation>
+        </message>
+        <message>
+            <source>Once installed</source>
+            <translation>Nakon instalacije</translation>
+        </message>
+        <message>
+            <source>The file</source>
+            <translation>Datoteka</translation>
+        </message>
+        <message>
+            <source>Kind</source>
+            <translation>Vrsta</translation>
+        </message>
+        <message>
+            <source>Debian package</source>
+            <translation>Debian paket</translation>
+        </message>
+        <message>
+            <source>Not sandboxed</source>
+            <translation>Nije izolirano</translation>
+        </message>
+        <message>
+            <source>Sandboxed</source>
+            <translation>Izolirano</translation>
+        </message>
+        <message>
+            <source>Made by</source>
+            <translation>Izradio</translation>
+        </message>
+        <message>
+            <source>As the file says</source>
+            <translation>Kako kaže datoteka</translation>
+        </message>
+        <message>
+            <source>Updates from</source>
+            <translation>Ažuriranja iz</translation>
+        </message>
+        <message>
+            <source>None</source>
+            <translation>Nema</translation>
+        </message>
+        <message>
+            <source>It won't update itself</source>
+            <translation>Neće se sama ažurirati</translation>
+        </message>
+        <message>
+            <source>Where it comes from</source>
+            <translation>Odakle dolazi</translation>
+        </message>
+        <message>
+            <source>This app is on Flathub</source>
+            <translation>Ova aplikacija je na Flathubu</translation>
+        </message>
+        <message>
+            <source>Its page in the Store shows what it can reach and whether Flathub has checked who makes it.</source>
+            <translation>Njezina stranica u Storeu prikazuje što može doseći i je li Flathub provjerio tko ju je izradio.</translation>
+        </message>
+        <message>
+            <source>See it in the Store</source>
+            <translation>Pogledaj u Storeu</translation>
+        </message>
+        <message>
+            <source>Not from Prism OS, and not checked</source>
+            <translation>Nije iz sustava Prism OS i nije provjereno</translation>
+        </message>
+        <message>
+            <source>Not from the Store, and not checked</source>
+            <translation>Nije iz Storea i nije provjereno</translation>
+        </message>
+        <message>
+            <source>Prism OS didn't make this package and nothing has checked it. Installing it runs its own setup with full access to your computer, and the app it installs can open any of your files. Prism OS won't update it, unless the package adds its own source of updates. Only install it if you trust where it came from.</source>
+            <translation>Prism OS nije izradio ovaj paket i ništa ga nije provjerilo. Njegova instalacija pokreće vlastito postavljanje s punim pristupom vašem računalu, a aplikacija koju instalira može otvoriti bilo koju vašu datoteku. Prism OS ga neće ažurirati, osim ako paket ne doda vlastiti izvor ažuriranja. Instalirajte ga samo ako vjerujete odakle dolazi.</translation>
+        </message>
+        <message>
+            <source>It downloads from %1, and its updates come from there too.</source>
+            <translation>Preuzima se s %1, a ažuriranja također dolaze odande.</translation>
+        </message>
+        <message>
+            <source>It won't get updates.</source>
+            <translation>Neće dobivati ažuriranja.</translation>
+        </message>
+        <message>
+            <source>Nothing has checked this app. It runs in a sandbox, but the app itself decides how much that sandbox lets it reach. %1 Only install it if you trust where it came from.</source>
+            <translation>Ništa nije provjerilo ovu aplikaciju. Izvodi se u izoliranom okruženju, ali sama aplikacija odlučuje koliko joj to okruženje dopušta doseći. %1 Instalirajte je samo ako vjerujete odakle dolazi.</translation>
+        </message>
+        <message>
+            <source>What it needs</source>
+            <translation>Što joj treba</translation>
+        </message>
+        <message>
+            <source>It asks for %1.</source>
+            <translation>Traži %1.</translation>
+        </message>
+        <message>
+            <source>Checking what it needs</source>
+            <translation>Provjera onoga što joj treba</translation>
+        </message>
+        <message>
+            <source>Parts it needs</source>
+            <translation>Dijelovi koji su joj potrebni</translation>
+        </message>
+        <message>
+            <source>Also installs 1 part from Prism OS</source>
+            <translation>Također instalira 1 dio sustava Prism OS</translation>
+        </message>
+        <message>
+            <source>Also installs %1 parts from Prism OS</source>
+            <translation>Također instalira dijelova sustava Prism OS: %1</translation>
+        </message>
+        <message>
+            <source>Everything it needs is already here</source>
+            <translation>Sve što joj treba već je ovdje</translation>
+        </message>
+        <message>
+            <source>Removes 1 part of your system</source>
+            <translation>Uklanja 1 dio vašeg sustava</translation>
+        </message>
+        <message>
+            <source>Removes %1 parts of your system</source>
+            <translation>Uklanja dijelova vašeg sustava: %1</translation>
+        </message>
+        <message>
+            <source>To make room, installing it takes %1 off your computer. Anything that uses them stops working.</source>
+            <translation>Da bi se oslobodilo mjesta, njezina instalacija uklanja s vašeg računala: %1. Sve što ih koristi prestaje raditi.</translation>
+        </message>
+        <message>
+            <source>What it says it does</source>
+            <translation>Što kaže da radi</translation>
+        </message>
+        <message>
+            <source>Website</source>
+            <translation>Web-mjesto</translation>
+        </message>
+        <message>
+            <source>Opens the website the file names</source>
+            <translation>Otvara web-mjesto koje datoteka navodi</translation>
+        </message>
+        <message>
+            <source>Package %1</source>
+            <translation>Paket %1</translation>
+        </message>
+        <message>
+            <source>App ID %1</source>
+            <translation>ID aplikacije %1</translation>
+        </message>
+        <message>
+            <source>Waiting for another install to finish</source>
+            <translation>Čeka se završetak druge instalacije</translation>
+        </message>
+        <message>
+            <source>Downloading the file</source>
+            <translation>Preuzimanje datoteke</translation>
+        </message>
+        <message>
+            <source>Turning on 32-bit apps</source>
+            <translation>Uključivanje 32-bitnih aplikacija</translation>
+        </message>
+        <message>
+            <source>Installed. Restart your PC before opening it, so the 32-bit apps it needs are on.</source>
+            <translation>Instalirano. Ponovno pokrenite PC prije otvaranja kako bi 32-bitne aplikacije koje su mu potrebne bile uključene.</translation>
+        </message>
+        <message>
+            <source>Restart now</source>
+            <translation>Ponovno pokreni sada</translation>
+        </message>
+    </context>
+    <context>
+        <name>FlatpakBackend</name>
+        <message>
+            <source>Couldn't reach Flathub. Check you're online.</source>
+            <translation>Nije bilo moguće doći do Flathuba. Provjerite jeste li na mreži.</translation>
+        </message>
+        <message>
+            <source>Couldn't reach the place this app downloads from. Check you're online.</source>
+            <translation>Nije bilo moguće doći do mjesta s kojeg se ova aplikacija preuzima. Provjerite jeste li na mreži.</translation>
+        </message>
+        <message>
+            <source>the KDE base</source>
+            <translation>KDE baza</translation>
+        </message>
+        <message>
+            <source>the GNOME base</source>
+            <translation>GNOME baza</translation>
+        </message>
+        <message>
+            <source>the Freedesktop base</source>
+            <translation>Freedesktop baza</translation>
+        </message>
+        <message>
+            <source>the elementary base</source>
+            <translation>elementary baza</translation>
+        </message>
+        <message>
+            <source>a shared base</source>
+            <translation>zajednička baza</translation>
+        </message>
+        <message>
+            <source>There isn't enough free space for this app.</source>
+            <translation>Nema dovoljno slobodnog prostora za ovu aplikaciju.</translation>
+        </message>
+        <message>
+            <source>Flathub doesn't have this app any more.</source>
+            <translation>Flathub više nema ovu aplikaciju.</translation>
+        </message>
+        <message>
+            <source>Flathub stopped part way through. Try again in a few minutes.</source>
+            <translation>Flathub se zaustavio usred postupka. Pokušajte ponovno za nekoliko minuta.</translation>
+        </message>
+        <message>
+            <source>The app's signature didn't match, so nothing was installed. The file may be damaged or changed.</source>
+            <translation>Potpis aplikacije se nije podudarao pa ništa nije instalirano. Datoteka je možda oštećena ili promijenjena.</translation>
+        </message>
+        <message>
+            <source>This app needs a part Prism OS can't find on Flathub, so it can't be installed.</source>
+            <translation>Ovoj aplikaciji treba dio koji Prism OS ne može pronaći na Flathubu pa se ne može instalirati.</translation>
+        </message>
+        <message>
+            <source>This file can't be read. It may be damaged or only partly downloaded.</source>
+            <translation>Ova datoteka se ne može pročitati. Možda je oštećena ili tek djelomično preuzeta.</translation>
+        </message>
+        <message>
+            <source>The install stopped part way through. Try again, or download the file again.</source>
+            <translation>Instalacija se zaustavila usred postupka. Pokušajte ponovno ili ponovno preuzmite datoteku.</translation>
+        </message>
+        <message>
+            <source>The Flathub details are missing from the Store.</source>
+            <translation>Flathub podaci nedostaju u Storeu.</translation>
+        </message>
+        <message>
+            <source>Flathub is not available right now.</source>
+            <translation>Flathub trenutno nije dostupan.</translation>
+        </message>
+        <message>
+            <source>%1 isn't signed with the key in its file, so it wasn't added.</source>
+            <translation>Izvor %1 nije potpisan ključem iz svoje datoteke, pa nije dodan.</translation>
+        </message>
+        <message>
+            <source>Couldn't reach %1, so it wasn't added. Check you're online and the address is right.</source>
+            <translation>Izvor %1 nije dostupan, pa nije dodan. Provjerite jeste li online i je li adresa ispravna.</translation>
+        </message>
+        <message>
+            <source>%1 is already a source.</source>
+            <translation>Izvor %1 već je dodan.</translation>
+        </message>
+        <message>
+            <source>%1 couldn't be added. Its file may be out of date.</source>
+            <translation>Izvor %1 nije mogao biti dodan. Njegova datoteka možda je zastarjela.</translation>
+        </message>
+        <message>
+            <source>Flatpak isn't working right now, so nothing was added.</source>
+            <translation>Flatpak trenutačno ne radi, pa ništa nije dodano.</translation>
+        </message>
+        <message>
+            <source>The source couldn't be removed. Try again in a moment.</source>
+            <translation>Izvor nije mogao biti uklonjen. Pokušajte ponovno za trenutak.</translation>
+        </message>
+        <message>
+            <source>Apps installed for everyone on this PC need the administrator password to update.</source>
+            <translation>Za ažuriranje aplikacija instaliranih za sve na ovom računalu potrebna je administratorska zaporka.</translation>
+        </message>
+        <message>
+            <source>This app came from a file that names no place for updates, so there's nothing to switch on.</source>
+            <translation>Ova aplikacija dolazi iz datoteke koja ne navodi izvor ažuriranja, pa nema što uključiti.</translation>
+        </message>
+    </context>
+    <context>
+        <name>LibraryPage</name>
+        <message>
+            <source>Library</source>
+            <translation>Biblioteka</translation>
+        </message>
+        <message>
+            <source>Getting the list of apps</source>
+            <translation>Dohvaćanje popisa aplikacija</translation>
+        </message>
+        <message>
+            <source>No apps to show yet.</source>
+            <translation>Još nema aplikacija za prikaz.</translation>
+        </message>
+        <message>
+            <source>No app matches “%1”.</source>
+            <translation>Nijedna aplikacija ne odgovara pojmu „%1“.</translation>
+        </message>
+        <message>
+            <source>1 app</source>
+            <translation>1 aplikacija</translation>
+        </message>
+        <message>
+            <source>%1 apps</source>
+            <translation>Aplikacija: %1</translation>
+        </message>
+        <message>
+            <source>Search your apps</source>
+            <translation>Pretražite svoje aplikacije</translation>
+        </message>
+        <message>
+            <source>By name</source>
+            <translation>Po nazivu</translation>
+        </message>
+        <message>
+            <source>By size</source>
+            <translation>Po veličini</translation>
+        </message>
+        <message>
+            <source>Getting now</source>
+            <translation>Trenutno se dobiva</translation>
+        </message>
+    </context>
+    <context>
+        <name>LocalPackage</name>
+        <message>
+            <source>This file can't be read. It may be damaged or only partly downloaded.</source>
+            <translation>Ova datoteka se ne može pročitati. Možda je oštećena ili tek djelomično preuzeta.</translation>
+        </message>
+        <message>
+            <source>It was probably made for Ubuntu or another system rather than Debian, which Prism OS is built on. Look for the app in the Store, or for a Flatpak or Debian version where you got this file.</source>
+            <translation>Vjerojatno je izrađen za Ubuntu ili drugi sustav, a ne za Debian na kojem se temelji Prism OS. Potražite aplikaciju u Storeu ili Flatpak ili Debian verziju tamo gdje ste dobili ovu datoteku.</translation>
+        </message>
+        <message>
+            <source>64-bit Intel and AMD computers</source>
+            <translation>64-bitna Intel i AMD računala</translation>
+        </message>
+        <message>
+            <source>older 32-bit computers</source>
+            <translation>starija 32-bitna računala</translation>
+        </message>
+        <message>
+            <source>64-bit ARM computers</source>
+            <translation>64-bitna ARM računala</translation>
+        </message>
+        <message>
+            <source>32-bit ARM computers</source>
+            <translation>32-bitna ARM računala</translation>
+        </message>
+        <message>
+            <source>another kind of computer</source>
+            <translation>drugu vrstu računala</translation>
+        </message>
+        <message>
+            <source>This package is made for %1 (%2), so it can't run on this computer. Look for the %3 version where you got it.</source>
+            <translation>Ovaj paket je izrađen za %1 (%2) pa se ne može pokrenuti na ovom računalu. Potražite verziju za %3 tamo gdje ste ga dobili.</translation>
+        </message>
+        <message>
+            <source>%1 more</source>
+            <translation>Još %1</translation>
+        </message>
+        <message>
+            <source>%1 and %2</source>
+            <translation>%1 i %2</translation>
+        </message>
+        <message>
+            <source>It needs parts Prism OS doesn't have. %1</source>
+            <translation>Treba dijelove koje Prism OS nema. %1</translation>
+        </message>
+        <message>
+            <source>It needs %1, which Prism OS doesn't have. %2</source>
+            <translation>Treba %1, što Prism OS nema. %2</translation>
+        </message>
+        <message>
+            <source>This package is made for another kind of computer, so it can't run on this one.</source>
+            <translation>Ovaj paket je izrađen za drugu vrstu računala pa se ne može pokrenuti na ovom.</translation>
+        </message>
+        <message>
+            <source>It would overwrite files that belong to another part of Prism OS, so it wasn't installed.</source>
+            <translation>Prepisao bi datoteke koje pripadaju drugom dijelu sustava Prism OS pa nije instaliran.</translation>
+        </message>
+        <message>
+            <source>The package's own setup failed, so it may be only partly installed. Its maker may have a newer version.</source>
+            <translation>Vlastito postavljanje paketa nije uspjelo pa je možda samo djelomično instaliran. Njegov autor možda ima noviju verziju.</translation>
+        </message>
+        <message>
+            <source>This file is for a part apps run on, not an app. Prism OS fetches those by itself when an app needs one.</source>
+            <translation>Ova datoteka je za dio na kojem aplikacije rade, a ne za aplikaciju. Prism OS ih sam dohvaća kada ih aplikaciji zatreba.</translation>
+        </message>
+        <message>
+            <source>The Store can install .deb, .flatpakref and .flatpak files, and this isn't one of them.</source>
+            <translation>Store može instalirati .deb, .flatpakref i .flatpak datoteke, a ovo nije nijedna od njih.</translation>
+        </message>
+        <message>
+            <source>This file isn't there any more. It may have been moved or deleted.</source>
+            <translation>Ove datoteke više nema. Možda je premještena ili izbrisana.</translation>
+        </message>
+        <message>
+            <source>The part of Prism OS that installs packages isn't running. Restart the computer and try again.</source>
+            <translation>Dio sustava Prism OS koji instalira pakete ne radi. Ponovno pokrenite računalo i pokušajte ponovno.</translation>
+        </message>
+        <message>
+            <source>Something went wrong. Try again in a few minutes.</source>
+            <translation>Nešto je pošlo po zlu. Pokušajte ponovno za nekoliko minuta.</translation>
+        </message>
+        <message>
+            <source>It would replace a part of Prism OS that other parts need, so it can't be installed. Look for the app in the Store instead.</source>
+            <translation>Zamijenio bi dio sustava Prism OS koji drugi dijelovi trebaju, pa se ne može instalirati. Aplikaciju potražite u Storeu.</translation>
+        </message>
+        <message>
+            <source>It would replace %1, a part of Prism OS that other parts need, so it can't be installed. Look for the app in the Store instead.</source>
+            <translation>Zamijenio bi %1, dio sustava Prism OS koji drugi dijelovi trebaju, pa se ne može instalirati. Aplikaciju potražite u Storeu.</translation>
+        </message>
+        <message>
+            <source>Flathub is already set up. Every app on it is in the Store.</source>
+            <translation>Flathub je već postavljen. Svaka aplikacija s njega nalazi se u Storeu.</translation>
+        </message>
+        <message>
+            <source>The file couldn't be downloaded from %1. Check your connection and try again.</source>
+            <translation>Datoteku nije bilo moguće preuzeti s %1. Provjerite vezu i pokušajte ponovno.</translation>
+        </message>
+        <message>
+            <source>This file adds %1 as a place to get apps from. Add it in the Store's Settings, under Sources.</source>
+            <translation>Ova datoteka dodaje %1 kao mjesto s kojeg se dobivaju aplikacije. Dodajte ga u Postavkama Storea, u odjeljku Izvori.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Main</name>
+        <message>
+            <source>Discover</source>
+            <translation>Otkrijte</translation>
+        </message>
+        <message>
+            <source>Swap from Windows</source>
+            <translation>Prijeđite s Windowsa</translation>
+        </message>
+        <message>
+            <source>Create</source>
+            <translation>Izradi</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Posao</translation>
+        </message>
+        <message>
+            <source>Play</source>
+            <translation>Igra</translation>
+        </message>
+        <message>
+            <source>Develop</source>
+            <translation>Razvoj</translation>
+        </message>
+        <message>
+            <source>Categories</source>
+            <translation>Kategorije</translation>
+        </message>
+        <message>
+            <source>All apps</source>
+            <translation>Sve aplikacije</translation>
+        </message>
+        <message>
+            <source>Games</source>
+            <translation>Igre</translation>
+        </message>
+        <message>
+            <source>Windows apps</source>
+            <translation>Windows aplikacije</translation>
+        </message>
+        <message>
+            <source>Updates</source>
+            <translation>Ažuriranja</translation>
+        </message>
+        <message>
+            <source>Library</source>
+            <translation>Biblioteka</translation>
+        </message>
+        <message>
+            <source>Search</source>
+            <translation>Traži</translation>
+        </message>
+        <message>
+            <source>App</source>
+            <translation>Aplikacija</translation>
+        </message>
+        <message>
+            <source>Package file</source>
+            <translation>Datoteka paketa</translation>
+        </message>
+        <message>
+            <source>See details</source>
+            <translation>Pogledaj detalje</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>Otvori</translation>
+        </message>
+        <message>
+            <source>Update</source>
+            <translation>Ažuriraj</translation>
+        </message>
+        <message>
+            <source>Install</source>
+            <translation>Instaliraj</translation>
+        </message>
+        <message>
+            <source>Copy link</source>
+            <translation>Kopiraj poveznicu</translation>
+        </message>
+        <message>
+            <source>Uninstall</source>
+            <translation>Deinstaliraj</translation>
+        </message>
+        <message>
+            <source>Link copied</source>
+            <translation>Poveznica je kopirana</translation>
+        </message>
+        <message>
+            <source>Back to %1</source>
+            <translation>Natrag na %1</translation>
+        </message>
+        <message>
+            <source>Search apps</source>
+            <translation>Traži aplikacije</translation>
+        </message>
+        <message>
+            <source>Search apps, or the Windows app you used before</source>
+            <translation>Pretražite aplikacije ili Windows aplikaciju koju ste prije koristili</translation>
+        </message>
+        <message>
+            <source>Uninstall %1?</source>
+            <translation>Deinstalirati %1?</translation>
+        </message>
+        <message>
+            <source>Your files stay where they are. Its settings stay too, in case you install it again.</source>
+            <translation>Vaše datoteke ostaju gdje jesu. Njezine postavke također ostaju, za slučaj da je ponovno instalirate.</translation>
+        </message>
+        <message>
+            <source>Your files stay where they are. Prism OS will ask for the administrator password.</source>
+            <translation>Vaše datoteke ostaju gdje jesu. Prism OS će tražiti zaporku administratora.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Odustani</translation>
+        </message>
+        <message>
+            <source>Close navigation</source>
+            <translation>Zatvori navigaciju</translation>
+        </message>
+        <message>
+            <source>Open navigation</source>
+            <translation>Otvori navigaciju</translation>
+        </message>
+        <message>
+            <source>Open the download page</source>
+            <translation>Otvori stranicu za preuzimanje</translation>
+        </message>
+        <message>
+            <source>Settings</source>
+            <translation>Postavke</translation>
+        </message>
+        <message>
+            <source>Restart to finish setting up %1</source>
+            <translation>Ponovno pokrenite za dovršetak postavljanja aplikacije %1</translation>
+        </message>
+        <message>
+            <source>%1 is installed. It needs 32-bit apps, which are on from the next start. Restart now, or later before you open it.</source>
+            <translation>%1 je instaliran. Potrebne su mu 32-bitne aplikacije, koje su uključene od sljedećeg pokretanja. Ponovno pokrenite sada ili kasnije, prije nego što ga otvorite.</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>Kasnije</translation>
+        </message>
+        <message>
+            <source>Restart now</source>
+            <translation>Ponovno pokreni sada</translation>
+        </message>
+        <message>
+            <source>The Flathub version, installed for you</source>
+            <translation>Verzija s Flathuba, instalirana za vas</translation>
+        </message>
+        <message>
+            <source>The Flathub version, installed for everyone on this PC</source>
+            <translation>Verzija s Flathuba, instalirana za sve na ovom računalu</translation>
+        </message>
+        <message>
+            <source>The Prism OS version</source>
+            <translation>Verzija za Prism OS</translation>
+        </message>
+        <message>
+            <source>%1 is installed more than once. Pick which to uninstall. Your files stay where they are.</source>
+            <translation>%1 je instalirano više puta. Odaberite što deinstalirati. Vaše datoteke ostaju gdje jesu.</translation>
+        </message>
+        <message>
+            <source>Prism OS will ask for the administrator password.</source>
+            <translation>Prism OS će zatražiti administratorsku lozinku.</translation>
+        </message>
+    </context>
+    <context>
+        <name>NavItem</name>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+        <message>
+            <source>%1, installing</source>
+            <translation>%1, instalacija</translation>
+        </message>
+    </context>
+    <context>
+        <name>PackageKitBackend</name>
+        <message>
+            <source>This app is not in the catalogue any more. Try again after the Store has refreshed.</source>
+            <translation>Ove aplikacije više nema u katalogu. Pokušajte ponovno nakon što se Store osvježi.</translation>
+        </message>
+        <message>
+            <source>Something went wrong. Try again in a few minutes.</source>
+            <translation>Nešto je pošlo po zlu. Pokušajte ponovno za nekoliko minuta.</translation>
+        </message>
+        <message>
+            <source>Prism OS could not reach the app servers. Check your internet connection and try again.</source>
+            <translation>Prism OS nije mogao doći do poslužitelja aplikacija. Provjerite internetsku vezu i pokušajte ponovno.</translation>
+        </message>
+        <message>
+            <source>This needs the administrator password, and it was not given.</source>
+            <translation>Za ovo je potrebna zaporka administratora, a nije dana.</translation>
+        </message>
+        <message>
+            <source>There is not enough free space for this app.</source>
+            <translation>Nema dovoljno slobodnog prostora za ovu aplikaciju.</translation>
+        </message>
+        <message>
+            <source>Another app is installing software. Try again when it has finished.</source>
+            <translation>Druga aplikacija instalira softver. Pokušajte ponovno kada završi.</translation>
+        </message>
+        <message>
+            <source>Cancelled.</source>
+            <translation>Otkazano.</translation>
+        </message>
+        <message>
+            <source>Other parts of Prism OS need this app, so it has to stay.</source>
+            <translation>Drugi dijelovi sustava Prism OS trebaju ovu aplikaciju pa mora ostati.</translation>
+        </message>
+        <message>
+            <source>This app needs parts Prism OS can't provide right now. Try again after your next update.</source>
+            <translation>Ovoj aplikaciji trebaju dijelovi koje Prism OS trenutno ne može pružiti. Pokušajte ponovno nakon sljedećeg ažuriranja.</translation>
+        </message>
+        <message>
+            <source>Installing this app would remove a part of Prism OS that other parts need, so it wasn't installed.</source>
+            <translation>Instalacijom ove aplikacije uklonio bi se dio sustava Prism OS koji drugi dijelovi trebaju, pa nije instalirana.</translation>
+        </message>
+    </context>
+    <context>
+        <name>ScreenshotViewer</name>
+        <message>
+            <source>Previous screenshot</source>
+            <translation>Prethodna snimka zaslona</translation>
+        </message>
+        <message>
+            <source>Next screenshot</source>
+            <translation>Sljedeća snimka zaslona</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Zatvori</translation>
+        </message>
+    </context>
+    <context>
+        <name>SearchPage</name>
+        <message>
+            <source>Results for “%1”</source>
+            <translation>Rezultati za „%1“</translation>
+        </message>
+        <message>
+            <source>Getting the list of apps</source>
+            <translation>Dohvaćanje popisa aplikacija</translation>
+        </message>
+        <message>
+            <source>%1 is on this PC, but it didn't come from the Store. You can uninstall it in Settings.</source>
+            <translation>%1 je na ovom računalu, ali nije došao iz Storea. Možete ga deinstalirati u Postavkama.</translation>
+        </message>
+        <message>
+            <source>Nothing matches. Try the name of the Windows app you used, or what you want to do, like “edit photos”.</source>
+            <translation>Ništa ne odgovara. Pokušajte s nazivom Windows aplikacije koju ste koristili ili onim što želite napraviti, na primjer „uređivanje fotografija“.</translation>
+        </message>
+        <message>
+            <source>Uninstall in Settings</source>
+            <translation>Deinstaliraj u Postavkama</translation>
+        </message>
+        <message>
+            <source>Looking for %1?</source>
+            <translation>Tražite %1?</translation>
+        </message>
+        <message>
+            <source>These free apps do the same job on Prism OS.</source>
+            <translation>Ove besplatne aplikacije rade isti posao u sustavu Prism OS.</translation>
+        </message>
+        <message>
+            <source>Free apps that do the job</source>
+            <translation>Besplatne aplikacije koje rade taj posao</translation>
+        </message>
+        <message>
+            <source>Windows apps</source>
+            <translation>Windows aplikacije</translation>
+        </message>
+        <message>
+            <source>More results</source>
+            <translation>Više rezultata</translation>
+        </message>
+    </context>
+    <context>
+        <name>SettingsPage</name>
+        <message>
+            <source>1 app</source>
+            <translation>1 aplikacija</translation>
+        </message>
+        <message>
+            <source>%1 apps</source>
+            <translation>Aplikacija: %1</translation>
+        </message>
+        <message>
+            <source>Settings</source>
+            <translation>Postavke</translation>
+        </message>
+        <message>
+            <source>Sources</source>
+            <translation>Izvori</translation>
+        </message>
+        <message>
+            <source>Where the Store gets apps from. An app that's in more than one source installs from Flathub unless you pick another on its page.</source>
+            <translation>Odakle Store dobiva aplikacije. Aplikacija koja je u više izvora instalira se s Flathuba, osim ako na njezinoj stranici odaberete drugi.</translation>
+        </message>
+        <message>
+            <source>Working on it</source>
+            <translation>U tijeku</translation>
+        </message>
+        <message>
+            <source>Off. Apps installed from here don't get updates.</source>
+            <translation>Isključeno. Aplikacije instalirane odavde ne dobivaju ažuriranja.</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Isključeno</translation>
+        </message>
+        <message>
+            <source>%1 only from here</source>
+            <translation>Samo odavde: %1</translation>
+        </message>
+        <message>
+            <source>%1 installed</source>
+            <translation>Instalirano: %1</translation>
+        </message>
+        <message>
+            <source>Managed by Prism OS</source>
+            <translation>Upravlja Prism OS</translation>
+        </message>
+        <message>
+            <source>Remove</source>
+            <translation>Ukloni</translation>
+        </message>
+        <message>
+            <source>Remove %1</source>
+            <translation>Ukloni %1</translation>
+        </message>
+        <message>
+            <source>The Store's own apps come from Flathub, so it stays on</source>
+            <translation>Vlastite aplikacije Storea dolaze s Flathuba, pa ostaje uključen</translation>
+        </message>
+        <message>
+            <source>Add a source</source>
+            <translation>Dodaj izvor</translation>
+        </message>
+        <message>
+            <source>Some apps, and test versions of others, come from places other than Flathub. Paste the address of the source's .flatpakrepo file, or open one you've downloaded.</source>
+            <translation>Neke aplikacije i testne verzije drugih dolaze s mjesta različitih od Flathuba. Zalijepite adresu .flatpakrepo datoteke izvora ili otvorite preuzetu datoteku.</translation>
+        </message>
+        <message>
+            <source>Address of the source</source>
+            <translation>Adresa izvora</translation>
+        </message>
+        <message>
+            <source>Add</source>
+            <translation>Dodaj</translation>
+        </message>
+        <message>
+            <source>Open a file</source>
+            <translation>Otvori datoteku</translation>
+        </message>
+        <message>
+            <source>%1 was added. Its apps are in the Store now.</source>
+            <translation>Izvor %1 je dodan. Njegove aplikacije sada su u Storeu.</translation>
+        </message>
+        <message>
+            <source>Suggested</source>
+            <translation>Predloženo</translation>
+        </message>
+        <message>
+            <source>Test versions of apps before they reach Flathub. Newer, and more likely to have problems.</source>
+            <translation>Testne verzije aplikacija prije nego stignu na Flathub. Novije, ali s više izgleda za probleme.</translation>
+        </message>
+        <message>
+            <source>Add Flathub Beta</source>
+            <translation>Dodaj Flathub Beta</translation>
+        </message>
+        <message>
+            <source>Package repositories, such as PPAs, can't be added here. They can stop Prism OS from updating.</source>
+            <translation>Repozitoriji paketa, poput PPA-ova, ne mogu se ovdje dodati. Mogu spriječiti ažuriranje sustava Prism OS.</translation>
+        </message>
+        <message>
+            <source>Open a source</source>
+            <translation>Otvori izvor</translation>
+        </message>
+        <message>
+            <source>Flatpak sources (*.flatpakrepo)</source>
+            <translation>Flatpak izvori (*.flatpakrepo)</translation>
+        </message>
+        <message>
+            <source>All files (*)</source>
+            <translation>Sve datoteke (*)</translation>
+        </message>
+        <message>
+            <source>Add %1 as a source?</source>
+            <translation>Dodati %1 kao izvor?</translation>
+        </message>
+        <message>
+            <source>Address</source>
+            <translation>Adresa</translation>
+        </message>
+        <message>
+            <source>Website</source>
+            <translation>Web-mjesto</translation>
+        </message>
+        <message>
+            <source>Its signing key will be trusted, so apps from it install without asking again.</source>
+            <translation>Njegovu ključu za potpisivanje vjerovat će se, pa se aplikacije s njega instaliraju bez ponovnog pitanja.</translation>
+        </message>
+        <message>
+            <source>Apps from here aren't checked by Prism OS. Only add sources you trust.</source>
+            <translation>Aplikacije odavde Prism OS ne provjerava. Dodajte samo izvore kojima vjerujete.</translation>
+        </message>
+        <message>
+            <source>Add source</source>
+            <translation>Dodaj izvor</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Odustani</translation>
+        </message>
+        <message>
+            <source>Remove %1?</source>
+            <translation>Ukloniti %1?</translation>
+        </message>
+        <message>
+            <source>The app you installed from %1 stays on this PC, but it stops getting updates. You can uninstall it as well.</source>
+            <translation>Aplikacija koju ste instalirali s izvora %1 ostaje na ovom računalu, ali više ne dobiva ažuriranja. Možete je i deinstalirati.</translation>
+        </message>
+        <message>
+            <source>The %1 apps you installed from %2 stay on this PC, but they stop getting updates. You can uninstall them as well.</source>
+            <translation>Aplikacije (%1) koje ste instalirali s izvora %2 ostaju na ovom računalu, ali više ne dobivaju ažuriranja. Možete ih i deinstalirati.</translation>
+        </message>
+        <message>
+            <source>Its apps leave the Store. You can add it again at any time.</source>
+            <translation>Njegove aplikacije nestaju iz Storea. Možete ga ponovno dodati bilo kada.</translation>
+        </message>
+        <message>
+            <source>Remove and keep apps</source>
+            <translation>Ukloni i zadrži aplikacije</translation>
+        </message>
+        <message>
+            <source>Remove and uninstall the app</source>
+            <translation>Ukloni i deinstaliraj aplikaciju</translation>
+        </message>
+        <message>
+            <source>Remove and uninstall apps</source>
+            <translation>Ukloni i deinstaliraj aplikacije</translation>
+        </message>
+        <message>
+            <source>For everyone on this PC</source>
+            <translation>Za sve na ovom računalu</translation>
+        </message>
+        <message>
+            <source>No updates</source>
+            <translation>Nema ažuriranja</translation>
+        </message>
+        <message>
+            <source>Nothing on this PC uses it, so nothing else changes.</source>
+            <translation>Ništa na ovom računalu ga ne koristi, pa se ništa drugo ne mijenja.</translation>
+        </message>
+    </context>
+    <context>
+        <name>Sources</name>
+        <message>
+            <source>Apps from their makers and the community, checked by Flathub and run in a sandbox</source>
+            <translation>Aplikacije njihovih autora i zajednice, koje provjerava Flathub i pokreću se u izolaciji</translation>
+        </message>
+        <message>
+            <source>Prism OS itself, the apps we make and their updates</source>
+            <translation>Sam sustav Prism OS, aplikacije koje izrađujemo i njihova ažuriranja</translation>
+        </message>
+        <message>
+            <source>The system Prism OS is built on, and thousands of apps tested with it</source>
+            <translation>Sustav na kojem je izgrađen Prism OS i tisuće aplikacija testiranih s njim</translation>
+        </message>
+        <message>
+            <source>Only secure addresses can be added. They start with https://.</source>
+            <translation>Mogu se dodati samo sigurne adrese. Počinju s https://.</translation>
+        </message>
+        <message>
+            <source>Couldn't download the source's details from %1. Check you're online and the address is right.</source>
+            <translation>Podaci o izvoru nisu se mogli preuzeti s %1. Provjerite jeste li online i je li adresa ispravna.</translation>
+        </message>
+        <message>
+            <source>This file can't be read. It may have been moved, or be only partly downloaded.</source>
+            <translation>Ova se datoteka ne može pročitati. Možda je premještena ili je preuzeta samo djelomično.</translation>
+        </message>
+        <message>
+            <source>This isn't a source of apps the Store can read. A source's file ends in .flatpakrepo.</source>
+            <translation>Ovo nije izvor aplikacija koji Store može pročitati. Datoteka izvora završava na .flatpakrepo.</translation>
+        </message>
+        <message>
+            <source>Flathub is already set up. Every app on it is in the Store.</source>
+            <translation>Flathub je već postavljen. Svaka aplikacija s njega nalazi se u Storeu.</translation>
+        </message>
+        <message>
+            <source>%1 doesn't use a secure connection, so it can't be added.</source>
+            <translation>%1 ne koristi sigurnu vezu, pa se ne može dodati.</translation>
+        </message>
+        <message>
+            <source>%1 doesn't sign its apps, so it can't be added. Prism OS only adds sources that do.</source>
+            <translation>%1 ne potpisuje svoje aplikacije, pa se ne može dodati. Prism OS dodaje samo izvore koji to rade.</translation>
+        </message>
+        <message>
+            <source>%1 is already a source.</source>
+            <translation>Izvor %1 već je dodan.</translation>
+        </message>
+        <message>
+            <source>%1 and %2</source>
+            <translation>%1 i %2</translation>
+        </message>
+        <message>
+            <source>Added when %1 was installed from a file. Only its updates come from here.</source>
+            <translation>Dodano kad je %1 instaliran iz datoteke. Odavde dolaze samo njegova ažuriranja.</translation>
+        </message>
+        <message>
+            <source>Installed from a file that names no place for updates, so Flatpak can't update it. Opening a newer file from its maker updates it, and some apps update themselves.</source>
+            <translation>Instalirano iz datoteke koja ne navodi izvor ažuriranja, pa ga Flatpak ne može ažurirati. Ažurira se kad otvorite noviju datoteku od njegova autora, a neke se aplikacije ažuriraju same.</translation>
+        </message>
+        <message>
+            <source>Left behind by an app installed from a file, which is no longer on this PC. Nothing uses it now.</source>
+            <translation>Ostao je iza aplikacije instalirane iz datoteke, koje više nema na ovom računalu. Ništa ga sada ne koristi.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SteamInstaller</name>
+        <message>
+            <source>Steam needs 32-bit apps, which Strict and Maximum protection keep off. Choose another level in Settings &gt; Privacy and security, then try again.</source>
+            <translation>Steamu su potrebne 32-bitne aplikacije, koje Stroga i Maksimalna zaštita drže isključenima. Odaberite drugu razinu u Postavke &gt; Privatnost i sigurnost, a zatim pokušajte ponovno.</translation>
+        </message>
+        <message>
+            <source>Couldn't reach Valve's download. Check you're online and try again.</source>
+            <translation>Valveovo preuzimanje nije dostupno. Provjerite jeste li na mreži i pokušajte ponovno.</translation>
+        </message>
+        <message>
+            <source>Valve's download wasn't the Steam package it should be, so nothing was installed. Try again later.</source>
+            <translation>Valveovo preuzimanje nije bilo očekivani Steam paket pa ništa nije instalirano. Pokušajte ponovno kasnije.</translation>
+        </message>
+        <message>
+            <source>Steam is installed, but the 32-bit parts it needs couldn't be. Steam asks for them when it first opens.</source>
+            <translation>Steam je instaliran, ali 32-bitne dijelove koji su mu potrebni nije bilo moguće instalirati. Steam će ih zatražiti pri prvom otvaranju.</translation>
+        </message>
+        <message>
+            <source>Steam is installed, but 32-bit apps couldn't be turned on. Turn on Steam and 32-bit apps in Settings &gt; Privacy and security.</source>
+            <translation>Steam je instaliran, ali 32-bitne aplikacije nije bilo moguće uključiti. Uključite Steam i 32-bitne aplikacije u Postavke &gt; Privatnost i sigurnost.</translation>
+        </message>
+        <message>
+            <source>Steam couldn't be installed. Try again in a few minutes.</source>
+            <translation>Steam nije bilo moguće instalirati. Pokušajte ponovno za nekoliko minuta.</translation>
+        </message>
+        <message>
+            <source>Steam is already being installed.</source>
+            <translation>Steam se već instalira.</translation>
+        </message>
+        <message>
+            <source>Installing Steam needs a newer Prism OS. Update in Settings &gt; Updates, then try again.</source>
+            <translation>Za instalaciju Steama potreban je noviji Prism OS. Ažurirajte u Postavke &gt; Ažuriranja, a zatim pokušajte ponovno.</translation>
+        </message>
+    </context>
+    <context>
+        <name>StoreApp</name>
+        <message>
+            <source>Every file on this computer</source>
+            <translation>Svaka datoteka na ovom računalu</translation>
+        </message>
+        <message>
+            <source>Your home folder</source>
+            <translation>Vaša osobna mapa</translation>
+        </message>
+        <message>
+            <source>Your Documents folder</source>
+            <translation>Vaša mapa Dokumenti</translation>
+        </message>
+        <message>
+            <source>Your Pictures folder</source>
+            <translation>Vaša mapa Slike</translation>
+        </message>
+        <message>
+            <source>Your Music folder</source>
+            <translation>Vaša mapa Glazba</translation>
+        </message>
+        <message>
+            <source>Your Videos folder</source>
+            <translation>Vaša mapa Videozapisi</translation>
+        </message>
+        <message>
+            <source>Your Downloads folder</source>
+            <translation>Vaša mapa Preuzimanja</translation>
+        </message>
+        <message>
+            <source>Your Desktop</source>
+            <translation>Vaša radna površina</translation>
+        </message>
+        <message>
+            <source>Printer</source>
+            <translation>Pisač</translation>
+        </message>
+        <message>
+            <source>Internet</source>
+            <translation>Internet</translation>
+        </message>
+        <message>
+            <source>Camera and other devices</source>
+            <translation>Kamera i drugi uređaji</translation>
+        </message>
+        <message>
+            <source>Sound and microphone</source>
+            <translation>Zvuk i mikrofon</translation>
+        </message>
+        <message>
+            <source>Games</source>
+            <translation>Igre</translation>
+        </message>
+        <message>
+            <source>Uses %1</source>
+            <translation>Koristi %1</translation>
+        </message>
+        <message>
+            <source>About %1 to download</source>
+            <translation>Za preuzimanje oko %1</translation>
+        </message>
+        <message>
+            <source>Waiting for the apps before it</source>
+            <translation>Čeka aplikacije prije sebe</translation>
+        </message>
+        <message>
+            <source>Waiting for the administrator password</source>
+            <translation>Čeka zaporku administratora</translation>
+        </message>
+        <message>
+            <source>Uninstalling</source>
+            <translation>Deinstalacija</translation>
+        </message>
+        <message>
+            <source>Downloading %1 of %2</source>
+            <translation>Preuzimanje %1 od %2</translation>
+        </message>
+        <message>
+            <source>Downloading</source>
+            <translation>Preuzimanje</translation>
+        </message>
+        <message>
+            <source>Updating</source>
+            <translation>Ažuriranje</translation>
+        </message>
+        <message>
+            <source>Installing</source>
+            <translation>Instalacija</translation>
+        </message>
+        <message>
+            <source>Getting ready</source>
+            <translation>Priprema</translation>
+        </message>
+        <message>
+            <source>Includes %1 (%2), shared with other apps</source>
+            <translation>Uključuje %1 (%2), zajedničko s drugim aplikacijama</translation>
+        </message>
+        <message>
+            <source>Includes %1, shared with other apps</source>
+            <translation>Uključuje %1, zajedničko s drugim aplikacijama</translation>
+        </message>
+        <message>
+            <source>Including other people's files it can open</source>
+            <translation>Uključujući tuđe datoteke koje može otvoriti</translation>
+        </message>
+        <message>
+            <source>All your documents, pictures and settings</source>
+            <translation>Svi vaši dokumenti, slike i postavke</translation>
+        </message>
+        <message>
+            <source>Documents folder</source>
+            <translation>Mapa Dokumenti</translation>
+        </message>
+        <message>
+            <source>To open and save documents there</source>
+            <translation>Za otvaranje i spremanje dokumenata tamo</translation>
+        </message>
+        <message>
+            <source>Pictures folder</source>
+            <translation>Mapa Slike</translation>
+        </message>
+        <message>
+            <source>To open and save pictures there</source>
+            <translation>Za otvaranje i spremanje slika tamo</translation>
+        </message>
+        <message>
+            <source>Music folder</source>
+            <translation>Mapa Glazba</translation>
+        </message>
+        <message>
+            <source>To open and save music there</source>
+            <translation>Za otvaranje i spremanje glazbe tamo</translation>
+        </message>
+        <message>
+            <source>Videos folder</source>
+            <translation>Mapa Videozapisi</translation>
+        </message>
+        <message>
+            <source>To open and save videos there</source>
+            <translation>Za otvaranje i spremanje videozapisa tamo</translation>
+        </message>
+        <message>
+            <source>Downloads folder</source>
+            <translation>Mapa Preuzimanja</translation>
+        </message>
+        <message>
+            <source>To open and save downloads there</source>
+            <translation>Za otvaranje i spremanje preuzimanja tamo</translation>
+        </message>
+        <message>
+            <source>Desktop</source>
+            <translation>Radna površina</translation>
+        </message>
+        <message>
+            <source>To open and save files there</source>
+            <translation>Za otvaranje i spremanje datoteka tamo</translation>
+        </message>
+        <message>
+            <source>Your graphics card</source>
+            <translation>Vaša grafička kartica</translation>
+        </message>
+        <message>
+            <source>Webcams, game controllers and USB devices</source>
+            <translation>Web-kamere, kontroleri za igre i USB uređaji</translation>
+        </message>
+        <message>
+            <source>To play sound and hear your microphone</source>
+            <translation>Za reprodukciju zvuka i slušanje vašeg mikrofona</translation>
+        </message>
+        <message>
+            <source>To print</source>
+            <translation>Za ispis</translation>
+        </message>
+        <message>
+            <source>The internet</source>
+            <translation>Internet</translation>
+        </message>
+        <message>
+            <source>To go online</source>
+            <translation>Za odlazak na internet</translation>
+        </message>
+        <message>
+            <source>Files you open with it</source>
+            <translation>Datoteke koje otvarate njome</translation>
+        </message>
+        <message>
+            <source>Your location</source>
+            <translation>Vaša lokacija</translation>
+        </message>
+        <message>
+            <source>Camera and microphone</source>
+            <translation>Kamera i mikrofon</translation>
+        </message>
+        <message>
+            <source>Your camera</source>
+            <translation>Vaša kamera</translation>
+        </message>
+        <message>
+            <source>The rest of your files</source>
+            <translation>Ostatak vaših datoteka</translation>
+        </message>
+        <message>
+            <source>Needs %1 free</source>
+            <translation>Potrebno slobodno: %1</translation>
+        </message>
+        <message>
+            <source>Download failed</source>
+            <translation>Preuzimanje nije uspjelo</translation>
+        </message>
+        <message>
+            <source>Paused</source>
+            <translation>Pauzirano</translation>
+        </message>
+        <message>
+            <source>%1 of %2 GB</source>
+            <translation>%1 od %2 GB</translation>
+        </message>
+        <message>
+            <source>%1 of %2 MB</source>
+            <translation>%1 od %2 MB</translation>
+        </message>
+        <message>
+            <source>Less than a minute left</source>
+            <translation>Preostalo manje od minute</translation>
+        </message>
+        <message>
+            <source>About a minute left</source>
+            <translation>Preostalo oko minutu</translation>
+        </message>
+        <message>
+            <source>About %1 minutes left</source>
+            <translation>Preostalo oko %1 min</translation>
+        </message>
+        <message>
+            <source>About %1 hours left</source>
+            <translation>Preostalo oko %1 h</translation>
+        </message>
+        <message>
+            <source>Waiting for another install to finish</source>
+            <translation>Čeka se završetak druge instalacije</translation>
+        </message>
+        <message>
+            <source>Turning on 32-bit apps</source>
+            <translation>Uključivanje 32-bitnih aplikacija</translation>
+        </message>
+    </context>
+    <context>
+        <name>StoreButton</name>
+        <message>
+            <source>Get</source>
+            <translation>Preuzmi</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>Otvori</translation>
+        </message>
+        <message>
+            <source>Installed</source>
+            <translation>Instalirano</translation>
+        </message>
+        <message>
+            <source>Update</source>
+            <translation>Ažuriraj</translation>
+        </message>
+        <message>
+            <source>Retry</source>
+            <translation>Pokušaj ponovno</translation>
+        </message>
+        <message>
+            <source>%1, waiting to download. Press to cancel.</source>
+            <translation>%1, čeka preuzimanje. Pritisnite za otkazivanje.</translation>
+        </message>
+        <message>
+            <source>%1, getting ready</source>
+            <translation>%1, priprema</translation>
+        </message>
+        <message>
+            <source>%1, downloading, %2%. Press to pause.</source>
+            <translation>%1, preuzimanje, %2%. Pritisnite za pauzu.</translation>
+        </message>
+        <message>
+            <source>%1, installing</source>
+            <translation>%1, instalacija</translation>
+        </message>
+        <message>
+            <source>%1, uninstalling</source>
+            <translation>%1, deinstalacija</translation>
+        </message>
+        <message>
+            <source>%1, paused. Press to carry on.</source>
+            <translation>%1, pauzirano. Pritisnite za nastavak.</translation>
+        </message>
+        <message>
+            <source>Get %1. %2</source>
+            <translation>Preuzmi %1. %2</translation>
+        </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
+    </context>
+    <context>
+        <name>SwapCard</name>
+        <message>
+            <source>Instead of %1, %2</source>
+            <translation>Umjesto %1, %2</translation>
+        </message>
+        <message>
+            <source>Instead of %1</source>
+            <translation>Umjesto %1</translation>
+        </message>
+    </context>
+    <context>
+        <name>SwapPage</name>
+        <message>
+            <source>Swap from Windows</source>
+            <translation>Prijeđite s Windowsa</translation>
+        </message>
+        <message>
+            <source>Free apps that do what your Windows apps did. Most open the same files, so nothing gets left behind.</source>
+            <translation>Besplatne aplikacije koje rade ono što su radile vaše Windows aplikacije. Većina otvara iste datoteke pa ništa ne ostaje iza.</translation>
+        </message>
+        <message>
+            <source>Installing the essentials</source>
+            <translation>Instalacija osnovnih aplikacija</translation>
+        </message>
+        <message>
+            <source>Essentials installed</source>
+            <translation>Osnovne aplikacije su instalirane</translation>
+        </message>
+        <message>
+            <source>Install the essentials</source>
+            <translation>Instaliraj osnovne aplikacije</translation>
+        </message>
+    </context>
+    <context>
+        <name>Toast</name>
+        <message>
+            <source>%1 is installed</source>
+            <translation>%1 je instaliran</translation>
+        </message>
+        <message>
+            <source>Open</source>
+            <translation>Otvori</translation>
+        </message>
+        <message>
+            <source>Couldn't finish with %1. %2</source>
+            <translation>Nije bilo moguće dovršiti s aplikacijom %1. %2</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>Pojedinosti</translation>
+        </message>
+    </context>
+    <context>
+        <name>UpdatesPage</name>
+        <message>
+            <source>Updates</source>
+            <translation>Ažuriranja</translation>
+        </message>
+        <message>
+            <source>1 update</source>
+            <translation>1 ažuriranje</translation>
+        </message>
+        <message>
+            <source>%1 updates</source>
+            <translation>Ažuriranja: %1</translation>
+        </message>
+        <message>
+            <source>%1, %2 in total</source>
+            <translation>%1, ukupno %2</translation>
+        </message>
+        <message>
+            <source>Checking for updates.</source>
+            <translation>Provjera ažuriranja.</translation>
+        </message>
+        <message>
+            <source>Couldn't check every app for updates. Check you're online and try again.</source>
+            <translation>Nije bilo moguće provjeriti ažuriranja svih aplikacija. Provjerite jeste li na mreži i pokušajte ponovno.</translation>
+        </message>
+        <message>
+            <source>Your apps are up to date. Checked at %1.</source>
+            <translation>Vaše aplikacije su ažurne. Provjereno u %1.</translation>
+        </message>
+        <message>
+            <source>Your apps are up to date.</source>
+            <translation>Vaše aplikacije su ažurne.</translation>
+        </message>
+        <message>
+            <source>Updating</source>
+            <translation>Ažuriranje</translation>
+        </message>
+        <message>
+            <source>Updating all apps, %1%</source>
+            <translation>Ažuriranje svih aplikacija, %1%</translation>
+        </message>
+        <message>
+            <source>Update all</source>
+            <translation>Ažuriraj sve</translation>
+        </message>
+        <message>
+            <source>Checking</source>
+            <translation>Provjera</translation>
+        </message>
+        <message>
+            <source>Check for updates</source>
+            <translation>Provjeri ažuriranja</translation>
+        </message>
+        <message>
+            <source>Available</source>
+            <translation>Dostupno</translation>
+        </message>
+        <message>
+            <source>Version %1</source>
+            <translation>Verzija %1</translation>
+        </message>
+        <message>
+            <source>More</source>
+            <translation>Više</translation>
+        </message>
+        <message>
+            <source>Updated recently</source>
+            <translation>Nedavno ažurirano</translation>
+        </message>
+        <message>
+            <source>Update automatically</source>
+            <translation>Ažuriraj automatski</translation>
+        </message>
+        <message>
+            <source>Apps update overnight while your PC is plugged in. An app that's open waits until you close it.</source>
+            <translation>Aplikacije se ažuriraju preko noći dok je računalo priključeno. Otvorena aplikacija čeka dok je ne zatvorite.</translation>
+        </message>
+        <message>
+            <source>Prism OS updates</source>
+            <translation>Ažuriranja sustava Prism OS</translation>
+        </message>
+        <message>
+            <source>System updates live in Settings, so this list is only your apps.</source>
+            <translation>Ažuriranja sustava nalaze se u Postavkama pa je ovaj popis samo vaše aplikacije.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>Otvori Postavke</translation>
+        </message>
+        <message>
+            <source>From %1</source>
+            <translation>S %1</translation>
+        </message>
+        <message>
+            <source>Clear</source>
+            <translation>Očisti</translation>
+        </message>
+    </context>
+    <context>
+        <name>PrismOSPage</name>
+        <message>
+            <source>The apps we make. They come with Prism OS.</source>
+            <translation>Aplikacije koje izrađujemo. Dolaze sa sustavom Prism OS.</translation>
+        </message>
+        <message>
+            <source>Reinstall all</source>
+            <translation>Ponovno instaliraj sve</translation>
+        </message>
+        <message>
+            <source>All %1 apps</source>
+            <translation>Sve aplikacije (%1)</translation>
+        </message>
+    </context>
+    <context>
+        <name>PrismOSRow</name>
+        <message>
+            <source>%1, %2, removed</source>
+            <translation>%1, %2, uklonjeno</translation>
+        </message>
+        <message>
+            <source>%1, %2</source>
+            <translation>%1, %2</translation>
+        </message>
+        <message>
+            <source>Get</source>
+            <translation>Preuzmi</translation>
+        </message>
+        <message>
+            <source>Reinstall</source>
+            <translation>Ponovno instaliraj</translation>
+        </message>
+        <message>
+            <source>Installing</source>
+            <translation>Instalacija</translation>
+        </message>
+        <message>
+            <source>Reinstalling</source>
+            <translation>Ponovna instalacija</translation>
+        </message>
+        <message>
+            <source>Removed</source>
+            <translation>Uklonjeno</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsAppsPage</name>
+        <message>
+            <source>Windows apps</source>
+            <translation>Windows aplikacije</translation>
+        </message>
+        <message>
+            <source>For the programs nothing here replaces, Prism OS can run the Windows version.</source>
+            <translation>Za programe koje ništa ovdje ne zamjenjuje, Prism OS može pokrenuti Windows verziju.</translation>
+        </message>
+        <message>
+            <source>Run a Windows program</source>
+            <translation>Pokreni Windows program</translation>
+        </message>
+        <message>
+            <source>Install the Windows program you already have</source>
+            <translation>Instalirajte Windows program koji već imate</translation>
+        </message>
+        <message>
+            <source>Or swap it for a free app</source>
+            <translation>Ili ga zamijenite besplatnom aplikacijom</translation>
+        </message>
+        <message>
+            <source>See all</source>
+            <translation>Prikaži sve</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowsModeRow</name>
+        <message>
+            <source>Need the Windows app itself?</source>
+            <translation>Treba vam sama Windows aplikacija?</translation>
+        </message>
+        <message>
+            <source>Prism OS can run many Windows programs in a sandbox. Open the .exe file from Files and Prism OS will offer to install it.</source>
+            <translation>Prism OS može pokretati mnoge Windows programe u izoliranom okruženju. Otvorite .exe datoteku iz Datoteka i Prism OS će ponuditi instalaciju.</translation>
+        </message>
+        <message>
+            <source>Windows app settings</source>
+            <translation>Postavke Windows aplikacija</translation>
+        </message>
+    </context>
+</TS>

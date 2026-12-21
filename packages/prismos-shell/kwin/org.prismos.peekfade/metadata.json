@@ -1,0 +1,22 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "updates@sysvoid.com",
+                "Name": "Prism OS"
+            }
+        ],
+        "Category": "Show Desktop Animation",
+        "Description": "Windows fade out while the desktop shows and fade back after, so a peek at the desktop looks through them",
+        "EnabledByDefault": true,
+        "Id": "org.prismos.peekfade",
+        "License": "GPL-3.0-or-later",
+        "Name": "Peek at the desktop",
+        "Version": "0.1.0",
+        "Website": "https://www.sysvoid.com/prism-os/"
+    },
+    "X-KDE-Ordering": 50,
+    "X-KWin-Exclusive-Category": "show-desktop",
+    "X-Plasma-API": "javascript"
+}

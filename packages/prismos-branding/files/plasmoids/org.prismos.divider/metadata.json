@@ -1,0 +1,15 @@
+{
+    "KPlugin": {
+        "Authors": [{ "Email": "updates@sysvoid.com", "Name": "Prism OS" }],
+        "Category": "Windows and Tasks",
+        "Description": "A thin line separating the apps from the tray",
+        "Icon": "prismos",
+        "Id": "org.prismos.divider",
+        "License": "GPL-3.0-or-later",
+        "Name": "Divider",
+        "Version": "0.1.0",
+        "Website": "https://www.sysvoid.com/prism-os/"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

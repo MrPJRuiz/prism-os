@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
-const theme = read('packages/wildos-branding/files/plymouth/wildos/wildos.script');
+const theme = read('packages/prismos-branding/files/plymouth/prismos/prismos.script');
 const preview = read('boot/prism/prism.script');
 const block = script => script.slice(script.indexOf('# Prism greeting.'), script.indexOf('\n}',script.indexOf('fun draw_greeting'))+2);
 assert.equal(block(preview),block(theme));

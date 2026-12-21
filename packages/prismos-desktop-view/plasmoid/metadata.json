@@ -1,0 +1,22 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "updates@sysvoid.com",
+                "Name": "Prism OS Developers"
+            }
+        ],
+        "Category": "Containments",
+        "Description": "The Prism OS desktop: icons, the right-click menu and the wallpaper",
+        "EnabledByDefault": true,
+        "Icon": "user-desktop",
+        "Id": "org.prismos.desktop",
+        "License": "GPL-2.0+",
+        "Name": "Prism OS desktop",
+        "Version": "0.1.0",
+        "Website": "https://www.sysvoid.com/prism-os/"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-ContainmentType": "Desktop"
+}

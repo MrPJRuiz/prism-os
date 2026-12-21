@@ -80,7 +80,7 @@ if __name__ == '__main__':
     if os.getuid() == 0:
         raise SystemExit('Build as an unprivileged user')
     os.umask(0o022)
-    helper = Path(__file__).resolve().parents[1] / 'packages/wildos-settings/data/nvidia_channel.py'
+    helper = Path(__file__).resolve().parents[1] / 'packages/prismos-settings/data/nvidia_channel.py'
     rebuild = runpy.run_path(str(helper))['rebuild']
     packages = templates()
     inputs()

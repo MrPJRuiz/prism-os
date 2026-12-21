@@ -1,0 +1,17 @@
+#!/usr/bin/make -f
+
+LIB := debian/prismos-speech/usr/lib/prismos-speech
+
+%:
+	dh $@
+
+override_dh_auto_install:
+	install -d $(LIB) debian/prismos-speech/usr/lib/speech-dispatcher-modules \
+		debian/prismos-speech/usr/libexec/prismos debian/prismos-speech/usr/share/prismos-speech
+	install -m644 files/layout.py files/kokoro.py files/worker.py files/vocab.json $(LIB)/
+	install -m755 files/sd_prismos debian/prismos-speech/usr/lib/speech-dispatcher-modules/sd_prismos
+	install -m755 files/speech-fetch debian/prismos-speech/usr/libexec/prismos/speech-fetch
+	install -m644 files/speechd.conf debian/prismos-speech/usr/share/prismos-speech/speechd.conf
+
+override_dh_installsystemd:
+	dh_installsystemd --name=prismos-speech-fetch --no-start

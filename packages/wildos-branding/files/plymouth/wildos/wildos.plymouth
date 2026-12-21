@@ -1,8 +1,0 @@
-[Plymouth Theme]
-Name=Prism OS
-Description=Prism OS boot screen with disk unlock
-ModuleName=script
-
-[script]
-ImageDir=/usr/share/plymouth/themes/wildos
-ScriptFile=/usr/share/plymouth/themes/wildos/wildos.script

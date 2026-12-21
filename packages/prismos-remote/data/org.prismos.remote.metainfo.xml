@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.prismos.remote</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Remote</name>
+  <summary>Connect to Windows PCs with Remote Desktop and to servers over SSH</summary>
+  <description>
+    <p>
+      Remote keeps all your hosts in one place. Windows PCs and
+      servers open with Remote Desktop, full screen or in a window,
+      drawn by the same engine as Windows mode.
+    </p>
+    <p>
+      SSH hosts open in tabs with saved snippets and suggestions from
+      your own history, a file view that copies over SFTP, and a
+      keychain for your keys. A host whose identity has changed is
+      never accepted without asking, and passwords are kept in your
+      keyring only if you tick it.
+    </p>
+  </description>
+  <launchable type="desktop-id">org.prismos.remote.desktop</launchable>
+  <icon type="stock">org.prismos.remote</icon>
+  <categories>
+    <category>Network</category>
+    <category>RemoteAccess</category>
+  </categories>
+  <provides>
+    <binary>prismos-remote</binary>
+  </provides>
+  <pkgname>prismos-remote</pkgname>
+  <url type="homepage">https://www.sysvoid.com/prism-os/</url>
+  <developer id="io.prismos">
+    <name>Prism OS</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.19" date="2026-12-03"/>
+  </releases>
+</component>

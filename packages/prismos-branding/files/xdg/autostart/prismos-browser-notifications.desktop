@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Prism OS browser notifications
+Exec=/usr/libexec/prismos/browser-notifications
+OnlyShowIn=KDE;
+NoDisplay=true
+X-KDE-autostart-phase=2

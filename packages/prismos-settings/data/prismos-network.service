@@ -1,0 +1,15 @@
+[Unit]
+Description=Prism OS network privacy: encrypted DNS for new networks and the VPN kill switch
+Documentation=file:///usr/libexec/prismos/settings-network
+After=NetworkManager.service dbus.service
+Wants=NetworkManager.service
+
+[Service]
+Type=dbus
+BusName=org.prismos.Network
+ExecStart=/usr/libexec/prismos/prismos-network
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

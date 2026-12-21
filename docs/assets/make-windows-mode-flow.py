@@ -42,13 +42,13 @@ def arrow(points, colour, label=None, label_at=None, label_colour=None):
 def draw(t):
     c = THEMES[t]
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="{FONT}" role="img" '
-         f'aria-label="How Wild OS handles a Windows program: wild-run sends most programs to Windows mode, which shows them as normal windows; programs with a Linux version install that from the Store; games with kernel anti-cheat are not supported, and Wild OS says so.">',
+         f'aria-label="How Prism OS handles a Windows program: prismos-run sends most programs to Windows mode, which shows them as normal windows; programs with a Linux version install that from the Store; games with kernel anti-cheat are not supported, and Prism OS says so.">',
          f'<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="{c["arrow"]}"/></marker></defs>',
          f'<rect width="{W}" height="{H}" rx="18" fill="{c["bg"]}"/>']
     # The start and the router, on the middle row.
     s += box(24, 154, 150, 72, 'You double-click', 'Setup.exe', c['card'], c['line'], c['text'], c['muted'])
     s += arrow([(174, 190), (206, 190)], c['arrow'])
-    s += box(210, 154, 140, 72, 'wild-run', 'checks who made it', c['accent_fill'], c['accent'], c['accent'], c['muted'])
+    s += box(210, 154, 140, 72, 'prismos-run', 'checks who made it', c['accent_fill'], c['accent'], c['accent'], c['muted'])
     # Three ways out of the router, each labelled on its own straight run so the words never meet a box.
     s += arrow([(350, 180), (366, 180), (366, 72), (520, 72)], c['arrow'], 'Most programs', (378, 63), c['muted'])
     s += arrow([(350, 190), (520, 190)], c['arrow'], 'Has a Linux version', (378, 181), c['muted'])

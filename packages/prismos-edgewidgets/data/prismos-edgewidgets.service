@@ -1,0 +1,16 @@
+[Unit]
+Description=Prism OS widgets along the screen edges
+# Keep the Debian widget engine independent of the private Plasma Qt ABI.
+PartOf=graphical-session.target
+After=graphical-session-pre.target
+# The sign-in screen's account has no desktop.
+ConditionUser=!@system
+
+[Service]
+Type=dbus
+BusName=org.prismos.EdgeWidgets
+ExecCondition=/usr/bin/prismos-edgewidgets --check-enabled
+ExecStart=/usr/bin/prismos-edgewidgets
+
+[Install]
+WantedBy=graphical-session.target

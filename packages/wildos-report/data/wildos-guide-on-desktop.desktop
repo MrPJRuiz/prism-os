@@ -1,7 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Prism OS guide on the desktop
-Exec=/usr/libexec/wildos/guide-on-desktop
-OnlyShowIn=KDE;
-NoDisplay=true
-X-KDE-autostart-phase=2

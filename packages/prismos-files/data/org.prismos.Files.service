@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=org.prismos.Files
+Exec=/usr/bin/prismos-files --service

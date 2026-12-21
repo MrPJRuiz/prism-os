@@ -1,0 +1,1 @@
+usr/lib/systemd/user/prismos-session.service usr/lib/systemd/user/plasma-workspace.target.wants/prismos-session.service

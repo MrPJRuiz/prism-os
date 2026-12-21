@@ -1,9 +1,0 @@
-wildos-validity-data (0.1.0) trixie; urgency=medium
-
-  * New package: the data the validity fingerprint driver needs for the
-    Synaptics 06cb:009a reader in ThinkPads (T480, T580, X280 and others)
-    and the 138a:00ab reader in some HP laptops. Generated at build time
-    from python-validity 0.15's payloads with libfprint-validity-data 0.2.0's
-    generator, and every file is checked against pinned SHA-256 sums.
-
- -- Wild OS Developers <dev@wildos.io>  Sat, 19 Dec 2026 13:20:30 +0000

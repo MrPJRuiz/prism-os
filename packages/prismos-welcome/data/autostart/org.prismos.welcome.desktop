@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome to Prism OS
+Exec=prismos-welcome --autostart
+Icon=prismos
+NoDisplay=true
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=2
+X-KDE-autostart-condition=prismos-welcomerc:General:ShowWelcome:true

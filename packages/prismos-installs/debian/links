@@ -1,0 +1,2 @@
+usr/share/prismos-installs/apt.conf etc/apt/apt.conf.d/20prismos-installs
+usr/share/prismos-installs/dpkg.cfg etc/dpkg/dpkg.cfg.d/prismos-installs

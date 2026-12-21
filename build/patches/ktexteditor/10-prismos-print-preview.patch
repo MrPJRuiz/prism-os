@@ -1,0 +1,850 @@
+Description: Print with a live preview and as Windows Notepad does
+ Hands the print dialog a hidden preview widget that draws the document
+ with the settings of the dialog's own tabs. Prism OS's Qt lays the dialog
+ out with a live preview when it finds one (GitHub issue 308 on
+ wildorigins/prismos); stock Qt ignores it. A page range prints exactly the
+ pages the preview shows: it is laid out from the first page and the pages
+ left out are drawn into nothing, where before printing started at a
+ guessed first line and a range with gaps printed everything between.
+ .
+ Printing follows Windows Notepad: the file name centred at the top, Page N
+ centred at the bottom, no rule lines, and margins of 0.75 inch at the sides
+ and 1 inch at the top and bottom instead of 0, which put the header
+ against the paper's edge. Settings KDE saved untouched move to these once;
+ changed ones stay. Print Preview uses the same settings as Print.
+Author: Prism OS Developers <updates@sysvoid.com>
+Forwarded: not-needed
+
+--- a/src/printing/kateprinter.cpp
++++ b/src/printing/kateprinter.cpp
+@@ -22,6 +22,7 @@
+ #include <QPageLayout>
+ #include <QPrintDialog>
+ #include <QPrintPreviewDialog>
++#include <QPrintPreviewWidget>
+ #include <QPrinter>
+ 
+ #include "printconfigwidgets.h"
+@@ -36,6 +37,7 @@ public:
+     KatePrinterPrivate(KTextEditor::DocumentPrivate *doc, KTextEditor::ViewPrivate *view = nullptr);
+ 
+     bool print(QPrinter *printer);
++    bool printPreview(QPrinter *printer, QWidget *parent);
+     void setColorScheme(const QString &scheme);
+ 
+ public:
+@@ -45,6 +47,7 @@ private:
+     KTextEditor::ViewPrivate *m_view;
+     KTextEditor::DocumentPrivate *m_doc;
+     PrintPainter m_painter;
++    void configure(KatePrintTextSettings *kpts, KatePrintHeaderFooter *kphf, KatePrintLayout *kpl);
+     static void readSettings(QPrinter *printer);
+     static void writeSettings(QPrinter *printer);
+ };
+@@ -89,6 +92,16 @@ bool KatePrinterPrivate::print(QPrinter *printer)
+ 
+     printDialog->setOption(QAbstractPrintDialog::PrintPageRange, true);
+ 
++    // Prism OS's Qt shows the pages beside the print choices when the dialog
++    // carries this hidden preview widget to draw them; stock Qt ignores it.
++    auto *pages = new QPrintPreviewWidget(printer, printDialog);
++    pages->setObjectName(QStringLiteral("prismos-print-preview"));
++    pages->hide();
++    connect(pages, &QPrintPreviewWidget::paintRequested, this, [&](QPrinter *preview) {
++        configure(kpts, kphf, kpl);
++        m_painter.paint(preview);
++    });
++
+     const int dlgCode = printDialog->exec();
+     if (dlgCode != QDialog::Accepted || !printDialog) {
+         delete printDialog;
+@@ -97,7 +110,16 @@ bool KatePrinterPrivate::print(QPrinter *printer)
+ 
+     writeSettings(printer);
+ 
+-    // configure the painter
++    configure(kpts, kphf, kpl);
++
++    delete printDialog;
++    m_painter.paint(printer);
++
++    return true;
++}
++
++void KatePrinterPrivate::configure(KatePrintTextSettings *kpts, KatePrintHeaderFooter *kphf, KatePrintLayout *kpl)
++{
+     m_painter.setPrintGuide(kpts->printGuide());
+     m_painter.setPrintLineNumbers(kpts->printLineNumbers());
+     m_painter.setDontPrintFoldedCode(kpts->dontPrintFoldedCode());
+@@ -123,11 +145,21 @@ bool KatePrinterPrivate::print(QPrinter *printer)
+     m_painter.setFooterForeground(kphf->footerForeground());
+     m_painter.setUseFooterBackground(kphf->useFooterBackground());
+     m_painter.setFooterFormat(kphf->footerFormat());
++}
+ 
+-    delete printDialog;
+-    m_painter.paint(printer);
+-
+-    return true;
++// Print Preview draws with the settings Print uses, read by its tabs, so
++// the two show the same pages.
++bool KatePrinterPrivate::printPreview(QPrinter *printer, QWidget *parent)
++{
++    printer->setDocName(m_doc->documentName());
++    readSettings(printer);
++    KatePrintTextSettings kpts;
++    KatePrintHeaderFooter kphf;
++    KatePrintLayout kpl;
++    configure(&kpts, &kphf, &kpl);
++    QPrintPreviewDialog preview(printer, parent);
++    QObject::connect(&preview, &QPrintPreviewDialog::paintRequested, this, &KatePrinterPrivate::paint);
++    return preview.exec();
+ }
+ 
+ void KatePrinterPrivate::paint(QPrinter *printer)
+@@ -159,10 +191,29 @@ void KatePrinterPrivate::readSettings(QPrinter *printer)
+     KConfigGroup group(config, QStringLiteral("Kate Print Settings"));
+     KConfigGroup margins(&group, QStringLiteral("Margins"));
+ 
+-    qreal left{};
+-    qreal right{};
+-    qreal top{};
+-    qreal bottom{};
++    // Windows Notepad's margins, 0.75 inch at the sides and 1 inch at the top
++    // and bottom. KDE's were 0, which put the header against the paper's
++    // edge, and Print saved them on every use, so zeros saved untouched give
++    // way once; margins changed by hand stay.
++    if (!margins.readEntry("PrismOSDefaults", false)) {
++        bool untouched = true;
++        for (const char *key : {"left", "top", "right", "bottom"}) {
++            if (margins.hasKey(key) && margins.readEntry(key, 0.0) != 0.0) {
++                untouched = false;
++            }
++        }
++        if (untouched) {
++            for (const char *key : {"left", "top", "right", "bottom"}) {
++                margins.deleteEntry(key);
++            }
++        }
++        margins.writeEntry("PrismOSDefaults", true);
++    }
++
++    qreal left = 19.05;
++    qreal right = 19.05;
++    qreal top = 25.4;
++    qreal bottom = 25.4;
+     left = margins.readEntry("left", left);
+     top = margins.readEntry("top", top);
+     right = margins.readEntry("right", right);
+@@ -186,10 +237,7 @@ bool KatePrinter::printPreview(KTextEditor::ViewPrivate *view)
+ {
+     QPrinter printer;
+     KatePrinterPrivate p(view->doc(), view);
+-    p.setColorScheme(QStringLiteral("Printing"));
+-    QPrintPreviewDialog preview(&printer, view);
+-    QObject::connect(&preview, &QPrintPreviewDialog::paintRequested, &p, &KatePrinterPrivate::paint);
+-    return preview.exec();
++    return p.printPreview(&printer, view);
+ }
+ 
+ bool KatePrinter::print(KTextEditor::DocumentPrivate *doc)
+@@ -203,10 +251,7 @@ bool KatePrinter::printPreview(KTextEditor::DocumentPrivate *doc)
+ {
+     QPrinter printer;
+     KatePrinterPrivate p(doc);
+-    p.setColorScheme(QStringLiteral("Printing"));
+-    QPrintPreviewDialog preview(&printer);
+-    QObject::connect(&preview, &QPrintPreviewDialog::paintRequested, &p, &KatePrinterPrivate::paint);
+-    return preview.exec();
++    return p.printPreview(&printer, nullptr);
+ }
+ 
+ // END KatePrinter
+--- a/src/printing/printconfigwidgets.cpp
++++ b/src/printing/printconfigwidgets.cpp
+@@ -388,16 +388,41 @@ void KatePrintHeaderFooter::readSettings()
+ 
+     // Header
+     KConfigGroup headerFooterGroup(&printGroup, QStringLiteral("HeaderFooter"));
++
++    // Prism OS prints as Windows Notepad does, the file name centred at the
++    // top and the page number centred at the bottom, where KDE put the date
++    // and page number at the top and the file's address at the bottom. These
++    // widgets save every setting when they close, even unchanged, so the old
++    // layout saved untouched gives way to the new one once; one changed by
++    // hand stays.
++    if (!headerFooterGroup.readEntry("PrismOSDefaults", false)) {
++        static const char *const keys[] = {"HeaderFormatLeft", "HeaderFormatCenter", "HeaderFormatRight",
++                                           "FooterFormatLeft", "FooterFormatCenter", "FooterFormatRight"};
++        static const char *const before[] = {"%y", "%f", "%p", "", "", "%U"};
++        bool untouched = true;
++        for (int i = 0; i < 6; ++i) {
++            if (headerFooterGroup.hasKey(keys[i]) && headerFooterGroup.readEntry(keys[i], QString()) != QLatin1String(before[i])) {
++                untouched = false;
++            }
++        }
++        if (untouched) {
++            for (const char *key : keys) {
++                headerFooterGroup.deleteEntry(key);
++            }
++        }
++        headerFooterGroup.writeEntry("PrismOSDefaults", true);
++    }
++
+     bool isHeaderEnabledChecked = headerFooterGroup.readEntry("HeaderEnabled", true);
+     cbEnableHeader->setChecked(isHeaderEnabledChecked);
+ 
+-    QString headerFormatLeft = headerFooterGroup.readEntry("HeaderFormatLeft", "%y");
++    QString headerFormatLeft = headerFooterGroup.readEntry("HeaderFormatLeft", QString());
+     leHeaderLeft->setText(headerFormatLeft);
+ 
+     QString headerFormatCenter = headerFooterGroup.readEntry("HeaderFormatCenter", "%f");
+     leHeaderCenter->setText(headerFormatCenter);
+ 
+-    QString headerFormatRight = headerFooterGroup.readEntry("HeaderFormatRight", "%p");
++    QString headerFormatRight = headerFooterGroup.readEntry("HeaderFormatRight", QString());
+     leHeaderRight->setText(headerFormatRight);
+ 
+     QColor headerForeground = headerFooterGroup.readEntry("HeaderForeground", QColor("black"));
+@@ -416,10 +441,10 @@ void KatePrintHeaderFooter::readSettings()
+     QString footerFormatLeft = headerFooterGroup.readEntry("FooterFormatLeft", QString());
+     leFooterLeft->setText(footerFormatLeft);
+ 
+-    QString footerFormatCenter = headerFooterGroup.readEntry("FooterFormatCenter", QString());
++    QString footerFormatCenter = headerFooterGroup.readEntry("FooterFormatCenter", i18nc("@info default print footer, keep %p, the page number", "Page %p"));
+     leFooterCenter->setText(footerFormatCenter);
+ 
+-    QString footerFormatRight = headerFooterGroup.readEntry("FooterFormatRight", "%U");
++    QString footerFormatRight = headerFooterGroup.readEntry("FooterFormatRight", QString());
+     leFooterRight->setText(footerFormatRight);
+ 
+     QColor footerForeground = headerFooterGroup.readEntry("FooterForeground", QColor("black"));
+--- a/src/printing/printpainter.cpp
++++ b/src/printing/printpainter.cpp
+@@ -22,6 +22,7 @@
+ #include <KUser>
+ 
+ #include <QPainter>
++#include <QPicture>
+ #include <QPrinter>
+ 
+ using namespace KatePrinter;
+@@ -175,11 +176,37 @@ void PrintPainter::paint(QPrinter *printer) const
+ 
+     configure(printer, pl);
+ 
++    // A page range, like "1, 3" from Prism OS's print dialog when saving a
++    // PDF, is laid out from the first page as when printing all of them, and
++    // the pages left out are drawn into nothing. Starting at a guessed first
++    // line instead put long lines and gaps in the range on the wrong page,
++    // so the pages printed weren't those the preview showed.
++    const QPageRanges ranges = printer->pageRanges();
++    QPicture discard;
++    QPainter skipped;
++    bool printed = false;
++    const auto startPage = [&](uint page) -> QPainter * {
++        if (skipped.isActive()) {
++            skipped.end();
++        }
++        if (!ranges.isEmpty() && !ranges.contains(int(page))) {
++            skipped.begin(&discard);
++            return &skipped;
++        }
++        if (printed) {
++            printer->newPage();
++            painter.resetTransform();
++        }
++        printed = true;
++        return &painter;
++    };
++
+     uint lineCount = pl.firstline;
+     uint y = 0;
+-    uint currentPage = (printer->fromPage() == 0) ? 1 : printer->fromPage();
++    uint currentPage = (!ranges.isEmpty() || printer->fromPage() == 0) ? 1 : printer->fromPage();
+     bool pageStarted = true;
+     uint remainder = 0;
++    QPainter *target = startPage(currentPage);
+ 
+     auto &f = m_renderer->folding();
+ 
+@@ -189,28 +216,27 @@ void PrintPainter::paint(QPrinter *printer) const
+             if ((int)currentPage == printer->toPage()) { // we've reached the page break of last page to be printed
+                 break;
+             }
+-            printer->newPage();
+-            painter.resetTransform();
+             currentPage++;
++            target = startPage(currentPage);
+             pageStarted = true;
+             y = 0;
+         }
+ 
+         if (pageStarted) {
+             qCDebug(LOG_KTE) << "Starting new page," << lineCount << "lines up to now.";
+-            paintNewPage(painter, currentPage, y, pl);
++            paintNewPage(*target, currentPage, y, pl);
+             pageStarted = false;
+-            painter.translate(pl.xstart, y);
++            target->translate(pl.xstart, y);
+         }
+ 
+         const bool skipLine = m_dontPrintFoldedCode && !f.isLineVisible(lineCount);
+ 
+         if (!skipLine && m_printLineNumbers /*&& ! startCol*/) { // don't repeat!
+-            paintLineNumber(painter, lineCount, pl);
++            paintLineNumber(*target, lineCount, pl);
+         }
+ 
+         if (!skipLine) {
+-            paintLine(painter, lineCount, y, remainder, pl);
++            paintLine(*target, lineCount, y, remainder, pl);
+         }
+ 
+         if (!remainder) {
+@@ -218,6 +244,9 @@ void PrintPainter::paint(QPrinter *printer) const
+         }
+     }
+ 
++    if (skipped.isActive()) {
++        skipped.end();
++    }
+     painter.end();
+ }
+ 
+@@ -351,7 +380,7 @@ void PrintPainter::configure(const QPrinter *printer, PageLayout &pl) const
+ 
+     const int linesPerPage = pageHeight / m_fontHeight;
+ 
+-    if (printer->fromPage() > 0) {
++    if (printer->fromPage() > 0 && printer->pageRanges().isEmpty()) {
+         pl.firstline = (printer->fromPage() - 1) * linesPerPage;
+     }
+ 
+@@ -444,10 +473,8 @@ void PrintPainter::paintHeader(QPainter &painter, const uint currentPage, uint &
+         }
+     }
+ 
+-    if (!(m_useHeaderBackground || m_useBox || m_useBackground)) { // draw a 1 px (!?) line to separate header from contents
+-        painter.drawLine(0, pl.headerHeight - 1, pl.headerWidth, pl.headerHeight - 1);
+-        // y += 1; now included in headerHeight
+-    }
++    // No line under the header or above the footer, as in Windows Notepad;
++    // the space between them and the text is kept.
+ 
+     painter.restore();
+ 
+@@ -460,9 +487,6 @@ void PrintPainter::paintFooter(QPainter &painter, const uint currentPage, const
+     painter.setPen(QPen(m_footerForeground, 0.5));
+     painter.setFont(m_fhFont);
+ 
+-    if (!(m_useFooterBackground || m_useBox || m_useBackground)) { // draw a 1 px (!?) line to separate footer from contents
+-        painter.drawLine(0, pl.pageHeight - pl.footerHeight - 1, pl.headerWidth, pl.pageHeight - pl.footerHeight - 1);
+-    }
+     if (m_useFooterBackground) {
+         painter.fillRect(0, pl.pageHeight - pl.footerHeight, pl.headerWidth, pl.footerHeight, m_footerBackground);
+     }
+--- a/po/ar/ktexteditor6.po
++++ b/po/ar/ktexteditor6.po
+@@ -10208,3 +10208,9 @@
+ 
+ #~ msgid "&Overwrite"
+ #~ msgstr "ا&طمس"
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "الصفحة %p"
+--- a/po/bg/ktexteditor6.po
++++ b/po/bg/ktexteditor6.po
+@@ -8483,3 +8483,9 @@
+ #~ msgid_plural " characters"
+ #~ msgstr[0] " символ"
+ #~ msgstr[1] " символ"
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "Страница %p"
+--- a/po/bn/ktexteditor6.po
++++ b/po/bn/ktexteditor6.po
+@@ -10173,3 +10173,9 @@
+ #, fuzzy
+ #~ msgid "Error: unknown i-search state!"
+ #~ msgstr "সমস্যা অজানা i সন্ধান,খোঁজা অবস্থা!"
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "পৃষ্ঠা %p"
+--- a/po/ca/ktexteditor6.po
++++ b/po/ca/ktexteditor6.po
+@@ -8558,3 +8558,9 @@
+ #, kde-format
+ msgid "Mark not set: %1"
+ msgstr "Marca no definida: %1"
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "Pàgina %p"
+--- a/po/cs/ktexteditor6.po
++++ b/po/cs/ktexteditor6.po
+@@ -8210,3 +8210,9 @@
+ #~ msgstr ""
+ #~ "Použijte tento příkaz ke kopírování aktuálně vybraného textu jako HTML do "
+ #~ "schránky systému."
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "Strana %p"
+--- a/po/da/ktexteditor6.po
++++ b/po/da/ktexteditor6.po
+@@ -11629,3 +11629,9 @@
+ 
+ #~ msgid "&Overwrite"
+ #~ msgstr "&Overskriv"
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "Side %p"
+--- a/po/de/ktexteditor6.po
++++ b/po/de/ktexteditor6.po
+@@ -12164,3 +12164,9 @@
+ 
+ #~ msgid "Configure the Word Completion Plugin"
+ #~ msgstr "Erweiterung für Wortvervollständigung einrichten"
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "Seite %p"
+--- a/po/el/ktexteditor6.po
++++ b/po/el/ktexteditor6.po
+@@ -11873,3 +11873,9 @@
+ 
+ #~ msgid "No encoding header"
+ #~ msgstr "Χωρίς κεφαλίδα κωδικοποίησης"
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "Σελίδα %p"
+--- a/po/en_GB/ktexteditor6.po
++++ b/po/en_GB/ktexteditor6.po
+@@ -11367,3 +11367,9 @@
+ #~ "characters. It is set to read-only mode, as saving might destroy it's "
+ #~ "content. Either reopen the file with the correct encoding chosen or "
+ #~ "enable the read-write mode again in the menu to be able to edit it."
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "Page %p"
+--- a/po/es/ktexteditor6.po
++++ b/po/es/ktexteditor6.po
+@@ -10856,3 +10856,9 @@
+ 
+ #~ msgid "Sorry, but Kate is not able to replace newlines, yet"
+ #~ msgstr "Disculpe, pero Kate todavía no puede reemplazar líneas nuevas"
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "Página %p"
+--- a/po/et/ktexteditor6.po
++++ b/po/et/ktexteditor6.po
+@@ -11531,3 +11531,9 @@
+ 
+ #~ msgid "This executes the current document as JavaScript within Kate."
+ #~ msgstr "Aktiivse dokumendi käivitamine JavaSriptina Kates."
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "Lehekülg %p"
+--- a/po/fi/ktexteditor6.po
++++ b/po/fi/ktexteditor6.po
+@@ -11124,3 +11124,9 @@
+ 
+ #~ msgid "&Collapse"
+ #~ msgstr "&Pienennä"
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "Sivu %p"
+--- a/po/fr/ktexteditor6.po
++++ b/po/fr/ktexteditor6.po
+@@ -11584,3 +11584,9 @@
+ #~ "d'échange, vous pouvez la plupart du temps récupérer votre travail."
+ #~ "\"><span>(Aide)</span></a></p><p>Le fichier n'a pas été fermé de manière "
+ #~ "appropriée. Voulez-vous restaurer les données ?</p></body></html> "
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "Page %p"
+--- a/po/hi/ktexteditor6.po
++++ b/po/hi/ktexteditor6.po
+@@ -12132,3 +12132,9 @@
+ 
+ #~ msgid "characters long."
+ #~ msgstr "अक्षर लंबा."
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "पृष्ठ %p"
+--- a/po/hr/ktexteditor6.po
++++ b/po/hr/ktexteditor6.po
+@@ -10952,3 +10952,9 @@
+ 
+ #~ msgid "Error: unknown i-search state!"
+ #~ msgstr "Greška: nepoznato i-traženje stanje!"
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "Stranica %p"
+--- a/po/hu/ktexteditor6.po
++++ b/po/hu/ktexteditor6.po
+@@ -11382,3 +11382,9 @@
+ 
+ #~ msgid "Add &BOM"
+ #~ msgstr "&BOM jelző használata"
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "%p. oldal"
+--- a/po/id/ktexteditor6.po
++++ b/po/id/ktexteditor6.po
+@@ -9338,3 +9338,9 @@
+ 
+ #~ msgid "&Ignore Changes"
+ #~ msgstr "&Abaikan Perubahan"
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "Halaman %p"
+--- a/po/it/ktexteditor6.po
++++ b/po/it/ktexteditor6.po
+@@ -11543,3 +11543,9 @@
+ #~ "attuale.</li></ul> Nota che, in tutte le modalità indicate, se non è "
+ #~ "possibile determinare una stringa di ricerca allora verrà usato l'ultimo "
+ #~ "testo cercato."
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "Pagina %p"
+--- a/po/ja/ktexteditor6.po
++++ b/po/ja/ktexteditor6.po
+@@ -8620,3 +8620,9 @@
+ 
+ #~ msgid "Change Dictionary..."
+ #~ msgstr "辞書を変更..."
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "%p ページ"
+--- a/po/ko/ktexteditor6.po
++++ b/po/ko/ktexteditor6.po
+@@ -10088,3 +10088,9 @@
+ 
+ #~ msgid "Mo&de:"
+ #~ msgstr "모드(&M):"
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "%p 페이지"
+--- a/po/lt/ktexteditor6.po
++++ b/po/lt/ktexteditor6.po
+@@ -10437,3 +10437,9 @@
+ #~ msgctxt "Language"
+ #~ msgid "PostScript Printer Description"
+ #~ msgstr "PostScript spausdintuvo aprašymas"
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "Puslapis %p"
+--- a/po/lv/ktexteditor6.po
++++ b/po/lv/ktexteditor6.po
+@@ -10774,3 +10774,9 @@
+ 
+ #~ msgid "Plugins"
+ #~ msgstr "Spraudņi"
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "Lappuse %p"
+--- a/po/mr/ktexteditor6.po
++++ b/po/mr/ktexteditor6.po
+@@ -8946,3 +8946,9 @@
+ 
+ #~ msgid "Show &folding markers (if available)"
+ #~ msgstr "फोल्डिंग निशाण दर्शवा (उपलब्ध असल्यास) (&F)"
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "पृष्ठ %p"
+--- a/po/ms/ktexteditor6.po
++++ b/po/ms/ktexteditor6.po
+@@ -10698,3 +10698,9 @@
+ 
+ #~ msgid "Shortcuts Configuration"
+ #~ msgstr "Penyelarasan Pintasan"
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "Halaman %p"
+--- a/po/nb/ktexteditor6.po
++++ b/po/nb/ktexteditor6.po
+@@ -8289,3 +8289,9 @@
+ #, kde-format
+ msgid "Mark not set: %1"
+ msgstr "Merke ikke satt: %1"
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "Side %p"
+--- a/po/nl/ktexteditor6.po
++++ b/po/nl/ktexteditor6.po
+@@ -10517,3 +10517,9 @@
+ #~ msgctxt "Language"
+ #~ msgid "C++"
+ #~ msgstr "C++"
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "Pagina %p"
+--- a/po/pl/ktexteditor6.po
++++ b/po/pl/ktexteditor6.po
+@@ -11497,3 +11497,9 @@
+ 
+ #~ msgid "No encoding header"
+ #~ msgstr "Brak nagłówka kodowania"
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "Strona %p"
+--- a/po/pt/ktexteditor6.po
++++ b/po/pt/ktexteditor6.po
+@@ -8764,3 +8764,9 @@
+ 
+ #~ msgid "Export/Print"
+ #~ msgstr "Exportar/Imprimir"
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "Página %p"
+--- a/po/pt_BR/ktexteditor6.po
++++ b/po/pt_BR/ktexteditor6.po
+@@ -9271,3 +9271,9 @@
+ 
+ #~ msgid "Lookahead"
+ #~ msgstr "Referência posterior"
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "Página %p"
+--- a/po/ro/ktexteditor6.po
++++ b/po/ro/ktexteditor6.po
+@@ -10989,3 +10989,9 @@
+ #~| msgid "Collapse Toplevel"
+ #~ msgid "&Collapse"
+ #~ msgstr "Restrânge nivelul superior"
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "Pagina %p"
+--- a/po/ru/ktexteditor6.po
++++ b/po/ru/ktexteditor6.po
+@@ -11529,3 +11529,9 @@
+ 
+ #~ msgid "No encoding header"
+ #~ msgstr "Отсутствует заголовок с кодировкой"
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "Страница %p"
+--- a/po/sk/ktexteditor6.po
++++ b/po/sk/ktexteditor6.po
+@@ -10431,3 +10431,9 @@
+ #~ "dĺžky riadku (%2 znakov). Najdlhší z týchto riadkov bol %3 znakov dlhý<br/"
+ #~ "> Tieto riadky boli zalomené a dokument je nastavený na režim len na "
+ #~ "čítanie, pretože uloženie by zmenilo jeho obsah."
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "Strana %p"
+--- a/po/sl/ktexteditor6.po
++++ b/po/sl/ktexteditor6.po
+@@ -8610,3 +8610,9 @@
+ 
+ #~ msgid "Meaning of current icon: Document is in read-only mode"
+ #~ msgstr "Pomen trenutne ikone: Dokument je v načinu samo za branje"
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "Stran %p"
+--- a/po/sr/ktexteditor6.po
++++ b/po/sr/ktexteditor6.po
+@@ -9393,3 +9393,9 @@
+ 
+ #~ msgid "&Schema"
+ #~ msgstr "&Шема"
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "Страна %p"
+--- a/po/sv/ktexteditor6.po
++++ b/po/sv/ktexteditor6.po
+@@ -11444,3 +11444,9 @@
+ 
+ #~ msgid "On-the-Fly Spellcheck enabled"
+ #~ msgstr "Stavningskontroll i farten aktiverad"
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "Sida %p"
+--- a/po/ta/ktexteditor6.po
++++ b/po/ta/ktexteditor6.po
+@@ -10686,3 +10686,9 @@
+ #~| msgid "Maximum undo steps:"
+ #~ msgid "&Maximum undo steps:"
+ #~ msgstr "அதிகபட்ச மீள் படிகள்:"
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "பக்கம் %p"
+--- a/po/th/ktexteditor6.po
++++ b/po/th/ktexteditor6.po
+@@ -10650,3 +10650,9 @@
+ #~| msgid "Maximum undo steps:"
+ #~ msgid "&Maximum undo steps:"
+ #~ msgstr "ระดับการเรียกคืน:"
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "หน้า %p"
+--- a/po/tr/ktexteditor6.po
++++ b/po/tr/ktexteditor6.po
+@@ -8496,3 +8496,9 @@
+ 
+ #~ msgid "Show focus frame around editor"
+ #~ msgstr "Düzenleyicinin çevresinde odak çerçevesini göster"
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "Sayfa %p"
+--- a/po/uk/ktexteditor6.po
++++ b/po/uk/ktexteditor6.po
+@@ -9114,3 +9114,9 @@
+ 
+ #~ msgid "Lookahead"
+ #~ msgstr "Випередження"
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "Сторінка %p"
+--- a/po/vi/ktexteditor6.po
++++ b/po/vi/ktexteditor6.po
+@@ -8900,3 +8900,9 @@
+ #~| msgid "Colors"
+ #~ msgid "Columns"
+ #~ msgstr "Màu sắc"
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "Trang %p"
+--- a/po/zh_CN/ktexteditor6.po
++++ b/po/zh_CN/ktexteditor6.po
+@@ -8161,3 +8161,9 @@
+ #, kde-format
+ msgid "Mark not set: %1"
+ msgstr "标记未设置：%1"
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "第 %p 页"
+--- a/po/zh_TW/ktexteditor6.po
++++ b/po/zh_TW/ktexteditor6.po
+@@ -8703,3 +8703,9 @@
+ 
+ #~ msgid "Lookahead"
+ #~ msgstr "Lookahead"
++
++#: printing/printconfigwidgets.cpp:440
++#, kde-format
++msgctxt "@info default print footer, keep %p, the page number"
++msgid "Page %p"
++msgstr "第 %p 頁"

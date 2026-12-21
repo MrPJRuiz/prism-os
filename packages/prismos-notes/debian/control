@@ -1,0 +1,40 @@
+Source: prismos-notes
+Section: editors
+Priority: optional
+Maintainer: Prism OS Developers <updates@sysvoid.com>
+Build-Depends:
+ debhelper-compat (= 13),
+ cmake,
+ extra-cmake-modules,
+ qt6-base-dev,
+ qt6-declarative-dev,
+ libkf6dbusaddons-dev,
+ libkf6windowsystem-dev,
+ qt6-tools-dev,
+ qt6-l10n-tools,
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: prismos-notes
+Architecture: any
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+ prismos-ui (>= 0.1.54),
+ qml6-module-qtcore,
+ qml6-module-qtquick,
+ qml6-module-qtquick-controls,
+ qml6-module-qtquick-templates,
+ qml6-module-qtquick-layouts,
+ qml6-module-qtquick-shapes,
+ qml6-module-qtquick-effects,
+ qml6-module-qtquick-window,
+ qml6-module-qtquick-dialogs,
+ qml6-module-qtqml-workerscript,
+Description: Prism OS Notes
+ Notes keeps notes in notebooks, with checklists, headings, links,
+ pictures and tables, pinned notes and # tags, and searches every title
+ and word. Each note is a Markdown file in ~/Notes, one folder per
+ notebook, readable in any text editor, and saved as you type. Super+Alt+N
+ opens a quick note from anywhere, even when Notes is closed. Nothing is
+ sent anywhere: no accounts, no sync and no tracking.

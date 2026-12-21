@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 from PIL import Image
 
-helper = Path(__file__).resolve().parents[1] / "packages/wildos-branding/files/libexec/prism-login-frame"
+helper = Path(__file__).resolve().parents[1] / "packages/prismos-branding/files/libexec/prism-login-frame"
 frame = runpy.run_path(str(helper))
 env = {"XDG_SEAT": "seat0", "XDG_SESSION_TYPE": "wayland", "XDG_VTNR": "2"}
 

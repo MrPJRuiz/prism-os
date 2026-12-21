@@ -1,0 +1,4 @@
+usr/libexec/prismos/kde-settings-redirect usr/bin/systemsettings
+usr/libexec/prismos/kde-settings-redirect usr/bin/kcmshell6
+usr/lib/systemd/user/prismos-advanced-session.service usr/lib/systemd/user/graphical-session.target.wants/prismos-advanced-session.service
+usr/lib/systemd/user/prismos-save-memory-first-run.service usr/lib/systemd/user/graphical-session.target.wants/prismos-save-memory-first-run.service

@@ -1,0 +1,18 @@
+# An NZXT Kraken with a screen, of the kinds liquidctl can drive. Nobody
+# gets the device itself: only prismos-coolerd, as root, opens it.
+#
+# The device is named /dev/prismos-cooler, so the service and the session can
+# tell whether one is plugged in. Plugging one in starts prismos-coolerd,
+# which puts the pump and fan curves back (the cooler keeps them only while
+# it has power), and, in a session that is already running, the program
+# that draws the faces on its screen. The service leaves when the cooler is
+# unplugged, so plugging it in again starts it afresh.
+#
+# Every event but the unplugging sets these again: udev keeps only what the
+# newest event gave a device, and systemd would take a cooler whose later
+# event carried no tag for unplugged.
+ACTION=="remove", GOTO="prismos_cooler_end"
+SUBSYSTEM!="usb", GOTO="prismos_cooler_end"
+ENV{DEVTYPE}!="usb_device", GOTO="prismos_cooler_end"
+ATTR{idVendor}=="1e71", ATTR{idProduct}=="3008|300c|300e|3012", SYMLINK+="prismos-cooler", TAG+="systemd", ENV{SYSTEMD_WANTS}+="prismos-coolerd.service", ENV{SYSTEMD_USER_WANTS}+="prismos-cooler-faces.service"
+LABEL="prismos_cooler_end"

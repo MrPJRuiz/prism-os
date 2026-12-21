@@ -1,0 +1,24 @@
+[Unit]
+Description=Prism OS install progress
+Documentation=https://sysvoid.com/guide/prism-os/
+# A download writes many files in apt's partial folder, and each change
+# starts this again; without this, systemd's default limit (5
+# starts in 10 s) fails it and its path unit stops watching for the
+# rest of the session.
+StartLimitIntervalSec=0
+
+[Service]
+Type=dbus
+BusName=org.prismos.Installs
+ExecStart=/usr/libexec/prismos/prismos-installs
+Restart=on-failure
+RestartSec=2
+# Follows installs, never takes part in them: it must never be what an
+# install waits for, or what the kernel keeps when memory runs out.
+Nice=5
+OOMScoreAdjust=500
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictRealtime=yes
+LockPersonality=yes

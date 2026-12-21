@@ -5,13 +5,13 @@ $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 if ($Prepare -and $Publish) { throw 'Review the prepared build before publishing.' }
 Set-Location (Split-Path $PSScriptRoot)
-$file = 'packages/wildos-base/files/notes.json'
-$changelog = 'packages/wildos-base/debian/changelog'
+$file = 'packages/prismos-base/files/notes.json'
+$changelog = 'packages/prismos-base/debian/changelog'
 $history = Get-Content $file -Raw | ConvertFrom-Json -DateKind String
 $log = Get-Content $changelog -Raw
 $top = $history.builds[0].build
-if ($log -notmatch '^wildos-base \(([^)]+)\+r([0-9]+)\)' -or [int]$Matches[2] -ne $top) {
-    throw 'Build number does not match wildos-base.'
+if ($log -notmatch '^prismos-base \(([^)]+)\+r([0-9]+)\)' -or [int]$Matches[2] -ne $top) {
+    throw 'Build number does not match prismos-base.'
 }
 $baseVersion = $Matches[1]
 $culture = [Globalization.CultureInfo]::InvariantCulture
@@ -46,9 +46,9 @@ if ($Prepare) {
     $next = [ordered]@{build=$top; date=$now.ToString('yyyy-MM-ddTHH:mm:ssZ'); source=(git rev-parse HEAD); items=$items}
     $history.builds = @($next) + $history.builds
     $stamp = $now.ToString('ddd, dd MMM yyyy HH:mm:ss +0000', $culture)
-    $log = "wildos-base ($baseVersion+r$top) trixie; urgency=medium`n`n  * Publish Prism OS build $top and its release notes.`n`n -- Prism OS <updates@sysvoid.com>  $stamp`n`n$log"
+    $log = "prismos-base ($baseVersion+r$top) trixie; urgency=medium`n`n  * Publish Prism OS build $top and its release notes.`n`n -- Prism OS <updates@sysvoid.com>  $stamp`n`n$log"
 }
-$pages = Get-Content packages/wildos-settings/qml/components/Pages.qml -Raw
+$pages = Get-Content packages/prismos-settings/qml/components/Pages.qml -Raw
 $previous = [int]::MaxValue
 $sections = foreach ($entry in $history.builds) {
     $n = $entry.build

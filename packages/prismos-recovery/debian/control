@@ -1,0 +1,53 @@
+Source: prismos-recovery
+Section: admin
+Priority: optional
+Maintainer: Prism OS Developers <updates@sysvoid.com>
+Build-Depends:
+ debhelper-compat (= 13),
+ cmake,
+ qt6-base-dev,
+ qt6-declarative-dev,
+ qt6-tools-dev,
+ qt6-l10n-tools,
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: prismos-recovery
+Architecture: any
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+ python3,
+ rsync,
+ btrfs-progs,
+ e2fsprogs,
+ dosfstools,
+ cryptsetup-bin,
+ dracut,
+ grub-common,
+ sqv | gpgv,
+ pkexec,
+ libnotify-bin,
+ systemd,
+ qml6-module-qtquick,
+ qml6-module-qtquick-controls,
+ qml6-module-qtquick-templates,
+ qml6-module-qtquick-layouts,
+ qml6-module-qtquick-shapes,
+ qml6-module-qtquick-window,
+ qml6-module-qtqml-workerscript,
+Description: Prism OS restore points and start-up recovery
+ Restore points before every update and driver install, going back to one
+ from Settings or at start-up, start-up recovery after two failed starts or
+ with Shift held, and Reset Prism OS from a signed copy of the release kept
+ on the PC.
+ .
+ On a Btrfs system a restore point is a read-only snapshot of the system
+ subvolume; on ext4 it is a file copy hard-linked to the one before. Each
+ keeps its own kernel and start-up files, so going back never meets a
+ kernel from a newer system. Personal files, Wi-Fi, accounts and Windows
+ mode stay as they are.
+ .
+ Start-up recovery runs from the reset copy inside the encrypted disk,
+ independent of the installed system. Everything stays on the PC; nothing
+ is sent anywhere.

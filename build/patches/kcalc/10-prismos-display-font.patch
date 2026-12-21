@@ -1,0 +1,131 @@
+Description: Display font setting applies at once, to the expression too
+ The expression line ignored the display font and stayed at the system size,
+ and the result line kept the minimum height kcalc.ui gives it, so a bigger
+ display font was cut off until the window was laid out again (GitHub issue
+ 384 on wildorigins/prismos). The expression line now follows the display
+ font a step smaller than the result, as in Windows Calculator, the display
+ grows and shrinks with the font as soon as the settings are applied, and a
+ long result is shrunk to fit instead of losing its first digits.
+Author: Prism OS Developers <updates@sysvoid.com>
+Forwarded: not-needed
+
+--- a/kcalc.cpp
++++ b/kcalc.cpp
+@@ -109,6 +109,7 @@ KCalculator::KCalculator(QWidget *parent)
+     }
+ 
+     calc_display->changeSettings();
++    input_display->changeSettings();
+     calc_history->changeSettings();
+     update_history_window_ = true;
+     setPrecision();
+@@ -2324,6 +2325,7 @@ void KCalculator::updateSettings()
+     }
+ 
+     calc_display->changeSettings();
++    input_display->changeSettings();
+     calc_history->changeSettings();
+     updateGeometry();
+ }
+@@ -2511,6 +2513,7 @@ int KCalculator::load_Constants_(const QString &filePath)
+ void KCalculator::setColors()
+ {
+     calc_display->changeSettings();
++    input_display->changeSettings();
+     calc_history->changeSettings();
+ 
+     const QColor numFontColor(KCalcSettings::numberFontsColor());
+--- a/kcalc_display.cpp
++++ b/kcalc_display.cpp
+@@ -93,6 +93,16 @@ void KCalcDisplay::changeSettings()
+         setPalette(basePalette_);
+         updateDisplay();
+     }
++
++    // kcalc.ui gives the display a fixed minimum height, which the layout
++    // takes over sizeHint(), so a bigger display font was cut off instead of
++    // the display growing. Keep the designed height as the floor and grow
++    // with the font straight away.
++    if (designMinimumHeight_ < 0) {
++        designMinimumHeight_ = minimumHeight();
++    }
++    setMinimumHeight(qMax(designMinimumHeight_, sizeHint().height()));
++    updateGeometry();
+ }
+ 
+ void KCalcDisplay::updateFromCore(const CalcEngine &core)
+@@ -598,6 +608,17 @@ void KCalcDisplay::paintEvent(QPaintEvent *)
+     cr.adjust(margin * 2, 0, -margin * 2, 0); // provide a margin
+ 
+     const int align = QStyle::visualAlignment(layoutDirection(), Qt::AlignRight | Qt::AlignVCenter);
++    // A long number in a big font is shrunk to fit, as in Windows Calculator,
++    // rather than losing its first digits off the left edge.
++    QFont textFont(font());
++    for (int tries = 0; tries < 4 && textFont.pointSizeF() > 7.0; ++tries) {
++        const int textWidth = QFontMetrics(textFont).horizontalAdvance(text_);
++        if (textWidth <= cr.width()) {
++            break;
++        }
++        textFont.setPointSizeF(qMax(7.0, textFont.pointSizeF() * cr.width() / textWidth));
++    }
++    painter.setFont(textFont);
+     painter.drawText(cr, align | Qt::TextSingleLine, text_);
+ 
+     // draw the status texts using half of the normal
+--- a/kcalc_display.h
++++ b/kcalc_display.h
+@@ -129,6 +129,7 @@ private:
+ 
+     QFont baseFont_;
+     QPalette basePalette_;
++    int designMinimumHeight_ = -1;
+ 
+     // only used for input of new numbers
+     QString str_status_[NUM_STATUS_TEXT];
+--- a/kcalc_input_display.cpp
++++ b/kcalc_input_display.cpp
+@@ -4,6 +4,7 @@
+ */
+ 
+ #include "kcalc_input_display.h"
++#include "kcalc_settings.h"
+ 
+ #include <QKeyEvent>
+ #include <QLineEdit>
+@@ -26,6 +27,26 @@ KCalcInputDisplay::KCalcInputDisplay(QWidget *parent)
+ //------------------------------------------------------------------------------
+ KCalcInputDisplay::~KCalcInputDisplay() = default;
+ 
++//------------------------------------------------------------------------------
++// Name: changeSettings
++// Desc: The expression line follows the display font from the settings, a
++//       step smaller than the result as in Windows Calculator. The default
++//       display font is 1.4 times the system font (kcalc.kcfg), so by default
++//       the expression keeps the system size it always had.
++//------------------------------------------------------------------------------
++void KCalcInputDisplay::changeSettings()
++{
++    QFont expressionFont = KCalcSettings::displayFont();
++    expressionFont.setWeight(QFont::Normal);
++    if (expressionFont.pointSizeF() > 0) {
++        expressionFont.setPointSizeF(expressionFont.pointSizeF() / 1.4);
++    } else if (expressionFont.pixelSize() > 0) {
++        expressionFont.setPixelSize(qRound(expressionFont.pixelSize() / 1.4));
++    }
++    setFont(expressionFont);
++    updateGeometry();
++}
++
+ //------------------------------------------------------------------------------
+ // Name: reset
+ // Desc:
+--- a/kcalc_input_display.h
++++ b/kcalc_input_display.h
+@@ -20,6 +20,7 @@ public:
+     void insertToken(const QString &token);
+     void insertTokenNumeric(const QString &token);
+     void insertTokenFunction(const QString &token);
++    void changeSettings();
+ 
+ public Q_SLOTS:
+     void reset(bool clearRedoUndo = false);

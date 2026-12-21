@@ -1,0 +1,20 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "updates@sysvoid.com",
+                "Name": "Prism OS"
+            }
+        ],
+        "Description": "Ctrl+Alt+End locks the screen, clears the clipboard and cuts the network",
+        "EnabledByDefault": false,
+        "Id": "org.prismos.panickey",
+        "License": "GPL-3.0-or-later",
+        "Name": "Panic key",
+        "Version": "0.1.0",
+        "Website": "https://www.sysvoid.com/prism-os/"
+    },
+    "X-Plasma-API": "javascript",
+    "X-Plasma-MainScript": "code/main.js"
+}

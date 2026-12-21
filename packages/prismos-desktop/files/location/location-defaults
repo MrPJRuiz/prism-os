@@ -1,0 +1,9 @@
+#!/bin/sh
+# Preserve an explicit choice in a restored profile.
+set -eu
+config=${XDG_CONFIG_HOME:-"$HOME/.config"}
+mkdir -p "$config"
+value=$(kreadconfig6 --file "$config/prismosrc" --group Location --key Enabled --default missing)
+if [ "$value" = missing ]; then
+    kwriteconfig6 --file "$config/prismosrc" --group Location --key Enabled --type bool true
+fi

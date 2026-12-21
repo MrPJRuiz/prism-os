@@ -1,0 +1,77 @@
+#!/usr/bin/python3
+"""Seed Settings offline and offer the installed release once per account."""
+import fcntl
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+import time
+
+
+def number(path):
+    try:
+        return int(path.read_text().strip())
+    except (OSError, ValueError):
+        return 0
+
+
+def save(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as temp:
+        temp.write(data)
+    os.replace(temp.name, path)
+
+
+def run(notes, cache, state, seed_only=False):
+    data = notes.read_bytes()
+    build = json.loads(data)["builds"][0]["build"]
+    state.mkdir(parents=True, exist_ok=True)
+    with (state / "notice.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        try:
+            newest = max(b["build"] for b in json.loads(cache.read_bytes())["builds"])
+        except (OSError, ValueError, KeyError, TypeError):
+            newest = 0
+        # A connected updater may already have the next release for preview.
+        if not isinstance(newest, int) or newest < build:
+            save(cache, data)
+        told = state / "notified"
+        if seed_only or number(told) >= build:
+            return
+        seen = subprocess.run(["kreadconfig6", "--file", "prismosrc", "--group", "Updates",
+                               "--key", "WhatsNewSeen", "--default", "0"],
+                              capture_output=True, text=True).stdout.strip()
+        if seen.isdecimal() and int(seen) >= build:
+            save(told, str(build).encode())
+            return
+        # Plasma can start this helper before its notification server.
+        for _ in range(60):
+            if subprocess.run(["busctl", "--user", "status", "org.freedesktop.Notifications"],
+                              capture_output=True).returncode == 0:
+                break
+            time.sleep(1)
+        else:
+            return
+        result = subprocess.run(["notify-send", "--app-name=Prism OS", "--icon=system-software-update",
+                                 "--expire-time=10000", "--action=default=What's new",
+                                 "--action=open=What's new", f"Prism OS build {build} is installed",
+                                 "See what changed and where to find new settings."],
+                                capture_output=True, text=True)
+        if result.returncode:
+            return
+        save(told, str(build).encode())
+    if result.stdout.strip() in ("open", "default"):
+        subprocess.run(["prismos-settings", "--page", "whatsnew"])
+
+
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--seed-only", action="store_true")
+    args = parser.parse_args()
+    if not any(Path(p).exists() for p in ("/run/live/medium", "/run/initramfs/live")):
+        run(Path("/usr/share/prismos/notes.json"),
+            Path(os.getenv("XDG_CACHE_HOME") or Path.home() / ".cache") / "prismos/update-notes.json",
+            Path(os.getenv("XDG_STATE_HOME") or Path.home() / ".local/state") / "prismos/release-notes",
+            args.seed_only)

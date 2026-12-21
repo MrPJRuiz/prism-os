@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.prismos.Link
+Exec=/usr/libexec/prismos/prismos-link --type desktop
+SystemdService=prismos-link.service

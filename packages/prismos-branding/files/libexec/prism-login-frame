@@ -1,0 +1,86 @@
+#!/usr/bin/python3 -I
+"""Paint the public login background once while Wayland takes over the VT."""
+import array
+import fcntl
+import os
+from pathlib import Path
+import time
+
+
+def active():
+    vt = os.getenv("XDG_VTNR", "")
+    return (os.getenv("XDG_SESSION_TYPE") == "wayland"
+            and os.getenv("XDG_SEAT") == "seat0" and vt.isdecimal()
+            and Path("/sys/class/tty/tty0/active").read_text().strip() == "tty" + vt)
+
+
+def current_scene():
+    now = time.time()
+    try:
+        with open("/run/prism-idle/sun.ini") as schedule:
+            fields = dict(line.strip().split("=", 1) for line in schedule if "=" in line)
+        if now * 1000 < int(fields["expires"]):
+            for event in reversed(fields["events"].split()):
+                stamp, name = event.split(":")
+                if int(stamp) <= now * 1000 and name in ("dawn", "day", "sunset", "night"):
+                    return name
+    except (OSError, ValueError, KeyError):
+        pass
+    local = time.localtime(now)
+    minute = local.tm_hour * 60 + local.tm_min
+    return next(name for end, name in ((375, "night"), (465, "dawn"), (1095, "day"),
+                (1185, "sunset"), (1440, "night")) if minute < end)
+
+
+def greeting(width, height):
+    """Hold the same seated pose between Plymouth and the session splash."""
+    from PIL import Image
+    art = Path("/usr/share/plymouth/themes/prismos")
+    frame = Image.new("RGB", (width, height))
+    want = min(width / 1200, height / 900)
+    scale = min((.8, 1, 1.2, 1.6, 2, 2.4), key=lambda step: abs(step - want))
+    for name, x, y, w, h in (("greeting", -250, -375, 500, 650),
+                              ("wave-12", 140, -290, 100, 70),
+                              ("light", -170, 295, 340, 4)):
+        with Image.open(art / (name + ".png")) as image:
+            tile = image.resize((round(w * scale), round(h * scale)), Image.Resampling.BILINEAR)
+            frame.paste(tile, (width // 2 + round(x * scale), height // 2 + round(y * scale)))
+    return frame
+
+
+def paint():
+    if not active():
+        return
+    fb = Path("/sys/class/graphics/fb0")
+    width, height = map(int, (fb / "virtual_size").read_text().split(","))
+    if not (640 <= width <= 5120 and 480 <= height <= 2880
+            and int((fb / "stride").read_text()) == width * 4):
+        return
+    from PIL import Image, ImageOps
+    if Path("/run/prismos/boot-handoff-session.png").exists():
+        scene = "greeting"
+        frame = greeting(width, height)
+    else:
+        scene = current_scene()
+        with Image.open(f"/usr/share/wallpapers/PrismIdle/{scene}-4K.png") as photo:
+            frame = ImageOps.fit(photo, (width, height), method=Image.Resampling.BILINEAR,
+                                 centering=(0.5, 0.45)).convert("RGB")
+        frame = Image.blend(frame, Image.new("RGB", frame.size, (15, 17, 21)), 0.22)
+    pixels = frame.tobytes("raw", "BGRX")
+    with os.fdopen(os.open("/dev/fb0", os.O_WRONLY), "wb", buffering=0) as device:
+        # FBIOGET_VSCREENINFO. Never change modes or copy any screen contents.
+        v = array.array("I", [0] * 40)
+        fcntl.ioctl(device, 0x4600, v)
+        if (list(v[:8]) != [width, height, width, height, 0, 0, 32, 0]
+                or list(v[8:17]) != [16, 8, 0, 8, 8, 0, 0, 8, 0] or not active()):
+            return
+        if device.write(pixels) == len(pixels):
+            print(f"Prism login background {scene} {width}x{height}")
+
+
+if __name__ == "__main__":
+    try:
+        paint()
+    except (OSError, ValueError, ImportError):
+        # Some graphics drivers don't expose a writable console framebuffer.
+        pass

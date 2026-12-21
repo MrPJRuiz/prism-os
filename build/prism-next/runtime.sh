@@ -16,15 +16,39 @@ cp -a lib/plasma-setup-xwayland lib/org_kde_powerdevil "$r/bin/"
 cp -a bin/{kwin_wayland*,plasmashell,kbuildsycoca6,kreadconfig6,kwriteconfig6,kded6,kstart,kquitapp6} "$r/bin/"
 cp -L lib/qt6/bin/qtpaths "$r/bin/qtpaths6"
 cp -L lib/qt6/bin/qdbus "$r/bin/qdbus6"
+# A reused SDK may have a desktop installed outside pacman. Start with
+# distribution-owned plugins and data, then overlay only the current build.
+pacman -Qql > "$r/vendor-files"
+python3 - "$r" <<'PY'
+import os
+from pathlib import Path
+import sys
+
+root = Path(sys.argv[1])
+manifest = root / "vendor-files"
+owned = set(manifest.read_text().splitlines())
+manifest.unlink()
+if "/usr/bin/plasmashell" not in owned:
+    sys.exit("Incomplete SDK package database")
+for folder in ("lib/qt6/plugins", "lib/qt6/qml", "share/plasma", "share/kwin"):
+    for base, dirs, files in os.walk(root / folder, topdown=False):
+        for name in files + dirs:
+            item = Path(base) / name
+            if item.is_symlink() or not item.is_dir():
+                if "/usr/" + str(item.relative_to(root)) not in owned:
+                    item.unlink()
+            elif not any(item.iterdir()):
+                item.rmdir()
+PY
 cp -a "$stage/usr/bin/." "$r/bin/"
-cp -a "$stage/usr/lib/"{qt6,wildos,wildos-session} "$r/lib/"
-cp -a "$stage/usr/share/"{plasma,kwin,aurorae,wildos-ui} "$r/share/"
-# wildos-branding owns Start in both locations so it can update independently.
-rm -rf -- "${r:?}/share/plasma/plasmoids/org.wildos.start"
-rm -f -- "$r/share/plasma/plasmoids/org.wildos.tray/contents/ui/TrayIcon.qml"
-rm -f -- "$r/share/plasma/look-and-feel/org.wildos.desktop/contents/lockscreen/LockScreen.qml"
+cp -a "$stage/usr/lib/"{qt6,prismos,prismos-session} "$r/lib/"
+cp -a "$stage/usr/share/"{plasma,kwin,aurorae,prismos-ui} "$r/share/"
+# prismos-branding owns Start in both locations so it can update independently.
+rm -rf -- "${r:?}/share/plasma/plasmoids/org.prismos.start"
+rm -f -- "$r/share/plasma/plasmoids/org.prismos.tray/contents/ui/TrayIcon.qml"
+rm -f -- "$r/share/plasma/look-and-feel/org.prismos.desktop/contents/lockscreen/LockScreen.qml"
 # The component packages own these files from Beta 1679 onwards.
-rm -f -- "$r/bin/"wildos-{settings,welcome,auto-theme} \
+rm -f -- "$r/bin/"prismos-{settings,welcome,auto-theme} \
     "$r/share/plasma/wallpapers/org.kde.image/contents/ui/main.qml"
 mkdir -p "$r/share/applications"
 cp share/applications/org.kde.kded6.desktop "$r/share/applications/"
@@ -47,18 +71,18 @@ done
 for exe in bin/* lib/kwin_* lib/kscreenlocker_greet lib/kscreenlocker_worker lib/kf6/* lib/qt6/QtWebEngineProcess; do
     [[ -f $exe && -x $exe ]] || continue
     patchelf --print-interpreter "$exe" >/dev/null 2>&1 || continue
-    patchelf --set-interpreter /opt/prism68/lib/ld-linux-x86-64.so.2 --force-rpath --set-rpath /opt/prism68/lib:/opt/prism68/lib/wildos "$exe"
+    patchelf --set-interpreter /opt/prism68/lib/ld-linux-x86-64.so.2 --force-rpath --set-rpath /opt/prism68/lib:/opt/prism68/lib/prismos "$exe"
 done
 # The worker must authenticate against Debian's PAM stack and module directory.
 patchelf --replace-needed libpam.so.0 /usr/lib/x86_64-linux-gnu/libpam.so.0 lib/kscreenlocker_worker
 # Use the 6.8 lock UI in the private shell, leaving the Debian shell unchanged.
 locker=share/plasma/shells/org.kde.plasma.desktop/contents/lockscreen/LockScreen.qml
-sed -i 's|file:///usr/share/plasma/look-and-feel/org.wildos.desktop|file:///opt/prism68/share/plasma/look-and-feel/org.wildos.desktop|' "$locker"
-grep -q 'file:///opt/prism68/share/plasma/look-and-feel/org.wildos.desktop' "$locker"
+sed -i 's|file:///usr/share/plasma/look-and-feel/org.prismos.desktop|file:///opt/prism68/share/plasma/look-and-feel/org.prismos.desktop|' "$locker"
+grep -q 'file:///opt/prism68/share/plasma/look-and-feel/org.prismos.desktop' "$locker"
 find lib -type f -name '*.so*' -print0 | xargs -0 -P8 -n64 bash -c '
     for file do
         if [[ -n $(patchelf --print-rpath "$file" 2>/dev/null) ]]; then
-            patchelf --force-rpath --set-rpath /opt/prism68/lib:/opt/prism68/lib/libproxy:/opt/prism68/lib/wildos "$file" || exit 1
+            patchelf --force-rpath --set-rpath /opt/prism68/lib:/opt/prism68/lib/libproxy:/opt/prism68/lib/prismos "$file" || exit 1
         fi
     done' _
 tar -cf - .

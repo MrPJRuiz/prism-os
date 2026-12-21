@@ -12,8 +12,10 @@ case ${4:?prepare or pack} in
 prepare)
     test ! -e "$dir"
     test ! -e root/usr/share/prism-offline
+    grep -Fxq 'Package: prismos-base' root/var/lib/dpkg/status
+    python3 /src/tools/check-prism-namespace.py --image root tree/boot
     # Incremental staging must preserve the Plasma 6.8 changes in shell.patch.
-    tasks=root/opt/prism68/share/plasma/plasmoids/org.wildos.tasks/contents/ui
+    tasks=root/opt/prism68/share/plasma/plasmoids/org.prismos.tasks/contents/ui
     test -s root/opt/prism68/lib/qt6/qml/Prism/Tasks/libprismtasks.so
     grep -qx 'import Prism.Tasks as TaskManagerApplet' "$tasks/main.qml" || {
         echo 'Missing Prism.Tasks shell patch in the staged taskbar' >&2
@@ -21,7 +23,7 @@ prepare)
     }
     grep -q 'createComponent("Prism.Tasks", "SmartLauncherItem")' "$tasks/Task.qml"
     # An explicit ld.so --list bypasses the interpreter used by Start.
-    for app in wildos-settings wildos-welcome; do
+    for app in prismos-settings prismos-welcome; do
         exe="root/opt/prism68/bin/$app"
         test -x "$exe"
         LC_ALL=C readelf -lW "$exe" | grep -F '[Requesting program interpreter: /opt/prism68/lib/ld-linux-x86-64.so.2]' || {
@@ -31,8 +33,8 @@ prepare)
     done
     # The Wi-Fi chooser must work before Steam or network access is available.
     test -x root/usr/bin/zenity
-    test -s root/usr/libexec/wildos/prism_network.py
-    test -s root/usr/libexec/wildos/prism_dns.py
+    test -s root/usr/libexec/prismos/prism_network.py
+    test -s root/usr/libexec/prismos/prism_dns.py
     (cd root/usr/share/prism-ssh; sha256sum -c /src/build/prism-next/ssh.sha256)
     mkdir -p "$dir/LiveOS" "$dir/.disk"
     cp -a tree/{pool,live,boot,EFI} "$dir/"
@@ -41,7 +43,7 @@ prepare)
     if [[ $edition == offline ]]; then
         base=extra/usr/share/prism-offline
         (cd "$base"; python3 -c 'import hashlib,json
-pin=json.load(open("/src/packages/wildos-proton/data/pinned.json"))["runtime"]
+pin=json.load(open("/src/packages/prismos-proton/data/pinned.json"))["runtime"]
 with open(pin["file"],"rb") as f:
     if hashlib.file_digest(f,"sha256").hexdigest()!=pin["sha256"]:
         raise SystemExit("Incorrect Steam Linux Runtime archive")')

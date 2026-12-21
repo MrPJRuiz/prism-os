@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.prismos.report</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Report a problem</name>
+  <summary>Tell us what went wrong, with personal details removed</summary>
+  <description>
+    <p>
+      Report a problem helps you write up what went wrong in Prism OS: what
+      happened, when, and whether it happens again, with a screenshot if
+      you like. It adds what helps fix it: the Prism OS version and the PC's
+      model, the crash record, the log for that time and the recent updates.
+    </p>
+    <p>
+      Before you see any of it, your name, user name, PC name, Wi-Fi names,
+      addresses, serial numbers, email addresses and the names of your files
+      are replaced with placeholders. You see everything that will be in the
+      report and can leave anything out.
+    </p>
+    <p>
+      Nothing is ever sent for you. There is no Prism OS server: you choose
+      to open an issue on GitHub, save the report or copy your description.
+    </p>
+  </description>
+  <launchable type="desktop-id">org.prismos.report.desktop</launchable>
+  <icon type="stock">prismos-report</icon>
+  <categories>
+    <category>System</category>
+    <category>Utility</category>
+  </categories>
+  <provides>
+    <binary>prismos-report</binary>
+  </provides>
+  <pkgname>prismos-report</pkgname>
+  <url type="homepage">https://www.sysvoid.com/prism-os/</url>
+  <url type="bugtracker">https://github.com/MrPJRuiz/prism-os/issues</url>
+  <developer id="io.prismos">
+    <name>Prism OS</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-11-11"/>
+  </releases>
+</component>

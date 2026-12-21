@@ -1,0 +1,17 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "updates@sysvoid.com",
+                "Name": "Prism OS"
+            }
+        ],
+        "Description": "Dark glass panels and popups",
+        "Id": "prismos",
+        "License": "GPL-3.0-or-later",
+        "Name": "Prism OS",
+        "Version": "0.1.0",
+        "Website": "https://www.sysvoid.com/prism-os/"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

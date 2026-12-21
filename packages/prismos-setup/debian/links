@@ -1,0 +1,2 @@
+usr/lib/systemd/user/prismos-setup-wallet.service usr/lib/systemd/user/plasma-workspace.target.wants/prismos-setup-wallet.service
+usr/lib/systemd/user/prismos-wallet-notice.service usr/lib/systemd/user/plasma-workspace.target.wants/prismos-wallet-notice.service

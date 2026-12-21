@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome to Prism OS
+Comment=Set up your taskbar, colors, privacy and apps, and bring your files across from Windows
+Exec=prismos-welcome
+Icon=prismos
+Categories=System;
+NoDisplay=true
+StartupNotify=false
+X-KDE-StartupNotify=false

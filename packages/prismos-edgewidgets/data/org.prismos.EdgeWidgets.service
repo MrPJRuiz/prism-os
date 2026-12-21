@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.prismos.EdgeWidgets
+Exec=/usr/bin/prismos-edgewidgets
+SystemdService=prismos-edgewidgets.service

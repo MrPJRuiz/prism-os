@@ -1,0 +1,29 @@
+Source: prismos-base
+Section: metapackages
+Priority: optional
+Maintainer: Prism OS Developers <updates@sysvoid.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: prismos-base
+Architecture: all
+Depends:
+ ${misc:Depends},
+ kicksecure-baremetal-cli,
+ security-misc-desktop,
+ network-manager,
+ sudo,
+# trixie dropped login from the essential set, so the image build no longer
+# brings it in, and without it the text consoles can never sign anyone in.
+ login,
+ polkitd,
+ locales,
+ systemd-zram-generator,
+ systemd-oomd,
+ systemd-timesyncd,
+ prismos-zlib-ng,
+Description: Prism OS base system
+ Identity and security layer of Prism OS. Pulls in the Kicksecure hardening
+ packages (kernel and sysctl hardening, AppArmor profiles, secure time sync,
+ USB device control, RAM wipe on shutdown) and marks the system as Prism OS.

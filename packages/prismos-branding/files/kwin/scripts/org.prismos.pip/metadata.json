@@ -1,0 +1,20 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "updates@sysvoid.com",
+                "Name": "Prism OS"
+            }
+        ],
+        "Description": "Keeps a browser's picture-in-picture video above other windows",
+        "EnabledByDefault": true,
+        "Id": "org.prismos.pip",
+        "License": "GPL-3.0-or-later",
+        "Name": "Picture in picture on top",
+        "Version": "0.1.0",
+        "Website": "https://www.sysvoid.com/prism-os/"
+    },
+    "X-Plasma-API": "javascript",
+    "X-Plasma-MainScript": "code/main.js"
+}

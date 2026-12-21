@@ -12,19 +12,19 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGES = ROOT / "packages"
-BRAND = PACKAGES / "wildos-branding/files"
+BRAND = PACKAGES / "prismos-branding/files"
 EXTERNAL = {
     "chromium": "chromium",
-    "libreoffice-calc": "wildos-tables",
-    "libreoffice-impress": "wildos-slides",
-    "libreoffice-writer": "wildos-write",
+    "libreoffice-calc": "prismos-tables",
+    "libreoffice-impress": "prismos-slides",
+    "libreoffice-writer": "prismos-write",
     "org.keepassxc.KeePassXC": "keepassxc",
     **{"org.kde." + name: name for name in ("kwrite", "okular", "kcalc", "kpat", "gwenview")},
 }
 
 
 def entries():
-    xml = ET.parse(BRAND / "plasmoids/org.wildos.start/contents/config/main.xml")
+    xml = ET.parse(BRAND / "plasmoids/org.prismos.start/contents/config/main.xml")
     pins = xml.findtext(".//{*}entry[@name='favorites']/{*}default")
     if not pins:
         raise ValueError("Missing Start favorites")
@@ -117,16 +117,16 @@ def main():
     args = parser.parse_args()
     apps = entries()
     providers = {f.name: f.relative_to(PACKAGES).parts[0] for f in PACKAGES.rglob("*.desktop")}
-    contents = (PACKAGES / "wildos-desktop/debian/control").read_text()
+    contents = (PACKAGES / "prismos-desktop/debian/control").read_text()
     planned = set(re.findall(r"^ ([a-z0-9][a-z0-9.+-]*)", contents, re.M))
     planned.update(args.packages.split(","))
-    installer = PACKAGES / "wildos-installer/files/calamares/modules/packages.conf"
-    removed = set(re.findall(r"^\s+- (wildos-[\w-]+)\s*$", installer.read_text().split("- remove:")[-1], re.M))
+    installer = PACKAGES / "prismos-installer/files/calamares/modules/packages.conf"
+    removed = set(re.findall(r"^\s+- (prismos-[\w-]+)\s*$", installer.read_text().split("- remove:")[-1], re.M))
     errors = check_browser(BRAND / "xdg")
-    errors += check_guide(PACKAGES / "wildos-report/data/wildos-help")
+    errors += check_guide(PACKAGES / "prismos-report/data/prismos-help")
     if args.rootfs:
         errors += check_browser(args.rootfs / "etc/xdg")
-        errors += check_guide(args.rootfs / "usr/bin/wildos-help")
+        errors += check_guide(args.rootfs / "usr/bin/prismos-help")
     for app in sorted(apps):
         provider = EXTERNAL.get(app.removesuffix(".desktop"), providers.get(app))
         if not app.endswith(".desktop") or not provider or provider not in planned or provider in removed:

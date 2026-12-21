@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-script = Path(__file__).resolve().parents[1] / "packages/wildos-base/files/libexec/prism-efi"
+script = Path(__file__).resolve().parents[1] / "packages/prismos-base/files/libexec/prism-efi"
 loader = importlib.machinery.SourceFileLoader("prism_efi", str(script))
 efi = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
 loader.exec_module(efi)

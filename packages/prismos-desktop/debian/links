@@ -1,0 +1,3 @@
+usr/lib/systemd/user/prismos-location.service usr/lib/systemd/user/graphical-session.target.wants/prismos-location.service
+usr/lib/systemd/user/prismos-chromium-scale.path usr/lib/systemd/user/graphical-session.target.wants/prismos-chromium-scale.path
+usr/lib/systemd/user/prismos-chromium-scale.service usr/lib/systemd/user/graphical-session.target.wants/prismos-chromium-scale.service

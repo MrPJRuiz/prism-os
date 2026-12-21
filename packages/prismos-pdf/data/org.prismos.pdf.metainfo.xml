@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.prismos.pdf</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>PDF</name>
+  <summary>Read, fill in and sign PDF files</summary>
+  <description>
+    <p>
+      PDF opens PDF files and lets you highlight text, draw and type on pages,
+      fill in forms and sign them. Pages are drawn by Poppler.
+    </p>
+    <p>
+      Signatures are drawn, typed or made from a picture, and kept in your
+      keyring on this PC. Save a signed copy writes a new file and leaves the
+      original as it was.
+    </p>
+  </description>
+  <launchable type="desktop-id">org.prismos.pdf.desktop</launchable>
+  <icon type="stock">prismos-pdf</icon>
+  <categories>
+    <category>Office</category>
+    <category>Viewer</category>
+  </categories>
+  <provides>
+    <binary>prismos-pdf</binary>
+    <mediatype>application/pdf</mediatype>
+  </provides>
+  <pkgname>prismos-pdf</pkgname>
+  <url type="homepage">https://www.sysvoid.com/prism-os/</url>
+  <developer id="io.prismos">
+    <name>Prism OS</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-11-11"/>
+  </releases>
+</component>

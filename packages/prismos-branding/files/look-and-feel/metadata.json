@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "updates@sysvoid.com",
+                "Name": "Prism OS"
+            }
+        ],
+        "Category": "",
+        "Description": "Dark glass, Albert Sans and a floating taskbar",
+        "Id": "org.prismos.desktop",
+        "License": "GPL-3.0-or-later",
+        "Name": "Prism OS by sysVoid",
+        "Version": "0.1.0",
+        "Website": "https://sysvoid.com"
+    },
+    "X-Plasma-APIVersion": "2"
+}

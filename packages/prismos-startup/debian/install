@@ -1,0 +1,6 @@
+files/grub/14_prismos_startup usr/lib/prismos/grub.d/
+files/grub/16_prismos_startup usr/lib/prismos/grub.d/
+files/dracut/90prismos-startup usr/lib/dracut/modules.d/
+files/startup-ctl usr/libexec/prismos/
+files/startup-status usr/libexec/prismos/
+files/polkit/org.prismos.startup.policy usr/share/polkit-1/actions/

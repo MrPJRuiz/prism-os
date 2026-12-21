@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=org.prismos.Mail.Data
+Exec=/usr/bin/prismos-mail --data

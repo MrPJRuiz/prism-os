@@ -1,0 +1,96 @@
+Source: prismos-winmode
+Section: misc
+Priority: optional
+Maintainer: Prism OS Developers <updates@sysvoid.com>
+Build-Depends:
+ debhelper-compat (= 13),
+ cmake,
+ qt6-base-dev,
+ qt6-declarative-dev,
+ qt6-svg-dev,
+ qt6-tools-dev,
+ qt6-l10n-tools,
+ python3,
+ python3-gi,
+ gir1.2-glib-2.0,
+ mono-mcs,
+ libmono-system-serviceprocess4.0-cil,
+ mono-utils,
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: prismos-winmode
+Architecture: amd64
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+ prismos-ui (>= 0.1.46),
+ qml6-module-qtquick,
+ qml6-module-qtquick-layouts,
+ qml6-module-qtquick-templates,
+ qml6-module-qtquick-effects,
+ qml6-module-qtquick-window,
+ qml6-module-qtquick-dialogs,
+ qt6-svg-plugins,
+ prismos-run (= ${binary:Version}),
+ python3,
+ python3-gi,
+ gir1.2-glib-2.0,
+ python3-xlib,
+ python3-pil,
+ libsm6,
+ libice6,
+ dbus,
+ polkitd,
+ nftables,
+Recommends:
+ libhivex-bin,
+ libwin-hivex-perl,
+ libsecret-tools,
+ kdialog,
+ libnotify-bin,
+ prismos-winmode-runtime,
+Description: Prism OS Windows mode
+ Runs a real copy of Windows in the background, and shows each Windows
+ app as an ordinary window on the Prism OS desktop and in Start. Windows
+ only runs while one of its apps is open; otherwise it is paused or saved
+ to disk.
+ .
+ This package holds the system service that looks after Windows, the
+ per-user agent that opens Windows apps, groups their windows and keeps
+ their Start entries and file types, and prismos-guest, the helper that runs
+ inside Windows.
+
+Package: prismos-winmode-runtime
+Architecture: all
+Depends:
+ ${misc:Depends},
+ libvirt-daemon-system,
+ libvirt-clients,
+ qemu-system-x86,
+ qemu-utils,
+ ovmf,
+ swtpm,
+ swtpm-tools,
+ prismos-rdp (>= 0.1.46),
+ python3-virt-firmware,
+ xorriso,
+Description: Prism OS Windows mode, the virtual PC it runs on
+ QEMU, libvirt and prismos-rdp, which Windows mode needs only once it is set
+ up. Setting up Windows mode installs this package, so the Prism OS image
+ and PCs that never use Windows mode do without it.
+
+Package: prismos-run
+Architecture: all
+Depends:
+ ${misc:Depends},
+ python3,
+ python3-gi,
+ gir1.2-glib-2.0,
+Recommends:
+ osslsigncode,
+ ca-certificates,
+Description: Prism OS handler for Windows programs
+ Decides where a Windows program or installer runs: as its Prism OS
+ version, in Windows mode, or not at all with the reason why, using Prism
+ OS's list of known Windows programs.

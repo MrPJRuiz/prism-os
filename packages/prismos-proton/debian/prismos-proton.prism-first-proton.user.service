@@ -1,0 +1,22 @@
+[Unit]
+Description=Set up Prism OS Proton for a new Steam account
+ConditionPathExists=%h/.config/prism-proton-pending
+ConditionPathExists=!/run/live/medium
+ConditionPathExists=!/run/initramfs/live
+ConditionKernelCommandLine=!boot=live
+ConditionKernelCommandLine=!rd.live.image
+ConditionUser=!prismos-setup
+Wants=prism-gaming-progress.service
+After=graphical-session.target prismos-proton.service prism-gaming-progress.service
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/bin/sh -c 'while test -e /etc/prismos/prism-steam-pending; do sleep 2; done; exec /usr/bin/prismos-proton first-login'
+Restart=on-failure
+RestartSec=1min
+Nice=10
+IOSchedulingClass=idle
+
+[Install]
+WantedBy=graphical-session.target

@@ -39,7 +39,7 @@ bash "$src/build-iso.sh" "$work/dvd" "$work/art" "$work/prism-grub-2.14.iso"
 
 ## Reference and verification
 
-We completed an offline, encrypted Wild OS installation and tested first
+We completed an offline, encrypted Prism OS installation and tested first
 start, a normal restart and its optional startup manager. See the
 [VM observations and Prism design goals](../startup.md). This ISO covers
 the installer boot menu only.

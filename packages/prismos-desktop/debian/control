@@ -1,0 +1,175 @@
+Source: prismos-desktop
+Section: metapackages
+Priority: optional
+Maintainer: Prism OS Developers <updates@sysvoid.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: prismos-desktop
+Architecture: all
+Depends:
+ ${misc:Depends},
+ prismos-base,
+ prismos-branding,
+ prismos-shell,
+ prismos-ui,
+ prismos-desktop-view,
+# fingerprint-turn reads the notes fingerprint-stamp writes; the
+# permission prompt takes the PIN and the security key from 0.1.42.
+ prismos-system-dialogs (>= 0.1.42),
+# Security keys at sign-in, the lock screen, sudo and administrator
+# prompts (the prismos-security-key PAM profile, /etc/pam.d/kde).
+ libpam-u2f,
+ prismos-settings (>= 0.1.54),
+# Protect this PC: the disk unlock, Lockdown and cold sleep service.
+ prismos-protect,
+# Widgets along the screen edges (Settings > Personalisation > Widgets).
+ prismos-edgewidgets,
+# Phone link, experimental: Settings > Phone and the phone widget. Its
+# service starts only when Settings > Phone is open or a phone is paired.
+ prismos-link (>= 0.1.1),
+ prismos-files (>= 0.1.13),
+ prismos-store,
+ prismos-welcome,
+ prismos-appbridge,
+ prismos-winmode,
+ prismos-launch,
+ prismos-lighting,
+ prismos-setup (>= 0.1.11),
+ prismos-portal,
+ prismos-taskmanager,
+ prismos-recovery,
+ prismos-startup,
+ prismos-report,
+ prismos-overlays (>= 0.1.3),
+# Kokoro voices for everything that speaks (Chromium's web speech included).
+ prismos-speech,
+ prismos-installs,
+ kde-plasma-desktop,
+ plasma-workspace,
+ kwin-wayland,
+ sddm,
+ sddm-theme-breeze,
+ kde-config-sddm,
+ xdg-desktop-portal-kde,
+ plasma-nm,
+ plasma-pa,
+ bluedevil,
+ powerdevil,
+ kscreen,
+ qdbus-qt6,
+ systemsettings,
+ kinfocenter,
+ kde-config-gtk-style,
+ breeze-gtk-theme,
+ pipewire-audio,
+ pipewire-pulse,
+# The start-up sound (prismos-branding) is played by startplasma through
+# libcanberra. Without this backend libcanberra falls back to ALSA, whose
+# player thread can still be running in libcanberra-alsa.so after it
+# reports the sound finished; startplasma then frees the context, the
+# module is unloaded under the thread, and the whole session crashes back
+# to the sign-in screen about 6 seconds in. The PulseAudio backend, served
+# by pipewire-pulse, stops its thread before the context goes.
+ libcanberra-pulse,
+ wireplumber,
+ fonts-noto-core,
+ fonts-noto-color-emoji,
+ usbguard-notifier,
+# AppImages mount themselves with FUSE 2, which Debian no longer installs
+# for anything else since the image left out Recommends (plasma-vault
+# brought it in before). fuse3 already gives them fusermount.
+ libfuse2t64,
+ python3,
+# Bluetooth battery levels handed to BlueZ (files/bluetooth/bt-battery).
+ python3-dbus,
+ python3-gi,
+# Where the computer is, for apps you allow (files/location): GeoClue
+# works it out from nearby Wi-Fi networks through beaconDB, and the
+# desktop portal hands it to Store apps.
+ geoclue-2.0,
+ xdg-user-dirs,
+# Shows the PC's details in a terminal, handy when diagnosing a problem.
+ fastfetch,
+# kwalletd's Secret Service (secret-tool, Chromium, Windows mode's keyring)
+# needs QCA's OpenSSL plugin for its encrypted sessions, and without it
+# every libsecret call fails. QCA only recommends it, and recommends are
+# not installed.
+ libqca-qt6-plugins,
+# Fingerprint readers: fprintd talks to the reader, and the PAM module lets
+# the sign-in screen, the lock screen, sudo and administrator prompts take
+# a finger (see files/pam-configs/prismos-fingerprint). The validity data
+# lets Prism OS's libfprint drive the Synaptics 06cb:009a reader in ThinkPads;
+# it does nothing on a PC without one.
+ fprintd,
+ libpam-fprintd,
+ prismos-validity-data,
+# KDE Connect is left out of the default apps (it opens network ports for
+# phone pairing) but can be installed from the Store, so it is not listed
+# here. It shares port 1716 with Phone link, which only listens while
+# Settings > Phone is open or a phone is paired.
+# Konqueror would be a second browser; Kup is a
+# backup tray app that sits in the bar. desktop-base is Debian's artwork
+# (boot splash, user picture, login background) and would compete with Prism
+# OS's. xwaylandvideobridge puts a "Wayland to X11 Video Bridge" window and
+# tray icon on screen whenever an older app shares the screen. People can
+# install any of the apps from the Store.
+Conflicts:
+ konqueror,
+ kup-backup,
+ lxqt-notificationd,
+ desktop-base,
+ sddm-theme-debian-breeze,
+ xwaylandvideobridge,
+# Prism OS's own apps are recommended, not required: each can be uninstalled
+# from Settings or the Store without taking the desktop with it, and put back
+# from the Store. The image installs them all, and apt never
+# brings one back on its own once it has been removed.
+Recommends:
+# The on-screen keyboard and the screen reader, for Settings > Accessibility.
+# Settings recommended them before, but the image left them out (fixed in
+# build.sh); new here, so the next update brings them to those PCs.
+ maliit-keyboard,
+ xfonts-base,
+ orca,
+ speech-dispatcher-espeak-ng,
+ prismos-mail,
+ prismos-write,
+ prismos-tables,
+ prismos-slides,
+ prismos-remote,
+ prismos-pdf,
+ prismos-capture,
+ prismos-notes,
+ prismos-music,
+ prismos-videos,
+ prismos-archive,
+ prismos-voice,
+ prismos-backup,
+ prismos-terminal,
+ dolphin,
+ kwrite,
+ okular,
+ gwenview,
+ kde-spectacle,
+ kcalc,
+# Solitaire (Klondike, FreeCell, Spider and more): the card game people
+# look for first on a new PC, as Windows has it pinned.
+ kpat,
+ plasma-systemmonitor,
+ partitionmanager,
+ ffmpegthumbs,
+ kwalletmanager,
+ kde-config-flatpak,
+ flatpak,
+ chromium,
+ chromium-sandbox,
+ keepassxc,
+ print-manager,
+ cups,
+ system-config-printer-udev,
+Description: Prism OS desktop
+ KDE Plasma 6 on Wayland with the Prism OS default application set: file
+ manager, terminal, document and image viewers, the Prism OS Store with Flathub,
+ the Chromium browser, password manager and printing.

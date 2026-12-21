@@ -9,12 +9,12 @@ import sys
 import urllib.request
 
 packages = Path(__file__).resolve().parents[2] / "packages"
-drivers = packages / "wildos-settings/data"
+drivers = packages / "prismos-settings/data"
 channel = runpy.run_path(str(drivers / "nvidia_channel.py"))
 version, base, binary, source = channel["RELEASES"]["latest"]
 target = Path(sys.argv[1])
 (target / "nvidia").mkdir(parents=True, exist_ok=True)
-pin = json.loads((packages / "wildos-proton/data/pinned.json").read_text())
+pin = json.loads((packages / "prismos-proton/data/pinned.json").read_text())
 runtime = pin["runtime"]
 jobs = [
     (pin["file"], pin["url"], pin["sha512"]),

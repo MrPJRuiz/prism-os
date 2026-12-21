@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.prismos.tables</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later AND MPL-2.0</project_license>
+  <name>Tables</name>
+  <summary>Make budgets, lists and sums, and open and save Excel files</summary>
+  <description>
+    <p>
+      Tables is for budgets, lists and sums. Formulas, sorting and
+      conditional formatting are on the ribbon, and the status bar adds
+      up whatever you select.
+    </p>
+    <p>
+      Excel files open in Tables and save back as .xlsx unless you
+      choose otherwise, so they still open in Excel. Tables is
+      LibreOffice Calc with the Prism OS start screen, ribbon and
+      defaults.
+    </p>
+  </description>
+  <launchable type="desktop-id">libreoffice-calc.desktop</launchable>
+  <icon type="stock">org.prismos.tables</icon>
+  <categories>
+    <category>Office</category>
+    <category>Spreadsheet</category>
+  </categories>
+  <provides>
+    <binary>prismos-tables</binary>
+  </provides>
+  <pkgname>prismos-tables</pkgname>
+  <url type="homepage">https://www.sysvoid.com/prism-os/</url>
+  <developer id="io.prismos">
+    <name>Prism OS</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.13" date="2026-12-03"/>
+  </releases>
+</component>

@@ -10,7 +10,7 @@ SFTP initially shares the SSH port, accounts and credentials. File-only access f
 
 ## Implementation and testing
 
-The privileged firewall helper writes /etc/wildos/ssh.json, /etc/ssh/prism.conf, authorized public keys under /etc/ssh/prism-keys and a systemd override for ssh.service. Enabling it takes over SSH configuration. It does not merge existing sshd_config or per-user authorized_keys. Administrators with custom settings should review the override before using this feature.
+The privileged firewall helper writes /etc/prismos/ssh.json, /etc/ssh/prism.conf, authorized public keys under /etc/ssh/prism-keys and a systemd override for ssh.service. Enabling it takes over SSH configuration. It does not merge existing sshd_config or per-user authorized_keys. Administrators with custom settings should review the override before using this feature.
 
 The image builder expects out/ssh-pool on the host. In a Debian trixie amd64 environment with authenticated APT indexes, populate it from the repository root with the exact versions in the manifest.
 

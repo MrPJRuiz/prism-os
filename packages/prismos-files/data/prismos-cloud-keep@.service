@@ -1,0 +1,12 @@
+[Unit]
+Description=Keep pinned files of cloud drive %i on this PC
+Documentation=file:/usr/libexec/prismos/cloud-drive
+Requisite=prismos-cloud@%i.service
+After=prismos-cloud@%i.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/prismos/cloud-drive keep %i
+Nice=19
+IOSchedulingClass=idle
+CPUSchedulingPolicy=idle

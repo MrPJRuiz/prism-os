@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "KWin/WindowSwitcher",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "updates@sysvoid.com",
+                "Name": "Prism OS"
+            }
+        ],
+        "Description": "Live window previews on dark glass, as drawn in the Prism OS Design System",
+        "Icon": "preferences-system-windows-switcher-thumbnail-grid",
+        "Id": "org.prismos.switcher",
+        "License": "GPL-3.0-or-later",
+        "Name": "Prism OS",
+        "Version": "0.1.0",
+        "Website": "https://www.sysvoid.com/prism-os/"
+    },
+    "X-Plasma-API": "declarativeappletscript"
+}

@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.prismos.WindowsMode1
+Exec=/usr/bin/prismos-winmode agent
+SystemdService=prismos-winmode-agent.service

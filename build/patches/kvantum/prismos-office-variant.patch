@@ -1,0 +1,44 @@
+Description: Prism OS office variant of the PrismOS Kvantum theme
+ PrismOSOffice and PrismOSOfficeLight are the PrismOS theme with the denser
+ toolbar buttons and drop-downs (28 px) of the Write and Tables ribbon on
+ the design boards. kvantum.kvconfig gives them to LibreOffice; like PrismOS
+ they mean whichever variant matches the colour scheme applied, and follow
+ light and dark mode and the accent while LibreOffice is open.
+Author: Prism OS Developers <updates@sysvoid.com>
+Forwarded: not-needed
+
+--- a/Kvantum/style/Kvantum.cpp
++++ b/Kvantum/style/Kvantum.cpp
+@@ -241,6 +241,16 @@
+     prismosAccent_ = prismosSystemAccent().name();
+     prismosFollowScheme();
+   }
++  /* Prism OS: PrismOSOffice and PrismOSOfficeLight are the same theme with the
++     denser toolbar buttons and drop-downs of the Write and Tables ribbon,
++     given to LibreOffice in kvantum.kvconfig, and follow the scheme too. */
++  else if (theme == KL1("PrismOSOffice") || theme == KL1("PrismOSOfficeLight"))
++  {
++    prismosVariant_ = prismosSchemeVariant();
++    theme = prismosVariant_ == KL1("PrismOSLight") ? KL1("PrismOSOfficeLight") : KL1("PrismOSOffice");
++    prismosAccent_ = prismosSystemAccent().name();
++    prismosFollowScheme();
++  }
+ 
+   setBuiltinDefaultTheme();
+   setTheme(theme, useDark);
+--- a/Kvantum/style/qt5/Kvantum5.cpp
++++ b/Kvantum/style/qt5/Kvantum5.cpp
+@@ -279,6 +279,13 @@
+     theme = prismosVariant_ = prismosSchemeVariant();
+     prismosFollowScheme();
+   }
++  else if (theme == QLatin1String("PrismOSOffice") || theme == QLatin1String("PrismOSOfficeLight"))
++  {
++    prismosVariant_ = prismosSchemeVariant();
++    theme = prismosVariant_ == QLatin1String("PrismOSLight") ? QStringLiteral("PrismOSOfficeLight")
++                                                            : QStringLiteral("PrismOSOffice");
++    prismosFollowScheme();
++  }
+ 
+   setBuiltinDefaultTheme();
+   setTheme(theme, useDark);

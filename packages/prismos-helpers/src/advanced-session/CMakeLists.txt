@@ -1,0 +1,5 @@
+qt_add_executable(prismos-advanced-session main.cpp)
+target_link_libraries(prismos-advanced-session PRIVATE Qt6::Core Qt6::DBus)
+target_compile_options(prismos-advanced-session PRIVATE -Wall -Wextra)
+target_compile_definitions(prismos-advanced-session PRIVATE QT_NO_CAST_FROM_ASCII)
+install(TARGETS prismos-advanced-session RUNTIME DESTINATION ${CMAKE_INSTALL_LIBEXECDIR}/prismos)

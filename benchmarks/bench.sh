@@ -41,7 +41,7 @@ boot() {
     t() { echo "$j" | grep -m1 -E "$1" | sed -E 's/^\[ *([0-9.]+)\].*/\1/'; }
     echo "plasmashell $(t 'Started (plasma-plasmashell.service - )?KDE Plasma Workspace\.')"
     echo "workspace_ready $(t 'Reached target (plasma-workspace.target - )?KDE Plasma Workspace\.')"
-    # The splash ends when the desktop is shown. Wild OS's start-up
+    # The splash ends when the desktop is shown. Prism OS's start-up
     # animation holds this back by design.
     echo "splash_end $(t 'plasma-ksplash.service: (Deactivated|Consumed)')"
     # Works on any desktop: when the signed-in user's shell process began,

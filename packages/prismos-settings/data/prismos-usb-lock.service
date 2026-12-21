@@ -1,0 +1,12 @@
+[Unit]
+Description=Hold back new USB devices while the screen is locked
+Documentation=file:///usr/libexec/prismos/prismos-usb-lock
+After=usbguard.service dbus.service systemd-logind.service
+
+[Service]
+ExecStart=/usr/libexec/prismos/prismos-usb-lock
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

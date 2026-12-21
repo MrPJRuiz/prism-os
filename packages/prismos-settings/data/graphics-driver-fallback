@@ -1,0 +1,121 @@
+#!/bin/sh
+# Starts the PC on the open graphics driver (nouveau) when NVIDIA's driver,
+# installed from Settings > Graphics driver, cannot load at this start-up.
+# Runs before the sign-in screen (prismos-graphics-driver-fallback.service).
+#
+# NVIDIA's packages switch nouveau off, so a module that will not load left
+# the card with no driver at all: only the firmware's screen, at its own low
+# resolution, and on that the sign-in screen never appeared, leaving the
+# boot animation frozen for good (#339). The common cause is Secure Boot:
+# the module is signed with this PC's own key, and the firmware only trusts
+# that key once someone approves it on the blue screen at the next restart.
+# Let that screen time out and the firmware forgets the request.
+#
+# So when NVIDIA's display module is missing after the start-up's own
+# attempts, nouveau is loaded by name (the deny-list only stops it loading
+# by itself) and the reason is left in /run/prismos/graphics-fallback for the
+# trial (graphics-driver-trial, which must not judge NVIDIA's driver by this
+# start-up) and for the notice at sign-in (sign-in-notices). When the reason
+# is the key, its enrolment is asked for again, with the same code each time
+# until it is approved, kept in /var/lib/prismos/graphics-driver/enrol-code.
+
+set -u
+MODPROBE=/etc/modprobe.d/60-prismos-nvidia.conf
+STATE=/var/lib/prismos/graphics-driver
+CODE_FILE=$STATE/enrol-code
+MARK=/run/prismos/graphics-fallback
+LOG=/var/log/prismos/graphics-driver.log
+# The key dkms signed with, chosen as settings-graphics-driver chooses it.
+MOK_PUB=/var/lib/dkms/mok.pub
+if [ -s /etc/dkms/framework.conf.d/50-prismos-driver-signing.conf ] && [ -s /var/lib/prismos/driver-signing/cert.der ]; then
+    MOK_PUB=/var/lib/prismos/driver-signing/cert.der
+fi
+
+log() {
+    mkdir -p "$(dirname "$LOG")"
+    echo "$(date '+%F %T') fallback: $*" >> "$LOG"
+}
+
+secure_boot() {
+    mokutil --sb-state 2>/dev/null | grep -q "SecureBoot enabled"
+}
+
+# enrolled, pending (asked for, the blue screen not seen yet) or missing.
+key_state() {
+    out=$(mokutil --test-key "$MOK_PUB" 2>&1)
+    case $out in
+    *"already enrolled"*) echo enrolled ;;
+    *"enrollment request"*) echo pending ;;
+    *) echo missing ;;
+    esac
+}
+
+nvidia_card() {
+    for dev in /sys/bus/pci/devices/*; do
+        [ "$(cat "$dev/vendor" 2>/dev/null)" = 0x10de ] || continue
+        case $(cat "$dev/class" 2>/dev/null) in 0x03*) return 0 ;; esac
+    done
+    return 1
+}
+
+# Eight digits, typed into the firmware's screen, which shows nothing as you
+# type. The firmware only keeps a hash of it, so the code is kept here to be
+# shown again.
+queue_enrolment() {
+    code=$(cat "$CODE_FILE" 2>/dev/null)
+    case $code in
+    [0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]) ;;
+    *)
+        code=$(od -An -N4 -tu4 /dev/urandom | tr -d ' ' | cut -c1-8)
+        while [ "${#code}" -lt 8 ]; do code="${code}0"; done
+        ;;
+    esac
+    if [ "$(key_state)" = pending ]; then
+        # Asked for with a code this PC no longer has: ask again with this one.
+        [ -s "$CODE_FILE" ] && return 0
+        mokutil --revoke-import >/dev/null 2>&1 || true
+    fi
+    if printf '%s\n%s\n' "$code" "$code" | mokutil --import "$MOK_PUB" >/dev/null 2>&1; then
+        mokutil --timeout 30 >/dev/null 2>&1 || true
+        mkdir -p "$STATE"
+        printf '%s\n' "$code" > "$CODE_FILE"
+        chmod 644 "$CODE_FILE"
+        log "Secure Boot does not trust this PC's key yet; asked the firmware again"
+    else
+        log "Secure Boot does not trust this PC's key, and asking the firmware again failed"
+    fi
+}
+
+[ -e "$MODPROBE" ] || exit 0
+nvidia_card || exit 0
+
+# prismos-nvidia-drm.service tried already; once more, to keep what the
+# kernel says about why. Loaded, the key is trusted and its code spent.
+why=
+if [ -d /sys/module/nvidia_drm ] || why=$(modprobe nvidia-drm 2>&1); then
+    rm -f "$CODE_FILE"
+    exit 0
+fi
+
+reason=other
+if secure_boot && [ -f "$MOK_PUB" ] && [ "$(key_state)" != enrolled ]; then
+    reason=key
+fi
+log "NVIDIA's driver did not load ($reason): $why"
+
+# Command-line options come after the deny-list's own (modeset=0 in some of
+# NVIDIA's packages), so this one wins.
+if modprobe -i nouveau modeset=1 >> "$LOG" 2>&1; then
+    log "started on the open driver instead"
+else
+    log "the open driver did not load either"
+fi
+
+mkdir -p "$(dirname "$MARK")"
+printf '%s\n' "$reason" > "$MARK"
+chmod 644 "$MARK"
+
+if [ "$reason" = key ]; then
+    queue_enrolment
+fi
+exit 0

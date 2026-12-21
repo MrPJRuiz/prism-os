@@ -1,0 +1,5 @@
+[D-BUS Service]
+Name=org.prismos.Setup1
+Exec=/usr/libexec/prismos/prismos-setup-helper
+User=root
+SystemdService=prismos-setup-helper.service

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Prism OS taskbar items
+Exec=/usr/libexec/prismos/taskbar-items
+OnlyShowIn=KDE;
+NoDisplay=true
+X-KDE-autostart-phase=2

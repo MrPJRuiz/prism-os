@@ -1,0 +1,7 @@
+#!/bin/sh
+# The recovery system's session (prismos-live, prismos.mode=recovery): the
+# recovery app, alone in KWin. If it ever closes, it comes back, so the PC
+# is never left at an empty screen.
+until /usr/libexec/prismos/prismos-recovery; do
+    sleep 1
+done

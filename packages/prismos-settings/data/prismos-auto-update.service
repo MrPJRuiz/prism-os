@@ -1,0 +1,17 @@
+[Unit]
+Description=Install Prism OS updates in the background
+Documentation=file:///usr/libexec/prismos/updates-background
+ConditionKernelCommandLine=!prismos.mode=recovery
+ConditionKernelCommandLine=!prismos.snapshot
+Wants=network-online.target
+After=network-online.target apt-daily.service apt-daily-upgrade.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/prismos/updates-background install
+# As apt's own service: stopping it never kills dpkg half way.
+KillMode=process
+TimeoutStopSec=900
+TimeoutStartSec=2h
+Nice=10
+IOSchedulingClass=idle

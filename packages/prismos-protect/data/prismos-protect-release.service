@@ -1,0 +1,11 @@
+[Unit]
+Description=Open the PIN and disk password again after a lockdown (Protect this PC)
+After=local-fs.target
+ConditionPathExists=/etc/prismos/protect.conf
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/prismos/prismos-protectd --release-lockdown
+
+[Install]
+WantedBy=multi-user.target

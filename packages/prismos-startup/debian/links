@@ -1,0 +1,4 @@
+# Links rather than files in /etc/grub.d, as prismos-base does, so the
+# scripts are not configuration files and updates replace them.
+usr/lib/prismos/grub.d/14_prismos_startup etc/grub.d/14_prismos_startup
+usr/lib/prismos/grub.d/16_prismos_startup etc/grub.d/16_prismos_startup

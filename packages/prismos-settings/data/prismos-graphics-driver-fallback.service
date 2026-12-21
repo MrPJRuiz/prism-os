@@ -1,0 +1,17 @@
+[Unit]
+Description=Start on the open graphics driver when NVIDIA's cannot load
+Documentation=file:///usr/libexec/prismos/graphics-driver-fallback
+# Only with NVIDIA's driver installed from Settings. After every attempt to
+# load it (the display part, and a build for a new kernel), before the boot
+# screen hands over and the sign-in screen starts.
+ConditionPathExists=/etc/modprobe.d/60-prismos-nvidia.conf
+After=prismos-nvidia-drm.service prismos-nvidia-kernel-check.service systemd-modules-load.service
+Before=display-manager.service plymouth-quit.service prismos-graphics-driver-trial.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/prismos/graphics-driver-fallback
+TimeoutStartSec=2min
+
+[Install]
+WantedBy=multi-user.target

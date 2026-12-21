@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "updates@sysvoid.com",
+                "Name": "Prism OS"
+            }
+        ],
+        "Category": "Appearance",
+        "Description": "Start's first draw while signing in stays off the screen",
+        "EnabledByDefault": true,
+        "Id": "org.prismos.unseendraw",
+        "License": "GPL-3.0-or-later",
+        "Name": "Unseen first draw",
+        "Version": "0.1.0",
+        "Website": "https://www.sysvoid.com/prism-os/"
+    },
+    "X-KDE-Ordering": 40,
+    "X-Plasma-API": "javascript"
+}

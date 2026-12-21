@@ -4,7 +4,7 @@ set -eu
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 export HOME="$work" XDG_CONFIG_HOME="$work" XDG_STATE_HOME="$work" XDG_RUNTIME_DIR="$work" PATH="$work:$PATH"
-sed "s|/var/lib/apt|$work/apt|g; s|/proc/cmdline|$work/cmdline|g" packages/wildos-branding/files/libexec/security-status > "$work/status"
+sed "s|/var/lib/apt|$work/apt|g; s|/proc/cmdline|$work/cmdline|g" packages/prismos-branding/files/libexec/security-status > "$work/status"
 cd "$work"
 touch cmdline
 printf '#!/bin/sh\nexit 0\n' > apt-get
@@ -14,7 +14,7 @@ sh status | grep -qx 'ignored=encryption'
 sh status unignore encryption
 sh status | grep -qx 'ignored='
 sh status | grep -qx 'updates=unknown'
-date +%s > wildos/updates-checked
+date +%s > prismos/updates-checked
 sh status | grep -qx 'updates=current'
 printf '#!/bin/sh\nexit 1\n' > apt-get
 mkdir err

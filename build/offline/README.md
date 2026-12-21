@@ -9,7 +9,7 @@ checksum before packaging, and first login checks it again before extraction.
 
 1. Mount the checkout at /src. In a disposable Debian 13 container with
    network access, copy the staged root's var/lib/dpkg/status to /tmp/status,
-   its wildos-newer APT preferences into /etc/apt/preferences.d and its
+   its prismos-newer APT preferences into /etc/apt/preferences.d and its
    Valve keyring to /usr/share/keyrings/steam.gpg. Supply the verified NVIDIA
    Debian 13 archive keyring at /tmp/nvidia-debian13.gpg. Use an empty /payload.
 2. Run `python3 /src/build/offline/fetch.py /payload` followed by

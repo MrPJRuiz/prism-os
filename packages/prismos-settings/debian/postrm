@@ -1,0 +1,45 @@
+#!/bin/sh
+set -e
+
+maliit_triplet() {
+    case $(dpkg --print-architecture) in
+    arm64) echo aarch64-linux-gnu ;;
+    *) echo x86_64-linux-gnu ;;
+    esac
+}
+
+if [ "$1" = "remove" ] || [ "$1" = "purge" ] || [ "$1" = "abort-install" ]; then
+    for bin in systemsettings kcmshell6; do
+        dpkg-divert --package prismos-settings --remove --rename \
+            --divert "/usr/bin/$bin.kde" "/usr/bin/$bin" >/dev/null || true
+    done
+    for rule in 60-steam-input.rules 60-steam-vr.rules; do
+        if [ -L "/etc/udev/rules.d/$rule" ]; then
+            rm -f "/etc/udev/rules.d/$rule"
+        fi
+        dpkg-divert --package prismos-settings --remove --rename \
+            --divert "/usr/share/prismos/steam-devices/$rule" "/usr/lib/udev/rules.d/$rule" >/dev/null || true
+        dpkg-divert --package prismos-settings --remove --rename \
+            --divert "/usr/share/prismos/steam-devices/valve/$rule" "/lib/udev/rules.d/$rule" >/dev/null || true
+    done
+    if [ -L /etc/polkit-1/rules.d/50-prismos-gamemode.rules ]; then
+        rm -f /etc/polkit-1/rules.d/50-prismos-gamemode.rules
+    fi
+    # The kill switch's rules outlive its service on purpose (a crash must
+    # not let traffic out), so they go with the package.
+    nft delete table inet prismos_kill_switch 2>/dev/null || true
+    key=/usr/lib/$(maliit_triplet)/maliit/keyboard2/qml/keys/LanguageKey.qml
+    dpkg-divert --package prismos-settings --remove --rename --divert "$key.maliit" "$key" >/dev/null || true
+fi
+
+if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
+    # Written by settings-brave-spelling; without Settings nothing keeps it
+    # in step with Typing.
+    rm -f /etc/brave/policies/managed/prismos-spelling.json /etc/chromium/policies/managed/prismos-spelling.json
+fi
+
+if [ "$1" = "purge" ]; then
+    rm -f /etc/prismos/vpn-kill-switch /var/lib/prismos/network-dns-defaulted
+fi
+
+#DEBHELPER#

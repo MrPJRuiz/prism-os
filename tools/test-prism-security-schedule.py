@@ -6,7 +6,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 from unittest.mock import Mock, patch
 
-helper = Path(__file__).resolve().parents[1] / "packages/wildos-settings/data/updates-background"
+helper = Path(__file__).resolve().parents[1] / "packages/prismos-settings/data/updates-background"
 install = runpy.run_path(str(helper))["install"]
 with TemporaryDirectory() as tmp:
     flag = Path(tmp, "auto")

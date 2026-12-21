@@ -1,8 +1,0 @@
-{
-    "KPlugin": {
-        "Description": "Pressing the mouse wheel down scrolls as the mouse moves, as on Windows",
-        "EnabledByDefault": true,
-        "License": "GPL",
-        "Name": "Wild OS autoscroll"
-    }
-}

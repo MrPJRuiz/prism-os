@@ -1,0 +1,6 @@
+winmode/__init__.py usr/lib/prismos/winmode/winmode
+winmode/compat.py usr/lib/prismos/winmode/winmode
+winmode/run.py usr/lib/prismos/winmode/winmode
+bin/prismos-run usr/bin
+data/compat/00-prismos.json usr/share/prismos/compat
+data/org.prismos.run.desktop usr/share/applications

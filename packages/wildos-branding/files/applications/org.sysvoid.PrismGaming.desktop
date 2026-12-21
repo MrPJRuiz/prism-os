@@ -1,8 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Gaming
-Comment=Manage Steam, GameMode, graphics, and controllers
-Exec=wildos-settings --page gaming
-Icon=preferences-desktop-gaming
-Categories=Game;Settings;
-Keywords=Steam;GameMode;GPU;Controller;

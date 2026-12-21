@@ -1,0 +1,16 @@
+[SddmGreeterTheme]
+Name=Prism OS
+Description=Prism OS sign-in screen
+Author=Prism OS
+Copyright=Wild OS
+License=GPL-3.0-or-later
+Type=sddm-theme
+Version=0.1.0
+Website=https://www.sysvoid.com/prism-os/
+Screenshot=preview.png
+MainScript=Main.qml
+ConfigFile=theme.conf
+TranslationsDirectory=translations
+Theme-Id=prismos
+Theme-API=2.0
+QtVersion=6

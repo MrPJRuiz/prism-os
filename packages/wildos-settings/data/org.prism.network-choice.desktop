@@ -1,7 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Prism network type
-Exec=/usr/bin/python3 -I /usr/libexec/wildos/prism_network.py
-NoDisplay=true
-OnlyShowIn=KDE;
-X-KDE-autostart-phase=2

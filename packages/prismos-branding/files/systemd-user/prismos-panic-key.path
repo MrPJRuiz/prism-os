@@ -1,0 +1,7 @@
+[Unit]
+Description=Follow the panic key switch in Advanced protection
+ConditionUser=!@system
+
+[Path]
+PathChanged=/etc/prismos/advanced-protection
+Unit=prismos-panic-key.service

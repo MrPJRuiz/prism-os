@@ -1,6 +1,6 @@
 #!/bin/bash
 # Use a disposable Debian 13 builder with a copy of the ISO dpkg status,
-# its wildos-newer preferences and Valve and NVIDIA archive keyrings.
+# its prismos-newer preferences and Valve and NVIDIA archive keyrings.
 set -euo pipefail
 : "${1:?kernel release}" "${2:?absolute payload directory}"
 [[ -f /.dockerenv && $2 = /* && -f /tmp/status && -s /tmp/nvidia-debian13.gpg ]]
@@ -28,5 +28,5 @@ headers=(linux-headers-amd64 "linux-headers-$1" dkms mokutil libnvidia-egl-gbm1 
 # carries the original pinned inputs, not a prebuilt kernel module.
 cd "$(mktemp -d)"
 cp "$2/nvidia/"* .
-python3 -I /src/packages/wildos-settings/data/nvidia_channel.py prepare latest
+python3 -I /src/packages/prismos-settings/data/nvidia_channel.py prepare latest
 "${apt[@]}" ./debs/*.deb "${headers[@]}"

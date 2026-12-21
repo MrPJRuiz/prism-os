@@ -1,0 +1,14 @@
+prismos_protect/*.py usr/lib/prismos-protect/prismos_protect
+data/cold-resume.sh usr/lib/prismos-protect
+data/prismos-protectd usr/libexec/prismos
+data/prismos-cold usr/libexec/prismos
+data/prismos-protectd.service usr/lib/systemd/system
+data/prismos-cold@.service usr/lib/systemd/system
+data/prismos-sleep-cold usr/lib/systemd/system-sleep
+data/org.prismos.Protect.service usr/share/dbus-1/system-services
+data/org.prismos.Protect.conf usr/share/dbus-1/system.d
+data/org.prismos.protect.policy usr/share/polkit-1/actions
+data/50-prismos-protect.conf usr/lib/dracut/dracut.conf.d
+data/prismos-protect-relock.path usr/lib/systemd/system
+data/prismos-protect-relock.service usr/lib/systemd/system
+data/prismos-protect-release.service usr/lib/systemd/system

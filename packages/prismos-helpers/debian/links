@@ -1,0 +1,2 @@
+usr/lib/systemd/user/prismos-game-launchers.path usr/lib/systemd/user/graphical-session.target.wants/prismos-game-launchers.path
+usr/lib/systemd/user/prismos-game-launchers.service usr/lib/systemd/user/graphical-session.target.wants/prismos-game-launchers.service

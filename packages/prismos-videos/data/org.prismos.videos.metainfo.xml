@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.prismos.videos</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Videos</name>
+  <summary>Watch the videos on your PC</summary>
+  <description>
+    <p>
+      Videos plays the films and clips on your PC. Chapters show on the
+      seek bar, subtitles come from the file or a .srt file beside it, and
+      you can pick the audio track, change the speed, watch full screen or
+      keep the video in a small window on top of your other windows.
+    </p>
+    <p>
+      The other videos in the same folder are listed beside the picture,
+      and Videos remembers where you stopped in each one, so it picks up
+      there next time. The media keys and the media controls in the taskbar
+      work with it.
+    </p>
+  </description>
+  <launchable type="desktop-id">org.prismos.videos.desktop</launchable>
+  <icon type="stock">prismos-videos</icon>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Video</category>
+    <category>Player</category>
+  </categories>
+  <provides>
+    <binary>prismos-videos</binary>
+  </provides>
+  <pkgname>prismos-videos</pkgname>
+  <url type="homepage">https://www.sysvoid.com/prism-os/</url>
+  <developer id="io.prismos">
+    <name>Prism OS</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-11-11"/>
+  </releases>
+</component>

@@ -1,8 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Chromium spelling languages
-Comment=Gives Chromium the spelling languages chosen in Settings
-Exec=/usr/libexec/wildos/wildos-brave-spelling
-NoDisplay=true
-OnlyShowIn=KDE;
-X-KDE-autostart-phase=2

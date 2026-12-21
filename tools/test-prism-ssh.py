@@ -6,7 +6,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-data = Path(__file__).resolve().parents[1] / "packages/wildos-settings/data"
+data = Path(__file__).resolve().parents[1] / "packages/prismos-settings/data"
 sys.path.insert(0, str(data))
 import prism_ssh as ssh
 

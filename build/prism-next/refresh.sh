@@ -10,9 +10,9 @@ bash /src/build/prism-next/windows-mode.sh
 # Keep the private Plasma runtime and Debian's own greeter plugins in sync.
 python3 /src/tools/check-apps.py
 for name in ui helpers base system-dialogs store settings welcome setup report branding shell edgewidgets desktop desktop-view files installer capture startup mail office proton appbridge installs portal; do
-    cp -r "/src/packages/wildos-$name" native/
+    cp -r "/src/packages/prismos-$name" native/
     (
-        cd "native/wildos-$name"
+        cd "native/prismos-$name"
         if [[ $name == branding ]]; then
             mkdir -p branding
             cp -r /src/branding/. branding/
@@ -23,30 +23,30 @@ for name in ui helpers base system-dialogs store settings welcome setup report b
         DEB_BUILD_OPTIONS="parallel=8 nocheck" dpkg-buildpackage -b -us -uc -d
     )
     mkdir -p previous-inputs
-    version=$(dpkg-parsechangelog -l"native/wildos-$name/debian/changelog" -SVersion)
+    version=$(dpkg-parsechangelog -l"native/prismos-$name/debian/changelog" -SVersion)
     while read -r binary; do
         for f in debs/"${binary}_"*.deb; do if [[ -f "$f" ]]; then mv "$f" previous-inputs/; fi; done
         cp "native/${binary}_${version}_"*.deb debs/
-    done < <(awk '/^Package: / {print $2}' "native/wildos-$name/debian/control")
+    done < <(awk '/^Package: / {print $2}' "native/prismos-$name/debian/control")
 done
 
 # Refresh data files in the saved package set without rebuilding unchanged binaries.
 for name in recovery speech; do
-    files=/src/packages/wildos-$name/files
-    deb=(debs/wildos-"$name"_*.deb)
+    files=/src/packages/prismos-$name/files
+    deb=(debs/prismos-"$name"_*.deb)
     dir=$(mktemp -d)
     dpkg-deb -R "${deb[0]}" "$dir"
     if [[ $name == speech ]]; then
-        install -m644 /src/packages/wildos-speech/debian/wildos-speech.wildos-speech-fetch.service "$dir/usr/lib/systemd/system/"
+        install -m644 /src/packages/prismos-speech/debian/prismos-speech.prismos-speech-fetch.service "$dir/usr/lib/systemd/system/"
     else
-        install -m755 "$files/reset-copy" "$files/recovery-env" "$dir/usr/libexec/wildos/"
+        install -m755 "$files/reset-copy" "$files/recovery-env" "$dir/usr/libexec/prismos/"
     fi
     (cd "$dir"; find . -type f ! -path './DEBIAN/*' -printf '%P\0' | sort -z | xargs -0 md5sum >DEBIAN/md5sums)
     if [[ $name == recovery ]]; then
-        version=$(dpkg-parsechangelog -l"/src/packages/wildos-$name/debian/changelog" -SVersion)
+        version=$(dpkg-parsechangelog -l"/src/packages/prismos-$name/debian/changelog" -SVersion)
         sed -i "s/^Version:.*/Version: $version/" "$dir/DEBIAN/control"
         arch=$(dpkg-deb -f "${deb[0]}" Architecture)
-        target="debs/wildos-${name}_${version}_${arch}.deb"
+        target="debs/prismos-${name}_${version}_${arch}.deb"
         if [[ ${deb[0]} != "$target" ]]; then
             mv "${deb[0]}" previous-inputs/
             deb=("$target")

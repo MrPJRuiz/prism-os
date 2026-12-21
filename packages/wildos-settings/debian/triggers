@@ -1,4 +1,0 @@
-# Steam's controller rules land here (diverted, see preinst) whenever
-# Debian's steam-devices or Valve's steam-launcher is installed, upgraded
-# or removed; postinst links the right copy again.
-interest-noawait /usr/share/wildos/steam-devices

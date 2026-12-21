@@ -1,0 +1,5 @@
+qt_add_executable(prismos-usb-lock main.cpp)
+target_link_libraries(prismos-usb-lock PRIVATE Qt6::Core Qt6::DBus)
+target_compile_options(prismos-usb-lock PRIVATE -Wall -Wextra)
+target_compile_definitions(prismos-usb-lock PRIVATE QT_NO_CAST_FROM_ASCII)
+install(TARGETS prismos-usb-lock RUNTIME DESTINATION ${CMAKE_INSTALL_LIBEXECDIR}/prismos)

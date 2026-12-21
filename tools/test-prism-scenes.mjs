@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import assert from "node:assert/strict";
 
-const dir = "packages/wildos-shell/wallpaper/plasma-image/";
+const dir = "packages/prismos-shell/wallpaper/plasma-image/";
 const js = readFileSync(dir + "PrismScene.js", "utf8");
 const { period, image } = runInNewContext(js + "\n({period, image})");
 const solar = { sync() {}, value(key) { return this[key]; },

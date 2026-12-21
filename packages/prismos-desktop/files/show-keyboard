@@ -1,0 +1,34 @@
+#!/bin/sh
+# KWin owns the input method on Plasma Wayland. The distro launcher expects
+# a compositor with the wlroots virtual keyboard protocol.
+set -eu
+if [ "${XDG_SESSION_TYPE:-}" != wayland ] || [ "${XDG_CURRENT_DESKTOP:-}" != KDE ]; then
+    exec /usr/bin/dist-virtual-keyboard
+fi
+
+keyboard=/usr/share/applications/com.github.maliit.keyboard.desktop
+interface=org.kde.kwin.VirtualKeyboard
+property() {
+    qdbus6 org.kde.KWin /VirtualKeyboard "$interface.$1"
+}
+if [ "$(property available)" != true ]; then
+    # Keep existing input methods and language settings intact.
+    current=$(kreadconfig6 --file kwinrc --group Wayland --key InputMethod)
+    if [ -z "$current" ] && [ -r "$keyboard" ] && command -v maliit-keyboard >/dev/null; then
+        kwriteconfig6 --file kwinrc --group Wayland --key InputMethod --notify "$keyboard"
+    fi
+fi
+
+tries=0
+while [ "$tries" -lt 25 ]; do
+    if [ "$(property available)" = true ]; then
+        property forceActivate
+        sleep 0.12
+        [ "$(property visible)" = true ] && exit 0
+    else
+        sleep 0.12
+    fi
+    tries=$((tries + 1))
+done
+notify-send "On-screen keyboard" "Check your input method in Accessibility settings."
+exec prismos-settings --page accessibility

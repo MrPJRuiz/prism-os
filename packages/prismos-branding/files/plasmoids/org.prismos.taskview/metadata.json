@@ -1,0 +1,15 @@
+{
+    "KPlugin": {
+        "Authors": [{ "Email": "updates@sysvoid.com", "Name": "Prism OS" }],
+        "Category": "Windows and Tasks",
+        "Description": "Shows every open window and your desktops",
+        "Icon": "prismos-task-view",
+        "Id": "org.prismos.taskview",
+        "License": "GPL-3.0-or-later",
+        "Name": "Task view",
+        "Version": "0.1.0",
+        "Website": "https://www.sysvoid.com/prism-os/"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

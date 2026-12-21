@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE script:module PUBLIC "-//OpenOffice.org//DTD OfficeDocument 1.0//EN" "module.dtd">
+<script:module xmlns:script="http://openoffice.org/2000/script" script:name="Window" script:language="StarBasic">REM File &gt; Close, Ctrl+W and Ctrl+F4. LibreOffice&apos;s own Close turns the
+REM last window into its Start Center; Prism OS closes the window and, when
+REM no other document of that app is open, brings back the app&apos;s own start
+REM screen. The save question comes first, so cancelling it keeps the
+REM document open. CloseFrame then ends LibreOffice with its last window
+REM instead of showing the Start Center.
+
+Const sMenuBar = &quot;private:resource/menubar/menubar&quot;
+Global oWatchLayout As Object
+Global oLayoutComingBack As Object
+Global bMenuBarResync As Boolean
+Global bLayoutUnlocked As Boolean
+
+Function AppOf(oDoc As Object) As String
+	AppOf = &quot;&quot;
+	If IsNull(oDoc) Then Exit Function
+	If Not HasUnoInterfaces(oDoc, &quot;com.sun.star.lang.XServiceInfo&quot;) Then Exit Function
+	If oDoc.supportsService(&quot;com.sun.star.sheet.SpreadsheetDocument&quot;) Then
+		AppOf = &quot;tables&quot;
+	ElseIf oDoc.supportsService(&quot;com.sun.star.presentation.PresentationDocument&quot;) Then
+		AppOf = &quot;slides&quot;
+	ElseIf oDoc.supportsService(&quot;com.sun.star.text.TextDocument&quot;) Then
+		AppOf = &quot;write&quot;
+	End If
+End Function
+
+Sub CloseDocument
+	Dim oDoc As Object, oController As Object, oFrame As Object
+	oDoc = ThisComponent
+	If IsNull(oDoc) Then Exit Sub
+	oController = oDoc.getCurrentController()
+	If IsNull(oController) Then Exit Sub
+	oFrame = oController.getFrame()
+	If Not oController.suspend(True) Then Exit Sub
+
+	Dim sApp As String, bOthers As Boolean
+	sApp = AppOf(oDoc)
+	bOthers = False
+	On Error Resume Next
+	Dim oFrames As Object, oOther As Object, oOtherController As Object, i As Long
+	oFrames = StarDesktop.getFrames()
+	For i = 0 To oFrames.getCount() - 1
+		oOther = oFrames.getByIndex(i)
+		If Not EqualUnoObjects(oOther, oFrame) Then
+			oOtherController = oOther.getController()
+			If Not IsNull(oOtherController) Then
+				If oOther.getContainerWindow().isVisible() And AppOf(oOtherController.getModel()) = sApp Then bOthers = True
+			End If
+		End If
+	Next i
+	On Error GoTo 0
+
+	If sApp &lt;&gt; &quot;&quot; And Not bOthers Then Shell(&quot;/usr/bin/prismos-&quot; &amp; sApp)
+
+	Dim oDispatcher As Object
+	oDispatcher = createUnoService(&quot;com.sun.star.frame.DispatchHelper&quot;)
+	oDispatcher.executeDispatch(oFrame, &quot;.uno:CloseFrame&quot;, &quot;&quot;, 0, Array())
+End Sub
+REM After full screen LibreOffice puts the window&apos;s menu bar back on screen
+REM although the ribbon keeps it hidden: the menu bar stays marked hidden, so
+REM nothing hides it again. When a window&apos;s user interface comes back and is
+REM laid out, a menu bar marked hidden is shown and hidden once more, which
+REM hides it for real.
+
+Sub ViewCreated(oEvent As Object)
+	ReadAloud.ViewCreated(oEvent)
+	On Error Resume Next
+	Dim oLayout As Object
+	oLayout = oEvent.ViewController.getFrame().LayoutManager
+	If IsNull(oLayout) Then Exit Sub
+	If IsNull(oWatchLayout) Then
+		oWatchLayout = CreateUnoListener(&quot;PrismOSLayout_&quot;, &quot;com.sun.star.frame.XLayoutManagerListener&quot;)
+	End If
+	oLayout.addLayoutManagerEventListener(oWatchLayout)
+End Sub
+
+Sub PrismOSLayout_layoutEvent(oEvent As Object, nEvent As Integer, aInfo As Variant)
+	On Error Resume Next
+	If bMenuBarResync Then Exit Sub
+	Dim oLayout As Object
+	oLayout = oEvent.Source
+	If nEvent = 3 Then
+		oLayoutComingBack = oLayout
+		bLayoutUnlocked = False
+		Exit Sub
+	End If
+	If IsNull(oLayoutComingBack) Then Exit Sub
+	If Not EqualUnoObjects(oLayoutComingBack, oLayout) Then Exit Sub
+	REM The ribbon is put back between the first layout and the unlock that
+	REM ends it, so the menu bar is hidden again at each layout until then.
+	If nEvent = 1 Then bLayoutUnlocked = True
+	If nEvent &lt;&gt; 2 Then Exit Sub
+	If bLayoutUnlocked Then oLayoutComingBack = Nothing
+	If oLayout.isElementVisible(sMenuBar) Then Exit Sub
+	bMenuBarResync = True
+	oLayout.showElement(sMenuBar)
+	oLayout.hideElement(sMenuBar)
+	bMenuBarResync = False
+End Sub
+
+Sub PrismOSLayout_disposing(oEvent As Object)
+End Sub
+</script:module>

@@ -1,6 +1,6 @@
 # Benchmarks
 
-The scripts and raw results behind the figures on [wildos.io/benchmarks](https://wildos.io/benchmarks/). Run them yourself and compare.
+These scripts and raw results describe the original upstream benchmarks.
 
 ## What is measured
 
@@ -17,7 +17,7 @@ The Phoronix tests: build-linux-kernel (defconfig), compress-7zip (the suite's b
 
 One KVM virtual machine, the same for every system: 4 processor cores, 8 GB of memory, a 40 GB virtio disk, UEFI, on a desktop PC with an Intel Core i9-12900K. One system at a time, with nothing else running on the host. A virtual machine has no real graphics card and no battery, so there are no graphics, gaming or battery figures here.
 
-Each system is installed fresh from its own installer and fully updated, at the installer's defaults apart from disk encryption, which is off on every system, Wild OS included. Sign-in is automatic, so no typing is timed. Wild OS was measured without Windows mode set up.
+Each system is installed fresh from its own installer and fully updated, at the installer's defaults apart from disk encryption, which is off on every system, Prism OS included. Sign-in is automatic, so no typing is timed. Prism OS was measured without Windows mode set up.
 
 ## Running it
 
@@ -53,9 +53,9 @@ Output goes to `/var/tmp/bench-out`. `full3.sh` prints the summary that is saved
 
 Things to know before comparing:
 
-- Small random writes are slower on Wild OS than on the ext4 systems. Wild OS uses Btrfs, which checksums every file and makes restore points possible, and its kernel does more work for each small write. This shows in the 4k random write job and in SQLite. Windows mode's disk is stored without checksums and is not affected.
+- Small random writes are slower on Prism OS than on the ext4 systems. Prism OS uses Btrfs, which checksums every file and makes restore points possible, and its kernel does more work for each small write. This shows in the 4k random write job and in SQLite. Windows mode's disk is stored without checksums and is not affected.
 - SQLite varied more between passes than any other test on both systems, so treat a single pass with care.
-- Wild OS pauses its secure time sync during the Phoronix pass, because a clock correction in the middle of a test changes its timing.
+- Prism OS pauses its secure time sync during the Phoronix pass, because a clock correction in the middle of a test changes its timing.
 
 ## Windows 11
 
@@ -67,7 +67,7 @@ The Phoronix tests used here do not run on Windows, so `windows/wtests.ps1` runs
 
 | System | Version | Tested |
 |---|---|---|
-| Wild OS | 0.1 Beta 2, build 775, Linux 7.2, Btrfs | 15 November 2026 |
+| Prism OS | 0.1 Beta 2, build 775, Linux 7.2, Btrfs | 15 November 2026 |
 | Ubuntu | 26.04.1 LTS, GNOME, Linux 7.0, ext4 | 15 and 16 November 2026 |
 | CachyOS | Desktop (KDE Plasma), August 2026 ISO, Linux 7.3, Btrfs | 15 and 16 November 2026 |
 | Linux Mint | 22.3 Cinnamon, Linux 7.0, ext4 | 16 November 2026 |

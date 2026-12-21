@@ -1,0 +1,38 @@
+Description: Open a discovered NAS by address when its name does not resolve
+ A WS-Discovery entry with a name redirects to name.local or the bare name.
+ A NAS whose NetBIOS name differs from its mDNS host name (UGREEN cuts
+ DXP4800PLUS-XXXX to 15 letters) answers to neither, and the named entry
+ then failed to open where the "Unknown Device @ address" one had worked.
+Author: Prism OS Developers <updates@sysvoid.com>
+Forwarded: no
+
+--- a/smb/wsdiscoverer.cpp	2026-12-20 15:18:44.925764520 +0000
++++ b/smb/wsdiscoverer.cpp	2026-12-20 15:26:27.831860220 +0000
+@@ -19,6 +19,7 @@
+ #include <KDSoapClient/KDSoapMessageAddressingProperties>
+ #include <KDSoapClient/KDSoapNamespaceManager>
+ 
++#include <KDNSSD/ServiceBrowser>
+ #include <KIO/UDSEntry>
+ #include <KLocalizedString>
+ 
+@@ -168,7 +169,18 @@
+             computer = xi18nc("host entry when no pretty name is available. %1 likely is an IP address", "Unknown Device @ <resource>%1</resource>", host);
+         } else {
+             // If we got a DNSSD name, use that, otherwise redirect to on-demand resolution.
+-            host = computer.endsWith(".local") ? computer : computer + ".kio-discovery-wsd";
++            // That redirect opens name.local or the bare name, and a NAS whose
++            // NetBIOS name (cut to 15 letters, or set apart from its host name)
++            // answers to neither could not be opened at all, where its address
++            // did. The entry keeps the name and opens by address then.
++            if (computer.endsWith(".local")) {
++                host = computer;
++            } else if (!KDNSSD::ServiceBrowser::resolveHostName(computer + QStringLiteral(".local")).isNull()
++                       || QHostInfo::fromName(computer).error() == QHostInfo::NoError) {
++                host = computer + ".kio-discovery-wsd";
++            } else {
++                qCDebug(KIO_SMB_LOG) << "Neither" << computer << "nor its .local name resolves, opening" << host << "by address";
++            }
+         }
+ 
+         m_discovery.reset(new WSDiscovery(computer, host));

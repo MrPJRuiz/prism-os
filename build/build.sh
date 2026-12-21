@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds the Wild OS live ISO. Runs inside the builder container (see
+# Builds the Prism OS live ISO. Runs inside the builder container (see
 # Dockerfile); use build.ps1 or build-iso.sh at the repo root to launch it.
 #
 #   /src    repo checkout, read-only
@@ -19,12 +19,12 @@ set -euo pipefail
 
 # bash reads scripts as it executes them, so editing the checkout during a
 # build changes the running build. Work from a snapshot instead.
-if [ -z "${WILDOS_SNAPSHOT:-}" ]; then
+if [ -z "${PRISMOS_SNAPSHOT:-}" ]; then
     rm -rf /tmp/src && mkdir -p /tmp/src
     # site/ is the update repository publish-local.sh clones beside the
     # checkout: hundreds of megabytes the build never reads.
     tar -C /src --exclude=./out --exclude=./.git --exclude=./site -cf - . | tar -C /tmp/src -xf -
-    WILDOS_SNAPSHOT=1 exec bash /tmp/src/build/build.sh "$@"
+    PRISMOS_SNAPSHOT=1 exec bash /tmp/src/build/build.sh "$@"
 fi
 
 SRC=/tmp/src
@@ -51,7 +51,7 @@ BUILD_THREADS=$(( mem_kib / 1572864 ))
 OUT=/out
 SUITE=trixie
 VOLID=PRISMOS
-VERSION=$(sed -n '1s/.*(\(.*\)).*/\1/p' "$SRC/packages/wildos-base/debian/changelog")
+VERSION=$(sed -n '1s/.*(\(.*\)).*/\1/p' "$SRC/packages/prismos-base/debian/changelog")
 ISO_NAME="prism-os-${VERSION}-amd64.iso"
 KICKSECURE_KEY=/usr/share/keyrings/kicksecure-derivative.asc
 
@@ -68,17 +68,17 @@ if [ "${1:-}" = --incremental ]; then
     ROOTFS=$INC/rootfs
 fi
 
-# Builds take turns, one at a time on this PC unless WILDOS_BUILD_SLOTS allows
+# Builds take turns, one at a time on this PC unless PRISMOS_BUILD_SLOTS allows
 # more. The cache is shared by every build, so locks in it make a further
 # build wait instead of slowing every build and starving the test VMs of
-# memory. A publish (WILDOS_PUBLISH=1) has a slot of its own, so an update
+# memory. A publish (PRISMOS_PUBLISH=1) has a slot of its own, so an update
 # never queues behind work in progress; publishes take turns with each other.
 mkdir -p /cache
-if [ "${WILDOS_PUBLISH:-}" = 1 ]; then
+if [ "${PRISMOS_PUBLISH:-}" = 1 ]; then
     slots=(.publish-lock)
 else
     slots=(.build-lock)
-    for ((n = 2; n <= ${WILDOS_BUILD_SLOTS:-1}; n++)); do slots+=(".build-lock-$n"); done
+    for ((n = 2; n <= ${PRISMOS_BUILD_SLOTS:-1}; n++)); do slots+=(".build-lock-$n"); done
 fi
 slot=
 while [ -z "$slot" ]; do
@@ -102,10 +102,10 @@ while [ -z "$slot" ]; do
         sleep 5
     fi
 done
-echo "${WILDOS_ONLY:-every package} from ${WILDOS_CHECKOUT:-a checkout}, since $(date +%T)" > "/cache/$slot.who"
+echo "${PRISMOS_ONLY:-every package} from ${PRISMOS_CHECKOUT:-a checkout}, since $(date +%T)" > "/cache/$slot.who"
 # Which checkout this scratch volume belongs to, so volumes left behind by
 # deleted worktrees can be found and removed.
-[ -n "${WILDOS_CHECKOUT:-}" ] && echo "$WILDOS_CHECKOUT" > "$WORK/.checkout"
+[ -n "${PRISMOS_CHECKOUT:-}" ] && echo "$PRISMOS_CHECKOUT" > "$WORK/.checkout"
 
 log "Prism OS by sysVoid $VERSION"
 rm -rf "$WORK/pkgsrc" "$WORK/repo" "$WORK/rootfs" "$WORK/iso"
@@ -115,22 +115,23 @@ mkdir -p "$WORK/pkgsrc" "$WORK/repo" "$WORK/iso" "$CACHE" "$OUT"
 # by someone missing it from Start on a new PC. Seconds, so every build runs
 # it, --packages ones too; the image is checked again once it is put together.
 python3 "$SRC/tools/check-apps.py"
+python3 "$SRC/tools/check-prism-namespace.py" "$SRC/build" "$SRC/packages" "$SRC/branding" "$SRC/boot"
 
-log "Building Wild OS packages"
+log "Building Prism OS packages"
 cp -r "$SRC/packages/." "$WORK/pkgsrc/"
 # Artwork has one master copy at the repo root; packages that ship it build
 # their sizes and formats from it.
-rm -rf "$WORK/pkgsrc/wildos-branding/branding"
-cp -r "$SRC/branding" "$WORK/pkgsrc/wildos-branding/branding"
-cp -r "$SRC/assets/backgrounds/prism-idle" "$WORK/pkgsrc/wildos-branding/branding/"
-cp "$SRC/assets/artwork/prism-blue-sky.png" "$WORK/pkgsrc/wildos-branding/branding/"
-cp -r "$SRC/boot/prism" "$WORK/pkgsrc/wildos-branding/branding/"
+rm -rf "$WORK/pkgsrc/prismos-branding/branding"
+cp -r "$SRC/branding" "$WORK/pkgsrc/prismos-branding/branding"
+cp -r "$SRC/assets/backgrounds/prism-idle" "$WORK/pkgsrc/prismos-branding/branding/"
+cp "$SRC/assets/artwork/prism-blue-sky.png" "$WORK/pkgsrc/prismos-branding/branding/"
+cp -r "$SRC/boot/prism" "$WORK/pkgsrc/prismos-branding/branding/"
 # Remote is built on Windows mode's Remote Desktop engine. Its own copy
 # makes its build stand alone and changes the package's hash whenever the
 # engine changes, so an incremental build rebuilds it too.
-rm -rf "$WORK/pkgsrc/wildos-remote/rdp-engine"
-mkdir -p "$WORK/pkgsrc/wildos-remote/rdp-engine"
-cp -r "$SRC/packages/wildos-rdp/engine.cmake" "$SRC/packages/wildos-rdp/src" "$WORK/pkgsrc/wildos-remote/rdp-engine/"
+rm -rf "$WORK/pkgsrc/prismos-remote/rdp-engine"
+mkdir -p "$WORK/pkgsrc/prismos-remote/rdp-engine"
+cp -r "$SRC/packages/prismos-rdp/engine.cmake" "$SRC/packages/prismos-rdp/src" "$WORK/pkgsrc/prismos-remote/rdp-engine/"
 # Windows bind mounts report every file as executable. debhelper treats an
 # executable debian/install as a script and installs its output instead of its
 # contents, which silently produces empty packages.
@@ -145,30 +146,30 @@ chmod 0755 "$WORK"/pkgsrc/*/debian/rules
 # file's mtime to that date, and Qt's QML disk cache (plasmashell keeps one in
 # ~/.cache/plasmashell/qmlcache) only recompiles a file whose mtime changed,
 # so with a fixed date an update kept running the old compiled taskbar.
-# The version suffix of a Debian package Wild OS rebuilds with its own patches
-# (build/patches/<name>): +wildosN, where N counts the commits that changed
+# The version suffix of a Debian package Prism OS rebuilds with its own patches
+# (build/patches/<name>): +prismosN, where N counts the commits that changed
 # those patches, so a rebuild with changed patches is always a newer version.
 # With one version for two different builds, apt keeps the build a computer
 # has while PackageKit offers the published one as an update for ever.
 # build-iso.sh counts them (the builder has no git) and passes
-# WILDOS_PATCH_COUNTS="calamares=1 kvantum=2 ..."; without it the count is 1.
-wildos_suffix() {
+# PRISMOS_PATCH_COUNTS="calamares=1 kvantum=2 ..."; without it the count is 1.
+prismos_suffix() {
     local entry n=
-    for entry in ${WILDOS_PATCH_COUNTS:-}; do
+    for entry in ${PRISMOS_PATCH_COUNTS:-}; do
         [ "${entry%%=*}" = "$1" ] && n=${entry#*=}
     done
-    echo "+wildos${n:-1}"
+    echo "+prismos${n:-1}"
 }
 
-# A release image carries Wild OS's packages exactly as the update repository
+# A release image carries Prism OS's packages exactly as the update repository
 # has them. Rebuilding them stamped every one with the release's own +rN,
 # higher than the published copies of unchanged packages, and a fresh install
 # was then offered dozens of "updates" to identical packages with lower
-# numbers (deb.wildos.io is pinned above everything). A source whose version
+# numbers (the signed Prism archive takes precedence). A source whose version
 # is published, every one of its packages, is taken from there and checked
 # against the repository's SHA-256 sums; anything not published is built.
-if [ -n "${WILDOS_PACKAGES_FROM:-}" ]; then
-    log "Taking published Wild OS packages from $WILDOS_PACKAGES_FROM"
+if [ -n "${PRISMOS_PACKAGES_FROM:-}" ]; then
+    log "Taking published Prism OS packages from $PRISMOS_PACKAGES_FROM"
     # As tools/fetch-rebuilds.sh does: the builder has Python, not curl.
     fetch() {
         python3 -I -c 'import sys, urllib.request, shutil
@@ -176,7 +177,7 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
     shutil.copyfileobj(r, f, 1 << 20)' "$1" "$2" || { echo "ERROR: could not download $1" >&2; exit 1; }
     }
     index="$WORK/published-Packages"
-    fetch "$WILDOS_PACKAGES_FROM/dists/stable/main/binary-amd64/Packages" "$index"
+    fetch "$PRISMOS_PACKAGES_FROM/dists/stable/main/binary-amd64/Packages" "$index"
     published_srcs=
     for pkg in "$WORK"/pkgsrc/*/; do
         [ -e "$pkg/NOT-READY" ] && continue
@@ -195,7 +196,7 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         for entry in "${files[@]}"; do
             file=${entry% *}
             sum=${entry#* }
-            fetch "$WILDOS_PACKAGES_FROM/$file" "$WORK/repo/$(basename "$file")"
+            fetch "$PRISMOS_PACKAGES_FROM/$file" "$WORK/repo/$(basename "$file")"
             echo "$sum  $WORK/repo/$(basename "$file")" | sha256sum -c --quiet \
                 || { echo "ERROR: $file does not match the repository's checksum" >&2; exit 1; }
         done
@@ -206,32 +207,32 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
     for name in $published_srcs; do touch "$WORK/pkgsrc/$name/PUBLISHED"; done
 fi
 
-if [ -n "${WILDOS_REVISION:-}" ]; then
+if [ -n "${PRISMOS_REVISION:-}" ]; then
     stamp=$(date -R)
     for changelog in "$WORK"/pkgsrc/*/debian/changelog; do
         # The release package already carries the revision consumed by Settings.
-        if [[ "$changelog" == */wildos-base/debian/changelog ]]; then
-            grep -Fq "+r$WILDOS_REVISION)" <(head -1 "$changelog") || {
-                echo "Prepare Prism release notes matching WILDOS_REVISION first" >&2
+        if [[ "$changelog" == */prismos-base/debian/changelog ]]; then
+            grep -Fq "+r$PRISMOS_REVISION)" <(head -1 "$changelog") || {
+                echo "Prepare Prism release notes matching PRISMOS_REVISION first" >&2
                 exit 1
             }
             continue
         fi
-        sed -i -e "1s/(\([^)]*\))/(\1+r$WILDOS_REVISION)/" \
+        sed -i -e "1s/(\([^)]*\))/(\1+r$PRISMOS_REVISION)/" \
             -e "0,/^ -- /s/^\( -- .*>\)  .*/\1  $stamp/" "$changelog"
     done
 fi
-# wildos-shell's KWin effects load only into the exact KWin they were built
+# prismos-shell's KWin effects load only into the exact KWin they were built
 # against, and the builder image keeps the KWin it was made with. So KWin
 # is brought up to Debian's current version first: otherwise a Debian KWin
-# update left wildos-shell depending on the old one, which held KWin back on
+# update left prismos-shell depending on the old one, which held KWin back on
 # every PC and stopped the image from installing.
-if [ ! -e "$WORK/pkgsrc/wildos-shell/PUBLISHED" ]; then
+if [ ! -e "$WORK/pkgsrc/prismos-shell/PUBLISHED" ]; then
     apt-get update -qq
     kwin_bins=$(dpkg-query -W -f='${binary:Package} ${source:Package}\n' | awk '$2 == "kwin" { print $1 }')
     # shellcheck disable=SC2086
     [ -z "$kwin_bins" ] || DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --only-upgrade $kwin_bins >/dev/null
-    log "KWin for wildos-shell: $(dpkg-query -W -f='${Version}' libkwin6 2>/dev/null)"
+    log "KWin for prismos-shell: $(dpkg-query -W -f='${Version}' libkwin6 2>/dev/null)"
 fi
 if [ "$INCREMENTAL" = 1 ]; then
     inc_build_packages
@@ -250,7 +251,7 @@ else
     for pkg in "$WORK"/pkgsrc/*/; do
         [ -e "$pkg/NOT-READY" ] && continue
         [ -e "$pkg/PUBLISHED" ] && continue
-        if [ -n "${WILDOS_ONLY+set}" ] && [[ " $WILDOS_ONLY " != *" $(basename "$pkg") "* ]]; then continue; fi
+        if [ -n "${PRISMOS_ONLY+set}" ] && [[ " $PRISMOS_ONLY " != *" $(basename "$pkg") "* ]]; then continue; fi
         todo=$((todo + 1))
     done
     if [ "$todo" -gt 0 ] && [ "$todo" -lt "$max_jobs" ]; then max_jobs=$todo; fi
@@ -262,11 +263,11 @@ else
     for pkg in "$WORK"/pkgsrc/*/; do
         # Work in progress is kept out of the image until it is ready.
         [ -e "$pkg/NOT-READY" ] && continue
-        # Already in the image as published (WILDOS_PACKAGES_FROM).
+        # Already in the image as published (PRISMOS_PACKAGES_FROM).
         [ -e "$pkg/PUBLISHED" ] && continue
-        # WILDOS_ONLY, when set, names the packages to build (an update that
+        # PRISMOS_ONLY, when set, names the packages to build (an update that
         # reuses the rest as published).
-        if [ -n "${WILDOS_ONLY+set}" ] && [[ " $WILDOS_ONLY " != *" $(basename "$pkg") "* ]]; then
+        if [ -n "${PRISMOS_ONLY+set}" ] && [[ " $PRISMOS_ONLY " != *" $(basename "$pkg") "* ]]; then
             continue
         fi
         if [ "$running" -ge "$max_jobs" ]; then
@@ -297,9 +298,9 @@ done
 # core layer depends on. The two share no files: the conflict dates from
 # console-common's old init script loading keymaps while the boot splash held
 # the console, and systemd systems no longer run that script. Republish
-# plymouth with only that line removed and a +wildos1 version so apt prefers
+# plymouth with only that line removed and a +prismos1 version so apt prefers
 # it. When Debian updates plymouth, this picks up the new version on the next
-# build, and installed systems get it from the Wild OS update repository.
+# build, and installed systems get it from the Prism OS update repository.
 (
     cd "$WORK"
     # The builder image drops its package lists to stay small.
@@ -309,7 +310,7 @@ done
     rm -rf plymouth-repack && dpkg-deb -R "$deb" plymouth-repack
     control=plymouth-repack/DEBIAN/control
     sed -i '/^Conflicts: console-common$/d' "$control"
-    sed -i 's/^Version: \(.*\)$/Version: \1+wildos1/' "$control"
+    sed -i 's/^Version: \(.*\)$/Version: \1+prismos1/' "$control"
     if grep -q "console-common" "$control"; then
         echo "ERROR: plymouth's control file changed shape; update the repack" >&2
         exit 1
@@ -317,33 +318,33 @@ done
     dpkg-deb -b plymouth-repack "$WORK/repo/" >/dev/null
     rm -rf plymouth-repack "$deb"
     # plymouth-label holds the boot splash's text plugins and wants exactly
-    # Debian's plymouth version, so it needs the same +wildos1. Without it
+    # Debian's plymouth version, so it needs the same +prismos1. Without it
     # the start-up screen has no way to draw text and shows boxes instead.
     apt-get download -qq plymouth-label
     deb=$(ls plymouth-label_*.deb)
     rm -rf label-repack && dpkg-deb -R "$deb" label-repack
     control=label-repack/DEBIAN/control
-    sed -i 's/^Version: \(.*\)$/Version: \1+wildos1/' "$control"
-    sed -i 's/plymouth (= \([^)]*\))/plymouth (= \1+wildos1)/' "$control"
-    if ! grep -q "plymouth (= .*+wildos1)" "$control"; then
+    sed -i 's/^Version: \(.*\)$/Version: \1+prismos1/' "$control"
+    sed -i 's/plymouth (= \([^)]*\))/plymouth (= \1+prismos1)/' "$control"
+    if ! grep -q "plymouth (= .*+prismos1)" "$control"; then
         echo "ERROR: plymouth-label's control file changed shape; update the repack" >&2
         exit 1
     fi
     dpkg-deb -b label-repack "$WORK/repo/" >/dev/null
     rm -rf label-repack "$deb"
 )
-# Calamares with Wild OS's patches from build/patches/calamares, versioned
-# +wildos1 so apt prefers it. Building Calamares takes several minutes, so
+# Calamares with Prism OS's patches from build/patches/calamares, versioned
+# +prismos1 so apt prefers it. Building Calamares takes several minutes, so
 # the result is kept in the cache and rebuilt only when Debian's version or
 # the patches change.
 (
     cd "$WORK"
     version=$(apt-cache policy calamares | sed -n 's/^  Candidate: //p')
     stamp=$(cat "$SRC"/build/patches/calamares/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/calamares/$version$(wildos_suffix calamares)-$stamp"
+    cached="$REBUILDS/calamares/$version$(prismos_suffix calamares)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched Calamares $version"
-        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/prismos-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq calamares >/dev/null
         rm -rf calamares-src && mkdir calamares-src && cd calamares-src
@@ -359,23 +360,23 @@ done
             basename "$patch" >> debian/patches/series
         done
         {
-            printf 'calamares (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix calamares)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/calamares" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'calamares (%s%s) %s; urgency=medium\n\n' "$version" "$(prismos_suffix calamares)" "$SUITE"
+            printf '  * Prism OS patches: %s\n\n' "$(cd "$SRC/build/patches/calamares" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Prism OS Developers <updates@sysvoid.com>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
         DEB_BUILD_OPTIONS="nocheck parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
         fill="$cached.part.$BASHPID"
         rm -rf "$fill" && mkdir -p "$fill"
-        cp ../calamares_*+wildos*_*.deb "$fill/"
+        cp ../calamares_*+prismos*_*.deb "$fill/"
         cd "$WORK" && rm -rf calamares-src
         # Another build may have made the same one meanwhile; either copy is good.
         mv -T "$fill" "$cached" 2>/dev/null || rm -rf "$fill"
     fi
     cp "$cached"/*.deb "$WORK/repo/"
 )
-# Kvantum, the engine that draws Qt and KDE apps with the WildOS theme, with
+# Kvantum, the engine that draws Qt and KDE apps with the PrismOS theme, with
 # the patches from build/patches/kvantum (solid primary buttons, rounded
 # menus with tight padding, the accent from Settings). Cached like Calamares.
 (
@@ -386,10 +387,10 @@ done
         version=$(apt-cache policy qt-style-kvantum | sed -n 's/^  Candidate: //p')
     fi
     stamp=$(cat "$SRC"/build/patches/kvantum/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/kvantum/$version$(wildos_suffix kvantum)-$stamp"
+    cached="$REBUILDS/kvantum/$version$(prismos_suffix kvantum)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched Kvantum $version"
-        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/prismos-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "qt-style-kvantum=$version" >/dev/null
         rm -rf kvantum-src && mkdir kvantum-src && cd kvantum-src
@@ -401,16 +402,16 @@ done
             basename "$patch" >> debian/patches/series
         done
         {
-            printf 'kvantum (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix kvantum)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/kvantum" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'kvantum (%s%s) %s; urgency=medium\n\n' "$version" "$(prismos_suffix kvantum)" "$SUITE"
+            printf '  * Prism OS patches: %s\n\n' "$(cd "$SRC/build/patches/kvantum" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Prism OS Developers <updates@sysvoid.com>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
         DEB_BUILD_OPTIONS="nocheck parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
         fill="$cached.part.$BASHPID"
         rm -rf "$fill" && mkdir -p "$fill"
-        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        cp ../*+prismos[0-9]*_*.deb "$fill/"
         rm -f "$fill"/*dbgsym*
         cd "$WORK" && rm -rf kvantum-src
         # Another build may have made the same one meanwhile; either copy is good.
@@ -430,7 +431,7 @@ done
     dsc_sha256=7b5c4e0c7d538ca3369ad20395e94206da52d98cd4a770317465705fc0d95870
     version=0.8.4+dfsg-1
     stamp=$(cat "$SRC"/build/patches/mangohud/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/mangohud/$version$(wildos_suffix mangohud)-$stamp"
+    cached="$REBUILDS/mangohud/$version$(prismos_suffix mangohud)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched MangoHud $version"
         rm -rf mangohud-src && mkdir mangohud-src && cd mangohud-src
@@ -456,10 +457,10 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
             basename "$patch" >> debian/patches/series
         done
         {
-            printf 'mangohud (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix mangohud)" "$SUITE"
+            printf 'mangohud (%s%s) %s; urgency=medium\n\n' "$version" "$(prismos_suffix mangohud)" "$SUITE"
             printf '  * Debian %s rebuilt for %s.\n' "$version" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/mangohud" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf '  * Prism OS patches: %s\n\n' "$(cd "$SRC/build/patches/mangohud" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Prism OS Developers <updates@sysvoid.com>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
@@ -481,14 +482,14 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         dpkg --remove-architecture i386
         fill="$cached.part.$BASHPID"
         rm -rf "$fill" && mkdir -p "$fill"
-        cp ../mangohud_*+wildos[0-9]*_amd64.deb ../mangohud_*+wildos[0-9]*_i386.deb "$fill/"
+        cp ../mangohud_*+prismos[0-9]*_amd64.deb ../mangohud_*+prismos[0-9]*_i386.deb "$fill/"
         cd "$WORK" && rm -rf mangohud-src
         # Another build may have made the same one meanwhile; either copy is good.
         mv -T "$fill" "$cached" 2>/dev/null || rm -rf "$fill"
     fi
     cp "$cached"/*.deb "$WORK/repo/"
 )
-# QTermWidget, the terminal inside Wild OS Terminal, with the patches from
+# QTermWidget, the terminal inside Prism OS Terminal, with the patches from
 # build/patches/qtermwidget (the cursor follows a word an input method such
 # as Vietnamese Telex is still composing). Cached like Calamares.
 (
@@ -499,10 +500,10 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         version=$(apt-cache policy libqtermwidget6-2 | sed -n 's/^  Candidate: //p')
     fi
     stamp=$(cat "$SRC"/build/patches/qtermwidget/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/qtermwidget/$version$(wildos_suffix qtermwidget)-$stamp"
+    cached="$REBUILDS/qtermwidget/$version$(prismos_suffix qtermwidget)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched QTermWidget $version"
-        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/prismos-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "qtermwidget=$version" >/dev/null
         rm -rf qtermwidget-src && mkdir qtermwidget-src && cd qtermwidget-src
@@ -514,16 +515,16 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
             basename "$patch" >> debian/patches/series
         done
         {
-            printf 'qtermwidget (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix qtermwidget)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/qtermwidget" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'qtermwidget (%s%s) %s; urgency=medium\n\n' "$version" "$(prismos_suffix qtermwidget)" "$SUITE"
+            printf '  * Prism OS patches: %s\n\n' "$(cd "$SRC/build/patches/qtermwidget" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Prism OS Developers <updates@sysvoid.com>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
         DEB_BUILD_OPTIONS="nocheck parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
         fill="$cached.part.$BASHPID"
         rm -rf "$fill" && mkdir -p "$fill"
-        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        cp ../*+prismos[0-9]*_*.deb "$fill/"
         rm -f "$fill"/*dbgsym*
         cd "$WORK" && rm -rf qtermwidget-src
         # Another build may have made the same one meanwhile; either copy is good.
@@ -532,9 +533,9 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
     cp "$cached"/*.deb "$WORK/repo/"
 )
 # KIO, the file library every KDE app copies and moves files with, with the
-# patches from build/patches/kio: a name clash asks in the Wild OS clash
-# dialog (wildos-portal) instead of KIO's own. All of KIO's packages are
-# republished +wildos1, since they require each other's exact version.
+# patches from build/patches/kio: a name clash asks in the Prism OS clash
+# dialog (prismos-portal) instead of KIO's own. All of KIO's packages are
+# republished +prismos1, since they require each other's exact version.
 # Cached like Calamares.
 (
     cd "$WORK"
@@ -544,10 +545,10 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         version=$(apt-cache policy libkf6kiocore6 | sed -n 's/^  Candidate: //p')
     fi
     stamp=$(cat "$SRC"/build/patches/kio/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/kio/$version$(wildos_suffix kio)-$stamp"
+    cached="$REBUILDS/kio/$version$(prismos_suffix kio)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched KIO $version"
-        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/prismos-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "kf6-kio=$version" >/dev/null
         rm -rf kio-src && mkdir kio-src && cd kio-src
@@ -559,16 +560,16 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
             basename "$patch" >> debian/patches/series
         done
         {
-            printf 'kf6-kio (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix kio)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/kio" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'kf6-kio (%s%s) %s; urgency=medium\n\n' "$version" "$(prismos_suffix kio)" "$SUITE"
+            printf '  * Prism OS patches: %s\n\n' "$(cd "$SRC/build/patches/kio" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Prism OS Developers <updates@sysvoid.com>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
         DEB_BUILD_OPTIONS="nocheck nodoc parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
         fill="$cached.part.$BASHPID"
         rm -rf "$fill" && mkdir -p "$fill"
-        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        cp ../*+prismos[0-9]*_*.deb "$fill/"
         rm -f "$fill"/*dbgsym*
         cd "$WORK" && rm -rf kio-src
         # Another build may have made the same one meanwhile; either copy is good.
@@ -578,7 +579,7 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
 )
 # Plasma's workspace, with the patches from build/patches/plasma-workspace:
 # notification pictures that Flatpak apps save in their own /tmp are found.
-# All of its packages are republished +wildosN, since they require each
+# All of its packages are republished +prismosN, since they require each
 # other's exact version. Cached like Calamares.
 (
     cd "$WORK"
@@ -588,10 +589,10 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         version=$(apt-cache policy plasma-workspace | sed -n 's/^  Candidate: //p')
     fi
     stamp=$(cat "$SRC"/build/patches/plasma-workspace/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/plasma-workspace/$version$(wildos_suffix plasma-workspace)-$stamp"
+    cached="$REBUILDS/plasma-workspace/$version$(prismos_suffix plasma-workspace)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched Plasma workspace $version"
-        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/prismos-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "plasma-workspace=$version" >/dev/null
         rm -rf plasma-workspace-src && mkdir plasma-workspace-src && cd plasma-workspace-src
@@ -603,16 +604,16 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
             basename "$patch" >> debian/patches/series
         done
         {
-            printf 'plasma-workspace (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix plasma-workspace)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/plasma-workspace" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'plasma-workspace (%s%s) %s; urgency=medium\n\n' "$version" "$(prismos_suffix plasma-workspace)" "$SUITE"
+            printf '  * Prism OS patches: %s\n\n' "$(cd "$SRC/build/patches/plasma-workspace" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Prism OS Developers <updates@sysvoid.com>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
         DEB_BUILD_OPTIONS="nocheck nodoc parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
         fill="$cached.part.$BASHPID"
         rm -rf "$fill" && mkdir -p "$fill"
-        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        cp ../*+prismos[0-9]*_*.deb "$fill/"
         rm -f "$fill"/*dbgsym*
         cd "$WORK" && rm -rf plasma-workspace-src
         mv -T "$fill" "$cached" 2>/dev/null || rm -rf "$fill"
@@ -620,11 +621,11 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
     cp "$cached"/*.deb "$WORK/repo/"
 )
 # LibreOffice, which Write, Tables and Slides are, with the patches from
-# build/patches/libreoffice: the Wild OS ribbon, style cards, Tables' formula
+# build/patches/libreoffice: the Prism OS ribbon, style cards, Tables' formula
 # bar, sheet tabs and headings, the three apps' status bars, Slides' presenter
 # view, and no empty window while a document loads. The patched code is mostly in libmergedlo.so in libreoffice-core,
 # and every LibreOffice package built for the architecture requires that
-# exact version of it, so all of them are rebuilt +wildosN; the build-arch
+# exact version of it, so all of them are rebuilt +prismosN; the build-arch
 # half of Debian's build is enough for those (no help, no language packs).
 # libreoffice-writer and -calc also require their uiconfig package at
 # exactly the same version: those are architecture-independent, so Debian's
@@ -655,7 +656,7 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         version=$held
     fi
     stamp=$(cat "$SRC"/build/patches/libreoffice/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/libreoffice/$version$(wildos_suffix libreoffice)-$stamp"
+    cached="$REBUILDS/libreoffice/$version$(prismos_suffix libreoffice)-$stamp"
     if [ -n "$held" ]; then
         for pkg in libreoffice-common libreoffice-uiconfig-common; do
             if ! ls "$cached/${pkg}_${held#*:}_all.deb" >/dev/null 2>&1; then
@@ -666,8 +667,8 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
     fi
     if [ ! -d "$cached" ]; then
         log "Building patched LibreOffice $version"
-        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
-        echo "deb-src http://deb.debian.org/debian-security $SUITE-security main" >> /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/prismos-src.list
+        echo "deb-src http://deb.debian.org/debian-security $SUITE-security main" >> /etc/apt/sources.list.d/prismos-src.list
         apt-get update -qq
         profiles="nocheck nodoc noinsttest"
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq -P "${profiles// /,}" "libreoffice=$version" >/dev/null
@@ -679,14 +680,14 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
             basename "$patch" >> debian/patches/series
         done
         {
-            printf 'libreoffice (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix libreoffice)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/libreoffice" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'libreoffice (%s%s) %s; urgency=medium\n\n' "$version" "$(prismos_suffix libreoffice)" "$SUITE"
+            printf '  * Prism OS patches: %s\n\n' "$(cd "$SRC/build/patches/libreoffice" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Prism OS Developers <updates@sysvoid.com>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
         # On amd64 Debian compiles everything twice, first without a GUI for
-        # the -nogui packages; Wild OS ships none of those. LibreOffice keeps
+        # the -nogui packages; Prism OS ships none of those. LibreOffice keeps
         # a compiler cache of its own beside the shared one (its objects
         # alone would fill that and push out everything else's), so a patch
         # change recompiles only the files it touches rather than all of
@@ -714,7 +715,7 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
             fresh=$PWD
             comm -13 <(sort "$tree/source.md5") <(sort "$WORK/lo-src.md5") | sed 's/^[0-9a-f]*  //' > "$WORK/lo-changed"
             # The kept tree has every patch applied, so a patch that changed
-            # (Wild OS's or a new one of Debian's) would never be applied
+            # (Prism OS's or a new one of Debian's) would never be applied
             # again: the patches from the first one that differs on are
             # taken off first, from quilt's own copies of the files, and put
             # back once the new ones are in.
@@ -770,7 +771,7 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         # that stops half way is not taken for a finished one next time.
         part="$cached.part"
         rm -rf "$part" && mkdir -p "$part"
-        cp ../*+wildos[0-9]*_*.deb "$part/"
+        cp ../*+prismos[0-9]*_*.deb "$part/"
         rm -f "$part"/*dbgsym* "$part"/*-tests_* "$part"/*-smoketest-*
         built="$PWD/instdir/share/config/soffice.cfg"
         # The uiconfig packages the rebuilt ones require, republished at the
@@ -791,7 +792,7 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
                 done
             fi
             (cd repack && find usr -type f -exec md5sum {} + > DEBIAN/md5sums)
-            sed -i "s/^Version: .*/Version: $version$(wildos_suffix libreoffice)/" repack/DEBIAN/control
+            sed -i "s/^Version: .*/Version: $version$(prismos_suffix libreoffice)/" repack/DEBIAN/control
             dpkg-deb -b repack "$part/" >/dev/null
             rm -rf repack "$deb"
         done
@@ -805,10 +806,10 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
 # 533c family, which never writes a key or firmware to the sensor), and Elan
 # swipe readers asking for a swipe again when a calibration slips instead of
 # ending an enrolment, the validity driver for the Synaptics 06cb:009a
-# reader in ThinkPads (its data is in wildos-validity-data), and the egis0575
+# reader in ThinkPads (its data is in prismos-validity-data), and the egis0575
 # driver for the EgisTec EH575 swipe reader in Acer Swift 3 laptops. Every
 # other reader Debian's libfprint drives is unchanged. Its own test suite
-# runs once, when the rebuild is made. Republished +wildos1 like KIO, since
+# runs once, when the rebuild is made. Republished +prismos1 like KIO, since
 # its packages require each other's exact version. Cached like Calamares.
 (
     cd "$WORK"
@@ -818,10 +819,10 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         version=$(apt-cache policy libfprint-2-2 | sed -n 's/^  Candidate: //p')
     fi
     stamp=$( (cat "$SRC"/build/patches/libfprint/*.patch; cd "$SRC"/build/patches/libfprint/files && find . -type f | sort | xargs cat) | sha256sum | cut -c1-12)
-    cached="$REBUILDS/libfprint/$version$(wildos_suffix libfprint)-$stamp"
+    cached="$REBUILDS/libfprint/$version$(prismos_suffix libfprint)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched libfprint $version"
-        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/prismos-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "libfprint=$version" >/dev/null
         rm -rf libfprint-src && mkdir libfprint-src && cd libfprint-src
@@ -836,34 +837,34 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         cp -r "$SRC"/build/patches/libfprint/files/. .
         cat >> debian/copyright <<'COPYRIGHT'
 
-Added by Wild OS: libfprint/drivers/goodix53x5 and tests/test-goodix53x5-*,
+Added by Prism OS: libfprint/drivers/goodix53x5 and tests/test-goodix53x5-*,
 from https://github.com/seaweeduk/goodix53x5-libfprint pull request 334.
 Copyright © 2024-2026 goodix-fp-linux-dev contributors, under the same
 licence as the rest of libfprint (LGPL 2.1 or any later version).
 
-Added by Wild OS: libfprint/drivers/validity, tests/test-validity.c and
+Added by Prism OS: libfprint/drivers/validity, tests/test-validity.c and
 tests/validity, from https://gitlab.freedesktop.org/libfprint/libfprint
 merge request 626 (continuing merge request 579). Copyright © 2024-2026
 libfprint contributors, under the same licence as the rest of libfprint
 (LGPL 2.1 or any later version).
 
-Added by Wild OS: libfprint/drivers/egis0575.c, libfprint/drivers/egis0575.h
+Added by Prism OS: libfprint/drivers/egis0575.c, libfprint/drivers/egis0575.h
 and tests/egis0575, from https://gitlab.freedesktop.org/libfprint/libfprint
 merge request 695 (continuing merge requests 357 and 317). Copyright © 2021
 Animesh Sahu, © 2022 Nils Schötteler, © 2026 Aleksandr Zharov, under
 the same licence as the rest of libfprint (LGPL 2.1 or any later version).
 COPYRIGHT
         {
-            printf 'libfprint (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix libfprint)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/libfprint" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'libfprint (%s%s) %s; urgency=medium\n\n' "$version" "$(prismos_suffix libfprint)" "$SUITE"
+            printf '  * Prism OS patches: %s\n\n' "$(cd "$SRC/build/patches/libfprint" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Prism OS Developers <updates@sysvoid.com>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
         DEB_BUILD_OPTIONS="nodoc parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -B >/dev/null
         fill="$cached.part.$BASHPID"
         rm -rf "$fill" && mkdir -p "$fill"
-        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        cp ../*+prismos[0-9]*_*.deb "$fill/"
         rm -f "$fill"/*dbgsym* "$fill"/*-tests_*
         cd "$WORK" && rm -rf libfprint-src
         # Another build may have made the same one meanwhile; either copy is good.
@@ -876,7 +877,7 @@ COPYRIGHT
 # while the finger rests at the edge of the touchpad, as on Windows, and
 # four-finger holds that start quickly enough to tell a four-finger tap. Its
 # test suite needs input devices the builder doesn't give it, so it runs by
-# hand when the patch changes (nocheck here). Republished +wildos1 like KIO,
+# hand when the patch changes (nocheck here). Republished +prismos1 like KIO,
 # since its packages require each other's exact version. Cached like
 # Calamares.
 (
@@ -887,12 +888,12 @@ COPYRIGHT
         version=$(apt-cache policy libinput10 | sed -n 's/^  Candidate: //p')
     fi
     stamp=$(cat "$SRC"/build/patches/libinput/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/libinput/$version$(wildos_suffix libinput)-$stamp"
+    cached="$REBUILDS/libinput/$version$(prismos_suffix libinput)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched libinput $version"
         # libinput's updates reach Debian through the security archive
         # first, so its source is looked for there too.
-        printf 'deb-src http://deb.debian.org/debian %s main\ndeb-src http://deb.debian.org/debian-security %s-security main\n' "$SUITE" "$SUITE" > /etc/apt/sources.list.d/wildos-src.list
+        printf 'deb-src http://deb.debian.org/debian %s main\ndeb-src http://deb.debian.org/debian-security %s-security main\n' "$SUITE" "$SUITE" > /etc/apt/sources.list.d/prismos-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "libinput=$version" >/dev/null
         rm -rf libinput-src && mkdir libinput-src && cd libinput-src
@@ -905,23 +906,23 @@ COPYRIGHT
         done
         cat >> debian/copyright <<'COPYRIGHT'
 
-Added by Wild OS: src/evdev-mt-touchpad-edge-motion.c, based on the edge
+Added by Prism OS: src/evdev-mt-touchpad-edge-motion.c, based on the edge
 motion in https://github.com/qwertysd-cmd/my_libinput (branch edge-motion).
 Copyright © 2014-2015 QWERTYSD-CMD, © 2026 Wild OS Developers, under the
 same MIT licence as the rest of libinput.
 COPYRIGHT
         {
-            printf 'libinput (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix libinput)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/libinput" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'libinput (%s%s) %s; urgency=medium\n\n' "$version" "$(prismos_suffix libinput)" "$SUITE"
+            printf '  * Prism OS patches: %s\n\n' "$(cd "$SRC/build/patches/libinput" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Prism OS Developers <updates@sysvoid.com>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
-        # noudeb: the installer's udeb is no use to Wild OS.
+        # noudeb: the installer's udeb is no use to Prism OS.
         DEB_BUILD_PROFILES=noudeb DEB_BUILD_OPTIONS="nocheck parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
         fill="$cached.part.$BASHPID"
         rm -rf "$fill" && mkdir -p "$fill"
-        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        cp ../*+prismos[0-9]*_*.deb "$fill/"
         rm -f "$fill"/*dbgsym*
         cd "$WORK" && rm -rf libinput-src
         # Another build may have made the same one meanwhile; either copy is good.
@@ -929,17 +930,17 @@ COPYRIGHT
     fi
     cp "$cached"/*.deb "$WORK/repo/"
 )
-# FreeRDP, which Windows mode's own client (wildos-rdp) is built on, from
+# FreeRDP, which Windows mode's own client (prismos-rdp) is built on, from
 # trixie-backports with the patches from build/patches/freerdp3: the shared
 # drive (Z:) hides Linux-only files from Windows and refuses the named
 # streams that became stray files. dpkg-source only applies the appended
 # patches when the first of them applies, so a patch upstream has taken in
 # must be removed, or every one after it is silently left out.
-# Republished +wildosN like KIO, since its packages require each other's
+# Republished +prismosN like KIO, since its packages require each other's
 # exact version. Cached like Calamares.
 (
     cd "$WORK"
-    grep -rqs "$SUITE-backports" /etc/apt/sources.list /etc/apt/sources.list.d/ || echo "deb http://deb.debian.org/debian $SUITE-backports main" > /etc/apt/sources.list.d/wildos-backports.list
+    grep -rqs "$SUITE-backports" /etc/apt/sources.list /etc/apt/sources.list.d/ || echo "deb http://deb.debian.org/debian $SUITE-backports main" > /etc/apt/sources.list.d/prismos-backports.list
     version=$(apt-cache madison libwinpr3-3 | awk -v s="$SUITE-backports" '$0 ~ s && /Packages/ {print $3; exit}')
     if [ -z "$version" ]; then
         apt-get update -qq
@@ -947,10 +948,10 @@ COPYRIGHT
     fi
     [ -n "$version" ] || { echo "no FreeRDP in $SUITE-backports" >&2; exit 1; }
     stamp=$(cat "$SRC"/build/patches/freerdp3/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/freerdp3/$version$(wildos_suffix freerdp3)-$stamp"
+    cached="$REBUILDS/freerdp3/$version$(prismos_suffix freerdp3)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched FreeRDP $version"
-        echo "deb-src http://deb.debian.org/debian $SUITE-backports main" > /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE-backports main" > /etc/apt/sources.list.d/prismos-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq -t "$SUITE-backports" "freerdp3=$version" >/dev/null
         rm -rf freerdp3-src && mkdir freerdp3-src && cd freerdp3-src
@@ -962,16 +963,16 @@ COPYRIGHT
             basename "$patch" >> debian/patches/series
         done
         {
-            printf 'freerdp3 (%s%s) %s-backports; urgency=medium\n\n' "$version" "$(wildos_suffix freerdp3)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/freerdp3" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'freerdp3 (%s%s) %s-backports; urgency=medium\n\n' "$version" "$(prismos_suffix freerdp3)" "$SUITE"
+            printf '  * Prism OS patches: %s\n\n' "$(cd "$SRC/build/patches/freerdp3" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Prism OS Developers <updates@sysvoid.com>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
         DEB_BUILD_OPTIONS="nocheck nodoc parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
         fill="$cached.part.$BASHPID"
         rm -rf "$fill" && mkdir -p "$fill"
-        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        cp ../*+prismos[0-9]*_*.deb "$fill/"
         rm -f "$fill"/*dbgsym*
         cd "$WORK" && rm -rf freerdp3-src
         mv -T "$fill" "$cached" 2>/dev/null || rm -rf "$fill"
@@ -989,7 +990,7 @@ COPYRIGHT
     read -r tag url sum < <(grep -v '^#' "$SRC/build/patches/fcitx5-lotus/source")
     version=${tag#v}-1
     stamp=$(cat "$SRC"/build/patches/fcitx5-lotus/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/fcitx5-lotus/$version$(wildos_suffix fcitx5-lotus)-$stamp"
+    cached="$REBUILDS/fcitx5-lotus/$version$(prismos_suffix fcitx5-lotus)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building Lotus $version"
         rm -rf lotus-src && mkdir lotus-src && cd lotus-src
@@ -1005,16 +1006,16 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         cp -r packaging/debian debian
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq ./ >/dev/null
         {
-            printf '%s (%s%s) %s; urgency=medium\n\n' "$package" "$version" "$(wildos_suffix fcitx5-lotus)" "$SUITE"
-            printf '  * Wild OS build of upstream %s, patches: %s\n\n' "$tag" "$(cd "$SRC/build/patches/fcitx5-lotus" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf '%s (%s%s) %s; urgency=medium\n\n' "$package" "$version" "$(prismos_suffix fcitx5-lotus)" "$SUITE"
+            printf '  * Prism OS build of upstream %s, patches: %s\n\n' "$tag" "$(cd "$SRC/build/patches/fcitx5-lotus" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Prism OS Developers <updates@sysvoid.com>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
         DEB_BUILD_OPTIONS="nodoc parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
         fill="$cached.part.$BASHPID"
         rm -rf "$fill" && mkdir -p "$fill"
-        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        cp ../*+prismos[0-9]*_*.deb "$fill/"
         rm -f "$fill"/*dbgsym*
         cd "$WORK" && rm -rf lotus-src
         mv -T "$fill" "$cached" 2>/dev/null || rm -rf "$fill"
@@ -1034,7 +1035,7 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
     dir="$SRC/build/patches/fcitx5-openbangla"
     version=$(awk '$1 == "openbangla" { print $2 }' "$dir/source")-1
     stamp=$(find "$dir" -type f | sort | xargs cat | sha256sum | cut -c1-12)
-    cached="$REBUILDS/fcitx5-openbangla/$version$(wildos_suffix fcitx5-openbangla)-$stamp"
+    cached="$REBUILDS/fcitx5-openbangla/$version$(prismos_suffix fcitx5-openbangla)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building OpenBangla $version"
         rm -rf openbangla-src && mkdir openbangla-src && cd openbangla-src
@@ -1057,11 +1058,11 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         {
             printf '%s (%s%s) %s; urgency=medium
 
-' "$package" "$version" "$(wildos_suffix fcitx5-openbangla)" "$SUITE"
-            printf '  * Wild OS build of OpenBangla Keyboard %s.
+' "$package" "$version" "$(prismos_suffix fcitx5-openbangla)" "$SUITE"
+            printf '  * Prism OS build of OpenBangla Keyboard %s.
 
 ' "$version"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s
+            printf ' -- Prism OS Developers <updates@sysvoid.com>  %s
 
 ' "$(date -R)"
             cat debian/changelog
@@ -1070,7 +1071,7 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         DEB_BUILD_OPTIONS="nocheck nodoc parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
         fill="$cached.part.$BASHPID"
         rm -rf "$fill" && mkdir -p "$fill"
-        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        cp ../*+prismos[0-9]*_*.deb "$fill/"
         rm -f "$fill"/*dbgsym*
         cd "$WORK" && rm -rf openbangla-src
         mv -T "$fill" "$cached" 2>/dev/null || rm -rf "$fill"
@@ -1079,7 +1080,7 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
 )
 # KXmlGui, the main window framework of KDE's apps, with the patch from
 # build/patches/kxmlgui: windows with a hamburger menu start without their
-# menu bar, so every app has a slim header. Republished +wildos1 like KIO.
+# menu bar, so every app has a slim header. Republished +prismos1 like KIO.
 (
     cd "$WORK"
     version=$(apt-cache policy libkf6xmlgui6 | sed -n 's/^  Candidate: //p')
@@ -1088,10 +1089,10 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         version=$(apt-cache policy libkf6xmlgui6 | sed -n 's/^  Candidate: //p')
     fi
     stamp=$(cat "$SRC"/build/patches/kxmlgui/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/kxmlgui/$version$(wildos_suffix kxmlgui)-$stamp"
+    cached="$REBUILDS/kxmlgui/$version$(prismos_suffix kxmlgui)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched KXmlGui $version"
-        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/prismos-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "kf6-kxmlgui=$version" >/dev/null
         rm -rf kxmlgui-src && mkdir kxmlgui-src && cd kxmlgui-src
@@ -1103,16 +1104,16 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
             basename "$patch" >> debian/patches/series
         done
         {
-            printf 'kf6-kxmlgui (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix kxmlgui)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/kxmlgui" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'kf6-kxmlgui (%s%s) %s; urgency=medium\n\n' "$version" "$(prismos_suffix kxmlgui)" "$SUITE"
+            printf '  * Prism OS patches: %s\n\n' "$(cd "$SRC/build/patches/kxmlgui" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Prism OS Developers <updates@sysvoid.com>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
         DEB_BUILD_OPTIONS="nocheck nodoc parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
         fill="$cached.part.$BASHPID"
         rm -rf "$fill" && mkdir -p "$fill"
-        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        cp ../*+prismos[0-9]*_*.deb "$fill/"
         rm -f "$fill"/*dbgsym*
         cd "$WORK" && rm -rf kxmlgui-src
         # Another build may have made the same one meanwhile; either copy is good.
@@ -1123,7 +1124,7 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
 # KWallet with the patch from build/patches/kwallet: kwalletd can change the
 # key a wallet opens with when the account's password changes, without its
 # own dialog, so Settings keeps the wallet opening at sign-in after a
-# password change. Republished +wildos1 like KIO, since its packages require
+# password change. Republished +prismos1 like KIO, since its packages require
 # each other's exact version.
 (
     cd "$WORK"
@@ -1133,10 +1134,10 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         version=$(apt-cache policy kwallet6 | sed -n 's/^  Candidate: //p')
     fi
     stamp=$(cat "$SRC"/build/patches/kwallet/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/kwallet/$version$(wildos_suffix kwallet)-$stamp"
+    cached="$REBUILDS/kwallet/$version$(prismos_suffix kwallet)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched KWallet $version"
-        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/prismos-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "kf6-kwallet=$version" >/dev/null
         rm -rf kwallet-src && mkdir kwallet-src && cd kwallet-src
@@ -1148,16 +1149,16 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
             basename "$patch" >> debian/patches/series
         done
         {
-            printf 'kf6-kwallet (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix kwallet)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/kwallet" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'kf6-kwallet (%s%s) %s; urgency=medium\n\n' "$version" "$(prismos_suffix kwallet)" "$SUITE"
+            printf '  * Prism OS patches: %s\n\n' "$(cd "$SRC/build/patches/kwallet" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Prism OS Developers <updates@sysvoid.com>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
         DEB_BUILD_OPTIONS="nocheck nodoc parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
         fill="$cached.part.$BASHPID"
         rm -rf "$fill" && mkdir -p "$fill"
-        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        cp ../*+prismos[0-9]*_*.deb "$fill/"
         rm -f "$fill"/*dbgsym*
         cd "$WORK" && rm -rf kwallet-src
         # Another build may have made the same one meanwhile; either copy is good.
@@ -1178,10 +1179,10 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         version=$(apt-cache policy sddm | sed -n 's/^  Candidate: //p')
     fi
     stamp=$(cat "$SRC"/build/patches/sddm/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/sddm/$version$(wildos_suffix sddm)-$stamp"
+    cached="$REBUILDS/sddm/$version$(prismos_suffix sddm)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched SDDM $version"
-        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/prismos-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "sddm=$version" >/dev/null
         rm -rf sddm-src && mkdir sddm-src && cd sddm-src
@@ -1195,12 +1196,12 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         {
             printf 'sddm (%s%s) %s; urgency=medium
 
-' "$version" "$(wildos_suffix sddm)" "$SUITE"
-            printf '  * Wild OS patches: %s
+' "$version" "$(prismos_suffix sddm)" "$SUITE"
+            printf '  * Prism OS patches: %s
 
 ' "$(cd "$SRC/build/patches/sddm" && ls *.patch | tr '
 ' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s
+            printf ' -- Prism OS Developers <updates@sysvoid.com>  %s
 
 ' "$(date -R)"
             cat debian/changelog
@@ -1209,7 +1210,7 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         DEB_BUILD_OPTIONS="nocheck nodoc parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
         fill="$cached.part.$BASHPID"
         rm -rf "$fill" && mkdir -p "$fill"
-        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        cp ../*+prismos[0-9]*_*.deb "$fill/"
         rm -f "$fill"/*dbgsym*
         cd "$WORK" && rm -rf sddm-src
         # Another build may have made the same one meanwhile; either copy is good.
@@ -1229,10 +1230,10 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         version=$(apt-cache policy kactivitymanagerd | sed -n 's/^  Candidate: //p')
     fi
     stamp=$(cat "$SRC"/build/patches/kactivitymanagerd/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/kactivitymanagerd/$version$(wildos_suffix kactivitymanagerd)-$stamp"
+    cached="$REBUILDS/kactivitymanagerd/$version$(prismos_suffix kactivitymanagerd)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched kactivitymanagerd $version"
-        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/prismos-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "kactivitymanagerd=$version" >/dev/null
         rm -rf kactivitymanagerd-src && mkdir kactivitymanagerd-src && cd kactivitymanagerd-src
@@ -1244,16 +1245,16 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
             basename "$patch" >> debian/patches/series
         done
         {
-            printf 'kactivitymanagerd (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix kactivitymanagerd)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/kactivitymanagerd" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'kactivitymanagerd (%s%s) %s; urgency=medium\n\n' "$version" "$(prismos_suffix kactivitymanagerd)" "$SUITE"
+            printf '  * Prism OS patches: %s\n\n' "$(cd "$SRC/build/patches/kactivitymanagerd" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Prism OS Developers <updates@sysvoid.com>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
         DEB_BUILD_OPTIONS="nocheck nodoc parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
         fill="$cached.part.$BASHPID"
         rm -rf "$fill" && mkdir -p "$fill"
-        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        cp ../*+prismos[0-9]*_*.deb "$fill/"
         rm -f "$fill"/*dbgsym*
         cd "$WORK" && rm -rf kactivitymanagerd-src
         # Another build may have made the same one meanwhile; either copy is good.
@@ -1273,10 +1274,10 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         version=$(apt-cache policy libksysguard-bin | sed -n 's/^  Candidate: //p')
     fi
     stamp=$(cat "$SRC"/build/patches/libksysguard/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/libksysguard/$version$(wildos_suffix libksysguard)-$stamp"
+    cached="$REBUILDS/libksysguard/$version$(prismos_suffix libksysguard)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched libksysguard $version"
-        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/prismos-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "libksysguard=$version" >/dev/null
         rm -rf libksysguard-src && mkdir libksysguard-src && cd libksysguard-src
@@ -1288,16 +1289,16 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
             basename "$patch" >> debian/patches/series
         done
         {
-            printf 'libksysguard (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix libksysguard)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/libksysguard" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'libksysguard (%s%s) %s; urgency=medium\n\n' "$version" "$(prismos_suffix libksysguard)" "$SUITE"
+            printf '  * Prism OS patches: %s\n\n' "$(cd "$SRC/build/patches/libksysguard" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Prism OS Developers <updates@sysvoid.com>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
         DEB_BUILD_OPTIONS="nocheck nodoc parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
         fill="$cached.part.$BASHPID"
         rm -rf "$fill" && mkdir -p "$fill"
-        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        cp ../*+prismos[0-9]*_*.deb "$fill/"
         rm -f "$fill"/*dbgsym*
         cd "$WORK" && rm -rf libksysguard-src
         # Another build may have made the same one meanwhile; either copy is good.
@@ -1317,10 +1318,10 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         version=$(apt-cache policy libkpipewirerecord6 | sed -n 's/^  Candidate: //p')
     fi
     stamp=$(cat "$SRC"/build/patches/kpipewire/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/kpipewire/$version$(wildos_suffix kpipewire)-$stamp"
+    cached="$REBUILDS/kpipewire/$version$(prismos_suffix kpipewire)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched KPipeWire $version"
-        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/prismos-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "kpipewire=$version" >/dev/null
         rm -rf kpipewire-src && mkdir kpipewire-src && cd kpipewire-src
@@ -1332,16 +1333,16 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
             basename "$patch" >> debian/patches/series
         done
         {
-            printf 'kpipewire (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix kpipewire)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/kpipewire" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'kpipewire (%s%s) %s; urgency=medium\n\n' "$version" "$(prismos_suffix kpipewire)" "$SUITE"
+            printf '  * Prism OS patches: %s\n\n' "$(cd "$SRC/build/patches/kpipewire" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Prism OS Developers <updates@sysvoid.com>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
         DEB_BUILD_OPTIONS="nocheck nodoc parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
         fill="$cached.part.$BASHPID"
         rm -rf "$fill" && mkdir -p "$fill"
-        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        cp ../*+prismos[0-9]*_*.deb "$fill/"
         rm -f "$fill"/*dbgsym*
         cd "$WORK" && rm -rf kpipewire-src
         # Another build may have made the same one meanwhile; either copy is good.
@@ -1361,10 +1362,10 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         version=$(apt-cache policy libqt6waylandclient6 | sed -n 's/^  Candidate: //p')
     fi
     stamp=$(cat "$SRC"/build/patches/qt6-wayland/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/qt6-wayland/$version$(wildos_suffix qt6-wayland)-$stamp"
+    cached="$REBUILDS/qt6-wayland/$version$(prismos_suffix qt6-wayland)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched Qt Wayland $version"
-        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/prismos-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "qt6-wayland=$version" >/dev/null
         rm -rf qt6-wayland-src && mkdir qt6-wayland-src && cd qt6-wayland-src
@@ -1376,16 +1377,16 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
             basename "$patch" >> debian/patches/series
         done
         {
-            printf 'qt6-wayland (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix qt6-wayland)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/qt6-wayland" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'qt6-wayland (%s%s) %s; urgency=medium\n\n' "$version" "$(prismos_suffix qt6-wayland)" "$SUITE"
+            printf '  * Prism OS patches: %s\n\n' "$(cd "$SRC/build/patches/qt6-wayland" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Prism OS Developers <updates@sysvoid.com>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
         DEB_BUILD_OPTIONS="nocheck nodoc parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
         fill="$cached.part.$BASHPID"
         rm -rf "$fill" && mkdir -p "$fill"
-        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        cp ../*+prismos[0-9]*_*.deb "$fill/"
         rm -f "$fill"/*dbgsym*
         cd "$WORK" && rm -rf qt6-wayland-src
         # Another build may have made the same one meanwhile; either copy is good.
@@ -1397,7 +1398,7 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
 # HTTP/2 redirect that failed left its stream active after the reply was
 # freed, and data still arriving crashed the app (#296, Mail in the
 # background fetching a sender's logo). And the print dialog of a KDE app
-# that hands it a preview widget is laid out as Wild OS's own, with a live
+# that hands it a preview widget is laid out as Prism OS's own, with a live
 # preview of the pages (#308).
 (
     cd "$WORK"
@@ -1407,10 +1408,10 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         version=$(apt-cache policy libqt6core6t64 | sed -n 's/^  Candidate: //p')
     fi
     stamp=$(cat "$SRC"/build/patches/qt6-base/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/qt6-base/$version$(wildos_suffix qt6-base)-$stamp"
+    cached="$REBUILDS/qt6-base/$version$(prismos_suffix qt6-base)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched Qt base $version"
-        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/prismos-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "qt6-base=$version" >/dev/null
         rm -rf qt6-base-src && mkdir qt6-base-src && cd qt6-base-src
@@ -1422,16 +1423,16 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
             basename "$patch" >> debian/patches/series
         done
         {
-            printf 'qt6-base (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix qt6-base)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/qt6-base" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'qt6-base (%s%s) %s; urgency=medium\n\n' "$version" "$(prismos_suffix qt6-base)" "$SUITE"
+            printf '  * Prism OS patches: %s\n\n' "$(cd "$SRC/build/patches/qt6-base" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Prism OS Developers <updates@sysvoid.com>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
         DEB_BUILD_OPTIONS="nocheck nodoc parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
         fill="$cached.part.$BASHPID"
         rm -rf "$fill" && mkdir -p "$fill"
-        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        cp ../*+prismos[0-9]*_*.deb "$fill/"
         rm -f "$fill"/*dbgsym*
         cd "$WORK" && rm -rf qt6-base-src
         # Another build may have made the same one meanwhile; either copy is good.
@@ -1441,7 +1442,7 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
 )
 # KTextEditor, the editor in Text editor (KWrite), with the patch from
 # build/patches/ktexteditor: its print dialog carries a hidden preview widget
-# that draws the document, so Wild OS's Qt shows the pages beside the print
+# that draws the document, so Prism OS's Qt shows the pages beside the print
 # choices (#308). All of its packages are republished, since they require
 # each other's exact version.
 (
@@ -1452,10 +1453,10 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         version=$(apt-cache policy libkf6texteditor6 | sed -n 's/^  Candidate: //p')
     fi
     stamp=$(cat "$SRC"/build/patches/ktexteditor/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/ktexteditor/$version$(wildos_suffix ktexteditor)-$stamp"
+    cached="$REBUILDS/ktexteditor/$version$(prismos_suffix ktexteditor)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched KTextEditor $version"
-        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/prismos-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "kf6-ktexteditor=$version" >/dev/null
         rm -rf ktexteditor-src && mkdir ktexteditor-src && cd ktexteditor-src
@@ -1467,16 +1468,16 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
             basename "$patch" >> debian/patches/series
         done
         {
-            printf 'kf6-ktexteditor (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix ktexteditor)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/ktexteditor" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'kf6-ktexteditor (%s%s) %s; urgency=medium\n\n' "$version" "$(prismos_suffix ktexteditor)" "$SUITE"
+            printf '  * Prism OS patches: %s\n\n' "$(cd "$SRC/build/patches/ktexteditor" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Prism OS Developers <updates@sysvoid.com>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
         DEB_BUILD_OPTIONS="nocheck nodoc parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
         fill="$cached.part.$BASHPID"
         rm -rf "$fill" && mkdir -p "$fill"
-        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        cp ../*+prismos[0-9]*_*.deb "$fill/"
         rm -f "$fill"/*dbgsym*
         cd "$WORK" && rm -rf ktexteditor-src
         # Another build may have made the same one meanwhile; either copy is good.
@@ -1494,10 +1495,10 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         version=$(apt-cache policy gwenview | sed -n 's/^  Candidate: //p')
     fi
     stamp=$(cat "$SRC"/build/patches/gwenview/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/gwenview/$version$(wildos_suffix gwenview)-$stamp"
+    cached="$REBUILDS/gwenview/$version$(prismos_suffix gwenview)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched Gwenview $version"
-        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/prismos-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "gwenview=$version" >/dev/null
         rm -rf gwenview-src && mkdir gwenview-src && cd gwenview-src
@@ -1509,16 +1510,16 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
             basename "$patch" >> debian/patches/series
         done
         {
-            printf 'gwenview (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix gwenview)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/gwenview" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'gwenview (%s%s) %s; urgency=medium\n\n' "$version" "$(prismos_suffix gwenview)" "$SUITE"
+            printf '  * Prism OS patches: %s\n\n' "$(cd "$SRC/build/patches/gwenview" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Prism OS Developers <updates@sysvoid.com>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
         DEB_BUILD_OPTIONS="nocheck nodoc parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
         fill="$cached.part.$BASHPID"
         rm -rf "$fill" && mkdir -p "$fill"
-        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        cp ../*+prismos[0-9]*_*.deb "$fill/"
         rm -f "$fill"/*dbgsym*
         cd "$WORK" && rm -rf gwenview-src
         # Another build may have made the same one meanwhile; either copy is good.
@@ -1536,10 +1537,10 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         version=$(apt-cache policy kde-spectacle | sed -n 's/^  Candidate: //p')
     fi
     stamp=$(cat "$SRC"/build/patches/kde-spectacle/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/kde-spectacle/$version$(wildos_suffix kde-spectacle)-$stamp"
+    cached="$REBUILDS/kde-spectacle/$version$(prismos_suffix kde-spectacle)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched Spectacle $version"
-        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/prismos-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "kde-spectacle=$version" >/dev/null
         rm -rf kde-spectacle-src && mkdir kde-spectacle-src && cd kde-spectacle-src
@@ -1551,16 +1552,16 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
             basename "$patch" >> debian/patches/series
         done
         {
-            printf 'kde-spectacle (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix kde-spectacle)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/kde-spectacle" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'kde-spectacle (%s%s) %s; urgency=medium\n\n' "$version" "$(prismos_suffix kde-spectacle)" "$SUITE"
+            printf '  * Prism OS patches: %s\n\n' "$(cd "$SRC/build/patches/kde-spectacle" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Prism OS Developers <updates@sysvoid.com>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
         DEB_BUILD_OPTIONS="nocheck nodoc parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
         fill="$cached.part.$BASHPID"
         rm -rf "$fill" && mkdir -p "$fill"
-        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        cp ../*+prismos[0-9]*_*.deb "$fill/"
         rm -f "$fill"/*dbgsym*
         cd "$WORK" && rm -rf kde-spectacle-src
         # Another build may have made the same one meanwhile; either copy is good.
@@ -1578,10 +1579,10 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         version=$(apt-cache policy kcalc | sed -n 's/^  Candidate: //p')
     fi
     stamp=$(cat "$SRC"/build/patches/kcalc/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/kcalc/$version$(wildos_suffix kcalc)-$stamp"
+    cached="$REBUILDS/kcalc/$version$(prismos_suffix kcalc)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched Calculator $version"
-        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/prismos-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "kcalc=$version" >/dev/null
         rm -rf kcalc-src && mkdir kcalc-src && cd kcalc-src
@@ -1593,16 +1594,16 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
             basename "$patch" >> debian/patches/series
         done
         {
-            printf 'kcalc (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix kcalc)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/kcalc" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'kcalc (%s%s) %s; urgency=medium\n\n' "$version" "$(prismos_suffix kcalc)" "$SUITE"
+            printf '  * Prism OS patches: %s\n\n' "$(cd "$SRC/build/patches/kcalc" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Prism OS Developers <updates@sysvoid.com>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
         DEB_BUILD_OPTIONS="nocheck nodoc parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
         fill="$cached.part.$BASHPID"
         rm -rf "$fill" && mkdir -p "$fill"
-        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        cp ../*+prismos[0-9]*_*.deb "$fill/"
         rm -f "$fill"/*dbgsym*
         cd "$WORK" && rm -rf kcalc-src
         # Another build may have made the same one meanwhile; either copy is good.
@@ -1623,10 +1624,10 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         version=$(apt-cache policy libqt6quickshapes6 | sed -n 's/^  Candidate: //p')
     fi
     stamp=$(cat "$SRC"/build/patches/qt6-declarative/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/qt6-declarative/$version$(wildos_suffix qt6-declarative)-$stamp"
+    cached="$REBUILDS/qt6-declarative/$version$(prismos_suffix qt6-declarative)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched Qt Quick $version"
-        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/prismos-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "qt6-declarative=$version" >/dev/null
         rm -rf qt6-declarative-src && mkdir qt6-declarative-src && cd qt6-declarative-src
@@ -1641,16 +1642,16 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         # no package ships, and debhelper stops on files it doesn't place.
         echo 'usr/lib/*/qt6/examples/qml/qml-i18n/bin/qmli18n' >> debian/not-installed
         {
-            printf 'qt6-declarative (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix qt6-declarative)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/qt6-declarative" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'qt6-declarative (%s%s) %s; urgency=medium\n\n' "$version" "$(prismos_suffix qt6-declarative)" "$SUITE"
+            printf '  * Prism OS patches: %s\n\n' "$(cd "$SRC/build/patches/qt6-declarative" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Prism OS Developers <updates@sysvoid.com>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
         DEB_BUILD_OPTIONS="nocheck nodoc parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
         fill="$cached.part.$BASHPID"
         rm -rf "$fill" && mkdir -p "$fill"
-        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        cp ../*+prismos[0-9]*_*.deb "$fill/"
         rm -f "$fill"/*dbgsym*
         cd "$WORK" && rm -rf qt6-declarative-src
         # Another build may have made the same one meanwhile; either copy is good.
@@ -1671,10 +1672,10 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         version=$(apt-cache policy powerdevil | sed -n 's/^  Candidate: //p')
     fi
     stamp=$(cat "$SRC"/build/patches/powerdevil/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/powerdevil/$version$(wildos_suffix powerdevil)-$stamp"
+    cached="$REBUILDS/powerdevil/$version$(prismos_suffix powerdevil)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched PowerDevil $version"
-        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/prismos-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "powerdevil=$version" >/dev/null
         rm -rf powerdevil-src && mkdir powerdevil-src && cd powerdevil-src
@@ -1686,16 +1687,16 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
             basename "$patch" >> debian/patches/series
         done
         {
-            printf 'powerdevil (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix powerdevil)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/powerdevil" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'powerdevil (%s%s) %s; urgency=medium\n\n' "$version" "$(prismos_suffix powerdevil)" "$SUITE"
+            printf '  * Prism OS patches: %s\n\n' "$(cd "$SRC/build/patches/powerdevil" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Prism OS Developers <updates@sysvoid.com>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
         DEB_BUILD_OPTIONS="nocheck nodoc parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
         fill="$cached.part.$BASHPID"
         rm -rf "$fill" && mkdir -p "$fill"
-        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        cp ../*+prismos[0-9]*_*.deb "$fill/"
         rm -f "$fill"/*dbgsym*
         cd "$WORK" && rm -rf powerdevil-src
         # Another build may have made the same one meanwhile; either copy is good.
@@ -1715,10 +1716,10 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         version=$(apt-cache policy xdg-desktop-portal | sed -n 's/^  Candidate: //p')
     fi
     stamp=$(cat "$SRC"/build/patches/xdg-desktop-portal/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/xdg-desktop-portal/$version$(wildos_suffix xdg-desktop-portal)-$stamp"
+    cached="$REBUILDS/xdg-desktop-portal/$version$(prismos_suffix xdg-desktop-portal)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched xdg-desktop-portal $version"
-        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/prismos-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "xdg-desktop-portal=$version" >/dev/null
         rm -rf xdg-desktop-portal-src && mkdir xdg-desktop-portal-src && cd xdg-desktop-portal-src
@@ -1730,16 +1731,16 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
             basename "$patch" >> debian/patches/series
         done
         {
-            printf 'xdg-desktop-portal (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix xdg-desktop-portal)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/xdg-desktop-portal" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'xdg-desktop-portal (%s%s) %s; urgency=medium\n\n' "$version" "$(prismos_suffix xdg-desktop-portal)" "$SUITE"
+            printf '  * Prism OS patches: %s\n\n' "$(cd "$SRC/build/patches/xdg-desktop-portal" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Prism OS Developers <updates@sysvoid.com>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
         DEB_BUILD_OPTIONS="nocheck nodoc parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
         fill="$cached.part.$BASHPID"
         rm -rf "$fill" && mkdir -p "$fill"
-        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        cp ../*+prismos[0-9]*_*.deb "$fill/"
         rm -f "$fill"/*dbgsym*
         cd "$WORK" && rm -rf xdg-desktop-portal-src
         # Another build may have made the same one meanwhile; either copy is good.
@@ -1759,10 +1760,10 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         version=$(apt-cache policy kio-extras | sed -n 's/^  Candidate: //p')
     fi
     stamp=$(cat "$SRC"/build/patches/kio-extras/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/kio-extras/$version$(wildos_suffix kio-extras)-$stamp"
+    cached="$REBUILDS/kio-extras/$version$(prismos_suffix kio-extras)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched kio-extras $version"
-        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/prismos-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "kio-extras=$version" >/dev/null
         rm -rf kio-extras-src && mkdir kio-extras-src && cd kio-extras-src
@@ -1774,16 +1775,16 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
             basename "$patch" >> debian/patches/series
         done
         {
-            printf 'kio-extras (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix kio-extras)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/kio-extras" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'kio-extras (%s%s) %s; urgency=medium\n\n' "$version" "$(prismos_suffix kio-extras)" "$SUITE"
+            printf '  * Prism OS patches: %s\n\n' "$(cd "$SRC/build/patches/kio-extras" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Prism OS Developers <updates@sysvoid.com>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
         DEB_BUILD_OPTIONS="nocheck nodoc parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
         fill="$cached.part.$BASHPID"
         rm -rf "$fill" && mkdir -p "$fill"
-        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        cp ../*+prismos[0-9]*_*.deb "$fill/"
         rm -f "$fill"/*dbgsym*
         cd "$WORK" && rm -rf kio-extras-src
         # Another build may have made the same one meanwhile; either copy is good.
@@ -1793,8 +1794,8 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
 )
 # Plasma's platform theme for Qt apps with the patch from
 # build/patches/plasma-integration: a Qt or KDE app's Open and Save dialog
-# (Wild OS's, through the desktop portal) is attached to the app's window on
-# Wayland, with no taskbar button of its own. Republished +wildos1 like KIO.
+# (Prism OS's, through the desktop portal) is attached to the app's window on
+# Wayland, with no taskbar button of its own. Republished +prismos1 like KIO.
 (
     cd "$WORK"
     version=$(apt-cache policy plasma-integration | sed -n 's/^  Candidate: //p')
@@ -1803,10 +1804,10 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         version=$(apt-cache policy plasma-integration | sed -n 's/^  Candidate: //p')
     fi
     stamp=$(cat "$SRC"/build/patches/plasma-integration/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/plasma-integration/$version$(wildos_suffix plasma-integration)-$stamp"
+    cached="$REBUILDS/plasma-integration/$version$(prismos_suffix plasma-integration)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched plasma-integration $version"
-        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/prismos-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "plasma-integration=$version" >/dev/null
         rm -rf plasma-integration-src && mkdir plasma-integration-src && cd plasma-integration-src
@@ -1818,16 +1819,16 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
             basename "$patch" >> debian/patches/series
         done
         {
-            printf 'plasma-integration (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix plasma-integration)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/plasma-integration" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'plasma-integration (%s%s) %s; urgency=medium\n\n' "$version" "$(prismos_suffix plasma-integration)" "$SUITE"
+            printf '  * Prism OS patches: %s\n\n' "$(cd "$SRC/build/patches/plasma-integration" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Prism OS Developers <updates@sysvoid.com>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
         DEB_BUILD_OPTIONS="nocheck nodoc parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
         fill="$cached.part.$BASHPID"
         rm -rf "$fill" && mkdir -p "$fill"
-        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        cp ../*+prismos[0-9]*_*.deb "$fill/"
         rm -f "$fill"/*dbgsym*
         cd "$WORK" && rm -rf plasma-integration-src
         # Another build may have made the same one meanwhile; either copy is good.
@@ -1838,12 +1839,12 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
 # evolution-data-server with Camel's mail modules (IMAP, SMTP and the rest)
 # split into evolution-data-server-camel-providers, which needs only
 # libcamel, and its calendar and contacts services into
-# evolution-data-server-core. Wild OS Mail, Calendar and People use those
+# evolution-data-server-core. Prism OS Mail, Calendar and People use those
 # without the rest of EDS, whose package brings WebKitGTK, GTK and
 # gnome-keyring (a second Secret Service beside KWallet).
 # evolution-data-server itself depends on both, so Evolution works as
 # before. A packaging change, not a source patch, so it
-# is made here; republished +wildos1 like KIO, since its packages require
+# is made here; republished +prismos1 like KIO, since its packages require
 # each other's exact version.
 (
     cd "$WORK"
@@ -1853,11 +1854,11 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         version=$(apt-cache policy libcamel-1.2-64t64 | sed -n 's/^  Candidate: //p')
     fi
     stamp=$(sed -n '/^# evolution-data-server with Camel/,/^)$/p' "$SRC/build/build.sh" | sha256sum | cut -c1-12)
-    cached="$REBUILDS/eds/$version$(wildos_suffix eds)-$stamp"
+    cached="$REBUILDS/eds/$version$(prismos_suffix eds)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building evolution-data-server $version with the Camel providers split out"
-        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
-        echo "deb-src http://deb.debian.org/debian-security $SUITE-security main" >> /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/prismos-src.list
+        echo "deb-src http://deb.debian.org/debian-security $SUITE-security main" >> /etc/apt/sources.list.d/prismos-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "evolution-data-server=$version" >/dev/null
         rm -rf eds-src && mkdir eds-src && cd eds-src
@@ -1872,7 +1873,7 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
             > debian/evolution-data-server-camel-providers.install
         # The core: the source registry and the calendar and contacts
         # services with their backends, none of which link GTK or WebKit.
-        # Wild OS Calendar and People run on it, with KWallet's Secret
+        # Prism OS Calendar and People run on it, with KWallet's Secret
         # Service holding their passwords.
         cat > debian/evolution-data-server-core.install <<'LIST'
 usr/libexec/evolution-addressbook-*
@@ -1950,16 +1951,16 @@ Description: Evolution Data Server's calendar and contacts services
  whichever Secret Service the desktop runs.
 STANZA
         {
-            printf 'evolution-data-server (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix eds)" "$SUITE"
-            printf '  * Wild OS: Camel providers in evolution-data-server-camel-providers,\n    the calendar and contacts services in evolution-data-server-core.\n\n'
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'evolution-data-server (%s%s) %s; urgency=medium\n\n' "$version" "$(prismos_suffix eds)" "$SUITE"
+            printf '  * Prism OS: Camel providers in evolution-data-server-camel-providers,\n    the calendar and contacts services in evolution-data-server-core.\n\n'
+            printf ' -- Prism OS Developers <updates@sysvoid.com>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
         DEB_BUILD_OPTIONS="nocheck nodoc parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
         fill="$cached.part.$BASHPID"
         rm -rf "$fill" && mkdir -p "$fill"
-        cp ../*+wildos[0-9]*_*.deb "$fill/"
+        cp ../*+prismos[0-9]*_*.deb "$fill/"
         rm -f "$fill"/*dbgsym* "$fill"/*-tests_* "$fill"/*-doc_*
         cd "$WORK" && rm -rf eds-src
         # Another build may have made the same one meanwhile; either copy is good.
@@ -1970,12 +1971,12 @@ STANZA
 # Debian's evolution-ews-core holds evolution-data-server's Microsoft 365
 # calendar, contacts and task list backends, which Mail's Outlook and
 # Microsoft 365 accounts use. It depends on the whole evolution-data-server
-# (GTK, WebKitGTK, gnome-keyring), so it is republished +wildos2 depending
+# (GTK, WebKitGTK, gnome-keyring), so it is republished +prismos2 depending
 # on evolution-data-server-core instead, which has everything it loads into.
 #
 # The backend also asks Microsoft for Evolution's whole list of permissions
 # each time it renews its sign-in: mail through Graph, sending as the person,
-# other people's profiles and shared mailboxes, none of which Wild OS uses
+# other people's profiles and shared mailboxes, none of which Prism OS uses
 # (mail goes over IMAP and SMTP). Microsoft refuses a renewal that asks for
 # more than the person allowed, so Mail's sign-in would have to ask for all
 # of it. The list is cut to calendars, contacts, task lists, mailbox
@@ -1989,7 +1990,7 @@ STANZA
     deb=$(ls evolution-ews-core_*.deb)
     rm -rf ews-repack && dpkg-deb -R "$deb" ews-repack
     control=ews-repack/DEBIAN/control
-    sed -i 's/^Version: \(.*\)$/Version: \1+wildos2/' "$control"
+    sed -i 's/^Version: \(.*\)$/Version: \1+prismos2/' "$control"
     sed -i '/^Depends: /s/evolution-data-server (/evolution-data-server-core (/g' "$control"
     if ! grep -q '^Depends: .*evolution-data-server-core (>= ' "$control" || grep -q '^Depends: .*evolution-data-server (' "$control"; then
         echo "ERROR: evolution-ews-core's control file changed shape; update the repack" >&2
@@ -2011,8 +2012,8 @@ STANZA
 )
 # Six Kicksecure packages hard-depend on a compiler toolchain (gcc, make,
 # binutils, the C library headers, dkms, and equivs with debhelper), about
-# 260 MB of the image that nothing on a Wild OS computer uses. They are
-# republished without those dependencies, +wildos1 so apt prefers them, like
+# 260 MB of the image that nothing on a Prism OS computer uses. They are
+# republished without those dependencies, +prismos1 so apt prefers them, like
 # plymouth: Kicksecure's own updates to them reach computers when the next
 # update build picks them up, and its other packages keep coming from its
 # repository. NVIDIA's driver still installs from Settings
@@ -2079,7 +2080,7 @@ ks_repacks() {
         kept=$(grep -vxF -f <(printf '%s\n' "$@") <<<"$deps" | paste -sd, | sed 's/,/, /g')
         # REPACK_REVISION goes up when a repack changes while Kicksecure's version
         # stays the same, so machines take the new one.
-        sed -i -e "s/^Depends: .*/Depends: $kept/" -e "s/^Version: \(.*\)\$/Version: \1+wildos${REPACK_REVISION:-1}/" "$control"
+        sed -i -e "s/^Depends: .*/Depends: $kept/" -e "s/^Version: \(.*\)\$/Version: \1+prismos${REPACK_REVISION:-1}/" "$control"
     }
     # Adds programs compiled into $REPACK/pkg to the package: it becomes amd64
     # and depends on the libraries they link.
@@ -2115,7 +2116,7 @@ ks_repacks() {
     # but only when its program is missing.
     #
     # Its preinst also stops an install or upgrade when no account is in the sudo
-    # or console groups, to keep someone from locking themselves out. Wild OS makes
+    # or console groups, to keep someone from locking themselves out. Prism OS makes
     # and manages the accounts (Settings keeps an administrator in sudo, and every
     # account that signs in is in console), so the check can only block updates,
     # as it did on a computer still at first-run setup.
@@ -2147,7 +2148,7 @@ ks_repacks() {
     # make and gcc in its postinst. It also took the place of every other time
     # service (time-daemon), which kept systemd-timesyncd from being installed
     # for the time server choice in Settings > Date and time. Only one of the
-    # two ever runs: wildos-base's drop-ins start each by /etc/wildos/time-server.
+    # two ever runs: prismos-base's drop-ins start each by /etc/prismos/time-server.
     REPACK_REVISION=2 repack_open sdwdate gcc libc6-dev
     (
         cd "$REPACK/pkg"
@@ -2193,7 +2194,7 @@ ks_repacks() {
     # helper-scripts and dist-general-cli depend on equivs, which builds
     # placeholder packages and brings debhelper, autotools, libtool and gcc. Its
     # only user is helper-scripts' dummy-dependency command, which Kicksecure's
-    # release upgrade runs on Qubes alone; nothing on Wild OS runs it.
+    # release upgrade runs on Qubes alone; nothing on Prism OS runs it.
     for name in helper-scripts dist-general-cli; do
         repack_open "$name" equivs
         ! grep -rlw 'equivs' "$REPACK/pkg" --exclude=control --exclude=md5sums --exclude-dir=doc \
@@ -2203,7 +2204,7 @@ ks_repacks() {
     # anon-apt-sources-list is where Debian's own packages come from, and
     # Kicksecure sends all of it through Tor: a few hundred kB a second, so a
     # large install (NVIDIA's driver, a Store app from Debian) took half an hour,
-    # looked like a hang and kept every update waiting behind it. Wild OS
+    # looked like a hang and kept every update waiting behind it. Prism OS
     # fetches them straight from the same servers, checked against Debian's
     # signatures as before. The Tor and onion entries stay in the file, switched
     # off, for anyone who wants them: set Enabled on those and off on these.
@@ -2232,11 +2233,11 @@ if [ "$PACKAGES_ONLY" = 0 ]; then
 fi
 (cd "$WORK/repo" && apt-ftparchive packages . > Packages)
 ls -1 "$WORK/repo"/*.deb
-# What the update repository publishes: the Wild OS packages and the Debian
-# and Kicksecure packages rebuilt or repacked with Wild OS changes, without
+# What the update repository publishes: the Prism OS packages and the Debian
+# and Kicksecure packages rebuilt or repacked with Prism OS changes, without
 # debug symbols.
 rm -rf "$OUT/debs" && mkdir -p "$OUT/debs"
-find "$WORK/repo" -maxdepth 1 \( -name 'wildos-*.deb' -o -name '*+wildos[0-9]*.deb' \) ! -name '*-dbgsym_*' \
+find "$WORK/repo" -maxdepth 1 \( -name 'prismos-*.deb' -o -name '*+prismos[0-9]*.deb' \) ! -name '*-dbgsym_*' \
     -exec cp {} "$OUT/debs/" \;
 if [ "$PACKAGES_ONLY" = 1 ]; then
     rm -rf "$WORK/pkgsrc" "$WORK/repo"
@@ -2259,7 +2260,7 @@ install -Dm644 "$SRC/build/keys/mullvad.asc" "$MULLVAD_KEY"
 
 DEBIAN_COMPONENTS="main contrib non-free non-free-firmware"
 PACKAGES=$(grep -vE '^\s*(#|$)' "$SRC/build/packages.list" | tr '\n' ',' | sed 's/,$//')
-# The image installs no Recommends, but those of Wild OS's own packages are
+# The image installs no Recommends, but those of Prism OS's own packages are
 # the default apps and the helpers each package was written to use. Taken
 # from their control files so a new Recommends reaches the image without a
 # second list to keep in step. Windows mode's virtual PC is the exception:
@@ -2272,7 +2273,7 @@ OWN_RECOMMENDS=$(awk '/^Recommends:/ { on = 1; sub(/^Recommends:/, ""); print; n
                       on && /^#/ { next }
                       on && /^[ \t]/ { print; next } { on = 0 }' "$SRC"/packages/*/debian/control |
     tr ',' '\n' | sed 's/\$[{][^}]*[}]//g; s/[[:space:]]//g; s/(.*//; s/|.*//' | grep -v '^$' |
-    grep -vx wildos-winmode-runtime | sort -u | paste -sd,)
+    grep -vx prismos-winmode-runtime | sort -u | paste -sd,)
 PACKAGES="$PACKAGES,$OWN_RECOMMENDS"
 
 REUSE_BLOCKER=""
@@ -2292,7 +2293,7 @@ log "Bootstrapping root filesystem"
 # adduser goes in straight after the essential packages: security-misc
 # creates groups in its preinst, which runs before apt has configured
 # adduser unless something else pulled adduser in earlier.
-# wildos-base's apt pins go in before anything is chosen, so the image gets
+# prismos-base's apt pins go in before anything is chosen, so the image gets
 # the same kernel, firmware, Mesa and FreeRDP versions as an updated PC
 # rather than trixie's own.
 mmdebstrap \
@@ -2304,9 +2305,9 @@ mmdebstrap \
     --skip=download/empty \
     --skip=essential/unlink \
     --setup-hook='mkdir -p "$1/var/cache/apt/archives" "$1/usr/share/keyrings" "$1/var/lib/security-misc" "$1/etc/dpkg/dpkg.cfg.d" "$1/etc/apt/preferences.d"' \
-    --setup-hook="copy-in $SRC/packages/wildos-base/files/apt/wildos-freerdp.pref /etc/apt/preferences.d/" \
-    --setup-hook="copy-in $SRC/packages/wildos-base/files/apt/wildos-newer.pref /etc/apt/preferences.d/" \
-    --setup-hook="copy-in $SRC/build/90-wildos-slim /etc/dpkg/dpkg.cfg.d/" \
+    --setup-hook="copy-in $SRC/packages/prismos-base/files/apt/prismos-freerdp.pref /etc/apt/preferences.d/" \
+    --setup-hook="copy-in $SRC/packages/prismos-base/files/apt/prismos-newer.pref /etc/apt/preferences.d/" \
+    --setup-hook="copy-in $SRC/build/90-prismos-slim /etc/dpkg/dpkg.cfg.d/" \
     --essential-hook='APT_CONFIG="$MMDEBSTRAP_APT_CONFIG" apt-get install --yes -qq adduser >/dev/null' \
     --setup-hook='touch "$1/var/lib/security-misc/skip_install_check"' \
     --setup-hook="sync-in $CACHE /var/cache/apt/archives/" \
@@ -2326,7 +2327,7 @@ fi
 # systemd refuses to switch root into a tree without os-release, which surfaces
 # only at boot as an unhelpful emergency shell. Catch it here instead.
 if [ ! -s "$ROOTFS/etc/os-release" ]; then
-    echo "ERROR: rootfs has no os-release; wildos-base did not install correctly" >&2
+    echo "ERROR: rootfs has no os-release; prismos-base did not install correctly" >&2
     exit 1
 fi
 
@@ -2355,18 +2356,19 @@ mv "$ROOTFS/live-initrd.img" "$WORK/iso/live/initrd.img"
 # GRUB packages for the installer; must sit outside the squashfs or the
 # installed system would carry a copy of both.
 mv "$ROOTFS/live-pool" "$WORK/iso/pool"
-LANGUAGES="$SRC/packages/wildos-live/files/languages"
+LANGUAGES="$SRC/packages/prismos-live/files/languages"
 # One entry per language: picking it shows the main menu again with that
 # language passed to the live system.
 grep -v '^#' "$LANGUAGES" | awk -F '\t' '{
-    printf "    menuentry \"%s\" --class wildos-lang-%s {\n        set wildos_lang=%s\n        export wildos_lang\n        configfile /boot/grub/grub.cfg\n    }\n", $3, $1, $1
+    printf "    menuentry \"%s\" --class prismos-lang-%s {\n        set prismos_lang=%s\n        export prismos_lang\n        configfile /boot/grub/grub.cfg\n    }\n", $3, $1, $1
 }' > "$WORK/grub-languages.cfg"
 sed "s/@VOLID@/$VOLID/g; s/@VERSION@/$VERSION/g" "$SRC/build/iso/grub.cfg" \
     | sed -e "/^@LANGUAGES@\$/{r $WORK/grub-languages.cfg" -e 'd}' > "$WORK/iso/boot/grub/grub.cfg"
-bash "$SRC/packages/wildos-branding/tools/grub-theme.sh" usb "$WORK/iso/boot/grub/themes/wildos" \
-    "$SRC/branding/logo/wild-os-icon.svg" "$VERSION" "$LANGUAGES"
+bash "$SRC/packages/prismos-branding/tools/grub-theme.sh" usb "$WORK/iso/boot/grub/themes/prismos" \
+    "$SRC/branding/logo/prism-os-icon.svg" "$VERSION" "$LANGUAGES"
 
 log "Compressing root filesystem"
+python3 "$SRC/tools/check-prism-namespace.py" --image "$ROOTFS"
 mksquashfs "$ROOTFS" "$WORK/iso/LiveOS/squashfs.img" \
     -noappend -comp zstd -Xcompression-level "$SQUASH_LEVEL" -b 1M \
     -wildcards -e 'proc/*' 'sys/*' 'dev/*' 'run/*' 'tmp/*'

@@ -1,0 +1,12 @@
+[Unit]
+Description=Prism OS fullscreen game idle protection
+PartOf=graphical-session.target
+After=plasma-kwin_wayland.service
+
+[Service]
+ExecStart=/usr/libexec/prismos/game-idle
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target

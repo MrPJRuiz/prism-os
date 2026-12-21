@@ -1,0 +1,18 @@
+# Never cross-grade from the old sysVoid images on the shared archive.
+Package: prismos-* prism-*
+Pin: version /sysvoid/
+Pin-Priority: -1
+
+# Signed Prism releases must be newer than the installed version.
+Package: prismos-* prism-*
+Pin: origin updates.sysvoid.com
+Pin-Priority: 990
+
+Package: prismos-* prism-*
+Pin: release a=now
+Pin-Priority: 100
+
+# Other repositories may supply Debian libraries, but never the Prism desktop.
+Package: prismos-* prism-*
+Pin: version *
+Pin-Priority: -1

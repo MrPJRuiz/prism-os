@@ -1,16 +1,16 @@
 # Restore points, start-up recovery and reset
 
 The design behind section 17 of the boards: Settings > System > Recovery
-(17.1), going back (17.2), start-up recovery (17.3, 17.4) and Reset Wild OS
+(17.1), going back (17.2), start-up recovery (17.3, 17.4) and Reset Prism OS
 (17.5), plus the "Go back" link on Settings > Updates (6.3).
 
 Checked on Debian 13 before building:
 
 | Part | Version in trixie | What it means here |
 | --- | --- | --- |
-| GRUB | 2.12-9 | Reads LUKS2 only with a PBKDF2 key slot; Wild OS uses Argon2id |
+| GRUB | 2.12-9 | Reads LUKS2 only with a PBKDF2 key slot; Prism OS uses Argon2id |
 | Calamares | 3.3.14 (ours, patched) | `mount.conf` `btrfsSubvolumes` and `btrfsSwapSubvol` work; the fstab module writes every subvolume; a Btrfs swap file goes in `/swap/swapfile` with `chattr +C` |
-| dracut | 106 | The live initramfs on the ISO already has `systemd-cryptsetup`, `dmsquash-live` and the Wild OS splash |
+| dracut | 106 | The live initramfs on the ISO already has `systemd-cryptsetup`, `dmsquash-live` and the Prism OS splash |
 | btrfs-progs | 6.14 | |
 | snapper | 0.10.6 | Not used, see below |
 | grub-btrfs | not in trixie | Our own menu script instead |
@@ -18,7 +18,7 @@ Checked on Debian 13 before building:
 
 ## Two kinds of restore point, one interface
 
-`/usr/libexec/wildos/restore-points` (package `wildos-recovery`) is the only
+`/usr/libexec/prismos/restore-points` (package `prismos-recovery`) is the only
 thing that makes, lists, prunes or applies restore points. It picks the
 backend from the root filesystem:
 
@@ -37,7 +37,7 @@ driver, manual, undo), the kernel versions in it, and a summary of what
 changed afterwards. The summary is built from `/var/log/dpkg.log` between
 the snapshot and the end of the apt run: system files, drivers (NVIDIA,
 firmware, kernel), and apps by name. An index of every point,
-`/var/lib/wildos/restore-points/index.json`, is world-readable so Settings
+`/var/lib/prismos/restore-points/index.json`, is world-readable so Settings
 can list them without a password; the restore points themselves are
 root-only.
 
@@ -62,9 +62,9 @@ partition (Argon2id, unchanged). Inside it, Btrfs (`compress=zstd:1`,
 | `@log` | `/var/log` | no | logs of what went wrong survive going back |
 | `@cache` | `/var/cache` | no | apt's downloads; nothing worth keeping in a restore point |
 | `@tmp` | `/var/tmp` | no | temporary |
-| `@winmode` | `/var/lib/wildos/winmode` | no, copy-on-write off | Windows' disk and state. Going back must never roll back Windows |
+| `@winmode` | `/var/lib/prismos/winmode` | no, copy-on-write off | Windows' disk and state. Going back must never roll back Windows |
 | `@libvirt` | `/var/lib/libvirt` | no, copy-on-write off | Windows mode's firmware variables, TPM state and saved memory. A TPM rolled back without its disk can make Windows ask for its BitLocker recovery key |
-| `@reset` | `/var/lib/wildos/reset` | no | the reset copy (2 GB). Inside `@` every replaced copy would stay pinned by every restore point |
+| `@reset` | `/var/lib/prismos/reset` | no | the reset copy (2 GB). Inside `@` every replaced copy would stay pinned by every restore point |
 | `@swap` | `/swap` | no, copy-on-write off | Calamares' own swap file subvolume (a swap file cannot live in a snapshotted subvolume) |
 
 Copy-on-write is turned off with `chattr +C` on the empty `@winmode` and
@@ -86,7 +86,7 @@ filesystem; restore points then use whichever backend fits.
 
 `/etc/fstab` gets one line per subvolume (`subvol=@`, `subvol=@home`, ...).
 The kernel command line gets `rootflags=subvol=@` from GRUB's own probe
-(`grub-mkconfig` adds it for a Btrfs root). Wild OS never changes the
+(`grub-mkconfig` adds it for a Btrfs root). Prism OS never changes the
 default subvolume, so "which system starts" is always "whatever is called
 `@`".
 
@@ -113,7 +113,7 @@ where it is, and every restore point carries its own boot files:
   "Restore points" in the menu Esc shows) needs that point's kernel on the
   unencrypted `/boot`. A kernel hook (`/etc/kernel/postrm.d`) keeps the
   kernel and initramfs of any version a restore point still uses in
-  `/boot/wildos-restore/<version>/` when apt removes it, and pruning deletes
+  `/boot/prismos-restore/<version>/` when apt removes it, and pruning deletes
   them once no point needs them. The menu pairs each point with its own
   kernel; a point whose kernel is gone gets no menu entry (going back still
   works, from its own copy). These starts run on a throwaway layer in
@@ -125,8 +125,8 @@ On Btrfs, the separate subvolumes above are simply outside `@`. On ext4 the
 same paths are excluded from the file copy and from the restore, so they
 stay exactly as they are when going back:
 
-- Windows mode: `/var/lib/wildos/winmode`, `/var/lib/libvirt`,
-  `/etc/libvirt` (the VM definition) and `/etc/wildos/winmode.json`
+- Windows mode: `/var/lib/prismos/winmode`, `/var/lib/libvirt`,
+  `/etc/libvirt` (the VM definition) and `/etc/prismos/winmode.json`
 - `/var/log`, `/var/cache`, `/var/tmp`, `/tmp`
 - `/home`, the reset copy and the restore point store itself
 - every swap file, wherever the system's fstab and `/proc/swaps` put it
@@ -165,7 +165,7 @@ the next start mounts the new `@`. On that start a service marks the undo
 point read-only. One restart.
 
 **From Settings, ext4.** The live root cannot be replaced while it runs, so
-the go-back is staged (`/var/lib/wildos/restore-points/pending`) and the
+the go-back is staged (`/var/lib/prismos/restore-points/pending`) and the
 undo point is taken first, while the system still runs. At the next start,
 a dracut hook in the installed system's own initramfs applies it after the
 disk is unlocked and before anything uses the root: rsync from the point
@@ -177,7 +177,7 @@ password prompt); otherwise start-up simply continues.
 **From start-up recovery (both layouts).** A broken system must not be
 trusted to repair itself, so start-up recovery runs in a separate system:
 the reset copy (below), started from GRUB with its own kernel and
-initramfs from `/boot/wildos-recovery/`, mounting the image from inside the
+initramfs from `/boot/prismos-recovery/`, mounting the image from inside the
 encrypted disk (`root=live:UUID=...`, `rd.luks.uuid=...`). Nothing of the
 installed system runs. It shows 17.3 and 17.4 and applies restore points
 with the same code:
@@ -190,7 +190,7 @@ with the same code:
 Starting this system unlocks the disk with the disk password, on the usual
 start-up screen; there is no way to read the restore points without it.
 The restart afterwards asks for the password again: the key never leaves
-the recovery system's memory, and Wild OS does not keep it anywhere else.
+the recovery system's memory, and Prism OS does not keep it anywhere else.
 
 **What stays when going back** (the 17.2 promise, checked path by path):
 
@@ -218,7 +218,7 @@ files, drivers, apps from the Store (Flatpak's system installation is in
 **How an ext4 copy stays quick.** Each point is first hard-linked to the
 previous one by size and time (to the nanosecond), then every file whose
 inode changed since the previous point started (its ctime) is compared by
-content. Time alone is not enough: Wild OS packages give every file the
+content. Time alone is not enough: Prism OS packages give every file the
 changelog's date, so two builds can differ in a file of the same size and
 time. Going back always compares contents. Measured on the ext4 test VM
 (Alpha 2, qcow2 on the dev PC): the first point 76 seconds and 5.8 GB,
@@ -227,16 +227,16 @@ the point before installing a package 17 seconds and 49 MB.
 ## Taking restore points
 
 - **Before every apt run that changes packages**: `DPkg::Pre-Invoke` in
-  `/etc/apt/apt.conf.d/80wildos-restore-points`. libapt runs it for apt,
+  `/etc/apt/apt.conf.d/80prismos-restore-points`. libapt runs it for apt,
   PackageKit (Settings > Updates, the Store) and unattended-upgrades alike.
   `DPkg::Pre-Install-Pkgs` then reads what is about to change and names the
-  point: a Wild OS build ("Before the build 331 update"), a driver, or the
+  point: a Prism OS build ("Before the build 331 update"), a driver, or the
   apps. Automatic security updates run apt several times in a row; one
   point covers a run of them (no new automatic point within 30 minutes of
   the last).
 - **Before installing a driver**: Settings' graphics driver helper sets
-  `WILDOS_RESTORE_LABEL="Before installing the graphics driver"`, which the
-  hook uses. It is the only place Wild OS installs drivers.
+  `PRISMOS_RESTORE_LABEL="Before installing the graphics driver"`, which the
+  hook uses. It is the only place Prism OS installs drivers.
 - **On demand**: "Create a restore point" in Settings.
 - **The first one**: right after this package is installed, in the
   background, so that the first update does not wait for a full copy on
@@ -247,25 +247,25 @@ It does nothing in a chroot, in the image build, in the installer or on the
 live system.
 
 **Hold back the update for 2 weeks.** Ticked by default in 17.2. It writes
-`/etc/apt/preferences.d/wildos-hold-back` with a `Pin-Priority: -1` for the
-exact versions that update brought from deb.wildos.io, taken from the dpkg
+`/etc/apt/preferences.d/prismos-hold-back` with a `Pin-Priority: -1` for the
+exact versions that update brought from updates.sysvoid.com/prism, taken from the dpkg
 log, with an expiry date that the hook and a daily timer remove. Debian's
 security fixes have other versions and origins, so they still install; a
-later Wild OS build is not held either, since it may be the fix.
+later Prism OS build is not held either, since it may be the fix.
 
 ## Point 4: the reset copy
 
 The reset copy is the release's own compressed system image, its kernel and
 live initramfs, and the installer's small GRUB package pool, kept in
-`/var/lib/wildos/reset/` (Btrfs: the `@reset` subvolume). About 2.1 GB. It
-does three jobs: Reset Wild OS, start-up recovery's system, and the source
+`/var/lib/prismos/reset/` (Btrfs: the `@reset` subvolume). About 2.1 GB. It
+does three jobs: Reset Prism OS, start-up recovery's system, and the source
 for "Reset" when offline.
 
 **Signed.** The ISO build writes `LiveOS/reset.sha256` (SHA-256 of the
-image, kernel, initramfs and pool packages) and, when the Wild OS updates
+image, kernel, initramfs and pool packages) and, when the Prism OS updates
 signing key is available, `LiveOS/reset.sha256.sig`, a detached signature
 by the same key as the update channel
-(`packages/wildos-base/files/apt/wildos-updates-keyring.asc`). Before every
+(`packages/prismos-base/files/apt/prism-archive.asc`). Before every
 use (every reset, and before the recovery files are written to `/boot`)
 the tool checks the signature with `gpgv` against that keyring and every
 file against the list. A copy that fails is not used: Reset says the copy
@@ -275,7 +275,7 @@ is damaged and offers to fetch a new one.
 - New installs: the installer copies it from the USB stick into the new
   system, right after `unpackfs`.
 - Every point release replaces it: a daily timer reads the published
-  release's `SHA256SUMS` and its signature on dl.wildos.io, and when the
+  release's `SHA256SUMS` and its signature on updates.sysvoid.com/prism, and when the
   release is newer than the copy, downloads the ISO in the background at
   idle priority (never on a metered connection), checks the ISO against the
   signed sums, takes the files out, checks them against the signed list
@@ -285,7 +285,7 @@ is damaged and offers to fetch a new one.
   first release built with this change. Until then Settings shows Reset as
   "Getting ready" with the reason.
 
-`/boot/wildos-recovery/` holds the recovery system's kernel and initramfs
+`/boot/prismos-recovery/` holds the recovery system's kernel and initramfs
 (GRUB has to read them), written from the verified copy.
 
 ## Start-up recovery (17.3, 17.4)
@@ -295,7 +295,7 @@ is damaged and offers to fetch a new one.
   unencrypted ext4 `/boot`, which GRUB can write): GRUB has no
   arithmetic, so the count is a string, `""`, `1`, `2`. A start only counts
   as good once a person's session reaches the desktop:
-  `wildos-boot-ok.service` watches logind for a graphical session that is
+  `prismos-boot-ok.service` watches logind for a graphical session that is
   not the greeter and has been up for 20 seconds, then clears the count.
   On the third start GRUB boots start-up recovery instead.
 - Shift held while the PC starts: the menu script checks `keystatus
@@ -303,8 +303,8 @@ is damaged and offers to fetch a new one.
   firmware settings, safe graphics, restore points).
 - "Restart now" under Start-up options in Settings (`grub-reboot`).
 
-**What it is.** The reset copy started live with `wildos.mode=recovery`:
-`wildos-live`'s session runs the recovery app alone in KWin, as install
+**What it is.** The reset copy started live with `prismos.mode=recovery`:
+`prismos-live`'s session runs the recovery app alone in KWin, as install
 mode runs the installer. Black, as the boot screen: the keyboard layout chip
 bottom left, accessibility and power bottom right, full keyboard navigation
 (arrows, Enter, Esc for Back). The app only offers what fits the disk:
@@ -313,17 +313,17 @@ the earlier version" / "Takes a few minutes" on ext4.
 
 **More options:** choose an earlier version (every restore point), safe mode
 (the installed system with `nomodeset`, NVIDIA's modules blocked and
-startup apps skipped by a user generator that reads `wildos.safe=1`), Reset
-Wild OS, Repair tools (check the disk read-only, repair start-up: reinstall
+startup apps skipped by a user generator that reads `prismos.safe=1`), Reset
+Prism OS, Repair tools (check the disk read-only, repair start-up: reinstall
 GRUB, rebuild the initramfs and the menu; a terminal) and Report a problem
-(`wildos-report --save <USB stick> --part startup`, from the report app on
+(`prismos-report --save <USB stick> --part startup`, from the report app on
 branch `report-problem`; the option says so when the app is missing).
 
 Anything that changes the system asks for the disk password again first
 (checked with `cryptsetup open --test-passphrase`), so nobody who finds the
 PC at that screen can reset it.
 
-## Reset Wild OS (17.5)
+## Reset Prism OS (17.5)
 
 Opened from Settings (Reset) or from More options at start-up. Three steps
 in one dialog: choose, what happens, confirm.
@@ -385,12 +385,12 @@ Settings > System > Backup and Rewind show one timeline from two sources:
 versions kept on this PC, and the Backup app's restic backups on its drive,
 which reach further back.
 
-On this PC, `/usr/libexec/wildos/rewind` takes a read-only snapshot of
+On this PC, `/usr/libexec/prismos/rewind` takes a read-only snapshot of
 `@home` (mounted at `/home`) into `/.snapshots/rewind/<unix time>`, beside
 the restore points, whose tools only look at numbered folders and so never
-see it. The timer `wildos-rewind.timer` runs `rewind tick` every quarter
+see it. The timer `prismos-rewind.timer` runs `rewind tick` every quarter
 hour; a version is saved when one is due by the setting in
-`/etc/wildos/rewind.conf` (every 15 minutes, hour or day) and something
+`/etc/prismos/rewind.conf` (every 15 minutes, hour or day) and something
 outside `~/.cache` changed. The subvolume's generation is checked first,
 which costs nothing when the PC sat idle; otherwise the snapshot is taken
 and compared with the last one, and dropped if only caches changed.
@@ -416,22 +416,22 @@ Each snapshot keeps the files' owners and modes, so `/home/<name>` stays
 and `/.snapshots/rewind` are 0711; `index.json` there lists only ids and
 times. `state.json` (each version's kind and size) is root's.
 
-Put back saves the present first through `/usr/libexec/wildos/rewind-save`
-(`org.wildos.rewind.save`, allowed for the active local session without a
+Put back saves the present first through `/usr/libexec/prismos/rewind-save`
+(`org.prismos.rewind.save`, allowed for the active local session without a
 password, at most 30 versions an hour); Settings changes go through
-`/usr/libexec/wildos/settings-rewind` (`org.wildos.settings.rewind`,
+`/usr/libexec/prismos/settings-rewind` (`org.prismos.settings.rewind`,
 `auth_admin_keep`). Going back to a restore point keeps
-`/etc/wildos/rewind.conf` (CARRY). Purging the package deletes the versions.
+`/etc/prismos/rewind.conf` (CARRY). Purging the package deletes the versions.
 
 ext4 installs, and Btrfs installs where `/home` is not its own subvolume,
 cannot keep versions: Rewind there works from backups only. The backup side
-is `wildos-backup --versions`, `--list-folder`, `--restore-version` and
-`--rewind-status` (see packages/wildos-backup/src/rewindcli.cpp).
+is `prismos-backup --versions`, `--list-folder`, `--restore-version` and
+`--rewind-status` (see packages/prismos-backup/src/rewindcli.cpp).
 
 ## Root helpers and polkit
 
-One helper, `/usr/libexec/wildos/settings-recovery`, behind
-`org.wildos.settings.recovery` (admin password, `auth_admin_keep`, like the
+One helper, `/usr/libexec/prismos/settings-recovery`, behind
+`org.prismos.settings.recovery` (admin password, `auth_admin_keep`, like the
 other Settings helpers). It accepts only: `create <label>`, `go-back <id>
 [--hold]`, `delete <id>`, `limits <count> <gb> <on|off>`, `restart-recovery`
 and `reset keep|everything`. Ids are checked against the index; labels are
@@ -479,7 +479,7 @@ public release image. No telemetry of any kind.
   every start in this VM (virtio-gpu without 3D has no render node) and it
   was never the cause. The reset system never wrote a journal. Run again
   with this code from start-up recovery: restore point "Before resetting
-  Wild OS", app list on the Desktop, the person's package and Calamares'
+  Prism OS", app list on the Desktop, the person's package and Calamares'
   libraries gone, initramfs with crypt, dm and btrfs, start-up recovery and
   the restore points still in the menu; disk password, sign-in screen,
   sign-in with the old password, desktop, home file kept, and the start
@@ -489,7 +489,7 @@ public release image. No telemetry of any kind.
   everything with a new disk password, a new recovery key; the old password
   no longer opens the disk, the new LUKS header has a new UUID, first-run
   setup starts, and the new install's reset copy is complete and verified
-  with `/boot/wildos-recovery` in place.
+  with `/boot/prismos-recovery` in place.
 - **Both from the screens, ext4 (the Alpha 2 VM with these packages and a
   reset copy repacked with them, signed with the test key):** Settings >
   Recovery > Reset > Keep my files, the account password, the restart into
@@ -500,11 +500,11 @@ public release image. No telemetry of any kind.
   Remove everything with its tick box, the restart into start-up recovery
   from memory, the wipe, the installer and a new disk password: the old one
   no longer opens the disk, the new install is Btrfs with a verified reset
-  copy, and its `/etc/wildos/encrypted` marker is there (the installer
+  copy, and its `/etc/prismos/encrypted` marker is there (the installer
   missed it on every Btrfs install before 0.1.4).
 - **Not proven:** a PC with less than 4 GB (Remove everything greyed out),
   the full-initramfs fallback (the host-only one passed the check every
-  time), Report a problem to a USB stick (needs wildos-report on the
+  time), Report a problem to a USB stick (needs prismos-report on the
   installed system), Check the disk and Repair start-up, Shift at start-up (QEMU's keys never read as held; the menu entry
   and Settings' Restart now reach the same screen), a real release signed
   with the release key (tests used a throwaway key).

@@ -7,7 +7,7 @@ $ErrorActionPreference='Stop'
 $PSNativeCommandUseErrorActionPreference=$true
 Set-Location (Split-Path $PSScriptRoot)
 $root=$PWD.Path
-$notes=(Get-Content packages/wildos-base/files/notes.json -Raw | ConvertFrom-Json).builds[0]
+$notes=(Get-Content packages/prismos-base/files/notes.json -Raw | ConvertFrom-Json).builds[0]
 $build=[int]$notes.build
 $sign="$env:LOCALAPPDATA/PrismOS/Signing/Archive"
 $work="$root/out/beta-$build"
@@ -28,20 +28,23 @@ function Copy-Verified($file,$dest) {
     [IO.File]::Move($tmp,$dest,$true)
 }
 if (!$Baseline) {
-    $rev=if (git status --porcelain -- packages/wildos-base/files/notes.json) {0} else {1}
-    $Baseline=git log -1 --skip=$rev --format=%H -- packages/wildos-base/files/notes.json
+    $rev=if (git status --porcelain -- packages/prismos-base/files/notes.json) {0} else {1}
+    $Baseline=git log -1 --skip=$rev --format=%H -- packages/prismos-base/files/notes.json
 }
 if ($Baseline -notmatch '^[0-9a-f]{7,40}$') {throw 'Supply the previous release commit'}
+if (!(git ls-tree --name-only $Baseline -- packages/prismos-base)) {
+    throw 'Incremental updates require a prismos-base baseline. Build a fresh image for a package namespace change.'
+}
 $names=@(git diff --name-only $Baseline -- packages | ForEach-Object {
-    if ($_ -match '^packages/((?:wildos|prism)-[a-z0-9.-]+)/') {$Matches[1]}
+    if ($_ -match '^packages/((?:prismos|prism)-[a-z0-9.-]+)/') {$Matches[1]}
     elseif ($_ -match '^packages/') {throw "Review unsupported package path $_"}
 } | Sort-Object -Unique)
-if ('wildos-base' -notin $names) {throw 'Prepare numbered notes before building'}
+if ('prismos-base' -notin $names) {throw 'Prepare numbered notes before building'}
 Write-Host "Build $build since $Baseline includes $names"
 if ($Action -eq 'Build') {
     if (Test-Path "$work/build/*.deb") {throw 'Use a clean output directory'}
     Invoke-Builder bash /src/tools/prism-update-build.sh "$linux/build" @names
-    $sdkPackages = @($names -match '^wildos-(settings|shell|welcome)$')
+    $sdkPackages = @($names -match '^prismos-(settings|shell|welcome)$')
     if ($sdkPackages.Count) {
         wsl.exe -d Debian -u root -- bash -o pipefail -c "docker exec prism-sdk bash /src/tools/prism-sdk-update.sh $sdkPackages | docker exec -i $Builder bash /src/tools/prism-attach-runtime.sh $linux/build"
     }
@@ -70,6 +73,9 @@ function Read-Approved($suite) {
     }
 }
 $current=@(Read-Approved $dist)
+if ($current.Count -and 'prismos-base' -notin $current.Name) {
+    throw "The $dist channel predates prismos-base. Keep its signed package set separate."
+}
 $stage="$work/$dist"
 $release="$stage/dists/$dist"
 $pool="$stage/pool/main"
@@ -78,7 +84,7 @@ if ($Action -in 'Stage','Promote' -and !$ApprovedRelease) {
     New-Item -ItemType Directory $pool -Force | Out-Null
     if ($dist -eq 'stable') {
         $source=@(Read-Approved beta)
-        if (!($source | Where-Object { $_.Name -eq 'wildos-base' -and $_.Version.EndsWith("+r$build") })) {throw 'Beta build mismatch'}
+        if (!($source | Where-Object { $_.Name -eq 'prismos-base' -and $_.Version.EndsWith("+r$build") })) {throw 'Beta build mismatch'}
         foreach ($old in $current) {
             $candidate=@($source | Where-Object Name -eq $old.Name)
             if ($candidate.Count -ne 1) {throw 'Would drop a stable package'}
@@ -96,9 +102,9 @@ if ($Action -in 'Stage','Promote' -and !$ApprovedRelease) {
             if ((Invoke-Builder dpkg-deb -f $file Package) -ne $name -or
                 (Invoke-Builder dpkg-deb -f $file Version) -ne $version) {throw "Incorrect package metadata for $name"}
             $required = switch ($name) {
-                'wildos-settings' { 'bin/wildos-settings'; 'bin/wildos-auto-theme' }
-                'wildos-welcome' { 'bin/wildos-welcome' }
-                'wildos-shell' { 'share/plasma/wallpapers/org.kde.image/contents/ui/main.qml'; 'lib/qt6/plugins/plasma/applets/org.kde.plasma.weather.so' }
+                'prismos-settings' { 'bin/prismos-settings'; 'bin/prismos-auto-theme' }
+                'prismos-welcome' { 'bin/prismos-welcome' }
+                'prismos-shell' { 'share/plasma/wallpapers/org.kde.image/contents/ui/main.qml'; 'lib/qt6/plugins/plasma/applets/org.kde.plasma.weather.so' }
             }
             foreach ($entry in $required) {
                 Invoke-Builder bash -o pipefail -ec "dpkg-deb --fsys-tarfile $file | tar -tf - | grep -Fx ./opt/prism68/$entry"
@@ -140,9 +146,9 @@ if ($dist -eq 'stable') {
         if ($matchesInStage.Count -ne 1) {throw "Not the approved Beta artifact $($pkg.Name)"}
     }
 } else {
-    $base=@($blocks | Where-Object {$_ -match '(?m)^Package: wildos-base$'})
+    $base=@($blocks | Where-Object {$_ -match '(?m)^Package: prismos-base$'})
     if ($base.Count -ne 1 -or $base[0] -notmatch "(?m)^Version: .+\+r$build`$") {throw 'Build mismatch'}
-    Invoke-Builder bash -o pipefail -ec "dpkg-deb --fsys-tarfile $linux/beta/pool/main/wildos-base_*.deb | tar -xOf - ./usr/share/wildos/notes.json | cmp - /src/packages/wildos-base/files/notes.json"
+    Invoke-Builder bash -o pipefail -ec "dpkg-deb --fsys-tarfile $linux/beta/pool/main/prismos-base_*.deb | tar -xOf - ./usr/share/prismos/notes.json | cmp - /src/packages/prismos-base/files/notes.json"
 }
 foreach ($block in $blocks) {
     if ($block -notmatch '(?m)^Filename: (pool/main/[a-z0-9.-]+_[a-zA-Z0-9.+~:-]+_(?:amd64|all)\.deb)$') {throw 'Unsafe filename'}

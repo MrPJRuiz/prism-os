@@ -1,0 +1,6 @@
+prismos-live (0.1.2) trixie; urgency=medium
+
+  * Build under the Prism OS package and service namespace.
+  * Earlier package history is preserved in Git at v1.0-rc5.1.
+
+ -- Prism OS <updates@sysvoid.com>  Mon, 21 Dec 2026 21:00:00 +0000

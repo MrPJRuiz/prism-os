@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.prismos.terminal</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Terminal</name>
+  <summary>Type commands for your computer to run</summary>
+  <description>
+    <p>
+      Terminal is the Prism OS command line, laid out like Windows Terminal:
+      tabs in the title bar with a menu of profiles beside them, split
+      panes, and settings that look and work like the rest of Prism OS.
+    </p>
+    <p>
+      It opens with the Homebrew color scheme, green on black, in Cascadia
+      Mono, and also comes with the Prism OS, Campbell, One Half and
+      Solarized schemes.
+    </p>
+  </description>
+  <launchable type="desktop-id">org.prismos.terminal.desktop</launchable>
+  <icon type="stock">utilities-terminal</icon>
+  <categories>
+    <category>System</category>
+    <category>TerminalEmulator</category>
+  </categories>
+  <provides>
+    <binary>prismos-terminal</binary>
+  </provides>
+  <pkgname>prismos-terminal</pkgname>
+  <url type="homepage">https://www.sysvoid.com/prism-os/</url>
+  <developer id="io.prismos">
+    <name>Prism OS</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.12" date="2026-12-03"/>
+  </releases>
+</component>

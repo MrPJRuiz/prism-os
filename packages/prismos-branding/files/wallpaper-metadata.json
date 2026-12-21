@@ -1,0 +1,11 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "sysVoid"
+            }
+        ],
+        "Id": "PrismOS",
+        "Name": "Prism Idle"
+    }
+}

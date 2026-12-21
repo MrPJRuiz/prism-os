@@ -1,5 +1,5 @@
 # Downloads the firmware-specific GRUB packages that the installer adds to the
-# target (see wildos-installer's install-bootloader-packages). They cannot be
+# target (see prismos-installer's install-bootloader-packages). They cannot be
 # in the image itself: grub-pc and grub-efi-amd64 conflict. Only packages not
 # already in the image are downloaded, so the pool stays small.
 for flavour in efi bios; do

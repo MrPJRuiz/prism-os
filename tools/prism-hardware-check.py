@@ -60,7 +60,7 @@ def main():
     except (OSError, RuntimeError, AttributeError) as exc:
         print("Vulkan check unavailable", exc)
     try:
-        output = subprocess.check_output(["/usr/libexec/wildos/anticheat-check"],
+        output = subprocess.check_output(["/usr/libexec/prismos/anticheat-check"],
                                          timeout=30, text=True)
         info = json.loads(output)
         for key in ("secure_boot", "tpm", "iommu", "lockdown", "startup", "service", "ptrace"):
@@ -68,7 +68,7 @@ def main():
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         print("Anti-cheat check unavailable", exc)
     print("KVM user access", os.access("/dev/kvm", os.R_OK | os.W_OK))
-    flag = Path("/etc/wildos/32bit")
+    flag = Path("/etc/prismos/32bit")
     print("32-bit setting", flag.read_text().strip() if os.access(flag, os.R_OK) else "unknown")
     print("Test actual games and Windows Mode separately.")
 

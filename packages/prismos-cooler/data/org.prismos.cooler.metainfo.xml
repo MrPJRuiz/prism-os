@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.prismos.cooler</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Cooler</name>
+  <summary>Choose the face on your cooler's screen and how fast its pump and fans run</summary>
+  <description>
+    <p>
+      Cooler looks after a liquid cooler that has a screen. Choose the face
+      the screen shows, from a calm liquid level to a clock or a ring of
+      color, and set its brightness and which way up it sits.
+    </p>
+    <p>
+      Pick how the pump and fans behave, Quiet, Balanced or Performance, or
+      drag the points of your own curve, and watch the temperatures and
+      speeds as they change. Cooler works with NZXT Kraken coolers that
+      have a screen.
+    </p>
+  </description>
+  <launchable type="desktop-id">org.prismos.cooler.desktop</launchable>
+  <icon type="stock">prismos-cooler</icon>
+  <categories>
+    <category>System</category>
+    <category>Settings</category>
+  </categories>
+  <provides>
+    <binary>prismos-cooler</binary>
+  </provides>
+  <pkgname>prismos-cooler</pkgname>
+  <url type="homepage">https://www.sysvoid.com/prism-os/</url>
+  <developer id="io.prismos">
+    <name>Prism OS</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-11-18"/>
+  </releases>
+</component>

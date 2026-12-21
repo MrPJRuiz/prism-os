@@ -3,11 +3,12 @@
 set -euo pipefail
 test -e /.dockerenv
 cd /work
-test -f root/etc/wildos/32bit
+test -f root/etc/prismos/32bit
+python3 /src/tools/check-prism-namespace.py --image root
 # Do not publish a stale release package from a reused staging tree.
-cmp /src/packages/wildos-base/files/notes.json root/usr/share/wildos/notes.json
-revision=$(python3 -c 'import json; print(json.load(open("root/usr/share/wildos/notes.json"))["builds"][0]["build"])')
-dpkg-query --admindir=/work/root/var/lib/dpkg -W -f='${Version}\n' wildos-base | grep -E "\\+r${revision}$"
+cmp /src/packages/prismos-base/files/notes.json root/usr/share/prismos/notes.json
+revision=$(python3 -c 'import json; print(json.load(open("root/usr/share/prismos/notes.json"))["builds"][0]["build"])')
+dpkg-query --admindir=/work/root/var/lib/dpkg -W -f='${Version}\n' prismos-base | grep -E "\\+r${revision}$"
 test ! -e root/live-initrd.img
 for d in root/{sys,dev,proc}; do if mountpoint -q "$d"; then exit 1; fi; done
 export GRUB_ROOT=/work/boottools
@@ -21,14 +22,14 @@ mkdir -p "$stage"/{boot/grub,LiveOS,pool/{efi,bios}}
 cp -r tree/live "$stage/"
 cp tree/pool/efi/shim*.deb p/grub-efi*.deb "$stage/pool/efi/"
 cp p/grub-pc*.deb "$stage/pool/bios/"
-LANGUAGES=/src/packages/wildos-live/files/languages
+LANGUAGES=/src/packages/prismos-live/files/languages
 grep -v '^#' "$LANGUAGES" | awk -F '\t' '{
-    printf "    menuentry \"%s\" --class wildos-lang-%s {\n        set wildos_lang=%s\n        export wildos_lang\n        configfile /boot/grub/grub.cfg\n    }\n", $3, $1, $1
+    printf "    menuentry \"%s\" --class prismos-lang-%s {\n        set prismos_lang=%s\n        export prismos_lang\n        configfile /boot/grub/grub.cfg\n    }\n", $3, $1, $1
 }' > "$WORK/grub-languages.cfg"
 sed "s/@VOLID@/$VOLID/g; s/@VERSION@/$VERSION/g" "$SRC/build/iso/grub.cfg" \
     | sed -e "/^@LANGUAGES@\$/{r $WORK/grub-languages.cfg" -e 'd}' > "$stage/boot/grub/grub.cfg"
-bash "$SRC/packages/wildos-branding/tools/grub-theme.sh" usb "$stage/boot/grub/themes/wildos" \
-    "$SRC/branding/logo/wild-os-icon.svg" "${PRISM_DISPLAY_VERSION:-$VERSION}" "$LANGUAGES"
+bash "$SRC/packages/prismos-branding/tools/grub-theme.sh" usb "$stage/boot/grub/themes/prismos" \
+    "$SRC/branding/logo/prism-os-icon.svg" "${PRISM_DISPLAY_VERSION:-$VERSION}" "$LANGUAGES"
 mksquashfs root "$stage/LiveOS/squashfs.img" -no-progress -noappend -processors 8 -comp zstd -Xcompression-level 5 -b 1M \
     -wildcards -e 'proc/*' 'sys/*' 'dev/*' 'run/*' 'tmp/*'
 name=prism-os-$VERSION-amd64.iso

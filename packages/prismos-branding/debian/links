@@ -1,0 +1,15 @@
+usr/share/sounds/prismos/stereo/bell.oga usr/share/sounds/prismos/stereo/bell-window-system.oga
+usr/share/sounds/prismos/stereo/complete.oga usr/share/sounds/prismos/stereo/completion-success.oga
+usr/share/sounds/prismos/stereo/dialog-error.oga usr/share/sounds/prismos/stereo/dialog-error-serious.oga
+usr/share/sounds/prismos/stereo/dialog-question.oga usr/share/sounds/prismos/stereo/dialog-warning-auth.oga
+usr/share/sounds/prismos/stereo/message.oga usr/share/sounds/prismos/stereo/message-new-email.oga
+usr/share/sounds/prismos/stereo/screen-capture.oga usr/share/sounds/prismos/stereo/camera-shutter.oga
+usr/share/icons/PrismOS/16x16 usr/share/icons/PrismOS-dark/16x16
+usr/share/icons/PrismOS/scalable usr/share/icons/PrismOS-dark/scalable
+usr/lib/systemd/user/prismos-shutdown-guard.service usr/lib/systemd/user/default.target.wants/prismos-shutdown-guard.service
+usr/lib/systemd/user/prismos-shutdown-notice.service usr/lib/systemd/user/plasma-ksplash-ready.service.wants/prismos-shutdown-notice.service
+usr/share/prismos/xdg/taskmanagerrulesrc etc/xdg/taskmanagerrulesrc
+usr/lib/systemd/user/prismos-camera-mic.service usr/lib/systemd/user/graphical-session.target.wants/prismos-camera-mic.service
+usr/lib/systemd/user/prismos-panic-key.service usr/lib/systemd/user/plasma-workspace.target.wants/prismos-panic-key.service
+usr/lib/systemd/user/prismos-panic-key.path usr/lib/systemd/user/plasma-workspace.target.wants/prismos-panic-key.path
+usr/lib/systemd/user/prismos-logout-sound.service usr/lib/systemd/user/graphical-session.target.wants/prismos-logout-sound.service

@@ -1,0 +1,87 @@
+#!/bin/sh
+# Decides whether a sign-in goes to the fingerprint reader instead of the
+# password, through pam_exec.
+#
+# In common-auth (the prismos-fingerprint PAM profile) an empty password
+# means "use my finger"; anything typed is a password and goes on to the
+# usual checks untouched, so a broken reader never locks anyone out.
+# Debian's own fprintd profile asks for the finger first and holds the
+# password back until the reader gives up, ten seconds or more on every
+# password sign-in. Waiting for an empty password instead costs nothing.
+#
+# On the lock screen (/etc/pam.d/kde-fingerprint, beside the password) it
+# only says whether the finger is wanted at all.
+#
+# /etc/prismos/fingerprint.conf holds Settings > Accounts > Sign-in options'
+# two switches: signin= for the sign-in screen and the lock screen, admin=
+# for sudo and administrator prompts. Each is on unless it says off, so a
+# missing file keeps fingerprints working as they did before the switches.
+# The file is world-readable on purpose: the permission prompt reads admin=
+# to decide whether to listen for a finger. It holds no biometric data.
+#
+# Exits 0 only when the switch for the service is on and, in common-auth,
+# for an empty password from an account with a finger enrolled whose
+# password is not locked. Anything else carries on to the password.
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+CONF=/etc/prismos/fingerprint.conf
+
+wanted() {
+    value=$(sed -n "s/^[[:space:]]*$1[[:space:]]*=[[:space:]]*//p" "$CONF" 2>/dev/null | tail -n 1)
+    [ "$value" != off ]
+}
+
+case "$PAM_SERVICE" in
+    sddm|kde-fingerprint) wanted signin || exit 1 ;;
+    sudo|sudo-i|polkit-1) wanted admin || exit 1 ;;
+    *) exit 1 ;;
+esac
+case "$PAM_USER" in
+    ''|.|..|*/*) exit 1 ;;
+esac
+
+# Settings > Privacy and security > Advanced protection: "Fingerprint needs
+# your password sometimes" (fingerprint_hours, off unless set; Strict and
+# Maximum set it).
+# The finger is turned down after every restart until the password has
+# been typed once, and again once that many hours have passed since.
+# fingerprint-stamp notes each password sign-in in /run, which a restart
+# empties, in seconds since start-up so changing the clock moves nothing.
+# After a lockdown (Protect this PC) no finger opens anything until the
+# password has been typed; fingerprint-stamp removes the mark when it is.
+[ -e /run/prismos/lockdown ] && exit 1
+
+hours=$(sed -n 's/^fingerprint_hours=//p' /etc/prismos/advanced-protection 2>/dev/null | tail -n 1)
+case "$hours" in ''|*[!0-9]*) hours=0 ;; esac
+if [ "$hours" -gt 0 ]; then
+    typed=$(cat "/run/prismos/fingerprint/$PAM_USER" 2>/dev/null) || exit 1
+    case "$typed" in ''|*[!0-9]*) exit 1 ;; esac
+    now=$(cut -d. -f1 /proc/uptime)
+    [ "$now" -ge "$typed" ] && [ $((now - typed)) -lt $((hours * 3600)) ] || exit 1
+fi
+
+# The lock screen runs this as the signed-in person, who can read neither
+# the prints nor the password's state; pam_fprintd after it checks for an
+# enrolled finger itself, and the account is already signed in.
+[ "$PAM_SERVICE" = kde-fingerprint ] && exit 0
+
+# pam_exec writes the password and a NUL. Only the first byte is read, so
+# a real password never reaches a variable here.
+first=$(head -c 1 | od -An -tx1 | tr -d ' \n')
+[ -z "$first" ] || [ "$first" = 00 ] || exit 1
+
+# With one of the account's security keys plugged in, an empty password is
+# the key's (security-key-turn, next in common-auth), not the finger's.
+if grep -q "^$PAM_USER:" /etc/prismos/security-keys/u2f_keys 2>/dev/null; then
+    for d in /sys/class/hidraw/hidraw*/device/report_descriptor; do
+        [ -r "$d" ] || continue
+        [ "$(head -c 3 "$d" | od -An -tx1 | tr -d ' \n')" = 06d0f1 ] && exit 1
+    done
+fi
+
+# A locked password (passwd -l) locks the account, and Kicksecure checks
+# that after the password; a finger must not get round it.
+case "$(getent shadow "$PAM_USER" | cut -d: -f2)" in
+    '!'*|'*'*) exit 1 ;;
+esac
+
+[ -n "$(find "/var/lib/fprint/$PAM_USER" -type f 2>/dev/null | head -n 1)" ]

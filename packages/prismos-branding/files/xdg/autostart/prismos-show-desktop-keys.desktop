@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Prism OS show desktop keys
+Exec=/usr/libexec/prismos/show-desktop-keys
+OnlyShowIn=KDE;
+NoDisplay=true
+X-KDE-autostart-phase=2

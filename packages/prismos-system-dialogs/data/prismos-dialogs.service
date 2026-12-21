@@ -1,0 +1,14 @@
+[Unit]
+Description=Prism OS system dialogs
+PartOf=graphical-session.target
+After=plasma-core.target
+
+[Service]
+ExecStart=/usr/libexec/prismos/prismos-dialogs --session
+BusName=org.prismos.SystemDialogs
+Slice=session.slice
+TimeoutStopSec=5sec
+Restart=on-failure
+
+[Install]
+WantedBy=plasma-workspace.target

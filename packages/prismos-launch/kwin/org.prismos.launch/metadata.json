@@ -1,0 +1,20 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "updates@sysvoid.com",
+                "Name": "Prism OS"
+            }
+        ],
+        "Description": "Tells Prism OS when an app's window has opened, so the taskbar knows the app has finished starting",
+        "EnabledByDefault": true,
+        "Id": "org.prismos.launch",
+        "License": "GPL-3.0-or-later",
+        "Name": "App start tracking",
+        "Version": "0.1.0",
+        "Website": "https://www.sysvoid.com/prism-os/"
+    },
+    "X-Plasma-API": "declarativescript",
+    "X-Plasma-MainScript": "ui/main.qml"
+}

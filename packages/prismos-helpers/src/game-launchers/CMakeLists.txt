@@ -1,0 +1,5 @@
+qt_add_executable(prismos-game-launchers main.cpp)
+target_link_libraries(prismos-game-launchers PRIVATE Qt6::Core Qt6::DBus)
+target_compile_options(prismos-game-launchers PRIVATE -Wall -Wextra)
+target_compile_definitions(prismos-game-launchers PRIVATE QT_NO_CAST_FROM_ASCII)
+install(TARGETS prismos-game-launchers RUNTIME DESTINATION ${CMAKE_INSTALL_LIBEXECDIR}/prismos)

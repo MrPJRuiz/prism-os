@@ -10,11 +10,11 @@ tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 cd "$tmp"
 for name in "$@"; do
-    [[ $name =~ ^(wildos|prism)-[a-z0-9.-]+$ ]]
+    [[ $name =~ ^(prismos|prism)-[a-z0-9.-]+$ ]]
     cp -r "/src/packages/$name" .
     (
         cd "$name"
-        if [[ $name == wildos-branding ]]; then
+        if [[ $name == prismos-branding ]]; then
             cp -r /src/branding .
             cp -r /src/assets/backgrounds/prism-idle /src/assets/artwork/prism-blue-sky.png /src/boot/prism branding/
         fi

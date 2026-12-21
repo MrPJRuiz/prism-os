@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.prismos.mail</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Mail</name>
+  <summary>Mail, calendar, people and tasks in one window</summary>
+  <description>
+    <p>
+      Mail keeps your IMAP accounts on this PC so you can read them
+      offline. Messages are shown without scripts, pictures from the
+      web stay blocked until you ask for them, trackers are blocked
+      even then, and photos you attach have their location removed
+      before sending.
+    </p>
+    <p>
+      Calendar, People and Tasks sit beside it in the same window:
+      day, week and month views, Google, iCloud, CalDAV and web
+      calendars, invitations answered from Mail, reminders as
+      notifications, and contacts and tasks synced with the same
+      accounts.
+    </p>
+  </description>
+  <launchable type="desktop-id">org.prismos.mail.desktop</launchable>
+  <icon type="stock">org.prismos.mail</icon>
+  <categories>
+    <category>Network</category>
+    <category>Email</category>
+  </categories>
+  <provides>
+    <binary>prismos-mail</binary>
+  </provides>
+  <pkgname>prismos-mail</pkgname>
+  <url type="homepage">https://www.sysvoid.com/prism-os/</url>
+  <developer id="io.prismos">
+    <name>Prism OS</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.2.25" date="2026-12-03"/>
+  </releases>
+</component>

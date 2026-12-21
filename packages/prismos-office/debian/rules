@@ -1,0 +1,36 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	dh_auto_configure -- -Wno-dev -DCMAKE_BUILD_TYPE=Release
+
+# Everything goes in prismos-office, the shared part, except each app's
+# launcher, Store listing and its own LibreOffice settings: those are the
+# app's own package, so Write, Tables and Slides can be removed one at a
+# time.
+L = usr/share/prismos/launchers
+R = usr/lib/libreoffice/share/registry
+M = usr/share/metainfo
+override_dh_auto_install:
+	dh_auto_install --destdir=debian/prismos-office
+	mkdir -p debian/prismos-write/$(L) debian/prismos-tables/$(L) debian/prismos-slides/$(L)
+	mkdir -p debian/prismos-write/$(R) debian/prismos-tables/$(R) debian/prismos-slides/$(R)
+	mv debian/prismos-office/$(R)/prismos-write.xcd debian/prismos-write/$(R)/
+	mv debian/prismos-office/$(R)/prismos-tables.xcd debian/prismos-tables/$(R)/
+	mv debian/prismos-office/$(R)/prismos-slides.xcd debian/prismos-slides/$(R)/
+	mv debian/prismos-office/$(L)/libreoffice-writer.desktop debian/prismos-write/$(L)/
+	mv debian/prismos-office/$(L)/libreoffice-calc.desktop debian/prismos-tables/$(L)/
+	mv debian/prismos-office/$(L)/libreoffice-impress.desktop debian/prismos-slides/$(L)/
+	rmdir debian/prismos-office/$(L)
+	mkdir -p debian/prismos-write/$(M) debian/prismos-tables/$(M) debian/prismos-slides/$(M)
+	mv debian/prismos-office/$(M)/org.prismos.write.metainfo.xml debian/prismos-write/$(M)/
+	mv debian/prismos-office/$(M)/org.prismos.tables.metainfo.xml debian/prismos-tables/$(M)/
+	mv debian/prismos-office/$(M)/org.prismos.slides.metainfo.xml debian/prismos-slides/$(M)/
+	rmdir debian/prismos-office/$(M)
+
+# Started by postinst once dpkg has finished, never during the install.
+override_dh_installsystemd:
+	dh_installsystemd --name=prismos-office-split --no-start
+	dh_installsystemd --name=prismos-office-slides --no-start

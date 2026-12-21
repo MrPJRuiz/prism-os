@@ -1,0 +1,15 @@
+[Unit]
+Description=Get drivers this PC's hardware needs from the internet
+Documentation=file:///usr/libexec/prismos/driver-check
+ConditionKernelCommandLine=!prismos.mode=recovery
+ConditionKernelCommandLine=!prismos.snapshot
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+# The hotplug timer coalesces device notifications outside the boot transaction.
+ExecStart=/usr/libexec/prismos/driver-check scan
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=30min

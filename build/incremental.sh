@@ -1,7 +1,7 @@
 # Incremental ISO builds: sourced by build.sh when it runs with --incremental.
 #
 # Two things are kept between runs:
-#   /cache/debs/<package>/<hash>/   each Wild OS package's .debs, by a hash of
+#   /cache/debs/<package>/<hash>/   each Prism OS package's .debs, by a hash of
 #                                   its sources and of the builder image, so an
 #                                   unchanged package is never built again
 #   /work/inc/                      the finished root filesystem of the last
@@ -26,9 +26,9 @@ DEB_CACHE=/cache/debs
 INC_SKIP_HOOKS="85-installer-pool.sh"
 # zstd level 19 takes several minutes over the whole image; previews trade a
 # somewhat larger ISO for a much quicker one.
-SQUASH_LEVEL=${WILDOS_SQUASH_LEVEL:-6}
+SQUASH_LEVEL=${PRISMOS_SQUASH_LEVEL:-6}
 
-# What the root filesystem is built from, apart from Wild OS's own packages.
+# What the root filesystem is built from, apart from Prism OS's own packages.
 inc_base_stamp() {
     (
         cd "$SRC/build"
@@ -38,7 +38,7 @@ inc_base_stamp() {
     ) | sha256sum | cut -c1-16
 }
 
-# Builds the Wild OS packages in $WORK/pkgsrc, reusing cached .debs.
+# Builds the Prism OS packages in $WORK/pkgsrc, reusing cached .debs.
 inc_build_packages() {
     local pkg name key cached builder
     builder=$(dpkg-query -W | sha256sum | cut -c1-16)
@@ -112,8 +112,8 @@ inc_update_rootfs() {
 
     trap 'inc_umount "$INC/rootfs"' EXIT
     inc_mount "$r"
-    mkdir -p "$r/tmp/wildos-inc"
-    cp "$WORK"/repo/* "$r/tmp/wildos-inc/"
+    mkdir -p "$r/tmp/prismos-inc"
+    cp "$WORK"/repo/* "$r/tmp/prismos-inc/"
     # Nothing in a chroot should start services.
     printf '#!/bin/sh\nexit 101\n' > "$r/usr/sbin/policy-rc.d"
     chmod 0755 "$r/usr/sbin/policy-rc.d"
@@ -121,10 +121,10 @@ inc_update_rootfs() {
     if [ ${#changed[@]} -gt 0 ]; then
         log "Installing changed packages: ${changed[*]}"
         local debs=() deb
-        for deb in "$r"/tmp/wildos-inc/*.deb; do
+        for deb in "$r"/tmp/prismos-inc/*.deb; do
             name=$(dpkg-deb -f "$deb" Package)
             case " ${changed[*]} " in
-                *" $name "*) debs+=("/tmp/wildos-inc/$(basename "$deb")") ;;
+                *" $name "*) debs+=("/tmp/prismos-inc/$(basename "$deb")") ;;
             esac
         done
         if ! chroot "$r" env DEBIAN_FRONTEND=noninteractive dpkg -i --force-confnew "${debs[@]}" \
@@ -132,11 +132,11 @@ inc_update_rootfs() {
             # A changed package needs something the image does not have yet:
             # let apt fetch it, from the image's own sources plus this repo.
             log "Resolving new dependencies"
-            echo "deb [trusted=yes] file:/tmp/wildos-inc ./" > "$r/etc/apt/sources.list.d/wildos-inc.list"
+            echo "deb [trusted=yes] file:/tmp/prismos-inc ./" > "$r/etc/apt/sources.list.d/prismos-inc.list"
             chroot "$r" apt-get update -qq
             chroot "$r" env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq -f \
                 -o Dpkg::Options::=--force-confnew >/dev/null
-            rm -f "$r/etc/apt/sources.list.d/wildos-inc.list"
+            rm -f "$r/etc/apt/sources.list.d/prismos-inc.list"
         fi
     else
         log "No package changed"
@@ -151,7 +151,7 @@ inc_update_rootfs() {
     bash "$SRC/build/run-hooks.sh" "$r" "$hooks"
 
     rm -f "$r/usr/sbin/policy-rc.d"
-    rm -rf "$r/tmp/wildos-inc" "$hooks"
+    rm -rf "$r/tmp/prismos-inc" "$hooks"
     inc_umount "$r"
     trap - EXIT
     cp -a "$INC/pool" "$r/live-pool"

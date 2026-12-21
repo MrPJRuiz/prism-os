@@ -1,0 +1,46 @@
+Source: prismos-archive
+Section: utils
+Priority: optional
+Maintainer: Prism OS Developers <updates@sysvoid.com>
+Build-Depends:
+ debhelper-compat (= 13),
+ cmake,
+ extra-cmake-modules,
+ pkg-config,
+ qt6-base-dev,
+ qt6-declarative-dev,
+ libarchive-dev,
+ libkf6dbusaddons-dev,
+ libkf6windowsystem-dev,
+ qt6-tools-dev,
+ qt6-l10n-tools,
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: prismos-archive
+Architecture: any
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+ prismos-ui (>= 0.1.16),
+ qml6-module-qtcore,
+ qml6-module-qtquick,
+ qml6-module-qtquick-controls,
+ qml6-module-qtquick-templates,
+ qml6-module-qtquick-layouts,
+ qml6-module-qtquick-shapes,
+ qml6-module-qtquick-effects,
+ qml6-module-qtquick-window,
+ qml6-module-qtquick-dialogs,
+ qml6-module-qtqml-workerscript,
+ qt6-svg-plugins,
+ 7zip,
+ unar,
+Description: Prism OS Archive
+ Archive opens ZIP, 7z, RAR and TAR archives and GZ, XZ, BZ2 and ZST
+ files, on libarchive. Browse an archive's folders with picture
+ thumbnails, extract all of it or just what you pick, check that every
+ file in it is intact, and make new ZIP or 7z archives. Archives are read
+ only: adding files makes a new archive and leaves the original as it
+ was. Extracting never writes outside the folder you chose. Nothing is
+ sent anywhere.

@@ -1,0 +1,23 @@
+# The file types Windows apps open by default when "Open Windows files in
+# Windows apps" is on (brief 5.7). prismos-winmode copies the lines for apps
+# that are installed into the person's own mimeapps.list.
+[Default Applications]
+application/vnd.openxmlformats-officedocument.wordprocessingml.document=prismos-winmode-word.desktop
+application/msword=prismos-winmode-word.desktop
+application/vnd.ms-word.document.macroEnabled.12=prismos-winmode-word.desktop
+application/vnd.openxmlformats-officedocument.wordprocessingml.template=prismos-winmode-word.desktop
+application/vnd.openxmlformats-officedocument.spreadsheetml.sheet=prismos-winmode-excel.desktop
+application/vnd.ms-excel=prismos-winmode-excel.desktop
+application/vnd.ms-excel.sheet.macroEnabled.12=prismos-winmode-excel.desktop
+application/vnd.openxmlformats-officedocument.spreadsheetml.template=prismos-winmode-excel.desktop
+application/vnd.openxmlformats-officedocument.presentationml.presentation=prismos-winmode-powerpoint.desktop
+application/vnd.ms-powerpoint=prismos-winmode-powerpoint.desktop
+application/vnd.openxmlformats-officedocument.presentationml.slideshow=prismos-winmode-powerpoint.desktop
+application/vnd.ms-powerpoint.presentation.macroEnabled.12=prismos-winmode-powerpoint.desktop
+application/vnd.ms-outlook=prismos-winmode-outlook.desktop
+application/onenote=prismos-winmode-onenote.desktop
+application/vnd.ms-access=prismos-winmode-access.desktop
+application/x-msaccess=prismos-winmode-access.desktop
+application/x-mspublisher=prismos-winmode-publisher.desktop
+application/vnd.visio=prismos-winmode-visio.desktop
+application/vnd.ms-visio.drawing=prismos-winmode-visio.desktop

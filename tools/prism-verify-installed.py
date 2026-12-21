@@ -12,14 +12,14 @@ def read(*argv):
 
 def verify(manifest):
     errors = []
-    if not manifest["packages"] or "wildos-base" not in manifest["packages"]:
+    if not manifest["packages"] or "prismos-base" not in manifest["packages"]:
         raise ValueError("Missing base package")
     for name, version in manifest["packages"].items():
         result = read("dpkg-query", "-W", "-f=${Status} ${Version}", "--", name)
         print(name, result)
         if result != f"install ok installed {version}":
             errors.append(f"Expected {name} {version}")
-    notes = json.loads(Path("/usr/share/wildos/notes.json").read_bytes())
+    notes = json.loads(Path("/usr/share/prismos/notes.json").read_bytes())
     if notes["builds"][0]["build"] != manifest["build"]:
         errors.append("Installed release notes do not match the update")
     audit = read("dpkg", "--audit")

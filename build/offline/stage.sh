@@ -11,7 +11,7 @@ install -m644 "$cache"/GE-Proton*.tar.gz "$dest/"
 install -m644 "$cache/SteamLinuxRuntime_4.tar.xz" "$dest/"
 install -m644 "$cache"/nvidia/{driver.run,open.tar.gz,*.deb} "$dest/nvidia/"
 echo "$3" >"$dest/kernel"
-python3 -I /src/packages/wildos-settings/data/nvidia_channel.py version latest > "$dest/driver-version"
+python3 -I /src/packages/prismos-settings/data/nvidia_channel.py version latest > "$dest/driver-version"
 # A private list directory prevents a local refresh from flushing online sources.
 cat > "$dest/apt.conf" <<EOF
 Dir::Etc::sourcelist "$base/offline.list";

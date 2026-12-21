@@ -22,7 +22,7 @@ for f in debs/*.deb p/libefi*.deb p/grub-common_*.deb p/grub2-common_*.deb; do
     case "$f" in *-dbgsym_*|*winmode-runtime_*) continue;; esac
     cp "$f" root/tmp/prism-debs/
 done
-run_target bash -ec 'dpkg --force-confnew --unpack /tmp/prism-debs/wildos-speech_*.deb && dpkg --force-confnew --auto-deconfigure --install /tmp/prism-debs/*.deb'
+run_target bash -ec 'dpkg --force-confnew --unpack /tmp/prism-debs/prismos-speech_*.deb && dpkg --force-confnew --auto-deconfigure --install /tmp/prism-debs/*.deb'
 run_target dpkg --configure --pending
 run_target dkms --version | grep -Fx dkms-3.5.1
 run_target apt-mark manual dkms
@@ -48,15 +48,6 @@ echo prism >root/etc/hostname
 ln -sfn /usr/share/zoneinfo/America/New_York root/etc/localtime
 run_target bash -euo pipefail -s < /src/build/hooks/40-prism-gaming.sh
 run_target bash -euo pipefail -s < /src/build/hooks/88-image-manifest.sh
-# Do not let the upstream 1001 pin silently undo local branding on reboot.
-{
-    printf 'Package:'
-    for f in root/tmp/prism-debs/*.deb; do
-        name=$(dpkg-deb -f "$f" Package)
-        case "$name" in wildos-*|calamares) printf ' %s' "$name";; esac
-    done
-    printf '\nPin: origin deb.wildos.io\nPin-Priority: -1\n'
-} > root/etc/apt/preferences.d/00-prism-local.pref
 run_target bash -euo pipefail -s < /src/build/hooks/80-live-initrd.sh
 test -s root/live-initrd.img
 mv root/live-initrd.img tree/live/initrd.img

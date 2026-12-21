@@ -1,0 +1,3 @@
+# Terminal starts with the Prism OS profile from /usr/share/prismos/konsole.
+[Desktop Entry]
+DefaultProfile=PrismOS.profile

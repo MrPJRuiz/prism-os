@@ -1,0 +1,15 @@
+{
+    "KPlugin": {
+        "Authors": [{ "Email": "updates@sysvoid.com", "Name": "Prism OS" }],
+        "Category": "System Information",
+        "Description": "Shows whether your computer is protected, and what to do when it is not",
+        "Icon": "security-high",
+        "Id": "org.prismos.protected",
+        "License": "GPL-3.0-or-later",
+        "Name": "Security",
+        "Version": "0.2.0",
+        "Website": "https://www.sysvoid.com/prism-os/"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

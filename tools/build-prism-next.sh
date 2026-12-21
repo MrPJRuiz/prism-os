@@ -32,7 +32,7 @@ done < "$profile/sources.sha256"
 cd "$work/packages"
 modules=(ui shell overlays desktop-view setup system-dialogs session launch settings files store taskmanager terminal welcome)
 for module in branding "${modules[@]}"; do
-    cp -a "$root/packages/wildos-$module" .
+    cp -a "$root/packages/prismos-$module" .
 done
 git apply --check "$profile/shell.patch"
 git apply "$profile/shell.patch"
@@ -52,7 +52,7 @@ for module in "${modules[@]}"; do
     if [[ $module == shell ]]; then
         args=(-DPRISM_KWIN_HEADERS="$work/headers" -DBUILD_TESTING=ON)
     fi
-    build "$module" "wildos-$module" "${args[@]}"
+    build "$module" "prismos-$module" "${args[@]}"
 done
 # KWin hides some C++ methods that are declared in the installed headers.
 # A linker can leave an unresolved call in a plugin until the first use.
@@ -67,10 +67,10 @@ QT_QPA_PLATFORM=offscreen ctest --test-dir "$work/build/shell" --output-on-failu
 # CMake excludes these assets normally installed by debhelper.
 for module in branding shell; do
     (
-        cd "wildos-$module"
+        cd "prismos-$module"
         while read -r pattern dest; do
             case "$dest" in
-                usr/share/plasma/*|usr/share/kwin/*|usr/share/aurorae/*|usr/share/applications/*|usr/share/color-schemes/*|usr/share/icons/*|usr/share/wildos/themes/*|etc/xdg/*|etc/skel/*)
+                usr/share/plasma/*|usr/share/kwin/*|usr/share/aurorae/*|usr/share/applications/*|usr/share/color-schemes/*|usr/share/icons/*|usr/share/prismos/themes/*|etc/xdg/*|etc/skel/*)
                     mkdir -p "$work/stage/$dest"
                     # The manifest contains file globs.
                     cp -a $pattern "$work/stage/$dest"

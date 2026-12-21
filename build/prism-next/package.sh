@@ -3,12 +3,12 @@ set -euo pipefail
 cd /work
 test -x pkg/opt/prism68/bin/plasmashell
 chmod 755 pkg/opt/prism68
-install -Dm644 /src/packages/wildos-branding/files/look-and-feel/contents/splash/Splash.qml \
-    pkg/opt/prism68/share/plasma/look-and-feel/org.wildos.desktop/contents/splash/Splash.qml
+install -Dm644 /src/packages/prismos-branding/files/look-and-feel/contents/splash/Splash.qml \
+    pkg/opt/prism68/share/plasma/look-and-feel/org.prismos.desktop/contents/splash/Splash.qml
 mkdir -p pkg/{DEBIAN,etc/xdg/plasma-workspace/env,usr/lib/systemd/user}
 # SDK libraries dlopen these non-multiarch paths. Debian uses separate multiarch directories.
 mkdir -p pkg/usr/lib/kf6 pkg/usr/share
-for item in gbm dri spa-0.2 pipewire-0.3 wildos-session kwin_dialog_helper kwin_killer_helper kwin_eis_prompter kscreenlocker_greet kscreenlocker_worker kf6/{kioworker,kioexec,kiod6,kconf_update}; do
+for item in gbm dri spa-0.2 pipewire-0.3 prismos-session kwin_dialog_helper kwin_killer_helper kwin_eis_prompter kscreenlocker_greet kscreenlocker_worker kf6/{kioworker,kioexec,kiod6,kconf_update}; do
     test -e "pkg/opt/prism68/lib/$item"
     ln -s "/opt/prism68/lib/$item" "pkg/usr/lib/$item"
 done
@@ -36,7 +36,7 @@ Package: prism-plasma68
 Version: 6.8.4-1+prism20
 Architecture: amd64
 Maintainer: Prism OS <build@prism.invalid>
-Depends: wildos-ui (>= 0.1.78+prism1), plasma-workspace, kwin-wayland, libpam0g
+Depends: prismos-ui (>= 0.1.78+prism1), plasma-workspace, kwin-wayland, libpam0g
 Installed-Size: $(du -sk pkg/opt | cut -f1)
 Description: Prism experimental Wayland desktop with private Qt and KDE libraries
 EOF
@@ -44,13 +44,13 @@ cat >pkg/etc/xdg/plasma-workspace/env/zz-prism68.sh <<'EOF'
 export PATH="/opt/prism68/bin:$PATH"
 export XDG_DATA_DIRS="/opt/prism68/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
 EOF
-for unit in plasma-kwin_wayland plasma-plasmashell plasma-kded6 plasma-powerdevil wildos-session; do
+for unit in plasma-kwin_wayland plasma-plasmashell plasma-kded6 plasma-powerdevil prismos-session; do
     case $unit in
         plasma-kwin_wayland) cmd='kwin_wayland_wrapper --xwayland';;
         plasma-plasmashell) cmd='plasmashell --no-respawn';;
         plasma-powerdevil) cmd=org_kde_powerdevil;;
         plasma-kded6) cmd=kded6;;
-        wildos-session) cmd=wildos-session;;
+        prismos-session) cmd=prismos-session;;
     esac
     dir="pkg/usr/lib/systemd/user/$unit.service.d"
     mkdir -p "$dir"

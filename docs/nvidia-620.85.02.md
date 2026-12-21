@@ -29,7 +29,7 @@ of all 59 packages without removals. Install the matching packages together.
 Check `dpkg --audit`, `dkms status`, the module signatures and enrolled
 key, the mode of nvidia-modprobe (0755), and the target of
 `/usr/lib/gbm/nvidia-drm_gbm.so`. Regenerate the initramfs and arm Prism's
-existing graphics trial by writing 0 to `/var/lib/wildos/graphics-driver/trial`.
+existing graphics trial by writing 0 to `/var/lib/prismos/graphics-driver/trial`.
 
 Restart before launching new GPU applications. Check `nvidia-smi`, KWin's
 renderer and both Steam Vulkan drawing tests after login. Settings continues

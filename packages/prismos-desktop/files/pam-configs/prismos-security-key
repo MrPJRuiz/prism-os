@@ -1,0 +1,8 @@
+Name: Security keys for the sign-in screen, sudo and administrator prompts (Prism OS)
+Default: yes
+Priority: 395
+Auth-Type: Primary
+Auth:
+	[success=ok default=2]	pam_exec.so quiet seteuid expose_authtok /usr/libexec/prismos/security-key-turn
+	[success=ok default=die]	pam_u2f.so authfile=/etc/prismos/security-keys/u2f_keys origin=pam://prismos appid=pam://prismos cue
+	[success=end default=ignore]	pam_faillock.so authsucc

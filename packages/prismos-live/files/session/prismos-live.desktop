@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Exec=/usr/libexec/prismos-live/live-session
+TryExec=/usr/bin/startplasma-wayland
+DesktopNames=KDE
+Name=Prism OS (live)
+Comment=Try or install Prism OS from the USB stick

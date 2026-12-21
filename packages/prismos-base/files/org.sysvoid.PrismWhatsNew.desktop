@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Prism OS release notes
+Exec=/usr/libexec/prismos/prism-whats-new
+TryExec=/usr/bin/prismos-settings
+NoDisplay=true

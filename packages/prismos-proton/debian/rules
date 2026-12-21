@@ -1,0 +1,49 @@
+#!/usr/bin/make -f
+
+# prismos-game-performance is Rust, built against Debian's own crates
+# (librust-*-dev in /usr/share/cargo/registry) so the build needs no network
+# and the crates get Debian's security updates. There is no Cargo.lock: cargo
+# picks the one version of each crate that Debian has.
+export CARGO_HOME = $(CURDIR)/debian/cargo-home
+export CARGO_TARGET_DIR = $(CURDIR)/debian/cargo-target
+JOBS = $(patsubst parallel=%,%,$(filter parallel=%,$(DEB_BUILD_OPTIONS)))
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	mkdir -p $(CARGO_HOME)
+	printf '[source.crates-io]\nreplace-with = "debian"\n\n[source.debian]\ndirectory = "/usr/share/cargo/registry"\n\n[net]\noffline = true\n' \
+		> $(CARGO_HOME)/config.toml
+
+override_dh_auto_build:
+	cargo build --release --manifest-path game-performance/Cargo.toml $(if $(JOBS),-j $(JOBS))
+
+override_dh_auto_test:
+
+override_dh_auto_install:
+	install -D -m 0755 $(CARGO_TARGET_DIR)/release/prismos-game-performance \
+		debian/prismos-proton/usr/libexec/prismos/prismos-game-performance
+
+override_dh_auto_clean:
+	rm -rf $(CARGO_HOME) $(CARGO_TARGET_DIR) game-performance/Cargo.lock
+
+# Windows checkouts lose the executable bit; these must run.
+execute_after_dh_fixperms:
+	chmod 0755 debian/prismos-proton/usr/libexec/prismos/prism-gaming-progress
+	chmod 0755 debian/prismos-proton/usr/libexec/prismos/prism-first-steam
+	chmod 0755 debian/prismos-proton/usr/libexec/prismos/prism-first-eac
+	chmod 0755 debian/prismos-proton/usr/libexec/prismos/game-idle
+	chmod 0755 debian/prismos-proton/usr/bin/prismos-proton
+	chmod 0755 debian/prismos-proton/usr/libexec/prismos/settings-windows-drives
+	chmod 0755 debian/prismos-proton/usr/share/prismos-proton/prismos-run
+
+override_dh_installsystemduser:
+	dh_installsystemduser
+	dh_installsystemduser --name=prismos-game-performance
+	dh_installsystemduser --name=prism-game-idle
+	dh_installsystemduser --name=prism-first-proton
+
+override_dh_installsystemd:
+	dh_installsystemd --name=prism-first-steam --no-start
+	dh_installsystemd --name=prism-first-eac --no-start

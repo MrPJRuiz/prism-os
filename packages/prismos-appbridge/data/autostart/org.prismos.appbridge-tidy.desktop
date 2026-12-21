@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Tidy Windows app shortcuts
+Exec=prismos-appbridge --tidy
+NoDisplay=true
+X-KDE-autostart-phase=2

@@ -1,0 +1,9 @@
+[Unit]
+Description=Keep Settings > System > History up to date
+Documentation=file:///usr/libexec/prismos/settings-history
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/prismos/settings-history collect
+Nice=10
+IOSchedulingClass=idle

@@ -1,0 +1,18 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+# The build normalises every source file to 0644; grub-mkconfig only runs the
+# scripts in /etc/grub.d that are executable.
+execute_after_dh_fixperms:
+	chmod 0755 debian/prismos-base/usr/libexec/prismos/prism-whats-new
+	chmod 0755 debian/prismos-base/usr/lib/prismos/grub.d/*
+	chmod 0755 debian/prismos-base/usr/libexec/prismos/crypttab-speed
+	chmod 0755 debian/prismos-base/usr/libexec/prismos/windows-clock
+	chmod 0755 debian/prismos-base/usr/libexec/prismos/memory-mode
+	chmod 0755 debian/prismos-base/usr/libexec/prismos/live-mode-apparmor-needed
+	chmod 0755 debian/prismos-base/usr/libexec/prismos/update-grub
+	chmod 0755 debian/prismos-base/usr/libexec/prismos/guest-account
+	chmod 0755 debian/prismos-base/usr/lib/prismos/advanced-protection.d/guest
+	chmod 0755 debian/prismos-base/usr/libexec/prismos/prism-efi

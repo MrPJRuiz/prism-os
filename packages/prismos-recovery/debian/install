@@ -1,0 +1,9 @@
+files/apt/80prismos-restore-points etc/apt/apt.conf.d/
+files/kernel/zz-prismos-restore-points etc/kernel/postrm.d/
+files/polkit/org.prismos.recovery.policy files/polkit/org.prismos.rewind.policy usr/share/polkit-1/actions/
+files/systemd/*.service files/systemd/*.timer usr/lib/systemd/system/
+files/systemd/swap-file-creator.service.d usr/lib/systemd/system/
+files/dracut/91prismos-restore usr/lib/dracut/modules.d/
+files/grub/15_prismos_recovery usr/lib/prismos/grub.d/
+files/generator/prismos-safe-mode usr/lib/systemd/user-generators/
+files/autostart/prismos-restore-preview.desktop etc/xdg/autostart/

@@ -1,0 +1,228 @@
+Description: Live preview of paragraph styles from the style cards
+ In Word, resting the pointer on a style in the gallery shows it in the
+ document, and moving away takes it back. Write's style cards applied only
+ on click.
+ After the pointer rests on a card for 250 ms, its style is applied as one
+ undo step; leaving the card, or moving to another, undoes that step again,
+ clears it from Redo and puts the selection and the document's modified
+ state back. Nothing is previewed while there is something to redo (undoing
+ the preview would lose it), and if anything else lands on the undo stack
+ meanwhile the preview stays as a real change instead. A click applies the
+ style for real as before.
+ The font name and size boxes are not covered: their drop-down lists give
+ no hover position to preview.
+Author: Prism OS Developers <updates@sysvoid.com>
+Forwarded: not-needed
+
+--- a/svx/source/inc/StylesPreviewWindow.hxx
++++ b/svx/source/inc/StylesPreviewWindow.hxx
+@@ -24,6 +24,7 @@
+ #include <svl/style.hxx>
+ #include <com/sun/star/frame/XDispatchProvider.hpp>
+ #include <com/sun/star/frame/XFrame.hpp>
++#include <com/sun/star/uno/Any.hxx>
+ #include <sfx2/sfxstatuslistener.hxx>
+ #include <vcl/weld/IconView.hxx>
+ 
+@@ -128,6 +129,19 @@
+ 
+     OUString m_sSelectedStyle;
+ 
++    // Prism OS: resting the pointer on a card shows the style in the document,
++    // as Word's gallery does, and moving off takes it back. The preview is
++    // one undo step that is undone again and never stays in the history.
++    Timer m_aPrismOSPreviewTimer;
++    OUString m_sPrismOSHover;
++    OUString m_sPrismOSPreviewTitle;
++    sal_Int32 m_nPrismOSPreviewDepth = -1;
++    bool m_bPrismOSWasModified = false;
++    css::uno::Any m_aPrismOSSelection;
++    DECL_LINK(PrismOSPreview, Timer*, void);
++    void PrismOSHover(const OUString& rStyle);
++    void PrismOSEndPreview();
++
+     DECL_LINK(Selected, weld::ItemView&, void);
+     DECL_LINK(DoubleClick, const weld::TreeIter&, bool);
+     DECL_LINK(DoCommand, const CommandEvent&, bool);
+--- a/svx/source/tbxctrls/StylesPreviewWindow.cxx
++++ b/svx/source/tbxctrls/StylesPreviewWindow.cxx
+@@ -90,6 +90,9 @@
+ 
+ #include <com/sun/star/beans/XPropertySet.hpp>
+ #include <com/sun/star/frame/XModel3.hpp>
++#include <com/sun/star/document/XUndoManagerSupplier.hpp>
++#include <com/sun/star/util/XModifiable.hpp>
++#include <com/sun/star/view/XSelectionSupplier.hpp>
+ #include <com/sun/star/drawing/FillStyle.hpp>
+ #include <com/sun/star/i18n/ScriptType.hpp>
+ 
+@@ -462,9 +465,15 @@
+     , m_aUpdateTask(*this)
+     , m_aDefaultStyles(rDefaultStyles)
+     , m_bCards(!comphelper::LibreOfficeKit::isActive())
++    , m_aPrismOSPreviewTimer("StylesPreviewWindow PrismOSPreview")
+ {
+     StylePreviewCache::RegisterClient();
+ 
++    // Word waits a moment too, so sweeping across the gallery does not
++    // restyle the paragraph at every card.
++    m_aPrismOSPreviewTimer.SetTimeout(250);
++    m_aPrismOSPreviewTimer.SetInvokeHandler(LINK(this, StylesPreviewWindow_Base, PrismOSPreview));
++
+     if (m_bCards)
+         SetCardsWidth();
+ 
+@@ -490,8 +499,119 @@
+                                   + lcl_cpx(StyleItemController::CARD_GAP));
+ }
+ 
++namespace
++{
++css::uno::Reference<css::document::XUndoManager>
++lcl_prismosUndoManager(const css::uno::Reference<css::frame::XFrame>& xFrame)
++{
++    if (!xFrame.is() || !xFrame->getController().is())
++        return {};
++    css::uno::Reference<css::document::XUndoManagerSupplier> xSupplier(
++        xFrame->getController()->getModel(), css::uno::UNO_QUERY);
++    return xSupplier.is() ? xSupplier->getUndoManager() : nullptr;
++}
++
++css::uno::Reference<css::util::XModifiable>
++lcl_prismosModifiable(const css::uno::Reference<css::frame::XFrame>& xFrame)
++{
++    if (!xFrame.is() || !xFrame->getController().is())
++        return {};
++    return css::uno::Reference<css::util::XModifiable>(xFrame->getController()->getModel(),
++                                                       css::uno::UNO_QUERY);
++}
++}
++
++void StylesPreviewWindow_Base::PrismOSHover(const OUString& rStyle)
++{
++    if (rStyle == m_sPrismOSHover)
++        return;
++    m_sPrismOSHover = rStyle;
++    if (rStyle.isEmpty())
++    {
++        m_aPrismOSPreviewTimer.Stop();
++        PrismOSEndPreview();
++    }
++    else
++        m_aPrismOSPreviewTimer.Start();
++}
++
++IMPL_LINK_NOARG(StylesPreviewWindow_Base, PrismOSPreview, Timer*, void)
++{
++    PrismOSEndPreview();
++    if (m_sPrismOSHover.isEmpty())
++        return;
++    try
++    {
++        css::uno::Reference<css::document::XUndoManager> xUndo = lcl_prismosUndoManager(m_xFrame);
++        css::uno::Reference<css::util::XModifiable> xModifiable = lcl_prismosModifiable(m_xFrame);
++        // Undoing the preview would also throw away what Redo holds, so
++        // there is no preview while there is something to redo.
++        if (!xUndo.is() || !xModifiable.is() || xUndo->isLocked() || xUndo->isRedoPossible())
++            return;
++        const sal_Int32 nDepth = xUndo->getAllUndoActionTitles().getLength();
++        m_bPrismOSWasModified = xModifiable->isModified();
++        // Undo selects what it put back; the cursor goes back where it was.
++        css::uno::Reference<css::view::XSelectionSupplier> xSel(m_xFrame->getController(),
++                                                                css::uno::UNO_QUERY);
++        m_aPrismOSSelection = xSel.is() ? xSel->getSelection() : css::uno::Any();
++        xUndo->enterUndoContext(m_sPrismOSHover);
++        comphelper::dispatchCommand(
++            u".uno:StyleApply"_ustr, m_xFrame,
++            { comphelper::makePropertyValue(u"Template"_ustr, m_sPrismOSHover),
++              comphelper::makePropertyValue(u"Family"_ustr, sal_Int16(SfxStyleFamily::Para)) });
++        xUndo->leaveUndoContext();
++        if (xUndo->getAllUndoActionTitles().getLength() == nDepth + 1)
++        {
++            m_nPrismOSPreviewDepth = nDepth + 1;
++            m_sPrismOSPreviewTitle = xUndo->getCurrentUndoActionTitle();
++        }
++        else if (!m_bPrismOSWasModified)
++            xModifiable->setModified(false);
++    }
++    catch (const css::uno::Exception&)
++    {
++        m_nPrismOSPreviewDepth = -1;
++    }
++}
++
++void StylesPreviewWindow_Base::PrismOSEndPreview()
++{
++    if (m_nPrismOSPreviewDepth < 0)
++        return;
++    const sal_Int32 nDepth = m_nPrismOSPreviewDepth;
++    m_nPrismOSPreviewDepth = -1;
++    try
++    {
++        css::uno::Reference<css::document::XUndoManager> xUndo = lcl_prismosUndoManager(m_xFrame);
++        if (!xUndo.is() || xUndo->isLocked())
++            return;
++        // Anything done since (typing with the pointer still on a card)
++        // keeps the preview as a real change rather than undoing that.
++        if (xUndo->getAllUndoActionTitles().getLength() != nDepth
++            || xUndo->getCurrentUndoActionTitle() != m_sPrismOSPreviewTitle)
++            return;
++        xUndo->undo();
++        xUndo->clearRedo();
++        css::uno::Reference<css::view::XSelectionSupplier> xSel(m_xFrame->getController(),
++                                                                css::uno::UNO_QUERY);
++        if (xSel.is() && m_aPrismOSSelection.hasValue())
++            xSel->select(m_aPrismOSSelection);
++        m_aPrismOSSelection.clear();
++        css::uno::Reference<css::util::XModifiable> xModifiable = lcl_prismosModifiable(m_xFrame);
++        if (xModifiable.is() && !m_bPrismOSWasModified)
++            xModifiable->setModified(false);
++    }
++    catch (const css::uno::Exception&)
++    {
++    }
++}
++
+ IMPL_LINK(StylesPreviewWindow_Base, Selected, weld::ItemView&, rIconView, void)
+ {
++    // A click applies the style for real, as its own undo step.
++    m_aPrismOSPreviewTimer.Stop();
++    PrismOSEndPreview();
++
+     OUString sStyleName = rIconView.get_selected_id();
+     if (m_bCards)
+     {
+@@ -552,6 +672,8 @@
+ 
+ StylesPreviewWindow_Base::~StylesPreviewWindow_Base()
+ {
++    m_aPrismOSPreviewTimer.Stop();
++    PrismOSEndPreview();
+     m_xStatusListener->UnBind();
+ 
+     m_aUpdateTask.Stop();
+@@ -1040,6 +1162,24 @@
+ // ribbon's own colour instead.
+ IMPL_LINK(StylesPreviewWindow_Impl, PrismOSViewEvent, VclWindowEvent&, rEvent, void)
+ {
++    if (rEvent.GetId() == VclEventId::WindowMouseMove && m_xStylesView)
++    {
++        const MouseEvent* pMEvt = static_cast<const MouseEvent*>(rEvent.GetData());
++        OUString sStyle;
++        if (pMEvt && !pMEvt->IsLeaveWindow())
++        {
++            if (std::unique_ptr<weld::TreeIter> xIter
++                = m_xStylesView->get_item_at_pos(pMEvt->GetPosPixel()))
++            {
++                const OUString sId(m_xStylesView->get_id(*xIter));
++                for (const auto& rStyle : m_aAllStyles)
++                    if (rStyle.commonName == sId)
++                        sStyle = rStyle.translatedName;
++            }
++        }
++        PrismOSHover(sStyle);
++        return;
++    }
+     if (rEvent.GetId() != VclEventId::WindowResize || !m_xPrismOSStrip)
+         return;
+     const Size aView(rEvent.GetWindow()->GetOutputSizePixel());

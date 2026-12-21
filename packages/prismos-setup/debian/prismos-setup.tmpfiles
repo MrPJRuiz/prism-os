@@ -1,0 +1,4 @@
+d /run/prismos-setup 0700 prismos-setup prismos-setup -
+d /var/lib/prismos 0755 root root -
+# The wallet key of the account that signs in automatically (prismos-wallet-keys).
+d /var/lib/prismos/wallet 0700 root root -

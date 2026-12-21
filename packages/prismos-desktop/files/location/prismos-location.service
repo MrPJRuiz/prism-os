@@ -1,0 +1,12 @@
+[Unit]
+Description=Location switch and per-app answers for the location service
+PartOf=graphical-session.target
+After=graphical-session.target
+# The sign-in screen's account has no apps.
+ConditionUser=!@system
+
+[Service]
+ExecStartPre=-/bin/sh /usr/libexec/prismos/location-defaults
+ExecStart=/usr/libexec/prismos/location-agent
+Restart=always
+RestartSec=2

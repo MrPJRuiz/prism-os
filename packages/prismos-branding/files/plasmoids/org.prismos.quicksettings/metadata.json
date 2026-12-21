@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "updates@sysvoid.com",
+                "Name": "Prism OS"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "Wi-Fi, Bluetooth, sound, brightness and battery in one place",
+        "EnabledByDefault": true,
+        "Icon": "preferences-system",
+        "Id": "org.prismos.quicksettings",
+        "License": "GPL-3.0-or-later",
+        "Name": "Quick settings",
+        "Version": "1.0.0",
+        "Website": "https://www.sysvoid.com/prism-os/"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

@@ -1,0 +1,116 @@
+#!/usr/bin/make -f
+
+WALL := debian/prismos-branding/usr/share/wallpapers/PrismOS
+SRC_WALL := branding/prism-idle/day-4K.png
+LOGO := branding/logo
+AVATAR_DIR := debian/prismos-branding/usr/share/prismos
+
+%:
+	dh $@
+
+# The wallpaper ships at the sizes Plasma picks from, generated from the one
+# original so a new photo is a one-file change.
+execute_after_dh_install:
+	# Plasma looks in the private SDK first. Own both copies together from RC5 beta.
+	install -d debian/prismos-branding/opt/prism68/share/plasma/plasmoids
+	cp -a debian/prismos-branding/usr/share/plasma/plasmoids/org.prismos.start debian/prismos-branding/opt/prism68/share/plasma/plasmoids/
+	install -Dm644 files/plasmoids/org.prismos.tray/contents/ui/TrayIcon.qml debian/prismos-branding/opt/prism68/share/plasma/plasmoids/org.prismos.tray/contents/ui/TrayIcon.qml
+	install -Dm644 files/look-and-feel/contents/lockscreen/LockScreen.qml debian/prismos-branding/opt/prism68/share/plasma/look-and-feel/org.prismos.desktop/contents/lockscreen/LockScreen.qml
+	python3 tools/install-prism-icons.py debian/prismos-branding/usr/share/icons/PrismOS/scalable
+	# Translations for Start, the taskbar applets and the other Prism OS QML
+	# here, loaded by PrismOS.UI like every Prism OS package's (docs/i18n.md).
+	install -d debian/prismos-branding/usr/share/prismos/translations
+	for ts in i18n/*.ts; do \
+		[ -e "$$ts" ] || continue; \
+		/usr/lib/qt6/bin/lrelease -silent "$$ts" -qm debian/prismos-branding/usr/share/prismos/translations/$$(basename "$$ts" .ts).qm; \
+	done
+	install -Dm644 -t $(WALL)/../PrismIdle/ branding/prism-idle/*-4K.png
+	install -Dm644 branding/prism-blue-sky.png $(WALL)/../PrismCity/setup.png
+	install -d $(WALL)/contents/images
+	for size in 7680x4320 5120x2880 3840x2160 2560x1600 2560x1440 1920x1200 1920x1080 1680x1050 1366x768 1280x800; do \
+		magick $(SRC_WALL) -resize "$$size^" -gravity center -extent $$size \
+			-quality 90 $(WALL)/contents/images/$$size.jpg; \
+	done
+	magick $(SRC_WALL) -resize 600x375^ -gravity center -extent 600x375 \
+		-quality 85 $(WALL)/contents/screenshot.jpg
+	install -Dm644 files/wallpaper-metadata.json $(WALL)/metadata.json
+	# The themes' photos, one package each, from the 5K masters in
+	# branding/wallpaper/photos (see the tool and photos.json).
+	python3 tools/wallpapers.py branding debian/prismos-branding/usr/share/wallpapers
+	# A Plasma style per theme glass, for Start, the flyouts and tooltips.
+	python3 tools/theme-variants.py files/desktoptheme files/themes 		debian/prismos-branding/usr/share/plasma/desktoptheme
+	# Keep the original sysVoid avatar independent of wallpaper changes.
+	install -d $(AVATAR_DIR)/avatars
+	install -m644 files/avatars/*.png $(AVATAR_DIR)/avatars/
+	install -m644 branding/avatar-default.png $(AVATAR_DIR)/avatar-default.png
+	magick branding/avatar-default.png -resize 256x256 \
+		-strip $(AVATAR_DIR)/avatar-default-256.png
+	# New accounts start with it as their picture: the desktop reads
+	# ~/.face.icon and AccountsService falls back to ~/.face. A copy rather
+	# than a link, so tools that save a new picture over it cannot reach the
+	# shared file.
+	install -Dm644 $(AVATAR_DIR)/avatar-default-256.png debian/prismos-branding/etc/skel/.face.icon
+	ln -sf .face.icon debian/prismos-branding/etc/skel/.face
+	# The logo is the W with a spark on its square tile, one drawing at every
+	# size: "prismos" is the app icon. The Start and Task view buttons use the
+	# design system's interface glyphs, each with a light-mode variant; the
+	# bare W is the Start button's other look, chosen in Settings > Taskbar.
+	install -Dm644 $(LOGO)/prism-os-icon.svg \
+		debian/prismos-branding/usr/share/icons/hicolor/scalable/apps/prismos.svg
+	install -Dm644 $(LOGO)/start-glyph.svg \
+		debian/prismos-branding/usr/share/icons/hicolor/scalable/apps/prismos-start.svg
+	install -Dm644 $(LOGO)/start-glyph-light.svg \
+		debian/prismos-branding/usr/share/icons/hicolor/scalable/apps/prismos-start-light.svg
+	install -Dm644 $(LOGO)/start-logo.svg 		debian/prismos-branding/usr/share/icons/hicolor/scalable/apps/prismos-start-logo.svg
+	install -Dm644 $(LOGO)/start-logo-light.svg 		debian/prismos-branding/usr/share/icons/hicolor/scalable/apps/prismos-start-logo-light.svg
+	install -Dm644 $(LOGO)/task-view-glyph.svg \
+		debian/prismos-branding/usr/share/icons/hicolor/scalable/apps/prismos-task-view.svg
+	install -Dm644 $(LOGO)/task-view-glyph-light.svg \
+		debian/prismos-branding/usr/share/icons/hicolor/scalable/apps/prismos-task-view-light.svg
+	for px in 16 22 24 32 48 64 128 256; do \
+		install -d debian/prismos-branding/usr/share/icons/hicolor/$${px}x$${px}/apps; \
+		rsvg-convert -w $$px -h $$px $(LOGO)/prism-os-icon.svg \
+			-o debian/prismos-branding/usr/share/icons/hicolor/$${px}x$${px}/apps/prismos.png; \
+	done
+	install -d debian/prismos-branding/usr/share/plasma/look-and-feel/org.prismos.desktop/contents/previews
+	magick $(SRC_WALL) -resize 960x540^ -gravity center -extent 960x540 -quality 85 \
+		debian/prismos-branding/usr/share/plasma/look-and-feel/org.prismos.desktop/contents/previews/fullscreenpreview.jpg
+	magick $(SRC_WALL) -resize 320x200^ -gravity center -extent 320x200 \
+		debian/prismos-branding/usr/share/plasma/look-and-feel/org.prismos.desktop/contents/previews/preview.png
+	# Every colour of the PrismOS scheme goes into the system kdeglobals,
+	# generated from PrismOS.colors so the two cannot drift apart.
+	{ echo; echo "# Generated at build time from PrismOS.colors."; \
+		awk -f debian/scheme-to-kdeglobals.awk files/PrismOS.colors; } \
+		>> debian/prismos-branding/etc/xdg/kdeglobals
+	# The yellow and sea glass pointers Settings > Accessibility offers,
+	# recoloured from the Breeze Light this is built against so they keep
+	# Breeze's shapes and sizes.
+	# Windows' resize pointers over Breeze Light's (diverted in preinst),
+	# and the coloured pointers made from Breeze with them in, so every
+	# colour has the same arrows.
+	python3 tools/resize-cursors.py debian/prismos-branding/usr/share/icons/Breeze_Light
+	rm -rf debian/breeze-light
+	cp -a /usr/share/icons/Breeze_Light debian/breeze-light
+	python3 tools/resize-cursors.py debian/breeze-light
+	python3 tools/cursor-colours.py debian/breeze-light debian/prismos-branding/usr/share/icons
+	rm -rf debian/breeze-light
+	# The start-up animation and disk unlock screen, every frame drawn from
+	# the logo masters and Albert Sans at each screen scale (see the tool for why).
+	python3 tools/render-boot-assets.py debian/prismos-branding/usr/share/plymouth/themes/prismos \
+		debian/prismos-branding/usr/share/prismos/boot-handoff
+	install -m644 branding/prism/greeting.png branding/prism/track.png branding/prism/light.png branding/prism/blink.png branding/prism/wave-*.png debian/prismos-branding/usr/share/plymouth/themes/prismos/
+	# The start-up menu, drawn by the same generator as the USB stick's so
+	# the two cannot drift apart. GRUB reads it from /boot: the installer
+	# leaves /boot unencrypted, and the root file system may not be.
+	bash tools/grub-theme.sh installed debian/prismos-branding/boot/grub/themes/prismos \
+		$(LOGO)/prism-os-icon.svg
+
+# The build normalises every source file to 0644, so helpers lose their
+# executable bit and have to get it back here.
+execute_after_dh_fixperms:
+	chmod 0755 debian/prismos-branding/usr/libexec/prismos/*
+	chmod 0755 debian/prismos-branding/usr/lib/prismos/advanced-protection.d/*
+	# USBGuard refuses rule files other users can read.
+	chmod 0600 debian/prismos-branding/etc/usbguard/rules.d/*.conf
+	chmod 0755 debian/prismos-branding/usr/lib/dracut/modules.d/*/*.sh
+	chmod 0755 debian/prismos-branding/etc/grub.d/06_prismos_menu_look

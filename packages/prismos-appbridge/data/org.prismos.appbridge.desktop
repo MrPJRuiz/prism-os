@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Windows app installer
+Comment=Install Windows programs
+Exec=prismos-appbridge %f
+Icon=prismos-windows-app
+NoDisplay=true
+Terminal=false
+StartupNotify=false

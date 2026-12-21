@@ -1,0 +1,20 @@
+# Runs once in the start-up files, ahead of the boot screen and the disk
+# unlock prompt. On an ordinary start it sees that nothing asked for the
+# manager and Space is not held, and is gone in a few milliseconds.
+
+[Unit]
+Description=Prism OS start-up manager
+DefaultDependencies=no
+ConditionPathExists=/etc/initrd-release
+After=systemd-udev-trigger.service systemd-modules-load.service systemd-vconsole-setup.service
+Before=plymouth-start.service systemd-ask-password-plymouth.path systemd-ask-password-console.path cryptsetup-pre.target sysinit.target
+
+[Service]
+Type=oneshot
+# 92prismos-gpu-early adds the graphics wait only with its helper.
+ExecStart=/usr/lib/prismos/startup-manager --boot
+StandardInput=null
+StandardOutput=journal
+StandardError=journal
+# A person may sit at the manager as long as they like.
+TimeoutStartSec=infinity

@@ -6,7 +6,7 @@ import unittest
 from zoneinfo import ZoneInfo
 
 sun = runpy.run_path(str(Path(__file__).resolve().parents[1] /
-                         "packages/wildos-branding/files/libexec/prism-sun"))
+                         "packages/prismos-branding/files/libexec/prism-sun"))
 
 
 class Solar(unittest.TestCase):

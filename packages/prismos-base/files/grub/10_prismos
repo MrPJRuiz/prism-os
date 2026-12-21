@@ -1,0 +1,150 @@
+#!/bin/sh
+# The Prism OS entries of the start-up menu: "Prism OS" and "Prism OS (safe
+# graphics)", both starting the newest kernel, and "Prism OS (previous
+# version)" when an older kernel is still installed. They take the place of
+# Kicksecure's boot mode entries, whose scripts prismos-base moves out of
+# /etc/grub.d (see its preinst).
+#
+# The titles are written here rather than built from GRUB_DISTRIBUTOR, which
+# has to stay the bare "prismos" that names the EFI folder (40_prismos.cfg).
+#
+# The class of each entry picks its picture in the Prism OS GRUB theme
+# (prismos-branding), which draws every title as an image.
+set -e
+
+. "$pkgdatadir/grub-mkconfig_lib"
+
+# Newest first. apt keeps the kernel before the newest one installed until a
+# later update replaces it, which is what "Prism OS (previous version)" starts.
+kernels=$(for f in /boot/vmlinuz-*; do
+    if grub_file_is_not_garbage "$f"; then echo "$f"; fi
+done | version_sort -r | head -n 2)
+[ -n "$kernels" ] || exit 0
+
+# "" when /boot is its own partition, as the installer makes it, else "/boot".
+dir=$(make_system_path_relative_to_its_root /boot | sed 's,/*$,,')
+prepare=$(prepare_grub_to_access_device "$GRUB_DEVICE_BOOT" | grub_add_tab)
+device_id=$(grub_get_device_id "$GRUB_DEVICE")
+
+# use_kernel PATH: sets kernel, initrd and root for the kernel at PATH.
+use_kernel() {
+    gettext_printf "Found linux image: %s\n" "$1" >&2
+    kernel=${1##*/}
+    version=${kernel#vmlinuz-}
+    initrd=
+    for f in $GRUB_EARLY_INITRD_LINUX_STOCK $GRUB_EARLY_INITRD_LINUX_CUSTOM; do
+        if [ -e "/boot/$f" ]; then initrd="$initrd $dir/$f"; fi
+    done
+    main_initrd=
+    for f in "initrd.img-$version" "initrd-$version.img" "initramfs-$version.img"; do
+        if [ -e "/boot/$f" ]; then main_initrd=$f; break; fi
+    done
+    if [ -n "$main_initrd" ]; then
+        initrd="$initrd $dir/$main_initrd"
+        gettext_printf "Found initrd image: %s\n" "/boot/$main_initrd" >&2
+    fi
+    # root=UUID= needs the initramfs to resolve it, and LVM volumes are named
+    # by device instead, as Debian's own 10_linux does.
+    if [ -n "$main_initrd" ] && [ -n "$GRUB_DEVICE_UUID" ] \
+        && [ "$GRUB_DISABLE_LINUX_UUID" != true ] \
+        && [ -e "/dev/disk/by-uuid/$GRUB_DEVICE_UUID" ] \
+        && ! { [ -e "$GRUB_DEVICE" ] && uses_abstraction "$GRUB_DEVICE" lvm; }; then
+        root=UUID=$GRUB_DEVICE_UUID
+    else
+        root=$GRUB_DEVICE
+    fi
+}
+
+# entry TITLE CLASS ID KERNEL_ARGUMENTS [OPTIONS], for the kernel use_kernel
+# last chose.
+#
+# Every Prism OS entry is --unrestricted: when "Ask for my password before
+# starting another system" closes GRUB's menu (prismos-startup's
+# 16_prismos_startup), these are the ones that still start without asking.
+#
+# No "Loading Linux" lines: GRUB would print them over the menu's background
+# for the second before the boot splash appears.
+entry() {
+    echo "menuentry '$(echo "$1" | grub_quote)' --class $2 --class gnu-linux --class gnu --class os --unrestricted ${5:-} \$menuentry_id_option '$3' {"
+    save_default_entry | grub_add_tab
+    echo "	load_video"
+    if [ -n "$GRUB_GFXPAYLOAD_LINUX" ]; then
+        echo "	set gfxpayload=$GRUB_GFXPAYLOAD_LINUX"
+    fi
+    # prismos-branding's 06_prismos_menu_look sets this when the firmware's
+    # screen mode is not the screen's shape: Linux then starts in the
+    # screen's own mode, so the start-up manager and the boot screen are not
+    # stretched (a 3840x1080 screen was given 1024x768).
+    echo '	if [ -n "${prismos_gfxpayload}" ]; then set gfxpayload="${prismos_gfxpayload}"; fi'
+    echo "	insmod gzio"
+    printf '%s\n' "$prepare"
+    echo "	linux	$dir/$kernel root=$root ro $4"
+    if [ -n "$initrd" ]; then
+        echo "	initrd	${initrd# }"
+    fi
+    echo "}"
+}
+
+args="$GRUB_CMDLINE_LINUX $GRUB_CMDLINE_LINUX_DEFAULT"
+# Settings > Keyboard keeps "prismos.numlock=1" in GRUB's environment while
+# Num Lock is to be on at sign-in, so the disk unlock prompt has it on too
+# (prismos-branding's 93prismos-numlock).
+args="$args \${prismos_numlock}"
+
+# A Btrfs root is the @ subvolume (restore points are its snapshots), as
+# Debian's own 10_linux passes it.
+if [ "$(stat -f -c %T /)" = btrfs ]; then
+    subvol=$(make_system_path_relative_to_its_root / | sed 's,^/*,,')
+    if [ -n "$subvol" ]; then
+        args="rootflags=subvol=$subvol $args"
+    fi
+fi
+
+# An ordinary start shows nothing but the firmware's logo and then the boot
+# screen: the kernel's text console stays off the first screen (fbcon on
+# consoles 2 and up only), so no message, cursor or flash of black text can
+# appear before the boot screen starts. The boot screen still draws the
+# disk password prompt, on the graphics driver or the firmware's
+# framebuffer. Safe graphics, the start-up manager and start-up recovery
+# keep the text console, and Ctrl+Alt+F2 still reaches one.
+quiet="fbcon=vc:1-62"
+
+use_kernel "$(echo "$kernels" | sed -n 1p)"
+# The id Debian gives its default entry, so a saved default or grub-reboot
+# from before Prism OS took over the menu still finds it.
+entry "Prism OS" prismos "gnulinux-simple-$device_id" "$args $quiet"
+# The USB stick's "safe graphics" fix: the firmware's framebuffer instead of
+# the graphics driver, for screens that stay black or garbled.
+# Start-up recovery's Safe mode starts this entry with prismos_safe set
+# (prismos-recovery's 15_prismos_recovery): no NVIDIA modules, no startup apps.
+entry "Prism OS (safe graphics)" prismos-safe-graphics "prismos-safe-graphics-$device_id" "$args nomodeset \${prismos_safe}"
+
+previous=$(echo "$kernels" | sed -n 2p)
+# After a new kernel failed to reach the desktop, the PC starts this entry
+# (prismos-recovery's 15_prismos_recovery). Point it at the last kernel that
+# did, when that is still installed, rather than simply the second newest,
+# which after a further update could be the one that failed.
+ok=$(grub-editenv /boot/grub/grubenv list 2>/dev/null | sed -n 's/^prismos_kernel_ok=//p')
+if [ -n "$ok" ] && [ "/boot/vmlinuz-$ok" != "$(echo "$kernels" | sed -n 1p)" ]     && grub_file_is_not_garbage "/boot/vmlinuz-$ok"; then
+    previous=/boot/vmlinuz-$ok
+fi
+if [ -n "$previous" ]; then
+    use_kernel "$previous"
+    # The way back when an update leaves Prism OS unable to start. The id
+    # leaves the version out, so it stays the same as kernels come and go.
+    entry "Prism OS (previous version)" prismos-previous "prismos-previous-$device_id" "$args $quiet"
+fi
+
+# The start-up manager (prismos-startup): the same start of Prism OS, which
+# stops before the boot screen to show everything this PC can start. Space
+# held while the PC starts picks it, as a key press GRUB acts on even with
+# its menu hidden. wsm_how says why GRUB itself sent the start here, if it
+# did (16_prismos_startup). With the manager switched off in Settings the
+# entry starts Prism OS as usual.
+if [ -x /usr/lib/prismos/startup-manager ]; then
+    if [ -n "$previous" ]; then
+        entry "Start-up manager (previous version)" prismos-manager "prismos-manager-previous-$device_id" "$args prismos.manager=\${wsm_how}"
+    fi
+    use_kernel "$(echo "$kernels" | sed -n 1p)"
+    entry "Start-up manager" prismos-manager "prismos-manager-$device_id" "$args prismos.manager=\${wsm_how}" "--hotkey=' '"
+fi

@@ -1,0 +1,5 @@
+[D-BUS Service]
+Name=org.prismos.WindowsMode1
+Exec=/usr/libexec/prismos/winmoded
+User=root
+SystemdService=prismos-winmoded.service

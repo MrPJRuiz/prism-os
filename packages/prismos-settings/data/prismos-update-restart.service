@@ -1,0 +1,13 @@
+[Unit]
+Description=Restart to finish updating while nobody is signed in
+Documentation=file:///usr/libexec/prismos/updates-background
+# Only with "Restart when no one is using the PC" chosen in Settings >
+# Updates, and only once an update has asked for a restart.
+ConditionPathExists=/etc/apt/apt.conf.d/52prismos-restart
+ConditionPathExists=/run/reboot-required
+ConditionKernelCommandLine=!prismos.mode=recovery
+ConditionKernelCommandLine=!prismos.snapshot
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/prismos/updates-background restart

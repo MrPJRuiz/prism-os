@@ -1,0 +1,21 @@
+# Hot corners for new accounts (Settings > Multitasking). Every corner does
+# nothing until chosen, as on Windows, since a corner that fires on its own
+# is easy to set off by accident. Accounts made before hot corners had these
+# keep the corners they had: KWin's prismos_hotcorners plugin copies them over
+# once.
+[HotCorners]
+TopLeft=none
+TopRight=none
+BottomLeft=none
+BottomRight=none
+
+# A fresh install: once updates are found after the first sign-in and the
+# welcome has closed, the taskbar's updates flyout opens by itself, once, to
+# say updates came out after this copy of Prism OS was made. Nothing installs
+# until it is asked to. Accounts made before this never see it.
+[Updates]
+OfferAfterInstall=true
+
+# The location agent still asks for each app's permission.
+[Location]
+Enabled=true

@@ -1,0 +1,4 @@
+rm_conffile /etc/xdg/autostart/prismos-brave-feature-defaults.desktop 0.1.76+prism4~
+rm_conffile /etc/xdg/autostart/prismos-brave-gtk-theme.desktop 0.1.76+prism4~
+rm_conffile /etc/brave/policies/managed/prismos.json 0.1.76+prism4~
+rm_conffile /etc/brave/policies/recommended/prismos.json 0.1.76+prism4~

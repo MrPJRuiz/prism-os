@@ -34,7 +34,7 @@ Seven source patches applied without fuzz to the pinned KIO, Plasma Workspace, Q
 
 ## Optional Debian installation image
 
-Use the running build container from the SDK step above. The commands below assume the verified upstream ISO, saved Prism packages and wildos-builder image used by tools/repack-prism.sh are available.
+Use the running build container from the SDK step above. The commands below assume the verified upstream ISO, saved Prism packages and prismos-builder image used by tools/repack-prism.sh are available.
 
 ```sh
 bash tools/package-prism-next.sh prism-68-build /work/stage
@@ -72,7 +72,7 @@ The RC3 profile rebuilds the Debian QML controls and helper binaries. This keeps
 
 The test image prism-os-0.2-rc3-amd64.iso has SHA-256 bda50fa6ac6506421f035188d084dfcf602766f8283d08958cb170fe863313bd. The digest identifies the tested file only. Repacking with different timestamps or package inputs changes the digest. The APT simulation with the staged package database reported zero outstanding upgrades, removals or deferred packages. The desktop SDK has a separate package inventory and maintenance cycle.
 
-The lock screen loads the ported QML from /opt/prism68. The 6.8 greeter requires a matching kscreenlocker_worker. That executable uses Debian libpam.so.0 to discover the installed authentication modules and honor the system KDE PAM policy. The Debian greeter and PAM configuration are unchanged. Firmware may still list the installed EFI entry as wildos. During the virtual USB test the serial console logged a missing /boot/ path before the graphical menu. GRUB continued and launched the live desktop using the USB image. For each release, check both a wrong and a correct password on a disposable account, then restart and sign in again. Check the journal for fallback QML, worker errors and service ordering cycles.
+The lock screen loads the ported QML from /opt/prism68. The 6.8 greeter requires a matching kscreenlocker_worker. That executable uses Debian libpam.so.0 to discover the installed authentication modules and honor the system KDE PAM policy. The Debian greeter and PAM configuration are unchanged. Firmware may still list the installed EFI entry as prismos. During the virtual USB test the serial console logged a missing /boot/ path before the graphical menu. GRUB continued and launched the live desktop using the USB image. For each release, check both a wrong and a correct password on a disposable account, then restart and sign in again. Check the journal for fallback QML, worker errors and service ordering cycles.
 
 RC3 passed a clean Secure Boot install with Microsoft keys in OVMF, password rejection and unlock, reboot, sign-in and an online update check. The lock greeter logged two worker readiness messages at initialization, then authenticated correctly. The installed shell loaded Frameworks 6.33.0 and Qt 6.12.1 from the private runtime. No system or user units were failed after reboot. Legacy BIOS testing stopped at the installer.
 
@@ -100,7 +100,7 @@ Known observations include a transient missing /boot/ message on the USB serial 
 
 The EFI partition forwards GRUB to the ISO menu. A virtual USB boot no longer logged the missing /boot/ message. USB and optical media reached the menu under UEFI Secure Boot. The signed checksum, media check, signed recovery files and installed recovery verification passed.
 
-A clean offline QEMU/KVM installation to a blank 64 GiB disk completed. On the first disk boot the firmware restored the Debian EFI entry under EFI/wildos and restarted once. The following restart went directly to login. Secure Boot remained enabled and no system or user services failed. Settings and Store showed the Prism mark using the packaged Plasma runtime 6.8.4-1+prism9.
+A clean offline QEMU/KVM installation to a blank 64 GiB disk completed. On the first disk boot the firmware restored the Debian EFI entry under EFI/prismos and restarted once. The following restart went directly to login. Secure Boot remained enabled and no system or user services failed. Settings and Store showed the Prism mark using the packaged Plasma runtime 6.8.4-1+prism9.
 
 Run python3 tools/prism-hardware-check.py as the desktop user for local checks. The VM reported software Vulkan, KVM access, 32-bit support, TPM 2.0, IOMMU, kernel lockdown and signed drivers. The Epic service was absent and its startup configuration inactive. No game, real GPU or Windows guest was tested. Windows Mode generated setup media with the US keyboard, US English and Eastern time using the image’s setup code.
 

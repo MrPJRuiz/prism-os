@@ -1,0 +1,5 @@
+[D-BUS Service]
+Name=io.prismos.Cooler
+Exec=/bin/false
+User=root
+SystemdService=prismos-coolerd.service

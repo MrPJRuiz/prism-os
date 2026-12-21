@@ -1,7 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Prism OS window keys
-Exec=/usr/libexec/wildos/window-keys
-OnlyShowIn=KDE;
-NoDisplay=true
-X-KDE-autostart-phase=2

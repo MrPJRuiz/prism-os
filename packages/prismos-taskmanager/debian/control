@@ -1,0 +1,47 @@
+Source: prismos-taskmanager
+Section: admin
+Priority: optional
+Maintainer: Prism OS Developers <updates@sysvoid.com>
+Build-Depends:
+ debhelper-compat (= 13),
+ cmake,
+ qt6-base-dev,
+ qt6-declarative-dev,
+ qt6-tools-dev,
+ qt6-l10n-tools,
+ libksysguard-dev,
+ libkf6config-dev,
+ libkf6coreaddons-dev,
+ libkf6service-dev,
+ libkf6windowsystem-dev,
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: prismos-taskmanager
+Architecture: any
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+ prismos-ui (>= 0.1.41),
+ ksystemstats,
+ libksysguard-bin,
+ qml6-module-qtquick,
+ qml6-module-qtquick-templates,
+ qml6-module-qtquick-layouts,
+ qml6-module-qtquick-shapes,
+ qml6-module-qtquick-effects,
+ qml6-module-qtquick-window,
+ qml6-module-qtqml-workerscript,
+ qml6-module-qtcore,
+ systemd,
+Recommends:
+ kde-cli-tools,
+Description: Prism OS Task Manager
+ Task Manager shows what is running and how hard the computer is working,
+ laid out the way Windows 11 Task Manager is: apps and background
+ processes with End task, live performance graphs for the processor,
+ memory, disks, network, graphics and Windows mode, the apps that start
+ when you sign in, Windows apps and services.
+ .
+ Its numbers come from the system monitor service the desktop already
+ runs (ksystemstats) and its process library (libksysguard).

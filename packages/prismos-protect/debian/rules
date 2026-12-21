@@ -1,0 +1,15 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_build:
+
+override_dh_auto_install:
+
+# Windows checkouts lose the executable bit; these must run.
+execute_after_dh_fixperms:
+	chmod 0755 debian/prismos-protect/usr/libexec/prismos/prismos-protectd
+	chmod 0755 debian/prismos-protect/usr/libexec/prismos/prismos-cold
+	chmod 0755 debian/prismos-protect/usr/lib/prismos-protect/cold-resume.sh
+	chmod 0755 debian/prismos-protect/usr/lib/systemd/system-sleep/prismos-sleep-cold

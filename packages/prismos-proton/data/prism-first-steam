@@ -1,0 +1,22 @@
+#!/bin/sh
+set -eu
+pending=/etc/prismos/prism-steam-pending
+test -f "$pending" || exit 0
+if test ! -e /etc/prismos/32bit || grep -Eq '^(strict|maximum)$' /etc/prismos/protection-level 2>/dev/null; then
+    rm -f "$pending"
+    exit 0
+fi
+# A simple systemd service starts before its installer has finished. Wait
+# for the verified result, including across account setup and retries.
+while test -e /etc/prismos/prism-eac-pending; do
+    if test -f /usr/share/prism-offline/apt.conf && test -f /run/prism-eac-deferred; then
+        break
+    fi
+    sleep 2
+done
+echo "Installing Steam"
+# Reuse the Store's Valve installer, including its i386 and GPU libraries.
+# A partial install can have /usr/bin/steam before the libraries are ready.
+/usr/libexec/prismos/settings-steam install || exit 75
+echo "Steam ready"
+rm -f "$pending"

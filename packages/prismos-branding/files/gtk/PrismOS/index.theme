@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Prism OS
+Comment=Prism OS controls and window buttons for GTK apps
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=PrismOS
+IconTheme=PrismOS
+CursorTheme=Breeze_Light

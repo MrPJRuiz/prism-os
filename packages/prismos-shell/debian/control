@@ -1,0 +1,69 @@
+Source: prismos-shell
+Section: x11
+Priority: optional
+Maintainer: Prism OS Developers <updates@sysvoid.com>
+Build-Depends: debhelper-compat (= 13), cmake, qt6-base-dev, qt6-declarative-dev,
+ extra-cmake-modules, kwin-dev (>= 4:6.3), kwin-dev (<< 4:6.4), libkf6config-dev,
+ libkscreen-dev | libkf6screen-dev, libkf6windowsystem-dev, libkf6kio-dev, libkf6globalaccel-dev, libinput-dev (>= 1.27), pkgconf,
+ qt6-tools-dev, qt6-l10n-tools, qt6-shadertools-dev
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: prismos-shell
+Replaces: prism-plasma68 (<< 6.8.4-1+prism20)
+Architecture: any
+Depends: qml6-module-qtcore,
+ ${shlibs:Depends},
+ ${misc:Depends},
+ plasma-workspace (>= 4:6.3),
+ plasma-workspace (<< 4:6.4),
+ kwin-data (>= 4:6.3),
+ kwin-data (<< 4:6.4),
+ libkwin6 (= ${kwin:Version}),
+ qml6-module-qt5compat-graphicaleffects,
+ qml6-module-qt-labs-folderlistmodel,
+ qml6-module-qtqml-models,
+ qml6-module-qtquick-shapes,
+ qml6-module-qtquick-templates,
+ prismos-ui (>= 0.1.71),
+# The sticky keys shortcut shows its prompt (StickyKeysShortcut on D-Bus).
+ prismos-system-dialogs (>= 0.1.28),
+Description: Prism OS changes to Plasma and KWin
+ Patched copies of a few Plasma and KWin files, where the Prism OS design
+ cannot be reached by configuration:
+ .
+  * the panel view, so one panel draws the taskbar as the design's two
+    separate glass pills, around Start and the apps and around the status
+    area, with pop-ups 14 px above them as drawn;
+  * the Aurorae title bar, so window titles read "Documents - Files" with a
+    hyphen as on Windows;
+  * the right-click menu of the taskbar's empty space (Task Manager,
+    taskbar settings, show the desktop) in place of Plasma's widget menu;
+  * a KWin plugin that draws the window menu (title bar right click and
+    Alt+Space) with the Prism OS menu in place of KWin's own;
+  * a KWin effect that rounds the bottom corners of decorated windows to
+    the title bar's 14 px radius, with the edge and shadow carried round,
+    and squares the corners of maximised, full screen and snapped windows;
+  * two KWin effects for Settings > Accessibility, off until turned on
+    there: an outline round every window with a thick accent ring round
+    the one in use, and a blur that softens and dims every window but the
+    one in use;
+  * a KWin plugin for hot corners: an action for each outer corner of the
+    screen, optionally only while a key is held, and the toast that says
+    when a corner turned something on or off;
+  * a KWin effect for touchpad gestures with three or four fingers, which
+    follow the fingers: Task view, show the desktop, switch desktops, open
+    Start's apps or notifications, and three-finger drag; it also minimises
+    every window on Win+D and brings them back;
+  * a KWin script that draws the taskbar underglow chosen in Settings, a
+    glowing line along the top edge of the docked taskbar;
+  * a wallpaper plugin for the Overclock theme's Warp picture that draws
+    the W at its centre, lit by the underglow's flowing spectrum;
+  * a KWin effect for docked windows, off until turned on in Settings:
+    windows side by side in tab rows, groups shown live at reduced size
+    and stepped into with a zoom, and the trail out of a group on the
+    taskbar;
+  * a "Prism OS" sign-in session in place of Plasma's own entries.
+ .
+ The patched files are taken from the Plasma and KWin versions named in the
+ dependencies; an upgrade past them needs the patches rebased first.

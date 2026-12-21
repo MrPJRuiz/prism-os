@@ -6,7 +6,7 @@ tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 cd "$tmp"
 tar -xf -
-for name in wildos-*; do
+for name in prismos-*; do
     test -d "$name/opt"
     deb=("$dir/${name}_"*.deb)
     test "${#deb[@]}" = 1
