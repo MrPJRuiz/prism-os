@@ -1,0 +1,94 @@
+#!/usr/bin/python3 -I
+"""Seed the local Debian Chromium profile before its first desktop launch."""
+from contextlib import ExitStack
+import fcntl
+import json
+import os
+from pathlib import Path
+import pwd
+import tempfile
+
+
+def account():
+    user = pwd.getpwuid(os.getuid())
+    name = user.pw_gecos.split(",", 1)[0].strip() or user.pw_name
+    for path in (Path("/var/lib/AccountsService/icons") / user.pw_name,
+                 Path.home() / ".face.icon", Path.home() / ".face"):
+        try:
+            if path.is_file() and path.stat().st_size <= 4 * 1024 * 1024:
+                png = path.read_bytes()
+                if png.startswith(b"\x89PNG\r\n\x1a\n"):
+                    return name, png
+        except OSError:
+            continue
+    return name, None
+
+
+def save(path, data):
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
+        try:
+            tmp.write(data)
+            tmp.close()
+            os.replace(tmp.name, path)
+        finally:
+            Path(tmp.name).unlink(missing_ok=True)
+
+
+def seed(root, name, png, adopt=False):
+    root.mkdir(mode=0o700, parents=True, exist_ok=True)
+    state, prefs = root / "Local State", root / "Default/Preferences"
+    first = root / "First Run"
+    if root.is_symlink() or any((root / key).is_symlink() for key in
+                                ("Default", "Avatars", "Local State", "Default/Preferences", "First Run")):
+        return
+    with ExitStack() as stack:
+        lock = os.open(root, os.O_RDONLY | os.O_DIRECTORY)
+        stack.callback(os.close, lock)
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if os.path.lexists(root / "SingletonLock"):
+            return
+        local, settings = {}, {}
+        if adopt:
+            # Explicit repair only. Chromium's policy-generated Work label
+            # leaves the original placeholder name in Preferences.
+            local = json.loads(state.read_bytes())
+            settings = json.loads(prefs.read_bytes())
+            cache = local["profile"]["info_cache"]
+            entry = cache["Default"]
+            profile = settings["profile"]
+            if (list(cache) != ["Default"] or not first.exists()
+                    or entry.get("name") != "Work" or not entry.get("is_using_default_avatar")
+                    or profile.get("name") != "Your Chromium" or profile.get("avatar_index") != 26
+                    or settings.get("account_info") or any(entry.get(key) for key in
+                        ("gaia_id", "user_name", "managed_user_id", "is_consented_primary_account",
+                         "hosted_domain", "force_signin_profile_locked", "is_managed"))):
+                return
+        elif state.exists() or first.exists() or prefs.parent.exists() or any(root.glob("Profile *")):
+            return
+        else:
+            entry, profile = {}, {}
+            local = {"profile": {"info_cache": {"Default": entry}}}
+            settings = {"profile": profile}
+            prefs.parent.mkdir(mode=0o700)
+        entry.update(name=name, is_using_default_name=False)
+        profile.update(name=name, using_default_name=False)
+        # Chromium 156 reads high-resolution avatars from a shared preset
+        # cache. Never replace an existing image or fabricate a Google ID.
+        avatar = root / "Avatars/avatar_origami_cat.png"
+        if png and not os.path.lexists(avatar):
+            avatar.parent.mkdir(mode=0o700, exist_ok=True)
+            save(avatar, png)
+            entry.update(avatar_icon="chrome://theme/IDR_PROFILE_AVATAR_27",
+                         is_using_default_avatar=False, use_gaia_picture=False)
+            profile.update(avatar_index=27, using_default_avatar=False)
+        save(prefs, json.dumps(settings).encode())
+        save(state, json.dumps(local).encode())
+        if not adopt:
+            # Otherwise Chromium's first-run policy initialization renames it Work.
+            first.touch(mode=0o600, exist_ok=False)
+
+
+if __name__ == "__main__":
+    import sys
+    config = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
+    seed(config / "chromium", *account(), adopt=sys.argv[1:] == ["--adopt-work"])
