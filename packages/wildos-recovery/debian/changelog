@@ -1,3 +1,13 @@
+wildos-recovery (0.1.22) trixie; urgency=medium
+
+  * Rewind leaves installed Steam games out of the versions it keeps.
+    A game is tens of GB and Steam downloads it again, but one version
+    holding it kept the space after the game was uninstalled. Proton's
+    game saves are still kept. Versions saved before this get the same
+    treatment on the next tick.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 21 Dec 2026 11:43:53 +0000
+
 wildos-recovery (0.1.21) trixie; urgency=medium
 
   * Keeping a restore point you were trying from the start-up menu now

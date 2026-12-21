@@ -1,3 +1,10 @@
+wildos-files (0.1.73) trixie; urgency=medium
+
+  * Putting back a folder from Rewind keeps today's installed Steam
+    games in it, as versions on this PC no longer hold them.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 21 Dec 2026 11:43:53 +0000
+
 wildos-files (0.1.72) trixie; urgency=medium
 
   * A music CD opens in Files as Audio CD, a file per song, to play in

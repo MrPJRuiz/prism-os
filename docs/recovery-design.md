@@ -395,6 +395,20 @@ outside `~/.cache` changed. The subvolume's generation is checked first,
 which costs nothing when the PC sat idle; otherwise the snapshot is taken
 and compared with the last one, and dropped if only caches changed.
 
+Installed games are left out. Each new version is made writable for a
+moment, the game folders of every Steam library on `/home` (`common`,
+`downloading`, `temp`, `shadercache` and `workshop` in each `steamapps`:
+the usual places, Flatpak Steam's, and the extra libraries Steam's
+`libraryfolders.vdf` lists) are deleted from it, and it is read-only again.
+Proton's `compatdata` stays, as games keep their saves there. A library
+reached through a symlink is never touched. What was left out is listed
+in `.wildos-rewind-left-out` at the version's top, and Files' Put back
+moves those folders from today's copy into the folder it puts back, so a
+put back never loses installed games. Versions without the list (saved
+before this) are treated the same way on the next tick and measured again.
+Without this, a 90 GB game uninstalled after a version was saved kept its
+space until every version holding it was thinned out.
+
 Thinning: every version from the last hour, the newest in each hour for a
 day, in each day for 30 days, in each week after that. Then the space limit
 (20, 50 or 100 GB) and a floor of 5 GB or 5% free on the disk, whichever is

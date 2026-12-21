@@ -7,7 +7,8 @@ in /.snapshots/rewind/<id> and thinned out with age: every version from the
 last hour, one an hour for a day, one a day for a month, one a week after
 that, the oldest going first once the space allowed is used. Files lists
 and puts back versions from these and from the Backup app's backups, which
-reach further back. See docs/recovery-design.md, "Rewind".
+reach further back. Installed Steam games are left out of each version.
+See docs/recovery-design.md, "Rewind".
 
     rewind status [--json]       anyone: what Settings and Files read
     rewind tick                  the timer: save a version when one is due, tidy
@@ -62,6 +63,17 @@ FLOOR_SHARE = 0.05
 # of @home), so they cost a little space.
 QUIET = {b".cache"}
 ORPHAN = re.compile(rb"^o\d+-\d+-\d+$")
+
+# Installed games are left out of every version: a game is tens of GB,
+# Steam downloads it again, and one version holding it outlives the space
+# allowed. Proton's compatdata stays, as games keep their saves there.
+# Each version lists what was left out in LEFT_OUT at its top, so Files'
+# Put back keeps those folders from the present instead of losing them.
+STEAM_ROOTS = (".local/share/Steam", ".steam/debian-installation",
+               ".var/app/com.valvesoftware.Steam/.local/share/Steam",
+               ".var/app/com.valvesoftware.Steam/data/Steam")
+STEAM_GAMES = ("common", "downloading", "temp", "shadercache", "workshop")
+LEFT_OUT = ".wildos-rewind-left-out"
 
 
 def log(msg):
@@ -385,6 +397,99 @@ def compare(older, newer):
     return worth, sum(counted.values())
 
 
+def plain_dir(root, rel):
+    """True when root/rel is a directory reached through no symlink, so
+    nothing found there can lead out of the snapshot."""
+    path = root
+    for part in rel.split("/"):
+        if part in ("", ".", ".."):
+            return False
+        path = os.path.join(path, part)
+        try:
+            if not os.path.isdir(path) or os.path.islink(path):
+                return False
+        except OSError:
+            return False
+    return True
+
+
+def steam_libraries(root):
+    """Each Steam library folder under /home in the snapshot at `root`, as
+    paths relative to it: the usual places, and the extra libraries Steam
+    lists that are on /home."""
+    found = []
+    try:
+        people = sorted(n for n in os.listdir(root) if n != "lost+found")
+    except OSError:
+        return found
+    for person in people:
+        for base in STEAM_ROOTS:
+            apps = f"{person}/{base}/steamapps"
+            if not plain_dir(root, apps):
+                continue
+            found.append(apps)
+            try:
+                with open(os.path.join(root, apps, "libraryfolders.vdf"), errors="replace") as f:
+                    vdf = f.read()
+            except OSError:
+                continue
+            for m in re.finditer(r'"path"\s+"([^"]*)"', vdf):
+                lib = os.path.normpath(m.group(1).replace("\\\\", "\\"))
+                if lib.startswith(SOURCE + "/"):
+                    found.append(lib[len(SOURCE) + 1:] + "/steamapps")
+    seen, out = set(), []
+    for rel in found:
+        if plain_dir(root, rel):
+            key = os.path.realpath(os.path.join(root, rel))
+            if key not in seen:
+                seen.add(key)
+                out.append(rel)
+    return out
+
+
+def leave_out(sid):
+    """Take the installed games out of version `sid` and record them in its
+    LEFT_OUT list. The version is writable only while this runs."""
+    root = snap_path(sid)
+    if not root.startswith(STORE + "/") or os.path.lexists(os.path.join(root, LEFT_OUT)):
+        return False
+    gone = [f"{apps}/{name}" for apps in steam_libraries(root) for name in STEAM_GAMES
+            if os.path.lexists(os.path.join(root, apps, name))]
+    if btrfs("property", "set", "-ts", root, "ro", "false", check=False).returncode != 0:
+        log(f"could not open version {sid} to leave out games")
+        return False
+    try:
+        for rel in gone:
+            path = os.path.join(root, rel)
+            if os.path.islink(path) or not os.path.isdir(path):
+                os.unlink(path)
+            else:
+                shutil.rmtree(path)
+        tmp = os.path.join(root, LEFT_OUT + ".new")
+        with open(tmp, "w") as f:
+            f.write("".join(rel + "\n" for rel in gone))
+        os.chmod(tmp, 0o644)
+        os.replace(tmp, os.path.join(root, LEFT_OUT))
+    finally:
+        btrfs("property", "set", "-ts", root, "ro", "true", check=False)
+    if gone:
+        log(f"version {sid}: left out " + ", ".join(gone))
+    return True
+
+
+def leave_out_older(state):
+    """Versions saved before games were left out get the same treatment,
+    and the space each holds on its own is measured again."""
+    order = state.ordered()
+    changed = [i for i, sid in enumerate(order) if leave_out(sid)]
+    redo = {j for i in changed for j in (i - 1, i) if 0 <= j < len(order) - 1}
+    for j in sorted(redo):
+        _, own = compare(order[j], order[j + 1])
+        if own is not None:
+            state.snaps[order[j]]["own"] = own
+        state.snaps[order[j]]["next"] = order[j + 1]
+
+
 def delete_snapshot(state, sid):
     r = btrfs("subvolume", "delete", snap_path(sid), check=False)
     if r.returncode != 0 and os.path.isdir(snap_path(sid)):
@@ -494,6 +599,7 @@ def save(kind):
         log(f"could not save a version: {(r.stderr or r.stdout).strip()}")
         state.save()
         return None
+    leave_out(sid)
     if last is not None:
         worth, own = compare(last, sid)
         if not worth:
@@ -577,6 +683,7 @@ def main(argv):
             if cfg["enabled"] and due:
                 save("auto")
                 state = State()
+            leave_out_older(state)
             tidy(state)
             state.save()
             write_index(state)
