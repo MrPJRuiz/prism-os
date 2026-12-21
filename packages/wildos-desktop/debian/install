@@ -16,6 +16,7 @@ files/kxmlgui5/dolphin/dolphinui.rc usr/share/wildos/kxmlgui5/dolphin/
 files/environment.d/99-wildos.conf usr/lib/environment.d/
 files/konsole/WildOS.profile usr/share/wildos/konsole/
 files/polkit/50-wildos-store.rules usr/share/polkit-1/rules.d/
+files/polkit/50-wildos-flatpak-updates.rules usr/share/polkit-1/rules.d/
 files/update-checks usr/libexec/wildos/
 files/brave/brave-gpu usr/libexec/wildos/
 files/brave/brave-gpu-policy usr/libexec/wildos/

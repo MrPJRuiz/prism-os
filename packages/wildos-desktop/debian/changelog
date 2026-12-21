@@ -1,3 +1,13 @@
+wildos-desktop (0.1.78) trixie; urgency=medium
+
+  * Apps installed for everyone on the PC update from Settings and the
+    Updates icon without the administrator password for an administrator
+    at the PC, instead of failing with "not allowed for user" when the
+    password prompt did not come up (#405). Installing or removing apps
+    and changing where apps come from still ask.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 21 Dec 2026 10:45:00 +0000
+
 wildos-desktop (0.1.77) trixie; urgency=medium
 
   * Laptop speakers stay the default output when a monitor is plugged in
