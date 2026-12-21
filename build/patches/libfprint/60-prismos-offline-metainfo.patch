@@ -1,0 +1,13 @@
+Description: Validate generated AppStream metadata without contacting upstream sites
+ A build should validate the file even when GitLab rejects automated URL checks.
+Forwarded: not-needed
+--- a/tests/meson.build
++++ b/tests/meson.build
+@@ -401,6 +401,6 @@
+     test('metainfo-validate',
+         appstreamcli,
+-        args: ['validate', metainfo_generator],
++        args: ['validate', '--no-net', metainfo_generator],
+         depends: metainfo_generator,
+         suite: ['data', 'no-valgrind'],
+     )
