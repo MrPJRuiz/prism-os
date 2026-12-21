@@ -351,6 +351,7 @@ private:
     Collector m_collector;
     bool m_collecting = false;
     QString m_collectedKey;
+    bool m_windowsScreenAdded = false;
     RawReport m_raw;
 
     QList<Section> m_sections;

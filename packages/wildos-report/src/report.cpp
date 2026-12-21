@@ -935,6 +935,15 @@ void Report::collected(const RawReport &raw)
     section(QStringLiteral("logs"))->raw = logsText(raw);
     section(QStringLiteral("updates"))->raw = raw.updates;
     section(QStringLiteral("fulllog"))->raw = raw.boot.join(QLatin1Char('\n'));
+    // What Windows showed when Windows mode setup gave up waiting for it
+    // (#395, #402): before Windows' agent runs, nothing else says where it
+    // stopped. Added once, as a screenshot the person sees and can remove.
+    const QFileInfo screen(QStringLiteral("/var/lib/wildos/winmode/windows-screen.png"));
+    if (m_part == QLatin1String("windows") && !m_windowsScreenAdded && screen.isReadable()
+        && screen.lastModified() >= QDateTime::currentDateTime().addDays(-7)) {
+        m_windowsScreenAdded = true;
+        addScreenshotFiles({QUrl::fromLocalFile(screen.filePath())});
+    }
     Q_EMIT busyChanged();
     Q_EMIT itemsChanged();
     redactAll();
