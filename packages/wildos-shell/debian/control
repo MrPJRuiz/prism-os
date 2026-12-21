@@ -10,6 +10,7 @@ Standards-Version: 4.7.0
 Rules-Requires-Root: no
 
 Package: wildos-shell
+Replaces: prism-plasma68 (<< 6.8.4-1+prism20)
 Architecture: any
 Depends: qml6-module-qtcore,
  ${shlibs:Depends},

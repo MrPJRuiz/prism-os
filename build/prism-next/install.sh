@@ -26,6 +26,14 @@ mkdir -p root/usr/share/prism-ssh
 while read -r hash file; do
     install -m644 "/out/ssh-pool/$file" root/usr/share/prism-ssh/
 done < /src/build/prism-next/ssh.sha256
+for component in bin/wildos-{settings,welcome,auto-theme} \
+    share/plasma/wallpapers/org.kde.image/contents/ui/main.qml \
+    lib/qt6/plugins/plasma/applets/org.kde.plasma.weather.so; do
+    test -s "root/opt/prism68/$component" || {
+        echo "Missing $component. Include the SDK payload in the component packages." >&2
+        exit 1
+    }
+done
 cp /out/prism-plasma68.deb root/tmp/
 chroot root dpkg -i /tmp/prism-plasma68.deb
 chroot root test -r /usr/lib/gbm/dri_gbm.so

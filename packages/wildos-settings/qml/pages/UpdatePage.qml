@@ -23,7 +23,10 @@ PageScroll {
         interval: 30000
         running: true
         repeat: true
-        onTriggered: page.now = new Date()
+        onTriggered: {
+            page.now = new Date()
+            System.refreshUpdateTimer()
+        }
     }
 
     Component.onCompleted: {
@@ -515,7 +518,10 @@ PageScroll {
                 title: qsTr("Install security updates automatically")
                 description: page.policyError.length > 0 ? page.policyError
                     : page.policy.available === false ? qsTr("The automatic updates service is not installed on this computer.")
-                    : qsTr("Small fixes install quietly in the background.")
+                    : !page.policy.auto ? qsTr("Install security fixes quietly when no game is detected.")
+                    : page.paused ? qsTr("Paused until %1.").arg(page.resumeDay)
+                    : page.policy.nextCheck ? qsTr("Next security check and installation attempt at %1. Games can delay it.").arg(page.policy.nextCheck)
+                    : qsTr("Checks 10 minutes after startup and every four hours. Games can delay installation.")
                 enabled: page.policy.available === true
                 status: (page.policy.auto === true) ? qsTr("On") : qsTr("Off")
 

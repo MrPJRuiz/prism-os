@@ -1,3 +1,9 @@
+wildos-shell (0.1.117+prism1) trixie; urgency=medium
+
+  * Match Prism Idle to the appearance and ship the Plasma 6.8 Weather Report plugin.
+
+ -- Prism OS <updates@sysvoid.com>  Mon, 21 Dec 2026 17:40:00 +0000
+
 wildos-shell (0.1.117) trixie; urgency=medium
 
   * Apps the shell opens with an activation token start in a unit of their

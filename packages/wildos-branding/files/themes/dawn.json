@@ -3,8 +3,8 @@
     "name": "Prism Idle",
     "order": 1,
     "default": true,
-    "description": "Prism OS by sysVoid. Four scenes follow sunrise and sunset in your time zone.",
-    "mode": "dark",
+    "description": "Automatic light and dark colors with four scenes from dawn to night.",
+    "mode": "automatic",
     "accent": {
         "name": "Glacier",
         "colour": "#8fb4ff"

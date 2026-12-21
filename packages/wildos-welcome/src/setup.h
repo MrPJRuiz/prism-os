@@ -21,7 +21,7 @@ class Setup : public QObject
     // WildOS (dark) or WildOSLight, as Settings > Personalisation sets it.
     Q_PROPERTY(QString colourScheme READ colourScheme NOTIFY colourSchemeChanged)
     Q_PROPERTY(bool automaticTheme READ automaticTheme NOTIFY colourSchemeChanged)
-    Q_PROPERTY(QString wallpaper READ wallpaper CONSTANT)
+    Q_PROPERTY(QString wallpaper READ wallpaper NOTIFY colourSchemeChanged)
     Q_PROPERTY(int taskbarLayout READ taskbarLayout NOTIFY taskbarLayoutChanged)
     Q_PROPERTY(bool taskbarLayoutKnown READ taskbarLayoutKnown NOTIFY taskbarLayoutChanged)
     Q_PROPERTY(QString firstName READ firstName CONSTANT)
@@ -35,7 +35,7 @@ public:
     QColor accent() const { return m_accent; }
     QString colourScheme() const { return m_colourScheme; }
     bool automaticTheme() const { return m_automaticTheme; }
-    QString wallpaper() const { return m_wallpaper; }
+    QString wallpaper() const;
     int taskbarLayout() const { return m_taskbarLayout; }
     bool taskbarLayoutKnown() const { return m_taskbarLayoutKnown; }
     QString firstName() const;
@@ -78,7 +78,7 @@ private:
 
     QColor m_accent;
     QString m_colourScheme;
-    bool m_automaticTheme = false;
+    bool m_automaticTheme = true;
     QString m_wallpaper;
     int m_taskbarLayout = Centred;
     bool m_taskbarLayoutKnown = false;

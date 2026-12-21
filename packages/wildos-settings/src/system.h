@@ -288,6 +288,7 @@ public:
     Q_INVOKABLE void restartToFirmware();
     Q_INVOKABLE void setUpdatePolicy(const QString &key, const QString &value);
     Q_INVOKABLE void refreshUpdatePolicy();
+    Q_INVOKABLE void refreshUpdateTimer();
     // pause 1..5, resume, active START END or active auto.
     Q_INVOKABLE void setUpdateSchedule(const QStringList &request);
     Q_INVOKABLE void setProtectionLevel(const QString &level);

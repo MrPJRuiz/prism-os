@@ -14,7 +14,8 @@ Item {
     id: preview
 
     required property var theme
-    readonly property bool light: theme.mode === "light"
+    readonly property bool automatic: theme.mode === "automatic"
+    readonly property bool light: automatic ? System.colourScheme.includes("Light") : theme.mode === "light"
     readonly property real s: width / 250
     readonly property color ink: light ? Qt.rgba(29 / 255, 31 / 255, 35 / 255, 0.85) : Qt.rgba(238 / 255, 241 / 255, 248 / 255, 0.9)
     readonly property color faint: light ? Qt.rgba(29 / 255, 31 / 255, 35 / 255, 0.14) : Qt.rgba(238 / 255, 241 / 255, 248 / 255, 0.22)
@@ -36,7 +37,8 @@ Item {
 
         Image {
             anchors.fill: parent
-            source: System.thumbnail(preview.theme.wallpaper)
+            source: preview.automatic ? "file:///usr/share/wallpapers/PrismIdle/" + (preview.light ? "day" : "night") + "-4K.png"
+                                     : System.thumbnail(preview.theme.wallpaper)
             fillMode: Image.PreserveAspectCrop
             sourceSize.width: 500
             asynchronous: true
@@ -48,7 +50,7 @@ Item {
             width: 137.6 * preview.s
             height: 89.7 * preview.s
             radius: 5.4 * preview.s
-            color: preview.theme.glass
+            color: preview.automatic && preview.light ? "#f4f6fb" : preview.theme.glass
             border.width: 1
             border.color: preview.faint
 

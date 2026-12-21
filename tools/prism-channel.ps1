@@ -41,6 +41,10 @@ Write-Host "Build $build since $Baseline includes $names"
 if ($Action -eq 'Build') {
     if (Test-Path "$work/build/*.deb") {throw 'Use a clean output directory'}
     Invoke-Builder bash /src/tools/prism-update-build.sh "$linux/build" @names
+    $sdkPackages = @($names -match '^wildos-(settings|shell|welcome)$')
+    if ($sdkPackages.Count) {
+        wsl.exe -d Debian -u root -- bash -o pipefail -c "docker exec prism-sdk bash /src/tools/prism-sdk-update.sh $sdkPackages | docker exec -i $Builder bash /src/tools/prism-attach-runtime.sh $linux/build"
+    }
     return
 }
 $dists=(Get-Content "$sign/server.txt" -Raw).Trim()
@@ -91,6 +95,14 @@ if ($Action -in 'Stage','Promote' -and !$ApprovedRelease) {
             $file="$linux/build/$($deb[0].Name)"
             if ((Invoke-Builder dpkg-deb -f $file Package) -ne $name -or
                 (Invoke-Builder dpkg-deb -f $file Version) -ne $version) {throw "Incorrect package metadata for $name"}
+            $required = switch ($name) {
+                'wildos-settings' { 'bin/wildos-settings'; 'bin/wildos-auto-theme' }
+                'wildos-welcome' { 'bin/wildos-welcome' }
+                'wildos-shell' { 'share/plasma/wallpapers/org.kde.image/contents/ui/main.qml'; 'lib/qt6/plugins/plasma/applets/org.kde.plasma.weather.so' }
+            }
+            foreach ($entry in $required) {
+                Invoke-Builder bash -o pipefail -ec "dpkg-deb --fsys-tarfile $file | tar -tf - | grep -Fx ./opt/prism68/$entry"
+            }
             $versions[$name]=$version
             foreach ($old in $current | Where-Object Name -eq $name) {
                 Invoke-Builder dpkg --compare-versions $version gt $old.Version

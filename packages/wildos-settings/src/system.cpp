@@ -10,6 +10,8 @@
 
 #include <QDBusConnection>
 #include <QDBusMessage>
+#include <QDBusVariant>
+#include <time.h>
 #include <QDBusPendingCallWatcher>
 #include <QDBusPendingReply>
 #include <QDir>
@@ -860,7 +862,7 @@ void System::readColourScheme()
     const QString scheme = config->group(QStringLiteral("General")).readEntry("ColorScheme", QStringLiteral("WildOS"));
     KSharedConfigPtr wildos = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
     wildos->reparseConfiguration();
-    const bool automatic = wildos->group(QStringLiteral("Theme")).readEntry("Mode") == QLatin1String("automatic");
+    const bool automatic = wildos->group(QStringLiteral("Theme")).readEntry("Mode", QStringLiteral("automatic")) == QLatin1String("automatic");
     if (scheme != m_colourScheme || automatic != m_automaticTheme) {
         m_colourScheme = scheme;
         m_automaticTheme = automatic;
@@ -2095,6 +2097,29 @@ void System::setProtectionLevel(const QString &level)
     process->start(QStringLiteral("pkexec"), {protectionHelper, level});
 }
 
+void System::refreshUpdateTimer()
+{
+    auto get = QDBusMessage::createMethodCall(QStringLiteral("org.freedesktop.systemd1"),
+        QStringLiteral("/org/freedesktop/systemd1/unit/wildos_2dauto_2dupdate_2etimer"),
+        QStringLiteral("org.freedesktop.DBus.Properties"), QStringLiteral("Get"));
+    get << QStringLiteral("org.freedesktop.systemd1.Timer") << QStringLiteral("NextElapseUSecMonotonic");
+    auto *watch = new QDBusPendingCallWatcher(QDBusConnection::systemBus().asyncCall(get), this);
+    connect(watch, &QDBusPendingCallWatcher::finished, this, [this, watch] {
+        QDBusPendingReply<QDBusVariant> reply = *watch;
+        watch->deleteLater();
+        timespec stamp{};
+        clock_gettime(CLOCK_MONOTONIC, &stamp);
+        const qint64 remaining = reply.isError() ? 0 :
+            qint64(reply.value().variant().toULongLong() / 1000) - stamp.tv_sec * 1000 - stamp.tv_nsec / 1000000;
+        const QString next = remaining > 0 && remaining <= 5 * 3600000
+            ? QLocale().toString(QDateTime::currentDateTime().addMSecs(remaining), QLocale::ShortFormat) : QString();
+        if (m_updatePolicy.value(QStringLiteral("nextCheck")).toString() != next) {
+            m_updatePolicy.insert(QStringLiteral("nextCheck"), next);
+            Q_EMIT updatePolicyChanged();
+        }
+    });
+}
+
 void System::refreshUpdatePolicy()
 {
     auto process = new QProcess(this);
@@ -2126,6 +2151,7 @@ void System::refreshUpdatePolicy()
              QFileInfo::exists(QStringLiteral("/etc/apt/apt.conf.d/52wildos-restart")) ? QStringLiteral("idle") : QStringLiteral("ask")},
         };
         readUpdateSchedule();
+        refreshUpdateTimer();
         Q_EMIT updatePolicyChanged();
     });
     process->start(QStringLiteral("apt-config"), {QStringLiteral("dump")});

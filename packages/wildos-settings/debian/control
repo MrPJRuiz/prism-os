@@ -35,6 +35,7 @@ Standards-Version: 4.7.0
 Rules-Requires-Root: no
 
 Package: wildos-settings
+Replaces: prism-plasma68 (<< 6.8.4-1+prism20)
 Architecture: any
 # Where apps are uninstalled and everything else is set: apt refuses to
 # remove it, even from a terminal, unless told --allow-remove-essential.

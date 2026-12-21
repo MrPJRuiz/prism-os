@@ -21,13 +21,22 @@ WallpaperItem {
         id: solar
         location: "file:///run/prism-idle/sun.ini"
     }
+    Core.Settings {
+        id: appearance
+        location: Core.StandardPaths.writableLocation(Core.StandardPaths.ConfigLocation) + "/wildosrc"
+        category: "Theme"
+    }
     property string prismImage: ""
     Timer {
-        interval: 60000
+        interval: 2000
         running: root.prismActive
         repeat: true
         triggeredOnStart: true
-        onTriggered: root.prismImage = Prism.image(Prism.period(solar))
+        onTriggered: {
+            appearance.sync()
+            const mode = appearance.value("Mode", "automatic")
+            root.prismImage = Prism.image(mode === "dark" ? "night" : mode === "light" ? "day" : Prism.period(solar))
+        }
     }
 
     // Wild OS: the window's real scale, made here rather than declared so

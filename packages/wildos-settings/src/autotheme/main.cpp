@@ -61,7 +61,7 @@ bool automatic()
 {
     KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
     config->reparseConfiguration();
-    return config->group(QStringLiteral("Theme")).readEntry("Mode") == QLatin1String("automatic");
+    return config->group(QStringLiteral("Theme")).readEntry("Mode", QStringLiteral("automatic")) == QLatin1String("automatic");
 }
 
 class Switcher : public QObject

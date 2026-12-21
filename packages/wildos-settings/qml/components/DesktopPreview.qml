@@ -22,7 +22,9 @@ Rectangle {
     Image {
         id: picture
         anchors.fill: parent
-        source: System.thumbnail(preview.wallpaper)
+        source: /^(file:\/\/)?\/usr\/share\/wallpapers\/WildOS\/?$/.test(preview.wallpaper)
+            ? "file:///usr/share/wallpapers/PrismIdle/" + (System.colourScheme.includes("Light") ? "day" : "night") + "-4K.png"
+            : System.thumbnail(preview.wallpaper)
         fillMode: Image.PreserveAspectCrop
         sourceSize.width: 640
         asynchronous: true

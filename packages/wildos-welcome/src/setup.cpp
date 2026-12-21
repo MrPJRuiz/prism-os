@@ -14,6 +14,8 @@
 #include <QRegularExpression>
 #include <QStandardPaths>
 #include <QTimer>
+#include <QDateTime>
+#include <QSettings>
 #include <QUrl>
 
 namespace
@@ -125,6 +127,27 @@ QString Setup::firstName() const
     return first.isEmpty() ? user.loginName() : first;
 }
 
+QString Setup::wallpaper() const
+{
+    if (!m_wallpaper.startsWith(QStringLiteral("file:///usr/share/wallpapers/WildOS/")))
+        return m_wallpaper;
+    bool light = m_colourScheme.contains(QLatin1String("Light"));
+    if (m_automaticTheme) {
+        const auto now = QDateTime::currentDateTime();
+        light = now.time().hour() >= 7 && now.time().hour() < 19;
+        QSettings sun(QStringLiteral("/run/prism-idle/sun.ini"), QSettings::IniFormat);
+        if (sun.value(QStringLiteral("expires")).toLongLong() > now.toMSecsSinceEpoch()) {
+            const auto events = sun.value(QStringLiteral("events")).toString().split(QLatin1Char(' '));
+            for (const auto &event : events) {
+                if (event.section(QLatin1Char(':'), 0, 0).toLongLong() <= now.toMSecsSinceEpoch())
+                    light = event.endsWith(QLatin1String(":day")) || event.endsWith(QLatin1String(":dawn"));
+            }
+        }
+    }
+    return light ? QStringLiteral("file:///usr/share/wallpapers/PrismIdle/day-4K.png")
+                 : QStringLiteral("file:///usr/share/wallpapers/PrismIdle/night-4K.png");
+}
+
 void Setup::readWallpaper()
 {
     KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("plasma-org.kde.plasma.desktop-appletsrc"));
@@ -204,7 +227,7 @@ void Setup::readColourScheme()
     if (!s_planning) {
         KSharedConfigPtr wildos = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
         wildos->reparseConfiguration();
-        m_automaticTheme = wildos->group(QStringLiteral("Theme")).readEntry("Mode") == QLatin1String("automatic");
+        m_automaticTheme = wildos->group(QStringLiteral("Theme")).readEntry("Mode", QStringLiteral("automatic")) == QLatin1String("automatic");
     }
 }
 
@@ -391,7 +414,7 @@ void Setup::apply(const QVariantMap &plan, std::function<void()> done)
 {
     const QColor accent(plan.value(QStringLiteral("accent")).toString());
     const QString scheme = plan.value(QStringLiteral("colourScheme")).toString();
-    if (hasColourScheme(scheme) && scheme != m_colourScheme) {
+    if (hasColourScheme(scheme) && (scheme != m_colourScheme || !plan.value(QStringLiteral("automaticTheme"), true).toBool())) {
         // Applying a scheme puts the accent back once it is done.
         if (accent.isValid()) {
             m_accent = accent;
@@ -400,7 +423,7 @@ void Setup::apply(const QVariantMap &plan, std::function<void()> done)
     } else if (accent.isValid() && accent != m_accent) {
         setAccent(accent);
     }
-    if (plan.value(QStringLiteral("automaticTheme")).toBool()) {
+    if (plan.value(QStringLiteral("automaticTheme"), true).toBool()) {
         setAutomaticTheme();
     }
 

@@ -237,8 +237,11 @@ void Themes::apply(const QString &id)
     if (!system) {
         return;
     }
-    const QString scheme = theme.value(QStringLiteral("mode")).toString() == QLatin1String("light") ? QStringLiteral("WildOSLight") : QStringLiteral("WildOS");
+    const bool automatic = theme.value(QStringLiteral("mode")).toString() == QLatin1String("automatic");
+    const QString scheme = (automatic ? system->colourScheme().contains(QLatin1String("Light")) : theme.value(QStringLiteral("mode")).toString() == QLatin1String("light")) ? QStringLiteral("WildOSLight") : QStringLiteral("WildOS");
     system->setColours(scheme, theme.value(QStringLiteral("accent")).value<QColor>());
+    if (automatic)
+        system->setAutomaticTheme();
     const QString wallpaper = theme.value(QStringLiteral("wallpaper")).toString();
     if (QFileInfo::exists(wallpaper)) {
         system->setWallpaper(wallpaper);

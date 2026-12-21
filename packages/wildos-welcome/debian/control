@@ -21,6 +21,7 @@ Standards-Version: 4.7.0
 Rules-Requires-Root: no
 
 Package: wildos-welcome
+Replaces: prism-plasma68 (<< 6.8.4-1+prism20)
 Architecture: any
 Depends:
  ${shlibs:Depends},

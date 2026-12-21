@@ -10,6 +10,8 @@ The original RC4 lacks the new trust anchor. Use a trusted copy of tools/prism-r
 
 ## Public updates page
 
+For Beta 1679 and later, keep the matching `prism-sdk` container available for Settings, Welcome and Shell updates. The channel build attaches the private Plasma components to their Debian packages and staging checks their presence. Use these same packages in the image before installing runtime revision 20. Run `python3 tools/test-prism-security-schedule.py` in the Debian builder to test the background updater without installing anything.
+
 The [release history](https://updates.sysvoid.com/#whats-new) and Settings use `packages/wildos-base/files/notes.json`. The landing page links to that history. Keep ISO links in `docs/updates/index.html` accurate for the last signed image. The public JSON contains development builds ahead of the ISO. Settings shows installed builds in What's new and previews pending builds from the signed APT package versions.
 
 ### Numbered releases

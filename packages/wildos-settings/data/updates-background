@@ -35,6 +35,7 @@ using the PC") through settings-update-policy. What learn finds is kept in
 """
 
 import configparser
+from pathlib import Path
 import os
 import re
 import subprocess
@@ -220,8 +221,45 @@ def apt_value(key):
     return match.group(1) if match else ""
 
 
+def gaming(proc=Path("/proc")):
+    # Look only at markers in user processes. Never log process environments.
+    for pid in proc.iterdir():
+        if not pid.name.isdecimal():
+            continue
+        try:
+            if pid.stat().st_uid == 0:
+                continue
+            if (pid / "comm").read_bytes().strip().lower() in (b"gamescope", b"gamescope-wl"):
+                return True
+            with (pid / "environ").open("rb") as stream:
+                env = stream.read(2 * 1024 * 1024).split(b"\0")
+            for entry in env:
+                key, _, value = entry.partition(b"=")
+                if key in (b"SteamAppId", b"SteamGameId", b"STEAM_COMPAT_DATA_PATH") and value not in (b"", b"0"):
+                    return True
+                if key == b"LD_PRELOAD" and b"libgamemodeauto.so" in value:
+                    return True
+                if key == b"WINEPREFIX" and b"/wildos-proton/programs/" in value:
+                    return True
+        except OSError:
+            continue
+    return False
+
+
+def origins(security, prism):
+    lines = ["#clear Unattended-Upgrade::Origins-Pattern;", "#clear Unattended-Upgrade::Allowed-Origins;"]
+    if security:
+        lines.append('Unattended-Upgrade::Origins-Pattern:: "origin=Debian,label=Debian-Security";')
+    if prism:
+        lines.append('Unattended-Upgrade::Origins-Pattern:: "origin=Prism OS,site=updates.sysvoid.com";')
+    lines.append('Unattended-Upgrade::Automatic-Reboot "false";')
+    return lines
+
+
 def install():
-    if not os.path.exists(AUTO_INSTALL) or paused():
+    security = apt_value("APT::Periodic::Unattended-Upgrade") == "1"
+    prism = os.path.exists(AUTO_INSTALL)
+    if not (security or prism) or paused() or gaming():
         return 0
     # The daily check stays off when it was turned off for privacy
     # (Welcome, Settings > Privacy): then only lists already fetched count.
@@ -230,22 +268,18 @@ def install():
         subprocess.run(["apt-get", "update", "-q", "-o", "DPkg::Lock::Timeout=600"],
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
-    # unattended-upgrades does the installing, with everything it already
-    # does safely (conffile prompts, battery, metered connections, a
-    # half-finished dpkg). Its origins come from apt's settings, so a
-    # configuration read last adds Wild OS's own, and keeps only that one
-    # while the automatic security updates are off, which this must not
-    # turn on.
-    security_on = apt_value("APT::Periodic::Unattended-Upgrade") == "1"
+    # A download can outlast the user's idle time or preference.
+    if paused() or gaming():
+        return 0
+    security = security and apt_value("APT::Periodic::Unattended-Upgrade") == "1"
+    prism = prism and os.path.exists(AUTO_INSTALL)
+    if not (security or prism):
+        return 0
     main_conf = os.path.join(RUN_DIR, "apt-main.conf")
     lines = []
     if os.path.exists("/etc/apt/apt.conf"):
         lines.append('#include "/etc/apt/apt.conf";')
-    if not security_on:
-        lines.append("#clear Unattended-Upgrade::Origins-Pattern;")
-        lines.append("#clear Unattended-Upgrade::Allowed-Origins;")
-    lines.append('Unattended-Upgrade::Origins-Pattern:: "origin=Prism OS,site=updates.sysvoid.com";')
-    lines.append('Unattended-Upgrade::Automatic-Reboot "false";')
+    lines.extend(origins(security, prism))
     write_file(main_conf, "\n".join(lines) + "\n")
     write_file(os.path.join(RUN_DIR, "apt.conf"), 'Dir::Etc::main "%s";\n' % main_conf)
 
@@ -319,7 +353,7 @@ def main():
         # Anything going wrong here lets updates run: a broken pause must
         # never stop security updates for good.
         try:
-            return 1 if paused() else 0
+            return 1 if paused() or gaming() else 0
         except Exception:
             return 0
     if command == "install":
