@@ -1,6 +1,21 @@
 {
   "builds": [
     {
+      "build": 1671,
+      "date": "2026-12-21T03:53:52Z",
+      "source": "5f6a4b2c0bdffa4866a5c1343ede06ee598127ed",
+      "items": [
+        {
+          "category": "new",
+          "text": "The Sysvoid pair now greets you from a glass prism during startup."
+        },
+        {
+          "category": "fixed",
+          "text": "The live image now loads the selected process tracing policy at boot, preventing a configuration error for the gaming profile."
+        }
+      ]
+    },
+    {
       "build": 1670,
       "date": "2026-12-21T03:18:21Z",
       "source": "7883709f8ead2bce1b8de4517f2576c319d86a20",
