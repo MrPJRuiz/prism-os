@@ -1,6 +1,8 @@
 # Prism OS update channels
 
-Prism OS RC4.1 and later use https://updates.sysvoid.com/prism with the stable and beta suites. Both publish Origin and Label as Prism OS. The new source build uses /etc/apt/sources.list.d/prismos.sources. Released RC5.1 and earlier installations still use their original package names and source files. Treat the namespace change as a fresh-install boundary. Do not mix the new packages into the RC5.1 channel. The scoped key is /usr/share/keyrings/prism-archive.asc. Debian security updates keep their own keys.
+Prism OS RC5.2 uses https://updates.sysvoid.com/prism/prismos with the stable and beta suites. Both publish Origin and Label as Prism OS. The new source build uses /etc/apt/sources.list.d/prismos.sources. Released RC5.1 and earlier installations still use their original package names and source files. Treat the namespace change as a fresh-install boundary. Do not mix the new packages into the RC5.1 channel. The scoped key is /usr/share/keyrings/prism-archive.asc. Debian security updates keep their own keys.
+
+The renewal task checks separate approvals for each archive. Keep the original server.txt and legacy approvals for RC5.1. The RC5.2 approvals are prismos-stable.approved and prismos-beta.approved. The new recovery endpoint serves the signed Standard image at https://updates.sysvoid.com/prism/prismos/latest/.
 
 The Prism OS Archive fingerprint is ECF3 6410 5A17 2B4B 9725 D125 7855 FB39 10C4 CA75. The key expires December 19, 2029. Plan a signed rotation well before then. Never put private keys or unlock material in the repository or in an image.
 
@@ -61,7 +63,7 @@ for suite in stable beta; do
         stable) index=InRelease; list=sysvoid-packages ;;
         beta) index=BetaRelease; list=beta-packages ;;
     esac
-    url=https://updates.sysvoid.com/prism/dists/$suite
+    url=https://updates.sysvoid.com/prism/prismos/dists/$suite
     curl --proto '=https' --proto-redir '=https' -fsSL "$url/InRelease" -o "out/$index"
     curl --proto '=https' --proto-redir '=https' -fsSL "$url/main/binary-amd64/Packages" -o "out/$list"
 done

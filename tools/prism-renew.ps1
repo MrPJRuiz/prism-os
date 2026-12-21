@@ -1,6 +1,6 @@
 # Install in the per-user PrismOS signing directory with the two approved
 # Release files, public key and DPAPI-protected unlock.xml. Run as that user.
-param([switch]$TestSigning)
+param([switch]$TestSigning, [switch]$Legacy)
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 $server = (Get-Content -LiteralPath .\server.txt -Raw).Trim()
@@ -12,6 +12,16 @@ $approved = @{
     stable = 'EB6CBE59DCC5126F4D52593DA84888B9B79C59CDF7C877C87E0354173FF5F867'
     beta = '72A099F8076A9D7B86E884D354765B811F611E2BC2426074E11F3BAE303A19DF'
 }
+$prefix = ''
+if (!$Legacy) {
+    # Keep RC5.1 clients on their original package set.
+    $server = Join-Path (Split-Path $server) 'prismos/dists'
+    $prefix = 'prismos-'
+    $approved = @{
+        stable = '973DC11E7987994E9EE4DD748CDBE84A97A27E8133280C18FCD268EB94D46893'
+        beta = 'C5E38E9E43594EE1A89BD8F507272AF8897DD1D703F759302EA40CB75EB6D3CD'
+    }
+}
 function Write-PrismLog($message) {
     "$(Get-Date -Format o) $message" | Add-Content -LiteralPath .\renew.log
 }
@@ -19,7 +29,7 @@ function Get-PrismBody($path) {
     return (Get-Content -LiteralPath $path | Where-Object { $_ -notmatch '^(Date|Valid-Until):' }) -join "`n"
 }
 function Test-PrismPool($suite) {
-    $baseline = ".\$suite.approved"
+    $baseline = ".\$prefix$suite.approved"
     if ((Get-FileHash $baseline).Hash -ne $approved[$suite]) { throw 'Approval changed' }
     if ((Get-PrismBody $baseline) -cne (Get-PrismBody "$server\$suite\Release")) { throw 'Published release changed' }
     $checked = 0
@@ -45,7 +55,7 @@ try {
             continue
         }
         # Rebuild only from local approved bytes. Never sign NAS input.
-        $release = (Get-Content ".\$suite.approved" -Raw) -replace '(?m)^Date: .*',("Date: "+$now.ToString('r')) -replace '(?m)^Valid-Until: .*',("Valid-Until: "+$now.AddDays(30).ToString('r'))
+        $release = (Get-Content ".\$prefix$suite.approved" -Raw) -replace '(?m)^Date: .*',("Date: "+$now.ToString('r')) -replace '(?m)^Valid-Until: .*',("Valid-Until: "+$now.AddDays(30).ToString('r'))
         [IO.File]::WriteAllText("$PSScriptRoot\Release",$release,[Text.Encoding]::ASCII)
         $pw = [Net.NetworkCredential]::new('',(Import-Clixml .\unlock.xml)).Password
         foreach ($pair in @('Release.gpg --detach-sign','InRelease --clearsign')) {
@@ -78,4 +88,5 @@ try {
     if ($pw -or $file) {
         wsl.exe -d Debian -u $linuxUser -e gpgconf --homedir $keyHome --kill gpg-agent
     }
+    if (!$Legacy) { & $PSCommandPath -Legacy -TestSigning:$TestSigning }
 }

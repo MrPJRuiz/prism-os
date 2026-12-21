@@ -25,7 +25,7 @@ nav a{padding:8px 10px;display:block;color:#bdc6df;border-radius:8px}
 nav a:hover,nav a[aria-current]{background:#232d48;color:#97e5ff}
 small{font-size:.72rem;letter-spacing:.14em;font-weight:700;text-transform:uppercase;color:#89dfff}
 nav small{display:block;margin:0 10px 12px}
-.hero{background:linear-gradient(90deg,#12142afc,#161635dc 40%,#17143209 82%),url(idle.webp) center/cover;border-radius:22px;padding:clamp(22px,4vw,46px);border:1px solid #424569}
+.hero{background:linear-gradient(90deg,#12142afc,#161635dc 40%,#17143209 82%),url(https://sysvoid.com/updates/prism/preview/5f1e3001/desktop.webp) center/cover;border-radius:22px;padding:clamp(22px,4vw,46px);border:1px solid #424569}
 h1,h2,h3,strong{color:#f5f6ff}
 h1,h2,h3{line-height:1.18;letter-spacing:-.035em}
 h1{font-size:clamp(2.4rem,5vw,4rem);margin:12px 0 18px}
@@ -52,7 +52,7 @@ footer{padding:0 0 36px}
 main{display:block;padding:16px 0 30px}
 nav{position:static;display:flex;flex-wrap:wrap;gap:5px;margin-bottom:18px;max-height:none}
 nav small{display:none}nav a{background:#1b2032;font-size:.8rem;padding:5px 9px}
-.hero{background:linear-gradient(0deg,#12162afa 8%,#12162ac9 45%,transparent 83%),url(idle.webp) 78% top/cover;padding-top:138px}
+.hero{background:linear-gradient(0deg,#12162afa 8%,#12162ac9 45%,transparent 83%),url(https://sysvoid.com/updates/prism/preview/5f1e3001/desktop.webp) 78% top/cover;padding-top:138px}
 header a{font-size:.8rem}td{font-size:.91rem}
 }
 </style>
@@ -64,6 +64,7 @@ header a{font-size:.8rem}td{font-size:.91rem}
 </div></header>
 <main>
 <nav aria-label="Guide topics"><small>On this page</small>
+<a href="#install">Choose an ISO</a>
 <a href="#start">First sign-in</a>
 <a href="#desktop">Desktop &amp; Task View</a>
 <a href="#shortcuts">Keyboard shortcuts</a>
@@ -76,13 +77,27 @@ header a{font-size:.8rem}td{font-size:.91rem}
 <a href="#help">Troubleshooting</a>
 </nav>
 <article>
-<div class="hero"><small>sysVoid · Refraction RC5.1 · Build 1680</small><h1>Prism OS<br>user guide</h1><p>Find your way around the desktop, get your first game running and know where to look when something goes wrong.</p></div>
+<div class="hero"><small>sysVoid · Refraction RC5.2 · Build 1681</small><h1>Prism OS<br>user guide</h1><p>Find your way around the desktop, get your first game running and know where to look when something goes wrong.</p></div>
+<section id="install"><h2>Choose an ISO</h2>
+<p><a href="https://updates.sysvoid.com/#preview">Download RC5.2</a> for a 64-bit Intel or AMD PC. Both editions install the same Plasma 6.8.4 desktop without internet.</p>
+<ul><li><strong>Standard · 3.56 GB</strong> is the smaller download. Connect after installation to finish gaming setup.</li>
+<li><strong>Offline · 5.49 GB</strong> carries Steam, Steam Linux Runtime 4, GE-Proton, 32-bit libraries and an optional NVIDIA driver for supported cards. You still need a connection for Steam sign-in, games and updates.</li></ul>
+<aside><strong>Fresh installation required.</strong> Moving from RC5.1 or earlier? Back up your files and install from USB. RC5.2 uses new package names and a separate update archive. Switching channels on an older installation won’t upgrade it to RC5.2.</aside>
+<ol><li>Download the ISO, its SHA-256 checksum and the matching signature. Follow the <a href="https://github.com/MrPJRuiz/prism-os/blob/plasma-next/docs/prism-1681.md#verification">verification steps</a>.</li>
+<li>Use Etcher to flash the ISO to an 8 GB or larger USB drive. Double-check the target. Flashing erases the USB drive.</li>
+<li>Boot the USB drive in UEFI mode. Choose Install Prism OS, review the license and choose your keyboard.</li>
+<li>Review the destination disk and encryption setting. <strong>Replace everything on this disk erases the selected disk.</strong> Check the summary before choosing Install.</li>
+<li>When installation finishes, remove the USB drive and restart.</li></ol>
+<figure><a href="https://sysvoid.com/updates/prism/preview/5f1e3001/installer.webp"><img src="https://sysvoid.com/updates/prism/preview/5f1e3001/installer.webp" width="1280" height="800" loading="lazy" style="height:auto" alt="Prism OS installer showing its license and installation steps"></a><figcaption>The installer shows each step before writing to disk.</figcaption></figure>
+</section>
 <section id="start"><h2>First sign-in</h2>
+<figure><img src="https://sysvoid.com/updates/prism/preview/5f1e3001/setup.webp" loading="lazy" alt="Region and language choices in RC5.2"><figcaption>Check the language and time zone before creating your local account.</figcaption></figure>
 <p>After installation, restart from the drive where you installed Prism OS. Confirm your language, keyboard and time zone, then create a local account. You can connect to Wi-Fi now or return to <strong>Settings → Network and internet</strong> later.</p>
 <p>When the desktop appears, you can start using Files or explore Settings while <a href="#gaming">gaming setup</a> runs in the background. Keep your password handy for changes that require administrator access.</p>
 <aside><strong>Trying Prism from a USB drive?</strong> Choose <strong>Try Prism OS</strong> to explore the desktop. Automatic gaming setup runs on the installed system. Back up important files before installing. The default “Replace everything” option erases the selected drive.</aside>
 </section>
 <section id="desktop"><h2>Desktop &amp; Task View</h2>
+<figure><a href="https://sysvoid.com/updates/prism/preview/5f1e3001/start.webp"><img src="https://sysvoid.com/updates/prism/preview/5f1e3001/start.webp" width="1280" height="800" loading="lazy" style="height:auto" alt="Prism OS Start menu on Plasma 6.8.4"></a><figcaption>Press the Windows key to open Start. Type to search for apps and settings.</figcaption></figure>
 <p>The triangle on the taskbar opens <strong>Start</strong>. Type the name of an app to find it. Right-click a result to pin it to Start or the taskbar. The overlapping windows beside Start open <strong>Task View</strong>. Select a window there to bring it forward.</p>
 <p>Look beside the clock for network, sound, power and notification controls. Press <kbd>Win</kbd> + <kbd>I</kbd> to open Settings from anywhere.</p>
 <h3>Why does my wallpaper change?</h3>
@@ -107,6 +122,7 @@ header a{font-size:.8rem}td{font-size:.91rem}
 <p>For touch input, search Start for <strong>On-screen keyboard</strong>.</p>
 </section>
 <section id="apps"><h2>Apps &amp; files</h2>
+<figure><img src="https://sysvoid.com/updates/prism/preview/5f1e3001/store.webp" loading="lazy" alt="Discover in the Prism OS Store"><figcaption>Open Store from Start to find apps and check what’s installed.</figcaption></figure>
 <p>Use <strong>Store</strong> to find and install apps. If you only know the name of a Windows program, try searching for it to find an alternative. Check the publisher and source before installing.</p>
 <p>Open <strong>Files</strong> to find Downloads, Documents, Pictures, Music and Videos. Use <strong>Write</strong> for documents, <strong>Tables</strong> for spreadsheets and <strong>Slides</strong> for presentations. Save a copy before editing an important file from another computer.</p>
 </section>
@@ -121,12 +137,13 @@ header a{font-size:.8rem}td{font-size:.91rem}
 <li><strong>Steam.</strong> Prism installs the launcher and the 32-bit libraries it needs.</li>
 <li><strong>Prism OS Proton.</strong> Prism configures its GE-Proton-based compatibility tool for Windows games. If Steam is already running, exit it completely so setup can finish.</li>
 </ol>
-<figure><img src="gaming.png" loading="lazy" width="1280" height="800" style="height:auto" alt="Gaming setup with Easy Anti-Cheat ready, Steam installing and Proton waiting"><figcaption>Steam installation on a fresh Standard system.</figcaption></figure>
+<figure><a href="https://sysvoid.com/updates/prism/preview/5f1e3001/gaming.webp"><img src="https://sysvoid.com/updates/prism/preview/5f1e3001/gaming.webp" width="1280" height="800" loading="lazy" style="height:auto" alt="Gaming settings in RC5.2"></a><figcaption>Open Settings and choose Gaming to review gaming options.</figcaption></figure>
+<figure><img src="https://sysvoid.com/updates/prism/preview/5f1e3001/offline-progress.webp" loading="lazy" alt="Offline gaming setup with Steam and Proton ready and Easy Anti-Cheat deferred"><figcaption>Offline can complete Steam and Proton setup before you connect.</figcaption></figure>
 <aside><strong>Offline edition</strong> includes Steam and Proton. If Epic’s download fails, the panel shows “Deferred” and continues with the bundled files. Reconnect to let Prism retry automatically. Standard needs a connection for gaming setup.</aside>
 <p>Once setup finishes, open Steam, let the client update, then sign in to your Steam account. You need internet for these steps and game downloads. If setup did not appear, check <strong>Settings → Gaming</strong>. Strict and Maximum protection keep 32-bit compatibility disabled.</p>
 </section>
 <section id="proton-apps"><h2>Install and remove Proton apps</h2>
-<p>RC5 can create desktop and Start menu shortcuts for Windows programs you install outside Steam. Here’s how to try a launcher such as Battle.net.</p>
+<p>Prism OS can create desktop and Start menu shortcuts for Windows programs you install outside Steam. Here’s how to try a launcher such as Battle.net.</p>
 <ol>
 <li>Finish <a href="#gaming">gaming setup</a>. Open Steam, connect to the internet and let it update. If Prism asks for Steam Linux Runtime 4, find it under <strong>Tools</strong> in your Steam Library and install it.</li>
 <li>Get the installer from the publisher. Open the downloaded .exe in Files, check the publisher and choose <strong>Open with Proton</strong>. Use the default installation folder.</li>
@@ -142,6 +159,7 @@ header a{font-size:.8rem}td{font-size:.91rem}
 <p>For a Windows game in your Steam library, start with <a href="#gaming">Prism OS Proton</a>. You don’t need to set up Windows mode to try a Steam game with Proton.</p>
 </section>
 <section id="updates"><h2>Updates &amp; drivers</h2>
+<figure><a href="https://sysvoid.com/updates/prism/preview/5f1e3001/updates.webp"><img src="https://sysvoid.com/updates/prism/preview/5f1e3001/updates.webp" width="1280" height="800" loading="lazy" style="height:auto" alt="The Updates page in Prism OS Settings"></a><figcaption>Use Settings to check for updates and review the active channel.</figcaption></figure>
 <p>Open <strong>Settings → Updates</strong> to check for fixes. Save your work before restarting. Read the <a href="https://updates.sysvoid.com/#whats-new">release notes</a> to see what changed in your build.</p>
 <p>For graphics drivers, search Settings for <strong>Graphics Driver</strong>. The Offline edition includes an NVIDIA driver for supported hardware and the bundled kernel. Other versions may require internet access.</p>
 </section>
@@ -152,7 +170,7 @@ header a{font-size:.8rem}td{font-size:.91rem}
 <h3>Still need help?</h3><p>Open <strong>Report a problem</strong> from Start. Include your build number, what you were doing and the exact error. Review the report for private information before sharing it.</p>
 <a href="#top">Back to top ↑</a></section>
 </article></main>
-<footer>Prism OS by <a href="https://www.sysvoid.com/">sysVoid</a> · Based on Prism OS · <a href="https://sysvoid.com/guide/prism-os/">Upstream guide</a></footer>
+<footer>Prism OS by <a href="https://www.sysvoid.com/">sysVoid</a> · <a href="https://github.com/MrPJRuiz/prism-os">Source code and credits</a></footer>
 <script>
 const links=[...document.querySelectorAll('nav a')];
 function highlight(){

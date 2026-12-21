@@ -50,12 +50,13 @@ if ($Action -eq 'Build') {
     }
     return
 }
-$dists=(Get-Content "$sign/server.txt" -Raw).Trim()
-$archive=Split-Path $dists
-$web=Split-Path $archive
+$legacy=Split-Path (Get-Content "$sign/server.txt" -Raw).Trim()
+$archive=Join-Path $legacy 'prismos'
+$dists=Join-Path $archive 'dists'
+$web=Split-Path $legacy
 $renew=Get-Content "$sign/prism-renew.ps1" -Raw
 function Read-Approved($suite) {
-    $approved="$sign/$suite.approved"
+    $approved="$sign/prismos-$suite.approved"
     $pin=(Get-FileHash $approved).Hash
     if (!$renew.Contains("$suite = '$pin'")) {throw "Unapproved $suite"}
     $lines=Get-Content $approved
@@ -186,18 +187,18 @@ try {
 $backup="$work/previous-$dist-$([guid]::NewGuid())"
 New-Item -ItemType Directory "$backup/main/binary-amd64" -Force | Out-Null
 foreach ($file in $files) { Copy-Item "$dists/$dist/$file" "$backup/$file" }
-Copy-Item "$sign/$dist.approved","$sign/prism-renew.ps1" $backup
-$oldHash=(Get-FileHash "$backup/$dist.approved").Hash
+Copy-Item "$sign/prismos-$dist.approved","$sign/prism-renew.ps1" $backup
+$oldHash=(Get-FileHash "$backup/prismos-$dist.approved").Hash
 $renew.Replace("$dist = '$oldHash'","$dist = '$($ApprovedRelease.ToUpper())'") | Set-Content "$work/$dist-renew.ps1" -NoNewline
 if ($dist -eq 'beta') { & "$root/tools/prism-release.ps1" -Publish -WebRoot $web }
 try {
     foreach ($file in $files) {Copy-Verified "$release/$file" "$dists/$dist/$file"}
-    Copy-Verified "$release/Release" "$sign/$dist.approved"
+    Copy-Verified "$release/Release" "$sign/prismos-$dist.approved"
     Copy-Verified "$work/$dist-renew.ps1" "$sign/prism-renew.ps1"
     & "$sign/prism-renew.ps1"
 } catch {
     foreach ($file in $files) {Copy-Verified "$backup/$file" "$dists/$dist/$file"}
-    foreach ($file in "$dist.approved","prism-renew.ps1") {Copy-Verified "$backup/$file" "$sign/$file"}
+    foreach ($file in "prismos-$dist.approved","prism-renew.ps1") {Copy-Verified "$backup/$file" "$sign/$file"}
     throw
 }
 Write-Host "Published $dist build $build. Backup in $backup"
