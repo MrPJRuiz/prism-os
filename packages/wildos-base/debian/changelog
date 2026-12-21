@@ -1,3 +1,9 @@
+wildos-base (0.1.39+prism4+r1680) trixie; urgency=medium
+
+  * Publish Prism OS build 1680 and its release notes.
+
+ -- Prism OS <updates@sysvoid.com>  Mon, 21 Dec 2026 20:22:36 +0000
+
 wildos-base (0.1.39+prism4+r1679) trixie; urgency=medium
 
   * Publish Prism OS build 1679 and its release notes.

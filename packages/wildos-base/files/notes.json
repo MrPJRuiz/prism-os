@@ -1,6 +1,29 @@
 {
   "builds": [
     {
+      "build": 1680,
+      "date": "2026-12-21T20:22:36Z",
+      "source": "9e21296c961a1709bd5fdf775e0cbdccea834f30",
+      "items": [
+        {
+          "category": "fixed",
+          "text": "Chromium shows Minimize, Maximize and Close by default."
+        },
+        {
+          "category": "fixed",
+          "text": "Light and Automatic keep Settings and the taskbar readable."
+        },
+        {
+          "category": "new",
+          "text": "Time of Day pairs four Prism Idle scenes with matching accents. Choose each picture separately for your desktop or lock screen."
+        },
+        {
+          "category": "fixed",
+          "text": "Click the Steam tray icon to open your Library or right-click for quick actions."
+        }
+      ]
+    },
+    {
       "build": 1679,
       "date": "2026-12-21T17:45:13Z",
       "source": "39c77109a45877c8dd43af880483fae017fdb791",
