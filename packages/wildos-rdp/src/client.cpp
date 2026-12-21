@@ -22,6 +22,7 @@
 #include <QDir>
 #include <QElapsedTimer>
 #include <QFileInfo>
+#include <QTimer>
 
 #include <algorithm>
 #include <chrono>
@@ -43,6 +44,10 @@ bool isHostName(const QString &host)
     unsigned char buffer[sizeof(in6_addr)];
     return inet_pton(AF_INET, h.constData(), buffer) != 1 && inet_pton(AF_INET6, h.constData(), buffer) != 1;
 }
+
+// Windows ends its desktop sync within milliseconds of the app channel's
+// handshake when it is going to by itself.
+constexpr int syncOverdueMs = 2500;
 
 // Where the time goes when an app opens: one line per step of the
 // connection, in milliseconds since it began (launch-stats reads them).
@@ -331,6 +336,7 @@ struct ClientCallbacks {
             step(2, "app channel open");
             auto *rail = static_cast<RailClientContext *>(e->pInterface);
             rail->custom = self;
+            self->m_synced = false;
             rail->ServerExecuteResult = execResult;
             rail->ServerHandshake = serverHandshake;
             rail->ServerHandshakeEx = serverHandshakeEx;
@@ -611,7 +617,27 @@ struct ClientCallbacks {
         if (rc != CHANNEL_RC_OK) {
             return rc;
         }
+        // Some Windows never start their desktop sync until they have this
+        // client's status and settings (#391: a Windows that sent nothing
+        // for minutes, every app's window held back, while every other
+        // Windows sends it within milliseconds of this). The app is asked
+        // for anyway once the sync is overdue; that sends them.
+        const quint64 handshake = ++self->m_handshakes;
+        QMetaObject::invokeMethod(
+            self,
+            [self, handshake] { QTimer::singleShot(syncOverdueMs, self, [self, handshake] { self->desktopSyncOverdue(handshake); }); },
+            Qt::QueuedConnection);
         return CHANNEL_RC_OK;
+    }
+
+    static bool requestAppNow(Client *self)
+    {
+        RailClientContext *rail = nullptr;
+        {
+            std::lock_guard lock(self->m_channels);
+            rail = self->m_rail;
+        }
+        return rail && requestApp(self, rail);
     }
 
     static UINT serverHandshakeEx(RailClientContext *rail, const RAIL_HANDSHAKE_EX_ORDER *)
@@ -628,6 +654,7 @@ struct ClientCallbacks {
         }
         if (info->fieldFlags & WINDOW_ORDER_FIELD_DESKTOP_ARC_COMPLETED) {
             step(4, "app asked for");
+            self->m_synced = true;
             Q_EMIT self->desktopSynced();
             // Windows is ready for RemoteApp: now the app is asked for. (Asking
             // at the channel's handshake instead gains nothing: this comes 15
@@ -758,6 +785,17 @@ struct ClientCallbacks {
         return TRUE;
     }
 };
+
+void Client::desktopSyncOverdue(quint64 handshake)
+{
+    if (handshake != m_handshakes || m_synced || !m_running) {
+        return;
+    }
+    qWarning("wildos-rdp: Windows has not sent its windows %d ms after the app channel was ready; asking for the app anyway", syncOverdueMs);
+    if (!ClientCallbacks::requestAppNow(this)) {
+        qWarning("wildos-rdp: the app could not be asked for after all");
+    }
+}
 
 Client::Client(QObject *parent)
     : QObject(parent)

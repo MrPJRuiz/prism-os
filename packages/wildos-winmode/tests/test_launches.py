@@ -811,6 +811,24 @@ class AgentLaunches(unittest.TestCase):
         self.start_gone(a, launch, [dict(self.onedrive_in_tray(), before=False)])
         self.assertEqual([x[1][:2] for x in a.remote.sent if x[0] == "update"], [(2, "ended")])
 
+    def test_windows_stays_up_while_a_launch_waits(self):
+        # #391: Windows was paused a minute after it woke, under a launch
+        # still signing in.
+        a = self.agent()
+        timers, calls = [], []
+        a.call = lambda method, args=None, signature=None, done=None, timeout=600: calls.append((method, args))
+        with mock.patch.object(agent.GLib, "timeout_add_seconds", lambda s, fn: timers.append(fn) or 7):
+            a.launch(r"C:\firefox.exe", [], "Firefox", "firefox", lambda m: None)
+            a.launch(r"C:\firefox.exe", [], "Firefox", "firefox", lambda m: None)
+        renew = [fn for fn in timers if getattr(fn, "__name__", "") == "renew"]
+        self.assertEqual(len(renew), 1)
+        self.assertTrue(renew[0]())
+        self.assertEqual(calls, [("KeepRunning", (agent.INSTALLER_KEEP_S,))])
+        for launch in a.pending.values():
+            launch["result"] = "failed"
+        self.assertFalse(renew[0]())
+        self.assertIsNone(a.launch_keep)
+
     def test_try_again_is_a_new_launch(self):
         a = self.agent()
         a.launch(r"C:\firefox.exe", ["-x"], "Firefox", "firefox", lambda m: None)

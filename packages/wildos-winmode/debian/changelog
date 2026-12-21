@@ -1,3 +1,10 @@
+wildos-winmode (0.3.70) trixie; urgency=medium
+
+  * Windows is no longer paused while an app is still opening (#391): a
+    slow first start after Windows woke up was paused a minute in.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 21 Dec 2026 10:40:46 +0000
+
 wildos-winmode (0.3.69) trixie; urgency=medium
 
   * New Start Windows choice (D341, #340): with your PC, as before, or

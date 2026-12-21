@@ -179,6 +179,7 @@ private:
 
     static qint64 steadyMs();
     void heard();
+    void desktopSyncOverdue(quint64 handshake);
     int socketFd() const;
     std::atomic<qint64> m_heardAt = 0;
 
@@ -202,6 +203,10 @@ private:
     // The connection's app has been asked for; a reconnection must not ask
     // again.
     std::atomic_bool m_appRequested = false;
+    // Windows has ended its desktop sync on this connection; until then
+    // desktopSyncOverdue() may ask for the app itself.
+    std::atomic_bool m_synced = false;
+    std::atomic<quint64> m_handshakes = 0;
     // Only signing in: the session is made ready and no app is asked for.
     bool m_prepareOnly = false;
     RailClientContext *m_rail = nullptr;
