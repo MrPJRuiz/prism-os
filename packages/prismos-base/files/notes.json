@@ -1,6 +1,29 @@
 {
   "builds": [
     {
+      "build": 1681,
+      "date": "2026-12-21T23:15:36Z",
+      "source": "5f1e300162e288696062300984f5c8b2c3b16516",
+      "items": [
+        {
+          "category": "new",
+          "text": "Refraction RC5.2 brings Plasma 6.8.4 to both Standard and Offline. Choose Offline to install the bundled gaming components without a connection."
+        },
+        {
+          "category": "improved",
+          "text": "Prism OS now uses its own package names, desktop services, boot files and recovery image. Back up your files before moving from RC5.1 or earlier. This release requires a fresh installation."
+        },
+        {
+          "category": "fixed",
+          "text": "The installer and update archive use matching Prism OS packages. The new base package checks for existing boot file ownership before installation."
+        },
+        {
+          "category": "fixed",
+          "text": "Plasma builds include the matching Settings, Welcome and taskbar components, plus the keyring required by Brave."
+        }
+      ]
+    },
+    {
       "build": 1680,
       "date": "2026-12-21T20:22:36Z",
       "source": "9e21296c961a1709bd5fdf775e0cbdccea834f30",
