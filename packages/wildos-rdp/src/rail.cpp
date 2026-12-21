@@ -99,6 +99,32 @@ QString exeOf(const QString &path)
     return path.section(u'\\', -1).section(u'/', -1).toLower();
 }
 
+// The folder a program is in, in lower case with Windows' separators, or
+// "" when the path names none.
+QString folderOf(const QString &path)
+{
+    QString p = path.toLower().replace(u'/', u'\\');
+    if (p.startsWith(QLatin1String("\\\\?\\"))) {
+        p = p.mid(4);
+    }
+    const qsizetype cut = p.lastIndexOf(u'\\');
+    return cut > 0 ? p.left(cut) : QString();
+}
+
+// A program in the folder of the program a launch started, or below it: a
+// launcher's real program (Macrium Reflect's Reflect.exe starts
+// ReflectBin.exe, as administrator, #396). Windows' own folder is left out,
+// where every program would be the launch's.
+bool besideProgram(const QString &launched, const QString &image)
+{
+    const QString home = folderOf(launched);
+    const QString folder = folderOf(image);
+    if (home.isEmpty() || folder.isEmpty() || home.startsWith(QLatin1String("c:\\windows"))) {
+        return false;
+    }
+    return folder == home || folder.startsWith(home + u'\\');
+}
+
 // Menus, tooltips and other windows that belong to another and never take
 // the keyboard, told apart from apps and dialogs by their styles.
 bool isPopup(quint32 style, quint32 exStyle)
@@ -406,6 +432,7 @@ quint32 Rail::prepare(const QString &appId, const QString &title, const QString 
     p.window = window;
     p.title = title;
     p.program = exeOf(program);
+    p.path = program;
     p.appId = window->appId();
     p.icon = themed;
     if (!p.program.isEmpty() && p.appId != genericAppId) {
@@ -488,6 +515,7 @@ void Rail::setProgram(quint32 token, const QString &program)
         return;
     }
     it->program = exeOf(program);
+    it->path = program;
     if (auto l = m_launches.find(token); l != m_launches.end()) {
         l->program = it->program;
     }
@@ -849,6 +877,16 @@ RailWindow *Rail::takePlaceholder(quint32 id, const QString &title, bool early)
     if (!exe.isEmpty()) {
         for (quint32 token : tokens) {
             if (m_placeholders.value(token).program == exe) {
+                best = token;
+                break;
+            }
+        }
+    }
+    if (!best && !exe.isEmpty() && !m_programApps.contains(exe)) {
+        // Another app's program is never a launcher's.
+        const QString image = m_images.value(id);
+        for (quint32 token : tokens) {
+            if (besideProgram(m_placeholders.value(token).path, image)) {
                 best = token;
                 break;
             }
@@ -1685,6 +1723,7 @@ void Rail::process(quint32 id, const QString &image, const QString &appUserModel
     const QString exe = exeOf(image);
     const bool known = m_processes.value(id) == exe && m_pids.value(id) == pid && !m_deciding.contains(id);
     m_processes.insert(id, exe);
+    m_images.insert(id, image);
     m_pids.insert(id, pid);
     if (known) {
         // Asked again (the connection's heartbeat): nothing new.
@@ -1948,6 +1987,7 @@ void Rail::deleted(quint32 id)
     m_apps.remove(id);
     m_agentApps.remove(id);
     m_processes.remove(id);
+    m_images.remove(id);
     m_askedProcess.remove(id);
     m_cloaked.remove(id);
     m_deciding.remove(id);

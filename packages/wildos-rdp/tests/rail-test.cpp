@@ -117,6 +117,36 @@ private Q_SLOTS:
         QVERIFY(!w->loading());
     }
 
+    // #396: Macrium Reflect's Reflect.exe asks to run ReflectBin.exe as
+    // administrator and ends. ReflectBin's window, with no title yet, is the
+    // launch's: it takes the loading window.
+    void launcherStartsItsRealProgram()
+    {
+        Client client;
+        Rail rail(&client, 1.0);
+        Q_EMIT client.desktopSynced();
+        const quint32 token = rail.prepare(QStringLiteral("wildos-winmode-macrium-reflect"), QStringLiteral("Macrium Reflect"), QString(),
+                                           QStringLiteral("C:\\Program Files\\Macrium\\Reflect\\Reflect.exe"), 0, QStringLiteral("mr1"),
+                                           LaunchProgress::Opening);
+        Q_EMIT client.windowChanged(created(0x70056, 5, QSize(1418, 737), QString()));
+        Q_EMIT client.windowProcess(0x70056, QStringLiteral("C:\\Program Files\\Macrium\\Reflect\\ReflectBin.exe"), QString(), 9672);
+        QVERIFY(logged(QStringLiteral("takes over loading window %1").arg(token)));
+    }
+
+    // A program in Windows' own folder is never taken for a launch of
+    // another one there.
+    void windowsFolderIsNoLaunchersHome()
+    {
+        Client client;
+        Rail rail(&client, 1.0);
+        Q_EMIT client.desktopSynced();
+        rail.prepare(QStringLiteral("wildos-winmode-notepad"), QStringLiteral("Notepad"), QString(), QStringLiteral("C:\\Windows\\notepad.exe"), 0,
+                     QStringLiteral("n3"), LaunchProgress::Opening);
+        Q_EMIT client.windowChanged(created(0x400aa, 5, QSize(900, 700), QStringLiteral("Calculator")));
+        Q_EMIT client.windowProcess(0x400aa, QStringLiteral("C:\\Windows\\System32\\calc.exe"), QString(), 9100);
+        QVERIFY(!logged(QStringLiteral("takes over loading window")));
+    }
+
     // 17:00:29: a launch cancelled on its loading window, then the same app
     // opened again: the new launch's window is never closed on sight.
     void relaunchAfterCancel()

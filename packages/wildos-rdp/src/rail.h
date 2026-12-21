@@ -350,6 +350,8 @@ private:
         QPointer<RailWindow> window;
         QString title;
         QString program;
+        // The program as asked for, with its folder.
+        QString path;
         QString appId;
         QIcon icon;
         QElapsedTimer age;
@@ -389,6 +391,8 @@ private:
     // the ones waiting for the answer before they are shown, and Windows'
     // cloaked (hidden while it prepares them) windows.
     QHash<quint32, QString> m_processes;
+    // Each window's program with its folder, as Windows named it.
+    QHash<quint32, QString> m_images;
     QSet<quint32> m_askedProcess;
     QSet<quint32> m_deciding;
     QSet<quint32> m_cloaked;
