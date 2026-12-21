@@ -1,3 +1,12 @@
+wildos-desktop (0.1.77) trixie; urgency=medium
+
+  * Laptop speakers stay the default output when a monitor is plugged in
+    over HDMI or DisplayPort. Sound went to the monitor, often one with no
+    speakers, so nothing but the start-up sound played (#401). A monitor
+    picked in Settings or the sound flyout still gets the sound.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 21 Dec 2026 10:36:56 +0000
+
 wildos-desktop (0.1.76) trixie; urgency=medium
 
   * Speakers picked in Settings stay the default when the PC's sound card

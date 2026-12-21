@@ -58,3 +58,5 @@ files/user-tmpfiles.d/wildos-libvirt.conf usr/share/user-tmpfiles.d/
 files/chromium-scale/chromium-scale usr/libexec/wildos/
 files/chromium-scale/wildos-chromium-scale.path usr/lib/systemd/user/
 files/chromium-scale/wildos-chromium-scale.service usr/lib/systemd/user/
+files/wireplumber/60-wildos-own-output.conf usr/share/wireplumber/wireplumber.conf.d/
+files/wireplumber/own-output.lua usr/share/wireplumber/scripts/wildos/
