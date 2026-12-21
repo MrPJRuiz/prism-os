@@ -38,7 +38,9 @@ Item {
     x: posX
     y: posY
     width: view.itemWidth
-    height: column.implicitHeight + 16
+    // Kept inside its grid cell, so the selection plate of a two-line name
+    // never reaches the icon below.
+    height: Math.min(column.implicitHeight + 16, view.cellHeight - 2)
     z: selected || renaming ? 2 : hover.containsMouse ? 1 : 0
 
     Accessible.role: Accessible.ListItem
@@ -129,8 +131,10 @@ Item {
                 lineHeight: UI.Style.px(12) * 1.3
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.WrapAtWordBoundaryOrAnywhere
-                // A selected name is shown in full, as on Windows.
-                maximumLineCount: tile.selected ? 6 : 2
+                // Two lines at most, then an ellipsis, selected or not: a
+                // longer name spilled over the icon below it. The whole name
+                // shows in a tooltip while the pointer rests on the icon.
+                maximumLineCount: 2
                 elide: Text.ElideRight
                 textFormat: Text.PlainText
                 font.underline: DeskOps.singleClick && (DeskOps.underlineTitles === "always" || hover.containsMouse)
@@ -243,6 +247,11 @@ Item {
                 tile.view.openSelection();
             }
         }
+    }
+
+    UI.Tooltip {
+        text: tile.name
+        visible: hover.containsMouse && label.truncated && !hover.pressed && !tile.renaming && !tile.view.dragging
     }
 
     // Point to select: resting the pointer on an icon selects it alone,
