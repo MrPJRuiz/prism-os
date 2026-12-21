@@ -6,7 +6,7 @@ Prism OS is a gaming-focused Debian distribution in development based on
 
 ## Prism OS 1.0 Refraction RC4 developer preview
 
-[Explore the desktop](https://www.sysvoid.com/prism-os/) · [Download build 1675](https://updates.sysvoid.com/#preview) · [First-install gaming setup](docs/prism-1675.md) · [Keyboard and font VM tests](docs/prism-1674.md) · [Settings and Task View VM tests](docs/prism-1673.md) · [Boot verification](docs/prism-boot-1671.md) · [Wallpaper tests](docs/prism-idle-1670.md)
+[Explore the desktop](https://www.sysvoid.com/prism-os/) · [Download build 1676](https://updates.sysvoid.com/#preview) · [User guide](https://sysvoid.com/guide/prism-os/) · [Chromium and guide VM tests](docs/prism-1676.md) · [First-install gaming setup](docs/prism-1675.md) · [Keyboard and font VM tests](docs/prism-1674.md) · [Settings and Task View VM tests](docs/prism-1673.md) · [Boot verification](docs/prism-boot-1671.md) · [Wallpaper tests](docs/prism-idle-1670.md)
 
 ![Prism Idle in the live desktop VM at dawn, day, sunset and night](docs/prism/idle-1670.jpg)
 
@@ -124,7 +124,7 @@ Start menu in the corner, taskbar along the bottom, windows that snap to the sid
 
 <img src="docs/assets/scenes/office.webp" alt="Tables, Write and Slides" width="100%">
 
-Write, Tables and Slides come installed, and open and save Office files. [Mail and Calendar, Files, PDF, Capture, Notes, Music, Videos, Voice, Archive, Backup and Remote](https://wildos.io/apps/) are there from the start too, with Brave and KeePassXC.
+Write, Tables and Slides come installed, and open and save Office files. [Mail and Calendar, Files, PDF, Capture, Notes, Music, Videos, Voice, Archive, Backup and Remote](https://wildos.io/apps/) are there from the start too, with Chromium and KeePassXC.
 
 ### No account, no tracking
 
