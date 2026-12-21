@@ -94,6 +94,16 @@ add_custom_command(OUTPUT ${ICON_THEMES}
 add_custom_target(icon-themes ALL DEPENDS ${ICON_THEMES})
 install(FILES ${ICON_THEMES} DESTINATION ${LO}/share/config)
 
+# The Wild OS Office logo and artwork for About, the Start Center and the
+# start-up picture; the wildos-brand LibreOffice patch reads program/wildos
+# before LibreOffice's own. tools/gen-brand.py regenerates them.
+install(FILES lo/brand/shell/about.svg lo/brand/shell/logo.svg lo/brand/shell/logo_inverted.svg
+    lo/brand/shell/logo-sc.svg lo/brand/shell/logo-sc_inverted.svg
+    DESTINATION ${LO}/program/wildos/shell)
+# splashrc: the start-up picture's progress bar in the Wild OS accent; the
+# patch reads it ahead of Debian's /etc/libreoffice/sofficerc.
+install(FILES lo/brand/intro.png lo/brand/splashrc DESTINATION ${LO}/program/wildos)
+
 # Unpacked bundled extensions in share/extensions are registered at start.
 # This one carries the Basic library that sets the window titles, and in
 # registry/ the commands' short UK names for the ribbons: LibreOffice reads

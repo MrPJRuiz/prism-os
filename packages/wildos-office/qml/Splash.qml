@@ -22,7 +22,7 @@ UI.LoadingSplash {
         : fileName.length > 0 ? qsTr("Opening %1").arg(fileName)
         : (Office.tables ? qsTr("Opening a new workbook") : Office.slides ? qsTr("Opening a new presentation") : qsTr("Opening a new document"))
     noteStart: Office.tables ? qsTr("Opens and saves Excel files") : Office.slides ? qsTr("Opens and saves PowerPoint files") : qsTr("Opens and saves Word files")
-    noteEnd: qsTr("Built on LibreOffice")
+    noteEnd: "Wild OS Office"
     finishOnFocusLoss: !launching
     showDelay: launching ? 0 : 333
     minimumTime: launching ? 1200 : 0

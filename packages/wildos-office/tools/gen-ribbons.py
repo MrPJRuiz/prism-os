@@ -124,7 +124,7 @@ FILE_MENU = {
         ".uno:ExportToPDF", ".uno:ExportTo", ".uno:SendMailDocAsPDF", "-",
         ".uno:PrintPreview", ".uno:Print", "-",
         ".uno:SetDocumentProperties", ".uno:Signature", "-",
-        ".uno:OptionsTreeDialog", ".uno:HelpIndex", "-",
+        ".uno:OptionsTreeDialog", ".uno:HelpIndex", ".uno:About", "-",
         CLOSE,
     ],
     "scalc": [
@@ -133,7 +133,7 @@ FILE_MENU = {
         ".uno:ExportToPDF", ".uno:ExportTo", ".uno:SendMailDocAsPDF", "-",
         ".uno:PrintPreview", ".uno:Print", ".uno:PrinterSetup", "-",
         ".uno:SetDocumentProperties", ".uno:Signature", "-",
-        ".uno:OptionsTreeDialog", ".uno:HelpIndex", "-",
+        ".uno:OptionsTreeDialog", ".uno:HelpIndex", ".uno:About", "-",
         CLOSE,
     ],
     "simpress": [
@@ -142,7 +142,7 @@ FILE_MENU = {
         ".uno:ExportToPDF", ".uno:ExportTo", ".uno:SendMailDocAsPDF", "-",
         ".uno:Print", ".uno:PrinterSetup", "-",
         ".uno:SetDocumentProperties", ".uno:Signature", "-",
-        ".uno:OptionsTreeDialog", ".uno:HelpIndex", "-",
+        ".uno:OptionsTreeDialog", ".uno:HelpIndex", ".uno:About", "-",
         CLOSE,
     ],
 }

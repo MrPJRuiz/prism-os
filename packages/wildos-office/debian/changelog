@@ -1,3 +1,19 @@
+wildos-office (0.1.23) trixie; urgency=medium
+
+  * Write, Tables and Slides call themselves Wild OS Office everywhere
+    inside: dialogs, messages, tooltips, About, the Start Center and the
+    start-up picture, in every language, and no longer show LibreOffice's
+    donation, Get involved, feedback or What's new links. Writer, Calc
+    and Impress read as Write, Tables and Slides there too, the "Get more
+    online" buttons that led to LibreOffice's website are gone, and the
+    start-up picture's progress bar is in the Wild OS accent.
+  * File has About Wild OS Office, and Help opens the Wild OS help
+    article for Write, Tables and Slides.
+  * Word, Excel and PowerPoint files you save name Wild OS Office as the
+    program that saved them.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 21 Dec 2026 11:26:53 +0000
+
 wildos-office (0.1.22) trixie; urgency=medium
 
   * The ribbon's tabs and group names, File, Find a command and the File
