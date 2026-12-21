@@ -1,6 +1,21 @@
 {
   "builds": [
     {
+      "build": 1675,
+      "date": "2026-12-21T11:58:33Z",
+      "source": "976dc4a9b6eb6824cb368323f8144f5e13794769",
+      "items": [
+        {
+          "category": "improved",
+          "text": "First install sets up Easy Anti-Cheat, Steam and Prism OS Proton in order. A small progress window shows each step at sign-in."
+        },
+        {
+          "category": "improved",
+          "text": "Offline installs can set up bundled Steam and Proton while Prism retries the Easy Anti-Cheat download."
+        }
+      ]
+    },
+    {
       "build": 1674,
       "date": "2026-12-21T11:42:42Z",
       "source": "ced1765658d7c6652a21951397823cd692ecc5c7",
