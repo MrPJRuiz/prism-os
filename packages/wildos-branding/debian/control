@@ -8,6 +8,7 @@ Rules-Requires-Root: no
 
 Package: wildos-branding
 Architecture: all
+Replaces: prism-plasma68 (<< 6.8.4-1+prism20)
 Depends:
  ${misc:Depends},
  wildos-fonts,

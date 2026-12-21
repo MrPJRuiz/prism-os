@@ -1,6 +1,6 @@
 # Prism OS update channels
 
-Prism OS 0.2 RC4.1 uses https://updates.sysvoid.com/prism with the stable and beta suites. Both publish Origin and Label as Prism OS. Settings changes the suite in /etc/apt/sources.list.d/wildos.sources. The scoped key is /usr/share/keyrings/prism-archive.asc. Debian security updates keep their own keys.
+Prism OS RC4.1 and later use https://updates.sysvoid.com/prism with the stable and beta suites. Both publish Origin and Label as Prism OS. Settings changes the suite in /etc/apt/sources.list.d/wildos.sources. The scoped key is /usr/share/keyrings/prism-archive.asc. Debian security updates keep their own keys.
 
 The Prism OS Archive fingerprint is ECF3 6410 5A17 2B4B 9725 D125 7855 FB39 10C4 CA75. The key expires December 19, 2029. Plan a signed rotation well before then. Never put private keys or unlock material in the repository or in an image.
 
@@ -25,6 +25,25 @@ For the Windows ISO workflow, `./build-iso.ps1 --release` also prepares missing 
 The dedicated archive starts under /updates/prism/. The original archive remains separate and its old signatures expire January 17, 2027. The first Prism metadata expires January 19, 2027. The Prism OS Archive Renewal Windows task checks both approved channels every six hours while the builder account is signed in. It refreshes dates within 14 days of expiration. It cannot approve package changes. Keep the builder online and check renew.log and task status.
 
 Install tools/prism-renew.ps1 in the protected local signing directory with the public key, DPAPI unlock.xml, server.txt containing the archive dists path, wsl-user.txt containing the Debian WSL signer account and stable.approved and beta.approved containing the approved Release bytes. The script pins their hashes. After a reviewed promotion, update the corresponding approved file and hash together. Run with -TestSigning to exercise signing and verification locally without publishing. The WSL signing home is ~/.local/share/prism-archive. The encrypted export and account-bound unlock file protect against WSL loss only. Keep an independent offline recovery backup.
+
+## Incremental releases starting with RC5
+
+For the first Beta, build 1678 updates wildos-base, wildos-branding, wildos-desktop and wildos-proton. The RC5 downloads stay at 1677. The Start applet shipped twice in RC5. The branding package now owns both copies through a versioned Replaces. The next private Plasma package must be built at revision 20 or later with the applet excluded.
+
+Use PowerShell 7.5 on the signing workstation. The Debian builder needs the reviewed tree at /src, the output directory at /out, and a package status file from the target installation. Keep signing material outside those mounts. Run the numbered notes preparation above once, review the entries, and check package revisions against the previous release. Commit all package sources, including new files. Pass -Baseline with the last published commit if an intervening notes commit was never released.
+
+```powershell
+./tools/prism-channel.ps1 -Action Build
+./tools/prism-channel.ps1 -Action Stage -ReferenceStatus /work/r1677/root/var/lib/dpkg/status
+```
+
+The tool detects changes under packages and builds the matching primary binary for each changed source package. Review secondary binaries, shared libraries, external assets and SDK changes separately. Stop if they need additional packages. Check the simulation, staged Packages and Release, version numbers, and maintainer scripts before signing. For a retry, archive the previous output outside the staging directory first.
+
+Publish the reviewed Beta with `./tools/prism-channel.ps1 -Action Publish -ApprovedRelease <SHA256>` using the staged Release digest. The tool checks the staged notes, uploads immutable package files, signs and verifies both indexes, publishes the update history, and replaces InRelease last. It updates the signing workstation's renewal pin. Mirror the new pin in tools/prism-renew.ps1. The public history follows the notes automatically. Keep any edition-specific website copy accurate separately.
+
+On a test PC make a restore point under Settings → System → Recovery. Select Beta in Settings → Updates. Check again, review the entire list including other vendors, then install. Restart if requested. Confirm the build in Update history and What's new. Run `python3 prism-verify-installed.py installed.json` on the test PC with the verifier from tools and the manifest from out/beta-<build>. The verifier reports incomplete installs, mismatched package versions, dependency problems and stale release notes. If the update fails, inspect Update history and the PackageKit journal. Use Recovery → Restore points → Go back if necessary. Changing channels alone does not downgrade installed packages.
+
+Only after approval, run `./tools/prism-channel.ps1 -Action Promote` to stage the exact approved Beta packages for Stable. Review that separate Release digest. Pass it to `-Action Promote -ApprovedRelease <SHA256>` to sign and publish Stable. The tool checks each package against Beta again and refuses to drop or downgrade existing Stable packages. Each publication keeps a local copy of the prior metadata and renewal policy and restores those files on a caught publication error. If interrupted, check the public signatures and notes against the backups before retrying.
 
 ## Release procedure
 

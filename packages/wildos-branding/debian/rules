@@ -11,6 +11,9 @@ AVATAR_DIR := debian/wildos-branding/usr/share/wildos
 # The wallpaper ships at the sizes Plasma picks from, generated from the one
 # original so a new photo is a one-file change.
 execute_after_dh_install:
+	# Plasma looks in the private SDK first. Own both copies together from RC5 beta.
+	install -d debian/wildos-branding/opt/prism68/share/plasma/plasmoids
+	cp -a debian/wildos-branding/usr/share/plasma/plasmoids/org.wildos.start debian/wildos-branding/opt/prism68/share/plasma/plasmoids/
 	python3 tools/install-prism-icons.py debian/wildos-branding/usr/share/icons/WildOS/scalable
 	# Translations for Start, the taskbar applets and the other Wild OS QML
 	# here, loaded by WildOS.UI like every Wild OS package's (docs/i18n.md).

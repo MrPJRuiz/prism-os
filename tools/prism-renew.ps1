@@ -10,7 +10,7 @@ $keyHome = "/home/$linuxUser/.local/share/prism-archive"
 $fingerprint = 'ECF364105A172B4B9725D1257855FB3910C4CA75'
 $approved = @{
     stable = 'EB6CBE59DCC5126F4D52593DA84888B9B79C59CDF7C877C87E0354173FF5F867'
-    beta = '9C4F3FDB50933F3AAA9D52486B069FE11BE9198465FB23CA2E6380AEC3A851CC'
+    beta = 'E14E70D31391B8415DDEA233C599E0AB94800BF07524518DF7609DA3673EB3BB'
 }
 function Write-PrismLog($message) {
     "$(Get-Date -Format o) $message" | Add-Content -LiteralPath .\renew.log

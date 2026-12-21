@@ -1,6 +1,31 @@
 {
   "builds": [
     {
+      "build": 1678,
+      "date": "2026-12-21T17:13:01Z",
+      "source": "2375385c63b086cc7bcbfd8f46faad7a0ba722bc",
+      "items": [
+        {
+          "category": "fixed",
+          "text": "Searching Start for SSH opens the dedicated SSH page. Settings links and app shortcuts recognize both Plasma launcher formats.",
+          "settings": "ssh"
+        },
+        {
+          "category": "improved",
+          "text": "Gaming setup installs Steam Linux Runtime 4 with Prism OS Proton, checks its download and retries incomplete setup.",
+          "settings": "gaming"
+        },
+        {
+          "category": "improved",
+          "text": "New Chromium profiles start with your Prism OS name and character picture."
+        },
+        {
+          "category": "improved",
+          "text": "Chromium now matches the Prism desktop icons in Start and the taskbar."
+        }
+      ]
+    },
+    {
       "build": 1677,
       "date": "2026-12-21T16:04:59Z",
       "source": "c03714c0a5a433d5cabfb2369a931f4040f5494d",

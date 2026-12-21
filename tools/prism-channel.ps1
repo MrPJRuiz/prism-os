@@ -1,0 +1,185 @@
+#requires -Version 7.5
+[CmdletBinding()]
+param([ValidateSet('Build','Stage','Publish','Promote')][string]$Action='Build',
+      [string]$Builder='prism68-build', [string]$ApprovedRelease,
+      [string]$Baseline, [string]$ReferenceStatus)
+$ErrorActionPreference='Stop'
+$PSNativeCommandUseErrorActionPreference=$true
+Set-Location (Split-Path $PSScriptRoot)
+$root=$PWD.Path
+$notes=(Get-Content packages/wildos-base/files/notes.json -Raw | ConvertFrom-Json).builds[0]
+$build=[int]$notes.build
+$sign="$env:LOCALAPPDATA/PrismOS/Signing/Archive"
+$work="$root/out/beta-$build"
+$dist=if ($Action -eq 'Promote') {'stable'} else {'beta'}
+$linux="/out/beta-$build"
+if ($Builder -notmatch '^[a-zA-Z0-9_-]+$') {throw 'Invalid builder'}
+function Invoke-Builder {
+    wsl.exe -d Debian -u root -- docker exec $Builder @args
+}
+function Assert-Digest($file,$hash) {
+    if ((Get-FileHash -LiteralPath $file).Hash -ne $hash) { throw "Hash mismatch for $file" }
+}
+function Copy-Verified($file,$dest) {
+    $tmp="$dest.$([guid]::NewGuid()).tmp"
+    $hash=(Get-FileHash $file).Hash
+    Copy-Item -LiteralPath $file -Destination $tmp
+    Assert-Digest $tmp $hash
+    [IO.File]::Move($tmp,$dest,$true)
+}
+if (!$Baseline) {
+    $rev=if (git status --porcelain -- packages/wildos-base/files/notes.json) {0} else {1}
+    $Baseline=git log -1 --skip=$rev --format=%H -- packages/wildos-base/files/notes.json
+}
+if ($Baseline -notmatch '^[0-9a-f]{7,40}$') {throw 'Supply the previous release commit'}
+$names=@(git diff --name-only $Baseline -- packages | ForEach-Object {
+    if ($_ -match '^packages/((?:wildos|prism)-[a-z0-9.-]+)/') {$Matches[1]}
+    elseif ($_ -match '^packages/') {throw "Review unsupported package path $_"}
+} | Sort-Object -Unique)
+if ('wildos-base' -notin $names) {throw 'Prepare numbered notes before building'}
+Write-Host "Build $build since $Baseline includes $names"
+if ($Action -eq 'Build') {
+    if (Test-Path "$work/build/*.deb") {throw 'Use a clean output directory'}
+    Invoke-Builder bash /src/tools/prism-update-build.sh "$linux/build" @names
+    return
+}
+$dists=(Get-Content "$sign/server.txt" -Raw).Trim()
+$archive=Split-Path $dists
+$web=Split-Path $archive
+$renew=Get-Content "$sign/prism-renew.ps1" -Raw
+function Read-Approved($suite) {
+    $approved="$sign/$suite.approved"
+    $pin=(Get-FileHash $approved).Hash
+    if (!$renew.Contains("$suite = '$pin'")) {throw "Unapproved $suite"}
+    $lines=Get-Content $approved
+    $filter='^(Date|Valid-Until):'
+    if (Compare-Object ($lines -notmatch $filter) ((Get-Content "$dists/$suite/Release") -notmatch $filter)) {throw 'Unexpected published Release'}
+    $list="$dists/$suite/main/binary-amd64/Packages"
+    $row=@($lines -cmatch '^ [a-f0-9]{64}\s+\d+ main/binary-amd64/Packages$')
+    if ($row.Count -ne 1) {throw 'Invalid SHA256 index'}
+    Assert-Digest $list $row[0].Trim().Split(' ')[0]
+    foreach ($block in ((Get-Content $list -Raw).Trim() -split '\r?\n\r?\n')) {
+        if ($block -notmatch '(?m)^Filename: (pool/main/([a-z0-9.-]+)_([a-zA-Z0-9.+~:-]+)_(?:amd64|all)\.deb)$') {throw 'Invalid pool path'}
+        $path,$name,$version=$Matches[1],$Matches[2],$Matches[3]
+        if ($block -notmatch '(?m)^SHA256: ([0-9a-f]{64})$') {throw 'Missing hash'}
+        [pscustomobject]@{Path=$path;Name=$name;Version=$version;Hash=$Matches[1]}
+    }
+}
+$current=@(Read-Approved $dist)
+$stage="$work/$dist"
+$release="$stage/dists/$dist"
+$pool="$stage/pool/main"
+if ($Action -in 'Stage','Promote' -and !$ApprovedRelease) {
+    if (Test-Path $stage) {throw 'Stage already exists. Archive it before restaging.'}
+    New-Item -ItemType Directory $pool -Force | Out-Null
+    if ($dist -eq 'stable') {
+        $source=@(Read-Approved beta)
+        if (!($source | Where-Object { $_.Name -eq 'wildos-base' -and $_.Version.EndsWith("+r$build") })) {throw 'Beta build mismatch'}
+        foreach ($old in $current) {
+            $candidate=@($source | Where-Object Name -eq $old.Name)
+            if ($candidate.Count -ne 1) {throw 'Would drop a stable package'}
+            Invoke-Builder dpkg --compare-versions $candidate[0].Version ge $old.Version
+        }
+    } else {
+        $source=$current | Where-Object Name -notin $names
+        $versions=[ordered]@{}
+        if (@(Get-ChildItem "$work/build/*.deb").Count -ne $names.Count) {throw 'Unexpected build artifacts'}
+        foreach ($name in $names) {
+            $version=(Get-Content "packages/$name/debian/changelog" -First 1).Split([char[]]'()')[1]
+            $deb=@(Get-ChildItem "$work/build/$($name)_$($version)_*.deb")
+            if ($deb.Count -ne 1) {throw "Expected one package for $name $version"}
+            $file="$linux/build/$($deb[0].Name)"
+            if ((Invoke-Builder dpkg-deb -f $file Package) -ne $name -or
+                (Invoke-Builder dpkg-deb -f $file Version) -ne $version) {throw "Incorrect package metadata for $name"}
+            $versions[$name]=$version
+            foreach ($old in $current | Where-Object Name -eq $name) {
+                Invoke-Builder dpkg --compare-versions $version gt $old.Version
+            }
+            Copy-Item $deb[0].FullName $pool
+        }
+        if ($ReferenceStatus -notmatch '^/work/[a-zA-Z0-9/_-]+/var/lib/dpkg/status$') {throw 'Specify a staged RC package database with -ReferenceStatus'}
+        Invoke-Builder test -s $ReferenceStatus
+        Invoke-Builder bash -ec "apt-get -s --no-remove -o Dir::State::status=$ReferenceStatus -o Dir::State::lists=/tmp/prism-empty-lists install $linux/build/*.deb"
+        @{build=$build;packages=$versions} | ConvertTo-Json | Set-Content "$work/installed.json"
+    }
+    foreach ($pkg in $source) {
+        Copy-Item "$archive/$($pkg.Path)" $pool
+        Assert-Digest "$stage/$($pkg.Path)" $pkg.Hash
+    }
+    Invoke-Builder bash /src/tools/prism-index.sh "$linux/$dist" $dist
+    Get-FileHash "$release/Release" | Format-List
+    return
+}
+if ($ApprovedRelease -notmatch '^[a-f0-9]{64}$') {throw 'Supply the reviewed SHA256 with -ApprovedRelease'}
+Assert-Digest "$release/Release" $ApprovedRelease
+$files='main/binary-amd64/Packages','main/binary-amd64/Packages.gz','Release.gpg','Release','InRelease'
+foreach ($file in $files[0..1]) {
+    $hash=(Get-FileHash "$release/$file").Hash.ToLower()
+    if (!(Select-String -Path "$release/Release" -Pattern "^ $hash\s+\d+ $([regex]::Escape($file))$")) {throw "Invalid $file"}
+}
+$blocks=(Get-Content "$release/main/binary-amd64/Packages" -Raw).Trim() -split '\r?\n\r?\n'
+if ($dist -eq 'stable') {
+    $beta=@(Read-Approved beta)
+    if ($blocks.Count -ne $beta.Count) {throw 'Beta changed since staging'}
+    foreach ($pkg in $beta) {
+        $matchesInStage=@($blocks | Where-Object {
+            $_.Contains("Filename: $($pkg.Path)`n") -and $_.Contains("SHA256: $($pkg.Hash)")
+        })
+        if ($matchesInStage.Count -ne 1) {throw "Not the approved Beta artifact $($pkg.Name)"}
+    }
+} else {
+    $base=@($blocks | Where-Object {$_ -match '(?m)^Package: wildos-base$'})
+    if ($base.Count -ne 1 -or $base[0] -notmatch "(?m)^Version: .+\+r$build`$") {throw 'Build mismatch'}
+    Invoke-Builder bash -o pipefail -ec "dpkg-deb --fsys-tarfile $linux/beta/pool/main/wildos-base_*.deb | tar -xOf - ./usr/share/wildos/notes.json | cmp - /src/packages/wildos-base/files/notes.json"
+}
+foreach ($block in $blocks) {
+    if ($block -notmatch '(?m)^Filename: (pool/main/[a-z0-9.-]+_[a-zA-Z0-9.+~:-]+_(?:amd64|all)\.deb)$') {throw 'Unsafe filename'}
+    $path=$Matches[1]
+    if ($block -notmatch '(?m)^SHA256: ([0-9a-f]{64})$') {throw 'Missing digest'}
+    $digest=$Matches[1]
+    Assert-Digest "$stage/$path" $digest
+    if (Test-Path "$archive/$path") {Assert-Digest "$archive/$path" $digest}
+    elseif ($dist -eq 'stable') {throw 'Missing tested Beta file'}
+    else {Copy-Verified "$stage/$path" "$archive/$path"}
+}
+$user=(Get-Content "$sign/wsl-user.txt" -Raw).Trim()
+if ($user -notmatch '^[a-z_][a-z0-9_-]*$') {throw 'Invalid signing account'}
+$keyHome="/home/$user/.local/share/prism-archive"
+$key='ECF364105A172B4B9725D1257855FB3910C4CA75'
+Copy-Item "$sign/prism-archive.asc" "$release/key.asc"
+Assert-Digest "$release/key.asc" '7A837BC4443A313222CE1961517EB3F9CDB87F332F87E020225E4D2C987613F8'
+Push-Location $release
+try {
+    $pw=[Net.NetworkCredential]::new('',(Import-Clixml "$sign/unlock.xml")).Password
+    foreach ($pair in 'Release.gpg --detach-sign','InRelease --clearsign') {
+        $file,$mode=$pair.Split(' ')
+        $pw | wsl.exe -d Debian -u $user -e bash -o pipefail -c "tr -d '[:space:]' | gpg --homedir $keyHome --batch --yes --pinentry-mode loopback --passphrase-fd 0 --local-user $key --digest-algo SHA256 --armor -o $file $mode Release"
+    }
+    wsl.exe -d Debian -u $user -e sqv --keyring key.asc Release.gpg Release
+    $check="checked-$([guid]::NewGuid())"
+    wsl.exe -d Debian -u $user -e sqv --keyring key.asc --cleartext --output $check InRelease
+    if ((Get-Content $check -Raw).TrimEnd() -cne (Get-Content Release -Raw).TrimEnd()) {throw 'Invalid signed content'}
+    Assert-Digest Release $ApprovedRelease
+} finally {
+    $pw=$null
+    Pop-Location
+    wsl.exe -d Debian -u $user -e gpgconf --homedir $keyHome --kill gpg-agent
+}
+$backup="$work/previous-$dist-$([guid]::NewGuid())"
+New-Item -ItemType Directory "$backup/main/binary-amd64" -Force | Out-Null
+foreach ($file in $files) { Copy-Item "$dists/$dist/$file" "$backup/$file" }
+Copy-Item "$sign/$dist.approved","$sign/prism-renew.ps1" $backup
+$oldHash=(Get-FileHash "$backup/$dist.approved").Hash
+$renew.Replace("$dist = '$oldHash'","$dist = '$($ApprovedRelease.ToUpper())'") | Set-Content "$work/$dist-renew.ps1" -NoNewline
+if ($dist -eq 'beta') { & "$root/tools/prism-release.ps1" -Publish -WebRoot $web }
+try {
+    foreach ($file in $files) {Copy-Verified "$release/$file" "$dists/$dist/$file"}
+    Copy-Verified "$release/Release" "$sign/$dist.approved"
+    Copy-Verified "$work/$dist-renew.ps1" "$sign/prism-renew.ps1"
+    & "$sign/prism-renew.ps1"
+} catch {
+    foreach ($file in $files) {Copy-Verified "$backup/$file" "$dists/$dist/$file"}
+    foreach ($file in "$dist.approved","prism-renew.ps1") {Copy-Verified "$backup/$file" "$sign/$file"}
+    throw
+}
+Write-Host "Published $dist build $build. Backup in $backup"
