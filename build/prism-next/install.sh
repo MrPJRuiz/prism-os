@@ -46,7 +46,12 @@ chroot root /opt/prism68/bin/qtpaths6 --qt-version | grep 6.12.1
 test -r root/opt/prism68/lib/libKF6CoreAddons.so.6.33.0
 for exe in root/opt/prism68/bin/*; do
     [[ -x $exe ]] || continue
-    resolved=$(chroot root /opt/prism68/lib/ld-linux-x86-64.so.2 --list "${exe#root}")
+    # Exercise the interpreter declared in the executable, as the desktop does.
+    resolved=$(chroot root env LD_TRACE_LOADED_OBJECTS=1 "${exe#root}")
+    if ! grep -qF '/opt/prism68/lib/ld-linux-x86-64.so.2' <<<"$resolved"; then
+        echo "Unexpected runtime loader for $exe" >&2
+        exit 1
+    fi
     if grep -E '=> /(usr/)?lib(64)?/' <<<"$resolved"; then
         echo "Host libraries found in $exe" >&2
         exit 1

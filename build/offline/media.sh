@@ -12,6 +12,15 @@ case ${4:?prepare or pack} in
 prepare)
     test ! -e "$dir"
     test ! -e root/usr/share/prism-offline
+    # An explicit ld.so --list bypasses the interpreter used by Start.
+    for app in wildos-settings wildos-welcome; do
+        exe="root/opt/prism68/bin/$app"
+        test -x "$exe"
+        LC_ALL=C readelf -lW "$exe" | grep -F '[Requesting program interpreter: /opt/prism68/lib/ld-linux-x86-64.so.2]' || {
+            echo "Incorrect Prism runtime loader for $app" >&2
+            exit 1
+        }
+    done
     # The Wi-Fi chooser must work before Steam or network access is available.
     test -x root/usr/bin/zenity
     test -s root/usr/libexec/wildos/prism_network.py

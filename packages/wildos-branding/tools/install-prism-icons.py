@@ -8,6 +8,8 @@ ART = Path(__file__).resolve().parents[1] / "icons/prism"
 ICONS = {
     "apps": {
         "Prism": "wildos",
+        # Resolve both names here before KDE falls back to the "wildos" logo.
+        "TaskView": "wildos-task-view wildos-task-view-light",
         "Files": "system-file-manager org.wildos.files org.kde.dolphin dolphin",
         "Browser": "internet-web-browser web-browser",
         "Store": "org.wildos.store system-software-install org.kde.discover plasmadiscover",

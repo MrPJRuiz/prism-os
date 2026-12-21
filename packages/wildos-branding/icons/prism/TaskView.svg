@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Task View</title>
+  <defs>
+    <linearGradient id="back" x2="0.7" y2="1">
+      <stop stop-color="#d2e4ff"/>
+      <stop offset="1" stop-color="#8171eb"/>
+    </linearGradient>
+    <linearGradient id="front" x2="0.4" y2="1">
+      <stop stop-color="#74edff"/>
+      <stop offset="1" stop-color="#2175ec"/>
+    </linearGradient>
+  </defs>
+  <rect x="19" y="7" width="43" height="36" rx="6" fill="url(#back)"/>
+  <rect x="2" y="21" width="44" height="36" rx="6" fill="url(#front)"/>
+  <path d="M8 21h32a6 6 0 0 1 6 6v3H2v-3a6 6 0 0 1 6-6" fill="#e5f8ff"/>
+</svg>
