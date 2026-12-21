@@ -40,8 +40,8 @@ bash /src/build/prism-stage.sh
 if [[ $PRISM_NEXT == 1 ]]; then
     bash /src/build/prism-next/install.sh
     python3 /src/tools/check-apps.py --rootfs /work/root
-    export PRISM_VERSION=1.0-refraction-rc5.1-dev
-    export PRISM_DISPLAY_VERSION="1.0 — Refraction (RC5.1)"
+    export PRISM_VERSION=1.0-refraction-rc5.2-dev
+    export PRISM_DISPLAY_VERSION="1.0 — Refraction (RC5.2)"
 fi
 bash /src/build/prism-pack.sh
 BUILD

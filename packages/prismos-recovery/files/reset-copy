@@ -33,7 +33,7 @@ BOOT = "/boot/prismos-recovery"
 KEYRING = "/usr/share/keyrings/prism-archive.asc"
 MANIFEST = "LiveOS/reset.sha256"
 SIGNATURE = "LiveOS/reset.sha256.sig"
-RELEASE = "https://updates.sysvoid.com/prism/latest/"
+RELEASE = "https://updates.sysvoid.com/prism/prismos/latest/"
 STATE = "state.json"
 LOG = "/var/log/prismos-restore-points.log"
 # The signed sum of a release whose reset files did not verify, so the same

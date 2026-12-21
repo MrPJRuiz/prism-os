@@ -1,3 +1,9 @@
+prismos-recovery (0.1.21+prism3+r1681) trixie; urgency=medium
+
+  * Prepare the fresh-install media for Prism OS Refraction RC5.2.
+
+ -- Prism OS <updates@sysvoid.com>  Mon, 21 Dec 2026 23:15:36 +0000
+
 prismos-recovery (0.1.21+prism3) trixie; urgency=medium
 
   * Build under the Prism OS package and service namespace.

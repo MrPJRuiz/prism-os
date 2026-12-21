@@ -1,6 +1,6 @@
 # Settings changes the suite between stable and beta.
 Types: deb
-URIs: https://updates.sysvoid.com/prism
+URIs: https://updates.sysvoid.com/prism/prismos
 Suites: stable
 Components: main
 Architectures: amd64
