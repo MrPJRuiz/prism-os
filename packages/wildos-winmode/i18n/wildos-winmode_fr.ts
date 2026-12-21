@@ -1567,5 +1567,9 @@
             <source>Windows stopped partway through getting ready. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
             <translation>Windows s'est arrêté en cours de préparation. Réessayez, et si cela se reproduit, envoyez-le avec Signaler un problème pour que nous puissions corriger cela.</translation>
         </message>
+        <message>
+            <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
+            <translation type="unfinished" />
+        </message>
     </context>
 </TS>

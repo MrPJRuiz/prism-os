@@ -1,3 +1,22 @@
+wildos-winmode (0.3.71) trixie; urgency=medium
+
+  * Windows mode setup no longer sits silently while Windows installs
+    (#395, #402). When Windows has read and written almost nothing for 20
+    minutes and isn't answering yet, setup saves a picture of the Windows
+    screen, which Report a problem attaches, and tries again; the setup
+    log now says every 10 minutes how far the install has got.
+  * Setup reads its progress from inside Windows through the guest agent's
+    own file reading, rather than starting two PowerShells every 10
+    seconds, which piled up and starved slow virtual PCs (#402). Should
+    those reads fail, it goes back to PowerShell, one at a time, ending
+    any that hangs.
+  * setup.ps1 swaps each progress line in whole, Windows gets three
+    automatic sign-ins instead of one so an update restart during its first
+    start no longer leaves it on the sign-in screen, and running setup.ps1
+    again checks its task really started.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 21 Dec 2026 10:55:21 +0000
+
 wildos-winmode (0.3.70) trixie; urgency=medium
 
   * Windows is no longer paused while an app is still opening (#391): a

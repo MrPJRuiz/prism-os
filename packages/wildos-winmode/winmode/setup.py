@@ -74,6 +74,22 @@ SLOW_BOOT_WAIT = 900
 # caught and Windows Setup is loading: a missed key reads only a few MB.
 BOOT_READ = 100 * 1000 ** 2
 BOOT_TRIES = 3
+# Windows Setup copying, and Windows' first starts after it, keep the disks
+# busy. Less than this read and written in INSTALL_QUIET while the agent is
+# still silent means Windows sits on a screen: an error from Setup, or one
+# waiting for someone (issues 395 and 402 waited an hour and more with
+# nothing in the log). Setup then saves the screen and tries again, rather
+# than waiting out INSTALL_LIMIT.
+INSTALL_QUIET = 20 * 60
+INSTALL_QUIET_BYTES = 64 * 1000 ** 2
+# _guest_json's PowerShell fallback: how long one read may take, and how
+# often a file the agent's own reads call missing is looked for again.
+GUEST_READ_TIMEOUT = 20
+GUEST_READ_CHECK = 120
+# How often the install logs where it is, so a log ends somewhere telling.
+INSTALL_LOG_EVERY = 10 * 60
+INSTALL_STALLED = ("Windows stopped partway through installing. Try again, and if it happens again, "
+                   "send it with Report a problem so we can put it right.")
 # How long setup.ps1 has inside Windows, from the start of the tune stage.
 TUNE_LIMIT = 2 * 3600
 # How long Windows has to answer its agent once started for a later stage.
@@ -444,6 +460,27 @@ def recovered(recovery, stage):
     return None if r.get("stage") == stage else (r or None)
 
 
+def parse_guest_json(data):
+    """A JSON object from bytes PowerShell 5 wrote (UTF-8 with a byte order
+    mark, or UTF-16), or None for anything else, a half written file too."""
+    if not data:
+        return None
+    try:
+        text = data.decode("utf-16") if data[:2] in (b"\xff\xfe", b"\xfe\xff") else data.decode("utf-8-sig")
+        value = json.loads(text) if text.strip() else None
+    except ValueError:
+        return None
+    return value if isinstance(value, dict) else None
+
+
+def disk_used(path):
+    """Bytes a sparse disk image really holds."""
+    try:
+        return os.stat(path).st_blocks * 512
+    except OSError:
+        return 0
+
+
 def size_text(n):
     return f"{n / 1000 ** 3:.1f} GB" if n >= 1000 ** 3 else f"{max(1, round(n / 1000 ** 2))} MB"
 
@@ -731,6 +768,11 @@ class Setup:
         self.thread = None
         self.stop = threading.Event()
         self.resume_event = threading.Event()
+        # How _guest_json reads inside Windows: the agent's own file reads
+        # until they fail, then PowerShell, one at a time.
+        self.native_reads = True
+        self.ps_pid = None
+        self.ps_checked = {}
         self.speed = 0.0
 
     # The record in the state file.
@@ -1925,9 +1967,19 @@ class Setup:
         log(f"installing Windows; {'hard disk' if slow else 'solid state disk'}, "
             f"waiting up to {boot_wait} s for Windows Setup to start")
         loading_logged = False
+        setup_logged = bool(self.rec.get("copied_at"))
+        # Clocks for the quiet disk, leaving out time paused or asleep.
+        quiet_since = logged_at = polled = time.monotonic()
+        io_seen = None
         while True:
             self.check()
+            now = time.monotonic()
+            if now - polled > 120:
+                quiet_since += now - polled
+                logged_at += now - polled
+            polled = now
             if time.time() - started > INSTALL_LIMIT:
+                self.save_screen(domain, f"Windows hadn't finished installing after {INSTALL_LIMIT // 60} minutes")
                 raise Problem("failed", "Windows didn't finish installing. Try again, and if it happens twice, restart the PC first.")
             st = virsh.state(domain)
             if st == "shut off":
@@ -1936,10 +1988,23 @@ class Setup:
                 virsh.resume(domain)
             if qga.ping(domain, 3):
                 break
-            try:
-                used = os.stat(DISK).st_blocks * 512
-            except OSError:
-                used = 0
+            used = disk_used(DISK)
+            counts = [n for n in (virsh.io_bytes(domain, "vda"), virsh.io_bytes(domain, "sda")) if n is not None]
+            io = sum(counts)
+            if not counts or io_seen is None or io < io_seen or io - io_seen >= INSTALL_QUIET_BYTES:
+                io_seen, quiet_since = io, now
+            elif used >= BOOT_WRITTEN and now - quiet_since > INSTALL_QUIET:
+                self.save_screen(domain, f"Windows has read and written under {size_text(INSTALL_QUIET_BYTES)} in "
+                                         f"{INSTALL_QUIET // 60} minutes, with {size_text(used)} on its disk and its "
+                                         "agent not answering")
+                raise Problem("failed", INSTALL_STALLED, detail=f"Stopped with {size_text(used)} installed")
+            if now - logged_at > INSTALL_LOG_EVERY:
+                logged_at = now
+                busy = f"{size_text(io)} read and written since it started" if counts else "its disk counts unreadable"
+                log(f"installing: {size_text(used)} on Windows' disk, {busy}, agent not answering yet")
+            if used >= BOOT_WRITTEN and not setup_logged:
+                setup_logged = True
+                log(f"Windows Setup has started ({size_text(used)} written)")
             # Windows Setup writes to the disk within a minute or two of
             # starting. A disk still empty after five means the virtual PC
             # never started it: the key for "Press any key to boot from CD
@@ -1976,11 +2041,27 @@ class Setup:
             else:
                 if not self.rec.get("copied_at"):
                     self.save(copied_at=int(time.time()))
+                    log(f"Windows has copied itself ({size_text(used)}); waiting for its first start and sign-in")
                 pct = 70 + min(25, (time.time() - self.rec["copied_at"]) / 60 * 2.5)
             self.set_stage("install", "active", int(pct))
             time.sleep(15)
         self.set_stage("install", "done", 100)
         self.stage_done("install")
+
+    @staticmethod
+    def save_screen(domain, why):
+        """Logs why, and keeps what Windows shows as windows-screen in the
+        state folder, for Report a problem: with no agent yet, the screen is
+        the only thing that says where Windows stopped. Best effort."""
+        log(why)
+        path = os.path.join(config.STATE_DIR, "windows-screen.png")
+        if virsh.screenshot(domain, path + ".new"):
+            try:
+                os.chmod(path + ".new", 0o644)
+                os.replace(path + ".new", path)
+                log(f"saved what Windows was showing to {path}")
+            except OSError as e:
+                log("saving what Windows was showing:", e)
 
     @staticmethod
     def weigh(domain, spare):
@@ -2569,21 +2650,68 @@ Set-LocalUser -Name '{account}' -Password (ConvertTo-SecureString $pw -AsPlainTe
 $a = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-NoProfile -ExecutionPolicy Bypass -File `"$($cd.Root)wildos\setup.ps1`""
 Register-ScheduledTask -TaskName '{RERUN_TASK}' -Action $a -User '{account}' -Password $pw -RunLevel Highest -Force | Out-Null
 Start-ScheduledTask -TaskName '{RERUN_TASK}'
-'started'
+# A task that Windows refused to start said nothing, and setup waited out
+# its two hours for a setup.ps1 that never ran (issue 402).
+for ($i = 0; $i -lt 60; $i++) {{
+    $t = Get-ScheduledTask -TaskName '{RERUN_TASK}'
+    $info = $t | Get-ScheduledTaskInfo
+    if ($t.State -eq 'Running' -or (Test-Path 'C:\ProgramData\WildOS\stage.json')) {{ 'started'; exit 0 }}
+    if ($t.State -eq 'Ready' -and $info.LastTaskResult -notin 0, 267009, 267011) {{
+        throw "the task ended at once with $('0x{{0:X8}}' -f $info.LastTaskResult)"
+    }}
+    Start-Sleep -Seconds 2
+}}
+throw "the task didn't start in two minutes"
 """
-        code, out, err = qga.powershell(domain, script, 120)
+        code, out, err = qga.powershell(domain, script, 240)
         if code != 0 or "started" not in out:
             raise RuntimeError(f"running setup.ps1 again: {(err or out).strip()[-300:]}")
         log("running setup.ps1 inside Windows again")
         self.save(rerun_guest=False)
 
     def _guest_json(self, path):
+        """One of setup.ps1's small JSON files, or None while it isn't there
+        or is half written. Read by the agent itself, which starts nothing in
+        Windows; PowerShell is the fallback should those reads fail, and
+        checks now and then that a file they call missing really is."""
+        if not self.native_reads:
+            return parse_guest_json(self._powershell_read(path))
         try:
-            code, out, _ = qga.powershell(self.cfg["domain"],
-                                          f"if (Test-Path '{path}') {{ Get-Content -Raw '{path}' }} else {{ exit 3 }}", 20)
-            return json.loads(out) if code == 0 and out.strip() else None
+            data = qga.read_file(self.cfg["domain"], path)
+        except qga.ReadFailed as e:
+            log(f"reading files through Windows' agent failed ({e}); reading them with PowerShell instead")
+            self.native_reads = False
+            return parse_guest_json(self._powershell_read(path))
+        if data is None:
+            now = time.monotonic()
+            if now - self.ps_checked.get(path, -GUEST_READ_CHECK) < GUEST_READ_CHECK:
+                return None
+            self.ps_checked[path] = now
+            data = self._powershell_read(path)
+            if data:
+                log(f"Windows' agent said {path} wasn't there, but it was; reading with PowerShell from now on")
+                self.native_reads = False
+        return parse_guest_json(data)
+
+    def _powershell_read(self, path):
+        """A file's bytes through PowerShell, one at a time: one that outlasts
+        its time is ended, and while one can't be ended no other starts, so
+        a slow Windows never collects them (issue 402)."""
+        domain = self.cfg["domain"]
+        if self.ps_pid is not None:
+            if qga.running(domain, self.ps_pid) and not qga.kill(domain, self.ps_pid):
+                return None
+            self.ps_pid = None
+        try:
+            code, out, _ = qga.powershell(domain, f"if (Test-Path '{path}') {{ Get-Content -Raw '{path}' }} else {{ exit 3 }}",
+                                          GUEST_READ_TIMEOUT)
+        except qga.GuestTimeout as e:
+            if not qga.kill(domain, e.pid):
+                self.ps_pid = e.pid
+            return None
         except (virsh.VirshError, ValueError, KeyError, TimeoutError):
             return None
+        return out.encode("utf-8") if code == 0 and out.strip() else None
 
     # office
     def step_office(self):

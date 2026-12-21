@@ -118,13 +118,16 @@
         </LocalAccounts>
       </UserAccounts>
       <!--
-        One automatic sign-in, for FirstLogonCommands. setup.ps1 removes it
+        Automatic sign-in, for FirstLogonCommands. setup.ps1 removes it
         again: an open console session would get in the way of RemoteApp.
+        Three rather than one: Windows 11 restarting after updating itself
+        during its first start left Windows on its sign-in screen with
+        setup.ps1 never started (issue 402).
       -->
       <AutoLogon>
         <Password><Value>@PASSWORD@</Value><PlainText>true</PlainText></Password>
         <Enabled>true</Enabled>
-        <LogonCount>1</LogonCount>
+        <LogonCount>3</LogonCount>
         <Username>@ACCOUNT@</Username>
       </AutoLogon>
       <FirstLogonCommands>

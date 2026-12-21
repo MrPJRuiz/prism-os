@@ -1567,5 +1567,9 @@
             <source>Windows stopped partway through getting ready. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
             <translation>A Windows az előkészülés közben leállt. Próbálja újra, és ha ismét előfordul, küldje el a Probléma jelentése funkcióval, hogy kijavíthassuk.</translation>
         </message>
+        <message>
+            <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
+            <translation type="unfinished" />
+        </message>
     </context>
 </TS>

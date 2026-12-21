@@ -1567,5 +1567,9 @@
             <source>Windows stopped partway through getting ready. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
             <translation>Windows の準備が途中で停止しました。もう一度お試しください。再び発生する場合は、[問題の報告] から送信してください。修正します。</translation>
         </message>
+        <message>
+            <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
+            <translation type="unfinished" />
+        </message>
     </context>
 </TS>

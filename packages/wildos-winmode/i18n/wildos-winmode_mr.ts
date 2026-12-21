@@ -1567,5 +1567,9 @@
             <source>Windows stopped partway through getting ready. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
             <translation>तयार होत असताना Windows मध्येच थांबले. पुन्हा प्रयत्न करा, आणि पुन्हा असे झाल्यास आम्ही ते दुरुस्त करू शकू म्हणून 'समस्येची तक्रार करा' मधून पाठवा.</translation>
         </message>
+        <message>
+            <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
+            <translation type="unfinished" />
+        </message>
     </context>
 </TS>

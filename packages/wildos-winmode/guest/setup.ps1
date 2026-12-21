@@ -29,12 +29,22 @@ Remove-Item "$state\ready.json" -ErrorAction SilentlyContinue
 # The host reads stage.json through the guest agent every few seconds, and
 # Defender scans it, so a write can meet the file in use. A write that
 # threw ended setup.ps1 with nothing to say why; it is tried again instead,
-# and a lost line only costs the host one progress update.
+# and a lost line only costs the host one progress update. Each line is
+# written whole beside it and swapped in, so a read never sees half of one;
+# should the swap fail, the line is written in place as it always was.
 function Stage($name, $status, $detail) {
     $line = @{ name = $name; state = $status; detail = $detail; time = (Get-Date).ToString('s') } | ConvertTo-Json -Compress
+    $path = "$state\stage.json"
     for ($try = 1; $try -le 10; $try++) {
         try {
-            Set-Content -Encoding UTF8 -Path "$state\stage.json" -Value $line -ErrorAction Stop
+            try {
+                Set-Content -Encoding UTF8 -Path "$path.new" -Value $line -ErrorAction Stop
+                if (Test-Path $path) { [System.IO.File]::Replace("$path.new", $path, $null) }
+                else { [System.IO.File]::Move("$path.new", $path) }
+            } catch {
+                Remove-Item "$path.new" -Force -ErrorAction SilentlyContinue
+                Set-Content -Encoding UTF8 -Path $path -Value $line -ErrorAction Stop
+            }
             break
         } catch {
             if ($try -eq 10) { Write-Host "warning: stage.json not written: $($_.Exception.Message)" }

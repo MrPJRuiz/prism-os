@@ -1567,5 +1567,9 @@
             <source>Windows stopped partway through getting ready. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
             <translation>Windows apstājās sagatavošanās vidū. Mēģiniet vēlreiz, un, ja tas atkārtojas, nosūtiet to ar Ziņot par problēmu, lai mēs to varētu izlabot.</translation>
         </message>
+        <message>
+            <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
+            <translation type="unfinished" />
+        </message>
     </context>
 </TS>

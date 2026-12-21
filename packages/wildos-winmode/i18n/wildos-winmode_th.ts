@@ -1567,5 +1567,9 @@
             <source>Windows stopped partway through getting ready. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
             <translation>Windows หยุดกลางคันระหว่างเตรียมพร้อม ลองอีกครั้ง และหากเกิดขึ้นอีก ให้ส่งผ่านรายงานปัญหาเพื่อให้เราแก้ไขได้</translation>
         </message>
+        <message>
+            <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
+            <translation type="unfinished" />
+        </message>
     </context>
 </TS>

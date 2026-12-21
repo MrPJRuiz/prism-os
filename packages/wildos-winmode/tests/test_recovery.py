@@ -577,7 +577,8 @@ class StalledStep(unittest.TestCase):
 
     def setUp(self):
         self.tmp = tempfile.mkdtemp()
-        self.saved = (setup.LOG, setup.qga.powershell, setup.virsh.state, setup.time.sleep, setup.time.monotonic)
+        self.saved = (setup.LOG, setup.qga.powershell, setup.qga.read_file, setup.virsh.state, setup.time.sleep,
+                      setup.time.monotonic)
         setup.LOG = os.path.join(self.tmp, "setup.log")
         self.clock = [1000.0]
         setup.time.sleep = lambda n: self.clock.__setitem__(0, self.clock[0] + n)
@@ -586,20 +587,24 @@ class StalledStep(unittest.TestCase):
         self.scripts = []
         self.guest = {"stage": {"name": "startup-trim", "state": "running"}, "ready": None}
         setup.qga.powershell = self.powershell
+        setup.qga.read_file = self.read_file
+        self.reads = 0
         self.s = setup.Setup(Svc())
         self.s.ensure_running = lambda domain: None
 
     def tearDown(self):
-        (setup.LOG, setup.qga.powershell, setup.virsh.state, setup.time.sleep, setup.time.monotonic) = self.saved
+        (setup.LOG, setup.qga.powershell, setup.qga.read_file, setup.virsh.state, setup.time.sleep,
+         setup.time.monotonic) = self.saved
         shutil.rmtree(self.tmp, ignore_errors=True)
 
-    def powershell(self, domain, script, timeout=60):
+    def read_file(self, domain, path, most=64 * 1024):
         import json
-        if "ready.json" in script and "Get-Content -Raw" in script:
-            r = self.guest["ready"]
-            return (0, json.dumps(r), "") if r else (3, "", "")
-        if "stage.json" in script and "Get-Content -Raw" in script:
-            return 0, json.dumps(self.guest["stage"]), ""
+        self.reads += 1
+        value = self.guest["ready"] if path.endswith("ready.json") else self.guest["stage"]
+        # As PowerShell 5's Set-Content -Encoding UTF8 writes it.
+        return b"\xef\xbb\xbf" + json.dumps(value).encode() + b"\r\n" if value else None
+
+    def powershell(self, domain, script, timeout=60):
         self.scripts.append(script)
         if "done-startup-trim" in script:
             return 0, "skipped", ""
@@ -625,15 +630,43 @@ class StalledStep(unittest.TestCase):
         self.assertIn("has been on startup-trim for over 30 minutes", log)
 
     def test_waits_while_the_step_is_still_within_its_time(self):
-        real = self.powershell
+        real = self.read_file
 
-        def powershell(domain, script, timeout=60):
-            if "stage.json" in script and self.clock[0] > 1000 + setup.GUEST_STEP_LIMIT - 60:
+        def read_file(domain, path, most=64 * 1024):
+            if path.endswith("stage.json") and self.clock[0] > 1000 + setup.GUEST_STEP_LIMIT - 60:
                 self.guest["ready"] = {"edition": "Professional"}
-            return real(domain, script, timeout)
-        setup.qga.powershell = powershell
+            return real(domain, path, most)
+        setup.qga.read_file = read_file
         self.s.step_tune()
         self.assertNotIn("skipped_steps", self.s.rec)
+
+    def test_progress_is_read_without_starting_powershell(self):
+        # Issue 402: two PowerShells every ten seconds, each over a minute
+        # to start in a nested virtual PC, piled up inside Windows.
+        self.guest["stage"] = {"name": "opengl", "state": "running"}
+        real = self.read_file
+
+        def read_file(domain, path, most=64 * 1024):
+            if self.reads > 20:
+                self.guest["ready"] = {"edition": "Professional"}
+            return real(domain, path, most)
+        setup.qga.read_file = read_file
+        started = self.clock[0]
+        self.s.step_tune()
+        self.assertTrue(self.s.done("tune"))
+        self.assertGreater(self.reads, 20)
+        # Only the check, now and then, that a missing ready.json really is.
+        checks = [sc for sc in self.scripts if "Get-Content -Raw" in sc]
+        self.assertTrue(all("ready.json" in sc for sc in checks))
+        self.assertLessEqual(len(checks), (self.clock[0] - started) // setup.GUEST_READ_CHECK + 1)
+        self.assertTrue(self.s.native_reads)
+
+    def test_guest_json_takes_what_powershell_writes(self):
+        for data, want in ((b"\xef\xbb\xbf{\"a\": 1}\r\n", {"a": 1}), ('{"a": 2}'.encode("utf-16"), {"a": 2}),
+                           (b'{"a": ', None), (b"", None), (b'"text"', None)):
+            setup.qga.read_file = lambda domain, path, most=0, data=data: data
+            self.assertEqual(self.s._guest_json(r"C:\x.json"), want)
+
 
     def test_a_step_windows_mode_needs_stops_with_the_problem(self):
         self.guest["stage"] = {"name": "remote-desktop", "state": "running"}
@@ -647,6 +680,221 @@ class StalledStep(unittest.TestCase):
         self.s.save(skipped_steps=["startup-trim"])
         with self.assertRaises(setup.Problem):
             self.s.step_tune()
+
+
+class QuietInstall(unittest.TestCase):
+    """Windows sitting on a screen during the install, its agent silent
+    (issues 395 and 402): setup saves the screen and stops with the problem
+    after INSTALL_QUIET rather than saying nothing until INSTALL_LIMIT."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        names = ("LOG", "disk_used", "slow_disk")
+        self.saved = ({k: getattr(setup, k) for k in names}, setup.config.STATE_DIR,
+                      (setup.qga.ping, setup.virsh.state, setup.virsh.io_bytes, setup.virsh.screenshot,
+                       setup.time.sleep, setup.time.monotonic, setup.time.time))
+        setup.LOG = os.path.join(self.tmp, "setup.log")
+        setup.config.STATE_DIR = self.tmp
+        self.clock = [100000.0]
+
+        def sleep(n):
+            self.clock[0] += n
+        setup.time.sleep = sleep
+        setup.time.monotonic = lambda: self.clock[0]
+        setup.time.time = lambda: self.clock[0]
+        setup.slow_disk = lambda path: False
+        setup.qga.ping = lambda domain, timeout=3: False
+        setup.virsh.state = lambda domain: "running"
+        self.used = 5 * 1000 ** 3
+        setup.disk_used = lambda path: self.used
+        # Busy for ten minutes, then a trickle.
+        setup.virsh.io_bytes = lambda domain, dev: (
+            int(min(self.clock[0] - 100000, 600) * 50 * 1000 ** 2 + (self.clock[0] - 100000) * 1000)
+            if dev == "vda" else 0)
+        self.shots = []
+
+        def screenshot(domain, path):
+            self.shots.append(path)
+            with open(path, "wb") as f:
+                f.write(b"P6 1 1 255 \0\0\0")
+            return True
+        setup.virsh.screenshot = screenshot
+        self.s = setup.Setup(Svc())
+        self.s.prepare_start = lambda domain: "running"
+        self.s.weigh = lambda domain, spare: None
+        self.s.save(install_started=int(self.clock[0]), booted_at=int(self.clock[0]), boot_tries=1)
+
+    def tearDown(self):
+        names, setup.config.STATE_DIR, fns = self.saved
+        for k, v in names.items():
+            setattr(setup, k, v)
+        (setup.qga.ping, setup.virsh.state, setup.virsh.io_bytes, setup.virsh.screenshot,
+         setup.time.sleep, setup.time.monotonic, setup.time.time) = fns
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_a_quiet_install_stops_with_the_screen_saved(self):
+        with self.assertRaises(setup.Problem) as e:
+            self.s.step_install()
+        self.assertEqual(e.exception.text, setup.INSTALL_STALLED)
+        waited = self.clock[0] - 100000
+        self.assertGreater(waited, setup.INSTALL_QUIET)
+        self.assertLess(waited, setup.INSTALL_QUIET + 900)
+        self.assertTrue(os.path.exists(os.path.join(self.tmp, "windows-screen.png")))
+        with open(setup.LOG) as f:
+            log = f.read()
+        self.assertIn("Windows Setup has started", log)
+        self.assertIn("installing: 5.0 GB on Windows' disk", log)
+        self.assertIn("agent not answering", log)
+
+    def test_a_busy_install_carries_on_until_windows_answers(self):
+        setup.virsh.io_bytes = lambda domain, dev: int((self.clock[0] - 100000) * 1000 ** 2)
+        setup.qga.ping = lambda domain, timeout=3: self.clock[0] - 100000 > 3 * setup.INSTALL_QUIET
+        self.s.step_install()
+        self.assertTrue(self.s.done("install"))
+        self.assertEqual(self.shots, [])
+
+    def test_counts_it_cannot_read_never_look_quiet(self):
+        setup.virsh.io_bytes = lambda domain, dev: None
+        setup.qga.ping = lambda domain, timeout=3: self.clock[0] - 100000 > 3 * setup.INSTALL_QUIET
+        self.s.step_install()
+        self.assertTrue(self.s.done("install"))
+
+
+class GuestReadFallback(unittest.TestCase):
+    """_guest_json when the agent's own file reads misbehave: PowerShell
+    takes over, one at a time, and one that hangs is ended."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.saved = (setup.LOG, setup.qga.read_file, setup.qga.powershell, setup.qga.kill, setup.qga.running,
+                      setup.time.monotonic)
+        setup.LOG = os.path.join(self.tmp, "setup.log")
+        self.clock = [1000.0]
+        setup.time.monotonic = lambda: self.clock[0]
+        self.native = []
+        self.ps = []
+        self.killed = []
+        self.alive = set()
+        self.file = '{"name": "theme", "state": "running"}'
+        self.ps_answer = "file"
+
+        def read_file(domain, path, most=0):
+            self.native.append(path)
+            raise setup.qga.ReadFailed("The command guest-file-open has been disabled for this instance")
+
+        def powershell(domain, script, timeout=60):
+            self.ps.append(script)
+            if self.ps_answer == "hang":
+                self.alive.add(len(self.ps))
+                raise setup.qga.GuestTimeout("still running", len(self.ps))
+            return 0, self.file, ""
+
+        def kill(domain, pid):
+            self.killed.append(pid)
+            if self.ps_answer != "unkillable":
+                self.alive.discard(pid)
+            return pid not in self.alive
+        setup.qga.read_file = read_file
+        setup.qga.powershell = powershell
+        setup.qga.kill = kill
+        setup.qga.running = lambda domain, pid: pid in self.alive
+        self.s = setup.Setup(Svc())
+
+    def tearDown(self):
+        (setup.LOG, setup.qga.read_file, setup.qga.powershell, setup.qga.kill, setup.qga.running,
+         setup.time.monotonic) = self.saved
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_powershell_takes_over_when_file_reads_fail(self):
+        for _ in range(3):
+            self.assertEqual(self.s._guest_json(r"C:\ProgramData\WildOS\stage.json")["name"], "theme")
+        self.assertEqual(len(self.native), 1)
+        self.assertEqual(len(self.ps), 3)
+        with open(setup.LOG) as f:
+            self.assertIn("reading them with PowerShell instead", f.read())
+
+    def test_a_hung_powershell_is_ended(self):
+        self.ps_answer = "hang"
+        self.assertIsNone(self.s._guest_json(r"C:\x.json"))
+        self.assertEqual(self.killed, [1])
+        self.assertIsNone(self.s._guest_json(r"C:\x.json"))
+        self.assertEqual(len(self.ps), 2)
+
+    def test_no_second_powershell_while_one_cannot_be_ended(self):
+        self.ps_answer = "unkillable"
+        self.alive.add(1)
+        self.s.ps_pid = 1
+        for _ in range(5):
+            self.assertIsNone(self.s._guest_json(r"C:\x.json"))
+        self.assertEqual(self.ps, [])
+        self.alive.clear()
+        self.ps_answer = "file"
+        self.assertEqual(self.s._guest_json(r"C:\x.json")["state"], "running")
+        self.assertEqual(len(self.ps), 1)
+
+    def test_a_file_the_agent_calls_missing_is_looked_for_with_powershell(self):
+        setup.qga.read_file = lambda domain, path, most=0: (self.native.append(path), None)[1]
+        self.assertEqual(self.s._guest_json(r"C:\x.json")["name"], "theme")
+        self.assertFalse(self.s.native_reads)
+        with open(setup.LOG) as f:
+            self.assertIn("reading with PowerShell from now on", f.read())
+
+    def test_a_missing_file_is_checked_with_powershell_only_now_and_then(self):
+        setup.qga.read_file = lambda domain, path, most=0: (self.native.append(path), None)[1]
+        self.file = ""
+        for _ in range(30):
+            self.assertIsNone(self.s._guest_json(r"C:\x.json"))
+            self.clock[0] += 10
+        self.assertEqual(len(self.native), 30)
+        self.assertEqual(len(self.ps), 3)
+        self.assertTrue(self.s.native_reads)
+
+
+class AgentFileReads(unittest.TestCase):
+    """qga.read_file and run on the agent's answers."""
+
+    def setUp(self):
+        self.saved = setup.virsh.agent_command, setup.qga.time.sleep, setup.qga.time.monotonic
+        self.clock = [0.0]
+        setup.qga.time.sleep = lambda n: self.clock.__setitem__(0, self.clock[0] + n)
+        setup.qga.time.monotonic = lambda: self.clock[0]
+
+    def tearDown(self):
+        setup.virsh.agent_command, setup.qga.time.sleep, setup.qga.time.monotonic = self.saved
+
+    def answer(self, fn):
+        setup.virsh.agent_command = lambda domain, command, timeout=10: fn(command)
+
+    def test_missing_file_is_none_and_a_broken_agent_is_an_error(self):
+        def missing(c):
+            raise setup.virsh.VirshError("unable to execute QEMU agent command 'guest-file-open': failed to open file "
+                                         "'C:\\x': Das System kann die angegebene Datei nicht finden.")
+        self.answer(missing)
+        self.assertIsNone(setup.qga.read_file("d", r"C:\x"))
+
+        def disabled(c):
+            raise setup.virsh.VirshError("The command guest-file-open has been disabled for this instance")
+        self.answer(disabled)
+        with self.assertRaises(setup.qga.ReadFailed):
+            setup.qga.read_file("d", r"C:\x")
+
+    def test_read_closes_its_handle(self):
+        import base64
+        calls = []
+
+        def agent(c):
+            calls.append(c["execute"])
+            return {"return": 7 if c["execute"] == "guest-file-open" else
+                    {"buf-b64": base64.b64encode(b"hi").decode()} if c["execute"] == "guest-file-read" else {}}
+        self.answer(agent)
+        self.assertEqual(setup.qga.read_file("d", r"C:\x"), b"hi")
+        self.assertEqual(calls, ["guest-file-open", "guest-file-read", "guest-file-close"])
+
+    def test_a_timed_out_program_names_its_pid(self):
+        self.answer(lambda c: {"return": {"pid": 42} if c["execute"] == "guest-exec" else {"exited": False}})
+        with self.assertRaises(setup.qga.GuestTimeout) as e:
+            setup.qga.run("d", "x.exe", [], 5)
+        self.assertEqual(e.exception.pid, 42)
 
 
 if __name__ == "__main__":
