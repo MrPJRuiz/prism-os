@@ -36,7 +36,8 @@ class SteamPresetsTest(unittest.TestCase):
         self.key = steam.main()["accounts"][0]["games"][0]["value"]
         self.flags = "DXVK_FRAME_RATE=60 VKD3D_FRAME_RATE=60 %command%"
 
-    def test_merge_replace_restore(self):
+    @patch.object(steam, "launch")
+    def test_merge_replace_restore(self, launch):
         other = self.root / "userdata/50/config/localconfig.vdf"
         other.parent.mkdir(parents=True)
         other.write_bytes(self.text.encode())
@@ -50,6 +51,7 @@ class SteamPresetsTest(unittest.TestCase):
         steam.main("restore", self.key)
         self.assertEqual(self.path.read_bytes(), self.text.encode())
         self.assertEqual(other.read_bytes(), self.text.encode())
+        launch.assert_not_called()
 
     def test_missing_app(self):
         self.path.write_text('"UserLocalConfigStore" {}')
@@ -60,11 +62,104 @@ class SteamPresetsTest(unittest.TestCase):
 
     def test_running_or_removed(self):
         self.running.return_value = True
-        self.assertTrue(steam.main("apply", self.key, self.flags)["waiting"])
+        self.assertTrue(steam.main("restore", self.key)["waiting"])
         self.running.return_value = False
         (self.library / "appmanifest_123.acf").unlink()
         steam.main("apply", self.key, self.flags)
         self.assertEqual(self.path.read_bytes(), self.text.encode())
+
+    def test_game_signals(self):
+        for name, argv, group, environment in [
+            ("game", b"", b"", b"SteamAppId=123"),
+            ("wine", b"", b"", b"STEAM_COMPAT_DATA_PATH=/prefix"),
+            ("stream", b"", b"", b"SteamGameId=98765"),
+            ("reaper", b"reaper\0SteamLaunch AppId=123", b"", b""),
+            ("game", b"", b"0::/app.slice/steam-app-123.scope", b""),
+            ("game", b"/games/steamapps/common/Test/bin/game", b"", b""),
+            ("gamescope", b"", b"", b""),
+        ]:
+            self.assertTrue(steam.game_process(name, argv, group, environment), name)
+        self.assertFalse(steam.game_process("steam", b"steam", b"", b"SteamAppId=0"))
+
+    def test_idle_identity_and_game_scan(self):
+        proc = self.home / "proc"
+        client = proc / "234"
+        client.mkdir(parents=True)
+        (client / "comm").write_text("steam")
+        (client / "status").write_text("PPid:\t1\n")
+        (client / "cmdline").write_bytes(b"steam")
+        (client / "environ").write_bytes(b"SteamAppId=0")
+        (client / "cgroup").write_bytes(b"")
+        (self.root / "steam").touch()
+        (client / "exe").symlink_to(self.root / "steam")
+        self.assertEqual(steam.idle_client(self.root, proc), "234")
+        with self.assertRaises(ValueError):
+            steam.idle_client(self.library, proc)
+        (client / "environ").write_bytes(b"SteamGameId=123")
+        with self.assertRaisesRegex(ValueError, "game is running"):
+            steam.idle_client(self.root, proc)
+
+    @patch.object(steam, "launcher", return_value=["steam"])
+    @patch.object(steam.time, "sleep")
+    @patch.object(steam, "launch")
+    def test_game_starts_before_shutdown(self, launch, sleep, launcher):
+        self.running.return_value = True
+        with patch.object(steam, "idle_client", side_effect=["42", ValueError(steam.GAME_BUSY)]):
+            result = steam.main("apply", self.key, self.flags)
+        launch.assert_not_called()
+        self.assertFalse(result.get("waiting"))
+        self.assertIn("game is running", result["message"])
+        self.assertEqual(self.path.read_bytes(), self.text.encode())
+
+    @patch.object(steam, "launcher", return_value=["steam"])
+    @patch.object(steam, "idle_client", return_value="42")
+    @patch.object(steam.time, "sleep")
+    def test_shutdown_reloads_and_relaunches(self, sleep, client, launcher):
+        self.running.return_value = True
+        commands = []
+        def start(args):
+            commands.append(args)
+            if "-shutdown" in args:
+                self.path.write_bytes(self.text.replace("foo", "synced").encode())
+                self.running.return_value = False
+            else:
+                self.assertIn("synced env " + self.flags, self.path.read_text())
+                self.running.return_value = True
+            return unittest.mock.Mock(poll=lambda: 0)
+        with patch.object(steam, "launch", side_effect=start):
+            result = steam.main("apply", self.key, self.flags)
+        self.assertTrue(result["running"])
+        self.assertEqual(commands, [["steam", "-shutdown"], ["steam"]])
+
+    @patch.object(steam, "launcher", return_value=["steam"])
+    @patch.object(steam, "idle_client", return_value="42")
+    @patch.object(steam.time, "sleep")
+    @patch.object(steam.time, "monotonic", side_effect=[0, 40])
+    @patch.object(steam, "launch")
+    def test_no_force_or_write_on_timeout(self, launch, clock, sleep, client, launcher):
+        self.running.return_value = True
+        result = steam.main("apply", self.key, self.flags)
+        self.assertIn("did not finish", result["message"])
+        launch.assert_called_once_with(["steam", "-shutdown"])
+        self.assertEqual(self.path.read_bytes(), self.text.encode())
+
+    @patch.object(steam, "launcher", return_value=["steam"])
+    @patch.object(steam, "idle_client", return_value="42")
+    @patch.object(steam.time, "sleep")
+    def test_reopen_after_invalid_shutdown_write(self, sleep, client, launcher):
+        self.running.return_value = True
+        def start(args):
+            if "-shutdown" in args:
+                self.path.write_text("incomplete")
+                self.running.return_value = False
+            else:
+                self.running.return_value = True
+            return unittest.mock.Mock(poll=lambda: 0)
+        with patch.object(steam, "launch", side_effect=start):
+            result = steam.main("apply", self.key, self.flags)
+        self.assertTrue(result["running"])
+        self.assertIn("not applied", result["message"])
+        self.assertEqual(self.path.read_text(), "incomplete")
 
     def test_external_changes(self):
         steam.main("apply", self.key, self.flags)

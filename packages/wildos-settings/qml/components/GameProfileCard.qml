@@ -221,14 +221,16 @@ UI.Card {
         }
         UI.SettingRow {
             visible: !!profile.selected || !!steam.message || !!profile.pending
-            title: profile.pending ? qsTr("Waiting for Steam") : qsTr("Apply to game")
-            description: steam.message || qsTr("Prism keeps your existing launch options. If Steam is running, exit it and keep this page open.")
+            title: profile.pending === "apply" ? qsTr("Applying preset…") : profile.pending ? qsTr("Waiting for Steam") : qsTr("Apply to game")
+            description: steam.message || (profile.pending === "apply"
+                ? qsTr("Checking game activity and updating Steam. This can take up to a minute.")
+                : qsTr("Apply restarts Steam if it’s open and idle. If a game is running, close it first."))
             Row {
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: 6
                 UI.Button {
                     text: qsTr("Cancel")
-                    visible: !!profile.pending
+                    visible: profile.pending === "restore"
                     enabled: !steam.busy
                     onClicked: {
                         profile.pending = "";

@@ -30,7 +30,13 @@ void HardwareTools::run(const QString &area, const QString &action, const QStrin
     m_busy = true;
     m_message.clear();
     Q_EMIT changed();
-    auto *process = new QProcess(this);
+    // An Apply transaction must finish reopening Steam even when the page
+    // is destroyed. Never tie the Steam client's lifetime to the page.
+    const bool transaction = area == "steam" && action == "apply";
+    auto *process = new QProcess(transaction ? nullptr : this);
+    if (transaction) {
+        connect(process, &QProcess::finished, process, &QObject::deleteLater);
+    }
     process->setStandardErrorFile(QProcess::nullDevice());
     connect(process, &QProcess::errorOccurred, this, [this, process](QProcess::ProcessError error) {
         if (error == QProcess::FailedToStart) {
