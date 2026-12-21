@@ -23,10 +23,12 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.request
 
 SHARE = os.environ.get("WILDOS_PROTON_SHARE", "/usr/share/wildos-proton")
+OFFLINE = "/usr/share/prism-offline"
 HOME = os.path.expanduser("~")
 CONFIG = os.path.join(os.environ.get("XDG_CONFIG_HOME", os.path.join(HOME, ".config")), "wildos")
 STATE = os.path.join(os.environ.get("XDG_STATE_HOME", os.path.join(HOME, ".local", "state")), "wildos-proton")
@@ -219,12 +221,66 @@ def update():
     return install(release)
 
 
+def runtime_ready(path):
+    return all(os.path.isfile(os.path.join(path, item)) and os.access(os.path.join(path, item), os.X_OK)
+               for item in ("run", "pressure-vessel/bin/pressure-vessel-wrap"))
+
+
+def runtime_path(root):
+    return os.path.join(root, "steamapps", "common", "SteamLinuxRuntime_4")
+
+
+def ensure_runtime(root):
+    """Called under install.lock. Never replace Steam's own files or forge a depot receipt."""
+    pin = pinned()["runtime"]
+    manifest = vdf_read(os.path.join(tool_dir(root), "toolmanifest.vdf"))
+    if (manifest or {}).get("manifest", {}).get("require_tool_appid") != pin["appid"]:
+        return 0
+    target = runtime_path(root)
+    common = os.path.dirname(target)
+    if runtime_ready(target):
+        return 0
+    if os.path.lexists(target):
+        print("error incomplete Steam Linux Runtime 4. Repair it in Steam Library → Tools.", flush=True)
+        return 6
+    print("Setting up Steam Linux Runtime 4", flush=True)
+    try:
+        os.makedirs(common, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix=".prism-runtime-", dir=common) as tmp:
+            local = os.path.join(OFFLINE, pin["file"])
+            archive = os.path.join(tmp, pin["file"])
+            source = open(local, "rb") if os.path.isfile(local) else urllib.request.urlopen(pin["url"], timeout=60)
+            digest = hashlib.sha256()
+            with source, open(archive, "wb") as out:
+                while block := source.read(1 << 20):
+                    digest.update(block)
+                    out.write(block)
+            if digest.hexdigest() != pin["sha256"]:
+                print("error checksum", flush=True)
+                return 5
+            staged = os.path.join(tmp, "SteamLinuxRuntime_4")
+            if subprocess.run(["tar", "-xJf", archive, "-C", tmp, "--no-same-owner"]).returncode or not runtime_ready(staged):
+                print("error unpack", flush=True)
+                return 6
+            if not os.path.lexists(target):
+                os.rename(staged, target)
+            return 0 if runtime_ready(target) else 6
+    except OSError as error:
+        print("error runtime", error, flush=True)
+        return 4
+
+
 def install(release=None):
     # Settings and first login share the same archive and staging paths.
     os.makedirs(CACHE, exist_ok=True)
     with open(os.path.join(CACHE, "install.lock"), "a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        return install_locked(release)
+        code = install_locked(release)
+        if code == 0:
+            code = ensure_runtime(steam_root())
+        if code == 0:
+            print("progress done", flush=True)
+        return code
 
 
 def install_locked(release):
@@ -241,7 +297,7 @@ def install_locked(release):
     tarball = os.path.join(CACHE, pin["file"])
     digest = hashlib.sha512()
     try:
-        local = os.path.join("/usr/share/prism-offline", os.path.basename(pin["file"]))
+        local = os.path.join(OFFLINE, os.path.basename(pin["file"]))
         use_local = os.path.isfile(local) and pin == pinned()
         source = open(local, "rb") if use_local else urllib.request.urlopen(pin["url"], timeout=60)
         with source as response, open(tarball + ".part", "wb") as out:
@@ -298,7 +354,6 @@ def install_locked(release):
         raise
     shutil.rmtree(old, ignore_errors=True)
     os.unlink(tarball)
-    print("progress done", flush=True)
     return 0
 
 
@@ -499,6 +554,9 @@ def apply_later():
 def status():
     root = steam_root()
     pin = pinned()
+    size = pin.get("size", 0)
+    if not root or not runtime_ready(runtime_path(root)):
+        size += pin["runtime"]["size"]
     data = prefs()
     linked = read_json(os.path.join(STATE, "linked.json"), {})
     drives = read_json(os.path.join(CONFIG, "windows-games.json"), {}).get("drives", [])
@@ -510,7 +568,7 @@ def status():
         "steamRunning": steam_running(),
         "installed": installed_version(root) if root else None,
         "pinned": pin["version"],
-        "sizeMB": pin.get("size", 0) // (1024 * 1024),
+        "sizeMB": size // (1024 * 1024),
         "default": data.get("default", True),
         "defaultApplied": (mapping.get("0") or {}).get("name") == TOOL_NAME,
         "hdr": data.get("hdr", "auto"),
@@ -571,7 +629,8 @@ def first_login(system="/etc/wildos", launcher="/usr/bin/steam"):
     root = steam_root() or steam_default()
     os.makedirs(os.path.join(root, "steamapps"), exist_ok=True)
     new_tool = not installed_version(root)
-    if new_tool and install() != 0:
+    # A previous attempt may already have installed GE before the runtime download failed.
+    if install() != 0:
         return 75
     if steam_running():
         if new_tool:
@@ -609,10 +668,10 @@ def main(argv):
         root = steam_root()
         if not root:
             return 0
-        if installed_version(root) and version_key(installed_version(root)) < version_key(pinned()["version"]):
-            install()
-        elif installed_version(root):
-            write_tool_files(root)
+        if installed_version(root):
+            code = install()
+            if code:
+                return code
         sync()
         apply_later()
         return 0

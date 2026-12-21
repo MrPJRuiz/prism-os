@@ -3,5 +3,12 @@
   "file": "GE-Proton11-19-x86_64.tar.gz",
   "url": "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-19/GE-Proton11-19-x86_64.tar.gz",
   "sha512": "b50f3727df97500a25964e17325383498a9aab774851197cb08f78b3c4dd91a05b40b299b33816eb5dfbadabe8bb8ac988a1cd9890c9aef3c5c2eee596e71dc5",
-  "size": 599002993
+  "size": 599002993,
+  "runtime": {
+    "appid": "4183110",
+    "file": "SteamLinuxRuntime_4.tar.xz",
+    "url": "https://repo.steampowered.com/steamrt4/images/4.0.20261110.268882/SteamLinuxRuntime_4.tar.xz",
+    "sha256": "44ac1a893aab6d8b602e08f36e857c1aaae268a7842731683b09db83dc627f24",
+    "size": 175327868
+  }
 }

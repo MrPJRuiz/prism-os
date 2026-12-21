@@ -90,7 +90,7 @@ class Panel(Gtk.Window):
         panel.add(self.note)
         self.rows = []
         for name, image in [("Easy Anti-Cheat fix", "shield"), ("Steam", "steam"),
-                            ("Prism OS Proton", "proton")]:
+                            ("Proton and Steam Linux Runtime 4", "proton")]:
             row = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=3)
             line = Gtk.Box(spacing=12)
             line.add(icon(image, 29))

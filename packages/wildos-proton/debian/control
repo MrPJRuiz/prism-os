@@ -24,6 +24,7 @@ Depends:
  gir1.2-gtk-3.0,
  librsvg2-common,
  xdg-user-dirs,
+ xz-utils,
  power-profiles-daemon,
  ntfs-3g,
  util-linux,

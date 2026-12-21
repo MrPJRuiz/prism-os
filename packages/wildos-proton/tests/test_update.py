@@ -42,6 +42,15 @@ class ProtonUpdate(unittest.TestCase):
             tar.add(home / "wildos-run", arcname="GE-Proton11-20/proton")
         self.release = dict(version="GE-Proton11-20", file=archive.name, url=archive.as_uri(),
                             sha512=hashlib.sha512(archive.read_bytes()).hexdigest())
+        (home / "wildos-run").chmod(0o755)
+        runtime = home / "runtime.tar.xz"
+        with tarfile.open(runtime, "w:xz") as tar:
+            for name in ("run", "pressure-vessel/bin/pressure-vessel-wrap"):
+                tar.add(home / "wildos-run", arcname="SteamLinuxRuntime_4/" + name)
+        self.release["runtime"] = dict(appid="4183110", file=runtime.name, url=runtime.as_uri(),
+                                       sha256=hashlib.sha256(runtime.read_bytes()).hexdigest())
+        self.g.update(pinned=lambda: self.release, OFFLINE=str(home / "offline"))
+        self.runtime = self.root / "steamapps/common/SteamLinuxRuntime_4"
 
     def fresh(self):
         shutil.rmtree(self.root)
@@ -63,6 +72,7 @@ class ProtonUpdate(unittest.TestCase):
         self.assertFalse(shortcut.exists())
         waiting.unlink()
         self.assertEqual(login(), 0)
+        self.assertTrue(self.g["runtime_ready"](self.runtime))
         self.assertEqual(shortcut.read_bytes(), self.entry.read_bytes())
         self.assertTrue(os.access(shortcut, os.X_OK))
         shortcut.unlink()
@@ -74,6 +84,34 @@ class ProtonUpdate(unittest.TestCase):
         self.assertEqual(login(), 0)
         self.assertFalse(self.version.exists())
         self.assertFalse(shortcut.exists())
+
+    def test_runtime_retry_after_ge_and_preserve_steam_copy(self):
+        marker, login = self.fresh()
+        pin = self.release["runtime"]
+        digest = pin["sha256"]
+        pin["sha256"] = "0" * 64
+        self.assertEqual(login(), 75)
+        self.assertTrue(marker.exists() and self.version.exists())
+        self.assertFalse(self.runtime.exists())
+        pin["sha256"] = digest
+        self.release["url"] = "file:///missing-ge"
+        self.assertEqual(login(), 0)
+        self.assertFalse(marker.exists())
+        (self.runtime / "run").write_text("Steam copy")
+        with patch("urllib.request.urlopen", side_effect=AssertionError):
+            self.assertEqual(self.g["install"](), 0)
+        self.assertEqual((self.runtime / "run").read_text(), "Steam copy")
+
+    def test_offline_runtime_without_network(self):
+        marker, login = self.fresh()
+        offline = Path(self.g["OFFLINE"])
+        offline.mkdir()
+        for pin in (self.release, self.release["runtime"]):
+            shutil.copy(Path(self.g["HOME"]) / pin["file"], offline)
+        with patch("urllib.request.urlopen", side_effect=AssertionError):
+            self.assertEqual(login(), 0)
+        self.assertFalse(marker.exists())
+        self.assertTrue(self.g["runtime_ready"](self.runtime))
 
     def test_disabled_and_custom_desktops(self):
         self.lookup.return_value = self.g["HOME"] + "\n"

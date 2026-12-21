@@ -8,6 +8,7 @@ cache=$2
 test ! -e "$dest"
 mkdir -p "$dest"/{repo,nvidia}
 install -m644 "$cache"/GE-Proton*.tar.gz "$dest/"
+install -m644 "$cache/SteamLinuxRuntime_4.tar.xz" "$dest/"
 install -m644 "$cache"/nvidia/{driver.run,open.tar.gz,*.deb} "$dest/nvidia/"
 echo "$3" >"$dest/kernel"
 python3 -I /src/packages/wildos-settings/data/nvidia_channel.py version latest > "$dest/driver-version"

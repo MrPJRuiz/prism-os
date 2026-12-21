@@ -15,8 +15,10 @@ version, base, binary, source = channel["RELEASES"]["latest"]
 target = Path(sys.argv[1])
 (target / "nvidia").mkdir(parents=True, exist_ok=True)
 pin = json.loads((packages / "wildos-proton/data/pinned.json").read_text())
+runtime = pin["runtime"]
 jobs = [
     (pin["file"], pin["url"], pin["sha512"]),
+    (runtime["file"], runtime["url"], runtime["sha256"]),
     ("nvidia/driver.run", f"{base}/NVIDIA-Linux-x86_64-{version}.run", binary),
     ("nvidia/open.tar.gz", f"https://codeload.github.com/NVIDIA/open-gpu-kernel-modules/tar.gz/refs/tags/{version}", source),
 ]

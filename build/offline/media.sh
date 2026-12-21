@@ -40,6 +40,11 @@ prepare)
     roots=(root)
     if [[ $edition == offline ]]; then
         base=extra/usr/share/prism-offline
+        (cd "$base"; python3 -c 'import hashlib,json
+pin=json.load(open("/src/packages/wildos-proton/data/pinned.json"))["runtime"]
+with open(pin["file"],"rb") as f:
+    if hashlib.file_digest(f,"sha256").hexdigest()!=pin["sha256"]:
+        raise SystemExit("Incorrect Steam Linux Runtime archive")')
         test -s "$base/repo/InRelease"
         test -f "root/boot/vmlinuz-$(cat "$base/kernel")"
         sqv --keyring root/usr/share/keyrings/prism-archive.asc --cleartext --output "$dir/verified" "$base/repo/InRelease"

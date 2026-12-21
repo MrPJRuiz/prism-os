@@ -3,6 +3,9 @@
 Use fresh staging directories for every release. Both editions use the same
 tested amd64 root, kernel, installer, firmware and boot files. Only Offline
 carries the local repository and pinned compatibility tools.
+The payload includes Valve's Steam Linux Runtime 4 archive alongside GE-Proton.
+Refresh both from the same checkout. Media preparation verifies the runtime
+checksum before packaging, and first login checks it again before extraction.
 
 1. Mount the checkout at /src. In a disposable Debian 13 container with
    network access, copy the staged root's var/lib/dpkg/status to /tmp/status,
