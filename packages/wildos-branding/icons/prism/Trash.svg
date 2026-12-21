@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+<title>Trash</title>
+<defs>
+<linearGradient id="paper" x1="0.25" y1="0" x2="0.65" y2="1">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.5" stop-color="#f3f9ff"/>
+<stop offset="1" stop-color="#c3def7"/>
+</linearGradient>
+<linearGradient id="steel" x1="0.25" y1="0" x2="0.65" y2="1">
+<stop offset="0" stop-color="#d6e5f5"/>
+<stop offset="0.5" stop-color="#9aafc9"/>
+<stop offset="1" stop-color="#667e9e"/>
+</linearGradient>
+</defs>
+<path d="M10 14H54L49 53Q48 58 43 58H21Q16 58 15 53Z" fill="url(#paper)" opacity="1"/>
+<path d="M10 14H54L53 22H11Z" fill="#a1bad5" opacity="1"/>
+<path d="M24 12V9Q24 6 27 6H37Q40 6 40 9V12" fill="none" stroke="url(#steel)" stroke-width="4"/>
+<rect x="6" y="11" width="52" height="7" rx="3.5" fill="url(#steel)"/>
+<path d="M32 28L42 45H22Z" fill="none" stroke="#268fe4" stroke-width="3.6"/>
+<path d="M32 45H38" fill="none" stroke="#14badf" stroke-width="3.6"/>
+</svg>

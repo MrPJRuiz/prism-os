@@ -1,3 +1,9 @@
+wildos-branding (0.1.266+prism5) trixie; urgency=medium
+
+  * Use Prism desktop, application and folder icons in both default themes.
+
+ -- Prism OS <updates@sysvoid.com>  Mon, 21 Dec 2026 10:52:00 +0000
+
 wildos-branding (0.1.266+prism4) trixie; urgency=medium
 
   * Show the Sysvoid boot greeting and carry the active tracing policy into dracut.

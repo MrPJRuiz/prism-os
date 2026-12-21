@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+<title>Settings</title>
+<defs>
+<linearGradient id="blue" x1="0.25" y1="0" x2="0.65" y2="1">
+<stop offset="0" stop-color="#71ddff"/>
+<stop offset="0.5" stop-color="#249ff7"/>
+<stop offset="1" stop-color="#0861dc"/>
+</linearGradient>
+<linearGradient id="navy" x1="0.25" y1="0" x2="0.65" y2="1">
+<stop offset="0" stop-color="#305889"/>
+<stop offset="0.5" stop-color="#1d3760"/>
+<stop offset="1" stop-color="#101c35"/>
+</linearGradient>
+<linearGradient id="paper" x1="0.25" y1="0" x2="0.65" y2="1">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.5" stop-color="#f3f9ff"/>
+<stop offset="1" stop-color="#c3def7"/>
+</linearGradient>
+<linearGradient id="steel" x1="0.25" y1="0" x2="0.65" y2="1">
+<stop offset="0" stop-color="#d6e5f5"/>
+<stop offset="0.5" stop-color="#9aafc9"/>
+<stop offset="1" stop-color="#667e9e"/>
+</linearGradient>
+</defs>
+<path d="M52.33 23.58 53.35 26.68 58.67 27.78 58.67 36.22 53.35 37.32 52.33 40.42 50.86 43.33 53.84 47.87 47.87 53.84 43.33 50.86 40.42 52.33 37.32 53.35 36.22 58.67 27.78 58.67 26.68 53.35 23.58 52.33 20.67 50.86 16.13 53.84 10.16 47.87 13.14 43.33 11.67 40.42 10.65 37.32 5.33 36.22 5.33 27.78 10.65 26.68 11.67 23.58 13.14 20.67 10.16 16.13 16.13 10.16 20.67 13.14 23.58 11.67 26.68 10.65 27.78 5.33 36.22 5.33 37.32 10.65 40.42 11.67 43.33 13.14 47.87 10.16 53.84 16.13 50.86 20.67Z" fill="url(#steel)" opacity="1"/>
+<path d="M52.33 23.58 53.35 26.68 58.67 27.78 58.67 36.22 53.35 37.32 52.33 40.42 50.86 43.33 53.84 47.87 47.87 53.84 43.33 50.86 40.42 52.33 37.32 53.35 36.22 58.67 27.78 58.67 26.68 53.35 23.58 52.33 20.67 50.86 16.13 53.84 10.16 47.87 13.14 43.33 11.67 40.42 10.65 37.32 5.33 36.22 5.33 27.78 10.65 26.68 11.67 23.58 13.14 20.67 10.16 16.13 16.13 10.16 20.67 13.14 23.58 11.67 26.68 10.65 27.78 5.33 36.22 5.33 37.32 10.65 40.42 11.67 43.33 13.14 47.87 10.16 53.84 16.13 50.86 20.67Z" fill="none" stroke="url(#steel)" stroke-width="2.4"/>
+<circle cx="32" cy="32" r="16" fill="url(#navy)"/>
+<circle cx="32" cy="32" r="13" fill="url(#paper)"/>
+<circle cx="32" cy="32" r="10" fill="url(#blue)"/>
+</svg>

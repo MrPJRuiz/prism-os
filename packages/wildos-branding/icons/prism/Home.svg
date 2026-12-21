@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+<title>Home</title>
+<defs>
+<linearGradient id="blue" x1="0.25" y1="0" x2="0.65" y2="1">
+<stop offset="0" stop-color="#71ddff"/>
+<stop offset="0.5" stop-color="#249ff7"/>
+<stop offset="1" stop-color="#0861dc"/>
+</linearGradient>
+<linearGradient id="royal" x1="0.25" y1="0" x2="0.65" y2="1">
+<stop offset="0" stop-color="#4c96ff"/>
+<stop offset="0.5" stop-color="#335def"/>
+<stop offset="1" stop-color="#2127ab"/>
+</linearGradient>
+<linearGradient id="paper" x1="0.25" y1="0" x2="0.65" y2="1">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.5" stop-color="#f3f9ff"/>
+<stop offset="1" stop-color="#c3def7"/>
+</linearGradient>
+</defs>
+<path d="M11 29L32 11 53 29V51Q53 57 47 57H17Q11 57 11 51Z" fill="url(#blue)" opacity="1"/>
+<path d="M11 29L32 12 53 29V37L32 20 11 37Z" fill="#063ba4" opacity="0.35"/>
+<rect x="42" y="10" width="7" height="14" rx="2" fill="url(#royal)"/>
+<path d="M7 30L29 11Q32 8 35 11L57 30" fill="none" stroke="url(#royal)" stroke-width="8"/>
+<path d="M25 57V40Q25 36 29 36H35Q39 36 39 40V57Z" fill="url(#paper)" opacity="1"/>
+<circle cx="35" cy="47" r="1.4" fill="#328be5"/>
+</svg>

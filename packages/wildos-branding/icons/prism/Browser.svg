@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+<title>Browser</title>
+<defs>
+<linearGradient id="blue" x1="0.25" y1="0" x2="0.65" y2="1">
+<stop offset="0" stop-color="#71ddff"/>
+<stop offset="0.5" stop-color="#249ff7"/>
+<stop offset="1" stop-color="#0861dc"/>
+</linearGradient>
+<linearGradient id="royal" x1="0.25" y1="0" x2="0.65" y2="1">
+<stop offset="0" stop-color="#4c96ff"/>
+<stop offset="0.5" stop-color="#335def"/>
+<stop offset="1" stop-color="#2127ab"/>
+</linearGradient>
+<linearGradient id="paper" x1="0.25" y1="0" x2="0.65" y2="1">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset="0.5" stop-color="#f3f9ff"/>
+<stop offset="1" stop-color="#c3def7"/>
+</linearGradient>
+<linearGradient id="mint" x1="0.25" y1="0" x2="0.65" y2="1">
+<stop offset="0" stop-color="#69f1c2"/>
+<stop offset="0.5" stop-color="#13cdbd"/>
+<stop offset="1" stop-color="#0085ae"/>
+</linearGradient>
+</defs>
+<circle cx="32" cy="32" r="27" fill="url(#blue)"/>
+<path d="M5 33C7 10 35 3 48 19C31 11 10 37 33 51C47 58 57 42 58 39C51 68 4 65 5 33" fill="url(#royal)" opacity="1"/>
+<path d="M5 33C7 20 18 15 30 18C46 21 47 39 32 41C53 50 65 32 55 18C41 -4 8 4 5 33" fill="url(#mint)" opacity="1"/>
+<circle cx="32" cy="32" r="10" fill="url(#paper)"/>
+</svg>

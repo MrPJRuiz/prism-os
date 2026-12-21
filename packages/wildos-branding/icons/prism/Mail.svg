@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+<title>Mail</title>
+<defs>
+<linearGradient id="blue" x1="0.25" y1="0" x2="0.65" y2="1">
+<stop offset="0" stop-color="#71ddff"/>
+<stop offset="0.5" stop-color="#249ff7"/>
+<stop offset="1" stop-color="#0861dc"/>
+</linearGradient>
+<linearGradient id="royal" x1="0.25" y1="0" x2="0.65" y2="1">
+<stop offset="0" stop-color="#4c96ff"/>
+<stop offset="0.5" stop-color="#335def"/>
+<stop offset="1" stop-color="#2127ab"/>
+</linearGradient>
+<linearGradient id="ice" x1="0.25" y1="0" x2="0.65" y2="1">
+<stop offset="0" stop-color="#e5f6ff"/>
+<stop offset="0.5" stop-color="#a5d8ff"/>
+<stop offset="1" stop-color="#529af6"/>
+</linearGradient>
+</defs>
+<rect x="4" y="11" width="56" height="42" rx="6" fill="url(#royal)"/>
+<path d="M4 17L32 34 60 17V47Q60 53 54 53H10Q4 53 4 47Z" fill="url(#blue)" opacity="1"/>
+<path d="M5 50L31 30 59 50Q58 53 54 53H10Q6 53 5 50" fill="url(#royal)" opacity="1"/>
+<path d="M4 17Q4 11 10 11H54Q60 11 60 17L36 35Q32 38 28 35Z" fill="url(#ice)" opacity="1"/>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+<title>Updates</title>
+<defs>
+<linearGradient id="blue" x1="0.25" y1="0" x2="0.65" y2="1">
+<stop offset="0" stop-color="#71ddff"/>
+<stop offset="0.5" stop-color="#249ff7"/>
+<stop offset="1" stop-color="#0861dc"/>
+</linearGradient>
+<linearGradient id="mint" x1="0.25" y1="0" x2="0.65" y2="1">
+<stop offset="0" stop-color="#69f1c2"/>
+<stop offset="0.5" stop-color="#13cdbd"/>
+<stop offset="1" stop-color="#0085ae"/>
+</linearGradient>
+</defs>
+<path d="M11 28A22 22 0 0 1 51 20" fill="none" stroke="url(#blue)" stroke-width="8"/>
+<path d="M54 10Q56 8 56 12V27Q56 30 53 30H38Q34 30 37 27Z" fill="url(#blue)" opacity="1"/>
+<path d="M53 36A22 22 0 0 1 13 44" fill="none" stroke="url(#mint)" stroke-width="8"/>
+<path d="M10 54Q8 56 8 52V37Q8 34 11 34H26Q30 34 27 37Z" fill="url(#mint)" opacity="1"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+<title>Prism</title>
+<defs>
+<linearGradient id="blue" x1="0.25" y1="0" x2="0.65" y2="1">
+<stop offset="0" stop-color="#71ddff"/>
+<stop offset="0.5" stop-color="#249ff7"/>
+<stop offset="1" stop-color="#0861dc"/>
+</linearGradient>
+<linearGradient id="plum" x1="0.25" y1="0" x2="0.65" y2="1">
+<stop offset="0" stop-color="#d397ff"/>
+<stop offset="0.5" stop-color="#9b54ef"/>
+<stop offset="1" stop-color="#5524c6"/>
+</linearGradient>
+<linearGradient id="mint" x1="0.25" y1="0" x2="0.65" y2="1">
+<stop offset="0" stop-color="#69f1c2"/>
+<stop offset="0.5" stop-color="#13cdbd"/>
+<stop offset="1" stop-color="#0085ae"/>
+</linearGradient>
+</defs>
+<path d="M27 9Q32 1 37 9L58 46Q61 52 55 55H44L25 19Z" fill="url(#plum)" opacity="1"/>
+<path d="M8 55Q1 55 5 47L27 9Q31 2 36 8L40 15Q35 11 32 19L12 55Z" fill="url(#blue)" opacity="1"/>
+<path d="M5 47Q4 43 14 43H47Q54 43 57 48Q60 55 54 55H11Q2 55 5 47" fill="url(#mint)" opacity="1"/>
+</svg>

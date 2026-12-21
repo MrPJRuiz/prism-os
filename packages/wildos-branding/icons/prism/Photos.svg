@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+<title>Photos</title>
+<defs>
+<linearGradient id="blue" x1="0.25" y1="0" x2="0.65" y2="1">
+<stop offset="0" stop-color="#71ddff"/>
+<stop offset="0.5" stop-color="#249ff7"/>
+<stop offset="1" stop-color="#0861dc"/>
+</linearGradient>
+<linearGradient id="royal" x1="0.25" y1="0" x2="0.65" y2="1">
+<stop offset="0" stop-color="#4c96ff"/>
+<stop offset="0.5" stop-color="#335def"/>
+<stop offset="1" stop-color="#2127ab"/>
+</linearGradient>
+<linearGradient id="mint" x1="0.25" y1="0" x2="0.65" y2="1">
+<stop offset="0" stop-color="#69f1c2"/>
+<stop offset="0.5" stop-color="#13cdbd"/>
+<stop offset="1" stop-color="#0085ae"/>
+</linearGradient>
+</defs>
+<rect x="5" y="9" width="54" height="46" rx="7" fill="url(#blue)"/>
+<circle cx="43" cy="22" r="7" fill="#ffe57a"/>
+<path d="M5 42L21 26Q24 23 27 26L53 55H12Q5 55 5 48Z" fill="url(#mint)" opacity="1"/>
+<path d="M19 55L40 34Q43 31 46 34L59 46V48Q59 55 52 55Z" fill="url(#royal)" opacity="1"/>
+</svg>

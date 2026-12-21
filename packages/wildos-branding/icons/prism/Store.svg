@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+<title>Store</title>
+<defs>
+<linearGradient id="blue" x1="0.25" y1="0" x2="0.65" y2="1">
+<stop offset="0" stop-color="#71ddff"/>
+<stop offset="0.5" stop-color="#249ff7"/>
+<stop offset="1" stop-color="#0861dc"/>
+</linearGradient>
+<linearGradient id="navy" x1="0.25" y1="0" x2="0.65" y2="1">
+<stop offset="0" stop-color="#305889"/>
+<stop offset="0.5" stop-color="#1d3760"/>
+<stop offset="1" stop-color="#101c35"/>
+</linearGradient>
+<linearGradient id="pr" x1="0.25" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#10e5e2"/>
+<stop offset="0.5" stop-color="#4f83ff"/>
+<stop offset="1" stop-color="#a667f9"/>
+</linearGradient>
+</defs>
+<path d="M21 23V16A11 11 0 1 1 43 16V23" fill="none" stroke="url(#navy)" stroke-width="4"/>
+<path d="M11 22Q11 18 16 18H48Q53 18 53 22L56 51Q56 57 50 57H14Q8 57 8 51Z" fill="url(#blue)" opacity="1"/>
+<path d="M21 23V16A11 11 0 1 1 43 16V23" fill="none" stroke="#a1e9ff" stroke-width="2.4"/>
+<path d="M32 27L44 47H20Z" fill="#fff" opacity="1"/>
+<path d="M32 36L38 47H26Z" fill="url(#pr)" opacity="1"/>
+</svg>

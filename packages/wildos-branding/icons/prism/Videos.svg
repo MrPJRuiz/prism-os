@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+<title>Videos</title>
+<defs>
+<linearGradient id="navy" x1="0.25" y1="0" x2="0.65" y2="1">
+<stop offset="0" stop-color="#305889"/>
+<stop offset="0.5" stop-color="#1d3760"/>
+<stop offset="1" stop-color="#101c35"/>
+</linearGradient>
+<linearGradient id="plum" x1="0.25" y1="0" x2="0.65" y2="1">
+<stop offset="0" stop-color="#d397ff"/>
+<stop offset="0.5" stop-color="#9b54ef"/>
+<stop offset="1" stop-color="#5524c6"/>
+</linearGradient>
+</defs>
+<rect x="5" y="10" width="54" height="44" rx="7" fill="url(#plum)"/>
+<path d="M5 20V17Q5 10 12 10H52Q59 10 59 17V20Z" fill="url(#navy)" opacity="1"/>
+<path d="M12 20L18 10H25L19 20ZM28 20L34 10H41L35 20ZM44 20L50 10H55L56 11 51 20Z" fill="#b2c6e1" opacity="1"/>
+<path d="M26 28Q26 25 29 27L43 35Q46 37 43 39L29 47Q26 49 26 46Z" fill="#fff" opacity="1"/>
+</svg>
