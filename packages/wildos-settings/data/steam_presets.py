@@ -172,7 +172,7 @@ def running():
     return False
 
 
-GAME_BUSY = "A game is running or starting. Close it and apply the preset again."
+GAME_BUSY = "A game is running or starting. Close it and try again."
 UNKNOWN = "Prism could not verify that Steam is idle. Exit Steam yourself and try again."
 
 
@@ -275,19 +275,19 @@ def launch(argv):
                             stderr=subprocess.DEVNULL, start_new_session=True)
 
 
-def apply_idle(kind, root, selected, options):
+def change_idle(kind, root, selected, action, options):
     # Serialize requests even when a user leaves and reopens the page.
     lock = os.open(root, os.O_RDONLY | os.O_DIRECTORY)
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        return restart_for_preset(kind, root, selected, options)
+        return restart_for_preset(kind, root, selected, action, options)
     finally:
         os.close(lock)
 
 
-def restart_for_preset(kind, root, selected, options):
+def restart_for_preset(kind, root, selected, action, options):
+    change(*selected, action, options, preview=True)
     command = launcher(kind)
-    change(*selected, "apply", options, preview=True)
     pid = idle_client(root)
     time.sleep(0.35)
     if idle_client(root) != pid:
@@ -296,15 +296,16 @@ def restart_for_preset(kind, root, selected, options):
     deadline = time.monotonic() + 35
     while running() or shutdown.poll() is None:
         if time.monotonic() >= deadline:
-            raise ValueError("Steam did not finish exiting. No preset was applied. Check Steam and try again.")
+            raise ValueError("Steam did not finish exiting. Launch options were left unchanged. Check Steam and try again.")
         time.sleep(0.4)
     # Steam rewrites localconfig during shutdown. Read it again after exit,
     # even if preflight already checked the options.
     try:
-        change(*selected, "apply", options)
-        message = "Preset applied."
+        change(*selected, action, options)
+        message = "Original launch options restored." if action == "restore" else "Preset applied."
     except (OSError, ValueError, TypeError, KeyError):
-        message = "Preset not applied. Check your Steam launch options."
+        message = ("Original launch options could not be restored." if action == "restore"
+                   else "Preset not applied.") + " Check your Steam launch options."
     if not running():
         try:
             launch(command)
@@ -370,7 +371,7 @@ def change(config, app, backup, action, options, preview=False):
             raise ValueError("No saved launch options for this game.")
         new = original if action == "restore" else merge(options, original)
         if preview:
-            if current == new:
+            if current == new and action == "apply":
                 raise ValueError("This preset is already applied.")
             return
         if new != current:
@@ -401,8 +402,6 @@ def change(config, app, backup, action, options, preview=False):
 def main(action="", target="", options=""):
     directory = Path(os.getenv("XDG_STATE_HOME") or Path.home() / ".local/state") / "prism/steam-presets"
     result = dict(accounts=[], running=running())
-    if action == "restore" and result["running"]:
-        return dict(result, waiting=True, message="Exit Steam to finish. Keep this page open.")
     selected = None
     for kind, root in roots():
         titles = games(root)
@@ -424,8 +423,8 @@ def main(action="", target="", options=""):
         try:
             if action not in ("apply", "restore") or not selected:
                 raise ValueError("The selected game or account is no longer available.")
-            if action == "apply" and result["running"]:
-                result["message"] = apply_idle(*client, selected, options)
+            if result["running"]:
+                result["message"] = change_idle(*client, selected, action, options)
                 result["running"] = running()
             else:
                 change(*selected, action, options)

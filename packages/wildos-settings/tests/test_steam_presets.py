@@ -60,13 +60,53 @@ class SteamPresetsTest(unittest.TestCase):
         steam.main("restore", self.key)
         self.assertIsNone(steam.location(self.path.read_text(), "123")[2])
 
-    def test_running_or_removed(self):
+    @patch.object(steam, "launch")
+    def test_no_restart_for_missing_backup_or_game(self, launch):
         self.running.return_value = True
-        self.assertTrue(steam.main("restore", self.key)["waiting"])
-        self.running.return_value = False
+        self.assertIn("No saved", steam.main("restore", self.key)["message"])
         (self.library / "appmanifest_123.acf").unlink()
         steam.main("apply", self.key, self.flags)
+        launch.assert_not_called()
         self.assertEqual(self.path.read_bytes(), self.text.encode())
+
+    @patch.object(steam, "launcher", return_value=["steam"])
+    @patch.object(steam.time, "sleep")
+    @patch.object(steam, "launch")
+    def test_restore_refuses_game_or_unknown_status(self, launch, sleep, launcher):
+        steam.main("apply", self.key, self.flags)
+        before = self.path.read_bytes()
+        self.running.return_value = True
+        for reason in (steam.GAME_BUSY, steam.UNKNOWN):
+            with patch.object(steam, "idle_client", side_effect=ValueError(reason)):
+                result = steam.main("restore", self.key)
+            self.assertEqual(result["message"], reason)
+            self.assertTrue(result["accounts"][0]["games"][0]["applied"])
+            self.assertEqual(self.path.read_bytes(), before)
+        launch.assert_not_called()
+
+    @patch.object(steam, "launcher", return_value=["steam"])
+    @patch.object(steam, "idle_client", return_value="42")
+    @patch.object(steam.time, "sleep")
+    def test_restore_restarts_after_restoring_original(self, sleep, client, launcher):
+        steam.main("apply", self.key, self.flags)
+        self.running.return_value = True
+        commands = []
+
+        def start(args):
+            commands.append(args)
+            if "-shutdown" in args:
+                self.assertIn("FRAME_RATE", self.path.read_text())
+                self.running.return_value = False
+            else:
+                self.assertEqual(self.path.read_bytes(), self.text.encode())
+                self.running.return_value = True
+            return unittest.mock.Mock(poll=lambda: 0)
+
+        with patch.object(steam, "launch", side_effect=start):
+            result = steam.main("restore", self.key)
+        self.assertEqual(commands, [["steam", "-shutdown"], ["steam"]])
+        self.assertIn("restored", result["message"])
+        self.assertFalse(result["accounts"][0]["games"][0]["applied"])
 
     def test_game_signals(self):
         for name, argv, group, environment in [

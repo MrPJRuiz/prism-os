@@ -30,9 +30,9 @@ void HardwareTools::run(const QString &area, const QString &action, const QStrin
     m_busy = true;
     m_message.clear();
     Q_EMIT changed();
-    // An Apply transaction must finish reopening Steam even when the page
+    // Apply and Restore must finish reopening Steam even when the page
     // is destroyed. Never tie the Steam client's lifetime to the page.
-    const bool transaction = area == "steam" && action == "apply";
+    const bool transaction = area == "steam" && (action == "apply" || action == "restore");
     auto *process = new QProcess(transaction ? nullptr : this);
     if (transaction) {
         connect(process, &QProcess::finished, process, &QObject::deleteLater);
@@ -51,16 +51,10 @@ void HardwareTools::run(const QString &area, const QString &action, const QStrin
         process->deleteLater();
         m_busy = false;
         if (code || status != QProcess::NormalExit || !result.isObject()) {
-            m_data.remove("waiting");
             m_message = tr("The hardware service did not respond. Try refreshing.");
         } else {
-            const auto response = result.toVariant().toMap();
-            if (response.value("waiting").toBool()) {
-                m_data.insert("waiting", true);
-            } else {
-                m_data = response;
-            }
-            m_message = response.value("message").toString();
+            m_data = result.toVariant().toMap();
+            m_message = m_data.value("message").toString();
         }
         Q_EMIT changed();
     });

@@ -17,7 +17,6 @@ UI.Card {
     property string accountId: ""
     property string gameId: ""
     property string pending: ""
-    property string pendingOptions: ""
     readonly property var accounts: steam.data.accounts || []
     readonly property var account: accounts.find(a => a.value === accountId) || (accounts.length === 1 && !accountId ? accounts[0] : null)
     readonly property var games: account ? account.games : []
@@ -31,7 +30,7 @@ UI.Card {
     HardwareTools {
         id: steam
         onChanged: {
-            if (!busy && !data.waiting)
+            if (!busy)
                 profile.pending = "";
         }
     }
@@ -53,14 +52,8 @@ UI.Card {
         }
     }
     function submit(action) {
-        pendingOptions = options;
         pending = action;
-        steam.run("steam", pending, gameId, pendingOptions);
-    }
-    Timer {
-        running: profile.visible && !!profile.pending && !!steam.data.waiting && !steam.busy
-        interval: 3000
-        onTriggered: steam.run("steam", profile.pending, profile.gameId, profile.pendingOptions)
+        steam.run("steam", action, gameId, action === "apply" ? options : "");
     }
     readonly property string options: {
         const flags = [];
@@ -221,22 +214,13 @@ UI.Card {
         }
         UI.SettingRow {
             visible: !!profile.selected || !!steam.message || !!profile.pending
-            title: profile.pending === "apply" ? qsTr("Applying preset…") : profile.pending ? qsTr("Waiting for Steam") : qsTr("Apply to game")
-            description: steam.message || (profile.pending === "apply"
+            title: profile.pending === "apply" ? qsTr("Applying preset…") : profile.pending ? qsTr("Restoring launch options…") : qsTr("Game launch options")
+            description: steam.message || (profile.pending
                 ? qsTr("Checking game activity and updating Steam. This can take up to a minute.")
-                : qsTr("Apply restarts Steam if it’s open and idle. If a game is running, close it first."))
+                : qsTr("Apply and Restore restart Steam only if it’s open and idle. Close any running games first."))
             Row {
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: 6
-                UI.Button {
-                    text: qsTr("Cancel")
-                    visible: profile.pending === "restore"
-                    enabled: !steam.busy
-                    onClicked: {
-                        profile.pending = "";
-                        steam.run("steam");
-                    }
-                }
                 UI.Button {
                     text: qsTr("Restore")
                     visible: !!profile.selected && profile.selected.applied && !profile.pending
