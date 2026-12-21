@@ -12,6 +12,14 @@ case ${4:?prepare or pack} in
 prepare)
     test ! -e "$dir"
     test ! -e root/usr/share/prism-offline
+    # Incremental staging must preserve the Plasma 6.8 changes in shell.patch.
+    tasks=root/opt/prism68/share/plasma/plasmoids/org.wildos.tasks/contents/ui
+    test -s root/opt/prism68/lib/qt6/qml/Prism/Tasks/libprismtasks.so
+    grep -qx 'import Prism.Tasks as TaskManagerApplet' "$tasks/main.qml" || {
+        echo 'Missing Prism.Tasks shell patch in the staged taskbar' >&2
+        exit 1
+    }
+    grep -q 'createComponent("Prism.Tasks", "SmartLauncherItem")' "$tasks/Task.qml"
     # An explicit ld.so --list bypasses the interpreter used by Start.
     for app in wildos-settings wildos-welcome; do
         exe="root/opt/prism68/bin/$app"
