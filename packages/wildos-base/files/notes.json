@@ -1,6 +1,17 @@
 {
   "builds": [
     {
+      "build": 1672,
+      "date": "2026-12-21T10:58:07Z",
+      "source": "d4938b94fade800a1b784d3b5ab180766dd6492e",
+      "items": [
+        {
+          "category": "improved",
+          "text": "Prism now uses 16 new icons across the desktop, Start menu and Files in both light and dark themes."
+        }
+      ]
+    },
+    {
       "build": 1671,
       "date": "2026-12-21T03:53:52Z",
       "source": "5f6a4b2c0bdffa4866a5c1343ede06ee598127ed",
