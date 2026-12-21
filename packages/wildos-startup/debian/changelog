@@ -1,3 +1,10 @@
+wildos-startup (0.1.5) trixie; urgency=medium
+
+  * On a PC without UEFI, the start-up menu finds Windows again on kernels
+    that have only the newer NTFS driver.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 21 Dec 2026 10:37:41 +0000
+
 wildos-startup (0.1.4) trixie; urgency=medium
 
   * The start-up manager's countdown holds at its full length until a

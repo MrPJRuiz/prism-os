@@ -40,3 +40,5 @@ files/guest/skel/.config usr/share/wildos/guest-skel/
 files/systemd-conf/50-wildos-mount-rate.conf usr/lib/systemd/system.conf.d/
 files/systemd-conf/50-wildos-app-stop.conf usr/lib/systemd/user.conf.d/
 files/performance/wildos-memory-mode.conf usr/lib/tmpfiles.d/
+files/ntfs/mount.ntfs3 usr/sbin/
+files/udisks/mount_options.conf etc/udisks2/

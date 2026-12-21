@@ -289,7 +289,10 @@ int sm_scan(const struct sm_host *host, struct sm_target *out, int max)
         if (!mounted_at(p->name, root, sizeof root)) {
             char dev[64];
             snprintf(dev, sizeof dev, "/dev/%s", p->name);
-            if (mount(dev, MNT, fat ? "vfat" : "ntfs3", MS_RDONLY | MS_NOEXEC | MS_NOSUID, NULL))
+            /* Newer kernels have no ntfs3, only their own driver called ntfs. */
+            unsigned long flags = MS_RDONLY | MS_NOEXEC | MS_NOSUID;
+            if (mount(dev, MNT, fat ? "vfat" : "ntfs3", flags, NULL)
+                && (fat || mount(dev, MNT, "ntfs", flags, NULL)))
                 continue;
             snprintf(root, sizeof root, MNT);
             mine = true;

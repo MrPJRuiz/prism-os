@@ -17,6 +17,9 @@ Depends:
 # trixie dropped login from the essential set, so the image build no longer
 # brings it in, and without it the text consoles can never sign anyone in.
  login,
+# mount.ntfs3 hands hibernated Windows drives to it, and asks it whether a
+# drive is hibernated.
+ ntfs-3g,
  polkitd,
  locales,
  systemd-zram-generator,

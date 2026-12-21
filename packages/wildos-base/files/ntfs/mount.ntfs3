@@ -1,0 +1,126 @@
+#!/bin/sh
+# mount(8) helper for "-t ntfs3", which guides and fstab lines from other
+# systems use. Files doesn't come here: udisks is set to ntfs-3g in
+# /etc/udisks2/mount_options.conf.
+#
+# Debian's 7.x kernels no longer build ntfs3; they ship the newer read-write
+# kernel driver, registered as "ntfs", so "-t ntfs3" said "unknown filesystem
+# type" (#398). This mounts with ntfs3 when a kernel has it, otherwise with
+# the kernel's ntfs driver, and hands the drive to ntfs-3g when Windows left
+# it hibernated (Fast Startup) or not shut down cleanly, or when the kernel
+# refuses it. The kernel driver would write to a hibernated drive and lose
+# what Windows had open; ntfs-3g opens such a drive read-only instead.
+#
+# Called by mount(8) as: mount.ntfs3 SOURCE TARGET [-sfnv] [-N NS] [-o OPTS]
+
+: "${PATH:=/usr/sbin:/usr/bin:/sbin:/bin}"
+
+if [ $# -lt 2 ]; then
+    echo "usage: mount.ntfs3 source target [-sfnv] [-N namespace] [-o options]" >&2
+    exit 1
+fi
+dev=$1
+dir=$2
+shift 2
+
+opts=
+fake=
+verbose=
+ns=
+while [ $# -gt 0 ]; do
+    case $1 in
+        -o) opts=$2; shift ;;
+        -N) ns=$2; shift ;;
+        -t) shift ;;
+        -*)
+            case $1 in *f*) fake=1 ;; esac
+            case $1 in *v*) verbose=1 ;; esac
+            ;;
+    esac
+    shift
+done
+
+say() {
+    [ -n "$verbose" ] && echo "mount.ntfs3: $*" >&2
+    return 0
+}
+
+append() {
+    eval "$1=\"\${$1:+\$$1,}\$2\""
+}
+
+# Options are sorted for each driver. Ones only the kernel drivers know are
+# kept from ntfs-3g, which has its own names for some of them; ntfs3's "no"
+# forms of the defaults are dropped for the ntfs driver, which rejects them.
+# Options neither list knows go to every driver: a wrong one makes the
+# kernel refuse, and ntfs-3g then gets its turn (big_writes, say).
+common=
+own=
+kernel=
+fuse=
+readonly=
+for o in $(printf '%s' "$opts" | tr ',' ' '); do
+    case $o in
+        # mount(8) writes these to utab itself once this helper succeeds.
+        uhelper=*|x-*|comment=*|nofail|auto|noauto|defaults|_netdev|user|users|owner|group|user=*) continue ;;
+        windows_names) continue ;;
+        ro) readonly=1; append common "$o"; continue ;;
+        rw|noatime|atime|relatime|norelatime|strictatime|nostrictatime|nodiratime|diratime|lazytime|nolazytime|nodev|dev|nosuid|suid|noexec|exec|sync|async|dirsync|silent|loud|nosymfollow|symfollow)
+            append common "$o"; continue ;;
+        uid=*|gid=*|umask=*|dmask=*|fmask=*) append common "$o"; continue ;;
+    esac
+    append own "$o"
+    case $o in
+        hide_dot_files) append kernel "$o"; append fuse "$o" ;;
+        showmeta) append kernel "$o"; append fuse show_sys_files ;;
+        nohidden|sys_immutable|discard|sparse|acl|nocase|iocharset=*|nls=*|errors=*|show_sys_files|case_sensitive|disable_sparse|native_symlink=*|symlink=*|mft_zone_multiplier=*|preallocated_size=*)
+            append kernel "$o" ;;
+        hidden|noshowmeta|nosys_immutable|nodiscard|nosparse|noacl|prealloc|noprealloc|nohide_dot_files|case|force) ;;
+        *) append kernel "$o"; append fuse "$o" ;;
+    esac
+done
+# A name Windows can't hold (a colon, a question mark, a trailing dot) makes
+# Windows' tools report the drive damaged, and the kernel's ntfs driver can't
+# sort it into a folder's index and marks the whole drive as needing a check.
+# All three drivers refuse such names with this, as Windows does.
+append common windows_names
+
+[ -n "$fake" ] && exit 0
+
+run_mount() {
+    if [ -n "$ns" ]; then
+        mount -i -n -N "$ns" -t "$1" -o "$2" "$dev" "$dir"
+    else
+        mount -i -n -t "$1" -o "$2" "$dev" "$dir"
+    fi
+}
+
+ntfs_3g() {
+    say "using ntfs-3g ($1)"
+    if [ -n "$ns" ]; then
+        # mount -N takes a process ID or a namespace file.
+        case $ns in *[!0-9]*) file=$ns ;; *) file=/proc/$ns/ns/mnt ;; esac
+        nsenter --mount="$file" ntfs-3g "$dev" "$dir" -o "$common${fuse:+,$fuse}"
+    else
+        ntfs-3g "$dev" "$dir" -o "$common${fuse:+,$fuse}"
+    fi
+}
+
+# 14 is hibernated (Fast Startup), 15 not shut down cleanly. A read-only
+# mount writes nothing, so the kernel can have those too.
+if [ -z "$readonly" ]; then
+    ntfs-3g.probe --readwrite "$dev" >/dev/null 2>&1
+    case $? in
+        14) ntfs_3g "Windows is hibernated"; exit ;;
+        15) ntfs_3g "the drive wasn't shut down cleanly"; exit ;;
+    esac
+fi
+
+if modprobe -q ntfs3 2>/dev/null; then
+    say "using the kernel's ntfs3 driver"
+    run_mount ntfs3 "$common${own:+,$own}" && exit 0
+else
+    say "using the kernel's ntfs driver"
+    run_mount ntfs "$common${kernel:+,$kernel}" && exit 0
+fi
+ntfs_3g "the kernel driver refused the drive"

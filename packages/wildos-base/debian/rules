@@ -14,3 +14,9 @@ execute_after_dh_fixperms:
 	chmod 0755 debian/wildos-base/usr/libexec/wildos/update-grub
 	chmod 0755 debian/wildos-base/usr/libexec/wildos/guest-account
 	chmod 0755 debian/wildos-base/usr/lib/wildos/advanced-protection.d/guest
+	chmod 0755 debian/wildos-base/usr/sbin/mount.ntfs3
+
+override_dh_auto_test:
+ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+	sh tests/mount-ntfs3-test.sh
+endif
