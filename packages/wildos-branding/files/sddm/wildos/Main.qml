@@ -1,4 +1,5 @@
 import QtQuick
+import QtCore as Core
 import QtQuick.Effects
 import WildOS.UI as UI
 
@@ -13,6 +14,7 @@ import "components/messages.js" as Messages
 // and the dark scheme.
 Item {
     id: root
+    Core.Settings { id: solar; location: "file:///run/prism-idle/sun.ini" }
 
     width: 1440
     height: 900
@@ -218,18 +220,18 @@ Item {
             x: (scenery.width - width) / 2
             y: (scenery.height - height) * 0.45
             // Use the same local clock as the desktop without reading any user cache.
-            property string period: Prism.period(new Date().getHours())
+            property string period: Prism.period(solar)
             property string failedPeriod: ""
             Timer {
                 interval: 30000
                 running: true
                 repeat: true
-                onTriggered: wallpaper.period = Prism.period(new Date().getHours())
+                onTriggered: wallpaper.period = Prism.period(solar)
             }
             onStatusChanged: if (status === Image.Error) failedPeriod = period
             source: {
                 if (period !== failedPeriod)
-                    return "file:///usr/share/wallpapers/PrismCity/" + period + "-clear-4K.png";
+                    return Prism.image(period);
                 const configured = config.background ? String(config.background) : "";
                 if (configured.length === 0)
                     return "";

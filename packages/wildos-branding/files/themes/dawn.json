@@ -1,9 +1,9 @@
 {
     "id": "dawn",
-    "name": "Prism City",
+    "name": "Prism Idle",
     "order": 1,
     "default": true,
-    "description": "Prism OS by sysVoid. The skyline follows local time and available weather.",
+    "description": "Prism OS by sysVoid. Four scenes follow sunrise and sunset in your time zone.",
     "mode": "dark",
     "accent": {
         "name": "Glacier",

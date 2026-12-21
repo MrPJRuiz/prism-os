@@ -35,6 +35,7 @@ Depends:
  plymouth,
  plymouth-label,
  libglib2.0-bin,
+ tzdata,
  python3-gi,
  python3-pil,
  sddm,

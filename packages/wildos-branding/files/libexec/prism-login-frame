@@ -14,6 +14,24 @@ def active():
             and Path("/sys/class/tty/tty0/active").read_text().strip() == "tty" + vt)
 
 
+def current_scene():
+    now = time.time()
+    try:
+        with open("/run/prism-idle/sun.ini") as schedule:
+            fields = dict(line.strip().split("=", 1) for line in schedule if "=" in line)
+        if now * 1000 < int(fields["expires"]):
+            for event in reversed(fields["events"].split()):
+                stamp, name = event.split(":")
+                if int(stamp) <= now * 1000 and name in ("dawn", "day", "sunset", "night"):
+                    return name
+    except (OSError, ValueError, KeyError):
+        pass
+    local = time.localtime(now)
+    minute = local.tm_hour * 60 + local.tm_min
+    return next(name for end, name in ((375, "night"), (465, "dawn"), (1095, "day"),
+                (1185, "sunset"), (1440, "night")) if minute < end)
+
+
 def paint():
     if not active() or Path("/run/wildos/boot-handoff-session.png").exists():
         return
@@ -23,10 +41,8 @@ def paint():
             and int((fb / "stride").read_text()) == width * 4):
         return
     from PIL import Image, ImageOps
-    hour = time.localtime().tm_hour
-    scene = next(name for end, name in ((5, "night"), (7, "sunrise"), (11, "morning"),
-                 (17, "day"), (19, "sunset"), (21, "dusk"), (24, "night")) if hour < end)
-    with Image.open(f"/usr/share/wallpapers/PrismCity/{scene}-clear-4K.png") as photo:
+    scene = current_scene()
+    with Image.open(f"/usr/share/wallpapers/PrismIdle/{scene}-4K.png") as photo:
         frame = ImageOps.fit(photo, (width, height), method=Image.Resampling.BILINEAR,
                              centering=(0.5, 0.45)).convert("RGB")
     frame = Image.blend(frame, Image.new("RGB", frame.size, (15, 17, 21)), 0.22)

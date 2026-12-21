@@ -12,9 +12,7 @@ Prism OS is a gaming-focused Debian distribution in development based on
 
 The [Plasma Next profile](docs/plasma-68-port.md) runs Plasma and KWin 6.8.4,
 KDE Frameworks 6.33 and Qt 6.12.1 in a private runtime on Debian 13.
-GRUB 2.14 starts the live installer. The sign-in screen follows six local
-time periods. After sign-in, recent weather reports can select rain, snow
-or wind variants from 24 static 4K wallpapers.
+GRUB 2.14 starts the live installer. Prism Idle follows the sun across four 4K scenes on the desktop, lock screen and sign-in screen.
 
 The image retains wildos-* IDs for package, D-Bus and EFI compatibility.
 [Prism package updates](docs/prism-updates.md) use the signed Prism OS archive.
@@ -31,10 +29,9 @@ historical documentation refer to Wild OS.
   Maximum protection keep the compatibility layer off. The Steam shortcut opens
   the client when installed or its setup page otherwise. Games can request
   GameMode with the Steam launch option `gamemoderun %command%`.
-- Prism City uses local time. Sunrise starts at 05:00, morning at 07:00, day at
-  11:00, sunset at 17:00, dusk at 19:00 and night at 21:00. The wallpaper reads
-  a local cache from the existing weather widgets. Reports expire after 90 minutes.
-  Snow and rain take priority over wind. Missing weather gives clear skies.
+- Prism Idle estimates sunrise and sunset offline from the time zone’s reference
+  city. Dawn and sunset each span 45 minutes on either side of the solar event.
+  Unknown zones use 07:00 and 19:00 local time. No weather or IP lookup is used.
   Selecting another wallpaper or a slideshow disables scene switching.
 
 ## Desktop

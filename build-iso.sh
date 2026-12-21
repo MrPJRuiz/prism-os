@@ -39,7 +39,7 @@ git rev-parse --git-dir >/dev/null 2>&1 || { echo "git cannot read this checkout
 if [ "${1:-}" = --packages ] && [ -z "${WILDOS_ONLY+set}" ] && [ "${WILDOS_ALL:-}" != 1 ]; then
     base=$(git merge-base HEAD origin/main 2>/dev/null || git merge-base HEAD main)
     # branding/ is copied into wildos-branding when it builds.
-    WILDOS_ONLY=$({ git diff --name-only "$base" -- packages branding assets/backgrounds/prism-city assets/artwork/prism-blue-sky.png boot/prism; git ls-files --others --exclude-standard -- packages branding assets/backgrounds/prism-city assets/artwork/prism-blue-sky.png boot/prism; } |
+    WILDOS_ONLY=$({ git diff --name-only "$base" -- packages branding assets/backgrounds/prism-idle assets/artwork/prism-blue-sky.png boot/prism; git ls-files --others --exclude-standard -- packages branding assets/backgrounds/prism-idle assets/artwork/prism-blue-sky.png boot/prism; } |
         awk -F/ '$1 == "branding" || $1 == "assets" || $1 == "boot" { print "wildos-branding"; next } NF > 2 { print $2 }' | sort -u | tr '\n' ' ')
     WILDOS_ONLY=${WILDOS_ONLY% }
     export WILDOS_ONLY

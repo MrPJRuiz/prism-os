@@ -43,6 +43,6 @@ SHA-256 `3a67fbb813b1ff82eb04f2479417db6938d18de6986af61223cc10ea80347d17`.
   guidance when encryption is selected.
 - Defer account creation and Plasma personalisation to first start. Allow
   offline setup. Offer taskbar placement, appearance and accent previews,
-  the unbranded 4K wallpaper and opt-in location for weather. Omit Windows
+  the four offline 4K wallpaper scenes. Omit Windows
   app integration. Evaluate disk unlock and desktop sign-in separately before
   offering a combined option.

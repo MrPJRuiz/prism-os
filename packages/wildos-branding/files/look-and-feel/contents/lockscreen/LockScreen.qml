@@ -1,10 +1,12 @@
 import QtQuick
+import QtCore as Core
 import "file:///usr/share/plasma/wallpapers/org.kde.image/contents/ui/PrismScene.js" as Prism
 
 // Root of the Wild OS lock screen. kscreenlocker_greet reads and connects the
 // properties and signals below by name, so they must stay on the root item.
 Item {
     id: root
+    Core.Settings { id: solar; location: "file:///run/prism-idle/sun.ini" }
 
     property bool debug: false
     property string notification
@@ -29,13 +31,13 @@ Item {
         id: sky
         anchors.fill: parent
         fillMode: Image.PreserveAspectCrop
-        property string period: Prism.period(new Date().getHours())
-        source: "file:///usr/share/wallpapers/PrismCity/" + period + "-clear-4K.png"
+        property string period: Prism.period(solar)
+        source: Prism.image(period)
         Timer {
             interval: 60000
             repeat: true
             running: true
-            onTriggered: sky.period = Prism.period(new Date().getHours())
+            onTriggered: sky.period = Prism.period(solar)
         }
     }
 

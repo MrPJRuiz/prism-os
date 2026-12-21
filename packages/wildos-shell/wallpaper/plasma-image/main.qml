@@ -17,77 +17,17 @@ WallpaperItem {
     id: root
     readonly property bool prismActive: root.pluginName === "org.kde.image"
         && /^(file:\/\/)?\/usr\/share\/wallpapers\/WildOS\/?$/.test(String(root.configuration.Image))
+    Core.Settings {
+        id: solar
+        location: "file:///run/prism-idle/sun.ini"
+    }
     property string prismImage: ""
-    Core.Settings {
-        id: online
-        location: Core.StandardPaths.writableLocation(Core.StandardPaths.GenericConfigLocation) + "/prism-online.ini"
-    }
-    property var request: null
-    function allowed() {
-        online.sync();
-        return root.prismActive && String(online.value("localWeather", true)) === "true";
-    }
-    function fetchJson(url, done) {
-        const xhr = new XMLHttpRequest();
-        request = xhr;
-        xhr.onreadystatechange = function() {
-            if (xhr.readyState !== XMLHttpRequest.DONE || request !== xhr) return;
-            request = null;
-            if (!allowed() || xhr.status !== 200) return;
-            try { done(JSON.parse(xhr.responseText)); } catch (e) { /* Keep the last valid report. */ }
-        };
-        xhr.open("GET", url);
-        xhr.send();
-    }
-    function updateWeather() {
-        reports.sync();
-        const now = Date.now();
-        const enabled = allowed();
-        const local = enabled ? reports.value("local", "") : "";
-        const file = Prism.scene(now, local && now - Number(local.split("|")[0]) < 5400000
-            ? [local] : [reports.value("topbar", ""), reports.value("widget", "")]);
-        root.prismImage = "file:///usr/share/wallpapers/PrismCity/" + file;
-        if (!enabled) {
-            if (request) request.abort();
-            request = null;
-            if (reports.value("local", "") || reports.value("attempt", "")) {
-                reports.setValue("local", "");
-                reports.setValue("attempt", "");
-                reports.sync();
-            }
-            return;
-        }
-        const age = now - Number(reports.value("attempt", 0));
-        if (age >= 0 && age < 1800000) return;
-        if (request) request.abort();
-        reports.setValue("attempt", String(now));
-        reports.sync();
-        fetchJson("https://ipwho.is/?fields=success,latitude,longitude", pos => {
-            if (!pos.success || !Number.isFinite(pos.latitude) || !Number.isFinite(pos.longitude)
-                || Math.abs(pos.latitude) > 90 || Math.abs(pos.longitude) > 180) return;
-            fetchJson("https://api.open-meteo.com/v1/forecast?latitude=" + pos.latitude.toFixed(1)
-                + "&longitude=" + pos.longitude.toFixed(1) + "&current=weather_code,wind_speed_10m", data => {
-                const code = data.current.weather_code;
-                const wind = data.current.wind_speed_10m;
-                if (!Number.isFinite(code) || !Number.isFinite(wind)) return;
-                const icon = (code >= 71 && code <= 77) || code === 85 || code === 86 ? "snow"
-                    : code >= 51 ? "rain" : "clear";
-                reports.setValue("local", Date.now() + "|" + icon + "|" + wind);
-                reports.sync();
-                updateWeather();
-            });
-        });
-    }
-    Core.Settings {
-        id: reports
-        location: Core.StandardPaths.writableLocation(Core.StandardPaths.GenericCacheLocation) + "/prism-weather.ini"
-    }
     Timer {
         interval: 60000
         running: root.prismActive
         repeat: true
         triggeredOnStart: true
-        onTriggered: root.updateWeather()
+        onTriggered: root.prismImage = Prism.image(Prism.period(solar))
     }
 
     // Wild OS: the window's real scale, made here rather than declared so

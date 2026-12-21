@@ -9,14 +9,14 @@ bash /src/build/prism-next/windows-mode.sh
 # Rebuild changed source packages, including every binary they produce.
 # Keep the private Plasma runtime and Debian's own greeter plugins in sync.
 python3 /src/tools/check-apps.py
-for name in ui helpers base system-dialogs store settings welcome setup report branding shell desktop desktop-view files installer capture startup mail office proton appbridge installs portal; do
+for name in ui helpers base system-dialogs store settings welcome setup report branding shell edgewidgets desktop desktop-view files installer capture startup mail office proton appbridge installs portal; do
     cp -r "/src/packages/wildos-$name" native/
     (
         cd "native/wildos-$name"
         if [[ $name == branding ]]; then
             mkdir -p branding
             cp -r /src/branding/. branding/
-            cp -r /src/assets/backgrounds/prism-city /src/assets/artwork/prism-blue-sky.png /src/boot/prism branding/
+            cp -r /src/assets/backgrounds/prism-idle /src/assets/artwork/prism-blue-sky.png /src/boot/prism branding/
         fi
         find . -type f -exec chmod 0644 {} +
         chmod 0755 debian/rules

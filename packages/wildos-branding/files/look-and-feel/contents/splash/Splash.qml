@@ -4,6 +4,7 @@
 */
 
 import QtQuick
+import QtCore as Core
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.workspace.dbus as DBus
 import "file:///usr/share/plasma/wallpapers/org.kde.image/contents/ui/PrismScene.js" as Prism
@@ -24,6 +25,7 @@ import "file:///usr/share/plasma/wallpapers/org.kde.image/contents/ui/PrismScene
 // desktop, already drawn underneath.
 Item {
     id: root
+    Core.Settings { id: solar; location: "file:///run/prism-idle/sun.ini" }
 
     // Set by ksplashqml: 1 when the splash appears, then one step per session
     // milestone. ksplashqml closes the window when it reaches 7.
@@ -32,7 +34,7 @@ Item {
     // By stage 6 Plasma has drawn the desktop, so the splash clears early and
     // the last step lands on the desktop instead of a hard cut.
     readonly property int readyStage: 6
-    readonly property string scene: Prism.period(new Date().getHours())
+    readonly property string scene: Prism.period(solar)
     readonly property string wallpaper: "/usr/share/wallpapers/WildOS/contents/images/3840x2160.jpg"
     readonly property bool booting: handoff.status === Loader.Ready && handoff.item.active
     // Stays set once the animation has played, so the frame it ends on (the
@@ -205,8 +207,8 @@ Item {
                 x: (root.width - width) / 2
                 y: (root.height - height) * (root.played ? 0.5 : 0.45)
                 property bool useDefault: false
-                source: useDefault || bootMarker.status === Image.Ready ? "file://" + root.wallpaper
-                    : "file:///usr/share/wallpapers/PrismCity/" + root.scene + "-clear-4K.png"
+                source: useDefault ? "file://" + root.wallpaper
+                    : Prism.image(root.scene)
                 onStatusChanged: if (status === Image.Error) useDefault = true
                 sourceSize.width: root.photoDecodeWidth
                 // After the sign-in screen it must be there at once, as that

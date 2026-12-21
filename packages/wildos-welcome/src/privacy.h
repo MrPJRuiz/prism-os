@@ -19,7 +19,6 @@ class Privacy : public QObject
     Q_PROPERTY(bool crashReportsAvailable READ crashReportsAvailable CONSTANT)
     Q_PROPERTY(bool location READ location CONSTANT)
     Q_PROPERTY(bool webSearch READ webSearch NOTIFY changed)
-    Q_PROPERTY(bool localWeather READ localWeather NOTIFY changed)
     Q_PROPERTY(bool busy READ busy NOTIFY busyChanged)
     Q_PROPERTY(QString error READ error NOTIFY busyChanged)
 
@@ -32,9 +31,7 @@ public:
     bool crashReportsAvailable() const;
     bool location() const;
     bool webSearch() const { return m_webSearch; }
-    bool localWeather() const { return m_localWeather; }
     Q_INVOKABLE void setWebSearch(bool on);
-    Q_INVOKABLE void setLocalWeather(bool on);
     bool busy() const { return m_busy; }
     QString error() const { return m_error; }
 
@@ -57,7 +54,6 @@ private:
     bool m_updateChecks = true;
     bool m_plannedCrashReports = true;
     bool m_webSearch = false;
-    bool m_localWeather = true;
     void saveOnline();
     bool m_busy = false;
     QString m_error;

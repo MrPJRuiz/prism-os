@@ -1,0 +1,16 @@
+[Unit]
+Description=Calculate Prism wallpaper sunrise and sunset times
+Before=display-manager.service
+
+[Service]
+Type=oneshot
+RuntimeDirectory=prism-idle
+RuntimeDirectoryPreserve=yes
+ExecStart=/usr/libexec/wildos/prism-sun
+ProtectSystem=strict
+ProtectHome=yes
+PrivateNetwork=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=graphical.target

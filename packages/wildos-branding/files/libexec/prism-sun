@@ -1,0 +1,74 @@
+#!/usr/bin/python3 -I
+"""Publish the system time zone's solar events without a location service."""
+from math import acos, asin, cos, degrees, radians, sin
+from pathlib import Path
+import re
+import time
+
+DAY = 86400
+
+
+def coordinates(zone):
+    for table in ("zone1970.tab", "zone.tab"):
+        try:
+            lines = Path("/usr/share/zoneinfo", table).read_text().splitlines()
+        except OSError:
+            continue
+        for line in lines:
+            fields = line.split("\t")
+            if len(fields) < 3 or fields[2] != zone:
+                continue
+            match = re.fullmatch(r"([+-][0-9]{4,6})([+-][0-9]{5,7})", fields[1])
+            if match:
+                def angle(part, length):
+                    value = part[1:].ljust(length + 4, "0")
+                    return (-1 if part[0] == "-" else 1) * (
+                        int(value[:length]) + int(value[length:length+2]) / 60
+                        + int(value[length+2:]) / 3600)
+                return angle(match[1], 2), angle(match[2], 3)
+    return None
+
+
+def day_events(day, latitude, longitude):
+    # Same sunrise equation as wildos-settings/src/autotheme/sun.h.
+    # Anchor to UTC solar days so DST and midnight crossings need no special case.
+    noon = day - 10957 - longitude / 360
+    anomaly = radians((357.5291 + 0.98560028 * noon) % 360)
+    centre = 1.9148 * sin(anomaly) + .02 * sin(2 * anomaly) + .0003 * sin(3 * anomaly)
+    ecliptic = anomaly + radians(centre + 282.9372)
+    transit = (10957.5 + noon + .0053 * sin(anomaly) - .0069 * sin(2 * ecliptic)) * DAY
+    dec = asin(sin(ecliptic) * sin(radians(23.4397)))
+    lat = radians(latitude)
+    angle = (sin(radians(-.833)) - sin(lat) * sin(dec)) / (cos(lat) * cos(dec))
+    if abs(angle) >= 1:
+        return [(transit - DAY / 2, "day" if angle < 0 else "night")]
+    half = degrees(acos(angle)) * 240
+    # Shorten twilight near the poles to keep the events in order.
+    span = min(45 * 60, half / 2, (DAY / 2 - half) / 2)
+    rise, setting = transit - half, transit + half
+    return [(rise - span, "dawn"), (rise + span, "day"),
+            (setting - span, "sunset"), (setting + span, "night")]
+
+
+def schedule(now, place):
+    if not place:
+        return ""
+    day = int(now // DAY)
+    events = [event for i in range(day - 2, day + 4) for event in day_events(i, *place)]
+    return " ".join(f"{round(stamp * 1000)}:{name}" for stamp, name in sorted(events))
+
+
+if __name__ == "__main__":
+    now = time.time()
+    zone = str(Path("/etc/localtime").resolve()).partition("/zoneinfo/")[2]
+    if not zone:
+        # Some installations copy the zone file instead of linking it.
+        try:
+            zone = Path("/etc/timezone").read_text().strip()
+        except OSError:
+            pass
+    events = schedule(now, coordinates(zone))
+    target = Path("/run/prism-idle/sun.ini")
+    tmp = target.with_suffix(".tmp")
+    tmp.write_text(f"[General]\nexpires={int((now + 2 * DAY) * 1000)}\nevents={events}\n")
+    tmp.replace(target)

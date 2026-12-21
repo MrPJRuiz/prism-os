@@ -107,17 +107,6 @@ StepPage {
             }
 
             UI.SettingRow {
-                title: qsTr("Local weather for wallpaper")
-                description: qsTr("ipwho.is estimates your area from your IP address. Open-Meteo receives rounded coordinates for the Prism City wallpaper.")
-                UI.Toggle {
-                    text: checked ? qsTr("On") : qsTr("Off")
-                    Accessible.name: qsTr("Local weather for wallpaper")
-                    checked: Privacy.localWeather
-                    onToggled: Privacy.setLocalWeather(checked)
-                }
-            }
-
-            UI.SettingRow {
                 title: qsTr("Search the web from Start")
                 description: qsTr("Send your search to DuckDuckGo only when you choose Search web.")
                 UI.Toggle {

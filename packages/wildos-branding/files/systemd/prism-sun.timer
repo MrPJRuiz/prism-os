@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh Prism wallpaper times daily and after clock changes
+
+[Timer]
+OnCalendar=daily
+OnTimezoneChange=yes
+OnClockChange=yes
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

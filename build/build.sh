@@ -122,7 +122,7 @@ cp -r "$SRC/packages/." "$WORK/pkgsrc/"
 # their sizes and formats from it.
 rm -rf "$WORK/pkgsrc/wildos-branding/branding"
 cp -r "$SRC/branding" "$WORK/pkgsrc/wildos-branding/branding"
-cp -r "$SRC/assets/backgrounds/prism-city" "$WORK/pkgsrc/wildos-branding/branding/"
+cp -r "$SRC/assets/backgrounds/prism-idle" "$WORK/pkgsrc/wildos-branding/branding/"
 cp "$SRC/assets/artwork/prism-blue-sky.png" "$WORK/pkgsrc/wildos-branding/branding/"
 cp -r "$SRC/boot/prism" "$WORK/pkgsrc/wildos-branding/branding/"
 # Remote is built on Windows mode's Remote Desktop engine. Its own copy
