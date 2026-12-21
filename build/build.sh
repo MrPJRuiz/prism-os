@@ -209,6 +209,14 @@ fi
 if [ -n "${WILDOS_REVISION:-}" ]; then
     stamp=$(date -R)
     for changelog in "$WORK"/pkgsrc/*/debian/changelog; do
+        # The release package already carries the revision consumed by Settings.
+        if [[ "$changelog" == */wildos-base/debian/changelog ]]; then
+            grep -Fq "+r$WILDOS_REVISION)" <(head -1 "$changelog") || {
+                echo "Prepare Prism release notes matching WILDOS_REVISION first" >&2
+                exit 1
+            }
+            continue
+        fi
         sed -i -e "1s/(\([^)]*\))/(\1+r$WILDOS_REVISION)/" \
             -e "0,/^ -- /s/^\( -- .*>\)  .*/\1  $stamp/" "$changelog"
     done

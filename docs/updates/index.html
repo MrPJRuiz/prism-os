@@ -28,6 +28,13 @@ p{color:#c4d2e7;margin:10px 0 16px}
 article{background:#111f34;border:1px solid #263955;border-radius:16px;padding:24px}
 code{overflow-wrap:anywhere;font-size:15px;color:#dbe9ff}
 summary{cursor:pointer;font-weight:600}
+#whats-new details{margin:12px 0;background:#111f34;border:1px solid #263955;border-radius:16px;padding:18px 24px}
+#whats-new summary{font-size:20px}
+#whats-new time{font-weight:400;color:#bdcde1;font-size:15px;display:inline-block;margin-left:8px}
+#whats-new h3{color:#b6e0ff;margin:22px 0 8px}
+#whats-new ul{padding-left:1.3em;max-width:84ch;margin:0}
+#whats-new li{margin:8px 0}
+#whats-new li::marker{color:#daff32}
 footer{flex-wrap:wrap;color:#b6c7df}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.hero{padding-top:53vw;background:linear-gradient(0deg,#08172e 0%,#08172e 52%,transparent 74%),url(rooftop.webp) top right/100% auto no-repeat,#08172e}header a:last-child{font-size:14px}}
 </style>
@@ -39,7 +46,25 @@ footer{flex-wrap:wrap;color:#b6c7df}
 <small>PRISM OS &nbsp; / &nbsp; SOFTWARE</small>
 <h1>Updates</h1>
 <p>Open <strong>Settings → Updates</strong> in Prism OS and select <strong>Check now</strong>. Review the available updates, install them, and restart if prompted.</p>
-<a class="button" href="#channels">Choose a channel ↓</a>
+<a class="button" href="#channels">Choose a channel ↓</a> &nbsp; <a href="#preview">Download 1.0 RC4 ↓</a> &nbsp; <a href="#whats-new">What's new ↓</a>
+</section>
+<section id="preview">
+<small>DEVELOPER PREVIEW · a5302a4e</small>
+<h2>Prism OS 1.0 Refraction RC4</h2>
+<p>On a fresh install, connect to the internet and Prism OS will install Steam at first boot and set up Prism OS Proton (GE-Proton11-19) at first sign-in. When the ready notification appears, open Steam from the new desktop shortcut and sign in. Steam may download additional updates and game runtimes.</p>
+<p>Open and Save dialogs now list unmounted USB drives. Select a drive to mount it. This build also corrects how Prism applies disk scheduling rules to NVMe drives.</p>
+<p>Location services and local wallpaper weather are on by default for new accounts. You can turn either off in Settings → Privacy and security. Wallpaper weather estimates your area from your IP address and uses rounded coordinates for the forecast.</p>
+<p><a href="prism/preview/a5302a4e/Prism-City.jpg">See all 24 Prism City wallpapers ↗</a></p>
+<p>This preview is for hardware testing. Back up your files before installing. The default installation erases the selected disk. In Etcher, select the ISO and check that the target is your USB drive.</p>
+<a class="button" href="prism/preview/a5302a4e/prism-os-1.0-refraction-rc4-a5302a4e-amd64.iso">Download 1.0 RC4 · 3.64 GB ↓</a>
+<p><a href="prism/preview/a5302a4e/prism-os-1.0-refraction-rc4-a5302a4e-amd64.iso.sha256">SHA-256 checksum</a> &nbsp; <a href="prism/preview/a5302a4e/prism-os-1.0-refraction-rc4-a5302a4e-amd64.iso.sha256.sig">Checksum signature</a></p>
+<p><a href="https://www.sysvoid.com/prism-os/">Explore Prism OS ↗</a></p>
+</section>
+<section id="whats-new">
+<small>RELEASE HISTORY</small>
+<h2>What’s new in Prism OS</h2>
+<p>Builds appear here as development progresses. The downloadable ISO and each update channel can be on different builds. Check Settings → Updates → What’s new for the build on your PC.</p>
+<!-- prism-builds -->
 </section>
 <section id="channels">
 <h2>Update channels</h2>
@@ -50,14 +75,14 @@ footer{flex-wrap:wrap;color:#b6c7df}
 </div>
 </section>
 <section>
-<small>DEVELOPER PREVIEW</small>
+<small>PREVIOUS RELEASE</small>
 <h2>Prism OS 0.2 RC4.1</h2>
 <p>New Windows Mode installations default to US English, a US keyboard and Eastern time. The preview includes a time-aware sign-in background and gaming options for Steam and 32-bit games.</p>
 <p>RC4.1 includes the new Prism OS signing key. Both channels carry the update. If you installed the original RC4, follow the <a href="#migration">one-time migration instructions</a> first.</p>
 <a href="https://www.sysvoid.com/prism-os/">Explore Prism OS ↗</a>
 </section>
 <section>
-<h2>Recovery image</h2>
+<h2>0.2 RC4.1 recovery image</h2>
 <p>Use this signed preview to test or recover Prism OS on a 64-bit PC. Back up your files first. The default installation erases the selected disk.</p>
 <a class="button" href="prism/latest/prism-os-amd64.iso">Download RC4.1 · 3.52 GB ↓</a>
 <p><a href="prism/latest/SHA256SUMS">SHA-256 checksum</a> &nbsp; <a href="prism/latest/SHA256SUMS.sig">Checksum signature</a></p>

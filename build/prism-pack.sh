@@ -4,6 +4,10 @@ set -euo pipefail
 test -e /.dockerenv
 cd /work
 test -f root/etc/wildos/32bit
+# Do not publish a stale release package from a reused staging tree.
+cmp /src/packages/wildos-base/files/notes.json root/usr/share/wildos/notes.json
+revision=$(python3 -c 'import json; print(json.load(open("root/usr/share/wildos/notes.json"))["builds"][0]["build"])')
+dpkg-query --admindir=/work/root/var/lib/dpkg -W -f='${Version}\n' wildos-base | grep -E "\\+r${revision}$"
 test ! -e root/live-initrd.img
 for d in root/{sys,dev,proc}; do if mountpoint -q "$d"; then exit 1; fi; done
 export GRUB_ROOT=/work/boottools

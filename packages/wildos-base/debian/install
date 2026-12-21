@@ -1,4 +1,7 @@
 files/os-release usr/lib/wildos/
+files/notes.json usr/share/wildos/
+files/prism-whats-new usr/libexec/wildos/
+files/org.sysvoid.PrismWhatsNew.desktop etc/xdg/autostart/
 files/40_wildos.cfg etc/default/grub.d/
 files/42_wildos_console.cfg etc/default/grub.d/
 files/issue.wildos etc/

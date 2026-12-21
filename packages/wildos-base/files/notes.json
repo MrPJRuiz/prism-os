@@ -1,0 +1,39 @@
+{
+  "builds": [
+    {
+      "build": 1667,
+      "date": "2026-12-21T00:07:00Z",
+      "source": "abb7003ea8229ba844d8a675c392882d5b313936",
+      "items": [
+        {"category": "new", "text": "On fresh installs, Prism downloads Steam at first boot and sets up Prism OS Proton at sign-in. Connect to the internet to finish setup. Steam gets a desktop shortcut and a taskbar pin you can remove.", "settings": "steamgames"},
+        {"category": "new", "text": "Open a Windows program from Files or a desktop shortcut and choose Open with Proton or Windows mode.", "settings": "windowsapps"},
+        {"category": "new", "text": "When a Proton installer creates a supported Windows shortcut, Prism adds it to Start or the desktop so you can reopen the app without running setup again."},
+        {"category": "new", "text": "Choose Latest or Beta for NVIDIA drivers and check for driver updates in Settings.", "settings": "graphicsdriver"},
+        {"category": "new", "text": "Prism City has 24 4K scenes across six times of day, with clear skies, rain, wind and snow. Local weather and location services start enabled for new accounts.", "settings": "background"},
+        {"category": "new", "text": "After an update, a sign-in notification opens these notes. You can also preview changes before installing a numbered Prism update.", "settings": "update"},
+        {"category": "improved", "text": "Prism OS Proton now includes GE-Proton11-19 as its baseline. Check for newer stable versions in Steam and games.", "settings": "steamgames"},
+        {"category": "improved", "text": "New gaming installations set up Easy Anti-Cheat for the first administrator. Strict and Maximum profiles skip automatic setup. Steam no longer opens a second setup prompt.", "settings": "anticheat"},
+        {"category": "improved", "text": "The Security Center shield stays green when protected, turns orange when action is needed and shows gray during checks, regardless of the desktop accent.", "settings": "privacy"},
+        {"category": "improved", "text": "Prism shows its own name during desktop updates. Num Lock starts on at sign-in and on the desktop."},
+        {"category": "improved", "text": "Setup offers more account pictures. The installer reports when it cannot verify Secure Boot or when firmware checks disagree."},
+        {"category": "improved", "text": "New images include DKMS 3.5.1 and matching 32-bit Mesa Vulkan libraries. NVIDIA setup keeps the enrolled signing key status visible across restarts.", "settings": "graphicsdriver"},
+        {"category": "fixed", "text": "Full-screen games and benchmarks can keep the screen awake while they have focus. Manual locking still works."},
+        {"category": "fixed", "text": "Windows program shortcuts keep their app icons. Opening an EXE in Files now uses the same choices as its shortcut."},
+        {"category": "fixed", "text": "Open with Proton clears stray characters after monitor names in supported single-display caches."},
+        {"category": "fixed", "text": "The SSH public key picker can mount a USB drive without opening Files first.", "settings": "ssh"},
+        {"category": "fixed", "text": "Fixed NVIDIA graphics library detection, included a display flip fix for 620.85.02 and stopped loading NVIDIA Settings at sign-in when no profile is saved.", "settings": "graphicsdriver"},
+        {"category": "fixed", "text": "Startup now includes the TPM service account in the boot image. Disk scheduling rules skip drives that do not support the requested scheduler."}
+      ]
+    },
+    {
+      "build": 1666,
+      "date": "2026-12-20T11:00:00Z",
+      "items": [
+        {"category": "new", "text": "RC4.1 uses the Prism OS Archive key for software updates and online recovery."},
+        {"category": "new", "text": "The Prism OS preview changes the sign-in background with the time of day."},
+        {"category": "improved", "text": "Steam support and 32-bit game support are enabled by default on fresh Prism OS installations.", "settings": "gaming"},
+        {"category": "improved", "text": "In the RC4 preview, new Windows Mode installations default to US English, a US keyboard and Eastern time."}
+      ]
+    }
+  ]
+}

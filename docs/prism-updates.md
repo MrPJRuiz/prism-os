@@ -10,9 +10,17 @@ The original RC4 lacks the new trust anchor. Use a trusted copy of tools/prism-r
 
 ## Public updates page
 
-The live directory is static. Deploy docs/updates/index.html and docs/updates/notes.json alongside docs/prism/rooftop.webp at the root of /updates/, keeping the three filenames. Back up existing files outside the public tree and deploy the HTML last. Preserve the source, pool and dists directories and sysvoid-archive.asc. The public page links to the historical source archives for older installations. Update the preview status on the page after each promotion.
+The [release history](https://updates.sysvoid.com/#whats-new) and Settings use `packages/wildos-base/files/notes.json`. The landing page links to that history. Keep ISO links in `docs/updates/index.html` accurate for the last signed image. The public JSON contains development builds ahead of the ISO. Settings shows installed builds in What's new and previews pending builds from the signed APT package versions.
 
-Settings reads /notes.json separately from APT. Build 1666 is the highest installed wildos-* +r revision in RC4. Multiple previews can share this number. Qualify preview-specific changes in the text and issue a new build number for distinct upgrade notifications. Entries require a positive build, ISO date and items with a category of new, improved or fixed.
+### Numbered releases
+
+Use PowerShell 7.5 or later with the full Git history. One release can cover many commits. Include one or more Git trailers like `Release-note: fixed[steamgames] Steam keeps its taskbar icon after a restart.` Categories are new, improved and fixed. The optional link is a page ID from Pages.qml. Use `Release-note: skip` for internal changes. Without trailers the preparation step drafts entries from commit subjects.
+
+1. Run `./tools/prism-release.ps1 -Prepare` after committing the changes for a release. It groups commits since the last notes commit, increments the build, updates the wildos-base Debian revision and renders a preview in out/release-notes. Review the wording and merge duplicates in the JSON. Run the script without switches to validate and render again. Commit the JSON and Debian changelog together as the final release commit.
+2. Build and test the updated wildos-base alongside the changed packages. Include it in each numbered update and image. Settings takes the highest installed wildos-* +r revision. Keep any WILDOS_REVISION equal to this release number. The first sign-in seeds the offline notes cache, preserves newer pending notes and offers an unread build once per account.
+3. Run `./tools/prism-release.ps1 -Publish` to refresh the public feed and history before exposing the update in APT. This backs up both files locally and replaces notes.json first, then index.html. It reads the existing archive location or accepts an explicit absolute -WebRoot. Keep rooftop.webp and all archive directories in place. Signing and publishing the ISO and APT packages remain separate.
+
+For the Windows ISO workflow, `./build-iso.ps1 --release` also prepares missing notes automatically. After review and commit, `./build-iso.ps1 --release --publish-notes` renders and publishes them on a successful build. Ordinary test builds reuse the existing number. With the staged Prism image workflow, prepare the release before building packages. prism-pack.sh checks the staged copy and revision before packing.
 
 The dedicated archive starts under /updates/prism/. The original archive remains separate and its old signatures expire January 17, 2027. The first Prism metadata expires January 19, 2027. The Prism OS Archive Renewal Windows task checks both approved channels every six hours while the builder account is signed in. It refreshes dates within 14 days of expiration. It cannot approve package changes. Keep the builder online and check renew.log and task status.
 
