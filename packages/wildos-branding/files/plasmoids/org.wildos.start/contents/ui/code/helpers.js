@@ -120,6 +120,8 @@ const wildosPages = [
       keywords: QT_TR_NOOP("taskbar panel auto hide autohide clock seconds full date battery percentage show desktop peek end task kill force close force quit not responding frozen hung windows mode status") },
     { page: "shortcuts", title: QT_TR_NOOP("Keyboard shortcuts"), category: QT_TR_NOOP("Bluetooth and devices"),
       keywords: QT_TR_NOOP("keyboard shortcuts shortcut hotkey hotkeys hot key key binding keybinding key combination global shortcuts custom shortcut change shortcut windows key win key super open app with keys run command") },
+    { page: "ssh", title: QT_TR_NOOP("SSH"), category: QT_TR_NOOP("Privacy and security › Firewall"),
+      keywords: QT_TR_NOOP("ssh sftp openssh server remote login shell keys password authorized computers secure file transfer port 22") },
     { page: "firewall", title: QT_TR_NOOP("Firewall"), category: QT_TR_NOOP("Privacy and security"),
       keywords: QT_TR_NOOP("firewall windows defender firewall network protection public network home network allow app allow port open port blocked connections incoming connections network discovery file sharing remote desktop rdp ssh") },
     { page: "advancedprotection", title: QT_TR_NOOP("Advanced protection"), category: QT_TR_NOOP("Privacy and security"),
@@ -172,9 +174,8 @@ function storageId(favoriteId) {
     return id;
 }
 
-// The taskbar launcher URL for an app in Start. Kicker gives an app's id
-// bare in All apps ("org.wildos.report.desktop") but already prefixed in
-// search results and the pinned grid ("applications:org.wildos.report.desktop"),
+// The taskbar launcher URL for an app in Start. Kicker can give an app's id
+// bare ("org.wildos.report.desktop") or prefixed ("applications:org.wildos.report.desktop"),
 // so the prefix is put back on the bare id rather than added to whatever
 // came. An app known only by its file keeps a file URL.
 function taskbarUrl(favoriteId) {

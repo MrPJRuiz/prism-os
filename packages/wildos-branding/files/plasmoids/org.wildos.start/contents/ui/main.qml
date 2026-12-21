@@ -254,9 +254,14 @@ PlasmoidItem {
     }
 
     function appRow(desktopId: string): int {
+        // Plasma can return applications: URLs even in the All apps model.
+        const id = Helpers.storageId(desktopId);
+        if (!id) {
+            return -1;
+        }
         for (let i = 0; i < start.appIndex.count; i++) {
             const entry = start.appIndex.objectAt(i);
-            if (entry && entry.favoriteId === desktopId) {
+            if (entry && Helpers.storageId(entry.favoriteId) === id) {
                 return i;
             }
         }

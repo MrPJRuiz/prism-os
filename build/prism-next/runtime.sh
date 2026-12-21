@@ -19,6 +19,8 @@ cp -L lib/qt6/bin/qdbus "$r/bin/qdbus6"
 cp -a "$stage/usr/bin/." "$r/bin/"
 cp -a "$stage/usr/lib/"{qt6,wildos,wildos-session} "$r/lib/"
 cp -a "$stage/usr/share/"{plasma,kwin,aurorae,wildos-ui} "$r/share/"
+# A checkout on a Windows mount can carry writable directories into the runtime.
+find "$r/share/plasma/plasmoids/org.wildos.start" -type d -exec chmod 0755 {} +
 mkdir -p "$r/share/applications"
 cp share/applications/org.kde.kded6.desktop "$r/share/applications/"
 pacman -Q > "$r/sdk-versions"

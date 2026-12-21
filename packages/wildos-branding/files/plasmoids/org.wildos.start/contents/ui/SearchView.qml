@@ -125,6 +125,7 @@ FocusScope {
         case "settings": {
             const page = Helpers.settingsPage(url);
             return {
+                page: page.page,
                 title: page.title,
                 subtitle: page.category,
                 detail: page.category,
@@ -178,7 +179,7 @@ FocusScope {
             // match object, and a row still holding the old one would fall
             // back to the generic app icon.
             const icon = entry.model.decoration || (kind === "folders" ? "folder" : "unknown");
-            items.push({ header: false, kind: kind, src: i, title: text.title, subtitle: text.subtitle, detail: text.detail, source: text.source ?? "", icon: icon, plain: "" });
+            items.push({ header: false, kind: kind, src: i, page: text.page ?? "", title: text.title, subtitle: text.subtitle, detail: text.detail, source: text.source ?? "", icon: icon, plain: "" });
         }
         for (const p of pages.filter(p => !p.named)) {
             items.push(p);
@@ -245,8 +246,8 @@ FocusScope {
             return;
         }
         if (entry.kind === "settings") {
-            const page = entry.page ? { page: entry.page } : Helpers.settingsPage(modelOf(entry).model.url);
-            if (!page || !launcher.openSettingsPage(page.page)) {
+            // Runner results can be replaced between rendering and clicking.
+            if (!entry.page || !launcher.openSettingsPage(entry.page)) {
                 launcher.settingsMissing();
             }
             return;
