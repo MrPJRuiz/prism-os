@@ -1,3 +1,14 @@
+wildos-branding (0.1.267) trixie; urgency=medium
+
+  * Files show which app opens them, as on Windows 11: documents,
+    spreadsheets and presentations, Microsoft and OpenDocument alike, carry
+    the Write, Tables or Slides icon on the corner of the page, and PDFs,
+    pictures, songs, videos, archives and text files carry the icon of
+    their app. The page also hints at what is inside, lines for a document,
+    a grid for a spreadsheet, a slide for a presentation.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 21 Dec 2026 12:00:00 +0000
+
 wildos-branding (0.1.266) trixie; urgency=medium
 
   * USB 3 memory sticks and drives work as soon as they are plugged in,

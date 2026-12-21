@@ -7,9 +7,9 @@ The document icons and a few app icons are drawn as inline SVG in the
 design mockups (Start, Taskbar, StartSearch and Main). They are copied here as
 source data because the design folder lives outside the repository. This
 script normalises each one to a standalone 48 x 48 SVG that Qt's SVG Tiny
-renderer draws faithfully, turns the PDF lettering into outlines so no font is
-needed at run time, and writes one file per icon name Plasma and the shipped
-apps ask for.
+renderer draws faithfully and writes one file per icon name Plasma and the
+shipped apps ask for. File icons are the page with the default app's icon as
+a badge, as Windows 11 draws them (see FILE_BADGES).
 
 App icons the design hands over as files are copied from icons/apps: the
 Wild OS icon page's files where it has the app (Terminal, Calculator, Store,
@@ -22,9 +22,8 @@ window controls.
 
     python3 tools/icon-theme.py files/icons
 
-Needs fontTools (python3-fonttools) and Inter (fonts-inter) for the PDF
-lettering, and picosvg (pip install picosvg) to outline the symbolic glyphs.
-Set INTER_DIR if Inter is not in /usr/share/fonts/opentype/inter.
+Needs fontTools (python3-fonttools) for the lettering and picosvg (pip
+install picosvg) to outline the symbolic glyphs.
 The output is committed, so the package build does not run this.
 
 Aliases are written as real files rather than symlinks: the tree is edited on
@@ -34,7 +33,6 @@ then ship as broken icons.
 
 import math
 import re
-import os
 import sys
 from pathlib import Path
 
@@ -43,29 +41,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
-INTER_DIR = Path(os.environ.get("INTER_DIR", "/usr/share/fonts/opentype/inter"))
 ALBERT_SANS = Path(__file__).resolve().parent.parent / "files" / "fonts" / "albert-sans" / "AlbertSans[wght].ttf"
-
-
-def text_path(text, font_file, size, x, baseline, spacing=0.0):
-    """Outline `text` centred on x, as the design's text-anchor="middle"."""
-    font = TTFont(INTER_DIR / font_file)
-    glyphs = font.getGlyphSet()
-    cmap = font.getBestCmap()
-    scale = size / font["head"].unitsPerEm
-    names = [cmap[ord(c)] for c in text]
-    advances = [glyphs[n].width * scale for n in names]
-    # Letter spacing goes between letters only, so the word is optically
-    # centred instead of drifting left by half a space.
-    width = sum(advances) + spacing * (len(names) - 1)
-    pen_x = x - width / 2
-    out = []
-    for name, adv in zip(names, advances):
-        pen = SVGPathPen(glyphs)
-        glyphs[name].draw(TransformPen(pen, (scale, 0, 0, -scale, pen_x, baseline)))
-        out.append(pen.getCommands())
-        pen_x += adv + spacing
-    return " ".join(out)
 
 
 _albert = {}
@@ -136,30 +112,8 @@ def arc(cx, cy, r, a0, a1):
 PAGE = ('<path d="M11 4h18l9 9v29a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="#f3f5fa"/>'
         '<path d="M29 4v7a2 2 0 0 0 2 2h7z" fill="#c9d1e0"/>')
 
-HEADPHONES = ('<path d="M9 30v-5a15 15 0 0 1 30 0v5" fill="none" stroke="#cdbfff" stroke-width="3.6" stroke-linecap="round"/>'
-              '<rect x="5" y="26" width="11" height="16" rx="4.5" ry="4.5" fill="{fill}"/>'
-              '<rect x="32" y="26" width="11" height="16" rx="4.5" ry="4.5" fill="{fill}"/>')
-
-CLAPPER = ('<rect x="6" y="19" width="36" height="23" rx="3.5" ry="3.5" fill="#3a3f54"/>'
-           '<g transform="rotate(-9 6 18)"><rect x="6" y="10" width="36" height="7.5" rx="1.5" ry="1.5" fill="#f2f3f7"/>'
-           '<path d="M12 10l5 7.5h5L17 10zM22 10l5 7.5h5L27 10zM32 10l5 7.5h5L37 10z" fill="#3a3f54"/></g>'
-           '<path d="M20.5 25.5l10 5-10 5z" fill="#ff5f6d"/>')
-
 def drawings():
-    pdf = rounded(text_path("PDF", "Inter-Bold.otf", 6.5, 24, 34.6))
-
     d = {}
-
-    # Documents, from Start's recent files.
-    d["document"] = PAGE + ('<path d="M14 20h20M14 25h20M14 30h20M14 35h12" fill="none" stroke="#3d72d6" '
-                            'stroke-width="2" stroke-linecap="round"/>')
-    d["text"] = PAGE + ('<path d="M14 20h12M14 25h20M14 30h20M14 35h16" fill="none" stroke="#7b8498" '
-                        'stroke-width="1.8" stroke-linecap="round"/>')
-    d["pdf"] = PAGE + ('<rect x="13" y="28" width="22" height="9" rx="2" ry="2" fill="#d9483b"/>'
-                       f'<path d="{pdf}" fill="#ffffff"/>'
-                       '<path d="M14 19h20M14 23.5h14" fill="none" stroke="#9aa5bb" stroke-width="1.8" stroke-linecap="round"/>')
-    d["spreadsheet"] = PAGE + ('<rect x="14" y="20" width="20" height="14" rx="1.5" ry="1.5" fill="none" stroke="#2e9a5c" stroke-width="1.8"/>'
-                               '<path d="M14 25h20M14 29.5h20M21 20v14" fill="none" stroke="#2e9a5c" stroke-width="1.8"/>')
 
     # New drawings for apps and types the design does not show, built from
     # the same parts: the paper page, the Photos print, the Videos body and
@@ -170,14 +124,6 @@ def drawings():
                    '<path d="M37.5 37.5l5.5 5.5" fill="none" stroke="#3a3f54" stroke-width="4.6" stroke-linecap="round"/>'
                    '<circle cx="31" cy="31" r="8.2" fill="#cfe0ff" fill-opacity="0.75" stroke="#3a3f54" stroke-width="3.2"/>'
                    '<path d="M27 28.5a5 5 0 0 1 3-2.6" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>')
-
-    d["archive-file"] = (PAGE
-                         + '<rect x="21" y="4" width="6" height="22" fill="#d9dfe9"/>'
-                         + "".join(f'<rect x="{x}" y="{y}" width="2.6" height="1.6" rx="0.5" ry="0.5" fill="#7b8498"/>'
-                                   for i, y in enumerate((6, 9, 12, 15, 18, 21))
-                                   for x in ((21.4,) if i % 2 == 0 else (24.0,)))
-                         + '<rect x="20" y="25" width="8" height="10" rx="2" ry="2" fill="#5b6378"/>'
-                         '<rect x="22.6" y="28" width="2.8" height="4.4" rx="1.2" ry="1.2" fill="#f3f5fa"/>')
 
     # Screenshot: a camera in the Videos body colour with a metal lens ring.
     d["screenshot"] = ('<path d="M16 13l2.2-4.2a2 2 0 0 1 1.8-1h8a2 2 0 0 1 1.8 1L32 13z" fill="#2b303f"/>'
@@ -221,13 +167,6 @@ def drawings():
                      '<circle cx="24" cy="19.2" r="2.2" fill="#8fb4ff"/>'
                      '<rect x="22.2" y="22.6" width="3.6" height="8.4" rx="1.8" ry="1.8" fill="#8fb4ff"/>')
 
-    d["image"] = PAGE + ('<rect x="13" y="19" width="22" height="17" rx="1.5" ry="1.5" fill="#5aa6f0"/>'
-                         '<path d="M13 36l6.5-7.5 4.5 4.5 3.5-3.5L35 36z" fill="#2c6b4d"/>'
-                         '<circle cx="29.5" cy="23.5" r="2.4" fill="#ffd56b"/>')
-    d["audio"] = PAGE + ('<g transform="translate(12.5 16) scale(0.48)">'
-                         + HEADPHONES.format(fill="#7d5fe6").replace('stroke="#cdbfff"', 'stroke="#a995f5"')
-                         + '</g>')
-    d["video"] = PAGE + f'<g transform="translate(12.5 16) scale(0.48)">{CLAPPER}</g>'
     return d
 
 
@@ -235,26 +174,9 @@ def drawings():
 # the silhouette and colours but drops detail below a pixel.
 def small_drawings():
     s = {}
-    s["pdf"] = (PAGE + '<rect x="11" y="24" width="26" height="14" rx="2.5" ry="2.5" fill="#d9483b"/>'
-                '<path d="M15 18h18" fill="none" stroke="#9aa5bb" stroke-width="3" stroke-linecap="round"/>')
-    s["document"] = PAGE + ('<path d="M15 20h18M15 27h18M15 34h12" fill="none" stroke="#3d72d6" '
-                            'stroke-width="3.2" stroke-linecap="round"/>')
-    s["text"] = PAGE + ('<path d="M15 20h12M15 27h18M15 34h15" fill="none" stroke="#7b8498" '
-                        'stroke-width="3.2" stroke-linecap="round"/>')
-    s["spreadsheet"] = PAGE + ('<rect x="13.5" y="19" width="21" height="17" rx="1.5" ry="1.5" fill="none" stroke="#2e9a5c" stroke-width="3"/>'
-                               '<path d="M13.5 27.5h21M22 19v17" fill="none" stroke="#2e9a5c" stroke-width="3"/>')
     s["viewer"] = (PAGE + '<path d="M15 20h18" fill="none" stroke="#3d72d6" stroke-width="3.2" stroke-linecap="round"/>'
                    '<path d="M37 37l6 6" fill="none" stroke="#3a3f54" stroke-width="6" stroke-linecap="round"/>'
                    '<circle cx="30" cy="30" r="9" fill="#cfe0ff" stroke="#3a3f54" stroke-width="4"/>')
-    s["image"] = PAGE + ('<rect x="12" y="18" width="24" height="19" rx="1.5" ry="1.5" fill="#5aa6f0"/>'
-                         '<path d="M12 37l8-9 5 5 4-4 7 8z" fill="#2c6b4d"/>')
-    s["archive-file"] = (PAGE + '<rect x="20.5" y="4" width="7" height="22" fill="#9aa5bb"/>'
-                         '<rect x="19" y="24" width="10" height="12" rx="2.5" ry="2.5" fill="#5b6378"/>')
-    s["audio"] = PAGE + ('<g transform="translate(9.5 13) scale(0.6)">'
-                         + HEADPHONES.format(fill="#7d5fe6").replace('stroke="#cdbfff"', 'stroke="#a995f5"').replace('stroke-width="3.6"', 'stroke-width="5"')
-                         + '</g>')
-    s["video"] = PAGE + ('<rect x="12" y="20" width="24" height="17" rx="3" ry="3" fill="#3a3f54"/>'
-                         '<path d="M21 24.5l7.5 4-7.5 4z" fill="#ff5f6d"/>')
     s["hardware"] = ('<g fill="#c3cad8"><rect x="12" y="4" width="24" height="40" rx="2" ry="2"/>'
                      '<rect x="4" y="12" width="40" height="24" rx="2" ry="2"/></g>'
                      '<rect x="9" y="9" width="30" height="30" rx="5" ry="5" fill="#2b303f"/>'
@@ -267,6 +189,146 @@ def small_drawings():
                     '<path d="M24 25l8-9" fill="none" stroke="#f3f5fa" stroke-width="4" stroke-linecap="round"/>')
     return s
 
+
+
+# File icons, as Windows 11 draws them: the page with a hint of what is in
+# it, and the icon of the app that opens it as a badge on the bottom left
+# corner, so a Word document shows Write and a spreadsheet Tables. The badge
+# is the app's real icon: its coloured tile where the icon has one (the
+# page and tile icons of Write, Tables, Slides, PDF, Music, Videos and
+# Archive), the whole drawing for Photos and the Text editor.
+FILE_BADGES = {
+    "document": "wildos-office/data/org.wildos.write.svg",
+    "spreadsheet": "wildos-office/data/org.wildos.tables.svg",
+    "presentation": "wildos-office/data/org.wildos.slides.svg",
+    # Drawings open in LibreOffice Draw, which is hidden and comes with
+    # Slides, so they carry the Slides badge.
+    "drawing": "wildos-office/data/org.wildos.slides.svg",
+    "pdf": "wildos-branding/icons/apps/wildos-pdf.svg",
+    "image": "wildos-branding/icons/apps/wildos-photos.svg",
+    "audio": "wildos-branding/icons/apps/wildos-music.svg",
+    "video": "wildos-branding/icons/apps/wildos-videos.svg",
+    "archive": "wildos-branding/icons/apps/wildos-archive.svg",
+    "text": "wildos-branding/icons/apps/wildos-text.svg",
+}
+
+
+def lines(spans, colour, width):
+    d = "".join(f"M{x0} {y}h{x1 - x0}" for x0, x1, y in spans)
+    return f'<path d="{d}" fill="none" stroke="{colour}" stroke-width="{width}" stroke-linecap="round"/>'
+
+
+def cells(cols, rows, w, h, colour, skip=lambda x, y: False, accent=None):
+    out = []
+    for y in rows:
+        for x in cols:
+            if not skip(x, y):
+                fill = accent[1] if accent and (x, y) == accent[0] else colour
+                out.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="1" ry="1" fill="{fill}"/>')
+    return "".join(out)
+
+
+# What shows on the page, in each app's own page colours. The badge covers
+# the bottom left, so below y 22 the hints keep to the right of x 26.
+def file_hints():
+    under_badge = lambda x, y: x < 25 and y > 20
+    under_fold = lambda x, y: x > 28 and y < 13
+    return {
+        "document": lines([(14, 26, 10), (14, 34, 15), (14, 34, 20), (27, 34, 25), (27, 34, 30), (27, 32, 35)],
+                          "#a993ee", 2.2),
+        "spreadsheet": cells((13.5, 19, 24.5, 30), (9.5, 15, 20.5, 26, 31.5), 4.5, 4.5, "#bfe6d0",
+                             lambda x, y: under_badge(x, y) or under_fold(x, y), ((24.5, 15), "#f5a35c")),
+        "presentation": ('<rect x="13" y="9" width="15" height="2.4" rx="1.2" ry="1.2" fill="#ffb59c"/>'
+                         '<rect x="13" y="14" width="22" height="16" rx="2" ry="2" fill="#ffe1d5"/>'
+                         '<rect x="25" y="23" width="2.8" height="4" rx="1" ry="1" fill="#ffad90"/>'
+                         '<rect x="28.5" y="20.5" width="2.8" height="6.5" rx="1" ry="1" fill="#ff9673"/>'
+                         '<rect x="32" y="17.5" width="2.8" height="9.5" rx="1" ry="1" fill="#f5a35c"/>'
+                         + lines([(28, 34, 35)], "#ffc9b6", 2.2)),
+        "drawing": ('<circle cx="18" cy="15" r="5" fill="#ffad90"/>'
+                    '<rect x="22" y="15" width="12" height="10" rx="1.5" ry="1.5" fill="#f5a35c" fill-opacity="0.85"/>'
+                    '<path d="M27 37l4-8 4 8z" fill="#ffc9b6"/>'),
+        "pdf": (lines([(14, 26, 10), (14, 34, 15), (14, 34, 20), (27, 34, 25)], "#f1b3ba", 2.2)
+                + '<path d="M27 33c1.5-3.3 2.6-3.3 2.6-1.1c0 1.8 1.1 1.8 2.2-.4c.9-1.8 1.6-1.4 1.8 0" fill="none" '
+                'stroke="#e03648" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>'),
+        "image": ('<rect x="13" y="9" width="22" height="20" rx="2" ry="2" fill="#9cc9ff"/>'
+                  '<path d="M13 25l6-6 5 5 3.5-3 7.5 7v1a2 2 0 0 1-2 2H15a2 2 0 0 1-2-2z" fill="#2b9c8f"/>'
+                  '<circle cx="29" cy="14.5" r="2.4" fill="#ffd28c"/>'),
+        "audio": "".join(f'<rect x="{x - 1}" y="{20 - h / 2}" width="2" height="{h}" rx="1" ry="1" fill="#ee5f9f"/>'
+                         for x, h in ((14, 4), (17.5, 9), (21, 14), (24.5, 7), (28, 11), (31.5, 5), (35, 3)))
+                 + lines([(27, 34, 31), (27, 32, 36)], "#f5b1cf", 2.2),
+        "video": ('<rect x="13" y="9" width="22" height="16" rx="2" ry="2" fill="#83d7e3"/>'
+                  '<path d="M21.5 13.5l6 3.5-6 3.5z" fill="#ffffff"/>'
+                  + lines([(27, 34, 30), (27, 32, 35)], "#a8e2ea", 2.2)),
+        "archive": ('<rect x="22" y="4" width="5" height="19" fill="#f6dcb4"/>'
+                    + "".join(f'<rect x="{x}" y="{y}" width="2.6" height="1.6" rx="0.5" ry="0.5" fill="#d4a465"/>'
+                              for i, y in enumerate((5.5, 8.5, 11.5, 14.5, 17.5, 20.5))
+                              for x in ((22,) if i % 2 == 0 else (24.4,)))
+                    + '<rect x="21" y="23" width="7" height="9" rx="2" ry="2" fill="#93592a"/>'
+                    '<rect x="23.2" y="25.5" width="2.6" height="4" rx="1.1" ry="1.1" fill="#fff5e6"/>'),
+        "text": lines([(14, 34, 10), (14, 34, 15), (14, 34, 20), (27, 34, 25), (27, 34, 30), (27, 31, 35)],
+                      "#b9c4d6", 2.2),
+    }
+
+
+# At 16 px the badge takes most of the page, as on Windows, and the hint is
+# one bold stroke of the app's colour along the top.
+def small_file_hints():
+    bar = lambda colour: lines([(15, 27, 10.5)], colour, 4)
+    return {"document": bar("#a993ee"), "spreadsheet": bar("#2fae6b"), "presentation": bar("#ff8a5b"),
+            "drawing": bar("#ff8a5b"), "pdf": bar("#ec5f6a"), "audio": bar("#ee5f9f"),
+            "video": bar("#25b3c6"), "archive": bar("#d4a465")}
+
+
+def badge(source, x, y, size, shadow=True):
+    """The app's icon scaled into a size-unit square with its corner at x, y."""
+    text = (PACKAGES / source).read_text(encoding="utf-8")
+    defs = re.search(r"<defs>.*?</defs>", text, re.S)
+    defs = defs.group(0) if defs else ""
+    end = text.rindex("</svg>")
+    if 'viewBox="0 0 256 256"' in text:
+        # The tile is the last group, a 124 unit square at 14, 70.
+        body, box, ox, oy = text[text.rindex('<g filter="url(#'):end], 124, 14, 70
+    else:
+        body, box, ox, oy = text[text.index("</defs>") + len("</defs>"):end], 48, 0, 0
+    if not shadow:
+        body = re.sub(r' filter="url\(#[^)]*\)"', "", body)
+        defs = re.sub(r"<filter .*?</filter>", "", defs, flags=re.S)
+    k = size / box
+    return defs, (f'<g transform="translate({fmt(x - ox * k)} {fmt(y - oy * k)}) scale({fmt(k)})">'
+                  f"{body}</g>")
+
+
+# A soft shadow under the page so its edge shows on light backgrounds (Files,
+# white wallpapers) as well as on the dark desktop.
+PAGE_SHADOW = ('<defs><filter id="fps" x="-25%" y="-25%" width="150%" height="150%">'
+               '<feDropShadow dx="0" dy="0.8" stdDeviation="0.8" flood-color="#060c2a" flood-opacity="0.3"/>'
+               '</filter></defs>')
+
+# Photos and the Text editor draw on the whole square rather than a tile, so
+# at 16 px their badge is a smudge; there the page alone says what it is.
+SMALL_PLAIN = {
+    "image": PAGE + ('<rect x="12" y="18" width="24" height="19" rx="1.5" ry="1.5" fill="#5aa6f0"/>'
+                     '<path d="M12 37l8-9 5 5 4-4 7 8z" fill="#2c6b4d"/>'),
+    "text": PAGE + ('<path d="M15 20h12M15 27h18M15 34h15" fill="none" stroke="#7b8498" '
+                    'stroke-width="3.2" stroke-linecap="round"/>'),
+}
+
+
+def file_drawings():
+    full, small = {}, {}
+    for kind, source in FILE_BADGES.items():
+        # Whole-square drawings leave a margin a tile does not, so they are
+        # drawn a little larger to look the same size.
+        tile = "viewBox=\"0 0 256 256\"" in (PACKAGES / source).read_text(encoding="utf-8")
+        defs, mark = badge(source, 4, 23, 20) if tile else badge(source, 2, 21, 24)
+        page = PAGE.replace("<path ", '<path filter="url(#fps)" ', 1)
+        full[kind] = drop_shadow(outline_text(PAGE_SHADOW + defs + page + file_hints()[kind] + mark))
+        if kind in SMALL_PLAIN:
+            small[kind] = SMALL_PLAIN[kind]
+            continue
+        defs, mark = badge(source, 1.5, 17.5, 29, shadow=False)
+        small[kind] = outline_text(defs + PAGE + small_file_hints()[kind] + mark)
+    return full, small
 
 # Every name the shipped apps and Plasma ask for, grouped by drawing. The
 # first group in each context is what Wild OS ships; the rest are the generic
@@ -281,25 +343,153 @@ APPS = {
 }
 
 # KIconLoader tries the full mime name through every inherited theme before
-# shortening it, so Breeze's specific icons would beat our generic ones.
-# Each common specific name is listed for that reason.
+# shortening it, so Fluent's and Breeze's specific icons would beat our
+# generic ones. Every type the default app opens is listed, with the aliases
+# shared-mime-info gives it and the spellings Fluent ships (both cases of
+# macroEnabled, WPS Office's names), so none of them falls back to a page
+# without the app's badge.
 MIMETYPES = {
-    "pdf": ["application-pdf"],
-    "document": ["x-office-document", "application-vnd.oasis.opendocument.text",
-                 "application-vnd.openxmlformats-officedocument.wordprocessingml.document",
-                 "application-msword", "application-rtf"],
-    "spreadsheet": ["x-office-spreadsheet", "application-vnd.oasis.opendocument.spreadsheet",
-                    "application-vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                    "application-vnd.ms-excel", "text-csv"],
-    "text": ["text-plain", "text-x-generic"],
-    "image": ["image-x-generic", "image-png", "image-jpeg", "image-gif", "image-webp",
-              "image-bmp", "image-tiff", "image-heif"],
-    "audio": ["audio-x-generic", "audio-mpeg", "audio-flac", "audio-x-wav", "audio-x-vorbis+ogg", "audio-mp4"],
-    "video": ["video-x-generic", "video-mp4", "video-webm", "video-x-matroska", "video-quicktime"],
-    "archive-file": ["package-x-generic", "application-zip", "application-x-tar", "application-x-compressed-tar",
-                     "application-x-bzip-compressed-tar", "application-x-xz-compressed-tar",
-                     "application-x-zstd-compressed-tar", "application-x-7z-compressed",
-                     "application-x-rar", "application-gzip"],
+    "document": [
+        "x-office-document", "x-office-document-template", "application-clarisworks",
+        "application-docbook+xml", "application-macwriteii", "application-msword",
+        "application-msword-template", "application-prs.plucker", "application-rtf",
+        "application-vnd.apple.pages", "application-vnd.haansoft-hwp", "application-vnd.lotus-wordpro",
+        "application-vnd.ms-word", "application-vnd.ms-word.document.macroEnabled.12",
+        "application-vnd.ms-word.document.macroenabled.12",
+        "application-vnd.ms-word.template.macroEnabled.12",
+        "application-vnd.ms-word.template.macroenabled.12", "application-vnd.ms-works",
+        "application-vnd.oasis.docbook+xml", "application-vnd.oasis.opendocument.master-document",
+        "application-vnd.oasis.opendocument.text", "application-vnd.oasis.opendocument.text-flat-xml",
+        "application-vnd.oasis.opendocument.text-master",
+        "application-vnd.oasis.opendocument.text-master-template",
+        "application-vnd.oasis.opendocument.text-template",
+        "application-vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "application-vnd.openxmlformats-officedocument.wordprocessingml.template",
+        "application-vnd.stardivision.writer", "application-vnd.stardivision.writer-global",
+        "application-vnd.sun.xml.writer", "application-vnd.sun.xml.writer.global",
+        "application-vnd.sun.xml.writer.template", "application-vnd.wordperfect", "application-wordperfect",
+        "application-wps-office.doc", "application-wps-office.docx", "application-wps-office.dot",
+        "application-wps-office.dotx", "application-x-abiword", "application-x-aportisdoc",
+        "application-x-applix-word", "application-x-doc", "application-x-docbook+xml", "application-x-hwp",
+        "application-x-iwork-pages-sffpages", "application-x-kword", "application-x-msword",
+        "application-x-mswrite", "application-x-pocket-word", "application-x-starwriter",
+        "application-x-starwriter-global", "application-x-t602", "application-x-wordperfect", "text-rtf",
+        "zz-application-zz-winassoc-doc",
+    ],
+    "spreadsheet": [
+        "x-office-spreadsheet", "x-office-spreadsheet-template", "application-csv", "application-dbase",
+        "application-dbf", "application-excel", "application-lotus123", "application-msexcel",
+        "application-tab-separated-values", "application-vnd.apple.numbers", "application-vnd.dbf",
+        "application-vnd.lotus-1-2-3", "application-vnd.ms-excel",
+        "application-vnd.ms-excel.addin.macroEnabled.12", "application-vnd.ms-excel.addin.macroenabled.12",
+        "application-vnd.ms-excel.sheet.binary.macroEnabled.12",
+        "application-vnd.ms-excel.sheet.binary.macroenabled.12",
+        "application-vnd.ms-excel.sheet.macroEnabled.12", "application-vnd.ms-excel.sheet.macroenabled.12",
+        "application-vnd.ms-excel.template.macroEnabled.12",
+        "application-vnd.ms-excel.template.macroenabled.12", "application-vnd.oasis.opendocument.chart",
+        "application-vnd.oasis.opendocument.chart-template", "application-vnd.oasis.opendocument.spreadsheet",
+        "application-vnd.oasis.opendocument.spreadsheet-flat-xml",
+        "application-vnd.oasis.opendocument.spreadsheet-template",
+        "application-vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "application-vnd.openxmlformats-officedocument.spreadsheetml.template",
+        "application-vnd.stardivision.calc", "application-vnd.stardivision.chart",
+        "application-vnd.sun.xml.calc", "application-vnd.sun.xml.calc.template", "application-wk1",
+        "application-wps-office.xls", "application-wps-office.xlsx", "application-wps-office.xlt",
+        "application-wps-office.xltx", "application-x-123", "application-x-dbase", "application-x-dbf",
+        "application-x-dos_ms_excel", "application-x-excel", "application-x-gnumeric",
+        "application-x-iwork-numbers-sffnumbers", "application-x-lotus123", "application-x-ms-excel",
+        "application-x-msexcel", "application-x-quattropro", "application-x-starcalc",
+        "application-x-starchart", "text-comma-separated-values", "text-csv", "text-spreadsheet",
+        "text-tab-separated-values", "text-x-comma-separated-values", "text-x-csv",
+        "zz-application-zz-winassoc-123", "zz-application-zz-winassoc-xls",
+    ],
+    "presentation": [
+        "x-office-presentation", "x-office-presentation-template", "application-mspowerpoint",
+        "application-powerpoint", "application-vnd.apple.keynote", "application-vnd.ms-powerpoint",
+        "application-vnd.ms-powerpoint.addin.macroEnabled.12",
+        "application-vnd.ms-powerpoint.addin.macroenabled.12",
+        "application-vnd.ms-powerpoint.presentation.macroEnabled.12",
+        "application-vnd.ms-powerpoint.presentation.macroenabled.12",
+        "application-vnd.ms-powerpoint.slide.macroEnabled.12",
+        "application-vnd.ms-powerpoint.slide.macroenabled.12",
+        "application-vnd.ms-powerpoint.slideshow.macroEnabled.12",
+        "application-vnd.ms-powerpoint.slideshow.macroenabled.12",
+        "application-vnd.ms-powerpoint.template.macroEnabled.12",
+        "application-vnd.ms-powerpoint.template.macroenabled.12",
+        "application-vnd.oasis.opendocument.presentation",
+        "application-vnd.oasis.opendocument.presentation-flat-xml",
+        "application-vnd.oasis.opendocument.presentation-template",
+        "application-vnd.openxmlformats-officedocument.presentationml.presentation",
+        "application-vnd.openxmlformats-officedocument.presentationml.slide",
+        "application-vnd.openxmlformats-officedocument.presentationml.slideshow",
+        "application-vnd.openxmlformats-officedocument.presentationml.template",
+        "application-vnd.stardivision.impress", "application-vnd.sun.xml.impress",
+        "application-vnd.sun.xml.impress.template", "application-wps-office.pot",
+        "application-wps-office.potx", "application-wps-office.ppt", "application-wps-office.pptx",
+        "application-x-iwork-keynote-sffkey", "application-x-mspowerpoint", "application-x-starimpress",
+    ],
+    "drawing": [
+        "x-office-drawing", "x-office-drawing-template", "application-vnd.oasis.opendocument.draw.template",
+        "application-vnd.oasis.opendocument.drawing", "application-vnd.oasis.opendocument.drawing-template",
+        "application-vnd.oasis.opendocument.drawing.template", "application-vnd.oasis.opendocument.graphics",
+        "application-vnd.oasis.opendocument.graphics-flat-xml",
+        "application-vnd.oasis.opendocument.graphics-template", "application-vnd.stardivision.draw",
+        "application-vnd.sun.xml.draw", "application-vnd.sun.xml.draw.template",
+    ],
+    "pdf": [
+        "application-acrobat", "application-nappdf", "application-pdf", "application-x-pdf", "image-pdf",
+    ],
+    "image": [
+        "application-ico", "application-photoshop", "application-tga", "application-x-photoshop",
+        "application-x-targa", "application-x-tga", "image-avif", "image-avif-sequence", "image-bmp",
+        "image-gif", "image-heic", "image-heic-sequence", "image-heif", "image-heif-sequence", "image-ico",
+        "image-icon", "image-jpeg", "image-jxl", "image-openraster", "image-photoshop", "image-pjpeg",
+        "image-png", "image-psd", "image-svg+xml", "image-svg+xml-compressed", "image-targa", "image-tga",
+        "image-tiff", "image-vnd.adobe.photoshop", "image-vnd.microsoft.icon", "image-webp", "image-x-MS-bmp",
+        "image-x-bmp", "image-x-eps", "image-x-generic", "image-x-icb", "image-x-icns", "image-x-ico",
+        "image-x-icon", "image-x-photoshop", "image-x-portable-bitmap", "image-x-portable-graymap",
+        "image-x-portable-pixmap", "image-x-psd", "image-x-targa", "image-x-tga", "image-x-webp",
+        "image-x-xbitmap", "image-x-xcf", "image-x-xpixmap", "image-x-xpm", "text-ico",
+    ],
+    "audio": [
+        "application-m3u", "application-vnd.apple.mpegurl", "audio-aac", "audio-aiff", "audio-flac",
+        "audio-m3u", "audio-m4a", "audio-mp3", "audio-mp4", "audio-mpeg", "audio-mpegurl", "audio-ogg",
+        "audio-opus", "audio-vnd.wave", "audio-vorbis", "audio-wav", "audio-wma", "audio-x-aac",
+        "audio-x-aiff", "audio-x-ape", "audio-x-flac", "audio-x-generic", "audio-x-m3u", "audio-x-m4a",
+        "audio-x-mp3", "audio-x-mp3-playlist", "audio-x-mpeg", "audio-x-mpegurl", "audio-x-mpg",
+        "audio-x-ms-wma", "audio-x-musepack", "audio-x-ogg", "audio-x-opus+ogg", "audio-x-vorbis",
+        "audio-x-vorbis+ogg", "audio-x-wav", "audio-x-wavpack",
+    ],
+    "video": [
+        "application-vnd.ms-asf", "application-x-flash-video", "application-x-matroska", "audio-3gpp",
+        "audio-3gpp-encrypted", "audio-3gpp2", "audio-x-rn-3gpp-amr", "audio-x-rn-3gpp-amr-encrypted",
+        "audio-x-rn-3gpp-amr-wb", "audio-x-rn-3gpp-amr-wb-encrypted", "flv-application-octet-stream",
+        "video-3gp", "video-3gpp", "video-3gpp-encrypted", "video-3gpp2", "video-avi", "video-divx",
+        "video-dv", "video-fli", "video-flv", "video-mp2t", "video-mp4", "video-mp4v-es", "video-mpeg",
+        "video-mpeg-system", "video-msvideo", "video-ogg", "video-quicktime", "video-vnd.avi",
+        "video-vnd.divx", "video-vnd.mpegurl", "video-webm", "video-x-anim", "video-x-avi", "video-x-fli",
+        "video-x-flic", "video-x-flv", "video-x-generic", "video-x-m4v", "video-x-matroska",
+        "video-x-matroska-3d", "video-x-mpeg", "video-x-mpeg-system", "video-x-mpeg2", "video-x-mpegurl",
+        "video-x-ms-asf", "video-x-ms-asf-plugin", "video-x-ms-wm", "video-x-ms-wmv", "video-x-msvideo",
+        "video-x-nsv", "video-x-ogg", "video-x-ogm", "video-x-ogm+ogg", "video-x-theora",
+        "video-x-theora+ogg",
+    ],
+    "archive": [
+        "package-x-generic", "application-bzip2", "application-gzip", "application-vnd.ms-cab-compressed",
+        "application-vnd.rar", "application-x-7z-compressed", "application-x-bzip",
+        "application-x-bzip-compressed-tar", "application-x-bzip2", "application-x-bzip2-compressed-tar",
+        "application-x-compressed-tar", "application-x-cpio", "application-x-gtar", "application-x-gzip",
+        "application-x-lha", "application-x-lzh-compressed", "application-x-lzip",
+        "application-x-lzip-compressed-tar", "application-x-lzma", "application-x-lzma-compressed-tar",
+        "application-x-rar", "application-x-rar-compressed", "application-x-tar", "application-x-tarz",
+        "application-x-xz", "application-x-xz-compressed-tar", "application-x-zip",
+        "application-x-zip-compressed", "application-x-zstd", "application-x-zstd-compressed-tar",
+        "application-zip", "application-zstd", "zz-application-zz-winassoc-cab",
+    ],
+    "text": [
+        "text-markdown", "text-plain", "text-x-generic", "text-x-log", "text-x-markdown", "text-x-nfo",
+        "text-x-readme",
+    ],
 }
 
 CONTEXTS = (("apps", "Applications", APPS), ("mimetypes", "MimeTypes", MIMETYPES))
@@ -937,6 +1127,9 @@ def main(parent):
     parent = Path(parent)
     out = parent / "WildOS"
     full, small = drawings(), small_drawings()
+    files_full, files_small = file_drawings()
+    full.update(files_full)
+    small.update(files_small)
 
     glyphs = symbolic_glyphs()
     names = {}
