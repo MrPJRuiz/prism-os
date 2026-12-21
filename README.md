@@ -6,7 +6,7 @@ Prism OS is a gaming-focused Debian distribution in development based on
 
 ## Prism OS 1.0 Refraction RC4 developer preview
 
-[Explore the desktop](https://www.sysvoid.com/prism-os/) · [Download build 1670](https://updates.sysvoid.com/#preview) · [Read the VM test notes](docs/prism-idle-1670.md)
+[Explore the desktop](https://www.sysvoid.com/prism-os/) · [Download build 1671](https://updates.sysvoid.com/#preview) · [Boot verification](docs/prism-boot-1671.md) · [Wallpaper tests](docs/prism-idle-1670.md)
 
 ![Prism Idle in the live desktop VM at dawn, day, sunset and night](docs/prism/idle-1670.jpg)
 
