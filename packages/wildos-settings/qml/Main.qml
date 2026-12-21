@@ -590,6 +590,7 @@ UI.AppWindow {
                     required property int index
                     readonly property var info: Pages.page(modelData)
                     readonly property string place: Pages.location(modelData)
+                    readonly property string summary: [Pages.deviceStatus(modelData), info.description || ""].filter(Boolean).join(" · ")
                     readonly property bool lit: index === window.resultIndex
                     width: ListView.view.width
                     implicitHeight: Math.max(UI.Style.menuItemHeight, column.implicitHeight + 12)
@@ -598,7 +599,7 @@ UI.AppWindow {
                     focusPolicy: Qt.NoFocus
                     Accessible.role: Accessible.ListItem
                     Accessible.name: place.length > 0 ? qsTr("%1, in %2").arg(info.title).arg(place) : info.title
-                    Accessible.description: info.description || ""
+                    Accessible.description: summary
                     Accessible.selected: lit
                     onHoveredChanged: {
                         if (hovered) {
@@ -644,7 +645,7 @@ UI.AppWindow {
                             UI.Label {
                                 width: parent.width
                                 visible: text.length > 0
-                                text: result.info.description || ""
+                                text: result.summary
                                 size: 12
                                 color: UI.Style.inkSubtle
                             }

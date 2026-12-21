@@ -49,17 +49,49 @@ CACHE = os.path.join(CACHE_HOME, "wildos", "chromium-scale.json")
 VERSION = re.compile(rb"Chrome/(\d+)\.\d+\.\d+\.\d+")
 
 
+def kwin_scale(report):
+    """Only trust a complete snapshot. KWin may be changing outputs."""
+    count = re.search(r"^Number of Screens: (\d+)$", report, re.M)
+    screens = re.split(r"^Screen \d+:$", report, flags=re.M)[1:]
+    if not count or len(screens) != int(count[1]):
+        return None
+    scales = []
+    for screen in screens:
+        if re.search(r"^Enabled: 0$", screen, re.M):
+            continue
+        scale = re.search(r"^Scale: (\d+(?:\.\d+)?)$", screen, re.M)
+        if not re.search(r"^Enabled: 1$", screen, re.M) or not scale or float(scale[1]) <= 0:
+            return None
+        scales.append(float(scale[1]))
+    return min(scales) < 1 if scales else None
+
+
 def scale_below_one():
     """True or False, or None when KWin could not be asked."""
     forced = os.environ.get("WILDOS_CHROMIUM_SCALE_BELOW")
     if forced:
         return forced == "yes"
     try:
-        out = subprocess.run(["kscreen-doctor", "-j"], capture_output=True, timeout=20, check=True).stdout
-        outputs = json.loads(out).get("outputs", [])
+        # Query the running compositor first. The distro KScreen client can
+        # hang when the desktop runs a different version of Plasma.
+        report = subprocess.run(["qdbus6", "org.kde.KWin", "/KWin", "supportInformation"],
+                                capture_output=True, text=True, timeout=1, check=True).stdout
+        below = kwin_scale(report)
+        if below is not None:
+            return below
     except (OSError, subprocess.SubprocessError, ValueError):
-        return None
-    return any(o.get("enabled") and o.get("connected") and float(o.get("scale", 1)) < 1 for o in outputs)
+        pass
+    try:
+        out = subprocess.run(["kscreen-doctor", "-j"], capture_output=True, timeout=2, check=True).stdout
+        scales = [float(o["scale"]) for o in json.loads(out)["outputs"]
+                  if o["enabled"] and o["connected"]]
+        if scales and all(0 < s < float("inf") for s in scales):
+            return min(scales) < 1
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError):
+        pass
+    if "--print" in sys.argv:
+        print("Display scale unavailable. Keeping current launchers.", file=sys.stderr)
+    return None
 
 
 def launcher_dirs():

@@ -145,6 +145,14 @@ done
 exit 0
 EOF
     chmod 0755 "$initdir/usr/lib/wildos/gpu-wait"
+    # The startup manager runs before Plymouth. Keep its optional wait
+    # together with the helper so images without early GPU modules skip it.
+    local manager="$initdir$systemdsystemunitdir/wildos-startup-manager.service"
+    if [[ -f $manager ]]; then
+        mkdir -p "$manager.d"
+        printf '%s\n' '[Service]' 'ExecStartPre=-/usr/lib/wildos/gpu-wait' \
+            > "$manager.d/wildos-gpu-early.conf"
+    fi
     printf '%s\n' '[Unit]' 'Wants=systemd-modules-load.service' '' '[Service]' \
         'ExecStartPre=-/usr/lib/wildos/gpu-wait' \
         > "$initdir$systemdsystemunitdir/plymouth-start.service.d/wildos-gpu-early.conf"

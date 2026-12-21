@@ -279,6 +279,7 @@ PageScroll {
 
                     UI.SettingRow {
                         id: serviceRow
+                        readonly property bool missingRemote: modelData.key === "remote" && !Pages.exists("remotedesktop")
                         required property var modelData
                         readonly property var svc: Firewall.services[modelData.key] || ({})
                         width: parent.width
@@ -292,11 +293,11 @@ PageScroll {
                         }
                         enabled: page.on || modelData.key === "ssh"
                         title: modelData.title
-                        description: page.serviceText(modelData.key, modelData.text, modelData.on)
+                        description: missingRemote ? Pages.deviceStatus("remotedesktop") : page.serviceText(modelData.key, modelData.text, modelData.on)
 
                         UI.LinkButton {
                             anchors.verticalCenter: parent.verticalCenter
-                            visible: serviceRow.modelData.key === "remote" && serviceRow.svc.on === true && Firewall.busyWhat !== "remote"
+                            visible: serviceRow.modelData.key === "remote" && !serviceRow.missingRemote && serviceRow.svc.on === true && Firewall.busyWhat !== "remote"
                             text: qsTr("Who can sign in")
                             enabled: page.on
                             onClicked: Navigator.open("remotedesktop")
@@ -311,7 +312,8 @@ PageScroll {
                         UI.Toggle {
                             anchors.verticalCenter: parent.verticalCenter
                             checked: page.live && serviceRow.svc.on === true
-                            enabled: page.on && !Firewall.busy
+                            // Always allow an existing service to be switched off.
+                            enabled: page.on && !Firewall.busy && (!serviceRow.missingRemote || checked)
                             locked: page.on && (page.isPublic || page.undecided)
                             lockedReason: page.lockReason
                             Accessible.name: serviceRow.modelData.title

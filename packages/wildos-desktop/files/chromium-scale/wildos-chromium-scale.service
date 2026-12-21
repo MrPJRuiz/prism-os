@@ -12,4 +12,6 @@ StartLimitIntervalSec=0
 
 [Service]
 Type=oneshot
+# Coalesce bursts of launcher and display updates before reading them.
+ExecStartPre=/bin/sleep 0.3
 ExecStart=/usr/libexec/wildos/chromium-scale

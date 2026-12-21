@@ -54,7 +54,7 @@ PageScroll {
                     iconName: info.icon
                     title: info.title
                     description: info.description || ""
-                    status: antiCheat ? page.antiCheatStatus : ""
+                    status: antiCheat ? page.antiCheatStatus : Pages.deviceStatus(modelData)
                     statusColor: antiCheat && AntiCheat.state === "needs" ? colours.amberText : UI.Style.inkMuted
                     chevron: !info.window
                     external: info.window !== undefined

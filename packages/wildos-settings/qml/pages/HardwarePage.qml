@@ -107,6 +107,17 @@ PageScroll {
                     }
                 }
             }
+            UI.SettingRow {
+                visible: page.gaming && page.steam && tools.data.mango !== undefined && !tools.busy
+                title: qsTr("Optional gaming tools")
+                description: [
+                    Compat32.gameModeInstalled ? qsTr("GameMode installed") : qsTr("GameMode not detected"),
+                    Compat32.gamescope ? qsTr("Gamescope installed") : qsTr("Gamescope not detected"),
+                    tools.data.mango ? qsTr("MangoHud detected on this PC") : qsTr("No system MangoHud detected")
+                ].join(" · ")
+                chevron: true
+                onClicked: Navigator.open("steamgames")
+            }
         }
     }
 

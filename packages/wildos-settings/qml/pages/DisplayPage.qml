@@ -456,6 +456,7 @@ PageScroll {
             iconName: "display"
             title: qsTr("Advanced display")
             description: qsTr("HDR, adaptive sync and color profiles")
+            status: page.selected.id < 0 ? "" : Pages.displayStatus([page.selected])
             chevron: true
             onClicked: Navigator.open("displayadvanced")
         }

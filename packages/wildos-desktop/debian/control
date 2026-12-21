@@ -58,6 +58,7 @@ Depends:
  bluedevil,
  powerdevil,
  kscreen,
+ qdbus-qt6,
  systemsettings,
  kinfocenter,
  kde-config-gtk-style,

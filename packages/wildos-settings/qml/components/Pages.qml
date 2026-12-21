@@ -1,6 +1,7 @@
 pragma Singleton
 
 import QtQuick
+import org.kde.bluezqt as BluezQt
 import WildOS.Settings
 
 // Every page Settings can show, under the names Windows 11 uses. A page is
@@ -457,6 +458,49 @@ QtObject {
             }
         }
         return id;
+    }
+
+    // Keep navigation stable during hotplug. A missing device should never
+    // hide its setup page or imply that the computer cannot support it.
+    function deviceStatus(id) {
+        switch (id) {
+        case "mouse": return connection(InputDevices.mice);
+        case "touchpad":
+        case "touchpadgestures": return connection(InputDevices.touchpads);
+        case "touchscreen": return connection(InputDevices.touchscreens);
+        case "pen": return connection(InputDevices.pens);
+        case "bluetooth":
+            if (BluezQt.Manager.bluetoothBlocked) return qsTr("Blocked");
+            if (!BluezQt.Manager.adapters.length) return qsTr("No adapter detected");
+            return BluezQt.Manager.bluetoothOperational ? qsTr("On") : qsTr("Off");
+        case "thunderbolt":
+            if (Thunderbolt.firmwareOff) return qsTr("Off in firmware");
+            if (!Thunderbolt.controllerFound && !Thunderbolt.hasPorts) return qsTr("No controller detected");
+            if (!Thunderbolt.turnedOn && !Thunderbolt.driverLoaded) return qsTr("Off");
+            return Thunderbolt.available ? qsTr("On") : qsTr("Service unavailable");
+        case "steamgames":
+            return Compat32.steamInstalled || Compat32.steamDeb || WindowsGames.steamInstalled ? qsTr("Steam detected") : qsTr("Steam not detected");
+        case "displayadvanced": {
+            if (!Displays.ready) return "";
+            const active = Displays.outputs.filter(o => o.enabled);
+            if (!active.length) return qsTr("No active display");
+            return displayStatus(active);
+        }
+        case "remotedesktop":
+            return exists(id) ? "" : qsTr("Remote Desktop settings module is not installed");
+        default: return "";
+        }
+    }
+
+    function displayStatus(outputs) {
+        const features = [];
+        if (outputs.some(o => o.hdrCapable)) features.push("HDR");
+        if (outputs.some(o => o.vrrCapable)) features.push("VRR");
+        return features.length ? qsTr("Supports %1").arg(features.join(" · ")) : qsTr("No HDR or VRR reported");
+    }
+
+    function connection(devices) {
+        return devices.length ? qsTr("Connected") : qsTr("Not detected");
     }
 
     function exists(id) {

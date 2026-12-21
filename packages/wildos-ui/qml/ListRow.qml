@@ -95,7 +95,10 @@ T.AbstractButton {
         }
         narrowed = kept;
     }
-    onWrappedChanged: fitControls()
+    onWrappedChanged: {
+        fitControls();
+        Qt.callLater(measureRow);
+    }
     onWrapRoomChanged: if (wrapped || narrowed.length > 0) fitControls()
     property bool namesControls: false
 
@@ -112,6 +115,7 @@ T.AbstractButton {
     Component.onCompleted: {
         namesControls = true;
         nameControls();
+        Qt.callLater(measureRow);
     }
 
     implicitWidth: 360
@@ -122,15 +126,17 @@ T.AbstractButton {
     // narrow row overflows into the next row.
     // Qt 6.12 can recalculate the label width while evaluating the row
     // height. Apply the measured height after the layout pass completes.
-    property real textHeight: 0
-    Binding on textHeight {
-        delayed: true
-        value: titleLabel.contentHeight
+    // A delayed Binding still evaluates its expression synchronously.
+    // Read both the layout and text metrics outside the layout pass.
+    property real measuredHeight: 0
+    function measureRow(): void {
+        const textHeight = titleLabel.contentHeight
             + (descriptionLabel.visible ? 2 + descriptionLabel.contentHeight : 0)
             + (belowFlow.visible ? 4 + belowFlow.implicitHeight : 0)
-            + (row.wrapped ? layout.rowSpacing + endRow.implicitHeight + 2 : 0)
+            + (wrapped ? layout.rowSpacing + endRow.implicitHeight + 2 : 0);
+        measuredHeight = Math.max(layout.implicitHeight, textHeight + 20);
     }
-    implicitHeight: Math.max(minHeight, layout.implicitHeight, textHeight + 20)
+    implicitHeight: Math.max(minHeight, measuredHeight)
     width: parent ? parent.width : implicitWidth
     padding: 0
     hoverEnabled: interactive
@@ -147,7 +153,7 @@ T.AbstractButton {
         }
     }
     Accessible.name: title
-    Accessible.description: description
+    Accessible.description: status ? [description, status].filter(Boolean).join(" · ") : description
 
     background: Rectangle {
         radius: row.radius
@@ -175,6 +181,7 @@ T.AbstractButton {
 
     contentItem: GridLayout {
         id: layout
+        onImplicitHeightChanged: Qt.callLater(row.measureRow)
         columnSpacing: 16
         rowSpacing: 8
 
@@ -253,6 +260,7 @@ T.AbstractButton {
 
             Label {
                 id: titleLabel
+                onContentHeightChanged: Qt.callLater(row.measureRow)
                 Layout.fillWidth: true
                 text: row.title
                 size: 14
@@ -261,6 +269,8 @@ T.AbstractButton {
 
             Label {
                 id: descriptionLabel
+                onContentHeightChanged: Qt.callLater(row.measureRow)
+                onVisibleChanged: Qt.callLater(row.measureRow)
                 Layout.fillWidth: true
                 visible: row.description.length > 0
                 text: row.description
@@ -272,6 +282,8 @@ T.AbstractButton {
 
             Flow {
                 id: belowFlow
+                onImplicitHeightChanged: Qt.callLater(row.measureRow)
+                onVisibleChanged: Qt.callLater(row.measureRow)
                 Layout.fillWidth: true
                 Layout.topMargin: 4
                 visible: children.length > 0
@@ -283,6 +295,7 @@ T.AbstractButton {
         // under them.
         RowLayout {
             id: endRow
+            onImplicitHeightChanged: Qt.callLater(row.measureRow)
             Layout.row: row.wrapped ? 1 : 0
             Layout.column: row.wrapped ? 5 : 6
             Layout.alignment: row.wrapped ? Qt.AlignLeft | Qt.AlignTop : Qt.AlignVCenter
