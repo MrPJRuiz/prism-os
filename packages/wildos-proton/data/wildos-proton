@@ -241,8 +241,11 @@ def install_locked(release):
     tarball = os.path.join(CACHE, pin["file"])
     digest = hashlib.sha512()
     try:
-        with urllib.request.urlopen(pin["url"], timeout=60) as response, open(tarball + ".part", "wb") as out:
-            total = int(response.headers.get("Content-Length") or pin.get("size") or 0)
+        local = os.path.join("/usr/share/prism-offline", os.path.basename(pin["file"]))
+        use_local = os.path.isfile(local) and pin == pinned()
+        source = open(local, "rb") if use_local else urllib.request.urlopen(pin["url"], timeout=60)
+        with source as response, open(tarball + ".part", "wb") as out:
+            total = os.fstat(response.fileno()).st_size if use_local else int(response.headers.get("Content-Length") or pin.get("size") or 0)
             done, shown = 0, -1
             while True:
                 block = response.read(1 << 20)

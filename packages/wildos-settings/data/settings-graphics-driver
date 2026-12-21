@@ -668,6 +668,18 @@ nvidia | nvidia-own)
     fi
 
     step "Checking for updates"
+    offline=/usr/share/prism-offline
+    # Only the reviewed stable branch for the image kernel is bundled.
+    # Preserve the usual card checks, DKMS build and Secure Boot workflow.
+    local_driver=
+    if [ -z "$before" ] && [ "$channel" = latest ] && [ "$branch" = 620 ] &&
+        [ -r "$offline/apt.conf" ] && [ -r "$offline/nvidia/driver.run" ] &&
+        [ "$(cat "$offline/kernel")" = "$(uname -r)" ] &&
+        [ "$(cat "$offline/driver-version")" = "$(python3 -I "$channel_tool" version latest)" ]; then
+        mkdir -p /var/lib/prism-offline/lists/partial
+        export APT_CONFIG="$offline/apt.conf"
+        local_driver=1
+    fi
     UPDATE_FAILED=
     run apt-get -q update || UPDATE_FAILED=1
     grep -qE '^(Err:|W: Failed to fetch|E: Failed to fetch)' "$OUT" && UPDATE_FAILED=1
@@ -979,7 +991,7 @@ nvidia | nvidia-own)
     if command -v flatpak >/dev/null 2>&1; then
         hint 5 store
         step "Updating Store apps for the new driver"
-        store_apps_driver
+        if [ -z "$local_driver" ]; then store_apps_driver; fi
     fi
 
     # The next start-up is the trial.

@@ -34,6 +34,9 @@ def digest(path, algorithm='sha256'):
 
 def fetch(name, url, expected):
     path = Path(name)
+    local = Path('/usr/share/prism-offline/nvidia') / path.name
+    if not path.exists() and local.is_file() and digest(local) == expected:
+        shutil.copyfile(local, path)
     if not path.exists():
         run('curl', '-fsSL', '--proto', '=https', '--max-time', '900', '--retry', '3', url, '-o', path)
     if digest(path) != expected:

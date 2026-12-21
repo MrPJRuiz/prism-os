@@ -1,0 +1,54 @@
+#!/bin/bash
+# Prepare each edition from a complete staged standard root (already tested
+# and with the current native packages) and the extracted hybrid ISO tree.
+set -euo pipefail
+cd "${1:?working directory}"
+edition=${2:?standard or offline}
+rev=${3:?release id}
+[[ $rev =~ ^[a-f0-9]{8}$ && $edition =~ ^(standard|offline)$ ]]
+dir=$PWD/$edition
+name="prism-os-1.0-refraction-rc4-$rev-$edition-amd64.iso"
+case ${4:?prepare or pack} in
+prepare)
+    test ! -e "$dir"
+    test ! -e root/usr/share/prism-offline
+    mkdir -p "$dir/LiveOS" "$dir/.disk"
+    cp -a tree/{pool,live,boot,EFI} "$dir/"
+    printf 'Prism OS 1.0 — Refraction (RC4 · %s · %s) by sysVoid\n' "$rev" "$edition" >"$dir/.disk/info"
+    roots=(root)
+    if [[ $edition == offline ]]; then
+        base=extra/usr/share/prism-offline
+        test -s "$base/repo/InRelease"
+        test -f "root/boot/vmlinuz-$(cat "$base/kernel")"
+        sqv --keyring root/usr/share/keyrings/prism-archive.asc --cleartext --output "$dir/verified" "$base/repo/InRelease"
+        diff -b "$dir/verified" "$base/repo/Release"
+        mv "$dir/verified" verified-repo-release
+        (cd "$base/repo";awk '/^SHA256:/{getline;print $1"  "$3}' Release|sha256sum -c -)
+        # The two editions share the exact same system files.
+        cp -al root root-offline
+        cp -al "$base" root-offline/usr/share/
+        roots=(root-offline)
+    fi
+    mksquashfs "${roots[@]}" "$dir/LiveOS/squashfs.img" -no-progress -noappend -processors 8 -comp zstd -Xcompression-level 5 -b 1M \
+      -wildcards -e 'proc/*' 'sys/*' 'dev/*' 'run/*' 'tmp/*'
+    (cd "$dir";find LiveOS/squashfs.img live/vmlinuz live/initrd.img .disk/info pool -type f -print0 | LC_ALL=C sort -z |xargs -0 sha256sum >LiveOS/reset.sha256)
+    cp "$dir/LiveOS/reset.sha256" "/out/$edition-reset.sha256"
+    ;;
+pack)
+    cp "/out/$edition-reset.sha256.sig" "$dir/LiveOS/reset.sha256.sig"
+    sqv --keyring root/usr/share/keyrings/prism-archive.asc "$dir/LiveOS/reset.sha256.sig" "$dir/LiveOS/reset.sha256"
+    (cd "$dir";sha256sum -c LiveOS/reset.sha256)
+    test ! -e "/out/$name"
+    xorriso -as mkisofs -o "$name" -V PRISMOS -iso-level 3 -r -J -partition_offset 16 \
+        -b boot/grub/i386-pc/eltorito.img -no-emul-boot -boot-load-size 4 -boot-info-table \
+        --grub2-boot-info --grub2-mbr /work/boottools/usr/lib/grub/i386-pc/boot_hybrid.img \
+        -eltorito-alt-boot -e boot/grub/efi.img -no-emul-boot \
+        -append_partition 2 0xef "$dir/boot/grub/efi.img" -appended_part_as_gpt "$dir"
+    implantisomd5 --force "$name"
+    checkisomd5 "$name" </dev/null
+    sha256sum "$name" >"/out/$name.sha256"
+    cp "$name" "/out/$name"
+    (cd /out;sha256sum -c "$name.sha256")
+    ;;
+*) exit 2 ;;
+esac
