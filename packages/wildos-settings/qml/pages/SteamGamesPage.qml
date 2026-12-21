@@ -8,7 +8,7 @@ import WildOS.UI as UI
 // with it, can be switched off on its own, and needs one launch option per
 // game in Steam.
 // Then Windows games: Wild OS Proton and the Windows drives games are
-// played from.
+// played from, and whether Windows mode shuts down for a game.
 PageScroll {
     id: page
 
@@ -24,6 +24,48 @@ PageScroll {
     GamescopeSection {}
 
     WindowsGamesSection {}
+
+    // Wild OS's game mode reads wildosrc [Gaming] ShutDownWindowsMode as each
+    // game starts, so a change counts from the next game. It never shuts
+    // Windows down with a Windows app open, so a game start never asks
+    // about work in one.
+    ColumnLayout {
+        id: windowsSection
+
+        property int revision: 0
+        readonly property bool shutDown: revision >= 0 && System.config("wildosrc", "Gaming", "ShutDownWindowsMode", true)
+
+        Layout.fillWidth: true
+        spacing: 10
+        visible: WindowsMode.installed
+
+        SectionTitle {
+            text: qsTr("Windows mode")
+        }
+
+        UI.Card {
+            Layout.fillWidth: true
+
+            UI.SettingRow {
+                width: parent.width
+                iconName: "games"
+                minHeight: 64
+                title: qsTr("Shut down Windows mode when a game starts")
+                description: qsTr("Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.")
+                status: windowsSection.shutDown ? qsTr("On") : qsTr("Off")
+
+                UI.Toggle {
+                    anchors.verticalCenter: parent.verticalCenter
+                    checked: windowsSection.shutDown
+                    Accessible.name: qsTr("Shut down Windows mode when a game starts")
+                    onToggled: {
+                        System.setConfig("wildosrc", "Gaming", "ShutDownWindowsMode", checked);
+                        windowsSection.revision++;
+                    }
+                }
+            }
+        }
+    }
 
     ColumnLayout {
         Layout.fillWidth: true

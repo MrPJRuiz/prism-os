@@ -20224,6 +20224,18 @@
             <source>Off. Games run at the processor's usual speed.</source>
             <translation>Izklopljeno. Igre tečejo z običajno hitrostjo procesorja.</translation>
         </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Način Windows</translation>
+        </message>
+        <message>
+            <source>Shut down Windows mode when a game starts</source>
+            <translation>Zaustavi način Windows, ko se igra zažene</translation>
+        </message>
+        <message>
+            <source>Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.</source>
+            <translation>Samo kadar ni odprta nobena aplikacija za Windows, da igra dobi pomnilnik, ki ga je uporabljal Windows. Če je odprta aplikacija za Windows, način Windows še naprej deluje.</translation>
+        </message>
     </context>
     <context>
         <name>SteamGamingSection</name>

@@ -2458,6 +2458,10 @@ class Agent:
             "vm": h.get("vm"),
             "connection": self.conn.open,
             "windows": len(self.windows),
+            # Whether a Windows app that could hold work is open, the same
+            # test as the question before Wild OS shuts down: a game start
+            # only shuts Windows down when this is false, so it never asks.
+            "appsOpen": self.windows_open(),
             "openFiles": bool(self.options.get("open_files")),
             "idleIn": h.get("idle_in"),
             "lastLaunch": self.last_launch,

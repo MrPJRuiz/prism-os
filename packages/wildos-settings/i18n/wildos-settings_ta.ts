@@ -20194,6 +20194,18 @@
             <source>Off. Games run at the processor's usual speed.</source>
             <translation>முடக்கத்தில். கேம்கள் செயலியின் வழக்கமான வேகத்தில் இயங்கும்.</translation>
         </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows பயன்முறை</translation>
+        </message>
+        <message>
+            <source>Shut down Windows mode when a game starts</source>
+            <translation>கேம் தொடங்கும்போது Windows பயன்முறையை நிறுத்து</translation>
+        </message>
+        <message>
+            <source>Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.</source>
+            <translation>Windows பயன்பாடுகள் எதுவும் திறந்திருக்காதபோது மட்டும், அதனால் Windows பயன்படுத்திய நினைவகம் கேமுக்குக் கிடைக்கும். Windows பயன்பாடு திறந்திருந்தால், Windows பயன்முறை தொடர்ந்து இயங்கும்.</translation>
+        </message>
     </context>
     <context>
         <name>SteamGamingSection</name>

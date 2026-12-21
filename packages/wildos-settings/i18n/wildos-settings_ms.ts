@@ -20179,6 +20179,18 @@
             <source>Off. Games run at the processor's usual speed.</source>
             <translation>Mati. Permainan berjalan pada kelajuan biasa pemproses.</translation>
         </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Mod Windows</translation>
+        </message>
+        <message>
+            <source>Shut down Windows mode when a game starts</source>
+            <translation>Matikan mod Windows apabila permainan bermula</translation>
+        </message>
+        <message>
+            <source>Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.</source>
+            <translation>Hanya apabila tiada apl Windows yang dibuka, supaya permainan mendapat memori yang digunakan oleh Windows. Jika apl Windows dibuka, mod Windows terus berjalan.</translation>
+        </message>
     </context>
     <context>
         <name>SteamGamingSection</name>

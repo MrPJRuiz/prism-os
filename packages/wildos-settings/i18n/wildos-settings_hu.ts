@@ -20179,6 +20179,18 @@
             <source>Off. Games run at the processor's usual speed.</source>
             <translation>Ki. A játékok a processzor szokásos sebességén futnak.</translation>
         </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows-mód</translation>
+        </message>
+        <message>
+            <source>Shut down Windows mode when a game starts</source>
+            <translation>Windows-mód leállítása játék indításakor</translation>
+        </message>
+        <message>
+            <source>Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.</source>
+            <translation>Csak akkor, ha nincs megnyitva Windows-alkalmazás, hogy a játék megkapja a Windows által használt memóriát. Ha egy Windows-alkalmazás meg van nyitva, a Windows-mód tovább fut.</translation>
+        </message>
     </context>
     <context>
         <name>SteamGamingSection</name>

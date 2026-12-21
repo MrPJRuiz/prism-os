@@ -20209,6 +20209,18 @@
             <source>Off. Games run at the processor's usual speed.</source>
             <translation>Dezactivat. Jocurile rulează la viteza obișnuită a procesorului.</translation>
         </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Mod Windows</translation>
+        </message>
+        <message>
+            <source>Shut down Windows mode when a game starts</source>
+            <translation>Închide modul Windows când pornește un joc</translation>
+        </message>
+        <message>
+            <source>Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.</source>
+            <translation>Doar când nu este deschisă nicio aplicație Windows, ca jocul să primească memoria folosită de Windows. Cu o aplicație Windows deschisă, modul Windows continuă să ruleze.</translation>
+        </message>
     </context>
     <context>
         <name>SteamGamingSection</name>

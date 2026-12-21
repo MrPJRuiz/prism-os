@@ -20194,6 +20194,18 @@
             <source>Off. Games run at the processor's usual speed.</source>
             <translation>Pois. Pelit toimivat suorittimen tavallisella nopeudella.</translation>
         </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows-tila</translation>
+        </message>
+        <message>
+            <source>Shut down Windows mode when a game starts</source>
+            <translation>Sammuta Windows-tila, kun peli käynnistyy</translation>
+        </message>
+        <message>
+            <source>Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.</source>
+            <translation>Vain kun yhtään Windows-sovellusta ei ole auki, jotta peli saa muistin, jota Windows käytti. Kun Windows-sovellus on auki, Windows-tila pysyy käynnissä.</translation>
+        </message>
     </context>
     <context>
         <name>SteamGamingSection</name>

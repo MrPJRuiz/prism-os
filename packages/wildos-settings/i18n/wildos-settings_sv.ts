@@ -20194,6 +20194,18 @@
             <source>Off. Games run at the processor's usual speed.</source>
             <translation>Av. Spel körs med processorns vanliga hastighet.</translation>
         </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows-läge</translation>
+        </message>
+        <message>
+            <source>Shut down Windows mode when a game starts</source>
+            <translation>Stäng av Windows-läge när ett spel startar</translation>
+        </message>
+        <message>
+            <source>Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.</source>
+            <translation>Bara när inga Windows-appar är öppna, så att spelet får minnet som Windows använde. Med en Windows-app öppen fortsätter Windows-läget att köras.</translation>
+        </message>
     </context>
     <context>
         <name>SteamGamingSection</name>

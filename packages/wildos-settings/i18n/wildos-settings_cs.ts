@@ -20209,6 +20209,18 @@
             <source>Off. Games run at the processor's usual speed.</source>
             <translation>Vypnuto. Hry běží při obvyklé rychlosti procesoru.</translation>
         </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Režim Windows</translation>
+        </message>
+        <message>
+            <source>Shut down Windows mode when a game starts</source>
+            <translation>Vypnout režim Windows při spuštění hry</translation>
+        </message>
+        <message>
+            <source>Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.</source>
+            <translation>Jen když nejsou otevřené žádné aplikace pro Windows, aby hra dostala paměť, kterou používal Windows. Když je otevřená aplikace pro Windows, režim Windows běží dál.</translation>
+        </message>
     </context>
     <context>
         <name>SteamGamingSection</name>

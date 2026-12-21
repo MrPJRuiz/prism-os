@@ -20179,6 +20179,18 @@
             <source>Off. Games run at the processor's usual speed.</source>
             <translation>已關閉。遊戲以處理器的一般速度執行。</translation>
         </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows 模式</translation>
+        </message>
+        <message>
+            <source>Shut down Windows mode when a game starts</source>
+            <translation>遊戲啟動時關閉 Windows 模式</translation>
+        </message>
+        <message>
+            <source>Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.</source>
+            <translation>僅在沒有開啟任何 Windows 應用程式時關閉，讓遊戲取得 Windows 佔用的記憶體。如果有 Windows 應用程式開啟，Windows 模式會繼續執行。</translation>
+        </message>
     </context>
     <context>
         <name>SteamGamingSection</name>

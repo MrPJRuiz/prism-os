@@ -20194,6 +20194,18 @@
             <source>Off. Games run at the processor's usual speed.</source>
             <translation>Ανενεργό. Τα παιχνίδια τρέχουν με τη συνηθισμένη ταχύτητα του επεξεργαστή.</translation>
         </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Λειτουργία Windows</translation>
+        </message>
+        <message>
+            <source>Shut down Windows mode when a game starts</source>
+            <translation>Τερματισμός λειτουργίας Windows όταν ξεκινά ένα παιχνίδι</translation>
+        </message>
+        <message>
+            <source>Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.</source>
+            <translation>Μόνο όταν δεν είναι ανοιχτές εφαρμογές Windows, ώστε το παιχνίδι να πάρει τη μνήμη που χρησιμοποιούσαν τα Windows. Με μια εφαρμογή Windows ανοιχτή, η λειτουργία Windows συνεχίζει να εκτελείται.</translation>
+        </message>
     </context>
     <context>
         <name>SteamGamingSection</name>

@@ -20194,6 +20194,18 @@
             <source>Off. Games run at the processor's usual speed.</source>
             <translation>Desactivat. Els jocs s'executen a la velocitat habitual del processador.</translation>
         </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Mode Windows</translation>
+        </message>
+        <message>
+            <source>Shut down Windows mode when a game starts</source>
+            <translation>Apaga el mode Windows quan comença un joc</translation>
+        </message>
+        <message>
+            <source>Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.</source>
+            <translation>Només quan no hi ha cap aplicació del Windows oberta, perquè el joc tingui la memòria que feia servir el Windows. Si hi ha una aplicació del Windows oberta, el mode Windows continua funcionant.</translation>
+        </message>
     </context>
     <context>
         <name>SteamGamingSection</name>

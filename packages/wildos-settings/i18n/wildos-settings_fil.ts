@@ -20194,6 +20194,18 @@
             <source>Off. Games run at the processor's usual speed.</source>
             <translation>Naka-off. Tumatakbo ang mga laro sa karaniwang bilis ng processor.</translation>
         </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows mode</translation>
+        </message>
+        <message>
+            <source>Shut down Windows mode when a game starts</source>
+            <translation>I-shut down ang Windows mode kapag nagsimula ang laro</translation>
+        </message>
+        <message>
+            <source>Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.</source>
+            <translation>Kapag walang bukas na Windows app lang, para makuha ng laro ang memory na ginagamit ng Windows. Kapag may bukas na Windows app, patuloy na tatakbo ang Windows mode.</translation>
+        </message>
     </context>
     <context>
         <name>SteamGamingSection</name>

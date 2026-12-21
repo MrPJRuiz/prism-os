@@ -20194,6 +20194,18 @@
             <source>Off. Games run at the processor's usual speed.</source>
             <translation>बंद। गेम प्रोसेसर की सामान्य गति पर चलते हैं।</translation>
         </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows मोड</translation>
+        </message>
+        <message>
+            <source>Shut down Windows mode when a game starts</source>
+            <translation>गेम शुरू होने पर Windows मोड शट डाउन करें</translation>
+        </message>
+        <message>
+            <source>Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.</source>
+            <translation>सिर्फ़ तब जब कोई Windows ऐप खुला न हो, ताकि गेम को वह मेमोरी मिले जो Windows इस्तेमाल कर रहा था। कोई Windows ऐप खुला हो तो Windows मोड चलता रहता है।</translation>
+        </message>
     </context>
     <context>
         <name>SteamGamingSection</name>

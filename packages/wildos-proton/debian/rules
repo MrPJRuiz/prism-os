@@ -20,6 +20,9 @@ override_dh_auto_build:
 	cargo build --release --manifest-path game-performance/Cargo.toml $(if $(JOBS),-j $(JOBS))
 
 override_dh_auto_test:
+ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+	cargo test --manifest-path game-performance/Cargo.toml $(if $(JOBS),-j $(JOBS))
+endif
 
 override_dh_auto_install:
 	install -D -m 0755 $(CARGO_TARGET_DIR)/release/wildos-game-performance \

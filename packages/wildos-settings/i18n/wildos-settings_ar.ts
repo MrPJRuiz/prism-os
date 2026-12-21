@@ -20254,6 +20254,18 @@
             <source>Off. Games run at the processor's usual speed.</source>
             <translation>متوقف. تعمل الألعاب بسرعة المعالج المعتادة.</translation>
         </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>وضع Windows</translation>
+        </message>
+        <message>
+            <source>Shut down Windows mode when a game starts</source>
+            <translation>إيقاف تشغيل وضع Windows عند بدء لعبة</translation>
+        </message>
+        <message>
+            <source>Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.</source>
+            <translation>فقط عندما لا تكون هناك تطبيقات Windows مفتوحة، لتحصل اللعبة على الذاكرة التي كان Windows يستخدمها. إذا كان أحد تطبيقات Windows مفتوحًا، يبقى وضع Windows قيد التشغيل.</translation>
+        </message>
     </context>
     <context>
         <name>SteamGamingSection</name>

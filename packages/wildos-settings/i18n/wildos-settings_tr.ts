@@ -20179,6 +20179,18 @@
             <source>Off. Games run at the processor's usual speed.</source>
             <translation>Kapalı. Oyunlar işlemcinin olağan hızında çalışır.</translation>
         </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows modu</translation>
+        </message>
+        <message>
+            <source>Shut down Windows mode when a game starts</source>
+            <translation>Oyun başladığında Windows modunu kapat</translation>
+        </message>
+        <message>
+            <source>Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.</source>
+            <translation>Yalnızca açık Windows uygulaması yokken, böylece oyun Windows'un kullandığı belleği alır. Açık bir Windows uygulaması varsa Windows modu çalışmaya devam eder.</translation>
+        </message>
     </context>
     <context>
         <name>SteamGamingSection</name>

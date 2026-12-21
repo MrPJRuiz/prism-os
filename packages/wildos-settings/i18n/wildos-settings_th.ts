@@ -20179,6 +20179,18 @@
             <source>Off. Games run at the processor's usual speed.</source>
             <translation>ปิด เกมทำงานที่ความเร็วโปรเซสเซอร์ปกติ</translation>
         </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>โหมด Windows</translation>
+        </message>
+        <message>
+            <source>Shut down Windows mode when a game starts</source>
+            <translation>ปิดโหมด Windows เมื่อเกมเริ่ม</translation>
+        </message>
+        <message>
+            <source>Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.</source>
+            <translation>เฉพาะเมื่อไม่มีแอป Windows เปิดอยู่ เพื่อให้เกมได้หน่วยความจำที่ Windows เคยใช้ หากมีแอป Windows เปิดอยู่ โหมด Windows จะยังทำงานต่อ</translation>
+        </message>
     </context>
     <context>
         <name>SteamGamingSection</name>

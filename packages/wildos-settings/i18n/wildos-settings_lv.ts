@@ -20209,6 +20209,18 @@
             <source>Off. Games run at the processor's usual speed.</source>
             <translation>Izslēgts. Spēles darbojas ar parasto procesora ātrumu.</translation>
         </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows režīms</translation>
+        </message>
+        <message>
+            <source>Shut down Windows mode when a game starts</source>
+            <translation>Izslēgt Windows režīmu, kad sākas spēle</translation>
+        </message>
+        <message>
+            <source>Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.</source>
+            <translation>Tikai tad, ja nav atvērta neviena Windows lietotne, lai spēle saņemtu atmiņu, ko izmantoja Windows. Ja ir atvērta Windows lietotne, Windows režīms turpina darboties.</translation>
+        </message>
     </context>
     <context>
         <name>SteamGamingSection</name>
