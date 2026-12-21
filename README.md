@@ -4,11 +4,11 @@ Prism OS is a gaming-focused Debian distribution in development based on
 [Wild OS](https://github.com/wildorigins/wildos). The initial import uses
 [upstream revision 5d3dc4fd](https://github.com/wildorigins/wildos/commit/5d3dc4fd400b26529679329947eb461f53411baf).
 
-## Prism OS 0.2 developer preview
+## Prism OS 1.0 Refraction RC4 developer preview
 
-[Explore the desktop](https://www.sysvoid.com/prism-os/) · [Read the VM test notes](docs/plasma-68-port.md#02-preview-verification)
+[Explore the desktop](https://www.sysvoid.com/prism-os/) · [Download build 1670](https://updates.sysvoid.com/#preview) · [Read the VM test notes](docs/prism-idle-1670.md)
 
-![Prism City at night](docs/prism/login-night.webp)
+![Prism Idle in the live desktop VM at dawn, day, sunset and night](docs/prism/idle-1670.jpg)
 
 The [Plasma Next profile](docs/plasma-68-port.md) runs Plasma and KWin 6.8.4,
 KDE Frameworks 6.33 and Qt 6.12.1 in a private runtime on Debian 13.
