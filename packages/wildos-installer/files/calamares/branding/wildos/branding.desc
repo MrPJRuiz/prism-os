@@ -21,10 +21,10 @@ navigation: qml
 strings:
   productName: Prism OS by sysVoid
   shortProductName: Prism OS
-  version: "1.0 RC5"
-  shortVersion: "1.0 RC5"
-  versionedName: Prism OS 1.0 — Refraction (RC5)
-  shortVersionedName: Prism OS 1.0 — Refraction (RC5)
+  version: "1.0 RC5.1"
+  shortVersion: "1.0 RC5.1"
+  versionedName: Prism OS 1.0 — Refraction (RC5.1)
+  shortVersionedName: Prism OS 1.0 — Refraction (RC5.1)
   bootloaderEntryName: wildos
   productUrl: https://sysvoid.com
   supportUrl: https://www.sysvoid.com/prism-os/

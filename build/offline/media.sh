@@ -7,7 +7,7 @@ edition=${2:?standard or offline}
 rev=${3:?release id}
 [[ $rev =~ ^[a-f0-9]{8}$ && $edition =~ ^(standard|offline)$ ]]
 dir=$PWD/$edition
-name="prism-os-1.0-refraction-rc5-$rev-$edition-amd64.iso"
+name="prism-os-1.0-refraction-rc5.1-$rev-$edition-amd64.iso"
 case ${4:?prepare or pack} in
 prepare)
     test ! -e "$dir"
@@ -36,7 +36,7 @@ prepare)
     (cd root/usr/share/prism-ssh; sha256sum -c /src/build/prism-next/ssh.sha256)
     mkdir -p "$dir/LiveOS" "$dir/.disk"
     cp -a tree/{pool,live,boot,EFI} "$dir/"
-    printf 'Prism OS 1.0 — Refraction (RC5 · %s · %s) by sysVoid\n' "$rev" "$edition" >"$dir/.disk/info"
+    printf 'Prism OS 1.0 — Refraction (RC5.1 · %s · %s) by sysVoid\n' "$rev" "$edition" >"$dir/.disk/info"
     roots=(root)
     if [[ $edition == offline ]]; then
         base=extra/usr/share/prism-offline
