@@ -150,7 +150,9 @@ AptWatch::Mode AptWatch::classify(uint pid, Job **job) const
     *job = nullptr;
     const QList<Proc::Entry> chain = Proc::ancestry(pid);
     for (const Proc::Entry &e : chain) {
-        if (updaters.contains(e.comm)) {
+        // First-login setup has its own window and tracks Steam as a whole.
+        // Linux truncates prism-first-steam to 15 bytes in /proc/*/comm.
+        if (updaters.contains(e.comm) || (e.uid == 0 && e.comm == QLatin1String("prism-first-ste"))) {
             return Mode::Ignore;
         }
         if (e.comm == QLatin1String("packagekitd")) {

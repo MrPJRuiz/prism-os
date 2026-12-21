@@ -9,7 +9,7 @@ After=network.target wildos-setup-boot.service
 
 [Service]
 Type=simple
-ExecStart=/usr/libexec/wildos/prism-first-eac
+ExecStart=/bin/sh -c 'while test -e /var/lib/wildos/first-boot-setup; do sleep 2; done; exec /usr/libexec/wildos/prism-first-eac'
 Restart=on-failure
 RestartSec=30s
 

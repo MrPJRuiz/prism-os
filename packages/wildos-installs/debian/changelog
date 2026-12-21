@@ -1,3 +1,9 @@
+wildos-installs (0.1.1+prism2) trixie; urgency=medium
+
+  * Leave first-install Steam dependency progress to the gaming panel.
+
+ -- Prism OS <updates@sysvoid.com>  Mon, 21 Dec 2026 12:08:00 +0000
+
 wildos-installs (0.1.1+prism1) trixie; urgency=medium
 
   * Show Prism OS names for desktop package progress and notifications.
