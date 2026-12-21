@@ -20,7 +20,8 @@ void HardwareTools::run(const QString &area, const QString &action, const QStrin
     if (m_busy) {
         return;
     }
-    QFile helper(QStringLiteral(":/hardware/hardware_tools.py"));
+    QFile helper(area == "steam" ? QStringLiteral(":/hardware/steam_presets.py")
+                                 : QStringLiteral(":/hardware/hardware_tools.py"));
     if (!helper.open(QIODevice::ReadOnly)) {
         m_message = tr("Hardware tools could not be loaded.");
         Q_EMIT changed();
@@ -44,10 +45,16 @@ void HardwareTools::run(const QString &area, const QString &action, const QStrin
         process->deleteLater();
         m_busy = false;
         if (code || status != QProcess::NormalExit || !result.isObject()) {
+            m_data.remove("waiting");
             m_message = tr("The hardware service did not respond. Try refreshing.");
         } else {
-            m_data = result.toVariant().toMap();
-            m_message = m_data.value("message").toString();
+            const auto response = result.toVariant().toMap();
+            if (response.value("waiting").toBool()) {
+                m_data.insert("waiting", true);
+            } else {
+                m_data = response;
+            }
+            m_message = response.value("message").toString();
         }
         Q_EMIT changed();
     });
