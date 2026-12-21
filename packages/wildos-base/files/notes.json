@@ -1,6 +1,25 @@
 {
   "builds": [
     {
+      "build": 1676,
+      "date": "2026-12-21T13:07:50Z",
+      "source": "edd6c1384f8bd06b345eb2eb9cdea30b81182a39",
+      "items": [
+        {
+          "category": "improved",
+          "text": "Gaming setup opens as a single rounded panel with a Hide button."
+        },
+        {
+          "category": "improved",
+          "text": "Chromium replaces Brave and opens web links from the first sign-in."
+        },
+        {
+          "category": "new",
+          "text": "The desktop guide opens the Prism OS user guide on sysvoid.com."
+        }
+      ]
+    },
+    {
       "build": 1675,
       "date": "2026-12-21T11:58:33Z",
       "source": "976dc4a9b6eb6824cb368323f8144f5e13794769",
