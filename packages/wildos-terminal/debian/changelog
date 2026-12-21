@@ -1,3 +1,12 @@
+wildos-terminal (0.1.15) trixie; urgency=medium
+
+  * Text you select in the command you are typing can be deleted with
+    Delete or Backspace, or replaced by typing over it, as in Windows.
+    Selections in earlier output, and anything typed while a program is
+    running, work as before.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 21 Dec 2026 13:00:00 +0000
+
 wildos-terminal (0.1.14) trixie; urgency=medium
 
   * Print, in the right-click menu, the tab menu and on Ctrl+Shift+P,

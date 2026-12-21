@@ -15,8 +15,11 @@
 #include <QPainter>
 #include <QProcess>
 #include <QProcessEnvironment>
+#include <QSaveFile>
 #include <QScrollBar>
+#include <QStandardPaths>
 #include <QTimer>
+#include <QUuid>
 
 namespace
 {
@@ -38,6 +41,39 @@ QString expandHome(const QString &path)
         return QDir::homePath() + path.mid(1);
     }
     return path;
+}
+
+// The key the bash integration binds to its edit; no keyboard sends it.
+const QString editKey = QStringLiteral("\x1b[59999~");
+// Written at the end of each prompt and before each command runs.
+const QString promptMark = QStringLiteral("\x1b]133;B;wildos\x07");
+const QString commandMark = QStringLiteral("\x1b]133;C\x07");
+
+QString bashIntegration()
+{
+    // A build run from its tree uses the file beside the sources.
+    const QString installed = QStringLiteral(WILDOS_TERMINAL_DATADIR "/bash-integration.sh");
+    if (QFileInfo::exists(installed)) {
+        return installed;
+    }
+    const QString source = QStringLiteral(WILDOS_TERMINAL_SOURCEDIR "/bash-integration.sh");
+    return QFileInfo::exists(source) ? source : QString();
+}
+
+// A private file per terminal in the runtime directory, which only this
+// user can read.
+QString newEditFile()
+{
+    const QString runtime = QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation);
+    if (runtime.isEmpty()) {
+        return QString();
+    }
+    const QString dir = runtime + QStringLiteral("/wildos-terminal");
+    if (!QDir().mkpath(dir)) {
+        return QString();
+    }
+    QFile::setPermissions(dir, QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner);
+    return dir + QStringLiteral("/edit-") + QUuid::createUuid().toString(QUuid::WithoutBraces);
 }
 
 // Thin accent outline around the pane that has focus when a tab is split,
@@ -80,6 +116,16 @@ TerminalView::TerminalView(const QVariantMap &profile, const QString &directory,
     if (program.isEmpty()) {
         program = {config->defaultShell()};
     }
+    // A plain bash gets the integration that lets a selection in the line
+    // being typed be deleted. Anything else, bash with options of its own
+    // included, starts exactly as asked.
+    const QString integration = bashIntegration();
+    if (command.isEmpty() && program.size() == 1 && QFileInfo(program.first()).fileName() == QLatin1String("bash") && !integration.isEmpty()) {
+        m_editFile = newEditFile();
+        if (!m_editFile.isEmpty()) {
+            program << QStringLiteral("--rcfile") << integration;
+        }
+    }
     setShellProgram(program.first());
     setArgs(program.mid(1));
 
@@ -98,6 +144,10 @@ TerminalView::TerminalView(const QVariantMap &profile, const QString &directory,
     env.insert(QStringLiteral("TERM_PROGRAM"), QStringLiteral("wildos-terminal"));
     env.remove(QStringLiteral("DESKTOP_STARTUP_ID"));
     env.remove(QStringLiteral("XDG_ACTIVATION_TOKEN"));
+    env.remove(QStringLiteral("WILDOS_TERMINAL_EDIT_FILE"));
+    if (!m_editFile.isEmpty()) {
+        env.insert(QStringLiteral("WILDOS_TERMINAL_EDIT_FILE"), m_editFile);
+    }
     setEnvironment(env.toStringList());
 
     // The stock pieces of the widget that would look like another app:
@@ -153,8 +203,105 @@ TerminalView::TerminalView(const QVariantMap &profile, const QString &directory,
     connect(this, &QTermWidget::termGetFocus, this, &TerminalView::focused);
     connect(this, &QTermWidget::titleChanged, this, &TerminalView::titleUpdated);
     connect(this, &QTermWidget::finished, this, &TerminalView::closed);
+    if (!m_editFile.isEmpty()) {
+        connect(this, &QTermWidget::receivedData, this, &TerminalView::watchShell);
+    }
 
     startShellProgram();
+}
+
+TerminalView::~TerminalView()
+{
+    if (!m_editFile.isEmpty()) {
+        QFile::remove(m_editFile);
+    }
+}
+
+void TerminalView::watchShell(const QString &data)
+{
+    // A mark can be split between two reads, so the end of the last one is
+    // kept to be searched with this one.
+    const QString text = m_markTail + data;
+    const qsizetype prompt = text.lastIndexOf(promptMark);
+    const qsizetype command = text.lastIndexOf(commandMark);
+    if (prompt >= 0 || command >= 0) {
+        m_atPrompt = prompt > command;
+    }
+    m_markTail = text.right(promptMark.size());
+}
+
+void TerminalView::clearSelection()
+{
+    // QTermWidget has no public way to clear a selection; its noMatchFound
+    // slot does exactly that, and the display is redrawn since no output
+    // may prompt it.
+    QMetaObject::invokeMethod(this, "noMatchFound");
+    if (m_display) {
+        QMetaObject::invokeMethod(m_display, "updateImage");
+    }
+}
+
+bool TerminalView::editSelectedInput(const QKeyEvent *key)
+{
+    if (m_editFile.isEmpty() || !m_atPrompt || !m_display) {
+        return false;
+    }
+    const auto mods = key->modifiers() & (Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier);
+    if (mods) {
+        return false;
+    }
+    QString kind;
+    if (key->key() == Qt::Key_Delete && !(key->modifiers() & Qt::ShiftModifier)) {
+        kind = QStringLiteral("delete");
+    } else if (key->key() == Qt::Key_Backspace && !(key->modifiers() & Qt::ShiftModifier)) {
+        kind = QStringLiteral("backspace");
+    } else if (!key->text().isEmpty() && key->text().at(0).isPrint()) {
+        kind = QStringLiteral("type");
+    } else {
+        return false;
+    }
+
+    // Only bash itself may be reading: a program it started, a password
+    // prompt among them, must never get the edit key.
+    const int shell = getShellPID();
+    if (shell <= 0 || getForegroundProcessId() != shell) {
+        return false;
+    }
+
+    QString text = selectedText(false);
+    while (text.endsWith(QLatin1Char('\n'))) {
+        text.chop(1);
+    }
+    if (text.isEmpty() || text.contains(QLatin1Char('\n')) || text.contains(QLatin1Char('\r'))) {
+        return false;
+    }
+
+    // How far the selection starts from the cursor in screen cells, rows
+    // included, which is how readline lays a long line out. Bash turns it
+    // into a place in the line and checks the text is there.
+    const QRect cursor = m_display->inputMethodQuery(Qt::ImCursorRectangle).toRect();
+    if (cursor.height() <= 0) {
+        return false;
+    }
+    const int cursorLine = historyLinesCount() + (cursor.top() - getMargin()) / cursor.height();
+    const int cursorColumn = m_display->inputMethodQuery(Qt::ImCursorPosition).toInt();
+    int startLine = 0;
+    int startColumn = 0;
+    getSelectionStart(startLine, startColumn);
+    const qint64 cells = qint64(startLine - cursorLine) * screenColumnsCount() + (startColumn - cursorColumn);
+
+    QSaveFile file(m_editFile);
+    if (!file.open(QIODevice::WriteOnly)) {
+        return false;
+    }
+    file.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner);
+    file.write(QStringLiteral("%1\n%2\n%3").arg(kind).arg(cells).arg(text).toUtf8());
+    if (!file.commit()) {
+        return false;
+    }
+    sendText(editKey);
+    clearSelection();
+    return kind != QLatin1String("type");
 }
 
 QWidget *TerminalView::display() const
@@ -262,6 +409,9 @@ void TerminalView::sendPaste(QString text)
 {
     text.replace(QStringLiteral("\r\n"), QStringLiteral("\n"));
     text.replace(QLatin1Char('\n'), QLatin1Char('\r'));
+    if (text.contains(QLatin1Char('\r'))) {
+        m_atPrompt = false;
+    }
     bracketText(text);
     sendText(text);
     setFocus();
@@ -342,20 +492,24 @@ bool TerminalView::eventFilter(QObject *watched, QEvent *event)
             Q_EMIT windowKey(QStringLiteral("tab-%1").arg(key->key() - Qt::Key_0));
             return true;
         }
+        // A line sent to the shell is a command starting: nothing more may
+        // be edited until bash draws its next prompt.
+        if (key->key() == Qt::Key_Return || key->key() == Qt::Key_Enter
+            || (mods == Qt::ControlModifier && (key->key() == Qt::Key_J || key->key() == Qt::Key_M || key->key() == Qt::Key_O))) {
+            m_atPrompt = false;
+        }
+        if (editSelectedInput(key)) {
+            return true;
+        }
         if (mods == Qt::ControlModifier && Config::instance()->ctrlCopyPaste()) {
             if (key->key() == Qt::Key_C) {
                 // As in Windows Terminal: with text selected, Ctrl+C copies it
                 // and clears the selection, so the next Ctrl+C stops the
-                // running command. QTermWidget has no public way to clear a
-                // selection; its noMatchFound slot does exactly that, and the
-                // display is redrawn since no output will prompt it.
+                // running command.
                 const QString text = selectedText(true);
                 if (!text.isEmpty()) {
                     QApplication::clipboard()->setText(text, QClipboard::Clipboard);
-                    QMetaObject::invokeMethod(this, "noMatchFound");
-                    if (m_display) {
-                        QMetaObject::invokeMethod(m_display, "updateImage");
-                    }
+                    clearSelection();
                     return true;
                 }
             } else if (key->key() == Qt::Key_V) {
