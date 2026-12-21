@@ -1,6 +1,5 @@
 # Sourced by Debian's Chromium launcher. Chromium warns on every launch
 # when its experimental Speech Dispatcher integration is forced on.
-export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --enable-blink-features=MiddleClickAutoscroll"
 if [ "${PRISM_CHROMIUM_SPEECH:-0}" = 1 ]; then
     export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --enable-speech-dispatcher"
 fi
