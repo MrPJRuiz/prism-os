@@ -9,6 +9,7 @@ networks this computer is on change. Takes only the requests below.
     apply                          load the rules for what is set now
     enabled on|off                 the firewall itself
     trust UUID home|public         how much a network is trusted
+    trust-wifi UUID home|public    answer a new Wi-Fi prompt once
     discovery on|off               finding printers, screens and speakers
     service files|remote|ssh on|off
                                    install and start the server, or stop it
@@ -466,6 +467,11 @@ def apply():
         write_json(CONFIG, cfg)
 
     nets = active_networks() if cfg["enabled"] else []
+    # Use the install-time LAN only for this ruleset. Never persist an
+    # automatic Home decision against a roaming Ethernet profile UUID.
+    if nets and os.path.isfile("/etc/wildos/install-lan.json"):
+        import prism_network
+        prism_network.apply_install_lan(cfg["networks"], nets)
     session = load_session()
     try:
         os.remove(MARK)
@@ -659,8 +665,15 @@ def main():
         write_json(CONFIG, cfg)
         history("firewall", on=cfg["enabled"])
         sys.exit(0 if apply() else 1)
-    if cmd == "trust" and len(args) == 3 and UUID_RE.match(args[1]) and args[2] in ("home", "public"):
+    if cmd in ("trust", "trust-wifi") and len(args) == 3 and UUID_RE.match(args[1]) and args[2] in ("home", "public"):
         cfg = load_config()
+        if cmd == "trust-wifi":
+            # The user may have left this network or made a choice elsewhere
+            # while the dialog or authentication prompt was open.
+            if args[1] in cfg["networks"] or not cfg["enabled"] or not any(
+                    n["uuid"] == args[1] and n["type"] == "802-11-wireless" and not n["shared"]
+                    for n in active_networks()):
+                return
         cfg["networks"][args[1]] = args[2]
         write_json(CONFIG, cfg)
         history("trust", trust=args[2], network=network_name(args[1]))

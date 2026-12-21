@@ -4,6 +4,11 @@
 set -euo pipefail
 
 root=$1
+# Record only an identifiable physical LAN connected during installation.
+# Missing network metadata must never block an offline installation.
+if [[ -x /usr/bin/python3 && -f /usr/libexec/wildos/prism_network.py ]]; then
+    /usr/bin/python3 -I /usr/libexec/wildos/prism_network.py --capture "$root" || echo "No installation LAN recorded" >&2
+fi
 # A clean environment: the live session's TMPDIR (/tmp/user/0, from Kicksecure's
 # libpam-tmpdir) does not exist in the target and breaks anything using mktemp.
 in_target() {

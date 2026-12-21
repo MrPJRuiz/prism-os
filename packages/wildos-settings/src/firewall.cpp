@@ -140,6 +140,16 @@ void Firewall::refresh()
         }
     }
 
+    // Automatic Ethernet trust follows the active LAN, not a saved UUID.
+    const auto active = readObject(QStringLiteral("/run/wildos/firewall-state.json"));
+    if (m_loaded && m_enabled && active.value(QStringLiteral("loaded")).toBool()) {
+        for (const auto &entry : active.value(QStringLiteral("networks")).toArray()) {
+            const auto net = entry.toObject();
+            const auto id = net.value(QStringLiteral("uuid")).toString();
+            if (!nets.contains(id) && net.value(QStringLiteral("trust")).toString() == QLatin1String("home"))
+                m_home.insert(id, true);
+        }
+    }
     const auto ssh = readObject(QStringLiteral("/etc/wildos/ssh.json"));
     m_sshPort = ssh.value(QStringLiteral("port")).toInt(22);
     m_services.clear();

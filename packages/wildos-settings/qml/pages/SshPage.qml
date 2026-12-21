@@ -187,10 +187,22 @@ PageScroll {
         spacing: 12
         SectionTitle { visible: page.initial; text: qsTr("Step 2 of 2  ·  Review access") }
         Group {
+            visible: !!page.net.uuid && Firewall.enabled
+            SSHRow {
+                title: qsTr("Network type")
+                description: qsTr("Only choose Home for a network you trust. Public blocks SSH.")
+                Segmented {
+                    options: [{ value: "home", text: qsTr("Home") }, { value: "public", text: qsTr("Public") }]
+                    value: page.home ? "home" : "public"
+                    onPicked: v => Firewall.setPublic(page.net.uuid, v === "public")
+                }
+            }
+        }
+        Group {
             SSHRow {
                 title: qsTr("SSH server")
                 description: !Firewall.enabled ? qsTr("Turn on the firewall before enabling SSH.")
-                    : !page.home ? qsTr("Remote access is blocked until you mark this network Home in Firewall.")
+                    : !page.home ? qsTr("Remote access is blocked until you select Home above.")
                     : qsTr("Allow remote access on trusted home networks.")
                 UI.Toggle {
                     visible: !page.initial

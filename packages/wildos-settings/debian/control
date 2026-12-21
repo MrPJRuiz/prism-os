@@ -62,6 +62,8 @@ Depends:
  mokutil,
  nftables,
  iproute2,
+ iputils-ping,
+ zenity,
  python3,
  python3-dbus,
  udisks2,

@@ -52,7 +52,10 @@ PageScroll {
         }
     }
 
-    Component.onCompleted: NetworkSettings.refresh()
+    Component.onCompleted: {
+        NetworkSettings.refresh();
+        Firewall.refresh();
+    }
 
     function duration(ms) {
         const minutes = Math.floor(ms / 60000);
@@ -151,12 +154,13 @@ PageScroll {
 
     readonly property string dnsDescription: {
         if (dnsShown === "automatic") {
-            return qsTr("From the network, so your provider can see the sites you visit");
+            return qsTr("Uses DNS from this network. Encryption is not guaranteed.");
         }
         if (dnsShown === "custom" && !current.dnsEncrypted) {
             return qsTr("Not encrypted unless each server has its name after #");
         }
-        return qsTr("Encrypted, so your provider can't see the sites you visit");
+        return current.dnsStrict ? qsTr("Requires DNS over TLS. This protects lookups, but does not hide all browsing activity.")
+            : qsTr("Prefers encrypted DNS. Can fall back to network DNS when encryption is unavailable.");
     }
 
     readonly property string killSwitchDescription: {
@@ -358,6 +362,21 @@ PageScroll {
                         UI.SettingRow {
                             visible: page.connected
                             minHeight: 52
+                            title: qsTr("Network type")
+                            description: !Firewall.enabled ? qsTr("Turn on the firewall to manage network access.")
+                                : qsTr("Home allows enabled services such as SSH. Use Public on shared networks.")
+                            Segmented {
+                                anchors.verticalCenter: parent.verticalCenter
+                                enabled: Firewall.enabled && !Firewall.busy
+                                options: [{ value: "home", text: qsTr("Home") }, { value: "public", text: qsTr("Public") }]
+                                value: Firewall.homeNetworks[page.current.uuid] ? "home" : "public"
+                                onPicked: v => Firewall.setPublic(page.current.uuid, v === "public")
+                            }
+                        }
+
+                        UI.SettingRow {
+                            visible: page.connected
+                            minHeight: 52
                             title: qsTr("IP address")
                             description: page.current.manual && page.current.manualAddress && page.current.manualAddress !== page.current.address
                             ? qsTr("Saved %1 · Active %2").arg(page.current.manualAddress).arg(page.current.address || qsTr("None"))
@@ -384,11 +403,12 @@ PageScroll {
                                 Accessible.name: qsTr("DNS server")
                                 enabled: page.busy.length === 0 || page.busy === "dns"
                                 model: [
-                                    { value: "automatic", text: qsTr("Automatic") },
-                                    { value: "quad9", text: qsTr("Quad9 encrypted") },
-                                    { value: "cloudflare", text: qsTr("Cloudflare encrypted") },
-                                    { value: "mullvad", text: qsTr("Mullvad encrypted") },
-                                    { value: "custom", text: qsTr("Custom") }
+                                    { value: "automatic", text: qsTr("Automatic · Network DNS") },
+                                    { value: "quad9", text: qsTr("Quad9 · Threat blocking (recommended)") },
+                                    { value: "cloudflare", text: qsTr("Cloudflare · Unfiltered") },
+                                    { value: "cloudflare-security", text: qsTr("Cloudflare Security · Malware blocking") },
+                                    { value: "mullvad", text: qsTr("Mullvad · Privacy") },
+                                    { value: "custom", text: qsTr("Custom · Enter servers") }
                                 ]
                                 currentIndex: model.findIndex(o => o.value === page.dnsShown)
                                 onActivated: index => {
@@ -399,7 +419,7 @@ PageScroll {
                                         customDnsField.forceActiveFocus();
                                     } else {
                                         page.customDnsOpen = false;
-                                        if (choice !== page.current.dns) {
+                                        if (choice !== page.current.dns || (choice !== "automatic" && !page.current.dnsStrict)) {
                                             NetworkSettings.setDns(choice);
                                         }
                                     }
@@ -407,6 +427,29 @@ PageScroll {
                             }
                         }
 
+                        UI.SettingRow {
+                            visible: page.connected
+                            title: qsTr("DNS performance")
+                            description: qsTr("Test four providers with sample lookups over TLS. Compare median response times without changing your DNS.")
+                            UI.Button {
+                                anchors.verticalCenter: parent.verticalCenter
+                                text: NetworkSettings.testingDns ? qsTr("Testing…") : qsTr("Test DNS performance")
+                                busy: NetworkSettings.testingDns
+                                enabled: !NetworkSettings.testingDns && !page.busy
+                                onClicked: NetworkSettings.testDns()
+                            }
+                        }
+                        Repeater {
+                            model: Object.keys(NetworkSettings.dnsResults).sort((a,b) =>
+                                (NetworkSettings.dnsResults[a].ms ?? Infinity) - (NetworkSettings.dnsResults[b].ms ?? Infinity))
+                            delegate: UI.SettingRow {
+                                required property string modelData
+                                readonly property var result: NetworkSettings.dnsResults[modelData] || ({})
+                                title: ({quad9:"Quad9", cloudflare:"Cloudflare", "cloudflare-security":"Cloudflare Security", mullvad:"Mullvad"})[modelData]
+                                description: result.ms !== undefined ? qsTr("%1 ms · TLS verified · %2").arg(result.ms).arg(result.family)
+                                    : qsTr("No verified response. This network may block DNS over TLS.")
+                            }
+                        }
                         UI.SettingRow {
                             visible: page.connected && page.dnsShown === "custom"
                             minHeight: 52

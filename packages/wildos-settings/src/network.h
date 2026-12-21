@@ -43,6 +43,8 @@ class NetworkSettings : public QObject
     // dnsEncrypted, privateAddress, metered, speed (kbit/s), frequency (MHz),
     // ipv6 (list), mac, permanentMac, interface.
     Q_PROPERTY(QVariantMap current READ current NOTIFY currentChanged)
+    Q_PROPERTY(bool testingDns READ testingDns NOTIFY dnsTestChanged)
+    Q_PROPERTY(QVariantMap dnsResults READ dnsResults NOTIFY dnsTestChanged)
     Q_PROPERTY(bool killSwitch READ killSwitch NOTIFY killSwitchChanged)
     // "" (off or nothing to guard), "protecting", "blocking" (a VPN dropped
     // and the internet is held back) or "mullvad" (the Mullvad app's own
@@ -88,6 +90,9 @@ public:
     Q_INVOKABLE QString checkAddress(const QString &address, const QString &mask, const QString &gateway) const;
     Q_INVOKABLE void setPrivateAddress(bool on);
     Q_INVOKABLE void setMetered(bool on);
+    Q_INVOKABLE void testDns();
+    bool testingDns() const { return m_testingDns; }
+    QVariantMap dnsResults() const { return m_dnsResults; }
 
     Q_INVOKABLE void setProxy(const QString &mode, const QString &host = QString(), int port = 0, const QString &script = QString());
 
@@ -97,6 +102,7 @@ Q_SIGNALS:
     void vpnsChanged();
     void savedWifiChanged();
     void currentChanged();
+    void dnsTestChanged();
     void killSwitchChanged();
     void busyChanged();
     void proxyChanged();
@@ -124,6 +130,9 @@ private:
     QVariantList m_vpns;
     QVariantList m_savedWifi;
     QVariantMap m_current;
+    bool m_testingDns = false;
+    QVariantMap m_dnsResults;
+    quint64 m_networkGeneration = 0;
     QVariantMap m_proxy;
     bool m_killSwitch = false;
     QString m_killSwitchState;

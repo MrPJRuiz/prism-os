@@ -26,6 +26,8 @@
 #include <QHostAddress>
 #include <QNetworkInterface>
 #include <QProcess>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QRegularExpression>
 #include <QSet>
 #include <QTemporaryDir>
@@ -322,6 +324,11 @@ void NetworkSettings::refresh()
     if (m_busy.isEmpty()) {
         const QVariantMap current = readCurrent();
         if (current != m_current) {
+            if (current.value(QStringLiteral("uuid")) != m_current.value(QStringLiteral("uuid"))) {
+                ++m_networkGeneration;
+                m_dnsResults.clear();
+                Q_EMIT dnsTestChanged();
+            }
             m_current = current;
             Q_EMIT currentChanged();
         }
@@ -394,6 +401,7 @@ QVariantMap NetworkSettings::readCurrent()
     current.insert(QStringLiteral("dns"), dns);
     current.insert(QStringLiteral("dnsCustom"), dns == QLatin1String("custom") ? dnsEntries.join(QStringLiteral(", ")) : QString());
     current.insert(QStringLiteral("dnsEncrypted"), dns != QLatin1String("automatic") && tls);
+    current.insert(QStringLiteral("dnsStrict"), c.value(QStringLiteral("dns-over-tls"), -1).toInt() == 2);
 
     // An empty choice means the default (NetworkManager.conf.d): Wi-Fi gets
     // a new random address every time it connects, as GrapheneOS does, and
@@ -546,6 +554,35 @@ void NetworkSettings::modifyCurrent(const QString &busyKey, const QStringList &s
             }
         });
     });
+}
+
+void NetworkSettings::testDns()
+{
+    if (m_testingDns || m_current.value(QStringLiteral("uuid")).toString().isEmpty()) return;
+    m_testingDns = true;
+    m_dnsResults.clear();
+    Q_EMIT dnsTestChanged();
+    auto *process = new QProcess(this);
+    const auto generation = m_networkGeneration;
+    auto finish = [this, process, generation]() {
+        process->deleteLater();
+        m_testingDns = false;
+        if (generation == m_networkGeneration) {
+            m_dnsResults = QJsonDocument::fromJson(process->readAllStandardOutput()).object().toVariantMap();
+            if (m_dnsResults.isEmpty())
+                Q_EMIT failed(tr("DNS test unavailable"), tr("Check your connection and try again."));
+        }
+        Q_EMIT dnsTestChanged();
+    };
+    connect(process, &QProcess::finished, this, finish);
+    connect(process, &QProcess::errorOccurred, this, [finish](QProcess::ProcessError e) {
+        if (e == QProcess::FailedToStart) finish();
+    });
+    QStringList args{QStringLiteral("-I"), QStringLiteral("/usr/libexec/wildos/prism_dns.py")};
+    for (const auto &p : NetShared::dnsProviders)
+        args << QString::fromLatin1(p.id) << QString::fromLatin1(p.ipv4) << QString::fromLatin1(p.ipv6);
+    QTimer::singleShot(12000, process, &QProcess::kill);
+    process->start(QStringLiteral("/usr/bin/python3"), args);
 }
 
 void NetworkSettings::setDns(const QString &choice, const QString &custom)
