@@ -8,6 +8,17 @@
 #include <kscreen/setconfigoperation.h>
 
 #include <QCoreApplication>
+#include <QColorSpace>
+#include <KConfigGroup>
+#include <KSharedConfig>
+#include <kconfig_version.h>
+#include <QDBusConnection>
+#include <QDBusMessage>
+#include <QDBusPendingReply>
+#include <QGuiApplication>
+#include <QFile>
+#include <QFileInfo>
+#include <QUrl>
 #include <QRect>
 #include <QSizeF>
 
@@ -21,6 +32,55 @@ using namespace KScreen;
 
 namespace
 {
+// The newer output API is absent on the Debian fallback desktop.
+template<typename T>
+QVariantList depthChoices(const T &screen)
+{
+    QVariantList choices;
+    if constexpr (requires { screen.bitsPerColorRange(); }) {
+        if (screen.capabilities().testFlag(T::Capability::MaxBitsPerColor)) {
+            const auto range = screen.bitsPerColorRange();
+            if (range.min >= 6 && range.max <= 16 && range.min <= range.max) {
+                choices << QVariantMap{{"value", 0}, {"text", Displays::tr("Automatic")}};
+                for (unsigned bits = range.min; bits <= range.max; ++bits) {
+                    choices << QVariantMap{{"value", int(bits)}, {"text", Displays::tr("%1 bit").arg(bits)}};
+                }
+            }
+        }
+    }
+    return choices;
+}
+
+template<typename T>
+int depthLimit(const T &screen)
+{
+    if constexpr (requires { screen.maxBitsPerColor(); }) {
+        return int(screen.maxBitsPerColor());
+    }
+    return 0;
+}
+
+template<typename T>
+bool changeDepth(T &screen, int value)
+{
+    if constexpr (requires { screen.setMaxBitsPerColor(0); }) {
+        const auto choices = depthChoices(screen);
+        for (const auto &item : choices) {
+            if (item.toMap().value("value").toInt() == value) {
+                screen.setMaxBitsPerColor(value);
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+bool supportsHdr(const Output &screen)
+{
+    return screen.capabilities().testFlag(Output::Capability::HighDynamicRange)
+        && screen.capabilities().testFlag(Output::Capability::WideColorGamut);
+}
+
 // Windows gives a new resolution 15 seconds before it switches back.
 constexpr int previewSeconds = 15;
 
@@ -199,6 +259,7 @@ Displays::Displays(QObject *parent)
     m_applySoon.setSingleShot(true);
     m_applySoon.setInterval(150);
     connect(&m_applySoon, &QTimer::timeout, this, &Displays::apply);
+    readTearing();
 
     reload();
 }
@@ -206,6 +267,57 @@ Displays::Displays(QObject *parent)
 bool Displays::available() const
 {
     return m_config && writableConfig(*m_config) && !m_outputs.isEmpty();
+}
+
+// Tearing is a compositor-wide permission. It is not a monitor capability.
+void Displays::readTearing()
+{
+    if (!QGuiApplication::platformName().startsWith("wayland")) {
+        return;
+    }
+    const auto request = QDBusMessage::createMethodCall("org.kde.KWin", "/KWin", "org.kde.KWin", "supportInformation");
+    auto *watch = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(request), this);
+    connect(watch, &QDBusPendingCallWatcher::finished, this, [this, watch] {
+        QDBusPendingReply<QString> reply = *watch;
+        watch->deleteLater();
+        const auto lines = reply.value().split('\n');
+        m_tearing = lines.contains("allowTearing: true") ? 1 : lines.contains("allowTearing: false") ? 0 : -1;
+        Q_EMIT changed();
+    });
+}
+
+void Displays::setTearing(bool allow)
+{
+    if (m_tearing < 0 || m_tearing == int(allow)) {
+        return;
+    }
+    auto config = KSharedConfig::openConfig("kwinrc");
+    auto group = config->group("Compositing");
+    if (group.isEntryImmutable("AllowTearing")) {
+        Q_EMIT failed(tr("The tearing preference is managed by your administrator."));
+        readTearing();
+        return;
+    }
+    group.writeEntry("AllowTearing", allow);
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    const bool saved = config->syncNow();
+#else
+    const bool saved = config->sync();
+#endif
+    if (!saved) {
+        Q_EMIT failed(tr("Could not save the tearing preference."));
+        readTearing();
+        return;
+    }
+    const auto request = QDBusMessage::createMethodCall("org.kde.KWin", "/KWin", "org.kde.KWin", "reconfigure");
+    auto *watch = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(request), this);
+    connect(watch, &QDBusPendingCallWatcher::finished, this, [this, watch] {
+        if (watch->isError()) {
+            Q_EMIT failed(watch->error().message());
+        }
+        watch->deleteLater();
+        readTearing();
+    });
 }
 
 void Displays::reload()
@@ -280,7 +392,7 @@ QList<OutputPtr> Displays::enabledOutputs() const
 // Keys: id, name (connector), number, label, builtIn, enabled, primary,
 // x, y, width, height (desktop pixels), rotation, scale, recommendedScale,
 // resolutions and rates ([{ value, text }]), resolution, rate, vrrCapable,
-// vrr, hdrCapable, hdr, sdrBrightness, sdrMin, sdrMax, dimmable (Plasma's
+// vrrMode, hdrCapable, hdr, sdrBrightness, sdrMin, sdrMax, dimmable (Plasma's
 // brightness service can change its brightness: a backlight, a monitor
 // answering over DDC/CI, or KWin dimming an HDR screen).
 QVariantMap Displays::describe(const OutputPtr &output, int number) const
@@ -310,7 +422,6 @@ QVariantMap Displays::describe(const OutputPtr &output, int number) const
     }
 
     const auto caps = output->capabilities();
-    const bool hdrCapable = caps.testFlag(Output::Capability::HighDynamicRange) && caps.testFlag(Output::Capability::WideColorGamut);
     const double peak = output->maxPeakBrightnessOverride().value_or(output->maxPeakBrightness());
 
     return {
@@ -333,8 +444,23 @@ QVariantMap Displays::describe(const OutputPtr &output, int number) const
         {QStringLiteral("rates"), rates},
         {QStringLiteral("rate"), rate},
         {QStringLiteral("vrrCapable"), caps.testFlag(Output::Capability::Vrr)},
-        {QStringLiteral("vrr"), output->vrrPolicy() != Output::VrrPolicy::Never},
-        {QStringLiteral("hdrCapable"), hdrCapable},
+        {"vrrMode", int(output->vrrPolicy())},
+        {"hdrCapable", supportsHdr(*output)},
+        {"wideCapable", caps.testFlag(Output::Capability::WideColorGamut)},
+        {"wide", output->isWcgEnabled()},
+        {"gamut", qRound(output->sdrGamutWideness() * 100)},
+        {"peak", qRound(peak)},
+        {"peakOverride", output->maxPeakBrightnessOverride().has_value()},
+        {"peakMin", std::max(100, int(std::ceil(output->maxAverageBrightnessOverride().value_or(output->maxAverageBrightness()))))},
+        {"rgbCapable", caps.testFlag(Output::Capability::RgbRange)},
+        {"rgb", int(output->rgbRange())},
+        {"depths", depthChoices(*output)},
+        {"depth", depthLimit(*output)},
+        {"icc", caps.testFlag(Output::Capability::IccProfile)},
+        {"profile", QFileInfo(output->iccProfilePath()).fileName()},
+        {"source", int(output->colorProfileSource())},
+        {"accuracy", output->colorPowerPreference() == Output::ColorPowerTradeoff::PreferAccuracy},
+        {"signal", current ? tr("%1 × %2 at %3 Hz").arg(current->size().width()).arg(current->size().height()).arg(current->refreshRate(), 0, 'f', 2) : tr("Inactive")},
         {QStringLiteral("hdr"), output->isHdrEnabled()},
         {QStringLiteral("sdrBrightness"), int(output->sdrBrightness())},
         // kcm_kscreen's "Maximum SDR Brightness" range.
@@ -379,6 +505,7 @@ void Displays::apply()
         return;
     }
     if (!Config::canBeApplied(m_config)) {
+        stopCountdown();
         Q_EMIT failed(tr("These screen settings cannot be used."));
         reload();
         return;
@@ -390,9 +517,10 @@ void Displays::apply()
     connect(op, &ConfigOperation::finished, this, [this](ConfigOperation *op) {
         --m_applying;
         if (op->hasError()) {
+            stopCountdown();
             Q_EMIT failed(op->errorString());
-            reload();
         }
+        m_reloadSoon.start();
     });
 }
 
@@ -814,24 +942,71 @@ void Displays::setArrangement(int id, const QString &mode)
     apply();
 }
 
-void Displays::setVrr(int id, bool on)
+void Displays::setAdvanced(int id, const QString &key, int value)
 {
     const OutputPtr target = output(id);
-    if (!target || !target->capabilities().testFlag(Output::Capability::Vrr)) {
+    if (!available() || !target || !target->isEnabled() || m_revert) {
         return;
     }
-    // Automatic is KWin's "only for full-screen games and video"; Always
-    // would also change the rate under the desktop, which flickers on many
-    // screens.
-    target->setVrrPolicy(on ? Output::VrrPolicy::Automatic : Output::VrrPolicy::Never);
+    const auto caps = target->capabilities();
+    const auto before = m_config->clone();
+    if (key == "vrr" && caps.testFlag(Output::Capability::Vrr) && value >= 0 && value <= 2) {
+        target->setVrrPolicy(Output::VrrPolicy(value));
+    } else if (key == "rgb" && caps.testFlag(Output::Capability::RgbRange) && value >= 0 && value <= 2) {
+        target->setRgbRange(Output::RgbRange(value));
+    } else if (key == "wide" && caps.testFlag(Output::Capability::WideColorGamut) && !target->isHdrEnabled()) {
+        target->setWcgEnabled(value != 0);
+    } else if (key == "peak" && supportsHdr(*target) && target->isHdrEnabled()) {
+        const double average = target->maxAverageBrightnessOverride().value_or(target->maxAverageBrightness());
+        if (value != 0 && (value < 100 || value < average || value > 10000)) {
+            return;
+        }
+        target->setMaxPeakBrightnessOverride(value ? std::optional<double>(value) : std::nullopt);
+        const double peak = value ? value : target->maxPeakBrightness();
+        if (peak >= 50 && target->sdrBrightness() > peak) {
+            target->setSdrBrightness(uint32_t(peak));
+        }
+    } else if (key == "gamut" && caps.testFlag(Output::Capability::WideColorGamut) && target->isWcgEnabled() && value >= 0 && value <= 100) {
+        target->setSdrGamutWideness(value / 100.0);
+    } else if (key == "accuracy" && caps.testFlag(Output::Capability::IccProfile)) {
+        target->setColorPowerPreference(value ? Output::ColorPowerTradeoff::PreferAccuracy : Output::ColorPowerTradeoff::PreferEfficiency);
+    } else if (key == "source" && caps.testFlag(Output::Capability::IccProfile) && !target->isHdrEnabled() && value == 0) {
+        target->setColorProfileSource(Output::ColorProfileSource::sRGB);
+    } else if (key != "depth" || !changeDepth(*target, value)) {
+        return;
+    }
     refresh();
+    preview(before);
+    apply();
+}
+
+void Displays::setProfile(int id, const QUrl &url)
+{
+    const auto target = output(id);
+    if (!available() || m_revert || !target || !target->isEnabled() || target->isHdrEnabled()
+        || !target->capabilities().testFlag(Output::Capability::IccProfile)) {
+        return;
+    }
+    QFile file(url.toLocalFile());
+    constexpr int limit = 16 * 1024 * 1024;
+    const auto data = url.isLocalFile() && QFileInfo(file).isFile() && file.open(QIODevice::ReadOnly)
+        ? file.read(limit + 1) : QByteArray();
+    if (data.size() > limit || data.mid(12, 8) != "mntrRGB " || !QColorSpace::fromIccProfile(data).isValid()) {
+        Q_EMIT failed(tr("Choose a valid local RGB display profile up to 16 MB."));
+        return;
+    }
+    const auto before = m_config->clone();
+    target->setIccProfilePath(file.fileName());
+    target->setColorProfileSource(Output::ColorProfileSource::ICC);
+    refresh();
+    preview(before);
     apply();
 }
 
 void Displays::setHdr(int id, bool on)
 {
     const OutputPtr target = output(id);
-    if (!target || !target->capabilities().testFlag(Output::Capability::HighDynamicRange) || target->isHdrEnabled() == on) {
+    if (!available() || !target || !target->isEnabled() || m_revert || !supportsHdr(*target) || target->isHdrEnabled() == on) {
         return;
     }
     const ConfigPtr before = m_config->clone();
@@ -847,10 +1022,11 @@ void Displays::setHdr(int id, bool on)
 void Displays::setSdrBrightness(int id, int nits)
 {
     const OutputPtr target = output(id);
-    if (!target || !target->isHdrEnabled()) {
+    if (!available() || !target || !target->isEnabled() || !target->isHdrEnabled() || !supportsHdr(*target)) {
         return;
     }
-    target->setSdrBrightness(uint32_t(std::max(50, nits)));
+    const auto peak = target->maxPeakBrightnessOverride().value_or(target->maxPeakBrightness());
+    target->setSdrBrightness(uint32_t(std::clamp(nits, 50, peak > 50 ? int(peak) : 500)));
     refresh();
     m_applySoon.start();
 }

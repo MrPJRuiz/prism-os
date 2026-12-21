@@ -30,6 +30,9 @@ QtObject {
         "display": { title: QT_TR_NOOP("Display"), parent: "system", icon: "display", component: "DisplayPage", fallback: "kcm_kscreen",
             description: QT_TR_NOOP("Monitors, brightness, resolution and scale"),
             keywords: "screen screens monitor monitors resolution scale scaling zoom dpi hidpi 4k brightness dim refresh rate hz 60hz 144hz orientation rotate portrait landscape hdr second screen external monitor multiple monitors dual monitors projector tv arrange identify detect extend duplicate mirror main display primary variable refresh vrr freesync gsync" },
+        "displayadvanced": { title: QT_TR_NOOP("Advanced display"), parent: "display", icon: "display", component: "AdvancedDisplayPage",
+            description: QT_TR_NOOP("HDR, adaptive sync and color profiles"),
+            keywords: "hdr sdr brightness gamut vrr adaptive sync freesync gsync refresh rate monitor rgb range color colour depth bpc icc calibration" },
         "graphicsdriver": { title: QT_TR_NOOP("Graphics driver"), parent: "display", icon: "chip", component: "GraphicsDriverPage",
             description: QT_TR_NOOP("AMD, Intel and NVIDIA drivers"),
             keywords: "graphics card video card gpu driver drivers amd radeon radv intel nvidia geforce rtx proprietary open source nouveau nvk mesa cuda gaming" },
@@ -384,9 +387,6 @@ QtObject {
         "security": "privacy",
         "network-advanced": "networkadvanced",
         "kcm_kscreen": "display",
-        // Advanced display was KDE's module; everything it offered that Wild
-        // OS keeps is on Display now.
-        "displayadvanced": "display",
         "kcm_networkmanagement": "networkadvanced",
         "kcm_wallpaper": "background",
         "kcm_lookandfeel": "personalisation",

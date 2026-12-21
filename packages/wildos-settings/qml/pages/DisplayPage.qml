@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Dialogs as Dialogs
 import org.kde.plasma.workspace.dbus as DBus
 import QtQuick.Layouts
 import QtQuick.Templates as T
@@ -21,7 +22,9 @@ PageScroll {
 
     // The screen the rows change. Until one is picked, and if the picked one
     // goes away, it is the main display.
-    property int chosenId: -1
+    property bool advanced: false
+    property int chosenId: Displays.selectedId
+    onChosenIdChanged: Displays.selectedId = chosenId
 
     // A mouse drag on a screen tile moves the screen, not the page.
     interactive: !canvas.holding && canvas.moving === null
@@ -188,7 +191,7 @@ PageScroll {
 
         Layout.fillWidth: true
         Layout.preferredHeight: 206
-        visible: Displays.available
+        visible: Displays.available && !page.advanced
         radius: UI.Style.radiusMd
         color: UI.Style.shade(0.32, 0.05)
         border.width: 1
@@ -416,7 +419,7 @@ PageScroll {
         }
 
         Row {
-            visible: page.selected.enabled && page.enabledOutputs.length > 1
+            visible: !page.advanced && page.selected.enabled && page.enabledOutputs.length > 1
             spacing: 10
 
             UI.Label {
@@ -444,14 +447,30 @@ PageScroll {
         }
     }
 
+    UI.Card {
+        Layout.fillWidth: true
+        clipContent: false
+        visible: !page.advanced
+        UI.SettingRow {
+            width: parent.width
+            iconName: "display"
+            title: qsTr("Advanced display")
+            description: qsTr("HDR, adaptive sync and color profiles")
+            chevron: true
+            onClicked: Navigator.open("displayadvanced")
+        }
+    }
+
     GridLayout {
         Layout.fillWidth: true
         visible: Displays.available
-        columns: width >= 640 ? 2 : 1
+        columns: !page.advanced && width >= 640 ? 2 : 1
         columnSpacing: 14
         rowSpacing: 14
 
         UI.Card {
+            visible: !page.advanced
+            clipContent: false
             Layout.fillWidth: true
             Layout.preferredWidth: 1
             Layout.alignment: Qt.AlignTop
@@ -530,10 +549,31 @@ PageScroll {
             Layout.fillWidth: true
             Layout.preferredWidth: 1
             Layout.alignment: Qt.AlignTop
-            visible: page.selected.rates.length > 0 || page.selected.vrrCapable || page.selected.hdrCapable
+            clipContent: false
 
             Column {
                 width: parent.width
+
+                UI.SettingRow {
+                    visible: page.advanced
+                    title: page.selected.label + " · " + (page.selected.name || "")
+                    description: (page.selected.signal || "") + (page.selected.peak > 0 ? qsTr(" · Peak brightness %1 nits").arg(page.selected.peak) : "")
+                }
+
+                UI.SettingRow {
+                    title: qsTr("HDR")
+                    description: !page.selected.enabled ? qsTr("Enable this display first")
+                        : !page.selected.hdrCapable ? qsTr("This connection does not report HDR and wide color support. Check the monitor menu and cable.")
+                        : qsTr("Use high dynamic range for games and video")
+                    status: !page.selected.hdrCapable ? qsTr("Unavailable") : page.selected.hdr ? qsTr("On") : qsTr("Off")
+                    UI.Toggle {
+                        anchors.verticalCenter: parent.verticalCenter
+                        enabled: page.selected.enabled && page.selected.hdrCapable
+                        Accessible.name: qsTr("HDR")
+                        checked: page.selected.hdr
+                        onToggled: Displays.setHdr(page.selected.id, checked)
+                    }
+                }
 
                 UI.SettingRow {
                     visible: page.selected.rates.length > 0
@@ -553,41 +593,24 @@ PageScroll {
                 }
 
                 UI.SettingRow {
-                    visible: page.selected.vrrCapable
                     title: qsTr("Variable refresh rate")
-                    description: qsTr("Stops tearing in games and video")
-                    status: page.selected.vrr ? qsTr("On") : qsTr("Off")
+                    description: page.selected.vrrCapable ? qsTr("Automatic adapts to full-screen content. Always can cause flicker.") : qsTr("Adaptive sync is unavailable on this connection")
                     minHeight: 52
-                    enabled: page.selected.enabled
-
-                    UI.Toggle {
+                    UI.ComboBox {
+                        visible: page.selected.vrrCapable
+                        enabled: page.selected.enabled
                         anchors.verticalCenter: parent.verticalCenter
                         Accessible.name: qsTr("Variable refresh rate")
-                        checked: page.selected.vrr
-                        onToggled: Displays.setVrr(page.selected.id, checked)
-                    }
-                }
-
-                UI.SettingRow {
-                    visible: page.selected.hdrCapable
-                    title: qsTr("HDR")
-                    description: qsTr("Brighter, richer video and games")
-                    status: page.selected.hdr ? qsTr("On") : qsTr("Off")
-                    minHeight: 52
-                    enabled: page.selected.enabled
-
-                    UI.Toggle {
-                        anchors.verticalCenter: parent.verticalCenter
-                        Accessible.name: qsTr("HDR")
-                        checked: page.selected.hdr
-                        onToggled: Displays.setHdr(page.selected.id, checked)
+                        model: [{text: qsTr("Off"), value: 0}, {text: qsTr("Automatic"), value: 2}, {text: qsTr("Always"), value: 1}]
+                        currentIndex: model.findIndex(o => o.value === page.selected.vrrMode)
+                        onActivated: i => Displays.setAdvanced(page.selected.id, "vrr", model[i].value)
                     }
                 }
 
                 UI.SettingRow {
                     visible: page.selected.hdrCapable && page.selected.hdr
                     title: qsTr("Brightness of everyday content")
-                    description: qsTr("With HDR on")
+                    description: qsTr("SDR white level with HDR on · %1 nits").arg(page.selected.sdrBrightness)
                     minHeight: 52
                     enabled: page.selected.enabled
 
@@ -607,10 +630,161 @@ PageScroll {
         }
     }
 
+    Dialogs.FileDialog {
+        id: profilePicker
+        property int screenId: -1
+        title: qsTr("Choose a display profile")
+        nameFilters: [qsTr("Color profiles (*.icc *.icm *.ICC *.ICM)")]
+        onAccepted: {
+            if (screenId === page.selected.id)
+                Displays.setProfile(screenId, selectedFile);
+        }
+    }
+
+    UI.Card {
+        Layout.fillWidth: true
+        visible: page.advanced && Displays.available
+        clipContent: false
+        enabled: page.selected.enabled
+        Column {
+            width: parent.width
+            UI.SettingRow {
+                visible: page.selected.hdrCapable && page.selected.hdr
+                title: qsTr("HDR peak brightness")
+                description: qsTr("Enter a measured peak of at least %1 nits. A lower peak also caps SDR white.").arg(page.selected.peakMin || 100)
+                Row {
+                    anchors.verticalCenter: parent.verticalCenter
+                    spacing: 6
+                    UI.TextField {
+                        id: peakInput
+                        width: 80
+                        accessibleName: qsTr("Measured peak in nits")
+                        placeholderText: String(page.selected.peak || "")
+                        validator: IntValidator { bottom: page.selected.peakMin || 100; top: 10000 }
+                        Connections {
+                            target: page
+                            function onSelectedChanged() { peakInput.clear(); }
+                        }
+                    }
+                    UI.Button {
+                        text: qsTr("Test")
+                        enabled: peakInput.acceptableInput
+                        onClicked: Displays.setAdvanced(page.selected.id, "peak", Number(peakInput.text))
+                    }
+                    UI.Button {
+                        text: qsTr("Auto")
+                        visible: !!page.selected.peakOverride
+                        onClicked: Displays.setAdvanced(page.selected.id, "peak", 0)
+                    }
+                }
+            }
+            UI.SettingRow {
+                title: qsTr("Wide color gamut")
+                description: !page.selected.wideCapable ? qsTr("Unavailable on this connection")
+                    : page.selected.hdr ? qsTr("Required while HDR is on") : qsTr("Use the display’s extended color range")
+                UI.Toggle {
+                    anchors.verticalCenter: parent.verticalCenter
+                    Accessible.name: qsTr("Wide color gamut")
+                    enabled: !!page.selected.wideCapable && !page.selected.hdr
+                    checked: !!page.selected.wide
+                    onToggled: Displays.setAdvanced(page.selected.id, "wide", checked ? 1 : 0)
+                }
+            }
+            UI.SettingRow {
+                visible: !!page.selected.wide
+                title: qsTr("SDR color intensity")
+                description: qsTr("Increase saturation for everyday content")
+                UI.ComboBox {
+                    anchors.verticalCenter: parent.verticalCenter
+                    Accessible.name: qsTr("SDR color intensity")
+                    model: [0, 25, 50, 75, 100].concat([page.selected.gamut || 0])
+                        .filter((v, i, a) => a.indexOf(v) === i).sort((a, b) => a - b)
+                        .map(v => ({text: v + "%", value: v}))
+                    currentIndex: model.findIndex(o => o.value === page.selected.gamut)
+                    onActivated: i => Displays.setAdvanced(page.selected.id, "gamut", model[i].value)
+                }
+            }
+            UI.SettingRow {
+                visible: !!page.selected.icc && !page.selected.hdr
+                title: qsTr("SDR color profile")
+                description: page.selected.source === 1 ? page.selected.profile || qsTr("Custom profile")
+                    : page.selected.source === 2 ? qsTr("Display profile") : qsTr("Standard sRGB")
+                Row {
+                    anchors.verticalCenter: parent.verticalCenter
+                    spacing: 6
+                    UI.Button {
+                        visible: page.selected.source === 1 || page.selected.source === 2
+                        text: qsTr("Use sRGB")
+                        onClicked: Displays.setAdvanced(page.selected.id, "source", 0)
+                    }
+                    UI.Button {
+                        text: qsTr("Choose ICC…")
+                        onClicked: {
+                            profilePicker.screenId = page.selected.id;
+                            profilePicker.open();
+                        }
+                    }
+                }
+            }
+            UI.SettingRow {
+                visible: !!page.selected.icc
+                title: qsTr("Prefer color accuracy")
+                description: qsTr("May use more power")
+                UI.Toggle {
+                    anchors.verticalCenter: parent.verticalCenter
+                    Accessible.name: qsTr("Prefer color accuracy")
+                    checked: !!page.selected.accuracy
+                    onToggled: Displays.setAdvanced(page.selected.id, "accuracy", checked ? 1 : 0)
+                }
+            }
+            UI.SettingRow {
+                visible: !!page.selected.rgbCapable
+                title: qsTr("RGB range")
+                description: qsTr("Match the input range on your monitor or TV")
+                UI.ComboBox {
+                    anchors.verticalCenter: parent.verticalCenter
+                    Accessible.name: qsTr("RGB range")
+                    model: [{text: qsTr("Automatic"), value: 0}, {text: qsTr("Full"), value: 1}, {text: qsTr("Limited"), value: 2}]
+                    currentIndex: page.selected.rgb || 0
+                    onActivated: i => Displays.setAdvanced(page.selected.id, "rgb", model[i].value)
+                }
+            }
+            UI.SettingRow {
+                visible: (page.selected.depths || []).length > 0
+                title: qsTr("Maximum color depth")
+                description: qsTr("Bits per color channel. Higher limits can reduce available refresh rates.")
+                UI.ComboBox {
+                    anchors.verticalCenter: parent.verticalCenter
+                    Accessible.name: qsTr("Maximum color depth")
+                    model: page.selected.depths || []
+                    currentIndex: model.findIndex(o => o.value === page.selected.depth)
+                    onActivated: i => Displays.setAdvanced(page.selected.id, "depth", model[i].value)
+                }
+            }
+        }
+    }
+
+    UI.Card {
+        Layout.fillWidth: true
+        visible: page.advanced && Displays.available && Displays.tearing >= 0
+        clipContent: false
+        UI.SettingRow {
+            width: parent.width
+            title: qsTr("Allow tearing in full-screen games")
+            description: qsTr("Applies to all displays. Games can request lower latency at the cost of visible tearing.")
+            UI.Toggle {
+                anchors.verticalCenter: parent.verticalCenter
+                Accessible.name: qsTr("Allow tearing in full-screen games")
+                checked: Displays.tearing === 1
+                onToggled: Displays.setTearing(checked)
+            }
+        }
+    }
+
     UI.Label {
         Layout.fillWidth: true
         visible: Displays.available
-        text: qsTr("Changes to resolution, refresh rate and HDR show a preview and switch back on their own after 15 seconds unless you choose Keep.")
+        text: qsTr("Preview changes switch back after 15 seconds unless you choose Keep.")
         size: 12
         color: UI.Style.inkMuted
         lineHeight: 1.5
@@ -621,6 +795,7 @@ PageScroll {
     UI.Card {
         Layout.fillWidth: true
         visible: Displays.ready && !Displays.available
+        clipContent: false
 
         Column {
             width: parent.width
@@ -682,7 +857,7 @@ PageScroll {
 
     ColumnLayout {
         Layout.fillWidth: true
-        visible: page.dimmable.length > 0 || page.contrastMonitors.length > 0 || page.undimmable.length > 0 || Pages.exists("nightlight")
+        visible: !page.advanced && (page.dimmable.length > 0 || page.contrastMonitors.length > 0 || page.undimmable.length > 0 || Pages.exists("nightlight"))
         spacing: 10
 
         SectionTitle {

@@ -7,6 +7,7 @@
 #include <QQmlEngine>
 #include <QSize>
 #include <QTimer>
+#include <QUrl>
 #include <QVariantList>
 
 // Settings > System > Display. The screens are read and changed through
@@ -27,6 +28,8 @@ class Displays : public QObject
 
     // False until KScreen has answered the first time.
     Q_PROPERTY(bool ready READ ready NOTIFY changed)
+    Q_PROPERTY(int selectedId MEMBER m_selectedId NOTIFY selectedIdChanged)
+    Q_PROPERTY(int tearing READ tearing NOTIFY changed)
     // KScreen answered and its screens can be changed.
     Q_PROPERTY(bool available READ available NOTIFY changed)
     // Connected screens in Windows' numbering, built-in first. Each is a map;
@@ -67,7 +70,10 @@ public:
     Q_INVOKABLE void setRotation(int id, int rotation);
     // extend, duplicate, only or off, for the screen `id`.
     Q_INVOKABLE void setArrangement(int id, const QString &mode);
-    Q_INVOKABLE void setVrr(int id, bool on);
+    Q_INVOKABLE void setAdvanced(int id, const QString &key, int value);
+    Q_INVOKABLE void setProfile(int id, const QUrl &url);
+    int tearing() const { return m_tearing; }
+    Q_INVOKABLE void setTearing(bool allow);
     Q_INVOKABLE void setHdr(int id, bool on);
     Q_INVOKABLE void setSdrBrightness(int id, int nits);
 
@@ -75,11 +81,15 @@ public:
     Q_INVOKABLE void revert();
 
 Q_SIGNALS:
+    void selectedIdChanged();
     void changed();
     void confirmChanged();
     void failed(const QString &reason);
 
 private:
+    void readTearing();
+    int m_tearing = -1;
+    int m_selectedId = -1;
     KScreen::OutputPtr output(int id) const;
     QList<KScreen::OutputPtr> ordered() const;
     QList<KScreen::OutputPtr> enabledOutputs() const;
