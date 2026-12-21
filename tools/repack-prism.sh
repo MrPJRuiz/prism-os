@@ -16,6 +16,7 @@ if [[ ! -f out/dkms-3.5.1.tar.gz ]]; then
         prismos-builder bash /build/prism-dkms.sh /out --fetch
 fi
 if [[ ${PRISM_NEXT:-0} == 1 ]]; then
+    grep -Eq '^[0-9a-f]{64}  prism-components\.tar$' out/prism-plasma68.deb.sha256
     (cd out && sha256sum -c prism-plasma68.deb.sha256)
 fi
 docker run -e PRISM_NEXT="${PRISM_NEXT:-0}" --rm -i --network none --cap-add SYS_ADMIN --security-opt apparmor=unconfined \
@@ -31,7 +32,10 @@ grep -Fxq 'Package: prismos-base' root/var/lib/dpkg/status || {
 python3 /src/tools/check-prism-namespace.py --image root tree/boot
 cp -r /out/prism-build/{p,debs} .
 python3 /src/tools/check-prism-namespace.py debs
-if [[ $PRISM_NEXT == 1 ]]; then bash /src/build/prism-next/refresh.sh; fi
+if [[ $PRISM_NEXT == 1 ]]; then
+    bash /src/build/prism-next/refresh.sh
+    bash /src/tools/prism-attach-runtime.sh /work/debs </out/prism-components.tar
+fi
 bash /src/build/prism-stage.sh
 if [[ $PRISM_NEXT == 1 ]]; then
     bash /src/build/prism-next/install.sh

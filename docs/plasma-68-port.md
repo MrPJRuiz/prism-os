@@ -34,7 +34,7 @@ Seven source patches applied without fuzz to the pinned KIO, Plasma Workspace, Q
 
 ## Optional Debian installation image
 
-Use the running build container from the SDK step above. The commands below assume the verified upstream ISO, saved Prism packages and prismos-builder image used by tools/repack-prism.sh are available.
+Use the running SDK container and a fresh source-built ISO at `out/prismos-amd64.iso`. Export its independently verified digest as `PRISMOS_BASE_SHA256`. The saved packages in `out/prism-build` must use the current package names. The SDK step records checksums for both the desktop and the component archive used by Settings, Welcome and the shell.
 
 ```sh
 bash tools/package-prism-next.sh prism-68-build /work/stage
