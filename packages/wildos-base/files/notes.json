@@ -1,6 +1,29 @@
 {
   "builds": [
     {
+      "build": 1679,
+      "date": "2026-12-21T17:45:13Z",
+      "source": "39c77109a45877c8dd43af880483fae017fdb791",
+      "items": [
+        {
+          "category": "improved",
+          "text": "Automatic security updates run ten minutes after startup and every four hours, even when other automatic installs are off."
+        },
+        {
+          "category": "new",
+          "text": "Settings shows the next scheduled check. Background installation waits when Prism detects a game."
+        },
+        {
+          "category": "improved",
+          "text": "Setup and the Prism Idle theme default to Automatic. Light and Dark select matching wallpapers."
+        },
+        {
+          "category": "fixed",
+          "text": "The widget editor starts independently and Weather Report uses the matching Plasma engine."
+        }
+      ]
+    },
+    {
       "build": 1678,
       "date": "2026-12-21T17:13:01Z",
       "source": "2375385c63b086cc7bcbfd8f46faad7a0ba722bc",
