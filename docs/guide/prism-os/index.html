@@ -70,12 +70,13 @@ header a{font-size:.8rem}td{font-size:.91rem}
 <a href="#apps">Apps &amp; files</a>
 <a href="#browser">Web browser</a>
 <a href="#gaming">Gaming setup</a>
+<a href="#proton-apps">Proton apps</a>
 <a href="#windows">Windows mode</a>
 <a href="#updates">Updates &amp; drivers</a>
 <a href="#help">Troubleshooting</a>
 </nav>
 <article>
-<div class="hero"><small>sysVoid · Refraction</small><h1>Prism OS<br>user guide</h1><p>Find your way around the desktop, get your first game running and know where to look when something goes wrong.</p></div>
+<div class="hero"><small>sysVoid · Refraction RC5 · Build 1677</small><h1>Prism OS<br>user guide</h1><p>Find your way around the desktop, get your first game running and know where to look when something goes wrong.</p></div>
 <section id="start"><h2>First sign-in</h2>
 <p>After installation, restart from the drive where you installed Prism OS. Confirm your language, keyboard and time zone, then create a local account. You can connect to Wi-Fi now or return to <strong>Settings → Network and internet</strong> later.</p>
 <p>When the desktop appears, you can start using Files or explore Settings while <a href="#gaming">gaming setup</a> runs in the background. Keep your password handy for changes that require administrator access.</p>
@@ -121,6 +122,18 @@ header a{font-size:.8rem}td{font-size:.91rem}
 <figure><img src="gaming.png" loading="lazy" width="1280" height="800" style="height:auto" alt="Gaming setup with Easy Anti-Cheat ready, Steam installing and Proton waiting"><figcaption>Steam installation on a fresh Standard system.</figcaption></figure>
 <aside><strong>Offline edition</strong> includes Steam and Proton. If Epic’s download fails, the panel shows “Deferred” and continues with the bundled files. Reconnect to let Prism retry automatically. Standard needs a connection for gaming setup.</aside>
 <p>Once setup finishes, open Steam, let the client update, then sign in to your Steam account. You need internet for these steps and game downloads. If setup did not appear, check <strong>Settings → Gaming</strong>. Strict and Maximum protection keep 32-bit compatibility disabled.</p>
+</section>
+<section id="proton-apps"><h2>Install and remove Proton apps</h2>
+<p>RC5 can create desktop and Start menu shortcuts for Windows programs you install outside Steam. Here’s how to try a launcher such as Battle.net.</p>
+<ol>
+<li>Finish <a href="#gaming">gaming setup</a>. Open Steam, connect to the internet and let it update. If Prism asks for Steam Linux Runtime 4, find it under <strong>Tools</strong> in your Steam Library and install it.</li>
+<li>Get the installer from the publisher. Open the downloaded .exe in Files, check the publisher and choose <strong>Open with Proton</strong>. Use the default installation folder.</li>
+<li>After setup, close the launcher, including its tray icon. Open the app by name from Start or the desktop. The shortcut uses the same Proton environment as the installer.</li>
+</ol>
+<p>If the shortcut is missing, check Start for the installed app name. Prism looks for simple Windows shortcuts and recognizes some launchers in Program Files. Custom folders and shortcuts that need extra arguments may not be detected.</p>
+<h3>Uninstall an app</h3>
+<p>Quit the app and any running games. Open <strong>Settings → Apps → Installed apps</strong>, find the app and choose <strong>Uninstall</strong>. Select the app in the Windows uninstaller and follow its prompts. Prism removes its shortcuts after the launcher is removed. Canceling leaves the shortcuts in place.</p>
+<aside><strong>Back up saves first.</strong> For a dedicated installation, you may also see <strong>Remove the entire installation and its data instead</strong>. This moves the whole Proton environment to the Recycle Bin, including games, settings and saves stored inside. Leave this option clear to use the app’s normal uninstaller.</aside>
 </section>
 <section id="windows"><h2>Windows mode</h2>
 <p>For a Windows desktop program, first check Store for a native version. If you need the Windows version, open <strong>Windows mode</strong> from Start and follow the setup prompts. You’ll need your own Windows license. Once it’s configured, open a trusted Windows installer from Files.</p>

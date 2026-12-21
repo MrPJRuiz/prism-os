@@ -4,9 +4,9 @@ Prism OS is a gaming-focused Debian distribution in development based on
 [Wild OS](https://github.com/wildorigins/wildos). The initial import uses
 [upstream revision 5d3dc4fd](https://github.com/wildorigins/wildos/commit/5d3dc4fd400b26529679329947eb461f53411baf).
 
-## Prism OS 1.0 Refraction RC4 developer preview
+## Prism OS 1.0 Refraction RC5 developer preview
 
-[Explore the desktop](https://www.sysvoid.com/prism-os/) · [Download build 1676](https://updates.sysvoid.com/#preview) · [User guide](https://sysvoid.com/guide/prism-os/) · [Chromium and guide VM tests](docs/prism-1676.md) · [First-install gaming setup](docs/prism-1675.md) · [Keyboard and font VM tests](docs/prism-1674.md) · [Settings and Task View VM tests](docs/prism-1673.md) · [Boot verification](docs/prism-boot-1671.md) · [Wallpaper tests](docs/prism-idle-1670.md)
+[Explore the desktop](https://www.sysvoid.com/prism-os/) · [Download build 1677](https://updates.sysvoid.com/#preview) · [User guide](https://sysvoid.com/guide/prism-os/) · [RC5 release notes](docs/prism-1677.md) · [Chromium and guide VM tests](docs/prism-1676.md) · [First-install gaming setup](docs/prism-1675.md) · [Keyboard and font VM tests](docs/prism-1674.md) · [Settings and Task View VM tests](docs/prism-1673.md) · [Boot verification](docs/prism-boot-1671.md) · [Wallpaper tests](docs/prism-idle-1670.md)
 
 ![Prism Idle in the live desktop VM at dawn, day, sunset and night](docs/prism/idle-1670.jpg)
 
@@ -16,10 +16,18 @@ GRUB 2.14 starts the live installer. Prism Idle follows the sun across four 4K s
 
 The image retains wildos-* IDs for package, D-Bus and EFI compatibility.
 [Prism package updates](docs/prism-updates.md) use the signed Prism OS archive.
-Debian security fixes stay enabled. The signed [RC4.1 recovery image](https://updates.sysvoid.com/) is a developer preview. Links to upstream downloads in the
+Debian security fixes stay enabled. For fresh installations, use the RC5 Standard or Offline ISO. The older 0.2 recovery image is for legacy systems. Links to upstream downloads in the
 historical documentation refer to Wild OS.
 
 ## Fresh installations
+
+Choose **Standard** for a smaller download or **Offline** to set up Steam and
+Prism OS Proton without a connection. Steam sign-in, updates and some runtimes
+still require internet. Back up your files before installing.
+
+RC5 creates desktop and Start shortcuts for detected Proton apps. To remove one,
+open **Settings → Apps → Installed apps**. See the [Proton app guide](https://sysvoid.com/guide/prism-os/#proton-apps)
+before removing an entire installation.
 
 - US English and a US keyboard are selected first. Eastern time is the initial US zone.
 - Disk encryption starts off. Select encryption during setup to protect the disk
