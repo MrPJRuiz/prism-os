@@ -1,8 +1,7 @@
 [Unit]
-Description=Show the Prism wallpaper during the Wayland handoff
+Description=Show the Prism greeting or wallpaper during the Wayland handoff
 PartOf=graphical-session.target
 ConditionPathExists=/dev/fb0
-ConditionPathExists=!/run/wildos/boot-handoff-session.png
 
 [Service]
 Type=exec

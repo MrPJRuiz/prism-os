@@ -4,8 +4,8 @@
 #
 # Plymouth keeps playing the start-up animation's wait until it quits, and
 # the screen is black for a moment while KWin takes the display over. The
-# sign-in screen or the session splash then carries the same wait on, the W
-# in the same place and at the same size, and plays the one finish into the
+# sign-in screen or the session splash then carries the same wait on, the pair
+# in the same place and at the same size, and fades into the
 # lock screen or desktop (sddm/wildos/components/BootHandoff.qml).
 #
 # A marker in /run tells those screens to carry the animation on, for one
@@ -36,9 +36,7 @@ else
     marker=/run/wildos/boot-handoff-greeter.png
 fi
 
-# The disk was unlocked at the boot screen when there is an encrypted one:
-# Wild OS always unlocks with a password, and Plymouth's loop then runs where
-# the W landed after gliding out of the unlock screen.
+# Keep the unlock marker for compatibility with earlier handoff components.
 unlocked=
 grep -qs "^CRYPT-" /sys/block/dm-*/dm/uuid && unlocked=unlocked
 /usr/libexec/wildos/handoff-markers "$marker" $unlocked || marker=

@@ -92,7 +92,7 @@ execute_after_dh_install:
 	# the logo masters and Albert Sans at each screen scale (see the tool for why).
 	python3 tools/render-boot-assets.py debian/wildos-branding/usr/share/plymouth/themes/wildos \
 		debian/wildos-branding/usr/share/wildos/boot-handoff
-	install -m644 branding/prism/sunrise.png branding/prism/day.png branding/prism/sunset.png branding/prism/night.png debian/wildos-branding/usr/share/plymouth/themes/wildos/
+	install -m644 branding/prism/greeting.png branding/prism/track.png branding/prism/light.png branding/prism/blink.png branding/prism/wave-*.png debian/wildos-branding/usr/share/plymouth/themes/wildos/
 	# The start-up menu, drawn by the same generator as the USB stick's so
 	# the two cannot drift apart. GRUB reads it from /boot: the installer
 	# leaves /boot unencrypted, and the root file system may not be.

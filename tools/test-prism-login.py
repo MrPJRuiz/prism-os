@@ -23,10 +23,14 @@ class LoginFrame(unittest.TestCase):
                     self.assertFalse(frame["active"]())
 
     def test_auto_login(self):
-        with patch.dict(os.environ, env), patch.object(Path, "read_text", return_value="tty2"), \
+        with patch.dict(os.environ, env), patch.object(Path, "read_text", side_effect=["tty2", "640,480", "2560", "tty3"]), \
                 patch.object(Path, "exists", return_value=True), patch("os.open") as device:
-            frame["paint"]()
-            device.assert_not_called()
+            with patch.object(Image, "open", return_value=Image.new("RGB", (10, 10))) as opened, \
+                    patch("os.fdopen"), patch("fcntl.ioctl"):
+                frame["paint"]()
+                self.assertEqual([call.args[0].name for call in opened.call_args_list],
+                                 ["greeting.png", "wave-12.png", "light.png"])
+                device.assert_called_once_with("/dev/fb0", os.O_WRONLY)
 
     def test_output(self):
         for depth, last_vt, expected in [(32, "tty2", True), (16, "tty2", False), (32, "tty3", False)]:

@@ -1,30 +1,5 @@
-# Wild OS start-up animation, from design/BootPace.dc.html (the keyframes are
-# BootPaceTarget.dc.html's), with the disk unlock prompt from Boot.dc.html and
-# the glide out of it from AfterUnlockD.dc.html.
-#
-# Open, always 0.9 s: the spark flashes, and the W draws and fills while
-# "Wild OS" settles. Wait, as long as the system needs: the W dims to glass
-# and a point of light laps its outline once every 1.2 s, with "Starting
-# securely" under the name. The wait can stop at any moment.
-#
-# With an encrypted disk the unlock prompt takes the place of the wait once
-# the opening has played. When the password is entered the prompt fades, the
-# W glides out of its tile down to the middle of the screen and dims to
-# glass, and the same wait runs there, smaller.
-#
-# Plymouth keeps playing the wait until it quits, never before the opening
-# has played. After a moment of black while KWin takes the display over,
-# the sign-in screen or the session splash carries the same wait on, the W
-# in the same place and at the same size, and plays the finish: the W
-# lights up, the spark flashes and the screen flies through the W
-# (sddm/wildos/components/BootHandoff.qml).
-#
-# Every image is pre-rendered by tools/render-boot-assets.py, one folder per
-# screen scale. Positions are in the design's 1440x900 CSS pixels, measured
-# from the centre of the screen, and must stay in step with that script and
-# with BootHandoff.qml.
-
-INTRO_BG_R = 0; INTRO_BG_G = 1 / 255; INTRO_BG_B = 23 / 255;
+# Prism OS boot greeting and disk unlock. Shutdown retains the static mark.
+INTRO_BG_R = 0; INTRO_BG_G = 0; INTRO_BG_B = 0;
 UNLOCK_BG_R = 0; UNLOCK_BG_G = 0; UNLOCK_BG_B = 0;
 Window.SetBackgroundTopColor(INTRO_BG_R, INTRO_BG_G, INTRO_BG_B);
 Window.SetBackgroundBottomColor(INTRO_BG_R, INTRO_BG_G, INTRO_BG_B);
@@ -34,7 +9,6 @@ SPARK_FRAMES = 14;
 STROKE_FRAMES = 46;
 WORD_FRAMES = 41;
 BULLET_MAX = 25;
-GLIDE_FRAMES = 50;
 # One lap of the light, and the frames it is drawn in, wherever the W is.
 LAP = 1.2; LAP_FRAMES = 60;
 # The opening's length: the wait, or the unlock prompt, starts after it.
@@ -177,16 +151,6 @@ caps = place("caps.png", -200, 95, 20);
 for (i = 0; i < BULLET_MAX; i++)
     bullets[i] = place("bullet.png", -145 + 10 * i, 20, 21);
 
-# The W after unlocking: the glide out of the tile, then its own loop.
-glide = place("", -85, -205, 22);
-glide_k = -1;
-fill_u = place("fill-u.png", -100, -95, 22);
-base_u = place("base-u.png", -100, -95, 23);
-light_u = place("", -100, -95, 24);
-light_u_k = -1;
-spark_u = place("spark-u.png", -10, 20, 25);
-status_u = place("status-u.png", -100, 95, 25);
-
 # The screen often changes size during boot, when the graphics driver takes
 # over from the firmware's display. Everything is then placed again, at the
 # scale that suits the new size, so nothing is left cut off or off centre.
@@ -206,8 +170,6 @@ fun relayout() {
     global.stroke_k = -1;
     global.word_k = -1;
     global.light_i_k = -1;
-    global.light_u_k = -1;
-    global.glide_k = -1;
 }
 
 mode = Plymouth.GetMode();
@@ -234,10 +196,10 @@ question_active = 0;
 question_sprite = NULL;
 answer_sprite = NULL;
 # Set once the password has been entered: the time it was, on the splash
-# clock. The glide and the loop after it run from there.
+# clock. Restart the greeting when the prompt clears.
 unlocked = 0;
 unlocked_at = 0;
-# Between Enter and the answer: the field holds, its dots pulse. The glide
+# Between Enter and the answer: the field holds, its dots pulse. The greeting
 # only starts once the disk has opened; a wrong answer shakes the field.
 checking = 0;
 checking_at = 0;
@@ -394,82 +356,57 @@ fun set_background(alpha) {
     }
 }
 
-fun hide_after_unlock() {
-    glide.SetOpacity(0);
-    fill_u.SetOpacity(0);
-    base_u.SetOpacity(0);
-    light_u.SetOpacity(0);
-    spark_u.SetOpacity(0);
-    status_u.SetOpacity(0);
+# Prism greeting. Scale once per display mode and animate only the wrist.
+portrait = place("", -250, -375, 4);
+wrist = place("", 140, -290, 5);
+cursor_a = place("", -11, -296, 6);
+cursor_b = place("", 52, -271, 6);
+track = place("", -170, 295, 5);
+spectrum = place("", -170, 295, 6);
+greeting_scale = 0;
+wave_index = -1;
+bar_pixels = 0;
+boot_fraction = 0;
+
+fun draw_greeting(seconds, alpha) {
+    if (global.greeting_scale != global.s) {
+        portrait.SetImage(Image("greeting.png").Scale(px(500), px(650)));
+        for (j = 0; j <= 16; j++) {
+            file = "wave-" + j + ".png";
+            global.waves[j] = Image(file).Scale(px(100), px(70));
+        }
+        cover = Image("blink.png").Scale(px(12), px(8));
+        cursor_a.SetImage(cover);
+        cursor_b.SetImage(cover);
+        track.SetImage(Image("track.png").Scale(px(340), px(4)));
+        global.rainbow = Image("light.png");
+        global.greeting_scale = global.s;
+        global.wave_index = -1;
+        global.bar_pixels = 0;
+    }
+    phase = cycle(seconds, 7) * 7;
+    amplitude = segment(phase, 0.55, 1.0) * (1 - segment(phase, 2.6, 3.25));
+    angle = -5 - 7 * Math.Sin((phase - 0.64) * 8.42 - 0.55);
+    index = Math.Int(12.5 + amplitude * angle);
+    if (index != global.wave_index) {
+        wrist.SetImage(global.waves[index]);
+        global.wave_index = index;
+    }
+    portrait.SetOpacity(alpha);
+    wrist.SetOpacity(alpha);
+    cursor_a.SetOpacity(alpha * (cycle(seconds, 1.1) > 0.62));
+    cursor_b.SetOpacity(alpha * (cycle(seconds + 0.32, 1.1) > 0.62));
+    track.SetOpacity(alpha);
+    # A slow lead-in until Plymouth reports progress, then follow its estimate.
+    fraction = Math.Max(global.boot_fraction, 0.85 * seconds / (seconds + 4));
+    pixels = Math.Int(px(340) * fraction);
+    if (pixels > global.bar_pixels) {
+        spectrum.SetImage(global.rainbow.Scale(pixels, px(4)));
+        global.bar_pixels = pixels;
+    }
+    spectrum.SetOpacity(alpha);
 }
 
-# AfterUnlockD.dc.html at its time a, which is 1.6 s when the password goes in:
-# the prompt fades, the W glides out of its tile and dims to glass, and the
-# loop starts where it lands.
-fun draw_after_unlock(a) {
-    set_background(1);
-    e = segment(a, 1.6, 2.2);
-    name.SetOpacity(1 - e);
-    shift(name, -100, -95, 10 * e);
-    away = 1 - segment(a, 1.8, 2.3);
-    prompt.SetOpacity(away);
-    field.SetOpacity(away);
-    hint.SetOpacity(away);
-    caps.SetOpacity(0);
-    for (i = 0; i < BULLET_MAX; i++) {
-        if (i < global.typed)
-            bullets[i].SetOpacity(away);
-        else
-            bullets[i].SetOpacity(0);
-    }
-    tile.SetOpacity(0);
-
-    if (a < 2.6) {
-        k = Math.Int((a - 1.6) * (GLIDE_FRAMES - 1) + 0.5);
-        global.glide_k = show_frame(glide, "glide", k, global.glide_k);
-        glide.SetOpacity(1);
-        fill_u.SetOpacity(0);
-        base_u.SetOpacity(0);
-        spark_u.SetOpacity(0);
-        light_u.SetOpacity(0);
-        status_u.SetOpacity(0);
-        return;
-    }
-    glide.SetOpacity(0);
-    fill_u.SetOpacity(0.14);
-    base_u.SetOpacity(1);
-    spark_u.SetOpacity(1);
-    k = Math.Int(cycle(a - 2.6, LAP) * LAP_FRAMES);
-    if (k >= LAP_FRAMES)
-        k = 0;
-    global.light_u_k = show_frame(light_u, "light-u", k, global.light_u_k);
-    light_u.SetOpacity(segment(a, 2.6, 2.8));
-    e = segment(a, 2.6, 3.1);
-    shift(status_u, -100, 95, 6 * (1 - e));
-    status_u.SetOpacity(0.75 * e);
-}
-
-# Cross-fade the four approved city scenes during normal startup.
-city_names[0] = "sunrise"; city_names[1] = "day";
-city_names[2] = "sunset"; city_names[3] = "night";
-for (i = 0; i < 4; i++) {
-    city[i] = place("", -140, -235, 4 + i);
-    city_image[i] = Image(city_names[i] + ".png");
-}
-city_scale = 0;
-fun draw_city(t, alpha) {
-    if (global.city_scale != global.s) {
-        for (j = 0; j < 4; j++)
-            city[j].SetImage(city_image[j].Scale(px(280), px(280)));
-        global.city_scale = global.s;
-    }
-    for (j = 0; j < 4; j++) {
-        fade = segment(t, j * 1.4, j * 1.4 + 0.55);
-        if (j < 3)
-            fade = fade * (1 - segment(t, (j + 1) * 1.4, (j + 1) * 1.4 + 0.55));
-        city[j].SetOpacity(alpha * fade);
-    }
-}
 fun refresh_callback() {
     if (global.quitting)
         return;
@@ -481,14 +418,15 @@ fun refresh_callback() {
     if (!global.booting)
         global.brand = approach(global.brand, 1, step / 0.4);
 
-    # No word from the start-up after a while: glide anyway rather than
+    # No word from the start-up after a while: resume anyway rather than
     # hold the prompt for ever.
     if (global.checking && global.t - global.checking_at > 60)
         accepted();
 
     if (global.unlocked) {
-        draw_city(0, 0);
-        draw_after_unlock(global.t - global.unlocked_at + 1.6);
+        elapsed = global.t - global.unlocked_at;
+        draw_unlock(1 - segment(elapsed, 0, 0.3));
+        draw_greeting(elapsed, segment(elapsed, 0.3, 0.7) * (1 - global.question_active));
         return;
     }
 
@@ -501,11 +439,7 @@ fun refresh_callback() {
 
     shown = global.brand * (1 - global.unlock_alpha);
     if (global.booting) {
-        draw_city(global.t, shown * (1 - global.question_active));
-        draw_intro(global.t, 0);
-        # Each city frame already contains the Prism OS wordmark.
-        word.SetOpacity(0);
-        status_i.SetOpacity(shown * segment(global.t, 1, 1.3));
+        draw_greeting(global.t, shown * segment(global.t, 0, 0.55) * (1 - global.question_active));
     } else {
         draw_intro(global.t, shown);
     }
@@ -515,6 +449,7 @@ fun refresh_callback() {
 Plymouth.SetRefreshFunction(refresh_callback);
 
 fun progress_callback(duration, progress) {
+    global.boot_fraction = Math.Max(global.boot_fraction, Math.Min(progress, 1));
     if (global.wall_origin < 0)
         global.wall_origin = duration - global.t;
     global.wall = duration - global.wall_origin;
@@ -549,6 +484,7 @@ fun prompt_kind(text) {
 fun accepted() {
     global.checking = 0;
     global.unlocked = 1;
+    global.want_unlock = 0;
     global.unlocked_at = global.t;
 }
 
@@ -573,11 +509,11 @@ fun password_callback(prompt_text, bullet_count) {
         prompt.SetImage(Image(dir + global.prompt_file));
         global.in_password = 1;
         global.submitted = 0;
-        # A wrong password: back from the glide to the prompt.
+        # A wrong password: back from the greeting to the prompt.
         if (global.unlocked) {
             global.unlocked = 0;
             global.unlock_alpha = 1;
-            hide_after_unlock();
+            draw_greeting(0, 0);
         }
     }
     global.last_prompt = prompt_text;
@@ -663,13 +599,16 @@ fun question_callback(prompt_text, entry) {
 Plymouth.SetDisplayQuestionFunction(question_callback);
 
 # With --retain-splash the last frame drawn stays on screen until KWin takes
-# the display over, a lap of the wait like any other: the next screen
-# carries the laps on (sddm/wildos/components/BootHandoff.qml).
+# the display over, then the next screen
+# resumes the greeting (sddm/wildos/components/BootHandoff.qml).
 fun quit_callback() {
     if (Window.GetWidth() != global.screen_w || Window.GetHeight() != global.screen_h)
         relayout();
     clear_question();
-    if (!global.booting) {
+    if (global.booting && !global.want_unlock) {
+        global.boot_fraction = 1;
+        draw_greeting(global.t, 1);
+    } else if (!global.booting) {
         draw_unlock(0);
         draw_intro(OPEN, 1);
     }

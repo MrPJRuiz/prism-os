@@ -265,8 +265,6 @@ Item {
     BootHandoff {
         id: handoff
         anchors.fill: parent
-        photoSource: wallpaper.source
-        photoItem: wallpaper
         input: passwordPill
         secondInput: usernamePill
     }

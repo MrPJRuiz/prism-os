@@ -43,7 +43,7 @@ Item {
     property bool played: false
     // Plasma has drawn the desktop under this window, taskbar and Start's
     // unseen first draw included (Session.desktopReady in wildos-shell).
-    // After a boot the W then opens onto it, so by the end of the flight
+    // The greeting fades as the desktop becomes ready. By the end of the fade
     // there is nothing left to fade in. Plasma's own "desktop" stage comes
     // before the taskbar has loaded, so it is not enough on its own.
     readonly property bool live: desktopReady.registered
@@ -175,7 +175,7 @@ Item {
 
         // Inside what fades, so the fade uncovers the desktop rather than a
         // dark screen. Gives way to the desktop as soon as it is drawn, in
-        // case the flight ended before it was.
+        // case the fade ended before it was.
         Item {
             id: backdrop
             anchors.fill: parent
@@ -234,22 +234,11 @@ Item {
             anchors.fill: parent
             Component.onCompleted: if (bootMarker.status === Image.Ready) setSource("file:///usr/share/sddm/themes/wildos/components/BootHandoff.qml", {
                 marker: "file:///run/wildos/boot-handoff-session.png",
-                photoSource: photo.source,
-                photoItem: photo,
-                photoFocus: 0.5,
-                scrim: false,
-                endOnLanding: true,
-                photoLater: true
+                ready: false
             })
         }
 
-        Binding {
-            target: handoff.item
-            property: "live"
-            value: root.live
-            when: handoff.status === Loader.Ready
-        }
-        // The finish starts when the desktop is there to fly into.
+        // The finish starts when the desktop is ready to show.
         Binding {
             target: handoff.item
             property: "ready"

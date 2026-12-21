@@ -1,3 +1,9 @@
+wildos-branding (0.1.266+prism4) trixie; urgency=medium
+
+  * Show the Sysvoid boot greeting and carry the active tracing policy into dracut.
+
+ -- Prism OS <updates@sysvoid.com>  Mon, 21 Dec 2026 03:53:51 +0000
+
 wildos-branding (0.1.266+prism3) trixie; urgency=medium
 
   * Enable location services for new accounts alongside local wallpaper weather.

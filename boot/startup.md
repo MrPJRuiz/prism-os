@@ -34,7 +34,7 @@ SHA-256 `3a67fbb813b1ff82eb04f2479417db6938d18de6986af61223cc10ea80347d17`.
 - Keep the installation media choices separate from installed boot targets.
   On an installed single-system machine, start Prism directly by default.
   Retain an accessible boot menu and a keyboard path to recovery.
-- Use the prism-city artwork for startup. Keep unlock, errors and keyboard
+- Use the waving Sysvoid pair on their glass prism during startup. Keep unlock, errors and keyboard
   feedback legible throughout transitions. Retain a text fallback.
 - For a full graphical chooser, evaluate an early Linux interface with GRUB
   as a fallback. Only show detected, supported targets and usable snapshots.
@@ -46,3 +46,17 @@ SHA-256 `3a67fbb813b1ff82eb04f2479417db6938d18de6986af61223cc10ea80347d17`.
   the four offline 4K wallpaper scenes. Omit Windows
   app integration. Evaluate disk unlock and desktop sign-in separately before
   offering a combined option.
+
+## Prism boot greeting
+
+The packaged theme uses the wildos Plymouth ID to keep existing boot and
+disk-unlock configuration working. The character art and wordmark are static.
+Only the small wrist tile changes during a wave. Regenerate the PNGs with
+`node tools/build-boot.mjs` with @napi-rs/canvas available. The package
+build uses the checked-in files directly. Run `node tools/test-boot.mjs`
+to check the standalone and packaged themes.
+
+The generic live initramfs must include the local Yama override when one is
+present. Without it the distribution applies ptrace_scope 3 before the root
+filesystem mounts, and the gaming profile cannot apply its configured level.
+Check both initramfs and system logs after changing the boot image.

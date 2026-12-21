@@ -1,58 +1,86 @@
-Window.SetBackgroundTopColor(0, 0.003922, 0.090197);
-Window.SetBackgroundBottomColor(0, 0.003922, 0.090197);
+# Standalone preview. The installed theme additionally handles disk unlock.
+Window.SetBackgroundTopColor(0, 0, 0);
+Window.SetBackgroundBottomColor(0, 0, 0);
 height = Window.GetHeight();
-size = Math.Int(height * 0.54);
-if (size > Window.GetWidth()) size = Window.GetWidth();
+s = Math.Min(height / 900, Window.GetWidth() / 1200);
 cx = Window.GetX() + Window.GetWidth() / 2;
 cy = Window.GetY() + height / 2;
-fun layer(name, depth) {
-    img = Image(name);
-    sprite = Sprite(img.Scale(size, size));
-    sprite.SetPosition(cx-size/2, cy-size*0.60, depth);
-    if (depth > 0) sprite.SetOpacity(0);
-    return sprite;
+fun px(x) { return Math.Int(x * s + 0.5); }
+fun place(file, x, y, z) {
+    sp = Sprite();
+    sp.SetPosition(cx + px(x), cy + px(y), z);
+    sp.SetOpacity(0);
+    return sp;
 }
-dawn = layer("sunrise.png", 0);
-day = layer("day.png", 1);
-dusk = layer("sunset.png", 2);
-night = layer("night.png", 3);
-width = Math.Int(size * 0.75);
-thickness = Math.Int(height / 400) + 1;
-track = Sprite(Image("track.png").Scale(width, thickness));
-light = Image("light.png");
-bar = Sprite();
-track.SetPosition(cx-width/2, cy+height*0.30, 4);
-bar.SetPosition(cx-width/2, cy+height*0.30, 5);
-target = 0;
-shown = 0;
-pixels = 0;
-fun fade(t) {
-    if (t <= 0) return 0;
-    if (t >= 1) return 1;
-    return t*t*(3-2*t);
+fun segment(t, start, end) {
+    u = Math.Max(0, Math.Min(1, (t - start) / (end - start)));
+    return u * u * (3 - 2 * u);
 }
+fun cycle(t, length) { return t / length - Math.Int(t / length); }
+# Prism greeting. Scale once per display mode and animate only the wrist.
+portrait = place("", -250, -375, 4);
+wrist = place("", 140, -290, 5);
+cursor_a = place("", -11, -296, 6);
+cursor_b = place("", 52, -271, 6);
+track = place("", -170, 295, 5);
+spectrum = place("", -170, 295, 6);
+greeting_scale = 0;
+wave_index = -1;
+bar_pixels = 0;
+boot_fraction = 0;
+
+fun draw_greeting(seconds, alpha) {
+    if (global.greeting_scale != global.s) {
+        portrait.SetImage(Image("greeting.png").Scale(px(500), px(650)));
+        for (j = 0; j <= 16; j++) {
+            file = "wave-" + j + ".png";
+            global.waves[j] = Image(file).Scale(px(100), px(70));
+        }
+        cover = Image("blink.png").Scale(px(12), px(8));
+        cursor_a.SetImage(cover);
+        cursor_b.SetImage(cover);
+        track.SetImage(Image("track.png").Scale(px(340), px(4)));
+        global.rainbow = Image("light.png");
+        global.greeting_scale = global.s;
+        global.wave_index = -1;
+        global.bar_pixels = 0;
+    }
+    phase = cycle(seconds, 7) * 7;
+    amplitude = segment(phase, 0.55, 1.0) * (1 - segment(phase, 2.6, 3.25));
+    angle = -5 - 7 * Math.Sin((phase - 0.64) * 8.42 - 0.55);
+    index = Math.Int(12.5 + amplitude * angle);
+    if (index != global.wave_index) {
+        wrist.SetImage(global.waves[index]);
+        global.wave_index = index;
+    }
+    portrait.SetOpacity(alpha);
+    wrist.SetOpacity(alpha);
+    cursor_a.SetOpacity(alpha * (cycle(seconds, 1.1) > 0.62));
+    cursor_b.SetOpacity(alpha * (cycle(seconds + 0.32, 1.1) > 0.62));
+    track.SetOpacity(alpha);
+    # A slow lead-in until Plymouth reports progress, then follow its estimate.
+    fraction = Math.Max(global.boot_fraction, 0.85 * seconds / (seconds + 4));
+    pixels = Math.Int(px(340) * fraction);
+    if (pixels > global.bar_pixels) {
+        spectrum.SetImage(global.rainbow.Scale(pixels, px(4)));
+        global.bar_pixels = pixels;
+    }
+    spectrum.SetOpacity(alpha);
+}
+
+t = 0;
 fun progress(seconds, fraction) {
-    if (fraction > 1) fraction = 1;
-    if (fraction > target) global.target = fraction;
+    global.boot_fraction = Math.Max(global.boot_fraction, Math.Min(fraction, 1));
 }
 fun refresh() {
-    if (shown >= target) return;
-    global.shown = shown + (target-shown)*0.18 + 0.001;
-    if (shown > target) global.shown = target;
-    day.SetOpacity(fade((shown-0.08)/0.21));
-    dusk.SetOpacity(fade((shown-0.38)/0.21));
-    night.SetOpacity(fade((shown-0.68)/0.21));
-    n = Math.Int(shown*width);
-    if (n > pixels) {
-        bar.SetImage(light.Scale(n,thickness));
-        global.pixels = n;
-    }
+    global.t = global.t + 0.02;
+    draw_greeting(global.t, segment(global.t, 0, 0.55));
 }
 label = Sprite();
 fun message(text) {
     img = Image.Text(text, 1, 1, 1);
     label.SetImage(img);
-    label.SetPosition(cx-img.GetWidth()/2, cy+height*0.36, 6);
+    label.SetPosition(cx-img.GetWidth()/2, cy+height*0.39, 8);
     label.SetOpacity(1);
 }
 fun normal() { label.SetOpacity(0); }
