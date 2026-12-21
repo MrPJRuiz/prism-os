@@ -155,6 +155,16 @@ if [ -d /usr/lib/libreoffice/share/extensions/wildos-office ]; then
         [ -f "/usr/share/wildos/launchers/$id.desktop" ] || hide "$id"
     done
 fi
+# The LibreOffice parts that keep their own launchers (Draw in "Open with",
+# Math and Base if installed) carry the Wild OS Office name, in every
+# language, like the rest of the office apps.
+if [ -d /usr/lib/libreoffice/share/extensions/wildos-office ]; then
+    for id in libreoffice-startcenter libreoffice-xsltfilter libreoffice-draw libreoffice-math libreoffice-base; do
+        [ -f "$DST/$id.desktop" ] || [ ! -f "$SRC/$id.desktop" ] || cp "$SRC/$id.desktop" "$DST/$id.desktop"
+        [ -f "$DST/$id.desktop" ] || continue
+        sed -i -E '/^(Name|GenericName|Comment|X-GNOME-FullName)(\[[^]]*\])?=/s/LibreOffice/Wild OS Office/g' "$DST/$id.desktop"
+    done
+fi
 rename org.kde.kcalc "Calculator" "Calculator"
 rename org.kde.kwrite "Text editor" "Text editor"
 rename org.kde.okular "Documents" "Document viewer"
