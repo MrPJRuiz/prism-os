@@ -13,7 +13,7 @@
 # Patched Debian rebuilds and the compiler cache are shared by every build on
 # the PC (prismos-rebuilds, prismos-ccache), so a new worktree starts warm.
 # PRISMOS_REBUILDS names another volume or directory for the rebuilds (CI's).
-# PRISMOS_REBUILDS_FROM=https://updates.sysvoid.com/prism first fills it with the rebuilds
+# PRISMOS_REBUILDS_FROM=https://updates.sysvoid.com/prism/prismos first fills it with the rebuilds
 # already published there (tools/fetch-rebuilds.sh), so they aren't compiled;
 # --fetch-rebuilds does only that and reports what a build would compile.
 # PRISMOS_BUILD_MEMORY caps one build (10g by default): a build that needs more

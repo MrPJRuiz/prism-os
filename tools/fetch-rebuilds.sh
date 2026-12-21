@@ -30,14 +30,14 @@
 # release, and each .deb against the SHA256 and size in Packages. A failed
 # check stops the build rather than compile around it.
 #
-# PRISMOS_REBUILDS_FROM   the repository (https://updates.sysvoid.com/prism)
+# PRISMOS_REBUILDS_FROM   overrides the repository configured in prismos-base
 # PRISMOS_REBUILDS_PRUNE  1 removes cache entries this checkout doesn't use
 #                        (CI's own cache folder only, never the shared one)
 set -euo pipefail
 
 SRC=/src
 REBUILDS=/rebuilds
-REPO=${PRISMOS_REBUILDS_FROM:-https://updates.sysvoid.com/prism}
+REPO=${PRISMOS_REBUILDS_FROM:-$(awk '/^URIs: /{print $2}' "$SRC/packages/prismos-base/files/apt/prismos.sources")}
 REPO=${REPO%/}
 SUITES="stable beta"
 KEYRING=$SRC/packages/prismos-base/files/apt/prism-archive.asc
@@ -52,7 +52,8 @@ loud() {
 }
 fetch() {
     python3 -I -c 'import sys, urllib.request, shutil
-with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "wb") as f:
+request = urllib.request.Request(sys.argv[1], headers={"User-Agent": "PrismOS-Builder/1.0"})
+with urllib.request.urlopen(request, timeout=120) as r, open(sys.argv[2], "wb") as f:
     shutil.copyfileobj(r, f, 1 << 20)' "$1" "$2" || die "could not download $1"
 }
 

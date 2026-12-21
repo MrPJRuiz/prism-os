@@ -1,5 +1,7 @@
 # Prism OS by sysVoid
 
+[MrPJRuiz/prism-os](https://github.com/MrPJRuiz/prism-os) is the official repository. Use `main` for development and pull requests. Report bugs in [Issues](https://github.com/MrPJRuiz/prism-os/issues) and find signed downloads in [Releases](https://github.com/MrPJRuiz/prism-os/releases).
+
 Prism OS is a gaming-focused Debian distribution in development based on
 [Wild OS](https://github.com/wildorigins/wildos). The initial import uses
 [upstream revision 5d3dc4fd](https://github.com/wildorigins/wildos/commit/5d3dc4fd400b26529679329947eb461f53411baf).

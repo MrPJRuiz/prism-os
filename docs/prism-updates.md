@@ -12,6 +12,8 @@ The original RC4 lacks the new trust anchor. Use a trusted copy of tools/prism-r
 
 ## Public updates page
 
+Develop and publish from [prism-os on main](https://github.com/MrPJRuiz/prism-os). The installed updater queries the signed APT suites and the sysVoid release feed. GitHub hosts source code, issues, release announcements and copies of the checksum files. A branch change alone never delivers a package update.
+
 For Beta 1679 and later, keep the matching `prism-sdk` container available for Settings, Welcome and Shell updates. The channel build attaches the private Plasma components to their Debian packages and staging checks their presence. Use these same packages in the image before installing runtime revision 20. Run `python3 tools/test-prism-security-schedule.py` in the Debian builder to test the background updater without installing anything.
 
 The [release history](https://updates.sysvoid.com/#whats-new) and Settings use `packages/prismos-base/files/notes.json`. The landing page links to that history. Keep ISO links in `docs/updates/index.html` accurate for the last signed image. The public JSON contains development builds ahead of the ISO. Settings shows installed builds in What's new and previews pending builds from the signed APT package versions.
@@ -54,23 +56,15 @@ Only after approval, run `./tools/prism-channel.ps1 -Action Promote` to stage th
 1. Build a newer version of the affected prismos-* or prism-* package with a +prism revision. Keep the same package IDs so dpkg updates in place. Rebuild the private runtime and plugins together for KDE, Qt or private library updates.
 2. Test the package set in an isolated VM. Check apt-get check, dpkg --audit, a simulated upgrade, a full reboot and sign-in. Test real GPUs before a general release.
 3. Publish packages and signed APT metadata to beta first, using tools/prism-index.sh on a reviewed staging pool. Sign Release with detached and inline signatures outside the builder. Publish the pool first and InRelease last. Verify a beta installation before promoting identical artifacts to stable. Publishing source to GitHub alone does not update installed computers.
-4. The helper below checks the two signed indexes and tests APT precedence with a synthetic package. It never installs the fixture. Run from the project root with the local Debian builder and curl.
+4. Run the following command from the project root. It checks both live signed indexes and uses synthetic packages to verify that APT prefers the Prism archive and rejects incompatible packages. No packages are installed.
 
 ```sh
-mkdir -p out
-for suite in stable beta; do
-    case "$suite" in
-        stable) index=InRelease; list=sysvoid-packages ;;
-        beta) index=BetaRelease; list=beta-packages ;;
-    esac
-    url=https://updates.sysvoid.com/prism/prismos/dists/$suite
-    curl --proto '=https' --proto-redir '=https' -fsSL "$url/InRelease" -o "out/$index"
-    curl --proto '=https' --proto-redir '=https' -fsSL "$url/main/binary-amd64/Packages" -o "out/$list"
-done
-docker run --rm --network none -v "$PWD:/src:ro" -v "$PWD/out:/out:ro" prismos-builder bash /src/tools/test-prism-updates.sh
+docker run --rm -v "$PWD:/src:ro" prismos-builder bash /src/tools/test-prism-updates.sh
 ```
 
-The initial archive has legacy +sysvoid versions. A negative pin blocks them. Installed versions remain candidates and upgrades cannot silently downgrade them. Debian updates including security fixes continue using Debian's signatures. Vendor apps, Flatpaks, optional drivers and Windows software have separate sources. The retired Prism OS app source is empty. Release notes are at /notes.json. The signed recovery image is /prism/latest/prism-os-amd64.iso with SHA256SUMS and SHA256SUMS.sig. The inner LiveOS/reset.sha256 manifest also needs a detached signature before final ISO assembly. A local repack alone produces an unsigned development image.
+For an offline test, mount a verified archive snapshot and pass its directory containing `dists/` as the first argument to the script. The snapshot must include uncompressed package lists and unexpired InRelease signatures.
+
+The initial archive has legacy +sysvoid versions. A negative pin blocks them. Installed versions remain candidates and upgrades cannot silently downgrade them. Debian updates including security fixes continue using Debian's signatures. Vendor apps, Flatpaks, optional drivers and Windows software have separate sources. The retired Prism OS app source is empty. Release notes are at /notes.json. The signed recovery image is /prism/prismos/latest/prism-os-amd64.iso with SHA256SUMS and SHA256SUMS.sig. The inner LiveOS/reset.sha256 manifest also needs a detached signature before final ISO assembly. A local repack alone produces an unsigned development image.
 
 ## Build inputs
 

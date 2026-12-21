@@ -10,7 +10,7 @@ You'll get a reply, and you'll be told when it's fixed. If you'd like credit in 
 
 ## What's covered
 
-The latest Prism OS release with its updates installed, on either update channel. That includes the installer, the Prism OS packages, Windows mode and the update channel at updates.sysvoid.com/prism.
+The latest Prism OS release with its updates installed, on either update channel. That includes the installer, the Prism OS packages, Windows mode and the update channel at https://updates.sysvoid.com/prism/prismos.
 
 Most of Prism OS comes from Debian and KDE, and some of their packages are rebuilt with Prism OS changes (those have +prismos in the version). If the problem is in one of those projects' own code, report it to them as well. We'll still want to hear about it, because it may affect how Prism OS sets things up.
 

@@ -248,7 +248,7 @@ live system.
 
 **Hold back the update for 2 weeks.** Ticked by default in 17.2. It writes
 `/etc/apt/preferences.d/prismos-hold-back` with a `Pin-Priority: -1` for the
-exact versions that update brought from updates.sysvoid.com/prism, taken from the dpkg
+exact versions that update brought from updates.sysvoid.com/prism/prismos, taken from the dpkg
 log, with an expiry date that the hook and a daily timer remove. Debian's
 security fixes have other versions and origins, so they still install; a
 later Prism OS build is not held either, since it may be the fix.
@@ -275,7 +275,7 @@ is damaged and offers to fetch a new one.
 - New installs: the installer copies it from the USB stick into the new
   system, right after `unpackfs`.
 - Every point release replaces it: a daily timer reads the published
-  release's `SHA256SUMS` and its signature on updates.sysvoid.com/prism, and when the
+  release's `SHA256SUMS` and its signature on updates.sysvoid.com/prism/prismos/latest/, and when the
   release is newer than the copy, downloads the ISO in the background at
   idle priority (never on a metered connection), checks the ISO against the
   signed sums, takes the files out, checks them against the signed list
