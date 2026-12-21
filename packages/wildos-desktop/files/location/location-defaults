@@ -1,0 +1,14 @@
+#!/bin/sh
+# A partial home or restored configuration may lack one of the skel keys.
+# Read each independently. Never replace an explicit off setting.
+set -eu
+config=${XDG_CONFIG_HOME:-"$HOME/.config"}
+mkdir -p "$config"
+ensure_default() {
+    value=$(kreadconfig6 --file "$config/$1" --group "$2" --key "$3" --default missing)
+    if [ "$value" = missing ]; then
+        kwriteconfig6 --file "$config/$1" --group "$2" --key "$3" --type bool true
+    fi
+}
+ensure_default wildosrc Location Enabled
+ensure_default prism-online.ini General localWeather

@@ -127,22 +127,42 @@ def ctl(*args):
     return subprocess.run(["systemctl", *args], capture_output=True, text=True).returncode == 0
 
 
-def install(fw):
-    if Path("/usr/sbin/sshd").exists():
-        return
-    # Prevent package scripts from briefly starting an unconfigured listener.
+def install_server():
+    # Refresh Debian even when sshd is already installed. Keep unrelated
+    # repositories and their lists untouched. A disconnected PC can still
+    # use cached packages or the ISO's matched OpenSSH set.
+    env = dict(os.environ, DEBIAN_FRONTEND="noninteractive")
+    apt = ["apt-get", "-o", "Acquire::Retries=0", "-o", "Acquire::https::Timeout=5",
+           "-o", "Acquire::http::Timeout=5"]
+    print("step Checking for OpenSSH updates", flush=True)
+    sources = "/etc/apt/sources.list.d/debian.sources"
+    refresh = ["-o", "Dir::Etc::sourcelist=" + sources, "-o", "Dir::Etc::sourceparts=-",
+               "-o", "APT::Get::List-Cleanup=false"] if Path(sources).is_file() else []
+    subprocess.run(apt + refresh + ["update", "-q"], capture_output=True, env=env)
+    # Offer the bundled debs as candidates, without forcing a particular
+    # version. APT chooses the newest eligible set across all sources.
+    for package in sorted(POOL.glob("*.deb")):
+        apt.extend(["--with-source", str(package)])
+    install = ["--no-install-recommends", "--no-remove", "-y", "install", "openssh-server"]
+    # Download before making changes. Never retry a failed dpkg transaction
+    # with older packages or force a downgrade on a newer system.
+    if subprocess.run(apt + ["--download-only"] + install, capture_output=True, env=env).returncode:
+        # A stale online index may advertise an unreachable newer version.
+        apt.extend(["-o", "Dir::Etc::sourcelist=-", "-o", "Dir::Etc::sourceparts=-"])
+        print("step Using offline OpenSSH packages", flush=True)
+    print("step Installing", flush=True)
+    subprocess.run(apt + install, env=env, check=True)
+
+
+def install():
     marker = Path("/etc/ssh/sshd_not_to_be_run")
     require(not marker.exists(), "SSH has been disabled by the system administrator.")
+    if Path("/usr/sbin/sshd").exists() and ctl("is-active", "--quiet", "ssh.service"):
+        return install_server()
+    # Prevent package scripts from briefly starting an unconfigured listener.
     marker.touch(exist_ok=False)
     try:
-        packages = sorted(str(p) for p in POOL.glob("*.deb"))
-        if packages and subprocess.run(["apt-get", "-s", "--no-install-recommends", "install", *packages],
-                                       capture_output=True).returncode == 0:
-            print("step Installing", flush=True)
-            subprocess.run(["apt-get", "install", "-y", "--no-install-recommends", *packages],
-                           env=dict(os.environ, DEBIAN_FRONTEND="noninteractive"), check=True)
-        else:
-            fw.apt_install(["openssh-server"])
+        install_server()
     finally:
         if Path("/usr/sbin/sshd").exists():
             ctl("disable", "--now", "ssh.service")
@@ -154,7 +174,7 @@ def configure(fw, data, on):
     opts = normalize(data)
     if on:
         require(old["enabled"], "Turn on the firewall first.")
-        install(fw)
+        install()
     require(not ctl("is-active", "--quiet", "ssh.socket"), "Disable SSH socket activation first.")
     before = read()
     running = ctl("is-active", "--quiet", "ssh.service")

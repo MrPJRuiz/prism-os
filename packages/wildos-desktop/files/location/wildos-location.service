@@ -6,6 +6,7 @@ After=graphical-session.target
 ConditionUser=!@system
 
 [Service]
+ExecStartPre=-/bin/sh /usr/libexec/wildos/location-defaults
 ExecStart=/usr/libexec/wildos/location-agent
 Restart=always
 RestartSec=2

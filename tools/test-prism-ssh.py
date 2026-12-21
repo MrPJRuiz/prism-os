@@ -13,6 +13,33 @@ import prism_ssh as ssh
 firewall = runpy.run_path(str(data / "settings-firewall"))
 
 
+class ServerPackages(unittest.TestCase):
+    @patch.object(ssh, "POOL")
+    @patch.object(ssh.subprocess, "run")
+    def test_refresh_and_select(self, run, pool):
+        pool.glob.return_value = [Path("/usr/share/prism-ssh/server.deb")]
+        for offline in (False, True):
+            run.reset_mock()
+            run.side_effect = [SimpleNamespace(returncode=int(offline)),
+                               SimpleNamespace(returncode=int(offline)), None]
+            ssh.install_server()
+            refresh, download, install = [call.args[0] for call in run.call_args_list]
+            self.assertIn("update", refresh)
+            self.assertIn("--download-only", download)
+            self.assertIn("--with-source", install)
+            self.assertIn("openssh-server", install)
+            self.assertIn("--no-remove", install)
+            self.assertNotIn("--allow-downgrades", install)
+            self.assertEqual("Dir::Etc::sourcelist=-" in install, offline)
+
+    @patch.object(ssh, "install_server")
+    @patch.object(ssh, "ctl", return_value=True)
+    @patch.object(Path, "exists", side_effect=[False, True])
+    def test_running_server_still_checks_for_updates(self, exists, ctl, update):
+        ssh.install()
+        update.assert_called_once()
+
+
 class Policy(unittest.TestCase):
     def setUp(self):
         self.opts = dict(port=2222, password=True, forward=False, boot=True, sftp=True,

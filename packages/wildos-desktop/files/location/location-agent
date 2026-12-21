@@ -59,7 +59,7 @@ def config_path():
 
 
 def enabled():
-    """wildosrc [Location] Enabled, off until the person turns it on."""
+    """Use the startup default for absent keys, but fail closed on read errors."""
     group = None
     try:
         with open(config_path(), encoding="utf-8", errors="replace") as f:
@@ -69,9 +69,11 @@ def enabled():
                     group = line
                 elif group == "[Location]" and line.partition("=")[0].strip() == "Enabled":
                     return line.partition("=")[2].strip().lower() in ("true", "1", "on", "yes")
+    except FileNotFoundError:
+        return True
     except OSError:
-        pass
-    return False
+        return False
+    return True
 
 
 def sync_gnome_switch(on):

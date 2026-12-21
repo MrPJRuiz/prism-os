@@ -200,7 +200,7 @@ PageScroll {
                 UI.Toggle {
                     text: checked ? qsTr("On") : qsTr("Off")
                     Accessible.name: qsTr("Local weather for wallpaper")
-                    checked: String(online.value("localWeather", false)) === "true"
+                    checked: String(online.value("localWeather", true)) === "true"
                     onToggled: {
                         online.setValue("localWeather", checked);
                         online.sync();

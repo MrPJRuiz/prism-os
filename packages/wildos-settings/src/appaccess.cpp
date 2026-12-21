@@ -397,7 +397,7 @@ void AppAccess::moveMicrophoneOffSocket()
 
 bool AppAccess::locationOn() const
 {
-    return KSharedConfig::openConfig(QStringLiteral("wildosrc"))->group(QStringLiteral("Location")).readEntry("Enabled", false);
+    return KSharedConfig::openConfig(QStringLiteral("wildosrc"))->group(QStringLiteral("Location")).readEntry("Enabled", true);
 }
 
 void AppAccess::setLocationOn(bool on)

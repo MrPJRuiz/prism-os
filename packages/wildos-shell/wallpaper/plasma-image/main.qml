@@ -25,7 +25,7 @@ WallpaperItem {
     property var request: null
     function allowed() {
         online.sync();
-        return root.prismActive && String(online.value("localWeather", false)) === "true";
+        return root.prismActive && String(online.value("localWeather", true)) === "true";
     }
     function fetchJson(url, done) {
         const xhr = new XMLHttpRequest();

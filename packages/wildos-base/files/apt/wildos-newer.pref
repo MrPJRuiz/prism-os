@@ -1,3 +1,8 @@
+# Keep the server and its matching client and SFTP components in sync.
+Package: src:openssh
+Pin: release n=trixie-backports
+Pin-Priority: 500
+
 # Newer kernel and graphics than Debian 13 ships, from Debian's own
 # backports: Linux 7.2 (faster scheduling, newer hardware, ntsync for games)
 # with the firmware it expects, and Mesa 26.1 (Intel and AMD graphics,

@@ -1,3 +1,5 @@
 8d6bc1c961d734da58b2d4c35b0a3cd6ad2fe81655bd982c655a97c2255b1c9b  libwtmpdb0_0.73.0-3+deb13u1_amd64.deb
-b4a02524fd2be375624d917ee8102a16567e9e8dd786b41c35e22360cdd37f9d  openssh-server_1%3a10.0p1-7+deb13u4_amd64.deb
-28a82485438fafc8d6a7552ab61cac827338c16f39e3790d6ebcc146d452e542  openssh-sftp-server_1%3a10.0p1-7+deb13u4_amd64.deb
+ba70f547edadc03d5803fbf08c5b6d4dbabb7da7373ef51d88bf70bcd303edd4  openssh-client_1%3a10.6p2-1~bpo13+1_amd64.deb
+d4ce4e43779ff91f88b1af7f49e94275b0180cbdeef384a03fb5ceadd3d0c682  openssh-common_1%3a10.6p2-1~bpo13+1_amd64.deb
+da43ad5be15168381ea191eca6dfdc8890d88a22c161bf5836a3d309e9435e6a  openssh-server_1%3a10.6p2-1~bpo13+1_amd64.deb
+6eaa12d4f66962c2015fd315c244e78fab988214bd8060fe59aa8bd4c6d02d6d  openssh-sftp-server_1%3a10.6p2-1~bpo13+1_amd64.deb

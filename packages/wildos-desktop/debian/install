@@ -52,6 +52,7 @@ files/bluetooth/wildos-bt-battery.service usr/lib/systemd/system/
 files/bluetooth/wildos-trackpad-haptics@.service usr/lib/systemd/system/
 files/bluetooth/70-wildos-bluetooth-devices.rules usr/lib/udev/rules.d/
 files/location/location-agent usr/libexec/wildos/
+files/location/location-defaults usr/libexec/wildos/
 files/prism-nvidia-1572.patch usr/src/nvidia-620.85.02/patches/
 files/nvidia-620.85.02.conf etc/dkms/
 files/92prism-tss/module-setup.sh usr/lib/dracut/modules.d/92prism-tss/
