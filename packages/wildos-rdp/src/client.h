@@ -102,8 +102,9 @@ public:
     void sendMouse(quint16 flags, int x, int y);
     void sendExtendedMouse(quint16 flags, int x, int y);
     void sendWheel(quint16 flags, int x, int y);
-    void sendKey(bool down, bool repeat, quint32 scancode);
-    void sendUnicode(bool down, quint16 code);
+    // Virtual so the tests can see what an app is typed.
+    virtual void sendKey(bool down, bool repeat, quint32 scancode);
+    virtual void sendUnicode(bool down, quint16 code);
     void sendPause();
     void sendFocusIn(quint16 toggles);
 

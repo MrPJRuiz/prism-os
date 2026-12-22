@@ -1,3 +1,16 @@
+wildos-rdp (0.1.48) trixie; urgency=medium
+
+  * Vietnamese typed with Wild OS's own keyboard (Telex or VNI) works in
+    Windows apps (#419), and so do Chinese, Japanese, Korean and the other
+    languages that are typed through an input method. A Windows app's window
+    told the desktop it took no text from one, so only plain letters
+    reached Windows. While a word is being composed it is typed into the app
+    as it stands and corrected as it changes.
+  * Windows is given the first keyboard layout in the list when there is more
+    than one, and knows the Vietnamese layout.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 10:30:00 +0000
+
 wildos-rdp (0.1.47) trixie; urgency=medium
 
   * Windows apps open on PCs where Windows waited for Wild OS to speak

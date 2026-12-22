@@ -2,9 +2,11 @@
 
 #include <QList>
 #include <QPoint>
+#include <QString>
 #include <Qt>
 
 class Client;
+class QInputMethodEvent;
 class QKeyEvent;
 
 // The keyboard and pointer as RDP takes them, for every window the engine
@@ -31,6 +33,23 @@ void key(Client *client, const QKeyEvent *event, bool press, QList<quint32> &dow
 // Every key still down goes up: the window lost the keyboard, and Windows
 // would otherwise keep Alt (from Alt+Tab) held.
 void releaseAll(Client *client, QList<quint32> &down);
+
+// What an input method writes (Vietnamese Telex, Chinese, Japanese, Korean),
+// typed into Windows as characters. RDP has no way to show a word still being
+// composed, nor says where the text cursor is, so the word is typed as it
+// stands and put right with Backspace as it changes.
+class Composition
+{
+public:
+    void take(Client *client, const QInputMethodEvent *event);
+    bool active() const { return !m_shown.isEmpty(); }
+    // The word stays as typed: the cursor or the keyboard has gone elsewhere.
+    void forget() { m_shown.clear(); }
+
+private:
+    // The unfinished word, as it stands in the app before its cursor.
+    QString m_shown;
+};
 
 // A chord of scancodes pressed in order and let go in reverse, for keys the
 // desktop keeps for itself (Ctrl+Alt+Del, the Windows key).

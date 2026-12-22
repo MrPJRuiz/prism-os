@@ -4,6 +4,7 @@
 #include <QSettings>
 #include <QStandardPaths>
 #include <QString>
+#include <QVariant>
 
 namespace keymap
 {
@@ -85,7 +86,7 @@ constexpr Layout layouts[] = {
     {"tr", 0x0000041F},       {"jp", 0x00000411},          {"kr", 0x00000412},           {"il", 0x0000040D},
     {"ara", 0x00000401},      {"ro", 0x00010418},          {"hr", 0x0000041A},           {"si", 0x00000424},
     {"rs", 0x00000C1A},       {"bg", 0x00030402},          {"lt", 0x00010427},           {"lv", 0x00020426},
-    {"ee", 0x00000425},
+    {"ee", 0x00000425},       {"vn", 0x0000042A},
 };
 
 uint32_t lookup(const QString &layout, const QString &variant)
@@ -102,6 +103,13 @@ uint32_t lookup(const QString &layout, const QString &variant)
         }
     }
     return 0;
+}
+
+// QSettings splits a value at its commas, and a list of two or more is then
+// empty as a string.
+QString first(const QVariant &list)
+{
+    return list.toStringList().value(0).trimmed();
 }
 
 QString first(const QString &list)
@@ -124,8 +132,8 @@ uint32_t windowsLayout()
     if (!kxkbrc.isEmpty()) {
         QSettings s(kxkbrc, QSettings::IniFormat);
         s.beginGroup(QStringLiteral("Layout"));
-        const QString layout = first(s.value(QStringLiteral("LayoutList")).toString());
-        const QString variant = first(s.value(QStringLiteral("VariantList")).toString());
+        const QString layout = first(s.value(QStringLiteral("LayoutList")));
+        const QString variant = first(s.value(QStringLiteral("VariantList")));
         if (!layout.isEmpty()) {
             if (const uint32_t id = lookup(layout, variant)) {
                 return id;
