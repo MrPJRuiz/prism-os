@@ -200,11 +200,18 @@ PlasmoidItem {
                 resident ? NotificationManager.Notifications.None : NotificationManager.Notifications.Close);
             return;
         }
+        // Plasma NM sends disconnect notices from a background service.
+        // Its desktop entry has no window to raise. Keep explicit actions
+        // (for example a captive portal login) on the path above.
+        const service = model.data(index, NotificationManager.Notifications.NotifyRcNameRole);
         const entry = String(model.data(index, NotificationManager.Notifications.DesktopEntryRole) || "");
-        if (entry.length === 0) {
+        if (service === "networkmanagement") {
+            clock.openSettings("network");
+        } else if (entry.length > 0) {
+            openApp(entry);
+        } else {
             return;
         }
-        openApp(entry);
         if (!resident) {
             model.close(index);
         }

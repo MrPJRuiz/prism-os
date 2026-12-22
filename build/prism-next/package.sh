@@ -4,6 +4,13 @@ cd /work
 test -x pkg/opt/prism68/bin/plasmashell
 python3 /src/tools/check-prism-ui.py pkg/opt/prism68/lib/qt6/qml/PrismOS/UI
 chmod 755 pkg/opt/prism68
+# Refresh the notification handlers even when reusing a staged SDK.
+clock=prismos-branding/files/plasmoids/org.prismos.clock/contents/ui
+panel=pkg/opt/prism68/share/plasma/plasmoids/org.prismos.clock/contents/ui
+install -m644 /src/packages/"$clock"/{main,NotificationItem}.qml "$panel/"
+awk -v file="a/$clock/main.qml" '/^diff --git / { selected = ($3 == file) } selected' /src/build/prism-next/shell.patch |
+    patch --batch --fuzz=0 "$panel/main.qml"
+grep -q 'PlasmaClock.Clock' "$panel/main.qml"
 install -Dm644 /src/packages/prismos-branding/files/look-and-feel/contents/logout/{Logout.qml,PowerButton.qml,timer.js} \
     -t pkg/opt/prism68/share/plasma/look-and-feel/org.prismos.desktop/contents/logout
 install -Dm644 /src/packages/prismos-branding/files/look-and-feel/contents/splash/Splash.qml \
@@ -36,7 +43,7 @@ NoDisplay=true
 EOF
 cat >pkg/DEBIAN/control <<EOF
 Package: prism-plasma68
-Version: 6.8.4-1+prism27
+Version: 6.8.4-1+prism28
 Architecture: amd64
 Maintainer: Prism OS <build@prism.invalid>
 Depends: prismos-ui (>= 0.1.87), plasma-workspace, kwin-wayland, libpam0g
