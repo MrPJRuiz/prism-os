@@ -3129,6 +3129,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>Mga Larawan (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>Light mode</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>Dark mode</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>Gumamit ng ibang wallpaper sa dark mode</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>Naghihintay habang awtomatikong nagbabago ang wallpaper mo</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>Nagbabago ang wallpaper mo kapag lumipat ang tema mula maliwanag patungong madilim at pabalik</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Naka-on</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Naka-off</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15122,6 +15150,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>Kakanselahin ang mga dokumentong naghihintay dito. Maaari mong idagdag muli ang printer anumang oras.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>Nagse-save sa %1</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>Kung saan nase-save ang mga PDF mo</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>Buksan ang folder</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>Wala pa ang folder</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>Ginagawa ito sa unang beses na mag-print ka sa printer na ito.</translation>
         </message>
     </context>
     <context>

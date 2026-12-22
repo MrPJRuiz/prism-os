@@ -1,5 +1,6 @@
 #include "system.h"
 #include "osbuild.h"
+#include "themes.h"
 #include "updateschedule.h"
 
 #include <KConfigGroup>
@@ -88,41 +89,6 @@ QString largestImage(const QString &package)
         }
     }
     return best;
-}
-
-// The wallpaper plugin to draw `path` with, when it is not Plasma's plain
-// image one. A theme can name a plugin for its own wallpaper with
-// "wallpaperPlugin", as Overclock does for Warp's live W; the same picture
-// chosen under another theme stays a still image.
-QString wallpaperPluginFor(const QString &path)
-{
-    KSharedConfigPtr wildos = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
-    wildos->reparseConfiguration();
-    const QString id = wildos->group(QStringLiteral("Theme")).readEntry("Id");
-    if (id.isEmpty()) {
-        return {};
-    }
-    QFile file(QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("wildos/themes/%1.json").arg(id)));
-    if (!file.open(QIODevice::ReadOnly)) {
-        return {};
-    }
-    const QJsonObject theme = QJsonDocument::fromJson(file.readAll()).object();
-    const QString plugin = theme.value(QStringLiteral("wallpaperPlugin")).toString();
-    if (plugin.isEmpty() || localPath(theme.value(QStringLiteral("wallpaper")).toString()) != path) {
-        return {};
-    }
-    // A missing plugin would leave the desktop black; the plain image is
-    // the safe way to show the picture.
-    if (QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("plasma/wallpapers/%1/metadata.json").arg(plugin)).isEmpty()) {
-        return {};
-    }
-    return plugin;
-}
-
-// For a single-quoted string in a Plasma script.
-QString scriptString(QString text)
-{
-    return text.replace(QLatin1Char('\\'), QStringLiteral("\\\\")).replace(QLatin1Char('\''), QStringLiteral("\\'"));
 }
 
 QString thumbnailFor(const QString &path)
@@ -224,6 +190,14 @@ System::System(QObject *parent)
     if (m_wildos) {
         connect(m_wildos.data(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &group) {
             readTopBarConfig();
+            if (group.name() == QLatin1String("ModeWallpaper")) {
+                // wildos-auto-theme has changed the desktop with the theme.
+                m_wallpaperPair = WallpaperPair::read();
+                if (m_wallpaperPair.on && !m_slideshow) {
+                    m_wallpaper = m_wallpaperPair.picture(m_wallpaperPair.lightShown);
+                }
+                Q_EMIT wallpaperChanged();
+            }
             if (group.name() == QLatin1String("Taskbar")) {
                 Q_EMIT taskbarSizeChanged();
                 // The taskbar's own menu moves it too.
@@ -732,6 +706,7 @@ void System::readWallpaper()
         }
     }
     m_wallpaper = found.isEmpty() ? defaultWallpaper : found;
+    m_wallpaperPair = WallpaperPair::read();
     m_slideshow = slideshow;
     m_slideshowFolder = folder;
     Q_EMIT wallpaperChanged();
@@ -756,8 +731,8 @@ QString System::wallpaperName() const
 void System::setWallpaper(const QString &path)
 {
     const QString local = localPath(path);
-    const QString plugin = wallpaperPluginFor(local);
-    const QString url = scriptString(QUrl::fromLocalFile(local).toString());
+    const QString plugin = WallpaperPair::pluginFor(local);
+    const QString url = WallpaperPair::scriptString(QUrl::fromLocalFile(local).toString());
     if (plugin.isEmpty()) {
         // Written here rather than through plasma-apply-wallpaperimage,
         // which takes only a plain path, so a photo picked in the file
@@ -779,12 +754,66 @@ void System::setWallpaper(const QString &path)
                                             "d.currentConfigGroup = ['Wallpaper', '%2', 'General'];"
                                             "d.writeConfig('Image', '%1');"
                                             "d.reloadConfig(); });")
-                                 .arg(url, scriptString(plugin)));
+                                 .arg(url, WallpaperPair::scriptString(plugin)));
+    }
+    if (m_wallpaperPair.on) {
+        // Chosen here, in Themes or from the home page, it is the picture
+        // for the mode on screen now.
+        m_wallpaperPair = WallpaperPair::read();
+        const bool light = lightMode();
+        (light ? m_wallpaperPair.light : m_wallpaperPair.dark) = WallpaperPair::plainPath(local);
+        m_wallpaperPair.lightShown = light;
+        WallpaperPair::write(m_wallpaperPair);
     }
     // A picture of its own ends a slideshow, as both scripts above do.
     m_wallpaper = local;
     m_slideshow = false;
     m_slideshowFolder.clear();
+    Q_EMIT wallpaperChanged();
+}
+
+// A theme sets its scheme and its wallpaper together, and the scheme takes a
+// moment to reach kdeglobals, so the one just chosen decides.
+bool System::lightMode() const
+{
+    if (m_colourScheme.startsWith(QLatin1String("WildOS"))) {
+        return m_colourScheme == QLatin1String("WildOSLight");
+    }
+    return WallpaperPair::lightMode();
+}
+
+void System::setModeWallpapers(bool on)
+{
+    m_wallpaperPair = WallpaperPair::read();
+    if (on) {
+        // Nothing on screen changes yet: the picture there now is this
+        // mode's, and the other mode's too until one is chosen for it.
+        const bool light = lightMode();
+        const QString current = WallpaperPair::plainPath(m_wallpaper);
+        QString &other = light ? m_wallpaperPair.dark : m_wallpaperPair.light;
+        (light ? m_wallpaperPair.light : m_wallpaperPair.dark) = current;
+        if (other.isEmpty() || !QFileInfo::exists(other)) {
+            other = current;
+        }
+        m_wallpaperPair.lightShown = light;
+    }
+    m_wallpaperPair.on = on;
+    WallpaperPair::write(m_wallpaperPair);
+    if (on) {
+        Themes::restartStaleAutoTheme();
+    }
+    Q_EMIT wallpaperChanged();
+}
+
+void System::setModeWallpaper(bool light, const QString &path)
+{
+    if (light == lightMode()) {
+        setWallpaper(path);
+        return;
+    }
+    m_wallpaperPair = WallpaperPair::read();
+    (light ? m_wallpaperPair.light : m_wallpaperPair.dark) = WallpaperPair::plainPath(path);
+    WallpaperPair::write(m_wallpaperPair);
     Q_EMIT wallpaperChanged();
 }
 
@@ -1783,13 +1812,18 @@ void System::setSlideshow(bool on, const QString &folder)
                       "d.writeConfig('SlideInterval', 1800);")
                       .arg(quoted);
     } else {
-        const QString plugin = wallpaperPluginFor(m_wallpaper);
-        script += QStringLiteral("d.wallpaperPlugin = '%1';").arg(plugin.isEmpty() ? QStringLiteral("org.kde.image") : scriptString(plugin));
+        const QString plugin = WallpaperPair::pluginFor(m_wallpaper);
+        script += QStringLiteral("d.wallpaperPlugin = '%1';").arg(plugin.isEmpty() ? QStringLiteral("org.kde.image") : WallpaperPair::scriptString(plugin));
     }
     script += QStringLiteral("d.reloadConfig(); });");
     evaluatePlasmaScript(script);
     m_slideshow = on;
     m_slideshowFolder = on ? path : QString();
+    if (!on && m_wallpaperPair.on) {
+        // The mode may have changed while the slideshow ran.
+        setWallpaper(m_wallpaperPair.picture(lightMode()));
+        return;
+    }
     Q_EMIT wallpaperChanged();
 }
 

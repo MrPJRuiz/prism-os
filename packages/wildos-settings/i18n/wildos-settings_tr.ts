@@ -3127,6 +3127,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>Resimler (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>Açık mod</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>Koyu mod</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>Koyu modda farklı bir duvar kağıdı kullan</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>Duvar kağıdınız otomatik değişirken bekler</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>Tema açıktan koyuya ve geri geçtiğinde duvar kağıdınız değişir</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Açık</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Kapalı</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15108,6 +15136,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>Yazıcıyı bekleyen belgeler iptal edilir. İstediğiniz zaman yazıcıyı yeniden ekleyebilirsiniz.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>%1 konumuna kaydeder</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>PDF'lerinizin kaydedildiği yer</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>Klasörü aç</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>Klasör henüz yok</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>Bu yazıcıya ilk kez yazdırdığınızda oluşturulur.</translation>
         </message>
     </context>
     <context>

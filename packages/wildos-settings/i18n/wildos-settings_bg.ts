@@ -3129,6 +3129,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>Изображения (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>Светъл режим</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>Тъмен режим</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>Различен тапет в тъмен режим</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>Изчаква, докато тапетът ви се сменя автоматично</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>Тапетът ви се сменя, когато темата преминава от светла към тъмна и обратно</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Вкл.</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Изкл.</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15122,6 +15150,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>Документите, които чакат за него, се отказват. Можете да добавите принтера отново по всяко време.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>Записва в %1</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>Къде се записват вашите PDF файлове</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>Отваряне на папката</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>Папката още не съществува</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>Създава се при първото отпечатване на този принтер.</translation>
         </message>
     </context>
     <context>

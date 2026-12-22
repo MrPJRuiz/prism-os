@@ -3129,6 +3129,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>Imagens (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>Modo claro</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>Modo escuro</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>Utilizar uma imagem de fundo diferente no modo escuro</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>Aguarda enquanto a imagem de fundo muda automaticamente</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>A imagem de fundo muda quando o tema passa de claro a escuro e vice-versa</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Ativado</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Desativado</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15122,6 +15150,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>Os documentos em espera são cancelados. Pode adicionar a impressora novamente em qualquer altura.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>Guarda em %1</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>Onde são guardados os seus PDF</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>Abrir pasta</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>A pasta ainda não existe</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>É criada na primeira vez que imprimir nesta impressora.</translation>
         </message>
     </context>
     <context>

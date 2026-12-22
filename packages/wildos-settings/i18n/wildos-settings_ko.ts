@@ -3127,6 +3127,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>사진(*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>밝은 모드</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>어두운 모드</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>어두운 모드에서 다른 배경 화면 사용</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>배경 화면이 자동으로 변경되는 동안에는 대기합니다</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>테마가 밝음과 어두움 사이에서 바뀌면 배경 화면도 바뀝니다</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>켬</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>꺼짐</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15108,6 +15136,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>대기 중인 문서가 취소됩니다. 언제든지 프린터를 다시 추가할 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>%1에 저장</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>PDF가 저장되는 위치</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>폴더 열기</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>폴더가 아직 없습니다</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>이 프린터로 처음 인쇄할 때 만들어집니다.</translation>
         </message>
     </context>
     <context>

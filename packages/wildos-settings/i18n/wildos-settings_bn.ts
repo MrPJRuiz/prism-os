@@ -3129,6 +3129,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>ছবি (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>লাইট মোড</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>ডার্ক মোড</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>ডার্ক মোডে আলাদা ওয়ালপেপার ব্যবহার করুন</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>আপনার ওয়ালপেপার স্বয়ংক্রিয়ভাবে বদলানোর সময় এটি অপেক্ষা করে</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>থিম হালকা থেকে ডার্ক হলে বা আবার হালকা হলে আপনার ওয়ালপেপার বদলায়</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>চালু</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>বন্ধ</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15122,6 +15150,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>এর জন্য অপেক্ষায় থাকা ডকুমেন্ট বাতিল হবে। যেকোনো সময় প্রিন্টারটি আবার যোগ করতে পারবেন।</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>%1-এ সেভ হয়</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>আপনার PDF যেখানে সেভ হয়</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>ফোল্ডার খুলুন</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>ফোল্ডারটি এখনও নেই</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>এই প্রিন্টারে প্রথমবার প্রিন্ট করলে এটি তৈরি হয়।</translation>
         </message>
     </context>
     <context>

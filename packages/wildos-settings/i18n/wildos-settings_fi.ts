@@ -3129,6 +3129,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>Kuvat (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>Vaalea tila</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>Tumma tila</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>Käytä tummassa tilassa eri taustakuvaa</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>Odottaa niin kauan kuin taustakuva vaihtuu automaattisesti</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>Taustakuva vaihtuu, kun teema muuttuu vaaleasta tummaksi ja takaisin</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Käytössä</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Ei käytössä</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15122,6 +15150,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>Sitä odottavat asiakirjat perutaan. Tulostimen voi lisätä uudelleen milloin tahansa.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>Tallentaa kansioon %1</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>Mihin PDF-tiedostosi tallennetaan</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>Avaa kansio</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>Kansiota ei ole vielä</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>Se luodaan, kun tulostat tällä tulostimella ensimmäisen kerran.</translation>
         </message>
     </context>
     <context>

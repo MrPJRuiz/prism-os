@@ -3131,6 +3131,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>Attēli (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>Gaišais režīms</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>Tumšais režīms</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>Tumšajā režīmā izmantot citu darbvirsmas fonu</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>Gaida, kamēr darbvirsmas fons mainās automātiski</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>Darbvirsmas fons mainās, kad motīvs pāriet no gaiša uz tumšu un atpakaļ</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Ieslēgts</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Izslēgts</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15136,6 +15164,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>Dokumenti, kas gaida šo printeri, tiek atcelti. Varat pievienot printeri atkal jebkurā laikā.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>Saglabā mapē %1</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>Kur tiek saglabāti jūsu PDF faili</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>Atvērt mapi</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>Mapes vēl nav</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>Tā tiek izveidota, kad pirmo reizi drukājat ar šo printeri.</translation>
         </message>
     </context>
     <context>

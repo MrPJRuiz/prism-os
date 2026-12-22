@@ -50,6 +50,7 @@ qt_add_qml_module(wildos-settings
     SOURCES
         src/kcmhost.cpp src/kcmhost.h
         src/system.cpp src/system.h
+        src/wallpaperpair.cpp src/wallpaperpair.h
         src/themes.cpp src/themes.h
         src/updates.cpp src/updates.h
         src/flatpakupdates.cpp src/flatpakupdates.h
@@ -153,7 +154,8 @@ target_link_libraries(wildos-settings PRIVATE
 
 # The Storage page's scanner against a tree made by the test, and About's
 # build number against a made-up dpkg status file, and the installed
-# pointer themes Accessibility offers:
+# pointer themes Accessibility offers, and the
+# pair of wallpapers for light and dark mode:
 # cmake -DWILDOS_SETTINGS_TESTS=ON, then ctest.
 option(WILDOS_SETTINGS_TESTS "Build the unit tests" OFF)
 if(WILDOS_SETTINGS_TESTS)
@@ -178,6 +180,11 @@ if(WILDOS_SETTINGS_TESTS)
     target_include_directories(pointerthemes-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
     target_link_libraries(pointerthemes-test PRIVATE Qt6::Core Qt6::Gui Qt6::DBus Qt6::Test KF6::ConfigCore)
     add_test(NAME pointerthemes COMMAND pointerthemes-test)
+
+    qt_add_executable(wallpaperpair-test tests/wallpaperpair_test.cpp src/wallpaperpair.cpp)
+    target_include_directories(wallpaperpair-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+    target_link_libraries(wallpaperpair-test PRIVATE Qt6::Core Qt6::Gui Qt6::Qml Qt6::Test KF6::ConfigCore)
+    add_test(NAME wallpaperpair COMMAND wallpaperpair-test)
 endif()
 
 install(TARGETS wildos-settings RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
@@ -213,7 +220,8 @@ install(FILES data/fluent/LICENSE DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos-se
 
 # The automatic theme runs in every session and must not pull in the
 # Settings app's QML and KCM dependencies.
-qt_add_executable(wildos-auto-theme src/autotheme/main.cpp src/autotheme/sun.h)
+qt_add_executable(wildos-auto-theme src/autotheme/main.cpp src/autotheme/sun.h src/wallpaperpair.cpp src/wallpaperpair.h)
+target_include_directories(wildos-auto-theme PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_link_libraries(wildos-auto-theme PRIVATE Qt6::Core Qt6::Gui Qt6::DBus KF6::ConfigCore)
 install(TARGETS wildos-auto-theme RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES data/org.wildos.auto-theme.desktop DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/xdg/autostart)

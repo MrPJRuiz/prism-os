@@ -52,6 +52,8 @@ public:
     QString current() const { return m_current; }
     QVariantMap currentTheme() const;
 
+    static void restartStaleAutoTheme();
+
     bool underglow() const { return m_underglow; }
     QString underglowColour() const { return m_underglowColour; }
     QColor underglowCustom() const { return m_underglowCustom; }

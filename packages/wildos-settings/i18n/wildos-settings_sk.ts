@@ -3131,6 +3131,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>Obrázky (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>Svetlý režim</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>Tmavý režim</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>Použiť v tmavom režime inú tapetu</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>Čaká, kým sa tapeta mení automaticky</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>Tapeta sa zmení, keď motív prejde zo svetlého na tmavý a späť</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Zapnuté</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Vypnuté</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15136,6 +15164,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>Dokumenty, ktoré na ňu čakajú, sa zrušia. Tlačiareň môžete kedykoľvek pridať znova.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>Ukladá do %1</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>Kam sa ukladajú súbory PDF</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>Otvoriť priečinok</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>Priečinok zatiaľ neexistuje</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>Vytvorí sa pri prvej tlači na tejto tlačiarni.</translation>
         </message>
     </context>
     <context>

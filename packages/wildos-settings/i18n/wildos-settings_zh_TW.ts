@@ -3127,6 +3127,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>圖片 (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>淺色模式</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>深色模式</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>在深色模式使用不同的桌布</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>桌布自動變更期間暫不套用</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>佈景主題在淺色與深色之間切換時，桌布也會跟著變更</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>開</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>關</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15108,6 +15136,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>等待中的文件將被取消。您可以隨時重新新增這部印表機。</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>儲存到 %1</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>PDF 的儲存位置</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>開啟資料夾</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>資料夾尚不存在</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>第一次使用這台印表機列印時會建立此資料夾。</translation>
         </message>
     </context>
     <context>

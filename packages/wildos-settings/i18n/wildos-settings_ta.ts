@@ -3129,6 +3129,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>படங்கள் (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>வெளிர் பயன்முறை</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>இருள் பயன்முறை</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>இருள் பயன்முறையில் வேறு வால்பேப்பரைப் பயன்படுத்து</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>உங்கள் வால்பேப்பர் தானாக மாறும் வரை காத்திருக்கும்</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>தீம் வெளிரிலிருந்து இருளுக்கும் மீண்டும் மாறும்போது உங்கள் வால்பேப்பர் மாறும்</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>இயக்கத்தில்</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>முடக்கத்தில்</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15122,6 +15150,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>இதற்காகக் காத்திருக்கும் ஆவணங்கள் ரத்துசெய்யப்படும். நீங்கள் எப்போது வேண்டுமானாலும் அச்சுப்பொறியை மீண்டும் சேர்க்கலாம்.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>%1 இல் சேமிக்கிறது</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>உங்கள் PDF கோப்புகள் சேமிக்கப்படும் இடம்</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>கோப்புறையைத் திற</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>கோப்புறை இன்னும் இல்லை</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>இந்த அச்சுப்பொறியில் முதன்முறை அச்சிடும்போது அது உருவாக்கப்படும்.</translation>
         </message>
     </context>
     <context>

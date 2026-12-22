@@ -3129,6 +3129,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>Bilder (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>Lys modus</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>Mørk modus</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>Bruk et annet bakgrunnsbilde i mørk modus</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>Venter mens bakgrunnsbildet endres automatisk</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>Bakgrunnsbildet endres når temaet går fra lyst til mørkt og tilbake</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>På</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Av</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15122,6 +15150,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>Dokumenter som venter på den, avbrytes. Du kan legge til skriveren igjen når som helst.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>Lagrer i %1</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>Hvor PDF-filene dine lagres</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>Åpne mappe</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>Mappen finnes ikke ennå</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>Den opprettes første gang du skriver ut til denne skriveren.</translation>
         </message>
     </context>
     <context>

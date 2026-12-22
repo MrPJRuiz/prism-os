@@ -3129,6 +3129,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>Afbeeldingen (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>Lichte modus</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>Donkere modus</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>Een andere achtergrond gebruiken in de donkere modus</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>Wacht zolang je achtergrond automatisch wijzigt</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>Je achtergrond verandert als het thema van licht naar donker gaat en terug</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Aan</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Uit</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15122,6 +15150,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>Documenten die erop wachten, worden geannuleerd. Je kunt de printer op elk moment opnieuw toevoegen.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>Slaat op in %1</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>Waar je pdf's worden opgeslagen</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>Map openen</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>De map bestaat nog niet</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>Deze wordt gemaakt als je voor het eerst met deze printer afdrukt.</translation>
         </message>
     </context>
     <context>

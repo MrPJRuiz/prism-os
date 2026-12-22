@@ -170,14 +170,12 @@ void Themes::read()
     Q_EMIT underglowChanged();
 }
 
-namespace
-{
 // wildos-auto-theme keeps Start and the flyouts' Plasma style in step with
 // the theme. It starts with the session, so after an update the one running
 // is the old program until the next sign-in, and a version from before
 // themes never switches the style. A running copy whose program file has
 // been replaced is swapped for the new one.
-void restartStaleAutoTheme()
+void Themes::restartStaleAutoTheme()
 {
     bool stale = false;
     const QStringList pids = QDir(QStringLiteral("/proc")).entryList(QDir::Dirs | QDir::NoDotAndDotDot);
@@ -196,7 +194,6 @@ void restartStaleAutoTheme()
     if (stale) {
         QProcess::startDetached(QStringLiteral("wildos-auto-theme"), {});
     }
-}
 }
 
 void Themes::apply(const QString &id)

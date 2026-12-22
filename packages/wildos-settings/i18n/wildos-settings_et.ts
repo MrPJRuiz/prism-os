@@ -3129,6 +3129,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>Pildid (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>Hele režiim</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>Tume režiim</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>Kasuta tumedas režiimis teist taustapilti</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>Ootab, kuni taustapilt muutub automaatselt</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>Taustapilt muutub, kui kujundus läheb heledast tumedaks ja tagasi</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Sees</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Väljas</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15122,6 +15150,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>Selle printeri järjekorras ootavad dokumendid tühistatakse. Saad printeri igal ajal uuesti lisada.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>Salvestab kausta %1</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>Kuhu sinu PDF-failid salvestatakse</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>Ava kaust</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>Kausta pole veel olemas</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>See luuakse siis, kui prindid selle printeriga esimest korda.</translation>
         </message>
     </context>
     <context>

@@ -3137,6 +3137,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>الصور (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>الوضع الفاتح</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>الوضع الداكن</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>استخدام خلفية مختلفة في الوضع الداكن</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>ينتظر ما دامت خلفيتك تتغير تلقائيًا</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>تتغير خلفيتك عندما تنتقل السمة من الفاتح إلى الداكن والعكس</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>تشغيل</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>إيقاف</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15178,6 +15206,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>يتم إلغاء المستندات التي تنتظرها. يمكنك إضافة الطابعة مرة أخرى في أي وقت.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>يحفظ في %1</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>مكان حفظ ملفات PDF</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>فتح المجلد</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>المجلد غير موجود بعد</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>يُنشأ عند أول طباعة على هذه الطابعة.</translation>
         </message>
     </context>
     <context>

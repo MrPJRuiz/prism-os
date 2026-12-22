@@ -3131,6 +3131,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>Imagini (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>Mod deschis</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>Mod întunecat</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>Folosiți altă imagine de fundal în modul întunecat</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>Așteaptă cât timp imaginea de fundal se schimbă automat</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>Imaginea de fundal se schimbă când tema trece de la deschis la întunecat și înapoi</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Activat</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Dezactivat</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15136,6 +15164,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>Documentele care o așteaptă sunt anulate. Puteți adăuga imprimanta din nou oricând.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>Salvează în %1</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>Unde se salvează PDF-urile</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>Deschidere folder</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>Folderul nu există încă</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>Se creează prima dată când imprimați la această imprimantă.</translation>
         </message>
     </context>
     <context>

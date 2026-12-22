@@ -3127,6 +3127,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>รูปภาพ (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>โหมดสว่าง</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>โหมดมืด</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>ใช้พื้นหลังอื่นในโหมดมืด</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>รอในขณะที่พื้นหลังของคุณเปลี่ยนโดยอัตโนมัติ</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>พื้นหลังของคุณจะเปลี่ยนเมื่อธีมสลับระหว่างสว่างกับมืด</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>เปิด</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>ปิด</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15108,6 +15136,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>เอกสารที่รอเครื่องพิมพ์นี้จะถูกยกเลิก คุณเพิ่มเครื่องพิมพ์กลับมาได้ทุกเมื่อ</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>บันทึกไปที่ %1</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>ตำแหน่งที่บันทึก PDF ของคุณ</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>เปิดโฟลเดอร์</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>ยังไม่มีโฟลเดอร์นี้</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>โฟลเดอร์จะถูกสร้างเมื่อคุณพิมพ์ไปยังเครื่องพิมพ์นี้เป็นครั้งแรก</translation>
         </message>
     </context>
     <context>

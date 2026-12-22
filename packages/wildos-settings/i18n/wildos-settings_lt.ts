@@ -3131,6 +3131,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>Paveikslėliai (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>Šviesusis režimas</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>Tamsusis režimas</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>Tamsiajame režime naudoti kitą darbalaukio foną</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>Laukia, kol darbalaukio fonas keičiamas automatiškai</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>Darbalaukio fonas pasikeičia, kai tema iš šviesios tampa tamsi ir atvirkščiai</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Įjungta</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Išjungta</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15136,6 +15164,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>Jo laukiantys dokumentai atšaukiami. Galite pridėti spausdintuvą iš naujo bet kada.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>Įrašo į %1</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>Kur įrašomi jūsų PDF failai</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>Atidaryti aplanką</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>Aplanko dar nėra</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>Jis sukuriamas, kai pirmą kartą spausdinate šiuo spausdintuvu.</translation>
         </message>
     </context>
     <context>

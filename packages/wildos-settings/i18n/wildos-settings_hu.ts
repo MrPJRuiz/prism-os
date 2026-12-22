@@ -3127,6 +3127,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>Képek (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>Világos mód</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>Sötét mód</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>Másik háttérkép használata sötét módban</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>Várakozik, amíg a háttérkép automatikusan változik</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>A háttérkép megváltozik, amikor a téma világosról sötétre vagy vissza vált</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Be</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Ki</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15108,6 +15136,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>A rá váró dokumentumok megszakadnak. A nyomtatót bármikor újra hozzáadhatja.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>Mentés ide: %1</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>A PDF-fájlok mentési helye</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>Mappa megnyitása</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>A mappa még nem létezik</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>Akkor jön létre, amikor először nyomtat ezzel a nyomtatóval.</translation>
         </message>
     </context>
     <context>

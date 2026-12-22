@@ -3131,6 +3131,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>Слике (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>Светли режим</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>Тамни режим</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>Користи другу позадину у тамном режиму</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>Чека док се позадина аутоматски мења</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>Позадина се мења када тема пређе из светле у тамну и назад</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Укључено</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Искључено</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15136,6 +15164,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>Документи који чекају на њега се отказују. Штампач можете поново додати у било ком тренутку.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>Чува у %1</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>Где се чувају ваши PDF-ови</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>Отвори фасциклу</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>Фасцикла још не постоји</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>Прави се када први пут штампате на овом штампачу.</translation>
         </message>
     </context>
     <context>

@@ -3129,6 +3129,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>चित्र (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>लाइट मोड</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>डार्क मोड</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>डार्क मोड में अलग वॉलपेपर इस्तेमाल करें</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>जब तक आपका वॉलपेपर अपने आप बदलता है, यह रुका रहता है</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>थीम हल्के से गहरे में और वापस बदलने पर आपका वॉलपेपर बदलता है</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>चालू</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>बंद</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15122,6 +15150,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>इसके लिए प्रतीक्षा कर रहे दस्तावेज़ रद्द कर दिए जाते हैं। आप प्रिंटर को कभी भी फिर से जोड़ सकते हैं।</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>%1 में सहेजता है</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>आपकी PDF फ़ाइलें कहाँ सहेजी जाती हैं</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>फ़ोल्डर खोलें</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>फ़ोल्डर अभी मौजूद नहीं है</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>इस प्रिंटर पर पहली बार प्रिंट करने पर यह बनता है।</translation>
         </message>
     </context>
     <context>

@@ -3127,6 +3127,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>Ảnh (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>Chế độ sáng</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>Chế độ tối</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>Dùng hình nền khác ở chế độ tối</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>Tạm chờ trong khi hình nền tự động đổi</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>Hình nền của bạn thay đổi khi chủ đề chuyển từ sáng sang tối và ngược lại</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Bật</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Tắt</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15108,6 +15136,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>Các tài liệu đang chờ máy in sẽ bị hủy. Bạn có thể thêm lại máy in bất cứ lúc nào.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>Lưu vào %1</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>Nơi lưu các tệp PDF của bạn</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>Mở thư mục</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>Chưa có thư mục này</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>Thư mục được tạo khi bạn in bằng máy in này lần đầu tiên.</translation>
         </message>
     </context>
     <context>

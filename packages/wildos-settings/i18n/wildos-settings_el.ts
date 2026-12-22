@@ -3129,6 +3129,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>Εικόνες (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>Ανοιχτόχρωμη λειτουργία</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>Σκούρα λειτουργία</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>Χρήση διαφορετικής ταπετσαρίας στη σκούρα λειτουργία</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>Περιμένει όσο η ταπετσαρία σας αλλάζει αυτόματα</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>Η ταπετσαρία σας αλλάζει όταν το θέμα περνά από ανοιχτό σε σκούρο και αντίστροφα</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Ενεργό</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Ανενεργό</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15122,6 +15150,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>Τα έγγραφα που περιμένουν ακυρώνονται. Μπορείτε να προσθέσετε ξανά τον εκτυπωτή ανά πάσα στιγμή.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>Αποθηκεύει στο %1</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>Πού αποθηκεύονται τα PDF σας</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>Άνοιγμα φακέλου</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>Ο φάκελος δεν υπάρχει ακόμα</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>Δημιουργείται την πρώτη φορά που εκτυπώνετε σε αυτόν τον εκτυπωτή.</translation>
         </message>
     </context>
     <context>

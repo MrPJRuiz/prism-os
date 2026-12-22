@@ -11,6 +11,8 @@
 
 #include <KConfigWatcher>
 
+#include "wallpaperpair.h"
+
 // Everything the Wild OS pages read about the computer, and the small set of
 // changes they make directly. Each change goes through the same tool or
 // D-Bus service the desktop itself uses, so the rest of Plasma notices.
@@ -97,6 +99,12 @@ class System : public QObject
     Q_PROPERTY(QString wallpaperName READ wallpaperName NOTIFY wallpaperChanged)
     Q_PROPERTY(bool slideshow READ slideshow NOTIFY wallpaperChanged)
     Q_PROPERTY(QString slideshowFolder READ slideshowFolder NOTIFY wallpaperChanged)
+    // A wallpaper for light mode and another for dark mode (wallpaperpair.h);
+    // off, there is the one wallpaper above.
+    Q_PROPERTY(bool modeWallpapers READ modeWallpapers NOTIFY wallpaperChanged)
+    Q_PROPERTY(QString lightWallpaper READ lightWallpaper NOTIFY wallpaperChanged)
+    Q_PROPERTY(QString darkWallpaper READ darkWallpaper NOTIFY wallpaperChanged)
+    Q_PROPERTY(bool lightMode READ lightMode NOTIFY colourSchemeChanged)
     Q_PROPERTY(bool transparency READ transparency NOTIFY transparencyChanged)
     Q_PROPERTY(int textScale READ textScale NOTIFY textScaleChanged)
     // The family of the system font, Albert Sans unless chosen in
@@ -191,6 +199,10 @@ public:
     void setTaskbarShrinkWhenFull(bool on);
     QString wallpaperName() const;
     bool slideshow() const { return m_slideshow; }
+    bool modeWallpapers() const { return m_wallpaperPair.on; }
+    QString lightWallpaper() const { return m_wallpaperPair.light; }
+    QString darkWallpaper() const { return m_wallpaperPair.dark; }
+    bool lightMode() const;
     QString slideshowFolder() const { return m_slideshowFolder; }
     bool transparency() const;
     int textScale() const { return m_textScale; }
@@ -248,6 +260,8 @@ public:
     Q_INVOKABLE QVariantList wallpapers() const;
     Q_INVOKABLE QString thumbnail(const QString &path) const;
     Q_INVOKABLE void setWallpaper(const QString &path);
+    Q_INVOKABLE void setModeWallpapers(bool on);
+    Q_INVOKABLE void setModeWallpaper(bool light, const QString &path);
     Q_INVOKABLE void setLockWallpaper(const QString &path);
     Q_INVOKABLE void setAccent(const QColor &colour);
     // Light or dark: WildOS or WildOSLight, once that scheme is installed.
@@ -385,6 +399,7 @@ private:
     QVariantList m_addedTaskbarWidgets;
     bool m_taskbarWinModeStatus = true;
     bool m_slideshow = false;
+    WallpaperPair::Pair m_wallpaperPair;
     QString m_slideshowFolder;
     int m_textScale = 100;
     QString m_fontFamily;

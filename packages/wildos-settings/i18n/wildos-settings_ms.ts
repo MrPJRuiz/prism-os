@@ -3127,6 +3127,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>Gambar (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>Mod cerah</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>Mod gelap</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>Gunakan kertas dinding lain dalam mod gelap</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>Menunggu selagi kertas dinding anda bertukar secara automatik</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>Kertas dinding anda bertukar apabila tema berubah daripada cerah kepada gelap dan sebaliknya</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Hidup</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Mati</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15108,6 +15136,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>Dokumen yang menunggu akan dibatalkan. Anda boleh menambah pencetak semula pada bila-bila masa.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>Menyimpan ke %1</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>Tempat PDF anda disimpan</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>Buka folder</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>Folder belum wujud</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>Folder dibuat kali pertama anda mencetak ke pencetak ini.</translation>
         </message>
     </context>
     <context>

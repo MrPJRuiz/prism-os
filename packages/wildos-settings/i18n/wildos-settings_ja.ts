@@ -3127,6 +3127,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>画像 (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>ライト モード</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>ダーク モード</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>ダーク モードで別の壁紙を使う</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>壁紙が自動的に変更されている間は待機します</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>テーマがライトとダークの間で切り替わると、壁紙も変わります</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>オン</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>オフ</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15108,6 +15136,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>待機中のドキュメントはキャンセルされます。プリンターはいつでも再び追加できます。</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>%1 に保存</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>PDF の保存先</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>フォルダーを開く</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>フォルダーはまだありません</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>このプリンターで初めて印刷したときに作成されます。</translation>
         </message>
     </context>
     <context>

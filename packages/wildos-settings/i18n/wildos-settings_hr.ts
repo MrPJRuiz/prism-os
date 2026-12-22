@@ -3131,6 +3131,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>Slike (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>Svijetli način</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>Tamni način</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>Koristi drugu pozadinu u tamnom načinu</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>Čeka dok se pozadina automatski mijenja</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>Pozadina se mijenja kad tema prijeđe iz svijetle u tamnu i natrag</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Uključeno</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Isključeno</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15136,6 +15164,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>Dokumenti koji čekaju na njega bit će otkazani. Pisač možete ponovno dodati u bilo kojem trenutku.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>Sprema u %1</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>Gdje se spremaju vaši PDF-ovi</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>Otvori mapu</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>Mapa još ne postoji</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>Stvara se kad prvi put ispisujete na ovom pisaču.</translation>
         </message>
     </context>
     <context>

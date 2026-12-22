@@ -3129,6 +3129,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>చిత్రాలు (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>లైట్ మోడ్</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>డార్క్ మోడ్</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>డార్క్ మోడ్‌లో వేరే వాల్‌పేపర్‌ను ఉపయోగించు</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>మీ వాల్‌పేపర్ ఆటోమేటిక్‌గా మారుతున్నంత సేపు వేచి ఉంటుంది</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>థీమ్ లేత నుండి డార్క్‌కు, తిరిగి లేతకు మారినప్పుడు మీ వాల్‌పేపర్ మారుతుంది</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>ఆన్</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>ఆఫ్</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15122,6 +15150,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>దాని కోసం వేచి ఉన్న పత్రాలు రద్దు చేయబడతాయి. మీరు ఎప్పుడైనా ప్రింటర్‌ను మళ్లీ జోడించవచ్చు.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>%1లో సేవ్ చేస్తుంది</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>మీ PDFలు సేవ్ అయ్యే చోటు</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>ఫోల్డర్‌ను తెరువు</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>ఫోల్డర్ ఇంకా లేదు</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>ఈ ప్రింటర్‌లో మీరు మొదటిసారి ప్రింట్ చేసినప్పుడు ఇది సృష్టించబడుతుంది.</translation>
         </message>
     </context>
     <context>

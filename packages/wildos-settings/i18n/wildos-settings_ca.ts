@@ -3129,6 +3129,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>Imatges (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>Mode clar</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>Mode fosc</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>Utilitza un fons de pantalla diferent en mode fosc</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>S'espera mentre el fons de pantalla canvia automàticament</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>El fons de pantalla canvia quan el tema passa de clar a fosc i a l'inrevés</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Activat</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Desactivat</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -15122,6 +15150,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>Els documents que hi esperen es cancel·len. Pots tornar a afegir la impressora en qualsevol moment.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>Desa a %1</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>On es desen els PDF</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>Obre la carpeta</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>La carpeta encara no existeix</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>Es crea la primera vegada que imprimiu amb aquesta impressora.</translation>
         </message>
     </context>
     <context>
