@@ -1,3 +1,9 @@
+prismos-settings (0.1.302) trixie; urgency=medium
+
+  * Defer driver key enrollment to Calamares during Beta setup.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 16:07:00 +0000
+
 prismos-settings (0.1.301) trixie; urgency=medium
 
   * Use the timed selector when enabling the start-up menu.

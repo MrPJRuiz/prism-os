@@ -22,8 +22,9 @@ Item {
     readonly property int keyboardStep: 3
     readonly property int diskStep: 4
     readonly property int encryptionStep: 5
-    readonly property int summaryStep: 6
-    readonly property int installStep: 7
+    readonly property int graphicsStep: 6
+    readonly property int summaryStep: 7
+    readonly property int installStep: 8
     readonly property bool installing: current === installStep
     readonly property bool atEnd: current > installStep
 
@@ -135,6 +136,7 @@ Item {
             visible: ViewManager.backAndNextVisible && footer.current < footer.installStep
             enabled: ViewManager.nextEnabled
                      && (footer.current !== footer.licenceStep || Installer.licenceAccepted)
+                     && (footer.current !== footer.graphicsStep || (!Installer.graphics.error && (!Installer.graphics.secure || Installer.graphicsSaved)))
                      && (footer.current !== footer.encryptionStep || Installer.encryptionReady)
                      && (footer.current !== footer.checksStep || !Installer.checking)
             onClicked: ViewManager.next()

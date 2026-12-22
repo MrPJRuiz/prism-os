@@ -1,0 +1,178 @@
+#!/usr/bin/python3 -I
+"""Calamares only. Never put an enrollment password in argv, logs or the target."""
+import json
+import os
+from pathlib import Path
+import secrets
+import shutil
+import subprocess
+import sys
+import tempfile
+
+STATE = Path('/run/prismos-install-graphics')
+KEYS = Path('/var/lib/prismos/boot-keys')
+KERNEL = '7.4.0-prism-beta2'
+PAYLOAD = Path('/usr/share/prism-beta-graphics')
+SUITE = Path('/etc/apt/sources.list.d/prismos.sources')
+TABLE = Path('/usr/share/prismos/nvidia-branches.tsv')
+DRIVER = '/usr/libexec/prismos/settings-graphics-driver'
+
+
+def run(*args, **kwargs):
+    return subprocess.run(args, check=True, text=True, **kwargs)
+
+
+def detect(devices, table):
+    cards = []
+    for dev in devices:
+        try:
+            if (dev / 'class').read_text().strip()[:4] != '0x03':
+                continue
+            if (dev / 'vendor').read_text().strip() == '0x10de':
+                cards.append((dev / 'device').read_text().strip()[2:].lower())
+        except FileNotFoundError:
+            continue
+    branches = {}
+    for line in table.splitlines():
+        if line and not line.startswith('#'):
+            device, series = line.split(None, 1)
+            branches[device.lower()] = series.split()
+    return sorted(cards), bool(cards) and all('620' in branches.get(c, []) for c in cards)
+
+
+def secure_boot():
+    if not Path('/sys/firmware/efi').exists():
+        return False
+    state = run('mokutil', '--sb-state', capture_output=True).stdout
+    if 'SecureBoot disabled' in state:
+        return False
+    if 'SecureBoot enabled' not in state or 'validation is disabled' in state:
+        raise RuntimeError('Cannot determine Secure Boot validation state')
+    return True
+
+
+def probe():
+    if 'Suites: beta' not in SUITE.read_text().splitlines() or not (PAYLOAD / 'linux.deb').is_file():
+        return {'beta': False}
+    cards, supported = detect(Path('/sys/bus/pci/devices').glob('*'), TABLE.read_text())
+    return dict(beta=True, secure=secure_boot(), cards=cards, nvidia=supported)
+
+
+def prepare():
+    plan = probe()
+    (STATE / 'retry').unlink(missing_ok=True)
+    if plan.get('secure'):
+        plan['code'] = ''.join(secrets.choice('0123456789') for _ in range(8))
+    STATE.mkdir(mode=0o700, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=STATE, mode='w', delete=False) as f:
+        json.dump(plan, f)
+    os.replace(f.name, STATE / 'plan')
+    print(json.dumps(plan))
+
+
+def install(root):
+    if root == Path('/') or not (root / 'etc/os-release').exists():
+        raise RuntimeError('Missing installation root')
+    plan = json.loads((STATE / 'plan').read_text())
+    code = plan.pop('code', None)
+    if plan != probe():
+        raise RuntimeError('Hardware or Secure Boot state changed. Restart the installer.')
+    if not plan['beta']:
+        return
+    if 'Suites: beta' not in (root / SUITE.relative_to('/')).read_text().splitlines():
+        raise RuntimeError('Refusing to change a non-Beta target')
+
+    def target(*args, **kwargs):
+        return run('chroot', root, '/usr/bin/env', '-i', 'PATH=/usr/sbin:/usr/bin:/sbin:/bin',
+                   'DEBIAN_FRONTEND=noninteractive', 'LANG=C.UTF-8', *args, **kwargs)
+
+    boot = root / 'boot'
+    fallback = os.uname().release
+    if not all((boot / (prefix + fallback)).is_file() for prefix in ('vmlinuz-', 'initrd.img-')):
+        raise RuntimeError('Missing signed live kernel or fallback initramfs')
+    keys = root / KEYS.relative_to('/')
+    keys.mkdir(mode=0o700, parents=True, exist_ok=True)
+    (keys / 'fallback').write_text(fallback + '\n')
+    target('dpkg', '-i', str(PAYLOAD / 'linux.deb'))
+    target('depmod', '-a', KERNEL)
+    image = boot / ('vmlinuz-' + KERNEL)
+    original = root / 'usr/lib/prismos' / ('vmlinuz-' + KERNEL)
+    if code:
+        # One machine, one installation. Only the public boot certificate survives.
+        with tempfile.TemporaryDirectory(dir=STATE) as temp:
+            key, pem = Path(temp) / 'boot.key', Path(temp) / 'boot.pem'
+            run('openssl', 'req', '-new', '-x509', '-newkey', 'rsa:3072', '-nodes',
+                '-sha256', '-days', '3650', '-subj', '/CN=Prism OS local kernel/',
+                '-keyout', key, '-out', pem, stderr=subprocess.DEVNULL)
+            run('openssl', 'x509', '-in', pem, '-outform', 'DER', '-out', keys / 'kernel.der')
+            run('sbsign', '--key', key, '--cert', pem, '--output', image, original)
+            run('sbverify', '--cert', pem, image)
+    else:
+        shutil.copyfile(original, image)
+    image.chmod(0o600)
+    if plan['nvidia']:
+        # This runs with the USB's uname. Build for the target ABI explicitly too.
+        # DKMS normally skips signing inside a chroot. This is the install
+        # target, never the shared image. Restrict its persistent key to modules.
+        dkms = root / 'var/lib/dkms'
+        dkms.mkdir(parents=True, exist_ok=True)
+        if not (dkms / 'mok.key').exists() and not (dkms / 'mok.pub').exists():
+            run('openssl', 'req', '-new', '-x509', '-newkey', 'rsa:3072', '-nodes',
+                '-sha256', '-days', '3650', '-subj', '/CN=Prism OS local modules/',
+                '-addext', 'extendedKeyUsage=codeSigning,1.3.6.1.4.1.2312.16.1.2',
+                '-keyout', dkms / 'mok.key', '-outform', 'DER', '-out', dkms / 'mok.pub',
+                stderr=subprocess.DEVNULL)
+        policy = root / 'etc/dkms/framework.conf.d/99-prism-install.conf'
+        with policy.open('x') as config:
+            config.write('try_sign_modules="true"\n')
+        try:
+            target('PRISM_INSTALL_GRAPHICS=1', DRIVER, 'nvidia-own', 'latest')
+            target('dkms', 'autoinstall', '-k', KERNEL)
+        finally:
+            policy.unlink()
+        target('depmod', '-a', KERNEL)
+        for version in (fallback, KERNEL):
+            for module in ('nvidia', 'nvidia_drm', 'nvidia_modeset', 'nvidia_uvm'):
+                def field(name):
+                    return target('modinfo', '-k', version, '-F', name, module,
+                                  capture_output=True).stdout.strip()
+                if not field('vermagic').startswith(version + ' ') or not field('signer'):
+                    raise RuntimeError('NVIDIA module check failed for ' + version)
+                if code:
+                    path = target('modinfo', '-k', version, '-n', module, capture_output=True).stdout.strip()
+                    cert = target('/usr/libexec/prismos/driver-key', 'cert', path,
+                                  capture_output=True).stdout.strip()
+                    if cert != '/var/lib/dkms/mok.pub':
+                        raise RuntimeError('Unexpected NVIDIA signing certificate')
+        if code:
+            shutil.copyfile(root / 'var/lib/dkms/mok.pub', keys / 'driver.der')
+    (root / PAYLOAD.relative_to('/') / 'linux.deb').unlink()
+    target('grub-editenv', '/boot/grub/grubenv', 'set', 'prismos_kernel_ok=' + fallback)
+
+
+def finish(root):
+    plan = json.loads((STATE / 'plan').read_text())
+    if plan.get('secure'):
+        keys = root / KEYS.relative_to('/')
+        certs = [keys / 'kernel.der']
+        if plan['nvidia']:
+            certs.append(keys / 'driver.der')
+        result = subprocess.run(['/usr/sbin/prism-enroll', '--installer', *certs],
+                                input=plan['code'] + '\n', text=True, capture_output=True)
+        if result.returncode:
+            # Boot files are complete. Do not discard the installation or
+            # overwrite another OS's pending request when EFI refuses writes.
+            (STATE / 'retry').touch()
+            print('Enrollment unavailable. Retry with sudo prism-enroll after startup.', file=sys.stderr)
+    (STATE / 'plan').unlink()
+
+
+if __name__ == '__main__':
+    os.environ['LC_ALL'] = 'C'
+    if sys.argv[1:] == ['prepare']:
+        prepare()
+    elif len(sys.argv) == 3 and sys.argv[1] in ('install', 'finish'):
+        root = Path(sys.argv[2]).resolve(strict=True)
+        (install if sys.argv[1] == 'install' else finish)(root)
+    else:
+        sys.exit(2)

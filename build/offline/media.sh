@@ -45,7 +45,16 @@ prepare)
     cp -a tree/{pool,live,boot,EFI} "$dir/"
     printf 'Prism OS 1.0 — Refraction (RC5.3 · %s · %s · %s) by sysVoid\n' "$rev" "$suite" "$edition" >"$dir/.disk/info"
     roots=(root)
-    if [[ $edition == offline ]]; then
+    graphics=root/usr/share/prism-beta-graphics/linux.deb
+    if [[ -f $graphics ]]; then
+        [[ $suite == beta ]]
+        test "$(dpkg-deb -f "$graphics" Package)" = prismos-linux74
+        test "$(dpkg-deb -f "$graphics" Version)" = 7.4.0-2
+        test -x root/usr/libexec/prismos-installer/graphics
+        test -x root/usr/sbin/prism-enroll
+        test -x root/usr/bin/sbsign
+    fi
+    if [[ $edition == offline || -f $graphics ]]; then
         base=extra/usr/share/prism-offline
         (cd "$base"; python3 -c 'import hashlib,json
 pin=json.load(open("/src/packages/prismos-proton/data/pinned.json"))["runtime"]
@@ -59,9 +68,15 @@ with open(pin["file"],"rb") as f:
         mv "$dir/verified" verified-repo-release
         (cd "$base/repo";awk '/^SHA256:/{getline;print $1"  "$3}' Release|sha256sum -c -)
         # The two editions share the exact same system files.
-        cp -al root root-offline
-        cp -al "$base" root-offline/usr/share/
-        roots=(root-offline)
+        cp -al root "root-$edition"
+        if [[ $edition == offline ]]; then
+            cp -al "$base" root-offline/usr/share/
+        else
+            # Standard also needs a network-independent graphics installation.
+            mkdir root-standard/usr/share/prism-offline
+            cp -al "$base"/{apt.conf,offline.list,kernel,driver-version,nvidia,repo} root-standard/usr/share/prism-offline/
+        fi
+        roots=("root-$edition")
     fi
     mksquashfs "${roots[@]}" "$dir/LiveOS/squashfs.img" -no-progress -noappend -processors 8 -comp zstd -Xcompression-level 5 -b 1M \
       -wildcards -e 'proc/*' 'sys/*' 'dev/*' 'run/*' 'tmp/*'

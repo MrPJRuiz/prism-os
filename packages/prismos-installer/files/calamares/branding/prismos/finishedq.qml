@@ -16,6 +16,7 @@ Item {
     id: page
 
     readonly property bool failed: config.failed
+    property bool enrollmentDeferred: false
     property bool keptOther: false
     property bool keptWindows: false
     property bool keyAdded: false
@@ -37,6 +38,7 @@ Item {
     }
 
     function onActivate() {
+        enrollmentDeferred = Installer.enrollmentDeferred();
         var plan = Global.value("prismosPlan") || {};
         keptOther = plan.mode !== "erase" && (plan.other || "") !== "";
         keptWindows = plan.other === "Windows";
@@ -78,7 +80,11 @@ Item {
             horizontalAlignment: Text.AlignHCenter
             // Remove everything starts the installer from the PC's own disk,
             // so there is no USB stick to take out.
-            text: Installer.startMode === "recovery"
+            text: page.enrollmentDeferred
+                  ? qsTr("Enrollment needs another try. Restart with the signed Debian kernel, finish setup and run sudo prism-enroll in Terminal for a new code.")
+                  : Installer.graphics.secure
+                  ? qsTr("On restart, press a key within 30 seconds. Choose Enroll MOK → Continue → Yes, enter %1 and reboot.").arg(Installer.graphics.code)
+                  : Installer.startMode === "recovery"
                   ? qsTr("Restart now. Next you'll create your account and join Wi-Fi.")
                   : page.keptOther
                   ? qsTr("Remove the USB stick, then restart. Next you'll create your account, join Wi-Fi and bring your files across.")

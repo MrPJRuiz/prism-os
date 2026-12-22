@@ -67,12 +67,36 @@ use_kernel() {
 entry() {
     echo "menuentry '$(echo "$1" | grub_quote)' --class $2 --class gnu-linux --class gnu --class os --unrestricted ${5:-} \$menuentry_id_option '$3' {"
     save_default_entry | grub_add_tab
+    # shim can reject a locally signed kernel before Linux runs. Load a
+    # complete Debian kernel/initrd pair in this same menu selection.
+    if [ "$kernel" = vmlinuz-7.4.0-prism-beta2 ] && [ -n "$rescue" ]; then
+        echo "	if prismos_linux $dir/$kernel $root \"$4\"; then"
+        echo "		initrd ${initrd# }"
+        echo "	else"
+        echo "		prismos_linux $dir/vmlinuz-$rescue $root \"$4 prismos.mok_fallback=1\""
+        # Boot inside the branch so GRUB does not pause at its error prompt.
+        echo "		if initrd $dir/initrd.img-$rescue; then boot; fi"
+        echo "	fi"
+        echo "}"
+        return
+    fi
     echo "	prismos_linux $dir/$kernel $root \"$4\""
     if [ -n "$initrd" ]; then
         echo "	initrd	${initrd# }"
     fi
     echo "}"
 }
+
+rescue=
+if [ -r /var/lib/prismos/boot-keys/fallback ]; then
+    candidate=$(cat /var/lib/prismos/boot-keys/fallback)
+    case "$candidate" in
+        ''|*[!a-zA-Z0-9.+~-]*) ;;
+        *) if [ -s "/boot/vmlinuz-$candidate" ] && [ -s "/boot/initrd.img-$candidate" ]; then
+               rescue=$candidate
+           fi ;;
+    esac
+fi
 
 args="$GRUB_CMDLINE_LINUX $GRUB_CMDLINE_LINUX_DEFAULT"
 # Settings > Keyboard keeps "prismos.numlock=1" in GRUB's environment while

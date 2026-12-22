@@ -35,6 +35,8 @@ class Installer : public QObject
     Q_PROPERTY(QVariantList checks READ checks NOTIFY checksChanged)
     Q_PROPERTY(QString alongsideBlocked READ alongsideBlocked NOTIFY checksChanged)
 
+    Q_PROPERTY(QVariantMap graphics READ graphics CONSTANT)
+    Q_PROPERTY(bool graphicsSaved MEMBER m_graphicsSaved NOTIFY graphicsSavedChanged)
     Q_PROPERTY(bool licenceAccepted MEMBER m_licenceAccepted NOTIFY licenceAcceptedChanged)
     /// True until the install step: the footer keeps it up to date. While
     /// it holds, however the installer is closed it leaves at once.
@@ -48,6 +50,8 @@ class Installer : public QObject
     Q_PROPERTY(QString startMode READ startMode CONSTANT)
 
 public:
+    QVariantMap graphics() const { return m_graphics; }
+    Q_SIGNAL void graphicsSavedChanged();
     static Installer *instance();
     static Installer *create(QQmlEngine *, QJSEngine *);
 
@@ -64,6 +68,7 @@ public:
     QVariantList checks() const { return m_checks; }
     QString alongsideBlocked() const { return m_alongsideBlocked; }
     /// Runs check-computer again; checksChanged when it is done.
+    Q_INVOKABLE bool enrollmentDeferred() const;
     Q_INVOKABLE void runChecks();
 
     /// The GPL as numbered sections for the full licence window:
@@ -106,6 +111,8 @@ Q_SIGNALS:
     void drivesChanged();
 
 private:
+    QVariantMap m_graphics;
+    bool m_graphicsSaved = false;
     Installer();
 
     QPointer<QObject> m_welcome;

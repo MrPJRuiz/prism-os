@@ -34,3 +34,50 @@ Repeat the disconnected Steam first-boot and Proton first-login tests for
 each new dependency set. Recheck the latest driver branch, templates and
 matching kernel headers together whenever the image kernel or GPU pins change.
 Keep the normal online path for other drivers and kernel versions.
+
+### Beta Graphics media
+
+Use an isolated amd64 Debian 13 builder. Keep the Debian-signed kernel, shim,
+MokManager and GRUB in the live tree and EFI package pool. The signed kernel
+also remains installed for recovery. Do not copy a developer's DKMS keys,
+EFI variables or signed local kernel into the image.
+
+1. Enable signed Debian sid source indices only. In an empty directory run
+   `bash build/offline/graphics-tools.sh OUT` using the repository's absolute
+   path. Install the source build dependencies from Debian 13, including
+   libefivar-dev, libefiboot-dev, libpopt-dev, libkeyutils-dev, gcc-multilib,
+   binutils-dev, help2man and gnu-efi. Install the resulting mokutil,
+   efibootmgr and sbsigntool packages into the staged Beta root alongside
+   the rebuilt base, installer and settings packages. Use the supported
+   Debian 13 OpenSSL 3.5 line and Prism DKMS 3.5.1.
+2. In a second empty directory run
+   `bash /src/build/offline/linux74.sh CONFIG linux-7.4.tar.xz OUT linux_7.3.10-1.debian.tar.xz`.
+   CONFIG is the signed live kernel's Debian amd64 config. Use the kernel.org
+   final archive and Debian's source packaging diff. This builds a broad
+   hardware configuration with Debian's EFI lockdown patches. The build needs
+   the normal kernel build dependencies including libelf-dev, libssl-dev,
+   flex, bison, bc, kmod, zstd, patch and rsync. Discard the build key with
+   the disposable builder. Only stage OUT/linux.deb at
+   `root/usr/share/prism-beta-graphics/linux.deb`. Never reuse the kernel
+   release string for different binaries or module signing keys.
+3. Stage the reviewed offline repository as above for both editions.
+   Refresh the image manifest and run media.sh prepare with the beta suite.
+   The Standard edition includes the driver and DKMS dependencies too.
+   Confirm an empty /var/lib/dkms in the media. Run
+   `python3 packages/prismos-installer/tests/test_graphics.py`.
+
+On a fresh installation, Graphics selects 620.85.02 for supported NVIDIA
+display controllers. Unknown, legacy and mixed unsupported cards keep the
+in-kernel drivers. With Secure Boot on, save the eight digits. On reboot
+press a key within 30 seconds, select Enroll MOK, Continue, Yes, enter the
+code once and reboot. The kernel signing key is discarded. The separate
+module-only key stays on the machine for DKMS rebuilds.
+
+Test with OVMF and enrolled Microsoft keys. Verify both certificates with
+mokutil --test-key against /var/lib/prismos/boot-keys/*.der, kernel lockdown,
+uname -r, and modinfo for both kernel releases. Repeat without pressing a key.
+GRUB may report a rejected local signature before loading the signed Debian
+kernel. Check Secure Boot remains enabled and use sudo prism-enroll in a
+terminal to request a new code. A pending unrelated request must be resolved
+first. Also test with Secure Boot off and verify that no code is requested.
+Physical NVIDIA validation requires an actual supported GPU and nvidia-smi.

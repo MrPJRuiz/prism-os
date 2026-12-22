@@ -28,15 +28,16 @@ Rectangle {
     readonly property int current: ViewManager.currentStepIndex
     readonly property int diskStep: 4
     readonly property int encryptionStep: 5
-    readonly property int installStep: 7
-    readonly property int finishedStep: 8
+    readonly property int installStep: 8
+    readonly property int finishedStep: 9
     readonly property var steps: [
         { label: qsTr("License"), first: 0, last: 0 },
         { label: qsTr("Before we start"), first: 1, last: 2 },
         { label: qsTr("Keyboard"), first: 3, last: 3 },
         { label: qsTr("Where to install"), first: 4, last: 4 },
         { label: qsTr("Encryption"), first: 5, last: 5 },
-        { label: qsTr("Install"), first: 6, last: 8 }
+        { label: qsTr("Graphics"), first: 6, last: 6 },
+        { label: qsTr("Install"), first: 7, last: 9 }
     ]
 
     Rectangle {

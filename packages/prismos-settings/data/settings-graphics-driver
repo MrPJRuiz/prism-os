@@ -239,7 +239,7 @@ amount() {
 }
 
 # What apt, dkms and dracut say goes to the log, to Settings and to the card
-# line by line. apt's own progress lines (APT::Status-Fd=1 below) become the
+# line by line. apt's own progress lines (APT::Status-Fd=3 below) become the
 # active stage's progress instead: dlstatus counts bytes downloaded,
 # pmstatus packages unpacked and set up.
 BYTES_TOTAL=0
@@ -287,7 +287,9 @@ OUT=$(mktemp)
 run() {
     : > "$OUT"
     {
-        if "$@" 2>&1; then rc=0; else rc=$?; fi
+        # apt closes its status descriptor in dpkg children. Keep stdout
+        # available for maintainer scripts even in a noninteractive chroot.
+        if "$@" 3>&1 2>&1; then rc=0; else rc=$?; fi
         echo "$rc" > "$RC"
     } | relay
     return "$(cat "$RC" 2>/dev/null || echo 1)"
@@ -751,7 +753,7 @@ nvidia | nvidia-own)
     # Going down a series is a downgrade, and apt refuses one under -y
     # unless told, the download included (#265).
     # shellcheck disable=SC2086
-    run $APT -o APT::Status-Fd=1 install --download-only --allow-downgrades $headers dkms mokutil $packages ||
+    run $APT -o APT::Status-Fd=3 install --download-only --allow-downgrades $headers dkms mokutil $packages ||
         { rm -f "$fetch"; not_changed "download failed"; }
     BYTES_TOTAL=0
     stage 1 done
@@ -824,7 +826,7 @@ nvidia | nvidia-own)
     # Unpacking, then dkms compiling the kernel module as the module's
     # package is set up: the long part.
     # shellcheck disable=SC2086
-    if ! run $APT -o APT::Status-Fd=1 install --allow-downgrades $packages; then
+    if ! run $APT -o APT::Status-Fd=3 install --allow-downgrades $packages; then
         log "install: apt failed, putting the open driver back"
         remove_nvidia
         own_refused
@@ -935,6 +937,12 @@ nvidia | nvidia-own)
     if ! cert=$("$DRIVER_KEY" cert "$module"); then
         log "sign: no key on this PC matches the signature on $module"
         cert=$("$DRIVER_KEY" cert) || cert=
+    fi
+    if [ "${PRISM_INSTALL_GRAPHICS:-}" = 1 ]; then
+        # Calamares collects both certificates and queues exactly one request.
+        # finalize-target rebuilds both initramfs images once the keys are ready.
+        echo 0 > "$STATE/trial"
+        exit 0
     fi
     if ! mokutil --sb-state 2>/dev/null | grep -q "SecureBoot enabled"; then
         hint 4 sb-off

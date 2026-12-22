@@ -61,7 +61,7 @@ WPage {
     Connections {
         target: ViewManager
         function onCurrentStepChanged() {
-            if (ViewManager.currentStepIndex === page.diskStep + 2)
+            if (ViewManager.currentStepIndex === page.diskStep + 3)
                 page.onActivate();
         }
     }

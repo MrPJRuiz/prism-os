@@ -1,0 +1,58 @@
+#!/usr/bin/python3 -I
+"""Queue a single MokManager confirmation. Run on the live USB or as root after fallback."""
+import os
+from pathlib import Path
+import re
+import secrets
+import subprocess
+import sys
+
+KEYS = Path('/var/lib/prismos/boot-keys')
+EFI = Path('/sys/firmware/efi/efivars')
+
+
+def mok(*args, **kwargs):
+    return subprocess.run(['mokutil', *args], text=True, capture_output=True,
+                          env={'LC_ALL': 'C', 'PATH': '/usr/sbin:/usr/bin:/sbin:/bin'}, **kwargs)
+
+
+def queue(certs, code):
+    if not re.fullmatch('[0-9]{8}', code) or not certs:
+        raise ValueError('Invalid enrollment request')
+    if any(EFI.glob('MokNew-*')) or any(EFI.glob('MokDel-*')):
+        raise RuntimeError('Finish the existing Secure Boot request before retrying.')
+    pending = []
+    for cert in certs:
+        if not cert.is_file():
+            raise RuntimeError('Missing certificate')
+        test = mok('--test-key', cert)
+        if 'already enrolled' not in test.stdout and 'already in db' not in test.stdout:
+            pending.append(cert)
+    if not pending:
+        return False
+    mok('--timeout', '30', check=True)
+    mok('--import', *pending, input=code + '\n' + code + '\n', check=True)
+    for cert in pending:
+        if 'in the enrollment request' not in mok('--test-key', cert).stdout:
+            raise RuntimeError('The firmware did not queue every certificate.')
+    return True
+
+
+if __name__ == '__main__':
+    if os.geteuid():
+        sys.exit('Run sudo prism-enroll')
+    if sys.argv[1:2] == ['--installer']:
+        queue([Path(p) for p in sys.argv[2:]], sys.stdin.readline().strip())
+    elif len(sys.argv) == 1 and sys.stdout.isatty():
+        certs = [KEYS / 'kernel.der']
+        if (KEYS / 'driver.der').exists():
+            certs.append(KEYS / 'driver.der')
+        code = ''.join(secrets.choice('0123456789') for _ in range(8))
+        if queue(certs, code):
+            print('Restart and press a key within 30 seconds. Choose Enroll MOK, Continue, Yes.')
+            print('One-time code:', code)
+        else:
+            print('The certificates are already enrolled.')
+        subprocess.run(['grub-editenv', '/boot/grub/grubenv', 'unset', 'prismos_kernel_tried'], check=True)
+    else:
+        sys.exit('Run sudo prism-enroll from a terminal.')

@@ -21,8 +21,21 @@ static const QString checker = QStringLiteral("/usr/libexec/prismos-installer/ch
 // only drops /usr/share/doc.
 static const QString licenceFile = QStringLiteral("/usr/share/common-licenses/GPL-3");
 
+bool Installer::enrollmentDeferred() const
+{
+    return QFile::exists(QStringLiteral("/run/prismos-install-graphics/retry"));
+}
+
 Installer::Installer()
 {
+    if (geteuid() == 0) {
+        QProcess probe;
+        probe.start(QStringLiteral("/usr/libexec/prismos-installer/graphics"), {QStringLiteral("prepare")});
+        if (probe.waitForFinished(10000) && probe.exitStatus() == QProcess::NormalExit && probe.exitCode() == 0)
+            m_graphics = QJsonDocument::fromJson(probe.readAllStandardOutput()).object().toVariantMap();
+        if (m_graphics.isEmpty())
+            m_graphics.insert(QStringLiteral("error"), true);
+    }
     // Calamares 3.3.14 crashes while tearing its pages down after the event
     // loop ends, so closing it (the sidebar's Close the installer, Alt+F4)
     // ended on a crash report. Before the install step nothing is mounted

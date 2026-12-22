@@ -164,21 +164,23 @@ def main(language, out):
     look('4-disk-first')
     advance(5)
     look('5-encryption')
+    app.ask(do='show', page='graphics')
+    look('6-graphics')
     for page in ('encryption', 'summaryq'):
         app.ask(do='show', page=page)
         if page == 'summaryq':
             for mode, other in (('alongside', 'Windows'), ('erase', 'Windows'), ('manual', '')):
                 app.js(page, f'plan = {{mode: "{mode}", other: "{other}", disk: "Samsung SSD 990 PRO 1TB", '
                              'diskSize: 1e12, otherSize: 4e11, prismosSize: 6e11, erase: ["Windows (C:)"]}')
-                look(f'6-summary-{mode}')
+                look(f'7-summary-{mode}')
     app.ask(do='show', page='show')
     app.js('show', 'onActivate()')
-    look('7-install')
+    look('8-install')
     app.ask(do='show', page='finishedq')
     app.js('finishedq', 'keptOther = true, keptWindows = true, keyAdded = true, keyAsked = true')
-    look('8-finished')
+    look('9-finished')
     app.js('finishedq', 'choosingDrive = true')
-    look('8-finished-drive')
+    look('9-finished-drive')
     print(f'{language}: {problems} to look at, screenshots in {out}')
     app.process.terminate()
 

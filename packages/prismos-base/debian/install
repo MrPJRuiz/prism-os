@@ -41,6 +41,7 @@ files/guest/skel/.config usr/share/prismos/guest-skel/
 files/systemd-conf/50-prismos-mount-rate.conf usr/lib/systemd/system.conf.d/
 files/systemd-conf/50-prismos-app-stop.conf usr/lib/systemd/user.conf.d/
 files/performance/prismos-memory-mode.conf usr/lib/tmpfiles.d/
+files/libexec/prism-enroll usr/sbin/
 files/libexec/prism-efi usr/libexec/prismos/
 files/performance/prismos-warm usr/libexec/prismos/
 files/performance/prismos-warm.desktop etc/xdg/autostart/

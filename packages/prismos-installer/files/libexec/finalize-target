@@ -115,5 +115,7 @@ rm -rf "$root/usr/libexec/prismos-installer"
 # The initramfs copied from the image was generated in the build container and
 # knows nothing about this machine's disks or encryption. Regenerate it now
 # that crypttab exists and the live packages are gone.
+/usr/libexec/prismos-installer/graphics install "$root"
 in_target dracut --force --regenerate-all
 in_target update-grub
+/usr/libexec/prismos-installer/graphics finish "$root"

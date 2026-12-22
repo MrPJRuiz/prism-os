@@ -72,7 +72,7 @@ mkdir -p "$(dirname "$MARK")"
 printf '%s\n' "$reason" > "$MARK"
 chmod 644 "$MARK"
 
-if [ "$reason" = key ]; then
+if [ "$reason" = key ] && [ ! -s /var/lib/prismos/boot-keys/driver.der ]; then
     "$DRIVER_KEY" ask "$cert" >/dev/null
 fi
 exit 0

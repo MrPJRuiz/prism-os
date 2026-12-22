@@ -15,6 +15,7 @@ execute_after_dh_fixperms:
 	chmod 0755 debian/prismos-base/usr/libexec/prismos/update-grub
 	chmod 0755 debian/prismos-base/usr/libexec/prismos/guest-account
 	chmod 0755 debian/prismos-base/usr/lib/prismos/advanced-protection.d/guest
+	chmod 0755 debian/prismos-base/usr/sbin/prism-enroll
 	chmod 0755 debian/prismos-base/usr/libexec/prismos/prism-efi
 	chmod 0755 debian/prismos-base/usr/libexec/prismos/prismos-warm
 	chmod 0755 debian/prismos-base/usr/sbin/mount.ntfs3
