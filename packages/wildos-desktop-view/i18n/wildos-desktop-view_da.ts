@@ -424,6 +424,34 @@
             <source>Create shortcut</source>
             <translation>Opret genvej</translation>
         </message>
+        <message>
+            <source>Move here</source>
+            <translation>Flyt hertil</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopiér hertil</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Opret genveje her</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Annuller</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>Fortryd ny mappe</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Fortryd ny fil</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Fortryd ny genvej</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>

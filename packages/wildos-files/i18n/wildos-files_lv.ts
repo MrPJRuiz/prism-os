@@ -1206,6 +1206,14 @@
             <source>Shortcut</source>
             <translation>Saīsne</translation>
         </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Atkārtot jauna faila izveidi</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Atsaukt jauna faila izveidi</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -1916,6 +1924,18 @@
         <message>
             <source>Create shortcut</source>
             <translation>Izveidot saīsni</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Pārvietot šeit</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopēt šeit</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Izveidot saīsnes šeit</translation>
         </message>
     </context>
     <context>

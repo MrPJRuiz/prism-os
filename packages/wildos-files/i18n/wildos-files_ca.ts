@@ -1204,6 +1204,14 @@
             <source>Shortcut</source>
             <translation>Drecera</translation>
         </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Refés el fitxer nou</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Desfés el fitxer nou</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -1914,6 +1922,18 @@
         <message>
             <source>Create shortcut</source>
             <translation>Crea una drecera</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Mou aquí</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Copia aquí</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Crea dreceres aquí</translation>
         </message>
     </context>
     <context>

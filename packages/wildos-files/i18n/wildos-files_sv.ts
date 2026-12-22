@@ -1204,6 +1204,14 @@
             <source>Shortcut</source>
             <translation>Genväg</translation>
         </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Gör om ny fil</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Ångra ny fil</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -1914,6 +1922,18 @@
         <message>
             <source>Create shortcut</source>
             <translation>Skapa genväg</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Flytta hit</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopiera hit</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Skapa genvägar här</translation>
         </message>
     </context>
     <context>

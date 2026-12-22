@@ -1206,6 +1206,14 @@
             <source>Shortcut</source>
             <translation>Comandă rapidă</translation>
         </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Refacere fișier nou</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Anulare fișier nou</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -1916,6 +1924,18 @@
         <message>
             <source>Create shortcut</source>
             <translation>Creare comandă rapidă</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Mutare aici</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Copiere aici</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Creare comenzi rapide aici</translation>
         </message>
     </context>
     <context>

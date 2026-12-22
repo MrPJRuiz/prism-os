@@ -1204,6 +1204,14 @@
             <source>Shortcut</source>
             <translation>Pikakuvake</translation>
         </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Tee uusi tiedosto uudelleen</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Kumoa uusi tiedosto</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -1914,6 +1922,18 @@
         <message>
             <source>Create shortcut</source>
             <translation>Luo pikakuvake</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Siirrä tähän</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopioi tähän</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Luo pikakuvakkeet tähän</translation>
         </message>
     </context>
     <context>

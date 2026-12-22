@@ -424,6 +424,34 @@
             <source>Create shortcut</source>
             <translation>Vytvořit zástupce</translation>
         </message>
+        <message>
+            <source>Move here</source>
+            <translation>Přesunout sem</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopírovat sem</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Vytvořit zástupce zde</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Zrušit</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>Vrátit vytvoření nové složky zpět</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Vrátit vytvoření souboru zpět</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Vrátit vytvoření zástupce zpět</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>

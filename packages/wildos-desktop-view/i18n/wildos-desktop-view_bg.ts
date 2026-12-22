@@ -424,6 +424,34 @@
             <source>Create shortcut</source>
             <translation>Създаване на пряк път</translation>
         </message>
+        <message>
+            <source>Move here</source>
+            <translation>Преместване тук</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Копиране тук</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Създаване на преки пътища тук</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Отказ</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>Отмяна на новата папка</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Отмяна на новия файл</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Отмяна на новия пряк път</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>

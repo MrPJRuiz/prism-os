@@ -81,11 +81,13 @@ Item {
         preventStealing: true
         acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
         enabled: !entry.renaming
-        drag.target: entry.isDrive ? null : proxy
+        drag.target: entry.isDrive || !draggable ? null : proxy
         drag.threshold: 8
         cursorShape: Settings.singleClick ? Qt.PointingHandCursor : Qt.ArrowCursor
         property bool pendingSingle: false
         property bool dragged: false
+        // Not with the middle button, which opens a folder in a new tab.
+        property bool draggable: false
         // Ctrl or Shift as the pointer last moved: pointing then leaves a
         // selection being built alone.
         property bool modifiersHeld: false
@@ -106,6 +108,7 @@ Item {
             dragged = false;
             entry.view.keyboardUsed = false;
             entry.view.focusContent();
+            draggable = m.button !== Qt.MiddleButton;
             if (m.button === Qt.MiddleButton) {
                 return;
             }
@@ -113,15 +116,23 @@ Item {
                 if (!entry.selected) {
                     entry.view.folder.select(entry.index, 0);
                 }
+                prepareDrag(true);
                 return;
             }
             pendingSingle = entry.selected && !(m.modifiers & (Qt.ControlModifier | Qt.ShiftModifier));
             if (!pendingSingle) {
                 entry.view.folder.select(entry.index, m.modifiers);
             }
-            proxy.Drag.mimeData = {
+            prepareDrag(false);
+        }
+        function prepareDrag(rightButton) {
+            const mime = {
                 "text/uri-list": entry.view.folder.selectedUrls().map(u => u.toString()).join("\r\n")
             };
+            if (rightButton) {
+                mime[entry.view.rightDragFormat] = "1";
+            }
+            proxy.Drag.mimeData = mime;
             const moving = entry.view.folder.selectedCount;
             proxy.Drag.imageSourceSize = moving > 1 ? Qt.size(64, 64) : Qt.size(48, 48);
             proxy.Drag.imageSource = moving > 1

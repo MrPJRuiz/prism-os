@@ -1,5 +1,5 @@
 #!/bin/sh
-# Runs the QML tests offscreen against Files' own views, on stand-ins (mocks/)
+# Runs the QML tests off screen against Files' own views, on stand-ins (mocks/)
 # for the C++ types they import. Needs qmltestrunner and an installed
 # wildos-ui; further arguments go to qmltestrunner, such as -import <dir>.
 set -e
@@ -18,5 +18,6 @@ cp "$here"/../../qml/*.qml "$here"/../../qml/*.js "$here"/mocks/*.qml "$module/"
         fi
     done
 } > "$module/qmldir"
-export QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software
+# minimal rather than offscreen, which ends every drag as it starts.
+export QT_QPA_PLATFORM=minimal QT_QUICK_BACKEND=software
 exec "${QMLTESTRUNNER:-qmltestrunner}" -import "${module%/WildOS/Files}" -input "$here" "$@"

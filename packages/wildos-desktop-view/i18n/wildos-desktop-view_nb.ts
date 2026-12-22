@@ -424,6 +424,34 @@
             <source>Create shortcut</source>
             <translation>Opprett snarvei</translation>
         </message>
+        <message>
+            <source>Move here</source>
+            <translation>Flytt hit</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopier hit</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Opprett snarveier her</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Avbryt</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>Angre ny mappe</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Angre ny fil</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Angre ny snarvei</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>

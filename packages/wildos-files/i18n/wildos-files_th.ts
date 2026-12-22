@@ -1202,6 +1202,14 @@
             <source>Shortcut</source>
             <translation>ทางลัด</translation>
         </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>ทำไฟล์ใหม่ซ้ำ</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>เลิกทำไฟล์ใหม่</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -1912,6 +1920,18 @@
         <message>
             <source>Create shortcut</source>
             <translation>สร้างทางลัด</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>ย้ายมาที่นี่</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>คัดลอกมาที่นี่</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>สร้างทางลัดที่นี่</translation>
         </message>
     </context>
     <context>

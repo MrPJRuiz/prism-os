@@ -424,6 +424,34 @@
             <source>Create shortcut</source>
             <translation>Создать ярлык</translation>
         </message>
+        <message>
+            <source>Move here</source>
+            <translation>Переместить сюда</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Копировать сюда</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Создать ярлыки здесь</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Отмена</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>Отменить создание папки</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Отменить создание файла</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Отменить создание ярлыка</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>

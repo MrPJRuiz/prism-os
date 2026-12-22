@@ -1202,6 +1202,14 @@
             <source>Shortcut</source>
             <translation>ショートカット</translation>
         </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>新しいファイルをやり直す</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>新しいファイルを元に戻す</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -1912,6 +1920,18 @@
         <message>
             <source>Create shortcut</source>
             <translation>ショートカットの作成</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>ここに移動</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>ここにコピー</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>ショートカットをここに作成</translation>
         </message>
     </context>
     <context>

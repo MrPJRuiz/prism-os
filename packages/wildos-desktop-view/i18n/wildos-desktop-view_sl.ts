@@ -424,6 +424,34 @@
             <source>Create shortcut</source>
             <translation>Ustvari bližnjico</translation>
         </message>
+        <message>
+            <source>Move here</source>
+            <translation>Premakni sem</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopiraj sem</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Ustvari bližnjice tukaj</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Prekliči</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>Razveljavi novo mapo</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Razveljavi novo datoteko</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Razveljavi novo bližnjico</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>

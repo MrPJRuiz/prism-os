@@ -424,6 +424,34 @@
             <source>Create shortcut</source>
             <translation>Δημιουργία συντόμευσης</translation>
         </message>
+        <message>
+            <source>Move here</source>
+            <translation>Μετακίνηση εδώ</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Αντιγραφή εδώ</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Δημιουργία συντομεύσεων εδώ</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Άκυρο</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>Αναίρεση νέου φακέλου</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Αναίρεση νέου αρχείου</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Αναίρεση νέας συντόμευσης</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>

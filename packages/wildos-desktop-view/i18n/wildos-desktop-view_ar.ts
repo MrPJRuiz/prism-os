@@ -424,6 +424,34 @@
             <source>Create shortcut</source>
             <translation>إنشاء اختصار</translation>
         </message>
+        <message>
+            <source>Move here</source>
+            <translation>نقل إلى هنا</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>نسخ هنا</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>إنشاء اختصارات هنا</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>إلغاء الأمر</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>التراجع عن المجلد الجديد</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>التراجع عن الملف الجديد</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>التراجع عن الاختصار الجديد</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>

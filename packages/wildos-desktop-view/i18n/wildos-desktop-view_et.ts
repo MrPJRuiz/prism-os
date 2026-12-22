@@ -424,6 +424,34 @@
             <source>Create shortcut</source>
             <translation>Loo otsetee</translation>
         </message>
+        <message>
+            <source>Move here</source>
+            <translation>Teisalda siia</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopeeri siia</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Loo siia otseteed</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Loobu</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>Võta uus kaust tagasi</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Võta uus fail tagasi</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Võta uus otsetee tagasi</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>

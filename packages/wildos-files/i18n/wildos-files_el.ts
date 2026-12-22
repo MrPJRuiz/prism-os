@@ -1204,6 +1204,14 @@
             <source>Shortcut</source>
             <translation>Συντόμευση</translation>
         </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Επανάληψη νέου αρχείου</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Αναίρεση νέου αρχείου</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -1914,6 +1922,18 @@
         <message>
             <source>Create shortcut</source>
             <translation>Δημιουργία συντόμευσης</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Μετακίνηση εδώ</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Αντιγραφή εδώ</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Δημιουργία συντομεύσεων εδώ</translation>
         </message>
     </context>
     <context>

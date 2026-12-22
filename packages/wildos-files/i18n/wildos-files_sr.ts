@@ -1206,6 +1206,14 @@
             <source>Shortcut</source>
             <translation>Пречица</translation>
         </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Понови нову датотеку</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Опозови нову датотеку</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -1916,6 +1924,18 @@
         <message>
             <source>Create shortcut</source>
             <translation>Направи пречицу</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Премести овде</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Копирај овде</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Направи пречице овде</translation>
         </message>
     </context>
     <context>

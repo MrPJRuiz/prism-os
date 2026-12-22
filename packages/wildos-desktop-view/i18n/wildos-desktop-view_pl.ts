@@ -424,6 +424,34 @@
             <source>Create shortcut</source>
             <translation>Utwórz skrót</translation>
         </message>
+        <message>
+            <source>Move here</source>
+            <translation>Przenieś tutaj</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopiuj tutaj</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Utwórz skróty tutaj</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Anuluj</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>Cofnij utworzenie folderu</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Cofnij utworzenie pliku</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Cofnij utworzenie skrótu</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>

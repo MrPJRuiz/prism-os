@@ -1202,6 +1202,14 @@
             <source>Shortcut</source>
             <translation>Pintasan</translation>
         </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Ulangi berkas baru</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Urungkan berkas baru</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -1912,6 +1920,18 @@
         <message>
             <source>Create shortcut</source>
             <translation>Buat pintasan</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Pindahkan ke sini</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Salin ke sini</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Buat pintasan di sini</translation>
         </message>
     </context>
     <context>

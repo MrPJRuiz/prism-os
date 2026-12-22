@@ -210,14 +210,14 @@ Item {
 
         onPositionChanged: mouse => {
             modifiersHeld = (mouse.modifiers & (Qt.ControlModifier | Qt.ShiftModifier)) !== 0;
-            if (!(mouse.buttons & Qt.LeftButton) || tile.view.dragging) {
+            if (!(mouse.buttons & (Qt.LeftButton | Qt.RightButton)) || tile.view.dragging) {
                 return;
             }
             if (Math.abs(mouse.x - pressPoint.x) + Math.abs(mouse.y - pressPoint.y) >= Qt.styleHints.startDragDistance) {
                 deferSelect = false;
                 dragged = true;
                 const p = mapToItem(tile.view, pressPoint.x, pressPoint.y);
-                tile.view.startDrag(tile, p);
+                tile.view.startDrag(tile, p, !(mouse.buttons & Qt.LeftButton));
             }
         }
 
@@ -281,6 +281,9 @@ Item {
                 drag.accepted = false;
             }
         }
-        onDropped: drop => tile.view.dropOnItem(tile.index, drop)
+        onDropped: drop => {
+            const p = mapToItem(tile.view, drop.x, drop.y);
+            tile.view.dropOnItem(tile.index, drop, p.x, p.y);
+        }
     }
 }

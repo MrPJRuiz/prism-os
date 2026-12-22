@@ -524,7 +524,37 @@ Item {
         return true;
     }
 
+    readonly property var dropWindow: root.Window.window
+    onDropWindowChanged: FileOps.watchDrops(dropWindow)
+
+    // Dragged with the right button, here or on the desktop: Windows asks
+    // what to do. Where the drag ends has no other way to know, so it is
+    // said along with what is dragged.
+    readonly property string rightDragFormat: "application/x-wildos-right-drag"
+
+    function askDrop(urls, target) {
+        const at = root.mapFromItem(null, FileOps.dropPoint());
+        const can = FileOps.dropChoices(urls, target);
+        const moveHere = { text: qsTr("Move here"), icon: "cut", enabled: can.move, bold: can.preferred === "move", run: () => FileOps.drop(urls, target, Qt.MoveAction) };
+        const entries = can.bin ? [moveHere] : [
+            { text: qsTr("Copy here"), icon: "copy", enabled: can.copy, bold: can.preferred === "copy", run: () => FileOps.drop(urls, target, Qt.CopyAction) },
+            moveHere,
+            { text: qsTr("Create shortcuts here"), icon: "external", enabled: can.link, run: () => FileOps.createShortcuts(urls, target) }
+        ];
+        entries.push({ separator: true }, { text: qsTr("Cancel"), icon: "close", run: () => {} });
+        // The menu closes when its window stops being the active one, and a
+        // drag from elsewhere ends in a window that never was.
+        root.Window.window.requestActivate();
+        // Once the drag itself is over: it still holds the pointer here.
+        Qt.callLater(() => openMenu(entries, root, false, at.x, at.y, 220));
+    }
+
     function dropUrls(drop, target) {
+        if (drop.formats.indexOf(rightDragFormat) >= 0 && drop.urls.length > 0) {
+            drop.accept(Qt.CopyAction);
+            askDrop(Array.from(drop.urls), target);
+            return;
+        }
         if (dropWeb(drop, target)) {
             return;
         }

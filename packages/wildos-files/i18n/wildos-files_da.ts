@@ -1204,6 +1204,14 @@
             <source>Shortcut</source>
             <translation>Genvej</translation>
         </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Gentag ny fil</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Fortryd ny fil</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -1914,6 +1922,18 @@
         <message>
             <source>Create shortcut</source>
             <translation>Opret genvej</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Flyt hertil</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopiér hertil</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Opret genveje her</translation>
         </message>
     </context>
     <context>

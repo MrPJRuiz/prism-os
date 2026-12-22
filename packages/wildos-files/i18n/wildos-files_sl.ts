@@ -1208,6 +1208,14 @@
             <source>Shortcut</source>
             <translation>Bližnjica</translation>
         </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Ponovi novo datoteko</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Razveljavi novo datoteko</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -1918,6 +1926,18 @@
         <message>
             <source>Create shortcut</source>
             <translation>Ustvari bližnjico</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Premakni sem</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopiraj sem</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Ustvari bližnjice tukaj</translation>
         </message>
     </context>
     <context>

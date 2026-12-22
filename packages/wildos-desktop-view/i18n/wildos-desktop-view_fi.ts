@@ -424,6 +424,34 @@
             <source>Create shortcut</source>
             <translation>Luo pikakuvake</translation>
         </message>
+        <message>
+            <source>Move here</source>
+            <translation>Siirrä tähän</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopioi tähän</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Luo pikakuvakkeet tähän</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Peruuta</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>Kumoa uusi kansio</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Kumoa uusi tiedosto</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Kumoa uusi pikakuvake</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>

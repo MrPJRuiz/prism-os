@@ -302,7 +302,7 @@ private Q_SLOTS:
     // The desktop makes its shortcuts with the same code.
     void sameInBothPackages()
     {
-        for (const char *name : {"shortcuts.h", "weblinks.h"}) {
+        for (const char *name : {"shortcuts.h", "weblinks.h", "dropmenu.h"}) {
             QFile here(QStringLiteral(SOURCE_DIR "/src/") + QLatin1String(name));
             QFile there(QStringLiteral(SOURCE_DIR "/../wildos-desktop-view/src/") + QLatin1String(name));
             if (!there.exists()) {

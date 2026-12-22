@@ -424,6 +424,34 @@
             <source>Create shortcut</source>
             <translation>Направи пречицу</translation>
         </message>
+        <message>
+            <source>Move here</source>
+            <translation>Премести овде</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Копирај овде</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Направи пречице овде</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Откажи</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>Опозови нову фасциклу</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Опозови нову датотеку</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Опозови нову пречицу</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>

@@ -424,6 +424,34 @@
             <source>Create shortcut</source>
             <translation>షార్ట్‌కట్‌ను సృష్టించు</translation>
         </message>
+        <message>
+            <source>Move here</source>
+            <translation>ఇక్కడికి తరలించు</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>ఇక్కడ కాపీ చేయి</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>ఇక్కడ షార్ట్‌కట్‌లను సృష్టించు</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>రద్దు చేయి</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>కొత్త ఫోల్డర్‌ను చర్యరద్దు చేయి</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>కొత్త ఫైల్‌ను చర్యరద్దు చేయి</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>కొత్త షార్ట్‌కట్‌ను చర్యరద్దు చేయి</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>

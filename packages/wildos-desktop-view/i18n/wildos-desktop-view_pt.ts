@@ -424,6 +424,34 @@
             <source>Create shortcut</source>
             <translation>Criar atalho</translation>
         </message>
+        <message>
+            <source>Move here</source>
+            <translation>Mover para aqui</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Copiar para aqui</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Criar atalhos aqui</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Cancelar</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>Anular nova pasta</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Anular novo ficheiro</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Anular novo atalho</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>

@@ -1202,6 +1202,14 @@
             <source>Shortcut</source>
             <translation>快捷方式</translation>
         </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>重做新建文件</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>撤消新建文件</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -1912,6 +1920,18 @@
         <message>
             <source>Create shortcut</source>
             <translation>创建快捷方式</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>移动到此处</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>复制到此处</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>在此处创建快捷方式</translation>
         </message>
     </context>
     <context>

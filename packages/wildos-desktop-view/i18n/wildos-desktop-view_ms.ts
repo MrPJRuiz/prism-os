@@ -424,6 +424,34 @@
             <source>Create shortcut</source>
             <translation>Buat pintasan</translation>
         </message>
+        <message>
+            <source>Move here</source>
+            <translation>Alih ke sini</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Salin ke sini</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Buat pintasan di sini</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Batal</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>Buat asal folder baharu</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Buat asal fail baharu</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Buat asal pintasan baharu</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>

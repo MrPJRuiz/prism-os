@@ -424,6 +424,34 @@
             <source>Create shortcut</source>
             <translation>สร้างทางลัด</translation>
         </message>
+        <message>
+            <source>Move here</source>
+            <translation>ย้ายมาที่นี่</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>คัดลอกมาที่นี่</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>สร้างทางลัดที่นี่</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>ยกเลิก</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>เลิกทำโฟลเดอร์ใหม่</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>เลิกทำไฟล์ใหม่</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>เลิกทำทางลัดใหม่</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>

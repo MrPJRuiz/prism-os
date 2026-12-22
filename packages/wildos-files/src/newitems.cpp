@@ -289,6 +289,7 @@ void FileOps::putNew(const QUrl &folder, const QUrl &url, const QByteArray &data
     connect(job, &KJob::result, this, [this, job, folder, url, rename] {
         if (!job->error()) {
             Q_EMIT created(folder, {url}, rename);
+            remember(UndoStep::NewFile, {{QUrl(), url}});
         }
     });
     watchJob(job, QCoreApplication::translate("FileOps", "make a file"));
@@ -309,6 +310,7 @@ void FileOps::newFile(const QUrl &folder, const QString &id)
         connect(job, &KJob::result, this, [this, job, folder, url] {
             if (!job->error()) {
                 Q_EMIT created(folder, {url}, true);
+                remember(UndoStep::NewFile, {{QUrl(), url}});
             }
         });
         watchJob(job, QCoreApplication::translate("FileOps", "make a file"));

@@ -424,6 +424,34 @@
             <source>Create shortcut</source>
             <translation>建立捷徑</translation>
         </message>
+        <message>
+            <source>Move here</source>
+            <translation>移動到這裡</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>複製到這裡</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>在這裡建立捷徑</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>取消</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>復原新增資料夾</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>復原新增檔案</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>復原新增捷徑</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>

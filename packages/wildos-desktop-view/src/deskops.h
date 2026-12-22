@@ -81,8 +81,8 @@ class DeskOps : public QObject
     Q_PROPERTY(bool showHidden READ showHidden NOTIFY viewChanged)
     Q_PROPERTY(bool singleClick READ singleClick NOTIFY viewChanged)
     Q_PROPERTY(QString underlineTitles READ underlineTitles NOTIFY viewChanged)
-    // What Ctrl+Z would take back: "delete", "move", "rename", or "" when
-    // there is nothing.
+    // What Ctrl+Z would take back: "delete", "move", "rename", "folder",
+    // "file" or "shortcut" for a new one, or "" when there is nothing.
     Q_PROPERTY(QString undoKind READ undoKind NOTIFY undoChanged)
     // The widgets along the screen edges (wildos-edgewidgets) are installed.
     Q_PROPERTY(bool edgeWidgets READ edgeWidgets CONSTANT)
@@ -109,7 +109,7 @@ public:
     // underlined "always" or on "hover" (wildosfilesrc).
     bool singleClick() const { return m_singleClick; }
     QString underlineTitles() const { return m_underlineTitles; }
-    QString undoKind() const { return m_undoKind; }
+    QString undoKind() const { return m_undo.isEmpty() ? QString() : m_undo.constLast().kind; }
     bool edgeWidgets() const;
 
     Q_INVOKABLE void open(const QList<QUrl> &urls);
@@ -135,6 +135,8 @@ public:
     Q_INVOKABLE void paste(const QUrl &folder);
     Q_INVOKABLE int dropAction(const QList<QUrl> &urls, const QUrl &folder, int modifiers) const;
     Q_INVOKABLE void drop(const QList<QUrl> &urls, const QUrl &folder, int action);
+    // What the menu of a right-button drag offers there (dropmenu.h).
+    Q_INVOKABLE QVariantMap dropChoices(const QList<QUrl> &urls, const QUrl &folder) const;
     // A drag out of a browser: the formats to read from it, and whether it
     // carried web addresses, now shortcuts in the folder.
     Q_INVOKABLE QStringList webFormats() const;
@@ -143,10 +145,11 @@ public:
     Q_INVOKABLE void trash(const QList<QUrl> &urls);
     Q_INVOKABLE void deleteForGood(const QList<QUrl> &urls);
     Q_INVOKABLE void emptyBin();
-    // Takes back the last delete to the Recycle Bin, move or rename. Only
-    // the last one is kept, and anything else done to files since (a copy,
-    // a new folder) forgets it, so Ctrl+Z never reaches back past what the
-    // person just did.
+    // Takes back the last delete to the Recycle Bin, move, rename, or new
+    // folder, file or shortcut, then the one before it. A new item goes to
+    // the Recycle Bin, whatever has been put in it since. Anything done that
+    // cannot be taken back (a copy) forgets them all, so Ctrl+Z never
+    // reaches back past what the person just did.
     Q_INVOKABLE void undo();
 
     Q_INVOKABLE QString editableName(const QString &fileName, bool isDir) const;
@@ -210,7 +213,13 @@ private:
     bool hasWebLink() const;
     void updateCut();
     void readView();
-    void setUndo(const QString &kind, const QList<std::pair<QUrl, QUrl>> &steps, const QString &name = QString());
+    void bin(const QList<QUrl> &urls, bool undoable);
+    // Each item as (where it is now, where it was); a new one was nowhere.
+    void remember(const QString &kind, const QList<std::pair<QUrl, QUrl>> &items, const QString &name = QString());
+    void rememberNew(const QString &kind, const QList<QUrl> &urls);
+    // Holds the next Ctrl+Z until this one is done, as it may need the item
+    // back under the name it had. One that fails forgets the rest.
+    void watchUndo(KJob *job);
     void clearUndo();
 
     KCoreDirLister *m_bin;
@@ -226,9 +235,13 @@ private:
     QString m_underlineTitles = QStringLiteral("hover");
     void readEdgeStacks();
     QVariantMap m_edgeStacks;
-    QString m_undoKind;
-    // Each item as (where it is now, where it was).
-    QList<std::pair<QUrl, QUrl>> m_undoSteps;
-    // A renamed shortcut keeps its file and changes the name inside it.
-    QString m_undoName;
+    struct UndoStep {
+        QString kind;
+        QList<std::pair<QUrl, QUrl>> items;
+        // A renamed shortcut keeps its file and changes the name inside it.
+        QString name;
+    };
+    QList<UndoStep> m_undo;
+    int m_undoing = 0;
+    bool m_undoAgain = false;
 };

@@ -276,7 +276,7 @@ void DeskOps::putNew(const QUrl &folder, const QUrl &url, const QByteArray &data
     auto job = KIO::storedPut(data, url, -1, KIO::HideProgressInfo);
     connect(job, &KJob::result, this, [this, job, folder, url, rename] {
         if (!job->error()) {
-            clearUndo();
+            rememberNew(QStringLiteral("file"), {url});
             Q_EMIT created(folder, {url}, rename);
         }
     });
@@ -297,7 +297,7 @@ void DeskOps::newFile(const QUrl &folder, const QString &id)
         auto job = KIO::copyAs(QUrl::fromLocalFile(t.source), url, KIO::HideProgressInfo);
         connect(job, &KJob::result, this, [this, job, folder, url] {
             if (!job->error()) {
-                clearUndo();
+                rememberNew(QStringLiteral("file"), {url});
                 Q_EMIT created(folder, {url}, true);
             }
         });
@@ -369,7 +369,7 @@ void DeskOps::putShortcuts(const QList<NewShortcut> &list)
         for (auto it = folders.cbegin(); it != folders.cend(); ++it) {
             Q_EMIT created(it.key().adjusted(QUrl::StripTrailingSlash), it.value(), false);
         }
-        clearUndo();
+        rememberNew(QStringLiteral("shortcut"), *made);
     };
     for (const NewShortcut &item : list) {
         QString base = Shortcuts::fileBase(item.name);
@@ -470,7 +470,7 @@ bool DeskOps::dropWeb(const QVariantMap &data, const QUrl &folder)
             if (job->error()) {
                 return;
             }
-            clearUndo();
+            rememberNew(QStringLiteral("shortcut"), {url});
             Q_EMIT created(folder, {url}, false);
             if (url.isLocalFile()) {
                 WebLinks::fetchIcon(link, url.toLocalFile());

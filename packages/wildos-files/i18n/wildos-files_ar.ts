@@ -1212,6 +1212,14 @@
             <source>Shortcut</source>
             <translation>اختصار</translation>
         </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>إعادة إنشاء الملف الجديد</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>التراجع عن الملف الجديد</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -1922,6 +1930,18 @@
         <message>
             <source>Create shortcut</source>
             <translation>إنشاء اختصار</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>نقل إلى هنا</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>نسخ هنا</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>إنشاء اختصارات هنا</translation>
         </message>
     </context>
     <context>

@@ -1204,6 +1204,14 @@
             <source>Shortcut</source>
             <translation>Пряк път</translation>
         </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Повторно създаване на файл</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Отмяна на новия файл</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -1914,6 +1922,18 @@
         <message>
             <source>Create shortcut</source>
             <translation>Създаване на пряк път</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Преместване тук</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Копиране тук</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Създаване на преки пътища тук</translation>
         </message>
     </context>
     <context>

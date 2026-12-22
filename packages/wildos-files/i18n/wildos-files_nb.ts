@@ -1204,6 +1204,14 @@
             <source>Shortcut</source>
             <translation>Snarvei</translation>
         </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Gjør om ny fil</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Angre ny fil</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -1914,6 +1922,18 @@
         <message>
             <source>Create shortcut</source>
             <translation>Opprett snarvei</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Flytt hit</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopier hit</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Opprett snarveier her</translation>
         </message>
     </context>
     <context>

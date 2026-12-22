@@ -424,6 +424,34 @@
             <source>Create shortcut</source>
             <translation>Izveidot saīsni</translation>
         </message>
+        <message>
+            <source>Move here</source>
+            <translation>Pārvietot šeit</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopēt šeit</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Izveidot saīsnes šeit</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Atcelt</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>Atsaukt jaunas mapes izveidi</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Atsaukt jauna faila izveidi</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Atsaukt jaunas saīsnes izveidi</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>

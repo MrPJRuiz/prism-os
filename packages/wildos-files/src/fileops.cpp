@@ -1,4 +1,5 @@
 #include "fileops.h"
+#include "dropmenu.h"
 #include "regionlocale.h"
 #include "desktopexec.h"
 #include "weblinks.h"
@@ -45,6 +46,7 @@
 #include <QDBusPendingCallWatcher>
 #include <QDBusPendingReply>
 #include <QDir>
+#include <QDropEvent>
 #include <QFile>
 #include <QFileInfo>
 #include <QGuiApplication>
@@ -863,12 +865,10 @@ void FileOps::drop(const QList<QUrl> &urls, const QUrl &folder, int action)
         }
         // Dropping a folder onto itself, or an item where it already is,
         // does nothing.
-        if (url == folder || KIO::upUrl(url).adjusted(QUrl::StripTrailingSlash) == folder.adjusted(QUrl::StripTrailingSlash)) {
-            if (action == Qt::MoveAction) {
-                continue;
-            }
+        if (action == Qt::MoveAction && KIO::upUrl(url).adjusted(QUrl::StripTrailingSlash) == folder.adjusted(QUrl::StripTrailingSlash)) {
+            continue;
         }
-        if (url.isParentOf(folder)) {
+        if (url.matches(folder, QUrl::StripTrailingSlash) || url.isParentOf(folder)) {
             continue;
         }
         moving.append(url);
@@ -876,6 +876,26 @@ void FileOps::drop(const QList<QUrl> &urls, const QUrl &folder, int action)
     if (!moving.isEmpty()) {
         transfer(moving, folder, action == Qt::MoveAction);
     }
+}
+
+void FileOps::watchDrops(QObject *window)
+{
+    if (window) {
+        window->installEventFilter(this);
+    }
+}
+
+bool FileOps::eventFilter(QObject *watched, QEvent *event)
+{
+    if (event->type() == QEvent::Drop) {
+        m_dropPoint = static_cast<QDropEvent *>(event)->position();
+    }
+    return QObject::eventFilter(watched, event);
+}
+
+QVariantMap FileOps::dropChoices(const QList<QUrl> &urls, const QUrl &folder) const
+{
+    return DropMenu::choices(urls, folder, dropAction(urls, folder, 0) == Qt::MoveAction);
 }
 
 void FileOps::transfer(const QList<QUrl> &urls, const QUrl &folder, bool move)
@@ -1196,6 +1216,8 @@ QString FileOps::stepText(UndoStep::Kind kind, bool redo)
         return redo ? QCoreApplication::translate("FileOps", "Redo delete") : QCoreApplication::translate("FileOps", "Undo delete");
     case UndoStep::NewFolder:
         return redo ? QCoreApplication::translate("FileOps", "Redo new folder") : QCoreApplication::translate("FileOps", "Undo new folder");
+    case UndoStep::NewFile:
+        return redo ? QCoreApplication::translate("FileOps", "Redo new file") : QCoreApplication::translate("FileOps", "Undo new file");
     case UndoStep::NewShortcut:
         return redo ? QCoreApplication::translate("FileOps", "Redo new shortcut") : QCoreApplication::translate("FileOps", "Undo new shortcut");
     }
@@ -1218,9 +1240,9 @@ void FileOps::undo()
         return;
     }
     const UndoStep step = m_undo.takeLast();
-    // A copy, new folder or shortcut is ready to redo once the Recycle Bin
+    // A copy or new item is ready to redo once the Recycle Bin
     // says where it went.
-    if (step.kind != UndoStep::Copy && step.kind != UndoStep::NewFolder && step.kind != UndoStep::NewShortcut) {
+    if (step.kind != UndoStep::Copy && step.kind != UndoStep::NewFolder && step.kind != UndoStep::NewFile && step.kind != UndoStep::NewShortcut) {
         m_redo.append(step);
     }
     Q_EMIT undoChanged();
@@ -1268,6 +1290,7 @@ void FileOps::undo()
     }
     case UndoStep::Copy:
     case UndoStep::NewFolder:
+    case UndoStep::NewFile:
     case UndoStep::NewShortcut: {
         QList<QUrl> made;
         for (const auto &item : step.items) {
@@ -1381,6 +1404,7 @@ void FileOps::redo()
     }
     case UndoStep::Copy:
     case UndoStep::NewFolder:
+    case UndoStep::NewFile:
     case UndoStep::NewShortcut: {
         // What Undo put in the Recycle Bin comes back out.
         QList<QUrl> inBin;

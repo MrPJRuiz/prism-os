@@ -424,6 +424,34 @@
             <source>Create shortcut</source>
             <translation>ショートカットの作成</translation>
         </message>
+        <message>
+            <source>Move here</source>
+            <translation>ここに移動</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>ここにコピー</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>ショートカットをここに作成</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>キャンセル</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>新しいフォルダーを元に戻す</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>新しいファイルを元に戻す</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>新しいショートカットを元に戻す</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>

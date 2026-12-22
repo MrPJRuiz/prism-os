@@ -424,6 +424,34 @@
             <source>Create shortcut</source>
             <translation>Créer un raccourci</translation>
         </message>
+        <message>
+            <source>Move here</source>
+            <translation>Déplacer ici</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Copier ici</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Créer les raccourcis ici</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Annuler</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>Annuler le nouveau dossier</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Annuler le nouveau fichier</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Annuler le nouveau raccourci</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>

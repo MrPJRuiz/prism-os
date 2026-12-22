@@ -1204,6 +1204,14 @@
             <source>Shortcut</source>
             <translation>Shortcut</translation>
         </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Ulitin ang bagong file</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>I-undo ang bagong file</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -1914,6 +1922,18 @@
         <message>
             <source>Create shortcut</source>
             <translation>Gumawa ng shortcut</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Ilipat dito</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopyahin dito</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Gumawa ng mga shortcut dito</translation>
         </message>
     </context>
     <context>

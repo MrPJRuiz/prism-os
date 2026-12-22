@@ -1204,6 +1204,14 @@
             <source>Shortcut</source>
             <translation>Collegamento</translation>
         </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Ripeti nuovo file</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Annulla nuovo file</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -1914,6 +1922,18 @@
         <message>
             <source>Create shortcut</source>
             <translation>Crea collegamento</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Sposta qui</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Copia qui</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Crea collegamenti qui</translation>
         </message>
     </context>
     <context>

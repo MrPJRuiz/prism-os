@@ -424,6 +424,34 @@
             <source>Create shortcut</source>
             <translation>Creare comandă rapidă</translation>
         </message>
+        <message>
+            <source>Move here</source>
+            <translation>Mutare aici</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Copiere aici</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Creare comenzi rapide aici</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Anulare</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>Anulare folder nou</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Anulare fișier nou</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Anulare comandă rapidă nouă</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>

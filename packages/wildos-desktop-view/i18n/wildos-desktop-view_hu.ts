@@ -424,6 +424,34 @@
             <source>Create shortcut</source>
             <translation>Parancsikon létrehozása</translation>
         </message>
+        <message>
+            <source>Move here</source>
+            <translation>Áthelyezés ide</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Másolás ide</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Parancsikonok létrehozása itt</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Mégse</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>Új mappa visszavonása</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Új fájl visszavonása</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Új parancsikon visszavonása</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>

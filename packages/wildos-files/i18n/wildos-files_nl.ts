@@ -1204,6 +1204,14 @@
             <source>Shortcut</source>
             <translation>Snelkoppeling</translation>
         </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Nieuw bestand opnieuw uitvoeren</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Nieuw bestand ongedaan maken</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -1914,6 +1922,18 @@
         <message>
             <source>Create shortcut</source>
             <translation>Snelkoppeling maken</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Hierheen verplaatsen</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Hierheen kopiëren</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Hier snelkoppelingen maken</translation>
         </message>
     </context>
     <context>

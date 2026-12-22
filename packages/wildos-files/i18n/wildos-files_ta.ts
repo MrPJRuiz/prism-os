@@ -1204,6 +1204,14 @@
             <source>Shortcut</source>
             <translation>சுருக்குவழி</translation>
         </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>புதிய கோப்பை மீண்டும் செய்</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>புதிய கோப்பைச் செயல்தவிர்</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -1914,6 +1922,18 @@
         <message>
             <source>Create shortcut</source>
             <translation>சுருக்குவழியை உருவாக்கு</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>இங்கே நகர்த்து</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>இங்கே நகலெடு</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>இங்கே சுருக்குவழிகளை உருவாக்கு</translation>
         </message>
     </context>
     <context>

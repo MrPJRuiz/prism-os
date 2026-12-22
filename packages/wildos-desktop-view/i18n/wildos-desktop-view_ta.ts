@@ -424,6 +424,34 @@
             <source>Create shortcut</source>
             <translation>சுருக்குவழியை உருவாக்கு</translation>
         </message>
+        <message>
+            <source>Move here</source>
+            <translation>இங்கே நகர்த்து</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>இங்கே நகலெடு</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>இங்கே சுருக்குவழிகளை உருவாக்கு</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>ரத்துசெய்</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>புதிய கோப்புறையைச் செயல்தவிர்</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>புதிய கோப்பைச் செயல்தவிர்</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>புதிய சுருக்குவழியைச் செயல்தவிர்</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>

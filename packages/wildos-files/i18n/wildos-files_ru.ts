@@ -1206,6 +1206,14 @@
             <source>Shortcut</source>
             <translation>Ярлык</translation>
         </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Повторить создание файла</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Отменить создание файла</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -1916,6 +1924,18 @@
         <message>
             <source>Create shortcut</source>
             <translation>Создать ярлык</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Переместить сюда</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Копировать сюда</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Создать ярлыки здесь</translation>
         </message>
     </context>
     <context>

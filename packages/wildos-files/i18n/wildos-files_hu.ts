@@ -1202,6 +1202,14 @@
             <source>Shortcut</source>
             <translation>Parancsikon</translation>
         </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Új fájl ismétlése</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Új fájl visszavonása</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -1912,6 +1920,18 @@
         <message>
             <source>Create shortcut</source>
             <translation>Parancsikon létrehozása</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Áthelyezés ide</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Másolás ide</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Parancsikonok létrehozása itt</translation>
         </message>
     </context>
     <context>

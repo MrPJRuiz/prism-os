@@ -1206,6 +1206,14 @@
             <source>Shortcut</source>
             <translation>Ярлик</translation>
         </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Повторити створення файлу</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Скасувати створення файлу</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -1916,6 +1924,18 @@
         <message>
             <source>Create shortcut</source>
             <translation>Створити ярлик</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Перемістити сюди</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Копіювати сюди</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Створити ярлики тут</translation>
         </message>
     </context>
     <context>

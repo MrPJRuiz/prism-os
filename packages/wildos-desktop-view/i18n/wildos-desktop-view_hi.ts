@@ -424,6 +424,34 @@
             <source>Create shortcut</source>
             <translation>शॉर्टकट बनाएँ</translation>
         </message>
+        <message>
+            <source>Move here</source>
+            <translation>यहाँ ले जाएँ</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>यहाँ कॉपी करें</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>यहाँ शॉर्टकट बनाएँ</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>रद्द करें</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>नया फ़ोल्डर पूर्ववत करें</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>नई फ़ाइल पूर्ववत करें</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>नया शॉर्टकट पूर्ववत करें</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>

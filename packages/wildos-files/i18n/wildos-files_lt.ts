@@ -1206,6 +1206,14 @@
             <source>Shortcut</source>
             <translation>Nuoroda</translation>
         </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Perdaryti naują failą</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Anuliuoti naują failą</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -1916,6 +1924,18 @@
         <message>
             <source>Create shortcut</source>
             <translation>Sukurti nuorodą</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Perkelti čia</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopijuoti čia</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Sukurti nuorodas čia</translation>
         </message>
     </context>
     <context>

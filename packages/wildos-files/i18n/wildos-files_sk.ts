@@ -1206,6 +1206,14 @@
             <source>Shortcut</source>
             <translation>Skratka</translation>
         </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Znova vytvoriť súbor</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Vrátiť nový súbor</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -1916,6 +1924,18 @@
         <message>
             <source>Create shortcut</source>
             <translation>Vytvoriť skratku</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Presunúť sem</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopírovať sem</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Vytvoriť skratky tu</translation>
         </message>
     </context>
     <context>

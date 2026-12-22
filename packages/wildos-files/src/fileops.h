@@ -7,6 +7,7 @@
 #include <KIO/UntrustedProgramHandlerInterface>
 #include <QHash>
 #include <QObject>
+#include <QPointF>
 #include <QPointer>
 #include <QQmlEngine>
 #include <QSet>
@@ -120,6 +121,13 @@ public:
     Q_INVOKABLE void paste(const QUrl &folder);
     Q_INVOKABLE int dropAction(const QList<QUrl> &urls, const QUrl &folder, int modifiers) const;
     Q_INVOKABLE void drop(const QList<QUrl> &urls, const QUrl &folder, int action);
+    // Where in its window the last drop landed, for the menu a drag with the
+    // right button ends in.
+    Q_INVOKABLE void watchDrops(QObject *window);
+    Q_INVOKABLE QPointF dropPoint() const { return m_dropPoint; }
+    bool eventFilter(QObject *watched, QEvent *event) override;
+    // What the menu of a right-button drag offers there (dropmenu.h).
+    Q_INVOKABLE QVariantMap dropChoices(const QList<QUrl> &urls, const QUrl &folder) const;
     // A drag out of a browser: the formats to read from it, and whether it
     // carried web addresses, now shortcuts in the folder.
     Q_INVOKABLE QStringList webFormats() const;
@@ -130,7 +138,7 @@ public:
     Q_INVOKABLE void restore(const QList<QUrl> &urls);
     Q_INVOKABLE void emptyBin();
     // Takes back the last move, copy, rename, delete to the Recycle Bin, new
-    // folder or shortcut made in any Files window. Copies and new items go
+    // folder, file or shortcut made in any Files window. Copies and new items go
     // to the Recycle Bin rather than being deleted for good.
     Q_INVOKABLE void undo();
     // Does again what Undo took back, until something new is done.
@@ -269,7 +277,7 @@ private:
     void updateCut();
 
     struct UndoStep {
-        enum Kind { Move, Copy, Rename, Trash, NewFolder, NewShortcut };
+        enum Kind { Move, Copy, Rename, Trash, NewFolder, NewFile, NewShortcut };
         Kind kind;
         // Where each item was, and where it is now. A copy or a new item
         // was nowhere before.
@@ -294,4 +302,5 @@ private:
     QList<QVariantMap> m_prompts;
     QList<std::function<void(const QString &, bool)>> m_replies;
     QPointer<QObject> m_activeWindow;
+    QPointF m_dropPoint;
 };

@@ -424,6 +424,34 @@
             <source>Create shortcut</source>
             <translation>Vytvoriť skratku</translation>
         </message>
+        <message>
+            <source>Move here</source>
+            <translation>Presunúť sem</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopírovať sem</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Vytvoriť skratky tu</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Zrušiť</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>Vrátiť nový priečinok</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Vrátiť nový súbor</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Vrátiť novú skratku</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>

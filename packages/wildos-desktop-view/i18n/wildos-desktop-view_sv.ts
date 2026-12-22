@@ -424,6 +424,34 @@
             <source>Create shortcut</source>
             <translation>Skapa genväg</translation>
         </message>
+        <message>
+            <source>Move here</source>
+            <translation>Flytta hit</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopiera hit</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Skapa genvägar här</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Avbryt</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>Ångra ny mapp</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Ångra ny fil</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Ångra ny genväg</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>

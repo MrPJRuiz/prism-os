@@ -424,6 +424,34 @@
             <source>Create shortcut</source>
             <translation>Kısayol oluştur</translation>
         </message>
+        <message>
+            <source>Move here</source>
+            <translation>Buraya taşı</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Buraya kopyala</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Burada kısayol oluştur</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>İptal</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>Yeni klasörü geri al</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Yeni dosyayı geri al</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Yeni kısayolu geri al</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>

@@ -424,6 +424,34 @@
             <source>Create shortcut</source>
             <translation>바로 가기 만들기</translation>
         </message>
+        <message>
+            <source>Move here</source>
+            <translation>여기로 이동</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>여기에 복사</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>여기에 바로 가기 만들기</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>취소</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>새 폴더 실행 취소</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>새 파일 실행 취소</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>새 바로 가기 실행 취소</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>

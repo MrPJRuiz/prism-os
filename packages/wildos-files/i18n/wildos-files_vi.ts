@@ -1202,6 +1202,14 @@
             <source>Shortcut</source>
             <translation>Lối tắt</translation>
         </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Làm lại tệp mới</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Hoàn tác tệp mới</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -1912,6 +1920,18 @@
         <message>
             <source>Create shortcut</source>
             <translation>Tạo lối tắt</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Di chuyển vào đây</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Sao chép vào đây</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Tạo lối tắt tại đây</translation>
         </message>
     </context>
     <context>

@@ -424,6 +424,34 @@
             <source>Create shortcut</source>
             <translation>Gumawa ng shortcut</translation>
         </message>
+        <message>
+            <source>Move here</source>
+            <translation>Ilipat dito</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopyahin dito</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Gumawa ng mga shortcut dito</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Kanselahin</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>I-undo ang bagong folder</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>I-undo ang bagong file</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>I-undo ang bagong shortcut</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>

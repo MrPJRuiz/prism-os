@@ -1204,6 +1204,14 @@
             <source>Shortcut</source>
             <translation>শর্টকাট</translation>
         </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>আবার নতুন ফাইল তৈরি করুন</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>নতুন ফাইল পূর্বাবস্থায় ফেরান</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -1914,6 +1922,18 @@
         <message>
             <source>Create shortcut</source>
             <translation>শর্টকাট তৈরি করুন</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>এখানে সরান</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>এখানে কপি করুন</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>এখানে শর্টকাট তৈরি করুন</translation>
         </message>
     </context>
     <context>

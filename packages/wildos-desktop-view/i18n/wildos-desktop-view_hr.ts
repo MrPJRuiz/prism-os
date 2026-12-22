@@ -424,6 +424,34 @@
             <source>Create shortcut</source>
             <translation>Izradi prečac</translation>
         </message>
+        <message>
+            <source>Move here</source>
+            <translation>Premjesti ovdje</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopiraj ovdje</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Izradi prečace ovdje</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Odustani</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>Poništi novu mapu</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Poništi novu datoteku</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Poništi novi prečac</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>

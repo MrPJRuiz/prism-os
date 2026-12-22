@@ -1204,6 +1204,14 @@
             <source>Shortcut</source>
             <translation>Otsetee</translation>
         </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Tee uus fail uuesti</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Võta uus fail tagasi</translation>
+        </message>
     </context>
     <context>
         <name>FilesView</name>
@@ -1914,6 +1922,18 @@
         <message>
             <source>Create shortcut</source>
             <translation>Loo otsetee</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Teisalda siia</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopeeri siia</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Loo siia otseteed</translation>
         </message>
     </context>
     <context>
