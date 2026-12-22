@@ -1,6 +1,29 @@
 {
   "builds": [
     {
+      "build": 1686,
+      "date": "2026-12-22T13:10:28Z",
+      "source": "b53a7628eb5f043da79f6dad5f6aa153e9a97d5b",
+      "items": [
+        {
+          "category": "improved",
+          "text": "First Light plays once before the OS selector. Press an arrow key to skip ahead and select a system."
+        },
+        {
+          "category": "fixed",
+          "text": "The selected OS stays on screen during startup instead of showing the boot artwork again."
+        },
+        {
+          "category": "fixed",
+          "text": "Shared GRUB commands reduce TPM event log usage and leave room for EFI boot measurements."
+        },
+        {
+          "category": "improved",
+          "text": "Recovery keeps two system restore points by default. You can change the limit in Settings."
+        }
+      ]
+    },
+    {
       "build": 1685,
       "date": "2026-12-22T04:25:35Z",
       "source": "062a6ef23f3d84a87574ddabd83d7e38709b6efa",

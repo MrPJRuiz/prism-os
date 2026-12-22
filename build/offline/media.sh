@@ -7,7 +7,12 @@ edition=${2:?standard or offline}
 rev=${3:?release id}
 [[ $rev =~ ^[a-f0-9]{8}$ && $edition =~ ^(standard|offline)$ ]]
 dir=$PWD/$edition
-name="prism-os-1.0-refraction-rc5.3-$rev-$edition-amd64.iso"
+suite=${5:-stable}
+[[ $suite == stable || $suite == beta ]]
+grep -Fxq "Suites: $suite" root/etc/apt/sources.list.d/prismos.sources
+prefix=
+if [[ $suite == beta ]]; then prefix=beta-; fi
+name="prism-os-1.0-refraction-rc5.3-${prefix}$rev-$edition-amd64.iso"
 case ${4:?prepare or pack} in
 prepare)
     test ! -e "$dir"
@@ -38,7 +43,7 @@ prepare)
     (cd root/usr/share/prism-ssh; sha256sum -c /src/build/prism-next/ssh.sha256)
     mkdir -p "$dir/LiveOS" "$dir/.disk"
     cp -a tree/{pool,live,boot,EFI} "$dir/"
-    printf 'Prism OS 1.0 — Refraction (RC5.3 · %s · %s) by sysVoid\n' "$rev" "$edition" >"$dir/.disk/info"
+    printf 'Prism OS 1.0 — Refraction (RC5.3 · %s · %s · %s) by sysVoid\n' "$rev" "$suite" "$edition" >"$dir/.disk/info"
     roots=(root)
     if [[ $edition == offline ]]; then
         base=extra/usr/share/prism-offline
@@ -61,15 +66,15 @@ with open(pin["file"],"rb") as f:
     mksquashfs "${roots[@]}" "$dir/LiveOS/squashfs.img" -no-progress -noappend -processors 8 -comp zstd -Xcompression-level 5 -b 1M \
       -wildcards -e 'proc/*' 'sys/*' 'dev/*' 'run/*' 'tmp/*'
     (cd "$dir";find LiveOS/squashfs.img live/vmlinuz live/initrd.img .disk/info pool -type f -print0 | LC_ALL=C sort -z |xargs -0 sha256sum >LiveOS/reset.sha256)
-    cp "$dir/LiveOS/reset.sha256" "/out/$edition-reset.sha256"
+    cp "$dir/LiveOS/reset.sha256" "/out/${prefix}$edition-reset.sha256"
     ;;
 pack)
     # A reused ISO tree may still display the previous release in footer.png.
-    grep -Fxq "Prism OS 1.0 — Refraction (RC5.3 · $rev · $edition) by sysVoid" "$dir/.disk/info"
+    grep -Fxq "Prism OS 1.0 — Refraction (RC5.3 · $rev · $suite · $edition) by sysVoid" "$dir/.disk/info"
     bash /src/packages/prismos-branding/tools/grub-theme.sh usb "$dir/boot/grub/themes/prismos" \
         /src/branding/logo/prism-os-icon.svg "1.0 — Refraction (RC5.3)" /src/packages/prismos-live/files/languages
     test -s "$dir/boot/grub/themes/prismos/footer.png"
-    cp "/out/$edition-reset.sha256.sig" "$dir/LiveOS/reset.sha256.sig"
+    cp "/out/${prefix}$edition-reset.sha256.sig" "$dir/LiveOS/reset.sha256.sig"
     sqv --keyring root/usr/share/keyrings/prism-archive.asc "$dir/LiveOS/reset.sha256.sig" "$dir/LiveOS/reset.sha256"
     (cd "$dir";sha256sum -c LiveOS/reset.sha256)
     test ! -e "/out/$name"
