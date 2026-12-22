@@ -1,6 +1,8 @@
 #include "app.h"
 #include "imageproviders.h"
 
+#include <QWindow>
+#include <QPointer>
 #include <QApplication>
 #include <QCommandLineParser>
 #include <QDBusConnection>
@@ -126,5 +128,16 @@ int main(int argc, char *argv[])
             }
         });
     }
-    return app.exec();
+    const int result = app.exec();
+    // Told to quit with windows open: they go before the engine does. A
+    // menu taken apart along with it works out its width again, in an
+    // engine that is half gone, and crashes.
+    QList<QPointer<QWindow>> windows;
+    for (QWindow *window : QGuiApplication::topLevelWindows()) {
+        windows.append(window);
+    }
+    for (const QPointer<QWindow> &window : std::as_const(windows)) {
+        delete window.data();
+    }
+    return result;
 }
