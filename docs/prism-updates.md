@@ -1,6 +1,6 @@
 # Prism OS update channels
 
-Stable now delivers [Refraction RC5.3 build 1685](prism-1685.md). The [stable branch](https://github.com/MrPJRuiz/prism-os/tree/stable) tracks the published source.
+Stable and Beta now deliver [Refraction RC5.3 build 1686](prism-1686.md). The [stable branch](https://github.com/MrPJRuiz/prism-os/tree/stable) tracks the published source.
 
 Prism OS RC5.2 and later use https://updates.sysvoid.com/prism/prismos with the stable and beta suites. Both publish Origin and Label as Prism OS. The new source build uses /etc/apt/sources.list.d/prismos.sources. Released RC5.1 and earlier installations still use their original package names and source files. Treat the namespace change as a fresh-install boundary. Do not mix the new packages into the RC5.1 channel. The scoped key is /usr/share/keyrings/prism-archive.asc. Debian security updates keep their own keys.
 

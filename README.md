@@ -6,15 +6,15 @@ Prism OS is a gaming-focused Debian distribution in development based on
 [Wild OS](https://github.com/wildorigins/wildos). The initial import uses
 [upstream revision 5d3dc4fd](https://github.com/wildorigins/wildos/commit/5d3dc4fd400b26529679329947eb461f53411baf).
 
-## Beta boot changes
+## Boot and recovery · Build 1686
 
-On new Beta installations, First Light plays once, then **Choose what to start** shows Prism OS, detected systems such as Windows, and available recovery options. Press an arrow to stop the timer and choose a tile. Press Enter to start immediately. Without input, the default starts after a short countdown.
+On new installations, First Light plays once, then **Choose what to start** shows Prism OS, detected systems such as Windows, and available recovery options. Press an arrow to stop the timer and choose a tile. Press Enter to start immediately. Without input, the default starts after a short countdown.
 
 Existing installations keep their preferences. In **Settings → System → Start-up disk**, select the every-start option and a three-second wait to match the Beta test PC. Encrypted disks still prompt for unlock.
 
-The Beta default is two system restore points. See [boot and recovery test results](docs/beta-boot.md).
+The default is two system restore points. See [boot and recovery test results](docs/beta-boot.md).
 
-## Stable · Refraction RC5.3 · build 1685
+## Stable · Refraction RC5.3 · build 1686
 
 First Light now runs before the graphical start-up manager. Choose the default system, timer and restore options in **Settings → System → Start-up disk**. This build also fixes password checks for automatic starts of another system and retries a missed Wayland console switch after sign-in.
 
@@ -24,9 +24,9 @@ First Light now runs before the graphical start-up manager. Choose the default s
 
 [Customise the lock screen](docs/lock-screen.md) in **Settings → Personalisation → Lock screen**. Move the floating account selector, choose which details appear and control weather before sign-in. Weather stays hidden offline. See the [WordPress user guide](https://www.sysvoid.com/prism-os-guide/#lock-screen) for setup and location privacy.
 
-## Download Stable
+## Download Stable or Beta
 
-[Explore the desktop](https://www.sysvoid.com/prism-os/) · [Download build 1685](https://updates.sysvoid.com/#preview) · [User guide](https://www.sysvoid.com/prism-os-guide/) · [RC5.3 release notes](docs/prism-1685.md) · [Chromium and guide VM tests](docs/prism-1676.md) · [First-install gaming setup](docs/prism-1675.md) · [Keyboard and font VM tests](docs/prism-1674.md) · [Settings and Task View VM tests](docs/prism-1673.md) · [Boot verification](docs/prism-boot-1671.md) · [Wallpaper tests](docs/prism-idle-1670.md)
+[Explore the desktop](https://www.sysvoid.com/prism-os/) · [Stable downloads](https://updates.sysvoid.com/#preview) · [Beta downloads](https://updates.sysvoid.com/#beta-downloads) · [User guide](https://www.sysvoid.com/prism-os-guide/) · [RC5.3 release notes](docs/prism-1686.md) · [Chromium and guide VM tests](docs/prism-1676.md) · [First-install gaming setup](docs/prism-1675.md) · [Keyboard and font VM tests](docs/prism-1674.md) · [Settings and Task View VM tests](docs/prism-1673.md) · [Boot verification](docs/prism-boot-1671.md) · [Wallpaper tests](docs/prism-idle-1670.md)
 
 ![Prism Idle at dawn, day, sunset and night](docs/prism/rc53/Prism-Idle.jpg)
 
