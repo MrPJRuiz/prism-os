@@ -155,7 +155,7 @@ The installer will quit and all changes will be lost.</source>
         </message>
         <message>
             <source>This storage device already has an operating system on it, but the partition table &lt;strong&gt;%1&lt;/strong&gt; is different from the needed &lt;strong&gt;%2&lt;/strong&gt;.&lt;br/&gt;</source>
-            <translation>इस संचय उपकरण पर पहले से ऑपरेटिंग सिस्टम है, परंतु &lt;strong&gt;%1&lt;/strong&gt; विभाजन तालिका अपेक्षित &lt;strong&gt;%2&lt;/strong&gt; से भिन्न है।&lt;br/&gt;</translation>
+            <translation>इस संचय उपकरण पर पहले से ऑपरेटिंग सिस्टम है, परंतु &lt;strong&gt;%1&lt;/strong&gt; पार्टिशन तालिका अपेक्षित &lt;strong&gt;%2&lt;/strong&gt; से भिन्न है।&lt;br/&gt;</translation>
         </message>
         <message>
             <source>This storage device has one of its partitions &lt;strong&gt;mounted&lt;/strong&gt;.</source>
@@ -215,21 +215,21 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>The installer failed to create partition on disk '%1'.</source>
             <comment>@info</comment>
-            <translation>इंस्टॉलर डिस्क '%1' पर विभाजन बनाने में विफल रहा।</translation>
+            <translation>इंस्टॉलर डिस्क '%1' पर पार्टिशन बनाने में विफल रहा।</translation>
         </message>
     </context>
     <context>
         <name>CreatePartitionTableJob</name>
         <message>
             <source>The installer failed to create a partition table on %1.</source>
-            <translation>इंस्टॉलर डिस्क '%1' पर विभाजन तालिका बनाने में विफल रहा।</translation>
+            <translation>इंस्टॉलर डिस्क '%1' पर पार्टिशन तालिका बनाने में विफल रहा।</translation>
         </message>
     </context>
     <context>
         <name>DeletePartitionJob</name>
         <message>
             <source>The installer failed to delete partition %1.</source>
-            <translation>इंस्टॉलर विभाजन %1 को हटाने में विफल रहा ।</translation>
+            <translation>इंस्टॉलर पार्टिशन %1 को हटाने में विफल रहा।</translation>
         </message>
     </context>
     <context>
@@ -466,7 +466,7 @@ The installer will quit and all changes will be lost.</source>
         <name>FormatPartitionJob</name>
         <message>
             <source>The installer failed to format partition %1 on disk '%2'.</source>
-            <translation>इंस्टॉलर डिस्क '%2' पर विभाजन %1 को फॉर्मेट करने में विफल रहा।</translation>
+            <translation>इंस्टॉलर डिस्क '%2' पर पार्टिशन %1 को फॉर्मेट करने में विफल रहा।</translation>
         </message>
     </context>
     <context>
@@ -875,7 +875,7 @@ There was no output from the command.</source>
         </message>
         <message>
             <source>External command failed to finish.</source>
-            <translation> बाहरी कमांड समाप्त करने में विफल।</translation>
+            <translation>बाहरी कमांड समाप्त करने में विफल।</translation>
         </message>
         <message>
             <source>External command failed to start.</source>
@@ -902,14 +902,14 @@ There was no output from the command.</source>
         <name>ResizePartitionJob</name>
         <message>
             <source>The installer failed to resize partition %1 on disk '%2'.</source>
-            <translation>इंस्टॉलर डिस्क '%2' पर विभाजन %1 का आकर बदलने में विफल रहा।</translation>
+            <translation>इंस्टॉलर डिस्क '%2' पर पार्टिशन %1 का आकार बदलने में विफल रहा।</translation>
         </message>
     </context>
     <context>
         <name>SetPartFlagsJob</name>
         <message>
             <source>The installer failed to set flags on partition %1.</source>
-            <translation>इंस्टॉलर विभाजन %1 पर फ्लैग सेट करने में विफल रहा।</translation>
+            <translation>इंस्टॉलर पार्टिशन %1 पर फ्लैग सेट करने में विफल रहा।</translation>
         </message>
     </context>
     <context>
