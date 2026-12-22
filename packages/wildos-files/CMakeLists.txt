@@ -111,6 +111,8 @@ if(WILDOS_FILES_TESTS)
     target_include_directories(sharer-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
     target_link_libraries(sharer-test PRIVATE Qt6::Widgets Qt6::Test KF6::Purpose KF6::CoreAddons)
     add_test(NAME sharer COMMAND sharer-test)
+    # Needs an installed wildos-ui.
+    add_test(NAME qml COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/tests/qml/run.sh)
 endif()
 
 install(TARGETS wildos-files wildos-safebox RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})

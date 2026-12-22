@@ -382,6 +382,7 @@ FileOps::FileOps(QObject *parent)
     connect(m_sharer, &Sharer::finished, this, &FileOps::notice);
     connect(m_sharer, &Sharer::failed, this, &FileOps::failed);
     connect(Drives::instance(), &Drives::failed, this, &FileOps::failed);
+    connect(Drives::instance(), &Drives::failedInDetail, this, &FileOps::failedInDetail);
     connect(Drives::instance(), &Drives::needsFormat, this, &FileOps::needsFormat);
     connect(Drives::instance(), &Drives::shareResult, this, [this](const QUrl &url, const QString &state, const QString &message, const QString &folder) {
         Q_EMIT networkDriveResult(url, state, message, folder.isEmpty() ? QUrl() : QUrl::fromLocalFile(folder));
