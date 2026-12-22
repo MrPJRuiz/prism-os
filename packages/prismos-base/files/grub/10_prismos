@@ -67,18 +67,7 @@ use_kernel() {
 entry() {
     echo "menuentry '$(echo "$1" | grub_quote)' --class $2 --class gnu-linux --class gnu --class os --unrestricted ${5:-} \$menuentry_id_option '$3' {"
     save_default_entry | grub_add_tab
-    echo "	load_video"
-    if [ -n "$GRUB_GFXPAYLOAD_LINUX" ]; then
-        echo "	set gfxpayload=$GRUB_GFXPAYLOAD_LINUX"
-    fi
-    # prismos-branding's 06_prismos_menu_look sets this when the firmware's
-    # screen mode is not the screen's shape: Linux then starts in the
-    # screen's own mode, so the start-up manager and the boot screen are not
-    # stretched (a 3840x1080 screen was given 1024x768).
-    echo '	if [ -n "${prismos_gfxpayload}" ]; then set gfxpayload="${prismos_gfxpayload}"; fi'
-    echo "	insmod gzio"
-    printf '%s\n' "$prepare"
-    echo "	linux	$dir/$kernel root=$root ro $4"
+    echo "	prismos_linux $dir/$kernel $root \"$4\""
     if [ -n "$initrd" ]; then
         echo "	initrd	${initrd# }"
     fi
@@ -109,15 +98,33 @@ fi
 # keep the text console, and Ctrl+Alt+F2 still reaches one.
 quiet="fbcon=vc:1-62"
 
+# GRUB records each menuentry body in the firmware event log. Use a
+# single loader for the common setup and policy. GRUB still measures the
+# executed commands and the full expanded kernel command line.
+echo 'function prismos_linux {'
+echo "	load_video"
+if [ -n "$GRUB_GFXPAYLOAD_LINUX" ]; then
+    echo "	set gfxpayload=$GRUB_GFXPAYLOAD_LINUX"
+fi
+# prismos-branding's 06_prismos_menu_look sets this when the firmware's
+# screen mode is not the screen's shape: Linux then starts in the
+# screen's own mode, so the start-up manager and the boot screen are not
+# stretched (a 3840x1080 screen was given 1024x768).
+echo '	if [ -n "${prismos_gfxpayload}" ]; then set gfxpayload="${prismos_gfxpayload}"; fi'
+echo "	insmod gzio"
+printf '%s\n' "$prepare"
+echo "	linux	\$1 root=\$2 ro $args \$3"
+echo '}'
+
 use_kernel "$(echo "$kernels" | sed -n 1p)"
 # The id Debian gives its default entry, so a saved default or grub-reboot
 # from before Prism OS took over the menu still finds it.
-entry "Prism OS" prismos "gnulinux-simple-$device_id" "$args $quiet"
+entry "Prism OS" prismos "gnulinux-simple-$device_id" "$quiet"
 # The USB stick's "safe graphics" fix: the firmware's framebuffer instead of
 # the graphics driver, for screens that stay black or garbled.
 # Start-up recovery's Safe mode starts this entry with prismos_safe set
 # (prismos-recovery's 15_prismos_recovery): no NVIDIA modules, no startup apps.
-entry "Prism OS (safe graphics)" prismos-safe-graphics "prismos-safe-graphics-$device_id" "$args nomodeset \${prismos_safe}"
+entry "Prism OS (safe graphics)" prismos-safe-graphics "prismos-safe-graphics-$device_id" "nomodeset \${prismos_safe}"
 
 previous=$(echo "$kernels" | sed -n 2p)
 # After a new kernel failed to reach the desktop, the PC starts this entry
@@ -132,7 +139,7 @@ if [ -n "$previous" ]; then
     use_kernel "$previous"
     # The way back when an update leaves Prism OS unable to start. The id
     # leaves the version out, so it stays the same as kernels come and go.
-    entry "Prism OS (previous version)" prismos-previous "prismos-previous-$device_id" "$args $quiet"
+    entry "Prism OS (previous version)" prismos-previous "prismos-previous-$device_id" "$quiet"
 fi
 
 # The start-up manager (prismos-startup): the same start of Prism OS, which
@@ -143,8 +150,8 @@ fi
 # entry starts Prism OS as usual.
 if [ -x /usr/lib/prismos/startup-manager ]; then
     if [ -n "$previous" ]; then
-        entry "Start-up manager (previous version)" prismos-manager "prismos-manager-previous-$device_id" "$args prismos.manager=\${wsm_how}"
+        entry "Start-up manager (previous version)" prismos-manager "prismos-manager-previous-$device_id" "prismos.manager=\${wsm_how}"
     fi
     use_kernel "$(echo "$kernels" | sed -n 1p)"
-    entry "Start-up manager" prismos-manager "prismos-manager-$device_id" "$args prismos.manager=\${wsm_how}" "--hotkey=' '"
+    entry "Start-up manager" prismos-manager "prismos-manager-$device_id" "prismos.manager=\${wsm_how}" "--hotkey=' '"
 fi

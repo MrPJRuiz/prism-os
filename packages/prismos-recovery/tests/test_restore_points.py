@@ -9,6 +9,7 @@ import os
 import sys
 import tempfile
 import unittest
+from unittest.mock import Mock, patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 loader = importlib.machinery.SourceFileLoader("restore_points", os.path.join(HERE, "..", "files", "restore-points"))
@@ -84,6 +85,21 @@ class Fstab(unittest.TestCase):
         t = Tree()
         t.write("etc/fstab", "#UUID=old /boot ext4 defaults 0 2\n")
         self.assertIsNone(rp.fstab_device(t.path, "/boot"))
+
+
+class Retention(unittest.TestCase):
+    def test_default_keeps_two_newest_points(self):
+        store = Mock()
+        store.config.return_value = rp.DEFAULTS.copy()
+        points = [{"id": n, "kind": "update"} for n in range(1, 6)]
+        store.points.side_effect = lambda: points.copy()
+
+        def delete(_, pid):
+            points.remove(next(p for p in points if p["id"] == pid))
+
+        with patch.object(rp, "delete_point", delete):
+            self.assertEqual(rp.prune(store, measured=False), [1, 2, 3])
+        self.assertEqual([p["id"] for p in points], [4, 5])
 
 
 class Mounts(unittest.TestCase):

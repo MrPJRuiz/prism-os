@@ -474,7 +474,9 @@ static void tiles_view(cairo_t *cr, const struct sm_ui *ui, double top)
     char title[200], sub[300] = "";
     const struct sm_target *sel = &ui->targets[ui->selected];
     const struct sm_target *def = &ui->targets[ui->default_index];
-    if (ui->countdown >= 0) {
+    if (ui->starting) {
+        snprintf(title, sizeof title, tr("Starting %s"), sel->name);
+    } else if (ui->countdown >= 0) {
         int left = (int)ceil(ui->countdown);
         snprintf(title, sizeof title, "%s", tr("Choose what to start"));
         snprintf(sub, sizeof sub,
@@ -561,6 +563,9 @@ static void tiles_view(cairo_t *cr, const struct sm_ui *ui, double top)
             line(cr, where, 13 * k, 400, 0.5, cx, ty, -0.006);
         }
     }
+
+    if (ui->starting)
+        return;
 
     const struct piece keys[] = {
         { P_ARROW_L, NULL, 0 }, { P_GAP, NULL, 8 }, { P_ARROW_R, NULL, 0 }, { P_GAP, NULL, 8 },

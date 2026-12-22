@@ -1,3 +1,9 @@
+prismos-branding (0.1.267+r1685~beta4) trixie; urgency=medium
+
+  * Carry the confirmed OS tile through Plymouth without restoring the splash art.
+
+ -- Prism OS <updates@sysvoid.com>  Tue, 22 Dec 2026 13:00:00 +0000
+
 prismos-branding (0.1.267+r1685~beta2) trixie; urgency=medium
 
   * Keep the selector background through disk unlock and sign-in without replaying First Light.

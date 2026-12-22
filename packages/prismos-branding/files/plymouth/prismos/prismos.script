@@ -176,8 +176,11 @@ mode = Plymouth.GetMode();
 booting = (mode == "boot");
 # Only a completed initrd selector creates this temporary image link.
 selected = 0;
-if (booting && Image("v5/selected.png"))
-    selected = 1;
+if (booting) {
+    selection = Image("v5/selected.png");
+    if (selection)
+        selected = 1;
+}
 
 t = 0;
 rate = FPS;
@@ -384,7 +387,14 @@ fun layout_v5() {
     global.left = Math.Int((global.screen_w - 960 * global.unit) / 2);
     global.top = Math.Int((global.screen_h - 540 * global.unit) / 2);
     sky.SetPosition(left, top, 4);
-    sky.SetImage(Image("v5/sky.png").Scale(Math.Int(960 * unit), Math.Int(540 * unit)));
+    # Keep the confirmed OS tile in place until the display manager paints.
+    # Older selectors left a one-pixel marker instead of a public frame.
+    if (global.selected) {
+        sky.SetPosition(0, 0, 4);
+        sky.SetImage(global.selection.Scale(global.screen_w, global.screen_h));
+    } else {
+        sky.SetImage(Image("v5/sky.png").Scale(Math.Int(960 * unit), Math.Int(540 * unit)));
+    }
     emblem.SetPosition(left + Math.Int(104 * unit), top + Math.Int(90 * unit), 5);
     rail.SetPosition(left + Math.Int(170 * unit), top + Math.Int(329 * unit), 6);
     glint.SetImage(Image("v5/flare.png").Scale(Math.Int(120 * unit), Math.Int(60 * unit)));

@@ -58,7 +58,7 @@ LOG = "/var/log/prismos-restore-points.log"
 HOLD_FILE = "/etc/apt/preferences.d/prismos-hold-back"
 DPKG_LOG = "/var/log/dpkg.log"
 
-DEFAULTS = {"enabled": True, "keep": 5, "max_gb": 20}
+DEFAULTS = {"enabled": True, "keep": 2, "max_gb": 20}
 AUTO_WINDOW = 30 * 60
 UNDO_GRACE = 60 * 60
 LABEL_MAX = 80
@@ -1454,8 +1454,8 @@ def main(argv):
 
     if cmd == "limits":
         count, gb, state = int(args[0]), int(args[1]), args[2]
-        if count not in (3, 5, 10) or gb not in (10, 20, 40) or state not in ("on", "off"):
-            print("limits: 3|5|10 10|20|40 on|off", file=sys.stderr)
+        if count not in (2, 3, 5, 10) or gb not in (10, 20, 40) or state not in ("on", "off"):
+            print("limits: 2|3|5|10 10|20|40 on|off", file=sys.stderr)
             return 2
         store = Store()
         os.makedirs(store.dir, exist_ok=True)

@@ -12,6 +12,8 @@ On new Beta installations, First Light plays once, then **Choose what to start**
 
 Existing installations keep their preferences. In **Settings → System → Start-up disk**, select the every-start option and a three-second wait to match the Beta test PC. Encrypted disks still prompt for unlock.
 
+The Beta default is two system restore points. See [boot and recovery test results](docs/beta-boot.md).
+
 ## Stable · Refraction RC5.3 · build 1685
 
 First Light now runs before the graphical start-up manager. Choose the default system, timer and restore options in **Settings → System → Start-up disk**. This build also fixes password checks for automatic starts of another system and retries a missed Wayland console switch after sign-in.

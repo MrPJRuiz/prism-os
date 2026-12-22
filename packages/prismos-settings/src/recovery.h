@@ -100,7 +100,7 @@ private:
     bool m_available = false;
     QString m_backend;
     bool m_enabled = true;
-    int m_keep = 5;
+    int m_keep = 2;
     int m_maxGb = 20;
     double m_usedBytes = 0;
     QVariantList m_points;

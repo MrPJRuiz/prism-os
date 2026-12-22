@@ -410,49 +410,39 @@ void sm_screen_present(struct sm_screen *s)
     }
 }
 
-/* Paint only public artwork before releasing a display buffer. */
-void sm_show_splash(struct sm_screen *s, cairo_surface_t *art)
+/* On NVIDIA, use an already active, full-size EFI surface rather than
+ * changing modes underneath the animation. Low-resolution firmware still
+ * uses native DRM, as do machines without a writable framebuffer. */
+struct sm_screen *sm_firmware_screen(void)
 {
-    cairo_t *cr = cairo_create(s->surface);
-    cairo_set_source_rgb(cr, 0, 0, 0);
-    cairo_paint(cr);
-    if (cairo_surface_status(art) == CAIRO_STATUS_SUCCESS) {
-        double w = cairo_image_surface_get_width(art);
-        double h = cairo_image_surface_get_height(art);
-        double scale = s->w / w < s->h / h ? s->w / w : s->h / h;
-        cairo_translate(cr, (s->w - w * scale) / 2, (s->h - h * scale) / 2);
-        cairo_scale(cr, scale, scale);
-        cairo_set_source_surface(cr, art, 0, 0);
-        cairo_paint(cr);
-    }
-    cairo_destroy(cr);
-    sm_screen_present(s);
-}
-
-/* Before loading the GPU module, use only a firmware buffer that is
- * already available. Never acquire DRM master or wait for a device here. */
-void sm_firmware_splash(cairo_surface_t *art)
-{
-    struct sm_screen early = {.fd = -1, .tty = -1};
-    if (cairo_surface_status(art) != CAIRO_STATUS_SUCCESS || !fb_open(&early, 1))
-        return;
-    early.w = early.var.xres;
-    early.h = early.var.yres;
-    if (fb_is_firmware(early.fix.id) && early.w && early.h &&
-        early.w <= 8192 && early.h <= 8192 && !early.var.xoffset && !early.var.yoffset &&
-        early.var.bits_per_pixel == 32 && early.fix.line_length >= early.w * 4 &&
-        (uint64_t)early.fix.line_length * early.h <= early.fix.smem_len) {
-        early.frame_size = (size_t)early.fix.line_length * early.h;
-        early.frame = calloc(1, early.frame_size);
-        early.surface = cairo_image_surface_create(CAIRO_FORMAT_RGB24, early.w, early.h);
-        if (early.frame && cairo_surface_status(early.surface) == CAIRO_STATUS_SUCCESS) {
-            sm_show_splash(&early, art);
-            fprintf(stderr, "screen: early Prism splash on %ux%u firmware buffer\n", early.w, early.h);
+    struct sm_screen *s = calloc(1, sizeof *s);
+    if (!s)
+        return NULL;
+    s->fd = s->tty = -1;
+    if (fb_open(s, 1)) {
+        s->w = s->var.xres;
+        s->h = s->var.yres;
+        if (fb_is_firmware(s->fix.id) && s->w >= 1280 && s->h >= 720 &&
+            s->w <= 4096 && s->h <= 2160 && !s->var.xoffset && !s->var.yoffset &&
+            s->var.bits_per_pixel == 32 && s->var.red.offset == 16 &&
+            s->var.green.offset == 8 && s->var.blue.offset == 0 &&
+            s->fix.line_length >= s->w * 4 &&
+            (uint64_t)s->fix.line_length * s->h <= s->fix.smem_len) {
+            s->frame_size = (size_t)s->fix.line_length * s->h;
+            s->frame = calloc(1, s->frame_size);
+            s->surface = cairo_image_surface_create(CAIRO_FORMAT_RGB24, s->w, s->h);
+            if (s->frame && cairo_surface_status(s->surface) == CAIRO_STATUS_SUCCESS) {
+                tty_graphics(s);
+                fprintf(stderr, "screen: continuous EFI display %ux%u\n", s->w, s->h);
+                return s;
+            }
+            cairo_surface_destroy(s->surface);
+            free(s->frame);
         }
-        cairo_surface_destroy(early.surface);
-        free(early.frame);
+        close(s->fd);
     }
-    close(early.fd);
+    free(s);
+    return NULL;
 }
 
 void sm_screen_close(struct sm_screen *s, bool text)

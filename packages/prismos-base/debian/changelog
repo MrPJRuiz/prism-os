@@ -1,3 +1,9 @@
+prismos-base (0.1.39+prism5+r1685) trixie; urgency=medium
+
+  * Share the Linux loader across normal, safe graphics and selector entries to reduce boot log usage.
+
+ -- Prism OS <updates@sysvoid.com>  Tue, 22 Dec 2026 13:00:00 +0000
+
 prismos-base (0.1.39+prism4+r1685) trixie; urgency=medium
 
   * Publish Prism OS build 1685 and its release notes.

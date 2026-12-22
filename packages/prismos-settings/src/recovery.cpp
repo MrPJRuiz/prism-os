@@ -51,7 +51,7 @@ void Recovery::refresh()
     m_available = QFileInfo::exists(tool) && (!index.isEmpty() || QFileInfo::exists(QStringLiteral("/usr/libexec/prismos/settings-recovery")));
     m_backend = index.value(QStringLiteral("backend")).toString();
     m_enabled = index.value(QStringLiteral("enabled")).toBool(true);
-    m_keep = index.value(QStringLiteral("keep")).toInt(5);
+    m_keep = index.value(QStringLiteral("keep")).toInt(2);
     m_maxGb = index.value(QStringLiteral("max_gb")).toInt(20);
     m_usedBytes = index.value(QStringLiteral("used_bytes")).toDouble();
     m_restartPending = !index.value(QStringLiteral("pending")).isNull() && !index.value(QStringLiteral("pending")).isUndefined();

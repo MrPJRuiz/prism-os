@@ -64,6 +64,15 @@ if not entries:
     for_manager([])
     sys.exit(0)
 
+# GRUB measures the entire submenu, including inactive entries. Keep the
+# full boot policy in one function so snapshots cannot fill the EFI log
+# with repeated kernel arguments. Use the same expansion rules as before.
+print("function prismos_restore_boot {")
+print("\tload_video")
+print("\tinsmod gzio")
+print(f"\tlinux\t$1 root=UUID={uuid} rootflags=subvol=@snapshots/$2/snapshot ro prismos.snapshot=$2 {args}")
+print("\tinitrd\t$3")
+print("}")
 rows = []
 print("submenu 'Restore points' --class prismos-restore-points --unrestricted $menuentry_id_option 'prismos-restore-points' {")
 for p, (kern, init) in entries:
@@ -71,10 +80,7 @@ for p, (kern, init) in entries:
     title = f"{p['label']} ({when})".replace("'", "")
     rows.append(f"{p['id']}\t{title}\n")
     print(f"\tmenuentry '{title}' --class prismos-previous --unrestricted $menuentry_id_option 'prismos-point-{p['id']}' {{")
-    print("\t\tload_video")
-    print("\t\tinsmod gzio")
-    print(f"\t\tlinux\t{boot}{kern} root=UUID={uuid} rootflags=subvol=@snapshots/{p['id']}/snapshot ro prismos.snapshot={p['id']} {args}")
-    print(f"\t\tinitrd\t{boot}{init}")
+    print(f"\t\tprismos_restore_boot {boot}{kern} {p['id']} {boot}{init}")
     print("\t}")
 print("}")
 for_manager(rows)

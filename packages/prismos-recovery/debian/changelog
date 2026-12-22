@@ -1,3 +1,15 @@
+prismos-recovery (0.1.21+prism3+r1685~beta5) trixie; urgency=medium
+
+  * Retain the newest two system restore points by default.
+
+ -- Prism OS <updates@sysvoid.com>  Tue, 22 Dec 2026 13:00:00 +0000
+
+prismos-recovery (0.1.21+prism3+r1685~beta4) trixie; urgency=medium
+
+  * Share the GRUB restore command across snapshots to reduce EFI event log usage.
+
+ -- Prism OS <updates@sysvoid.com>  Tue, 22 Dec 2026 13:00:00 +0000
+
 prismos-recovery (0.1.21+prism3+r1681) trixie; urgency=medium
 
   * Prepare the fresh-install media for Prism OS Refraction RC5.2.

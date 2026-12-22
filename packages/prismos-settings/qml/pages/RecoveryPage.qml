@@ -336,7 +336,7 @@ PageScroll {
     RecoveryDialog {
         id: limits
 
-        property int keep: 5
+        property int keep: 2
         property int gb: 20
         property bool on: true
 
@@ -375,9 +375,9 @@ PageScroll {
             UI.ComboBox {
                 anchors.verticalCenter: parent.verticalCenter
                 Accessible.name: qsTr("How many to keep")
-                model: [3, 5, 10].map(n => ({ value: n, text: String(n) }))
-                currentIndex: [3, 5, 10].indexOf(limits.keep)
-                onActivated: index => limits.keep = [3, 5, 10][index]
+                model: [2, 3, 5, 10].map(n => ({ value: n, text: String(n) }))
+                currentIndex: [2, 3, 5, 10].indexOf(limits.keep)
+                onActivated: index => limits.keep = [2, 3, 5, 10][index]
             }
         }
 

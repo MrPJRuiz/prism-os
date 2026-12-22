@@ -638,10 +638,6 @@ static int boot(void)
         umount(BOOT);
         return 0;
     }
-    cairo_surface_t *splash = cairo_image_surface_create_from_png(
-        V5_DIR "sky.png");
-    if (access("/etc/prismos-startup-gpu", R_OK) == 0 && !strcmp(how ? how : "", "always"))
-        sm_firmware_splash(splash);
     sm_tr_load("/usr/share/prismos-startup", *config.lang ? config.lang : host.lang);
     load_points();
     find_targets();
@@ -650,7 +646,6 @@ static int boot(void)
     bool direct = automatic && (!strcmp(config.mode, "off") || !sm_key_held(KEY_SPACE));
     if (direct && ui.default_index > 0 && !config.password) {
         start_other(&ui.targets[ui.default_index], false);
-        cairo_surface_destroy(splash);
         sm_env_free(env);
         umount(BOOT);
         return 0;
@@ -660,10 +655,13 @@ static int boot(void)
         sm_env_save(env);
     }
 
-    load_gpu_driver();
-    screen = sm_screen_open();
+    if (access("/etc/prismos-startup-gpu", R_OK) == 0)
+        screen = sm_firmware_screen();
     if (!screen) {
-        cairo_surface_destroy(splash);
+        load_gpu_driver();
+        screen = sm_screen_open();
+    }
+    if (!screen) {
         umount(BOOT);
         return 0;
     }
@@ -680,27 +678,31 @@ static int boot(void)
             start_other(target, false);
     } else if (strcmp(config.mode, "off")) {
         bool counting = how && !strcmp(how, "always");
-        if (counting)
-            first_light(splash);
+        if (counting) {
+            cairo_surface_t *sky = cairo_image_surface_create_from_png(V5_DIR "sky.png");
+            first_light(sky);
+            cairo_surface_destroy(sky);
+        }
         fprintf(stderr, "screen: selector ready\n");
         run(counting);
     }
     fprintf(stderr, "screen: continuing Prism OS\n");
 
-    /* /usr can be read-only already. The initrd theme and boot-handoff
-     * share one tiny PNG in /run, which survives the switch to real root. */
-    int marker = open(RUN "/selected", O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, 0644);
-    if (marker < 0) {
-        perror("screen: selector marker");
-    } else {
-        cairo_surface_t *pixel = cairo_image_surface_create(CAIRO_FORMAT_RGB24, 1, 1);
-        cairo_status_t status = cairo_surface_write_to_png(pixel, RUN "/selected");
-        cairo_surface_destroy(pixel);
-        close(marker);
-        fprintf(stderr, "screen: selector handoff: %s\n", cairo_status_to_string(status));
+    /* Repaint the public picker before saving anything. Never copy a
+     * password prompt, restore details or the previous framebuffer. */
+    ui.view = V_TILES;
+    ui.focus = F_TILES;
+    ui.selected = 0;
+    ui.countdown = -1;
+    ui.starting = true;
+    draw();
+    cairo_status_t status = cairo_surface_write_to_png(s, RUN "/selected.tmp");
+    if (status == CAIRO_STATUS_SUCCESS && rename(RUN "/selected.tmp", RUN "/selected") == 0)
+        fprintf(stderr, "screen: confirmed selector frame ready for Plymouth\n");
+    else {
+        fprintf(stderr, "screen: cannot save selector frame: %s\n", cairo_status_to_string(status));
+        unlink(RUN "/selected.tmp");
     }
-    sm_show_splash(screen, splash);
-    cairo_surface_destroy(splash);
     sm_keys_close(keys);
     sm_screen_close(screen, false);
     sm_env_free(env);
@@ -734,7 +736,7 @@ static int render(int argc, char **argv)
         { K_USB, "USB stick", "Prism OS installer" },
         { K_RESTORE, "Restore points", "Go back to an earlier day" },
     };
-    bool countdown = !strcmp(demo, "countdown");
+    bool countdown = !strcmp(demo, "countdown") || !strcmp(demo, "confirmed");
     for (unsigned i = 0; i < 4; i++) {
         if (countdown && demo_targets[i].kind == K_USB)
             continue;
@@ -751,8 +753,10 @@ static int render(int argc, char **argv)
     ui.selected = 1;
     if (countdown) {
         ui.selected = 0;
-        ui.countdown = 3.8;
-        ui.countdown_total = 10;
+        ui.starting = !strcmp(demo, "confirmed");
+        ui.hold_hint = false;
+        ui.countdown = ui.starting ? -1 : 2.8;
+        ui.countdown_total = 3;
     } else if (!strcmp(demo, "points")) {
         ui.view = V_POINTS;
         static const char *const titles[] = { "Before the update (18 Nov 09:12)",

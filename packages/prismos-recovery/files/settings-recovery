@@ -6,7 +6,7 @@
 #   go-back <id> [hold]        go back to restore point <id>; "hold" keeps
 #                              that update away for two weeks
 #   delete <id>                delete restore point <id>
-#   limits <3|5|10> <10|20|40> <on|off>
+#   limits <2|3|5|10> <10|20|40> <on|off>
 #   restart-recovery           start in start-up recovery once
 #   reset keep|everything      Reset Prism OS, in start-up recovery
 
