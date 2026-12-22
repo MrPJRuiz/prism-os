@@ -1569,7 +1569,23 @@
         </message>
         <message>
             <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
-            <translation type="unfinished" />
+            <translation>Windows stoppet halvveis i installasjonen. Prøv på nytt, og hvis det skjer igjen, send det med Rapporter et problem, så vi kan rette det opp.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Windows-oppsettet ble lastet inn, men stoppet før det installerte noe. Send det med Rapporter et problem, som legger ved et bilde av hvor Windows stoppet.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Windows-oppsettet ble lastet inn fra filen din, men stoppet før det installerte noe. Start på nytt og la Windows-modus laste ned Windows 11 fra Microsoft i stedet.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>Prosessoren i denne PC-en kan ikke kjøre dagens versjoner av Windows 11, så Windows-modus vil ikke fungere på den.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>Denne filen er en endret kopi av Windows 11 med egne oppsettssvar, som hindrer Windows-modus i å sette den opp. Bruk originalen fra Microsoft.</translation>
         </message>
     </context>
 </TS>

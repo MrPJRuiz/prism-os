@@ -1569,7 +1569,23 @@
         </message>
         <message>
             <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
-            <translation type="unfinished" />
+            <translation>El Windows s'ha aturat a mitja instal·lació. Torna-ho a provar i, si torna a passar, envia-ho amb Informa d'un problema perquè ho puguem arreglar.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>La instal·lació del Windows s'ha carregat i després s'ha aturat abans d'instal·lar res. Envia-ho amb Informa d'un problema, que hi afegeix una imatge d'on s'ha aturat el Windows.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>La instal·lació del Windows s'ha carregat des del teu fitxer i després s'ha aturat abans d'instal·lar res. Comença de nou i deixa que el mode Windows baixi el Windows 11 de Microsoft.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>El processador d'aquest PC no pot executar les versions actuals del Windows 11, així que el mode Windows no hi funcionarà.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>Aquest fitxer és una còpia modificada del Windows 11 amb respostes d'instal·lació pròpies, que impedeixen que el mode Windows la configuri. Fes servir l'original de Microsoft.</translation>
         </message>
     </context>
 </TS>

@@ -1569,7 +1569,23 @@
         </message>
         <message>
             <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
-            <translation type="unfinished" />
+            <translation>Windows หยุดกลางคันระหว่างติดตั้ง ลองอีกครั้ง และหากเกิดขึ้นอีก ให้ส่งผ่านรายงานปัญหาเพื่อให้เราแก้ไขได้</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>ตัวติดตั้ง Windows โหลดแล้ว แต่หยุดก่อนที่จะติดตั้งอะไร ให้ส่งผ่านรายงานปัญหา ซึ่งจะเพิ่มภาพจุดที่ Windows หยุด</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>ตัวติดตั้ง Windows โหลดจากไฟล์ของคุณแล้ว แต่หยุดก่อนที่จะติดตั้งอะไร ให้เริ่มใหม่และให้โหมด Windows ดาวน์โหลด Windows 11 จาก Microsoft แทน</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>โปรเซสเซอร์ของพีซีนี้ใช้งาน Windows 11 เวอร์ชันปัจจุบันไม่ได้ โหมด Windows จึงใช้งานบนพีซีนี้ไม่ได้</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>ไฟล์นี้เป็นสำเนา Windows 11 ที่ถูกดัดแปลงและมีคำตอบการติดตั้งของตัวเอง ซึ่งทำให้โหมด Windows ตั้งค่าไม่ได้ ให้ใช้ไฟล์ต้นฉบับจาก Microsoft</translation>
         </message>
     </context>
 </TS>

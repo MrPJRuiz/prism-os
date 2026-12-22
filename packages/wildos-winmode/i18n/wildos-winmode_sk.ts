@@ -1569,7 +1569,23 @@
         </message>
         <message>
             <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
-            <translation type="unfinished" />
+            <translation>Windows sa zastavil uprostred inštalácie. Skúste to znova a ak sa to zopakuje, pošlite to cez Nahlásiť problém, aby sme to mohli opraviť.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Inštalácia Windows sa načítala, ale zastavila sa skôr, než čokoľvek nainštalovala. Pošlite to cez Nahlásiť problém, ktoré pridá obrázok miesta, kde sa Windows zastavil.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Inštalácia Windows sa načítala z vášho súboru, ale zastavila sa skôr, než čokoľvek nainštalovala. Začnite odznova a nechajte režim Windows stiahnuť Windows 11 od Microsoftu.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>Procesor tohto počítača nedokáže spustiť súčasné verzie Windows 11, takže režim Windows na ňom nebude fungovať.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>Tento súbor je upravená kópia Windows 11 s vlastnými odpoveďami pre inštaláciu, ktoré režimu Windows bránia v nastavení. Použite originál od Microsoftu.</translation>
         </message>
     </context>
 </TS>

@@ -1569,7 +1569,23 @@
         </message>
         <message>
             <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
-            <translation type="unfinished" />
+            <translation>Τα Windows σταμάτησαν στη μέση της εγκατάστασης. Δοκιμάστε ξανά και, αν συμβεί πάλι, στείλτε το με την «Αναφορά προβλήματος» για να το διορθώσουμε.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Η Εγκατάσταση των Windows φορτώθηκε και μετά σταμάτησε πριν εγκαταστήσει οτιδήποτε. Στείλτε το με την «Αναφορά προβλήματος», που προσθέτει μια εικόνα του σημείου όπου σταμάτησαν τα Windows.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Η Εγκατάσταση των Windows φορτώθηκε από το αρχείο σας και μετά σταμάτησε πριν εγκαταστήσει οτιδήποτε. Ξεκινήστε από την αρχή και αφήστε τη Λειτουργία Windows να κατεβάσει τα Windows 11 από τη Microsoft.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>Ο επεξεργαστής αυτού του υπολογιστή δεν μπορεί να εκτελέσει τις τρέχουσες εκδόσεις των Windows 11, επομένως η Λειτουργία Windows δεν θα λειτουργήσει σε αυτόν.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>Αυτό το αρχείο είναι τροποποιημένο αντίγραφο των Windows 11 με δικές του απαντήσεις εγκατάστασης, που εμποδίζουν τη Λειτουργία Windows να το ρυθμίσει. Χρησιμοποιήστε το πρωτότυπο από τη Microsoft.</translation>
         </message>
     </context>
 </TS>

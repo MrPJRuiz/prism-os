@@ -1569,7 +1569,23 @@
         </message>
         <message>
             <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
-            <translation type="unfinished" />
+            <translation>Windows se zaustavio usred instalacije. Pokušajte ponovno, a ako se to ponovi, pošaljite to putem Prijavi problem da to ispravimo.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Windows Setup se učitao, a zatim zaustavio prije nego što je išta instalirao. Pošaljite to putem Prijavi problem, koji dodaje sliku mjesta na kojem se Windows zaustavio.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Windows Setup se učitao iz vaše datoteke, a zatim zaustavio prije nego što je išta instalirao. Počnite ispočetka i pustite da Windows način rada preuzme Windows 11 od Microsofta.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>Procesor ovog računala ne može pokretati trenutačne verzije sustava Windows 11, pa Windows način rada na njemu neće raditi.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>Ova datoteka je izmijenjena kopija sustava Windows 11 s vlastitim odgovorima za instalaciju, koji sprječavaju Windows način rada da ga postavi. Upotrijebite original od Microsofta.</translation>
         </message>
     </context>
 </TS>

@@ -1569,7 +1569,23 @@
         </message>
         <message>
             <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
-            <translation type="unfinished" />
+            <translation>Windows si è fermato a metà dell'installazione. Riprova e, se succede di nuovo, invialo con Segnala un problema così possiamo risolverlo.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Il programma di installazione di Windows si è caricato, poi si è fermato prima di installare qualcosa. Invialo con Segnala un problema, che aggiunge un'immagine del punto in cui Windows si è fermato.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Il programma di installazione di Windows si è caricato dal tuo file, poi si è fermato prima di installare qualcosa. Ricomincia e lascia che la modalità Windows scarichi Windows 11 da Microsoft.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>Il processore di questo PC non può eseguire le versioni attuali di Windows 11, quindi la modalità Windows non funzionerà.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>Questo file è una copia modificata di Windows 11 con risposte di installazione proprie, che impediscono alla modalità Windows di configurarla. Usa l'originale di Microsoft.</translation>
         </message>
     </context>
 </TS>

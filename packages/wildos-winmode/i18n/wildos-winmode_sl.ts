@@ -1569,7 +1569,23 @@
         </message>
         <message>
             <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
-            <translation type="unfinished" />
+            <translation>Windows se je med namestitvijo ustavil. Poskusite znova, in če se to ponovi, to pošljite prek možnosti Prijavi težavo, da lahko to popravimo.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Namestitev sistema Windows se je naložila, nato pa se ustavila, preden je karkoli namestila. Pošljite to prek možnosti Prijavi težavo, ki doda sliko mesta, kjer se je Windows ustavil.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Namestitev sistema Windows se je naložila iz vaše datoteke, nato pa se ustavila, preden je karkoli namestila. Začnite znova in pustite, da način Windows prenese Windows 11 od Microsofta.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>Procesor tega računalnika ne more izvajati trenutnih različic sistema Windows 11, zato način Windows na njem ne bo deloval.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>Ta datoteka je spremenjena kopija sistema Windows 11 z lastnimi odgovori za namestitev, ki načinu Windows preprečujejo, da bi ga nastavil. Uporabite izvirnik od Microsofta.</translation>
         </message>
     </context>
 </TS>

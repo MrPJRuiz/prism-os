@@ -1569,7 +1569,23 @@
         </message>
         <message>
             <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
-            <translation type="unfinished" />
+            <translation>توقف Windows في منتصف التثبيت. حاول مرة أخرى، وإذا تكرر ذلك، فأرسله عبر «الإبلاغ عن مشكلة» لنتمكن من إصلاحه.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>تم تحميل إعداد Windows، ثم توقف قبل أن يثبّت أي شيء. أرسله عبر «الإبلاغ عن مشكلة»، الذي يضيف صورة للموضع الذي توقف عنده Windows.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>تم تحميل إعداد Windows من ملفك، ثم توقف قبل أن يثبّت أي شيء. ابدأ من جديد ودع وضع Windows ينزّل Windows 11 من Microsoft بدلًا من ذلك.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>لا يستطيع معالج هذا الكمبيوتر تشغيل الإصدارات الحالية من Windows 11، لذلك لن يعمل وضع Windows عليه.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>هذا الملف نسخة معدّلة من Windows 11 تحتوي على إجابات إعداد خاصة بها، وهي تمنع وضع Windows من إعدادها. استخدم النسخة الأصلية من Microsoft.</translation>
         </message>
     </context>
 </TS>

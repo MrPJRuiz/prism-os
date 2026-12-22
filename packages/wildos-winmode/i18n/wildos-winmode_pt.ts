@@ -1569,7 +1569,23 @@
         </message>
         <message>
             <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
-            <translation type="unfinished" />
+            <translation>O Windows parou a meio da instalação. Tente novamente e, se voltar a acontecer, envie-o com Comunicar um problema para o podermos corrigir.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>A Configuração do Windows foi carregada e depois parou antes de instalar alguma coisa. Envie-o com Comunicar um problema, que junta uma imagem de onde o Windows parou.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>A Configuração do Windows foi carregada a partir do seu ficheiro e depois parou antes de instalar alguma coisa. Recomece e deixe o modo Windows transferir o Windows 11 da Microsoft.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>O processador deste PC não consegue executar as versões atuais do Windows 11, por isso o modo Windows não funcionará nele.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>Este ficheiro é uma cópia alterada do Windows 11 com respostas de configuração próprias, que impedem o modo Windows de a configurar. Utilize o original da Microsoft.</translation>
         </message>
     </context>
 </TS>

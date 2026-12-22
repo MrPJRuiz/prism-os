@@ -1569,7 +1569,23 @@
         </message>
         <message>
             <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
-            <translation type="unfinished" />
+            <translation>Windows stoppade halvvägs genom installationen. Försök igen, och om det händer igen, skicka det med Rapportera ett problem så att vi kan rätta till det.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Windows Setup lästes in men stoppade innan något hade installerats. Skicka det med Rapportera ett problem, som lägger till en bild på var Windows stoppade.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Windows Setup lästes in från din fil men stoppade innan något hade installerats. Börja om och låt Windows-läge hämta Windows 11 från Microsoft i stället.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>Den här datorns processor kan inte köra aktuella versioner av Windows 11, så Windows-läge kommer inte att fungera på den.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>Den här filen är en ändrad kopia av Windows 11 med egna installationssvar, som hindrar Windows-läge från att konfigurera den. Använd originalet från Microsoft.</translation>
         </message>
     </context>
 </TS>

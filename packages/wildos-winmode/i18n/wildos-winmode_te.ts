@@ -1569,7 +1569,23 @@
         </message>
         <message>
             <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
-            <translation type="unfinished" />
+            <translation>ఇన్‌స్టాల్ అవుతూ మధ్యలోనే Windows ఆగిపోయింది. మళ్లీ ప్రయత్నించండి, మళ్లీ ఇలా జరిగితే, మేము సరిచేయడానికి దీన్ని సమస్యను నివేదించండి ద్వారా పంపండి.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Windows సెటప్ లోడ్ అయింది, కానీ ఏదీ ఇన్‌స్టాల్ చేయకముందే ఆగిపోయింది. దీన్ని సమస్యను నివేదించండి ద్వారా పంపండి, అది Windows ఎక్కడ ఆగిందో చూపే చిత్రాన్ని జోడిస్తుంది.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Windows సెటప్ మీ ఫైల్ నుండి లోడ్ అయింది, కానీ ఏదీ ఇన్‌స్టాల్ చేయకముందే ఆగిపోయింది. మళ్లీ మొదలుపెట్టి, Windows మోడ్‌ను Microsoft నుండి Windows 11 డౌన్‌లోడ్ చేయనివ్వండి.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>ఈ PC ప్రాసెసర్ ప్రస్తుత Windows 11 వెర్షన్‌లను నడపలేదు, కాబట్టి దీనిపై Windows మోడ్ పనిచేయదు.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>ఈ ఫైల్ సొంత సెటప్ సమాధానాలు ఉన్న, మార్చబడిన Windows 11 కాపీ. అవి Windows మోడ్ దీన్ని సెటప్ చేయకుండా ఆపుతాయి. Microsoft నుండి వచ్చిన అసలు ఫైల్‌ను ఉపయోగించండి.</translation>
         </message>
     </context>
 </TS>

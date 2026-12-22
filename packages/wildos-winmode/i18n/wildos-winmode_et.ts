@@ -1569,7 +1569,23 @@
         </message>
         <message>
             <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
-            <translation type="unfinished" />
+            <translation>Windows peatus paigaldamise poole peal. Proovi uuesti ja kui see juhtub jälle, saada see funktsiooniga „Teata probleemist”, et saaksime selle korda teha.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Windowsi seadistus laaditi, kuid peatus enne, kui midagi paigaldati. Saada see funktsiooniga „Teata probleemist”, mis lisab pildi kohast, kus Windows peatus.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Windowsi seadistus laaditi sinu failist, kuid peatus enne, kui midagi paigaldati. Alusta otsast ja lase Windowsi režiimil Windows 11 Microsoftilt alla laadida.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>Selle arvuti protsessor ei suuda Windows 11 praeguseid versioone käitada, seega Windowsi režiim sellel ei tööta.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>See fail on Windows 11 muudetud koopia, millel on oma seadistusvastused, ja need takistavad Windowsi režiimil seda seadistada. Kasuta Microsofti originaali.</translation>
         </message>
     </context>
 </TS>

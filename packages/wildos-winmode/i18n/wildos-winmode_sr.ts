@@ -1569,7 +1569,23 @@
         </message>
         <message>
             <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
-            <translation type="unfinished" />
+            <translation>Windows се зауставио усред инсталације. Покушајте поново, а ако се то понови, пошаљите то помоћу Пријави проблем да бисмо то исправили.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Windows Setup се учитао, а затим зауставио пре него што је било шта инсталирао. Пошаљите то помоћу Пријави проблем, који додаје слику места на ком се Windows зауставио.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Windows Setup се учитао из ваше датотеке, а затим зауставио пре него што је било шта инсталирао. Почните испочетка и пустите да Windows режим преузме Windows 11 од Microsoft-а.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>Процесор овог рачунара не може да покреће тренутне верзије система Windows 11, па Windows режим на њему неће радити.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>Ова датотека је измењена копија система Windows 11 са сопственим одговорима за инсталацију, који спречавају Windows режим да га подеси. Користите оригинал од Microsoft-а.</translation>
         </message>
     </context>
 </TS>

@@ -1569,7 +1569,23 @@
         </message>
         <message>
             <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
-            <translation type="unfinished" />
+            <translation>நிறுவும்போது Windows பாதியில் நின்றுவிட்டது. மீண்டும் முயலவும், மீண்டும் இப்படி நடந்தால், நாங்கள் சரிசெய்ய, சிக்கலைப் புகாரளி மூலம் இதை அனுப்பவும்.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Windows Setup ஏற்றப்பட்டது, ஆனால் எதையும் நிறுவும் முன் நின்றுவிட்டது. சிக்கலைப் புகாரளி மூலம் இதை அனுப்பவும்; Windows எங்கே நின்றது என்பதன் படத்தை அது சேர்க்கும்.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Windows Setup உங்கள் கோப்பிலிருந்து ஏற்றப்பட்டது, ஆனால் எதையும் நிறுவும் முன் நின்றுவிட்டது. மீண்டும் தொடங்கி, Windows பயன்முறை Microsoft-இலிருந்து Windows 11-ஐப் பதிவிறக்க அனுமதிக்கவும்.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>இந்தக் கணினியின் செயலியால் Windows 11-இன் தற்போதைய பதிப்புகளை இயக்க முடியாது, எனவே இதில் Windows பயன்முறை வேலை செய்யாது.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>இந்தக் கோப்பு தனக்கென அமைவுப் பதில்களைக் கொண்ட, மாற்றப்பட்ட Windows 11 நகல்; அவை Windows பயன்முறை இதை அமைப்பதைத் தடுக்கின்றன. Microsoft-இன் அசல் கோப்பைப் பயன்படுத்தவும்.</translation>
         </message>
     </context>
 </TS>

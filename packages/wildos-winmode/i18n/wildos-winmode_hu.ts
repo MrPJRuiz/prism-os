@@ -1569,7 +1569,23 @@
         </message>
         <message>
             <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
-            <translation type="unfinished" />
+            <translation>A Windows a telepítés közben leállt. Próbálja újra, és ha ismét előfordul, küldje el a Probléma jelentése funkcióval, hogy kijavíthassuk.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>A Windows telepítője betöltődött, majd leállt, mielőtt bármit telepített volna. Küldje el a Probléma jelentése funkcióval, amely képet is csatol arról, hol állt le a Windows.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>A Windows telepítője betöltődött az Ön fájljából, majd leállt, mielőtt bármit telepített volna. Kezdje újra, és hagyja, hogy a Windows-mód töltse le a Windows 11-et a Microsofttól.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>Ennek a számítógépnek a processzora nem tudja futtatni a Windows 11 jelenlegi verzióit, ezért a Windows-mód nem fog működni rajta.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>Ez a fájl a Windows 11 módosított másolata saját telepítési válaszokkal, amelyek miatt a Windows-mód nem tudja beállítani. Használja a Microsoft eredeti példányát.</translation>
         </message>
     </context>
 </TS>

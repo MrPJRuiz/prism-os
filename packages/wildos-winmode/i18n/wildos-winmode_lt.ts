@@ -1569,7 +1569,23 @@
         </message>
         <message>
             <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
-            <translation type="unfinished" />
+            <translation>„Windows“ sustojo įpusėjus diegimui. Bandykite dar kartą, o jei tai pasikartos, nusiųskite tai per „Pranešti apie problemą“, kad galėtume tai ištaisyti.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>„Windows“ sąranka buvo įkelta, bet sustojo nieko neįdiegusi. Nusiųskite tai per „Pranešti apie problemą“, kuri prideda vaizdą, kur „Windows“ sustojo.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>„Windows“ sąranka buvo įkelta iš jūsų failo, bet sustojo nieko neįdiegusi. Pradėkite iš pradžių ir leiskite „Windows“ režimui atsisiųsti „Windows 11“ iš „Microsoft“.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>Šio kompiuterio procesorius negali paleisti dabartinių „Windows 11“ versijų, todėl „Windows“ režimas jame neveiks.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>Šis failas yra pakeista „Windows 11“ kopija su savais sąrankos atsakymais, kurie neleidžia „Windows“ režimui jos nustatyti. Naudokite „Microsoft“ originalą.</translation>
         </message>
     </context>
 </TS>

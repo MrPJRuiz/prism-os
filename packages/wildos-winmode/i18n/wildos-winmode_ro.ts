@@ -1569,7 +1569,23 @@
         </message>
         <message>
             <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
-            <translation type="unfinished" />
+            <translation>Windows s-a oprit la jumătatea instalării. Încercați din nou, iar dacă se întâmplă iar, trimiteți problema prin Raportați o problemă, ca să o putem remedia.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Programul de instalare Windows s-a încărcat, apoi s-a oprit înainte de a instala ceva. Trimiteți problema prin Raportați o problemă, care adaugă o imagine cu locul în care s-a oprit Windows.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Programul de instalare Windows s-a încărcat din fișierul dvs., apoi s-a oprit înainte de a instala ceva. Reluați de la început și lăsați modul Windows să descarce Windows 11 de la Microsoft.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>Procesorul acestui PC nu poate rula versiunile actuale de Windows 11, așa că modul Windows nu va funcționa pe el.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>Acest fișier este o copie modificată de Windows 11, cu propriile răspunsuri de instalare, care împiedică modul Windows să o configureze. Folosiți originalul de la Microsoft.</translation>
         </message>
     </context>
 </TS>

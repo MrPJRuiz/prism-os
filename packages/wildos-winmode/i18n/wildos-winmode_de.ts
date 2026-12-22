@@ -1569,7 +1569,23 @@
         </message>
         <message>
             <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
-            <translation type="unfinished" />
+            <translation>Windows hat mitten in der Installation angehalten. Versuchen Sie es erneut, und wenn es wieder passiert, senden Sie es mit „Problem melden“, damit wir es beheben können.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Das Windows-Setup wurde geladen und hat dann angehalten, bevor etwas installiert wurde. Senden Sie es mit „Problem melden“. Dabei wird ein Bild hinzugefügt, das zeigt, wo Windows angehalten hat.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Das Windows-Setup wurde aus Ihrer Datei geladen und hat dann angehalten, bevor etwas installiert wurde. Beginnen Sie von vorn, und lassen Sie den Windows-Modus Windows 11 stattdessen von Microsoft herunterladen.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>Der Prozessor dieses PCs kann aktuelle Versionen von Windows 11 nicht ausführen, daher funktioniert der Windows-Modus darauf nicht.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>Diese Datei ist eine veränderte Kopie von Windows 11 mit eigenen Setup-Antworten, die die Einrichtung durch den Windows-Modus verhindern. Verwenden Sie das Original von Microsoft.</translation>
         </message>
     </context>
 </TS>

@@ -63,6 +63,9 @@ MINUTES = {"media": 15, "install": 12, "activate": 1, "tune": 4, "office": 2}
 # A Windows 11 disk holds about this much once Setup has copied it.
 INSTALLED_BYTES = 16 * 1000 ** 3
 INSTALL_LIMIT = 2 * 3600
+# A slow PC still reading and writing at INSTALL_LIMIT isn't stuck (issue
+# 395 finished an hour after setup said it had failed), so it gets this long.
+INSTALL_BUSY_LIMIT = 4 * 3600
 # Windows Setup has written this much within a few minutes of starting; a
 # disk still under it after BOOT_WAIT seconds means it never started.
 BOOT_WRITTEN = 200 * 1000 ** 2
@@ -74,6 +77,9 @@ SLOW_BOOT_WAIT = 900
 # caught and Windows Setup is loading: a missed key reads only a few MB.
 BOOT_READ = 100 * 1000 ** 2
 BOOT_TRIES = 3
+# Windows Setup that loaded and then wrote nothing does the same again, so it
+# gets one more start and then setup says so (issue 426 sat at 25% for hours).
+LOADED_TRIES = 2
 # Windows Setup copying, and Windows' first starts after it, keep the disks
 # busy. Less than this read and written in INSTALL_QUIET while the agent is
 # still silent means Windows sits on a screen: an error from Setup, or one
@@ -90,6 +96,14 @@ GUEST_READ_CHECK = 120
 INSTALL_LOG_EVERY = 10 * 60
 INSTALL_STALLED = ("Windows stopped partway through installing. Try again, and if it happens again, "
                    "send it with Report a problem so we can put it right.")
+SETUP_STUCK = ("Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, "
+               "which adds a picture of where Windows stopped.")
+SETUP_STUCK_OWN = ("Windows Setup loaded from your file, then stopped before it installed anything. Start over and let "
+                   "Windows mode download Windows 11 from Microsoft instead.")
+# Windows 11 from this build on (24H2) uses SSE4.2 and POPCNT to start, and
+# restarts over and over while it loads on a processor without them.
+NEW_CPU_BUILD = 26080
+OLD_CPU = "This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it."
 # How long setup.ps1 has inside Windows, from the start of the tune stage.
 TUNE_LIMIT = 2 * 3600
 # How long Windows has to answer its agent once started for a later stage.
@@ -246,6 +260,13 @@ def secure_boot_vars():
     os.chmod(path + ".new", 0o644)
     os.replace(path + ".new", path)
     return path
+
+
+def cpu_runs(build):
+    """Whether this PC's processor has what a Windows 11 of this build needs
+    to start. True when the processor can't be read."""
+    flags = re.search(r"^flags\s*:(.*)$", _read("/proc/cpuinfo"), re.M)
+    return build < NEW_CPU_BUILD or not flags or {"sse4_2", "popcnt"} <= set(flags.group(1).split())
 
 
 class Stopped(Exception):
@@ -987,6 +1008,8 @@ class Setup:
             own, why = check_own_iso(request.get("iso"), owner_uid)
             if why:
                 return why
+        if not cpu_runs((own or {}).get("build") or NEW_CPU_BUILD):
+            return OLD_CPU
         forget_windows_iso(own=bool(own))
         os.makedirs(SECRETS, mode=0o700, exist_ok=True)
         os.chmod(SECRETS, 0o700)
@@ -1454,6 +1477,8 @@ class Setup:
             self.set_stage("media", "done", 100, "")
             self.stage_done("media")
             return
+        if self.needs()[WINDOWS_ISO] and not cpu_runs((self.rec.get("iso") or {}).get("build") or NEW_CPU_BUILD):
+            raise Problem("failed", OLD_CPU, retry=False)
         self.prepare_licence()
         # The drivers come from a much slower server than Windows does, and
         # fetched afterwards they added ten minutes to a 52 minute setup on
@@ -1961,16 +1986,22 @@ class Setup:
         self.weigh(domain, spare=True)
         if not started:
             started = int(time.time())
-            self.save(install_started=started, boot_tries=1, booted_at=started)
+            self.save(install_started=started, boot_tries=1, booted_at=started, setup_loaded=None)
         slow = slow_disk(DISK)
         boot_wait = SLOW_BOOT_WAIT if slow else BOOT_WAIT
         log(f"installing Windows; {'hard disk' if slow else 'solid state disk'}, "
             f"waiting up to {boot_wait} s for Windows Setup to start")
+        log(f"Windows gets {(self.rec.get('options') or {}).get('memoryGb', 4)} GB of memory; "
+            f"{size_text(memory_available())} was free for it and everything else")
+        # What had been read from the installer when this start began: the
+        # count runs on through a reset, and from nothing after a restore.
+        read_base = 0
         loading_logged = False
         setup_logged = bool(self.rec.get("copied_at"))
         # Clocks for the quiet disk, leaving out time paused or asleep.
         quiet_since = logged_at = polled = time.monotonic()
         io_seen = None
+        overdue = False
         while True:
             self.check()
             now = time.monotonic()
@@ -1978,8 +2009,14 @@ class Setup:
                 quiet_since += now - polled
                 logged_at += now - polled
             polled = now
-            if time.time() - started > INSTALL_LIMIT:
-                self.save_screen(domain, f"Windows hadn't finished installing after {INSTALL_LIMIT // 60} minutes")
+            spent = time.time() - started
+            if spent > INSTALL_LIMIT and io_seen and spent <= INSTALL_BUSY_LIMIT:
+                if not overdue:
+                    overdue = True
+                    self.save_screen(domain, f"Windows hadn't finished installing after {INSTALL_LIMIT // 60} minutes, "
+                                             "but is still busy; giving it longer")
+            elif spent > INSTALL_LIMIT:
+                self.save_screen(domain, f"Windows hadn't finished installing after {int(spent) // 60} minutes")
                 raise Problem("failed", "Windows didn't finish installing. Try again, and if it happens twice, restart the PC first.")
             st = virsh.state(domain)
             if st == "shut off":
@@ -2015,23 +2052,32 @@ class Setup:
             tries = self.rec.get("boot_tries", 1)
             waited = time.time() - self.rec.get("booted_at", started)
             if used < BOOT_WRITTEN and waited > boot_wait:
-                read = virsh.read_bytes(domain, "sda") or 0
-                if read >= BOOT_READ and waited <= 3 * boot_wait:
+                total = virsh.read_bytes(domain, "sda") or 0
+                read = total - read_base if total >= read_base else total
+                if read >= BOOT_READ and not self.rec.get("setup_loaded"):
+                    # Kept in the record: a Windows saved as the PC shut down
+                    # comes back with its counts at nothing.
+                    self.save(setup_loaded=True)
+                loaded = bool(self.rec.get("setup_loaded"))
+                if loaded and waited <= 3 * boot_wait:
                     if not loading_logged:
                         loading_logged = True
                         log(f"Windows Setup is loading ({size_text(read)} read from the installer, "
                             f"{size_text(used)} written); giving it longer")
                     time.sleep(15)
                     continue
-                log(f"after {int(waited)} s Windows Setup had written {size_text(used)} and read "
-                    f"{size_text(read)} from the installer")
+                self.save_screen(domain, f"after {int(waited)} s Windows Setup had written {size_text(used)} and read "
+                                         f"{size_text(read)} from the installer")
+                if loaded and tries >= LOADED_TRIES:
+                    self.setup_stuck()
                 if tries >= BOOT_TRIES:
                     raise Problem("failed", "Windows Setup didn't start. Try again, and if it happens twice, restart the PC first.")
                 log("Windows Setup hasn't started; starting the virtual PC again")
                 loading_logged = False
+                read_base = total
                 virsh.run("reset", domain)
                 self.press_to_boot(domain)
-                self.save(boot_tries=tries + 1, booted_at=int(time.time()))
+                self.save(boot_tries=tries + 1, booted_at=int(time.time()), setup_loaded=None)
                 continue
             # The disk shows the copying; after it, Windows spends ten minutes
             # or so on its first start writing little, so the bar keeps
@@ -2047,6 +2093,24 @@ class Setup:
             time.sleep(15)
         self.set_stage("install", "done", 100)
         self.stage_done("install")
+
+    def setup_stuck(self):
+        """Windows Setup loaded and stopped with nothing written, more than
+        once. A drivers disc that isn't the one we publish is worth one more
+        go with a fresh one: Setup sees no disk without its driver. Anything
+        else would only stop again, so setup says so, with the virtual PC
+        cleared away for Try again to start from the installer."""
+        own = bool(self.rec.get("iso"))
+        if not self.rec.get("drivers_checked"):
+            self.save(drivers_checked=True)
+            mirror = _virtio_mirror()
+            if mirror and os.path.exists(VIRTIO) and _sha256(VIRTIO, self.check) != mirror["sha256"]:
+                log("the drivers disc isn't the one from dl.wildos.io; getting it again")
+                self.purge("install")
+                _remove(VIRTIO)
+                raise Redo("install", "Windows Setup stopped before installing, with a different drivers disc")
+        self.purge("install")
+        raise Problem("failed", SETUP_STUCK_OWN if own else SETUP_STUCK, retry=False)
 
     @staticmethod
     def save_screen(domain, why):
@@ -2868,6 +2932,11 @@ $d = 'C:\ProgramData\WildOS\odt'
 $p = Start-Process "$d\setup.exe" -ArgumentList '/configure', "$d\office.xml" -WorkingDirectory $d -PassThru
 "pid=$($p.Id)"
 """
+
+
+def memory_available():
+    found = re.search(r"^MemAvailable:\s*(\d+)", _read("/proc/meminfo"), re.M)
+    return int(found.group(1)) * 1024 if found else 0
 
 
 def about_pc():

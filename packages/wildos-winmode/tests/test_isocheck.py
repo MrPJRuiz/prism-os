@@ -59,11 +59,13 @@ def file_entry(length, extents):
     return fe
 
 
-def udf_image(path, wim_name="install.wim", wim_bytes=b"", cut=None):
+def udf_image(path, wim_name="install.wim", wim_bytes=b"", cut=None, extra=None):
     """A minimal UDF disc the way Windows ISOs are laid out: anchor at 256,
     one partition, the file set, then sources/<wim_name> in two extents."""
     blocks = {}
     root_dir = fid("", 1, parent=True) + fid("sources", 3, directory=True) + fid("setup.exe", 9)
+    if extra:
+        root_dir += fid(extra, 5)
     sources_dir = fid("", 1, parent=True) + fid("boot.wim", 9) + fid(wim_name, 5)
     fsd = tagged(256)
     struct.pack_into("<II", fsd, 400, SECTOR, 1)
@@ -144,6 +146,11 @@ class IsoCheck(unittest.TestCase):
         self.assertEqual(self.verdict(wim_bytes=wim(enterprise)), isocheck.NO_PRO)
         self.assertEqual(isocheck.NO_PRO, "This file doesn't include Windows 11 Pro.")
 
+    def test_a_copy_with_its_own_setup_answers(self):
+        # Tiny11: Windows Setup would take its answers instead of ours.
+        self.assertEqual(self.verdict(wim_bytes=wim(CONSUMER), extra="AutoUnattend.xml"), isocheck.CHANGED)
+        self.assertTrue(self.verdict(wim_bytes=wim(CONSUMER), extra="autorun.inf")["ok"])
+
     def test_arm(self):
         self.assertEqual(self.verdict(wim_bytes=wim(edition(1, "Windows 11 Pro", "Professional", arch=12))), isocheck.ARM)
 
@@ -184,7 +191,7 @@ class IsoCheck(unittest.TestCase):
 
     def test_every_sentence_is_one_plain_sentence(self):
         for name in ("GONE", "CANT_OPEN", "NOT_WINDOWS", "INCOMPLETE", "UNREADABLE", "TOO_SMALL", "OLDER",
-                     "WINDOWS_10", "SERVER", "ARM", "NOT_X64", "NO_PRO"):
+                     "WINDOWS_10", "SERVER", "ARM", "NOT_X64", "NO_PRO", "CHANGED"):
             text = getattr(isocheck, name)
             self.assertTrue(text.endswith("."), name)
             self.assertNotIn(chr(0x2014), text)

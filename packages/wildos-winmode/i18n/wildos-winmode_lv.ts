@@ -1569,7 +1569,23 @@
         </message>
         <message>
             <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
-            <translation type="unfinished" />
+            <translation>Windows apstājās instalēšanas vidū. Mēģiniet vēlreiz, un, ja tas atkārtojas, nosūtiet to ar Ziņot par problēmu, lai mēs to varētu izlabot.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Windows iestatīšana tika ielādēta, bet apstājās, pirms kaut kas tika instalēts. Nosūtiet to ar Ziņot par problēmu, kas pievieno attēlu ar vietu, kur Windows apstājās.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Windows iestatīšana tika ielādēta no jūsu faila, bet apstājās, pirms kaut kas tika instalēts. Sāciet no sākuma un ļaujiet Windows režīmam lejupielādēt Windows 11 no Microsoft.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>Šī datora procesors nevar darbināt pašreizējās Windows 11 versijas, tāpēc Windows režīms tajā nedarbosies.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>Šis fails ir mainīta Windows 11 kopija ar savām iestatīšanas atbildēm, kas neļauj Windows režīmam to iestatīt. Izmantojiet Microsoft oriģinālu.</translation>
         </message>
     </context>
 </TS>

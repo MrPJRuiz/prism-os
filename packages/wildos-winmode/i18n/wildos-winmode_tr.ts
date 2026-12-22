@@ -1569,7 +1569,23 @@
         </message>
         <message>
             <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
-            <translation type="unfinished" />
+            <translation>Windows yüklenirken yarıda durdu. Yeniden deneyin, yine olursa düzeltebilmemiz için bunu Sorun bildir ile gönderin.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Windows Kurulumu yüklendi, ardından hiçbir şey kurmadan durdu. Bunu Sorun bildir ile gönderin; Windows'un durduğu yerin bir resmini ekler.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Windows Kurulumu dosyanızdan yüklendi, ardından hiçbir şey kurmadan durdu. Baştan başlayın ve Windows modunun Windows 11'i Microsoft'tan indirmesine izin verin.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>Bu bilgisayarın işlemcisi Windows 11'in güncel sürümlerini çalıştıramaz, bu yüzden Windows modu bu bilgisayarda çalışmaz.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>Bu dosya, Windows 11'in kendi kurulum yanıtlarını içeren değiştirilmiş bir kopyası ve bu yanıtlar Windows modunun onu kurmasını engelliyor. Microsoft'un özgün dosyasını kullanın.</translation>
         </message>
     </context>
 </TS>

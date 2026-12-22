@@ -1569,7 +1569,23 @@
         </message>
         <message>
             <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
-            <translation type="unfinished" />
+            <translation>Windows가 설치 도중에 멈췄습니다. 다시 시도하고, 또 발생하면 문제 보고로 보내 주세요. 바로잡겠습니다.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Windows 설치 프로그램이 로드된 다음 아무것도 설치하지 않은 채 멈췄습니다. 문제 보고로 보내 주세요. Windows가 멈춘 화면 사진이 함께 추가됩니다.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Windows 설치 프로그램이 사용자의 파일에서 로드된 다음 아무것도 설치하지 않은 채 멈췄습니다. 처음부터 다시 시작하고 Windows 모드가 Microsoft에서 Windows 11을 다운로드하도록 하세요.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>이 PC의 프로세서는 현재 버전의 Windows 11을 실행할 수 없으므로 Windows 모드가 작동하지 않습니다.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>이 파일은 자체 설치 응답이 들어 있는 변경된 Windows 11 사본이라 Windows 모드가 설정할 수 없습니다. Microsoft의 원본을 사용하세요.</translation>
         </message>
     </context>
 </TS>

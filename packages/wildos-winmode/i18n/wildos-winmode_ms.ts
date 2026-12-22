@@ -1569,7 +1569,23 @@
         </message>
         <message>
             <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
-            <translation type="unfinished" />
+            <translation>Windows berhenti separuh jalan semasa memasang. Cuba lagi, dan jika ia berlaku lagi, hantarkannya melalui Laporkan masalah supaya kami boleh membetulkannya.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Persediaan Windows telah dimuatkan, kemudian berhenti sebelum memasang apa-apa. Hantarkannya melalui Laporkan masalah, yang menambah gambar tempat Windows berhenti.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Persediaan Windows telah dimuatkan daripada fail anda, kemudian berhenti sebelum memasang apa-apa. Mula semula dan biarkan Mod Windows memuat turun Windows 11 daripada Microsoft.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>Pemproses PC ini tidak dapat menjalankan versi semasa Windows 11, jadi Mod Windows tidak akan berfungsi padanya.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>Fail ini ialah salinan Windows 11 yang diubah dengan jawapan persediaannya sendiri, yang menghalang Mod Windows daripada menyediakannya. Gunakan yang asal daripada Microsoft.</translation>
         </message>
     </context>
 </TS>

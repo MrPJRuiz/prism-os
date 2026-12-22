@@ -1569,7 +1569,23 @@
         </message>
         <message>
             <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
-            <translation type="unfinished" />
+            <translation>System Windows zatrzymał się w trakcie instalacji. Spróbuj ponownie, a jeśli to się powtórzy, wyślij to za pomocą opcji Zgłoś problem, abyśmy mogli to naprawić.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Konfiguracja systemu Windows została wczytana, a potem zatrzymała się, zanim cokolwiek zainstalowała. Wyślij to za pomocą opcji Zgłoś problem, która dołącza obraz miejsca, w którym zatrzymał się system Windows.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Konfiguracja systemu Windows została wczytana z Twojego pliku, a potem zatrzymała się, zanim cokolwiek zainstalowała. Zacznij od początku i pozwól, by tryb Windows pobrał system Windows 11 od firmy Microsoft.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>Procesor tego komputera nie obsługuje bieżących wersji systemu Windows 11, więc tryb Windows nie będzie na nim działać.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>Ten plik to zmieniona kopia systemu Windows 11 z własnymi odpowiedziami instalatora, które uniemożliwiają trybowi Windows jej skonfigurowanie. Użyj oryginału od firmy Microsoft.</translation>
         </message>
     </context>
 </TS>

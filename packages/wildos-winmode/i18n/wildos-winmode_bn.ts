@@ -1569,7 +1569,23 @@
         </message>
         <message>
             <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
-            <translation type="unfinished" />
+            <translation>ইনস্টলের মাঝপথে Windows থেমে গেছে। আবার চেষ্টা করুন, আর আবারও এমন হলে ‘একটি সমস্যা জানান’ দিয়ে এটি পাঠান, যাতে আমরা ঠিক করতে পারি।</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Windows Setup লোড হয়েছিল, তারপর কিছু ইনস্টল করার আগেই থেমে গেছে। ‘একটি সমস্যা জানান’ দিয়ে এটি পাঠান, এতে Windows কোথায় থেমেছে তার ছবি যোগ হয়।</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>আপনার ফাইল থেকে Windows Setup লোড হয়েছিল, তারপর কিছু ইনস্টল করার আগেই থেমে গেছে। প্রথম থেকে শুরু করুন এবং Windows মোডকে Microsoft থেকে Windows 11 ডাউনলোড করতে দিন।</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>এই পিসির প্রসেসর Windows 11-এর বর্তমান সংস্করণ চালাতে পারে না, তাই এতে Windows মোড কাজ করবে না।</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>এই ফাইলটি Windows 11-এর একটি পরিবর্তিত কপি, যাতে নিজস্ব সেটআপ উত্তর আছে এবং তা Windows মোডকে এটি সেট আপ করতে বাধা দেয়। Microsoft-এর আসল কপি ব্যবহার করুন।</translation>
         </message>
     </context>
 </TS>

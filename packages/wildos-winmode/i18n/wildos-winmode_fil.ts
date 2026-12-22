@@ -1569,7 +1569,23 @@
         </message>
         <message>
             <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
-            <translation type="unfinished" />
+            <translation>Huminto ang Windows sa gitna ng pag-install. Subukan ulit, at kung mangyari ulit ito, ipadala ito gamit ang Mag-ulat ng problema para maayos namin.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Na-load ang Windows Setup, pero huminto bago ito makapag-install ng kahit ano. Ipadala ito gamit ang Mag-ulat ng problema, na nagdaragdag ng larawan kung saan huminto ang Windows.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Na-load ang Windows Setup mula sa file mo, pero huminto bago ito makapag-install ng kahit ano. Magsimula ulit at hayaan ang Windows mode na i-download ang Windows 11 mula sa Microsoft.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>Hindi kayang patakbuhin ng processor ng PC na ito ang mga kasalukuyang bersyon ng Windows 11, kaya hindi gagana rito ang Windows mode.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>Binagong kopya ng Windows 11 ang file na ito na may sarili nitong mga sagot sa setup, na pumipigil sa Windows mode na i-set up ito. Gamitin ang orihinal mula sa Microsoft.</translation>
         </message>
     </context>
 </TS>

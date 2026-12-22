@@ -1569,7 +1569,23 @@
         </message>
         <message>
             <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
-            <translation type="unfinished" />
+            <translation>Windows 在安裝途中停止。請再試一次，如果再次發生，請透過「回報問題」傳送給我們，讓我們修正。</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Windows 安裝程式已載入，但在安裝任何內容之前就停止了。請透過「回報問題」傳送給我們，其中會附上 Windows 停止時的畫面。</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Windows 安裝程式已從你的檔案載入，但在安裝任何內容之前就停止了。請重新開始，讓 Windows 模式改為從 Microsoft 下載 Windows 11。</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>這部電腦的處理器無法執行目前版本的 Windows 11，因此 Windows 模式無法在上面使用。</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>這個檔案是經過修改的 Windows 11 副本，內含自己的安裝回應，會妨礙 Windows 模式進行設定。請使用 Microsoft 的原版檔案。</translation>
         </message>
     </context>
 </TS>

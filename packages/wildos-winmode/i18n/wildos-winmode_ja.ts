@@ -1569,7 +1569,23 @@
         </message>
         <message>
             <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
-            <translation type="unfinished" />
+            <translation>Windows のインストールが途中で停止しました。もう一度お試しください。再び発生する場合は、[問題の報告] から送信してください。修正します。</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Windows セットアップは読み込まれましたが、何もインストールしないうちに停止しました。[問題の報告] から送信してください。Windows が停止した画面の画像が追加されます。</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Windows セットアップはお使いのファイルから読み込まれましたが、何もインストールしないうちに停止しました。最初からやり直して、Windows モードに Microsoft から Windows 11 をダウンロードさせてください。</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>この PC のプロセッサでは現在のバージョンの Windows 11 を実行できないため、Windows モードは動作しません。</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>このファイルは独自のセットアップ応答を含む、変更された Windows 11 のコピーです。そのため Windows モードで設定できません。Microsoft のオリジナルを使用してください。</translation>
         </message>
     </context>
 </TS>

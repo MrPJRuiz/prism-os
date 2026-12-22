@@ -1569,7 +1569,23 @@
         </message>
         <message>
             <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
-            <translation type="unfinished" />
+            <translation>इंस्टॉल होत असताना Windows मध्येच थांबले. पुन्हा प्रयत्न करा, आणि पुन्हा असे झाल्यास आम्ही ते दुरुस्त करू शकू म्हणून 'समस्येची तक्रार करा' मधून पाठवा.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Windows सेटअप लोड झाला, पण काहीही इंस्टॉल करण्याआधी थांबला. 'समस्येची तक्रार करा' मधून पाठवा, ज्यात Windows कुठे थांबले त्याचे चित्र जोडले जाते.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Windows सेटअप तुमच्या फाइलमधून लोड झाला, पण काहीही इंस्टॉल करण्याआधी थांबला. पुन्हा सुरुवातीपासून सुरू करा आणि Windows मोडला Microsoft कडून Windows 11 डाउनलोड करू द्या.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>या PC चा प्रोसेसर Windows 11 च्या सध्याच्या आवृत्त्या चालवू शकत नाही, त्यामुळे त्यावर Windows मोड चालणार नाही.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>ही फाइल स्वतःची सेटअप उत्तरे असलेली Windows 11 ची बदललेली प्रत आहे, आणि ती Windows मोडला सेटअप करू देत नाहीत. Microsoft ची मूळ फाइल वापरा.</translation>
         </message>
     </context>
 </TS>

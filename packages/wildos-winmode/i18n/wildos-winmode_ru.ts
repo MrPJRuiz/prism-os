@@ -1569,7 +1569,23 @@
         </message>
         <message>
             <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
-            <translation type="unfinished" />
+            <translation>Установка Windows прервалась на полпути. Повторите попытку, а если это случится снова, отправьте это через «Сообщить о проблеме», чтобы мы всё исправили.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Программа установки Windows загрузилась, но остановилась, ничего не установив. Отправьте это через «Сообщить о проблеме»: к сообщению добавится снимок того места, где остановилась Windows.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Программа установки Windows загрузилась из вашего файла, но остановилась, ничего не установив. Начните сначала и позвольте режиму Windows скачать Windows 11 с сайта Microsoft.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>Процессор этого компьютера не поддерживает текущие версии Windows 11, поэтому режим Windows на нём работать не будет.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>Этот файл является изменённой копией Windows 11 с собственными ответами для установки, которые мешают режиму Windows её настроить. Используйте оригинал от Microsoft.</translation>
         </message>
     </context>
 </TS>

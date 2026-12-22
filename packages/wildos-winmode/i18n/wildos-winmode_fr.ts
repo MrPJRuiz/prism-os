@@ -1569,7 +1569,23 @@
         </message>
         <message>
             <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
-            <translation type="unfinished" />
+            <translation>Windows s'est arrêté en cours d'installation. Réessayez, et si cela se reproduit, envoyez-le avec Signaler un problème pour que nous puissions corriger cela.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Le programme d'installation de Windows s'est chargé, puis s'est arrêté avant d'installer quoi que ce soit. Envoyez-le avec Signaler un problème, qui ajoute une image de l'endroit où Windows s'est arrêté.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Le programme d'installation de Windows s'est chargé depuis votre fichier, puis s'est arrêté avant d'installer quoi que ce soit. Recommencez et laissez le mode Windows télécharger Windows 11 auprès de Microsoft.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>Le processeur de ce PC ne peut pas exécuter les versions actuelles de Windows 11, le mode Windows n'y fonctionnera donc pas.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>Ce fichier est une copie modifiée de Windows 11 avec ses propres réponses d'installation, qui empêchent le mode Windows de la configurer. Utilisez l'original de Microsoft.</translation>
         </message>
     </context>
 </TS>

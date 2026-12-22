@@ -1569,7 +1569,23 @@
         </message>
         <message>
             <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
-            <translation type="unfinished" />
+            <translation>Windows se během instalace zastavily. Zkuste to znovu, a pokud se to zopakuje, pošlete to pomocí Nahlásit problém, abychom to mohli napravit.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Instalační program Windows se načetl, ale zastavil se dřív, než cokoli nainstaloval. Pošlete to pomocí Nahlásit problém, které přidá obrázek místa, kde se Windows zastavily.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Instalační program Windows se načetl z vašeho souboru, ale zastavil se dřív, než cokoli nainstaloval. Začněte znovu a nechte režim Windows stáhnout Windows 11 od Microsoftu.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>Procesor tohoto počítače neumí spustit současné verze Windows 11, takže na něm režim Windows nebude fungovat.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>Tento soubor je upravená kopie Windows 11 s vlastními odpověďmi pro instalaci, které režimu Windows brání v nastavení. Použijte originál od Microsoftu.</translation>
         </message>
     </context>
 </TS>

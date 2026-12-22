@@ -1569,7 +1569,23 @@
         </message>
         <message>
             <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
-            <translation type="unfinished" />
+            <translation>Windows se detuvo a mitad de la instalación. Inténtalo de nuevo y, si vuelve a ocurrir, envíalo con Informar de un problema para que lo solucionemos.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>El programa de instalación de Windows se cargó y se detuvo antes de instalar nada. Envíalo con Informar de un problema, que añade una imagen de dónde se detuvo Windows.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>El programa de instalación de Windows se cargó desde tu archivo y se detuvo antes de instalar nada. Empieza de nuevo y deja que el modo Windows descargue Windows 11 de Microsoft.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>El procesador de este PC no puede ejecutar las versiones actuales de Windows 11, así que el modo Windows no funcionará en él.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>Este archivo es una copia modificada de Windows 11 con sus propias respuestas de instalación, que impiden que el modo Windows la configure. Usa el original de Microsoft.</translation>
         </message>
     </context>
 </TS>

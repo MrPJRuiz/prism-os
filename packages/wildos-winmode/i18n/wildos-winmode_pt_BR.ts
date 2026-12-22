@@ -1569,7 +1569,23 @@
         </message>
         <message>
             <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
-            <translation type="unfinished" />
+            <translation>O Windows parou no meio da instalação. Tente novamente e, se acontecer de novo, envie pelo Relatar um problema para podermos corrigir.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>A Instalação do Windows foi carregada e parou antes de instalar qualquer coisa. Envie pelo Relatar um problema, que inclui uma imagem de onde o Windows parou.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>A Instalação do Windows foi carregada do seu arquivo e parou antes de instalar qualquer coisa. Recomece e deixe o modo Windows baixar o Windows 11 da Microsoft.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>O processador deste PC não consegue executar as versões atuais do Windows 11, então o modo Windows não vai funcionar nele.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>Este arquivo é uma cópia modificada do Windows 11 com respostas de instalação próprias, que impedem o modo Windows de configurá-la. Use o original da Microsoft.</translation>
         </message>
     </context>
 </TS>

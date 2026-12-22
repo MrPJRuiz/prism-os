@@ -1569,7 +1569,23 @@
         </message>
         <message>
             <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
-            <translation type="unfinished" />
+            <translation>Windows đã dừng giữa chừng khi đang cài đặt. Hãy thử lại, và nếu vẫn xảy ra, hãy gửi qua Báo cáo sự cố để chúng tôi khắc phục.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Trình thiết lập Windows đã tải, rồi dừng trước khi cài đặt bất cứ thứ gì. Hãy gửi qua Báo cáo sự cố, tính năng này thêm hình ảnh chỗ Windows đã dừng.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Trình thiết lập Windows đã tải từ tệp của bạn, rồi dừng trước khi cài đặt bất cứ thứ gì. Hãy bắt đầu lại và để Chế độ Windows tải Windows 11 từ Microsoft.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>Bộ xử lý của PC này không chạy được các phiên bản Windows 11 hiện tại, nên Chế độ Windows sẽ không hoạt động trên PC này.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>Tệp này là bản sao Windows 11 đã bị sửa đổi, có câu trả lời thiết lập riêng khiến Chế độ Windows không thể thiết lập. Hãy dùng bản gốc từ Microsoft.</translation>
         </message>
     </context>
 </TS>

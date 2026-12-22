@@ -1569,7 +1569,23 @@
         </message>
         <message>
             <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
-            <translation type="unfinished" />
+            <translation>Windows is halverwege het installeren gestopt. Probeer het opnieuw, en als het weer gebeurt, stuur het dan in met Probleem melden, zodat we het kunnen oplossen.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Windows Setup is geladen en daarna gestopt voordat er iets was geïnstalleerd. Stuur het in met Probleem melden, dat een afbeelding toevoegt van waar Windows is gestopt.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Windows Setup is geladen vanuit je bestand en daarna gestopt voordat er iets was geïnstalleerd. Begin opnieuw en laat Windows-modus Windows 11 bij Microsoft downloaden.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>De processor van deze pc kan de huidige versies van Windows 11 niet uitvoeren, dus Windows-modus werkt er niet op.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>Dit bestand is een aangepaste kopie van Windows 11 met eigen installatieantwoorden, waardoor Windows-modus het niet kan instellen. Gebruik het origineel van Microsoft.</translation>
         </message>
     </context>
 </TS>

@@ -1,3 +1,25 @@
+wildos-winmode (0.3.73) trixie; urgency=medium
+
+  * Windows mode setup no longer goes round and round at 25% (#426). When
+    Windows Setup loads and then stops with nothing written to its disk,
+    setup starts it once more and then says so, instead of repeating for
+    hours. Every such stop now saves a picture of the Windows screen for
+    Report a problem, which only later stops did.
+  * A drivers disc that differs from the published one is fetched again
+    after such a stop, once: without its driver Windows Setup sees no disk.
+  * A Windows 11 file with setup answers of its own, such as Tiny11, is
+    turned down with the reason: Windows Setup would use its answers in
+    place of ours and wait on a screen nobody sees.
+  * Processors without SSE4.2 and POPCNT, which Windows 11 24H2 and later
+    can't start on, are told so before anything downloads.
+  * An install still busy after two hours carries on, for up to four,
+    rather than being called failed (#395).
+  * A missed "Press any key" after a restart is no longer taken for Windows
+    Setup loading, nor a restored Windows Setup for a missed key. The setup
+    log also says how much memory Windows gets and how much was free.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 10:30:00 +0000
+
 wildos-winmode (0.3.72) trixie; urgency=medium
 
   * Windows mode tells game mode whether any Windows apps are open, so

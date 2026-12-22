@@ -1569,7 +1569,23 @@
         </message>
         <message>
             <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
-            <translation type="unfinished" />
+            <translation>Windows stoppede halvvejs under installationen. Prøv igen, og hvis det sker igen, så send det med Rapportér et problem, så vi kan rette det.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Windows Setup blev indlæst, men stoppede, før noget blev installeret. Send det med Rapportér et problem, som tilføjer et billede af, hvor Windows stoppede.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Windows Setup blev indlæst fra din fil, men stoppede, før noget blev installeret. Start forfra, og lad Windows-tilstand hente Windows 11 fra Microsoft i stedet.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>Denne pc's processor kan ikke køre de nuværende versioner af Windows 11, så Windows-tilstand kommer ikke til at virke på den.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>Denne fil er en ændret kopi af Windows 11 med sine egne installationssvar, som forhindrer Windows-tilstand i at konfigurere den. Brug originalen fra Microsoft.</translation>
         </message>
     </context>
 </TS>
