@@ -1,6 +1,40 @@
 {
   "builds": [
     {
+      "build": 1683,
+      "date": "2026-12-22T01:14:00Z",
+      "source": "eb40cd3087343cda6359553105f45d9aaa740ad2",
+      "items": [
+        {
+          "category": "new",
+          "text": "Refraction RC5.3 development build. First Light plays before the start-up chooser. Set the countdown in Settings → System → Start-up disk."
+        },
+        {
+          "category": "improved",
+          "text": "Choose a supported performance profile, preview files more quickly and check for NVIDIA driver updates from Settings."
+        },
+        {
+          "category": "fixed",
+          "text": "The start-up manager now follows the saved menu mode and prompts for a password when a protected second system starts automatically."
+        },
+        {
+          "category": "fixed",
+          "text": "The sign-in manager retries a missed display switch that could leave the screen black for 30 seconds after sign-in."
+        }
+      ]
+    },
+    {
+      "build": 1682,
+      "date": "2026-12-22T00:06:00Z",
+      "source": "b62812fa3332db3c0c497bb822f35f7aea3fbcfa",
+      "items": [
+        {
+          "category": "improved",
+          "text": "Refraction RC5.2.1 previews an offline upgrade from RC5.1 with a separate copy of your system and home for rollback. Keep an independent backup before testing."
+        }
+      ]
+    },
+    {
       "build": 1681,
       "date": "2026-12-21T23:15:36Z",
       "source": "5f1e300162e288696062300984f5c8b2c3b16516",

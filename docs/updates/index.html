@@ -37,9 +37,24 @@ summary{cursor:pointer;font-weight:600}
 #whats-new li::marker{color:#daff32}
 footer{flex-wrap:wrap;color:#b6c7df}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.hero{padding-top:53vw;background:linear-gradient(0deg,#08172e 0%,#08172e 52%,transparent 74%),url(prism/preview/5f1e3001/desktop.webp) top right/100% auto no-repeat,#08172e}header a:last-child{font-size:14px}}
+
+/* sysVoid Refraction */
+body{background:linear-gradient(150deg,#e8f3ff,#f8fbff 760px);color:#0a1941}
+a,small,#whats-new li::marker,#whats-new h3{color:#114bc8}
+a:hover{color:#5326bc}
+.brand{color:#0a1941}
+section,article,#whats-new details{border-color:#d3e2f7}
+article,#whats-new details{background:#fff;box-shadow:0 8px 24px #1b4e8209}
+p,code,.hero p,#whats-new time,footer{color:#314766}
+.hero{background:linear-gradient(90deg,#d8eeff 25%,#d8eeffbc 39%,transparent 62%),url(https://www.sysvoid.com/wp-content/uploads/2026/12/day.png) right center/100% auto no-repeat #cee6ff;padding:clamp(24px,4vw,46px) 51% clamp(24px,4vw,46px) 4%;min-height:min(36vw,446px)}
+.hero a{display:inline-block;margin:6px 3px 0 0}
+h1{font-style:italic}
+h1:after{content:"";display:block;width:55%;height:3px;background:linear-gradient(90deg,#1754ed,#53dafa,#ab79ff,transparent);margin-top:14px}
+.button{color:white;background:#124ae3}.button:hover{color:white;background:#123599}
+@media(max-width:850px){.hero{background:url(https://www.sysvoid.com/wp-content/uploads/2026/12/day.png) right bottom/150% auto no-repeat #cee6ff;padding:26px 18px 58vw}.brand{font-size:17px}}
 </style>
 <header><a class="brand" href="https://www.sysvoid.com/prism-os/">
-<svg width="30" height="36" viewBox="0 0 30 36" aria-hidden="true" fill="white"><path d="M2 6L12 1 28 9 20 13ZM2 7L9 10V31L2 35ZM10 19L28 10V17L10 26Z"/><path fill="#daff32" d="M15 29H27V32H15Z"/></svg>Prism OS</a>
+<svg width="38" height="38" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 66" role="img" aria-label="sysVoid"><defs><linearGradient id="glow2" x1="0" y1="0" x2="1" y2=".65"><stop stop-color="#00cef4"/><stop offset=".48" stop-color="#1462ff"/><stop offset="1" stop-color="#7943f5"/></linearGradient></defs><path fill="url(#glow2)" d="M1 44 12 14Q16 6 32 0Q48 6 52 14L63 44 49 59 32 65 15 59Z"/><path fill="#8ee7ff" d="M1 44 12 14Q16 6 32 0L16 17Z"/><path fill="#3346bf" d="M32 0 52 14 63 44 45 18Z"/><path fill="#09163b" d="M8 40Q16 16 32 14Q48 16 56 40L46 54 32 60 18 54Z"/><g transform="translate(5 8) scale(.84)"><path fill="white" d="M18 23l5-4 15 13-15 13-5-4 11-9Z"/><path class="cursor" fill="#c7ff29" d="M36 43h14v5H36z"/></g></svg>Prism OS</a>
 <a href="https://www.sysvoid.com/">sysVoid ↗</a></header>
 <main>
 <section class="hero">
@@ -68,6 +83,7 @@ footer{flex-wrap:wrap;color:#b6c7df}
 <small>RELEASE HISTORY</small>
 <h2>What’s new in Prism OS</h2>
 <p>Builds appear here as development progresses. The downloadable ISO and each update channel can be on different builds. Check Settings → Updates → What’s new for the build on your PC.</p>
+<p><strong>In development · RC5.3</strong> · <a href="https://sysvoid.com/guide/prism-os/#startup">Set up the start-up manager</a> · <a href="https://github.com/MrPJRuiz/prism-os/tree/main">Browse source</a></p>
 <!-- prism-builds -->
 </section>
 <section id="channels">

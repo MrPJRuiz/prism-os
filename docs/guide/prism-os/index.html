@@ -55,16 +55,38 @@ nav small{display:none}nav a{background:#1b2032;font-size:.8rem;padding:5px 9px}
 .hero{background:linear-gradient(0deg,#12162afa 8%,#12162ac9 45%,transparent 83%),url(https://sysvoid.com/updates/prism/preview/5f1e3001/desktop.webp) 78% top/cover;padding-top:138px}
 header a{font-size:.8rem}td{font-size:.91rem}
 }
+
+/* sysVoid Refraction */
+html{color-scheme:light;background:linear-gradient(150deg,#eaf4ff,#fff 820px,#f5f9ff)}
+body{color:#304360}
+header{background:#fffffffa;box-shadow:0 3px 18px #17309209;border-color:#d6e4fa}
+header a:first-child,h1,h2,h3,strong{color:#091942}
+a,small,li::marker,header a:last-child{color:#124acb}
+a:hover{color:#522cbf}
+nav a{color:#30456f;background:transparent}
+nav a[aria-current],nav a:hover{background:#e0edff;color:#0d43cc}
+.hero{background:linear-gradient(90deg,#e7f5ff 5%,#d9ebff 32%,transparent 63%),url('https://www.sysvoid.com/wp-content/uploads/2026/12/day.png') right center/100% auto no-repeat #cee6ff;border-color:#c1dcfa;padding:clamp(24px,3vw,36px)}
+.hero p{color:#152b57;max-width:47%;font-size:.94rem}
+.hero small{display:block;max-width:50%;color:#1646bf;letter-spacing:.08em}
+h1{font-size:clamp(2rem,4vw,3.3rem);font-weight:850;font-style:italic;line-height:1}
+h1:after{content:"";display:block;width:39%;height:3px;background:linear-gradient(95deg,#1850ea,#51d4ff,#a686ff,transparent);margin-top:18px}
+aside{background:#ebf4ff;border-color:#1764ed}
+kbd,code{background:#eaf1ff;color:#142d68;overflow-wrap:anywhere}
+section,td,th{border-color:#d3def3}
+figcaption,footer{color:#485a7b}
+:focus-visible{outline-color:#2256ce}
+@media(max-width:650px){.hero{background-position:right bottom;background-size:100% 100%,150% auto;padding:24px 20px 58vw;background-image:linear-gradient(180deg,#daecff 25%,transparent 59%),url('https://www.sysvoid.com/wp-content/uploads/2026/12/day.png')}.hero p,.hero small{max-width:100%}header svg{width:110px}nav a{background:#fff}}
 </style>
 </head>
 <body id="top">
 <header><div>
-<a href="https://www.sysvoid.com/prism-os/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="brand" x2="1" y2="1"><stop stop-color="#af65ff"/><stop offset=".55" stop-color="#437bff"/><stop offset="1" stop-color="#42eacf"/></linearGradient></defs><path d="M5 26 16 6l11 20Z" fill="none" stroke="url(#brand)" stroke-width="6" stroke-linejoin="round"/><path d="M6 26H26" stroke="#45e6df" stroke-width="5" stroke-linecap="round"/></svg>Prism OS</a>
+<a href="https://www.sysvoid.com/prism-os/"><svg width="132" height="30" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 315 66" role="img" aria-label="sysVoid"><defs><linearGradient id="glow2" x1="0" y1="0" x2="1" y2=".65"><stop stop-color="#00cef4"/><stop offset=".48" stop-color="#1462ff"/><stop offset="1" stop-color="#7943f5"/></linearGradient></defs><path fill="url(#glow2)" d="M1 44 12 14Q16 6 32 0Q48 6 52 14L63 44 49 59 32 65 15 59Z"/><path fill="#8ee7ff" d="M1 44 12 14Q16 6 32 0L16 17Z"/><path fill="#3346bf" d="M32 0 52 14 63 44 45 18Z"/><path fill="#09163b" d="M8 40Q16 16 32 14Q48 16 56 40L46 54 32 60 18 54Z"/><g transform="translate(5 8) scale(.84)"><path fill="white" d="M18 23l5-4 15 13-15 13-5-4 11-9Z"/><path class="cursor" fill="#c7ff29" d="M36 43h14v5H36z"/></g><g fill="#09163b" fill-rule="evenodd" transform="translate(80 10) skewX(-5) scale(.93)"><path transform="translate(0 0)" d="M33 10H9L1 18V29L7 35H23V40H1V49H26L33 42V31L27 25H11V19H27Z"/><path transform="translate(37 0)" d="M0 10H11L18 34L25 10H36L21 54L14 61H1V52H11L13 48Z"/><path transform="translate(77 0)" d="M33 10H9L1 18V29L7 35H23V40H1V49H26L33 42V31L27 25H11V19H27Z"/><path transform="translate(114 0)" d="M0 0H13L23 35L34 0H46L29 49H17Z"/><path transform="translate(164 0)" d="M0 18L8 10H29L37 18V41L29 49H8L0 41ZM11 22V37L14 40H23L26 37V22L23 19H14Z"/><path transform="translate(205 0)" d="M0 10H11V49H0ZM0 -4H11V5H0Z"/><path transform="translate(220 0)" d="M0 18L8 10H26V-2H37V49H8L0 41ZM11 22V37L14 40H26V19H14Z"/></g></svg></a>
 <a href="https://updates.sysvoid.com/#preview">Downloads &amp; updates ↗</a>
 </div></header>
 <main>
 <nav aria-label="Guide topics"><small>On this page</small>
 <a href="#install">Choose an ISO</a>
+<a href="#startup">Start-up manager</a>
 <a href="#start">First sign-in</a>
 <a href="#desktop">Desktop &amp; Task View</a>
 <a href="#shortcuts">Keyboard shortcuts</a>
@@ -89,6 +111,16 @@ header a{font-size:.8rem}td{font-size:.91rem}
 <li>Review the destination disk and encryption setting. <strong>Replace everything on this disk erases the selected disk.</strong> Check the summary before choosing Install.</li>
 <li>When installation finishes, remove the USB drive and restart.</li></ol>
 <figure><a href="https://sysvoid.com/updates/prism/preview/5f1e3001/installer.webp"><img src="https://sysvoid.com/updates/prism/preview/5f1e3001/installer.webp" width="1280" height="800" loading="lazy" style="height:auto" alt="Prism OS installer showing its license and installation steps"></a><figcaption>The installer shows each step before writing to disk.</figcaption></figure>
+</section>
+<section id="startup"><h2>Start-up manager</h2>
+<p><strong>RC5.3 development preview.</strong> Open <strong>Settings → System → Start-up disk</strong> to choose the default system and when the menu appears. The RC5.2 downloads predate these fixes.</p>
+<ul>
+<li>Turn on <strong>Use the start-up manager</strong>. Choose <strong>At every start</strong> to see the menu after the First Light animation. Set the wait to 3, 5, 10, 15 or 30 seconds.</li>
+<li>Choose <strong>Only when I hold Space</strong> to skip the menu on ordinary starts. Hold Space from power-on until the chooser appears. Turning the manager off disables this shortcut.</li>
+<li>Press an arrow key to stop the countdown and highlight a choice. Press <strong>Enter</strong> to start it once or <strong>Ctrl + Enter</strong> to make an installed system the default.</li>
+<li>Turn on <strong>Offer restore points there</strong> to list available recovery points. Press <strong>Esc</strong> to go back without starting one.</li>
+</ul>
+<p>Under <strong>Safety</strong>, you can require a password before starting another system, even when it is the default. The computer’s own firmware boot menu has separate security settings. Save your work before using either restart button.</p>
 </section>
 <section id="start"><h2>First sign-in</h2>
 <figure><img src="https://sysvoid.com/updates/prism/preview/5f1e3001/setup.webp" loading="lazy" alt="Region and language choices in RC5.2"><figcaption>Check the language and time zone before creating your local account.</figcaption></figure>
