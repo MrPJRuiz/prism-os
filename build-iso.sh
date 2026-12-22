@@ -91,13 +91,22 @@ if [ "${1:-}" = --fetch-rebuilds ] || [ -n "${WILDOS_REBUILDS_FROM:-}" ]; then
     if [ "${1:-}" = --fetch-rebuilds ]; then exit 0; fi
 fi
 
-docker run --rm --privileged \
+# Never --privileged: that hands the container this PC's own devices, screens
+# and disks included, and the right to restart it. Compiling needs nothing.
+# An image needs to mount things inside its own root filesystem, which is
+# what SYS_ADMIN is for; its /dev is still the container's own.
+rights=()
+if [ "${1:-}" != --packages ]; then
+    rights=(--cap-add SYS_ADMIN --security-opt apparmor=unconfined)
+fi
+docker run --rm ${rights[@]+"${rights[@]}"} \
     --memory "${WILDOS_BUILD_MEMORY:-10g}" --memory-swap "${WILDOS_BUILD_MEMORY:-10g}" \
     -e WILDOS_REVISION="${WILDOS_REVISION:-}" \
     -e WILDOS_PATCH_COUNTS="$patch_counts" \
     -e WILDOS_ONLY \
     -e WILDOS_PUBLISH \
     -e WILDOS_PACKAGES_FROM \
+    -e WILDOS_PACKAGES_CHANNEL \
     -e WILDOS_BUILD_SLOTS     -e WILDOS_UPDATES_KEY \
     -e WILDOS_CHECKOUT="$PWD" \
     -v "$PWD":/src:ro \

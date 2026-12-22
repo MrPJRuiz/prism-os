@@ -164,6 +164,8 @@ wildos_suffix() {
 # numbers (deb.wildos.io is pinned above everything). A source whose version
 # is published, every one of its packages, is taken from there and checked
 # against the repository's SHA-256 sums; anything not published is built.
+# WILDOS_PACKAGES_CHANNEL=beta takes them from beta, for an image made ready
+# before the day's build reaches stable.
 if [ -n "${WILDOS_PACKAGES_FROM:-}" ]; then
     log "Taking published Wild OS packages from $WILDOS_PACKAGES_FROM"
     # As tools/fetch-rebuilds.sh does: the builder has Python, not curl.
@@ -173,7 +175,7 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
     shutil.copyfileobj(r, f, 1 << 20)' "$1" "$2" || { echo "ERROR: could not download $1" >&2; exit 1; }
     }
     index="$WORK/published-Packages"
-    fetch "$WILDOS_PACKAGES_FROM/dists/stable/main/binary-amd64/Packages" "$index"
+    fetch "$WILDOS_PACKAGES_FROM/dists/${WILDOS_PACKAGES_CHANNEL:-stable}/main/binary-amd64/Packages" "$index"
     published_srcs=
     for pkg in "$WORK"/pkgsrc/*/; do
         [ -e "$pkg/NOT-READY" ] && continue

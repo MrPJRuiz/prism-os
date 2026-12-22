@@ -89,7 +89,7 @@ inc_mount() {
     mount --bind /dev "$r/dev"
     mount --bind /dev/pts "$r/dev/pts"
     mount -t proc proc "$r/proc"
-    mount -t sysfs sysfs "$r/sys"
+    mount -t sysfs -o ro sysfs "$r/sys"
 }
 
 inc_umount() {
