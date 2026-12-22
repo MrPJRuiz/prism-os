@@ -429,7 +429,11 @@ static void run(bool counting)
     if (counting && config.wait > 0) {
         ui.countdown = config.wait;
         draw();
-        ends = fmax(now(), sm_screen_ready_at(screen)) + config.wait;
+        double presented = now();
+        double ready = fmax(presented, sm_screen_ready_at(screen));
+        ends = ready + config.wait;
+        fprintf(stderr, "screen: selector presented at %.3f, countdown %ds, deadline %.3f\n",
+                presented, config.wait, ends);
     }
     int blocks = block_count();
     for (;;) {
@@ -439,6 +443,8 @@ static void run(bool counting)
             if (ui.countdown > config.wait)
                 ui.countdown = config.wait;
             if (ui.countdown <= 0) {
+                fprintf(stderr, "screen: timer expired at %.3f, taking default index %d\n",
+                        now(), ui.default_index);
                 const struct sm_target *t = &ui.targets[ui.default_index];
                 if (t->kind == K_PRISMOS)
                     return;
@@ -452,10 +458,16 @@ static void run(bool counting)
         }
         if (ui.countdown < 0 || ceil(previous) != ceil(ui.countdown))
             draw();
-        enum sm_key key = sm_keys_read(keys, ui.countdown >= 0 ? 100 : 1500, ch, sizeof ch);
+        /* Rendering time must not extend the final poll past the deadline. */
+        int timeout = 1500;
+        if (ui.countdown >= 0)
+            timeout = (int)fmin(100, fmax(0, ceil((ends - now()) * 1000)));
+        enum sm_key key = sm_keys_read(keys, timeout, ch, sizeof ch);
         if (key == SK_NONE) {
+            if (ui.countdown >= 0)
+                continue;
             int seen = block_count();
-            if (ui.countdown < 0 && seen != blocks) {
+            if (seen != blocks) {
                 blocks = seen;
                 find_targets();
             }
@@ -606,7 +618,6 @@ static int boot(void)
             start_other(target, false);
     } else if (strcmp(config.mode, "off")) {
         bool counting = how && !strcmp(how, "always");
-        fprintf(stderr, "screen: selector ready\n");
         run(counting);
     }
     fprintf(stderr, "screen: continuing Prism OS\n");

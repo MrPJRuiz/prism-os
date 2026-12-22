@@ -14,6 +14,7 @@ class Countdown(unittest.TestCase):
         code = r"""
 #include "sm.h"
 #include <assert.h>
+#include <stdio.h>
 #include <math.h>
 #include <stddef.h>
 static struct sm_config config;

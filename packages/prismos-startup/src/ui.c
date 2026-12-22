@@ -405,7 +405,8 @@ static void tiles_view(cairo_t *cr, const struct sm_ui *ui, double top)
     const struct sm_target *sel = &ui->targets[ui->selected];
     const struct sm_target *def = &ui->targets[ui->default_index];
     if (ui->starting) {
-        snprintf(title, sizeof title, tr("Starting %s"), sel->name);
+        snprintf(title, sizeof title, "%s", tr("Choose what to start"));
+        snprintf(sub, sizeof sub, tr("Starting %s"), sel->name);
     } else if (ui->countdown >= 0) {
         int left = (int)ceil(ui->countdown);
         snprintf(title, sizeof title, "%s", tr("Choose what to start"));
@@ -441,8 +442,10 @@ static void tiles_view(cairo_t *cr, const struct sm_ui *ui, double top)
              i == ui->selected && ui->focus == F_TILES, i == ui->default_index);
     }
 
-    if (ui->starting)
+    if (ui->starting) {
+        fitted(cr, sub, 16, 500, cx, ui->h - px(52), px(600), .95);
         return;
+    }
     if (shown < ui->count) {
         char position[32];
         snprintf(position, sizeof position, "%d / %d", ui->selected + 1, ui->count);

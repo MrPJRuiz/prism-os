@@ -1,3 +1,9 @@
+prismos-mail (0.2.55+prism1) trixie; urgency=medium
+
+  * Load the system SQLite runtime without a private search path.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 15:13:00 +0000
+
 prismos-mail (0.2.55) trixie; urgency=medium
 
   * Use the system SQLite runtime for Mail and Calendar.

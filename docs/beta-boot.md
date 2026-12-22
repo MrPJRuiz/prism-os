@@ -8,7 +8,20 @@ An unset GRUB mode now means every start. Older installations represented the Sp
 
 After choosing Prism OS the selector supplies a static public frame to Plymouth while the system starts. Password entry and restore details are never saved. Disk unlock remains available. The greeter receives no boot animation marker.
 
-Seven tests cover the Settings helper, command line, keyboard input and menu timing with a simulated clock. The development PC has the five-second timer, Prism OS as default, Windows 11 and recovery available. The installed boot image and generated GRUB configuration were inspected. A physical restart is still needed to measure this revision.
+Seven tests cover the Settings helper, command line, keyboard input and menu timing with a simulated clock.
+
+## Physical restart on December 22
+
+The Beta development PC ran Linux 7.4.0-prism-beta1 with prismos-startup 0.1.7, prismos-branding 0.1.274 and prismos-settings 0.1.301. The installed boot image matched the deployed selector, artwork and Plymouth script. GRUB used a hidden menu with zero timeout. Prism OS was the default, with Windows 11 and recovery available.
+
+| Event | Seconds since kernel start |
+| --- | ---: |
+| Selector presented at 1920 × 1080 | 4.756 |
+| Timer expired and selected Prism OS automatically | 9.756 |
+| Static selector frame ready for Plymouth | 9.907 |
+| Sign-in session started | 13.986 |
+
+The measured countdown was 5.000 seconds. The saved handoff frame matched the reference render byte for byte. The journal for boot `d583362e-6f46-4275-ab00-c7ca969ca97a` showed no opening animation or second chooser. These measurements exclude firmware and GRUB. No external video was recorded to check the monitor for transient flashes.
 
 ## Recovery and measured boot
 
