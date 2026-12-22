@@ -53,9 +53,18 @@ def pci_names(ids):
 
 def bound_driver(dev):
     try:
-        return (dev / 'driver').readlink().name
+        driver = (dev / 'driver').readlink().name
     except OSError:
         return ''
+    # DRM may point to the PCI transport instead of the virtio GPU child.
+    if driver == 'virtio-pci':
+        for child in dev.glob('virtio[0-9]*'):
+            try:
+                if (child / 'driver').readlink().name == 'virtio_gpu':
+                    return 'virtio_gpu'
+            except OSError:
+                continue
+    return driver
 
 
 def amd_models():

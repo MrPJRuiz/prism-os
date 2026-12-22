@@ -96,6 +96,14 @@ class Graphics(unittest.TestCase):
         self.node('card0-HDMI-A-1', d)
         self.assertEqual([g['driver'] for g in self.probe()['gpus']], ['virtio_gpu', 'udl'])
 
+    def test_drm_on_virtio_transport(self):
+        pci = self.gpu('a', '1af4', '1050', 'virtio-pci')
+        self.node('card0', pci)
+        child = pci / 'virtio4'
+        child.mkdir()
+        (child / 'driver').symlink_to('/drivers/virtio_gpu')
+        self.assertEqual([g['driver'] for g in self.probe()['gpus']], ['virtio_gpu'])
+
     def test_headless_and_unknown(self):
         self.assertEqual(self.probe()['gpus'], [])
         (self.root / 'ids').unlink()

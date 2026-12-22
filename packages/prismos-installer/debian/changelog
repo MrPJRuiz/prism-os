@@ -1,3 +1,9 @@
+prismos-installer (0.1.26) trixie; urgency=medium
+
+  * Show the GPU driver when DRM links to the virtio PCI transport.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 19:25:00 +0000
+
 prismos-installer (0.1.25) trixie; urgency=medium
 
   * Match the graphics payload to the installation channel.
