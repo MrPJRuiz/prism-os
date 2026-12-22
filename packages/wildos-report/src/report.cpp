@@ -209,11 +209,14 @@ QString fileLines(const QString &lines)
     return out;
 }
 
-// The log lines, then for a report about Windows mode its setup log, its
+// The log lines, how the network stands, then for a report about Windows mode its setup log, its
 // last launches and the end of its connection log, when it has them.
 QString logsText(const RawReport &raw)
 {
     QString text = raw.logs.join(QLatin1Char('\n'));
+    if (!raw.network.isEmpty()) {
+        text += QStringLiteral("\n\nThe network when this report was made:\n") + raw.network;
+    }
     if (!raw.setupLog.isEmpty()) {
         text += QStringLiteral("\n\nWindows mode setup log (/var/lib/wildos/winmode/setup.log):\n") + raw.setupLog;
     }

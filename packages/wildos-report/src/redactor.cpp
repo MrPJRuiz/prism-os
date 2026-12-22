@@ -336,6 +336,19 @@ QString Redactor::redact(const QString &text)
         claim(spans, taken, m.capturedStart(), m.capturedLength(), QStringLiteral("mac"), value, Addresses);
     }
 
+    // The kernel prints a refused packet's Ethernet header as bare bytes,
+    // both hardware addresses first: this computer's, then the router's.
+    static const QRegularExpression header(QStringLiteral("ll header: [0-9a-f]{8}: ((?:[0-9a-f]{2} ){5}[0-9a-f]{2}) ((?:[0-9a-f]{2} ){5}[0-9a-f]{2})(?![0-9a-f])"));
+    for (auto it = header.globalMatch(text); it.hasNext();) {
+        const auto m = it.next();
+        for (int n = 1; n <= 2; ++n) {
+            const QString value = m.captured(n).replace(QLatin1Char(' '), QLatin1Char(':'));
+            if (value != QLatin1String("ff:ff:ff:ff:ff:ff")) {
+                claim(spans, taken, m.capturedStart(n), m.capturedLength(n), QStringLiteral("mac"), value, Addresses);
+            }
+        }
+    }
+
     for (const QString &id : m_known.machineIds) {
         literal(text, spans, taken, id, QStringLiteral("id"), Serials, Qt::CaseInsensitive, true);
     }

@@ -9,8 +9,12 @@ wildos-settings (0.1.294) trixie; urgency=medium
   * Settings > Printers and scanners says which folder a PDF printer
     (cups-pdf) saves to, read from its configuration, with a button that
     opens it (discussion #417).
+  * Wi-Fi gives its IP address back to the network when it disconnects, so
+    using a new private address every time no longer leaves a router
+    without any to lend (#386).
+  * The firewall counts what it drops, for Report a problem.
 
- -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 12:30:00 +0000
+ -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 10:30:00 +0000
 
 wildos-settings (0.1.293) trixie; urgency=medium
 

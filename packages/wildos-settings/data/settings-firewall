@@ -418,6 +418,8 @@ def ruleset(cfg, level, nets, session, extras):
     # than a few a minute.
     body.append("meta pkttype host ct state new meta l4proto { tcp, udp } "
                 'limit rate 12/minute burst 20 packets log prefix "wildos-blocked" group %d' % LOG_GROUP)
+    # What the policy is about to drop, counted for Report a problem.
+    body.append("counter")
     return ("table inet {t}\ndelete table inet {t}\ntable inet {t} {{\n"
             "    chain input {{\n"
             "        type filter hook input priority filter; policy drop;\n"

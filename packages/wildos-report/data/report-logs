@@ -1,9 +1,9 @@
 #!/bin/sh
 # Reads what Report a problem needs from the system journal, which only
 # administrators can read: the log for a time window, the crash records and
-# this boot's whole log, plus the PC's serial numbers so the app can remove
-# them. Runs through pkexec (org.wildos.report.read-logs), or as root from
-# start-up recovery.
+# this boot's whole log, how the network stands now, plus the PC's serial
+# numbers so the app can remove them. Runs through pkexec
+# (org.wildos.report.read-logs), or as root from start-up recovery.
 #
 #   report-logs collect SINCE UNTIL [BOOT]
 #
@@ -46,6 +46,36 @@ for f in product_serial board_serial chassis_serial product_uuid; do
 done
 for f in /sys/class/nvme/*/serial /sys/block/*/device/serial; do
     [ -r "$f" ] && printf 'disk_serial=%s\n' "$(tr -d ' \n' < "$f")"
+done
+
+# How the network stands right now: "connected but nothing loads" can't be
+# told apart from the log alone (#386). Connection names, search domains and
+# the names of encrypted DNS servers, which can hold an account's ID, are
+# left out here; the app replaces the addresses.
+echo "@@ network"
+show() {
+    echo "== $*"
+    LC_ALL=C timeout 5 "$@" 2>&1 | head -n 80 || true
+}
+show nmcli -f STATE,CONNECTIVITY,WIFI-HW,WIFI general
+show nmcli -f DEVICE,TYPE,STATE,IP4-CONNECTIVITY,IP6-CONNECTIVITY device
+show ip -o address
+show ip -4 route
+show ip -6 route
+show ip neigh
+show resolvectl --no-pager status | sed 's/#[^ ]*/#name/g' | awk '/DNS Domain:/ { skip = 1; next } /: / || /^$/ { skip = 0 } !skip'
+show cat /proc/net/wireless
+show nstat -asz IpInReceives IpInAddrErrors IpOutNoRoutes IpInNoRoutes Ip6InReceives Ip6OutNoRoutes TcpExtIPReversePathFilter
+show cat /proc/sys/net/netfilter/nf_conntrack_count /proc/sys/net/netfilter/nf_conntrack_max
+show nft list tables
+for table in $(nft list tables inet 2>/dev/null | awk '$3 ~ /^wildos_/ { print $3 }'); do
+    show nft list table inet "$table"
+done
+# The address each network last lent this computer, and when.
+for f in /var/lib/NetworkManager/internal-*.lease; do
+    [ -r "$f" ] || continue
+    name=${f##*/internal-}
+    echo "lease $(date -r "$f" '+%Y-%m-%d %H:%M') $(printf '%.36s' "$name") $(sed -n 's/^ADDRESS=//p' "$f")"
 done
 
 echo "@@ logs"

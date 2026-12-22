@@ -24,6 +24,9 @@ struct RawReport {
     QStringList boot;
     QString updates;
     int updateDays = 0;
+    // Addresses, routes, DNS servers and firewall as they are now, not in
+    // the window: report-logs' network section.
+    QString network;
     // Windows mode's own setup log, for a report about Windows mode.
     QString setupLog;
     // And its last launches, the whole story of the ones that failed, and

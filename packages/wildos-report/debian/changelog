@@ -1,3 +1,13 @@
+wildos-report (0.1.33) trixie; urgency=medium
+
+  * A report says how the network stands: addresses, routes, neighbours, DNS
+    servers, firewall counts and the address each network last lent, with
+    private details replaced (#386).
+  * The router's and this computer's hardware addresses are also replaced
+    where the kernel logs them as bare bytes ("ll header").
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 10:31:00 +0000
+
 wildos-report (0.1.32) trixie; urgency=medium
   * A report about Windows mode attaches what Windows was showing when
     setup gave up waiting for it, as a screenshot that can be removed

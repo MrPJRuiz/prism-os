@@ -423,6 +423,7 @@ void Collector::finish(const QByteArray &helperOutput, const QByteArray &ownLogs
             report.boot = lines(parseJournal(sections.value(QStringLiteral("boot")), inBoot));
             report.crash = crashRecords(QString::fromUtf8(sections.value(QStringLiteral("crashes"))), part, &report.crashProgram, &report.crashTime,
                                         &report.crashTrace);
+            report.network = QString::fromUtf8(sections.value(QStringLiteral("network"))).trimmed();
             for (const QString &line : QString::fromUtf8(sections.value(QStringLiteral("ids"))).split(QLatin1Char('\n'))) {
                 const QString value = line.section(QLatin1Char('='), 1).trimmed();
                 if (value.size() >= 4) {
