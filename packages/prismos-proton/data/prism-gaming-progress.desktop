@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Prism OS Gaming Setup
+Exec=/usr/libexec/prismos/prism-gaming-progress
+Icon=/usr/share/prismos-proton/gaming-icons/logo.svg
+StartupWMClass=prism-gaming-progress
+NoDisplay=true

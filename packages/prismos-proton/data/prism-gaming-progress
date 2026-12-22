@@ -67,7 +67,7 @@ class Panel(Gtk.Window):
         self.set_titlebar(titlebar)
         self.set_decorated(False)
         self.set_position(Gtk.WindowPosition.CENTER)
-        self.set_icon_name("applications-games")
+        self.set_icon_from_file(str(ICONS / "logo.svg"))
         screen = self.get_screen()
         if screen.get_rgba_visual():
             self.set_visual(screen.get_rgba_visual())
@@ -111,7 +111,8 @@ class Panel(Gtk.Window):
         self.button.connect("clicked", self.hide_or_finish)
         footer.pack_end(self.button, False, False, 0)
         panel.add(footer)
-        self.connect("delete-event", self.hide_or_finish)
+        # Only Hide should minimize. Let GTK destroy the window when Plasma
+        # requests a close during logout, even while setup is retrying.
         self.connect("destroy", Gtk.main_quit)
         self.done = False
         self.refresh()
@@ -124,7 +125,6 @@ class Panel(Gtk.Window):
             self.destroy()
         else:
             self.iconify()
-        return True
 
     def animate(self):
         for _, _, bar in self.rows:
@@ -174,6 +174,8 @@ class Panel(Gtk.Window):
 
 
 if __name__ == "__main__":
+    # Plasma matches the Wayland app ID to prism-gaming-progress.desktop.
+    GLib.set_prgname("prism-gaming-progress")
     level = SYSTEM / "protection-level"
     if not level.exists() or level.read_text().strip() not in ("strict", "maximum"):
         window = Panel()

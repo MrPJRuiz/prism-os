@@ -2,6 +2,7 @@ data/prismos-proton usr/bin
 data/prism-first-steam usr/libexec/prismos
 data/prism-first-eac usr/libexec/prismos
 data/prism-gaming-progress usr/libexec/prismos
+data/prism-gaming-progress.desktop usr/share/applications
 data/gaming-icons/*.svg usr/share/prismos-proton/gaming-icons
 data/prism-gaming-progress.service usr/lib/systemd/user
 data/game-idle usr/libexec/prismos
