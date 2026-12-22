@@ -6,17 +6,19 @@ Prism OS is a gaming-focused Debian distribution in development based on
 [Wild OS](https://github.com/wildorigins/wildos). The initial import uses
 [upstream revision 5d3dc4fd](https://github.com/wildorigins/wildos/commit/5d3dc4fd400b26529679329947eb461f53411baf).
 
-## Boot and recovery · Build 1686
+## Refraction RC5.3 · Build 1687
 
-On new installations, First Light plays once, then **Choose what to start** shows Prism OS, detected systems such as Windows, and available recovery options. Press an arrow to stop the timer and choose a tile. Press Enter to start immediately. Without input, the default starts after a short countdown.
+**Choose what to start** opens without an intro animation. Leave the keyboard alone and the default system starts after five seconds on a fresh installation. Press an arrow to pause, Enter to boot once or Ctrl+Enter to save a default. Existing installations keep their saved delay. Change it in **Settings → System → Start-up disk**. Recovery retains two system restore points by default.
 
-Existing installations keep their preferences. In **Settings → System → Start-up disk**, select the every-start option and a three-second wait to match the Beta test PC. Encrypted disks still prompt for unlock.
+![Prism OS selector with five seconds left](https://updates.sysvoid.com/prism/preview/c52cf9c8/countdown.webp)
 
-The default is two system restore points. See [boot and recovery test results](docs/beta-boot.md).
+Calamares 3.4.3 powers the installer on Debian 13.8. Prism’s translated disk choices preserve MB, GB and TB labels. System applications including Mail use SQLite 3.55.0. The release integrates 87 upstream changes covering network profiles, audio CDs in Files, driver enrollment, controller support, translations, Windows Mode and office apps.
 
-## Stable · Refraction RC5.3 · build 1686
+**HDR and variable refresh rate (VRR)** are available on compatible displays in **Settings → Display → Advanced display**. Choose Automatic for VRR in full-screen games. Support depends on the GPU, driver, connection and monitor.
 
-First Light now runs before the graphical start-up manager. Choose the default system, timer and restore options in **Settings → System → Start-up disk**. This build also fixes password checks for automatic starts of another system and retries a missed Wayland console switch after sign-in.
+Both channels ship Debian’s signed Linux 7.3.4. Linux 7.4 testing used a locally signed development kernel. On compatible Intel PCs running 7.4 or newer, the system can enable HWP dynamic boost on AC power.
+
+[Software versions](https://www.sysvoid.com/prism-os/#versions) · [User guide](https://www.sysvoid.com/prism-os-guide/) · [Boot test results](https://github.com/MrPJRuiz/prism-os/blob/c52cf9c8/docs/beta-boot.md)
 
 [Start-up manager guide](https://www.sysvoid.com/prism-os-guide/#startup) · [Development notes](https://updates.sysvoid.com/#whats-new) · [RC5.2.1 trial migration](migration/README.md)
 
@@ -26,7 +28,7 @@ First Light now runs before the graphical start-up manager. Choose the default s
 
 ## Download Stable or Beta
 
-[Explore the desktop](https://www.sysvoid.com/prism-os/) · [Stable downloads](https://updates.sysvoid.com/#preview) · [Beta downloads](https://updates.sysvoid.com/#beta-downloads) · [User guide](https://www.sysvoid.com/prism-os-guide/) · [RC5.3 release notes](docs/prism-1686.md) · [Chromium and guide VM tests](docs/prism-1676.md) · [First-install gaming setup](docs/prism-1675.md) · [Keyboard and font VM tests](docs/prism-1674.md) · [Settings and Task View VM tests](docs/prism-1673.md) · [Boot verification](docs/prism-boot-1671.md) · [Wallpaper tests](docs/prism-idle-1670.md)
+[Explore the desktop](https://www.sysvoid.com/prism-os/) · [Stable downloads](https://updates.sysvoid.com/#preview) · [Beta downloads](https://updates.sysvoid.com/#beta-downloads) · [User guide](https://www.sysvoid.com/prism-os-guide/) · [RC5.3 release notes](docs/prism-1687.md) · [Chromium and guide VM tests](docs/prism-1676.md) · [First-install gaming setup](docs/prism-1675.md) · [Keyboard and font VM tests](docs/prism-1674.md) · [Settings and Task View VM tests](docs/prism-1673.md) · [Boot verification](docs/prism-boot-1671.md) · [Wallpaper tests](docs/prism-idle-1670.md)
 
 ![Prism Idle at dawn, day, sunset and night](docs/prism/rc53/Prism-Idle.jpg)
 
