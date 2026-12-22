@@ -1,3 +1,7 @@
 usr/lib/systemd/user/prismos-location.service usr/lib/systemd/user/graphical-session.target.wants/prismos-location.service
 usr/lib/systemd/user/prismos-chromium-scale.path usr/lib/systemd/user/graphical-session.target.wants/prismos-chromium-scale.path
 usr/lib/systemd/user/prismos-chromium-scale.service usr/lib/systemd/user/graphical-session.target.wants/prismos-chromium-scale.service
+# Share the distro Qt 6 image readers with the newer Qt 6 used by Prism Files.
+usr/lib/x86_64-linux-gnu/qt6/plugins/imageformats/kimg_heif.so opt/prism68/lib/qt6/plugins/imageformats/prism_heif.so
+usr/lib/x86_64-linux-gnu/qt6/plugins/imageformats/kimg_avif.so opt/prism68/lib/qt6/plugins/imageformats/prism_avif.so
+usr/lib/x86_64-linux-gnu/qt6/plugins/imageformats/kimg_jxl.so opt/prism68/lib/qt6/plugins/imageformats/prism_jxl.so

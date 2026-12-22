@@ -38,6 +38,14 @@ cp /out/prism-plasma68.deb root/tmp/
 chroot root dpkg -i /tmp/prism-plasma68.deb
 for prefix in usr/lib/x86_64-linux-gnu opt/prism68/lib; do
     test -s "root/$prefix/qt6/plugins/plasma/kcms/systemsettings/kcm_krdpserver.so"
+    # Resolve absolute plugin links inside the image, not against the builder.
+    formats="/$prefix/qt6/plugins/imageformats"
+    chroot root test -s "$formats/libqwebp.so"
+    reader=kimg
+    if [[ $prefix == opt/* ]]; then reader=prism; fi
+    for format in heif avif jxl; do
+        chroot root test -s "$formats/${reader}_$format.so"
+    done
 done
 test -s root/opt/prism68/share/plasma/plasmoids/org.prismos.quicksettings/contents/ui/AddressBanner.qml
 chroot root test -r /usr/lib/gbm/dri_gbm.so

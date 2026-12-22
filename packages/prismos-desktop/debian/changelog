@@ -1,3 +1,15 @@
+prismos-desktop (0.1.84) trixie; urgency=medium
+
+  * Make HEIF, AVIF and JPEG XL available to Prism Files.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 20:54:00 +0000
+
+prismos-desktop (0.1.83) trixie; urgency=medium
+
+  * Install GStreamer codecs, HEIF plugins and GTK image loaders by default.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 20:51:00 +0000
+
 prismos-desktop (0.1.82) trixie; urgency=medium
 
   * Retry Bluetooth battery detection.
