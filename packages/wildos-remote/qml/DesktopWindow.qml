@@ -17,7 +17,8 @@ UI.AppWindow {
 
     property var desktop
     property rect sourceRect: Qt.rect(0, 0, 0, 0)
-    // With all monitors, the screen this window fills (its connector name).
+    // The screen it opens full screen on (its connector name). Afterwards
+    // full screen is on whichever screen the window has been moved to.
     property string targetScreen
     // With all monitors, the first window carries the toolbar's choices.
     property bool primary: true
@@ -32,11 +33,11 @@ UI.AppWindow {
     title: desktop ? qsTr("%1, Remote").arg(desktop.name) : qsTr("Remote")
     color: full ? "#000000" : "transparent"
     rememberSize: false
-    // Full screen, a window is its screen's size. Sized from the remote
-    // desktop it grew, once connected, to the span of every monitor with All
-    // my monitors, and showed its part of the picture shrunk inside it.
-    width: full ? Screen.width : desktop && desktop.desktopSize.width > 0 ? Math.min(desktop.desktopSize.width / Screen.devicePixelRatio, Screen.desktopAvailableWidth - 40) : 1280
-    height: full ? Screen.height : desktop && desktop.desktopSize.height > 0 ? Math.min(desktop.desktopSize.height / Screen.devicePixelRatio + 40, Screen.desktopAvailableHeight - 40) : 800
+    // Its size as a window, given as it is made; opened full screen, it goes
+    // back to this. Bound to the desktop's size it pulled a maximised window
+    // back off the edges of the screen.
+    width: 1280
+    height: 800
     minimumWidth: 480
     minimumHeight: 320
     visible: true
@@ -60,10 +61,7 @@ UI.AppWindow {
         displaysMenu.close();
         if (full) {
             showFullScreen();
-            if (targetScreen.length > 0) {
-                App.fullScreenOn(window, targetScreen);
-            }
-        } else {
+        } else if (primary) {
             showNormal();
         }
     }
@@ -95,9 +93,10 @@ UI.AppWindow {
 
     function reconnect() {
         const h = Hosts.host(desktop.hostId);
+        const screen = Screen.name;
         window.close();
         if (h.id) {
-            Desktops.start(h, desktop.display);
+            Desktops.start(h, desktop.display, screen);
         }
     }
 
@@ -197,19 +196,32 @@ UI.AppWindow {
             onPointerMoved: (x, y) => window.hoverTop = window.full && (y < 4 || (window.hoverTop && y < 64))
         }
 
-        // Asks Windows for the new size as the window changes, once it
-        // settles.
+        // Asks for a desktop of the new size as the window changes, in a
+        // window or full screen, once it settles.
         Timer {
             id: resizeTimer
             interval: 400
             onTriggered: {
-                if (window.desktop && window.desktop.session && window.primary) {
-                    Desktops.resizeTo(window.desktop, Qt.size(stage.width * Screen.devicePixelRatio, stage.height * Screen.devicePixelRatio), Screen.devicePixelRatio);
+                if (window.desktop && !window.desktop.multiMonitor) {
+                    view.fitDesktop();
                 }
             }
         }
-        onWidthChanged: if (!window.full) resizeTimer.restart()
-        onHeightChanged: if (!window.full) resizeTimer.restart()
+        Connections {
+            target: view
+            function onPixelsChanged() {
+                resizeTimer.restart();
+            }
+        }
+        Connections {
+            target: window.desktop
+            function onResizable() {
+                resizeTimer.restart();
+            }
+            function onDisplayChanged() {
+                resizeTimer.restart();
+            }
+        }
 
         // Connection lost (RemoteWindowed.dc).
         Rectangle {
@@ -447,17 +459,20 @@ UI.AppWindow {
     ToolMenu {
         id: displaysMenu
         MenuRow {
+            tickable: true
             text: qsTr("Full screen on this monitor")
             ticked: window.desktop && window.desktop.display === "full"
             onClicked: window.desktop.display = "full"
         }
         MenuRow {
+            tickable: true
             text: qsTr("In a window")
             ticked: window.desktop && window.desktop.display === "window"
             onClicked: window.desktop.display = "window"
         }
         MenuRow {
             visible: Qt.application.screens.length > 1
+            tickable: true
             text: qsTr("All my monitors")
             detail: qsTr("Reconnects to lay the desktop out across them")
             ticked: window.desktop && window.desktop.multiMonitor
@@ -465,7 +480,7 @@ UI.AppWindow {
                 const h = Hosts.host(window.desktop.hostId);
                 window.close();
                 if (h.id) {
-                    Desktops.start(h, "all");
+                    Desktops.start(h, "all", "");
                 }
             }
         }
@@ -586,10 +601,13 @@ UI.AppWindow {
         property string text
         property string shortcut
         property string detail
+        // One of a choice: every row leaves room for the tick, so the names
+        // line up.
+        property bool tickable: false
         property bool ticked: false
         signal clicked()
         width: 302
-        height: detail.length > 0 ? 52 : 36
+        height: Math.max(36, rowText.implicitHeight + 16)
         radius: 7
         color: rowMouse.containsMouse ? UI.Style.surfaceHover : "transparent"
         UI.Icon {
@@ -601,13 +619,16 @@ UI.AppWindow {
             color: UI.Style.iconInk
         }
         Column {
-            x: 12 + (row.ticked ? 20 : 0)
+            id: rowText
+            x: row.tickable ? 32 : 12
+            width: row.width - x - 12 - (row.shortcut.length > 0 ? rowShortcut.implicitWidth + 12 : 0)
             anchors.verticalCenter: parent.verticalCenter
             spacing: 2
-            UI.Label { text: row.text; size: 14 }
-            UI.Label { visible: row.detail.length > 0; text: row.detail; size: 12; color: UI.Style.inkMuted }
+            UI.Label { width: parent.width; text: row.text; size: 14; wrapMode: Text.Wrap }
+            UI.Label { visible: row.detail.length > 0; width: parent.width; text: row.detail; size: 12; color: UI.Style.inkMuted; wrapMode: Text.Wrap }
         }
         UI.Label {
+            id: rowShortcut
             anchors.right: parent.right
             anchors.rightMargin: 12
             anchors.verticalCenter: parent.verticalCenter

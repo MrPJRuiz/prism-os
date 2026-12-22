@@ -115,7 +115,15 @@ QRectF DesktopView::pictureRect() const
     if (src.isEmpty() || width() <= 0 || height() <= 0) {
         return {};
     }
-    const double s = std::min(width() / src.width(), height() / src.height());
+    // A desktop that can't change size is rarely quite the shape of a
+    // maximised window, which has a title bar. Up to a tenth, stretching it
+    // shows less than bars would.
+    const double x = width() / src.width();
+    const double y = height() / src.height();
+    if (std::max(x, y) <= std::min(x, y) * 1.1) {
+        return QRectF(0, 0, width(), height());
+    }
+    const double s = std::min(x, y);
     const QSizeF shown(src.width() * s, src.height() * s);
     return QRectF(QPointF((width() - shown.width()) / 2, (height() - shown.height()) / 2), shown);
 }
@@ -238,4 +246,25 @@ void DesktopView::geometryChange(const QRectF &newGeometry, const QRectF &oldGeo
 {
     QQuickItem::geometryChange(newGeometry, oldGeometry);
     update();
+    if (newGeometry.size() != oldGeometry.size()) {
+        Q_EMIT pixelsChanged();
+    }
+}
+
+void DesktopView::itemChange(ItemChange change, const ItemChangeData &data)
+{
+    QQuickItem::itemChange(change, data);
+    if (change == ItemDevicePixelRatioHasChanged) {
+        Q_EMIT pixelsChanged();
+    }
+}
+
+// The window knows the screen's real scale; QML's Screen has it rounded up.
+bool DesktopView::fitDesktop()
+{
+    if (!m_desktop || !window()) {
+        return false;
+    }
+    const double dpr = window()->devicePixelRatio();
+    return m_desktop->fit((size() * dpr).toSize(), dpr);
 }

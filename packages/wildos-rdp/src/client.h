@@ -78,6 +78,8 @@ public:
     // taken away), through the display control channel. False when
     // Windows cannot take one now.
     bool sendLayout(const QList<Monitor> &layout);
+    // Whether the other end has said it takes one.
+    bool takesLayouts() const { return m_dispReady; }
     // The layout every connection and reconnection starts with: the one
     // given to setLayout(), whatever was sent since.
     QList<Monitor> connectLayout() const { return m_layout; }

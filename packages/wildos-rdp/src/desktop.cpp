@@ -8,7 +8,6 @@
 
 #include <freerdp/autodetect.h>
 #include <freerdp/client/cmdline.h>
-#include <freerdp/client/disp.h>
 #include <freerdp/settings.h>
 
 #include <chrono>
@@ -165,26 +164,6 @@ struct DesktopCallbacks {
         self->m_wait.wait_for(lock, wait, [self] { return self->m_tryNow || self->m_stopTrying || self->m_stopping; });
         return self->m_stopTrying || self->m_stopping ? -1 : 0;
     }
-
-    static void channelConnected(void *ctx, const ChannelConnectedEventArgs *e)
-    {
-        auto *context = static_cast<rdpContext *>(ctx);
-        DesktopSession *self = sessionOf(context->instance);
-        if (self && strcmp(e->name, DISP_DVC_CHANNEL_NAME) == 0) {
-            std::lock_guard lock(self->m_lock);
-            self->m_disp = static_cast<DispClientContext *>(e->pInterface);
-        }
-    }
-
-    static void channelDisconnected(void *ctx, const ChannelDisconnectedEventArgs *e)
-    {
-        auto *context = static_cast<rdpContext *>(ctx);
-        DesktopSession *self = sessionOf(context->instance);
-        if (self && strcmp(e->name, DISP_DVC_CHANNEL_NAME) == 0) {
-            std::lock_guard lock(self->m_lock);
-            self->m_disp = nullptr;
-        }
-    }
 };
 
 DesktopSession::DesktopSession(QObject *parent)
@@ -194,6 +173,7 @@ DesktopSession::DesktopSession(QObject *parent)
     connect(m_client, &Client::connected, this, &DesktopSession::connected);
     connect(m_client, &Client::connectionBack, this, &DesktopSession::reconnected);
     connect(m_client, &Client::primaryDamaged, this, &DesktopSession::frameChanged);
+    connect(m_client, &Client::displayControlReady, this, &DesktopSession::resizable);
     connect(m_client, &Client::pointerImage, this, &DesktopSession::pointerImage);
     connect(m_client, &Client::pointerHidden, this, &DesktopSession::pointerHidden);
     connect(m_client, &Client::pointerDefault, this, &DesktopSession::pointerDefault);
@@ -249,8 +229,6 @@ bool DesktopSession::configure(const QList<QByteArray> &args, QString *error)
     instance->VerifyChangedCertificateEx = DesktopCallbacks::verifyChangedCertificate;
     instance->AuthenticateEx = DesktopCallbacks::authenticate;
     instance->RetryDialog = DesktopCallbacks::retry;
-    (void)PubSub_SubscribeChannelConnected(context->pubSub, DesktopCallbacks::channelConnected);
-    (void)PubSub_SubscribeChannelDisconnected(context->pubSub, DesktopCallbacks::channelDisconnected);
     return true;
 }
 
@@ -379,19 +357,21 @@ int DesktopSession::latency() const
     return int(context->autodetect->netCharAverageRTT);
 }
 
+QSize DesktopSession::allowedSize(const QSize &physical)
+{
+    // Windows takes even widths, and nothing under 200 pixels.
+    return QSize(std::max(200, physical.width() & ~1), std::max(200, physical.height()));
+}
+
+bool DesktopSession::canResize() const
+{
+    return m_client->takesLayouts();
+}
+
 bool DesktopSession::resize(const QSize &physical, double scale)
 {
-    std::lock_guard lock(m_lock);
-    if (!m_disp || !m_disp->SendMonitorLayout) {
-        return false;
-    }
-    DISPLAY_CONTROL_MONITOR_LAYOUT layout = {};
-    layout.Flags = DISPLAY_CONTROL_MONITOR_PRIMARY;
-    // Windows takes even widths, and nothing under 200 pixels.
-    layout.Width = UINT32(std::max(200, physical.width() & ~1));
-    layout.Height = UINT32(std::max(200, physical.height()));
-    layout.Orientation = ORIENTATION_LANDSCAPE;
-    layout.DesktopScaleFactor = UINT32(qBound(100.0, scale * 100.0 + 0.5, 500.0));
-    layout.DeviceScaleFactor = scale >= 1.6 ? 180 : scale >= 1.2 ? 140 : 100;
-    return m_disp->SendMonitorLayout(m_disp, 1, &layout) == CHANNEL_RC_OK;
+    Monitor only;
+    only.rect = QRect(QPoint(0, 0), allowedSize(physical));
+    only.scale = scale;
+    return m_client->sendLayout({only});
 }
