@@ -99,6 +99,8 @@ WPage {
     }
 
     // One list: the current layout, its variants, then the other layouts.
+    // A variant that goes with the language comes first of all, or it could
+    // be too far down the list to see that it is the one picked.
     function rebuildRows() {
         var out = [];
         var query = search.text.trim().toLowerCase();
@@ -127,8 +129,13 @@ WPage {
             for (var v = 0; v < variants.rowCount(); ++v) {
                 var vkey = cell(variants, v, variantKeyRole);
                 var vlabel = cell(variants, v, Qt.DisplayRole);
-                if (vkey && hit(vlabel, key))
-                    out.push({ layout: current, variant: v, label: Language.layoutName(vlabel), note: note(key, vlabel, vkey) });
+                if (!vkey || !hit(vlabel, key))
+                    continue;
+                var row = { layout: current, variant: v, label: Language.layoutName(vlabel), note: note(key, vlabel, vkey) };
+                if (key === detectedKey && vkey === detectedVariant)
+                    out.unshift(row);
+                else
+                    out.push(row);
             }
         }
         var others = [];

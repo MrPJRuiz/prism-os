@@ -1,7 +1,6 @@
 wildos-installer (0.1.18) trixie; urgency=medium
 
-  * The installer can be translated into every language Wild OS speaks, and
-    is in French.
+  * The installer speaks every language Wild OS speaks.
   * The first page has a language button. Picking one switches the whole
     installer at once, and sets the installed system's language, formats,
     time zone and suggested keyboard.
@@ -9,6 +8,12 @@ wildos-installer (0.1.18) trixie; urgency=medium
     long texts wrap instead of being cut off.
   * The pages load one after another, which stops the installer now and then
     closing by itself as it opens.
+  * Starting in Arabic shows Arabic instead of English, and sentences that
+    mix Arabic with names such as Windows read in the right order.
+  * Tamil page titles keep the tops of their letters, and a long word on the
+    install page no longer runs into the card beside it.
+  * The keyboard that goes with the language is always first in the list,
+    also when it is a variant such as Tamil.
 
  -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 12:00:00 +0000
 

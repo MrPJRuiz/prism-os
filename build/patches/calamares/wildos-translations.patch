@@ -12,6 +12,10 @@ Description: Wild OS's own words, in every language Wild OS speaks
  labels wrap, the role buttons take as many rows as the words need, and a
  language picked after the disks were read keeps the right message.
  .
+ Arabic, first in the list, is loaded when the installer starts in it. It
+ looked picked already, so every page stayed in English. Arabic names with
+ "Windows" in them are painted in reading order.
+ .
  The pages load one after another. Loaded all at once, each by a thread of its
  own, they crashed the installer as it opened, now and then: 1 start in 80, and
  8 in 80 with pages that share more of WildOS.UI.
@@ -253,7 +257,7 @@ Forwarded: no
  #include <QScrollArea>
  #include <QSlider>
  
-@@ -71,9 +72,9 @@ gbText( qint64 bytes )
+@@ -71,9 +72,18 @@ gbText( qint64 bytes )
  {
      if ( bytes < GB )
      {
@@ -262,10 +266,43 @@ Forwarded: no
      }
 -    return QStringLiteral( "%1 GB" ).arg( qRound64( bytes / 1e9 ) );
 +    return DiskEditorPage::tr( "%1 GB" ).arg( qRound64( bytes / 1e9 ) );
++}
++
++/// The page paints from left to right, which puts the words of an Arabic name
++/// that has "Windows" in it in the wrong order. The two marks around the text
++/// give it its own direction.
++static QString
++inReadingOrder( const QString& text )
++{
++    return text.isRightToLeft() ? QChar( 0x2067 ) + text + QChar( 0x2069 ) : text;
  }
  
  /// The roles people pick, in the order of the buttons.
-@@ -371,7 +372,9 @@ DiskEditorPage::DiskEditorPage( PartitionCoreModule* core, const Config& config,
+@@ -188,7 +198,7 @@ protected:
+                 p.setPen( e.partition ? QColor( 0x0f, 0x15, 0x30 ) : QColor( 232, 236, 248, 180 ) );
+                 p.drawText( r.adjusted( 8, 0, -4, -6 ),
+                             Qt::AlignLeft | Qt::AlignBottom,
+-                            p.fontMetrics().elidedText( label, Qt::ElideRight, int( r.width() ) - 12 ) );
++                            inReadingOrder( p.fontMetrics().elidedText( label, Qt::ElideRight, int( r.width() ) - 12 ) ) );
+             }
+         }
+     }
+@@ -297,12 +307,12 @@ protected:
+             p.setPen( QColor( 0xee, 0xf1, 0xf8 ) );
+             p.drawText( QRectF( textLeft, row.top() + 7, textWidth, 18 ),
+                         Qt::AlignLeft | Qt::AlignVCenter,
+-                        p.fontMetrics().elidedText( e.name, Qt::ElideRight, int( textWidth ) ) );
++                        inReadingOrder( p.fontMetrics().elidedText( e.name, Qt::ElideRight, int( textWidth ) ) ) );
+             p.setFont( small );
+             p.setPen( QColor( 232, 236, 248, 184 ) );
+             p.drawText( QRectF( textLeft, row.top() + 25, textWidth, 15 ),
+                         Qt::AlignLeft | Qt::AlignVCenter,
+-                        p.fontMetrics().elidedText( e.detail, Qt::ElideRight, int( textWidth ) ) );
++                        inReadingOrder( p.fontMetrics().elidedText( e.detail, Qt::ElideRight, int( textWidth ) ) ) );
+         }
+     }
+ 
+@@ -371,7 +381,9 @@ DiskEditorPage::DiskEditorPage( PartitionCoreModule* core, const Config& config,
      titles->setSpacing( 6 );
      auto* title = makeLabel( "editorTitle", this );
      title->setText( tr( "Set up disks yourself" ) );
@@ -275,7 +312,7 @@ Forwarded: no
      titles->addWidget( title );
      titles->addWidget( m_subtitle );
      header->addLayout( titles, 1 );
-@@ -423,6 +426,7 @@ DiskEditorPage::DiskEditorPage( PartitionCoreModule* core, const Config& config,
+@@ -423,6 +435,7 @@ DiskEditorPage::DiskEditorPage( PartitionCoreModule* core, const Config& config,
      panelLayout->setContentsMargins( 18, 18, 18, 18 );
      panelLayout->setSpacing( 12 );
      m_panelTitle = makeLabel( "panelTitle", panel );
@@ -283,7 +320,7 @@ Forwarded: no
      panelLayout->addWidget( m_panelTitle );
      m_panelNote = makeLabel( "panelNote", panel );
      m_panelNote->setWordWrap( true );
-@@ -439,12 +443,14 @@ DiskEditorPage::DiskEditorPage( PartitionCoreModule* core, const Config& config,
+@@ -439,12 +452,14 @@ DiskEditorPage::DiskEditorPage( PartitionCoreModule* core, const Config& config,
      chips->setSpacing( 6 );
      const QStringList roleNames { tr( "Wild OS system" ), tr( "Your files" ), tr( "Swap" ),
                                    tr( "Shared with Windows" ), tr( "Don't use" ) };
@@ -299,7 +336,7 @@ Forwarded: no
          m_roleButtons.append( chip );
          const QString role = pickableRoles[ i ];
          connect( chip,
-@@ -457,6 +463,13 @@ DiskEditorPage::DiskEditorPage( PartitionCoreModule* core, const Config& config,
+@@ -457,6 +472,13 @@ DiskEditorPage::DiskEditorPage( PartitionCoreModule* core, const Config& config,
                       apply( role, -1, m_encrypt->isChecked(), m_erase->isChecked() );
                   } );
      }
@@ -313,7 +350,7 @@ Forwarded: no
      roleLayout->addLayout( chips );
      panelLayout->addWidget( m_roleBox );
  
-@@ -488,7 +501,9 @@ DiskEditorPage::DiskEditorPage( PartitionCoreModule* core, const Config& config,
+@@ -488,7 +510,9 @@ DiskEditorPage::DiskEditorPage( PartitionCoreModule* core, const Config& config,
          texts->setSpacing( 2 );
          auto* t = makeLabel( "switchTitle", row );
          t->setText( title );
@@ -323,7 +360,7 @@ Forwarded: no
          texts->addWidget( t );
          texts->addWidget( detail );
          l->addLayout( texts, 1 );
-@@ -504,6 +519,7 @@ DiskEditorPage::DiskEditorPage( PartitionCoreModule* core, const Config& config,
+@@ -504,6 +528,7 @@ DiskEditorPage::DiskEditorPage( PartitionCoreModule* core, const Config& config,
      m_eraseRow = switchRow( tr( "Erase and format" ), m_eraseDetail, m_erase );
      panelLayout->addWidget( m_eraseRow );
      m_path = makeLabel( "devicePath", panel );
@@ -331,7 +368,7 @@ Forwarded: no
      panelLayout->addWidget( m_path );
      panelLayout->addStretch();
      body->addWidget( panel, 100 );
-@@ -537,7 +553,7 @@ DiskEditorPage::DiskEditorPage( PartitionCoreModule* core, const Config& config,
+@@ -537,7 +562,7 @@ DiskEditorPage::DiskEditorPage( PartitionCoreModule* core, const Config& config,
      connect( m_size, &QSlider::valueChanged, this, [ this ]( int gb ) {
          if ( !m_updating )
          {
@@ -340,7 +377,7 @@ Forwarded: no
          }
      } );
      connect( m_size, &QSlider::sliderReleased, this, [ this ] {
-@@ -545,7 +561,9 @@ DiskEditorPage::DiskEditorPage( PartitionCoreModule* core, const Config& config,
+@@ -545,7 +570,9 @@ DiskEditorPage::DiskEditorPage( PartitionCoreModule* core, const Config& config,
      } );
      connect( m_sizeField, &QLineEdit::editingFinished, this, [ this ] {
          bool ok = false;
@@ -351,7 +388,7 @@ Forwarded: no
          if ( ok && gb > 0 )
          {
              apply( roleOf( nullptr ), gb * GB, m_encrypt->isChecked(), m_erase->isChecked() );
-@@ -793,7 +811,8 @@ DiskEditorPage::rebuild()
+@@ -793,7 +820,8 @@ DiskEditorPage::rebuild()
          }
          else if ( e.role == "swap" )
          {
@@ -361,7 +398,7 @@ Forwarded: no
          }
          else if ( e.role.isEmpty() )
          {
-@@ -810,6 +829,7 @@ DiskEditorPage::rebuild()
+@@ -810,6 +838,7 @@ DiskEditorPage::rebuild()
              {
                  fsName = tr( "no file system Wild OS knows" );
              }
@@ -369,7 +406,7 @@ Forwarded: no
              e.detail = encrypted ? tr( "%1, encrypted" ).arg( fsName ) : fsName;
          }
          m_entries.append( e );
-@@ -985,7 +1005,7 @@ DiskEditorPage::showSelected()
+@@ -985,7 +1014,7 @@ DiskEditorPage::showSelected()
      const QString mount = PartitionInfo::mountPoint( p );
      QString path = p->partitionPath().isEmpty() ? device()->deviceNode() : p->partitionPath();
      path += QStringLiteral( " · " )
@@ -378,7 +415,7 @@ Forwarded: no
      if ( !mount.isEmpty() )
      {
          path += QStringLiteral( " · " ) + tr( "mounted at %1" ).arg( mount );
-@@ -1330,8 +1350,7 @@ DiskEditorPage::summaryText( QStringList* erasedOut ) const
+@@ -1330,8 +1359,7 @@ DiskEditorPage::summaryText( QStringList* erasedOut ) const
      if ( created > 0 )
      {
          text += QStringLiteral( " " )
@@ -409,3 +446,16 @@ Forwarded: no
  }
  
  QRectF
+--- a/src/modules/welcome/Config.h
++++ b/src/modules/welcome/Config.h
+@@ -128,7 +128,9 @@ private:
+ 
+     QString m_languageIcon;
+     QString m_countryCode;
+-    int m_localeIndex = 0;
++    // None yet. Starting at 0 made the first language in the list, Arabic,
++    // look picked already, and its texts were never loaded.
++    int m_localeIndex = -1;
+     bool m_isNextEnabled = false;
+ 
+     QString m_genericWelcomeMessage;

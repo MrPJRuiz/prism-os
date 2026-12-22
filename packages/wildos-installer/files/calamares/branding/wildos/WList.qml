@@ -65,6 +65,8 @@ Rectangle {
                 Text {
                     Layout.fillWidth: true
                     text: card.roleText(row.model, card.textRole)
+                    // Arabic would otherwise sit at the far end of its row.
+                    horizontalAlignment: Text.AlignLeft
                     elide: Text.ElideRight
                     color: UI.Style.ink
                     font.family: "Albert Sans"

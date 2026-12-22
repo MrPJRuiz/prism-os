@@ -194,6 +194,8 @@ Item {
                         text: show.currentStage < show.stages.length ? show.stages[show.currentStage].doing
                                                                      : qsTr("Finishing")
                         elide: Text.ElideRight
+                        // Keeps Arabic apart from the time left beside it.
+                        horizontalAlignment: Text.AlignLeft
                         color: UI.Style.ink
                         font.family: UI.Style.fontFamily
                         font.letterSpacing: UI.Style.tracking(13)
@@ -311,6 +313,16 @@ Item {
                     }
                     return h;
                 }
+                // A word too long to fit beside its icon, as in Tamil, takes
+                // the icons' room. All three go, so the cards still match.
+                readonly property bool showIcons: {
+                    for (var i = 0; i < cards.count; ++i) {
+                        var item = cards.itemAt(i);
+                        if (item && item.longestWord > item.width - 36 - 46)
+                            return false;
+                    }
+                    return true;
+                }
 
                 Layout.fillWidth: true
                 Layout.preferredHeight: tallest
@@ -345,12 +357,23 @@ Item {
                     delegate: Rectangle {
                         required property var modelData
                         readonly property real contentHeight: card.implicitHeight + 36
+                        readonly property real longestWord: words.contentWidth
                         width: (cardRow.width - 2 * cardRow.spacing) / 3
                         height: cardRow.tallest
                         radius: 14
                         color: UI.Style.surfaceRaised
                         border.width: 1
                         border.color: UI.Style.borderSubtle
+
+                        // One word a line, to measure the longest.
+                        Text {
+                            id: words
+                            visible: false
+                            width: 1
+                            wrapMode: Text.WordWrap
+                            text: cardTitle.text
+                            font: cardTitle.font
+                        }
 
                         ColumnLayout {
                             id: card
@@ -363,6 +386,7 @@ Item {
                             RowLayout {
                                 spacing: 12
                                 Rectangle {
+                                    visible: cardRow.showIcons
                                     Layout.preferredWidth: 34
                                     Layout.preferredHeight: 34
                                     radius: 10
@@ -375,6 +399,7 @@ Item {
                                     }
                                 }
                                 Text {
+                                    id: cardTitle
                                     Layout.fillWidth: true
                                     wrapMode: Text.WordWrap
                                     text: modelData.title

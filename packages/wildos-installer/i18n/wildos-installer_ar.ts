@@ -35,7 +35,7 @@ The installer will quit and all changes will be lost.</source>
         </message>
         <message>
             <source>%1 is already installed on this disk. Installing it again replaces it, and everything else on the disk.</source>
-            <translation>%1 مثبّت بالفعل على هذا القرص. تثبيته مرة أخرى يحل محله ومحل كل شيء آخر على القرص.</translation>
+            <translation>‏%1 مثبّت بالفعل على هذا القرص. تثبيته مرة أخرى يحل محله ومحل كل شيء آخر على القرص.</translation>
         </message>
         <message>
             <source>%1 is using %2 of its space</source>
@@ -247,12 +247,12 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>%1, %2. Nothing changes until you press Install.</source>
             <extracomment>%1 is the name of a disk, %2 its size. Install is the button's word, as in the footer.</extracomment>
-            <translation>%1، %2. لا يتغير شيء حتى تضغط على «تثبيت».</translation>
+            <translation>‏%1، %2. لا يتغير شيء حتى تضغط على «تثبيت».</translation>
         </message>
         <message>
             <source>%1, encrypted</source>
             <extracomment>%1 is a file system such as Btrfs.</extracomment>
-            <translation>%1، مشفّر</translation>
+            <translation>‏%1، مشفّر</translation>
         </message>
         <message>
             <source>&lt;b&gt;No room for a start-up partition.&lt;/b&gt; This disk already has four main partitions. Delete one, or use a partition inside its extended partition.</source>
@@ -402,7 +402,7 @@ The installer will quit and all changes will be lost.</source>
         </message>
         <message>
             <source>Windows and its files. To make room beside it, go back and choose Install alongside Windows, or delete it here to erase it.</source>
-            <translation>Windows وملفاته. لإفساح مساحة إلى جانبه، ارجع واختر «التثبيت إلى جانب Windows»، أو احذفه هنا لمحوه.</translation>
+            <translation>‏Windows وملفاته. لإفساح مساحة إلى جانبه، ارجع واختر «التثبيت إلى جانب Windows»، أو احذفه هنا لمحوه.</translation>
         </message>
         <message>
             <source>Windows data</source>
@@ -572,7 +572,7 @@ The installer will quit and all changes will be lost.</source>
         </message>
         <message>
             <source>BitLocker is Windows' own drive encryption. While it is on, nothing outside Windows can safely make the Windows drive smaller, which is how Wild OS makes room. Suspending it lasts until Windows next restarts, then Windows turns it back on by itself.</source>
-            <translation>BitLocker هو تشفير محركات الأقراص الخاص بنظام Windows. أثناء تشغيله، لا يمكن لأي شيء خارج Windows تصغير محرك أقراص Windows بأمان، وهذه هي الطريقة التي يفسح بها Wild OS مساحة لنفسه. يستمر تعليقه حتى إعادة تشغيل Windows التالية، ثم يعيد Windows تشغيله تلقائيًا.</translation>
+            <translation>‏BitLocker هو تشفير محركات الأقراص الخاص بنظام Windows. أثناء تشغيله، لا يمكن لأي شيء خارج Windows تصغير محرك أقراص Windows بأمان، وهذه هي الطريقة التي يفسح بها Wild OS مساحة لنفسه. يستمر تعليقه حتى إعادة تشغيل Windows التالية، ثم يعيد Windows تشغيله تلقائيًا.</translation>
         </message>
         <message>
             <source>Before you start</source>
@@ -1061,7 +1061,7 @@ There was no output from the command.</source>
         <message>
             <source>BitLocker is Windows' own drive encryption. To make room for Wild OS we need to resize the Windows drive, which BitLocker blocks. Pause it in Windows for one restart; Windows switches it back on afterwards.</source>
             <extracomment>A result on the "Before we start" page, explained.</extracomment>
-            <translation>BitLocker هو تشفير محركات الأقراص الخاص بنظام Windows. لإفساح مساحة لـ Wild OS نحتاج إلى تغيير حجم محرك أقراص Windows، وهو ما يمنعه BitLocker. أوقفه مؤقتًا في Windows لإعادة تشغيل واحدة؛ يعيد Windows تشغيله بعد ذلك.</translation>
+            <translation>‏BitLocker هو تشفير محركات الأقراص الخاص بنظام Windows. لإفساح مساحة لـ Wild OS نحتاج إلى تغيير حجم محرك أقراص Windows، وهو ما يمنعه BitLocker. أوقفه مؤقتًا في Windows لإعادة تشغيل واحدة؛ يعيد Windows تشغيله بعد ذلك.</translation>
         </message>
         <message>
             <source>Restart into Windows and open Settings</source>
@@ -1191,7 +1191,7 @@ There was no output from the command.</source>
         <message>
             <source>Windows (C:) is nearly full</source>
             <extracomment>A result on the "Before we start" page, as a short title.</extracomment>
-            <translation>Windows (C:) ممتلئ تقريبًا</translation>
+            <translation>‏Windows (C:) ممتلئ تقريبًا</translation>
         </message>
         <message>
             <source>Windows has %1 GB free. Wild OS needs 40 GB of it to sit alongside Windows.</source>
@@ -1502,7 +1502,7 @@ There was no output from the command.</source>
         </message>
         <message>
             <source>Wild OS is free and open source. Please read what that means before you install it.</source>
-            <translation>Wild OS حر ومفتوح المصدر. يُرجى قراءة ما يعنيه ذلك قبل تثبيته.</translation>
+            <translation>‏Wild OS حر ومفتوح المصدر. يُرجى قراءة ما يعنيه ذلك قبل تثبيته.</translation>
         </message>
         <message>
             <source>Language, %1</source>
@@ -1740,11 +1740,11 @@ There was no output from the command.</source>
         </message>
         <message>
             <source>%1, encrypted with your disk password</source>
-            <translation>%1، مشفّر بكلمة مرور القرص</translation>
+            <translation>‏%1، مشفّر بكلمة مرور القرص</translation>
         </message>
         <message>
             <source>%1, not encrypted</source>
-            <translation>%1، غير مشفّر</translation>
+            <translation>‏%1، غير مشفّر</translation>
         </message>
         <message>
             <source>Where</source>
@@ -1819,7 +1819,7 @@ There was no output from the command.</source>
         </message>
         <message>
             <source>Wild OS %1, encrypted</source>
-            <translation>Wild OS %1، مشفّر</translation>
+            <translation>‏Wild OS %1، مشفّر</translation>
         </message>
         <message>
             <source>Wild OS %1</source>

@@ -24,10 +24,18 @@ Item {
     // Something small beside the title.
     property alias corner: corner.data
 
+    TextMetrics {
+        id: ink
+        font: heading.font
+        text: page.title
+    }
+
     Flickable {
         id: view
         anchors.fill: parent
-        anchors.topMargin: page.topInset
+        // The page is cut off at its top edge, and the letters of some
+        // scripts, Tamil among them, rise above the line they are on.
+        anchors.topMargin: Math.max(page.topInset, Math.ceil(-ink.tightBoundingRect.y - heading.baselineOffset))
         anchors.bottomMargin: 22
         contentWidth: width
         contentHeight: column.height
@@ -54,6 +62,7 @@ Item {
                     spacing: 16
 
                     Text {
+                        id: heading
                         Layout.fillWidth: true
                         text: page.title
                         color: "#eef1f8"

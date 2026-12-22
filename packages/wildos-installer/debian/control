@@ -18,7 +18,7 @@ Architecture: any
 Depends:
  ${misc:Depends},
  ${shlibs:Depends},
- calamares (>= 3.3.14-1+wildos7),
+ calamares (>= 3.3.14-1+wildos8),
  cryptsetup,
  dosfstools,
  efibootmgr,
