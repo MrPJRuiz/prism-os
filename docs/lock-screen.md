@@ -1,6 +1,6 @@
 # Customise the Prism OS lock screen
 
-The lock screen update is in development for RC5.3. The original build 1684 installation images predate these changes.
+Both [Stable installation images](prism-1685.md) include the lock screen from build 1685. On build 1684, run **Settings → Updates → Check now** and install the available updates.
 
 ![Prism OS with a floating account selector, a split clock and date, and example weather](guide/prism-os/lock-screen.webp)
 
