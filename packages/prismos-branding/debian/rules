@@ -28,10 +28,10 @@ execute_after_dh_install:
 	install -Dm644 branding/prism-blue-sky.png $(WALL)/../PrismCity/setup.png
 	install -d $(WALL)/contents/images
 	for size in 7680x4320 5120x2880 3840x2160 2560x1600 2560x1440 1920x1200 1920x1080 1680x1050 1366x768 1280x800; do \
-		magick $(SRC_WALL) -resize "$$size^" -gravity center -extent $$size \
+		magick $(SRC_WALL) -resize "$$size^" -gravity east -extent $$size \
 			-quality 90 $(WALL)/contents/images/$$size.jpg; \
 	done
-	magick $(SRC_WALL) -resize 600x375^ -gravity center -extent 600x375 \
+	magick $(SRC_WALL) -resize 600x375^ -gravity east -extent 600x375 \
 		-quality 85 $(WALL)/contents/screenshot.jpg
 	install -Dm644 files/wallpaper-metadata.json $(WALL)/metadata.json
 	# The themes' photos, one package each, from the 5K masters in
@@ -73,9 +73,9 @@ execute_after_dh_install:
 			-o debian/prismos-branding/usr/share/icons/hicolor/$${px}x$${px}/apps/prismos.png; \
 	done
 	install -d debian/prismos-branding/usr/share/plasma/look-and-feel/org.prismos.desktop/contents/previews
-	magick $(SRC_WALL) -resize 960x540^ -gravity center -extent 960x540 -quality 85 \
+	magick $(SRC_WALL) -resize 960x540^ -gravity east -extent 960x540 -quality 85 \
 		debian/prismos-branding/usr/share/plasma/look-and-feel/org.prismos.desktop/contents/previews/fullscreenpreview.jpg
-	magick $(SRC_WALL) -resize 320x200^ -gravity center -extent 320x200 \
+	magick $(SRC_WALL) -resize 320x200^ -gravity east -extent 320x200 \
 		debian/prismos-branding/usr/share/plasma/look-and-feel/org.prismos.desktop/contents/previews/preview.png
 	# Every colour of the PrismOS scheme goes into the system kdeglobals,
 	# generated from PrismOS.colors so the two cannot drift apart.
