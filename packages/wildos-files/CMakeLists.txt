@@ -75,12 +75,13 @@ qt_add_qml_module(wildos-files
 
 target_include_directories(wildos-files PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 
-target_link_libraries(wildos-files PRIVATE
+set(WILDOS_FILES_LIBRARIES
     Qt6::Widgets Qt6::DBus Qt6::Qml Qt6::Quick Qt6::QuickControls2 Qt6::Svg Qt6::Concurrent
     KF6::KIOCore KF6::KIOGui KF6::KIOWidgets KF6::Solid KF6::ConfigCore KF6::I18n
     KF6::CoreAddons KF6::Service KF6::WindowSystem KF6::Purpose
     KF6::Archive KF6::FileMetaData LibArchive::LibArchive
 )
+target_link_libraries(wildos-files PRIVATE ${WILDOS_FILES_LIBRARIES})
 
 # The safe box: a small program of its own, so the box outlives the Files
 # window it was opened from.
@@ -111,6 +112,15 @@ if(WILDOS_FILES_TESTS)
     target_include_directories(sharer-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
     target_link_libraries(sharer-test PRIVATE Qt6::Widgets Qt6::Test KF6::Purpose KF6::CoreAddons)
     add_test(NAME sharer COMMAND sharer-test)
+    # On Files' own code, everything but its main(). The sidebar's needs an
+    # installed wildos-ui.
+    foreach(name sidebar)
+        qt_add_executable(${name}-test tests/${name}_test.cpp)
+        target_sources(${name}-test PRIVATE $<FILTER:$<TARGET_OBJECTS:wildos-files>,EXCLUDE,/main\\.cpp\\.>)
+        target_include_directories(${name}-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+        target_link_libraries(${name}-test PRIVATE ${WILDOS_FILES_LIBRARIES} Qt6::Test)
+        add_test(NAME ${name} COMMAND ${name}-test)
+    endforeach()
     # Needs an installed wildos-ui.
     add_test(NAME qml COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/tests/qml/run.sh)
     qt_add_executable(shortcuts-test tests/shortcuts_test.cpp src/shortcuts.h src/weblinks.h src/desktopexec.h)

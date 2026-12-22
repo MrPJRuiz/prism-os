@@ -1,3 +1,14 @@
+wildos-files (0.1.76) trixie; urgency=medium
+
+  * Dragging pins in the sidebar moves the one you picked up. After the
+    first move, the next drag took whichever folder used to be in that
+    place (#347).
+  * The line keeps up while the list scrolls under a held pin, the list
+    scrolls no further than the pins, and the line for a folder dropped
+    below an open pin shows under the last of its folders.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 16:00:00 +0000
+
 wildos-files (0.1.75) trixie; urgency=medium
 
   * Create shortcut in the right-click menu of files and folders makes a

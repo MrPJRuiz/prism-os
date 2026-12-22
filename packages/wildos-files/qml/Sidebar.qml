@@ -31,6 +31,8 @@ Item {
     // The pin being dragged up or down the sidebar, or -1.
     property int movingPin: -1
     property point movingAt
+    // How far the pins reached when the drag began.
+    property real pinsHeight: 0
     readonly property int firstPin: PlacesModel.revision >= 0 ? PlacesModel.firstPinRow() : -1
     readonly property int pinCount: PlacesModel.revision >= 0 ? PlacesModel.pinCount() : 0
 
@@ -66,6 +68,15 @@ Item {
         target: NavigationPane
         function onChanged() {
             sidebar.follow();
+        }
+    }
+
+    // The rows are made again, as when a drive is plugged in, and the pin
+    // being dragged goes with them.
+    Connections {
+        target: tree
+        function onModelAboutToBeReset() {
+            sidebar.cancelPin();
         }
     }
 
@@ -148,64 +159,99 @@ Item {
         event.accepted = true;
     }
 
+    // The gap right above a row, or -1 when pins do not go there: above
+    // each pin, and above the divider that ends them.
+    function gapAbove(row) {
+        const gap = firstPin < 0 ? -1 : tree.placeAt(row) - firstPin;
+        return gap >= 0 && gap <= pinCount ? gap : -1;
+    }
+
     // The gap a folder dropped at y on a row would be pinned in, or -1 to
     // drop it into the place as before. Only a row's top and bottom edges
     // are gaps, so the middle of a pin still takes files, as on Windows.
-    // Rows count as places here; folders opened under one are never gaps.
+    // Below a pin that is open, the gap is under the last of its folders.
     function dropGap(treeRow, y, h, urls) {
         const edge = Math.max(6, Math.round(h / 4));
-        const row = tree.placeAt(treeRow);
-        if (row < 0) {
-            return treeRow === tree.rowForPlace(firstPin) - 1 && y >= h - edge && PlacesModel.canPinAll(urls) ? 0 : -1;
-        }
-        let gap = -1;
-        if (row >= firstPin && row < firstPin + pinCount) {
-            if (y < edge) {
-                gap = row - firstPin;
-            } else if (y >= h - edge) {
-                gap = row - firstPin + 1;
-            }
-        } else if (treeRow === tree.rowForPlace(firstPin) - 1 && y >= h - edge) {
-            gap = 0;
-        } else if (row === firstPin + pinCount) {
-            // The divider under the pins.
-            gap = pinCount;
+        let gap = gapAbove(treeRow);
+        if (gap !== pinCount && (gap < 0 || y >= edge)) {
+            gap = y >= h - edge ? gapAbove(treeRow + 1) : -1;
         }
         return gap >= 0 && PlacesModel.canPinAll(urls) ? gap : -1;
     }
 
-    // The gap nearest a point while a pin is dragged, in the list's own
-    // coordinates; anywhere above the pins is the top, below them the end.
-    function reorderGap(y) {
-        for (let i = 0; i < pinCount; ++i) {
-            const item = list.itemAtIndex(tree.rowForPlace(firstPin + i));
-            if (item && y < item.y + item.height / 2) {
-                return i;
+    // Where a gap is in the list's own coordinates. Every row down to the
+    // divider under the pins is as tall as the next, so any one of them the
+    // list has made places the rest, scrolled out of sight or not.
+    function gapY(gap) {
+        const last = tree.rowForPlace(firstPin + pinCount);
+        const row = tree.rowForPlace(firstPin + gap);
+        for (let i = last; i >= 0; --i) {
+            const item = list.itemAtIndex(i);
+            if (item) {
+                return item.y + (row - i) * (Metrics.placeHeight + list.spacing);
             }
         }
-        return pinCount;
+        // Scrolled past them all.
+        return -Infinity;
+    }
+
+    // The gap nearest a point while a pin is dragged; anywhere above the
+    // pins is the top, below them the end.
+    function reorderGap(y) {
+        let nearest = pinCount;
+        let distance = Infinity;
+        for (let i = 0; i <= pinCount; ++i) {
+            const away = Math.abs(y - gapY(i));
+            if (away < distance) {
+                nearest = i;
+                distance = away;
+            }
+        }
+        return nearest;
+    }
+
+    function startPin(pin, scenePoint) {
+        pinsHeight = gapY(pinCount) - gapY(0);
+        movingPin = pin;
+        trackPin(scenePoint);
     }
 
     function trackPin(scenePoint) {
-        const inSidebar = sidebar.mapFromItem(null, scenePoint.x, scenePoint.y);
-        movingAt = inSidebar;
-        // Taken out sideways, the drag is called off.
-        if (inSidebar.x < -24 || inSidebar.x > width + 24) {
-            insertGap = -1;
+        if (movingPin < 0) {
             return;
         }
-        insertGap = reorderGap(list.contentItem.mapFromItem(null, scenePoint.x, scenePoint.y).y);
+        movingAt = sidebar.mapFromItem(null, scenePoint.x, scenePoint.y);
+        updateGap();
         // Near the top or bottom the list scrolls on its own.
-        const y = inSidebar.y - list.y;
-        scroller.step = y < 24 ? -8 : y > list.height - 24 ? 8 : 0;
+        const y = movingAt.y - list.y;
+        scroller.step = insertGap < 0 ? 0 : y < 24 ? -8 : y > list.height - 24 ? 8 : 0;
+    }
+
+    function updateGap() {
+        // Taken out sideways, the drag is called off.
+        insertGap = movingAt.x < -24 || movingAt.x > width + 24 ? -1 : reorderGap(list.contentItem.mapFromItem(sidebar, movingAt.x, movingAt.y).y);
+    }
+
+    // As far as the first and last gaps, not on through the drives.
+    function scrollPins(step) {
+        if (step < 0) {
+            list.contentY = Math.min(list.contentY, Math.max(list.contentY + step, list.originY, gapY(0) - Metrics.placeHeight));
+        } else {
+            list.contentY = Math.max(list.contentY, Math.min(list.contentY + step, list.originY + list.contentHeight - list.height, gapY(pinCount) + Metrics.placeHeight - list.height));
+        }
+        updateGap();
+    }
+
+    function cancelPin() {
+        movingPin = -1;
+        insertGap = -1;
+        scroller.step = 0;
     }
 
     function dropPin() {
         const from = movingPin;
         const gap = insertGap;
-        movingPin = -1;
-        insertGap = -1;
-        scroller.step = 0;
+        cancelPin();
         if (from >= 0 && gap >= 0) {
             PlacesModel.movePin(from, gap > from ? gap - 1 : gap);
         }
@@ -250,6 +296,9 @@ Item {
         activeFocusOnTab: true
         keyNavigationEnabled: false
         currentIndex: -1
+        // The drag ends if its row is let go of, so scrolling along the
+        // pins keeps every one of them.
+        cacheBuffer: 320 + (sidebar.movingPin >= 0 ? sidebar.pinsHeight : 0)
         onActiveFocusChanged: {
             if (activeFocus) {
                 currentIndex = sidebar.currentRow >= 0 ? sidebar.currentRow : sidebar.stepFrom(-1, 1);
@@ -263,17 +312,16 @@ Item {
             interval: 16
             repeat: true
             running: step !== 0 && sidebar.movingPin >= 0
-            onTriggered: list.contentY = Math.max(list.originY, Math.min(list.contentY + step, list.originY + list.contentHeight - list.height))
+            onTriggered: sidebar.scrollPins(step)
         }
 
         // In the list's content, so it scrolls with the places.
         Rectangle {
             id: insertLine
-            readonly property Item below: sidebar.insertGap >= 0 && tree.revision >= 0 ? list.itemAtIndex(tree.rowForPlace(sidebar.firstPin + sidebar.insertGap)) : null
-            visible: below !== null
+            visible: sidebar.insertGap >= 0
             z: 10
             x: 4
-            y: below ? Math.round(below.y - list.spacing / 2 - height / 2) : 0
+            y: visible && tree.revision >= 0 ? Math.round(sidebar.gapY(sidebar.insertGap) - list.spacing / 2 - height / 2) : 0
             width: list.width - 8
             height: 2
             radius: 1
@@ -471,8 +519,7 @@ Item {
                             return;
                         }
                         if (active) {
-                            sidebar.movingPin = place.placeRow - sidebar.firstPin;
-                            sidebar.trackPin(centroid.scenePosition);
+                            sidebar.startPin(place.placeRow - sidebar.firstPin, centroid.scenePosition);
                         } else {
                             sidebar.dropPin();
                         }
@@ -482,7 +529,7 @@ Item {
                             sidebar.trackPin(centroid.scenePosition);
                         }
                     }
-                    onCanceled: sidebar.insertGap = -1
+                    onCanceled: sidebar.cancelPin()
                 }
             }
         }
