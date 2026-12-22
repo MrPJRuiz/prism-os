@@ -261,17 +261,39 @@ EOF
 # lets devices reach memory directly, as Debian does. Applied once per PC:
 # delete the file and run update-grub to go back.
 GPU_FALLBACK=/etc/default/grub.d/95_wildos_gpu_iommu.cfg
+IOMMU_OPTIONS='(^| )(iommu=force|amd_iommu=force_isolation|iommu\.passthrough=0)( |$)'
+OFF_OPTIONS='(^| )(nomodeset|amdgpu\.modeset=0|radeon\.modeset=0)( |$)'
+
+# amd_gpu_failed SLOT: whether the start-up log on standard input shows the
+# AMD graphics card at SLOT failing its start-up tests or stopped by the
+# IOMMU.
+amd_gpu_failed() {
+    log_lines=$(cat)
+    # radeon's DRM_ERROR lines carry no slot, only the driver's name.
+    printf '%s\n' "$log_lines" | grep -E "(^| |\[)(radeon|amdgpu)( |\]|:)" | grep -qiE \
+        -e 'disabling GPU acceleration' \
+        -e 'ring [^ ]+ test failed' \
+        -e 'failed testing IB' \
+        -e 'IB test failed' \
+        -e 'Fatal error during GPU init' \
+        -e 'probe .* failed with error' && return 0
+    printf '%s\n' "$log_lines" | grep -E 'IO_PAGE_FAULT|DMAR: \[DMA' | grep -qF "${1#0000:}"
+}
+
+# The PCI slots of this PC's AMD graphics cards.
+amd_gpus() {
+    for dev in /sys/bus/pci/devices/*; do
+        [ "$(cat "$dev/vendor" 2>/dev/null)" = 0x1002 ] || continue
+        case $(cat "$dev/class" 2>/dev/null) in 0x03*) basename "$dev" ;; esac
+    done
+}
 
 # The first AMD graphics card whose driver didn't bind, failed its start-up
 # tests, or was stopped by the IOMMU in this start-up: prints its PCI slot.
 broken_amd_gpu() {
     kernel=$(journalctl -k -b -o cat --no-pager 2>/dev/null)
-    for dev in /sys/bus/pci/devices/*; do
-        [ "$(cat "$dev/vendor" 2>/dev/null)" = 0x1002 ] || continue
-        case $(cat "$dev/class" 2>/dev/null) in 0x03*) ;; *) continue ;; esac
-        slot=$(basename "$dev")
-        short=${slot#0000:}
-        driver=$(basename "$(readlink "$dev/driver" 2>/dev/null)" 2>/dev/null)
+    for slot in $(amd_gpus); do
+        driver=$(basename "$(readlink "/sys/bus/pci/devices/$slot/driver" 2>/dev/null)" 2>/dev/null)
         case $driver in
         '')
             echo "$slot"
@@ -281,18 +303,7 @@ broken_amd_gpu() {
         # vfio-pci for Windows mode's passthrough, or anything else chosen.
         *) continue ;;
         esac
-        # radeon's DRM_ERROR lines carry no slot, only the driver's name.
-        if printf '%s\n' "$kernel" | grep -E "(^| |\[)(radeon|amdgpu)( |\]|:)" | grep -qiE \
-            -e 'disabling GPU acceleration' \
-            -e 'ring [^ ]+ test failed' \
-            -e 'failed testing IB' \
-            -e 'IB test failed' \
-            -e 'Fatal error during GPU init' \
-            -e 'probe .* failed with error'; then
-            echo "$slot"
-            return 0
-        fi
-        if printf '%s\n' "$kernel" | grep -E 'IO_PAGE_FAULT|DMAR: \[DMA' | grep -qF "$short"; then
+        if printf '%s\n' "$kernel" | amd_gpu_failed "$slot"; then
             echo "$slot"
             return 0
         fi
@@ -300,20 +311,47 @@ broken_amd_gpu() {
     return 1
 }
 
+# The same for the last ordinary start-up, read while in safe graphics. When
+# the screen stays blank the PC is switched off, often before this service
+# has run, and the next start is the safe one, so that log is the only place
+# the failure shows.
+broken_before() {
+    slots=$(amd_gpus)
+    [ -n "$slots" ] || return 1
+    for boot in -1 -2 -3; do
+        kernel=$(journalctl -k -b "$boot" -o cat --no-pager 2>/dev/null) || return 1
+        line=$(printf '%s\n' "$kernel" | grep -m1 'Command line: ') || continue
+        printf '%s\n' "$line" | grep -qE "$OFF_OPTIONS" && continue
+        # Only a start with the IOMMU forced says anything about it.
+        printf '%s\n' "$line" | grep -qE "$IOMMU_OPTIONS" || return 1
+        for slot in $slots; do
+            if printf '%s\n' "$kernel" | amd_gpu_failed "$slot"; then
+                echo "$slot"
+                return 0
+            fi
+        done
+        return 1
+    done
+    return 1
+}
+
 iommu_forced() {
-    grep -qE '(^| )(iommu=force|amd_iommu=force_isolation|iommu\.passthrough=0)( |$)' /proc/cmdline
+    grep -qE "$IOMMU_OPTIONS" /proc/cmdline
 }
 
 # Safe graphics (nomodeset), or a driver switched off on the start-up line,
 # keeps the card's driver from starting on purpose. Taken for a failure, that
 # switched the IOMMU setting for good and said the card was broken (#353).
 drivers_off() {
-    grep -qE '(^| )(nomodeset|amdgpu\.modeset=0|radeon\.modeset=0)( |$)' /proc/cmdline
+    grep -qE "$OFF_OPTIONS" /proc/cmdline
 }
 
 graphics() {
-    drivers_off && return 0
-    slot=$(broken_amd_gpu) || return 0
+    if drivers_off; then
+        [ ! -e "$GPU_FALLBACK" ] && slot=$(broken_before) || return 0
+    else
+        slot=$(broken_amd_gpu) || return 0
+    fi
     if [ ! -e "$GPU_FALLBACK" ] && iommu_forced; then
         log "graphics: $slot failed to start with the IOMMU forced on, letting it reach memory directly from the next start-up"
         cat > "$GPU_FALLBACK" <<'EOF'

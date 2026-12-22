@@ -13,8 +13,12 @@ wildos-settings (0.1.294) trixie; urgency=medium
     using a new private address every time no longer leaves a router
     without any to lend (#386).
   * The firewall counts what it drops, for Report a problem.
+  * The driver check also reads the log of the last ordinary start-up when
+    the PC is in safe graphics, so an AMD graphics card that failed there
+    gets its IOMMU fix. It only looked at the running start-up before, where
+    safe graphics keeps the driver off (#353).
 
- -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 10:30:00 +0000
+ -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 13:00:00 +0000
 
 wildos-settings (0.1.293) trixie; urgency=medium
 
