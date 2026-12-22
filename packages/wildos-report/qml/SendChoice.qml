@@ -64,20 +64,23 @@ Rectangle {
             Layout.fillWidth: true
             spacing: 4
 
-            Row {
+            RowLayout {
+                Layout.fillWidth: true
                 spacing: 10
 
                 UI.Label {
-                    anchors.verticalCenter: parent.verticalCenter
+                    Layout.fillWidth: true
+                    // No wider than its words, so the chip follows them.
+                    Layout.maximumWidth: Math.ceil(implicitWidth)
+                    wrapMode: Text.WordWrap
                     text: card.title
                     size: 14
                     font.weight: UI.Style.weightSemiBold
                 }
                 Rectangle {
-                    anchors.verticalCenter: parent.verticalCenter
                     visible: card.note.length > 0
-                    width: noteLabel.implicitWidth + 16
-                    height: 20
+                    implicitWidth: noteLabel.implicitWidth + 16
+                    implicitHeight: 20
                     radius: 10
                     color: UI.Style.accentAlpha(0.14, 0.10)
 
@@ -89,6 +92,9 @@ Rectangle {
                         font.weight: UI.Style.weightSemiBold
                         color: UI.Style.accentText
                     }
+                }
+                Item {
+                    Layout.fillWidth: true
                 }
             }
             UI.Label {

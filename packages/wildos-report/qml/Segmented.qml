@@ -12,17 +12,19 @@ Rectangle {
     property string value
     signal chosen(string value)
 
-    implicitWidth: row.implicitWidth + 4
-    implicitHeight: 32
+    // Every choice in one row, or on a second one where they don't fit.
+    implicitWidth: Math.ceil(Array.from(row.children).reduce((sum, choice) => sum + choice.width, 0)) + 4
+    implicitHeight: row.implicitHeight + 6
     radius: 7
     color: Look.field
     border.width: 1
     border.color: Look.fieldEdge
 
-    Row {
+    Flow {
         id: row
         x: 2
         y: 2
+        width: strip.width - 4
         spacing: 0
 
         Repeater {

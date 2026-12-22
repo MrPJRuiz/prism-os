@@ -81,11 +81,15 @@ Item {
             UI.Label {
                 Layout.fillWidth: true
                 text: row.title
+                wrapMode: Text.WordWrap
+                maximumLineCount: 2
                 size: 13.5
             }
             UI.Label {
                 Layout.fillWidth: true
                 text: row.subtitle
+                wrapMode: Text.WordWrap
+                maximumLineCount: 3
                 size: 12
                 color: UI.Style.inkMuted
             }
