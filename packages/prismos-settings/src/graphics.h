@@ -127,6 +127,8 @@ private:
     bool m_hasAmd = false;
     QString m_device; // /sys/bus/pci/devices/<address>
     QString m_name;
+    mutable qint64 m_statusStamp = -1;
+    mutable QString m_installedVersion;
     QVariantMap m_channels;
     QProcess *m_refresh = nullptr;
     bool m_debianSupported = false;

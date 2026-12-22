@@ -40,7 +40,10 @@ def run(*cmd):
 
 def env_list():
     out = {}
-    for row in run("grub-editenv", ENV, "list").splitlines():
+    if not os.path.exists(ENV):
+        return out
+    rows = subprocess.check_output(["grub-editenv", ENV, "list"], text=True)
+    for row in rows.splitlines():
         key, _, value = row.partition("=")
         out[key] = value
     return out
@@ -48,7 +51,7 @@ def env_list():
 
 def env_set(**values):
     if not os.path.isdir("/boot/grub"):
-        return
+        sys.exit("GRUB configuration unavailable")
     for key, value in values.items():
         if value:
             subprocess.run(["grub-editenv", ENV, "set", f"{key}={value}"], check=True)
@@ -70,6 +73,9 @@ def read_config():
 
 
 def write_config(config):
+    env = env_list()
+    config["mode"] = env.get("wsm_mode") or "hold"
+    config["password"] = "1" if env.get("wsm_lock") == "1" else "0"
     os.makedirs(DIR, exist_ok=True)
     lang = re.search(r"^LANG=\"?([^.\"\n]*)", open_text("/etc/default/locale"), re.M)
     config["lang"] = lang.group(1) if lang else ""
@@ -125,7 +131,7 @@ def status():
         "efi": os.path.isdir("/sys/firmware/efi"),
         "mode": "always" if env.get("wsm_mode") == "always"
                 else "off" if env.get("wsm_mode") == "off" else "hold",
-        "wait": int(config["wait"]) if config["wait"].isdigit() else 5,
+        "wait": int(config["wait"]) if config["wait"] in WAITS else 5,
         "restore": config["restore"] == "1",
         "restore_available": bool(points) or config.get("recovery") == "1",
         "password": env.get("wsm_lock") == "1",

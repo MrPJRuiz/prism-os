@@ -42,3 +42,14 @@ files/systemd-conf/50-prismos-mount-rate.conf usr/lib/systemd/system.conf.d/
 files/systemd-conf/50-prismos-app-stop.conf usr/lib/systemd/user.conf.d/
 files/performance/prismos-memory-mode.conf usr/lib/tmpfiles.d/
 files/libexec/prism-efi usr/libexec/prismos/
+files/performance/prismos-warm usr/libexec/prismos/
+files/performance/prismos-warm.desktop etc/xdg/autostart/
+files/performance/60-prismos-background.conf usr/lib/systemd/system/prismos-auto-update.service.d/
+files/performance/60-prismos-background.conf usr/lib/systemd/system/prismos-driver-check.service.d/
+files/performance/60-prismos-background.conf usr/lib/systemd/system/prismos-history.service.d/
+files/performance/60-prismos-background.conf usr/lib/systemd/system/prismos-restore-points.service.d/
+files/performance/60-prismos-background.conf usr/lib/systemd/system/prismos-rewind.service.d/
+files/performance/60-prismos-background.conf usr/lib/systemd/system/prismos-reset-copy.service.d/
+files/performance/60-prismos-background.conf usr/lib/systemd/system/prismos-store-system-update.service.d/
+files/performance/60-prismos-background.conf usr/lib/systemd/system/apt-daily.service.d/
+files/performance/60-prismos-background.conf usr/lib/systemd/system/apt-daily-upgrade.service.d/

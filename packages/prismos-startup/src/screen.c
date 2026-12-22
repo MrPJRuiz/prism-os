@@ -289,12 +289,12 @@ static double fb_ready_at(void)
     return clock_now(CLOCK_MONOTONIC) + left;
 }
 
-static bool fb_open(struct sm_screen *s)
+static bool fb_open(struct sm_screen *s, int attempts)
 {
     /* The driver's screen can register a moment after the driver does. */
-    for (int tries = 0; tries < 30 && s->fd < 0; tries++) {
+    for (int tries = 0; tries < attempts && s->fd < 0; tries++) {
         s->fd = open("/dev/fb0", O_RDWR | O_CLOEXEC);
-        if (s->fd < 0)
+        if (s->fd < 0 && tries + 1 < attempts)
             usleep(100000);
     }
     if (s->fd < 0 || ioctl(s->fd, FBIOGET_VSCREENINFO, &s->var)
@@ -313,7 +313,11 @@ struct sm_screen *sm_screen_open(void)
     struct sm_screen *s = calloc(1, sizeof *s);
     s->fd = -1;
     s->tty = -1;
-    bool fb = fb_open(s);
+    /* A driver explicitly loaded without fbdev can already be ready on
+     * DRM. Do not poll a missing fb0 for three seconds before trying it. */
+    bool direct = access("/etc/prismos-startup-gpu", R_OK) == 0 &&
+                  access("/dev/dri", F_OK) == 0;
+    bool fb = fb_open(s, direct ? 1 : 30);
     if ((!fb || fb_is_firmware(s->fix.id)) && access("/dev/dri", F_OK) == 0) {
         int fb_fd = s->fd;
         s->fd = -1;
@@ -325,6 +329,8 @@ struct sm_screen *sm_screen_open(void)
             return s;
         }
         s->fd = fb_fd;
+        if (!fb && direct)
+            fb = fb_open(s, 20);
     }
     if (!fb) {
         free(s);
@@ -404,17 +410,66 @@ void sm_screen_present(struct sm_screen *s)
     }
 }
 
-/* `text` hands the screen back to the text console; without it the last
- * frame stays up for the boot screen to take over from. The driver's
- * screen goes dark when the manager lets go of it, until the boot screen
- * sets its own. */
+/* Paint only public artwork before releasing a display buffer. */
+void sm_show_splash(struct sm_screen *s, cairo_surface_t *art)
+{
+    cairo_t *cr = cairo_create(s->surface);
+    cairo_set_source_rgb(cr, 0, 0, 0);
+    cairo_paint(cr);
+    if (cairo_surface_status(art) == CAIRO_STATUS_SUCCESS) {
+        double w = cairo_image_surface_get_width(art);
+        double h = cairo_image_surface_get_height(art);
+        double scale = s->w / w < s->h / h ? s->w / w : s->h / h;
+        cairo_translate(cr, (s->w - w * scale) / 2, (s->h - h * scale) / 2);
+        cairo_scale(cr, scale, scale);
+        cairo_set_source_surface(cr, art, 0, 0);
+        cairo_paint(cr);
+    }
+    cairo_destroy(cr);
+    sm_screen_present(s);
+}
+
+/* Before loading the GPU module, use only a firmware buffer that is
+ * already available. Never acquire DRM master or wait for a device here. */
+void sm_firmware_splash(cairo_surface_t *art)
+{
+    struct sm_screen early = {.fd = -1, .tty = -1};
+    if (cairo_surface_status(art) != CAIRO_STATUS_SUCCESS || !fb_open(&early, 1))
+        return;
+    early.w = early.var.xres;
+    early.h = early.var.yres;
+    if (fb_is_firmware(early.fix.id) && early.w && early.h &&
+        early.w <= 8192 && early.h <= 8192 && !early.var.xoffset && !early.var.yoffset &&
+        early.var.bits_per_pixel == 32 && early.fix.line_length >= early.w * 4 &&
+        (uint64_t)early.fix.line_length * early.h <= early.fix.smem_len) {
+        early.frame_size = (size_t)early.fix.line_length * early.h;
+        early.frame = calloc(1, early.frame_size);
+        early.surface = cairo_image_surface_create(CAIRO_FORMAT_RGB24, early.w, early.h);
+        if (early.frame && cairo_surface_status(early.surface) == CAIRO_STATUS_SUCCESS) {
+            sm_show_splash(&early, art);
+            fprintf(stderr, "screen: early Prism splash on %ux%u firmware buffer\n", early.w, early.h);
+        }
+        cairo_surface_destroy(early.surface);
+        free(early.frame);
+    }
+    close(early.fd);
+}
+
 void sm_screen_close(struct sm_screen *s, bool text)
 {
     cairo_surface_destroy(s->surface);
     free(s->frame);
     if (s->kms) {
         munmap(s->map, s->map_size);
-        xioctl(s->fd, DRM_IOCTL_MODE_RMFB, &s->fb_id);
+        /* CLOSEFB leaves scanout active until Plymouth replaces the
+         * public splash. Older kernels still need the RMFB fallback. */
+        struct drm_mode_closefb release = {.fb_id = s->fb_id};
+        if (text || xioctl(s->fd, DRM_IOCTL_MODE_CLOSEFB, &release)) {
+            xioctl(s->fd, DRM_IOCTL_MODE_RMFB, &s->fb_id);
+            fprintf(stderr, "screen: legacy framebuffer release\n");
+        } else {
+            fprintf(stderr, "screen: retained splash for Plymouth\n");
+        }
         struct drm_mode_destroy_dumb d = {.handle = s->handle};
         xioctl(s->fd, DRM_IOCTL_MODE_DESTROY_DUMB, &d);
     }

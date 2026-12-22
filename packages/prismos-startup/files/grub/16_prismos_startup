@@ -63,7 +63,7 @@ if [ -n "\${wsm_u}" ]; then
 		wsm_chain "\${wsm_u}" "\${wsm_p}" "\${wsm_k}"
 	}
 fi
-if [ -n "\${wsm_def_uuid}" ]; then
+if [ -n "\${wsm_def_uuid}" -a "\${wsm_lock}" != 1 ]; then
 	menuentry 'Another system' --class prismos-other --unrestricted \$menuentry_id_option 'prismos-start-default' {
 		wsm_chain "\${wsm_def_uuid}" "\${wsm_def_path}" "\${wsm_def_kind}"
 	}
@@ -78,7 +78,7 @@ elif [ -n "\${prismos_reason}" -a "\${prismos_reason}" != failed ]; then
 	# Settings, Shift or safe mode asked for this start.
 	true
 elif [ -n "\${wsm_def_uuid}" -a "\${wsm_mode}" != always ]; then
-	if [ "\${wsm_def_linux}" = 1 ]; then
+	if [ "\${wsm_def_linux}" = 1 -o "\${wsm_lock}" = 1 ]; then
 		set default="prismos-manager-$device_id"
 		set wsm_how=default
 	else

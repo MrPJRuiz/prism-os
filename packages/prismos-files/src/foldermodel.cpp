@@ -241,7 +241,7 @@ QString friendlyPath(const QString &path)
     return drive.name + path.mid(root.size());
 }
 
-bool previewable(const QMimeType &mime)
+bool supportsPreview(const QMimeType &mime)
 {
     static const QStringList supported = KIO::PreviewJob::supportedMimeTypes();
     static QSet<QString> exact;
@@ -270,6 +270,20 @@ bool previewable(const QMimeType &mime)
         }
     }
     return false;
+}
+// The preview plugins above are fixed for the life of the process.
+// Avoid walking the full MIME inheritance tree for every sibling file.
+bool previewable(const QMimeType &mime)
+{
+    static thread_local QHash<QString, bool> cache;
+    const QString name = mime.name();
+    if (const auto found = cache.constFind(name); found != cache.cend())
+        return found.value();
+    const bool result = supportsPreview(mime);
+    if (cache.size() >= 2048)
+        cache.clear();
+    cache.insert(name, result);
+    return result;
 }
 }
 

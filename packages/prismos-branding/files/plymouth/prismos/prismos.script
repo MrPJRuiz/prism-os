@@ -356,55 +356,60 @@ fun set_background(alpha) {
     }
 }
 
-# Prism greeting. Scale once per display mode and animate only the wrist.
-portrait = place("", -250, -375, 4);
-wrist = place("", 140, -290, 5);
-cursor_a = place("", -11, -296, 6);
-cursor_b = place("", 52, -271, 6);
-track = place("", -170, 295, 5);
-spectrum = place("", -170, 295, 6);
-greeting_scale = 0;
-wave_index = -1;
-bar_pixels = 0;
+# First Light V5. Only the small animated regions change after the fade.
+sky = Sprite();
+emblem = Sprite();
+rail = Sprite();
+glint = Sprite();
+sky.SetZ(4);
+emblem.SetZ(5);
+rail.SetZ(6);
+glint.SetZ(5);
+sky.SetOpacity(0);
+emblem.SetOpacity(0);
+rail.SetOpacity(0);
+glint.SetOpacity(0);
+scene_width = 0;
+scene_height = 0;
 boot_fraction = 0;
 
+fun layout_v5() {
+    global.scene_width = global.screen_w;
+    global.scene_height = global.screen_h;
+    global.unit = Math.Min(global.screen_w / 960, global.screen_h / 540);
+    global.left = Math.Int((global.screen_w - 960 * global.unit) / 2);
+    global.top = Math.Int((global.screen_h - 540 * global.unit) / 2);
+    sky.SetPosition(left, top, 4);
+    sky.SetImage(Image("v5/sky.png").Scale(Math.Int(960 * unit), Math.Int(540 * unit)));
+    emblem.SetPosition(left + Math.Int(104 * unit), top + Math.Int(90 * unit), 5);
+    rail.SetPosition(left + Math.Int(170 * unit), top + Math.Int(329 * unit), 6);
+    glint.SetImage(Image("v5/flare.png").Scale(Math.Int(120 * unit), Math.Int(60 * unit)));
+    global.mark_index = -1;
+    global.rail_index = -1;
+}
+
 fun draw_greeting(seconds, alpha) {
-    if (global.greeting_scale != global.s) {
-        portrait.SetImage(Image("greeting.png").Scale(px(500), px(650)));
-        for (j = 0; j <= 16; j++) {
-            file = "wave-" + j + ".png";
-            global.waves[j] = Image(file).Scale(px(100), px(70));
-        }
-        cover = Image("blink.png").Scale(px(12), px(8));
-        cursor_a.SetImage(cover);
-        cursor_b.SetImage(cover);
-        track.SetImage(Image("track.png").Scale(px(340), px(4)));
-        global.rainbow = Image("light.png");
-        global.greeting_scale = global.s;
-        global.wave_index = -1;
-        global.bar_pixels = 0;
+    if (scene_width != screen_w || scene_height != screen_h)
+        layout_v5();
+    sky.SetOpacity(alpha);
+    idx = Math.Min(21, Math.Int(seconds * 24));
+    if (idx != global.mark_index) {
+        emblem.SetImage(Image("v5/mark" + idx + ".png").Scale(Math.Int(290 * unit), Math.Int(230 * unit)));
+        global.mark_index = idx;
     }
-    phase = cycle(seconds, 7) * 7;
-    amplitude = segment(phase, 0.55, 1.0) * (1 - segment(phase, 2.6, 3.25));
-    angle = -5 - 7 * Math.Sin((phase - 0.64) * 8.42 - 0.55);
-    index = Math.Int(12.5 + amplitude * angle);
-    if (index != global.wave_index) {
-        wrist.SetImage(global.waves[index]);
-        global.wave_index = index;
+    emblem.SetOpacity(alpha);
+    k = Math.Int(cycle(seconds - 0.58, 1.56) * 40);
+    if (k != global.rail_index) {
+        if (!global.beams[k])
+            global.beams[k] = Image("v5/rail" + k + ".png");
+        rail.SetImage(global.beams[k].Scale(Math.Int(158 * unit), Math.Max(1, Math.Int(6 * unit))));
+        global.rail_index = k;
     }
-    portrait.SetOpacity(alpha);
-    wrist.SetOpacity(alpha);
-    cursor_a.SetOpacity(alpha * (cycle(seconds, 1.1) > 0.62));
-    cursor_b.SetOpacity(alpha * (cycle(seconds + 0.32, 1.1) > 0.62));
-    track.SetOpacity(alpha);
-    # A slow lead-in until Plymouth reports progress, then follow its estimate.
-    fraction = Math.Max(global.boot_fraction, 0.85 * seconds / (seconds + 4));
-    pixels = Math.Int(px(340) * fraction);
-    if (pixels > global.bar_pixels) {
-        spectrum.SetImage(global.rainbow.Scale(pixels, px(4)));
-        global.bar_pixels = pixels;
-    }
-    spectrum.SetOpacity(alpha);
+    rail.SetOpacity(alpha * segment(seconds, 0.48, 0.94));
+    phase = cycle(seconds + 0.04, 2.65);
+    x = 410 + 565 * phase * (2 - phase);
+    glint.SetPosition(left + Math.Int((x - 60) * unit), top + Math.Int((356 - (x - 410) * 0.119) * unit), 5);
+    glint.SetOpacity(alpha * (1 - segment(x, 549, 576) + segment(x, 864, 878)) * (1 - segment(phase, 0.74, 0.96)));
 }
 
 fun refresh_callback() {
@@ -439,7 +444,7 @@ fun refresh_callback() {
 
     shown = global.brand * (1 - global.unlock_alpha);
     if (global.booting) {
-        draw_greeting(global.t, shown * segment(global.t, 0, 0.55) * (1 - global.question_active));
+        draw_greeting(global.t, shown * (1 - global.question_active));
     } else {
         draw_intro(global.t, shown);
     }
@@ -607,7 +612,7 @@ fun quit_callback() {
     clear_question();
     if (global.booting && !global.want_unlock) {
         global.boot_fraction = 1;
-        draw_greeting(global.t, 1);
+        draw_greeting(Math.Max(global.t, 1.27), 1);
     } else if (!global.booting) {
         draw_unlock(0);
         draw_intro(OPEN, 1);

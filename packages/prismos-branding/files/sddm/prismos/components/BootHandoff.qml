@@ -1,7 +1,7 @@
 import QtQuick
 
 // Plymouth leaves its final frame on screen until KWin takes over. Match
-// the same artboard and scale steps, then fade when the next screen is ready.
+// the same centered 16:9 artboard, then fade when the next screen is ready.
 Item {
     id: handoff
 
@@ -24,12 +24,6 @@ Item {
     opacity: active ? 1 - fade : 0
     property real fade: 0
     readonly property string assets: "file:///usr/share/plymouth/themes/prismos/"
-    readonly property real scaleFactor: {
-        const dpr = Screen.devicePixelRatio || 1;
-        const want = Math.min(width / 1200, height / 900) * dpr;
-        const steps = [0.8, 1, 1.2, 1.6, 2, 2.4];
-        return steps.reduce((a, b) => Math.abs(b - want) < Math.abs(a - want) ? b : a) / dpr;
-    }
     Image {
         id: markerImage
         visible: false
@@ -37,33 +31,34 @@ Item {
         source: handoff.marker
     }
     Rectangle { anchors.fill: parent; color: "black" }
-    Item {
-        anchors.centerIn: parent
-        scale: handoff.scaleFactor
-        Image {
-            x: -250; y: -375
-            width: 500; height: 650
-            source: handoff.active ? handoff.assets + "greeting.png" : ""
-        }
-        Image {
-            x: 140; y: -290
-            width: 100; height: 70
-            source: handoff.active ? handoff.assets + "wave-" + handoff.frame + ".png" : ""
-        }
-        Image {
-            x: -170; y: 295
-            width: 340; height: 4
-            source: handoff.active ? handoff.assets + "light.png" : ""
-        }
+    Image {
+        anchors.fill: parent
+        fillMode: Image.PreserveAspectFit
+        source: handoff.active ? handoff.assets + "v5/handoff.png" : ""
     }
 
-    property int frame: 12
-    FrameAnimation {
-        running: handoff.active && !handoff.reducedMotion
-        onTriggered: {
-            const phase = elapsedTime % 7;
-            const strength = Math.max(0, Math.min(1, (phase - 0.55) / 0.45, (3.25 - phase) / 0.65));
-            handoff.frame = Math.round(12 - strength * (5 + 7 * Math.sin((phase - 0.64) * 8.42 - 0.55)));
+    // Keep the V5 highlight moving as the greeter paints its first frames.
+    // The transition runs alongside login and accepts input immediately.
+    Item {
+        anchors.centerIn: parent
+        width: Math.min(parent.width, parent.height * 16 / 9)
+        height: width * 9 / 16
+        visible: handoff.active && !handoff.reducedMotion
+        Image {
+            id: flare
+            property real position: 0
+            x: parent.width * (350 + 155 * position) / 960
+            y: parent.height * (356 - 18.45 * position) / 540
+            width: parent.width / 8
+            height: width / 2
+            opacity: Math.sin(Math.PI * position)
+            source: handoff.active ? handoff.assets + "v5/flare.png" : ""
+            NumberAnimation on position {
+                running: handoff.active && !handoff.reducedMotion
+                from: 0
+                to: 1
+                duration: 720
+            }
         }
     }
 
@@ -79,8 +74,8 @@ Item {
         target: handoff
         property: "fade"
         to: 1
-        duration: handoff.reducedMotion ? 180 : 550
-        easing.type: Easing.InOutQuad
+        duration: handoff.reducedMotion ? 180 : 720
+        easing.type: Easing.InCubic
         onFinished: {
             handoff.done = true;
             handoff.finished();

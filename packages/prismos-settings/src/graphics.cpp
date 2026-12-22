@@ -11,6 +11,8 @@
 #include <QRegularExpression>
 #include <QVariantMap>
 #include <QVersionNumber>
+#include <QTimer>
+#include <QDateTime>
 
 namespace
 {
@@ -88,11 +90,8 @@ Graphics::Graphics(QObject *parent)
     }
     // The helper keeps the list of series and which cards each drives, so
     // the page and the install can't disagree.
-    QProcess series;
-    series.start(helper, {QStringLiteral("channels")});
-    if (series.waitForFinished(3000)) {
-        m_channels = parseChannels(series.readAllStandardOutput());
-    }
+    // Resolve package metadata without blocking the first frame.
+    refreshChannels();
     const QByteArray id = readFile(m_device + QStringLiteral("/device")).mid(2);
     QFile ids(debianIds);
     if (!id.isEmpty() && ids.open(QIODevice::ReadOnly)) {
@@ -137,6 +136,10 @@ void Graphics::refreshChannels()
         if (error == QProcess::FailedToStart)
             finish(false);
     });
+    QTimer::singleShot(10000, check, [check] {
+        if (check->state() != QProcess::NotRunning)
+            check->kill();
+    });
     check->start(helper, {QStringLiteral("channels")});
 }
 
@@ -177,13 +180,18 @@ QString Graphics::nvidiaVersion() const
     if (!nvidiaInstalled()) {
         return {};
     }
+    // All bindings in a refresh share the same installed package query.
+    const auto stamp = QFileInfo(QStringLiteral("/var/lib/dpkg/status")).lastModified().toMSecsSinceEpoch();
+    if (stamp == m_statusStamp && !m_installedVersion.isEmpty())
+        return m_installedVersion;
     QProcess dpkg;
     dpkg.start(QStringLiteral("dpkg-query"), {QStringLiteral("-W"), QStringLiteral("-f=${Version}"), QStringLiteral("nvidia-driver")});
     if (!dpkg.waitForFinished(3000)) {
         return {};
     }
     // 620.70.10-1 or 550.163.01-6: the upstream part.
-    return QString::fromUtf8(dpkg.readAllStandardOutput()).section(QLatin1Char(':'), -1).section(QLatin1Char('-'), 0, 0);
+    m_statusStamp = stamp;
+    return m_installedVersion = QString::fromUtf8(dpkg.readAllStandardOutput()).section(QLatin1Char(':'), -1).section(QLatin1Char('-'), 0, 0);
 }
 
 bool Graphics::canUseNvidiaBuild() const

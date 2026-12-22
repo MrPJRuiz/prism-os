@@ -438,30 +438,16 @@ QtObject {
     readonly property int windowButtonWidth: 46
     readonly property int windowRadius: 14
 
-    // KDE's animation speed (0.75 on Prism OS) paces KWin's window effects.
-    // Apps keep Fluent's own timings whatever it is set to; only 0, which is
-    // Settings > Accessibility > Reduce motion, changes them.
+    // Follow the desktop speed while keeping colour feedback independent.
     readonly property real animationFactor: Theme.animationFactor
-    // Colour changes (hover, pressed, focus): Fluent's 83ms, linear, both
-    // ways. They stay with reduced motion, which only stops movement.
-    readonly property int hoverDuration: 83
-    readonly property int quickDuration: 83
-    readonly property int rowHoverDuration: 83
-    // Movement (slides, scaling, travelling highlights) stops when this is
-    // on; colour and opacity changes may stay.
+    readonly property int hoverDuration: 60
+    readonly property int quickDuration: 60
+    readonly property int rowHoverDuration: 60
     readonly property bool reducedMotion: Theme.reducedMotion
-
-    // Motion, after Windows 11 (Fluent's duration ramp): 83ms for the
-    // smallest changes, 167 for small moves, 250 for flyouts, menus and
-    // dialogs, 333 for page entrances. Things arrive on the decelerate
-    // curve, leave on the accelerate one and move from place to place on
-    // the standard one, and nothing travels far. With reduced motion every
-    // duration is 0, every travel is 0 and nothing scales, so surfaces
-    // simply appear in their final place.
-    readonly property int motionFaster: reducedMotion ? 0 : 83
-    readonly property int motionFast: reducedMotion ? 0 : 167
-    readonly property int motionNormal: reducedMotion ? 0 : 250
-    readonly property int motionSlow: reducedMotion ? 0 : 333
+    readonly property int motionFaster: reducedMotion ? 0 : Math.round(80 * animationFactor)
+    readonly property int motionFast: reducedMotion ? 0 : Math.round(144 * animationFactor)
+    readonly property int motionNormal: reducedMotion ? 0 : Math.round(216 * animationFactor)
+    readonly property int motionSlow: reducedMotion ? 0 : Math.round(296 * animationFactor)
     // The ease out most of Prism OS was built on, CSS cubic-bezier(.22, 1,
     // .3, 1): quick to start, gentle to land, never past its target. Set it
     // whole with `easing: Style.easeOut`; places that cannot reach this

@@ -1,3 +1,11 @@
+prismos-startup (0.1.4+r1683) trixie; urgency=medium
+
+  * Restore unattended countdown and default boot selection after renaming.
+  * Show First Light before the chooser and keep the splash during handoff.
+  * Align the saved menu mode with GRUB and check protected defaults.
+
+ -- Prism OS <updates@sysvoid.com>  Tue, 22 Dec 2026 01:37:00 +0000
+
 prismos-startup (0.1.4) trixie; urgency=medium
 
   * Build under the Prism OS package and service namespace.

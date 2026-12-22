@@ -29,7 +29,7 @@ class LoginFrame(unittest.TestCase):
                     patch("os.fdopen"), patch("fcntl.ioctl"):
                 frame["paint"]()
                 self.assertEqual([call.args[0].name for call in opened.call_args_list],
-                                 ["greeting.png", "wave-12.png", "light.png"])
+                                 ["handoff.png"])
                 device.assert_called_once_with("/dev/fb0", os.O_WRONLY)
 
     def test_output(self):

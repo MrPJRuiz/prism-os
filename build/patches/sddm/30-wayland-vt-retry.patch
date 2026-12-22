@@ -1,0 +1,51 @@
+Description: Retry a lost Wayland VT switch during greeter teardown
+ A login helper waiting for VT_WAITACTIVE can exceed the 30s Qt
+ startup timeout and the failed session is torn down a minute later.
+Forwarded: no
+
+--- a/src/common/VirtualTerminal.cpp
++++ b/src/common/VirtualTerminal.cpp
+@@ -234,8 +234,11 @@
+             // Let the kernel switch vts automatically
+             if (!vt_auto)
+                 handleVtSwitches(fd);
+ 
++#ifdef Q_OS_LINUX
++            const int previous = !vt_auto && activeVtFd >= 0 ? getVtActive(activeVtFd) : -1;
++#endif
+             do {
+                 errno = 0;
+ 
+                 if (ioctl(fd, VT_ACTIVATE, vt) < 0) {
+@@ -245,8 +248,31 @@
+                     qWarning("Couldn't initiate jump to VT %d: %s", vt, strerror(errno));
+                     break;
+                 }
+ 
++#ifdef Q_OS_LINUX
++                // The departing Wayland greeter can drop VT_PROCESS after
++                // our first activation request. A successful ioctl does not
++                // mean the kernel actually switched. Retry only while the
++                // same VT is foreground, without taking over a live owner.
++                if (previous > 0 && previous != vt) {
++                    for (int retry = 0; retry < 10; ++retry) {
++                        if (getVtActive(activeVtFd) != previous)
++                            break;
++                        usleep(100000);
++                        if (getVtActive(activeVtFd) != previous)
++                            break;
++                        vt_mode mode {};
++                        if (ioctl(activeVtFd, VT_GETMODE, &mode) < 0)
++                            break;
++                        if (mode.mode == VT_AUTO)
++                            fixVtMode(activeVtFd, true);
++                        if (ioctl(fd, VT_ACTIVATE, vt) < 0 && errno != EINTR)
++                            break;
++                    }
++                }
++#endif
++                errno = 0;
+                 if (ioctl(fd, VT_WAITACTIVE, vt) < 0 && errno != EINTR)
+                     qWarning("Couldn't finalize jump to VT %d: %s", vt, strerror(errno));
+ 
+             } while (errno == EINTR);

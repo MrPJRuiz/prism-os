@@ -93,6 +93,7 @@ PageScroll {
                 : page.updateAvailable ? qsTr("NVIDIA %1 is available.").arg(page.targetVersion)
                 : Updates.updates.some(item => item.name === "prismos-settings")
                     ? qsTr("Install the Settings update, then reopen this page to check the latest driver list.")
+                : !page.sameChannel ? qsTr("Available for this card: NVIDIA %1.").arg(page.targetVersion)
                 : qsTr("No newer driver is available through Prism OS for this release.");
         }
         function onChanged() {
@@ -243,7 +244,7 @@ PageScroll {
 
         UI.Card {
             Layout.fillWidth: true
-            visible: page.choice === "nvidia-own"
+            visible: page.choice === "nvidia-own" && Graphics.canUseNvidiaBuild
 
             Column {
                 width: parent.width
@@ -255,7 +256,7 @@ PageScroll {
                     description: page.channel === "beta"
                         ? qsTr("NVIDIA %1 is a Vulkan developer beta. Some games may crash or run slower. Choose Latest to switch back.").arg(page.targetVersion)
                         : page.targetVersion.includes(".")
-                            ? qsTr("NVIDIA %1 is the latest stable release available for this card.").arg(page.targetVersion)
+                            ? qsTr("Prism OS currently lists NVIDIA %1 for this card. Check for updates to refresh the list.").arg(page.targetVersion)
                             : qsTr("Installs the newest compatible stable driver in the %1 series.").arg(page.targetVersion)
 
                     UI.ComboBox {
@@ -271,7 +272,7 @@ PageScroll {
                 }
 
                 UI.SettingRow {
-                    visible: page.sameChannel && !Graphics.restartNeeded && !Graphics.busy
+                    visible: !Graphics.busy
                     title: qsTr("Driver updates")
                     description: page.checking ? qsTr("Checking for updates…")
                         : page.checkMessage || (page.updateAvailable
@@ -296,6 +297,12 @@ PageScroll {
             }
         }
 
+        UI.SettingRow {
+            Layout.fillWidth: true
+            visible: Graphics.refreshingChannels && !Graphics.canUseNvidiaBuild
+            title: qsTr("Checking compatible driver releases…")
+        }
+
         DebianCard {
             visible: page.offerDebian
         }
@@ -304,7 +311,7 @@ PageScroll {
         // supports them on this kernel.
         UI.Card {
             Layout.fillWidth: true
-            visible: !Graphics.canUseNvidiaBuild && !page.offerDebian
+            visible: !Graphics.refreshingChannels && !Graphics.canUseNvidiaBuild && !page.offerDebian
             tinted: true
             padding: 18
 
@@ -321,7 +328,7 @@ PageScroll {
         }
 
         UI.Button {
-            visible: page.changing && !Graphics.busy
+            visible: page.changing && !Graphics.busy && !Graphics.refreshingChannels
             enabled: !page.updateBusy
             text: page.choice === "open" ? qsTr("Go back to the open driver")
                 : page.choice === "nvidia-own" && page.updateAvailable ? qsTr("Update to NVIDIA %1").arg(page.targetVersion)

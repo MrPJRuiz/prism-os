@@ -1,3 +1,9 @@
+prismos-files (0.1.71+prism2+r1683) trixie; urgency=medium
+
+  * Refraction RC5.3 responsiveness and driver discovery update.
+
+ -- Prism OS <updates@sysvoid.com>  Tue, 22 Dec 2026 01:14:00 +0000
+
 prismos-files (0.1.71+prism2) trixie; urgency=medium
 
   * Build under the Prism OS package and service namespace.

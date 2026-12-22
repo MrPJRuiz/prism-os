@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Prism app cache
+Exec=/usr/libexec/prismos/prismos-warm
+OnlyShowIn=KDE;
+NoDisplay=true

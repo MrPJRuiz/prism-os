@@ -41,15 +41,5 @@ unlocked=
 grep -qs "^CRYPT-" /sys/block/dm-*/dm/uuid && unlocked=unlocked
 /usr/libexec/prismos/handoff-markers "$marker" $unlocked || marker=
 
-# The animation's opening (0.9 s) always plays in full: on a start fast
-# enough to get here sooner, the finish follows it instead of cutting it off.
-# Plymouth's age stands in for the opening's, which starts a little later.
-pid=$(pidof -s plymouthd 2>/dev/null)
-if [ -n "$pid" ]; then
-    age=$(awk -v hz="$(getconf CLK_TCK)" 'NR == FNR { up = $1; next } { printf "%.2f\n", up - $22 / hz }' \
-        /proc/uptime "/proc/$pid/stat" 2>/dev/null)
-    wait=$(awk -v age="$age" 'BEGIN { if (age != "" && age < 1.0) printf "%.2f\n", 1.0 - age }')
-    [ -n "$wait" ] && sleep "$wait"
-fi
-
+# The greeter continues the light sweep. Never hold startup for a frame.
 exec plymouth quit --retain-splash

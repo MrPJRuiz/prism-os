@@ -1,0 +1,46 @@
+#!/usr/bin/python3
+"""Hint the page cache after login without keeping apps or a daemon resident."""
+import os
+from pathlib import Path
+import subprocess
+import time
+
+
+def budget(profile, available_kib, pressure):
+    if available_kib < 3 * 1024**2 or pressure >= 0.5:
+        return 0
+    return {"balanced": 36, "performance": 64}.get(profile, 0) * 1024**2
+
+
+def main():
+    os.nice(15)
+    time.sleep(6)
+    profile = subprocess.check_output(["/usr/bin/powerprofilesctl", "get"],
+                                      timeout=2, text=True).strip()
+    mem = Path("/proc/meminfo").read_text().split("MemAvailable:")[1].split()[0]
+    psi = Path("/proc/pressure/memory").read_text().split("avg10=")[1].split()[0]
+    remaining = budget(profile, int(mem), float(psi))
+    private = Path("/opt/prism68/bin/prismos-settings").is_file()
+    bindir = "/opt/prism68/bin/" if private else "/usr/bin/"
+    lib = "/opt/prism68/lib/" if private else "/usr/lib/x86_64-linux-gnu/"
+    for path in (bindir + "prismos-files", bindir + "prismos-settings",
+                 lib + "qt6/qml/PrismOS/UI/libprismosui.so",
+                 lib + "libQt6Quick.so.6", lib + "libQt6Qml.so.6",
+                 lib + "libKF6KIOCore.so.6"):
+        if remaining <= 0:
+            break
+        try:
+            with open(path, "rb") as f:
+                size = min(remaining, os.fstat(f.fileno()).st_size)
+                if size:
+                    os.posix_fadvise(f.fileno(), 0, size, os.POSIX_FADV_WILLNEED)
+                    remaining -= size
+        except OSError:
+            continue
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, IndexError, ValueError, subprocess.SubprocessError):
+        pass  # Unsupported profile provider or pressure metrics.

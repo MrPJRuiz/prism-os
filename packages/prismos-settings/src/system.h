@@ -406,6 +406,7 @@ private:
     void applyLockTimes(const QString &level);
     QString m_powerProfile;
     QStringList m_powerProfiles;
+    bool m_directProfiles = false;
 
     KConfigWatcher::Ptr m_globals;
 

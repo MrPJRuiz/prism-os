@@ -37,14 +37,11 @@ def greeting(width, height):
     from PIL import Image
     art = Path("/usr/share/plymouth/themes/prismos")
     frame = Image.new("RGB", (width, height))
-    want = min(width / 1200, height / 900)
-    scale = min((.8, 1, 1.2, 1.6, 2, 2.4), key=lambda step: abs(step - want))
-    for name, x, y, w, h in (("greeting", -250, -375, 500, 650),
-                              ("wave-12", 140, -290, 100, 70),
-                              ("light", -170, 295, 340, 4)):
-        with Image.open(art / (name + ".png")) as image:
-            tile = image.resize((round(w * scale), round(h * scale)), Image.Resampling.BILINEAR)
-            frame.paste(tile, (width // 2 + round(x * scale), height // 2 + round(y * scale)))
+    scale = min(width / 960, height / 540)
+    w, h = int(960 * scale), int(540 * scale)
+    with Image.open(art / "v5/handoff.png") as image:
+        tile = image.resize((w, h), Image.Resampling.BILINEAR)
+        frame.paste(tile, ((width - w) // 2, (height - h) // 2))
     return frame
 
 

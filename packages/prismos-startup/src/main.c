@@ -24,6 +24,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <linux/input-event-codes.h>
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -91,9 +92,10 @@ static const char *asked(void)
     fclose(f);
     if (!ok)
         return NULL;
+    static const char prefix[] = "prismos.manager=";
     for (char *word = strtok(line, " \n"); word; word = strtok(NULL, " \n"))
-        if (!strncmp(word, "prismos.manager=", 15)) {
-            snprintf(value, sizeof value, "%s", word + 15);
+        if (!strncmp(word, prefix, sizeof prefix - 1)) {
+            snprintf(value, sizeof value, "%s", word + (sizeof prefix - 1));
             return value;
         }
     return NULL;
@@ -356,6 +358,13 @@ static void restore_points(void)
     }
 }
 
+/* Automatic starts must use the same gate as a manual selection. */
+static bool allow_target(const struct sm_target *t)
+{
+    return allowed(tr("Type the disk password to start %s"),
+                   tr("Type your password to start %s"), t->name);
+}
+
 static int default_index(void)
 {
     const char *uuid = sm_env_get(env, "wsm_def_uuid"), *path = sm_env_get(env, "wsm_def_path");
@@ -406,6 +415,80 @@ static double now(void)
     return (double)t.tv_sec + (double)t.tv_nsec / 1e9;
 }
 
+#define V5_DIR "/usr/share/plymouth/themes/prismos/v5/"
+
+static void layer(cairo_t *cr, cairo_surface_t *image, double x, double y,
+                  double w, double h, double alpha)
+{
+    if (cairo_surface_status(image) != CAIRO_STATUS_SUCCESS || alpha <= 0)
+        return;
+    cairo_save(cr);
+    cairo_translate(cr, x, y);
+    cairo_scale(cr, w / cairo_image_surface_get_width(image),
+                    h / cairo_image_surface_get_height(image));
+    cairo_set_source_surface(cr, image, 0, 0);
+    cairo_paint_with_alpha(cr, alpha);
+    cairo_restore(cr);
+}
+
+/* Overlap First Light with monitor sync. On an already active display,
+ * show one logo reveal (the last frame lands at 0.875 seconds). Use the
+ * same layers and time base as Plymouth, skipping frames on slower CPUs.
+ * Leave the input queue intact for the chooser. */
+static void first_light(void)
+{
+    double start = now(), end = fmax(start + .96, sm_screen_ready_at(screen));
+    cairo_surface_t *sky = cairo_image_surface_create_from_png(V5_DIR "sky.png");
+    if (cairo_surface_status(sky) != CAIRO_STATUS_SUCCESS) {
+        cairo_surface_destroy(sky);
+        return;
+    }
+    cairo_surface_t *flare = cairo_image_surface_create_from_png(V5_DIR "flare.png");
+    cairo_surface_t *mark = NULL;
+    int last = -1, frames = 0;
+    double unit = fmin(ui.w / 960., ui.h / 540.);
+    for (double tick = now(); tick < end; tick = now()) {
+        double t = tick - start;
+        char path[160];
+        int idx = (int)fmin(21, t * 24);
+        if (idx != last) {
+            if (mark)
+                cairo_surface_destroy(mark);
+            snprintf(path, sizeof path, V5_DIR "mark%d.png", idx);
+            mark = cairo_image_surface_create_from_png(path);
+            last = idx;
+        }
+        cairo_t *cr = cairo_create(sm_screen_surface(screen));
+        cairo_translate(cr, (ui.w - 960 * unit) / 2, (ui.h - 540 * unit) / 2);
+        cairo_scale(cr, unit, unit);
+        layer(cr, sky, 0, 0, 960, 540, 1);
+        layer(cr, mark, 104, 90, 290, 230, 1);
+        if (t > .48) {
+            int k = (int)(fmod(t + .98, 1.56) * 40 / 1.56);
+            snprintf(path, sizeof path, V5_DIR "rail%d.png", k);
+            cairo_surface_t *rail = cairo_image_surface_create_from_png(path);
+            layer(cr, rail, 170, 329, 158, 6, fmin(1, (t - .48) / .46));
+            cairo_surface_destroy(rail);
+        }
+        double phase = fmod(t + .04, 2.65) / 2.65;
+        double x = 410 + 565 * phase * (2 - phase);
+        double light = fmax((576 - x) / 27, (x - 864) / 14);
+        layer(cr, flare, x - 60, 356 - (x - 410) * .119, 120, 60,
+              fmin(1, fmin(light, (.96 - phase) / .22)));
+        cairo_destroy(cr);
+        sm_screen_present(screen);
+        frames++;
+        double delay = fmin(tick + 1. / 24, end) - now();
+        if (delay > 0)
+            usleep((useconds_t)(delay * 1e6));
+    }
+    if (mark)
+        cairo_surface_destroy(mark);
+    cairo_surface_destroy(flare);
+    cairo_surface_destroy(sky);
+    fprintf(stderr, "screen: V5 before chooser, %d frames\n", frames);
+}
+
 /* Returns when Prism OS is to start. Anything else restarts from inside. */
 static void run(bool counting)
 {
@@ -419,6 +502,7 @@ static void run(bool counting)
         /* When the monitor has just been given a new mode it may still be
          * dark: the countdown holds at its full length until the picture
          * is surely showing, so it is seen for all of it (#348). */
+        first_light();
         double from = sm_screen_ready_at(screen);
         if (from < now())
             from = now();
@@ -435,8 +519,12 @@ static void run(bool counting)
                 const struct sm_target *t = &ui.targets[ui.default_index];
                 if (t->kind == K_PRISMOS)
                     return;
-                start_other(t, false);
-                return;
+                ui.countdown = -1;
+                if (allow_target(t)) {
+                    start_other(t, false);
+                    return;
+                }
+                continue;
             }
         }
         draw();
@@ -494,8 +582,7 @@ static void run(bool counting)
                     sm_env_save(env);
                 }
                 return;
-            } else if (allowed(tr("Type the disk password to start %s"),
-                               tr("Type your password to start %s"), t->name)) {
+            } else if (allow_target(t)) {
                 start_other(t, key == SK_CTRL_ENTER && t->kind != K_USB);
             }
             break;
@@ -545,26 +632,43 @@ static int boot(void)
     snprintf(path, sizeof path, "%s/grub/grubenv", boot_dir);
     env = sm_env_load(path);
 
-    if (!strcmp(config.mode, "off") && (!how || strcmp(how, "default"))) {
+    /* GRUB and Settings use grubenv. Never let a stale mirror disable
+     * the lock if a settings write was interrupted. */
+    const char *mode = sm_env_get(env, "wsm_mode");
+    snprintf(config.mode, sizeof config.mode, "%s", *mode ? mode : "hold");
+    config.password |= !strcmp(sm_env_get(env, "wsm_lock"), "1");
+    bool automatic = how && !strcmp(how, "default");
+    if (!strcmp(config.mode, "off") && !automatic) {
+        sm_env_free(env);
         umount(BOOT);
         return 0;
     }
+    cairo_surface_t *splash = cairo_image_surface_create_from_png(
+        "/usr/share/plymouth/themes/prismos/v5/handoff.png");
+    if (access("/etc/prismos-startup-gpu", R_OK) == 0 && !strcmp(how ? how : "", "always"))
+        sm_firmware_splash(splash);
     sm_tr_load("/usr/share/prismos-startup", *config.lang ? config.lang : host.lang);
     load_points();
     find_targets();
 
-    /* Sent here only to start the default, a BitLocker Windows, the way
-     * the firmware would. If it has gone, show what there is instead. */
-    if (how && !strcmp(how, "default") && !sm_key_held(KEY_SPACE)) {
-        if (ui.default_index > 0)
-            start_other(&ui.targets[ui.default_index], false);
-        sm_env_set(env, "wsm_def_uuid", "");
+    /* GRUB delegates protected defaults and firmware-only starts here. */
+    bool direct = automatic && (!strcmp(config.mode, "off") || !sm_key_held(KEY_SPACE));
+    if (direct && ui.default_index > 0 && !config.password) {
+        start_other(&ui.targets[ui.default_index], false);
+        cairo_surface_destroy(splash);
+        sm_env_free(env);
+        umount(BOOT);
+        return 0;
+    }
+    if (automatic && !ui.default_index) {
+        set_default(&ui.targets[0]);
         sm_env_save(env);
     }
 
     load_gpu_driver();
     screen = sm_screen_open();
     if (!screen) {
+        cairo_surface_destroy(splash);
         umount(BOOT);
         return 0;
     }
@@ -575,14 +679,17 @@ static int boot(void)
     ui.hold_hint = strcmp(config.mode, "off") != 0;
     keys = sm_keys_open();
 
-    run(how && !strcmp(how, "always"));
+    if (direct && ui.default_index > 0) {
+        const struct sm_target *target = &ui.targets[ui.default_index];
+        if (allow_target(target))
+            start_other(target, false);
+    } else if (strcmp(config.mode, "off")) {
+        run(how && !strcmp(how, "always"));
+    }
+    fprintf(stderr, "screen: continuing Prism OS\n");
 
-    /* Prism OS it is. The screen goes dark for the boot screen to draw on. */
-    cairo_t *cr = cairo_create(s);
-    cairo_set_source_rgb(cr, 0, 0, 0);
-    cairo_paint(cr);
-    cairo_destroy(cr);
-    sm_screen_present(screen);
+    sm_show_splash(screen, splash);
+    cairo_surface_destroy(splash);
     sm_keys_close(keys);
     sm_screen_close(screen, false);
     sm_env_free(env);

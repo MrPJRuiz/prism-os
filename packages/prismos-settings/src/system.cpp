@@ -9,6 +9,7 @@
 #include <KSharedConfig>
 #include <KUser>
 
+#include <QDBusArgument>
 #include <QDBusConnection>
 #include <QDBusMessage>
 #include <QDBusVariant>
@@ -2320,6 +2321,9 @@ void System::reloadPowerManagement()
 
 namespace
 {
+const QString ppd = QStringLiteral("org.freedesktop.UPower.PowerProfiles");
+const QString ppdPath = QStringLiteral("/org/freedesktop/UPower/PowerProfiles");
+const QString properties = QStringLiteral("org.freedesktop.DBus.Properties");
 const QString profileService = QStringLiteral("org.kde.Solid.PowerManagement");
 const QString profilePath = QStringLiteral("/org/kde/Solid/PowerManagement/Actions/PowerProfile");
 const QString profileInterface = QStringLiteral("org.kde.Solid.PowerManagement.Actions.PowerProfile");
@@ -2333,6 +2337,36 @@ void System::refreshPower()
         watcher->deleteLater();
         QDBusPendingReply<QStringList> reply = *watcher;
         m_powerProfiles = reply.isError() ? QStringList() : reply.value();
+        // PowerDevil can omit its profile action on virtual desktops.
+        // Ask the system provider for exactly the modes it supports.
+        if (m_powerProfiles.isEmpty()) {
+            auto query = QDBusMessage::createMethodCall(ppd, ppdPath, properties, QStringLiteral("GetAll"));
+            query << ppd;
+            auto provider = new QDBusPendingCallWatcher(QDBusConnection::systemBus().asyncCall(query), this);
+            connect(provider, &QDBusPendingCallWatcher::finished, this, [this, provider] {
+                provider->deleteLater();
+                QDBusPendingReply<QVariantMap> result = *provider;
+                const auto data = result.value();
+                m_powerProfile = data.value(QStringLiteral("ActiveProfile")).toString();
+                m_powerProfiles.clear();
+                if (!result.isError() && data.contains(QStringLiteral("Profiles"))) {
+                    const auto rows = data.value(QStringLiteral("Profiles")).value<QDBusArgument>();
+                    rows.beginArray();
+                    while (!rows.atEnd()) {
+                        QVariantMap row;
+                        rows >> row;
+                        const QString mode = row.value(QStringLiteral("Profile")).toString();
+                        if (!mode.isEmpty())
+                            m_powerProfiles.append(mode);
+                    }
+                    rows.endArray();
+                }
+                m_directProfiles = true;
+                Q_EMIT powerChanged();
+            });
+            return;
+        }
+        m_directProfiles = false;
         auto current = QDBusMessage::createMethodCall(profileService, profilePath, profileInterface, QStringLiteral("currentProfile"));
         auto next = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(current), this);
         connect(next, &QDBusPendingCallWatcher::finished, this, [this, next] {
@@ -2347,8 +2381,17 @@ void System::refreshPower()
 void System::setPowerProfile(const QString &profile)
 {
     auto message = QDBusMessage::createMethodCall(profileService, profilePath, profileInterface, QStringLiteral("setProfile"));
-    message << profile;
-    auto watcher = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(message), this);
+    if (!m_powerProfiles.contains(profile))
+        return;
+    auto bus = QDBusConnection::sessionBus();
+    if (m_directProfiles) {
+        bus = QDBusConnection::systemBus();
+        message = QDBusMessage::createMethodCall(ppd, ppdPath, properties, QStringLiteral("Set"));
+        message << ppd << QStringLiteral("ActiveProfile") << QVariant::fromValue(QDBusVariant(profile));
+    } else {
+        message << profile;
+    }
+    auto watcher = new QDBusPendingCallWatcher(bus.asyncCall(message), this);
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher] {
         watcher->deleteLater();
         refreshPower();

@@ -36,7 +36,7 @@ QtObject {
             keywords: "start overview recommended welcome control panel all settings" },
 
         "system": { title: QT_TR_NOOP("System"), icon: "system", component: "CategoryPage",
-            children: ["display", "sound", "notifications", "power", "storage", "hardwarecenter", "hardware", "multitasking", "startupdisk", "backuprewind", "recovery", "history", "about"],
+            children: ["display", "sound", "notifications", "power", "performance", "storage", "hardwarecenter", "hardware", "multitasking", "startupdisk", "backuprewind", "recovery", "history", "about"],
             keywords: "system computer pc" },
         "display": { title: QT_TR_NOOP("Display"), parent: "system", icon: "display", component: "DisplayPage", fallback: "kcm_kscreen",
             description: QT_TR_NOOP("Monitors, brightness, resolution and scale"),
@@ -56,6 +56,9 @@ QtObject {
         "notifications": { title: QT_TR_NOOP("Notifications"), parent: "system", icon: "bell", component: "NotificationsPage", fallback: "kcm_notifications",
             description: QT_TR_NOOP("Alerts from apps and Prism OS, do not disturb"),
             keywords: "alerts do not disturb dnd focus focus assist quiet hours urgent banners popups toasts badges notification centre notification sounds how long" },
+        "performance": { title: QT_TR_NOOP("Performance"), parent: "system", icon: "battery", component: "PerformancePage",
+            description: QT_TR_NOOP("Power profile, desktop animation speed and app startup"),
+            keywords: "efficiency balanced performance speed power animations responsiveness startup" },
         "power": { title: QT_TR_NOOP("Power and battery"), parent: "system", icon: "battery", component: "PowerPage", fallback: "kcm_powerdevilprofilesconfig",
             description: QT_TR_NOOP("Sleep, screen off and battery saving"),
             keywords: "battery sleep suspend hibernate lid screen off turn off screen screen timeout idle energy power mode power plan saver battery saver energy saver turn on automatically low battery performance best performance balanced battery life charging processor threads smt hyperthreading" },
