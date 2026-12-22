@@ -10,6 +10,8 @@
 #include <QTemporaryDir>
 #include <QTest>
 
+#include <unistd.h>
+
 using Shortcuts::Error;
 
 class ShortcutsTest : public QObject
@@ -206,6 +208,10 @@ private Q_SLOTS:
         const QByteArray data = "[Desktop Entry]\nType=Application\nName=App\nExec=wildtool\n";
         const QString plain = write(QStringLiteral("Downloads/plain.desktop"), data);
         const QString marked = write(QStringLiteral("Downloads/marked.desktop"), data, true);
+        // KDE trusts whatever root owns, and package builds run as root.
+        if (::geteuid() == 0) {
+            QCOMPARE(::chown(QFile::encodeName(plain).constData(), 65534, 65534), 0);
+        }
         QCOMPARE(Shortcuts::resolve(plain).copyOf, plain);
         QVERIFY(!Shortcuts::resolve(plain).trusted);
         QVERIFY(Shortcuts::resolve(marked).trusted);
