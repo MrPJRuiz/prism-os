@@ -52,7 +52,7 @@ set(LO ${CMAKE_INSTALL_PREFIX}/lib/libreoffice)
 # wildos.xcd names only LibreOffice's core. What needs Writer, Calc or Impress
 # is in a file of its own, which debian/rules puts in that app's package:
 # LibreOffice does not start if a layer names a part that is not installed.
-install(FILES lo/registry/wildos.xcd lo/registry/wildos-write.xcd lo/registry/wildos-tables.xcd lo/registry/wildos-slides.xcd
+install(FILES lo/registry/wildos.xcd lo/registry/wildos-menus.xcd lo/registry/wildos-write.xcd lo/registry/wildos-tables.xcd lo/registry/wildos-slides.xcd
     DESTINATION ${LO}/share/registry)
 # The Wild OS ribbons sit beside LibreOffice's own under new names, so
 # LibreOffice updates never overwrite them.
@@ -60,12 +60,14 @@ install(FILES lo/ui/swriter/notebookbar_wildos.ui DESTINATION ${LO}/share/config
 install(FILES lo/ui/scalc/notebookbar_wildos.ui DESTINATION ${LO}/share/config/soffice.cfg/modules/scalc/ui)
 install(FILES lo/ui/simpress/notebookbar_wildos.ui DESTINATION ${LO}/share/config/soffice.cfg/modules/simpress/ui)
 # The File button's menu, which the ribbon names in its wildos-file-menu
-# property, and the trimmed right-click menus. Those keep LibreOffice's
+# property, the menus of ribbon buttons, which wildos-menus.xcd names, and
+# the trimmed right-click menus. Those last keep LibreOffice's
 # names, as LibreOffice asks for each by name, so the package diverts
 # LibreOffice's copies (debian/preinst, debian/postrm).
-set(WRITER_MENUS wildosfile text table graphic draw)
-set(TABLES_MENUS wildosfile cell graphic draw)
-set(SLIDES_MENUS wildosfile drawtext table graphic draw)
+set(WRITER_MENUS wildosfile wildoslanguage wildoscontents wildoswrap text table graphic draw)
+set(TABLES_MENUS wildosfile wildosfill wildosmerge wildosinsertcells wildosdeletecells
+    wildosformatcells wildosclear wildossort wildosfind cell graphic draw)
+set(SLIDES_MENUS wildosfile wildoslanguage drawtext table graphic draw)
 foreach(app swriter:WRITER_MENUS scalc:TABLES_MENUS simpress:SLIDES_MENUS)
     string(REPLACE ":" ";" pair ${app})
     list(GET pair 0 module)

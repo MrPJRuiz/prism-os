@@ -1,3 +1,19 @@
+wildos-office (0.1.25) trixie; urgency=medium
+
+  * Language on Write's and Slides' Review tab, Contents on Write's
+    References tab, Wrap text in Write, Fill in Tables and Text box in
+    Write no longer crash the app. The first four open their menu, and
+    Text box draws one.
+  * The arrows beside Merge and centre, Insert, Delete, Format, Clear,
+    Sort and Find in Tables open a menu. Buttons that have no menu no
+    longer show an arrow.
+  * Discarding the documents after a crash goes to the start screen of
+    Write, Tables or Slides, not LibreOffice's Start Center.
+  * The Home tab starts with Paste. Undo and Redo are beside the File
+    button only.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 10:38:40 +0000
+
 wildos-office (0.1.23) trixie; urgency=medium
 
   * Write, Tables and Slides call themselves Wild OS Office everywhere

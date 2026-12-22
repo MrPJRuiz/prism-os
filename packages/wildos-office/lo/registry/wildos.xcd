@@ -246,6 +246,11 @@
   <oor:component-data oor:package="org.openoffice.Office" oor:name="Events">
     <node oor:name="ApplicationEvents">
       <node oor:name="Bindings">
+      <!-- Discarding the documents after a crash goes to the app's own start
+           screen rather than LibreOffice's Start Center. -->
+      <node oor:name="OnStartApp" oor:op="replace">
+        <prop oor:name="BindingURL"><value>vnd.sun.star.script:WildOSOffice.Window.AppStarted?language=Basic&amp;location=application</value></prop>
+      </node>
       <node oor:name="OnNew" oor:op="replace">
         <prop oor:name="BindingURL"><value>vnd.sun.star.script:WildOSOffice.Title.Update?language=Basic&amp;location=application</value></prop>
       </node>

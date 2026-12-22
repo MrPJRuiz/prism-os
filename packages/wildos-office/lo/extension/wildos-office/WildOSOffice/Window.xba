@@ -12,6 +12,9 @@ Global oWatchLayout As Object
 Global oLayoutComingBack As Object
 Global bMenuBarResync As Boolean
 Global bLayoutUnlocked As Boolean
+Global oTopWindows As Object
+Global oWatchStartCenter As Object
+Global sRecoveredApp As String
 
 Function AppOf(oDoc As Object) As String
 	AppOf = &quot;&quot;
@@ -101,5 +104,85 @@ Sub WildOSLayout_layoutEvent(oEvent As Object, nEvent As Integer, aInfo As Varia
 End Sub
 
 Sub WildOSLayout_disposing(oEvent As Object)
+End Sub
+
+REM After a crash LibreOffice starts again to recover the documents, and shows
+REM its Start Center when nothing is recovered. The app whose document was
+REM open shows its own start screen instead. The recovery list is read here,
+REM as LibreOffice starts, because cancelling the recovery empties it.
+Sub AppStarted(oEvent As Object)
+	On Error Resume Next
+	sRecoveredApp = RecoveringApp()
+	If sRecoveredApp = &quot;&quot; Then Exit Sub
+	oTopWindows = createUnoService(&quot;com.sun.star.awt.Toolkit&quot;)
+	oWatchStartCenter = CreateUnoListener(&quot;WildOSStartCenter_&quot;, &quot;com.sun.star.awt.XTopWindowListener&quot;)
+	oTopWindows.addTopWindowListener(oWatchStartCenter)
+End Sub
+
+Function RecoveringApp() As String
+	RecoveringApp = &quot;&quot;
+	On Error Resume Next
+	Dim aPath(0) As New com.sun.star.beans.PropertyValue
+	Dim oConfig As Object, oList As Object, sNames As Variant, sModule As String, i As Long
+	oConfig = createUnoService(&quot;com.sun.star.configuration.ConfigurationProvider&quot;)
+	aPath(0).Name = &quot;nodepath&quot;
+	aPath(0).Value = &quot;/org.openoffice.Office.Recovery/RecoveryList&quot;
+	oList = oConfig.createInstanceWithArguments(&quot;com.sun.star.configuration.ConfigurationAccess&quot;, aPath())
+	If IsNull(oList) Then Exit Function
+	sNames = oList.getElementNames()
+	For i = LBound(sNames) To UBound(sNames)
+		sModule = oList.getByName(sNames(i)).getPropertyValue(&quot;Module&quot;)
+		Select Case sModule
+			Case &quot;com.sun.star.sheet.SpreadsheetDocument&quot;
+				RecoveringApp = &quot;tables&quot;
+			Case &quot;com.sun.star.presentation.PresentationDocument&quot;
+				RecoveringApp = &quot;slides&quot;
+			Case Else
+				RecoveringApp = &quot;write&quot;
+		End Select
+		Exit Function
+	Next i
+End Function
+
+Sub WildOSStartCenter_windowOpened(oEvent As Object)
+	On Error Resume Next
+	Dim oFrames As Object, oFrame As Object, oController As Object, i As Long
+	oFrames = StarDesktop.getFrames()
+	For i = 0 To oFrames.getCount() - 1
+		oFrame = oFrames.getByIndex(i)
+		oController = oFrame.getController()
+		If Not IsNull(oController) Then
+			oTopWindows.removeTopWindowListener(oWatchStartCenter)
+			If HasUnoInterfaces(oController, &quot;com.sun.star.lang.XServiceInfo&quot;) Then
+				If oController.supportsService(&quot;com.sun.star.frame.StartModule&quot;) Then
+					oFrame.getContainerWindow().setVisible(False)
+					Shell(&quot;/usr/bin/wildos-&quot; &amp; sRecoveredApp)
+					createUnoService(&quot;com.sun.star.frame.DispatchHelper&quot;).executeDispatch(oFrame, &quot;.uno:CloseFrame&quot;, &quot;&quot;, 0, Array())
+				End If
+			End If
+			Exit Sub
+		End If
+	Next i
+End Sub
+
+Sub WildOSStartCenter_windowClosing(oEvent As Object)
+End Sub
+
+Sub WildOSStartCenter_windowClosed(oEvent As Object)
+End Sub
+
+Sub WildOSStartCenter_windowMinimized(oEvent As Object)
+End Sub
+
+Sub WildOSStartCenter_windowNormalized(oEvent As Object)
+End Sub
+
+Sub WildOSStartCenter_windowActivated(oEvent As Object)
+End Sub
+
+Sub WildOSStartCenter_windowDeactivated(oEvent As Object)
+End Sub
+
+Sub WildOSStartCenter_disposing(oEvent As Object)
 End Sub
 </script:module>
