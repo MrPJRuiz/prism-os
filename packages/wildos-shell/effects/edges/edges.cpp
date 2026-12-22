@@ -138,6 +138,17 @@ EdgesEffect::Hit EdgesEffect::hitTest(const QPointF &pos) const
         if (window->isDeleted() || !window->isShown() || !window->isOnCurrentDesktop() || !window->readyForPainting()) {
             continue;
         }
+        // Windows KWin draws itself, such as the taskbar's underglow, call
+        // themselves normal and resizable but are not anybody's to resize.
+        // The glow had a band of its own across the taskbar, which showed
+        // the arrow over the icons and took the clicks meant for them. One
+        // that clicks go through does not count as lying above, either.
+        if (window->isInternal()) {
+            if (window->hitTest(pos)) {
+                return {};
+            }
+            continue;
+        }
         const QRectF frame = window->frameGeometry();
         const Qt::Edges none = bandless(window);
         // A window KWin frames has its own band from the decoration on the
