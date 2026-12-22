@@ -73,8 +73,10 @@ QPushButton:pressed {
     background-color: rgba(255, 255, 255, 0.12);
 }
 
+/* No outline: Qt's own focus box would be drawn inside the edge as well. */
 QPushButton:focus {
     border: 2px solid #8fb4ff;
+    outline: none;
 }
 
 QPushButton:default {
@@ -213,15 +215,17 @@ QComboBox QAbstractItemView::item {
 QRadioButton,
 QCheckBox {
     spacing: 12px;
+    outline: none;
 }
 
 /* Both states come to 18 pixels including the border, so text beside a
- * radio button does not shift when it is picked. */
+ * radio button does not shift when it is picked. Whole pixels only: Qt
+ * rounds a 1.5 pixel border up, which left gaps in the circle. */
 QRadioButton::indicator {
-    width: 15px;
-    height: 15px;
+    width: 14px;
+    height: 14px;
     border-radius: 9px;
-    border: 1.5px solid rgba(238, 241, 248, 0.6);
+    border: 2px solid rgba(238, 241, 248, 0.6);
     background: transparent;
 }
 
@@ -496,6 +500,10 @@ QLabel#exec-message,
 #ChoicePage Calamares--Widgets--PrettyRadioButton[checked="true"] {
     border: 2px solid #8fb4ff;
     background-color: rgba(255, 255, 255, 0.04);
+}
+
+#ChoicePage Calamares--Widgets--PrettyRadioButton[keyboardFocus="true"] {
+    border: 2px solid #eef1f8;
 }
 
 #ChoicePage QLabel#alongsideUsed,

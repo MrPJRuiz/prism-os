@@ -1,0 +1,116 @@
+Description: Show the keyboard focus on the disk pages once, and only for the keyboard
+ A click on a choice's circle, or an arrow key, left Qt's own small box around
+ the circle inside the card. The card itself now shows the focus, and only
+ when the keyboard put it there. The divider's focus ring shows on both
+ halves of the bar, and buttons in the disk editor don't keep the focus edge
+ after a click.
+ .
+ The arrow keys could also pick a choice that was not on the page, such as
+ "Replace a partition", which left nothing looking picked.
+Author: Wild OS Developers <dev@wildos.io>
+Forwarded: no
+
+--- a/src/libcalamaresui/widgets/PrettyRadioButton.cpp
++++ b/src/libcalamaresui/widgets/PrettyRadioButton.cpp
+@@ -44,6 +44,11 @@
+     // tell a picked one by its "checked" property.
+     setAttribute( Qt::WA_StyledBackground );
+     setProperty( "checked", false );
++    // Only the keyboard gives it the focus, and then the stylesheet marks the
++    // whole card. A click used to leave a small box around the circle.
++    setProperty( "keyboardFocus", false );
++    m_radio->setFocusPolicy( Qt::TabFocus );
++    m_radio->installEventFilter( this );
+     m_mainLayout->addWidget( m_radio, 0, 0, Qt::AlignTop );
+     m_mainLayout->addWidget( m_label, 0, 1 );
+     m_mainLayout->setContentsMargins( 0, 0, 0, 0 );
+@@ -144,6 +149,29 @@
+ }
+ 
+ void
++PrettyRadioButton::setVisible( bool visible )
++{
++    // The arrow keys pass over a radio button that is hidden itself, but not
++    // over one that is only inside something hidden, so they could pick a
++    // choice that isn't on the page.
++    m_radio->setVisible( visible );
++    QWidget::setVisible( visible );
++}
++
++bool
++PrettyRadioButton::eventFilter( QObject* watched, QEvent* event )
++{
++    if ( watched == m_radio && ( event->type() == QEvent::FocusIn || event->type() == QEvent::FocusOut ) )
++    {
++        setProperty( "keyboardFocus", event->type() == QEvent::FocusIn );
++        style()->unpolish( this );
++        style()->polish( this );
++        update();
++    }
++    return QWidget::eventFilter( watched, event );
++}
++
++void
+ PrettyRadioButton::mouseReleaseEvent( QMouseEvent* event )
+ {
+     if ( event->button() == Qt::LeftButton && rect().contains( event->position().toPoint() ) && isEnabled() )
+--- a/src/libcalamaresui/widgets/PrettyRadioButton.h
++++ b/src/libcalamaresui/widgets/PrettyRadioButton.h
+@@ -71,6 +71,8 @@
+      */
+     void addOptionsWidget( QWidget* );
+ 
++    void setVisible( bool visible ) override;
++
+ protected slots:
+     /// Options are hidden when the radio button is off
+     void toggleOptions( bool checked );
+@@ -78,6 +80,7 @@
+ protected:
+     /// A click anywhere on the button that nothing else takes picks it.
+     void mouseReleaseEvent( QMouseEvent* event ) override;
++    bool eventFilter( QObject* watched, QEvent* event ) override;
+ 
+     ClickableLabel* m_label;
+     QRadioButton* m_radio;
+--- a/src/modules/partition/gui/DiskEditorPage.cpp
++++ b/src/modules/partition/gui/DiskEditorPage.cpp
+@@ -538,6 +538,12 @@
+     m_summary->setWordWrap( true );
+     page->addWidget( m_summary );
+ 
++    // The focus edge is for the keyboard, so a click doesn't leave it behind.
++    for ( auto* button : findChildren< QPushButton* >() )
++    {
++        button->setFocusPolicy( Qt::TabFocus );
++    }
++
+     connect( undo, &QPushButton::clicked, this, &DiskEditorPage::onRevertClicked );
+     connect( m_disks, qOverload< int >( &QComboBox::currentIndexChanged ), this, [ this ] {
+         m_selectedFirst = -1;
+--- a/src/modules/partition/gui/PartitionSplitterWidget.cpp
++++ b/src/modules/partition/gui/PartitionSplitterWidget.cpp
+@@ -308,7 +308,7 @@
+ {
+     m_focusLeft = left;
+     m_focusRight = right;
+-    setFocusPolicy( left.isEmpty() ? Qt::NoFocus : Qt::StrongFocus );
++    setFocusPolicy( left.isEmpty() ? Qt::NoFocus : Qt::TabFocus );
+     updateGeometry();
+     update();
+ }
+@@ -421,9 +421,12 @@
+     painter->drawRoundedRect( handle, 6, 6 );
+     if ( hasFocus() )
+     {
+-        painter->setPen( QPen( QColor( 0x8f, 0xb4, 0xff ), 2 ) );
++        // Dark, then white: the accent alone vanished over the accent half.
+         painter->setBrush( Qt::NoBrush );
+-        painter->drawRoundedRect( handle.adjusted( -3, -3, 3, 3 ), 8, 8 );
++        painter->setPen( QPen( QColor( 0x1a, 0x1c, 0x20 ), 2 ) );
++        painter->drawRoundedRect( handle.adjusted( -1, -1, 1, 1 ), 7, 7 );
++        painter->setPen( QPen( Qt::white, 2 ) );
++        painter->drawRoundedRect( handle.adjusted( -3, -3, 3, 3 ), 9, 9 );
+     }
+ }
+ 

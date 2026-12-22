@@ -75,6 +75,9 @@ Item {
                     Row {
                         id: corner
                         Layout.alignment: Qt.AlignTop
+                        // The page ends here, and the focus ring is 3 px out.
+                        Layout.topMargin: 3
+                        Layout.rightMargin: 3
                         visible: children.length > 0
                     }
                 }
