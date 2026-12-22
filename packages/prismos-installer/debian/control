@@ -24,6 +24,7 @@ Depends:
  efibootmgr,
  ntfs-3g,
  os-prober,
+ pci.ids,
  python3,
  rsync,
  util-linux,

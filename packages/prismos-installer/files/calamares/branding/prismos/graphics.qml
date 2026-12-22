@@ -9,21 +9,22 @@ WPage {
     readonly property var plan: Installer.graphics
     readonly property bool secure: !!plan.secure
     readonly property bool hasNvidia: (plan.cards || []).length > 0
+    readonly property var gpus: plan.gpus || []
 
     title: qsTr("Graphics")
-    subtitle: plan.error ? qsTr("Unable to check Secure Boot. Restart the installer before continuing.")
+    subtitle: plan.error ? qsTr("Unable to check graphics or Secure Boot. Restart the installer before continuing.")
               : !plan.beta ? qsTr("This image uses the Debian kernel and built-in graphics drivers.")
-              : plan.nvidia ? qsTr("Prism will install Linux 7.4 Final and the NVIDIA 620 driver automatically.")
-              : hasNvidia ? qsTr("NVIDIA 620 does not support every card in this PC. Linux 7.4 Final will use built-in drivers.")
-              : qsTr("Prism will install Linux 7.4 Final with built-in graphics drivers.")
-    gap: 16
+              : hasNvidia && !plan.nvidia ? qsTr("NVIDIA 620 does not support every NVIDIA card here. Linux 7.4 will use built-in drivers for all cards.")
+              : !gpus.length ? qsTr("No graphics adapters detected. Linux 7.4 will check again at startup.")
+              : qsTr("Prism will install Linux 7.4 Final and set up graphics automatically.")
+    gap: 12
 
     component Detail: Text {
         Layout.fillWidth: true
         font.family: UI.Style.fontFamily
         font.pixelSize: 15
         color: "#eef1f8"
-        wrapMode: Text.WordWrap
+        wrapMode: Text.Wrap
         textFormat: Text.PlainText
     }
 
@@ -49,6 +50,60 @@ WPage {
         Detail {
             text: parent.instruction
             textFormat: Text.StyledText
+        }
+    }
+
+    ColumnLayout {
+        Layout.fillWidth: true
+        spacing: 6
+        visible: page.gpus.length > 0
+        Repeater {
+            model: page.gpus
+            delegate: Rectangle {
+                id: card
+                required property var modelData
+                Layout.fillWidth: true
+                implicitHeight: details.implicitHeight + 20
+                radius: UI.Style.radiusMd
+                color: "#192638"
+                border.color: "#354862"
+                RowLayout {
+                    id: details
+                    anchors.fill: parent
+                    anchors.margins: 10
+                    spacing: 14
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        Layout.preferredWidth: 3
+                        spacing: 3
+                        Detail {
+                            text: card.modelData.name
+                            font.weight: Font.DemiBold
+                        }
+                        Detail {
+                            text: card.modelData.slot
+                            font.family: "monospace"
+                            font.pixelSize: 12
+                            color: "#adbfd8"
+                        }
+                    }
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        Layout.preferredWidth: 2
+                        spacing: 3
+                        Detail {
+                            text: qsTr("Driver")
+                            font.pixelSize: 12
+                            color: "#adbfd8"
+                        }
+                        Detail {
+                            text: card.modelData.driver || qsTr("No confirmed driver")
+                            color: card.modelData.driver ? "#abd3ff" : "#ffda93"
+                            font.weight: Font.DemiBold
+                        }
+                    }
+                }
+            }
         }
     }
 

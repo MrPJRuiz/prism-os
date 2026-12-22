@@ -132,9 +132,19 @@ EFI variables or signed local kernel into the image.
    Confirm an empty /var/lib/dkms in the media. Run
    `python3 packages/prismos-installer/tests/test_graphics.py`.
 
-On a fresh installation, Graphics selects 620.85.02 for supported NVIDIA
-display controllers. Unknown, legacy and mixed unsupported cards keep the
-in-kernel drivers. With Secure Boot on, save the eight digits. On reboot
+Graphics lists PCI display and 3D controllers plus additional DRM adapters
+visible to the live session. Model names come from local PCI and AMD ID
+databases. Check that a hybrid laptop lists both GPUs, that identical cards
+have distinct addresses and that audio functions and monitor connectors
+do not appear. Devices disabled by firmware may be absent. Where the live
+kernel has no bound AMD or Intel driver, the page lists the bundled options.
+
+On a fresh installation, Graphics selects NVIDIA 620 when every NVIDIA
+display controller is supported. A legacy or unknown NVIDIA card keeps
+all NVIDIA cards on the built-in driver path. AMD and Intel use the
+included kernel drivers and Mesa. With Secure Boot on, save the eight digits.
+Only installations using NVIDIA 620 need the additional driver certificate.
+On reboot
 press a key within 30 seconds, select Enroll MOK, Continue, Yes, enter the
 code once and reboot. The kernel signing key is discarded. The separate
 module-only key stays on the machine for DKMS rebuilds.

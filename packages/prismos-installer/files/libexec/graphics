@@ -22,22 +22,148 @@ def run(*args, **kwargs):
     return subprocess.run(args, check=True, text=True, **kwargs)
 
 
-def detect(devices, table):
-    cards = []
-    for dev in devices:
-        try:
-            if (dev / 'class').read_text().strip()[:4] != '0x03':
+PCI = Path('/sys/bus/pci/devices')
+DRM = Path('/sys/class/drm')
+PCI_IDS = Path('/usr/share/misc/pci.ids')
+AMD_IDS = Path('/usr/share/libdrm/amdgpu.ids')
+VENDORS = {'1002': 'AMD', '8086': 'Intel', '10de': 'NVIDIA'}
+
+
+def pci_names(ids):
+    """Use the ISO's offline database, including when the driver has not loaded."""
+    names = {}
+    try:
+        with PCI_IDS.open(encoding='utf-8', errors='replace') as lines:
+            vendor = None
+            for line in lines:
+                if line.startswith(('#', '\t\t')) or not line.strip():
+                    continue
+                if line.startswith('C '):
+                    break
+                if not line.startswith('\t'):
+                    vendor = line[:4]
+                    if vendor in ids:
+                        names[vendor] = VENDORS.get(vendor, line[4:].strip())
+                elif vendor in ids and line[1:5] in ids[vendor]:
+                    names[vendor, line[1:5]] = line[5:].strip()
+    except OSError:
+        pass
+    return names
+
+
+def bound_driver(dev):
+    try:
+        return (dev / 'driver').readlink().name
+    except OSError:
+        return ''
+
+
+def amd_models():
+    """Several Radeon GPUs have the same device ID but different revisions."""
+    models = {}
+    try:
+        for line in AMD_IDS.read_text(errors='replace').splitlines():
+            if line.startswith('#') or line.count(',') < 2:
                 continue
-            if (dev / 'vendor').read_text().strip() == '0x10de':
-                cards.append((dev / 'device').read_text().strip()[2:].lower())
+            device, revision, name = (part.strip() for part in line.split(',', 2))
+            models[device.lower(), revision.lower()] = name
+    except OSError:
+        pass
+    return models
+
+
+def adapters(devices, drm):
+    # Key by physical path. Two identical cards are still separate devices.
+    found = {}
+    ids = {}
+    for dev in sorted(devices):
+        try:
+            if not (dev / 'class').read_text().startswith('0x03'):
+                continue
+            vendor, device = ((dev / key).read_text().strip()[2:].lower()
+                              for key in ('vendor', 'device'))
         except FileNotFoundError:
             continue
-    branches = {}
+        ids.setdefault(vendor, set()).add(device)
+        found[dev.resolve()] = dict(slot=dev.name, vendor=vendor, device=device,
+                                    module=bound_driver(dev))
+    names = pci_names(ids)
+    radeon = amd_models() if '1002' in ids else {}
+    for dev, gpu in found.items():
+        vendor, device = gpu['vendor'], gpu['device']
+        brand = names.get(vendor, VENDORS.get(vendor, 'PCI'))
+        model = names.get((vendor, device), f'{vendor}:{device}')
+        if vendor == '1002':
+            try:
+                revision = (dev / 'revision').read_text().strip()[2:].lower()
+                model = radeon.get((device, revision), model)
+            except OSError:
+                pass
+        # Prefer the marketing name over the chip code for common GPU vendors.
+        if vendor in VENDORS and ' [' in model and model.endswith(']'):
+            model = model.split(' [', 1)[1][:-1]
+        gpu['name'] = model if model.startswith(brand + ' ') else f'{brand} {model}'
+
+    # Include non-PCI graphics such as platform and USB adapters. A DRM card
+    # may have several connectors, a render node or a virtio PCI parent.
+    for node in sorted(drm.iterdir()) if drm.is_dir() else ():
+        if not (node.name.removeprefix('card').isdigit() or
+                node.name.removeprefix('renderD').isdigit()):
+            continue
+        try:
+            dev = (node / 'device').resolve(strict=True)
+        except FileNotFoundError:
+            continue
+        parent = next((found[p] for p in (dev, *dev.parents) if p in found), None)
+        module = bound_driver(dev)
+        if parent is not None:
+            if module and parent['module'] in ('', 'virtio-pci'):
+                parent['module'] = module
+            continue
+        if module in ('simple-framebuffer', 'simpledrm', 'efi-framebuffer', 'vesa-framebuffer'):
+            continue
+        found[dev] = dict(slot=dev.name, vendor='', device='', module=module,
+                          name=module or dev.name)
+    return list(found.values())
+
+
+def detect(gpus, table):
+    cards = sorted(g['device'] for g in gpus if g['vendor'] == '10de')
+    supported = set()
     for line in table.splitlines():
         if line and not line.startswith('#'):
-            device, series = line.split(None, 1)
-            branches[device.lower()] = series.split()
-    return sorted(cards), bool(cards) and all('620' in branches.get(c, []) for c in cards)
+            device, *series = line.split()
+            if '620' in series:
+                supported.add(device.lower())
+    # The installer can install only one NVIDIA branch for the whole machine.
+    return cards, bool(cards) and all(card in supported for card in cards)
+
+
+def installation_inputs(plan):
+    # Live drivers can finish binding after the page opens. Display labels
+    # aren't install decisions. Check actual hardware and driver selection.
+    return (plan['beta'], plan.get('secure'), plan.get('nvidia'),
+            [(gpu['slot'], gpu['vendor'], gpu['device']) for gpu in plan.get('gpus', [])])
+
+
+def driver_plan(gpu, nvidia):
+    vendor, module = gpu['vendor'], gpu['module']
+    if vendor == '10de':
+        return 'NVIDIA 620' if nvidia else 'Nouveau · Mesa'
+    if vendor == '1002':
+        if module == 'amdgpu':
+            return 'AMDGPU · Mesa (RADV)'
+        if module == 'radeon':
+            return 'Radeon · Mesa'
+        return 'AMDGPU / Radeon · Mesa'
+    if vendor == '8086':
+        if module in ('i915', 'xe'):
+            return f'{module} · Mesa'
+        return 'i915 / xe · Mesa'
+    if module in ('virtio_gpu', 'vmwgfx', 'qxl', 'bochs-drm', 'ast', 'mgag200',
+                  'hyperv_drm', 'vboxvideo', 'udl', 'nouveau', 'panfrost', 'v3d'):
+        return module
+    return ''
 
 
 def secure_boot():
@@ -54,8 +180,12 @@ def secure_boot():
 def probe():
     if 'Suites: beta' not in SUITE.read_text().splitlines() or not (PAYLOAD / 'linux.deb').is_file():
         return {'beta': False}
-    cards, supported = detect(Path('/sys/bus/pci/devices').glob('*'), TABLE.read_text())
-    return dict(beta=True, secure=secure_boot(), cards=cards, nvidia=supported)
+    gpus = adapters(PCI.iterdir(), DRM)
+    cards, supported = detect(gpus, TABLE.read_text())
+    for gpu in gpus:
+        gpu['driver'] = driver_plan(gpu, supported)
+        del gpu['module']
+    return dict(beta=True, secure=secure_boot(), cards=cards, nvidia=supported, gpus=gpus)
 
 
 def prepare():
@@ -75,7 +205,7 @@ def install(root):
         raise RuntimeError('Missing installation root')
     plan = json.loads((STATE / 'plan').read_text())
     code = plan.pop('code', None)
-    if plan != probe():
+    if installation_inputs(plan) != installation_inputs(probe()):
         raise RuntimeError('Hardware or Secure Boot state changed. Restart the installer.')
     if not plan['beta']:
         return

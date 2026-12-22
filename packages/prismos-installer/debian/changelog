@@ -1,3 +1,9 @@
+prismos-installer (0.1.24) trixie; urgency=medium
+
+  * List graphics adapters and their driver plans on the Beta Graphics page.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 19:00:00 +0000
+
 prismos-installer (0.1.23) trixie; urgency=medium
 
   * Use the Beta 3 kernel for the Graphics step.
