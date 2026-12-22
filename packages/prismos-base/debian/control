@@ -13,6 +13,7 @@ Depends:
  kicksecure-baremetal-cli,
  security-misc-desktop,
  network-manager,
+ libmtp-runtime,
  sudo,
 # trixie dropped login from the essential set, so the image build no longer
 # brings it in, and without it the text consoles can never sign anyone in.

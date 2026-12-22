@@ -7,6 +7,46 @@ The payload includes Valve's Steam Linux Runtime 4 archive alongside GE-Proton.
 Refresh both from the same checkout. Media preparation verifies the runtime
 checksum before packaging, and first login checks it again before extraction.
 
+### Installed Beta test PC, December 22, 2026
+
+`beta-live.tsv` locks the 167 packages reviewed for the existing amd64
+Beta installation with i386 gaming libraries and NVIDIA 620.85.02. This
+is a separate test overlay. The media builder continues to use its own
+locks. Keep the archive with the build artifacts. Debian mirrors alone
+cannot reconstruct the locally compiled packages.
+
+From the checkout, extract `out/beta90/beta-live.tar` into a fresh staging
+directory. Its SHA-256 is
+`1c2b6ed8c8c88c2e6e7d7b1802eacb22244614f34903a78fac61fdf094b78dbe`.
+Verify and simulate before installing on a matching Beta snapshot.
+
+```sh
+python3 build/offline/beta-refresh.py pool build/offline/beta-live.tsv --pool "$stage/pool"
+apt-get -s --no-remove --no-install-recommends install "$stage"/pool/*.deb
+```
+
+The installed PC also received the two updated prismos-base drop-ins
+for getty and lvm2-monitor directly. The archived packages do not include
+the base metapackage. Use the matching Beta sources for those files.
+Check the signed fallback, boot partition free space and rollback entry
+before reboot. After restarting on the 7.4 test machine, run
+`sudo bash build/offline/check-beta-live.sh` and run the Settings smoke
+test as a regular user. Do not use this hardware-specific overlay on
+release media. A fresh root needs a separate dependency resolution.
+
+* Mesa 26.3.3 uses the Debian 26.1.6 backport packaging with per-driver
+  drirc files split across the GL and Vulkan packages. Keep libdrm
+  2.4.134, libudev1 263 and Vulkan loader 1.4.372 in sync on both
+  architectures. Plasma's isolated SDK has its own Mesa and Vulkan loader.
+* systemd 263, PipeWire 1.6.12 and BlueZ 5.88 were rebuilt from Debian
+  source against the Debian 13 base. No rolling suite is enabled on the PC.
+* Python 3.15.3 uses altinstall under /opt/prism/python3.15. Use
+  python3.15 for new environments. Debian's python3 retains the ABI
+  used by python3-apt and the desktop tools.
+* The Debian-signed 7.3.10 image is paired with matching headers and
+  an isolated GCC 16 for DKMS. Keep the kernel signing key and the
+  DKMS signing key enrolled. Check module signatures before trying it.
+
 ### Beta dependency refresh
 
 For Beta only, use a disposable chroot with the Beta sources, i386 enabled,
