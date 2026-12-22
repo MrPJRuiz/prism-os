@@ -84,7 +84,7 @@ PageScroll {
     }
 
     function statusOf(p) {
-        return [p.status, p.isDefault ? qsTr("Default") : "", p.scans ? qsTr("Prints and scans") : "", p.ink,
+        return [p.status, p.isDefault ? qsTr("Default") : "", p.scans ? qsTr("Prints and scans") : "", p.folderText ? qsTr("Saves to %1").arg(p.folderText) : "", p.ink,
                 p.jobs === 1 ? qsTr("1 document waiting") : p.jobs > 1 ? qsTr("%1 documents waiting").arg(p.jobs) : ""]
             .filter(t => t && t.length > 0).join(" · ");
     }
@@ -417,6 +417,23 @@ PageScroll {
 
             Column {
                 width: parent.width
+
+                UI.SettingRow {
+                    visible: page.printer !== null && page.printer.folder.length > 0
+                    iconName: "folder"
+                    title: qsTr("Where your PDFs are saved")
+                    description: page.printer ? page.printer.folderText : ""
+
+                    UI.Button {
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: qsTr("Open folder")
+                        onClicked: {
+                            if (!Printers.openFolder(page.selected)) {
+                                notice.show(qsTr("The folder isn't there yet"), qsTr("It's made the first time you print to this printer."), false);
+                            }
+                        }
+                    }
+                }
 
                 UI.SettingRow {
                     iconName: "check"

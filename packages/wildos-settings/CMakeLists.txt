@@ -76,6 +76,7 @@ qt_add_qml_module(wildos-settings
         src/startupapps.cpp src/startupapps.h
         src/keyboard.cpp src/keyboard.h
         src/printers.cpp src/printers.h
+        src/pdfprinter.cpp src/pdfprinter.h
         src/users.cpp src/users.h
         src/fingerprint.cpp src/fingerprint.h
         src/pin.cpp src/pin.h
@@ -154,8 +155,8 @@ target_link_libraries(wildos-settings PRIVATE
 
 # The Storage page's scanner against a tree made by the test, and About's
 # build number against a made-up dpkg status file, and the installed
-# pointer themes Accessibility offers, and the
-# pair of wallpapers for light and dark mode:
+# pointer themes Accessibility offers, where a PDF printer's files go and
+# the pair of wallpapers for light and dark mode:
 # cmake -DWILDOS_SETTINGS_TESTS=ON, then ctest.
 option(WILDOS_SETTINGS_TESTS "Build the unit tests" OFF)
 if(WILDOS_SETTINGS_TESTS)
@@ -180,6 +181,11 @@ if(WILDOS_SETTINGS_TESTS)
     target_include_directories(pointerthemes-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
     target_link_libraries(pointerthemes-test PRIVATE Qt6::Core Qt6::Gui Qt6::DBus Qt6::Test KF6::ConfigCore)
     add_test(NAME pointerthemes COMMAND pointerthemes-test)
+
+    qt_add_executable(pdfprinter-test tests/pdfprinter_test.cpp src/pdfprinter.cpp)
+    target_include_directories(pdfprinter-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+    target_link_libraries(pdfprinter-test PRIVATE Qt6::Core Qt6::Test)
+    add_test(NAME pdfprinter COMMAND pdfprinter-test)
 
     qt_add_executable(wallpaperpair-test tests/wallpaperpair_test.cpp src/wallpaperpair.cpp)
     target_include_directories(wallpaperpair-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
