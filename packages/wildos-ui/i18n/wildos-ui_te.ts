@@ -95,6 +95,29 @@
         </message>
     </context>
     <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>ఈ నెట్‌వర్క్ మీ PCకి IP చిరునామా ఇవ్వడం లేదు</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>రౌటర్ వద్ద ఇవ్వడానికి చిరునామాలు అయిపోయి ఉండవచ్చు. రౌటర్‌ను పునఃప్రారంభించండి, లేదా మళ్లీ ప్రయత్నించండి.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>చిరునామా వచ్చే వరకు ఏదీ లోడ్ కాదు. రౌటర్‌ను పునఃప్రారంభించండి, లేదా మళ్లీ ప్రయత్నించండి.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>మళ్లీ ప్రయత్నిస్తోంది</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>మళ్లీ ప్రయత్నించు</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>

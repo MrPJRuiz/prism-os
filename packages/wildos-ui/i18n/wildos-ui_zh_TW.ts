@@ -95,6 +95,29 @@
         </message>
     </context>
     <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>此網路沒有為您的電腦指派 IP 位址</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>路由器可能已沒有可指派的位址。請重新啟動路由器，或再試一次。</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>取得位址之前，將無法載入任何內容。請重新啟動路由器，或再試一次。</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>正在再試一次</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>再試一次</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>

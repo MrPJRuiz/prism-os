@@ -11842,6 +11842,10 @@
             <source>VPN, proxy, IP addresses and saved networks</source>
             <translation>VPN、Proxy、IP 位址和已儲存的網路</translation>
         </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>已連線，無法連上網際網路</translation>
+        </message>
     </context>
     <context>
         <name>NetworkSettings</name>

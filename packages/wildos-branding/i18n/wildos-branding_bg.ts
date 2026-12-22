@@ -3595,6 +3595,10 @@
             <source>Instant hotspot, no password needed</source>
             <translation>Незабавна точка за достъп, без нужда от парола</translation>
         </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Свързано, без интернет</translation>
+        </message>
     </context>
     <context>
         <name>WindowMenu</name>

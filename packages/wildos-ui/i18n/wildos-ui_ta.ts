@@ -95,6 +95,29 @@
         </message>
     </context>
     <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>இந்த நெட்வொர்க் உங்கள் கணினிக்கு IP முகவரியை வழங்கவில்லை</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>திசைவியிடம் வழங்குவதற்கான முகவரிகள் தீர்ந்திருக்கலாம். திசைவியை மறுதொடக்கம் செய்யவும், அல்லது மீண்டும் முயலவும்.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>முகவரி கிடைக்கும் வரை எதுவும் ஏற்றப்படாது. திசைவியை மறுதொடக்கம் செய்யவும், அல்லது மீண்டும் முயலவும்.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>மீண்டும் முயல்கிறது</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>மீண்டும் முயல்</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>

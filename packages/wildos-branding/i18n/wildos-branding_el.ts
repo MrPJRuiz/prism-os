@@ -3595,6 +3595,10 @@
             <source>Instant hotspot, no password needed</source>
             <translation>Άμεσο σημείο πρόσβασης, χωρίς κωδικό πρόσβασης</translation>
         </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Συνδεδεμένο, χωρίς Διαδίκτυο</translation>
+        </message>
     </context>
     <context>
         <name>WindowMenu</name>

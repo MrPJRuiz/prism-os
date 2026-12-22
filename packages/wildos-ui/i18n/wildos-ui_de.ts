@@ -95,6 +95,29 @@
         </message>
     </context>
     <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>Dieses Netzwerk gibt Ihrem PC keine IP-Adresse</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>Dem Router sind möglicherweise die freien Adressen ausgegangen. Starten Sie den Router neu oder versuchen Sie es noch einmal.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>Bis dahin wird nichts geladen. Starten Sie den Router neu oder versuchen Sie es noch einmal.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>Neuer Versuch</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Erneut versuchen</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>

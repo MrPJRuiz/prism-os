@@ -3597,6 +3597,10 @@
             <source>Instant hotspot, no password needed</source>
             <translation>Błyskawiczny hotspot, bez hasła</translation>
         </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Połączono, brak internetu</translation>
+        </message>
     </context>
     <context>
         <name>WindowMenu</name>

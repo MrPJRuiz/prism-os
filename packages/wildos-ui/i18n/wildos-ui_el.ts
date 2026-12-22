@@ -95,6 +95,29 @@
         </message>
     </context>
     <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>Αυτό το δίκτυο δεν δίνει διεύθυνση IP στον υπολογιστή σας</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>Ίσως ο δρομολογητής δεν έχει άλλες διαθέσιμες διευθύνσεις. Κάντε επανεκκίνηση του δρομολογητή ή δοκιμάστε ξανά.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>Δεν θα φορτώνει τίποτα μέχρι να πάρει μία. Κάντε επανεκκίνηση του δρομολογητή ή δοκιμάστε ξανά.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>Νέα προσπάθεια</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Δοκιμάστε ξανά</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>

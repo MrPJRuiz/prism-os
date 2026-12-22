@@ -3595,6 +3595,10 @@
             <source>Instant hotspot, no password needed</source>
             <translation>உடனடி ஹாட்ஸ்பாட், கடவுச்சொல் தேவையில்லை</translation>
         </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>இணைக்கப்பட்டது, இணையம் இல்லை</translation>
+        </message>
     </context>
     <context>
         <name>WindowMenu</name>

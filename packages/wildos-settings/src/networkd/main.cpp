@@ -58,6 +58,7 @@
 
 #include "blocked.h"
 #include "netshared.h"
+#include "noaddress.h"
 
 #include <QCoreApplication>
 #include <QDBusConnection>
@@ -973,6 +974,7 @@ int main(int argc, char *argv[])
     QCoreApplication app(argc, argv);
     app.setApplicationName(QStringLiteral("wildos-network"));
     NetworkService service;
+    NoAddress noAddress;
     return app.exec();
 }
 

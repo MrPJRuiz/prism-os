@@ -95,6 +95,29 @@
         </message>
     </context>
     <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>यह नेटवर्क आपके PC को IP पता नहीं दे रहा है</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>हो सकता है राउटर के पास देने के लिए पते खत्म हो गए हों। राउटर को पुनः आरंभ करें, या दोबारा कोशिश करें।</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>पता मिलने तक कुछ भी लोड नहीं होगा। राउटर को पुनः आरंभ करें, या दोबारा कोशिश करें।</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>फिर कोशिश हो रही है</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>दोबारा कोशिश करें</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>

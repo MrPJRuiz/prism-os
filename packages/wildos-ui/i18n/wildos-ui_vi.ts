@@ -95,6 +95,29 @@
         </message>
     </context>
     <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>Mạng này không cấp địa chỉ IP cho PC của bạn</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>Có thể bộ định tuyến đã hết địa chỉ để cấp. Hãy khởi động lại bộ định tuyến hoặc thử lại.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>Sẽ không tải được gì cho đến khi có địa chỉ. Hãy khởi động lại bộ định tuyến hoặc thử lại.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>Đang thử lại</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Thử lại</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>

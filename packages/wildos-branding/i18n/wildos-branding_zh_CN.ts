@@ -3593,6 +3593,10 @@
             <source>Instant hotspot, no password needed</source>
             <translation>即时热点，无需密码</translation>
         </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>已连接，无互联网</translation>
+        </message>
     </context>
     <context>
         <name>WindowMenu</name>

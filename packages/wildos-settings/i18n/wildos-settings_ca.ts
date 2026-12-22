@@ -11850,6 +11850,10 @@
             <source>VPN, proxy, IP addresses and saved networks</source>
             <translation>VPN, servidor intermediari, adreces IP i xarxes desades</translation>
         </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Connectada, sense Internet</translation>
+        </message>
     </context>
     <context>
         <name>NetworkSettings</name>

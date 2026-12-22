@@ -1,3 +1,10 @@
+wildos-branding (0.1.271) trixie; urgency=medium
+
+  * The network icon, its flyout and the Wi-Fi list say when the network
+    gives the PC no address instead of looking connected, with Try again.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 13:00:00 +0000
+
 wildos-branding (0.1.268) trixie; urgency=medium
 
   * Intel's power management driver (intel_pmc_core), built-in 4G and 5G

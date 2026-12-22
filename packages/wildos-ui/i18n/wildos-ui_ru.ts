@@ -95,6 +95,29 @@
         </message>
     </context>
     <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>Эта сеть не выдаёт компьютеру IP-адрес</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>Возможно, у маршрутизатора закончились свободные адреса. Перезагрузите маршрутизатор или повторите попытку.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>Пока адреса нет, ничего не будет загружаться. Перезагрузите маршрутизатор или повторите попытку.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>Повторная попытка</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Повторить</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>

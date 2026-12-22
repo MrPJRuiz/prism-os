@@ -11842,6 +11842,10 @@
             <source>VPN, proxy, IP addresses and saved networks</source>
             <translation>VPN, proxy, IP adresleri ve kayıtlı ağlar</translation>
         </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Bağlı, internet yok</translation>
+        </message>
     </context>
     <context>
         <name>NetworkSettings</name>

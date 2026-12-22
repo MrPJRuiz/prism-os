@@ -3595,6 +3595,10 @@
             <source>Instant hotspot, no password needed</source>
             <translation>Point d'accès instantané, sans mot de passe</translation>
         </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Connecté, pas d'accès à Internet</translation>
+        </message>
     </context>
     <context>
         <name>WindowMenu</name>

@@ -95,6 +95,29 @@
         </message>
     </context>
     <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>Šis tīkls nepiešķir jūsu datoram IP adresi</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>Maršrutētājam, iespējams, ir beigušās brīvās adreses. Restartējiet maršrutētāju vai mēģiniet vēlreiz.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>Kamēr adreses nav, nekas netiks ielādēts. Restartējiet maršrutētāju vai mēģiniet vēlreiz.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>Notiek atkārtots mēģinājums</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Mēģināt vēlreiz</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>

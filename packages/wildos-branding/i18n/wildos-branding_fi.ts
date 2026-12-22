@@ -3595,6 +3595,10 @@
             <source>Instant hotspot, no password needed</source>
             <translation>Pikayhteyspiste, salasanaa ei tarvita</translation>
         </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Yhdistetty, ei internetyhteyttä</translation>
+        </message>
     </context>
     <context>
         <name>WindowMenu</name>

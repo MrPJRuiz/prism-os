@@ -95,6 +95,29 @@
         </message>
     </context>
     <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>เครือข่ายนี้ไม่ได้ให้ที่อยู่ IP แก่พีซีของคุณ</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>เราเตอร์อาจไม่มีที่อยู่เหลือให้แจกแล้ว รีสตาร์ตเราเตอร์ หรือลองอีกครั้ง</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>จะโหลดอะไรไม่ได้จนกว่าจะได้รับที่อยู่ รีสตาร์ตเราเตอร์ หรือลองอีกครั้ง</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>กำลังลองอีกครั้ง</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>ลองอีกครั้ง</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>

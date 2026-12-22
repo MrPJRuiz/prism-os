@@ -95,6 +95,29 @@
         </message>
     </context>
     <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>Šis tinklas nesuteikia jūsų kompiuteriui IP adreso</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>Maršrutizatoriuje galėjo baigtis laisvi adresai. Paleiskite maršrutizatorių iš naujo arba bandykite dar kartą.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>Kol jo nebus, niekas nebus įkeliama. Paleiskite maršrutizatorių iš naujo arba bandykite dar kartą.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>Bandoma dar kartą</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Bandyti dar kartą</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>

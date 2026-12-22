@@ -95,6 +95,29 @@
         </message>
     </context>
     <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>Dette nettverket gir ikke PC-en din en IP-adresse</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>Ruteren kan ha gått tom for ledige adresser. Start ruteren på nytt, eller prøv igjen.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>Ingenting lastes inn før den får en. Start ruteren på nytt, eller prøv igjen.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>Prøver på nytt</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Prøv igjen</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>

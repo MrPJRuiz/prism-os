@@ -3597,6 +3597,10 @@
             <source>Instant hotspot, no password needed</source>
             <translation>Trenutačna žarišna točka, zaporka nije potrebna</translation>
         </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Povezano, bez interneta</translation>
+        </message>
     </context>
     <context>
         <name>WindowMenu</name>

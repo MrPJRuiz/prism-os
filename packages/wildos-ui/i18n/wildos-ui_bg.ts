@@ -95,6 +95,29 @@
         </message>
     </context>
     <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>Тази мрежа не дава IP адрес на компютъра</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>Свободните адреси на рутера може да са свършили. Рестартирайте рутера или опитайте отново.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>Нищо няма да се зарежда, докато не получи адрес. Рестартирайте рутера или опитайте отново.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>Нов опит</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Опитайте отново</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>

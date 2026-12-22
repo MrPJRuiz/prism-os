@@ -95,6 +95,29 @@
         </message>
     </context>
     <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>このネットワークから PC に IP アドレスが割り当てられていません</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>ルーターで割り当てられるアドレスがなくなった可能性があります。ルーターを再起動するか、もう一度お試しください。</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>割り当てられるまで、何も読み込まれません。ルーターを再起動するか、もう一度お試しください。</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>再試行しています</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>再試行</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>

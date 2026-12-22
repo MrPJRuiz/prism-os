@@ -11858,6 +11858,10 @@
             <source>VPN, proxy, IP addresses and saved networks</source>
             <translation>VPN, tarpinis serveris, IP adresai ir įrašyti tinklai</translation>
         </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Prisijungta, be interneto</translation>
+        </message>
     </context>
     <context>
         <name>NetworkSettings</name>

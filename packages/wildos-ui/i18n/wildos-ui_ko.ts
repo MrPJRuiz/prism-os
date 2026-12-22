@@ -95,6 +95,29 @@
         </message>
     </context>
     <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>이 네트워크에서 PC에 IP 주소를 할당하지 않습니다</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>공유기에 할당할 수 있는 주소가 부족할 수 있습니다. 공유기를 다시 시작하거나 다시 시도하세요.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>주소를 받을 때까지 아무것도 로드되지 않습니다. 공유기를 다시 시작하거나 다시 시도하세요.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>다시 시도하는 중</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>다시 시도</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>

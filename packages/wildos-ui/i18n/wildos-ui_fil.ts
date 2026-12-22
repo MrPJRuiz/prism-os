@@ -95,6 +95,29 @@
         </message>
     </context>
     <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>Hindi binibigyan ng network na ito ng IP address ang PC mo</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>Baka naubusan na ang router ng maibibigay na address. I-restart ang router, o subukan ulit.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>Walang maglo-load hangga't wala itong address. I-restart ang router, o subukan ulit.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>Sinusubukan ulit</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Subukan ulit</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>

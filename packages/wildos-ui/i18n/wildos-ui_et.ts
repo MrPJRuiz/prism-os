@@ -95,6 +95,29 @@
         </message>
     </context>
     <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>See võrk ei anna sinu arvutile IP-aadressi</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>Ruuteril võivad vabad aadressid otsas olla. Taaskäivita ruuter või proovi uuesti.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>Enne seda ei laadita midagi. Taaskäivita ruuter või proovi uuesti.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>Uuesti proovimine</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Proovi uuesti</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>

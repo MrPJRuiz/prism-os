@@ -3595,6 +3595,10 @@
             <source>Instant hotspot, no password needed</source>
             <translation>Øjeblikkeligt hotspot, ingen adgangskode nødvendig</translation>
         </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Tilsluttet, intet internet</translation>
+        </message>
     </context>
     <context>
         <name>WindowMenu</name>

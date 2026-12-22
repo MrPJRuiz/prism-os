@@ -95,6 +95,29 @@
         </message>
     </context>
     <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>Aquesta xarxa no dona cap adreça IP al PC</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>Pot ser que l'encaminador s'hagi quedat sense adreces per donar. Reinicia l'encaminador o torna-ho a provar.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>No es carregarà res fins que en tingui una. Reinicia l'encaminador o torna-ho a provar.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>S'està tornant a provar</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Torna-ho a provar</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>

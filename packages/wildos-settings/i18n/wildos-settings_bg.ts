@@ -11850,6 +11850,10 @@
             <source>VPN, proxy, IP addresses and saved networks</source>
             <translation>VPN, прокси, IP адреси и запазени мрежи</translation>
         </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Свързано, без интернет</translation>
+        </message>
     </context>
     <context>
         <name>NetworkSettings</name>

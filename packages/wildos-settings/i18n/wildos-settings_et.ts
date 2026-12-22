@@ -11850,6 +11850,10 @@
             <source>VPN, proxy, IP addresses and saved networks</source>
             <translation>VPN, puhverserver, IP-aadressid ja salvestatud võrgud</translation>
         </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Ühendatud, internetita</translation>
+        </message>
     </context>
     <context>
         <name>NetworkSettings</name>

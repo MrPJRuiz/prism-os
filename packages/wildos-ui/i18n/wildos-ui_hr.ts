@@ -95,6 +95,29 @@
         </message>
     </context>
     <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>Ova mreža ne daje IP adresu vašem računalu</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>Usmjerivaču je možda ponestalo slobodnih adresa. Ponovno pokrenite usmjerivač ili pokušajte ponovno.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>Dok je ne dobije, ništa se neće učitavati. Ponovno pokrenite usmjerivač ili pokušajte ponovno.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>Ponovni pokušaj</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Pokušaj ponovno</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>

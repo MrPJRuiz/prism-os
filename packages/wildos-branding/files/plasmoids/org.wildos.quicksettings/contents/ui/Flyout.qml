@@ -706,17 +706,26 @@ FocusScope {
                 readonly property real gridHeight: grid.visible ? grid.implicitHeight : 0
                 // What is playing sits above the tiles, a section of its own.
                 readonly property real mediaHeight: mediaLoader.item && mediaLoader.item.available ? mediaLoader.item.implicitHeight : 0
-                readonly property real gridTop: mediaHeight > 0 ? mediaHeight + Metrics.sectionGap : 0
+                readonly property real mediaTop: addressBanner.needed ? addressBanner.implicitHeight + Metrics.sectionGap : 0
+                readonly property real gridTop: mediaTop + (mediaHeight > 0 ? mediaHeight + Metrics.sectionGap : 0)
                 readonly property real slidersTop: gridTop + (grid.visible ? gridHeight + Metrics.sectionGap : 0) - 13
                 implicitHeight: volumeRow.visible ? volumeRow.y + 44 - 13
                     : brightnessRow.visible ? brightnessRow.y + brightnessRow.implicitHeight - 13
                     : grid.visible ? gridTop + gridHeight
-                    : mediaHeight
+                    : mediaTop + mediaHeight
+
+                AddressBanner {
+                    id: addressBanner
+                    width: parent.width
+                    network: flyout.network
+                    visible: needed
+                }
 
                 // Loaded on its own, like the backends, so a computer without
                 // Plasma's media player support still gets the rest.
                 Loader {
                     id: mediaLoader
+                    y: mainBody.mediaTop
                     width: parent.width
                     source: "MediaCard.qml"
                 }

@@ -3595,6 +3595,10 @@
             <source>Instant hotspot, no password needed</source>
             <translation>Kiire kuumkoht, parooli pole vaja</translation>
         </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Ühendatud, internetita</translation>
+        </message>
     </context>
     <context>
         <name>WindowMenu</name>

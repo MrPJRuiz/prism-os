@@ -95,6 +95,29 @@
         </message>
     </context>
     <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>Tato síť nepřiděluje počítači adresu IP</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>Směrovači možná došly volné adresy. Restartujte směrovač nebo to zkuste znovu.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>Dokud ji nepřidělí, nic se nenačte. Restartujte směrovač nebo to zkuste znovu.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>Nový pokus</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Zkusit znovu</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>

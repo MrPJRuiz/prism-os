@@ -3595,6 +3595,10 @@
             <source>Instant hotspot, no password needed</source>
             <translation>Directe hotspot, geen wachtwoord nodig</translation>
         </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Verbonden, geen internet</translation>
+        </message>
     </context>
     <context>
         <name>WindowMenu</name>

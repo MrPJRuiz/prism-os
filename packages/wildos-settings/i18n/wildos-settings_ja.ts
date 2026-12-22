@@ -11842,6 +11842,10 @@
             <source>VPN, proxy, IP addresses and saved networks</source>
             <translation>VPN、プロキシ、IP アドレス、保存済みのネットワーク</translation>
         </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>接続済み、インターネットなし</translation>
+        </message>
     </context>
     <context>
         <name>NetworkSettings</name>

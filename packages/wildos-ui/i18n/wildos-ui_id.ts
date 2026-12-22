@@ -95,6 +95,29 @@
         </message>
     </context>
     <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>Jaringan ini tidak memberi alamat IP ke PC Anda</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>Router mungkin sudah kehabisan alamat untuk diberikan. Mulai ulang router, atau coba lagi.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>Tidak ada yang akan dimuat sampai PC mendapatkannya. Mulai ulang router, atau coba lagi.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>Mencoba lagi</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Coba lagi</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>

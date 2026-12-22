@@ -3597,6 +3597,10 @@
             <source>Instant hotspot, no password needed</source>
             <translation>Тренутни хотспот, без лозинке</translation>
         </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Повезано, без интернета</translation>
+        </message>
     </context>
     <context>
         <name>WindowMenu</name>

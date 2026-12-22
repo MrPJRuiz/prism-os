@@ -95,6 +95,29 @@
         </message>
     </context>
     <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>Această rețea nu îi dă PC-ului o adresă IP</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>Este posibil ca routerul să nu mai aibă adrese libere. Reporniți routerul sau încercați din nou.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>Nu se va încărca nimic până nu primește una. Reporniți routerul sau încercați din nou.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>Se reîncearcă</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Încercați din nou</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>

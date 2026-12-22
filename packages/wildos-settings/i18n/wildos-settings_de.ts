@@ -11850,6 +11850,10 @@
             <source>VPN, proxy, IP addresses and saved networks</source>
             <translation>VPN, Proxy, IP-Adressen und gespeicherte Netzwerke</translation>
         </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Verbunden, kein Internet</translation>
+        </message>
     </context>
     <context>
         <name>NetworkSettings</name>

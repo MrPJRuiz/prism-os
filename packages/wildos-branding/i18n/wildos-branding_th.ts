@@ -3593,6 +3593,10 @@
             <source>Instant hotspot, no password needed</source>
             <translation>ฮอตสปอตทันที ไม่ต้องใช้รหัสผ่าน</translation>
         </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>เชื่อมต่อแล้ว ไม่มีอินเทอร์เน็ต</translation>
+        </message>
     </context>
     <context>
         <name>WindowMenu</name>

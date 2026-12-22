@@ -1,6 +1,7 @@
 #include "agent.h"
 #include "devices.h"
 #include "installs.h"
+#include "networknotice.h"
 #include "prompts.h"
 #include "security.h"
 #include "session.h"
@@ -313,6 +314,17 @@ int main(int argc, char *argv[])
         agent->start();
         prompts->watch();
         devices->watch();
+        // Late enough for the desktop to be there to show it.
+        QTimer::singleShot(8000, &app, [&engine, &app] {
+            QQmlComponent component(&engine);
+            component.setData("import WildOS.UI\nNetworkAddress {}", QUrl());
+            if (QObject *address = component.create()) {
+                address->setParent(&app);
+                new NetworkNotice(address, &app);
+            } else {
+                qWarning("wildos-dialogs: no word on networks without an address: %s", qPrintable(component.errorString()));
+            }
+        });
         return app.exec();
     }
 

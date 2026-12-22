@@ -11850,6 +11850,10 @@
             <source>VPN, proxy, IP addresses and saved networks</source>
             <translation>VPN, proxy, IP-adresser og lagrede nettverk</translation>
         </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Tilkoblet, ingen Internett-tilgang</translation>
+        </message>
     </context>
     <context>
         <name>NetworkSettings</name>

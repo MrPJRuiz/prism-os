@@ -1,3 +1,10 @@
+wildos-ui (0.1.84) trixie; urgency=medium
+
+  * NetworkAddress: a network that gave this PC no address, in the same
+    words for the taskbar, Settings and the notification, with Try again.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 13:00:00 +0000
+
 wildos-ui (0.1.83) trixie; urgency=medium
 
   * The colour picker from Settings is a shared control, so Terminal can

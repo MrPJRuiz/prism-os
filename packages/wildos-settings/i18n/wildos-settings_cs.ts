@@ -11858,6 +11858,10 @@
             <source>VPN, proxy, IP addresses and saved networks</source>
             <translation>VPN, proxy, adresy IP a uložené sítě</translation>
         </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Připojeno, bez internetu</translation>
+        </message>
     </context>
     <context>
         <name>NetworkSettings</name>

@@ -95,6 +95,29 @@
         </message>
     </context>
     <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>هذه الشبكة لا تمنح الكمبيوتر عنوان IP</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>ربما نفدت العناوين المتاحة لدى جهاز التوجيه. أعد تشغيل جهاز التوجيه، أو حاول مرة أخرى.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>لن يتم تحميل أي شيء حتى تمنحه عنوانًا. أعد تشغيل جهاز التوجيه، أو حاول مرة أخرى.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>جارٍ المحاولة مرة أخرى</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>حاول مرة أخرى</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>

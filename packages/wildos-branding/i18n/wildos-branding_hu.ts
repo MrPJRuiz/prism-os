@@ -3593,6 +3593,10 @@
             <source>Instant hotspot, no password needed</source>
             <translation>Azonnali hotspot, jelszó nélkül</translation>
         </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Csatlakoztatva, nincs internet</translation>
+        </message>
     </context>
     <context>
         <name>WindowMenu</name>

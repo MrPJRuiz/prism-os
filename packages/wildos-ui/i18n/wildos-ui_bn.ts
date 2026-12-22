@@ -95,6 +95,29 @@
         </message>
     </context>
     <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>এই নেটওয়ার্ক আপনার পিসিকে কোনো IP ঠিকানা দিচ্ছে না</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>রাউটারের দেওয়ার মতো ঠিকানা হয়তো শেষ হয়ে গেছে। রাউটার রিস্টার্ট করুন, অথবা আবার চেষ্টা করুন।</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>ঠিকানা না পাওয়া পর্যন্ত কিছুই লোড হবে না। রাউটার রিস্টার্ট করুন, অথবা আবার চেষ্টা করুন।</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>আবার চেষ্টা হচ্ছে</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>আবার চেষ্টা করুন</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>

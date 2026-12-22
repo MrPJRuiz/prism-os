@@ -1,3 +1,11 @@
+wildos-settings (0.1.298) trixie; urgency=medium
+
+  * wildos-network notices when Wi-Fi or a cable is connected but no address
+    arrives, or the router refuses one, and Network and internet says so
+    with Try again.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 13:00:00 +0000
+
 wildos-settings (0.1.296) trixie; urgency=medium
 
   * After a restart that did not get Secure Boot's driver key approved,

@@ -3603,6 +3603,10 @@
             <source>Instant hotspot, no password needed</source>
             <translation>نقطة اتصال فورية، بدون كلمة مرور</translation>
         </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>متصل، بلا إنترنت</translation>
+        </message>
     </context>
     <context>
         <name>WindowMenu</name>

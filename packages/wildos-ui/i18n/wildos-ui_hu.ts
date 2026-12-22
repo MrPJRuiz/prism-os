@@ -95,6 +95,29 @@
         </message>
     </context>
     <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>Ez a hálózat nem ad IP-címet a számítógépnek</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>Lehet, hogy az útválasztónak elfogytak a kiosztható címei. Indítsa újra az útválasztót, vagy próbálja újra.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>Amíg nem kap címet, semmi sem fog betöltődni. Indítsa újra az útválasztót, vagy próbálja újra.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>Újrapróbálkozás</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Próbálja újra</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>

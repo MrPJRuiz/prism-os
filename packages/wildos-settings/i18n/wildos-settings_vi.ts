@@ -11842,6 +11842,10 @@
             <source>VPN, proxy, IP addresses and saved networks</source>
             <translation>VPN, proxy, địa chỉ IP và mạng đã lưu</translation>
         </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Đã kết nối, không có internet</translation>
+        </message>
     </context>
     <context>
         <name>NetworkSettings</name>

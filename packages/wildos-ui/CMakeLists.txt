@@ -47,6 +47,7 @@ qt_add_qml_module(wildosui
         src/secretcopy.cpp src/secretcopy.h
         src/timeformat.cpp src/timeformat.h src/clockformat.h
         src/regionformat.cpp src/regionformat.h src/regionlocale.h
+        src/networkaddress.cpp src/networkaddress.h
         src/translations.cpp
         src/crashtrace.cpp
         src/smoothwheel.cpp
@@ -114,6 +115,12 @@ if(WILDOS_UI_TESTS)
     target_include_directories(regionformat-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
     target_link_libraries(regionformat-test PRIVATE Qt6::Qml Qt6::DBus Qt6::Test KF6::ConfigCore)
     add_test(NAME regionformat COMMAND regionformat-test)
+
+    add_executable(networkaddress-test tests/networkaddress_test.cpp src/networkaddress.cpp)
+    set_target_properties(networkaddress-test PROPERTIES AUTOMOC ON)
+    target_include_directories(networkaddress-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+    target_link_libraries(networkaddress-test PRIVATE Qt6::Qml Qt6::Test)
+    add_test(NAME networkaddress COMMAND networkaddress-test)
 endif()
 
 # Translations: i18n/<package>_<lang>.ts, compiled to .qm and loaded by

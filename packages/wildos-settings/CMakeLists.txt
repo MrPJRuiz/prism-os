@@ -173,6 +173,11 @@ if(WILDOS_SETTINGS_TESTS)
     target_link_libraries(osbuild-test PRIVATE Qt6::Core Qt6::Test)
     add_test(NAME osbuild COMMAND osbuild-test)
 
+    qt_add_executable(addresswatch-test tests/addresswatch_test.cpp src/networkd/addresswatch.cpp)
+    target_include_directories(addresswatch-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/networkd)
+    target_link_libraries(addresswatch-test PRIVATE Qt6::Core Qt6::Test)
+    add_test(NAME addresswatch COMMAND addresswatch-test)
+
     qt_add_executable(suntimes-test tests/suntimes_test.cpp src/suntimes.cpp)
     target_include_directories(suntimes-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
     target_link_libraries(suntimes-test PRIVATE Qt6::Core Qt6::Test)
@@ -333,7 +338,8 @@ install(FILES data/72-wildos-driver-check.rules DESTINATION ${CMAKE_INSTALL_PREF
 # for each new network, the VPN kill switch, loading the firewall again as
 # networks change and keeping the list of what it blocked. A system
 # service, so it carries none of the Settings app's QML or KDE dependencies.
-qt_add_executable(wildos-network src/networkd/main.cpp src/networkd/blocked.cpp src/networkd/blocked.h src/netshared.h)
+qt_add_executable(wildos-network src/networkd/main.cpp src/networkd/blocked.cpp src/networkd/blocked.h
+    src/networkd/addresswatch.cpp src/networkd/addresswatch.h src/networkd/noaddress.cpp src/networkd/noaddress.h src/netshared.h)
 target_include_directories(wildos-network PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_link_libraries(wildos-network PRIVATE Qt6::Core Qt6::DBus Qt6::Network)
 install(TARGETS wildos-network RUNTIME DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/wildos)

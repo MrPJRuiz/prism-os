@@ -3593,6 +3593,10 @@
             <source>Instant hotspot, no password needed</source>
             <translation>Anında erişim noktası, parola gerekmez</translation>
         </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Bağlı, internet yok</translation>
+        </message>
     </context>
     <context>
         <name>WindowMenu</name>

@@ -11842,6 +11842,10 @@
             <source>VPN, proxy, IP addresses and saved networks</source>
             <translation>VPN, proxy, alamat IP, dan jaringan tersimpan</translation>
         </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Tersambung, tanpa internet</translation>
+        </message>
     </context>
     <context>
         <name>NetworkSettings</name>

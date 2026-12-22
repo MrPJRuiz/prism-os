@@ -11842,6 +11842,10 @@
             <source>VPN, proxy, IP addresses and saved networks</source>
             <translation>VPN พร็อกซี ที่อยู่ IP และเครือข่ายที่บันทึกไว้</translation>
         </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>เชื่อมต่อแล้ว ไม่มีอินเทอร์เน็ต</translation>
+        </message>
     </context>
     <context>
         <name>NetworkSettings</name>

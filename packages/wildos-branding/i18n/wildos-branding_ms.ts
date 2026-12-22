@@ -3593,6 +3593,10 @@
             <source>Instant hotspot, no password needed</source>
             <translation>Titik panas segera, tiada kata laluan diperlukan</translation>
         </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Disambungkan, tiada internet</translation>
+        </message>
     </context>
     <context>
         <name>WindowMenu</name>

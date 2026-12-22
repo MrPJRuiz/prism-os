@@ -3593,6 +3593,10 @@
             <source>Instant hotspot, no password needed</source>
             <translation>Điểm phát sóng tức thì, không cần mật khẩu</translation>
         </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Đã kết nối, không có internet</translation>
+        </message>
     </context>
     <context>
         <name>WindowMenu</name>

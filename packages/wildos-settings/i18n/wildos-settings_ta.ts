@@ -11850,6 +11850,10 @@
             <source>VPN, proxy, IP addresses and saved networks</source>
             <translation>VPN, ப்ராக்ஸி, IP முகவரிகள் மற்றும் சேமித்த நெட்வொர்க்குகள்</translation>
         </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>இணைக்கப்பட்டது, இணையம் இல்லை</translation>
+        </message>
     </context>
     <context>
         <name>NetworkSettings</name>

@@ -3597,6 +3597,10 @@
             <source>Instant hotspot, no password needed</source>
             <translation>Tūlītējs tīklājs, parole nav vajadzīga</translation>
         </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Savienots, bez interneta</translation>
+        </message>
     </context>
     <context>
         <name>WindowMenu</name>

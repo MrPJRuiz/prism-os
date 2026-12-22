@@ -1,4 +1,5 @@
 import QtQuick
+import WildOS.UI as UI
 import org.kde.kitemmodels as KItemModels
 import org.kde.plasma.networkmanagement as PlasmaNM
 import org.kde.networkmanager as NMQt
@@ -24,6 +25,8 @@ Item {
     // check is set up; without one this stays unknown.
     readonly property bool internetKnown: networkStatus.connectivity !== NMQt.NetworkManager.UnknownConnectivity
     readonly property bool internet: networkStatus.connectivity === NMQt.NetworkManager.Full
+    // Connected to a network that never gave this PC an address.
+    readonly property alias address: networkAddress
     readonly property string networkCheckUrl: networkStatus.networkCheckUrl
     readonly property bool scanning: handler.scanning
 
@@ -57,6 +60,7 @@ Item {
     PlasmaNM.EnabledConnections { id: enabledConnections }
     PlasmaNM.AvailableDevices { id: availableDevices }
     PlasmaNM.NetworkStatus { id: networkStatus }
+    UI.NetworkAddress { id: networkAddress }
     PlasmaNM.ConnectionIcon {
         id: connectionIcon
         connectivity: networkStatus.connectivity

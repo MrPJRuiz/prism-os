@@ -3599,6 +3599,10 @@
             <source>Instant hotspot, no password needed</source>
             <translation>Takojšnja dostopna točka, geslo ni potrebno</translation>
         </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Povezano, brez interneta</translation>
+        </message>
     </context>
     <context>
         <name>WindowMenu</name>

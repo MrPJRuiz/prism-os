@@ -3597,6 +3597,10 @@
             <source>Instant hotspot, no password needed</source>
             <translation>Hotspot instantaneu, fără parolă</translation>
         </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Conectat, fără internet</translation>
+        </message>
     </context>
     <context>
         <name>WindowMenu</name>

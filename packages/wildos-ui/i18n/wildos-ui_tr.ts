@@ -95,6 +95,29 @@
         </message>
     </context>
     <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>Bu ağ, bilgisayarınıza IP adresi vermiyor</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>Yönlendiricinin verebileceği adresler tükenmiş olabilir. Yönlendiriciyi yeniden başlatın veya yeniden deneyin.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>Adres alınana kadar hiçbir şey yüklenmez. Yönlendiriciyi yeniden başlatın veya yeniden deneyin.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>Yeniden deneniyor</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Yeniden dene</translation>
+        </message>
+    </context>
+    <context>
         <name>PrintDialog</name>
         <message>
             <source>Print</source>

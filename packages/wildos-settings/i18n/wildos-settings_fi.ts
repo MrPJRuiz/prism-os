@@ -11850,6 +11850,10 @@
             <source>VPN, proxy, IP addresses and saved networks</source>
             <translation>VPN, välityspalvelin, IP-osoitteet ja tallennetut verkot</translation>
         </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Yhdistetty, ei internetyhteyttä</translation>
+        </message>
     </context>
     <context>
         <name>NetworkSettings</name>

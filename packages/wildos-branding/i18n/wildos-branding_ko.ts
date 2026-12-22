@@ -3593,6 +3593,10 @@
             <source>Instant hotspot, no password needed</source>
             <translation>인스턴트 핫스팟, 암호 필요 없음</translation>
         </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>연결됨, 인터넷 없음</translation>
+        </message>
     </context>
     <context>
         <name>WindowMenu</name>
