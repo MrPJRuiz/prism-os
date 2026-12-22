@@ -41,7 +41,7 @@
 
 static struct sm_host host;
 static char root_opts[64];
-static struct sm_config config = { .mode = "always", .wait = 5, .restore = true };
+static struct sm_config config = { .mode = "always", .wait = 3, .restore = true };
 static bool have_recovery;
 static char boot_dir[400];
 static struct sm_env *env;
@@ -687,7 +687,7 @@ static int render(int argc, char **argv)
     if (countdown) {
         ui.selected = 0;
         ui.starting = !strcmp(demo, "confirmed");
-        ui.countdown = ui.starting ? -1 : 5;
+        ui.countdown = ui.starting ? -1 : config.wait;
     } else if (!strcmp(demo, "points")) {
         ui.view = V_POINTS;
         static const char *const titles[] = { "Before the update (18 Nov 09:12)",

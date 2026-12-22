@@ -110,6 +110,14 @@ set(EVENTS_QML_DIR ${QT6_INSTALL_QML}/org/prismos/calendarevents)
 install(TARGETS prismos-calendarevents LIBRARY DESTINATION ${EVENTS_QML_DIR})
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/org/prismos/calendarevents/qmldir DESTINATION ${EVENTS_QML_DIR})
 
+# cmake -DPRISMOS_EDGEWIDGETS_TESTS=ON, then ctest. Needs an installed
+# prismos-ui.
+option(PRISMOS_EDGEWIDGETS_TESTS "Build the tests" OFF)
+if(PRISMOS_EDGEWIDGETS_TESTS)
+    enable_testing()
+    add_test(NAME qml COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/tests/qml/run.sh)
+endif()
+
 # Settings starts and stops this unit when widgets are switched, and the
 # D-Bus activation file names it; both now ask prismos-session's part.
 # Under /usr/lib whatever the library layout: systemd only looks there.

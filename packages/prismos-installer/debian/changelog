@@ -1,3 +1,9 @@
+prismos-installer (0.1.25) trixie; urgency=medium
+
+  * Match the graphics payload to the installation channel.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 19:02:00 +0000
+
 prismos-installer (0.1.24) trixie; urgency=medium
 
   * List graphics adapters and their driver plans on the Beta Graphics page.

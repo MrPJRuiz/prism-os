@@ -261,7 +261,7 @@ PageScroll {
                         opacity: waitRow.enabled ? 1 : UI.Style.disabledOpacity
                     }
                     title: qsTr("Wait before starting the default")
-                    description: qsTr("The default is 5 seconds. Press a key to stop the countdown.")
+                    description: qsTr("The default is 3 seconds. Press a key to stop the countdown.")
                     enabled: StartupDisk.mode === "always"
 
                     UI.ComboBox {

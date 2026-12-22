@@ -104,7 +104,7 @@ void StartupDisk::read(const QByteArray &json)
     m_unreadable = false;
     m_efi = status.value(QStringLiteral("efi")).toBool();
     m_mode = status.value(QStringLiteral("mode")).toString(QStringLiteral("always"));
-    m_wait = status.value(QStringLiteral("wait")).toInt(5);
+    m_wait = status.value(QStringLiteral("wait")).toInt(3);
     m_restore = status.value(QStringLiteral("restore")).toBool();
     m_restoreAvailable = status.value(QStringLiteral("restore_available")).toBool();
     m_password = status.value(QStringLiteral("password")).toBool();

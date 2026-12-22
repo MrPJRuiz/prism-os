@@ -1,76 +1,24 @@
-# Standard and Offline release media
+# Refraction RC6 media
 
-Use fresh staging directories for every release. Both editions use the same
-tested amd64 root, kernel, installer, firmware and boot files. Only Offline
-carries the local repository and pinned compatibility tools.
-The payload includes Valve's Steam Linux Runtime 4 archive alongside GE-Proton.
-Refresh both from the same checkout. Media preparation verifies the runtime
-checksum before packaging, and first login checks it again before extraction.
+Build one Standard amd64 image per channel in independent staging directories.
+The installer caches the signed graphics repository for driver setup. Steam,
+Proton and game runtimes download on demand. Keep the driver cache separate
+from the game archives. There is no standalone offline edition.
 
-### Installed Beta test PC, December 22, 2026
+Start with a Debian 13 root, signed 7.3.4 live kernel and matching headers in
+the driver repository. Build the general Linux 7.4 payload with linux74.sh
+and copy linux.deb into root/usr/share/prism-beta-graphics/. This internal
+path is shared. Only RC6 media enable the payload for Stable, and installation
+requires the source and target channels to agree.
 
-`beta-live.tsv` locks the 167 packages reviewed for the existing amd64
-Beta installation with i386 gaming libraries and NVIDIA 620.85.02. This
-is a separate test overlay. The media builder continues to use its own
-locks. Keep the archive with the build artifacts. Debian mirrors alone
-cannot reconstruct the locally compiled packages.
+Use rc6-system.tsv for the shared system libraries. The older beta-live.tsv
+includes the test machine's separate Debian 7.3.10 fallback and GCC 16.
+Do not install that overlay on release media. Use beta-refresh.py check
+with the RC6 lock and beta-refresh.py pool with beta-gaming.tsv. Rebuild the
+Prism packages and matching Plasma runtime together. Preserve Debian's
+Python ABI for APT and the installer. Python 3.15 is available as python3.15.
 
-From the checkout, extract `out/beta90/beta-live.tar` into a fresh staging
-directory. Its SHA-256 is
-`1c2b6ed8c8c88c2e6e7d7b1802eacb22244614f34903a78fac61fdf094b78dbe`.
-Verify and simulate before installing on a matching Beta snapshot.
-
-```sh
-python3 build/offline/beta-refresh.py pool build/offline/beta-live.tsv --pool "$stage/pool"
-apt-get -s --no-remove --no-install-recommends install "$stage"/pool/*.deb
-```
-
-The installed PC also received the two updated prismos-base drop-ins
-for getty and lvm2-monitor directly. The archived packages do not include
-the base metapackage. Use the matching Beta sources for those files.
-Check the signed fallback, boot partition free space and rollback entry
-before reboot. After restarting on the 7.4 test machine, run
-`sudo bash build/offline/check-beta-live.sh` and run the Settings smoke
-test as a regular user. Do not use this hardware-specific overlay on
-release media. A fresh root needs a separate dependency resolution.
-
-* Mesa 26.3.3 uses the Debian 26.1.6 backport packaging with per-driver
-  drirc files split across the GL and Vulkan packages. Keep libdrm
-  2.4.134, libudev1 263 and Vulkan loader 1.4.372 in sync on both
-  architectures. Plasma's isolated SDK has its own Mesa and Vulkan loader.
-* systemd 263, PipeWire 1.6.12 and BlueZ 5.88 were rebuilt from Debian
-  source against the Debian 13 base. No rolling suite is enabled on the PC.
-* Python 3.15.3 uses altinstall under /opt/prism/python3.15. Use
-  python3.15 for new environments. Debian's python3 retains the ABI
-  used by python3-apt and the desktop tools.
-* The Debian-signed 7.3.10 image is paired with matching headers and
-  an isolated GCC 16 for DKMS. Keep the kernel signing key and the
-  DKMS signing key enrolled. Check module signatures before trying it.
-
-### Beta dependency refresh
-
-For Beta only, use a disposable chroot with the Beta sources, i386 enabled,
-a temporary policy-rc.d and working DNS. Copy beta-refresh.py and
-beta-system.tsv into /tmp there. Before exporting dpkg status, run
-
-```sh
-DEBIAN_FRONTEND=noninteractive python3 /tmp/beta-refresh.py install /tmp/beta-system.tsv
-```
-
-For a disconnected rebuild, append `--pool /path/to/verified/debs`.
-This checks package names, architecture, version and SHA-256. Keep the
-Debian archive and security sources enabled for future security fixes.
-Refresh the locks when changing the base. The locks apply at image build
-time only. Remove the temporary build inputs before sealing the image.
-Use Plasma package revision prism23 or newer and the current Graphics
-tools. Re-run 88-image-manifest.sh after package installation.
-
-Set `PRISMOS_PACKAGES_CHANNEL=beta` for dependencies.sh in the dependency
-builder. This adds the matching 32-bit libraries. Use a fresh payload and
-pass beta as the fifth media.sh argument. The Beta preflight checks both
-manifests before preparing either edition.
-
-### Media preparation
+## Media preparation
 
 1. Mount the checkout at /src. In a disposable Debian 13 container with
    network access, copy the staged root's var/lib/dpkg/status to /tmp/status,
@@ -85,20 +33,11 @@ manifests before preparing either edition.
    `bash /src/build/offline/stage.sh "$PWD/extra" /payload "$kernel"`.
    Clear-sign extra/usr/share/prism-offline/repo/Release with the Prism
    Archive key outside the builder and place InRelease alongside Release.
-4. For each edition (standard and offline), run
-   `bash /src/build/offline/media.sh "$PWD" "$edition" "$rev" prepare`.
-   Use the eight-character revision of the staged system. Keep root and
-   extra immutable after preparation because the offline copy uses hard links.
-   Sign /out/$edition-reset.sha256 externally with a detached .sig signature.
-5. Run the same media command with pack in place of prepare. It expects
-   Prism's GRUB tools under /work/boottools and an export mount at /out.
-   Verify both ISO checksums, sign each .iso.sha256 file separately and test
-   offline boots before updating the preview links.
-
-Repeat the disconnected Steam first-boot and Proton first-login tests for
-each new dependency set. Recheck the latest driver branch, templates and
-matching kernel headers together whenever the image kernel or GPU pins change.
-Keep the normal online path for other drivers and kernel versions.
+4. Run `bash /src/build/offline/media.sh "$PWD" standard "$rev" prepare "$suite"`
+   with the eight-character source revision and either beta or stable.
+   Sign /out/rc6/$suite-reset.sha256 externally with a detached .sig.
+5. Repeat with pack in place of prepare. Verify the ISO checksum and signature,
+   boot with networking and test installation before publishing.
 
 ### Beta Graphics media
 

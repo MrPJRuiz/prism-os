@@ -201,6 +201,13 @@ class Graphics(unittest.TestCase):
         self.assertTrue((self.root / 'retry').is_file())
         self.assertFalse((self.root / 'plan').exists())
 
+    def test_rc6_channels(self):
+        suite = self.root / 'suite'
+        (self.root / 'rc6').touch()
+        for value in ('beta', 'stable', 'unknown'):
+            suite.write_text('Suites: ' + value + '\n')
+            self.assertEqual(self.probe()['beta'], value in ('beta', 'stable'))
+
     def test_stable_untouched(self):
         suite = self.root / 'sources'
         suite.write_text('Suites: stable\n')

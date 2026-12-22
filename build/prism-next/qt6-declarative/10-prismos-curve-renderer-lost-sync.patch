@@ -16,7 +16,7 @@ Description: Shapes drawn by the curve renderer no longer go missing
  (QTBUG-148598).
 Origin: upstream, https://code.qt.io/cgit/qt/qtdeclarative.git/commit/?id=b09b103736 https://code.qt.io/cgit/qt/qtdeclarative.git/commit/?id=dc10dc19f3 https://code.qt.io/cgit/qt/qtdeclarative.git/commit/?id=66aabeb8c6
 Bug: https://bugreports.qt.io/browse/QTBUG-133267
-Bug: https://github.com/wildorigins/wildos/issues/316
+Bug: upstream issue #316
 Author: Prism OS Developers <updates@sysvoid.com>
 Forwarded: not-needed
 Last-Update: 2026-12-19

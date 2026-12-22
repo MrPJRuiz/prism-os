@@ -12,7 +12,7 @@ Description: Hold back touchpad scrolling of less than a pixel
  is held back rather than sending it on to a window the pointer has left
  (Prism OS #255: that crashed the app).
 Author: Prism OS Developers <updates@sysvoid.com>
-Bug: https://github.com/wildorigins/wildos/issues/246
+Bug: upstream issue #246
 Forwarded: no
 Last-Update: 2026-12-18
 

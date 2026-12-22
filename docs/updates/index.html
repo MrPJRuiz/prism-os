@@ -107,10 +107,7 @@ h1:after{content:"";display:block;width:55%;height:3px;background:linear-gradien
 <p>Prism OS checks the signature on each package index automatically. The Prism OS Archive key signs both update channels and recovery checksums. Compare its fingerprint with an independently trusted copy before you use it.</p>
 <a href="prism/prism-archive.asc">Download the public key</a>
 <p>Key fingerprint<br><code>ECF3 6410 5A17 2B4B 9725 D125 7855 FB39 10C4 CA75</code></p>
-<details id="migration"><summary>Move an existing RC4 installation to the Prism OS key</summary>
-<p>Only the original Prism OS 0.2 RC4 needs this step. Save the <a download href="prism/prism-rc4-migrate.sh">migration script</a>. Check its SHA-256 against a trusted copy from the project, review the file, then run <code>sudo bash prism-rc4-migrate.sh</code> in the download folder and restart. The script keeps your channel selection and checks the key before installing it. Custom mirrors need manual configuration.</p></details>
 <details><summary>Earlier source archives and signatures</summary>
-<p>These files are for earlier installations based on <a href="https://github.com/wildorigins/wildos/tree/8234aaff132d1ba0a2c238a57967819c479213d7">Wild OS</a>. License files are included in the archives.</p>
 <ul>
 <li><a href="source/sysVoid-0.1.34-sysvoid7.tar.gz">0.1.34+sysvoid7</a> · <a href="source/sysVoid-0.1.34-sysvoid7.tar.gz.asc">Signature</a></li>
 <li><a href="source/sysVoid-guide-sysvoid5.tar.gz">sysvoid5 guide</a> · <a href="source/sysVoid-guide-sysvoid5.tar.gz.asc">Signature</a></li>

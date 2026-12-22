@@ -89,7 +89,7 @@ private:
     bool m_unreadable = false;
     bool m_efi = false;
     QString m_mode = QStringLiteral("always");
-    int m_wait = 5;
+    int m_wait = 3;
     bool m_restore = true;
     bool m_restoreAvailable = false;
     bool m_password = false;

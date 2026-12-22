@@ -10,7 +10,7 @@ Description: Keep a window's screen on the output it ends up on
  until the window was dragged across screens by hand. The change is now
  delivered at once, so each comparison sees the screen the window has.
 Author: Prism OS Developers <updates@sysvoid.com>
-Bug: https://github.com/wildorigins/wildos/issues/408
+Bug: upstream issue #408
 Forwarded: no
 Last-Update: 2026-12-21
 

@@ -1,5 +1,5 @@
 diff --git a/prismos-branding/files/plasmoids/org.prismos.clock/contents/ui/main.qml b/prismos-branding/files/plasmoids/org.prismos.clock/contents/ui/main.qml
-index 9cc0d1c..87fd3ec 100755
+index da523fd..292256a 100755
 --- a/prismos-branding/files/plasmoids/org.prismos.clock/contents/ui/main.qml
 +++ b/prismos-branding/files/plasmoids/org.prismos.clock/contents/ui/main.qml
 @@ -1,6 +1,7 @@
@@ -92,7 +92,7 @@ index 3d157ab..4af60ce 100755
      }
  }
 diff --git a/prismos-branding/files/plasmoids/org.prismos.tasks/contents/ui/Task.qml b/prismos-branding/files/plasmoids/org.prismos.tasks/contents/ui/Task.qml
-index 1154266..d00c198 100755
+index c3ec89b..eac1e37 100755
 --- a/prismos-branding/files/plasmoids/org.prismos.tasks/contents/ui/Task.qml
 +++ b/prismos-branding/files/plasmoids/org.prismos.tasks/contents/ui/Task.qml
 @@ -197,7 +197,7 @@ Item {
@@ -105,7 +105,7 @@ index 1154266..d00c198 100755
                  smartLauncher = component.createObject(task);
                  smartLauncher.launcherUrl = Qt.binding(() => task.model.LauncherUrlWithoutIcon);
 diff --git a/prismos-branding/files/plasmoids/org.prismos.tasks/contents/ui/main.qml b/prismos-branding/files/plasmoids/org.prismos.tasks/contents/ui/main.qml
-index 8132c19..d35ec3b 100755
+index adda692..2f1d9d2 100755
 --- a/prismos-branding/files/plasmoids/org.prismos.tasks/contents/ui/main.qml
 +++ b/prismos-branding/files/plasmoids/org.prismos.tasks/contents/ui/main.qml
 @@ -6,7 +6,7 @@
@@ -151,7 +151,7 @@ index 8132c19..d35ec3b 100755
          onAddLauncher: url => tasks.addLauncher(url)
      }
 diff --git a/prismos-branding/files/plasmoids/org.prismos.tray/contents/ui/TrayPopup.qml b/prismos-branding/files/plasmoids/org.prismos.tray/contents/ui/TrayPopup.qml
-index 8e6c2ed..9b32385 100755
+index 91d4358..f0c3d91 100755
 --- a/prismos-branding/files/plasmoids/org.prismos.tray/contents/ui/TrayPopup.qml
 +++ b/prismos-branding/files/plasmoids/org.prismos.tray/contents/ui/TrayPopup.qml
 @@ -5,7 +5,6 @@ import QtQuick.Layouts
@@ -175,7 +175,7 @@ index 8e6c2ed..9b32385 100755
  
                  function eject(): void {
 diff --git a/prismos-branding/files/plasmoids/org.prismos.tray/contents/ui/main.qml b/prismos-branding/files/plasmoids/org.prismos.tray/contents/ui/main.qml
-index e965806..5979b36 100755
+index c7b5fc3..bb61caa 100755
 --- a/prismos-branding/files/plasmoids/org.prismos.tray/contents/ui/main.qml
 +++ b/prismos-branding/files/plasmoids/org.prismos.tray/contents/ui/main.qml
 @@ -6,7 +6,7 @@ import org.kde.plasma.plasmoid
@@ -188,7 +188,7 @@ index e965806..5979b36 100755
  
  // The Windows 11 style corner of the taskbar: the arrow that opens the hidden
 diff --git a/prismos-overlays/debian/control b/prismos-overlays/debian/control
-index e8e69eb..19c5351 100755
+index 9040f05..172f9b2 100755
 --- a/prismos-overlays/debian/control
 +++ b/prismos-overlays/debian/control
 @@ -35,8 +35,8 @@ Depends:
@@ -203,23 +203,23 @@ index e8e69eb..19c5351 100755
   qml6-module-qtquick,
   qml6-module-qtquick-effects,
 diff --git a/prismos-shell/autoscroll/CMakeLists.txt b/prismos-shell/autoscroll/CMakeLists.txt
-index e604068..3e89e2f 100755
+index d2c3e8f..0c2718b 100755
 --- a/prismos-shell/autoscroll/CMakeLists.txt
 +++ b/prismos-shell/autoscroll/CMakeLists.txt
 @@ -2,7 +2,7 @@
  find_package(ECM 6.0 REQUIRED NO_MODULE)
  list(APPEND CMAKE_MODULE_PATH ${ECM_MODULE_PATH} ${ECM_FIND_MODULE_DIR})
- find_package(Qt6 6.8 REQUIRED COMPONENTS Gui Quick Widgets)
+ find_package(Qt6 6.8 REQUIRED COMPONENTS DBus Gui Quick Widgets)
 -find_package(KWin 6.3 REQUIRED)
 +find_package(KWin 6.8.4 EXACT REQUIRED)
  
- add_library(prismos_autoscroll MODULE main.cpp autoscroll.cpp autoscroll.h)
+ add_library(prismos_autoscroll MODULE main.cpp autoscroll.cpp autoscroll.h middleclicks.cpp middleclicks.h)
  set_target_properties(prismos_autoscroll PROPERTIES AUTOMOC ON PREFIX "")
 diff --git a/prismos-shell/autoscroll/autoscroll.cpp b/prismos-shell/autoscroll/autoscroll.cpp
-index 6d262fa..4f3a531 100755
+index 287fe33..ed9a650 100755
 --- a/prismos-shell/autoscroll/autoscroll.cpp
 +++ b/prismos-shell/autoscroll/autoscroll.cpp
-@@ -160,8 +160,8 @@ void Autoscroll::stop()
+@@ -215,8 +215,8 @@ void Autoscroll::stop()
          const auto time = std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now().time_since_epoch());
          KWin::PointerInputRedirection *pointer = KWin::input()->pointer();
          m_sending = true;
@@ -230,7 +230,7 @@ index 6d262fa..4f3a531 100755
          pointer->processFrame();
          m_sending = false;
      }
-@@ -198,10 +198,10 @@ void Autoscroll::tick()
+@@ -253,10 +253,10 @@ void Autoscroll::tick()
      KWin::PointerInputRedirection *pointer = KWin::input()->pointer();
      m_sending = true;
      if (whole.y() != 0) {
@@ -244,7 +244,7 @@ index 6d262fa..4f3a531 100755
      pointer->processFrame();
      m_sending = false;
 diff --git a/prismos-shell/autoscroll/main.cpp b/prismos-shell/autoscroll/main.cpp
-index db179de..3539291 100755
+index d90b365..52bdc4f 100755
 --- a/prismos-shell/autoscroll/main.cpp
 +++ b/prismos-shell/autoscroll/main.cpp
 @@ -18,9 +18,6 @@ class KWIN_EXPORT AutoscrollFactory : public KWin::PluginFactory
@@ -258,7 +258,7 @@ index db179de..3539291 100755
      }
  };
 diff --git a/prismos-shell/camerakey/CMakeLists.txt b/prismos-shell/camerakey/CMakeLists.txt
-index eb63cdf..c4a4e36 100755
+index 08a722b..a431783 100755
 --- a/prismos-shell/camerakey/CMakeLists.txt
 +++ b/prismos-shell/camerakey/CMakeLists.txt
 @@ -3,7 +3,7 @@
@@ -271,7 +271,7 @@ index eb63cdf..c4a4e36 100755
  add_library(prismos_camerakey MODULE main.cpp camerakey.cpp camerakey.h)
  set_target_properties(prismos_camerakey PROPERTIES AUTOMOC ON PREFIX "")
 diff --git a/prismos-shell/camerakey/main.cpp b/prismos-shell/camerakey/main.cpp
-index 1c298e1..7869c4b 100755
+index 82479de..af15598 100755
 --- a/prismos-shell/camerakey/main.cpp
 +++ b/prismos-shell/camerakey/main.cpp
 @@ -18,9 +18,6 @@ class KWIN_EXPORT CameraKeyFactory : public KWin::PluginFactory
@@ -285,7 +285,7 @@ index 1c298e1..7869c4b 100755
          if (qEnvironmentVariable("XDG_SESSION_CLASS") == QLatin1String("greeter")) {
              return nullptr;
 diff --git a/prismos-shell/debian/control b/prismos-shell/debian/control
-index 8d0c853..5c9cc4f 100755
+index 44ac56f..db48c0a 100755
 --- a/prismos-shell/debian/control
 +++ b/prismos-shell/debian/control
 @@ -3,7 +3,7 @@ Section: x11
@@ -297,7 +297,7 @@ index 8d0c853..5c9cc4f 100755
   libkscreen-dev | libkf6screen-dev, libkf6windowsystem-dev, libkf6kio-dev, libkf6globalaccel-dev, libinput-dev (>= 1.27), pkgconf,
   qt6-tools-dev, qt6-l10n-tools, qt6-shadertools-dev
  Standards-Version: 4.7.0
-@@ -14,10 +14,10 @@ Architecture: any
+@@ -15,10 +15,10 @@ Architecture: any
  Depends: qml6-module-qtcore,
   ${shlibs:Depends},
   ${misc:Depends},
@@ -313,7 +313,7 @@ index 8d0c853..5c9cc4f 100755
   qml6-module-qt5compat-graphicaleffects,
   qml6-module-qt-labs-folderlistmodel,
 diff --git a/prismos-shell/docked/CMakeLists.txt b/prismos-shell/docked/CMakeLists.txt
-index 0144402..7bebb5e 100755
+index ca39505..d74a09a 100755
 --- a/prismos-shell/docked/CMakeLists.txt
 +++ b/prismos-shell/docked/CMakeLists.txt
 @@ -2,7 +2,7 @@
@@ -326,7 +326,7 @@ index 0144402..7bebb5e 100755
  
  add_library(prismos_docked MODULE main.cpp docked.cpp docked.h dockedbus.h layout.cpp layout.h)
 diff --git a/prismos-shell/docked/docked.cpp b/prismos-shell/docked/docked.cpp
-index 6663939..e38a17a 100755
+index e629202..d3861e5 100755
 --- a/prismos-shell/docked/docked.cpp
 +++ b/prismos-shell/docked/docked.cpp
 @@ -5,6 +5,7 @@
@@ -510,7 +510,7 @@ index 6663939..e38a17a 100755
      if (!output) {
          return;
 diff --git a/prismos-shell/docked/docked.h b/prismos-shell/docked/docked.h
-index 22f7f85..0eb4541 100755
+index 2c18a5a..78ffeaa 100755
 --- a/prismos-shell/docked/docked.h
 +++ b/prismos-shell/docked/docked.h
 @@ -6,6 +6,8 @@
@@ -624,7 +624,7 @@ index 22f7f85..0eb4541 100755
      std::optional<Drag> m_drag;
      std::optional<Resize> m_resize;
 diff --git a/prismos-shell/edgedoubleclick/CMakeLists.txt b/prismos-shell/edgedoubleclick/CMakeLists.txt
-index 99501bc..38bf276 100755
+index 09498fb..a75ba5d 100755
 --- a/prismos-shell/edgedoubleclick/CMakeLists.txt
 +++ b/prismos-shell/edgedoubleclick/CMakeLists.txt
 @@ -3,7 +3,7 @@
@@ -637,7 +637,7 @@ index 99501bc..38bf276 100755
  add_library(prismos_edgedoubleclick MODULE main.cpp edgedoubleclick.cpp edgedoubleclick.h)
  set_target_properties(prismos_edgedoubleclick PROPERTIES AUTOMOC ON PREFIX "")
 diff --git a/prismos-shell/edgedoubleclick/main.cpp b/prismos-shell/edgedoubleclick/main.cpp
-index 5af7ce0..b96396f 100755
+index 8682b87..d7abff5 100755
 --- a/prismos-shell/edgedoubleclick/main.cpp
 +++ b/prismos-shell/edgedoubleclick/main.cpp
 @@ -18,9 +18,6 @@ class KWIN_EXPORT EdgeDoubleClickFactory : public KWin::PluginFactory
@@ -651,7 +651,7 @@ index 5af7ce0..b96396f 100755
      }
  };
 diff --git a/prismos-shell/effects/blurinactive/CMakeLists.txt b/prismos-shell/effects/blurinactive/CMakeLists.txt
-index 090be69..f9fca67 100755
+index c187238..2719307 100755
 --- a/prismos-shell/effects/blurinactive/CMakeLists.txt
 +++ b/prismos-shell/effects/blurinactive/CMakeLists.txt
 @@ -2,7 +2,7 @@
@@ -664,7 +664,7 @@ index 090be69..f9fca67 100755
  
  add_library(prismos_blurinactive MODULE blurinactive.cpp blurinactive.h ../focus/focus.h blurinactive.qrc)
 diff --git a/prismos-shell/effects/blurinactive/blurinactive.cpp b/prismos-shell/effects/blurinactive/blurinactive.cpp
-index 09792ba..9c71617 100755
+index 390c11d..aff4975 100755
 --- a/prismos-shell/effects/blurinactive/blurinactive.cpp
 +++ b/prismos-shell/effects/blurinactive/blurinactive.cpp
 @@ -20,7 +20,7 @@
@@ -835,7 +835,7 @@ index 1b48e42..cf2f41a 100755
      std::map<EffectWindow *, std::unique_ptr<State>> m_windows;
      EffectWindow *m_focus = nullptr;
 diff --git a/prismos-shell/effects/crossfade/CMakeLists.txt b/prismos-shell/effects/crossfade/CMakeLists.txt
-index 6b50b76..073afa3 100755
+index 924b1fd..b512966 100755
 --- a/prismos-shell/effects/crossfade/CMakeLists.txt
 +++ b/prismos-shell/effects/crossfade/CMakeLists.txt
 @@ -2,7 +2,7 @@
@@ -848,7 +848,7 @@ index 6b50b76..073afa3 100755
  add_library(prismos_crossfade MODULE crossfade.cpp crossfade.h crossfade.qrc)
  set_target_properties(prismos_crossfade PROPERTIES AUTOMOC ON AUTORCC ON PREFIX "")
 diff --git a/prismos-shell/effects/crossfade/crossfade.cpp b/prismos-shell/effects/crossfade/crossfade.cpp
-index 575a8d0..0707e01 100755
+index b064da3..7a182d9 100755
 --- a/prismos-shell/effects/crossfade/crossfade.cpp
 +++ b/prismos-shell/effects/crossfade/crossfade.cpp
 @@ -18,7 +18,7 @@
@@ -1010,7 +1010,7 @@ index 7be2f4d..4df5980 100755
      bool isActive() const override;
      int requestedEffectChainPosition() const override;
 diff --git a/prismos-shell/effects/edges/CMakeLists.txt b/prismos-shell/effects/edges/CMakeLists.txt
-index f0eec08..d896b32 100755
+index 5c88df0..81737c8 100755
 --- a/prismos-shell/effects/edges/CMakeLists.txt
 +++ b/prismos-shell/effects/edges/CMakeLists.txt
 @@ -2,7 +2,7 @@
@@ -1023,7 +1023,7 @@ index f0eec08..d896b32 100755
  add_library(prismos_edges MODULE edges.cpp edges.h)
  set_target_properties(prismos_edges PROPERTIES AUTOMOC ON PREFIX "")
 diff --git a/prismos-shell/effects/edges/edges.cpp b/prismos-shell/effects/edges/edges.cpp
-index 7a697cd..bcb5c86 100755
+index b9ca8de..f2fbaf1 100755
 --- a/prismos-shell/effects/edges/edges.cpp
 +++ b/prismos-shell/effects/edges/edges.cpp
 @@ -108,7 +108,7 @@ Qt::CursorShape shapeFor(Qt::Edges edges)
@@ -1035,7 +1035,7 @@ index 7a697cd..bcb5c86 100755
  {
      connect(KWin::workspace(), &KWin::Workspace::windowRemoved, this, [this](KWin::Window *window) {
          if (window == m_window) {
-@@ -219,7 +219,7 @@ void EdgesEffect::release()
+@@ -230,7 +230,7 @@ void EdgesEffect::release()
      }
  }
  
@@ -1044,7 +1044,7 @@ index 7a697cd..bcb5c86 100755
  {
      // Something else has the pointer: a drag, a resize under way, Task view,
      // another effect's own interception.
-@@ -239,7 +239,7 @@ bool EdgesEffect::pointerMotion(KWin::PointerMotionEvent *event)
+@@ -250,7 +250,7 @@ bool EdgesEffect::pointerMotion(KWin::PointerMotionEvent *event)
      return false;
  }
  
@@ -1054,7 +1054,7 @@ index 7a697cd..bcb5c86 100755
      if (!m_intercepting || event->state != KWin::PointerButtonState::Pressed) {
          return false;
 diff --git a/prismos-shell/effects/edges/edges.h b/prismos-shell/effects/edges/edges.h
-index 3a202ba..fb20c68 100755
+index 393fea3..e7ab766 100755
 --- a/prismos-shell/effects/edges/edges.h
 +++ b/prismos-shell/effects/edges/edges.h
 @@ -6,6 +6,8 @@
@@ -1087,7 +1087,7 @@ index 3a202ba..fb20c68 100755
      int requestedEffectChainPosition() const override
      {
 diff --git a/prismos-shell/effects/gestures/CMakeLists.txt b/prismos-shell/effects/gestures/CMakeLists.txt
-index 8132636..ec09693 100755
+index 093ff34..32421c3 100755
 --- a/prismos-shell/effects/gestures/CMakeLists.txt
 +++ b/prismos-shell/effects/gestures/CMakeLists.txt
 @@ -2,7 +2,7 @@
@@ -1111,7 +1111,7 @@ index 8132636..ec09693 100755
  # The factory macro declares the Q_OBJECT plugin class, so moc has to see it.
  set_property(TARGET prismos_gestures APPEND PROPERTY AUTOMOC_MACRO_NAMES KWIN_EFFECT_FACTORY)
 diff --git a/prismos-shell/effects/gestures/gestures.cpp b/prismos-shell/effects/gestures/gestures.cpp
-index 3822f28..7dd49f1 100755
+index 36b32c0..74feab0 100755
 --- a/prismos-shell/effects/gestures/gestures.cpp
 +++ b/prismos-shell/effects/gestures/gestures.cpp
 @@ -6,12 +6,9 @@
@@ -1355,7 +1355,7 @@ index 3822f28..7dd49f1 100755
  
  bool GesturesEffect::isActive() const
 diff --git a/prismos-shell/effects/gestures/gestures.h b/prismos-shell/effects/gestures/gestures.h
-index a0f619b..9118b5f 100755
+index 0909c65..17c0b97 100755
 --- a/prismos-shell/effects/gestures/gestures.h
 +++ b/prismos-shell/effects/gestures/gestures.h
 @@ -6,6 +6,8 @@
@@ -1419,7 +1419,7 @@ index a0f619b..9118b5f 100755
  private:
      // What a gesture in progress drives.
 diff --git a/prismos-shell/effects/outline/CMakeLists.txt b/prismos-shell/effects/outline/CMakeLists.txt
-index 89a54fb..292f71d 100755
+index 0756f18..c11d2e9 100755
 --- a/prismos-shell/effects/outline/CMakeLists.txt
 +++ b/prismos-shell/effects/outline/CMakeLists.txt
 @@ -2,7 +2,7 @@
@@ -1430,21 +1430,12 @@ index 89a54fb..292f71d 100755
 +find_package(KWin 6.8.4 EXACT REQUIRED)
  find_package(KF6 6.10 REQUIRED COMPONENTS Config)
  
- add_library(prismos_outline MODULE outline.cpp outline.h ../focus/focus.h outline.qrc)
+ add_library(prismos_outline MODULE outline.cpp outline.h ../focus/focus.h
 diff --git a/prismos-shell/effects/outline/outline.cpp b/prismos-shell/effects/outline/outline.cpp
-index 1f850a2..d85103b 100755
+index 9edf645..6e83f83 100755
 --- a/prismos-shell/effects/outline/outline.cpp
 +++ b/prismos-shell/effects/outline/outline.cpp
-@@ -18,7 +18,7 @@
- #include <opengl/glshader.h>
- #include <opengl/glshadermanager.h>
- #include <opengl/glvertexbuffer.h>
--#include <opengl/openglcontext.h>
-+#include <opengl/eglcontext.h>
- #include <window.h>
- 
- #include <KConfigGroup>
-@@ -151,7 +151,7 @@ void OutlineEffect::track(EffectWindow *w)
+@@ -138,7 +138,7 @@ void OutlineEffect::track(EffectWindow *w)
      connect(w, &EffectWindow::windowFrameGeometryChanged, this, [this](EffectWindow *w, const QRectF &old) {
          // A window without a shadow has nothing of its own painted where
          // its outline was, so the old place is cleared by hand.
@@ -1453,7 +1444,7 @@ index 1f850a2..d85103b 100755
          repaintRing(w);
      });
      connect(w, &EffectWindow::windowFullScreenChanged, this, &OutlineEffect::repaintRing);
-@@ -176,7 +176,7 @@ bool OutlineEffect::supported()
+@@ -163,7 +163,7 @@ bool OutlineEffect::supported()
  void OutlineEffect::reconfigure(ReconfigureFlags flags)
  {
      Q_UNUSED(flags)
@@ -1462,7 +1453,7 @@ index 1f850a2..d85103b 100755
      KSharedConfig::Ptr config = KSharedConfig::openConfig(QStringLiteral("kwinrc"));
      config->reparseConfiguration();
      m_fillingScreen = config->group(QStringLiteral("Effect-prismos_outline")).readEntry("Maximised", true);
-@@ -233,7 +233,7 @@ bool OutlineEffect::fillsScreen(EffectWindow *w) const
+@@ -220,7 +220,7 @@ bool OutlineEffect::fillsScreen(EffectWindow *w) const
      if (window && window->maximizeMode() == MaximizeFull) {
          return true;
      }
@@ -1471,7 +1462,7 @@ index 1f850a2..d85103b 100755
      return screen && w->frameGeometry().toAlignedRect().contains(screen->geometry());
  }
  
-@@ -258,7 +258,7 @@ QRectF OutlineEffect::ringRect(EffectWindow *w, const QRectF &frame) const
+@@ -248,7 +248,7 @@ QRectF OutlineEffect::ringRect(EffectWindow *w, const QRectF &frame) const
  void OutlineEffect::repaintRing(EffectWindow *w)
  {
      if (w) {
@@ -1480,7 +1471,7 @@ index 1f850a2..d85103b 100755
      }
  }
  
-@@ -276,8 +276,9 @@ void OutlineEffect::setFocus(EffectWindow *w)
+@@ -266,8 +266,9 @@ void OutlineEffect::setFocus(EffectWindow *w)
      m_animating = true;
  }
  
@@ -1491,7 +1482,7 @@ index 1f850a2..d85103b 100755
      if (m_animating) {
          const qreal elapsed = m_lastPresent.count() ? qreal((presentTime - m_lastPresent).count()) : 0.0;
          const qreal step = m_duration > 0 ? elapsed / m_duration : 1.0;
-@@ -294,7 +295,7 @@ void OutlineEffect::prePaintScreen(ScreenPrePaintData &data, std::chrono::millis
+@@ -284,7 +285,7 @@ void OutlineEffect::prePaintScreen(ScreenPrePaintData &data, std::chrono::millis
          m_animating = moving;
          m_lastPresent = presentTime;
      }
@@ -1500,7 +1491,7 @@ index 1f850a2..d85103b 100755
  }
  
  void OutlineEffect::postPaintScreen()
-@@ -316,7 +317,7 @@ void OutlineEffect::postPaintScreen()
+@@ -306,19 +307,19 @@ void OutlineEffect::postPaintScreen()
      effects->postPaintScreen();
  }
  
@@ -1509,39 +1500,11 @@ index 1f850a2..d85103b 100755
  {
      // The ring's own repaints are asked for when it changes (focus, moves,
      // the animation), so nothing is added to the window's damage here.
-@@ -329,7 +330,7 @@ void OutlineEffect::prePaintWindow(EffectWindow *w, WindowPrePaintData &data, st
-             data.mask |= PAINT_WINDOW_TRANSFORMED;
-         }
+     if (outlined(w)) {
+         PrismOS::makeRoom(w, data, ringRect(w, w->frameGeometry()));
      }
 -    effects->prePaintWindow(w, data, presentTime);
 +    effects->prePaintWindow(view, w, data);
- }
- 
- bool OutlineEffect::ensureShader()
-@@ -348,10 +349,10 @@ bool OutlineEffect::ensureShader()
-         return false;
-     }
-     // Same choice of dialect as KWin's own generated shaders.
--    const auto context = OpenGlContext::currentContext();
-+    const auto context = EglContext::currentContext();
-     QByteArray header;
-     bool modern;
--    if (context->isOpenGLES()) {
-+    if (context->openglVersionString().startsWith("OpenGL ES")) {
-         modern = context->glslVersion() >= Version(3, 0);
-         header = modern ? QByteArrayLiteral("#version 300 es\n") : QByteArray();
-         header += QByteArrayLiteral("precision highp float;\n");
-@@ -367,7 +368,7 @@ bool OutlineEffect::ensureShader()
-     // MapTexture only for the generated vertex shader's texcoord, which
-     // carries each point's place relative to the frame.
-     m_shader = ShaderManager::instance()->generateCustomShader(ShaderTrait::MapTexture | ShaderTrait::TransformColorspace, QByteArray(), header + file.readAll());
--    if (!m_shader || !m_shader->isValid()) {
-+    if (!m_shader) {
-         qCWarning(PRISMOS_OUTLINE) << "The outline shader failed to build";
-         m_shader.reset();
-         m_shaderFailed = true;
-@@ -399,9 +400,9 @@ static void appendRect(GLVertex2D *map, int &index, const QRectF &r, qreal scale
-     }
  }
  
 -void OutlineEffect::drawWindow(const RenderTarget &renderTarget, const RenderViewport &viewport, EffectWindow *w, int mask, const QRegion &region, WindowPaintData &data)
@@ -1552,45 +1515,25 @@ index 1f850a2..d85103b 100755
  
      // A window blurred in the background loses its outline as it blurs:
      // a sharp line round a soft window draws the eye away from the window
-@@ -409,7 +410,7 @@ void OutlineEffect::drawWindow(const RenderTarget &renderTarget, const RenderVie
+@@ -326,7 +327,7 @@ void OutlineEffect::drawWindow(const RenderTarget &renderTarget, const RenderVie
      const qreal opacity = data.opacity() * (1.0 - std::clamp(w->data(PrismOS::BlurProgressRole).toReal(), 0.0, 1.0));
  
-     if (!outlined(w) || opacity <= 0 || !ensureShader()) {
+     if (!outlined(w) || opacity <= 0) {
 -        return;
 +        return painted;
      }
  
-     const qreal scale = viewport.scale();
-@@ -432,7 +433,7 @@ void OutlineEffect::drawWindow(const RenderTarget &renderTarget, const RenderVie
-     vbo->setAttribLayout(std::span(GLVertexBuffer::GLVertex2DLayout), sizeof(GLVertex2D));
-     const auto map = vbo->map<GLVertex2D>(24);
-     if (!map) {
--        return;
-+        return painted;
-     }
-     int count = 0;
-     appendRect(map->data(), count, QRectF(outer.left(), outer.top(), outer.width(), inner.top() - outer.top()), scale);
-@@ -458,8 +459,8 @@ void OutlineEffect::drawWindow(const RenderTarget &renderTarget, const RenderVie
-     m_shader->setUniform(m_edgeColourLocation, QVector4D(m_edge.x(), m_edge.y(), m_edge.z(), m_edge.w() * opacity));
-     m_shader->setUniform(m_devicePixelLocation, float(1.0 / scale));
- 
--    const bool clipping = region != infiniteRegion();
--    const QRegion clipRegion = clipping ? viewport.mapToRenderTarget(region) : infiniteRegion();
-+    const bool clipping = region != KWin::Region::infinite();
-+    const KWin::Region clipRegion = clipping ? region : KWin::Region::infinite();
-     if (clipping) {
-         glEnable(GL_SCISSOR_TEST);
-     }
-@@ -471,6 +472,7 @@ void OutlineEffect::drawWindow(const RenderTarget &renderTarget, const RenderVie
-         glDisable(GL_SCISSOR_TEST);
-     }
-     vbo->unbindArrays();
+     const Shape shape = shapeFor(w);
+@@ -345,6 +346,7 @@ void OutlineEffect::drawWindow(const RenderTarget &renderTarget, const RenderVie
+                     .colour = main,
+                     .edgeColour = edge,
+                 });
 +    return painted;
  }
  
  bool OutlineEffect::isActive() const
 diff --git a/prismos-shell/effects/outline/outline.h b/prismos-shell/effects/outline/outline.h
-index 0159217..4996ef5 100755
+index eefcef0..fa7ded0 100755
 --- a/prismos-shell/effects/outline/outline.h
 +++ b/prismos-shell/effects/outline/outline.h
 @@ -43,9 +43,9 @@ public:
@@ -1606,8 +1549,76 @@ index 0159217..4996ef5 100755
      void postPaintScreen() override;
      bool isActive() const override;
      int requestedEffectChainPosition() const override;
+diff --git a/prismos-shell/effects/ring/ring.cpp b/prismos-shell/effects/ring/ring.cpp
+index c4a14cc..077c4d0 100755
+--- a/prismos-shell/effects/ring/ring.cpp
++++ b/prismos-shell/effects/ring/ring.cpp
+@@ -15,7 +15,7 @@
+ #include <opengl/glshader.h>
+ #include <opengl/glshadermanager.h>
+ #include <opengl/glvertexbuffer.h>
+-#include <opengl/openglcontext.h>
++#include <opengl/eglcontext.h>
+ #include <window.h>
+ 
+ #include <QFile>
+@@ -72,10 +72,10 @@ bool RingPainter::ensureShader()
+         return false;
+     }
+     // Same choice of dialect as KWin's own generated shaders.
+-    const auto context = OpenGlContext::currentContext();
++    const auto context = EglContext::currentContext();
+     QByteArray header;
+     bool modern;
+-    if (context->isOpenGLES()) {
++    if (context->openglVersionString().startsWith("OpenGL ES")) {
+         modern = context->glslVersion() >= Version(3, 0);
+         header = modern ? QByteArrayLiteral("#version 300 es\n") : QByteArray();
+         header += QByteArrayLiteral("precision highp float;\n");
+@@ -91,7 +91,7 @@ bool RingPainter::ensureShader()
+     // MapTexture only for the generated vertex shader's texcoord, which
+     // carries each point's place relative to the frame.
+     m_shader = ShaderManager::instance()->generateCustomShader(ShaderTrait::MapTexture | ShaderTrait::TransformColorspace, QByteArray(), header + file.readAll());
+-    if (!m_shader || !m_shader->isValid()) {
++    if (!m_shader) {
+         qCWarning(PRISMOS_RING) << "The ring shader failed to build";
+         m_shader.reset();
+         m_shaderFailed = true;
+@@ -124,7 +124,7 @@ static void appendRect(GLVertex2D *map, int &index, const QRectF &r, qreal scale
+     }
+ }
+ 
+-void RingPainter::draw(const RenderTarget &renderTarget, const RenderViewport &viewport, EffectWindow *w, const QRegion &region, const WindowPaintData &data, const Ring &ring)
++void RingPainter::draw(const RenderTarget &renderTarget, const RenderViewport &viewport, EffectWindow *w, const KWin::Region &region, const WindowPaintData &data, const Ring &ring)
+ {
+     if (!ensureShader()) {
+         return;
+@@ -172,8 +172,8 @@ void RingPainter::draw(const RenderTarget &renderTarget, const RenderViewport &v
+     m_shader->setUniform(m_edgeColourLocation, ring.edgeColour);
+     m_shader->setUniform(m_devicePixelLocation, float(1.0 / scale));
+ 
+-    const bool clipping = region != infiniteRegion();
+-    const QRegion clipRegion = clipping ? viewport.mapToRenderTarget(region) : infiniteRegion();
++    const bool clipping = region != KWin::Region::infinite();
++    const KWin::Region clipRegion = clipping ? region : KWin::Region::infinite();
+     if (clipping) {
+         glEnable(GL_SCISSOR_TEST);
+     }
+diff --git a/prismos-shell/effects/ring/ring.h b/prismos-shell/effects/ring/ring.h
+index f48a131..9cb7680 100755
+--- a/prismos-shell/effects/ring/ring.h
++++ b/prismos-shell/effects/ring/ring.h
+@@ -66,7 +66,7 @@ public:
+     ~RingPainter();
+ 
+     // Call from drawWindow, once the window itself is drawn.
+-    void draw(const RenderTarget &renderTarget, const RenderViewport &viewport, EffectWindow *w, const QRegion &region, const WindowPaintData &data, const Ring &ring);
++    void draw(const RenderTarget &renderTarget, const RenderViewport &viewport, EffectWindow *w, const KWin::Region &region, const WindowPaintData &data, const Ring &ring);
+ 
+ private:
+     bool ensureShader();
 diff --git a/prismos-shell/effects/roundcorners/CMakeLists.txt b/prismos-shell/effects/roundcorners/CMakeLists.txt
-index cad34bc..8170432 100755
+index a36f5c0..3863537 100755
 --- a/prismos-shell/effects/roundcorners/CMakeLists.txt
 +++ b/prismos-shell/effects/roundcorners/CMakeLists.txt
 @@ -4,12 +4,12 @@ find_package(ECM 6.0 REQUIRED NO_MODULE)
@@ -1626,10 +1637,10 @@ index cad34bc..8170432 100755
  set_target_properties(prismos_roundcorners PROPERTIES AUTOMOC ON AUTORCC ON PREFIX "")
  # The factory macro declares the Q_OBJECT plugin class, so moc has to see it.
 diff --git a/prismos-shell/effects/roundcorners/roundcorners.cpp b/prismos-shell/effects/roundcorners/roundcorners.cpp
-index 18fc559..b1b0d2e 100755
+index 117471d..c3bde92 100755
 --- a/prismos-shell/effects/roundcorners/roundcorners.cpp
 +++ b/prismos-shell/effects/roundcorners/roundcorners.cpp
-@@ -14,7 +14,7 @@
+@@ -17,7 +17,7 @@
  #include <opengl/glplatform.h>
  #include <opengl/glshader.h>
  #include <opengl/glshadermanager.h>
@@ -1638,7 +1649,7 @@ index 18fc559..b1b0d2e 100755
  #include <wayland/surface.h>
  #include <window.h>
  
-@@ -166,7 +166,6 @@ void RoundCornersEffect::track(EffectWindow *w)
+@@ -156,7 +156,6 @@ void RoundCornersEffect::track(EffectWindow *w)
          };
          connections << connect(window, &Window::tileChanged, this, refresh);
          connections << connect(window, &Window::quickTileModeChanged, this, refresh);
@@ -1646,7 +1657,7 @@ index 18fc559..b1b0d2e 100755
          connections << connect(window, &Window::windowClassChanged, this, refresh);
          connections << connect(window, &Window::desktopFileNameChanged, this, refresh);
          connections << connect(window, &Window::surfaceChanged, this, [this, w]() {
-@@ -212,7 +211,7 @@ RoundCornersEffect::Shape RoundCornersEffect::shapeFor(EffectWindow *w) const
+@@ -202,7 +201,7 @@ RoundCornersEffect::Shape RoundCornersEffect::shapeFor(EffectWindow *w) const
          return Shape::Untouched;
      }
      const Window *window = w->window();
@@ -1654,8 +1665,8 @@ index 18fc559..b1b0d2e 100755
 +    if (!window || w->isFullScreen()) {
          return Shape::Untouched;
      }
-     if (!w->hasDecoration() && isWindowsApp(window)) {
-@@ -285,10 +284,10 @@ bool RoundCornersEffect::ensureShader()
+     if (!w->hasDecoration() && PrismOS::isWindowsApp(window)) {
+@@ -276,10 +275,10 @@ bool RoundCornersEffect::ensureShader()
          return false;
      }
      // Same choice of dialect as KWin's own generated shaders.
@@ -1668,7 +1679,7 @@ index 18fc559..b1b0d2e 100755
          modern = context->glslVersion() >= Version(3, 0);
          header = modern ? QByteArrayLiteral("#version 300 es\n") : QByteArray();
          header += QByteArrayLiteral("precision highp float;\n");
-@@ -304,7 +303,7 @@ bool RoundCornersEffect::ensureShader()
+@@ -295,7 +294,7 @@ bool RoundCornersEffect::ensureShader()
  
      const ShaderTraits traits = ShaderTrait::MapTexture | ShaderTrait::Modulate | ShaderTrait::AdjustSaturation | ShaderTrait::TransformColorspace;
      m_shader = ShaderManager::instance()->generateCustomShader(traits, QByteArray(), header + file.readAll());
@@ -1677,7 +1688,7 @@ index 18fc559..b1b0d2e 100755
          qCWarning(PRISMOS_ROUNDCORNERS) << "The corner shader failed to build";
          m_shader.reset();
          m_shaderFailed = true;
-@@ -326,25 +325,18 @@ bool RoundCornersEffect::ensureShader()
+@@ -317,25 +316,18 @@ bool RoundCornersEffect::ensureShader()
      return true;
  }
  
@@ -1707,7 +1718,7 @@ index 18fc559..b1b0d2e 100755
  {
      const Shape shape = m_shapes.value(w, Shape::Untouched);
      if (shape != Shape::Untouched && m_shader) {
-@@ -372,7 +364,8 @@ void RoundCornersEffect::drawWindow(const RenderTarget &renderTarget, const Rend
+@@ -363,7 +355,8 @@ void RoundCornersEffect::drawWindow(const RenderTarget &renderTarget, const Rend
          m_shader->setUniform(m_shadowOffsetYLocation, float(s_shadowOffsetY));
          ShaderManager::instance()->popShader();
      }
@@ -1718,7 +1729,7 @@ index 18fc559..b1b0d2e 100755
  
  bool RoundCornersEffect::isActive() const
 diff --git a/prismos-shell/effects/roundcorners/roundcorners.h b/prismos-shell/effects/roundcorners/roundcorners.h
-index d6ed361..5d554a4 100755
+index 40b0f80..d5f93fb 100755
 --- a/prismos-shell/effects/roundcorners/roundcorners.h
 +++ b/prismos-shell/effects/roundcorners/roundcorners.h
 @@ -37,8 +37,8 @@ public:
@@ -1732,8 +1743,92 @@ index d6ed361..5d554a4 100755
      bool isActive() const override;
      int requestedEffectChainPosition() const override;
  
+diff --git a/prismos-shell/effects/windowsborder/CMakeLists.txt b/prismos-shell/effects/windowsborder/CMakeLists.txt
+index 1877461..2bc8433 100755
+--- a/prismos-shell/effects/windowsborder/CMakeLists.txt
++++ b/prismos-shell/effects/windowsborder/CMakeLists.txt
+@@ -2,7 +2,7 @@
+ find_package(ECM 6.0 REQUIRED NO_MODULE)
+ list(APPEND CMAKE_MODULE_PATH ${ECM_MODULE_PATH} ${ECM_FIND_MODULE_DIR})
+ find_package(Qt6 6.8 REQUIRED COMPONENTS DBus Quick Widgets)
+-find_package(KWin 6.3 REQUIRED)
++find_package(KWin 6.8.4 EXACT REQUIRED)
+ find_package(KF6 6.10 REQUIRED COMPONENTS Config)
+ 
+ add_library(prismos_windowsborder MODULE windowsborder.cpp windowsborder.h ../focus/focus.h ../focus/windowsapp.h
+diff --git a/prismos-shell/effects/windowsborder/windowsborder.cpp b/prismos-shell/effects/windowsborder/windowsborder.cpp
+index 5e9101f..dac2170 100755
+--- a/prismos-shell/effects/windowsborder/windowsborder.cpp
++++ b/prismos-shell/effects/windowsborder/windowsborder.cpp
+@@ -88,7 +88,7 @@ void WindowsBorderEffect::track(EffectWindow *w)
+ {
+     connect(w, &EffectWindow::windowFrameGeometryChanged, this, [this](EffectWindow *w, const QRectF &old) {
+         if (m_windows.contains(w)) {
+-            effects->addRepaint(ringRect(w, old).toAlignedRect());
++            effects->addRepaint(KWin::Rect(ringRect(w, old).toAlignedRect()));
+             repaintRing(w);
+         }
+     });
+@@ -162,7 +162,7 @@ void WindowsBorderEffect::repaintRing(EffectWindow *w)
+         // Always the outer reach: a window that has just been maximised or
+         // snapped had its border outside until now.
+         const qreal reach = s_width + s_edgeWidth + 1.0;
+-        effects->addRepaint(w->frameGeometry().adjusted(-reach, -reach, reach, reach).toAlignedRect());
++        effects->addRepaint(KWin::Rect(w->frameGeometry().adjusted(-reach, -reach, reach, reach).toAlignedRect()));
+     }
+ }
+ 
+@@ -173,20 +173,20 @@ void WindowsBorderEffect::repaintAll()
+     }
+ }
+ 
+-void WindowsBorderEffect::prePaintWindow(EffectWindow *w, WindowPrePaintData &data, std::chrono::milliseconds presentTime)
++void WindowsBorderEffect::prePaintWindow(KWin::RenderView *view, EffectWindow *w, WindowPrePaintData &data)
+ {
+     if (bordered(w)) {
+         PrismOS::makeRoom(w, data, ringRect(w, w->frameGeometry()));
+     }
+-    effects->prePaintWindow(w, data, presentTime);
++    effects->prePaintWindow(view, w, data);
+ }
+ 
+-void WindowsBorderEffect::drawWindow(const RenderTarget &renderTarget, const RenderViewport &viewport, EffectWindow *w, int mask, const QRegion &region, WindowPaintData &data)
++bool WindowsBorderEffect::drawWindow(const RenderTarget &renderTarget, const RenderViewport &viewport, EffectWindow *w, int mask, const KWin::Region &region, WindowPaintData &data)
+ {
+-    effects->drawWindow(renderTarget, viewport, w, mask, region, data);
++    const bool painted = effects->drawWindow(renderTarget, viewport, w, mask, region, data);
+ 
+     if (!bordered(w) || data.opacity() <= 0) {
+-        return;
++        return painted;
+     }
+     const bool inset = PrismOS::isMaximisedOrSnapped(w);
+     QVector4D colour = m_colour;
+@@ -200,6 +200,7 @@ void WindowsBorderEffect::drawWindow(const RenderTarget &renderTarget, const Ren
+                     .colour = colour,
+                     .edgeColour = QVector4D(0, 0, 0, s_edgeAlpha * data.opacity()),
+                 });
++    return painted;
+ }
+ 
+ bool WindowsBorderEffect::isActive() const
+diff --git a/prismos-shell/effects/windowsborder/windowsborder.h b/prismos-shell/effects/windowsborder/windowsborder.h
+index a05e88b..81d110d 100755
+--- a/prismos-shell/effects/windowsborder/windowsborder.h
++++ b/prismos-shell/effects/windowsborder/windowsborder.h
+@@ -35,8 +35,8 @@ public:
+     static bool supported();
+ 
+     void reconfigure(ReconfigureFlags flags) override;
+-    void prePaintWindow(EffectWindow *w, WindowPrePaintData &data, std::chrono::milliseconds presentTime) override;
+-    void drawWindow(const RenderTarget &renderTarget, const RenderViewport &viewport, EffectWindow *w, int mask, const QRegion &region, WindowPaintData &data) override;
++    void prePaintWindow(KWin::RenderView *view, EffectWindow *w, WindowPrePaintData &data) override;
++    bool drawWindow(const RenderTarget &renderTarget, const RenderViewport &viewport, EffectWindow *w, int mask, const KWin::Region &region, WindowPaintData &data) override;
+     bool isActive() const override;
+     bool blocksDirectScanout() const override;
+     int requestedEffectChainPosition() const override;
 diff --git a/prismos-shell/hotcorners/CMakeLists.txt b/prismos-shell/hotcorners/CMakeLists.txt
-index b8dbce0..0f63e02 100755
+index 8b68cbc..b8275f5 100755
 --- a/prismos-shell/hotcorners/CMakeLists.txt
 +++ b/prismos-shell/hotcorners/CMakeLists.txt
 @@ -3,12 +3,14 @@
@@ -1754,7 +1849,7 @@ index b8dbce0..0f63e02 100755
  
  install(TARGETS prismos_hotcorners LIBRARY DESTINATION ${QT6_INSTALL_PLUGINS}/kwin/plugins)
 diff --git a/prismos-shell/hotcorners/hotcorners.cpp b/prismos-shell/hotcorners/hotcorners.cpp
-index 4d4dd38..5a90ac2 100755
+index 586aae8..8bfb3af 100755
 --- a/prismos-shell/hotcorners/hotcorners.cpp
 +++ b/prismos-shell/hotcorners/hotcorners.cpp
 @@ -9,6 +9,7 @@
@@ -1859,7 +1954,7 @@ index 4d4dd38..5a90ac2 100755
      static constexpr int across[] = {0, 2, 0, 2, 1, 1, 0, 2};
      static constexpr int down[] = {0, 0, 2, 2, 0, 2, 1, 1};
 diff --git a/prismos-shell/hotcorners/hotcorners.h b/prismos-shell/hotcorners/hotcorners.h
-index 03bd966..b9591c3 100755
+index f4731dd..1cfbe25 100755
 --- a/prismos-shell/hotcorners/hotcorners.h
 +++ b/prismos-shell/hotcorners/hotcorners.h
 @@ -23,7 +23,7 @@ class QQuickWindow;
@@ -1881,7 +1976,7 @@ index 03bd966..b9591c3 100755
  
      static bool isEdge(Place place)
 diff --git a/prismos-shell/hotcorners/main.cpp b/prismos-shell/hotcorners/main.cpp
-index 581bde2..96fc8fd 100755
+index 2bad851..4d8e764 100755
 --- a/prismos-shell/hotcorners/main.cpp
 +++ b/prismos-shell/hotcorners/main.cpp
 @@ -18,9 +18,6 @@ class KWIN_EXPORT HotCornersFactory : public KWin::PluginFactory
@@ -1895,7 +1990,7 @@ index 581bde2..96fc8fd 100755
          if (qEnvironmentVariable("XDG_SESSION_CLASS") == QLatin1String("greeter")) {
              return nullptr;
 diff --git a/prismos-shell/keyboardlight/CMakeLists.txt b/prismos-shell/keyboardlight/CMakeLists.txt
-index 0ab15ad..108f470 100755
+index f0c6dfa..233168f 100755
 --- a/prismos-shell/keyboardlight/CMakeLists.txt
 +++ b/prismos-shell/keyboardlight/CMakeLists.txt
 @@ -3,7 +3,7 @@
@@ -1908,7 +2003,7 @@ index 0ab15ad..108f470 100755
  
  add_library(prismos_keyboardlight MODULE main.cpp keyboardlight.cpp keyboardlight.h)
 diff --git a/prismos-shell/keyboardlight/keyboardlight.cpp b/prismos-shell/keyboardlight/keyboardlight.cpp
-index 435e109..13006d0 100755
+index 21c1ad6..d119933 100755
 --- a/prismos-shell/keyboardlight/keyboardlight.cpp
 +++ b/prismos-shell/keyboardlight/keyboardlight.cpp
 @@ -132,7 +132,7 @@ void KeyboardLight::keyboardKey(KWin::KeyboardKeyEvent *)
@@ -1921,7 +2016,7 @@ index 435e109..13006d0 100755
      activity();
  }
 diff --git a/prismos-shell/keyboardlight/keyboardlight.h b/prismos-shell/keyboardlight/keyboardlight.h
-index e8de90d..a3869b0 100755
+index 9b9a803..2518959 100755
 --- a/prismos-shell/keyboardlight/keyboardlight.h
 +++ b/prismos-shell/keyboardlight/keyboardlight.h
 @@ -36,7 +36,7 @@ public:
@@ -1934,7 +2029,7 @@ index e8de90d..a3869b0 100755
  private:
      void loadConfig();
 diff --git a/prismos-shell/keyboardlight/main.cpp b/prismos-shell/keyboardlight/main.cpp
-index ac3c366..dec4103 100755
+index 94e1818..a0c7e9b 100755
 --- a/prismos-shell/keyboardlight/main.cpp
 +++ b/prismos-shell/keyboardlight/main.cpp
 @@ -18,9 +18,6 @@ class KWIN_EXPORT KeyboardLightFactory : public KWin::PluginFactory
@@ -1947,8 +2042,44 @@ index ac3c366..dec4103 100755
          return std::make_unique<PrismOS::KeyboardLight>();
      }
  };
+diff --git a/prismos-shell/numlock/CMakeLists.txt b/prismos-shell/numlock/CMakeLists.txt
+index d72a030..3a86413 100755
+--- a/prismos-shell/numlock/CMakeLists.txt
++++ b/prismos-shell/numlock/CMakeLists.txt
+@@ -2,15 +2,11 @@
+ # state. Built against the exact KWin it runs in, like slow keys.
+ find_package(ECM 6.0 REQUIRED NO_MODULE)
+ list(APPEND CMAKE_MODULE_PATH ${ECM_MODULE_PATH} ${ECM_FIND_MODULE_DIR})
+-find_package(Qt6 6.8 REQUIRED COMPONENTS Core DBus)
+-find_package(KWin 6.3 REQUIRED)
++find_package(Qt6 6.8 REQUIRED COMPONENTS Quick Widgets DBus)
++find_package(KWin 6.8.4 EXACT REQUIRED)
+ find_package(KF6 6.10 REQUIRED COMPONENTS Config)
+ 
+ add_library(prismos_numlock MODULE main.cpp numlock.cpp numlock.h memory.cpp memory.h)
+-# keyboard_input.h, which hands out KWin's keyboard state, includes a header
+-# kwin-dev does not install; kwin-6.3.6 has it as Debian's 6.3.6 patches
+-# leave it.
+-target_include_directories(prismos_numlock PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/kwin-6.3.6)
+ set_target_properties(prismos_numlock PROPERTIES AUTOMOC ON PREFIX "")
+ target_link_libraries(prismos_numlock PRIVATE KWin::kwin KF6::ConfigCore Qt6::Core Qt6::DBus)
+ 
+diff --git a/prismos-shell/numlock/main.cpp b/prismos-shell/numlock/main.cpp
+index ad2c513..12c37d1 100755
+--- a/prismos-shell/numlock/main.cpp
++++ b/prismos-shell/numlock/main.cpp
+@@ -18,9 +18,6 @@ class KWIN_EXPORT NumLockFactory : public KWin::PluginFactory
+ public:
+     std::unique_ptr<KWin::Plugin> create() const override
+     {
+-        if (KWin::kwinApp()->operationMode() != KWin::Application::OperationModeWayland) {
+-            return nullptr;
+-        }
+         return std::make_unique<PrismOS::NumLock>();
+     }
+ };
 diff --git a/prismos-shell/panel/Panel.qml b/prismos-shell/panel/Panel.qml
-index e627ca5..21237ec 100755
+index a10d282..a32707b 100755
 --- a/prismos-shell/panel/Panel.qml
 +++ b/prismos-shell/panel/Panel.qml
 @@ -14,7 +14,7 @@ import org.kde.ksvg 1.0 as KSvg
@@ -2004,36 +2135,8 @@ index e627ca5..21237ec 100755
                          return panel.maximumWidth
                      } else {
                          return panel.screenGeometry.width
-diff --git a/prismos-shell/prismfilter.h b/prismos-shell/prismfilter.h
-new file mode 100644
-index 0000000..194d52e
---- /dev/null
-+++ b/prismos-shell/prismfilter.h
-@@ -0,0 +1,22 @@
-+#pragma once
-+#include <input.h>
-+
-+// KWin 6.8 Effect has void pointer callbacks. Keep the consuming bool
-+// callbacks on a separate input-filter base to avoid the name collision.
-+template<class Derived>
-+class PrismPointerFilter : public KWin::InputEventFilter
-+{
-+public:
-+    using KWin::InputEventFilter::InputEventFilter;
-+    bool pointerButton(KWin::PointerButtonEvent *event) override
-+    {
-+        return static_cast<Derived *>(this)->filterPointerButton(event);
-+    }
-+    bool pointerMotion(KWin::PointerMotionEvent *event) override
-+    {
-+        if constexpr (requires(Derived *d) { d->filterPointerMotion(event); }) {
-+            return static_cast<Derived *>(this)->filterPointerMotion(event);
-+        }
-+        return false;
-+    }
-+};
 diff --git a/prismos-shell/restoreapps/CMakeLists.txt b/prismos-shell/restoreapps/CMakeLists.txt
-index f5509c6..25cf766 100755
+index c547bc1..250da5b 100755
 --- a/prismos-shell/restoreapps/CMakeLists.txt
 +++ b/prismos-shell/restoreapps/CMakeLists.txt
 @@ -3,7 +3,7 @@
@@ -2046,7 +2149,7 @@ index f5509c6..25cf766 100755
  
  add_library(prismos_restoreapps MODULE main.cpp restoreapps.cpp restoreapps.h)
 diff --git a/prismos-shell/restoreapps/main.cpp b/prismos-shell/restoreapps/main.cpp
-index 9e559d7..776c23f 100755
+index 0094b13..a5b23b0 100755
 --- a/prismos-shell/restoreapps/main.cpp
 +++ b/prismos-shell/restoreapps/main.cpp
 @@ -18,9 +18,6 @@ class KWIN_EXPORT RestoreAppsFactory : public KWin::PluginFactory
@@ -2060,7 +2163,7 @@ index 9e559d7..776c23f 100755
              return nullptr;
          }
 diff --git a/prismos-shell/screensaver/effect/CMakeLists.txt b/prismos-shell/screensaver/effect/CMakeLists.txt
-index c0b563b..7e95c00 100755
+index 9f369b3..471653a 100755
 --- a/prismos-shell/screensaver/effect/CMakeLists.txt
 +++ b/prismos-shell/screensaver/effect/CMakeLists.txt
 @@ -4,7 +4,7 @@
@@ -2073,7 +2176,7 @@ index c0b563b..7e95c00 100755
  
  add_library(prismos_screensaver MODULE screensaver.cpp screensaver.h screensaver.qrc)
 diff --git a/prismos-shell/screensaver/effect/screensaver.cpp b/prismos-shell/screensaver/effect/screensaver.cpp
-index 537f5cc..f53fbb7 100755
+index 5534e54..cb5655b 100755
 --- a/prismos-shell/screensaver/effect/screensaver.cpp
 +++ b/prismos-shell/screensaver/effect/screensaver.cpp
 @@ -11,6 +11,7 @@
@@ -2148,7 +2251,7 @@ index 537f5cc..f53fbb7 100755
          m_screensOn = on;
          Q_EMIT screensOnChanged();
 diff --git a/prismos-shell/screensaver/effect/screensaver.h b/prismos-shell/screensaver/effect/screensaver.h
-index 0045c52..efe70f9 100755
+index dc60233..3a83a8e 100755
 --- a/prismos-shell/screensaver/effect/screensaver.h
 +++ b/prismos-shell/screensaver/effect/screensaver.h
 @@ -91,7 +91,7 @@ Q_SIGNALS:
@@ -2161,7 +2264,7 @@ index 0045c52..efe70f9 100755
  private Q_SLOTS:
      void batteryPropertiesChanged(const QString &interface, const QVariantMap &changed, const QStringList &invalidated);
 diff --git a/prismos-shell/slowkeys/CMakeLists.txt b/prismos-shell/slowkeys/CMakeLists.txt
-index 7737123..871cd9f 100755
+index e41b4da..c900fb3 100755
 --- a/prismos-shell/slowkeys/CMakeLists.txt
 +++ b/prismos-shell/slowkeys/CMakeLists.txt
 @@ -4,7 +4,7 @@
@@ -2174,7 +2277,7 @@ index 7737123..871cd9f 100755
  
  add_library(prismos_slowkeys MODULE main.cpp slowkeys.cpp slowkeys.h)
 diff --git a/prismos-shell/slowkeys/main.cpp b/prismos-shell/slowkeys/main.cpp
-index c3db8ac..45878ff 100755
+index b310122..d36631a 100755
 --- a/prismos-shell/slowkeys/main.cpp
 +++ b/prismos-shell/slowkeys/main.cpp
 @@ -18,9 +18,6 @@ class KWIN_EXPORT SlowKeysFactory : public KWin::PluginFactory
@@ -2188,7 +2291,7 @@ index c3db8ac..45878ff 100755
      }
  };
 diff --git a/prismos-shell/stickyshortcut/CMakeLists.txt b/prismos-shell/stickyshortcut/CMakeLists.txt
-index bb35151..6eeec99 100755
+index b757b92..37742d5 100755
 --- a/prismos-shell/stickyshortcut/CMakeLists.txt
 +++ b/prismos-shell/stickyshortcut/CMakeLists.txt
 @@ -4,7 +4,7 @@
@@ -2201,7 +2304,7 @@ index bb35151..6eeec99 100755
  
  add_library(prismos_stickyshortcut MODULE main.cpp stickyshortcut.cpp stickyshortcut.h)
 diff --git a/prismos-shell/stickyshortcut/main.cpp b/prismos-shell/stickyshortcut/main.cpp
-index 532dcc3..c1da8ee 100755
+index ad56583..f6a9f74 100755
 --- a/prismos-shell/stickyshortcut/main.cpp
 +++ b/prismos-shell/stickyshortcut/main.cpp
 @@ -18,9 +18,6 @@ class KWIN_EXPORT StickyShortcutFactory : public KWin::PluginFactory
@@ -2215,7 +2318,7 @@ index 532dcc3..c1da8ee 100755
          // and has no prompt to show.
          if (qEnvironmentVariable("XDG_SESSION_CLASS") == QLatin1String("greeter")) {
 diff --git a/prismos-shell/tiling/CMakeLists.txt b/prismos-shell/tiling/CMakeLists.txt
-index cd45949..e8216e3 100755
+index eecb231..bcf427b 100755
 --- a/prismos-shell/tiling/CMakeLists.txt
 +++ b/prismos-shell/tiling/CMakeLists.txt
 @@ -3,7 +3,7 @@
@@ -2228,7 +2331,7 @@ index cd45949..e8216e3 100755
  
  add_library(prismos_tiling MODULE main.cpp tiling.cpp tiling.h tilingbus.h arrange.cpp arrange.h loadingwindows.cpp loadingwindows.h)
 diff --git a/prismos-shell/tiling/main.cpp b/prismos-shell/tiling/main.cpp
-index 0e680b0..163f397 100755
+index fce9904..ca02c13 100755
 --- a/prismos-shell/tiling/main.cpp
 +++ b/prismos-shell/tiling/main.cpp
 @@ -18,9 +18,6 @@ class KWIN_EXPORT TilingFactory : public KWin::PluginFactory
@@ -2242,7 +2345,7 @@ index 0e680b0..163f397 100755
          if (qEnvironmentVariable("XDG_SESSION_CLASS") == QLatin1String("greeter")) {
              return nullptr;
 diff --git a/prismos-shell/tiling/tiling.cpp b/prismos-shell/tiling/tiling.cpp
-index a6209df..261c08f 100755
+index e0202c8..59dec5e 100755
 --- a/prismos-shell/tiling/tiling.cpp
 +++ b/prismos-shell/tiling/tiling.cpp
 @@ -490,7 +490,7 @@ bool Tiling::takesPart(KWin::Window *window) const
@@ -2319,7 +2422,7 @@ index a6209df..261c08f 100755
          return;
      }
 diff --git a/prismos-shell/tiling/tiling.h b/prismos-shell/tiling/tiling.h
-index 9b47c49..4b193ba 100755
+index 7e56896..1ef9565 100755
 --- a/prismos-shell/tiling/tiling.h
 +++ b/prismos-shell/tiling/tiling.h
 @@ -24,7 +24,7 @@ class QAction;
@@ -2346,7 +2449,7 @@ index 9b47c49..4b193ba 100755
      QRectF roomOf(const QString &key) const;
      bool dockedOn() const;
 diff --git a/prismos-shell/windowmenu/CMakeLists.txt b/prismos-shell/windowmenu/CMakeLists.txt
-index 4830f62..cca2263 100755
+index a00e054..4be3d9c 100755
 --- a/prismos-shell/windowmenu/CMakeLists.txt
 +++ b/prismos-shell/windowmenu/CMakeLists.txt
 @@ -3,7 +3,7 @@
@@ -2359,7 +2462,7 @@ index 4830f62..cca2263 100755
  add_library(prismos_windowmenu MODULE main.cpp windowmenu.cpp windowmenu.h)
  qt_add_resources(prismos_windowmenu windowmenuqml PREFIX /prismos/windowmenu FILES WindowMenu.qml)
 diff --git a/prismos-shell/windowmenu/main.cpp b/prismos-shell/windowmenu/main.cpp
-index bd28a11..611de64 100755
+index 2f865df..8bb2de6 100755
 --- a/prismos-shell/windowmenu/main.cpp
 +++ b/prismos-shell/windowmenu/main.cpp
 @@ -18,10 +18,6 @@ class KWIN_EXPORT WindowMenuFactory : public KWin::PluginFactory
@@ -2374,7 +2477,7 @@ index bd28a11..611de64 100755
      }
  };
 diff --git a/prismos-shell/windowmenu/windowmenu.cpp b/prismos-shell/windowmenu/windowmenu.cpp
-index 3fdf654..13fa45a 100755
+index ae8e9cb..3b797a7 100755
 --- a/prismos-shell/windowmenu/windowmenu.cpp
 +++ b/prismos-shell/windowmenu/windowmenu.cpp
 @@ -249,7 +249,7 @@ void WindowMenu::show(KWin::Window *window, const QPointF &position)
@@ -2386,29 +2489,3 @@ index 3fdf654..13fa45a 100755
      if (!output) {
          return;
      }
-diff --git a/prismos-shell/numlock/CMakeLists.txt b/prismos-shell/numlock/CMakeLists.txt
---- a/prismos-shell/numlock/CMakeLists.txt
-+++ b/prismos-shell/numlock/CMakeLists.txt
-@@ -4,4 +4,4 @@
- list(APPEND CMAKE_MODULE_PATH ${ECM_MODULE_PATH} ${ECM_FIND_MODULE_DIR})
--find_package(Qt6 6.8 REQUIRED COMPONENTS Core DBus)
--find_package(KWin 6.3 REQUIRED)
-+find_package(Qt6 6.8 REQUIRED COMPONENTS Quick Widgets DBus)
-+find_package(KWin 6.8.4 EXACT REQUIRED)
- find_package(KF6 6.10 REQUIRED COMPONENTS Config)
-@@ -9,6 +9,2 @@
- add_library(prismos_numlock MODULE main.cpp numlock.cpp numlock.h memory.cpp memory.h)
--# keyboard_input.h, which hands out KWin's keyboard state, includes a header
--# kwin-dev does not install; kwin-6.3.6 has it as Debian's 6.3.6 patches
--# leave it.
--target_include_directories(prismos_numlock PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/kwin-6.3.6)
- set_target_properties(prismos_numlock PROPERTIES AUTOMOC ON PREFIX "")
-diff --git a/prismos-shell/numlock/main.cpp b/prismos-shell/numlock/main.cpp
---- a/prismos-shell/numlock/main.cpp
-+++ b/prismos-shell/numlock/main.cpp
-@@ -20,5 +20,2 @@
-     {
--        if (KWin::kwinApp()->operationMode() != KWin::Application::OperationModeWayland) {
--            return nullptr;
--        }
-         return std::make_unique<PrismOS::NumLock>();

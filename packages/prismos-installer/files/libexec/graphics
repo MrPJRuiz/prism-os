@@ -177,8 +177,17 @@ def secure_boot():
     return True
 
 
+def channel(path):
+    suites = [line for line in path.read_text().splitlines() if line.startswith('Suites:')]
+    if suites == ['Suites: beta']:
+        return 'beta'
+    if suites == ['Suites: stable'] and (PAYLOAD / 'rc6').is_file():
+        return 'stable'
+    return None
+
+
 def probe():
-    if 'Suites: beta' not in SUITE.read_text().splitlines() or not (PAYLOAD / 'linux.deb').is_file():
+    if not channel(SUITE) or not (PAYLOAD / 'linux.deb').is_file():
         return {'beta': False}
     gpus = adapters(PCI.iterdir(), DRM)
     cards, supported = detect(gpus, TABLE.read_text())
@@ -209,8 +218,8 @@ def install(root):
         raise RuntimeError('Hardware or Secure Boot state changed. Restart the installer.')
     if not plan['beta']:
         return
-    if 'Suites: beta' not in (root / SUITE.relative_to('/')).read_text().splitlines():
-        raise RuntimeError('Refusing to change a non-Beta target')
+    if channel(root / SUITE.relative_to('/')) != channel(SUITE):
+        raise RuntimeError('Installation channel does not match this image')
 
     def target(*args, **kwargs):
         return run('chroot', root, '/usr/bin/env', '-i', 'PATH=/usr/sbin:/usr/bin:/sbin:/bin',

@@ -30,7 +30,7 @@ MANAGER = "/usr/lib/prismos/startup-manager"
 ENV = "/boot/grub/grubenv"
 DIR = "/boot/prismos-startup"
 CONFIG = DIR + "/config"
-DEFAULTS = {"mode": "always", "wait": "5", "restore": "1", "password": "0"}
+DEFAULTS = {"mode": "always", "wait": "3", "restore": "1", "password": "0"}
 WAITS = ("3", "5", "10", "15", "30")
 
 
@@ -131,7 +131,7 @@ def status():
         "efi": os.path.isdir("/sys/firmware/efi"),
         "mode": "hold" if env.get("wsm_mode") == "hold"
                 else "off" if env.get("wsm_mode") == "off" else "always",
-        "wait": int(config["wait"]) if config["wait"] in WAITS else 5,
+        "wait": int(config["wait"]) if config["wait"] in WAITS else int(DEFAULTS["wait"]),
         "restore": config["restore"] == "1",
         "restore_available": bool(points) or config.get("recovery") == "1",
         "password": env.get("wsm_lock") == "1",

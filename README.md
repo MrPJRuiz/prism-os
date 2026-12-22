@@ -2,53 +2,27 @@
 
 [MrPJRuiz/prism-os](https://github.com/MrPJRuiz/prism-os) is the official repository. Use [`stable`](https://github.com/MrPJRuiz/prism-os/tree/stable) for the current release and [`beta`](https://github.com/MrPJRuiz/prism-os/tree/beta) for ongoing development. Report bugs in [Issues](https://github.com/MrPJRuiz/prism-os/issues) and find signed downloads in [Releases](https://github.com/MrPJRuiz/prism-os/releases).
 
-Prism OS is a gaming-focused Debian distribution in development based on
-[Wild OS](https://github.com/wildorigins/wildos). The initial import uses
-[upstream revision 5d3dc4fd](https://github.com/wildorigins/wildos/commit/5d3dc4fd400b26529679329947eb461f53411baf).
+Prism OS is a Debian gaming desktop with KDE Plasma, Steam and Proton integration.
 
-## Refraction RC5.3 · Build 1687
+## Refraction RC6 · Build 1688
 
-**Choose what to start** opens without an intro animation. Leave the keyboard alone and the default system starts after five seconds on a fresh installation. Press an arrow to pause, Enter to boot once or Ctrl+Enter to save a default. Existing installations keep their saved delay. Change it in **Settings → System → Start-up disk**. Recovery retains two system restore points by default.
+The OS selector opens without an intro animation. Your default system starts after **three seconds**. Use the arrows to pause, Enter to start once or Ctrl+Enter to save a default. Choose 3, 5, 10, 15 or 30 seconds in **Settings → System → Start-up disk**. Explicit choices are preserved. Recovery keeps two previous restore points by default.
 
-![Prism OS selector with five seconds left](https://updates.sysvoid.com/prism/preview/c52cf9c8/countdown.webp)
+## Installation
 
-Calamares 3.4.3 powers the installer on Debian 13.8. Prism’s translated disk choices preserve MB, GB and TB labels. System applications including Mail use SQLite 3.55.0. The release integrates 87 upstream changes covering network profiles, audio CDs in Files, driver enrollment, controller support, translations, Windows Mode and office apps.
+Choose a [Stable or Beta image](https://updates.sysvoid.com/). Connect to the internet for Steam, Proton and game runtimes. Back up your data and confirm the target disk before installing.
 
-**HDR and variable refresh rate (VRR)** are available on compatible displays in **Settings → Display → Advanced display**. Choose Automatic for VRR in full-screen games. Support depends on the GPU, driver, connection and monitor.
+Calamares lists integrated and dedicated graphics adapters together. Review each proposed driver. On a Secure Boot machine, save the one-time enrollment code before restarting. Choose **Enroll MOK → Continue → Yes**, enter the code and reboot. This authorizes the installed Linux 7.4 kernel and any supported NVIDIA module together. Skipping enrollment leaves the signed Debian fallback available.
 
-Both channels ship Debian’s signed Linux 7.3.4. Linux 7.4 testing used a locally signed development kernel. On compatible Intel PCs running 7.4 or newer, the system can enable HWP dynamic boost on AC power.
+On compatible hardware, configure HDR and variable refresh rate in **Settings → Display → Advanced display**. Use Automatic for full-screen games.
 
-[Software versions](https://www.sysvoid.com/prism-os/#versions) · [User guide](https://www.sysvoid.com/prism-os-guide/) · [Boot test results](https://github.com/MrPJRuiz/prism-os/blob/c52cf9c8/docs/beta-boot.md)
+[RC6 build details](docs/rc6.md) · [User guide](https://www.sysvoid.com/prism-os-guide/) · [Signed updates](docs/prism-updates.md)
 
-[Start-up manager guide](https://www.sysvoid.com/prism-os-guide/#startup) · [Development notes](https://updates.sysvoid.com/#whats-new) · [RC5.2.1 trial migration](migration/README.md)
+## Desktop and games
 
-## Customise the lock screen
+[Customise the lock screen](docs/lock-screen.md) in **Settings → Personalisation → Lock screen**. Move the account selector and choose which details appear. Weather stays hidden offline.
 
-[Customise the lock screen](docs/lock-screen.md) in **Settings → Personalisation → Lock screen**. Move the floating account selector, choose which details appear and control weather before sign-in. Weather stays hidden offline. See the [WordPress user guide](https://www.sysvoid.com/prism-os-guide/#lock-screen) for setup and location privacy.
-
-## Download Stable or Beta
-
-[Explore the desktop](https://www.sysvoid.com/prism-os/) · [Stable downloads](https://updates.sysvoid.com/#preview) · [Beta downloads](https://updates.sysvoid.com/#beta-downloads) · [User guide](https://www.sysvoid.com/prism-os-guide/) · [RC5.3 release notes](docs/prism-1687.md) · [Chromium and guide VM tests](docs/prism-1676.md) · [First-install gaming setup](docs/prism-1675.md) · [Keyboard and font VM tests](docs/prism-1674.md) · [Settings and Task View VM tests](docs/prism-1673.md) · [Boot verification](docs/prism-boot-1671.md) · [Wallpaper tests](docs/prism-idle-1670.md)
-
-![Prism Idle at dawn, day, sunset and night](docs/prism/rc53/Prism-Idle.jpg)
-
-[Download all four 4K wallpapers](https://sysvoid.com/updates/prism/preview/8a35504d/Prism-Idle-4K.zip) or choose **Time of Day** in Personalization.
-
-The [Plasma Next profile](docs/plasma-68-port.md) runs Plasma and KWin 6.8.4,
-KDE Frameworks 6.33 and Qt 6.12.1 in a private runtime on Debian 13.
-GRUB 2.14 starts the live installer. In Time of Day mode, Prism Idle follows the sun across four 4K scenes on the desktop, lock screen and sign-in screen.
-
-**Fresh install required.** Moving from RC5.1 or earlier? Back up your files and install from USB. RC5.2 uses new package names and a separate update archive. Switching channels on an older installation won’t upgrade it to RC5.3.
-[Prism package updates](docs/prism-updates.md) use the signed Prism OS archive.
-Debian security fixes stay enabled. For fresh installations, use the RC5.3 Standard or Offline ISO.
-
-## Fresh installations
-
-Choose **Standard** for a smaller download or **Offline** to set up Steam and
-Prism OS Proton without a connection. Steam sign-in, updates and some runtimes
-still require internet. Back up your files before installing.
-
-RC5.2 creates desktop and Start shortcuts for detected Proton apps. To remove one,
+Prism OS creates desktop and Start shortcuts for detected Proton apps. To remove one,
 open **Settings → Apps → Installed apps**. See the [Proton app guide](https://www.sysvoid.com/prism-os-guide/#proton-apps)
 before removing an entire installation.
 

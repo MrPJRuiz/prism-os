@@ -34,7 +34,7 @@ class Controls(unittest.TestCase):
         self.ns["systems"] = lambda: [dict(kind="prismos"), dict(kind="windows")]
         self.call("sync")
         self.assertEqual(self.call("status")["mode"], "always")
-        self.assertEqual(self.call("status")["wait"], 5)
+        self.assertEqual(self.call("status")["wait"], 3)
         self.assertNotIn("wsm_mode", self.ns["env_list"]())
         self.call("mode", "always")
         self.call("sync")
