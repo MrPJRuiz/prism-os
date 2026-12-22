@@ -19,6 +19,7 @@ files/usbguard/20-wildos-input.conf etc/usbguard/rules.d/
 files/usbguard/25-wildos-storage.conf etc/usbguard/rules.d/
 files/modprobe/29-wildos-tethering.conf usr/lib/modprobe.d/
 files/modprobe/29-wildos-optical.conf usr/lib/modprobe.d/
+files/modprobe/29-wildos-hardware.conf usr/lib/modprobe.d/
 files/systemd/* usr/lib/systemd/system/
 files/systemd-user/* usr/lib/systemd/user/
 files/sddm.conf.d/* etc/sddm.conf.d/
