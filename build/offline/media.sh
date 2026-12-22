@@ -64,6 +64,11 @@ with open(pin["file"],"rb") as f:
     cp "$dir/LiveOS/reset.sha256" "/out/$edition-reset.sha256"
     ;;
 pack)
+    # A reused ISO tree may still display the previous release in footer.png.
+    grep -Fxq "Prism OS 1.0 — Refraction (RC5.3 · $rev · $edition) by sysVoid" "$dir/.disk/info"
+    bash /src/packages/prismos-branding/tools/grub-theme.sh usb "$dir/boot/grub/themes/prismos" \
+        /src/branding/logo/prism-os-icon.svg "1.0 — Refraction (RC5.3)" /src/packages/prismos-live/files/languages
+    test -s "$dir/boot/grub/themes/prismos/footer.png"
     cp "/out/$edition-reset.sha256.sig" "$dir/LiveOS/reset.sha256.sig"
     sqv --keyring root/usr/share/keyrings/prism-archive.asc "$dir/LiveOS/reset.sha256.sig" "$dir/LiveOS/reset.sha256"
     (cd "$dir";sha256sum -c LiveOS/reset.sha256)
