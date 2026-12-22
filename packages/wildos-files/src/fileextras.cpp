@@ -471,11 +471,7 @@ void FileOps::sendTo(const QList<QUrl> &urls, const QString &kind, const QUrl &t
         return;
     }
     if (kind == QLatin1String("desktop")) {
-        const QUrl desktop = QUrl::fromLocalFile(QStandardPaths::writableLocation(QStandardPaths::DesktopLocation));
-        for (const QUrl &url : urls) {
-            const QFileInfo info(url.toLocalFile());
-            newShortcut(desktop, info.absoluteFilePath(), Format::visibleName(info.fileName(), info.isDir(), Settings::instance()->showExtensions()));
-        }
+        createShortcuts(urls, QUrl::fromLocalFile(QStandardPaths::writableLocation(QStandardPaths::DesktopLocation)));
         Q_EMIT notice(urls.size() == 1 ? QCoreApplication::translate("FileOps", "Shortcut added to the desktop") : QCoreApplication::translate("FileOps", "Shortcuts added to the desktop"));
     } else if (kind == QLatin1String("zip")) {
         compress(urls);

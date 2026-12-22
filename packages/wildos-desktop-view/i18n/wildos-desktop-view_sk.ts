@@ -420,6 +420,10 @@
             <source>Edit widgets</source>
             <translation>Upraviť miniaplikácie</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Vytvoriť skratku</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>
@@ -629,16 +633,25 @@
             <translation>Wild OS nenašiel „%1“. Skontrolujte pravopis a skúste to znova.</translation>
         </message>
         <message>
-            <source>That is not a place Wild OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Toto nie je miesto, ktoré Wild OS pozná. Zadajte priečinok alebo súbor, napríklad ~/Documents, alebo webovú adresu.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>vytvoriť súbor</translation>
         </message>
         <message>
             <source>That kind of document cannot be made any more. The app for it may have been removed.</source>
             <translation>Tento druh dokumentu sa už nedá vytvoriť. Príslušná aplikácia mohla byť odstránená.</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Wild OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Toto nie je miesto ani program, ktorý Wild OS pozná. Zadajte priečinok alebo súbor, napríklad ~/Documents, webovú adresu alebo názov aplikácie.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Skratka</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Skratka</translation>
         </message>
     </context>
     <context>
@@ -768,10 +781,6 @@
             <translation>Vytvoriť skratku</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Skratka odtiaľto otvorí súbor, priečinok alebo webovú stránku.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Umiestnenie</translation>
         </message>
@@ -794,6 +803,30 @@
         <message>
             <source>Cancel</source>
             <translation>Zrušiť</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Skratka odtiaľto otvorí súbor, priečinok, aplikáciu alebo webovú stránku.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Prehľadávať…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Súbor</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Priečinok</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Vyberte súbor</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Vyberte priečinok</translation>
         </message>
     </context>
     <context>

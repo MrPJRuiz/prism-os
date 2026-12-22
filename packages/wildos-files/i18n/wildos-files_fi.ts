@@ -1054,10 +1054,6 @@
             <translation>Wild OS ei löydä kohdetta ”%1”. Tarkista oikeinkirjoitus ja yritä uudelleen.</translation>
         </message>
         <message>
-            <source>That is not a place Wild OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Wild OS ei tunne tätä sijaintia. Kirjoita kansio tai tiedosto, esimerkiksi ~/Documents, tai verkko-osoite.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>luoda tiedoston</translation>
         </message>
@@ -1186,6 +1182,27 @@
         <message>
             <source>extract</source>
             <translation>purkaa</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Tee uusi pikakuvake uudelleen</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Kumoa uusi pikakuvake</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Wild OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Wild OS ei tunne tätä sijaintia tai ohjelmaa. Kirjoita kansio tai tiedosto, esimerkiksi ~/Documents, verkko-osoite tai sovelluksen nimi.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Pikakuvake</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Pikakuvake</translation>
         </message>
     </context>
     <context>
@@ -1893,6 +1910,10 @@
         <message>
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Avaa kohde kaksoisnapsautuksella (valitse yhdellä napsautuksella)</translation>
+        </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Luo pikakuvake</translation>
         </message>
     </context>
     <context>
@@ -3517,10 +3538,6 @@
             <translation>Luo pikakuvake</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Pikakuvake avaa tiedoston, kansion tai verkkosivun täältä.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Sijainti</translation>
         </message>
@@ -3543,6 +3560,30 @@
         <message>
             <source>Create</source>
             <translation>Luo</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Pikakuvake avaa tiedoston, kansion, sovelluksen tai verkkosivun täältä.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Selaa…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Tiedosto</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Kansio</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Valitse tiedosto</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Valitse kansio</translation>
         </message>
     </context>
     <context>

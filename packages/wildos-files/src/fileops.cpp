@@ -464,7 +464,8 @@ void FileOps::watchJob(KJob *job, const QString &verb)
 
 void FileOps::open(const QList<QUrl> &urls)
 {
-    for (const QUrl &url : urls) {
+    for (const QUrl &given : urls) {
+        const QUrl url = Shortcuts::follow(given);
         // A Windows program goes to the app that runs Windows programs (App
         // Bridge). KIO counts an .exe as something that would run itself and
         // refuses it outright when executables may not run, rather than
@@ -758,7 +759,7 @@ void FileOps::openTerminal(const QUrl &folder)
 bool FileOps::canPaste() const
 {
     const QMimeData *data = QGuiApplication::clipboard()->mimeData();
-    return data && data->hasUrls();
+    return data && (data->hasUrls() || hasWebLink());
 }
 
 void FileOps::updateCut()
@@ -770,6 +771,7 @@ void FileOps::updateCut()
         cut = QSet<QUrl>(urls.cbegin(), urls.cend());
     }
     m_cut = cut;
+    m_webLink.reset();
     Q_EMIT clipboardChanged();
 }
 
@@ -806,6 +808,9 @@ void FileOps::copyPaths(const QList<QUrl> &urls)
 
 void FileOps::paste(const QUrl &folder)
 {
+    if (pasteWeb(folder)) {
+        return;
+    }
     const QMimeData *data = QGuiApplication::clipboard()->mimeData();
     if (!data || !data->hasUrls()) {
         return;
@@ -1191,6 +1196,8 @@ QString FileOps::stepText(UndoStep::Kind kind, bool redo)
         return redo ? QCoreApplication::translate("FileOps", "Redo delete") : QCoreApplication::translate("FileOps", "Undo delete");
     case UndoStep::NewFolder:
         return redo ? QCoreApplication::translate("FileOps", "Redo new folder") : QCoreApplication::translate("FileOps", "Undo new folder");
+    case UndoStep::NewShortcut:
+        return redo ? QCoreApplication::translate("FileOps", "Redo new shortcut") : QCoreApplication::translate("FileOps", "Undo new shortcut");
     }
     return redo ? QCoreApplication::translate("FileOps", "Redo") : QCoreApplication::translate("FileOps", "Undo");
 }
@@ -1211,9 +1218,9 @@ void FileOps::undo()
         return;
     }
     const UndoStep step = m_undo.takeLast();
-    // A copy or new folder is ready to redo once the Recycle Bin says
-    // where it went.
-    if (step.kind != UndoStep::Copy && step.kind != UndoStep::NewFolder) {
+    // A copy, new folder or shortcut is ready to redo once the Recycle Bin
+    // says where it went.
+    if (step.kind != UndoStep::Copy && step.kind != UndoStep::NewFolder && step.kind != UndoStep::NewShortcut) {
         m_redo.append(step);
     }
     Q_EMIT undoChanged();
@@ -1260,7 +1267,8 @@ void FileOps::undo()
         break;
     }
     case UndoStep::Copy:
-    case UndoStep::NewFolder: {
+    case UndoStep::NewFolder:
+    case UndoStep::NewShortcut: {
         QList<QUrl> made;
         for (const auto &item : step.items) {
             // One moved or deleted since has nothing left to take back.
@@ -1372,7 +1380,8 @@ void FileOps::redo()
         break;
     }
     case UndoStep::Copy:
-    case UndoStep::NewFolder: {
+    case UndoStep::NewFolder:
+    case UndoStep::NewShortcut: {
         // What Undo put in the Recycle Bin comes back out.
         QList<QUrl> inBin;
         QList<QPair<QUrl, QUrl>> items;

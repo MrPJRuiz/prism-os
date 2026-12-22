@@ -420,6 +420,10 @@
             <source>Edit widgets</source>
             <translation>Widgetek szerkesztése</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Parancsikon létrehozása</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>
@@ -623,16 +627,25 @@
             <translation>A Wild OS nem találja ezt: „%1”. Ellenőrizze a helyesírást, és próbálja újra.</translation>
         </message>
         <message>
-            <source>That is not a place Wild OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Ez nem egy ismert hely a Wild OS számára. Írjon be egy mappát vagy fájlt, például ~/Documents, vagy egy webcímet.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>fájl létrehozása</translation>
         </message>
         <message>
             <source>That kind of document cannot be made any more. The app for it may have been removed.</source>
             <translation>Ilyen típusú dokumentum már nem hozható létre. Lehet, hogy az alkalmazását eltávolították.</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Wild OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Ez nem egy ismert hely vagy program a Wild OS számára. Írjon be egy mappát vagy fájlt, például ~/Documents, egy webcímet vagy egy alkalmazás nevét.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Parancsikon</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Parancsikon</translation>
         </message>
     </context>
     <context>
@@ -762,10 +775,6 @@
             <translation>Parancsikon létrehozása</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>A parancsikon innen nyit meg egy fájlt, mappát vagy weboldalt.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Hely</translation>
         </message>
@@ -788,6 +797,30 @@
         <message>
             <source>Cancel</source>
             <translation>Mégse</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>A parancsikon innen nyit meg egy fájlt, mappát, alkalmazást vagy weboldalt.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Tallózás…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Fájl</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Mappa</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Fájl kiválasztása</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Mappa kiválasztása</translation>
         </message>
     </context>
     <context>

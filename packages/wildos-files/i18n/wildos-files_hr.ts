@@ -1054,10 +1054,6 @@
             <translation>Wild OS ne može pronaći „%1“. Provjerite pravopis i pokušajte ponovno.</translation>
         </message>
         <message>
-            <source>That is not a place Wild OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>To nije mjesto koje Wild OS poznaje. Upišite mapu ili datoteku, na primjer ~/Documents, ili web adresu.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>izradu datoteke</translation>
         </message>
@@ -1188,6 +1184,27 @@
         <message>
             <source>extract</source>
             <translation>izdvojiti</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Ponovi novi prečac</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Poništi novi prečac</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Wild OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>To nije mjesto ni program koji Wild OS poznaje. Upišite mapu ili datoteku, na primjer ~/Documents, web adresu ili naziv aplikacije.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Prečac</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Prečac</translation>
         </message>
     </context>
     <context>
@@ -1895,6 +1912,10 @@
         <message>
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Otvori stavku dvostrukim klikom (jednim klikom odaberi)</translation>
+        </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Izradi prečac</translation>
         </message>
     </context>
     <context>
@@ -3529,10 +3550,6 @@
             <translation>Izradi prečac</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Prečac odavde otvara datoteku, mapu ili web-stranicu.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Lokacija</translation>
         </message>
@@ -3555,6 +3572,30 @@
         <message>
             <source>Create</source>
             <translation>Izradi</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Prečac odavde otvara datoteku, mapu, aplikaciju ili web-stranicu.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Pregledaj…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Datoteka</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Mapa</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Odaberite datoteku</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Odaberite mapu</translation>
         </message>
     </context>
     <context>

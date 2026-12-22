@@ -1,5 +1,7 @@
 #pragma once
 
+#include "shortcuts.h"
+
 #include <KIO/AskUserActionInterface>
 #include <KIO/OpenWithHandlerInterface>
 #include <KIO/UntrustedProgramHandlerInterface>
@@ -12,6 +14,7 @@
 #include <QWindow>
 
 #include <functional>
+#include <optional>
 #include <utility>
 
 class KCoreDirLister;
@@ -154,6 +157,11 @@ public:
     Q_INVOKABLE void newFile(const QUrl &folder, const QString &id);
     Q_INVOKABLE QVariantMap checkShortcut(const QString &target) const;
     Q_INVOKABLE void newShortcut(const QUrl &folder, const QString &target, const QString &name);
+    // The address or path on the clipboard to start the dialog with, and the
+    // page's title when the browser gave one: { text, name }.
+    Q_INVOKABLE QVariantMap clipboardLocation() const;
+    // Shortcuts to these, in the folder or, without one, beside each item.
+    Q_INVOKABLE void createShortcuts(const QList<QUrl> &urls, const QUrl &folder = QUrl());
 
     Q_INVOKABLE void answer(const QString &choice, bool applyToAll);
 
@@ -188,6 +196,18 @@ private:
     QString uniqueName(const QUrl &folder, const QString &base, const QString &suffix) const;
     QUrl childUrl(const QUrl &folder, const QString &name) const;
     void putNew(const QUrl &folder, const QUrl &url, const QByteArray &data, bool rename);
+    struct NewShortcut {
+        QUrl folder;
+        Shortcuts::Target target;
+        QString name;
+    };
+    void putShortcuts(const QList<NewShortcut> &list);
+    // Names being written, so a second paste in quick succession does not
+    // pick one of them again.
+    QSet<QUrl> m_writing;
+    // Paste with a lone web address on the clipboard: a shortcut to it.
+    bool pasteWeb(const QUrl &folder);
+    bool hasWebLink() const;
     void updateCut();
     void readView();
     void setUndo(const QString &kind, const QList<std::pair<QUrl, QUrl>> &steps, const QString &name = QString());
@@ -196,6 +216,7 @@ private:
     KCoreDirLister *m_bin;
     int m_binCount = 0;
     QSet<QUrl> m_cut;
+    mutable std::optional<bool> m_webLink;
     QList<QVariantMap> m_prompts;
     QPointer<QObject> m_activeView;
     QList<std::function<void(const QString &, bool)>> m_replies;

@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>此驱动器中没有光盘。放入光盘后会在这里打开。</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1050,10 +1054,6 @@
             <translation>Wild OS 找不到“%1”。请检查拼写后重试。</translation>
         </message>
         <message>
-            <source>That is not a place Wild OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Wild OS 不认识这个位置。请输入文件夹或文件，例如 ~/Documents，或输入网址。</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>创建文件</translation>
         </message>
@@ -1180,6 +1180,27 @@
         <message>
             <source>extract</source>
             <translation>解压</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>重做新建快捷方式</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>撤消新建快捷方式</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Wild OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Wild OS 不认识这个位置或程序。请输入文件夹或文件，例如 ~/Documents，或输入网址或应用的名称。</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - 快捷方式</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>快捷方式</translation>
         </message>
     </context>
     <context>
@@ -1888,6 +1909,10 @@
             <source>Double-click to open an item (single-click to select)</source>
             <translation>通过双击打开项目(单击时选定)</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>创建快捷方式</translation>
+        </message>
     </context>
     <context>
         <name>FolderLook</name>
@@ -2223,6 +2248,10 @@
         <message>
             <source>No disc</source>
             <translation>无光盘</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -3497,10 +3526,6 @@
             <translation>创建快捷方式</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>快捷方式可从这里打开文件、文件夹或网页。</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>位置</translation>
         </message>
@@ -3523,6 +3548,30 @@
         <message>
             <source>Create</source>
             <translation>创建</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>快捷方式可从这里打开文件、文件夹、应用或网页。</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>浏览…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>文件</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>文件夹</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>选择文件</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>选择文件夹</translation>
         </message>
     </context>
     <context>

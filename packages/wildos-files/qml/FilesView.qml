@@ -1033,6 +1033,10 @@ Item {
             entries.push({ text: qsTr("Open file location"), icon: "open-folder", enabled: one, run: () => root.folder.openUrl(urls[0]) });
         }
         entries.push({ text: qsTr("Copy as path"), icon: "link", shortcut: qsTr("Ctrl+Shift+C"), run: () => FileOps.copyPaths(urls) });
+        // Beside the original, with no questions, as on Windows.
+        if (f.kind === "folder") {
+            entries.push({ text: qsTr("Create shortcut"), icon: "external", enabled: f.writable, run: () => FileOps.createShortcuts(urls) });
+        }
         if (local && FileOps.canPinToStart()) {
             entries.push({ text: qsTr("Pin to Start"), icon: "pin", run: () => FileOps.pinToStart(urls) });
         }
@@ -1211,6 +1215,7 @@ Item {
             const rows = [
                 { text: qsTr("New folder"), icon: "new-folder", shortcut: qsTr("Ctrl+Shift+N"), enabled: f.writable, run: () => FileOps.newFolder(root.folder.url) },
                 { text: qsTr("New"), icon: "plus", enabled: f.writable, submenu: types, submenuWidth: 168 },
+                { text: qsTr("Create shortcut"), icon: "external", enabled: f.writable, run: () => shortcutDialog.show(root.folder.url) },
                 { text: qsTr("Paste"), icon: "menu-paste", shortcut: "Ctrl+V", enabled: FileOps.canPaste && f.writable, run: () => root.paste() },
                 { text: FileOps.undoText, icon: "undo", shortcut: "Ctrl+Z", enabled: FileOps.canUndo, run: () => FileOps.undo() }
             ];
@@ -2274,6 +2279,7 @@ Item {
 
     ShortcutDialog {
         id: shortcutDialog
+        hostWindow: root.Window.window
         onClosed: root.focusContent()
     }
 

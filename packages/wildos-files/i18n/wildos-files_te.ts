@@ -1054,10 +1054,6 @@
             <translation>Wild OS “%1”ను కనుగొనలేకపోయింది. స్పెల్లింగ్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.</translation>
         </message>
         <message>
-            <source>That is not a place Wild OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>అది Wild OSకి తెలిసిన స్థలం కాదు. ~/Documents వంటి ఫోల్డర్ లేదా ఫైల్‌ను, లేదా వెబ్ చిరునామాను టైప్ చేయండి.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>ఫైల్‌ను తయారు చేయడానికి</translation>
         </message>
@@ -1186,6 +1182,27 @@
         <message>
             <source>extract</source>
             <translation>సంగ్రహించడానికి</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>కొత్త షార్ట్‌కట్‌ను మళ్లీ చేయి</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>కొత్త షార్ట్‌కట్‌ను చర్యరద్దు చేయి</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Wild OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>అది Wild OSకి తెలిసిన స్థలం లేదా ప్రోగ్రామ్ కాదు. ~/Documents వంటి ఫోల్డర్ లేదా ఫైల్‌ను, వెబ్ చిరునామాను లేదా యాప్ పేరును టైప్ చేయండి.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - షార్ట్‌కట్</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>షార్ట్‌కట్</translation>
         </message>
     </context>
     <context>
@@ -1893,6 +1910,10 @@
         <message>
             <source>Double-click to open an item (single-click to select)</source>
             <translation>అంశాన్ని తెరవడానికి డబుల్ క్లిక్ (ఎంచుకోవడానికి ఒకే క్లిక్)</translation>
+        </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>షార్ట్‌కట్‌ను సృష్టించు</translation>
         </message>
     </context>
     <context>
@@ -3517,10 +3538,6 @@
             <translation>షార్ట్‌కట్‌ను సృష్టించు</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>షార్ట్‌కట్ ఇక్కడినుండి ఫైల్‌ను, ఫోల్డర్‌ను లేదా వెబ్ పేజీని తెరుస్తుంది.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>స్థానం</translation>
         </message>
@@ -3543,6 +3560,30 @@
         <message>
             <source>Create</source>
             <translation>సృష్టించు</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>షార్ట్‌కట్ ఇక్కడినుండి ఫైల్‌ను, ఫోల్డర్‌ను, యాప్‌ను లేదా వెబ్ పేజీని తెరుస్తుంది.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>బ్రౌజ్ చేయి…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>ఫైల్</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>ఫోల్డర్</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>ఫైల్‌ను ఎంచుకోండి</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>ఫోల్డర్‌ను ఎంచుకోండి</translation>
         </message>
     </context>
     <context>

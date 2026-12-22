@@ -420,6 +420,10 @@
             <source>Edit widgets</source>
             <translation>Изменить мини-приложения</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Создать ярлык</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>
@@ -629,16 +633,25 @@
             <translation>Wild OS не находит «%1». Проверьте написание и повторите попытку.</translation>
         </message>
         <message>
-            <source>That is not a place Wild OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Wild OS не знает такого места. Введите папку или файл, например ~/Documents, или веб-адрес.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>создать файл</translation>
         </message>
         <message>
             <source>That kind of document cannot be made any more. The app for it may have been removed.</source>
             <translation>Документ такого типа больше нельзя создать. Возможно, приложение для него было удалено.</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Wild OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Wild OS не знает такого места или программы. Введите папку или файл, например ~/Documents, веб-адрес или название приложения.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Ярлык</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Ярлык</translation>
         </message>
     </context>
     <context>
@@ -768,10 +781,6 @@
             <translation>Создать ярлык</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Ярлык открывает отсюда файл, папку или веб-страницу.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Расположение</translation>
         </message>
@@ -794,6 +803,30 @@
         <message>
             <source>Cancel</source>
             <translation>Отмена</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Ярлык открывает отсюда файл, папку, приложение или веб-страницу.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Обзор…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Файл</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Папка</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Выберите файл</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Выберите папку</translation>
         </message>
     </context>
     <context>

@@ -420,6 +420,10 @@
             <source>Edit widgets</source>
             <translation>تحرير الأدوات المصغرة</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>إنشاء اختصار</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>
@@ -638,16 +642,25 @@
             <translation>لا يستطيع Wild OS العثور على «%1». تحقق من الإملاء وحاول مرة أخرى.</translation>
         </message>
         <message>
-            <source>That is not a place Wild OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>هذا ليس مكانًا يعرفه Wild OS. اكتب مجلدًا أو ملفًا مثل ~/Documents، أو عنوان ويب.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>إنشاء ملف</translation>
         </message>
         <message>
             <source>That kind of document cannot be made any more. The app for it may have been removed.</source>
             <translation>لم يعد بالإمكان إنشاء هذا النوع من المستندات. ربما أُزيل التطبيق الخاص به.</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Wild OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>هذا ليس مكانًا أو برنامجًا يعرفه Wild OS. اكتب مجلدًا أو ملفًا مثل ~/Documents، أو عنوان ويب، أو اسم تطبيق.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - اختصار</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>اختصار</translation>
         </message>
     </context>
     <context>
@@ -777,10 +790,6 @@
             <translation>إنشاء اختصار</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>يفتح الاختصار ملفًا أو مجلدًا أو صفحة ويب من هنا.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>الموقع</translation>
         </message>
@@ -803,6 +812,30 @@
         <message>
             <source>Cancel</source>
             <translation>إلغاء الأمر</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>يفتح الاختصار ملفًا أو مجلدًا أو تطبيقًا أو صفحة ويب من هنا.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>استعراض…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>ملف</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>مجلد</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>اختيار ملف</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>اختيار مجلد</translation>
         </message>
     </context>
     <context>

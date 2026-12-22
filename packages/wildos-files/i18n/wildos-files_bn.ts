@@ -1054,10 +1054,6 @@
             <translation>Wild OS “%1” খুঁজে পাচ্ছে না। বানান দেখে নিয়ে আবার চেষ্টা করুন।</translation>
         </message>
         <message>
-            <source>That is not a place Wild OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>এটি Wild OS-এর চেনা জায়গা নয়। ~/Documents-এর মতো একটি ফোল্ডার বা ফাইল, অথবা একটি ওয়েব ঠিকানা টাইপ করুন।</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>ফাইল তৈরি করা</translation>
         </message>
@@ -1186,6 +1182,27 @@
         <message>
             <source>extract</source>
             <translation>এক্সট্র্যাক্ট করতে</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>আবার নতুন শর্টকাট তৈরি করুন</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>নতুন শর্টকাট পূর্বাবস্থায় ফেরান</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Wild OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>এটি Wild OS-এর চেনা জায়গা বা প্রোগ্রাম নয়। ~/Documents-এর মতো একটি ফোল্ডার বা ফাইল, একটি ওয়েব ঠিকানা, অথবা একটি অ্যাপের নাম টাইপ করুন।</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - শর্টকাট</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>শর্টকাট</translation>
         </message>
     </context>
     <context>
@@ -1893,6 +1910,10 @@
         <message>
             <source>Double-click to open an item (single-click to select)</source>
             <translation>একটি আইটেম খুলতে ডাবল ক্লিক করুন (নির্বাচন করতে একক ক্লিক করুন)</translation>
+        </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>শর্টকাট তৈরি করুন</translation>
         </message>
     </context>
     <context>
@@ -3517,10 +3538,6 @@
             <translation>একটি শর্টকাট তৈরি করুন</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>শর্টকাট এখান থেকে একটি ফাইল, ফোল্ডার বা ওয়েব পৃষ্ঠা খোলে।</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>অবস্থান</translation>
         </message>
@@ -3543,6 +3560,30 @@
         <message>
             <source>Create</source>
             <translation>তৈরি করুন</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>শর্টকাট এখান থেকে একটি ফাইল, ফোল্ডার, অ্যাপ বা ওয়েব পৃষ্ঠা খোলে।</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>ব্রাউজ করুন…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>ফাইল</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>ফোল্ডার</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>একটি ফাইল বেছে নিন</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>একটি ফোল্ডার বেছে নিন</translation>
         </message>
     </context>
     <context>

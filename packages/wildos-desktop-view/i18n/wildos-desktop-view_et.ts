@@ -420,6 +420,10 @@
             <source>Edit widgets</source>
             <translation>Muuda vidinaid</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Loo otsetee</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>
@@ -626,16 +630,25 @@
             <translation>Wild OS ei leia „%1“. Kontrolli õigekirja ja proovi uuesti.</translation>
         </message>
         <message>
-            <source>That is not a place Wild OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>See ei ole koht, mida Wild OS tunneb. Sisesta kaust või fail, näiteks ~/Documents, või veebiaadress.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>faili luua</translation>
         </message>
         <message>
             <source>That kind of document cannot be made any more. The app for it may have been removed.</source>
             <translation>Seda tüüpi dokumenti ei saa enam luua. Selle rakendus võidi eemaldada.</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Wild OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>See ei ole koht ega programm, mida Wild OS tunneb. Sisesta kaust või fail, näiteks ~/Documents, veebiaadress või rakenduse nimi.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Otsetee</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Otsetee</translation>
         </message>
     </context>
     <context>
@@ -765,10 +778,6 @@
             <translation>Loo otsetee</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Otsetee avab siit faili, kausta või veebilehe.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Asukoht</translation>
         </message>
@@ -791,6 +800,30 @@
         <message>
             <source>Cancel</source>
             <translation>Loobu</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Otsetee avab siit faili, kausta, rakenduse või veebilehe.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Sirvi…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Fail</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Kaust</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Vali fail</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Vali kaust</translation>
         </message>
     </context>
     <context>

@@ -44,7 +44,7 @@ qt_add_qml_module(wildos-files
         src/foldertree.cpp src/foldertree.h
         src/home.cpp src/home.h
         src/gallery.cpp src/gallery.h src/foldermodelgallery.cpp
-        src/fileops.cpp src/fileops.h src/desktopexec.h src/weblinks.h
+        src/fileops.cpp src/fileops.h src/desktopexec.h src/weblinks.h src/shortcuts.h
         src/safetransfer.cpp src/safetransfer.h
         src/newitems.cpp
         src/iteminfo.cpp src/iteminfo.h
@@ -113,6 +113,11 @@ if(WILDOS_FILES_TESTS)
     add_test(NAME sharer COMMAND sharer-test)
     # Needs an installed wildos-ui.
     add_test(NAME qml COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/tests/qml/run.sh)
+    qt_add_executable(shortcuts-test tests/shortcuts_test.cpp src/shortcuts.h src/weblinks.h src/desktopexec.h)
+    target_include_directories(shortcuts-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+    target_compile_definitions(shortcuts-test PRIVATE SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
+    target_link_libraries(shortcuts-test PRIVATE Qt6::Gui Qt6::Test KF6::KIOCore KF6::KIOGui KF6::ConfigCore KF6::CoreAddons KF6::Service)
+    add_test(NAME shortcuts COMMAND shortcuts-test)
 endif()
 
 install(TARGETS wildos-files wildos-safebox RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})

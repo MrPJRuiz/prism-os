@@ -1054,10 +1054,6 @@
             <translation>Wild OS nevar atrast „%1“. Pārbaudiet pareizrakstību un mēģiniet vēlreiz.</translation>
         </message>
         <message>
-            <source>That is not a place Wild OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Wild OS šādu vietu nepazīst. Ierakstiet mapi vai failu, piemēram, ~/Documents, vai tīmekļa adresi.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>izveidot failu</translation>
         </message>
@@ -1188,6 +1184,27 @@
         <message>
             <source>extract</source>
             <translation>izvilktu</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Atkārtot jaunas saīsnes izveidi</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Atsaukt jaunas saīsnes izveidi</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Wild OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Wild OS šādu vietu vai programmu nepazīst. Ierakstiet mapi vai failu, piemēram, ~/Documents, tīmekļa adresi vai lietotnes nosaukumu.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Saīsne</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Saīsne</translation>
         </message>
     </context>
     <context>
@@ -1895,6 +1912,10 @@
         <message>
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Veikt dubultklikšķi, lai atvērtu vienumu (noklikšķināt vienreiz, lai atlasītu)</translation>
+        </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Izveidot saīsni</translation>
         </message>
     </context>
     <context>
@@ -3529,10 +3550,6 @@
             <translation>Izveidot saīsni</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Saīsne atver failu, mapi vai tīmekļa lapu no šejienes.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Atrašanās vieta</translation>
         </message>
@@ -3555,6 +3572,30 @@
         <message>
             <source>Create</source>
             <translation>Izveidot</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Saīsne atver failu, mapi, lietotni vai tīmekļa lapu no šejienes.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Pārlūkot…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Fails</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Mape</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Izvēlēties failu</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Izvēlēties mapi</translation>
         </message>
     </context>
     <context>

@@ -1054,10 +1054,6 @@
             <translation>Wild OS hittar inte ”%1”. Kontrollera stavningen och försök igen.</translation>
         </message>
         <message>
-            <source>That is not a place Wild OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Det är inte en plats som Wild OS känner till. Skriv en mapp eller fil, till exempel ~/Documents, eller en webbadress.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>skapa en fil</translation>
         </message>
@@ -1186,6 +1182,27 @@
         <message>
             <source>extract</source>
             <translation>extrahera</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Gör om ny genväg</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Ångra ny genväg</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Wild OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Det är inte en plats eller ett program som Wild OS känner till. Skriv en mapp eller fil, till exempel ~/Documents, en webbadress eller namnet på en app.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Genväg</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Genväg</translation>
         </message>
     </context>
     <context>
@@ -1893,6 +1910,10 @@
         <message>
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Dubbelklicka för att öppna ett objekt (enkelklicka för att markera)</translation>
+        </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Skapa genväg</translation>
         </message>
     </context>
     <context>
@@ -3517,10 +3538,6 @@
             <translation>Skapa en genväg</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>En genväg öppnar en fil, en mapp eller en webbsida härifrån.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Plats</translation>
         </message>
@@ -3543,6 +3560,30 @@
         <message>
             <source>Create</source>
             <translation>Skapa</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>En genväg öppnar en fil, en mapp, en app eller en webbsida härifrån.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Bläddra…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Fil</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Mapp</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Välj en fil</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Välj en mapp</translation>
         </message>
     </context>
     <context>

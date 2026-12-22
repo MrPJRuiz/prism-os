@@ -420,6 +420,10 @@
             <source>Edit widgets</source>
             <translation>I-edit ang mga widget</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Gumawa ng shortcut</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>
@@ -626,16 +630,25 @@
             <translation>Hindi mahanap ng Wild OS ang “%1”. Suriin ang spelling at subukan ulit.</translation>
         </message>
         <message>
-            <source>That is not a place Wild OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Hindi iyan lugar na kilala ng Wild OS. Mag-type ng folder o file tulad ng ~/Documents, o web address.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>gumawa ng file</translation>
         </message>
         <message>
             <source>That kind of document cannot be made any more. The app for it may have been removed.</source>
             <translation>Hindi na magagawa ang ganoong uri ng dokumento. Maaaring naalis na ang app para rito.</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Wild OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Hindi iyan lugar o program na kilala ng Wild OS. Mag-type ng folder o file tulad ng ~/Documents, web address, o pangalan ng app.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Shortcut</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Shortcut</translation>
         </message>
     </context>
     <context>
@@ -765,10 +778,6 @@
             <translation>Gumawa ng shortcut</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Nagbubukas ang shortcut ng file, folder o web page mula rito.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Lokasyon</translation>
         </message>
@@ -791,6 +800,30 @@
         <message>
             <source>Cancel</source>
             <translation>Kanselahin</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Nagbubukas ang shortcut ng file, folder, app o web page mula rito.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Mag-browse…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>File</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Folder</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Pumili ng file</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Pumili ng folder</translation>
         </message>
     </context>
     <context>

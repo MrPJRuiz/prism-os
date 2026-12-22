@@ -1054,10 +1054,6 @@
             <translation>Wild OS ஆல் “%1” ஐக் கண்டுபிடிக்க முடியவில்லை. எழுத்துப்பிழையைச் சரிபார்த்து மீண்டும் முயலவும்.</translation>
         </message>
         <message>
-            <source>That is not a place Wild OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>அது Wild OS க்குத் தெரிந்த இடம் அல்ல. ~/Documents போன்ற ஒரு கோப்புறை அல்லது கோப்பை, அல்லது ஒரு இணைய முகவரியைத் தட்டச்சு செய்யவும்.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>கோப்பை உருவாக்க</translation>
         </message>
@@ -1186,6 +1182,27 @@
         <message>
             <source>extract</source>
             <translation>பிரித்தெடுக்க</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>புதிய சுருக்குவழியை மீண்டும் செய்</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>புதிய சுருக்குவழியைச் செயல்தவிர்</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Wild OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>அது Wild OS க்குத் தெரிந்த இடமோ நிரலோ அல்ல. ~/Documents போன்ற ஒரு கோப்புறை அல்லது கோப்பை, ஒரு இணைய முகவரியை அல்லது ஒரு செயலியின் பெயரைத் தட்டச்சு செய்யவும்.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - சுருக்குவழி</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>சுருக்குவழி</translation>
         </message>
     </context>
     <context>
@@ -1893,6 +1910,10 @@
         <message>
             <source>Double-click to open an item (single-click to select)</source>
             <translation>ஓர் உருப்படியைத் திறக்க இரட்டைக் கிளிக் (தேர்ந்தெடுக்க ஒற்றைக் கிளிக்)</translation>
+        </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>சுருக்குவழியை உருவாக்கு</translation>
         </message>
     </context>
     <context>
@@ -3517,10 +3538,6 @@
             <translation>சுருக்குவழியை உருவாக்கு</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>ஒரு சுருக்குவழி இங்கிருந்து ஒரு கோப்பை, ஒரு கோப்புறையை அல்லது ஒரு வலைப்பக்கத்தைத் திறக்கும்.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>இடம்</translation>
         </message>
@@ -3543,6 +3560,30 @@
         <message>
             <source>Create</source>
             <translation>உருவாக்கு</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>ஒரு சுருக்குவழி இங்கிருந்து ஒரு கோப்பை, ஒரு கோப்புறையை, ஒரு செயலியை அல்லது ஒரு வலைப்பக்கத்தைத் திறக்கும்.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>உலாவு…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>கோப்பு</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>கோப்புறை</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>ஒரு கோப்பைத் தேர்ந்தெடு</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>ஒரு கோப்புறையைத் தேர்ந்தெடு</translation>
         </message>
     </context>
     <context>

@@ -1054,10 +1054,6 @@
             <translation>Wild OS kan ikke finde »%1«. Tjek stavningen, og prøv igen.</translation>
         </message>
         <message>
-            <source>That is not a place Wild OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Det er ikke et sted, Wild OS kender. Skriv en mappe eller fil som ~/Documents eller en webadresse.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>oprette en fil</translation>
         </message>
@@ -1186,6 +1182,27 @@
         <message>
             <source>extract</source>
             <translation>udpakke</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Gentag ny genvej</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Fortryd ny genvej</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Wild OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Det er ikke et sted eller et program, Wild OS kender. Skriv en mappe eller fil som ~/Documents, en webadresse eller navnet på en app.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Genvej</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Genvej</translation>
         </message>
     </context>
     <context>
@@ -1893,6 +1910,10 @@
         <message>
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Dobbeltklik for at åbne et element (enkeltklik for at markere)</translation>
+        </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Opret genvej</translation>
         </message>
     </context>
     <context>
@@ -3517,10 +3538,6 @@
             <translation>Opret en genvej</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>En genvej åbner en fil, en mappe eller en webside herfra.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Placering</translation>
         </message>
@@ -3543,6 +3560,30 @@
         <message>
             <source>Create</source>
             <translation>Opret</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>En genvej åbner en fil, en mappe, en app eller en webside herfra.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Gennemse…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Fil</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Mappe</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Vælg en fil</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Vælg en mappe</translation>
         </message>
     </context>
     <context>

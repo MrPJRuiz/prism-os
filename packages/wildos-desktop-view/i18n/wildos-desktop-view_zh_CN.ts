@@ -420,6 +420,10 @@
             <source>Edit widgets</source>
             <translation>编辑小组件</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>创建快捷方式</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>
@@ -623,16 +627,25 @@
             <translation>Wild OS 找不到“%1”。请检查拼写后重试。</translation>
         </message>
         <message>
-            <source>That is not a place Wild OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Wild OS 不认识这个位置。请输入文件夹或文件，例如 ~/Documents，或输入网址。</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>创建文件</translation>
         </message>
         <message>
             <source>That kind of document cannot be made any more. The app for it may have been removed.</source>
             <translation>已无法创建这种文档。对应的应用可能已被删除。</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Wild OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Wild OS 不认识这个位置或程序。请输入文件夹或文件，例如 ~/Documents，或输入网址或应用的名称。</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - 快捷方式</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>快捷方式</translation>
         </message>
     </context>
     <context>
@@ -762,10 +775,6 @@
             <translation>创建快捷方式</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>快捷方式可从这里打开文件、文件夹或网页。</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>位置</translation>
         </message>
@@ -788,6 +797,30 @@
         <message>
             <source>Cancel</source>
             <translation>取消</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>快捷方式可从这里打开文件、文件夹、应用或网页。</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>浏览…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>文件</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>文件夹</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>选择文件</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>选择文件夹</translation>
         </message>
     </context>
     <context>

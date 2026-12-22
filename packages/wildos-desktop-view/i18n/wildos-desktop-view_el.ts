@@ -420,6 +420,10 @@
             <source>Edit widgets</source>
             <translation>Επεξεργασία γραφικών στοιχείων</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Δημιουργία συντόμευσης</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>
@@ -626,16 +630,25 @@
             <translation>Το Wild OS δεν βρίσκει το «%1». Ελέγξτε την ορθογραφία και δοκιμάστε ξανά.</translation>
         </message>
         <message>
-            <source>That is not a place Wild OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Αυτή δεν είναι τοποθεσία που γνωρίζει το Wild OS. Πληκτρολογήστε έναν φάκελο ή αρχείο όπως ~/Documents ή μια διεύθυνση web.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>δημιουργία αρχείου</translation>
         </message>
         <message>
             <source>That kind of document cannot be made any more. The app for it may have been removed.</source>
             <translation>Αυτό το είδος εγγράφου δεν μπορεί πλέον να δημιουργηθεί. Η εφαρμογή του ίσως έχει αφαιρεθεί.</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Wild OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Αυτή δεν είναι τοποθεσία ή πρόγραμμα που γνωρίζει το Wild OS. Πληκτρολογήστε έναν φάκελο ή αρχείο όπως ~/Documents, μια διεύθυνση web ή το όνομα μιας εφαρμογής.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Συντόμευση</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Συντόμευση</translation>
         </message>
     </context>
     <context>
@@ -765,10 +778,6 @@
             <translation>Δημιουργία συντόμευσης</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Μια συντόμευση ανοίγει από εδώ ένα αρχείο, έναν φάκελο ή μια ιστοσελίδα.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Θέση</translation>
         </message>
@@ -791,6 +800,30 @@
         <message>
             <source>Cancel</source>
             <translation>Άκυρο</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Μια συντόμευση ανοίγει από εδώ ένα αρχείο, έναν φάκελο, μια εφαρμογή ή μια ιστοσελίδα.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Αναζήτηση…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Αρχείο</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Φάκελος</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Επιλογή αρχείου</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Επιλογή φακέλου</translation>
         </message>
     </context>
     <context>

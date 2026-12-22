@@ -1054,10 +1054,6 @@
             <translation>Wild OS ne najde „%1“. Preverite črkovanje in poskusite znova.</translation>
         </message>
         <message>
-            <source>That is not a place Wild OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>To ni mesto, ki ga Wild OS pozna. Vnesite mapo ali datoteko, na primer ~/Documents, ali spletni naslov.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>ustvarjanje datoteke</translation>
         </message>
@@ -1190,6 +1186,27 @@
         <message>
             <source>extract</source>
             <translation>razširiti</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Ponovi novo bližnjico</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Razveljavi novo bližnjico</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Wild OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>To ni mesto ali program, ki ga Wild OS pozna. Vnesite mapo ali datoteko, na primer ~/Documents, spletni naslov ali ime aplikacije.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Bližnjica</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Bližnjica</translation>
         </message>
     </context>
     <context>
@@ -1897,6 +1914,10 @@
         <message>
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Za odpiranje elementa dvokliknite (za izbiro enkrat kliknite)</translation>
+        </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Ustvari bližnjico</translation>
         </message>
     </context>
     <context>
@@ -3541,10 +3562,6 @@
             <translation>Ustvari bližnjico</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Bližnjica od tu odpre datoteko, mapo ali spletno stran.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Mesto</translation>
         </message>
@@ -3567,6 +3584,30 @@
         <message>
             <source>Create</source>
             <translation>Ustvari</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Bližnjica od tu odpre datoteko, mapo, aplikacijo ali spletno stran.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Prebrskaj …</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Datoteka</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Mapa</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Izberite datoteko</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Izberite mapo</translation>
         </message>
     </context>
     <context>

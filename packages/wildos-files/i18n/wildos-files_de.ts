@@ -1054,10 +1054,6 @@
             <translation>Wild OS kann „%1“ nicht finden. Prüfen Sie die Schreibweise und versuchen Sie es erneut.</translation>
         </message>
         <message>
-            <source>That is not a place Wild OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Das ist kein Ort, den Wild OS kennt. Geben Sie einen Ordner oder eine Datei wie ~/Documents oder eine Webadresse ein.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>eine Datei zu erstellen</translation>
         </message>
@@ -1186,6 +1182,27 @@
         <message>
             <source>extract</source>
             <translation>die Dateien zu extrahieren</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Erstellen der Verknüpfung wiederholen</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Erstellen der Verknüpfung rückgängig machen</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Wild OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Das ist kein Ort und kein Programm, das Wild OS kennt. Geben Sie einen Ordner oder eine Datei wie ~/Documents, eine Webadresse oder den Namen einer App ein.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Verknüpfung</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Verknüpfung</translation>
         </message>
     </context>
     <context>
@@ -1893,6 +1910,10 @@
         <message>
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Öffnen durch Doppelklick (Markieren durch einfachen Klick)</translation>
+        </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Verknüpfung erstellen</translation>
         </message>
     </context>
     <context>
@@ -3517,10 +3538,6 @@
             <translation>Verknüpfung erstellen</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Eine Verknüpfung öffnet von hier aus eine Datei, einen Ordner oder eine Webseite.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Speicherort</translation>
         </message>
@@ -3543,6 +3560,30 @@
         <message>
             <source>Create</source>
             <translation>Erstellen</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Eine Verknüpfung öffnet von hier aus eine Datei, einen Ordner, eine App oder eine Webseite.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Durchsuchen …</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Datei</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Ordner</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Datei auswählen</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Ordner auswählen</translation>
         </message>
     </context>
     <context>

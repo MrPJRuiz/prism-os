@@ -1054,10 +1054,6 @@
             <translation>Wild OS ला “%1” सापडत नाही. स्पेलिंग तपासा आणि पुन्हा प्रयत्न करा.</translation>
         </message>
         <message>
-            <source>That is not a place Wild OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>ते Wild OS ला माहीत असलेले ठिकाण नाही. ~/Documents सारखा फोल्डर किंवा फाइल, किंवा वेब पत्ता टाइप करा.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>फाइल तयार करण्यासाठी</translation>
         </message>
@@ -1186,6 +1182,27 @@
         <message>
             <source>extract</source>
             <translation>एक्स्ट्रॅक्ट करण्याची</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>नवीन शॉर्टकट पुन्हा करा</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>नवीन शॉर्टकट पूर्ववत करा</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Wild OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>ते Wild OS ला माहीत असलेले ठिकाण किंवा प्रोग्राम नाही. ~/Documents सारखा फोल्डर किंवा फाइल, वेब पत्ता किंवा अ‍ॅपचे नाव टाइप करा.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - शॉर्टकट</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>शॉर्टकट</translation>
         </message>
     </context>
     <context>
@@ -1893,6 +1910,10 @@
         <message>
             <source>Double-click to open an item (single-click to select)</source>
             <translation>आयटम उघडण्यासाठी डबल-क्लिक करा (निवडण्यासाठी एकदा क्लिक करा)</translation>
+        </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>शॉर्टकट तयार करा</translation>
         </message>
     </context>
     <context>
@@ -3517,10 +3538,6 @@
             <translation>शॉर्टकट तयार करा</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>शॉर्टकट इथून फाइल, फोल्डर किंवा वेब पेज उघडतो.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>स्थान</translation>
         </message>
@@ -3543,6 +3560,30 @@
         <message>
             <source>Create</source>
             <translation>तयार करा</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>शॉर्टकट इथून फाइल, फोल्डर, अ‍ॅप किंवा वेब पेज उघडतो.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>ब्राउझ करा…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>फाइल</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>फोल्डर</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>फाइल निवडा</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>फोल्डर निवडा</translation>
         </message>
     </context>
     <context>

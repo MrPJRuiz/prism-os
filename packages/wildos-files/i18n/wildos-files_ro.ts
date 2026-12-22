@@ -1054,10 +1054,6 @@
             <translation>Wild OS nu poate găsi „%1”. Verificați ortografia și încercați din nou.</translation>
         </message>
         <message>
-            <source>That is not a place Wild OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Aceasta nu este o locație cunoscută de Wild OS. Tastați un folder sau un fișier, de exemplu ~/Documents, sau o adresă web.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>crea un fișier</translation>
         </message>
@@ -1188,6 +1184,27 @@
         <message>
             <source>extract</source>
             <translation>extrage</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Refacere comandă rapidă nouă</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Anulare comandă rapidă nouă</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Wild OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Aceasta nu este o locație sau un program cunoscut de Wild OS. Tastați un folder sau un fișier, de exemplu ~/Documents, o adresă web sau numele unei aplicații.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Comandă rapidă</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Comandă rapidă</translation>
         </message>
     </context>
     <context>
@@ -1895,6 +1912,10 @@
         <message>
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Dublu clic pentru deschiderea unui element (un singur clic pentru selectare)</translation>
+        </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Creare comandă rapidă</translation>
         </message>
     </context>
     <context>
@@ -3529,10 +3550,6 @@
             <translation>Creare comandă rapidă</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>O comandă rapidă deschide de aici un fișier, un folder sau o pagină web.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Locație</translation>
         </message>
@@ -3555,6 +3572,30 @@
         <message>
             <source>Create</source>
             <translation>Creare</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>O comandă rapidă deschide de aici un fișier, un folder, o aplicație sau o pagină web.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Răsfoire…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Fișier</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Folder</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Alegeți un fișier</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Alegeți un folder</translation>
         </message>
     </context>
     <context>

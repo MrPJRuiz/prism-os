@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>這部光碟機中沒有光碟。放入光碟後會在這裡開啟。</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1050,10 +1054,6 @@
             <translation>Wild OS 找不到「%1」。請檢查拼字後再試一次。</translation>
         </message>
         <message>
-            <source>That is not a place Wild OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>這不是 Wild OS 認得的位置。請輸入資料夾或檔案，例如 ~/Documents，或輸入網址。</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>建立檔案</translation>
         </message>
@@ -1180,6 +1180,27 @@
         <message>
             <source>extract</source>
             <translation>解壓縮</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>重做新增捷徑</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>復原新增捷徑</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Wild OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>這不是 Wild OS 認得的位置或程式。請輸入資料夾或檔案，例如 ~/Documents，或輸入網址或應用程式的名稱。</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - 捷徑</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>捷徑</translation>
         </message>
     </context>
     <context>
@@ -1888,6 +1909,10 @@
             <source>Double-click to open an item (single-click to select)</source>
             <translation>按兩下開啟項目 (按一下即選取)</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>建立捷徑</translation>
+        </message>
     </context>
     <context>
         <name>FolderLook</name>
@@ -2223,6 +2248,10 @@
         <message>
             <source>No disc</source>
             <translation>沒有光碟</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -3497,10 +3526,6 @@
             <translation>建立捷徑</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>捷徑可從這裡開啟檔案、資料夾或網頁。</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>位置</translation>
         </message>
@@ -3523,6 +3548,30 @@
         <message>
             <source>Create</source>
             <translation>建立</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>捷徑可從這裡開啟檔案、資料夾、應用程式或網頁。</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>瀏覽…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>檔案</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>資料夾</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>選擇檔案</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>選擇資料夾</translation>
         </message>
     </context>
     <context>

@@ -1018,10 +1018,6 @@
             <translation>Wild OS ne trouve pas « %1 ». Vérifiez l'orthographe et réessayez.</translation>
         </message>
         <message>
-            <source>That is not a place Wild OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Wild OS ne connaît pas cet emplacement. Tapez un dossier ou un fichier, comme ~/Documents, ou une adresse web.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>créer un fichier</translation>
         </message>
@@ -1186,6 +1182,27 @@
         <message>
             <source>extract</source>
             <translation>extraire</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Rétablir le nouveau raccourci</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Annuler le nouveau raccourci</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Wild OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Wild OS ne connaît pas cet emplacement ni ce programme. Tapez un dossier ou un fichier, comme ~/Documents, une adresse web ou le nom d'une application.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Raccourci</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Raccourci</translation>
         </message>
     </context>
     <context>
@@ -1893,6 +1910,10 @@
         <message>
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Ouvrir les éléments par double-clic (sélection par simple clic)</translation>
+        </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Créer un raccourci</translation>
         </message>
     </context>
     <context>
@@ -3517,10 +3538,6 @@
             <translation>Créer un raccourci</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Un raccourci ouvre un fichier, un dossier ou une page web depuis cet emplacement.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Emplacement</translation>
         </message>
@@ -3543,6 +3560,30 @@
         <message>
             <source>Create</source>
             <translation>Créer</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Un raccourci ouvre un fichier, un dossier, une application ou une page web depuis cet emplacement.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Parcourir…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Fichier</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Dossier</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Choisir un fichier</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Choisir un dossier</translation>
         </message>
     </context>
     <context>

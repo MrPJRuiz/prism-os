@@ -1054,10 +1054,6 @@
             <translation>Wild OS “%1” öğesini bulamıyor. Yazımı denetleyip yeniden deneyin.</translation>
         </message>
         <message>
-            <source>That is not a place Wild OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Bu, Wild OS'un tanıdığı bir yer değil. ~/Documents gibi bir klasör ya da dosya veya bir web adresi yazın.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>dosya oluşturmak</translation>
         </message>
@@ -1184,6 +1180,27 @@
         <message>
             <source>extract</source>
             <translation>ayıklamak</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Yeni kısayolu yinele</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Yeni kısayolu geri al</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Wild OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Bu, Wild OS'un tanıdığı bir yer ya da program değil. ~/Documents gibi bir klasör ya da dosya, bir web adresi veya bir uygulamanın adını yazın.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Kısayol</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Kısayol</translation>
         </message>
     </context>
     <context>
@@ -1891,6 +1908,10 @@
         <message>
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Öğe açmak için çift tıklat (seçmek için tek tıklat)</translation>
+        </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Kısayol oluştur</translation>
         </message>
     </context>
     <context>
@@ -3505,10 +3526,6 @@
             <translation>Kısayol oluştur</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Kısayol buradan bir dosyayı, klasörü ya da web sayfasını açar.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Konum</translation>
         </message>
@@ -3531,6 +3548,30 @@
         <message>
             <source>Create</source>
             <translation>Oluştur</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Kısayol buradan bir dosyayı, klasörü, uygulamayı ya da web sayfasını açar.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Gözat…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Dosya</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Klasör</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Dosya seçin</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Klasör seçin</translation>
         </message>
     </context>
     <context>

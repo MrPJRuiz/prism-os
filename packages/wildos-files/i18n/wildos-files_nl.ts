@@ -1054,10 +1054,6 @@
             <translation>Wild OS kan "%1" niet vinden. Controleer de spelling en probeer het opnieuw.</translation>
         </message>
         <message>
-            <source>That is not a place Wild OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Dat is geen plek die Wild OS kent. Typ een map of bestand zoals ~/Documents, of een webadres.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>een bestand te maken</translation>
         </message>
@@ -1186,6 +1182,27 @@
         <message>
             <source>extract</source>
             <translation>uitpakken</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Nieuwe snelkoppeling opnieuw uitvoeren</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Nieuwe snelkoppeling ongedaan maken</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Wild OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Dat is geen plek of programma dat Wild OS kent. Typ een map of bestand zoals ~/Documents, een webadres of de naam van een app.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Snelkoppeling</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Snelkoppeling</translation>
         </message>
     </context>
     <context>
@@ -1893,6 +1910,10 @@
         <message>
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Dubbelklik om een item te openen (klik één keer om te selecteren)</translation>
+        </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Snelkoppeling maken</translation>
         </message>
     </context>
     <context>
@@ -3517,10 +3538,6 @@
             <translation>Een snelkoppeling maken</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Een snelkoppeling opent hier een bestand, een map of een webpagina.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Locatie</translation>
         </message>
@@ -3543,6 +3560,30 @@
         <message>
             <source>Create</source>
             <translation>Maken</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Een snelkoppeling opent hier een bestand, een map, een app of een webpagina.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Bladeren…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Bestand</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Map</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Kies een bestand</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Kies een map</translation>
         </message>
     </context>
     <context>

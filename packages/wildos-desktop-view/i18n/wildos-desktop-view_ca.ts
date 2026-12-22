@@ -420,6 +420,10 @@
             <source>Edit widgets</source>
             <translation>Edita els ginys</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Crea una drecera</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>
@@ -626,16 +630,25 @@
             <translation>Wild OS no troba «%1». Comprova l'ortografia i torna-ho a provar.</translation>
         </message>
         <message>
-            <source>That is not a place Wild OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Aquest no és un lloc que conegui Wild OS. Escriu una carpeta o un fitxer com ~/Documents, o una adreça web.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>crear un fitxer</translation>
         </message>
         <message>
             <source>That kind of document cannot be made any more. The app for it may have been removed.</source>
             <translation>Aquest tipus de document ja no es pot crear. Pot ser que s'hagi eliminat l'aplicació corresponent.</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Wild OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Aquest no és un lloc ni un programa que conegui Wild OS. Escriu una carpeta o un fitxer com ~/Documents, una adreça web o el nom d'una aplicació.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Drecera</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Drecera</translation>
         </message>
     </context>
     <context>
@@ -765,10 +778,6 @@
             <translation>Crea una drecera</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Una drecera obre des d'aquí un fitxer, una carpeta o una pàgina web.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Ubicació</translation>
         </message>
@@ -791,6 +800,30 @@
         <message>
             <source>Cancel</source>
             <translation>Cancel·la</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Una drecera obre des d'aquí un fitxer, una carpeta, una aplicació o una pàgina web.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Examina…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Fitxer</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Carpeta</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Tria un fitxer</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Tria una carpeta</translation>
         </message>
     </context>
     <context>

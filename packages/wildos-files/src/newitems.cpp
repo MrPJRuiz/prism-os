@@ -1,5 +1,8 @@
 #include "fileops.h"
+#include "format.h"
 #include "regionlocale.h"
+#include "settings.h"
+#include "shortcuts.h"
 #include "weblinks.h"
 
 #include <KApplicationTrader>
@@ -10,11 +13,13 @@
 #include <KIO/StoredTransferJob>
 #include <KProtocolManager>
 #include <KService>
+#include <QClipboard>
 #include <QCollator>
 #include <QCoreApplication>
 #include <QDir>
 #include <QDirIterator>
 #include <QFileInfo>
+#include <QGuiApplication>
 #include <QMimeDatabase>
 #include <QStandardPaths>
 
@@ -245,66 +250,20 @@ QList<Template> templates()
     return list;
 }
 
-// What a shortcut typed as text points at, or why it cannot.
-struct Target {
-    QUrl url;
-    QString name;
-    QString icon;
-    QString error;
-};
-
-Target resolve(const QString &typed)
+// Why what was typed cannot be a shortcut, in words.
+QString shortcutError(Shortcuts::Error error, const QString &typed)
 {
-    Target target;
-    QString text = typed.trimmed();
-    if (text.size() >= 2 && text.startsWith(QLatin1Char('"')) && text.endsWith(QLatin1Char('"'))) {
-        text = text.mid(1, text.size() - 2);
+    switch (error) {
+    case Shortcuts::Error::Empty:
+        return QCoreApplication::translate("FileOps", "Type where the shortcut should go.");
+    case Shortcuts::Error::Missing:
+        return QCoreApplication::translate("FileOps", "Wild OS cannot find “%1”. Check the spelling and try again.").arg(typed.trimmed());
+    case Shortcuts::Error::Unknown:
+        return QCoreApplication::translate("FileOps", "That is not a place or program Wild OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.");
+    case Shortcuts::Error::None:
+        break;
     }
-    if (text.isEmpty()) {
-        target.error = QCoreApplication::translate("FileOps", "Type where the shortcut should go.");
-        return target;
-    }
-    if (text == QLatin1String("~") || text.startsWith(QLatin1String("~/"))) {
-        text = QDir::homePath() + text.mid(1);
-    }
-
-    const QUrl asUrl(text, QUrl::StrictMode);
-    if (QDir::isAbsolutePath(text) || asUrl.isLocalFile()) {
-        const QFileInfo info(asUrl.isLocalFile() ? asUrl.toLocalFile() : text);
-        if (!info.exists()) {
-            target.error = QCoreApplication::translate("FileOps", "Wild OS cannot find “%1”. Check the spelling and try again.").arg(typed.trimmed());
-            return target;
-        }
-        target.url = QUrl::fromLocalFile(info.absoluteFilePath());
-        target.name = info.isDir() ? info.fileName() : QMimeDatabase().suffixForFileName(info.fileName()).isEmpty()
-                ? info.fileName()
-                : info.fileName().chopped(QMimeDatabase().suffixForFileName(info.fileName()).size() + 1);
-        if (target.name.isEmpty()) {
-            target.name = info.absoluteFilePath();
-        }
-        target.icon = KIO::iconNameForUrl(target.url);
-        return target;
-    }
-
-    QUrl url = asUrl;
-    if (url.scheme().isEmpty() || !url.isValid()) {
-        // "www.example.com" or "example.com/page" means a web address.
-        if (text.contains(QLatin1Char('.')) && !text.contains(QLatin1Char(' '))) {
-            url = QUrl(QStringLiteral("https://") + text, QUrl::StrictMode);
-        }
-    }
-    if (!url.isValid() || url.scheme().isEmpty() || (url.host().isEmpty() && url.scheme() != QLatin1String("mailto"))) {
-        target.error = QCoreApplication::translate("FileOps", "That is not a place Wild OS knows. Type a folder or file such as ~/Documents, or a web address.");
-        return target;
-    }
-    target.url = url;
-    QString host = url.host();
-    if (host.startsWith(QLatin1String("www."))) {
-        host = host.mid(4);
-    }
-    target.name = host.isEmpty() ? url.toDisplayString() : host;
-    target.icon = url.scheme().startsWith(QLatin1String("http")) ? QStringLiteral("text-html") : KIO::iconNameForUrl(url);
-    return target;
+    return {};
 }
 }
 
@@ -360,29 +319,128 @@ void FileOps::newFile(const QUrl &folder, const QString &id)
 
 QVariantMap FileOps::checkShortcut(const QString &target) const
 {
-    const Target t = resolve(target);
-    return {{QStringLiteral("ok"), t.error.isEmpty()}, {QStringLiteral("error"), t.error}, {QStringLiteral("name"), t.name}, {QStringLiteral("icon"), t.icon}};
+    const Shortcuts::Target t = Shortcuts::resolve(target);
+    return {{QStringLiteral("ok"), t.error == Shortcuts::Error::None}, {QStringLiteral("error"), shortcutError(t.error, target)},
+            {QStringLiteral("name"), t.name}, {QStringLiteral("icon"), t.icon}};
+}
+
+QVariantMap FileOps::clipboardLocation() const
+{
+    QString text;
+    const WebLinks::Link link = Shortcuts::location(QGuiApplication::clipboard()->mimeData(), &text);
+    return {{QStringLiteral("text"), text}, {QStringLiteral("name"), link.title}};
 }
 
 void FileOps::newShortcut(const QUrl &folder, const QString &target, const QString &name)
 {
-    const Target t = resolve(target);
-    if (!t.error.isEmpty()) {
-        Q_EMIT failed(t.error);
+    const Shortcuts::Target t = Shortcuts::resolve(target);
+    if (t.error != Shortcuts::Error::None) {
+        Q_EMIT failed(shortcutError(t.error, target));
         return;
     }
-    QString label = name.trimmed();
-    label.replace(QLatin1Char('/'), QLatin1Char('-'));
-    if (label.isEmpty()) {
-        label = t.name;
+    putShortcuts({{folder, t, name.trimmed().isEmpty() ? t.name : name.trimmed()}});
+}
+
+void FileOps::createShortcuts(const QList<QUrl> &urls, const QUrl &folder)
+{
+    QList<NewShortcut> list;
+    for (const QUrl &url : urls) {
+        const Shortcuts::Target t = Shortcuts::forUrl(url);
+        QString name = t.name;
+        if (t.copyOf.isEmpty()) {
+            // As the item is named on screen, extension and all if shown.
+            const QString file = url.adjusted(QUrl::StripTrailingSlash).fileName();
+            const bool isDir = url.isLocalFile() && QFileInfo(url.toLocalFile()).isDir();
+            if (!file.isEmpty()) {
+                name = Format::visibleName(file, isDir, Settings::instance()->showExtensions());
+            }
+        }
+        //: The name of a new shortcut to %1, as Windows names one.
+        name = QCoreApplication::translate("FileOps", "%1 - Shortcut").arg(name);
+        list.append({folder.isEmpty() ? KIO::upUrl(url) : folder, t, name});
     }
-    // A Link entry is what the desktop and every file manager here follow
-    // when it is opened, the same job a .lnk does on Windows.
-    QByteArray data = "[Desktop Entry]\nType=Link\n";
-    data += "Name=" + label.toUtf8() + '\n';
-    data += "URL=" + t.url.toString(QUrl::FullyEncoded).toUtf8() + '\n';
-    data += "Icon=" + t.icon.toUtf8() + '\n';
-    putNew(folder, childUrl(folder, uniqueName(folder, label, QStringLiteral(".desktop"))), data, false);
+    putShortcuts(list);
+}
+
+void FileOps::putShortcuts(const QList<NewShortcut> &list)
+{
+    // Every item of one command is one thing done: selected together, and
+    // taken back together.
+    auto made = std::make_shared<QList<QUrl>>();
+    auto left = std::make_shared<qsizetype>(list.size());
+    const auto finish = [this, made, left] {
+        if (--*left > 0 || made->isEmpty()) {
+            return;
+        }
+        QMap<QUrl, QList<QUrl>> folders;
+        for (const QUrl &url : std::as_const(*made)) {
+            folders[KIO::upUrl(url)].append(url);
+        }
+        for (auto it = folders.cbegin(); it != folders.cend(); ++it) {
+            Q_EMIT created(it.key().adjusted(QUrl::StripTrailingSlash), it.value(), false);
+        }
+        QList<QPair<QUrl, QUrl>> undoable;
+        for (const QUrl &url : std::as_const(*made)) {
+            undoable.append({QUrl(), url});
+        }
+        remember(UndoStep::NewShortcut, undoable);
+    };
+    for (const NewShortcut &item : list) {
+        QString base = Shortcuts::fileBase(item.name);
+        if (base.isEmpty()) {
+            base = Shortcuts::fileBase(item.target.name);
+        }
+        if (base.isEmpty()) {
+            base = QCoreApplication::translate("FileOps", "Shortcut");
+        }
+        QUrl url;
+        QString name = item.name;
+        for (int n = 1; url.isEmpty() || m_writing.contains(url) || (url.isLocalFile() && QFileInfo::exists(url.toLocalFile())); ++n) {
+            // The number goes on the name shown too, or two shortcuts would
+            // look the same.
+            const QString number = n == 1 ? QString() : QStringLiteral(" (%1)").arg(n);
+            url = childUrl(item.folder, base + number + QStringLiteral(".desktop"));
+            name = item.name + number;
+        }
+        m_writing.insert(url);
+        const WebLinks::Link link{item.target.url, name};
+        const bool web = item.target.copyOf.isEmpty() && item.target.argv.isEmpty() && WebLinks::isWeb(link.url);
+        const QByteArray data = Shortcuts::entry(item.target, name);
+        auto job = KIO::storedPut(data, url, item.target.trusted ? 0755 : -1, KIO::HideProgressInfo);
+        connect(job, &KJob::result, this, [this, job, url, link, web, made, finish] {
+            m_writing.remove(url);
+            if (!job->error()) {
+                made->append(url);
+                if (web && url.isLocalFile()) {
+                    WebLinks::fetchIcon(link, url.toLocalFile());
+                }
+            }
+            finish();
+        });
+        watchJob(job, QCoreApplication::translate("FileOps", "make a file"));
+    }
+}
+
+bool FileOps::pasteWeb(const QUrl &folder)
+{
+    const WebLinks::Link link = Shortcuts::webLink(QGuiApplication::clipboard()->mimeData());
+    if (link.url.isEmpty()) {
+        return false;
+    }
+    if (KProtocolManager::supportsWriting(folder)) {
+        putShortcuts({{folder, Shortcuts::forWeb(link.url), WebLinks::fileBase(link)}});
+    }
+    return true;
+}
+
+bool FileOps::hasWebLink() const
+{
+    // Looked up once for each thing copied: it means reading the text from
+    // the app that has it.
+    if (!m_webLink.has_value()) {
+        m_webLink = !Shortcuts::webLink(QGuiApplication::clipboard()->mimeData()).url.isEmpty();
+    }
+    return *m_webLink;
 }
 
 QStringList FileOps::webFormats() const
@@ -427,6 +485,7 @@ bool FileOps::dropWeb(const QVariantMap &data, const QUrl &folder)
                 return;
             }
             Q_EMIT created(folder, {url}, false);
+            remember(UndoStep::NewShortcut, {{QUrl(), url}});
             if (url.isLocalFile()) {
                 WebLinks::fetchIcon(link, url.toLocalFile());
             }

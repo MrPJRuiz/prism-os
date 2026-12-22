@@ -528,7 +528,8 @@ void DeskOps::watchJob(KJob *job, const QString &verb)
 
 void DeskOps::open(const QList<QUrl> &urls)
 {
-    for (const QUrl &url : urls) {
+    for (const QUrl &given : urls) {
+        const QUrl url = Shortcuts::follow(given);
         // wildos: addresses (This computer) are pages inside Files, not
         // places KIO can reach, so they go straight to Files.
         if (url.scheme() == QLatin1String("wildos")) {
@@ -854,7 +855,7 @@ void DeskOps::editEdgeWidgets()
 bool DeskOps::canPaste() const
 {
     const QMimeData *data = QGuiApplication::clipboard()->mimeData();
-    return data && data->hasUrls();
+    return data && (data->hasUrls() || hasWebLink());
 }
 
 void DeskOps::updateCut()
@@ -866,6 +867,7 @@ void DeskOps::updateCut()
         cut = QSet<QUrl>(urls.cbegin(), urls.cend());
     }
     m_cut = cut;
+    m_webLink.reset();
     Q_EMIT clipboardChanged();
 }
 
@@ -902,6 +904,9 @@ void DeskOps::copyPaths(const QList<QUrl> &urls)
 
 void DeskOps::paste(const QUrl &folder)
 {
+    if (pasteWeb(folder)) {
+        return;
+    }
     const QMimeData *data = QGuiApplication::clipboard()->mimeData();
     if (!data || !data->hasUrls()) {
         return;

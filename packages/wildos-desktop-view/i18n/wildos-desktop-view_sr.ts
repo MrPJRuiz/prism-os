@@ -420,6 +420,10 @@
             <source>Edit widgets</source>
             <translation>Уреди виџете</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Направи пречицу</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>
@@ -629,16 +633,25 @@
             <translation>Wild OS не може да пронађе „%1“. Проверите правопис и покушајте поново.</translation>
         </message>
         <message>
-            <source>That is not a place Wild OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>То није место које Wild OS познаје. Унесите фасциклу или датотеку као што је ~/Documents или веб адресу.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>прављење датотеке</translation>
         </message>
         <message>
             <source>That kind of document cannot be made any more. The app for it may have been removed.</source>
             <translation>Та врста документа више не може да се направи. Апликација за њу је можда уклоњена.</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Wild OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>То није место ни програм који Wild OS познаје. Унесите фасциклу или датотеку као што је ~/Documents, веб адресу или име апликације.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Пречица</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Пречица</translation>
         </message>
     </context>
     <context>
@@ -768,10 +781,6 @@
             <translation>Направи пречицу</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Пречица отвара датотеку, фасциклу или веб страницу одавде.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Локација</translation>
         </message>
@@ -794,6 +803,30 @@
         <message>
             <source>Cancel</source>
             <translation>Откажи</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Пречица отвара датотеку, фасциклу, апликацију или веб страницу одавде.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Потражи…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Датотека</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Фасцикла</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Изаберите датотеку</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Изаберите фасциклу</translation>
         </message>
     </context>
     <context>

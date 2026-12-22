@@ -1,3 +1,17 @@
+wildos-desktop-view (0.1.39) trixie; urgency=medium
+
+  * Create shortcut is in the desktop's right-click menu. The dialog starts
+    with the web address or path you copied, has a Browse button, and takes
+    an app or a program with its arguments as well as files, folders, web
+    and mail addresses.
+  * Create shortcut in the right-click menu of icons makes a shortcut
+    beside each one straight away, called "Name - Shortcut" as on Windows.
+  * Paste with a single web address copied makes a shortcut to the page.
+  * A shortcut to a downloaded program or a Windows program opens as the
+    program itself does, asking first where that would.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 12:00:00 +0000
+
 wildos-desktop-view (0.1.38) trixie; urgency=medium
 
   * A long file name on the desktop no longer spills over the icon below

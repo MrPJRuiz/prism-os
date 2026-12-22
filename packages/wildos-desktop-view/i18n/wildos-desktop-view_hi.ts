@@ -420,6 +420,10 @@
             <source>Edit widgets</source>
             <translation>विजेट संपादित करें</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>शॉर्टकट बनाएँ</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>
@@ -626,16 +630,25 @@
             <translation>Wild OS को “%1” नहीं मिल रहा। वर्तनी जाँचें और दोबारा कोशिश करें।</translation>
         </message>
         <message>
-            <source>That is not a place Wild OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>यह ऐसी जगह नहीं है जिसे Wild OS जानता हो। कोई फ़ोल्डर या फ़ाइल टाइप करें, जैसे ~/Documents, या वेब पता।</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>फ़ाइल बनाने</translation>
         </message>
         <message>
             <source>That kind of document cannot be made any more. The app for it may have been removed.</source>
             <translation>इस तरह का दस्तावेज़ अब नहीं बनाया जा सकता। हो सकता है उसका ऐप हटा दिया गया हो।</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Wild OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>यह ऐसी जगह या प्रोग्राम नहीं है जिसे Wild OS जानता हो। कोई फ़ोल्डर या फ़ाइल टाइप करें, जैसे ~/Documents, वेब पता या किसी ऐप का नाम।</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - शॉर्टकट</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>शॉर्टकट</translation>
         </message>
     </context>
     <context>
@@ -765,10 +778,6 @@
             <translation>शॉर्टकट बनाएँ</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>शॉर्टकट यहाँ से किसी फ़ाइल, फ़ोल्डर या वेब पेज को खोलता है।</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>स्थान</translation>
         </message>
@@ -791,6 +800,30 @@
         <message>
             <source>Cancel</source>
             <translation>रद्द करें</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>शॉर्टकट यहाँ से किसी फ़ाइल, फ़ोल्डर, ऐप या वेब पेज को खोलता है।</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>ब्राउज़ करें…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>फ़ाइल</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>फ़ोल्डर</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>फ़ाइल चुनें</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>फ़ोल्डर चुनें</translation>
         </message>
     </context>
     <context>

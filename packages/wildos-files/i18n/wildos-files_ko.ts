@@ -1054,10 +1054,6 @@
             <translation>Wild OS에서 “%1”을(를) 찾을 수 없습니다. 철자를 확인한 다음 다시 시도하세요.</translation>
         </message>
         <message>
-            <source>That is not a place Wild OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Wild OS에서 아는 위치가 아닙니다. ~/Documents 같은 폴더나 파일 또는 웹 주소를 입력하세요.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>파일 만들기</translation>
         </message>
@@ -1184,6 +1180,27 @@
         <message>
             <source>extract</source>
             <translation>압축을 풀</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>새 바로 가기 다시 실행</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>새 바로 가기 실행 취소</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Wild OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Wild OS에서 아는 위치나 프로그램이 아닙니다. ~/Documents 같은 폴더나 파일, 웹 주소 또는 앱 이름을 입력하세요.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - 바로 가기</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>바로 가기</translation>
         </message>
     </context>
     <context>
@@ -1891,6 +1908,10 @@
         <message>
             <source>Double-click to open an item (single-click to select)</source>
             <translation>두 번 클릭해서 열기(한 번 클릭하면 선택)</translation>
+        </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>바로 가기 만들기</translation>
         </message>
     </context>
     <context>
@@ -3505,10 +3526,6 @@
             <translation>바로 가기 만들기</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>바로 가기를 사용하면 여기서 파일, 폴더 또는 웹 페이지를 열 수 있습니다.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>위치</translation>
         </message>
@@ -3531,6 +3548,30 @@
         <message>
             <source>Create</source>
             <translation>만들기</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>바로 가기를 사용하면 여기서 파일, 폴더, 앱 또는 웹 페이지를 열 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>찾아보기…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>파일</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>폴더</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>파일 선택</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>폴더 선택</translation>
         </message>
     </context>
     <context>

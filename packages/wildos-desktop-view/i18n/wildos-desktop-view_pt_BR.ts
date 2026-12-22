@@ -420,6 +420,10 @@
             <source>Edit widgets</source>
             <translation>Editar widgets</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Criar atalho</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>
@@ -626,16 +630,25 @@
             <translation>O Wild OS não encontra “%1”. Verifique a ortografia e tente novamente.</translation>
         </message>
         <message>
-            <source>That is not a place Wild OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Esse não é um lugar que o Wild OS conhece. Digite uma pasta ou um arquivo, como ~/Documentos, ou um endereço da web.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>criar um arquivo</translation>
         </message>
         <message>
             <source>That kind of document cannot be made any more. The app for it may have been removed.</source>
             <translation>Esse tipo de documento não pode mais ser criado. O aplicativo dele pode ter sido removido.</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Wild OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Esse não é um lugar nem um programa que o Wild OS conhece. Digite uma pasta ou um arquivo, como ~/Documentos, um endereço da web ou o nome de um aplicativo.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Atalho</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Atalho</translation>
         </message>
     </context>
     <context>
@@ -765,10 +778,6 @@
             <translation>Criar um atalho</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Um atalho abre um arquivo, uma pasta ou uma página da web a partir daqui.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Local</translation>
         </message>
@@ -791,6 +800,30 @@
         <message>
             <source>Cancel</source>
             <translation>Cancelar</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Um atalho abre um arquivo, uma pasta, um aplicativo ou uma página da web a partir daqui.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Procurar…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Arquivo</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Pasta</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Escolher um arquivo</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Escolher uma pasta</translation>
         </message>
     </context>
     <context>

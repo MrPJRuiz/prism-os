@@ -1054,10 +1054,6 @@
             <translation>Wild OS không tìm thấy “%1”. Hãy kiểm tra chính tả và thử lại.</translation>
         </message>
         <message>
-            <source>That is not a place Wild OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Đó không phải nơi Wild OS biết. Hãy nhập một thư mục hoặc tệp như ~/Documents, hoặc một địa chỉ web.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>tạo tệp</translation>
         </message>
@@ -1184,6 +1180,27 @@
         <message>
             <source>extract</source>
             <translation>giải nén</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Làm lại lối tắt mới</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Hoàn tác lối tắt mới</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Wild OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Đó không phải nơi hay chương trình Wild OS biết. Hãy nhập một thư mục hoặc tệp như ~/Documents, một địa chỉ web hoặc tên một ứng dụng.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Lối tắt</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Lối tắt</translation>
         </message>
     </context>
     <context>
@@ -1891,6 +1908,10 @@
         <message>
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Bấm đúp để mở mục (bấm một lần để chọn)</translation>
+        </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Tạo lối tắt</translation>
         </message>
     </context>
     <context>
@@ -3505,10 +3526,6 @@
             <translation>Tạo lối tắt</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Lối tắt mở một tệp, một thư mục hoặc một trang web từ đây.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Vị trí</translation>
         </message>
@@ -3531,6 +3548,30 @@
         <message>
             <source>Create</source>
             <translation>Tạo</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Lối tắt mở một tệp, một thư mục, một ứng dụng hoặc một trang web từ đây.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Duyệt…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Tệp</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Thư mục</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Chọn tệp</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Chọn thư mục</translation>
         </message>
     </context>
     <context>

@@ -333,6 +333,7 @@ FocusScope {
             { text: qsTr("Refresh"), icon: "menu-refresh", shortcut: "F5", run: () => desktopModel.refresh() },
             { separator: true },
             { text: qsTr("New"), icon: "plus", submenu: newEntries(), submenuWidth: 250 },
+            { text: qsTr("Create shortcut"), icon: "external", run: () => shortcutDialog.show(desktopModel.folder) },
             { text: qsTr("Paste"), icon: "menu-paste", shortcut: "Ctrl+V", enabled: DeskOps.canPaste, run: () => DeskOps.paste(desktopModel.folder) },
             { separator: true },
             { text: qsTr("Display settings"), icon: "menu-desktop", run: () => DeskOps.openSettings("display") },
@@ -369,7 +370,8 @@ FocusScope {
         const kind = DeskOps.undoKind;
         if (kind.length > 0) {
             const text = kind === "delete" ? qsTr("Undo delete") : kind === "move" ? qsTr("Undo move") : qsTr("Undo rename");
-            entries.splice(6, 0, { text: text, icon: "undo", shortcut: "Ctrl+Z", run: () => DeskOps.undo() });
+            const paste = entries.findIndex(e => e.shortcut === "Ctrl+V");
+            entries.splice(paste + 1, 0, { text: text, icon: "undo", shortcut: "Ctrl+Z", run: () => DeskOps.undo() });
         }
         return entries;
     }
@@ -436,6 +438,8 @@ FocusScope {
             entries.push({ text: qsTr("Paste into folder"), icon: "paste", enabled: DeskOps.canPaste, run: () => DeskOps.paste(urls[0]) });
         }
         entries.push({ text: qsTr("Copy path"), icon: "link", enabled: urls.length > 0, run: () => DeskOps.copyPaths(urls) });
+        // Beside the original, with no questions, as on Windows.
+        entries.push({ text: qsTr("Create shortcut"), icon: "external", enabled: urls.length > 0, run: () => DeskOps.createShortcuts(urls) });
         entries.push({ separator: true });
         entries.push({ text: qsTr("Rename"), icon: "rename", shortcut: "F2", enabled: one, run: () => view.rename() });
         entries.push({ text: qsTr("Delete"), icon: "delete", shortcut: qsTranslate("Keys", "Delete"), enabled: urls.length > 0, run: () => view.remove(false) });

@@ -1,3 +1,19 @@
+wildos-files (0.1.75) trixie; urgency=medium
+
+  * Create shortcut in the right-click menu of files and folders makes a
+    shortcut beside each one straight away, called "Name - Shortcut" as on
+    Windows. Send to > Desktop (create shortcut) names them the same way.
+  * Create shortcut in the menu of a folder's empty space opens the Create a
+    shortcut dialog, which starts with the web address or path you copied,
+    has a Browse button, and takes an app or a program with its arguments
+    as well as files, folders, web and mail addresses.
+  * Paste with a single web address copied makes a shortcut to the page.
+  * Undo takes back a new shortcut.
+  * A shortcut to a downloaded program or a Windows program opens as the
+    program itself does, asking first where that would.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 12:00:00 +0000
+
 wildos-files (0.1.74) trixie; urgency=medium
 
   * The mouse wheel scrolls a folder in List view, a column at a time.

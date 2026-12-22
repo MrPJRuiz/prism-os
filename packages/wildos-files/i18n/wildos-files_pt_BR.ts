@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>Não há nenhum disco nesta unidade. Coloque um e ele abrirá aqui.</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation type="unfinished" />
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1050,10 +1054,6 @@
             <translation>O Wild OS não encontra “%1”. Verifique a ortografia e tente novamente.</translation>
         </message>
         <message>
-            <source>That is not a place Wild OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Esse não é um lugar que o Wild OS conhece. Digite uma pasta ou um arquivo, como ~/Documentos, ou um endereço da web.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>criar um arquivo</translation>
         </message>
@@ -1182,6 +1182,27 @@
         <message>
             <source>extract</source>
             <translation>extrair</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Refazer novo atalho</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Desfazer novo atalho</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Wild OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Esse não é um lugar nem um programa que o Wild OS conhece. Digite uma pasta ou um arquivo, como ~/Documentos, um endereço da web ou o nome de um aplicativo.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Atalho</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Atalho</translation>
         </message>
     </context>
     <context>
@@ -1890,6 +1911,10 @@
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Clicar duas vezes para abrir um item (clicar uma vez para selecionar)</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Criar atalho</translation>
+        </message>
     </context>
     <context>
         <name>FolderLook</name>
@@ -2226,6 +2251,10 @@
         <message>
             <source>No disc</source>
             <translation>Sem disco</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation type="unfinished" />
         </message>
     </context>
     <context>
@@ -3509,10 +3538,6 @@
             <translation>Criar um atalho</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Um atalho abre um arquivo, uma pasta ou uma página da web a partir daqui.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Local</translation>
         </message>
@@ -3535,6 +3560,30 @@
         <message>
             <source>Create</source>
             <translation>Criar</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Um atalho abre um arquivo, uma pasta, um aplicativo ou uma página da web a partir daqui.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Procurar…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Arquivo</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Pasta</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Escolher um arquivo</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Escolher uma pasta</translation>
         </message>
     </context>
     <context>

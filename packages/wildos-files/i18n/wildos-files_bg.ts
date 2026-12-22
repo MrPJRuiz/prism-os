@@ -1054,10 +1054,6 @@
             <translation>Wild OS не може да намери „%1“. Проверете правописа и опитайте отново.</translation>
         </message>
         <message>
-            <source>That is not a place Wild OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Това не е място, което Wild OS познава. Въведете папка или файл, например ~/Documents, или уеб адрес.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>създаване на файл</translation>
         </message>
@@ -1186,6 +1182,27 @@
         <message>
             <source>extract</source>
             <translation>извлечете</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Повторно създаване на пряк път</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Отмяна на новия пряк път</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Wild OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Това не е място или програма, които Wild OS познава. Въведете папка или файл, например ~/Documents, уеб адрес или името на приложение.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Пряк път</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Пряк път</translation>
         </message>
     </context>
     <context>
@@ -1893,6 +1910,10 @@
         <message>
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Отваряне на елемент с двойно щракване (едно щракване за избиране)</translation>
+        </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Създаване на пряк път</translation>
         </message>
     </context>
     <context>
@@ -3517,10 +3538,6 @@
             <translation>Създаване на пряк път</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Прякият път отваря файл, папка или уеб страница оттук.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Местоположение</translation>
         </message>
@@ -3543,6 +3560,30 @@
         <message>
             <source>Create</source>
             <translation>Създаване</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Прекият път отваря файл, папка, приложение или уеб страница оттук.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Преглед…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Файл</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Папка</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Избор на файл</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Избор на папка</translation>
         </message>
     </context>
     <context>
