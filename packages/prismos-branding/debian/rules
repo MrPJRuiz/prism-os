@@ -15,7 +15,11 @@ execute_after_dh_install:
 	install -d debian/prismos-branding/opt/prism68/share/plasma/plasmoids
 	cp -a debian/prismos-branding/usr/share/plasma/plasmoids/org.prismos.start debian/prismos-branding/opt/prism68/share/plasma/plasmoids/
 	install -Dm644 files/plasmoids/org.prismos.tray/contents/ui/TrayIcon.qml debian/prismos-branding/opt/prism68/share/plasma/plasmoids/org.prismos.tray/contents/ui/TrayIcon.qml
-	install -Dm644 files/look-and-feel/contents/lockscreen/LockScreen.qml debian/prismos-branding/opt/prism68/share/plasma/look-and-feel/org.prismos.desktop/contents/lockscreen/LockScreen.qml
+	# Use the same lock screen on both shells, with the KWin keyboard API on 6.8.
+	cp -rT files/look-and-feel/contents/lockscreen $(AVATAR_DIR)/lock-ui/plasma68
+	patch --batch --no-backup-if-mismatch --fuzz=0 $(AVATAR_DIR)/lock-ui/plasma68/LockScreenUi.qml < tools/lockscreen68.patch
+	install -Dm644 files/lockscreen-shim/LockScreen.qml debian/prismos-branding/opt/prism68/share/plasma/look-and-feel/org.prismos.desktop/contents/lockscreen/LockScreen.qml
+	sed -i 's|/usr/share/plasma/look-and-feel/org.prismos.desktop/contents/lockscreen|/usr/share/prismos/lock-ui/plasma68|' debian/prismos-branding/opt/prism68/share/plasma/look-and-feel/org.prismos.desktop/contents/lockscreen/LockScreen.qml
 	python3 tools/install-prism-icons.py debian/prismos-branding/usr/share/icons/PrismOS/scalable
 	# Translations for Start, the taskbar applets and the other Prism OS QML
 	# here, loaded by PrismOS.UI like every Prism OS package's (docs/i18n.md).
@@ -55,6 +59,7 @@ execute_after_dh_install:
 	# size: "prismos" is the app icon. The Start and Task view buttons use the
 	# design system's interface glyphs, each with a light-mode variant; the
 	# bare W is the Start button's other look, chosen in Settings > Taskbar.
+	rsvg-convert -w 148 -h 148 -o $(AVATAR_DIR)/lock-ui/mark.png $(LOGO)/prism-os-mark-white.svg
 	install -Dm644 $(LOGO)/prism-os-icon.svg \
 		debian/prismos-branding/usr/share/icons/hicolor/scalable/apps/prismos.svg
 	install -Dm644 $(LOGO)/start-glyph.svg \

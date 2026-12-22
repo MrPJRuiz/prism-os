@@ -344,7 +344,7 @@ PageScroll {
                     UI.Button {
                         Layout.fillWidth: true
                         text: qsTr("What each level means")
-                        onClicked: Qt.openUrlExternally("https://sysvoid.com/guide/prism-os/")
+                        onClicked: Qt.openUrlExternally("https://www.sysvoid.com/prism-os-guide/")
                     }
                 }
             }

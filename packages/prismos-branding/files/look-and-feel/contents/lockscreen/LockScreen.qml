@@ -32,7 +32,7 @@ Item {
     implicitWidth: 800
     implicitHeight: 600
 
-    // Match SDDM without reading weather or contacting the network while locked.
+    // Keep the wallpaper local and independent of weather availability.
     Image {
         id: sky
         anchors.fill: parent

@@ -30,13 +30,7 @@ $edge = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'
 if (-not (Test-Path $edge)) { New-Item -Path $edge -Force | Out-Null }
 New-ItemProperty -Path $edge -Name HideFirstRunExperience -Value 1 -PropertyType DWord -Force | Out-Null
 
-# The help centre's languages, by folder; English is at the top level.
-$byCulture = @{ 'pt-BR' = 'pt-br'; 'zh-CN' = 'zh-cn'; 'zh-SG' = 'zh-cn'; 'zh-TW' = 'zh-tw'; 'zh-HK' = 'zh-tw'; 'zh-MO' = 'zh-tw' }
-$byLanguage = 'de', 'fr', 'es', 'it', 'pt', 'nl', 'pl', 'cs', 'sv', 'ro', 'hu', 'el', 'uk', 'ru', 'tr', 'ja', 'ko', 'id', 'vi', 'hi', 'ar'
-$ui = [Globalization.CultureInfo]::InstalledUICulture
-$folder = $byCulture[$ui.Name]
-if (-not $folder -and $byLanguage -contains $ui.TwoLetterISOLanguageName) { $folder = $ui.TwoLetterISOLanguageName }
-$url = 'https://sysvoid.com/guide/prism-os/ + $(if ($folder) { "$folder/" } else { '' }) + 'windows-mode/guide/'
+$url = 'https://www.sysvoid.com/prism-os-guide/#windows'
 
 $desktop = [Environment]::GetFolderPath('CommonDesktopDirectory')
 $link = Join-Path $desktop 'Prism OS guide.url'

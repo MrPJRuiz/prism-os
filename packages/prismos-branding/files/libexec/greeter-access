@@ -135,6 +135,13 @@ copy_int kcminputrc Mouse cursorSize 24 16 256
 # region), so the sign-in screen's clock reads as the taskbar's. The format
 # is taken only as a locale this computer has made.
 copy_int prismosrc Clock Hours 0 0 24
+# Only presentation flags cross accounts. Never copy a user's location.
+for key in Clock Date Logo Avatar Weather City; do
+    copy_bool prismosrc LockScreen "$key" true
+done
+copy_bool prismosrc Location Enabled true
+copy_int prismosrc LockScreen Position 0 0 2
+copy_int prismosrc LockScreen Unit 0 0 2
 time_format=$(read_key plasma-localerc Formats LC_TIME "")
 case $time_format in
     '' | *[!A-Za-z0-9_.@-]*) time_format= ;;

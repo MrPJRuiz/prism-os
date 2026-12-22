@@ -1,6 +1,6 @@
 # Prism OS build 1676
 
-[Download Standard or Offline](https://updates.sysvoid.com/#preview) · [Read the Prism OS user guide](https://sysvoid.com/guide/prism-os/)
+[Download Standard or Offline](https://updates.sysvoid.com/#preview) · [Read the Prism OS user guide](https://www.sysvoid.com/prism-os-guide/)
 
 The **Prism OS guide** shortcut opens the sysVoid guide directly in
 Chromium. You can use it as soon as the desktop appears. The guide is a

@@ -150,7 +150,7 @@ PageScroll {
 
             UI.LinkButton {
                 text: qsTr("Learn more")
-                onClicked: Qt.openUrlExternally("https://sysvoid.com/guide/prism-os/")
+                onClicked: Qt.openUrlExternally("https://www.sysvoid.com/prism-os-guide/")
             }
         }
 

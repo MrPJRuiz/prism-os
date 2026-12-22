@@ -346,9 +346,9 @@ PageScroll {
                     size: 20
                 }
                 title: qsTr("Get help")
-                description: qsTr("Prism OS guide at sysvoid.com/guide/prism-os/")
+                description: qsTr("Prism OS user guide on sysVoid")
                 external: true
-                onClicked: Qt.openUrlExternally("https://sysvoid.com/guide/prism-os/")
+                onClicked: Qt.openUrlExternally("https://www.sysvoid.com/prism-os-guide/")
             }
 
             UI.SettingRow {

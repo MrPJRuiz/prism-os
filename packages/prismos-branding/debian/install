@@ -4,6 +4,7 @@ files/xdg/* etc/xdg/
 files/desktoptheme/* usr/share/plasma/desktoptheme/prismos/
 files/themes/*.json usr/share/prismos/themes/
 files/plasmoids/* usr/share/plasma/plasmoids/
+files/lock-ui/* usr/share/prismos/lock-ui/
 files/libexec/* usr/libexec/prismos/
 files/applications/* usr/share/applications/
 files/plymouth/prismos/* usr/share/plymouth/themes/prismos/

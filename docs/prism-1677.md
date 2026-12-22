@@ -17,7 +17,7 @@ Back up your files before installing. Flash the ISO with Etcher to an 8 GB or la
 - Recognized installers in the same folder get separate environments.
 - **Settings → Apps → Installed apps** opens the Windows uninstaller. Removing a whole dedicated installation also moves any games and saves inside it to the Recycle Bin.
 
-See the [Proton app guide](https://sysvoid.com/guide/prism-os/#proton-apps) for installation and removal steps. Some custom paths or shortcuts requiring extra arguments may be missed.
+See the [Proton app guide](https://www.sysvoid.com/prism-os-guide/#proton-apps) for installation and removal steps. Some custom paths or shortcuts requiring extra arguments may be missed.
 
 ## Verification and testing
 

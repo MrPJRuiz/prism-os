@@ -46,7 +46,7 @@ cp -a "$stage/usr/share/"{plasma,kwin,aurorae,prismos-ui} "$r/share/"
 # prismos-branding owns Start in both locations so it can update independently.
 rm -rf -- "${r:?}/share/plasma/plasmoids/org.prismos.start"
 rm -f -- "$r/share/plasma/plasmoids/org.prismos.tray/contents/ui/TrayIcon.qml"
-rm -f -- "$r/share/plasma/look-and-feel/org.prismos.desktop/contents/lockscreen/LockScreen.qml"
+rm -rf -- "${r:?}/share/plasma/look-and-feel/org.prismos.desktop/contents/lockscreen"
 # The component packages own these files from Beta 1679 onwards.
 rm -f -- "$r/bin/"prismos-{settings,welcome,auto-theme} \
     "$r/share/plasma/wallpapers/org.kde.image/contents/ui/main.qml"

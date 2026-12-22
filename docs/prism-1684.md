@@ -2,7 +2,9 @@
 
 The four Prism Idle scenes follow the same couple from dawn to night. Look for the kitten at dawn, the resting fox by day, swallows at sunset and a shooting star at night. Choose **Time of Day** in Personalization, or [download the four 3840 × 2160 wallpapers](https://updates.sysvoid.com/prism/preview/8a35504d/Prism-Idle-4K.zip).
 
-Both editions include Plasma 6.8.4 and First Light. Use **Settings → System → Start-up disk** to configure the graphical chooser, delay and restore options. See the [user guide](https://sysvoid.com/guide/prism-os/#startup).
+Both editions include Plasma 6.8.4 and First Light. Use **Settings → System → Start-up disk** to configure the graphical chooser, delay and restore options. See the [user guide](https://www.sysvoid.com/prism-os-guide/#startup).
+
+The [customisable lock screen](lock-screen.md) is a later development update. The downloads below contain the original build 1684 layout.
 
 ## Installation
 

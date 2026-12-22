@@ -1,3 +1,9 @@
+prismos-branding (0.1.267) trixie; urgency=medium
+
+  * Share the floating sign-in dock, clock and online weather across SDDM and the lock screen.
+
+ -- Prism OS <updates@sysvoid.com>  Tue, 22 Dec 2026 04:00:00 +0000
+
 prismos-branding (0.1.266+prism11+r1684) trixie; urgency=medium
 
   * Ship four First Light wallpapers and preserve the right edge in narrow previews.

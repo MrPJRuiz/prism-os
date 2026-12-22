@@ -105,7 +105,7 @@ def check_guide(helper):
             result = subprocess.check_output(
                 ["/bin/sh", helper, *args], text=True,
                 env={"PATH": tmp + ":/usr/bin:/bin", "LANGUAGE": "es:en", "HOME": tmp})
-            if result.strip() != "https://sysvoid.com/guide/prism-os/":
+            if result.strip() != "https://www.sysvoid.com/prism-os-guide/":
                 return [f"{helper}: unexpected Prism guide URL {result!r}"]
     return []
 

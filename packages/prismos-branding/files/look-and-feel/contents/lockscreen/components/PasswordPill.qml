@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Templates as T
 import PrismOS.UI as UI
 
-// The 300x46 glass pill with the round accent arrow (Lock.dc). Used for the
+// The rounded glass pill with the round accent arrow (Lock.dc). Used for the
 // password and, when the user list is hidden, for the username too. It is a
 // sign-in control of its own rather than a UI.TextField because it sits on
 // the photograph; its colours are the shared tokens. While `busy` the arrow
@@ -58,17 +58,27 @@ FocusScope {
     Glass {
         anchors.fill: parent
         backdrop: pill.backdrop
-        tint: UI.Style.glassOnWallpaperField
-        borderColor: field.activeFocus && !pill.busy ? UI.Style.accentBorderStrong : UI.Style.borderOnWallpaperField
+        tint: "#b5060b20"
+        borderColor: field.activeFocus && !pill.busy ? "#a7f5ff" : UI.Style.borderOnWallpaperField
         radius: height / 2
         blurRadius: 64
+    }
+
+    UI.Icon {
+        visible: pill.secret
+        anchors.left: parent.left
+        anchors.leftMargin: 20
+        anchors.verticalCenter: parent.verticalCenter
+        name: "lock"
+        size: 18
+        color: UI.Style.inkOnWallpaperMuted
     }
 
     T.TextField {
         id: field
 
         anchors.left: parent.left
-        anchors.leftMargin: 18
+        anchors.leftMargin: pill.secret ? 50 : 18
         anchors.right: reveal.visible ? reveal.left : submit.visible ? submit.left : parent.right
         anchors.rightMargin: reveal.visible ? 4 : submit.visible ? 8 : 18
         anchors.verticalCenter: parent.verticalCenter
@@ -81,7 +91,7 @@ FocusScope {
         selectionColor: UI.Style.accentBorderStrong
         selectedTextColor: UI.Style.inkOnWallpaper
         font.family: UI.Style.fontFamily
-        font.pixelSize: UI.Style.px(14)
+        font.pixelSize: UI.Style.px(17)
         font.letterSpacing: pill.secret && !pill.revealing && text.length > 0 ? 1.5 : 0
         echoMode: pill.secret && !pill.revealing ? TextInput.Password : TextInput.Normal
         passwordCharacter: "•"
@@ -168,10 +178,10 @@ FocusScope {
 
         visible: pill.showSubmit
         anchors.right: parent.right
-        anchors.rightMargin: 5
+        anchors.rightMargin: (pill.height - width) / 2
         anchors.verticalCenter: parent.verticalCenter
-        width: 36
-        height: 36
+        width: Math.min(44, pill.height - 10)
+        height: width
         enabled: !pill.busy
         hoverEnabled: true
         focusPolicy: Qt.TabFocus
@@ -180,7 +190,7 @@ FocusScope {
 
         background: Rectangle {
             radius: height / 2
-            color: submit.down ? UI.Style.accentPressed : submit.hovered ? UI.Style.accentHover : UI.Style.accent
+            color: submit.down ? "#74c9db" : submit.hovered ? "#d5fbff" : "#a7f5ff"
             Behavior on color { ColorAnimation { duration: UI.Style.quickDuration } }
 
             UI.FocusRing {
@@ -196,7 +206,7 @@ FocusScope {
                 name: "arrow"
                 size: 16
                 strokeWidth: 2.4
-                color: UI.Style.textOnAccent
+                color: "#09132c"
                 rotation: Qt.application.layoutDirection === Qt.RightToLeft ? 180 : 0
             }
 
@@ -204,7 +214,7 @@ FocusScope {
                 anchors.centerIn: parent
                 visible: pill.busy
                 size: 16
-                color: UI.Style.textOnAccent
+                color: "#09132c"
             }
         }
 

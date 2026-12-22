@@ -120,8 +120,8 @@ PageScroll {
 
             UI.SettingRow {
                 iconName: "image"
-                title: qsTr("Lock screen picture")
-                description: qsTr("The picture behind the clock")
+                title: qsTr("Customise the lock screen")
+                description: qsTr("Layout, weather and background")
                 chevron: true
                 onClicked: Navigator.open("lockscreen")
             }

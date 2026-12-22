@@ -14,7 +14,7 @@ Both editions install the same Debian 13 desktop with Plasma and KWin 6.8.4, KDE
 - **Standard** downloads the gaming components after installation.
 - **Offline** bundles Steam, Steam Linux Runtime 4, GE-Proton, 32-bit libraries and an optional NVIDIA driver for supported cards. Connect later for the Easy Anti-Cheat fix, Steam sign-in, updates and game downloads.
 
-Use an 8 GB or larger USB drive. Flashing erases the USB drive. The default installation erases the selected target disk. See the [installation guide](https://sysvoid.com/guide/prism-os/#install).
+Use an 8 GB or larger USB drive. Flashing erases the USB drive. The default installation erases the selected target disk. See the [installation guide](https://www.sysvoid.com/prism-os-guide/#install).
 
 ![Start on RC5.2](https://sysvoid.com/updates/prism/preview/5f1e3001/start.webp)
 

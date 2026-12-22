@@ -1,0 +1,19 @@
+[Unit]
+Description=Prism lock screen weather
+After=NetworkManager.service
+Wants=NetworkManager.service
+
+[Service]
+User=sddm
+RuntimeDirectory=prism-lock-weather
+ExecStart=/usr/libexec/prismos/prism-lock-weather
+Restart=on-failure
+RestartSec=15
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=graphical.target

@@ -1,7 +1,7 @@
 import QtQuick
-import QtQuick.Effects
 import PrismOS.UI as UI
 
+import "file:///usr/share/prismos/lock-ui" as LockUI
 import "components"
 
 // The avatar, name, password pill and sign-in options. Keeps the contract
@@ -12,7 +12,8 @@ FocusScope {
 
     property Item backdrop: null
     property real screenHeight: height
-    property real topEdge: 0
+    property int position: 0
+    property bool showAvatar: true
     property bool lockScreenUiVisible: false
 
     property string userName: ""
@@ -40,10 +41,10 @@ FocusScope {
     // Known once the PIN has been set or used under this version; then the
     // last digit unlocks without Enter.
     readonly property int pinLength: pinMode && UI.System.pinLength !== undefined ? UI.System.pinLength("") : 0
-    readonly property bool hasOptions: canSwitchUser || hasLayouts || pinSet
+    readonly property bool hasOptions: hasLayouts || pinSet
 
     // How far down the screen the virtual keyboard must leave visible.
-    readonly property real visibleBoundary: column.y + pill.y + pill.height + 12
+    readonly property real visibleBoundary: column.y + dock.y + dock.height + 12
     // Where the avatar starts, so what sits above can keep clear of it.
     readonly property real contentTop: column.y
 
@@ -69,63 +70,46 @@ FocusScope {
     Column {
         id: column
 
-        anchors.horizontalCenter: parent.horizontalCenter
-        y: Math.max(block.topEdge, Math.round(block.screenHeight * 500 / 900))
-        width: 400
+        width: Math.min(506, parent.width - 32)
+        x: Math.max(16, Math.round(parent.width * (block.position === 1 ? 0.5 : 0.32) - width / 2))
+        y: Math.max(12, Math.min(block.screenHeight - implicitHeight - (parent.width < 1140 ? 92 : 24),
+            block.position === 2 ? block.screenHeight * 0.53 : block.screenHeight - dock.height - 64))
         spacing: 14
 
-        UI.Avatar {
-            anchors.horizontalCenter: parent.horizontalCenter
-            size: 88
-            ring: true
-            shadow: true
-            source: block.userImage
-        }
-
-        UI.Label {
-            anchors.horizontalCenter: parent.horizontalCenter
+        LockUI.AccountDock {
+            id: dock
             width: parent.width
-            horizontalAlignment: Text.AlignHCenter
-            text: block.userName
-            size: 18
-            font.weight: UI.Style.weightSemiBold
-            color: UI.Style.inkOnWallpaper
-            bottomPadding: 6
-            layer.enabled: GraphicsInfo.api !== GraphicsInfo.Software
-            layer.effect: MultiEffect {
-                shadowEnabled: true
-                shadowColor: UI.Style.textShadowOnWallpaper
-                shadowBlur: 0.5
-                blurMax: 24
-                shadowVerticalOffset: 1
-                shadowHorizontalOffset: 0
-            }
-        }
+            userName: block.userName
+            picture: block.userImage
+            showAvatar: block.showAvatar
+            selectable: block.canSwitchUser
+            choices: [{ text: qsTr("Switch user"), run: () => block.switchUserRequested() }]
 
-        PasswordPill {
-            id: pill
-            anchors.horizontalCenter: parent.horizontalCenter
-            backdrop: block.backdrop
-            focus: true
-            placeholder: block.pinMode ? qsTr("PIN") : qsTr("Password")
-            digits: block.pinMode
-            submitLabel: qsTr("Unlock")
-            enabled: !authenticator.graceLocked
-            // The field is focused even while the prompt is faded out, so it
-            // can wake the screen; only treat Enter as an unlock when visible.
-            onSubmitted: if (block.lockScreenUiVisible) block.startLogin()
-            // Only the screen being typed on goes ahead: the text is shared
-            // with the other screens' prompts.
-            onTextChanged: if (block.pinLength > 0 && text.length === block.pinLength && field.activeFocus && block.lockScreenUiVisible) block.startLogin()
+            PasswordPill {
+                id: pill
+                anchors.fill: parent
+                backdrop: block.backdrop
+                focus: true
+                placeholder: block.pinMode ? qsTr("PIN") : qsTr("Password")
+                digits: block.pinMode
+                submitLabel: qsTr("Unlock")
+                enabled: !authenticator.graceLocked
+                // The field is focused even while the prompt is faded out, so it
+                // can wake the screen; only treat Enter as an unlock when visible.
+                onSubmitted: if (block.lockScreenUiVisible) block.startLogin()
+                // Only the screen being typed on goes ahead: the text is shared
+                // with the other screens' prompts.
+                onTextChanged: if (block.pinLength > 0 && text.length === block.pinLength && field.activeFocus && block.lockScreenUiVisible) block.startLogin()
 
-            // Every screen has its own prompt; sharing the text through this
-            // singleton keeps what was typed when the pointer changes screen.
-            text: PasswordSync.password
+                // Every screen has its own prompt; sharing the text through this
+                // singleton keeps what was typed when the pointer changes screen.
+                text: PasswordSync.password
 
-            Binding {
-                target: PasswordSync
-                property: "password"
-                value: pill.text
+                Binding {
+                    target: PasswordSync
+                    property: "password"
+                    value: pill.text
+                }
             }
         }
 
@@ -192,14 +176,6 @@ FocusScope {
                         pill.field.forceActiveFocus();
                     }
                 }))
-            }
-
-            ChoiceRow {
-                visible: block.canSwitchUser
-                backdrop: block.backdrop
-                iconName: "account"
-                label: qsTr("Switch user")
-                onClicked: block.switchUserRequested()
             }
 
             ChoiceRow {

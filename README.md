@@ -10,11 +10,15 @@ Prism OS is a gaming-focused Debian distribution in development based on
 
 First Light now runs before the graphical start-up manager. Choose the default system, timer and restore options in **Settings → System → Start-up disk**. This build also fixes password checks for automatic starts of another system and retries a missed Wayland console switch after sign-in.
 
-[Start-up manager guide](https://sysvoid.com/guide/prism-os/#startup) · [Development notes](https://updates.sysvoid.com/#whats-new) · [RC5.2.1 trial migration](migration/README.md)
+[Start-up manager guide](https://www.sysvoid.com/prism-os-guide/#startup) · [Development notes](https://updates.sysvoid.com/#whats-new) · [RC5.2.1 trial migration](migration/README.md)
+
+## Lock screen update in development
+
+[Customise the lock screen](docs/lock-screen.md) in **Settings → Personalisation → Lock screen**. Move the floating account selector, choose which details appear and control weather before sign-in. Weather stays hidden offline. See the [WordPress user guide](https://www.sysvoid.com/prism-os-guide/#lock-screen) for setup and location privacy.
 
 ## Download the release candidate
 
-[Explore the desktop](https://www.sysvoid.com/prism-os/) · [Download build 1684](https://updates.sysvoid.com/#preview) · [User guide](https://sysvoid.com/guide/prism-os/) · [RC5.3 release notes](docs/prism-1684.md) · [Chromium and guide VM tests](docs/prism-1676.md) · [First-install gaming setup](docs/prism-1675.md) · [Keyboard and font VM tests](docs/prism-1674.md) · [Settings and Task View VM tests](docs/prism-1673.md) · [Boot verification](docs/prism-boot-1671.md) · [Wallpaper tests](docs/prism-idle-1670.md)
+[Explore the desktop](https://www.sysvoid.com/prism-os/) · [Download build 1684](https://updates.sysvoid.com/#preview) · [User guide](https://www.sysvoid.com/prism-os-guide/) · [RC5.3 release notes](docs/prism-1684.md) · [Chromium and guide VM tests](docs/prism-1676.md) · [First-install gaming setup](docs/prism-1675.md) · [Keyboard and font VM tests](docs/prism-1674.md) · [Settings and Task View VM tests](docs/prism-1673.md) · [Boot verification](docs/prism-boot-1671.md) · [Wallpaper tests](docs/prism-idle-1670.md)
 
 ![Prism Idle at dawn, day, sunset and night](docs/prism/rc53/Prism-Idle.jpg)
 
@@ -35,7 +39,7 @@ Prism OS Proton without a connection. Steam sign-in, updates and some runtimes
 still require internet. Back up your files before installing.
 
 RC5.2 creates desktop and Start shortcuts for detected Proton apps. To remove one,
-open **Settings → Apps → Installed apps**. See the [Proton app guide](https://sysvoid.com/guide/prism-os/#proton-apps)
+open **Settings → Apps → Installed apps**. See the [Proton app guide](https://www.sysvoid.com/prism-os-guide/#proton-apps)
 before removing an entire installation.
 
 - US English and a US keyboard are selected first. Eastern time is the initial US zone.

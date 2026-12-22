@@ -9,6 +9,7 @@ import org.kde.plasma.private.battery
 import org.kde.breeze.components as Breeze
 import PrismOS.UI as UI
 
+import "file:///usr/share/prismos/lock-ui" as LockUI
 import "components"
 import "components/messages.js" as Messages
 
@@ -180,7 +181,8 @@ Item {
                 mainStack.replace(null, Qt.resolvedUrl("NoPasswordUnlock.qml"), {
                     backdrop: Qt.binding(() => lockScreenUi.backdrop),
                     screenHeight: Qt.binding(() => lockScreenRoot.height),
-                    topEdge: Qt.binding(() => clock.y + clock.height + 48),
+                    position: clock.position,
+                    showAvatar: clock.shows("Avatar"),
                     userName: kscreenlocker_userName,
                     userImage: lockScreenUi.userImageUrl,
                 }, StackView.Immediate);
@@ -259,7 +261,7 @@ Item {
         drag.filterChildren: true
         onPressed: uiVisible = true
         onPositionChanged: {
-            uiVisible = seenPositionChange;
+            if (seenPositionChange) uiVisible = true;
             seenPositionChange = true;
         }
         onUiVisibleChanged: {
@@ -336,7 +338,10 @@ Item {
         }
 
         opacity: 0
-        Component.onCompleted: launchAnimation.start()
+        Component.onCompleted: {
+            uiVisible = true;
+            launchAnimation.start();
+        }
         NumberAnimation {
             id: launchAnimation
             target: lockScreenRoot
@@ -347,22 +352,15 @@ Item {
             easing: UI.Style.easeOut
         }
 
-        LockClock {
+        LockUI.LockClock {
             id: clock
-            visible: !lockScreenUi.hasConfig || config.alwaysShowClock !== false
-            anchors.horizontalCenter: parent.horizontalCenter
-            y: Math.round(lockScreenRoot.height * 96 / 900) + mainStack.y + lockScreenRoot.keyboardLift
-            opacity: y < 0 ? 0 : 1
-            Behavior on opacity { NumberAnimation { duration: UI.Style.motionNormal; easing: UI.Style.easeOut } }
-            // Moves up with the sign-in block as it rises into view, as the
-            // clock on Windows' lock screen does, and settles back down when
-            // the controls fade away again.
-            transform: Translate {
-                y: -mainStack.opacity * UI.Style.travelMedium
-            }
+            width: parent.width
+            allowClock: !lockScreenUi.hasConfig || config.alwaysShowClock !== false
+            clockOpacity: mainStack.y + lockScreenRoot.keyboardLift + mainBlock.contentTop < height + 24 ? 0 : 1
         }
 
         LockNotices {
+            visible: clock.shows("Notifications") && count > 0 && availableHeight >= 80
             anchors.horizontalCenter: parent.horizontalCenter
             y: clock.y + clock.height + 20
             backdrop: lockScreenUi.backdrop
@@ -398,7 +396,8 @@ Item {
 
                 backdrop: lockScreenUi.backdrop
                 screenHeight: lockScreenRoot.height
-                topEdge: Math.round(lockScreenRoot.height * 96 / 900) + clock.height + 48
+                position: clock.position
+                showAvatar: clock.shows("Avatar")
                 lockScreenUiVisible: lockScreenRoot.uiVisible
                 enabled: !graceLockTimer.running
 
@@ -411,7 +410,7 @@ Item {
                 layoutSwitcher: keyboardLayoutSwitcher
                 // On unless turned off, as Windows shows what is playing on
                 // its lock screen.
-                showMediaControls: !lockScreenUi.hasConfig || config.showMediaControls !== false
+                showMediaControls: clock.shows("Media") && (!lockScreenUi.hasConfig || config.showMediaControls !== false)
 
                 StackView.onStatusChanged: {
                     // Prepare for being shown again after another page.

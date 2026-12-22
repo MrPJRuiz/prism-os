@@ -1,3 +1,9 @@
+prismos-report (0.1.30) trixie; urgency=medium
+
+  * Open the WordPress user guide from the desktop and Start.
+
+ -- Prism OS <updates@sysvoid.com>  Tue, 22 Dec 2026 04:04:00 +0000
+
 prismos-report (0.1.29+prism3) trixie; urgency=medium
 
   * Build under the Prism OS package and service namespace.

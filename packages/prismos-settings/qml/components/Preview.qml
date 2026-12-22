@@ -1,4 +1,5 @@
 import QtQuick
+import PrismOS.Settings
 import PrismOS.UI as UI
 
 // The desktop preview from Personalisation, or with lockScreen set, the
@@ -10,25 +11,16 @@ DesktopPreview {
 
     sketch: !lockScreen
 
-    Column {
-        visible: preview.lockScreen
-        anchors.horizontalCenter: parent.horizontalCenter
-        y: parent.height * 0.22
-        spacing: 2
-
-        UI.Label {
-            anchors.horizontalCenter: parent.horizontalCenter
-            text: Format.time(new Date())
-            size: 40
-            font.weight: UI.Style.weightLight
-            color: UI.Style.inkOnWallpaper
-        }
-
-        UI.Label {
-            anchors.horizontalCenter: parent.horizontalCenter
-            text: Format.longDate(new Date())
-            size: 11
-            color: UI.Style.inkOnWallpaper
+    property var lockOptions: null
+    Loader {
+        active: preview.lockScreen
+        enabled: false
+        anchors.centerIn: parent
+        scale: Math.min(preview.width / 1440, preview.height / 900)
+        source: "file:///usr/share/prismos/lock-ui/LockPreview.qml"
+        onLoaded: {
+            item.options = Qt.binding(() => preview.lockOptions);
+            item.userName = System.userName;
         }
     }
 }

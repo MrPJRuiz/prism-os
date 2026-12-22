@@ -1,0 +1,157 @@
+#!/usr/bin/python3 -I
+"""Publish current conditions only while this network has internet access."""
+import configparser
+from datetime import datetime
+from http.client import HTTPException
+import json
+from pathlib import Path
+import socket
+import ssl
+import time
+from urllib.request import Request, urlopen
+
+TARGET = Path("/run/prism-lock-weather/current.ini")
+HOST = "api.open-meteo.com"
+ERRORS = (OSError, ValueError, TypeError, KeyError, AttributeError, HTTPException, OverflowError)
+
+
+def read_json(url):
+    request = Request(url, headers={"User-Agent": "PrismOS-LockWeather/1.0"})
+    with urlopen(request, timeout=6) as response:
+        return json.loads(response.read(65536))
+
+
+def valid(lat, lon):
+    return -90 <= lat <= 90 and -180 <= lon <= 180 and (lat, lon) != (0, 0)
+
+
+def gps_fix():
+    # Use a recent local gpsd position if available. Never change the device
+    # configuration or send nearby network identifiers to a locator.
+    with socket.create_connection(("127.0.0.1", 2947), timeout=1) as gps:
+        gps.sendall(b'?WATCH={"enable":true,"json":true};\n')
+        end = time.monotonic() + 2
+        with gps.makefile("rb") as stream:
+            for _ in range(16):
+                if time.monotonic() >= end:
+                    break
+                fix = json.loads(stream.readline(8192))
+                if fix.get("class") != "TPV" or fix.get("mode", 0) < 2:
+                    continue
+                stamp = datetime.fromisoformat(fix["time"]).timestamp()
+                lat, lon = float(fix["lat"]), float(fix["lon"])
+                if valid(lat, lon) and -5 <= time.time() - stamp <= 60:
+                    return lat, lon
+    return None
+
+
+def locate(fetch=read_json, gps=gps_fix):
+    try:
+        fix = gps()
+    except ERRORS:
+        fix = None
+    if fix:
+        # An IP city can be hundreds of kilometres away from a GPS fix.
+        return (*fix, "")
+    data = fetch("https://ipinfo.io/json")
+    lat, lon = map(float, data["loc"].split(","))
+    if not valid(lat, lon):
+        raise ValueError("Invalid location")
+    city = "".join(c for c in str(data.get("city") or "") if c.isalpha() or c in " .-'")[:64]
+    return lat, lon, city.strip()
+
+
+def report(place, fetch=read_json):
+    lat, lon, city = place
+    # Round to the neighbourhood before asking for a grid forecast.
+    url = (f"https://{HOST}/v1/forecast?latitude={lat:.2f}&longitude={lon:.2f}"
+           "&current=temperature_2m,weather_code,is_day&timeformat=unixtime")
+    current = fetch(url)["current"]
+    temp = float(current["temperature_2m"])
+    code = int(current["weather_code"])
+    day = int(current["is_day"])
+    stamp = int(current["time"])
+    if not (-100 <= temp <= 70 and 0 <= code <= 99 and day in (0, 1)
+            and -300 <= time.time() - stamp < 1800):
+        raise ValueError("Invalid observation")
+    return (f"[General]\ncity={city}\ncelsius={temp}\ncode={code}\n"
+            f"day={day}\nobserved={stamp}\n")
+
+
+def enabled():
+    config = configparser.ConfigParser(interpolation=None, strict=False)
+    config.read(Path.home() / ".config/prismosrc")
+    return (config.getboolean("LockScreen", "Weather", fallback=True)
+            and config.getboolean("Location", "Enabled", fallback=True))
+
+
+def network():
+    import dbus
+    try:
+        name = "org.freedesktop.NetworkManager"
+        obj = dbus.SystemBus().get_object(name, "/org/freedesktop/NetworkManager", introspect=False)
+        props = dbus.Interface(obj, "org.freedesktop.DBus.Properties").GetAll(name, timeout=2)
+        # When connectivity checks are disabled, verify reachability ourselves.
+        check = props.get("ConnectivityCheckEnabled", False)
+        if props["State"] < 60 or (check and props["Connectivity"] != 4):
+            return None
+        return str(props["PrimaryConnection"]), bool(check)
+    except dbus.DBusException:
+        return None
+
+
+def probe():
+    # A LAN can stay up after a WAN failure. Verify TLS to the provider
+    # without repeating the location or waiting for the next forecast.
+    with socket.create_connection((HOST, 443), timeout=4) as sock:
+        with ssl.create_default_context().wrap_socket(sock, server_hostname=HOST):
+            pass
+
+
+class Weather:
+    def __init__(self, target):
+        self.target = target
+        self.connection = None
+        self.refresh_at = self.probe_at = 0
+
+    def clear(self):
+        self.target.unlink(missing_ok=True)
+        self.connection = None
+        self.refresh_at = self.probe_at = 0
+
+    def tick(self):
+        now = time.time()
+        link = network() if enabled() else None
+        if not link or link != self.connection or now + 900 < self.refresh_at:
+            self.clear()
+            if not link:
+                return
+            self.connection = link
+        try:
+            if now >= self.refresh_at:
+                data = report(locate())
+                if network() != link or not enabled():
+                    self.clear()
+                    return
+                tmp = self.target.with_suffix(".tmp")
+                tmp.write_text(data)
+                tmp.replace(self.target)
+                self.refresh_at = now + 900
+                self.probe_at = now + 30
+            elif now >= self.probe_at:
+                probe()
+                self.probe_at = now + 30
+        except ERRORS:
+            self.target.unlink(missing_ok=True)
+            self.refresh_at = now + 60
+            self.probe_at = self.refresh_at
+
+
+if __name__ == "__main__":
+    weather = Weather(TARGET)
+    while True:
+        try:
+            weather.tick()
+        except (configparser.Error, *ERRORS):
+            weather.clear()
+        time.sleep(4)

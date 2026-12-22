@@ -28,7 +28,7 @@ ColumnLayout {
         UI.LinkButton {
             text: qsTr("Learn more")
             Accessible.name: qsTr("Learn more about Steam and 32-bit apps")
-            onClicked: Qt.openUrlExternally("https://sysvoid.com/guide/prism-os/")
+            onClicked: Qt.openUrlExternally("https://www.sysvoid.com/prism-os-guide/")
         }
     }
 

@@ -1,9 +1,9 @@
 import QtQuick
 import QtCore as Core
-import QtQuick.Effects
 import PrismOS.UI as UI
 
 import "file:///usr/share/plasma/wallpapers/org.kde.image/contents/ui/PrismScene.js" as Prism
+import "file:///usr/share/prismos/lock-ui" as LockUI
 import "components"
 import "components/messages.js" as Messages
 
@@ -274,14 +274,11 @@ Item {
         anchors.fill: parent
         opacity: handoff.stageOpacity
 
-        LockClock {
+        LockUI.LockClock {
             id: clock
-            anchors.horizontalCenter: parent.horizontalCenter
-            y: Math.round(root.height * 96 / 900)
-            transform: Translate { y: handoff.clockShift }
-            // Out of the way when the sign-in box has risen over it.
-            opacity: signInBlock.y + signInBlock.keyboardShift < y + height + 24 ? 0 : 1
-            Behavior on opacity { NumberAnimation { duration: UI.Style.motionNormal; easing: UI.Style.easeOut } }
+            width: parent.width
+            shift: handoff.clockShift
+            clockOpacity: signInBlock.y + signInBlock.keyboardShift < height + 24 ? 0 : 1
         }
 
         Column {
@@ -296,58 +293,18 @@ Item {
                 if (!panel || !panel.wanted || !Qt.inputMethod.visible || keys.height <= 0) {
                     return 0;
                 }
-                const field = passwordPill.visible ? passwordPill : passwordlessButton;
-                // Its y is caught before it slides up; it always ends at the
-                // bottom of the screen.
-                return Math.min(0, root.height - keys.height - 24 - (y + field.y + field.height));
+                return Math.min(0, root.height - keys.height - 24 - (y + dock.y + dock.height));
             }
 
-            anchors.horizontalCenter: parent.horizontalCenter
-            y: Math.max(clock.y + clock.height + 48, Math.round(root.height * 500 / 900))
-            width: 400
+            width: Math.min(506, root.width - 32)
+            x: Math.max(16, Math.round(root.width * (clock.position === 1 ? 0.5 : 0.32) - width / 2))
+            y: Math.max(12, Math.min(root.height - implicitHeight - (root.width < 900 ? 90 : 24),
+                clock.position === 2 ? root.height * 0.53 : root.height - dock.height - 64 - dock.y))
             spacing: 14
             opacity: handoff.uiOpacity
             transform: Translate {
                 y: signInBlock.keyboardShift
                 Behavior on y { NumberAnimation { duration: UI.Style.motionNormal; easing: UI.Style.easeOut } }
-            }
-
-            UI.Avatar {
-                anchors.horizontalCenter: parent.horizontalCenter
-                size: 88
-                ring: true
-                shadow: true
-                // SDDM hands every user without a face the stock .face.icon
-                // from its faces directory; that counts as no picture, so the
-                // Prism OS default shows instead.
-                source: {
-                    const icon = root.hasUserList ? root.currentIcon : "";
-                    if (icon.length === 0 || /\/sddm\/faces\/\.face\.icon$/.test(icon)) {
-                        return "";
-                    }
-                    return icon.indexOf("/") === 0 ? "file://" + icon : icon;
-                }
-            }
-
-            UI.Label {
-                id: nameLabel
-                anchors.horizontalCenter: parent.horizontalCenter
-                width: parent.width
-                horizontalAlignment: Text.AlignHCenter
-                text: root.hasUserList ? root.currentRealName : qsTr("Sign in")
-                size: 18
-                font.weight: UI.Style.weightSemiBold
-                color: UI.Style.inkOnWallpaper
-                bottomPadding: 6
-                layer.enabled: GraphicsInfo.api !== GraphicsInfo.Software
-                layer.effect: MultiEffect {
-                    shadowEnabled: true
-                    shadowColor: UI.Style.textShadowOnWallpaper
-                    shadowBlur: 0.5
-                    blurMax: 24
-                    shadowVerticalOffset: 1
-                    shadowHorizontalOffset: 0
-                }
             }
 
             PasswordPill {
@@ -362,38 +319,65 @@ Item {
                 onSubmitted: passwordPill.field.forceActiveFocus()
             }
 
-            PasswordPill {
-                id: passwordPill
-                // An account without a password signs in with one button.
-                visible: !root.hasUserList || root.currentNeedsPassword
-                anchors.horizontalCenter: parent.horizontalCenter
-                backdrop: scenery
-                focus: true
-                placeholder: root.pinMode ? qsTr("PIN") : qsTr("Password")
-                digits: root.pinMode
-                submitLabel: qsTr("Sign in")
-                busy: root.busy
-                onSubmitted: root.signIn()
-                onTextChanged: {
-                    if (text.length > 0)
-                        root.failureMessage = "";
-                    if (root.pinLength > 0 && text.length === root.pinLength && !root.busy)
-                        root.signIn();
+            LockUI.AccountDock {
+                id: dock
+                width: parent.width
+                userName: root.hasUserList ? root.currentUserName : qsTr("Sign in")
+                showAvatar: clock.shows("Avatar")
+                picture: {
+                    const icon = root.hasUserList ? root.currentIcon : "";
+                    if (!icon || icon.endsWith("/sddm/faces/.face.icon"))
+                        return "";
+                    return icon.startsWith("/") ? "file://" + icon : icon;
                 }
-            }
+                selectable: root.hasUserList && !root.busy
+                choices: root.users.map((user, index) => ({
+                    text: user.realName || user.name,
+                    shortcut: user.guest ? qsTr("Wiped when they sign out") : user.realName && user.realName !== user.name ? user.name : "",
+                    checked: index === root.userIndex,
+                    run: () => {
+                        if (root.busy)
+                            return;
+                        passwordPill.text = "";
+                        root.failureMessage = "";
+                        root.infoMessage = "";
+                        root.userIndex = index;
+                        root.focusPassword();
+                    }
+                }))
 
-            UI.Button {
-                id: passwordlessButton
-                visible: !passwordPill.visible
-                anchors.horizontalCenter: parent.horizontalCenter
-                width: 300
-                kind: "primary"
-                size: "large"
-                busy: root.busy
-                text: qsTr("Sign in")
-                onClicked: root.signIn()
-                Keys.onReturnPressed: clicked()
-                Keys.onEnterPressed: clicked()
+                PasswordPill {
+                    id: passwordPill
+                    // An account without a password signs in with one button.
+                    visible: !root.hasUserList || root.currentNeedsPassword
+                    anchors.fill: parent
+                    backdrop: scenery
+                    focus: true
+                    placeholder: root.pinMode ? qsTr("PIN") : qsTr("Password")
+                    digits: root.pinMode
+                    submitLabel: qsTr("Sign in")
+                    busy: root.busy
+                    onSubmitted: root.signIn()
+                    onTextChanged: {
+                        if (text.length > 0)
+                            root.failureMessage = "";
+                        if (root.pinLength > 0 && text.length === root.pinLength && !root.busy)
+                            root.signIn();
+                    }
+                }
+
+                UI.Button {
+                    id: passwordlessButton
+                    visible: !passwordPill.visible
+                    anchors.fill: parent
+                    kind: "primary"
+                    size: "large"
+                    busy: root.busy
+                    text: qsTr("Sign in")
+                    onClicked: root.signIn()
+                    Keys.onReturnPressed: clicked()
+                    Keys.onEnterPressed: clicked()
+                }
             }
 
             Column {
@@ -444,7 +428,7 @@ Item {
             UI.Button {
                 id: optionsLink
                 anchors.horizontalCenter: parent.horizontalCenter
-                visible: root.pinNow || userModel.count > 1 || sessionModel.count > 1 || (keyboard.layouts && keyboard.layouts.length > 1)
+                visible: root.pinNow || sessionModel.count > 1 || (keyboard.layouts && keyboard.layouts.length > 1)
                 kind: "text"
                 textColor: UI.Style.inkOnWallpaper
                 text: root.optionsOpen ? qsTr("Hide sign-in options") : qsTr("Sign-in options")
@@ -458,26 +442,6 @@ Item {
                 visible: opacity > 0
                 opacity: root.optionsOpen ? 1 : 0
                 Behavior on opacity { NumberAnimation { duration: UI.Style.motionFast; easing: UI.Style.easeOut } }
-
-                ChoiceRow {
-                    id: userChoice
-                    visible: userModel.count > 1
-                    backdrop: scenery
-                    iconName: "account"
-                    label: qsTr("User")
-                    value: root.currentRealName
-                    choices: root.users.map((user, index) => ({
-                        text: user.realName.length > 0 ? user.realName : user.name,
-                        detail: user.guest ? qsTr("Wiped when they sign out") : user.realName.length > 0 && user.realName !== user.name ? user.name : "",
-                        checked: index === root.userIndex,
-                        run: () => {
-                            root.userIndex = index;
-                            root.failureMessage = "";
-                            passwordPill.text = "";
-                            root.focusPassword();
-                        }
-                    }))
-                }
 
                 ChoiceRow {
                     id: methodChoice
