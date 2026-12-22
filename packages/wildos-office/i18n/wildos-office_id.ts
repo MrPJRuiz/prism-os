@@ -237,6 +237,14 @@
             <source>Each one opens as a new presentation with example slides in it. Type over them; new slides you add follow the same design.</source>
             <translation>Masing-masing terbuka sebagai presentasi baru dengan slide contoh di dalamnya. Ketik di atasnya; slide baru yang Anda tambahkan akan mengikuti desain yang sama.</translation>
         </message>
+        <message>
+            <source>The menus in your language haven't downloaded yet. Wild OS tries again when this PC is online.</source>
+            <translation>Menu dalam bahasa Anda belum diunduh. Wild OS akan mencoba lagi saat PC ini online.</translation>
+        </message>
+        <message>
+            <source>Downloading the menus in your language. They show the next time you open a document.</source>
+            <translation>Mengunduh menu dalam bahasa Anda. Menu akan tampil saat Anda membuka dokumen berikutnya.</translation>
+        </message>
     </context>
     <context>
         <name>Office</name>
@@ -865,10 +873,6 @@
         <message>
             <source>Opens and saves Word files</source>
             <translation>Membuka dan menyimpan berkas Word</translation>
-        </message>
-        <message>
-            <source>Built on LibreOffice</source>
-            <translation>Dibangun di atas LibreOffice</translation>
         </message>
     </context>
 </TS>

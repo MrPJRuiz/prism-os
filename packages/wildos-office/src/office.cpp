@@ -1,5 +1,7 @@
 #include "office.h"
+#include "languagepack.h"
 #include "regionlocale.h"
+#include "uilanguage.h"
 
 #include "clockformat.h"
 
@@ -120,6 +122,33 @@ bool Office::running()
     return libreOfficeRunning();
 }
 
+// LibreOffice writes new documents in the regional format's language. German
+// menus with UK formats should still give a German document, so this is the
+// display language's locale when the two are different languages, or the
+// format's once they no longer are (setBefore). Not the ones written in Asian
+// or complex scripts: LibreOffice keeps a language of its own for those, and
+// this one is for Western text.
+static QString displayedLanguage(bool setBefore)
+{
+    static const QSet<QString> other = {
+        QStringLiteral("ja"), QStringLiteral("ko"), QStringLiteral("zh"), QStringLiteral("ar"), QStringLiteral("fa"), QStringLiteral("he"),
+        QStringLiteral("hi"), QStringLiteral("bn"), QStringLiteral("mr"), QStringLiteral("ta"), QStringLiteral("te"), QStringLiteral("th"),
+        QStringLiteral("gu"), QStringLiteral("kn"), QStringLiteral("ml"), QStringLiteral("ne"), QStringLiteral("or"), QStringLiteral("pa"),
+        QStringLiteral("as"), QStringLiteral("si"), QStringLiteral("km"), QStringLiteral("dz"), QStringLiteral("ug")};
+    const QString code = LanguagePack::display();
+    const LanguagePack::Row row = LanguagePack::find(code);
+    const QString shown = code.contains(QLatin1Char('_')) ? code : row.locale.section(QLatin1Char('.'), 0, 0);
+    const QString formats = qEnvironmentVariable("LANG").section(QLatin1Char('.'), 0, 0);
+    const QString language = shown.section(QLatin1Char('_'), 0, 0);
+    if (language.isEmpty() || other.contains(language)) {
+        return {};
+    }
+    if (language == formats.section(QLatin1Char('_'), 0, 0)) {
+        return setBefore ? formats : QString();
+    }
+    return shown;
+}
+
 // Settings > Typing keeps its spelling language as Sonnet's default, where
 // KDE apps read it. LibreOffice takes the language of new documents from
 // the display language instead, so without this Write kept checking British
@@ -127,15 +156,9 @@ bool Office::running()
 // LibreOffice's own options since Wild OS last set one is left alone.
 void Office::followSpellingLanguage()
 {
-    const QSettings sonnet(QStringLiteral("KDE"), QStringLiteral("Sonnet"));
-    static const QRegularExpression code(QStringLiteral("^([a-z]{2,3})(?:_([A-Z]{2}))?"));
-    const QRegularExpressionMatch match = code.match(sonnet.value(QStringLiteral("defaultLanguage")).toString());
-    if (!match.hasMatch() || libreOfficeRunning()) {
+    if (libreOfficeRunning()) {
         return;
     }
-    // Sonnet names dictionaries like en_GB or de_DE_frami; LibreOffice wants en-GB.
-    const QString chosen = match.captured(2).isEmpty() ? match.captured(1) : match.captured(1) + QLatin1Char('-') + match.captured(2);
-
     const QString stateDir = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/wildos-office");
     const QString stateFile = stateDir + QStringLiteral("/spelling-language");
     QString lastSet;
@@ -144,6 +167,19 @@ void Office::followSpellingLanguage()
         lastSet = QString::fromUtf8(state.readAll()).trimmed();
         state.close();
     }
+
+    const QSettings sonnet(QStringLiteral("KDE"), QStringLiteral("Sonnet"));
+    static const QRegularExpression code(QStringLiteral("^([a-z]{2,3})(?:_([A-Z]{2}))?"));
+    QRegularExpressionMatch match = code.match(sonnet.value(QStringLiteral("defaultLanguage")).toString());
+    if (!match.hasMatch()) {
+        match = code.match(displayedLanguage(!lastSet.isEmpty()));
+    }
+    if (!match.hasMatch()) {
+        return;
+    }
+    // Sonnet names dictionaries like en_GB or de_DE_frami; LibreOffice wants en-GB.
+    const QString chosen = match.captured(2).isEmpty() ? match.captured(1) : match.captured(1) + QLatin1Char('-') + match.captured(2);
+
     auto remember = [&] {
         QDir().mkpath(stateDir);
         QSaveFile out(stateFile);
@@ -211,11 +247,49 @@ Office::Office(QObject *parent)
 {
     loadTemplates();
     reload();
+    m_languageTimer.setInterval(3000);
+    connect(&m_languageTimer, &QTimer::timeout, this, &Office::checkLanguagePack);
+    checkLanguagePack();
 }
 
 Office::~Office()
 {
     m_searchGeneration->fetch_add(1, std::memory_order_relaxed);
+}
+
+// Followed for as long as the start screen is up, so the note goes once the
+// pack is in: LibreOffice reads it the next time it starts.
+void Office::checkLanguagePack()
+{
+    const QString code = LanguagePack::display();
+    const LanguagePack::Row row = LanguagePack::find(code);
+    QString state;
+    if (!row.tag.isEmpty() && !LanguagePack::installed(row)) {
+        state = LanguagePack::progress(code);
+        const qint64 now = QDateTime::currentMSecsSinceEpoch();
+        if (state.isEmpty() && !LanguagePack::finished(code)) {
+            if (m_languageAsked == 0 && LanguagePack::ask()) {
+                m_languageAsked = now;
+            }
+            // The service takes a few seconds to say anything. Silence after
+            // that means it isn't going to.
+            if (m_languageAsked > 0 && now - m_languageAsked < 60000) {
+                state = QStringLiteral("getting");
+            }
+        } else if (state == QLatin1String("waiting") && m_languageAsked == 0) {
+            LanguagePack::ask();
+            m_languageAsked = now;
+        }
+    }
+    if (state.isEmpty()) {
+        m_languageTimer.stop();
+    } else if (!m_languageTimer.isActive()) {
+        m_languageTimer.start();
+    }
+    if (state != m_languagePack) {
+        m_languagePack = state;
+        Q_EMIT languagePackChanged();
+    }
 }
 
 QString Office::appName() const
@@ -506,6 +580,8 @@ void Office::reload()
 
 bool Office::launch(const QStringList &arguments)
 {
+    // Its locale may have come with the language pack since this started.
+    UiLanguage::follow();
     followSpellingLanguage();
     if (!QProcess::startDetached(soffice(), QStringList{QStringLiteral("--nologo")} + arguments)) {
         Q_EMIT failed(tr("%1 couldn't start. Try again in a moment.").arg(appName()));

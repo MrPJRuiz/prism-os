@@ -237,6 +237,14 @@
             <source>Each one opens as a new presentation with example slides in it. Type over them; new slides you add follow the same design.</source>
             <translation>يُفتح كل منها كعرض تقديمي جديد فيه شرائح نموذجية. اكتب فوقها، وستتبع الشرائح الجديدة التي تضيفها التصميم نفسه.</translation>
         </message>
+        <message>
+            <source>The menus in your language haven't downloaded yet. Wild OS tries again when this PC is online.</source>
+            <translation>لم يتم تنزيل القوائم بلغتك بعد. يحاول Wild OS مرة أخرى عندما يكون هذا الكمبيوتر متصلاً بالإنترنت.</translation>
+        </message>
+        <message>
+            <source>Downloading the menus in your language. They show the next time you open a document.</source>
+            <translation>يجري تنزيل القوائم بلغتك. ستظهر في المرة القادمة التي تفتح فيها مستندًا.</translation>
+        </message>
     </context>
     <context>
         <name>Office</name>
@@ -865,10 +873,6 @@
         <message>
             <source>Opens and saves Word files</source>
             <translation>يفتح ملفات Word ويحفظها</translation>
-        </message>
-        <message>
-            <source>Built on LibreOffice</source>
-            <translation>مبني على LibreOffice</translation>
         </message>
     </context>
 </TS>

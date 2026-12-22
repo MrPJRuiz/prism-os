@@ -4,6 +4,7 @@
 #include <QObject>
 #include <QSet>
 #include <QStringList>
+#include <QTimer>
 #include <QVariantList>
 #include <QtQml/qqmlregistration.h>
 
@@ -33,6 +34,9 @@ class Office : public QObject
     Q_PROPERTY(QVariantList recent READ recent NOTIFY changed)
     Q_PROPERTY(QVariantList pinned READ pinned NOTIFY changed)
     Q_PROPERTY(QVariantList results READ results NOTIFY resultsChanged)
+    // The menus' language pack: "getting", "waiting" (offline, or the download
+    // failed) or empty when there is nothing to wait for.
+    Q_PROPERTY(QString languagePack READ languagePack NOTIFY languagePackChanged)
     Q_PROPERTY(bool searching READ searching NOTIFY resultsChanged)
 
 public:
@@ -67,6 +71,7 @@ public:
     QVariantList pinned() const { return m_pinned; }
     QVariantList results() const { return m_results; }
     bool searching() const { return m_searching; }
+    QString languagePack() const { return m_languagePack; }
 
     // Each starts LibreOffice and returns whether it did; the window then
     // waits for the document's window to take over before it goes.
@@ -97,6 +102,7 @@ public:
 Q_SIGNALS:
     void changed();
     void resultsChanged();
+    void languagePackChanged();
     void failed(const QString &message);
 
 private:
@@ -109,6 +115,7 @@ private:
     void saveStore() const;
     void loadTemplates();
     void removeFromPickList(const QString &url) const;
+    void checkLanguagePack();
     void finishSearch(int generation, const QStringList &found);
 
     QVariantList m_templates;
@@ -121,6 +128,9 @@ private:
     bool m_searching = false;
     std::shared_ptr<std::atomic<int>> m_searchGeneration = std::make_shared<std::atomic<int>>(0);
     QString m_query;
+    QString m_languagePack;
+    QTimer m_languageTimer;
+    qint64 m_languageAsked = 0;
 
     static App s_app;
     static qint64 s_warmedAt;

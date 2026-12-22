@@ -237,6 +237,14 @@
             <source>Each one opens as a new presentation with example slides in it. Type over them; new slides you add follow the same design.</source>
             <translation>Bumubukas ang bawat isa bilang bagong presentasyon na may mga halimbawang slide. I-type ang sa iyo sa ibabaw ng mga ito; susunod sa parehong disenyo ang mga bagong slide na idaragdag mo.</translation>
         </message>
+        <message>
+            <source>The menus in your language haven't downloaded yet. Wild OS tries again when this PC is online.</source>
+            <translation>Hindi pa nada-download ang mga menu sa wika mo. Susubukan ulit ng Wild OS kapag online ang PC na ito.</translation>
+        </message>
+        <message>
+            <source>Downloading the menus in your language. They show the next time you open a document.</source>
+            <translation>Dina-download ang mga menu sa wika mo. Lalabas ang mga ito sa susunod na magbukas ka ng dokumento.</translation>
+        </message>
     </context>
     <context>
         <name>Office</name>
@@ -865,10 +873,6 @@
         <message>
             <source>Opens and saves Word files</source>
             <translation>Nagbubukas at nagse-save ng mga Word file</translation>
-        </message>
-        <message>
-            <source>Built on LibreOffice</source>
-            <translation>Binuo sa LibreOffice</translation>
         </message>
     </context>
 </TS>

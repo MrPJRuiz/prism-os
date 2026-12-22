@@ -237,6 +237,14 @@
             <source>Each one opens as a new presentation with example slides in it. Type over them; new slides you add follow the same design.</source>
             <translation>প্রতিটি উদাহরণ স্লাইড সহ একটি নতুন প্রেজেন্টেশন হিসেবে খোলে। সেগুলোর উপর টাইপ করুন; আপনি যে নতুন স্লাইড যোগ করবেন সেগুলোও একই ডিজাইন মেনে চলবে।</translation>
         </message>
+        <message>
+            <source>The menus in your language haven't downloaded yet. Wild OS tries again when this PC is online.</source>
+            <translation>আপনার ভাষার মেনুগুলি এখনও ডাউনলোড হয়নি। এই PC অনলাইনে এলে Wild OS আবার চেষ্টা করবে।</translation>
+        </message>
+        <message>
+            <source>Downloading the menus in your language. They show the next time you open a document.</source>
+            <translation>আপনার ভাষার মেনুগুলি ডাউনলোড হচ্ছে। পরের বার ডকুমেন্ট খুললে সেগুলি দেখা যাবে।</translation>
+        </message>
     </context>
     <context>
         <name>Office</name>
@@ -865,10 +873,6 @@
         <message>
             <source>Opens and saves Word files</source>
             <translation>Word ফাইল খোলে ও সংরক্ষণ করে</translation>
-        </message>
-        <message>
-            <source>Built on LibreOffice</source>
-            <translation>LibreOffice-এর উপর তৈরি</translation>
         </message>
     </context>
 </TS>

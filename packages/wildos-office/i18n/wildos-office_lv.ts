@@ -237,6 +237,14 @@
             <source>Each one opens as a new presentation with example slides in it. Type over them; new slides you add follow the same design.</source>
             <translation>Katra tiek atvērta kā jauna prezentācija ar parauga slaidiem. Rakstiet pāri tiem; jaunie slaidi, ko pievienosiet, sekos tam pašam dizainam.</translation>
         </message>
+        <message>
+            <source>The menus in your language haven't downloaded yet. Wild OS tries again when this PC is online.</source>
+            <translation>Izvēlnes jūsu valodā vēl nav lejupielādētas. Wild OS mēģinās vēlreiz, kad šis dators būs tiešsaistē.</translation>
+        </message>
+        <message>
+            <source>Downloading the menus in your language. They show the next time you open a document.</source>
+            <translation>Notiek izvēlņu lejupielāde jūsu valodā. Tās parādīsies, kad nākamreiz atvērsiet dokumentu.</translation>
+        </message>
     </context>
     <context>
         <name>Office</name>
@@ -865,10 +873,6 @@
         <message>
             <source>Opens and saves Word files</source>
             <translation>Atver un saglabā Word failus</translation>
-        </message>
-        <message>
-            <source>Built on LibreOffice</source>
-            <translation>Veidots uz LibreOffice bāzes</translation>
         </message>
     </context>
 </TS>

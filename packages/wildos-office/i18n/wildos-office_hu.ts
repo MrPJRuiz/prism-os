@@ -237,6 +237,14 @@
             <source>Each one opens as a new presentation with example slides in it. Type over them; new slides you add follow the same design.</source>
             <translation>Mindegyik új prezentációként nyílik meg példadiákkal. Írjon rájuk; az újonnan hozzáadott diák is ugyanazt a megjelenést kapják.</translation>
         </message>
+        <message>
+            <source>The menus in your language haven't downloaded yet. Wild OS tries again when this PC is online.</source>
+            <translation>Az Ön nyelvén megjelenő menük még nem töltődtek le. A Wild OS újra próbálkozik, amikor ez a számítógép online lesz.</translation>
+        </message>
+        <message>
+            <source>Downloading the menus in your language. They show the next time you open a document.</source>
+            <translation>A menük letöltése folyamatban van az Ön nyelvén. A következő dokumentum megnyitásakor jelennek meg.</translation>
+        </message>
     </context>
     <context>
         <name>Office</name>
@@ -865,10 +873,6 @@
         <message>
             <source>Opens and saves Word files</source>
             <translation>Word-fájlokat nyit meg és ment</translation>
-        </message>
-        <message>
-            <source>Built on LibreOffice</source>
-            <translation>A LibreOffice-ra épül</translation>
         </message>
     </context>
 </TS>

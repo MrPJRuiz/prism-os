@@ -34,3 +34,9 @@ override_dh_auto_install:
 override_dh_installsystemd:
 	dh_installsystemd --name=wildos-office-split --no-start
 	dh_installsystemd --name=wildos-office-slides --no-start
+	dh_installsystemd --name=wildos-office-language@ --no-start --no-enable
+	dh_installsystemd -pwildos-office --name=wildos-office-language wildos-office-language.timer wildos-office-language.path wildos-office-language.socket
+
+# The languages' user units go by a name of their own.
+override_dh_installsystemduser:
+	dh_installsystemduser --name=wildos-office-language

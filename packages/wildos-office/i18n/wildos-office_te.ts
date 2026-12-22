@@ -237,6 +237,14 @@
             <source>Each one opens as a new presentation with example slides in it. Type over them; new slides you add follow the same design.</source>
             <translation>ప్రతిదీ ఉదాహరణ స్లైడ్‌లతో కొత్త ప్రెజెంటేషన్‌గా తెరుచుకుంటుంది. వాటిపై టైప్ చేయండి; మీరు జోడించే కొత్త స్లైడ్‌లు కూడా అదే డిజైన్‌ను అనుసరిస్తాయి.</translation>
         </message>
+        <message>
+            <source>The menus in your language haven't downloaded yet. Wild OS tries again when this PC is online.</source>
+            <translation>మీ భాషలోని మెనూలు ఇంకా డౌన్‌లోడ్ కాలేదు. ఈ PC ఆన్‌లైన్‌లో ఉన్నప్పుడు Wild OS మళ్లీ ప్రయత్నిస్తుంది.</translation>
+        </message>
+        <message>
+            <source>Downloading the menus in your language. They show the next time you open a document.</source>
+            <translation>మీ భాషలోని మెనూలు డౌన్‌లోడ్ అవుతున్నాయి. మీరు తదుపరిసారి పత్రాన్ని తెరిచినప్పుడు అవి కనిపిస్తాయి.</translation>
+        </message>
     </context>
     <context>
         <name>Office</name>
@@ -865,10 +873,6 @@
         <message>
             <source>Opens and saves Word files</source>
             <translation>Word ఫైళ్లను తెరుస్తుంది మరియు సేవ్ చేస్తుంది</translation>
-        </message>
-        <message>
-            <source>Built on LibreOffice</source>
-            <translation>LibreOfficeపై నిర్మించబడింది</translation>
         </message>
     </context>
 </TS>

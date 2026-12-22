@@ -237,6 +237,14 @@
             <source>Each one opens as a new presentation with example slides in it. Type over them; new slides you add follow the same design.</source>
             <translation>각 템플릿은 예제 슬라이드가 들어 있는 새 프레젠테이션으로 열립니다. 그 위에 입력하세요. 새로 추가하는 슬라이드도 같은 디자인을 따릅니다.</translation>
         </message>
+        <message>
+            <source>The menus in your language haven't downloaded yet. Wild OS tries again when this PC is online.</source>
+            <translation>사용 중인 언어의 메뉴가 아직 다운로드되지 않았습니다. 이 PC가 온라인 상태가 되면 Wild OS가 다시 시도합니다.</translation>
+        </message>
+        <message>
+            <source>Downloading the menus in your language. They show the next time you open a document.</source>
+            <translation>사용 중인 언어의 메뉴를 다운로드하고 있습니다. 다음에 문서를 열 때 표시됩니다.</translation>
+        </message>
     </context>
     <context>
         <name>Office</name>
@@ -865,10 +873,6 @@
         <message>
             <source>Opens and saves Word files</source>
             <translation>Word 파일을 열고 저장합니다</translation>
-        </message>
-        <message>
-            <source>Built on LibreOffice</source>
-            <translation>LibreOffice 기반</translation>
         </message>
     </context>
 </TS>

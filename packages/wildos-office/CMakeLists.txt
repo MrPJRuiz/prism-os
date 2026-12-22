@@ -45,6 +45,10 @@ install(DIRECTORY templates/write templates/tables templates/slides templates/de
     DESTINATION ${OFFICE_DATA}/templates
     FILES_MATCHING PATTERN "*.ott" PATTERN "*.ots" PATTERN "*.otp" PATTERN "*.png")
 
+# LibreOffice's language packs, fetched for the languages people here use.
+install(PROGRAMS libexec/office-language DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/wildos)
+install(FILES data/languages.tsv DESTINATION ${OFFICE_DATA})
+
 set(LO ${CMAKE_INSTALL_PREFIX}/lib/libreoffice)
 
 # The bundled configuration layer: LibreOffice reads every .xcd in
@@ -145,17 +149,18 @@ install(FILES ${QM_FILES} DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos/translatio
 # The ribbons' tab and group names, File and Find a command come from the
 # same .ts files (context Ribbon) as gettext catalogues in LibreOffice's
 # own resource folders, where the .ui files' "wildosoffice" domain finds
-# them. LibreOffice names its folders pt-BR and zh-CN.
+# them. LibreOffice names its folders pt_BR and zh_CN, as the .ts files do,
+# and has Filipino under its older name, Tagalog.
 set(MO_FILES)
 foreach(ts ${TS_FILES})
     get_filename_component(name ${ts} NAME_WE)
     string(REPLACE "wildos-office_" "" lang ${name})
-    string(REPLACE "_" "-" lolang ${lang})
-    set(mo ${CMAKE_CURRENT_BINARY_DIR}/lo-mo/${lolang}/wildosoffice.mo)
+    string(REGEX REPLACE "^fil$" "tl" lang ${lang})
+    set(mo ${CMAKE_CURRENT_BINARY_DIR}/lo-mo/${lang}/wildosoffice.mo)
     add_custom_command(OUTPUT ${mo}
         COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/ts2mo.py ${ts} Ribbon ${mo}
         DEPENDS tools/ts2mo.py ${ts} VERBATIM)
     list(APPEND MO_FILES ${mo})
-    install(FILES ${mo} DESTINATION ${LO}/program/resource/${lolang}/LC_MESSAGES)
+    install(FILES ${mo} DESTINATION ${LO}/program/resource/${lang}/LC_MESSAGES)
 endforeach()
 add_custom_target(ribbon-translations ALL DEPENDS ${MO_FILES})

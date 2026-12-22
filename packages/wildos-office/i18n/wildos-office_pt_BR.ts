@@ -237,6 +237,14 @@
             <source>Each one opens as a new presentation with example slides in it. Type over them; new slides you add follow the same design.</source>
             <translation>Cada um abre como uma nova apresentação com slides de exemplo. Digite por cima; os novos slides que você adicionar seguem o mesmo design.</translation>
         </message>
+        <message>
+            <source>The menus in your language haven't downloaded yet. Wild OS tries again when this PC is online.</source>
+            <translation>Os menus no seu idioma ainda não foram baixados. O Wild OS tentará de novo quando este PC estiver online.</translation>
+        </message>
+        <message>
+            <source>Downloading the menus in your language. They show the next time you open a document.</source>
+            <translation>Baixando os menus no seu idioma. Eles aparecem na próxima vez que você abrir um documento.</translation>
+        </message>
     </context>
     <context>
         <name>Office</name>
@@ -865,10 +873,6 @@
         <message>
             <source>Opens and saves Word files</source>
             <translation>Abre e salva arquivos do Word</translation>
-        </message>
-        <message>
-            <source>Built on LibreOffice</source>
-            <translation>Baseado no LibreOffice</translation>
         </message>
     </context>
 </TS>

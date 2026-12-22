@@ -237,6 +237,14 @@
             <source>Each one opens as a new presentation with example slides in it. Type over them; new slides you add follow the same design.</source>
             <translation>Сваки се отвара као нова презентација са примерима слајдова. Пишите преко њих; нови слајдови које додате имаће исти дизајн.</translation>
         </message>
+        <message>
+            <source>The menus in your language haven't downloaded yet. Wild OS tries again when this PC is online.</source>
+            <translation>Менији на вашем језику још нису преузети. Wild OS ће покушати поново када овај рачунар буде на мрежи.</translation>
+        </message>
+        <message>
+            <source>Downloading the menus in your language. They show the next time you open a document.</source>
+            <translation>Преузимају се менији на вашем језику. Приказаће се када следећи пут отворите документ.</translation>
+        </message>
     </context>
     <context>
         <name>Office</name>
@@ -865,10 +873,6 @@
         <message>
             <source>Opens and saves Word files</source>
             <translation>Отвара и чува Word датотеке</translation>
-        </message>
-        <message>
-            <source>Built on LibreOffice</source>
-            <translation>Изграђено на LibreOffice-у</translation>
         </message>
     </context>
 </TS>

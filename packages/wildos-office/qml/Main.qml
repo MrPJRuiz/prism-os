@@ -272,6 +272,31 @@ UI.AppWindow {
                         Layout.fillHeight: true
                     }
 
+                    // LibreOffice's own menus come as a download per language.
+                    Rectangle {
+                        Layout.fillWidth: true
+                        visible: Office.languagePack.length > 0
+                        implicitHeight: languageNote.implicitHeight + 24
+                        radius: 10
+                        color: UI.Style.surfaceRest
+                        border.width: 1
+                        border.color: UI.Style.borderSubtle
+
+                        UI.Label {
+                            id: languageNote
+                            x: 12
+                            y: 12
+                            width: parent.width - 24
+                            text: Office.languagePack === "waiting"
+                                ? qsTr("The menus in your language haven't downloaded yet. Wild OS tries again when this PC is online.")
+                                : qsTr("Downloading the menus in your language. They show the next time you open a document.")
+                            size: 12
+                            color: UI.Style.inkMuted
+                            wrapMode: Text.WordWrap
+                            lineHeight: 1.3
+                        }
+                    }
+
                     Rectangle {
                         Layout.fillWidth: true
                         implicitHeight: note.implicitHeight + 24

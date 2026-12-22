@@ -237,6 +237,14 @@
             <source>Each one opens as a new presentation with example slides in it. Type over them; new slides you add follow the same design.</source>
             <translation>Elk sjabloon opent als een nieuwe presentatie met voorbeelddia's erin. Typ erover; nieuwe dia's die je toevoegt, krijgen hetzelfde ontwerp.</translation>
         </message>
+        <message>
+            <source>The menus in your language haven't downloaded yet. Wild OS tries again when this PC is online.</source>
+            <translation>De menu's in je taal zijn nog niet gedownload. Wild OS probeert het opnieuw wanneer deze pc online is.</translation>
+        </message>
+        <message>
+            <source>Downloading the menus in your language. They show the next time you open a document.</source>
+            <translation>De menu's in je taal worden gedownload. Ze verschijnen de volgende keer dat je een document opent.</translation>
+        </message>
     </context>
     <context>
         <name>Office</name>
@@ -334,7 +342,7 @@
         </message>
         <message>
             <source>Letter</source>
-            <translation>Letter</translation>
+            <translation>Brief</translation>
         </message>
         <message>
             <source>A formal letter with your address, the date and a reference line.</source>
@@ -865,10 +873,6 @@
         <message>
             <source>Opens and saves Word files</source>
             <translation>Opent en slaat Word-bestanden op</translation>
-        </message>
-        <message>
-            <source>Built on LibreOffice</source>
-            <translation>Gebouwd op LibreOffice</translation>
         </message>
     </context>
 </TS>

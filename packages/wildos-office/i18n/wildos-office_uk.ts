@@ -237,6 +237,14 @@
             <source>Each one opens as a new presentation with example slides in it. Type over them; new slides you add follow the same design.</source>
             <translation>Кожен відкривається як нова презентація із прикладами слайдів. Введіть поверх них свій текст; нові слайди, які ви додасте, матимуть той самий дизайн.</translation>
         </message>
+        <message>
+            <source>The menus in your language haven't downloaded yet. Wild OS tries again when this PC is online.</source>
+            <translation>Меню вашою мовою ще не завантажено. Wild OS спробує ще раз, коли цей комп'ютер буде в мережі.</translation>
+        </message>
+        <message>
+            <source>Downloading the menus in your language. They show the next time you open a document.</source>
+            <translation>Завантажуються меню вашою мовою. Вони з'являться, коли ви наступного разу відкриєте документ.</translation>
+        </message>
     </context>
     <context>
         <name>Office</name>
@@ -865,10 +873,6 @@
         <message>
             <source>Opens and saves Word files</source>
             <translation>Відкриває й зберігає файли Word</translation>
-        </message>
-        <message>
-            <source>Built on LibreOffice</source>
-            <translation>Створено на основі LibreOffice</translation>
         </message>
     </context>
 </TS>

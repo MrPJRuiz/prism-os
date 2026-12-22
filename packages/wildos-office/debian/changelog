@@ -1,3 +1,20 @@
+wildos-office (0.1.26) trixie; urgency=medium
+
+  * Write, Tables and Slides are in your language all the way through, not
+    just the ribbon: menus, dialogs, styles, function names, spelling,
+    hyphenation and synonyms. Wild OS downloads what your display language
+    needs by itself, with no password to type, when you choose the language,
+    at first start and on PCs already set to one. Until it is there, or
+    while the PC is offline, the start screen says so.
+  * New documents, spreadsheets and presentations start in your language
+    instead of always in British English, so spelling is checked in it, and
+    a new spreadsheet's first sheet is named in it too.
+  * The ribbon is in Brazilian Portuguese, Simplified or Traditional Chinese
+    or Filipino when that is your language. It was in European Portuguese or
+    English.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 12:30:00 +0000
+
 wildos-office (0.1.25) trixie; urgency=medium
 
   * Language on Write's and Slides' Review tab, Contents on Write's

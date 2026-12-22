@@ -237,6 +237,14 @@
             <source>Each one opens as a new presentation with example slides in it. Type over them; new slides you add follow the same design.</source>
             <translation>Καθένα ανοίγει ως νέα παρουσίαση με δείγματα διαφανειών. Πληκτρολογήστε πάνω τους. Οι νέες διαφάνειες που προσθέτετε ακολουθούν την ίδια σχεδίαση.</translation>
         </message>
+        <message>
+            <source>The menus in your language haven't downloaded yet. Wild OS tries again when this PC is online.</source>
+            <translation>Τα μενού στη γλώσσα σας δεν έχουν ληφθεί ακόμη. Το Wild OS θα προσπαθήσει ξανά όταν αυτός ο υπολογιστής είναι συνδεδεμένος.</translation>
+        </message>
+        <message>
+            <source>Downloading the menus in your language. They show the next time you open a document.</source>
+            <translation>Γίνεται λήψη των μενού στη γλώσσα σας. Θα εμφανιστούν την επόμενη φορά που θα ανοίξετε ένα έγγραφο.</translation>
+        </message>
     </context>
     <context>
         <name>Office</name>
@@ -865,10 +873,6 @@
         <message>
             <source>Opens and saves Word files</source>
             <translation>Ανοίγει και αποθηκεύει αρχεία Word</translation>
-        </message>
-        <message>
-            <source>Built on LibreOffice</source>
-            <translation>Βασίζεται στο LibreOffice</translation>
         </message>
     </context>
 </TS>

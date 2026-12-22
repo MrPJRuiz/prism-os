@@ -237,6 +237,14 @@
             <source>Each one opens as a new presentation with example slides in it. Type over them; new slides you add follow the same design.</source>
             <translation>每個範本都會以含範例投影片的新簡報開啟。直接輸入覆寫即可；您新增的投影片也會套用相同的設計。</translation>
         </message>
+        <message>
+            <source>The menus in your language haven't downloaded yet. Wild OS tries again when this PC is online.</source>
+            <translation>您所用語言的功能表尚未下載。這部電腦連線後，Wild OS 會再試一次。</translation>
+        </message>
+        <message>
+            <source>Downloading the menus in your language. They show the next time you open a document.</source>
+            <translation>正在下載您所用語言的功能表。下次開啟文件時就會顯示。</translation>
+        </message>
     </context>
     <context>
         <name>Office</name>
@@ -865,10 +873,6 @@
         <message>
             <source>Opens and saves Word files</source>
             <translation>開啟並儲存 Word 檔案</translation>
-        </message>
-        <message>
-            <source>Built on LibreOffice</source>
-            <translation>以 LibreOffice 為基礎建置</translation>
         </message>
     </context>
 </TS>

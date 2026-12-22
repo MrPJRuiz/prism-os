@@ -237,6 +237,14 @@
             <source>Each one opens as a new presentation with example slides in it. Type over them; new slides you add follow the same design.</source>
             <translation>Každá sa otvorí ako nová prezentácia s ukážkovými snímkami. Prepíšte ich; nové snímky, ktoré pridáte, budú mať rovnaký vzhľad.</translation>
         </message>
+        <message>
+            <source>The menus in your language haven't downloaded yet. Wild OS tries again when this PC is online.</source>
+            <translation>Ponuky vo vašom jazyku sa ešte nestiahli. Wild OS to skúsi znova, keď bude tento počítač online.</translation>
+        </message>
+        <message>
+            <source>Downloading the menus in your language. They show the next time you open a document.</source>
+            <translation>Sťahujú sa ponuky vo vašom jazyku. Zobrazia sa pri ďalšom otvorení dokumentu.</translation>
+        </message>
     </context>
     <context>
         <name>Office</name>
@@ -865,10 +873,6 @@
         <message>
             <source>Opens and saves Word files</source>
             <translation>Otvára a ukladá súbory Word</translation>
-        </message>
-        <message>
-            <source>Built on LibreOffice</source>
-            <translation>Postavené na LibreOffice</translation>
         </message>
     </context>
 </TS>

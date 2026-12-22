@@ -1,0 +1,182 @@
+#!/bin/sh
+# Gets the language packs and dictionaries Write, Tables and Slides need for
+# the display languages people on this PC use, the way Wild OS gets drivers.
+# Wild OS ships English only: LibreOffice's translations are a package per
+# language, so without this the ribbon is translated and everything behind it
+# (dialogs, menus, style and function names) stays in English.
+#
+# Runs as root from wildos-office-language.service: shortly after start-up,
+# every quarter of an hour, when the system's language changes, and when
+# someone's own changes or they open Write, Tables or Slides without their
+# language there (wildos-office-language.socket). It takes no input: what it
+# installs comes from languages.tsv only.
+#
+# What a language gets is written to $STATE once it is in, so nothing is
+# fetched twice and a pack someone removes stays removed. $RUN holds what
+# is still on its way, for the start screen: "getting" or "waiting" (offline,
+# or the download failed) in a file per language.
+#
+# Everything is logged to /var/log/wildos/office-language.log.
+
+set -u
+export DEBIAN_FRONTEND=noninteractive
+TABLE=${WILDOS_OFFICE_LANGUAGES:-/usr/share/wildos-office/languages.tsv}
+STATE=/var/lib/wildos/office-language
+RUN=/run/wildos-office-language
+LOG=/var/log/wildos/office-language.log
+APT="apt-get -y -q --no-install-recommends --no-remove -o DPkg::Lock::Timeout=1800 -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold"
+
+log() { echo "$(date '+%F %T') $*" >> "$LOG"; }
+
+installed() {
+    [ "$(dpkg-query -W -f='${db:Status-Status}' "$1" 2>/dev/null)" = installed ]
+}
+
+# The value of KEY in [GROUP] of a KConfig file on standard input.
+setting() {
+    GROUP=$1 KEY=$2 awk '
+        /^\[/ { inside = ($0 == "[" ENVIRON["GROUP"] "]"); next }
+        inside && index($0, ENVIRON["KEY"] "=") == 1 { print substr($0, length(ENVIRON["KEY"]) + 2); exit }'
+}
+
+system_language() {
+    sed -n 's/^LANG=//p' /etc/default/locale 2>/dev/null | tr -d '"' | head -n 1
+}
+
+# Each person's display language: what they chose in Settings, or else the
+# system's. Their settings are read as them, never as root, and only the
+# table decides what they can lead to. Before anyone has an account it is
+# the language the installer or first-run setup was given.
+languages() {
+    getent passwd | {
+        anyone=
+        while IFS=: read -r name _ uid _ _ home _; do
+            [ "$uid" -ge 1000 ] && [ "$uid" -lt 60000 ] && [ -d "$home" ] || continue
+            anyone=1
+            chosen=$(timeout 10 runuser -u "$name" -- head -c 65536 "$home/.config/plasma-localerc" 2>/dev/null < /dev/null | tr -d '\000')
+            language=$(printf '%s\n' "$chosen" | setting Translations LANGUAGE)
+            [ -n "$language" ] || language=$(printf '%s\n' "$chosen" | setting Formats LANG)
+            [ -n "$language" ] || language=$(system_language)
+            printf '%s\n' "$language"
+        done
+        [ -n "$anyone" ] || system_language
+    } | sed 's/[:.@].*//' | sort -u
+}
+
+# The table's row for a language: its own country's, or the language's.
+row() {
+    CODE=$1 awk -F '\t' '
+        BEGIN { code = ENVIRON["CODE"]; bare = code; sub(/_.*/, "", bare) }
+        $1 == code { found = $0; exit }
+        $1 == bare { fallback = $0 }
+        END { if (found == "") found = fallback; if (found != "") print found }' "$TABLE"
+}
+
+# LibreOffice takes its language from a locale, which has to exist. With
+# another country's formats the display language's own was never made.
+make_locale() {
+    want=${1%.UTF-8}
+    locale -a 2>/dev/null | grep -qix "$want\.utf-\{0,1\}8" && return 0
+    [ -x /usr/libexec/wildos/settings-locale ] || return 0
+    /usr/libexec/wildos/settings-locale "$1" >> "$LOG" 2>&1 || log "$1: could not be made"
+}
+
+# Shutting down or restarting stops this service. A download can end there and
+# then, but packages being set up have to finish: cut short, they block every
+# later update. The shell only acts on the signal once a command it waits
+# for in the foreground is done, so what may stop runs in the background.
+stopping=
+child=
+trap 'stopping=1; [ -z "$child" ] || kill "$child" 2>/dev/null' TERM
+stop_if_asked() {
+    [ -z "$stopping" ] && return 0
+    log "stopped, as the PC is shutting down; carrying on next time"
+    exit 0
+}
+interruptible() {
+    stop_if_asked
+    "$@" >> "$LOG" 2>&1 &
+    child=$!
+    wait "$child"
+    result=$?
+    child=
+    stop_if_asked
+    return $result
+}
+
+updated=
+update() {
+    [ -z "$updated" ] || return 0
+    updated=1
+    interruptible apt-get -q -o DPkg::Lock::Timeout=1800 update || true
+}
+
+install_packages() {
+    # shellcheck disable=SC2086
+    interruptible $APT --download-only install "$@" || return 1
+    # shellcheck disable=SC2086
+    $APT install "$@" >> "$LOG" 2>&1
+    status=$?
+    stop_if_asked
+    return $status
+}
+
+# Everything together, or package by package when that fails, so a
+# dictionary that clashes with one already here doesn't hold up the menus.
+# Fails when something could be installed but didn't arrive.
+get() {
+    missing=
+    for package in "$@"; do
+        installed "$package" || missing="$missing $package"
+    done
+    [ -n "$missing" ] || return 0
+    update
+    # shellcheck disable=SC2086
+    install_packages $missing && return 0
+    failed=0
+    for package in $missing; do
+        install_packages "$package" && continue
+        if [ "$package" = "$1" ] || $APT -s install "$package" > /dev/null 2>&1; then
+            failed=1
+        else
+            log "$package: can't be installed beside what is here, left out"
+        fi
+    done
+    return $failed
+}
+
+language() {
+    code=$1
+    row=$(row "$code")
+    [ -n "$row" ] || return 0
+    [ "$(cat "$STATE/$code" 2>/dev/null)" = "$row" ] && return 0
+    locale=$(printf '%s\n' "$row" | cut -f 2)
+    packages=$(printf '%s\n' "$row" | cut -f 4)
+    echo getting > "$RUN/$code"
+    log "$code: $packages"
+    make_locale "$locale"
+    # shellcheck disable=SC2086
+    if get $packages; then
+        printf '%s\n' "$row" > "$STATE/$code"
+        unlink "$RUN/$code"
+        log "$code: done"
+    else
+        echo waiting > "$RUN/$code"
+        log "$code: not downloaded, trying again later"
+    fi
+}
+
+# Not in the live session from the USB stick: nothing installed there is
+# kept.
+awk '$2 == "/" { root = $3 " " $4 } END { exit !(root ~ /^(btrfs|ext4|xfs) rw(,|$)/) }' "${WILDOS_MOUNTS:-/proc/self/mounts}" || exit 0
+[ -r "$TABLE" ] || exit 0
+umask 022
+mkdir -p "$STATE" "$RUN" "$(dirname "$LOG")"
+exec 9> "$RUN/lock"
+flock 9
+export WILDOS_RESTORE_LABEL="Before adding a language to Write, Tables and Slides"
+for code in $(languages); do
+    case $code in '' | *[!A-Za-z_]*) continue ;; esac
+    language "$code"
+done
+exit 0

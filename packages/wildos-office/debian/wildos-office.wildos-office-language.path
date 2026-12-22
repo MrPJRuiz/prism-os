@@ -1,0 +1,13 @@
+[Unit]
+Description=Get Write, Tables and Slides in the system's language when it changes
+Documentation=file:///usr/libexec/wildos/office-language
+ConditionKernelCommandLine=!wildos.mode=recovery
+ConditionKernelCommandLine=!wildos.snapshot
+# Not in the live session from the USB stick, where nothing is kept.
+ConditionPathExists=!/run/initramfs/live
+
+[Path]
+PathChanged=/etc/default/locale
+
+[Install]
+WantedBy=paths.target

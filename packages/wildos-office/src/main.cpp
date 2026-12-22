@@ -99,6 +99,11 @@ int main(int argc, char *argv[])
     bool blank = false;
     std::vector<std::string> files;
     for (int i = 1; i < argc; ++i) {
+        if (std::strcmp(argv[i], "--get-language") == 0) {
+            // From wildos-office-language.path, when the display language
+            // chosen in Settings changes.
+            return LanguagePack::ask() ? 0 : 1;
+        }
         if (std::strcmp(argv[i], "--tables") == 0) {
             which = Office::Tables;
         } else if (std::strcmp(argv[i], "--slides") == 0) {

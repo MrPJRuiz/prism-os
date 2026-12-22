@@ -1,0 +1,88 @@
+# language	locale	LibreOffice's name	packages (tools/gen-languages.py)
+af	af_ZA.UTF-8	af	libreoffice-l10n-af hunspell-af hyphen-af
+am	am_ET	am	libreoffice-l10n-am
+ar	ar_EG.UTF-8	ar	libreoffice-l10n-ar hunspell-ar mythes-ar
+as	as_IN	as	libreoffice-l10n-as hyphen-as
+be	be_BY.UTF-8	be	libreoffice-l10n-be hunspell-be hyphen-be
+bg	bg_BG.UTF-8	bg	libreoffice-l10n-bg hunspell-bg hyphen-bg mythes-bg
+bn	bn_BD	bn	libreoffice-l10n-bn hunspell-bn hyphen-bn
+br	br_FR.UTF-8	br	libreoffice-l10n-br hunspell-br
+bs	bs_BA.UTF-8	bs	libreoffice-l10n-bs hunspell-bs
+ca	ca_ES.UTF-8	ca	libreoffice-l10n-ca hunspell-ca hyphen-ca mythes-ca
+cs	cs_CZ.UTF-8	cs	libreoffice-l10n-cs hunspell-cs hyphen-cs mythes-cs
+cy	cy_GB.UTF-8	cy	libreoffice-l10n-cy
+da	da_DK.UTF-8	da	libreoffice-l10n-da hunspell-da hyphen-da mythes-da
+de	de_DE.UTF-8	de	libreoffice-l10n-de hunspell-de-de hyphen-de mythes-de
+de_AT	de_AT.UTF-8	de	libreoffice-l10n-de hunspell-de-at hyphen-de mythes-de
+de_CH	de_CH.UTF-8	de	libreoffice-l10n-de hunspell-de-ch hyphen-de mythes-de-ch
+dz	dz_BT	dz	libreoffice-l10n-dz hunspell-dz
+el	el_GR.UTF-8	el	libreoffice-l10n-el hunspell-el hyphen-el
+en_AU	en_AU.UTF-8	en-GB	libreoffice-l10n-en-gb hunspell-en-au mythes-en-au
+en_CA	en_CA.UTF-8	en-GB	libreoffice-l10n-en-gb hunspell-en-ca
+en_NZ	en_NZ.UTF-8	en-GB	libreoffice-l10n-en-gb
+en_ZA	en_ZA.UTF-8	en-ZA	libreoffice-l10n-en-za hunspell-en-za
+es	es_ES.UTF-8	es	libreoffice-l10n-es hunspell-es hyphen-es mythes-es
+et	et_EE.UTF-8	et	libreoffice-l10n-et myspell-et
+eu	eu_ES.UTF-8	eu	libreoffice-l10n-eu hunspell-eu
+fa	fa_IR	fa	libreoffice-l10n-fa myspell-fa
+fi	fi_FI.UTF-8	fi	libreoffice-l10n-fi
+fil	tl_PH.UTF-8	tl	libreoffice-l10n-tl myspell-tl
+fr	fr_FR.UTF-8	fr	libreoffice-l10n-fr hunspell-fr-classical hyphen-fr mythes-fr
+ga	ga_IE.UTF-8	ga	libreoffice-l10n-ga myspell-ga
+gd	gd_GB.UTF-8	gd	libreoffice-l10n-gd hunspell-gd
+gl	gl_ES.UTF-8	gl	libreoffice-l10n-gl hunspell-gl hyphen-gl mythes-gl
+gu	gu_IN	gu	libreoffice-l10n-gu hunspell-gu hyphen-gu
+he	he_IL.UTF-8	he	libreoffice-l10n-he hunspell-he
+hi	hi_IN	hi	libreoffice-l10n-hi hunspell-hi hyphen-hi
+hr	hr_HR.UTF-8	hr	libreoffice-l10n-hr hunspell-hr hyphen-hr
+hu	hu_HU.UTF-8	hu	libreoffice-l10n-hu hunspell-hu hyphen-hu mythes-hu
+hy	hy_AM	hy	libreoffice-l10n-hy myspell-hy
+id	id_ID.UTF-8	id	libreoffice-l10n-id hunspell-id hyphen-id mythes-id
+is	is_IS.UTF-8	is	libreoffice-l10n-is hunspell-is hyphen-is mythes-is
+it	it_IT.UTF-8	it	libreoffice-l10n-it hunspell-it hyphen-it mythes-it
+ja	ja_JP.UTF-8	ja	libreoffice-l10n-ja
+ka	ka_GE.UTF-8	ka	libreoffice-l10n-ka
+kk	kk_KZ.UTF-8	kk	libreoffice-l10n-kk hunspell-kk
+km	km_KH	km	libreoffice-l10n-km
+kn	kn_IN	kn	libreoffice-l10n-kn hyphen-kn
+ko	ko_KR.UTF-8	ko	libreoffice-l10n-ko hunspell-ko
+lt	lt_LT.UTF-8	lt	libreoffice-l10n-lt hunspell-lt hyphen-lt
+lv	lv_LV.UTF-8	lv	libreoffice-l10n-lv hunspell-lv hyphen-lv mythes-lv
+mk	mk_MK.UTF-8	mk	libreoffice-l10n-mk
+ml	ml_IN	ml	libreoffice-l10n-ml hunspell-ml hyphen-ml
+mn	mn_MN	mn	libreoffice-l10n-mn hunspell-mn hyphen-mn
+mr	mr_IN	mr	libreoffice-l10n-mr hyphen-mr
+nb	nb_NO.UTF-8	nb	libreoffice-l10n-nb hunspell-no hyphen-no mythes-no
+ne	ne_NP	ne	libreoffice-l10n-ne hunspell-ne mythes-ne
+nl	nl_NL.UTF-8	nl	libreoffice-l10n-nl hunspell-nl hyphen-nl
+nn	nn_NO.UTF-8	nn	libreoffice-l10n-nn hunspell-no hyphen-no mythes-no
+oc	oc_FR.UTF-8	oc	libreoffice-l10n-oc hunspell-oc
+or	or_IN	or	libreoffice-l10n-or hyphen-or
+pa_IN	pa_IN	pa-IN	libreoffice-l10n-pa-in hyphen-pa
+pl	pl_PL.UTF-8	pl	libreoffice-l10n-pl hunspell-pl hyphen-pl mythes-pl
+pt	pt_PT.UTF-8	pt	libreoffice-l10n-pt hunspell-pt-pt hyphen-pt-pt mythes-pt-pt
+pt_BR	pt_BR.UTF-8	pt-BR	libreoffice-l10n-pt-br hunspell-pt-br hyphen-pt-br mythes-pt-br
+ro	ro_RO.UTF-8	ro	libreoffice-l10n-ro hunspell-ro hyphen-ro mythes-ro
+ru	ru_RU.UTF-8	ru	libreoffice-l10n-ru hunspell-ru hyphen-ru mythes-ru
+rw	rw_RW	rw	libreoffice-l10n-rw
+si	si_LK	si	libreoffice-l10n-si hunspell-si
+sk	sk_SK.UTF-8	sk	libreoffice-l10n-sk hunspell-sk hyphen-sk mythes-sk
+sl	sl_SI.UTF-8	sl	libreoffice-l10n-sl hunspell-sl hyphen-sl mythes-sl
+sr	sr_RS	sr	libreoffice-l10n-sr hunspell-sr hyphen-sr
+sv	sv_SE.UTF-8	sv	libreoffice-l10n-sv hunspell-sv hyphen-sv mythes-sv
+ta	ta_IN	ta	libreoffice-l10n-ta hyphen-ta
+te	te_IN	te	libreoffice-l10n-te hunspell-te hyphen-te
+tg	tg_TJ.UTF-8	tg	libreoffice-l10n-tg
+th	th_TH.UTF-8	th	libreoffice-l10n-th hunspell-th hyphen-th mythes-th
+tl	tl_PH.UTF-8	tl	libreoffice-l10n-tl myspell-tl
+tr	tr_TR.UTF-8	tr	libreoffice-l10n-tr hunspell-tr
+ug	ug_CN	ug	libreoffice-l10n-ug
+uk	uk_UA.UTF-8	uk	libreoffice-l10n-uk hunspell-uk hyphen-uk mythes-uk
+uz	uz_UZ.UTF-8	uz	libreoffice-l10n-uz hunspell-uz
+vi	vi_VN	vi	libreoffice-l10n-vi hunspell-vi
+xh	xh_ZA.UTF-8	xh	libreoffice-l10n-xh
+zh_CN	zh_CN.UTF-8	zh-CN	libreoffice-l10n-zh-cn
+zh_HK	zh_HK.UTF-8	zh-TW	libreoffice-l10n-zh-tw
+zh_SG	zh_SG.UTF-8	zh-CN	libreoffice-l10n-zh-cn
+zh_TW	zh_TW.UTF-8	zh-TW	libreoffice-l10n-zh-tw
+zu	zu_ZA.UTF-8	zu	libreoffice-l10n-zu hyphen-zu

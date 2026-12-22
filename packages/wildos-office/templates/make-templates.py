@@ -17,10 +17,12 @@ The results are committed, so package builds never need LibreOffice.
 """
 
 import os
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import zipfile
 from xml.sax.saxutils import escape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -1926,8 +1928,27 @@ def main():
         with open(src, "w", encoding="utf-8") as f:
             f.write(make())
         convert(src, filt, dest, profile)
+        forget_language(os.path.join(dest, f"{name}.{filt}"))
         print(f"default/{name}.{filt}")
     finish(work)
+
+
+def forget_language(path):
+    """Takes the languages out of a blank document, and the first sheet's
+    name. LibreOffice then gives new documents its own defaults, in the
+    person's language, where the template's would win and have everyone's
+    spelling checked as British English."""
+    with zipfile.ZipFile(path) as z:
+        parts = [(info, z.read(info)) for info in z.infolist()]
+    with zipfile.ZipFile(path, "w") as z:
+        for info, data in parts:
+            if info.filename == "styles.xml":
+                data = re.sub(rb' (fo:(language|country)|style:(language|country)-(asian|complex))="[A-Za-z]*"', b"", data)
+            elif info.filename == "content.xml":
+                data = data.replace(b' table:name="Sheet1"', b"")
+            elif info.filename == "meta.xml":
+                data = re.sub(rb"<dc:language>[^<]*</dc:language>", b"", data)
+            z.writestr(info, data)
 
 
 def finish(work):

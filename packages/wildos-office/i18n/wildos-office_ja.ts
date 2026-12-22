@@ -237,6 +237,14 @@
             <source>Each one opens as a new presentation with example slides in it. Type over them; new slides you add follow the same design.</source>
             <translation>どれも、サンプルのスライドが入った新しいプレゼンテーションとして開きます。上書き入力してください。追加した新しいスライドも同じデザインになります。</translation>
         </message>
+        <message>
+            <source>The menus in your language haven't downloaded yet. Wild OS tries again when this PC is online.</source>
+            <translation>お使いの言語のメニューはまだダウンロードされていません。この PC がオンラインになると、Wild OS がもう一度試します。</translation>
+        </message>
+        <message>
+            <source>Downloading the menus in your language. They show the next time you open a document.</source>
+            <translation>お使いの言語のメニューをダウンロードしています。次にドキュメントを開いたときに表示されます。</translation>
+        </message>
     </context>
     <context>
         <name>Office</name>
@@ -865,10 +873,6 @@
         <message>
             <source>Opens and saves Word files</source>
             <translation>Word ファイルを開いて保存できます</translation>
-        </message>
-        <message>
-            <source>Built on LibreOffice</source>
-            <translation>LibreOffice をベースに構築</translation>
         </message>
     </context>
 </TS>
