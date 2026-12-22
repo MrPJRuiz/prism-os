@@ -404,7 +404,7 @@ void FileOps::putShortcuts(const QList<NewShortcut> &list)
         }
         m_writing.insert(url);
         const WebLinks::Link link{item.target.url, name};
-        const bool web = item.target.copyOf.isEmpty() && item.target.argv.isEmpty() && WebLinks::isWeb(link.url);
+        const bool web = !item.target.fromFile && item.target.copyOf.isEmpty() && item.target.argv.isEmpty() && WebLinks::isWeb(link.url);
         const QByteArray data = Shortcuts::entry(item.target, name);
         auto job = KIO::storedPut(data, url, item.target.trusted ? 0755 : -1, KIO::HideProgressInfo);
         connect(job, &KJob::result, this, [this, job, url, link, web, made, finish] {

@@ -6,6 +6,10 @@ wildos-files (0.1.76) trixie; urgency=medium
   * The line keeps up while the list scrolls under a held pin, the list
     scrolls no further than the pins, and the line for a folder dropped
     below an open pin shows under the last of its folders.
+  * A shortcut to a web page gets the site's own large icon instead of a
+    tiny 16 px one, and a site that only has a small icon gets it drawn on
+    a page. The icon is only ever fetched for a link you drop, paste or
+    type, never for an address found in a .url or .desktop file (#299).
 
  -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 16:00:00 +0000
 

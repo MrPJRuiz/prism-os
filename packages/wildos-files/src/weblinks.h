@@ -1,6 +1,7 @@
 #pragma once
 
-#include <KIO/FavIconRequestJob>
+#include "siteicon.h"
+
 #include <QByteArray>
 #include <QDir>
 #include <QFile>
@@ -244,18 +245,21 @@ inline QByteArray desktopEntry(const Link &link, const QString &icon = QStringLi
 // The site's own icon, fetched once the shortcut is there. It is kept with
 // Wild OS's data, not in the cache, so clearing the cache does not blank the
 // shortcut, and a shortcut the user has changed since is left alone.
+//
+// Only for an address the person has just dropped, pasted or typed. Nothing
+// may call this for one found in a .url or .desktop file, or a file someone
+// else put there could make this PC visit an address of their choosing.
 inline void fetchIcon(const Link &link, const QString &file)
 {
-    auto *job = new KIO::FavIconRequestJob(link.url);
-    QObject::connect(job, &KJob::result, job, [job, link, file] {
-        if (job->error() || job->iconFile().isEmpty()) {
+    new SiteIcon::Finder(link.url, [link, file](const QImage &icon) {
+        if (icon.isNull()) {
             return;
         }
         const QString dir = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/wildos/favicons");
         const QString kept = dir + QLatin1Char('/') + link.url.host() + QStringLiteral(".png");
         QDir().mkpath(dir);
-        QFile::remove(kept);
-        if (!QFile::copy(job->iconFile(), kept)) {
+        QSaveFile picture(kept);
+        if (!picture.open(QIODevice::WriteOnly) || !icon.save(&picture, "PNG") || !picture.commit()) {
             return;
         }
         QFile current(file);

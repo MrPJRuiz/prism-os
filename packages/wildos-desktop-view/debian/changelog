@@ -1,3 +1,12 @@
+wildos-desktop-view (0.1.40) trixie; urgency=medium
+
+  * A shortcut to a web page gets the site's own large icon instead of a
+    tiny 16 px one, and a site that only has a small icon gets it drawn on
+    a page. The icon is only ever fetched for a link you drop, paste or
+    type, never for an address found in a .url or .desktop file (#299).
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 16:00:00 +0000
+
 wildos-desktop-view (0.1.39) trixie; urgency=medium
 
   * Create shortcut is in the desktop's right-click menu. The dialog starts

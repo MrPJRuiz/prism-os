@@ -69,6 +69,7 @@ qt_add_qml_module(wildos-files
         src/protectionops.cpp
         src/safeboxplan.cpp src/safeboxplan.h
         src/tabdrag.cpp src/tabdrag.h
+        src/siteicon.h
         src/searchquery.cpp src/searchquery.h
         src/searchengine.cpp src/searchengine.h
 )
@@ -114,7 +115,7 @@ if(WILDOS_FILES_TESTS)
     add_test(NAME sharer COMMAND sharer-test)
     # On Files' own code, everything but its main(). The sidebar's needs an
     # installed wildos-ui.
-    foreach(name sidebar)
+    foreach(name sidebar siteicon)
         qt_add_executable(${name}-test tests/${name}_test.cpp)
         target_sources(${name}-test PRIVATE $<FILTER:$<TARGET_OBJECTS:wildos-files>,EXCLUDE,/main\\.cpp\\.>)
         target_include_directories(${name}-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)

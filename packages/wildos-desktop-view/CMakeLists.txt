@@ -37,6 +37,7 @@ qt_add_qml_module(wildosdesktop
         src/format.cpp src/format.h
         src/iteminfo.cpp src/iteminfo.h
         src/thumbnail.cpp src/thumbnail.h
+        src/siteicon.h
 )
 
 target_include_directories(wildosdesktop PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)

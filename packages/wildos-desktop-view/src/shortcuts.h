@@ -36,6 +36,9 @@ struct Target {
     bool terminal = false;
     // Marked as trusted, so opening it does not ask first.
     bool trusted = false;
+    // The address was read out of a .url file, which may be a stranger's:
+    // no icon is fetched from it.
+    bool fromFile = false;
 };
 
 // One argument as the desktop entry specification wants it on an Exec line,
@@ -249,6 +252,7 @@ inline Target forUrl(const QUrl &url)
         const QUrl page = WebLinks::internetShortcut(url.toLocalFile());
         if (!page.isEmpty()) {
             target.url = page;
+            target.fromFile = true;
         }
     }
     target.icon = WebLinks::isWeb(target.url) ? QStringLiteral("text-html") : KIO::iconNameForUrl(target.url);
