@@ -25,7 +25,7 @@ nav a{padding:8px 10px;display:block;color:#bdc6df;border-radius:8px}
 nav a:hover,nav a[aria-current]{background:#232d48;color:#97e5ff}
 small{font-size:.72rem;letter-spacing:.14em;font-weight:700;text-transform:uppercase;color:#89dfff}
 nav small{display:block;margin:0 10px 12px}
-.hero{background:linear-gradient(90deg,#12142afc,#161635dc 40%,#17143209 82%),url(https://sysvoid.com/updates/prism/preview/5f1e3001/desktop.webp) center/cover;border-radius:22px;padding:clamp(22px,4vw,46px);border:1px solid #424569}
+.hero{background:linear-gradient(90deg,#12142afc,#161635dc 40%,#17143209 82%),url(https://sysvoid.com/updates/prism/preview/8a35504d/day.webp) center/cover;border-radius:22px;padding:clamp(22px,4vw,46px);border:1px solid #424569}
 h1,h2,h3,strong{color:#f5f6ff}
 h1,h2,h3{line-height:1.18;letter-spacing:-.035em}
 h1{font-size:clamp(2.4rem,5vw,4rem);margin:12px 0 18px}
@@ -52,7 +52,7 @@ footer{padding:0 0 36px}
 main{display:block;padding:16px 0 30px}
 nav{position:static;display:flex;flex-wrap:wrap;gap:5px;margin-bottom:18px;max-height:none}
 nav small{display:none}nav a{background:#1b2032;font-size:.8rem;padding:5px 9px}
-.hero{background:linear-gradient(0deg,#12162afa 8%,#12162ac9 45%,transparent 83%),url(https://sysvoid.com/updates/prism/preview/5f1e3001/desktop.webp) 78% top/cover;padding-top:138px}
+.hero{background:linear-gradient(0deg,#12162afa 8%,#12162ac9 45%,transparent 83%),url(https://sysvoid.com/updates/prism/preview/8a35504d/day.webp) 78% top/cover;padding-top:138px}
 header a{font-size:.8rem}td{font-size:.91rem}
 }
 
@@ -99,13 +99,13 @@ figcaption,footer{color:#485a7b}
 <a href="#help">Troubleshooting</a>
 </nav>
 <article>
-<div class="hero"><small>sysVoid · Refraction RC5.2 · Build 1681</small><h1>Prism OS<br>user guide</h1><p>Find your way around the desktop, get your first game running and know where to look when something goes wrong.</p></div>
+<div class="hero"><small>sysVoid · Refraction RC5.3 · Build 1684</small><h1>Prism OS<br>user guide</h1><p>Find your way around the desktop, get your first game running and know where to look when something goes wrong.</p></div>
 <section id="install"><h2>Choose an ISO</h2>
-<p><a href="https://updates.sysvoid.com/#preview">Download RC5.2</a> for a 64-bit Intel or AMD PC. Both editions install the same Plasma 6.8.4 desktop without internet.</p>
-<ul><li><strong>Standard · 3.56 GB</strong> is the smaller download. Connect after installation to finish gaming setup.</li>
-<li><strong>Offline · 5.49 GB</strong> carries Steam, Steam Linux Runtime 4, GE-Proton, 32-bit libraries and an optional NVIDIA driver for supported cards. You still need a connection for Steam sign-in, games and updates.</li></ul>
-<aside><strong>Fresh installation required.</strong> Moving from RC5.1 or earlier? Back up your files and install from USB. RC5.2 uses new package names and a separate update archive. Switching channels on an older installation won’t upgrade it to RC5.2.</aside>
-<ol><li>Download the ISO, its SHA-256 checksum and the matching signature. Follow the <a href="https://github.com/MrPJRuiz/prism-os/blob/main/docs/prism-1681.md#verification">verification steps</a>.</li>
+<p><a href="https://updates.sysvoid.com/#preview">Download RC5.3</a> for a 64-bit Intel or AMD PC. Both editions install the same Plasma 6.8.4 desktop without internet.</p>
+<ul><li><strong>Standard · 3.57 GB</strong> is the smaller download. Connect after installation to finish gaming setup.</li>
+<li><strong>Offline · 5.50 GB</strong> carries Steam, Steam Linux Runtime 4, GE-Proton, 32-bit libraries and an optional NVIDIA driver for supported cards. You still need a connection for Steam sign-in, games and updates.</li></ul>
+<aside><strong>Fresh installation required.</strong> Moving from RC5.1 or earlier? Back up your files and install from USB. RC5.2 uses new package names and a separate update archive. Switching channels on an older installation won’t upgrade it to RC5.3.</aside>
+<ol><li>Download the ISO, its SHA-256 checksum and the matching signature. Follow the <a href="https://github.com/MrPJRuiz/prism-os/blob/main/docs/prism-1684.md#verification">verification steps</a>.</li>
 <li>Use Etcher to flash the ISO to an 8 GB or larger USB drive. Double-check the target. Flashing erases the USB drive.</li>
 <li>Boot the USB drive in UEFI mode. Choose Install Prism OS, review the license and choose your keyboard.</li>
 <li>Review the destination disk and encryption setting. <strong>Replace everything on this disk erases the selected disk.</strong> Check the summary before choosing Install.</li>
@@ -113,7 +113,7 @@ figcaption,footer{color:#485a7b}
 <figure><a href="https://sysvoid.com/updates/prism/preview/5f1e3001/installer.webp"><img src="https://sysvoid.com/updates/prism/preview/5f1e3001/installer.webp" width="1280" height="800" loading="lazy" style="height:auto" alt="Prism OS installer showing its license and installation steps"></a><figcaption>The installer shows each step before writing to disk.</figcaption></figure>
 </section>
 <section id="startup"><h2>Start-up manager</h2>
-<p><strong>RC5.3 development preview.</strong> Open <strong>Settings → System → Start-up disk</strong> to choose the default system and when the menu appears. The RC5.2 downloads predate these fixes.</p>
+<p><strong>RC5.3.</strong> Open <strong>Settings → System → Start-up disk</strong> to choose the default system and when the menu appears.</p>
 <ul>
 <li>Turn on <strong>Use the start-up manager</strong>. Choose <strong>At every start</strong> to see the menu after the First Light animation. Set the wait to 3, 5, 10, 15 or 30 seconds.</li>
 <li>Choose <strong>Only when I hold Space</strong> to skip the menu on ordinary starts. Hold Space from power-on until the chooser appears. Turning the manager off disables this shortcut.</li>
@@ -132,7 +132,8 @@ figcaption,footer{color:#485a7b}
 <figure><a href="https://sysvoid.com/updates/prism/preview/5f1e3001/start.webp"><img src="https://sysvoid.com/updates/prism/preview/5f1e3001/start.webp" width="1280" height="800" loading="lazy" style="height:auto" alt="Prism OS Start menu on Plasma 6.8.4"></a><figcaption>Press the Windows key to open Start. Type to search for apps and settings.</figcaption></figure>
 <p>The triangle on the taskbar opens <strong>Start</strong>. Type the name of an app to find it. Right-click a result to pin it to Start or the taskbar. The overlapping windows beside Start open <strong>Task View</strong>. Select a window there to bring it forward.</p>
 <p>Look beside the clock for network, sound, power and notification controls. Press <kbd>Win</kbd> + <kbd>I</kbd> to open Settings from anywhere.</p>
-<h3>Why does my wallpaper change?</h3>
+<h3 id="prism-idle">Why does my wallpaper change?</h3>
+<figure><a href="https://sysvoid.com/updates/prism/preview/8a35504d/Prism-Idle.jpg"><img src="https://sysvoid.com/updates/prism/preview/8a35504d/Prism-Idle.jpg" alt="The Prism couple at dawn, day, sunset and night" loading="lazy"></a><figcaption>Look for the kitten, resting fox, swallows and shooting star. <a href="https://sysvoid.com/updates/prism/preview/8a35504d/Prism-Idle-4K.zip">Download all four wallpapers</a>.</figcaption></figure>
 <p>In Personalization, choose <strong>Time of Day</strong> to change your wallpaper and accent together. Prism Idle cycles through four 4K scenes for dawn, day, sunset and night. It estimates sunrise and sunset from your time zone, without downloading weather data. Check your time zone if a scene changes too early. Automatic switches between day and night. For a fixed picture, select a scene for your desktop or lock screen.</p>
 <h3>How do I open Steam from the tray?</h3>
 <p>Click the Steam icon to open your Library. Right-click for the Store, Friends, Downloads, Settings or Exit Steam.</p>

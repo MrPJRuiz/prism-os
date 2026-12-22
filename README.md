@@ -6,25 +6,27 @@ Prism OS is a gaming-focused Debian distribution in development based on
 [Wild OS](https://github.com/wildorigins/wildos). The initial import uses
 [upstream revision 5d3dc4fd](https://github.com/wildorigins/wildos/commit/5d3dc4fd400b26529679329947eb461f53411baf).
 
-## Refraction RC5.3 development · build 1683
+## Refraction RC5.3 · build 1684
 
 First Light now runs before the graphical start-up manager. Choose the default system, timer and restore options in **Settings → System → Start-up disk**. This build also fixes password checks for automatic starts of another system and retries a missed Wayland console switch after sign-in.
 
 [Start-up manager guide](https://sysvoid.com/guide/prism-os/#startup) · [Development notes](https://updates.sysvoid.com/#whats-new) · [RC5.2.1 trial migration](migration/README.md)
 
-## Prism OS 1.0 Refraction RC5.2 developer preview
+## Download the release candidate
 
-[Explore the desktop](https://www.sysvoid.com/prism-os/) · [Download build 1681](https://updates.sysvoid.com/#preview) · [User guide](https://sysvoid.com/guide/prism-os/) · [RC5.2 release notes](docs/prism-1681.md) · [Chromium and guide VM tests](docs/prism-1676.md) · [First-install gaming setup](docs/prism-1675.md) · [Keyboard and font VM tests](docs/prism-1674.md) · [Settings and Task View VM tests](docs/prism-1673.md) · [Boot verification](docs/prism-boot-1671.md) · [Wallpaper tests](docs/prism-idle-1670.md)
+[Explore the desktop](https://www.sysvoid.com/prism-os/) · [Download build 1684](https://updates.sysvoid.com/#preview) · [User guide](https://sysvoid.com/guide/prism-os/) · [RC5.3 release notes](docs/prism-1684.md) · [Chromium and guide VM tests](docs/prism-1676.md) · [First-install gaming setup](docs/prism-1675.md) · [Keyboard and font VM tests](docs/prism-1674.md) · [Settings and Task View VM tests](docs/prism-1673.md) · [Boot verification](docs/prism-boot-1671.md) · [Wallpaper tests](docs/prism-idle-1670.md)
 
-![RC5.2 Start menu on Plasma 6.8.4](docs/prism/rc52/start.webp)
+![Prism Idle at dawn, day, sunset and night](docs/prism/rc53/Prism-Idle.jpg)
+
+[Download all four 4K wallpapers](https://sysvoid.com/updates/prism/preview/8a35504d/Prism-Idle-4K.zip) or choose **Time of Day** in Personalization.
 
 The [Plasma Next profile](docs/plasma-68-port.md) runs Plasma and KWin 6.8.4,
 KDE Frameworks 6.33 and Qt 6.12.1 in a private runtime on Debian 13.
 GRUB 2.14 starts the live installer. In Time of Day mode, Prism Idle follows the sun across four 4K scenes on the desktop, lock screen and sign-in screen.
 
-**Fresh install required.** Moving from RC5.1 or earlier? Back up your files and install from USB. RC5.2 uses new package names and a separate update archive. Switching channels on an older installation won’t upgrade it to RC5.2.
+**Fresh install required.** Moving from RC5.1 or earlier? Back up your files and install from USB. RC5.2 uses new package names and a separate update archive. Switching channels on an older installation won’t upgrade it to RC5.3.
 [Prism package updates](docs/prism-updates.md) use the signed Prism OS archive.
-Debian security fixes stay enabled. For fresh installations, use the RC5.2 Standard or Offline ISO.
+Debian security fixes stay enabled. For fresh installations, use the RC5.3 Standard or Offline ISO.
 
 ## Fresh installations
 
