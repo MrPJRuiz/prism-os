@@ -8,6 +8,7 @@ chmod 755 pkg/opt/prism68
 clock=prismos-branding/files/plasmoids/org.prismos.clock/contents/ui
 panel=pkg/opt/prism68/share/plasma/plasmoids/org.prismos.clock/contents/ui
 install -m644 /src/packages/"$clock"/{main,NotificationItem}.qml "$panel/"
+install -m644 /src/packages/"$clock"/NotificationTargets.js "$panel/"
 awk -v file="a/$clock/main.qml" '/^diff --git / { selected = ($3 == file) } selected' /src/build/prism-next/shell.patch |
     patch --batch --fuzz=0 "$panel/main.qml"
 grep -q 'PlasmaClock.Clock' "$panel/main.qml"
@@ -43,7 +44,7 @@ NoDisplay=true
 EOF
 cat >pkg/DEBIAN/control <<EOF
 Package: prism-plasma68
-Version: 6.8.4-1+prism28
+Version: 6.8.4-1+prism29
 Architecture: amd64
 Maintainer: Prism OS <build@prism.invalid>
 Depends: prismos-ui (>= 0.1.87), plasma-workspace, kwin-wayland, libpam0g

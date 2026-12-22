@@ -6,6 +6,7 @@ import org.kde.kirigami as Kirigami
 import org.kde.notificationmanager as NotificationManager
 import PrismOS.UI as UI
 import "Formats.js" as Formats
+import "NotificationTargets.js" as Targets
 
 // One notification as the design draws it: a 20 px icon, a 13 px semibold
 // title with the time on the right, a 12 px body, and any actions as a row of
@@ -15,9 +16,7 @@ import "Formats.js" as Formats
 // the app's name sits over the title; in the list the group's heading names
 // the app. A body longer than its few lines gets a chevron that opens it.
 // The cross that dismisses it sits in the card's top right corner, as on
-// Windows. A pop-up offers Dismiss and Open as its buttons, which is what
-// people reach for; the app's own buttons wait in the list, except on
-// critical ones (calls, alarms), whose own buttons are the point.
+// Windows. Keep the sender's explicit choices visible on the pop-up too.
 CardButton {
     id: item
 
@@ -43,7 +42,8 @@ CardButton {
     readonly property bool hasDefault: !!n?.hasDefaultAction
     // A pop-up names the app on a line of its own above the title.
     readonly property bool nameLine: toast && appName.length > 0 && appName !== title
-    readonly property bool plainButtons: toast && !isJob
+    readonly property int actionCount: Math.min(actionNames.length, actionLabels.length)
+    readonly property bool plainButtons: toast && !isJob && actionCount === 0
         && n?.urgency !== NotificationManager.Notifications.CriticalUrgency
     // A finished or failed copy closes like any other notification. One still
     // going can only be hidden from its pop-up, as Plasma's does: the copy
@@ -117,9 +117,7 @@ CardButton {
 
     implicitHeight: (runningJob ? jobProgress.implicitHeight : content.implicitHeight) + (toast ? 0 : 28)
     radius: Metrics.itemRadius
-    // Without an action of its own, a click opens the app that sent it.
-    readonly property bool opensSomething: hasDefault || n?.notifyRcName === "networkmanagement"
-                                          || String(n?.desktopEntry || "").length > 0
+    readonly property bool opensSomething: hasDefault || !!Targets.fallback(n?.notifyRcName, n?.desktopEntry)
     clickable: opensSomething && !runningJob
     baseColor: toast ? "transparent" : tinted ? UI.Style.accentSoft : UI.Style.surfaceControl
     hoverColor: toast ? UI.Style.tone(0.04) : tinted ? UI.Style.fillSelected(0.16, 0.13) : UI.Style.surfaceHover
@@ -376,8 +374,12 @@ CardButton {
             Layout.leftMargin: item.iconSize + 12
             Layout.topMargin: -6
             Layout.bottomMargin: -6
-            readonly property int buttons: actionRepeater.count + (cancelJob.visible ? 1 : 0)
-                + (dismissAction.visible ? 1 : 0) + (openAction.visible ? 1 : 0)
+            // A hidden grid makes every child's visible property false. Count
+            // intended actions so buttons can return when a row is reused.
+            readonly property bool showDismiss: item.plainButtons && item.n?.closable !== false
+            readonly property bool showOpen: item.plainButtons && item.opensSomething
+            readonly property bool showCancel: item.runningJob && !!item.n?.killable
+            readonly property int buttons: item.actionCount + Number(showCancel) + Number(showDismiss) + Number(showOpen)
             visible: buttons > 0
             columns: Math.max(1, Math.min(buttons, 2))
             columnSpacing: 8
@@ -385,21 +387,21 @@ CardButton {
 
             Repeater {
                 id: actionRepeater
-                model: item.plainButtons ? 0 : item.actionLabels.length
+                model: item.actionCount
 
                 CardAction {
                     required property int index
                     Layout.fillWidth: true
                     Layout.preferredWidth: 1
                     text: item.actionLabels[index] || ""
-                    primary: index === item.actionLabels.length - 1 && item.actionLabels.length > 1
+                    primary: index === item.actionCount - 1 && item.actionCount > 1
                     onClicked: item.actionInvoked(item.actionNames[index])
                 }
             }
 
             CardAction {
                 id: dismissAction
-                visible: item.plainButtons && item.n?.closable !== false
+                visible: actionsGrid.showDismiss
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
                 text: qsTr("Dismiss")
@@ -408,7 +410,7 @@ CardButton {
 
             CardAction {
                 id: openAction
-                visible: item.plainButtons && item.opensSomething
+                visible: actionsGrid.showOpen
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
                 text: qsTr("Open")
@@ -418,8 +420,7 @@ CardButton {
 
             CardAction {
                 id: cancelJob
-                visible: item.isJob && !!item.n?.killable
-                    && item.n?.jobState !== NotificationManager.Notifications.JobStateStopped
+                visible: actionsGrid.showCancel
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
                 text: qsTr("Cancel")

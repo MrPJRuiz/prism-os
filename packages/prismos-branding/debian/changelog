@@ -1,3 +1,10 @@
+prismos-branding (0.1.278) trixie; urgency=medium
+
+  * Show sender actions on notification popups and route system notices
+    to Settings or Task Manager. Check desktop entries before offering Open.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Wed, 23 Dec 2026 00:00:00 +0000
+
 prismos-branding (0.1.277) trixie; urgency=medium
 
   * Open Network settings from network notices without a default action.

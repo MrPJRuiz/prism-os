@@ -9,6 +9,7 @@ import org.kde.taskmanager as TaskManager
 import org.prismos.shell as PrismOS
 import PrismOS.UI as UI
 import "Formats.js" as Formats
+import "NotificationTargets.js" as Targets
 
 // The clock at the end of the taskbar: 24-hour time over the date, opening
 // the design's notifications and calendar cards. With "showPopups" on it also
@@ -74,12 +75,6 @@ PlasmoidItem {
             settings.revokeApplicationInhibitions();
         }
         settings.save();
-    }
-
-    P5Support.DataSource {
-        id: shell
-        engine: "executable"
-        onNewData: source => disconnectSource(source)
     }
 
     // Settings ships with Prism OS, but if it has gone the click still says
@@ -200,17 +195,14 @@ PlasmoidItem {
                 resident ? NotificationManager.Notifications.None : NotificationManager.Notifications.Close);
             return;
         }
-        // Plasma NM sends disconnect notices from a background service.
-        // Its desktop entry has no window to raise. Keep explicit actions
-        // (for example a captive portal login) on the path above.
-        const service = model.data(index, NotificationManager.Notifications.NotifyRcNameRole);
-        const entry = String(model.data(index, NotificationManager.Notifications.DesktopEntryRole) || "");
-        if (service === "networkmanagement") {
-            clock.openSettings("network");
-        } else if (entry.length > 0) {
-            openApp(entry);
-        } else {
+        const target = Targets.fallback(model.data(index, NotificationManager.Notifications.NotifyRcNameRole),
+                                        model.data(index, NotificationManager.Notifications.DesktopEntryRole));
+        if (!target)
             return;
+        if (target.page) {
+            clock.openSettings(target.page);
+        } else {
+            openApp(target.entry, target.path);
         }
         if (!resident) {
             model.close(index);
@@ -225,8 +217,7 @@ PlasmoidItem {
     }
 
     // The app's window when it has one open, else the app started.
-    function openApp(desktopEntry: string): void {
-        const entry = desktopEntry.replace(/\.desktop$/, "");
+    function openApp(entry: string, path: string): void {
         for (let row = 0; row < appWindows.count; row++) {
             const index = appWindows.index(row, 0);
             const appId = String(appWindows.data(index, TaskManager.AbstractTasksModel.AppId) || "").replace(/\.desktop$/, "");
@@ -235,7 +226,10 @@ PlasmoidItem {
                 return;
             }
         }
-        shell.connectSource("setsid -f kstart --application " + shellQuote(entry) + " >/dev/null 2>&1");
+        // Pass the resolved desktop file as an argument, never as shell code.
+        PrismOS.AppLauncher.start(clock.fullRepresentationItem ?? clock, entry, ["sh", "-c",
+            'gio launch "$1" || notify-send -a "Prism OS" -i dialog-error -- "$2" "$3"',
+            "sh", path, qsTr("Could not open the application"), entry]);
     }
 
     function invokeAction(model: var, index: var, name: string, resident: bool): void {
