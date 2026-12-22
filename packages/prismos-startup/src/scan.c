@@ -213,7 +213,10 @@ static void look_inside(const struct sm_host *host, const struct part *p, const 
     snprintf(efi, sizeof efi, "%s/EFI", root);
     DIR *d = opendir(efi);
     for (struct dirent *e; d && (e = readdir(d));) {
+        /* The one-shot enrollment loader is never a bootable OS choice.
+         * It can also be left behind on another installation's ESP. */
         if (e->d_name[0] == '.' || !strcasecmp(e->d_name, "Microsoft")
+            || !strcasecmp(e->d_name, "prismos-mok")
             || !strcasecmp(e->d_name, "BOOT") || (ours && !strcasecmp(e->d_name, "prismos")))
             continue;
         static const char *const loaders[] = { "shimx64.efi", "grubx64.efi", "systemd-bootx64.efi" };

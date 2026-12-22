@@ -45,6 +45,20 @@ class Controls(unittest.TestCase):
         self.assertEqual(self.call("status")["mode"], "hold")
         self.assertEqual(self.call("status")["wait"], 10)
 
+    def test_installer_uses_selector_defaults(self):
+        from pathlib import Path
+        script = Path(__file__).resolve().parents[2] / "prismos-installer/files/libexec/finalize-target"
+        if not script.is_file():
+            self.skipTest("Full repository required for the installer integration test")
+        commands = [line.split()[2:] for line in script.read_text().splitlines()
+                    if line.strip().startswith("in_target /usr/libexec/prismos/startup-ctl ")]
+        self.assertTrue(commands)
+        for command in commands:
+            self.call(*command)
+        self.ns["systems"] = lambda: [dict(kind="prismos")]
+        self.assertEqual(self.call("status")["wait"], 3)
+        self.assertEqual(self.call("status")["mode"], "always")
+
     def test_controls(self):
         for key, values in [("mode", ["always", "off", "hold"]),
                             ("wait", ["3", "5", "10", "15", "30"]),
