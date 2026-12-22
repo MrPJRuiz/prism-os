@@ -1,3 +1,14 @@
+wildos-terminal (0.1.17) trixie; urgency=medium
+
+  * New accounts start in the Wild OS colours, off-white text on dark
+    grey, instead of Homebrew's green on black. Accounts already on the PC
+    keep the colours they have; Reset to defaults gives the new ones.
+  * Bright black, which programs use for quiet text such as comments, is
+    light enough to read in the Wild OS scheme.
+  * The scroll bar can be seen on light backgrounds.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 15:00:00 +0000
+
 wildos-terminal (0.1.16) trixie; urgency=medium
 
   * Settings, Appearance has the text, background and prompt colours of the

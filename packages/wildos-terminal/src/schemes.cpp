@@ -9,9 +9,9 @@
 
 namespace
 {
-// Homebrew first: it is the default and leads the list in Settings.
+// Wild OS first: it is the default and leads the list in Settings.
 const QStringList order = {
-    QStringLiteral("Homebrew"), QStringLiteral("WildOS"), QStringLiteral("Campbell"),
+    QStringLiteral("WildOS"), QStringLiteral("Homebrew"), QStringLiteral("Campbell"),
     QStringLiteral("OneHalfDark"), QStringLiteral("SolarizedDark"), QStringLiteral("OneHalfLight"),
 };
 
@@ -78,10 +78,10 @@ QList<Scheme> load()
     });
     if (list.isEmpty()) {
         Scheme fallback;
-        fallback.id = QStringLiteral("Homebrew");
-        fallback.name = QStringLiteral("Homebrew");
-        fallback.background = Qt::black;
-        fallback.foreground = QColor(0x28, 0xfe, 0x14);
+        fallback.id = QStringLiteral("WildOS");
+        fallback.name = QStringLiteral("Wild OS");
+        fallback.background = QColor(27, 29, 33);
+        fallback.foreground = QColor(238, 241, 248);
         fallback.foregroundBold = fallback.foreground;
         for (int i = 0; i < 16; ++i) {
             fallback.colours.append(fallback.foreground);

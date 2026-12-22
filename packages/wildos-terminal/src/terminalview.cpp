@@ -25,11 +25,26 @@ namespace
 // The design's ThinScrollBar, in widget form: no track, a slim pale thumb.
 const QString scrollBarStyle = QStringLiteral(
     "QScrollBar:vertical { background: transparent; width: 12px; margin: 2px 2px 2px 2px; border: none; }"
-    "QScrollBar::handle:vertical { background: rgba(255,255,255,0.28); border-radius: 3px; min-height: 32px; margin: 0px 2px 0px 2px; }"
-    "QScrollBar::handle:vertical:hover { background: rgba(255,255,255,0.40); margin: 0px 1px 0px 1px; }"
-    "QScrollBar::handle:vertical:pressed { background: rgba(255,255,255,0.48); margin: 0px 1px 0px 1px; }"
+    "QScrollBar::handle:vertical { background: rgba(%1,%2); border-radius: 3px; min-height: 32px; margin: 0px 2px 0px 2px; }"
+    "QScrollBar::handle:vertical:hover { background: rgba(%1,%3); margin: 0px 1px 0px 1px; }"
+    "QScrollBar::handle:vertical:pressed { background: rgba(%1,%4); margin: 0px 1px 0px 1px; }"
     "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0px; border: none; background: none; }"
     "QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical { background: none; }");
+
+const QString noScrollBarStyle = QStringLiteral(
+    "QScrollBar:vertical { background: transparent; width: 12px; margin: 2px 2px 2px 2px; border: none; }"
+    "QScrollBar::handle:vertical, QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical,"
+    "QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical { border: none; background: none; }");
+
+// Pale on dark colours and dark on light ones, whichever stands out more.
+QString scrollBarStyleOn(const QColor &background)
+{
+    const bool light = qGray(background.rgb()) > 127;
+    return scrollBarStyle.arg(light ? QStringLiteral("0,0,0") : QStringLiteral("255,255,255"),
+                              light ? QStringLiteral("0.36") : QStringLiteral("0.28"),
+                              light ? QStringLiteral("0.48") : QStringLiteral("0.40"),
+                              light ? QStringLiteral("0.56") : QStringLiteral("0.48"));
+}
 
 QString expandHome(const QString &path)
 {
@@ -166,15 +181,7 @@ TerminalView::TerminalView(const QVariantMap &profile, const QString &directory,
     if (QScrollBar *bar = findChild<QScrollBar *>()) {
         bar->setAttribute(Qt::WA_TranslucentBackground);
         bar->setAutoFillBackground(false);
-        // Nothing to scroll back to yet: the bar keeps its room, so the
-        // columns do not change, but shows no thumb.
-        auto style = [bar](int max) {
-            bar->setStyleSheet(max > 0 ? scrollBarStyle : QString(scrollBarStyle).replace(QStringLiteral("rgba(255,255,255,0.28)"), QStringLiteral("transparent")));
-        };
-        style(bar->maximum());
-        connect(bar, &QScrollBar::rangeChanged, bar, [style](int, int max) {
-            style(max);
-        });
+        connect(bar, &QScrollBar::rangeChanged, this, &TerminalView::styleScrollBar);
     }
 
     applyConfig();
@@ -313,10 +320,25 @@ QWidget *TerminalView::display() const
     return nullptr;
 }
 
+void TerminalView::styleScrollBar()
+{
+    QScrollBar *bar = findChild<QScrollBar *>();
+    if (!bar) {
+        return;
+    }
+    // Nothing to scroll back to yet: the bar keeps its room, so the columns
+    // do not change, but shows no thumb.
+    const QString style = bar->maximum() > 0 ? scrollBarStyleOn(Config::instance()->currentScheme().background) : noScrollBarStyle;
+    if (bar->styleSheet() != style) {
+        bar->setStyleSheet(style);
+    }
+}
+
 void TerminalView::applyConfig()
 {
     Config *config = Config::instance();
     setColorScheme(config->currentScheme().path);
+    styleScrollBar();
     setTerminalOpacity(config->opacity() / 100.0);
     QFont font = config->terminalFont();
     if (m_zoom != 0) {

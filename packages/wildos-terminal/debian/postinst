@@ -7,4 +7,13 @@ if [ "$1" = "configure" ]; then
     update-alternatives --install /usr/bin/x-terminal-emulator x-terminal-emulator /usr/bin/wildos-terminal 60
 fi
 
+# 0.1.17 changed the default colours from Homebrew to Wild OS. The accounts
+# already on this PC keep Homebrew: Terminal saves it as their choice when
+# it next starts, and accounts made later get the new default.
+if [ "$1" = "configure" ] && [ -n "$2" ] && dpkg --compare-versions "$2" lt 0.1.17~; then
+    mkdir -p /var/lib/wildos-terminal
+    getent passwd | awk -F: '$3 >= 1000 && $3 < 60000 { print $3 }' > /var/lib/wildos-terminal/homebrew-accounts
+    chmod 644 /var/lib/wildos-terminal/homebrew-accounts
+fi
+
 #DEBHELPER#

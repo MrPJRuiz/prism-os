@@ -7,6 +7,9 @@
 #include <QFont>
 #include <QFontDatabase>
 #include <QRandomGenerator>
+#include <QStandardPaths>
+
+#include <unistd.h>
 
 namespace
 {
@@ -24,6 +27,20 @@ QString defaultFont()
         }
     }
     return QFontDatabase::systemFont(QFontDatabase::FixedFont).family();
+}
+
+// Whether this account had Terminal while Homebrew was the default. The
+// package lists the accounts on a PC it is updated on; the settings and
+// cache folders tell a home folder carried over to a fresh installation.
+// Remote has the same test (settings.cpp).
+bool usedBefore()
+{
+    if (QFileInfo::exists(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/wildosterminalrc"))
+        || QFileInfo::exists(QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/wildos-terminal"))) {
+        return true;
+    }
+    QFile accounts(QStringLiteral("/var/lib/wildos-terminal/homebrew-accounts"));
+    return accounts.open(QIODevice::ReadOnly) && accounts.readAll().split('\n').contains(QByteArray::number(getuid()));
 }
 
 QString shellName(const QString &path)
@@ -64,6 +81,7 @@ Config::Config(QObject *parent)
     : QObject(parent)
     , m_config(KSharedConfig::openConfig(QStringLiteral("wildosterminalrc")))
 {
+    keepOldDefault();
     read();
     readProfiles();
     readAccent();
@@ -76,11 +94,26 @@ Config::Config(QObject *parent)
     connect(m_globals.data(), &KConfigWatcher::configChanged, this, &Config::readAccent);
 }
 
+// Once per account. Reset to defaults leaves the mark, so it gives the new
+// default to everyone.
+void Config::keepOldDefault()
+{
+    KConfigGroup g(m_config, general);
+    if (g.hasKey("DefaultSchemeSettled")) {
+        return;
+    }
+    if (!g.hasKey("ColourScheme") && usedBefore()) {
+        g.writeEntry("ColourScheme", QStringLiteral("Homebrew"));
+    }
+    g.writeEntry("DefaultSchemeSettled", true);
+    m_config->sync();
+}
+
 void Config::read()
 {
     m_config->reparseConfiguration();
     const KConfigGroup g(m_config, general);
-    m_scheme = g.readEntry("ColourScheme", QStringLiteral("Homebrew"));
+    m_scheme = g.readEntry("ColourScheme", QStringLiteral("WildOS"));
     m_textColour = g.readEntry("TextColour", QString());
     m_backgroundColour = g.readEntry("BackgroundColour", QString());
     m_promptColour = g.readEntry("PromptColour", QString());

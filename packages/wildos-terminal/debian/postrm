@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = "purge" ]; then
+    rm -f /var/lib/wildos-terminal/homebrew-accounts
+    rmdir /var/lib/wildos-terminal 2>/dev/null || true
+fi
+
+#DEBHELPER#

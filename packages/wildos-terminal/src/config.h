@@ -129,6 +129,7 @@ Q_SIGNALS:
 
 private:
     explicit Config(QObject *parent = nullptr);
+    void keepOldDefault();
     void read();
     void readProfiles();
     void writeProfiles();

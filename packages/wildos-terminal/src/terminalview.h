@@ -56,6 +56,7 @@ protected:
 
 private:
     QWidget *display() const;
+    void styleScrollBar();
     // Reads the marks the bash integration writes around each prompt.
     void watchShell(const QString &data);
     // With text selected in the line being typed at a bash prompt, takes

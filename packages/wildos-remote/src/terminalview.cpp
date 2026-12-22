@@ -19,10 +19,19 @@ namespace
 {
 const QString scrollBarStyle = QStringLiteral(
     "QScrollBar:vertical { background: transparent; width: 12px; margin: 2px; border: none; }"
-    "QScrollBar::handle:vertical { background: rgba(255,255,255,0.28); border-radius: 3px; min-height: 32px; margin: 0px 2px; }"
-    "QScrollBar::handle:vertical:hover { background: rgba(255,255,255,0.40); margin: 0px 1px; }"
+    "QScrollBar::handle:vertical { background: rgba(%1,%2); border-radius: 3px; min-height: 32px; margin: 0px 2px; }"
+    "QScrollBar::handle:vertical:hover { background: rgba(%1,%3); margin: 0px 1px; }"
     "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0px; border: none; background: none; }"
     "QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical { background: none; }");
+
+// Pale on dark colours and dark on light ones, whichever stands out more.
+QString scrollBarStyleOn(const QColor &background)
+{
+    const bool light = qGray(background.rgb()) > 127;
+    return scrollBarStyle.arg(light ? QStringLiteral("0,0,0") : QStringLiteral("255,255,255"),
+                              light ? QStringLiteral("0.36") : QStringLiteral("0.28"),
+                              light ? QStringLiteral("0.48") : QStringLiteral("0.40"));
+}
 }
 
 TerminalView::TerminalView(const QString &program, const QStringList &args, const QString &historyKey, QProcessEnvironment env, QWidget *parent)
@@ -50,7 +59,6 @@ TerminalView::TerminalView(const QString &program, const QStringList &args, cons
     if (QScrollBar *bar = findChild<QScrollBar *>()) {
         bar->setAttribute(Qt::WA_TranslucentBackground);
         bar->setAutoFillBackground(false);
-        bar->setStyleSheet(scrollBarStyle);
     }
 
     m_display = display();
@@ -93,6 +101,9 @@ void TerminalView::applySettings()
 {
     const RemoteSettings *settings = RemoteSettings::instance();
     setColorScheme(settings->schemePath());
+    if (QScrollBar *bar = findChild<QScrollBar *>()) {
+        bar->setStyleSheet(scrollBarStyleOn(settings->background()));
+    }
     QFont font = settings->font();
     if (m_zoom != 0) {
         font.setPointSizeF(std::max(4.0, font.pointSizeF() + m_zoom));
