@@ -420,6 +420,38 @@
             <source>Edit widgets</source>
             <translation>Редактиране на джаджите</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Създаване на пряк път</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Преместване тук</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Копиране тук</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Създаване на преки пътища тук</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Отказ</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>Отмяна на новата папка</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Отмяна на новия файл</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Отмяна на новия пряк път</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>
@@ -626,16 +658,25 @@
             <translation>Prism OS не може да намери „%1“. Проверете правописа и опитайте отново.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Това не е място, което Prism OS познава. Въведете папка или файл, например ~/Documents, или уеб адрес.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>създаване на файл</translation>
         </message>
         <message>
             <source>That kind of document cannot be made any more. The app for it may have been removed.</source>
             <translation>Този вид документ вече не може да се създава. Приложението за него може да е премахнато.</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Това не е място или програма, които Prism OS познава. Въведете папка или файл, например ~/Documents, уеб адрес или името на приложение.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Пряк път</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Пряк път</translation>
         </message>
     </context>
     <context>
@@ -765,10 +806,6 @@
             <translation>Създаване на пряк път</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Прякият път отваря файл, папка или уеб страница оттук.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Местоположение</translation>
         </message>
@@ -791,6 +828,30 @@
         <message>
             <source>Cancel</source>
             <translation>Отказ</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Прекият път отваря файл, папка, приложение или уеб страница оттук.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Преглед…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Файл</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Папка</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Избор на файл</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Избор на папка</translation>
         </message>
     </context>
     <context>

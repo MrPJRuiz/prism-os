@@ -8,6 +8,11 @@ Description: egis0575 driver (EgisTec EH575 1c7a:0575)
  drives the EgisTec EH575 swipe reader that libfprint lists as unsupported,
  found in Acer Swift 3 laptops. Prism OS changes: the meson
  registration is moved to 1.94.9's layout and the udev hwdb is regenerated.
+ A swipe is read until the finger leaves the sensor (6 to 60 frames, 10 ms
+ apart) instead of 10 frames 50 ms apart, which cut ordinary swipes short
+ and spaced the frames too far apart to stitch, so enrolment passed but
+ sign-in never matched; a swipe too short to use is reported as one. The
+ replay gains the empty frames that now end the capture.
  The driver claims only 1c7a:0575; egis0570 keeps 0570 and 0571 and egismoc
  its match-on-chip readers. The binary replay tests/egis0575/capture.pcapng
  and its expected image capture.png come from build/patches/libfprint/files,
@@ -41,10 +46,10 @@ index 2729c6d..fc54467 100644
  usb:v1C7Ap0577*
 diff --git a/libfprint/drivers/egis0575.c b/libfprint/drivers/egis0575.c
 new file mode 100644
-index 0000000..eccb36b
+index 0000000..2341dda
 --- /dev/null
 +++ b/libfprint/drivers/egis0575.c
-@@ -0,0 +1,965 @@
+@@ -0,0 +1,986 @@
 +/*
 + * Egis Technology Inc. (aka. LighTuning) 0575 driver for libfprint
 + * Copyright (C) 2021 Animesh Sahu <animeshsahu19@yahoo.com>
@@ -66,8 +71,8 @@ index 0000000..eccb36b
 + */
 +
 +/*
-+ * As the driver is configured, it needs a long swipe of the whole fingertip to produce a good image.
-+ * It can be configured by changeing the values of EGIS0575_CONSECUTIVE_CAPTURES and EGIS0575_CAPTURE_DELAY.
++ * A swipe is read frame by frame until the finger has left the sensor, see
++ * EGIS0575_CAPTURE_DELAY, EGIS0575_MIN_FRAMES and EGIS0575_MAX_FRAMES.
 + */
 +
 +#define FP_COMPONENT "egis0575"
@@ -150,7 +155,7 @@ index 0000000..eccb36b
 +  IMG_SSM_FIRST_IMAGE_RESP, // Recieves first image
 +  IMG_SSM_PRE_REPEAT_IMAGE, // Sends EGIS0575_REPEAT_PACKETS with packet_ssm
 +  IMG_SSM_REPEAT_IMAGE_REQ, // Sends Request for the image for all following images from sequence
-+  IMG_SSM_REPEAT_IMAGE_RESP, // Recieves image + image post processing. jumps to IMG_SSM_PRE_REPEAT_IMAGE with EGIS0575_CAPTURE_DELAY, until EGIS0575_CONSECUTIVE_CAPTURES framecount is reached.
++  IMG_SSM_REPEAT_IMAGE_RESP, // Recieves image + image post processing. jumps to IMG_SSM_PRE_REPEAT_IMAGE with EGIS0575_CAPTURE_DELAY, until the finger has left or EGIS0575_MAX_FRAMES is reached.
 +  IMG_SSM_POST_REPEAT,      // Sends EGIS0575_POST_REPEAT_PACKETS with packet_ssm
 +  IMG_SSM_PROCESS_DATA,     // If there is data it is processed and released. if there is no data then it jumps to IMG_SSM_FINGER_REQ
 +  IMG_SSM_FREE_DATA,
@@ -265,6 +270,25 @@ index 0000000..eccb36b
 +
 +      fpi_image_device_report_finger_status (img_self, FALSE);
 +    }
++}
++
++/* A swipe too short to make an image of is reported, so the person is
++ * asked to swipe again instead of the reader seeming to ignore them. */
++static void
++swipe_too_short (FpDevice *dev)
++{
++  FpImageDevice *img_self = FP_IMAGE_DEVICE (dev);
++  FpDeviceEgis0575 *self = FPI_DEVICE_EGIS0575 (dev);
++  FpiImageDeviceState state;
++
++  fp_dbg ("Swipe too short: %zu frames, want %d", self->strips_len, EGIS0575_MIN_FRAMES);
++  g_slist_free_full (g_steal_pointer (&self->strips), g_free);
++  self->strips_len = 0;
++
++  g_object_get (dev, "fpi-image-device-state", &state, NULL);
++  if (state == FPI_IMAGE_DEVICE_STATE_CAPTURE && !self->stop)
++    fpi_image_device_retry_scan (img_self, FP_DEVICE_RETRY_TOO_SHORT);
++  fpi_image_device_report_finger_status (img_self, FALSE);
 +}
 +
 +/*
@@ -391,16 +415,13 @@ index 0000000..eccb36b
 +  if(!finger_present (transfer))
 +    {
 +      self->img_without_finger_in_row += 1;
-+      // Many images in a row without a finger -> Finger probably not on Sensor -> Clear images of finger taken previously
++      /* Several frames in a row without a finger: the swipe is over, or
++       * there never was a finger. IMG_SSM_PROCESS_DATA decides which from
++       * the frames kept. */
 +      if(self->img_without_finger_in_row > EGIS0575_MAX_CAPTURES_WITHOUT_FINGER_IN_ROW)
 +        {
-+          fp_dbg ("To many images without Finger.");
-+          if(self->img_without_finger_in_row == EGIS0575_MAX_CAPTURES_WITHOUT_FINGER_IN_ROW + 1) // dont spam that
-+            fpi_image_device_report_finger_status (img_self, FALSE);
-+          g_slist_free_full (self->strips, g_free);
-+          self->strips_len = 0;
-+          self->strips = NULL;
-+          fpi_ssm_jump_to_state (transfer->ssm, IMG_SSM_POST_REPEAT); // end imges in row and wait till finger is on sensor again
++          fp_dbg ("Finger gone after %zu frames", self->strips_len);
++          fpi_ssm_jump_to_state (transfer->ssm, IMG_SSM_POST_REPEAT);
 +          return;
 +        }
 +
@@ -418,10 +439,10 @@ index 0000000..eccb36b
 +      self->img_without_finger_in_row = 0;
 +    }
 +
-+  if(fpi_ssm_get_cur_state (transfer->ssm) == IMG_SSM_REPEAT_IMAGE_RESP && self->strips_len < EGIS0575_CONSECUTIVE_CAPTURES)
-+    fpi_ssm_jump_to_state_delayed (transfer->ssm, IMG_SSM_PRE_REPEAT_IMAGE, EGIS0575_CAPTURE_DELAY); // jump with a little delay so finger can move
++  if(self->strips_len >= EGIS0575_MAX_FRAMES)
++    fpi_ssm_jump_to_state (transfer->ssm, IMG_SSM_POST_REPEAT);
 +  else
-+    fpi_ssm_next_state (transfer->ssm); // if EGIS0575_CONSECUTIVE_CAPTURES frames are captured go to processing
++    fpi_ssm_jump_to_state_delayed (transfer->ssm, IMG_SSM_PRE_REPEAT_IMAGE, EGIS0575_CAPTURE_DELAY);
 +}
 +
 +/*
@@ -830,8 +851,13 @@ index 0000000..eccb36b
 +      break;
 +
 +    case IMG_SSM_PROCESS_DATA:
-+      if(self->strips_len != 0) // if nothing in buffer do not process imges
++      if(self->strips_len >= EGIS0575_MIN_FRAMES)
 +        process_imgs (ssm, dev);
++      else if(self->strips_len > 0)
++        swipe_too_short (dev);
++      /* The next capture starts counting afresh: a count carried over
++       * ended it at its first empty frame. */
++      self->img_without_finger_in_row = 0;
 +      fpi_ssm_jump_to_state (ssm, IMG_SSM_FINGER_REQ);
 +      break;
 +
@@ -1012,10 +1038,10 @@ index 0000000..eccb36b
 +}
 diff --git a/libfprint/drivers/egis0575.h b/libfprint/drivers/egis0575.h
 new file mode 100644
-index 0000000..7f0d7df
+index 0000000..db356ba
 --- /dev/null
 +++ b/libfprint/drivers/egis0575.h
-@@ -0,0 +1,218 @@
+@@ -0,0 +1,226 @@
 +/*
 + * Egis Technology Inc. (aka. LighTuning) 0575 driver for libfprint
 + * Copyright (C) 2021 Animesh Sahu <animeshsahu19@yahoo.com>
@@ -1072,9 +1098,17 @@ index 0000000..7f0d7df
 +#define EGIS0575_POLL_DELAY 10
 +#define EGIS0575_MAX_POLLS 300
 +
-+// with 10 frames it takes a really long swipe to get an image
-+#define EGIS0575_CONSECUTIVE_CAPTURES 10 // how many frames get captured
-+#define EGIS0575_CAPTURE_DELAY 50 // how long to wait between each capture
++/* A swipe is read until the finger leaves the sensor, not for a fixed
++ * number of frames. Ten frames 50 ms apart ended the capture part way
++ * through an ordinary swipe, and at that rate a finger moving at ordinary
++ * speed travelled most of the 45 usable rows between frames, too far for
++ * the frames to be stitched together. A frame takes about 13 ms to read,
++ * so 10 ms between frames leaves the strips overlapping for swipes several
++ * times faster, while a slow swipe still moves the 2 rows per frame that
++ * the movement estimation assumes. */
++#define EGIS0575_CAPTURE_DELAY 10 // ms between frames
++#define EGIS0575_MIN_FRAMES 6     // fewer finger frames is a swipe too short to use
++#define EGIS0575_MAX_FRAMES 60    // a finger resting on the sensor still ends the capture
 +
 +// some frames can be dissmissed as not a finger, if more then 5 are dissmissed, we clear the frame buffer.
 +#define EGIS0575_MAX_CAPTURES_WITHOUT_FINGER_IN_ROW 5
@@ -1238,7 +1272,7 @@ diff --git a/libfprint/fprint-list-udev-hwdb.c b/libfprint/fprint-list-udev-hwdb
 index 6f4f8ee..aa09035 100644
 --- a/libfprint/fprint-list-udev-hwdb.c
 +++ b/libfprint/fprint-list-udev-hwdb.c
-@@ -116,7 +116,6 @@ static const FpIdEntry allowlist_id_table[] = {
+@@ -115,7 +115,6 @@ static const FpIdEntry allowlist_id_table[] = {
    { .vid = 0x1491, .pid = 0x0088 },
    { .vid = 0x16d1, .pid = 0x1027 },
    { .vid = 0x1c7a, .pid = 0x0300 },

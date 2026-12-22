@@ -1,0 +1,149 @@
+Description: Ask for a password when a share is hidden from guests
+ When a login is missing or refused, libsmbclient goes on as a guest without
+ saying so. A Samba server that maps unknown users to guest and shows a
+ share only to the people it is for then answers BAD_NETWORK_NAME, and the
+ folder was reported as gone. Look again without the switch to a guest, and
+ ask when the login was refused or there is none for the server.
+Author: Prism OS Developers <updates@sysvoid.com>
+Forwarded: no
+
+--- a/smb/kio_smb.h
++++ b/smb/kio_smb.h
+@@ -118,6 +118,19 @@
+ 
+     int checkPassword(SMBUrl &url);
+ 
++    /**
++     * Whether a share the server says it doesn't have may only be hidden from
++     * who we are signed in as: libsmbclient quietly goes on as a guest when a
++     * login is refused, and a server can hide shares from guests.
++     */
++    bool isShareHiddenFromGuest(const SMBUrl &url, int errNum);
++
++    /**
++     * checkPassword() for such a share, until the login shows it. Returns
++     * ERR_USER_CANCELED when none did, so the original error is reported.
++     */
++    int checkPasswordForHiddenShare(SMBUrl &url);
++
+     //---------------------------------------------
+     // Cache functions (kio_smb_auth.cpp)
+     //---------------------------------------------
+--- a/smb/kio_smb_auth.cpp
++++ b/smb/kio_smb_auth.cpp
+@@ -12,6 +12,86 @@
+ #include <KLocalizedString>
+ #include <cstdlib>
+ 
++namespace
++{
++QUrl shareRoot(const QUrl &url)
++{
++    QUrl root(url);
++    root.setPath('/' + url.path().section('/', 0, 0, QString::SectionSkipEmpty));
++    return root;
++}
++
++// Looks for the share itself, without the switch to a guest that
++// libsmbclient makes when the server refuses the login.
++int probeShare(SMBCCTX *context, const QUrl &url)
++{
++    const smbc_bool before = smbc_getOptionNoAutoAnonymousLogin(context);
++    smbc_setOptionNoAutoAnonymousLogin(context, 1);
++    const SMBUrl root(shareRoot(url));
++    struct stat st {
++    };
++    const int err = smbc_stat(root.toSmbcUrl(), &st) == 0 ? 0 : errno;
++    smbc_setOptionNoAutoAnonymousLogin(context, before);
++    return err;
++}
++
++// smbc_opendir says ENOENT for a share the server doesn't have, smbc_stat EINVAL.
++bool isShareMissing(int errNum)
++{
++    return errNum == ENOENT || errNum == EINVAL || errNum == ENODEV;
++}
++
++bool isLoginRefused(int errNum)
++{
++    return errNum == EPERM || errNum == EACCES;
++}
++}
++
++bool SMBWorker::isShareHiddenFromGuest(const SMBUrl &url, int errNum)
++{
++    if (!isShareMissing(errNum) || url.getType() != SMBURLTYPE_SHARE_OR_PATH) {
++        return false;
++    }
++    const QUrl root = shareRoot(url);
++    // Names like .directory are looked for in every folder and are never a share.
++    if (root.path().startsWith(QLatin1String("/."))) {
++        return false;
++    }
++    const int err = probeShare(m_context, url);
++    qCDebug(KIO_SMB_LOG) << "share missing, looked again without a guest login:" << err;
++    if (isLoginRefused(err)) {
++        return true;
++    }
++    if (!isShareMissing(err)) {
++        return false;
++    }
++    // Missing for a login the server took: it is a guest's unless we hold a
++    // user name for the server, and then the share really is missing.
++    AuthInfo info;
++    info.url = QUrl("smb:///");
++    info.url.setHost(url.host());
++    info.url.setPath(root.path());
++    info.username = url.userName();
++    info.verifyPath = true;
++    return !checkCachedAuthentication(info) || info.username.isEmpty();
++}
++
++int SMBWorker::checkPasswordForHiddenShare(SMBUrl &url)
++{
++    for (int attempt = 0; attempt < 3; ++attempt) {
++        const int passwordError = checkPassword(url);
++        if (passwordError != KJob::NoError) {
++            return passwordError;
++        }
++        const int err = probeShare(m_context, url);
++        if (!isShareMissing(err) && !isLoginRefused(err)) {
++            return KJob::NoError;
++        }
++        qCDebug(KIO_SMB_LOG) << "share still hidden after login" << err;
++    }
++    return KIO::ERR_USER_CANCELED;
++}
++
+ int SMBWorker::checkPassword(SMBUrl &url)
+ {
+     qCDebug(KIO_SMB_LOG) << "checkPassword for " << url;
+--- a/smb/kio_smb_browse.cpp
++++ b/smb/kio_smb_browse.cpp
+@@ -145,10 +145,11 @@
+     case SMBURLTYPE_SHARE_OR_PATH: {
+         int ret = browse_stat_path(m_current_url, udsentry);
+ 
+-        if (ret == EPERM || ret == EACCES || workaroundEEXIST(ret)) {
++        const bool hidden = isShareHiddenFromGuest(m_current_url, ret);
++        if (ret == EPERM || ret == EACCES || workaroundEEXIST(ret) || hidden) {
+             SMBUrl smbUrl(url);
+ 
+-            const int passwordError = checkPassword(smbUrl);
++            const int passwordError = hidden ? checkPasswordForHiddenShare(smbUrl) : checkPassword(smbUrl);
+             if (passwordError == KJob::NoError) {
+                 redirection(smbUrl);
+                 return WorkerResult::pass();
+@@ -454,9 +455,10 @@
+     if (m_current_url.getType() != SMBURLTYPE_ENTIRE_NETWORK && smbc->error() != 0) {
+         // not smb:// and had an error -> handle it
+         const int err = smbc->error();
+-        if (err == EPERM || err == EACCES || err == EINVAL || workaroundEEXIST(err)) {
++        const bool hidden = isShareHiddenFromGuest(m_current_url, err);
++        if (err == EPERM || err == EACCES || err == EINVAL || workaroundEEXIST(err) || hidden) {
+             qCDebug(KIO_SMB_LOG) << "trying checkPassword";
+-            const int passwordError = checkPassword(m_current_url);
++            const int passwordError = hidden ? checkPasswordForHiddenShare(m_current_url) : checkPassword(m_current_url);
+             if (passwordError == KJob::NoError) {
+                 redirection(m_current_url);
+                 return WorkerResult::pass();

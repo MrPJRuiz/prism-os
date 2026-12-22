@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>Ebben a meghajtóban nincs lemez. Helyezzen be egyet, és itt megnyílik.</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation>Hang CD</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1050,10 +1054,6 @@
             <translation>A Prism OS nem találja ezt: „%1”. Ellenőrizze a helyesírást, és próbálja újra.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Ez nem egy ismert hely a Prism OS számára. Írjon be egy mappát vagy fájlt, például ~/Documents, vagy egy webcímet.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>fájl létrehozása</translation>
         </message>
@@ -1180,6 +1180,35 @@
         <message>
             <source>extract</source>
             <translation>kibontani</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Új parancsikon ismétlése</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Új parancsikon visszavonása</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Ez nem egy ismert hely vagy program a Prism OS számára. Írjon be egy mappát vagy fájlt, például ~/Documents, egy webcímet vagy egy alkalmazás nevét.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Parancsikon</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Parancsikon</translation>
+        </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Új fájl ismétlése</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Új fájl visszavonása</translation>
         </message>
     </context>
     <context>
@@ -1888,6 +1917,22 @@
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Dupla kattintás a megnyitáshoz (kijelölés egyszeres kattintással)</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Parancsikon létrehozása</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Áthelyezés ide</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Másolás ide</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Parancsikonok létrehozása itt</translation>
+        </message>
     </context>
     <context>
         <name>FolderLook</name>
@@ -2223,6 +2268,10 @@
         <message>
             <source>No disc</source>
             <translation>Nincs lemez</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation>Nyissa meg a dalok lejátszásához vagy másolásához</translation>
         </message>
     </context>
     <context>
@@ -3342,6 +3391,41 @@
         </message>
     </context>
     <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Biztonságos doboz</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>A biztonságos doboz nem tudott megnyílni</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>A biztonságos doboznak szüksége van az asztal Wayland-kijelzőjére, de az nem érhető el.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>A biztonságos doboz rendszerhívásszűrőjét nem sikerült beállítani.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>A biztonságos dobozt nem sikerült beállítani.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't make the sealed space for it.</source>
+            <translation>A Prism OS nem tudta létrehozni hozzá az elzárt területet.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>A(z) %1 azonnal bezárult</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>Lehet, hogy olyasmire van szüksége, amit a biztonságos doboz nem enged be, például internetre.</translation>
+        </message>
+    </context>
+    <context>
         <name>SafeBoxPlan</name>
         <message>
             <source>Only files can open in the safe box.</source>
@@ -3497,10 +3581,6 @@
             <translation>Parancsikon létrehozása</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>A parancsikon innen nyit meg egy fájlt, mappát vagy weboldalt.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Hely</translation>
         </message>
@@ -3523,6 +3603,30 @@
         <message>
             <source>Create</source>
             <translation>Létrehozás</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>A parancsikon innen nyit meg egy fájlt, mappát, alkalmazást vagy weboldalt.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Tallózás…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Fájl</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Mappa</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Fájl kiválasztása</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Mappa kiválasztása</translation>
         </message>
     </context>
     <context>

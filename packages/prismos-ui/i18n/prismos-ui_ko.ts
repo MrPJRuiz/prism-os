@@ -2,6 +2,100 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ko">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>안전하게 시작하는 중</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>디스크 암호 입력</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>암호가 올바르지 않습니다. 다시 시도하세요.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>시작하려면 PIN을 입력하세요</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>PIN이 올바르지 않습니다. 다시 시도하세요.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>보안 키의 PIN을 입력하세요</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>보안 키를 터치하세요</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>긴급 잠금 암호를 입력하세요</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>입력할 때까지 파일은 암호화되어 있습니다</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock이 켜져 있습니다</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>이 색 사용</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>색 선택</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>취소</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>음영</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>색조</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>16진수 코드</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>빨강</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>초록</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>파랑</translation>
+        </message>
+    </context>
+    <context>
         <name>ComboBox</name>
         <message>
             <source>%1, %2</source>
@@ -41,6 +135,60 @@
         <message>
             <source>Scrolling strip</source>
             <translation>스크롤 스트립</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>이 네트워크에서 PC에 IP 주소를 할당하지 않습니다</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>공유기에 할당할 수 있는 주소가 부족할 수 있습니다. 공유기를 다시 시작하거나 다시 시도하세요.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>주소를 받을 때까지 아무것도 로드되지 않습니다. 공유기를 다시 시작하거나 다시 시도하세요.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>다시 시도하는 중</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>다시 시도</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>이 네트워크는 집, 직장, 공용 중 무엇인가요?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>홈</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>이곳의 장치를 신뢰합니다. 프린터와 화면을 찾고, 파일을 공유하고, 휴대폰을 연결하세요.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>직장</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>프린터와 공유 폴더를 찾아 사용합니다. 직접 켜지 않는 한 이 PC의 항목은 아무것도 공유되지 않습니다.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>공용</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>카페, 호텔 및 그 밖의 모든 곳. 이 PC는 숨겨지며 다른 장치를 찾지 않습니다.</translation>
         </message>
     </context>
     <context>
@@ -184,6 +332,17 @@
         <message>
             <source>Selection</source>
             <translation>선택 영역</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>이 네트워크는 공용으로 취급됩니다.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>변경</translation>
         </message>
     </context>
     <context>

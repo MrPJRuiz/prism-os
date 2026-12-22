@@ -91,6 +91,15 @@ fun cycle(d, length) {
     return (d - Math.Int(d / length) * length) / length;
 }
 
+# A sentence, in the computer's language when words/ has it: boot-words
+# (prismos-ui) draws that folder on the PC. English comes with the theme.
+fun sentence(file) {
+    drawn = Image("words/" + dir + file);
+    if (drawn)
+        return drawn;
+    return Image(dir + file);
+}
+
 fun frame(name, k) {
     return Image(dir + name + "-" + pad(k) + ".png");
 }
@@ -102,7 +111,7 @@ placed_n = 0;
 fun place(file, x, y, z) {
     sp = Sprite();
     if (file != "")
-        sp.SetImage(Image(dir + file));
+        sp.SetImage(sentence(file));
     sp.SetX(cx + px(x));
     sp.SetY(cy + px(y));
     sp.SetZ(z);
@@ -160,11 +169,11 @@ fun relayout() {
     for (i = 0; i < global.placed_n; i++) {
         sp = global.placed[i];
         if (global.placed_file[i] != "")
-            sp.SetImage(Image(dir + global.placed_file[i]));
+            sp.SetImage(sentence(global.placed_file[i]));
         sp.SetX(cx + px(global.placed_x[i]));
         sp.SetY(cy + px(global.placed_y[i]));
     }
-    prompt.SetImage(Image(dir + global.prompt_file));
+    prompt.SetImage(sentence(global.prompt_file));
     global.flash_size = -1;
     global.spark_k = -1;
     global.stroke_k = -1;
@@ -531,7 +540,7 @@ fun password_callback(prompt_text, bullet_count) {
         else
             global.prompt_file = "prompt" + kind + ".png";
         global.last_kind = kind;
-        prompt.SetImage(Image(dir + global.prompt_file));
+        prompt.SetImage(sentence(global.prompt_file));
         global.in_password = 1;
         global.submitted = 0;
         # A wrong password: back from the greeting to the prompt.
@@ -584,7 +593,7 @@ fun show_touch() {
     global.touching = 1;
     global.want_unlock = 1;
     global.prompt_file = "prompt-touch.png";
-    prompt.SetImage(Image(dir + global.prompt_file));
+    prompt.SetImage(sentence(global.prompt_file));
 }
 
 # prismos-cold sends this after a security key's PIN when waking from a

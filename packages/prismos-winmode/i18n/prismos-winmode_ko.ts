@@ -759,6 +759,153 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>The Windows app</source>
+            <translation>Windows 앱</translation>
+        </message>
+        <message>
+            <source>Windows mode is still being set up. Windows apps open once it's finished.</source>
+            <translation>Windows 모드를 아직 설정하는 중입니다. 설정이 완료되면 Windows 앱을 열 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Windows mode is busy. Try again in a moment.</source>
+            <translation>Windows 모드가 사용 중입니다. 잠시 후 다시 시도하세요.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't set up on this PC. Set it up again from Settings.</source>
+            <translation>이 PC에 Windows 모드가 설정되어 있지 않습니다. 설정에서 다시 설정하세요.</translation>
+        </message>
+        <message>
+            <source>Windows mode on this PC is set up for another account.</source>
+            <translation>이 PC의 Windows 모드는 다른 계정용으로 설정되어 있습니다.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC is short of free memory. Close some apps, then try again.</source>
+            <translation>이 PC의 사용 가능한 메모리가 부족하여 Windows를 시작할 수 없습니다. 일부 앱을 닫은 다음 다시 시도하세요.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC's disk is full. Free up some space, then try again.</source>
+            <translation>이 PC의 디스크가 가득 차서 Windows를 시작할 수 없습니다. 공간을 확보한 다음 다시 시도하세요.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because virtualisation isn't available. Check it's switched on in the PC's firmware settings.</source>
+            <translation>가상화를 사용할 수 없어 Windows를 시작할 수 없습니다. PC의 펌웨어 설정에서 가상화가 켜져 있는지 확인하세요.</translation>
+        </message>
+        <message>
+            <source>The part of Prism OS that runs Windows isn't answering. Restart the PC, then try again.</source>
+            <translation>Windows를 실행하는 Prism OS 구성 요소가 응답하지 않습니다. PC를 다시 시작한 다음 다시 시도하세요.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because Prism OS is using its drive. Close anything open from it, then try again.</source>
+            <translation>Prism OS에서 Windows 드라이브를 사용 중이므로 Windows를 시작할 수 없습니다. 해당 드라이브에서 연 항목을 모두 닫은 다음 다시 시도하세요.</translation>
+        </message>
+        <message>
+            <source>Windows started but stopped responding. Try again, or restart the PC.</source>
+            <translation>Windows가 시작되었지만 응답을 멈췄습니다. 다시 시도하거나 PC를 다시 시작하세요.</translation>
+        </message>
+        <message>
+            <source>Windows started but isn't letting Prism OS connect yet. Try again in a minute.</source>
+            <translation>Windows가 시작되었지만 아직 Prism OS의 연결을 허용하지 않습니다. 1분 후에 다시 시도하세요.</translation>
+        </message>
+        <message>
+            <source>Windows took too long to start. Try again, or restart the PC.</source>
+            <translation>Windows를 시작하는 데 시간이 너무 오래 걸렸습니다. 다시 시도하거나 PC를 다시 시작하세요.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start. Try again, or restart the PC.</source>
+            <translation>Windows를 시작할 수 없습니다. 다시 시도하거나 PC를 다시 시작하세요.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't answering. Restart the PC, then try again.</source>
+            <translation>Windows 모드가 응답하지 않습니다. PC를 다시 시작한 다음 다시 시도하세요.</translation>
+        </message>
+        <message>
+            <source>Windows mode couldn't sign in to Windows. Restart the PC, then try again.</source>
+            <translation>Windows 모드에서 Windows에 로그인할 수 없습니다. PC를 다시 시작한 다음 다시 시도하세요.</translation>
+        </message>
+        <message>
+            <source>Windows didn't accept Windows mode's sign-in. Try again, and Windows mode signs in afresh.</source>
+            <translation>Windows에서 Windows 모드의 로그인을 수락하지 않았습니다. 다시 시도하면 Windows 모드가 새로 로그인합니다.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't connect to Windows. Try again, or restart the PC.</source>
+            <translation>Prism OS에서 Windows에 연결할 수 없습니다. 다시 시도하거나 PC를 다시 시작하세요.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't open the window for %1. Try again, or restart the PC.</source>
+            <translation>Prism OS에서 %1의 창을 열 수 없습니다. 다시 시도하거나 PC를 다시 시작하세요.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start %1. Try again.</source>
+            <translation>Windows에서 %1을(를) 시작할 수 없습니다. 다시 시도하세요.</translation>
+        </message>
+        <message>
+            <source>Windows signed in but wasn't ready to open %1 in time. Try again.</source>
+            <translation>Windows에 로그인했지만 제시간에 %1을(를) 열 준비가 되지 않았습니다. 다시 시도하세요.</translation>
+        </message>
+        <message>
+            <source>The connection to Windows ended while %1 was opening. Try again.</source>
+            <translation>%1을(를) 여는 동안 Windows와의 연결이 끊어졌습니다. 다시 시도하세요.</translation>
+        </message>
+        <message>
+            <source>%1 started, but Windows kept its window hidden.</source>
+            <translation>%1이(가) 시작되었지만 Windows에서 창을 숨긴 상태로 유지했습니다.</translation>
+        </message>
+        <message>
+            <source>%1 didn't show a window.</source>
+            <translation>%1에서 창을 표시하지 않았습니다.</translation>
+        </message>
+        <message>
+            <source>%1 closed before it opened. It may have run into a problem.</source>
+            <translation>%1이(가) 열리기 전에 닫혔습니다. 문제가 발생했을 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Opening %1 was cancelled.</source>
+            <translation>%1 열기가 취소되었습니다.</translation>
+        </message>
+        <message>
+            <source>%1 is already running in Windows, in the background, and didn't open a window this time.</source>
+            <translation>%1이(가) 이미 Windows의 백그라운드에서 실행 중이며 이번에는 창을 열지 않았습니다.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open, and Windows mode never heard why.</source>
+            <translation>%1이(가) 열리지 않았으며, Windows 모드에서 이유를 확인할 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open. Try again, or restart the PC.</source>
+            <translation>%1이(가) 열리지 않았습니다. 다시 시도하거나 PC를 다시 시작하세요.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows 모드</translation>
+        </message>
+        <message>
+            <source>%1 didn't open</source>
+            <translation>%1이(가) 열리지 않았습니다</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>세부 정보</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Copy %1 into Documents and open the copy?</source>
+            <translation>Windows 앱은 공유 폴더에 있는 파일만 열 수 있습니다. %1을(를) 문서에 복사하고 복사본을 여시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Move it to Documents, then try again.</source>
+            <translation>Windows 앱은 공유 폴더에 있는 파일만 열 수 있습니다. 파일을 문서로 이동한 다음 다시 시도하세요.</translation>
+        </message>
+        <message>
+            <source>The file couldn't be copied to Documents. Check there's space on this PC.</source>
+            <translation>파일을 문서에 복사할 수 없습니다. 이 PC에 공간이 있는지 확인하세요.</translation>
+        </message>
+        <message>
+            <source>Restart this PC to finish.</source>
+            <translation>완료하려면 이 PC를 다시 시작하세요.</translation>
+        </message>
+    </context>
+    <context>
         <name>SetupApp</name>
         <message>
             <source>Up to %1 GB</source>
@@ -1566,6 +1713,26 @@
         <message>
             <source>Windows stopped partway through getting ready. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
             <translation>Windows가 준비 도중에 멈췄습니다. 다시 시도하고, 또 발생하면 문제 보고로 보내 주세요. 바로잡겠습니다.</translation>
+        </message>
+        <message>
+            <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
+            <translation>Windows가 설치 도중에 멈췄습니다. 다시 시도하고, 또 발생하면 문제 보고로 보내 주세요. 바로잡겠습니다.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Windows 설치 프로그램이 로드된 다음 아무것도 설치하지 않은 채 멈췄습니다. 문제 보고로 보내 주세요. Windows가 멈춘 화면 사진이 함께 추가됩니다.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Windows 설치 프로그램이 사용자의 파일에서 로드된 다음 아무것도 설치하지 않은 채 멈췄습니다. 처음부터 다시 시작하고 Windows 모드가 Microsoft에서 Windows 11을 다운로드하도록 하세요.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>이 PC의 프로세서는 현재 버전의 Windows 11을 실행할 수 없으므로 Windows 모드가 작동하지 않습니다.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>이 파일은 자체 설치 응답이 들어 있는 변경된 Windows 11 사본이라 Windows 모드가 설정할 수 없습니다. Microsoft의 원본을 사용하세요.</translation>
         </message>
     </context>
 </TS>

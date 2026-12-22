@@ -95,6 +95,46 @@
             <source>Blurs the desktop behind the text so it stays easy to read.</source>
             <translation>เบลอเดสก์ท็อปด้านหลังข้อความเพื่อให้อ่านง่าย</translation>
         </message>
+        <message>
+            <source>Colours</source>
+            <translation>สี</translation>
+        </message>
+        <message>
+            <source>Change any of these in the scheme you chose. Choosing another scheme brings its own colours.</source>
+            <translation>เปลี่ยนสีใดก็ได้ในชุดสีที่คุณเลือก การเลือกชุดสีอื่นจะใช้สีของชุดนั้น</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>สีข้อความ</translation>
+        </message>
+        <message>
+            <source>What you type, and most of what programs print.</source>
+            <translation>สิ่งที่คุณพิมพ์ และข้อความส่วนใหญ่ที่โปรแกรมแสดง</translation>
+        </message>
+        <message>
+            <source>Background colour</source>
+            <translation>สีพื้นหลัง</translation>
+        </message>
+        <message>
+            <source>Prompt colour</source>
+            <translation>สีพรอมต์</translation>
+        </message>
+        <message>
+            <source>Your name and this PC's before each command. Anything else that programs print in green changes with it.</source>
+            <translation>ชื่อของคุณและชื่อพีซีเครื่องนี้ที่อยู่หน้าทุกคำสั่ง ข้อความอื่นที่โปรแกรมแสดงเป็นสีเขียวจะเปลี่ยนตามไปด้วย</translation>
+        </message>
+        <message>
+            <source>Reset to defaults</source>
+            <translation>รีเซ็ตเป็นค่าเริ่มต้น</translation>
+        </message>
+        <message>
+            <source>Puts every setting on this page back to how it came.</source>
+            <translation>คืนการตั้งค่าทั้งหมดในหน้านี้ให้เป็นเหมือนตอนแรก</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>รีเซ็ต</translation>
+        </message>
     </context>
     <context>
         <name>Chrome</name>
@@ -237,6 +277,13 @@
         <message>
             <source>Print selection</source>
             <translation>พิมพ์ส่วนที่เลือก</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourRow</name>
+        <message>
+            <source>Use the scheme's colour</source>
+            <translation>ใช้สีของชุดสี</translation>
         </message>
     </context>
     <context>

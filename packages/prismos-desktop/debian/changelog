@@ -1,3 +1,44 @@
+prismos-desktop (0.1.81) trixie; urgency=medium
+
+  * Brave, Chrome and Chromium draw without the graphics card on Radeon HD
+    5000 and 6000 cards, where pages and text came out garbled (#390).
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 10:00:00 +0000
+
+prismos-desktop (0.1.80) trixie; urgency=medium
+
+  * LibreOffice Draw in "Open with" is called Prism OS Office Draw (Math and
+    Base too, if installed).
+
+ -- Prism OS Developers <updates@sysvoid.com>  Mon, 21 Dec 2026 11:26:53 +0000
+
+prismos-desktop (0.1.79) trixie; urgency=medium
+
+  * The fingerprint service restarts when an update brings a new reader
+    driver, so a reader that just got support works without restarting
+    the PC (#361).
+
+ -- Prism OS Developers <updates@sysvoid.com>  Mon, 21 Dec 2026 10:42:59 +0000
+
+prismos-desktop (0.1.78) trixie; urgency=medium
+
+  * Apps installed for everyone on the PC update from Settings and the
+    Updates icon without the administrator password for an administrator
+    at the PC, instead of failing with "not allowed for user" when the
+    password prompt did not come up (#405). Installing or removing apps
+    and changing where apps come from still ask.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Mon, 21 Dec 2026 10:45:00 +0000
+
+prismos-desktop (0.1.77) trixie; urgency=medium
+
+  * Laptop speakers stay the default output when a monitor is plugged in
+    over HDMI or DisplayPort. Sound went to the monitor, often one with no
+    speakers, so nothing but the start-up sound played (#401). A monitor
+    picked in Settings or the sound flyout still gets the sound.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Mon, 21 Dec 2026 10:36:56 +0000
+
 prismos-desktop (0.1.76+prism7) trixie; urgency=medium
 
   * Build under the Prism OS package and service namespace.

@@ -2453,6 +2453,10 @@
             <source>This week's camera and microphone use in History</source>
             <translation>Użycie aparatu i mikrofonu w tym tygodniu w Historii</translation>
         </message>
+        <message>
+            <source>In use now</source>
+            <translation>Teraz w użyciu</translation>
+        </message>
     </context>
     <context>
         <name>PasswordPill</name>
@@ -2545,6 +2549,77 @@
         <message>
             <source>Now</source>
             <translation>Teraz</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Turn back on</source>
+            <translation>Włącz ponownie</translation>
+        </message>
+        <message>
+            <source>The network is off</source>
+            <translation>Sieć jest wyłączona</translation>
+        </message>
+        <message>
+            <source>The panic key cut it. Turn it back on when you are ready.</source>
+            <translation>Odciął ją klawisz alarmowy. Włącz ją ponownie, gdy zechcesz.</translation>
+        </message>
+        <message>
+            <source>A USB device</source>
+            <translation>Urządzenie USB</translation>
+        </message>
+        <message>
+            <source>%1 says it's a keyboard. Allow it only if you plugged in a keyboard.</source>
+            <translation>%1 zgłasza się jako klawiatura. Zezwól tylko wtedy, gdy podłączono klawiaturę.</translation>
+        </message>
+        <message>
+            <source>%1 says it's a network adapter. Allow it only if you recognise it.</source>
+            <translation>%1 zgłasza się jako karta sieciowa. Zezwól tylko wtedy, gdy rozpoznajesz to urządzenie.</translation>
+        </message>
+        <message>
+            <source>%1 was plugged in. Allow it only if you recognise it.</source>
+            <translation>Podłączono urządzenie %1. Zezwól tylko wtedy, gdy je rozpoznajesz.</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Przejrzyj</translation>
+        </message>
+        <message>
+            <source>Allow once</source>
+            <translation>Zezwól raz</translation>
+        </message>
+        <message>
+            <source>Keep blocked</source>
+            <translation>Nadal blokuj</translation>
+        </message>
+        <message>
+            <source>Prism OS blocked a USB device</source>
+            <translation>System Prism OS zablokował urządzenie USB</translation>
+        </message>
+        <message>
+            <source>You can also allow it from the shield on the taskbar.</source>
+            <translation>Możesz też zezwolić na nie za pomocą ikony tarczy na pasku zadań.</translation>
+        </message>
+        <message>
+            <source>A security update has been ready for over a day. Installing it keeps your computer protected.</source>
+            <translation>Aktualizacja zabezpieczeń jest gotowa od ponad doby. Zainstaluj ją, aby komputer był chroniony.</translation>
+        </message>
+        <message>
+            <source>%1 security updates have been ready for over a day. Installing them keeps your computer protected.</source>
+            <translation>Aktualizacje zabezpieczeń gotowe od ponad doby: %1. Zainstaluj je, aby komputer był chroniony.</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>Później</translation>
+        </message>
+        <message>
+            <source>Install now</source>
+            <translation>Zainstaluj teraz</translation>
+        </message>
+        <message>
+            <source>Security updates are waiting</source>
+            <translation>Aktualizacje zabezpieczeń oczekują</translation>
         </message>
     </context>
     <context>
@@ -3596,6 +3671,10 @@
         <message>
             <source>Instant hotspot, no password needed</source>
             <translation>Błyskawiczny hotspot, bez hasła</translation>
+        </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Połączono, brak internetu</translation>
         </message>
     </context>
     <context>

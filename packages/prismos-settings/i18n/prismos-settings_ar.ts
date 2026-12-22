@@ -595,6 +595,18 @@
             <source>Shaking the mouse makes the pointer bigger for a moment</source>
             <translation>هزّ الماوس يكبّر المؤشر للحظة</translation>
         </message>
+        <message>
+            <source>Installed pointers</source>
+            <translation>المؤشرات المثبتة</translation>
+        </message>
+        <message>
+            <source>Other pointer sets on this PC</source>
+            <translation>مجموعات مؤشرات أخرى على هذا الكمبيوتر</translation>
+        </message>
+        <message>
+            <source>Choose a pointer set</source>
+            <translation>اختر مجموعة مؤشرات</translation>
+        </message>
     </context>
     <context>
         <name>AccountsPage</name>
@@ -3125,6 +3137,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>الصور (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>الوضع الفاتح</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>الوضع الداكن</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>استخدام خلفية مختلفة في الوضع الداكن</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>ينتظر ما دامت خلفيتك تتغير تلقائيًا</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>تتغير خلفيتك عندما تنتقل السمة من الفاتح إلى الداكن والعكس</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>تشغيل</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>إيقاف</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -3479,57 +3519,6 @@
         <message>
             <source>That is not a date and time Prism OS can set.</source>
             <translation>هذا ليس تاريخًا ووقتًا يستطيع Prism OS ضبطهما.</translation>
-        </message>
-    </context>
-    <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>استخدام هذا اللون</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>اختيار لون</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>إلغاء الأمر</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>الظل</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>تدرج اللون</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>الرمز السداسي العشري</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>أحمر</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>أخضر</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>أزرق</translation>
         </message>
     </context>
     <context>
@@ -4535,6 +4524,22 @@
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
             <translation>استخدم مفتاح Thunderbolt وUSB4 في Bluetooth والأجهزة &gt; Thunderbolt.</translation>
         </message>
+        <message>
+            <source>Not used on this Mac</source>
+            <translation>غير مستخدمة على هذا الـ Mac</translation>
+        </message>
+        <message>
+            <source>This Mac's screens are all connected to its other graphics card, so the Intel graphics has nothing to do and Linux leaves it off.</source>
+            <translation>كل شاشات هذا الـ Mac موصولة ببطاقة الرسومات الأخرى، لذلك لا عمل لرسومات Intel ويتركها Linux مطفأة.</translation>
+        </message>
+        <message>
+            <source>Off in safe graphics</source>
+            <translation>متوقفة في وضع الرسومات الآمن</translation>
+        </message>
+        <message>
+            <source>Prism OS was started with safe graphics, which leaves graphics drivers off and draws the screen with a basic stand-in. Restart and start Prism OS normally to use this card's driver.</source>
+            <translation>بدأ Prism OS بوضع الرسومات الآمن، الذي يُبقي برامج تشغيل الرسومات متوقفة ويرسم الشاشة ببديل بسيط. أعد التشغيل وابدأ Prism OS بشكل عادي لاستخدام برنامج تشغيل هذه البطاقة.</translation>
+        </message>
     </context>
     <context>
         <name>DevicesPage</name>
@@ -4922,6 +4927,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>لم تتم الموافقة على المفتاح.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>تعذّرت مطالبة البرامج الثابتة بالوثوق بالمفتاح. حاول مرة أخرى بعد إعادة التشغيل.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>لم تظهر الشاشة الزرقاء عند إعادة التشغيل الأخيرة، لذلك لا يزال برنامج التشغيل متوقفًا. أعد التشغيل مرة أخرى وراقب الشاشة منذ البداية.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>انتهت مهلة الشاشة الزرقاء أو أُغلقت أو لم تتلقَّ الرمز الصحيح عند إعادة التشغيل الأخيرة، لذلك لا يزال برنامج التشغيل متوقفًا. ستظهر مجددًا عند إعادة التشغيل التالية.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>خطوة أخرى عند إعادة التشغيل التالية</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Prism OS starts.</source>
+            <translation>التمهيد الآمن قيد التشغيل، لذلك يجب أن يثق هذا الكمبيوتر بالمفتاح الذي وقّع برنامج التشغيل. توافق عليه مرة واحدة، على شاشة زرقاء قبل بدء Prism OS.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>ما الذي تفعله في الشاشة الزرقاء</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>عندما تظهر الشاشة الزرقاء، %1. تنتظر 10 ثوانٍ، ثم تتابع من دونك.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>اضغط أي مفتاح</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>اختر %1، ثم %2، ثم %3.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>اكتب رمزك، %1، واضغط Enter. لا يظهر شيء أثناء الكتابة.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Prism OS then starts as usual.</source>
+            <translation>اختر %1. بعدها يبدأ Prism OS كالمعتاد.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>استخدم مفاتيح الأسهم وEnter. الفأرة لا تعمل هناك. التقط صورة لهذه الصفحة أولًا.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>لا تضغط على Enter أثناء تمييز %1، لأنه يتخطى هذه الخطوة. اكتب الرمز بدون المسافة وبأحرف صغيرة ومع إيقاف Caps Lock.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>إذا استمر الفشل، يمكنك الاستغناء عن برنامج التشغيل أو إيقاف التمهيد الآمن في إعدادات البرنامج الثابت للكمبيوتر. سيعمل برنامج التشغيل عندئذٍ بدون المفتاح، لكن الكمبيوتر لن يتحقق بعد ذلك من البرامج التي يبدأ منها.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5032,18 +5100,6 @@
         <message>
             <source>Try again</source>
             <translation>حاول مرة أخرى</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>خطوة أخرى عند إعادة التشغيل التالية</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>التمهيد الآمن قيد التشغيل، لذا يجب أن يثق جهاز Mac بالمفتاح الذي وقّع برنامج تشغيل الكاميرا. عند إعادة تشغيله، تظهر شاشة زرقاء قبل Prism OS. اضغط على أي مفتاح للمتابعة، ثم اختر «Enroll MOK» و«Continue» و«Yes»، واكتب هذا الرمز واضغط على Enter، ثم اختر «Reboot».</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>لا يظهر شيء على الشاشة أثناء كتابته. إذا فاتتك الشاشة الزرقاء، تبقى الكاميرا متوقفة حتى يُسجَّل المفتاح. أزل برنامج التشغيل واحصل عليه مرة أخرى من هنا للحصول على رمز جديد.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -5332,6 +5388,14 @@
         <message>
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>مرّر إصبعك بضع مرات أخرى، قليلًا إلى يسار المنتصف أو يمينه في كل مرة، ليعمل بأي طريقة تمرّر بها.</translation>
+        </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>يحتاج هذا القارئ إلى مفتاح اقتران جديد</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>يؤدي إعداد إصبع إلى كتابة مفتاح اقتران جديد في قارئ بصمات الأصابع. إذا كنت تستخدم Windows Hello أيضًا على هذا الكمبيوتر، فقد يطلب منك رمز PIN مرة واحدة.</translation>
         </message>
     </context>
     <context>
@@ -5650,10 +5714,6 @@
             <translation>متوقف أثناء وجودك على شبكة عامة</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>متوقف إلى أن تختار «خاصة» لهذه الشبكة</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>جهاز التوجيه لديك</translation>
         </message>
@@ -5790,28 +5850,12 @@
             <translation>غير متصل</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>اختر «خاصة» أو «عامة» لكل شبكة عند انضمامك إليها.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>شبكة عامة. كل ما يلي متوقف إلى أن تغادرها.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>هل هذه شبكة تثق بها؟ اختر «خاصة» للسماح بما تشغّله أدناه، أو «عامة» لمنع كل شيء.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>شبكة تثق بها. على شبكة عامة، يتوقف كل ما يلي إلى أن تغادرها.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>خاصة</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>عامة</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5892,6 +5936,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>عرض ما تم حظره</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>متوقف إلى أن تختار «منزلية» أو «عمل» لهذه الشبكة</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>اختر «منزلية» أو «عمل» أو «عامة» لكل شبكة عند الانضمام إليها.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>لم يختر أحد بعد، لذا تُعامَل كشبكة عامة.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>لم يختر أحد بعد. لا يعمل سوى اكتشاف الشبكة إلى أن تختار.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>شبكة عمل. المفاتيح أدناه لشبكات العمل فقط، وللشبكات المنزلية مفاتيحها الخاصة.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>الأجهزة المرتبطة</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>اسمح لهواتفك وأجهزة الكمبيوتر المرتبطة بالوصول إلى هذا الكمبيوتر على شبكات العمل.</translation>
         </message>
     </context>
     <context>
@@ -7218,10 +7290,6 @@
             <translation>الرجوع إلى برنامج التشغيل المفتوح</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>خطوة أخرى عند إعادة التشغيل التالية</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>أعد التشغيل للإنهاء</translation>
         </message>
@@ -7334,20 +7402,16 @@
             <translation>برامج تشغيل NVIDIA، مباشرة من NVIDIA. اختر الإصدار أدناه: تظهر فقط الإصدارات التي تدعم هذه البطاقة. تصل التحديثات ضمنه مع تحديثات Prism OS.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Prism OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Prism OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
-            <translation type="unfinished" />
+            <translation>تعذّر تثبيت إصدار NVIDIA نفسها على هذا الكمبيوتر، لذا يوجد هذا الإصدار بدلًا منه. أسرع في الألعاب والرسومات ثلاثية الأبعاد من برنامج التشغيل المفتوح. الإصدار 550 كما يوفره Debian. فيه أخطاء أكثر من إصدار NVIDIA نفسها، خاصة مع VSync: عند إيقاف VSync قد تومض الألعاب وتتمزق الصورة، وقد تتعطل الألعاب التي تعمل عبر Xwayland، مثل Minecraft Java Edition، في وضع ملء الشاشة. تشغيل VSync من إعدادات اللعبة يتجنب معظم ذلك.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
-            <translation type="unfinished" />
+            <translation>%1 يمكنك تجربة إصدار Debian من برنامج تشغيل NVIDIA أدناه بدلًا منه.</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>بدأ Prism OS ببرنامج التشغيل المفتوح لتبقى الشاشة تعمل. اختر إصدارًا آخر أعلاه، أو ارجع إلى برنامج التشغيل المفتوح. تفاصيل ما حدث موجودة في /var/log/prismos/graphics-driver.log.</translation>
         </message>
     </context>
     <context>
@@ -9095,7 +9159,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>تم ضبط %1 على «خاصة»</translation>
+            <translation>تم ضبط %1 على «منزلية»</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9300,6 +9364,22 @@
         <message>
             <source>Technical detail</source>
             <translation>التفاصيل التقنية</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>الأجهزة المرتبطة</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>تم ضبط %1 على «عمل»</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>تم تشغيل %1 لشبكات العمل</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>تم إيقاف %1 لشبكات العمل</translation>
         </message>
     </context>
     <context>
@@ -11711,6 +11791,14 @@
             <source>For example 192.168.1.1</source>
             <translation>مثلًا 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>استخدام عنوان خاص جديد في كل مرة أتصل فيها</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>لكل شبكات Wi-Fi. بعض أجهزة التوجيه المنزلية تنفد منها العناوين عند تشغيل هذا الخيار.</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11817,6 +11905,10 @@
         <message>
             <source>VPN, proxy, IP addresses and saved networks</source>
             <translation>VPN والوكيل وعناوين IP والشبكات المحفوظة</translation>
+        </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>متصل، بلا إنترنت</translation>
         </message>
     </context>
     <context>
@@ -11952,6 +12044,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>شغّله بمفتاحه كلما أردت استخدامه.</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>لم يتغير اختيار العنوان الخاص</translation>
         </message>
     </context>
     <context>
@@ -15189,6 +15285,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>يتم إلغاء المستندات التي تنتظرها. يمكنك إضافة الطابعة مرة أخرى في أي وقت.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>يحفظ في %1</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>مكان حفظ ملفات PDF</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>فتح المجلد</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>المجلد غير موجود بعد</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>يُنشأ عند أول طباعة على هذه الطابعة.</translation>
         </message>
     </context>
     <context>
@@ -18447,6 +18563,241 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>تم تثبيت برامج التشغيل</translation>
+        </message>
+        <message>
+            <source>Prism OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>ثبّت Prism OS برامج تشغيل لأجهزة في هذا الكمبيوتر. أعد التشغيل لبدء استخدامها.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>أعد التشغيل للحصول على الصوت</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Prism OS switched it to another one, which works after a restart.</source>
+            <translation>لم تبدأ شريحة الصوت في هذا الكمبيوتر ببرنامج تشغيلها المعتاد. بدّلها Prism OS إلى برنامج آخر يعمل بعد إعادة التشغيل.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>أعد التشغيل لإصلاح الرسومات</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Prism OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>لم تبدأ بطاقة الرسومات بشكل صحيح، لذلك يتولى المعالج رسم الشاشة وستكون مقاطع الفيديو ومواقع الويب بطيئة. غيّر Prism OS إعدادًا لا يتوافق مع هذا الكمبيوتر. أعد التشغيل لاستخدام البطاقة.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>بطاقة الرسومات لا تعمل</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>تعذر على Prism OS بدء بطاقة الرسومات في هذا الكمبيوتر، لذلك يتولى المعالج رسم الشاشة. ستكون مقاطع الفيديو والألعاب وبعض مواقع الويب أبطأ مما ينبغي.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>الحصول على برنامج تشغيل NVIDIA</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>تستخدم رسومات NVIDIA لديك برنامج التشغيل الأساسي. برنامج تشغيل NVIDIA أسرع ويعمل مع عدد أكبر من التطبيقات والألعاب.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>التبديل إلى برنامج التشغيل من NVIDIA نفسها</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>يظل برنامج تشغيل NVIDIA من Debian يعمل على هذا الكمبيوتر، لكن إصدار NVIDIA نفسها أحدث وأقل أخطاءً في الألعاب، خاصةً مع VSync. بدّل إليه من الإعدادات في الوقت الذي يناسبك.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>تحتاج شبكة Wi-Fi إلى برنامج تشغيل</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>تحتاج شبكة Wi-Fi من Broadcom في هذا الكمبيوتر إلى برنامج تشغيل Broadcom. اتصل بكبل أو عبر إنترنت الهاتف، ثم قم بإعدادها في الإعدادات.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>يحتاج Xbox Wireless Adapter إلى برنامج تشغيل</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>لا يمكن لوحدات التحكم الاتصال بمحول Xbox Wireless Adapter حتى يتم تثبيت برنامج تشغيله. قم بإعداده في الإعدادات.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>تحتاج الكاميرا إلى برنامج تشغيل</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>تحتاج كاميرا FaceTime HD في جهاز Mac هذا إلى برنامج تشغيل وإلى برنامج Apple الخاص بها. قم بإعدادها في الإعدادات.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>إعداد</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>سلة المحذوفات</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>نقاط الاستعادة القديمة</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>ملفات التحديث</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>ذاكرات التخزين المؤقت للتطبيقات</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>بقايا التطبيقات المُزالة</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>المساحة غير المستخدمة داخل وضع Windows</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>الملفات الكبيرة في التنزيلات</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>تم تحرير مساحة تلقائيًا</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Prism OS cleared %1: %2.</source>
+            <translation>كان القرص ممتلئًا تقريبًا، لذلك حرر Prism OS مساحة %1: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>فتح الإعدادات</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>تمت إزالة برنامج تشغيل NVIDIA</translation>
+        </message>
+        <message>
+            <source>Prism OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/prismos/graphics-driver.</source>
+            <translation>أعاد Prism OS برنامج التشغيل المفتوح حتى تستمر الشاشة في العمل، ثم أعاد التشغيل. يمكنك تجربة برنامج تشغيل NVIDIA مرة أخرى أو اختيار إصدار آخر من الإعدادات &gt; برنامج تشغيل الرسومات. تم حفظ ما كان الكمبيوتر يفعله في /var/log/prismos/graphics-driver.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>لم يبدأ برنامج تشغيل NVIDIA</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>بدأ Prism OS ببرنامج التشغيل المفتوح حتى تستمر الشاشة في العمل. يمكنك تثبيت برنامج تشغيل NVIDIA مرة أخرى من الإعدادات &gt; برنامج تشغيل الرسومات. ستجد ما حدث في /var/log/prismos/graphics-driver.log.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>أعد التشغيل مرة أخرى من أجل تطبيقات 32 بت</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Prism OS has updated it now. Restart once more and they will work.</source>
+            <translation>تم تشغيل Steam وتطبيقات 32 بت، لكن قائمة بدء التشغيل لم تُحدَّث، لذلك ظلت لا تعمل. حدّثها Prism OS الآن. أعد التشغيل مرة أخرى وستعمل.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>تعذر تشغيل تطبيقات 32 بت</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Prism OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/prismos/32bit.log.</source>
+            <translation>تم تشغيل Steam وتطبيقات 32 بت، لكن تعذر على Prism OS تحديث قائمة بدء التشغيل، لذلك لا تزال لا تعمل ولن تغيّر إعادة التشغيل ذلك. ستجد سبب المشكلة في /var/log/prismos/32bit.log.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>توفير الذاكرة قيد التشغيل</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Prism OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>يحتوي هذا الكمبيوتر على ذاكرة سعتها 4 غيغابايت أو أقل، لذلك يضغط Prism OS الذاكرة التي لم تُستخدم منذ فترة. يمكنك إيقاف ذلك من الإعدادات &gt; الطاقة.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>توفير الذاكرة متوقف</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>يحتوي هذا الكمبيوتر على ذاكرة كافية لفتح التطبيقات بأقصى سرعة ممكنة. يمكنك تشغيل توفير الذاكرة من الإعدادات &gt; الطاقة في أي وقت.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>تشغيل</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>إبقاؤه كما هو</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>هل تريد استخدام ذاكرة أقل؟</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Prism OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>تضغط ميزة توفير الذاكرة الذاكرة التي لم تُستخدم منذ فترة، حتى يستهلك Prism OS قدرًا أقل. قد تُفتح التطبيقات ببطء قليلاً بعد فترة من خمول الكمبيوتر. يمكنك تغيير ذلك في أي وقت من الإعدادات &gt; الطاقة.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>برنامج تشغيل NVIDIA</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>برنامج تشغيل Wi-Fi</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>برنامج تشغيل Xbox Wireless Adapter</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>برنامج تشغيل الكاميرا</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>أعد التشغيل، وبمجرد ظهور شاشة زرقاء اضغط على مفتاح السهم لأسفل (تنتظر 10 ثوانٍ فقط). اختر Enroll MOK وليس Continue boot، ثم Continue ثم Yes. اكتب الرمز %1 بأحرف صغيرة واضغط على Enter (لا يظهر شيء أثناء الكتابة)، ثم اختر Reboot. ستجد صورة للشاشة في الإعدادات.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>%1 لا يمكنه البدء أثناء تشغيل التمهيد الآمن</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>لم يقبل البرنامج الثابت لهذا الكمبيوتر طلب الوثوق بمفتاح برنامج التشغيل، لذلك لن تظهر شاشة زرقاء للموافقة عليه. ستجد في الإعدادات ما يمكنك فعله.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>لم تظهر الشاشة الزرقاء</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 متوقف لأن مفتاحه لم تتم الموافقة عليه بعد، وبدأ هذا الكمبيوتر دون أن يسألك.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>لم تتم الموافقة على مفتاح برنامج التشغيل</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 متوقف لأن الشاشة الزرقاء انتهت مهلتها أو أُغلقت أو لم تتلقَّ الرمز الصحيح. ستظهر الشاشة مجددًا عند إعادة التشغيل التالية.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1 يحتاج إلى خطوة أخرى</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>التمهيد الآمن قيد التشغيل، لذلك يجب أن يثق هذا الكمبيوتر بالمفتاح الذي وُقّع به برنامج التشغيل.</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchingFilesPage</name>
         <message>
             <source>The index was not rebuilt.</source>
@@ -20213,6 +20564,18 @@
         <message>
             <source>Off. Games run at the processor's usual speed.</source>
             <translation>متوقف. تعمل الألعاب بسرعة المعالج المعتادة.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>وضع Windows</translation>
+        </message>
+        <message>
+            <source>Shut down Windows mode when a game starts</source>
+            <translation>إيقاف تشغيل وضع Windows عند بدء لعبة</translation>
+        </message>
+        <message>
+            <source>Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.</source>
+            <translation>فقط عندما لا تكون هناك تطبيقات Windows مفتوحة، لتحصل اللعبة على الذاكرة التي كان Windows يستخدمها. إذا كان أحد تطبيقات Windows مفتوحًا، يبقى وضع Windows قيد التشغيل.</translation>
         </message>
     </context>
     <context>
@@ -22645,7 +23008,7 @@
         </message>
         <message>
             <source>Some updates were kept back</source>
-            <translation type="unfinished" />
+            <translation>تم تأجيل بعض التحديثات</translation>
         </message>
     </context>
     <context>
@@ -22808,11 +23171,11 @@
         </message>
         <message>
             <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>تثبيتها سيزيل برامج مثبتة على هذا الكمبيوتر. لا يزيل أي تحديث ما ثبّته، لذا تنتظر إلى أن يمكن تثبيتها دون إزالته.</translation>
         </message>
         <message>
             <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>تثبيتها سيزيل %1. لا يزيل أي تحديث تطبيقًا ثبّته، لذا تنتظر إلى أن يمكن تثبيتها دون إزالته.</translation>
         </message>
     </context>
     <context>
@@ -22993,18 +23356,6 @@
         <message>
             <source>Get driver</source>
             <translation>الحصول على برنامج التشغيل</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>خطوة أخرى عند إعادة التشغيل التالية</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>التمهيد الآمن قيد التشغيل، لذا يجب أن يثق كمبيوترك بالمفتاح الذي وقّع برنامج تشغيل Wi-Fi. عند إعادة التشغيل، تظهر شاشة زرقاء قبل Prism OS. اضغط أي مفتاح للمتابعة، ثم اختر Enroll MOK ثم Continue ثم Yes، واكتب هذا الرمز واضغط Enter، ثم اختر Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>لا يظهر شيء على الشاشة أثناء كتابته. إذا مرّت الشاشة الزرقاء، يبقى Wi-Fi متوقفًا إلى أن يُسجَّل المفتاح. احصل على برنامج التشغيل مجددًا من هنا للحصول على رمز جديد.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -24370,6 +24721,22 @@
             <source>%1, activated</source>
             <translation>%1، مفعّل</translation>
         </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>إطار حول تطبيقات Windows</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Prism OS</source>
+            <translation>حافة ملونة حول كل تطبيق Windows، لتمييزه عن التطبيق نفسه في Prism OS</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>يتطلب هذا تسريع الرسومات، وهو غير مستخدم على هذا الكمبيوتر</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>لون الإطار</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>
@@ -24473,18 +24840,6 @@
         <message>
             <source>Get driver</source>
             <translation>الحصول على برنامج التشغيل</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>خطوة أخرى عند إعادة التشغيل التالية</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>التمهيد الآمن قيد التشغيل، لذا يجب أن يثق كمبيوترك بالمفتاح الذي وقّع برنامج تشغيل المحول. عند إعادة التشغيل، تظهر شاشة زرقاء قبل Prism OS. اضغط أي مفتاح للمتابعة، ثم اختر Enroll MOK ثم Continue ثم Yes، واكتب هذا الرمز واضغط Enter، ثم اختر Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>لا يظهر شيء على الشاشة أثناء كتابته. إذا مرّت الشاشة الزرقاء، يبقى المحول متوقفًا إلى أن يُسجَّل المفتاح. أزل برنامج التشغيل واحصل عليه مجددًا من هنا للحصول على رمز جديد.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

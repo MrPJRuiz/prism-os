@@ -2,6 +2,100 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="sr">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>Безбедно покретање</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Унесите лозинку диска</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>Та лозинка није радила. Покушајте поново.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Унесите ПИН за покретање</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>Тај ПИН није радио. Покушајте поново.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Унесите ПИН свог безбедносног кључа</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Додирните безбедносни кључ</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Унесите лозинку за Блокаду</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>Датотеке су шифроване док је не унесете</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock је укључен</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>Користи ову боју</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>Изаберите боју</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Откажи</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>Нијанса</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>Тон боје</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>Хексадецимални код</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Црвена</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Зелена</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Плава</translation>
+        </message>
+    </context>
+    <context>
         <name>ComboBox</name>
         <message>
             <source>%1, %2</source>
@@ -41,6 +135,60 @@
         <message>
             <source>Scrolling strip</source>
             <translation>Клизна трака</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>Ова мрежа не даје IP адресу вашем рачунару</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>Рутеру је можда понестало слободних адреса. Поново покрените рутер или покушајте поново.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>Док је не добије, ништа се неће учитавати. Поново покрените рутер или покушајте поново.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>Покушава се поново</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Покушај поново</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>Да ли је ово кућна, пословна или јавна мрежа?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Кућна</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Верујете уређајима на њој. Пронађите штампаче и екране, делите датотеке и повежите телефон.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Пословна</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Пронађите и користите штампаче и дељене фасцикле. Овај рачунар не дели ништа своје док то не укључите.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Јавна</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Кафићи, хотели и сва друга места. Овај рачунар остаје скривен и не тражи друге уређаје.</translation>
         </message>
     </context>
     <context>
@@ -188,6 +336,17 @@
         <message>
             <source>Selection</source>
             <translation>Избор</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>Ова мрежа се сматра јавном.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Промени</translation>
         </message>
     </context>
     <context>

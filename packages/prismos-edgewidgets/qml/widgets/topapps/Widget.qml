@@ -27,7 +27,7 @@ EdgeWidget {
         font.family: UI.Style.fontFamily
         font.pixelSize: 13
         font.features: ({ "tnum": 1 })
-        color: UI.Style.ink
+        color: EdgeInk.ink
         elide: Text.ElideRight
     }
 
@@ -47,7 +47,7 @@ EdgeWidget {
                 anchors.verticalCenter: parent.verticalCenter
                 name: widget.iconName
                 size: 13
-                color: UI.Style.inkMuted
+                color: EdgeInk.sub
             }
 
             Label {
@@ -55,7 +55,7 @@ EdgeWidget {
                 text: widget.title
                 font.pixelSize: 12
                 font.weight: UI.Style.weightMedium
-                color: UI.Style.inkMuted
+                color: EdgeInk.sub
             }
         }
 
@@ -99,7 +99,7 @@ EdgeWidget {
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
                     text: app.entry.usage < 1 ? qsTr("<1%") : qsTr("%1%").arg(Math.round(app.entry.usage))
-                    color: UI.Style.inkMuted
+                    color: EdgeInk.sub
                 }
             }
         }
@@ -109,7 +109,7 @@ EdgeWidget {
             width: parent.width
             text: qsTr("Nothing busy right now")
             font.pixelSize: 12
-            color: UI.Style.inkMuted
+            color: EdgeInk.sub
         }
     }
 }

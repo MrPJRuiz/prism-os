@@ -519,4 +519,31 @@
             <translation>رجوع</translation>
         </message>
     </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Keep this version</source>
+            <translation>الاحتفاظ بهذا الإصدار</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>إعادة التشغيل</translation>
+        </message>
+        <message>
+            <source>You're trying a restore point</source>
+            <translation>أنت تجرّب نقطة استعادة</translation>
+        </message>
+        <message>
+            <source>This is your PC as it was at an earlier restore point. Nothing has changed yet. Keep this version, or restart to return to your PC as it was.</source>
+            <translation>هذا هو الكمبيوتر كما كان عند نقطة استعادة سابقة. لم يتغير أي شيء بعد. احتفظ بهذا الإصدار، أو أعد التشغيل للعودة إلى الكمبيوتر كما كان.</translation>
+        </message>
+        <message>
+            <source>Prism OS could not go back</source>
+            <translation>تعذر على Prism OS الرجوع</translation>
+        </message>
+        <message>
+            <source>Nothing was changed. You can try again, or restart and hold Shift for start-up recovery, which can also go back.</source>
+            <translation>لم يتغير أي شيء. يمكنك المحاولة مرة أخرى، أو إعادة التشغيل مع الضغط باستمرار على Shift لفتح استرداد بدء التشغيل، ويمكنك الرجوع من هناك أيضًا.</translation>
+        </message>
+    </context>
 </TS>

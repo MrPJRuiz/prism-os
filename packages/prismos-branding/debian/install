@@ -20,6 +20,7 @@ files/usbguard/20-prismos-input.conf etc/usbguard/rules.d/
 files/usbguard/25-prismos-storage.conf etc/usbguard/rules.d/
 files/modprobe/29-prismos-tethering.conf usr/lib/modprobe.d/
 files/modprobe/29-prismos-optical.conf usr/lib/modprobe.d/
+files/modprobe/29-prismos-hardware.conf usr/lib/modprobe.d/
 files/systemd/* usr/lib/systemd/system/
 files/systemd-user/* usr/lib/systemd/user/
 files/sddm.conf.d/* etc/sddm.conf.d/

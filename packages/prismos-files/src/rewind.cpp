@@ -56,6 +56,55 @@ PcIndex readIndex()
     return out;
 }
 
+using Moves = QList<QPair<QString, QString>>;
+
+// Versions kept on this PC leave installed games out, and list them in
+// this file at the version's top (see the rewind tool). Putting back a
+// folder that holds them carries today's games across instead of losing
+// them with the rest of today's folder.
+Moves keepLeftOut(const QVariantMap &version, const QString &livePath, const QString &temp, bool *ok)
+{
+    Moves moved;
+    *ok = true;
+    if (version.value(QStringLiteral("source")).toString() != QLatin1String("pc")) {
+        return moved;
+    }
+    const PcIndex pc = readIndex();
+    QFile list(pc.store + QLatin1Char('/') + version.value(QStringLiteral("snapshot")).toString() + QStringLiteral("/.prismos-rewind-left-out"));
+    if (pc.source.isEmpty() || pc.store.isEmpty() || !list.open(QIODevice::ReadOnly)) {
+        return moved;
+    }
+    const QString inside = livePath + QLatin1Char('/');
+    for (const QByteArray &line : list.readAll().split('\n')) {
+        const QString live = QDir::cleanPath(pc.source + QLatin1Char('/') + QString::fromUtf8(line));
+        const QFileInfo info(live);
+        if (line.isEmpty() || !live.startsWith(inside) || (!info.exists() && !info.isSymLink())) {
+            continue;
+        }
+        const QString to = temp + live.mid(livePath.size());
+        const QFileInfo there(to);
+        if (there.isDir() && !there.isSymLink()) {
+            QDir(to).removeRecursively();
+        } else if (there.exists() || there.isSymLink()) {
+            QFile::remove(to);
+        }
+        if (!QDir().mkpath(QFileInfo(to).absolutePath()) || std::rename(QFile::encodeName(live).constData(), QFile::encodeName(to).constData()) != 0) {
+            *ok = false;
+            break;
+        }
+        moved.append({live, to});
+    }
+    return moved;
+}
+
+void moveBack(const Moves &moved)
+{
+    for (const auto &m : moved) {
+        QDir().mkpath(QFileInfo(m.first).absolutePath());
+        std::rename(QFile::encodeName(m.second).constData(), QFile::encodeName(m.first).constData());
+    }
+}
+
 QString setting(const QString &key, const QString &fallback)
 {
     QFile f(config);
@@ -519,9 +568,13 @@ void Rewind::finishPutBack(const QVariantMap &version, const QString &livePath)
     const QString temp = info.absolutePath() + QStringLiteral("/.") + info.fileName() + QStringLiteral(".rewind-")
         + QString::number(QRandomGenerator::global()->generate(), 36);
     const QDateTime when = version.value(QStringLiteral("time")).toDateTime();
-    materialise(version, livePath, temp, [this, temp, livePath, when](bool ok, const QString &error) {
+    materialise(version, livePath, temp, [this, version, temp, livePath, when](bool ok, const QString &error) {
         const QFileInfo now(livePath);
         const bool replaceDir = now.isDir() && !now.isSymLink();
+        Moves kept;
+        if (ok && replaceDir) {
+            kept = keepLeftOut(version, livePath, temp, &ok);
+        }
         if (ok && replaceDir) {
             ok = QDir(livePath).removeRecursively();
         }
@@ -529,6 +582,9 @@ void Rewind::finishPutBack(const QVariantMap &version, const QString &livePath)
             ok = std::rename(QFile::encodeName(temp).constData(), QFile::encodeName(livePath).constData()) == 0;
         }
         if (!ok) {
+            // Whatever was carried across goes back before the copy is
+            // cleared away.
+            moveBack(kept);
             QFileInfo(temp).isDir() ? (void)QDir(temp).removeRecursively() : (void)QFile::remove(temp);
             Q_EMIT FileOps::instance()->failed(error.isEmpty() ? tr("That version couldn't be put back.") : error);
             return;

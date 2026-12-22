@@ -22,7 +22,7 @@ Item {
     anchors.fill: parent
 
     function start(h, display) {
-        Desktops.start(h, display || "");
+        Desktops.start(h, display || "", Screen.name);
     }
 
     Connections {
@@ -67,6 +67,7 @@ Item {
             }
             connector.openWindows(d);
         });
+        d.displayChanged.connect(() => connector.leaveOtherMonitors(d));
         d.stateChanged.connect(() => {
             if (d.state === "ended" && !d.everConnected) {
                 if (current === d) {
@@ -83,6 +84,7 @@ Item {
     // One window, or one per screen, each showing its part of the desktop.
     function openWindows(d) {
         const screens = Qt.application.screens;
+        const size = d.windowSize(d.screen);
         if (d.multiMonitor) {
             // Each screen shows the part of the desktop the engine gave it.
             const layout = d.monitors;
@@ -91,10 +93,35 @@ Item {
                 if (!s) {
                     continue;
                 }
-                windows.push(windowComponent.createObject(null, { desktop: d, screen: s, targetScreen: s.name, sourceRect: layout[i].rect, primary: i === 0 }));
+                windows.push(windowComponent.createObject(null, { desktop: d, screen: s, targetScreen: s.name, width: size.width, height: size.height, sourceRect: layout[i].rect, primary: i === 0 }));
             }
+        } else if (d.display === "window") {
+            windows.push(windowComponent.createObject(null, { desktop: d, width: size.width, height: size.height }));
         } else {
-            windows.push(windowComponent.createObject(null, { desktop: d, primary: true }));
+            const s = screens.find(x => x.name === d.screen) || screens[0];
+            windows.push(windowComponent.createObject(null, { desktop: d, screen: s, targetScreen: screens.length > 1 ? s.name : "", width: size.width, height: size.height }));
+        }
+    }
+
+    // From all monitors to a window or one monitor: the first window has the
+    // whole desktop, and the others go without ending the session.
+    function leaveOtherMonitors(d) {
+        const open = windows.filter(w => w && w.desktop === d);
+        if (d.multiMonitor || open.length < 2) {
+            return;
+        }
+        for (const w of open) {
+            if (w.primary) {
+                w.sourceRect = Qt.rect(0, 0, 0, 0);
+            } else {
+                w.hide();
+                w.destroy();
+            }
+        }
+        windows = windows.filter(w => open.indexOf(w) < 0 || w.primary);
+        if (!d.canResize()) {
+            // It can't change its layout while connected.
+            open.find(w => w.primary).reconnect();
         }
     }
 

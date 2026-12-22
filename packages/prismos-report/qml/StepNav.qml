@@ -48,13 +48,16 @@ Rectangle {
                 readonly property bool done: index < nav.current
 
                 Layout.fillWidth: true
-                implicitHeight: 52
+                // Room for a name or a note that runs onto a second line, as
+                // many do in other languages.
+                implicitHeight: Math.max(52, nav.compact ? 0 : words.implicitHeight + 16)
                 radius: 8
                 color: active ? UI.Style.layer(0.061, false, 0.037) : mouse.containsMouse && mouse.enabled ? UI.Style.tone(0.04) : "transparent"
                 Accessible.role: Accessible.Button
                 Accessible.name: modelData.title
 
                 Row {
+                    id: line
                     x: 12
                     anchors.verticalCenter: parent.verticalCenter
                     spacing: 12
@@ -87,17 +90,24 @@ Rectangle {
                     }
 
                     Column {
+                        id: words
                         visible: !nav.compact
+                        // The disc, its gap and the same 12 px at the right.
+                        width: step.width - 2 * line.x - 26 - line.spacing
                         anchors.verticalCenter: parent.verticalCenter
                         spacing: 2
 
                         UI.Label {
+                            width: parent.width
+                            wrapMode: Text.Wrap
                             text: step.modelData.title
                             size: 13.5
                             font.weight: step.active ? UI.Style.weightSemiBold : UI.Style.weightRegular
                             color: step.active || step.done ? UI.Style.ink : UI.Style.inkMuted
                         }
                         UI.Label {
+                            width: parent.width
+                            wrapMode: Text.Wrap
                             text: step.modelData.note
                             size: 12
                             color: UI.Style.inkSubtle

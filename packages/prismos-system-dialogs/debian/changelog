@@ -1,3 +1,24 @@
+prismos-system-dialogs (0.1.54) trixie; urgency=medium
+
+  * Password prompts say what they are for in your language.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 11:00:56 +0000
+
+prismos-system-dialogs (0.1.53) trixie; urgency=medium
+
+  * The first time you join a network, Prism OS asks whether it is your
+    home, work or a public network. Closing the question keeps the network
+    public, and it asks again next time you sign in.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 13:00:00 +0000
+
+prismos-system-dialogs (0.1.52) trixie; urgency=medium
+
+  * A notification says when Wi-Fi or a cable is connected but the network
+    gives the PC no address, once per connection, with Try again.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 13:00:00 +0000
+
 prismos-system-dialogs (0.1.51) trixie; urgency=medium
 
   * Build under the Prism OS package and service namespace.

@@ -511,4 +511,31 @@
             <translation>Bumalik</translation>
         </message>
     </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Keep this version</source>
+            <translation>Panatilihin ang bersyong ito</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>I-restart</translation>
+        </message>
+        <message>
+            <source>You're trying a restore point</source>
+            <translation>Sinusubukan mo ang isang restore point</translation>
+        </message>
+        <message>
+            <source>This is your PC as it was at an earlier restore point. Nothing has changed yet. Keep this version, or restart to return to your PC as it was.</source>
+            <translation>Ito ang PC mo noong nasa naunang restore point ito. Wala pang nagbabago. Panatilihin ang bersyong ito, o mag-restart para bumalik sa dating lagay ng PC mo.</translation>
+        </message>
+        <message>
+            <source>Prism OS could not go back</source>
+            <translation>Hindi nakabalik ang Prism OS sa dati</translation>
+        </message>
+        <message>
+            <source>Nothing was changed. You can try again, or restart and hold Shift for start-up recovery, which can also go back.</source>
+            <translation>Walang nabago. Puwede mong subukan ulit, o mag-restart at pindutin nang matagal ang Shift para sa startup recovery, na makakabalik din sa dati.</translation>
+        </message>
+    </context>
 </TS>

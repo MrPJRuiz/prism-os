@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>此驱动器中没有光盘。放入光盘后会在这里打开。</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation>音频 CD</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1050,10 +1054,6 @@
             <translation>Prism OS 找不到“%1”。请检查拼写后重试。</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Prism OS 不认识这个位置。请输入文件夹或文件，例如 ~/Documents，或输入网址。</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>创建文件</translation>
         </message>
@@ -1180,6 +1180,35 @@
         <message>
             <source>extract</source>
             <translation>解压</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>重做新建快捷方式</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>撤消新建快捷方式</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Prism OS 不认识这个位置或程序。请输入文件夹或文件，例如 ~/Documents，或输入网址或应用的名称。</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - 快捷方式</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>快捷方式</translation>
+        </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>重做新建文件</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>撤消新建文件</translation>
         </message>
     </context>
     <context>
@@ -1888,6 +1917,22 @@
             <source>Double-click to open an item (single-click to select)</source>
             <translation>通过双击打开项目(单击时选定)</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>创建快捷方式</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>移动到此处</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>复制到此处</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>在此处创建快捷方式</translation>
+        </message>
     </context>
     <context>
         <name>FolderLook</name>
@@ -2223,6 +2268,10 @@
         <message>
             <source>No disc</source>
             <translation>无光盘</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation>打开以播放或复制歌曲</translation>
         </message>
     </context>
     <context>
@@ -3342,6 +3391,41 @@
         </message>
     </context>
     <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>安全沙盒</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>无法打开安全沙盒</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>安全沙盒需要桌面的 Wayland 显示，但找不到它。</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>无法设置安全沙盒的系统调用筛选器。</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>无法设置安全沙盒。</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't make the sealed space for it.</source>
+            <translation>Prism OS 无法为它创建隔离空间。</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1 一打开就关闭了</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>它可能需要安全沙盒所阻止的内容，例如互联网。</translation>
+        </message>
+    </context>
+    <context>
         <name>SafeBoxPlan</name>
         <message>
             <source>Only files can open in the safe box.</source>
@@ -3497,10 +3581,6 @@
             <translation>创建快捷方式</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>快捷方式可从这里打开文件、文件夹或网页。</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>位置</translation>
         </message>
@@ -3523,6 +3603,30 @@
         <message>
             <source>Create</source>
             <translation>创建</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>快捷方式可从这里打开文件、文件夹、应用或网页。</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>浏览…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>文件</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>文件夹</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>选择文件</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>选择文件夹</translation>
         </message>
     </context>
     <context>

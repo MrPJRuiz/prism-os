@@ -511,4 +511,31 @@
             <translation>Tagasi</translation>
         </message>
     </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Keep this version</source>
+            <translation>Säilita see versioon</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>Taaskäivita</translation>
+        </message>
+        <message>
+            <source>You're trying a restore point</source>
+            <translation>Proovid taastepunkti</translation>
+        </message>
+        <message>
+            <source>This is your PC as it was at an earlier restore point. Nothing has changed yet. Keep this version, or restart to return to your PC as it was.</source>
+            <translation>See on sinu arvuti sellisena, nagu see oli varasemas taastepunktis. Midagi pole veel muudetud. Säilita see versioon või taaskäivita, et naasta arvuti endise oleku juurde.</translation>
+        </message>
+        <message>
+            <source>Prism OS could not go back</source>
+            <translation>Prism OS ei saanud tagasi minna</translation>
+        </message>
+        <message>
+            <source>Nothing was changed. You can try again, or restart and hold Shift for start-up recovery, which can also go back.</source>
+            <translation>Midagi ei muudetud. Võid uuesti proovida või taaskäivitada ja hoida all tõstuklahvi (Shift), et avada käivitustaaste, mille kaudu saab samuti tagasi minna.</translation>
+        </message>
+    </context>
 </TS>

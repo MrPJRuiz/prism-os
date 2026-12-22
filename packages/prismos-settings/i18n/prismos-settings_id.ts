@@ -595,6 +595,18 @@
             <source>Shaking the mouse makes the pointer bigger for a moment</source>
             <translation>Menggoyangkan mouse membuat penunjuk membesar sejenak</translation>
         </message>
+        <message>
+            <source>Installed pointers</source>
+            <translation>Penunjuk terinstal</translation>
+        </message>
+        <message>
+            <source>Other pointer sets on this PC</source>
+            <translation>Set penunjuk lain di PC ini</translation>
+        </message>
+        <message>
+            <source>Choose a pointer set</source>
+            <translation>Pilih set penunjuk</translation>
+        </message>
     </context>
     <context>
         <name>AccountsPage</name>
@@ -3115,6 +3127,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>Gambar (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>Mode terang</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>Mode gelap</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>Gunakan wallpaper berbeda dalam mode gelap</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>Menunggu selama wallpaper Anda berganti secara otomatis</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>Wallpaper Anda berganti saat tema berubah dari terang ke gelap dan sebaliknya</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Aktif</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Nonaktif</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -3464,57 +3504,6 @@
         <message>
             <source>That is not a date and time Prism OS can set.</source>
             <translation>Itu bukan tanggal dan waktu yang dapat diatur Prism OS.</translation>
-        </message>
-    </context>
-    <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>Gunakan warna ini</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>Pilih warna</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Batal</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>Gradasi</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>Rona</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>Kode heksa</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>Merah</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>Hijau</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>Biru</translation>
         </message>
     </context>
     <context>
@@ -4520,6 +4509,22 @@
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
             <translation>Gunakan sakelar Thunderbolt dan USB4 di Bluetooth dan perangkat &gt; Thunderbolt.</translation>
         </message>
+        <message>
+            <source>Not used on this Mac</source>
+            <translation>Tidak dipakai di Mac ini</translation>
+        </message>
+        <message>
+            <source>This Mac's screens are all connected to its other graphics card, so the Intel graphics has nothing to do and Linux leaves it off.</source>
+            <translation>Semua layar Mac ini tersambung ke kartu grafis lainnya, jadi grafis Intel tidak punya tugas dan Linux membiarkannya mati.</translation>
+        </message>
+        <message>
+            <source>Off in safe graphics</source>
+            <translation>Mati dalam grafis aman</translation>
+        </message>
+        <message>
+            <source>Prism OS was started with safe graphics, which leaves graphics drivers off and draws the screen with a basic stand-in. Restart and start Prism OS normally to use this card's driver.</source>
+            <translation>Prism OS dimulai dengan grafis aman, yang membiarkan driver grafis mati dan menggambar layar dengan pengganti sederhana. Mulai ulang dan jalankan Prism OS seperti biasa untuk memakai driver kartu ini.</translation>
+        </message>
     </context>
     <context>
         <name>DevicesPage</name>
@@ -4907,6 +4912,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>Kunci tidak disetujui.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>Firmware tidak dapat diminta untuk memercayai kunci. Coba lagi setelah mulai ulang.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>Layar biru tidak muncul saat terakhir dimulai ulang, jadi driver masih nonaktif. Mulai ulang sekali lagi dan perhatikan layar sejak awal.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>Saat terakhir dimulai ulang, layar biru kehabisan waktu, ditutup, atau tidak menerima kode yang benar, jadi driver masih nonaktif. Layar itu akan muncul lagi saat dimulai ulang berikutnya.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>Satu langkah lagi pada saat mulai ulang berikutnya</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Prism OS starts.</source>
+            <translation>Secure Boot aktif, jadi PC ini harus memercayai kunci yang menandatangani driver. Anda menyetujuinya sekali saja, di layar biru sebelum Prism OS dimulai.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>Yang harus dilakukan di layar biru</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>Saat layar biru muncul, %1. Layar ini menunggu 10 detik, lalu lanjut tanpa Anda.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>tekan tombol apa saja</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>Pilih %1, lalu %2, lalu %3.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>Ketik kode Anda, %1, lalu tekan Enter. Tidak ada yang tampil saat Anda mengetik.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Prism OS then starts as usual.</source>
+            <translation>Pilih %1. Prism OS lalu mulai seperti biasa.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>Gunakan tombol panah dan Enter. Mouse tidak berfungsi di sana. Foto halaman ini dulu.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>Jangan tekan Enter saat %1 disorot, karena itu melewati langkah ini. Ketik kode tanpa spasi, dengan huruf kecil, dan Caps Lock nonaktif.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>Jika terus gagal, Anda bisa tidak memakai driver ini, atau menonaktifkan Secure Boot di pengaturan firmware PC. Driver lalu berfungsi tanpa kunci, tetapi PC tidak lagi memeriksa perangkat lunak yang menjalankannya saat mulai.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5017,18 +5085,6 @@
         <message>
             <source>Try again</source>
             <translation>Coba lagi</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Satu langkah lagi saat mulai ulang berikutnya</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot aktif, jadi Mac Anda perlu memercayai kunci yang menandatangani driver kamera. Saat dimulai ulang, layar biru muncul sebelum Prism OS. Tekan tombol apa saja untuk melanjutkan, lalu pilih Enroll MOK, Continue, dan Yes, ketik kode ini dan tekan Enter, lalu pilih Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Tidak ada yang muncul di layar saat Anda mengetiknya. Jika layar biru terlewat, kamera tetap nonaktif sampai kuncinya didaftarkan. Hapus driver lalu dapatkan lagi dari sini untuk kode baru.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -5317,6 +5373,14 @@
         <message>
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>Gesekkan beberapa kali lagi, setiap kali sedikit ke kiri atau ke kanan dari tengah, agar berfungsi bagaimanapun Anda menggesekkannya.</translation>
+        </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>Pembaca ini memerlukan kunci pemasangan baru</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>Menyiapkan jari akan menulis kunci pemasangan baru ke pembaca sidik jari Anda. Jika Anda juga menggunakan Windows Hello di PC ini, PIN Anda mungkin akan diminta satu kali.</translation>
         </message>
     </context>
     <context>
@@ -5635,10 +5699,6 @@
             <translation>Nonaktif saat Anda berada di jaringan publik</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Nonaktif sampai Anda memilih Pribadi untuk jaringan ini</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>router Anda</translation>
         </message>
@@ -5775,28 +5835,12 @@
             <translation>Tidak tersambung</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Pilih Pribadi atau Publik untuk setiap jaringan saat Anda bergabung.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Jaringan publik. Semua di bawah ini dimatikan sampai Anda pergi.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>Apakah ini jaringan yang Anda percayai? Pilih Pribadi untuk mengizinkan apa yang Anda aktifkan di bawah, atau Publik untuk menolak semuanya.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Jaringan yang Anda percayai. Di jaringan publik, semua di bawah ini dimatikan sampai Anda pergi.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Pribadi</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Publik</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5877,6 +5921,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Lihat apa yang diblokir</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Nonaktif sampai Anda memilih Rumah atau Kantor untuk jaringan ini</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Pilih Rumah, Kantor, atau Publik untuk setiap jaringan saat Anda bergabung.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Belum ada yang memilih, jadi jaringan ini diperlakukan sebagai publik.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Belum ada yang memilih. Sampai saat itu hanya penemuan jaringan yang berfungsi.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Jaringan kantor. Sakelar di bawah hanya untuk jaringan kantor, dan jaringan rumah punya sakelarnya sendiri.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Perangkat tertaut</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Izinkan ponsel dan PC tertaut Anda menjangkau PC ini di jaringan kantor.</translation>
         </message>
     </context>
     <context>
@@ -7198,10 +7270,6 @@
             <translation>Kembali ke driver terbuka</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Satu langkah lagi pada saat mulai ulang berikutnya</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Mulai ulang untuk menyelesaikan</translation>
         </message>
@@ -7314,20 +7382,16 @@
             <translation>Driver NVIDIA, langsung dari NVIDIA. Pilih versi di bawah: hanya yang mendukung kartu ini yang tercantum. Pembaruan di dalam versi itu datang bersama pembaruan Prism OS.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Prism OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Prism OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
-            <translation type="unfinished" />
+            <translation>Versi buatan NVIDIA tidak dapat dipasang di PC ini, jadi versi ini ada di sini sebagai gantinya. Lebih cepat di game dan 3D dibanding driver terbuka. Versi 550 seperti yang disertakan Debian. Lebih banyak bug dibanding versi buatan NVIDIA, terutama dengan VSync: saat VSync mati, game bisa berkedip dan mengalami tearing, dan game yang berjalan lewat Xwayland, seperti Minecraft Java Edition, bisa crash dalam layar penuh. Mengaktifkan VSync di pengaturan game menghindari sebagian besar masalah itu.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
-            <translation type="unfinished" />
+            <translation>%1 Versi Debian dari driver NVIDIA ada di bawah untuk dicoba sebagai gantinya.</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>Prism OS dimulai dengan driver terbuka agar layar tetap berfungsi. Pilih versi lain di atas, atau kembali ke driver terbuka. Catatan kejadiannya ada di /var/log/prismos/graphics-driver.log.</translation>
         </message>
     </context>
     <context>
@@ -9055,7 +9119,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>%1 diatur ke Pribadi</translation>
+            <translation>%1 diatur ke Rumah</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9260,6 +9324,22 @@
         <message>
             <source>Technical detail</source>
             <translation>Detail teknis</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Perangkat tertaut</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 diatur ke Kantor</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>%1 diaktifkan untuk jaringan kantor</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>%1 dinonaktifkan untuk jaringan kantor</translation>
         </message>
     </context>
     <context>
@@ -11671,6 +11751,14 @@
             <source>For example 192.168.1.1</source>
             <translation>Misalnya 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>Gunakan alamat pribadi baru setiap kali saya terhubung</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>Untuk semua jaringan Wi-Fi. Beberapa router rumah kehabisan alamat jika ini aktif.</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11777,6 +11865,10 @@
         <message>
             <source>VPN, proxy, IP addresses and saved networks</source>
             <translation>VPN, proxy, alamat IP, dan jaringan tersimpan</translation>
+        </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Tersambung, tanpa internet</translation>
         </message>
     </context>
     <context>
@@ -11912,6 +12004,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>Aktifkan dengan sakelarnya kapan pun Anda ingin menggunakannya.</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>Pilihan alamat pribadi tidak diubah</translation>
         </message>
     </context>
     <context>
@@ -15119,6 +15215,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>Dokumen yang menunggu printer ini dibatalkan. Anda dapat menambahkan printer lagi kapan saja.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>Menyimpan ke %1</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>Tempat PDF Anda disimpan</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>Buka folder</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>Folder belum ada</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>Folder dibuat saat Anda pertama kali mencetak ke printer ini.</translation>
         </message>
     </context>
     <context>
@@ -18372,6 +18488,241 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>Driver diinstal</translation>
+        </message>
+        <message>
+            <source>Prism OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>Prism OS menginstal driver untuk perangkat keras di PC ini. Mulai ulang untuk mulai menggunakannya.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>Mulai ulang agar suara berfungsi</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Prism OS switched it to another one, which works after a restart.</source>
+            <translation>Chip suara PC ini tidak dapat dimulai dengan driver biasanya. Prism OS menggantinya dengan driver lain, yang berfungsi setelah PC dimulai ulang.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>Mulai ulang untuk memperbaiki grafis Anda</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Prism OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>Kartu grafis Anda tidak dimulai dengan benar, jadi layar digambar oleh prosesor, serta video dan situs web akan lambat. Prism OS mengubah pengaturan yang tidak cocok dengan PC ini. Mulai ulang untuk menggunakan kartu tersebut.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>Kartu grafis Anda tidak berfungsi</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Prism OS tidak dapat memulai kartu grafis PC ini, jadi layar digambar oleh prosesor. Video, game, dan beberapa situs web akan lebih lambat dari seharusnya.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>Dapatkan driver NVIDIA</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>Grafis NVIDIA Anda menggunakan driver dasar. Driver NVIDIA lebih cepat dan berfungsi dengan lebih banyak aplikasi dan game.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>Beralih ke driver dari NVIDIA</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>Driver NVIDIA dari Debian di PC ini tetap berfungsi, tetapi versi dari NVIDIA sendiri lebih baru dan lebih sedikit bug dalam game, terutama dengan VSync. Beralihlah di Pengaturan kapan pun Anda mau.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>Wi-Fi memerlukan driver</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>Wi-Fi Broadcom di PC ini memerlukan driver Broadcom. Hubungkan dengan kabel atau tethering ponsel, lalu siapkan di Pengaturan.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Xbox Wireless Adapter memerlukan driver</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>Kontroler tidak dapat terhubung ke Xbox Wireless Adapter Anda sebelum drivernya diinstal. Siapkan di Pengaturan.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>Kamera Anda memerlukan driver</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>Kamera FaceTime HD di Mac ini memerlukan driver dan perangkat lunak Apple untuknya. Siapkan di Pengaturan.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Penyiapan</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>Keranjang Sampah</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>titik pemulihan lama</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>berkas pembaruan</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>cache aplikasi</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>sisa dari aplikasi yang dihapus</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>ruang tidak terpakai di dalam Mode Windows</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>berkas besar di Unduhan</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>Ruang dibebaskan secara otomatis</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Prism OS cleared %1: %2.</source>
+            <translation>Disk hampir penuh, jadi Prism OS membersihkan %1: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>Buka Pengaturan</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>Driver NVIDIA telah dihapus</translation>
+        </message>
+        <message>
+            <source>Prism OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/prismos/graphics-driver.</source>
+            <translation>Prism OS mengembalikan driver terbuka agar layar tetap berfungsi, lalu memulai ulang. Anda dapat mencoba driver NVIDIA lagi atau memilih versi lain di Pengaturan &gt; Driver grafis. Catatan tentang apa yang sedang dilakukan PC disimpan di /var/log/prismos/graphics-driver.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>Driver NVIDIA tidak dapat dimulai</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>Prism OS dimulai dengan driver terbuka agar layar tetap berfungsi. Anda dapat menginstal driver NVIDIA lagi di Pengaturan &gt; Driver grafis. Catatan kejadiannya ada di /var/log/prismos/graphics-driver.log.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>Mulai ulang sekali lagi untuk aplikasi 32-bit</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Prism OS has updated it now. Restart once more and they will work.</source>
+            <translation>Steam dan aplikasi 32-bit sudah diaktifkan, tetapi menu mulai komputer tidak pernah diperbarui, jadi keduanya tetap nonaktif. Prism OS kini telah memperbaruinya. Mulai ulang sekali lagi dan semuanya akan berfungsi.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>Aplikasi 32-bit tidak dapat diaktifkan</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Prism OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/prismos/32bit.log.</source>
+            <translation>Steam dan aplikasi 32-bit diaktifkan, tetapi Prism OS tidak dapat memperbarui menu mulai komputer, jadi keduanya masih nonaktif dan memulai ulang tidak akan mengubahnya. Penyebabnya ada di /var/log/prismos/32bit.log.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>Hemat memori aktif</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Prism OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>PC ini memiliki memori 4 GB atau kurang, jadi Prism OS mengompresi memori yang sudah lama tidak digunakan. Anda dapat menonaktifkannya di Pengaturan &gt; Daya.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>Hemat memori nonaktif</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>PC ini memiliki cukup memori agar aplikasi terbuka secepat mungkin. Anda dapat mengaktifkan Hemat memori di Pengaturan &gt; Daya kapan saja.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Aktifkan</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>Biarkan seperti ini</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>Gunakan lebih sedikit memori?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Prism OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>Hemat memori mengompresi memori yang sudah lama tidak digunakan, sehingga Prism OS memakai lebih sedikit. Aplikasi mungkin terbuka sedikit lebih lambat setelah PC menganggur. Anda dapat mengubahnya kapan saja di Pengaturan &gt; Daya.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>Driver NVIDIA</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>Driver Wi-Fi</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Driver Xbox Wireless Adapter</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>Driver kamera</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>Mulai ulang, dan begitu layar biru muncul, tekan tombol panah bawah (layar ini hanya menunggu 10 detik). Pilih Enroll MOK, bukan Continue boot, lalu Continue, lalu Yes. Ketik kode %1 dengan huruf kecil dan tekan Enter (tidak ada yang tampil saat Anda mengetik), lalu pilih Reboot. Gambarnya ada di Pengaturan.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>%1 tidak dapat dimulai saat Secure Boot aktif</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>Firmware PC ini tidak menerima permintaan untuk memercayai kunci driver, jadi tidak akan ada layar biru untuk menyetujuinya. Pengaturan menjelaskan apa yang dapat Anda lakukan.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>Layar biru tidak muncul</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 nonaktif karena kuncinya masih belum disetujui, dan PC ini dimulai tanpa meminta persetujuan Anda.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>Kunci driver belum disetujui</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 nonaktif karena layar biru kehabisan waktu, ditutup, atau tidak menerima kode yang benar. Layar itu akan muncul lagi saat dimulai ulang berikutnya.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1 memerlukan satu langkah lagi</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>Secure Boot aktif, jadi PC ini harus memercayai kunci yang menandatangani driver.</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchingFilesPage</name>
         <message>
             <source>The index was not rebuilt.</source>
@@ -20138,6 +20489,18 @@
         <message>
             <source>Off. Games run at the processor's usual speed.</source>
             <translation>Nonaktif. Game berjalan pada kecepatan prosesor biasa.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Mode Windows</translation>
+        </message>
+        <message>
+            <source>Shut down Windows mode when a game starts</source>
+            <translation>Matikan mode Windows saat game dimulai</translation>
+        </message>
+        <message>
+            <source>Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.</source>
+            <translation>Hanya jika tidak ada aplikasi Windows yang terbuka, agar game mendapatkan memori yang dipakai Windows. Jika ada aplikasi Windows yang terbuka, mode Windows tetap berjalan.</translation>
         </message>
     </context>
     <context>
@@ -22565,7 +22928,7 @@
         </message>
         <message>
             <source>Some updates were kept back</source>
-            <translation type="unfinished" />
+            <translation>Beberapa pembaruan ditahan</translation>
         </message>
     </context>
     <context>
@@ -22728,11 +23091,11 @@
         </message>
         <message>
             <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Memasangnya akan menghapus perangkat lunak yang terpasang di PC ini. Pembaruan tidak pernah menghapus apa yang Anda pasang, jadi pembaruan ini menunggu sampai bisa dipasang tanpa menghapusnya.</translation>
         </message>
         <message>
             <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Memasangnya akan menghapus %1. Pembaruan tidak pernah menghapus aplikasi yang Anda pasang, jadi pembaruan ini menunggu sampai bisa dipasang tanpa menghapusnya.</translation>
         </message>
     </context>
     <context>
@@ -22913,18 +23276,6 @@
         <message>
             <source>Get driver</source>
             <translation>Dapatkan driver</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Satu langkah lagi pada saat mulai ulang berikutnya</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot aktif, jadi PC Anda perlu memercayai kunci yang menandatangani driver Wi-Fi. Saat dimulai ulang, layar biru muncul sebelum Prism OS. Tekan tombol apa saja untuk melanjutkan, lalu pilih Enroll MOK, Continue, dan Yes, ketik kode ini dan tekan Enter, lalu pilih Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>Tidak ada yang muncul di layar saat Anda mengetiknya. Jika layar biru terlewat, Wi-Fi tetap nonaktif sampai kunci didaftarkan. Dapatkan driver lagi dari sini untuk mendapatkan kode baru.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -24280,6 +24631,22 @@
             <source>%1, activated</source>
             <translation>%1, diaktifkan</translation>
         </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>Bingkai di sekeliling aplikasi Windows</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Prism OS</source>
+            <translation>Tepi berwarna di sekeliling setiap aplikasi Windows, agar Anda dapat membedakannya dari aplikasi yang sama di Prism OS</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>Ini memerlukan akselerasi grafis, yang tidak digunakan komputer ini</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>Warna bingkai</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>
@@ -24383,18 +24750,6 @@
         <message>
             <source>Get driver</source>
             <translation>Dapatkan driver</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Satu langkah lagi pada saat mulai ulang berikutnya</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot aktif, jadi PC Anda perlu memercayai kunci yang menandatangani driver adaptor. Saat dimulai ulang, layar biru muncul sebelum Prism OS. Tekan tombol apa saja untuk melanjutkan, lalu pilih Enroll MOK, Continue, dan Yes, ketik kode ini dan tekan Enter, lalu pilih Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Tidak ada yang muncul di layar saat Anda mengetiknya. Jika layar biru terlewat, adaptor tetap nonaktif sampai kunci didaftarkan. Hapus driver lalu dapatkan lagi dari sini untuk mendapatkan kode baru.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

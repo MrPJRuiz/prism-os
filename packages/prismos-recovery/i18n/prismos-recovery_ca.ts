@@ -511,4 +511,31 @@
             <translation>Enrere</translation>
         </message>
     </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Keep this version</source>
+            <translation>Conserva aquesta versió</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>Reinicia</translation>
+        </message>
+        <message>
+            <source>You're trying a restore point</source>
+            <translation>Estàs provant un punt de restauració</translation>
+        </message>
+        <message>
+            <source>This is your PC as it was at an earlier restore point. Nothing has changed yet. Keep this version, or restart to return to your PC as it was.</source>
+            <translation>Així era el teu PC en un punt de restauració anterior. Encara no ha canviat res. Conserva aquesta versió o reinicia per tornar al PC tal com estava.</translation>
+        </message>
+        <message>
+            <source>Prism OS could not go back</source>
+            <translation>Prism OS no ha pogut tornar enrere</translation>
+        </message>
+        <message>
+            <source>Nothing was changed. You can try again, or restart and hold Shift for start-up recovery, which can also go back.</source>
+            <translation>No s'ha canviat res. Pots tornar-ho a provar, o reiniciar i mantenir premuda la tecla Maj per obrir la recuperació d'inici, que també permet tornar enrere.</translation>
+        </message>
+    </context>
 </TS>

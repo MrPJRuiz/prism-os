@@ -11,6 +11,8 @@
 // setlocale(LC_ALL, ""), which fails as a whole on one unknown category and
 // leaves it in the C locale, where file names with accents break.
 
+#include "languagepack.h"
+
 #include <QLocale>
 #include <QString>
 #include <QStringList>
@@ -55,12 +57,19 @@ inline void follow()
             break;
         }
     }
+    const char *messages = std::getenv("LC_MESSAGES");
+    const QString current = bare(messages && *messages ? messages : std::getenv("LANG"));
+    // LibreOffice has Filipino as Tagalog, its older name. LANGUAGE keeps
+    // the start screen in Filipino, which Prism OS calls fil.
+    const QString named = wanted.isEmpty() ? current : wanted;
+    if (named == QLatin1String("fil") || named == QLatin1String("fil_PH")) {
+        setenv("LANGUAGE", named.toLocal8Bit().constData(), 0);
+        wanted = QStringLiteral("tl_PH");
+    }
     if (wanted.isEmpty()) {
         return;
     }
 
-    const char *messages = std::getenv("LC_MESSAGES");
-    const QString current = bare(messages && *messages ? messages : std::getenv("LANG"));
     const bool territory = wanted.contains(QLatin1Char('_'));
     if (current == wanted || (!territory && current.section(QLatin1Char('_'), 0, 0) == wanted)) {
         return;
@@ -68,10 +77,16 @@ inline void follow()
 
     // A language without a territory, as fr or uk, takes its home one:
     // pt is Portugal's Portuguese, which Qt alone would make Brazil's.
+    // The service that fetches language packs makes the locale its table
+    // names.
     QStringList candidates;
     if (territory) {
         candidates << wanted;
     } else {
+        const LanguagePack::Row row = LanguagePack::find(wanted);
+        if (!row.locale.isEmpty()) {
+            candidates << row.locale.section(QLatin1Char('.'), 0, 0);
+        }
         candidates << wanted + QLatin1Char('_') + wanted.toUpper() << QLocale(wanted).name();
     }
     for (const QString &candidate : std::as_const(candidates)) {

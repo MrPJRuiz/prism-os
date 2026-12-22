@@ -230,7 +230,7 @@ UI.AppWindow {
         if (addDate) {
             // The regional long date without its weekday: "9 November 2026",
             // "November 9, 2026".
-            const text = new Date().toLocaleDateString(Qt.locale(UI.RegionFormat.time), Qt.locale(UI.RegionFormat.time).dateFormat(Locale.LongFormat).replace(/d{4}[,.\s]*/, "").trim());
+            const text = new Date().toLocaleDateString(Qt.locale(UI.RegionFormat.time), UI.RegionFormat.dayMonthYear);
             dateMetrics.text = text;
             const pointSize = 10.5;
             const dw = (dateMetrics.advanceWidth / 100 * pointSize + 6) / size.width;

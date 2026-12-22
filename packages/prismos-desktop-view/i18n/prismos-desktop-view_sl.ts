@@ -420,6 +420,38 @@
             <source>Edit widgets</source>
             <translation>Uredi pripomočke</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Ustvari bližnjico</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Premakni sem</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopiraj sem</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Ustvari bližnjice tukaj</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Prekliči</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>Razveljavi novo mapo</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Razveljavi novo datoteko</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Razveljavi novo bližnjico</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>
@@ -632,16 +664,25 @@
             <translation>Prism OS ne najde „%1“. Preverite črkovanje in poskusite znova.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>To ni mesto, ki ga Prism OS pozna. Vnesite mapo ali datoteko, na primer ~/Documents, ali spletni naslov.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>ustvarjanje datoteke</translation>
         </message>
         <message>
             <source>That kind of document cannot be made any more. The app for it may have been removed.</source>
             <translation>Take vrste dokumenta ni več mogoče ustvariti. Aplikacija zanj je morda odstranjena.</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>To ni mesto ali program, ki ga Prism OS pozna. Vnesite mapo ali datoteko, na primer ~/Documents, spletni naslov ali ime aplikacije.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Bližnjica</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Bližnjica</translation>
         </message>
     </context>
     <context>
@@ -771,10 +812,6 @@
             <translation>Ustvari bližnjico</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Bližnjica od tu odpre datoteko, mapo ali spletno stran.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Mesto</translation>
         </message>
@@ -797,6 +834,30 @@
         <message>
             <source>Cancel</source>
             <translation>Prekliči</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Bližnjica od tu odpre datoteko, mapo, aplikacijo ali spletno stran.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Prebrskaj …</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Datoteka</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Mapa</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Izberite datoteko</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Izberite mapo</translation>
         </message>
     </context>
     <context>

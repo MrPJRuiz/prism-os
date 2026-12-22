@@ -626,6 +626,25 @@
         </message>
     </context>
     <context>
+        <name>NetworkCard</name>
+        <message>
+            <source>You're connected to %1. Your answer decides what the other devices on it can see and reach.</source>
+            <translation>La connessione a %1 è attiva. La tua risposta decide cosa possono vedere e raggiungere gli altri dispositivi della rete.</translation>
+        </message>
+        <message>
+            <source>Waiting for your password</source>
+            <translation>In attesa della password</translation>
+        </message>
+        <message>
+            <source>If you don't choose, it's treated as public. You can change this later in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Se non scegli, viene considerata pubblica. Puoi cambiarlo in seguito in Impostazioni &gt; Privacy e sicurezza &gt; Firewall.</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>Non ora</translation>
+        </message>
+    </context>
+    <context>
         <name>NotRespondingCard</name>
         <message>
             <source>%1 isn't responding</source>
@@ -751,6 +770,241 @@
         </message>
     </context>
     <context>
+        <name>PolicyMessage</name>
+        <message>
+            <source>Backup needs to read Windows mode's disk to back it up.</source>
+            <translation>Backup deve leggere il disco di Modalità Windows per eseguirne il backup.</translation>
+        </message>
+        <message>
+            <source>Backup needs permission to make its folder on this drive.</source>
+            <translation>Backup richiede l'autorizzazione per creare la propria cartella in questa unità.</translation>
+        </message>
+        <message>
+            <source>Turn off the camera or microphone for every app?</source>
+            <translation>Disattivare la videocamera o il microfono per tutte le app?</translation>
+        </message>
+        <message>
+            <source>Stop the app using the camera?</source>
+            <translation>Impedire all'app di usare la videocamera?</translation>
+        </message>
+        <message>
+            <source>Turn this back on for every app?</source>
+            <translation>Riattivare questa opzione per tutte le app?</translation>
+        </message>
+        <message>
+            <source>Allow the USB device Prism OS blocked? It will work until you unplug it.</source>
+            <translation>Consentire il dispositivo USB bloccato da Prism OS? Funzionerà finché non lo scolleghi.</translation>
+        </message>
+        <message>
+            <source>Cooler wants to change this PC's cooler</source>
+            <translation>Cooler vuole modificare il dissipatore di questo PC</translation>
+        </message>
+        <message>
+            <source>Prism OS needs an administrator password to change how this computer checks for updates.</source>
+            <translation>Prism OS richiede una password di amministratore per modificare il modo in cui questo computer cerca gli aggiornamenti.</translation>
+        </message>
+        <message>
+            <source>Connect this network drive as a folder?</source>
+            <translation>Connettere questa unità di rete come cartella?</translation>
+        </message>
+        <message>
+            <source>Your phone will be able to approve administrator actions with your fingerprint.</source>
+            <translation>Il tuo telefono potrà approvare le azioni di amministratore con la tua impronta digitale.</translation>
+        </message>
+        <message>
+            <source>Your phone will no longer approve administrator actions.</source>
+            <translation>Il tuo telefono non approverà più le azioni di amministratore.</translation>
+        </message>
+        <message>
+            <source>Protect this PC wants to change how the disk opens</source>
+            <translation>Proteggi questo PC vuole modificare il modo in cui si apre il disco</translation>
+        </message>
+        <message>
+            <source>Lock this PC down</source>
+            <translation>Attiva il blocco totale di questo PC</translation>
+        </message>
+        <message>
+            <source>Let Prism OS open this Windows drive at every start-up, so Steam can play the games on it?</source>
+            <translation>Consentire a Prism OS di aprire questa unità Windows a ogni avvio, così Steam può eseguire i giochi che contiene?</translation>
+        </message>
+        <message>
+            <source>Change the restore points or how Prism OS starts?</source>
+            <translation>Modificare i punti di ripristino o l'avvio di Prism OS?</translation>
+        </message>
+        <message>
+            <source>Save a version of your files before putting one back?</source>
+            <translation>Salvare una versione dei file prima di ripristinarne una?</translation>
+        </message>
+        <message>
+            <source>Change how Rewind keeps earlier versions of files on this PC?</source>
+            <translation>Modificare il modo in cui Riavvolgi conserva le versioni precedenti dei file su questo PC?</translation>
+        </message>
+        <message>
+            <source>Report a problem needs an administrator password to add the system log to your report.</source>
+            <translation>Segnala un problema richiede una password di amministratore per aggiungere il registro di sistema alla segnalazione.</translation>
+        </message>
+        <message>
+            <source>Change how Prism OS installs updates?</source>
+            <translation>Modificare il modo in cui Prism OS installa gli aggiornamenti?</translation>
+        </message>
+        <message>
+            <source>Change when Prism OS updates?</source>
+            <translation>Modificare quando Prism OS si aggiorna?</translation>
+        </message>
+        <message>
+            <source>Change where Prism OS sets the clock from?</source>
+            <translation>Modificare l'origine da cui Prism OS imposta l'ora?</translation>
+        </message>
+        <message>
+            <source>Change how strongly Prism OS protects this computer?</source>
+            <translation>Modificare il livello di protezione di questo computer in Prism OS?</translation>
+        </message>
+        <message>
+            <source>Change what other computers can reach on this PC?</source>
+            <translation>Modificare ciò che gli altri computer possono raggiungere su questo PC?</translation>
+        </message>
+        <message>
+            <source>Turn the firewall off? Other computers will be able to reach any app on this PC that waits for connections.</source>
+            <translation>Disattivare il firewall? Gli altri computer potranno raggiungere qualsiasi app su questo PC in attesa di connessioni.</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses hyper-threading?</source>
+            <translation>Modificare se questo computer usa l'hyper-threading?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses Thunderbolt and USB4 devices?</source>
+            <translation>Modificare se questo computer usa dispositivi Thunderbolt e USB4?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer runs 32-bit apps such as Steam?</source>
+            <translation>Modificare se questo computer esegue app a 32 bit come Steam?</translation>
+        </message>
+        <message>
+            <source>Install or remove gamescope for Steam games?</source>
+            <translation>Installare o rimuovere gamescope per i giochi di Steam?</translation>
+        </message>
+        <message>
+            <source>Install or remove the performance overlay for Steam games?</source>
+            <translation>Installare o rimuovere l'overlay delle prestazioni per i giochi di Steam?</translation>
+        </message>
+        <message>
+            <source>Change which driver your NVIDIA graphics card uses?</source>
+            <translation>Modificare il driver usato dalla scheda grafica NVIDIA?</translation>
+        </message>
+        <message>
+            <source>Sign the drivers built on this PC so the firmware can trust them?</source>
+            <translation>Firmare i driver compilati su questo PC in modo che il firmware possa considerarli attendibili?</translation>
+        </message>
+        <message>
+            <source>Turn on Steam and 32-bit apps or anti-cheat support for games?</source>
+            <translation>Attivare Steam e app a 32 bit o il supporto anti-cheat per i giochi?</translation>
+        </message>
+        <message>
+            <source>Install Steam from Valve and turn on the 32-bit apps it needs?</source>
+            <translation>Installare Steam da Valve e attivare le app a 32 bit necessarie?</translation>
+        </message>
+        <message>
+            <source>Download and install Broadcom's driver for your Wi-Fi?</source>
+            <translation>Scaricare e installare il driver di Broadcom per il Wi-Fi?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for your Xbox Wireless Adapter?</source>
+            <translation>Scaricare e installare il driver per Xbox Wireless Adapter?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for this Mac's FaceTime HD camera?</source>
+            <translation>Scaricare e installare il driver per la videocamera FaceTime HD di questo Mac?</translation>
+        </message>
+        <message>
+            <source>Download and install the typing method for this keyboard?</source>
+            <translation>Scaricare e installare il metodo di input per questa tastiera?</translation>
+        </message>
+        <message>
+            <source>Download and install this printer's driver?</source>
+            <translation>Scaricare e installare il driver di questa stampante?</translation>
+        </message>
+        <message>
+            <source>Change where a fingerprint can be used instead of the password?</source>
+            <translation>Modificare dove è possibile usare l'impronta digitale al posto della password?</translation>
+        </message>
+        <message>
+            <source>Let Prism OS write a new pairing key into the fingerprint reader?</source>
+            <translation>Consentire a Prism OS di scrivere una nuova chiave di associazione nel lettore di impronte digitali?</translation>
+        </message>
+        <message>
+            <source>Add or remove a security key for signing in?</source>
+            <translation>Aggiungere o rimuovere una chiave di sicurezza per l'accesso?</translation>
+        </message>
+        <message>
+            <source>Change Prism OS's advanced protection?</source>
+            <translation>Modificare la protezione avanzata di Prism OS?</translation>
+        </message>
+        <message>
+            <source>Change whether Prism OS blocks the internet when a VPN drops?</source>
+            <translation>Modificare se Prism OS blocca Internet quando una VPN si interrompe?</translation>
+        </message>
+        <message>
+            <source>Change whether Wi-Fi uses a new private address every time it connects?</source>
+            <translation>Modificare se il Wi-Fi usa un nuovo indirizzo privato a ogni connessione?</translation>
+        </message>
+        <message>
+            <source>Measure what Prism OS can clear to free up space?</source>
+            <translation>Misurare ciò che Prism OS può eliminare per liberare spazio?</translation>
+        </message>
+        <message>
+            <source>Free up space by removing what Prism OS no longer needs?</source>
+            <translation>Liberare spazio rimuovendo ciò che non serve più a Prism OS?</translation>
+        </message>
+        <message>
+            <source>Let Prism OS free up space by itself when the disk is nearly full?</source>
+            <translation>Consentire a Prism OS di liberare spazio da solo quando il disco è quasi pieno?</translation>
+        </message>
+        <message>
+            <source>Free up space now that the disk is nearly full?</source>
+            <translation>Liberare spazio ora che il disco è quasi pieno?</translation>
+        </message>
+        <message>
+            <source>Change the languages Brave checks spelling in?</source>
+            <translation>Modificare le lingue in cui Brave controlla l'ortografia?</translation>
+        </message>
+        <message>
+            <source>Change who can use this computer?</source>
+            <translation>Modificare chi può usare questo computer?</translation>
+        </message>
+        <message>
+            <source>Set up a new language on this computer?</source>
+            <translation>Configurare una nuova lingua su questo computer?</translation>
+        </message>
+        <message>
+            <source>Setup wants to create the first account on this computer.</source>
+            <translation>La configurazione vuole creare il primo account su questo computer.</translation>
+        </message>
+        <message>
+            <source>Setup wants to finish and sign in to the new account.</source>
+            <translation>La configurazione vuole terminare e accedere al nuovo account.</translation>
+        </message>
+        <message>
+            <source>Look for other systems on this PC?</source>
+            <translation>Cercare altri sistemi su questo PC?</translation>
+        </message>
+        <message>
+            <source>Change what this PC starts?</source>
+            <translation>Modificare ciò che questo PC avvia?</translation>
+        </message>
+        <message>
+            <source>Opening Windows apps from here needs the administrator password.</source>
+            <translation>Per aprire le app di Windows da qui serve la password di amministratore.</translation>
+        </message>
+        <message>
+            <source>Let Windows use this USB device? It goes to Windows whenever Windows mode is running.</source>
+            <translation>Consentire a Windows di usare questo dispositivo USB? Passa a Windows ogni volta che Modalità Windows è in esecuzione.</translation>
+        </message>
+        <message>
+            <source>Remove Windows mode? Windows and the programs in it are deleted.</source>
+            <translation>Rimuovere Modalità Windows? Windows e i programmi che contiene verranno eliminati.</translation>
+        </message>
+    </context>
+    <context>
         <name>Prompts</name>
         <message>
             <source>Tonight at %1</source>
@@ -859,6 +1113,10 @@
         <message>
             <source>Not now</source>
             <translation>Non ora</translation>
+        </message>
+        <message>
+            <source>Your choice couldn't be saved. Try again in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Non è stato possibile salvare la scelta. Riprova in Impostazioni &gt; Privacy e sicurezza &gt; Firewall.</translation>
         </message>
     </context>
     <context>

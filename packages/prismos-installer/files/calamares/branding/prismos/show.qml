@@ -44,6 +44,7 @@ Item {
           modules: ["prismosrecovery", "mount"] },
         { label: qsTr("System files"), doing: qsTr("Copying system files"),
           modules: ["unpackfs", "machineid", "removeuser", "fstab"] },
+        //: A step of the install, not the Settings app: the keyboard, language and time zone.
         { label: qsTr("Settings"), doing: qsTr("Applying your keyboard, language and time zone"),
           modules: ["localeq", "keyboardq", "localecfg", "networkcfg", "hwclock", "packages"] },
         { label: qsTr("Start-up menu"), doing: qsTr("Setting up the start-up menu"),
@@ -131,17 +132,16 @@ Item {
 
     function stillText() {
         var minutes = Math.floor(show.stillFor / 60);
-        var why = qsTr("Some computers take a few minutes here.");
         if (minutes < 1)
-            return qsTr("Still working on this step.") + " " + why;
-        return (minutes === 1 ? qsTr("Still working on this step, 1 minute so far.")
-                              : qsTr("Still working on this step, %1 minutes so far.").arg(minutes)) + " " + why;
+            return qsTr("Still working on this step. Some computers take a few minutes here.");
+        return qsTr("Still working on this step, %n minute(s) so far. Some computers take a few minutes here.", "", minutes);
     }
 
     ColumnLayout {
         anchors.fill: parent
         anchors.bottomMargin: 22
-        spacing: 22
+        // Closer together in a language whose words make the cards tall.
+        spacing: cardRow.tallest > 140 ? 14 : 22
 
         ColumnLayout {
             Layout.fillWidth: true
@@ -190,9 +190,12 @@ Item {
                     Layout.fillWidth: true
                     Text {
                         Layout.fillWidth: true
+                        Layout.minimumWidth: 160
                         text: show.currentStage < show.stages.length ? show.stages[show.currentStage].doing
                                                                      : qsTr("Finishing")
                         elide: Text.ElideRight
+                        // Keeps Arabic apart from the time left beside it.
+                        horizontalAlignment: Text.AlignLeft
                         color: UI.Style.ink
                         font.family: UI.Style.fontFamily
                         font.letterSpacing: UI.Style.tracking(13)
@@ -200,9 +203,11 @@ Item {
                         font.weight: UI.Style.weightMedium
                     }
                     Text {
+                        elide: Text.ElideRight
+                        Layout.maximumWidth: 280
                         text: show.minutesLeft < 0 ? qsTr("Working out the time left")
                               : (show.minutesLeft <= 1 ? qsTr("About a minute left")
-                                                       : qsTr("About %1 minutes left").arg(show.minutesLeft))
+                                                       : qsTr("About %n minute(s) left", "", show.minutesLeft))
                         color: UI.Style.inkMuted
                         font.family: UI.Style.fontFamily
                         font.letterSpacing: UI.Style.tracking(13)
@@ -308,6 +313,16 @@ Item {
                     }
                     return h;
                 }
+                // A word too long to fit beside its icon, as in Tamil, takes
+                // the icons' room. All three go, so the cards still match.
+                readonly property bool showIcons: {
+                    for (var i = 0; i < cards.count; ++i) {
+                        var item = cards.itemAt(i);
+                        if (item && item.longestWord > item.width - 36 - 46)
+                            return false;
+                    }
+                    return true;
+                }
 
                 Layout.fillWidth: true
                 Layout.preferredHeight: tallest
@@ -342,12 +357,23 @@ Item {
                     delegate: Rectangle {
                         required property var modelData
                         readonly property real contentHeight: card.implicitHeight + 36
+                        readonly property real longestWord: words.contentWidth
                         width: (cardRow.width - 2 * cardRow.spacing) / 3
                         height: cardRow.tallest
                         radius: 14
                         color: UI.Style.surfaceRaised
                         border.width: 1
                         border.color: UI.Style.borderSubtle
+
+                        // One word a line, to measure the longest.
+                        Text {
+                            id: words
+                            visible: false
+                            width: 1
+                            wrapMode: Text.WordWrap
+                            text: cardTitle.text
+                            font: cardTitle.font
+                        }
 
                         ColumnLayout {
                             id: card
@@ -360,6 +386,7 @@ Item {
                             RowLayout {
                                 spacing: 12
                                 Rectangle {
+                                    visible: cardRow.showIcons
                                     Layout.preferredWidth: 34
                                     Layout.preferredHeight: 34
                                     radius: 10
@@ -372,6 +399,9 @@ Item {
                                     }
                                 }
                                 Text {
+                                    id: cardTitle
+                                    Layout.fillWidth: true
+                                    wrapMode: Text.WordWrap
                                     text: modelData.title
                                     color: UI.Style.ink
                                     font.family: UI.Style.fontFamily
@@ -420,7 +450,8 @@ Item {
 
                 Row {
                     id: tracker
-                    height: 64
+                    height: Math.max(64, tallest)
+                    property real tallest: 0
                     anchors.left: parent.left
                     anchors.right: parent.right
                     anchors.top: parent.top
@@ -438,6 +469,8 @@ Item {
                             readonly property bool current: index === show.currentStage
                             width: tracker.cell
                             height: tracker.height
+                            readonly property real needed: dot.height + 8 + label.height + 4 + status.height
+                            onNeededChanged: tracker.tallest = Math.max(tracker.tallest, needed)
 
                             // The line to the next stage, lit once this one is done.
                             Rectangle {
@@ -478,6 +511,11 @@ Item {
                             Text {
                                 id: label
                                 anchors.horizontalCenter: parent.horizontalCenter
+                                width: step.width - 8
+                                horizontalAlignment: Text.AlignHCenter
+                                wrapMode: Text.WordWrap
+                                maximumLineCount: 2
+                                elide: Text.ElideRight
                                 anchors.top: dot.bottom
                                 anchors.topMargin: 8
                                 text: show.stages[step.index].label
@@ -489,12 +527,20 @@ Item {
                                 font.weight: step.current ? UI.Style.weightSemiBold : UI.Style.weightMedium
                             }
                             Text {
+                                id: status
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 anchors.top: label.bottom
                                 anchors.topMargin: 4
-                                text: step.done ? (step.index === 1 && !show.encrypted ? qsTr("Off") : qsTr("Done"))
+                                text: step.done ? (step.index === 1 && !show.encrypted
+                                                   //: Under the "Encryption" step of the install: it was skipped.
+                                                   ? qsTr("Off")
+                                                   //: Under a step of the install that is finished.
+                                                   : qsTr("Done"))
+                                      //: Under the step the install is at.
                                       : step.current ? qsTr("Now")
+                                      //: Under the last step of the install, still to come.
                                       : step.index === show.stages.length - 1 ? qsTr("Last")
+                                      //: Under the step that comes after the one the install is at.
                                       : step.index === show.currentStage + 1 ? qsTr("Next") : ""
                                 color: Qt.rgba(232 / 255, 236 / 255, 248 / 255, 0.6)
                                 font.family: UI.Style.fontFamily

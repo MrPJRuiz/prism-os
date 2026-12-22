@@ -993,6 +993,10 @@
             <source>Continue</source>
             <translation>Συνέχεια</translation>
         </message>
+        <message>
+            <source>That couldn't be saved. Prism OS asks again once you're signed in.</source>
+            <translation>Δεν ήταν δυνατή η αποθήκευση. Το Prism OS θα ρωτήσει ξανά μόλις συνδεθείτε.</translation>
+        </message>
     </context>
     <context>
         <name>WindowsAskStep</name>

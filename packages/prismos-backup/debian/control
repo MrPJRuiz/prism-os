@@ -26,7 +26,7 @@ Depends:
  restic,
  udisks2,
  pkexec,
- prismos-ui (>= 0.1.71),
+ prismos-ui (>= 0.1.86),
  qml6-module-qtcore,
  qml6-module-qtquick,
  qml6-module-qtquick-controls,

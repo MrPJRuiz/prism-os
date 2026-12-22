@@ -1,3 +1,34 @@
+prismos-shell (0.1.119) trixie; urgency=medium
+
+  * A KWin effect draws a coloured border round every window of Windows
+    mode while Settings, Windows apps, Windows mode has it on, so a Windows
+    app can be told from the same app in Prism OS. It sits outside the
+    window, or just inside a maximised or snapped one, and is not loaded
+    while the setting is off (D422).
+  * The window outline in Accessibility follows the round corners of
+    Windows apps exactly.
+  * Quick settings and the other taskbar pop-ups keep the size their contents
+    need. When something turned up just as one opened, such as playing music,
+    KWin's answer with the earlier size won, and the volume and brightness
+    sliders stayed out of reach behind the battery band (#429).
+  * The taskbar's underglow no longer shows a resize arrow over the taskbar
+    icons or takes clicks meant for them.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 10:00:00 +0000
+
+prismos-shell (0.1.118) trixie; urgency=medium
+
+  * Resizing a window by its top or bottom edge no longer leaves it at full
+    height. A click on the edge followed by a quick press to drag it counted
+    as a double click; now both presses have to be clicks that stay where
+    they were pressed (#393).
+  * Capture is never opened again at sign-in by "Restart my apps when I sign
+    back in", so a restart no longer opens a new snip. A list saved before
+    this is cleaned at sign-in, and apps in ksmserverrc's excludeApps are left
+    out the same way (#394).
+
+ -- Prism OS Developers <updates@sysvoid.com>  Mon, 21 Dec 2026 10:37:19 +0000
+
 prismos-shell (0.1.117+prism2) trixie; urgency=medium
 
   * Build under the Prism OS package and service namespace.

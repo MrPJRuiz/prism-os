@@ -1,3 +1,44 @@
+prismos-rdp (0.1.50) trixie; urgency=medium
+
+  * The Windows desktop's title and its Leave full screen bar are
+    translated.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 11:00:56 +0000
+
+prismos-rdp (0.1.49) trixie; urgency=medium
+
+  * Whole remote desktops, as Remote shows them, say when the other end
+    can change size (#434). Windows apps are not affected.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 10:00:00 +0000
+
+prismos-rdp (0.1.48) trixie; urgency=medium
+
+  * Vietnamese typed with Prism OS's own keyboard (Telex or VNI) works in
+    Windows apps (#419), and so do Chinese, Japanese, Korean and the other
+    languages that are typed through an input method. A Windows app's window
+    told the desktop it took no text from one, so only plain letters
+    reached Windows. While a word is being composed it is typed into the app
+    as it stands and corrected as it changes.
+  * Windows is given the first keyboard layout in the list when there is more
+    than one, and knows the Vietnamese layout.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 10:30:00 +0000
+
+prismos-rdp (0.1.47) trixie; urgency=medium
+
+  * Windows apps open on PCs where Windows waited for Prism OS to speak
+    first (#391): Excel, Office and every other app sat on their loading
+    window while Windows held their windows back. When Windows has not
+    sent its windows a moment after the connection is ready, the app is
+    asked for anyway.
+  * An app whose shortcut starts another program, such as Macrium
+    Reflect starting its real program as administrator (#396), counts as
+    open once that program's window is on screen, instead of being
+    reported as showing no window.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Mon, 21 Dec 2026 10:40:46 +0000
+
 prismos-rdp (0.1.46) trixie; urgency=medium
 
   * Build under the Prism OS package and service namespace.

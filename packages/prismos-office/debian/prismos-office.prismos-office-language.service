@@ -1,0 +1,21 @@
+[Unit]
+Description=Get the languages Write, Tables and Slides need from the internet
+Documentation=file:///usr/libexec/prismos/office-language
+ConditionKernelCommandLine=!prismos.mode=recovery
+ConditionKernelCommandLine=!prismos.snapshot
+# Not in the live session from the USB stick, where nothing is kept.
+ConditionPathExists=!/run/initramfs/live
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/prismos/office-language
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=45min
+# The script is told, not apt: it stops a download at once and lets packages
+# being set up finish.
+KillMode=mixed
+TimeoutStopSec=15min

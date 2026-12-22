@@ -2454,6 +2454,10 @@
             <source>This week's camera and microphone use in History</source>
             <translation>Uporaba kamere in mikrofona ta teden v Zgodovini</translation>
         </message>
+        <message>
+            <source>In use now</source>
+            <translation>Zdaj v uporabi</translation>
+        </message>
     </context>
     <context>
         <name>PasswordPill</name>
@@ -2546,6 +2550,77 @@
         <message>
             <source>Now</source>
             <translation>Zdaj</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Turn back on</source>
+            <translation>Znova vklopi</translation>
+        </message>
+        <message>
+            <source>The network is off</source>
+            <translation>Omrežje je izklopljeno</translation>
+        </message>
+        <message>
+            <source>The panic key cut it. Turn it back on when you are ready.</source>
+            <translation>Prekinila ga je tipka za paniko. Znova ga vklopite, ko boste pripravljeni.</translation>
+        </message>
+        <message>
+            <source>A USB device</source>
+            <translation>Naprava USB</translation>
+        </message>
+        <message>
+            <source>%1 says it's a keyboard. Allow it only if you plugged in a keyboard.</source>
+            <translation>%1 se predstavlja kot tipkovnica. Dovolite le, če ste priključili tipkovnico.</translation>
+        </message>
+        <message>
+            <source>%1 says it's a network adapter. Allow it only if you recognise it.</source>
+            <translation>%1 se predstavlja kot omrežna kartica. Dovolite le, če napravo prepoznate.</translation>
+        </message>
+        <message>
+            <source>%1 was plugged in. Allow it only if you recognise it.</source>
+            <translation>Priključena naprava: %1. Dovolite le, če jo prepoznate.</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Preglej</translation>
+        </message>
+        <message>
+            <source>Allow once</source>
+            <translation>Dovoli enkrat</translation>
+        </message>
+        <message>
+            <source>Keep blocked</source>
+            <translation>Ohrani blokirano</translation>
+        </message>
+        <message>
+            <source>Prism OS blocked a USB device</source>
+            <translation>Prism OS je blokiral napravo USB</translation>
+        </message>
+        <message>
+            <source>You can also allow it from the shield on the taskbar.</source>
+            <translation>Dovolite jo lahko tudi prek ščita v opravilni vrstici.</translation>
+        </message>
+        <message>
+            <source>A security update has been ready for over a day. Installing it keeps your computer protected.</source>
+            <translation>Varnostna posodobitev je pripravljena že več kot en dan. Z namestitvijo bo računalnik ostal zaščiten.</translation>
+        </message>
+        <message>
+            <source>%1 security updates have been ready for over a day. Installing them keeps your computer protected.</source>
+            <translation>Varnostne posodobitve, ki so pripravljene že več kot en dan: %1. Z namestitvijo bo računalnik ostal zaščiten.</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>Pozneje</translation>
+        </message>
+        <message>
+            <source>Install now</source>
+            <translation>Namesti zdaj</translation>
+        </message>
+        <message>
+            <source>Security updates are waiting</source>
+            <translation>Varnostne posodobitve čakajo</translation>
         </message>
     </context>
     <context>
@@ -3598,6 +3673,10 @@
         <message>
             <source>Instant hotspot, no password needed</source>
             <translation>Takojšnja dostopna točka, geslo ni potrebno</translation>
+        </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Povezano, brez interneta</translation>
         </message>
     </context>
     <context>

@@ -2,6 +2,100 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="th">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>กำลังเริ่มต้นอย่างปลอดภัย</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>ป้อนรหัสผ่านดิสก์ของคุณ</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>รหัสผ่านนั้นใช้ไม่ได้ ลองอีกครั้ง</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>ป้อน PIN ของคุณเพื่อเริ่มต้น</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>PIN นั้นใช้ไม่ได้ ลองอีกครั้ง</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>ป้อน PIN ของคีย์ความปลอดภัยของคุณ</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>แตะที่คีย์ความปลอดภัยของคุณ</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>ป้อนรหัสผ่านล็อกดาวน์ของคุณ</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>ไฟล์ของคุณจะถูกเข้ารหัสไว้จนกว่าจะป้อนรหัสนี้</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock เปิดอยู่</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>ใช้สีนี้</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>เลือกสี</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>ยกเลิก</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>เฉดสี</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>โทนสี</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>รหัสฐานสิบหก</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>แดง</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>เขียว</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>น้ำเงิน</translation>
+        </message>
+    </context>
+    <context>
         <name>ComboBox</name>
         <message>
             <source>%1, %2</source>
@@ -41,6 +135,60 @@
         <message>
             <source>Scrolling strip</source>
             <translation>แถบหน้าต่างแบบเลื่อน</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>เครือข่ายนี้ไม่ได้ให้ที่อยู่ IP แก่พีซีของคุณ</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>เราเตอร์อาจไม่มีที่อยู่เหลือให้แจกแล้ว รีสตาร์ตเราเตอร์ หรือลองอีกครั้ง</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>จะโหลดอะไรไม่ได้จนกว่าจะได้รับที่อยู่ รีสตาร์ตเราเตอร์ หรือลองอีกครั้ง</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>กำลังลองอีกครั้ง</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>ลองอีกครั้ง</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>นี่คือเครือข่ายที่บ้าน ที่ทำงาน หรือเครือข่ายสาธารณะ</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>บ้าน</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>คุณเชื่อถืออุปกรณ์ในเครือข่ายนี้ ค้นหาเครื่องพิมพ์และหน้าจอ แชร์ไฟล์ และเชื่อมโยงโทรศัพท์ของคุณ</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>ที่ทำงาน</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>ค้นหาและใช้เครื่องพิมพ์และโฟลเดอร์ที่แชร์ พีซีเครื่องนี้จะไม่แชร์สิ่งใดของตัวเองเว้นแต่คุณจะเปิดไว้</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>สาธารณะ</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>ร้านกาแฟ โรงแรม และที่อื่นๆ พีซีเครื่องนี้จะซ่อนตัวและไม่ค้นหาอุปกรณ์อื่น</translation>
         </message>
     </context>
     <context>
@@ -184,6 +332,17 @@
         <message>
             <source>Selection</source>
             <translation>ส่วนที่เลือก</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>เครือข่ายนี้ถือเป็นเครือข่ายสาธารณะ</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>เปลี่ยน</translation>
         </message>
     </context>
     <context>

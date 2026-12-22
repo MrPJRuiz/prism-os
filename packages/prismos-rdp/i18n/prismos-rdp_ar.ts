@@ -2,6 +2,17 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ar">
     <context>
+        <name>DesktopWindow</name>
+        <message>
+            <source>Leave full screen</source>
+            <translation>مغادرة وضع ملء الشاشة</translation>
+        </message>
+        <message>
+            <source>Windows desktop</source>
+            <translation>سطح مكتب Windows</translation>
+        </message>
+    </context>
+    <context>
         <name>LoadingView</name>
         <message>
             <source>Still opening %1</source>

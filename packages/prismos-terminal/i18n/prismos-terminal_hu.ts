@@ -95,6 +95,46 @@
             <source>Blurs the desktop behind the text so it stays easy to read.</source>
             <translation>Elmossa az asztalt a szöveg mögött, hogy könnyen olvasható maradjon.</translation>
         </message>
+        <message>
+            <source>Colours</source>
+            <translation>Színek</translation>
+        </message>
+        <message>
+            <source>Change any of these in the scheme you chose. Choosing another scheme brings its own colours.</source>
+            <translation>A kiválasztott séma bármelyik színét módosíthatja. Másik séma választásakor annak saját színei lépnek életbe.</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>Szövegszín</translation>
+        </message>
+        <message>
+            <source>What you type, and most of what programs print.</source>
+            <translation>Amit beír, és a programok kimenetének nagy része.</translation>
+        </message>
+        <message>
+            <source>Background colour</source>
+            <translation>Háttérszín</translation>
+        </message>
+        <message>
+            <source>Prompt colour</source>
+            <translation>Parancssori jel színe</translation>
+        </message>
+        <message>
+            <source>Your name and this PC's before each command. Anything else that programs print in green changes with it.</source>
+            <translation>Az Ön neve és a számítógép neve minden parancs előtt. Vele változik minden más is, amit a programok zölddel írnak ki.</translation>
+        </message>
+        <message>
+            <source>Reset to defaults</source>
+            <translation>Alapértékek visszaállítása</translation>
+        </message>
+        <message>
+            <source>Puts every setting on this page back to how it came.</source>
+            <translation>Az oldal összes beállítását visszaállítja az eredetire.</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>Visszaállítás</translation>
+        </message>
     </context>
     <context>
         <name>Chrome</name>
@@ -237,6 +277,13 @@
         <message>
             <source>Print selection</source>
             <translation>Kijelölés nyomtatása</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourRow</name>
+        <message>
+            <source>Use the scheme's colour</source>
+            <translation>A séma színének használata</translation>
         </message>
     </context>
     <context>

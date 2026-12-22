@@ -21,9 +21,14 @@ WPage {
     readonly property string mode: plan.mode || ""
     readonly property string other: plan.other || ""
     readonly property bool windows: other === "Windows"
-    // The model name, or "this disk" when the system only knows a device name.
-    readonly property string diskName: (plan.disk || "") === "" || plan.disk === qsTr("This disk") ? qsTr("this disk") : plan.disk
-    readonly property string diskText: qsTr("%1, %2").arg(diskName).arg(gb(plan.diskSize || 0))
+    // The model name; the partition module says "This disk" when the system
+    // only knows a device name, in words of its own.
+    readonly property bool unnamed: (plan.disk || "") === "" || plan.disk === qsTranslate("QObject", "This disk")
+    readonly property string diskText: unnamed
+        //: Takes the place of %1 in "Alongside Windows on %1", "In place of Windows on %1", "The whole of %1" and "Partitions you set up on %1". Its own %1 is a size such as 500 GB.
+        ? qsTr("this disk, %1").arg(gb(plan.diskSize || 0))
+        //: The name of a disk and its size. It takes the place of %1 in "Alongside Windows on %1" and the like.
+        : qsTr("%1, %2").arg(plan.disk).arg(gb(plan.diskSize || 0))
 
     // The step indexes in settings.conf, for the Change links.
     readonly property int keyboardStep: 3
@@ -47,7 +52,7 @@ WPage {
             var l = kb.keyboardLayoutsModel, v = kb.keyboardVariantsModel;
             var name = l.data(l.index(l.currentIndex, 0), Qt.DisplayRole) || "";
             var variant = v.currentIndex >= 0 ? v.data(v.index(v.currentIndex, 0), 256) : "";
-            keyboardName = variant ? v.data(v.index(v.currentIndex, 0), Qt.DisplayRole) : name;
+            keyboardName = Language.layoutName(variant ? v.data(v.index(v.currentIndex, 0), Qt.DisplayRole) : name);
         }
     }
 
@@ -67,9 +72,10 @@ WPage {
     }
 
     readonly property var rows: {
-        var prism = gb(plan.prismosSize || 0) + (encrypted ? qsTr(", encrypted with your disk password") : qsTr(", not encrypted"));
+        var prism = (encrypted ? qsTr("%1, encrypted with your disk password") : qsTr("%1, not encrypted")).arg(gb(plan.prismosSize || 0));
         var out = [];
         if (mode === "alongside") {
+            //: The row that says which disk Prism OS goes on.
             out.push({ label: qsTr("Where"), value: windows ? qsTr("Alongside Windows on %1").arg(diskText)
                                                             : qsTr("Alongside the other system on %1").arg(diskText), step: diskStep });
             out.push({ label: windows ? qsTr("Windows") : qsTr("Other system"),
@@ -112,10 +118,13 @@ WPage {
                 topLeftRadius: UI.Style.radiusSm
                 bottomLeftRadius: UI.Style.radiusSm
                 Text {
-                    anchors.left: parent.left
+                    anchors.fill: parent
                     anchors.leftMargin: 10
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: (page.windows ? qsTr("Windows") : qsTr("Other system")) + " " + page.gb(page.plan.otherSize || 0)
+                    anchors.rightMargin: 10
+                    verticalAlignment: Text.AlignVCenter
+                    elide: Text.ElideRight
+                    //: %1 is a size. Shown in a bar that draws how the disk is shared.
+                    text: (page.windows ? qsTr("Windows %1") : qsTr("Other system %1")).arg(page.gb(page.plan.otherSize || 0))
                     color: UI.Style.ink
                     font.family: UI.Style.fontFamily
                     font.letterSpacing: UI.Style.tracking(12)
@@ -132,10 +141,12 @@ WPage {
                 topLeftRadius: page.mode === "alongside" ? 0 : UI.Style.radiusSm
                 bottomLeftRadius: page.mode === "alongside" ? 0 : UI.Style.radiusSm
                 Text {
-                    anchors.left: parent.left
+                    anchors.fill: parent
                     anchors.leftMargin: 10
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: qsTr("Prism OS %1").arg(page.gb(page.plan.prismosSize || 0)) + (page.encrypted ? qsTr(", encrypted") : "")
+                    anchors.rightMargin: 10
+                    verticalAlignment: Text.AlignVCenter
+                    elide: Text.ElideRight
+                    text: (page.encrypted ? qsTr("Prism OS %1, encrypted") : qsTr("Prism OS %1")).arg(page.gb(page.plan.prismosSize || 0))
                     color: UI.Style.textOnAccent
                     font.family: UI.Style.fontFamily
                     font.letterSpacing: UI.Style.tracking(12)
@@ -168,7 +179,7 @@ WPage {
                     required property var modelData
                     required property int index
                     Layout.fillWidth: true
-                    implicitHeight: Math.max(50, value.implicitHeight + 20)
+                    implicitHeight: Math.max(50, value.implicitHeight + 20, label.implicitHeight + 20)
 
                     Rectangle {
                         visible: index > 0
@@ -183,8 +194,10 @@ WPage {
                         anchors.rightMargin: 18
                         spacing: 16
                         Text {
+                            id: label
                             Layout.preferredWidth: 150
                             Layout.alignment: Qt.AlignBaseline
+                            wrapMode: Text.WordWrap
                             text: modelData.label
                             color: UI.Style.inkMuted
                             font.family: UI.Style.fontFamily
@@ -205,6 +218,7 @@ WPage {
                         }
                         UI.LinkButton {
                             Layout.alignment: Qt.AlignBaseline
+                            //: A link beside a row of the summary, back to where it was chosen.
                             text: qsTr("Change")
                             onClicked: page.goBackTo(modelData.step)
                         }

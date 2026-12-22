@@ -93,11 +93,9 @@ QtObject {
     // "2 Nov", "Nov 2": the regional long date with short names, without
     // the weekday, and without the year when it is this one.
     function shortDate(date) {
-        let format = Qt.locale(UI.RegionFormat.time).dateFormat(Locale.LongFormat).replace(/d{4}[,.\s]*/, "").replace("MMMM", "MMM");
-        if (date.getFullYear() === new Date().getFullYear()) {
-            format = format.replace(/[,.\s]*y+[.年]?/, "");
-        }
-        return Qt.locale(UI.RegionFormat.time).toString(date, format.trim());
+        const thisYear = date.getFullYear() === new Date().getFullYear();
+        const format = thisYear ? UI.RegionFormat.dayAndMonth : UI.RegionFormat.dayMonthYear;
+        return Qt.locale(UI.RegionFormat.time).toString(date, format.replace("MMMM", "MMM"));
     }
 
     // "Today, 09:12", "Yesterday, 09:00", "Saturday, 09:04", "2 Nov, 09:00".

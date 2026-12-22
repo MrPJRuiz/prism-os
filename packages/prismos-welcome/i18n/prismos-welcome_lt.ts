@@ -993,6 +993,10 @@
             <source>Continue</source>
             <translation>Tęsti</translation>
         </message>
+        <message>
+            <source>That couldn't be saved. Prism OS asks again once you're signed in.</source>
+            <translation>Nepavyko įrašyti. „Prism OS“ paklaus dar kartą, kai prisijungsite.</translation>
+        </message>
     </context>
     <context>
         <name>WindowsAskStep</name>

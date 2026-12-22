@@ -1,5 +1,7 @@
 #include "windowsmode.h"
 
+#include "accesscore.h"
+
 #include <QClipboard>
 #include <QDBusConnection>
 #include <QDBusConnectionInterface>
@@ -40,6 +42,33 @@ WindowsMode::WindowsMode(QObject *parent)
     if (setUp() || bus.interface()->isServiceRegistered(service)) {
         refresh();
     }
+}
+
+bool WindowsMode::borderSupported() const
+{
+    return AccessCore::windowsBorderSupported();
+}
+
+bool WindowsMode::border() const
+{
+    return AccessCore::windowsBorder();
+}
+
+void WindowsMode::setBorder(bool on)
+{
+    AccessCore::setWindowsBorder(on);
+    Q_EMIT borderChanged();
+}
+
+QColor WindowsMode::borderColour() const
+{
+    return AccessCore::windowsBorderColour();
+}
+
+void WindowsMode::setBorderColour(const QColor &colour)
+{
+    AccessCore::setWindowsBorderColour(colour);
+    Q_EMIT borderChanged();
 }
 
 bool WindowsMode::setUp()

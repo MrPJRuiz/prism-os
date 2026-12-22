@@ -45,6 +45,8 @@ Item {
                 spacing: 14
 
                 UI.Label {
+                    Layout.fillWidth: true
+                    wrapMode: Text.WordWrap
                     text: qsTr("What's included")
                     size: 24
                     font.weight: UI.Style.weightBold
@@ -95,9 +97,15 @@ Item {
                         width: parent.width - 32
                         spacing: 10
 
-                        RowLayout {
+                        GridLayout {
+                            // The link goes under the count where the two
+                            // don't fit side by side.
+                            readonly property bool oneLine: 18 + removedCount.implicitWidth + addWordLink.implicitWidth + 2 * columnSpacing <= width
+
                             Layout.fillWidth: true
-                            spacing: 10
+                            columns: oneLine ? 3 : 2
+                            columnSpacing: 10
+                            rowSpacing: 6
 
                             ReportIcon {
                                 name: "shield-check"
@@ -105,7 +113,9 @@ Item {
                                 color: Look.green
                             }
                             UI.Label {
+                                id: removedCount
                                 Layout.fillWidth: true
+                                wrapMode: Text.WordWrap
                                 text: Report.busy && Report.removed === 0 ? qsTr("Removing personal details")
                                     : Report.removed === 1 ? qsTr("1 personal detail removed")
                                     : qsTr("%1 personal details removed").arg(Report.removed)
@@ -114,6 +124,9 @@ Item {
                             }
                             UI.LinkButton {
                                 id: addWordLink
+                                Layout.columnSpan: parent.oneLine ? 1 : 2
+                                Layout.fillWidth: !parent.oneLine
+                                Layout.maximumWidth: implicitWidth
                                 text: qsTr("Add a word to remove")
                                 size: 13
                                 onClicked: {
@@ -225,6 +238,8 @@ Item {
                         }
 
                         UI.LinkButton {
+                            Layout.fillWidth: true
+                            Layout.maximumWidth: implicitWidth
                             text: qsTr("Learn more about what's removed")
                             size: 13
                             onClicked: page.learnMore()

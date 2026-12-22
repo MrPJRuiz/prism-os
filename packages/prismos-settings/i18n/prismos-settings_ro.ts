@@ -595,6 +595,18 @@
             <source>Shaking the mouse makes the pointer bigger for a moment</source>
             <translation>Scuturarea mouse-ului mărește indicatorul pentru o clipă</translation>
         </message>
+        <message>
+            <source>Installed pointers</source>
+            <translation>Indicatoare instalate</translation>
+        </message>
+        <message>
+            <source>Other pointer sets on this PC</source>
+            <translation>Alte seturi de indicatoare de pe acest PC</translation>
+        </message>
+        <message>
+            <source>Choose a pointer set</source>
+            <translation>Alegeți un set de indicatoare</translation>
+        </message>
     </context>
     <context>
         <name>AccountsPage</name>
@@ -3119,6 +3131,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>Imagini (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>Mod deschis</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>Mod întunecat</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>Folosiți altă imagine de fundal în modul întunecat</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>Așteaptă cât timp imaginea de fundal se schimbă automat</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>Imaginea de fundal se schimbă când tema trece de la deschis la întunecat și înapoi</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Activat</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Dezactivat</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -3470,57 +3510,6 @@
         <message>
             <source>That is not a date and time Prism OS can set.</source>
             <translation>Aceasta nu este o dată și o oră pe care Prism OS le poate seta.</translation>
-        </message>
-    </context>
-    <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>Utilizați această culoare</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>Alegeți o culoare</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Anulare</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>Nuanță</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>Tentă</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>Cod hexazecimal</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>Roșu</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>Verde</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>Albastru</translation>
         </message>
     </context>
     <context>
@@ -4526,6 +4515,22 @@
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
             <translation>Utilizați comutatorul Thunderbolt și USB4 din Bluetooth și dispozitive &gt; Thunderbolt.</translation>
         </message>
+        <message>
+            <source>Not used on this Mac</source>
+            <translation>Nu este folosită pe acest Mac</translation>
+        </message>
+        <message>
+            <source>This Mac's screens are all connected to its other graphics card, so the Intel graphics has nothing to do and Linux leaves it off.</source>
+            <translation>Toate ecranele acestui Mac sunt conectate la cealaltă placă grafică, așa că grafica Intel nu are nimic de făcut și Linux o lasă oprită.</translation>
+        </message>
+        <message>
+            <source>Off in safe graphics</source>
+            <translation>Oprită în modul grafic sigur</translation>
+        </message>
+        <message>
+            <source>Prism OS was started with safe graphics, which leaves graphics drivers off and draws the screen with a basic stand-in. Restart and start Prism OS normally to use this card's driver.</source>
+            <translation>Prism OS a fost pornit în modul grafic sigur, care lasă driverele grafice oprite și desenează ecranul cu un înlocuitor simplu. Reporniți și porniți Prism OS normal ca să folosiți driverul acestei plăci.</translation>
+        </message>
     </context>
     <context>
         <name>DevicesPage</name>
@@ -4913,6 +4918,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>Cheia nu a fost aprobată.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>Nu s-a putut cere firmware-ului să aibă încredere în cheie. Încercați din nou după o repornire.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>Ecranul albastru nu a apărut la ultima repornire, așa că driverul este în continuare dezactivat. Reporniți încă o dată și urmăriți ecranul de la început.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>La ultima repornire, ecranul albastru a expirat, a fost închis sau nu a primit codul corect, așa că driverul este în continuare dezactivat. Va apărea din nou la următoarea repornire.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>Încă un pas la următoarea repornire</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Prism OS starts.</source>
+            <translation>Bootul securizat este activat, așa că acest PC trebuie să aibă încredere în cheia care a semnat driverul. O aprobați o singură dată, pe un ecran albastru înainte de pornirea Prism OS.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>Ce faceți în meniul albastru</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>Când apare meniul albastru, %1. Așteaptă 10 secunde, apoi continuă fără dvs.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>apăsați orice tastă</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>Alegeți %1, apoi %2, apoi %3.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>Introduceți codul, %1, și apăsați Enter. Nu se afișează nimic în timp ce tastați.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Prism OS then starts as usual.</source>
+            <translation>Alegeți %1. Apoi Prism OS pornește ca de obicei.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>Folosiți tastele săgeți și Enter. Mouse-ul nu funcționează acolo. Faceți mai întâi o fotografie a acestei pagini.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>Nu apăsați Enter cât timp este evidențiat %1, deoarece sare peste acest pas. Tastați codul fără spațiu, cu litere mici și cu Caps Lock dezactivat.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>Dacă tot nu reușește, puteți renunța la driver sau puteți dezactiva Bootul securizat în setările de firmware ale PC-ului. Driverul funcționează atunci fără cheie, dar PC-ul nu mai verifică software-ul de pe care pornește.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5023,18 +5091,6 @@
         <message>
             <source>Try again</source>
             <translation>Încercați din nou</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Încă un pas la următoarea repornire</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Boot securizat este activat, deci Mac-ul dvs. trebuie să aibă încredere în cheia care a semnat driverul camerei. La repornire apare un ecran albastru înainte de Prism OS. Apăsați o tastă pentru a continua, apoi alegeți Enroll MOK, Continue și Yes, tastați acest cod și apăsați Enter, apoi alegeți Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Nimic nu apare pe ecran pe măsură ce îl tastați. Dacă ecranul albastru trece, camera rămâne oprită până când cheia este înregistrată. Eliminați driverul și obțineți-l din nou de aici pentru un cod nou.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -5323,6 +5379,14 @@
         <message>
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>Mai glisați de câteva ori, de fiecare dată puțin la stânga sau la dreapta centrului, ca să funcționeze oricum ați glisa.</translation>
+        </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>Acest cititor are nevoie de o nouă cheie de asociere</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>Configurarea unui deget scrie o nouă cheie de asociere în cititorul de amprente. Dacă folosiți și Windows Hello pe acest PC, este posibil să vă ceară o dată codul PIN.</translation>
         </message>
     </context>
     <context>
@@ -5641,10 +5705,6 @@
             <translation>Dezactivat cât timp sunteți într-o rețea publică</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Dezactivat până când alegeți Acasă pentru această rețea</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>routerul dvs.</translation>
         </message>
@@ -5781,28 +5841,12 @@
             <translation>Neconectat</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Alegeți Acasă sau Public pentru fiecare rețea când vă alăturați ei.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>O rețea publică. Tot ce este mai jos este dezactivat până când plecați.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>Este o rețea în care aveți încredere? Alegeți Acasă pentru a lăsa să intre ce activați mai jos sau Public pentru a ține totul afară.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>O rețea în care aveți încredere. Într-o rețea publică, tot ce este mai jos este dezactivat până când plecați.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Privată</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Public</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5883,6 +5927,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Vedeți ce a fost blocat</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Dezactivat până când alegeți Acasă sau Serviciu pentru această rețea</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Alegeți Acasă, Serviciu sau Publică pentru fiecare rețea când vă conectați la ea.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Nimeni nu a ales încă, așa că este tratată ca publică.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Nimeni nu a ales încă. Până atunci funcționează doar descoperirea în rețea.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>O rețea de serviciu. Comutatoarele de mai jos sunt doar pentru rețelele de serviciu, iar cele de acasă le au pe ale lor.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Dispozitive legate</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Permiteți telefoanelor și PC-urilor legate să ajungă la acesta în rețelele de serviciu.</translation>
         </message>
     </context>
     <context>
@@ -7206,10 +7278,6 @@
             <translation>Revenire la driverul deschis</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Încă un pas la următoarea repornire</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Repornire pentru finalizare</translation>
         </message>
@@ -7322,20 +7390,16 @@
             <translation>Driverele NVIDIA, direct de la NVIDIA. Alegeți mai jos versiunea: apar doar cele care acceptă această placă. Actualizările din cadrul ei vin împreună cu cele Prism OS.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Prism OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Prism OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
-            <translation type="unfinished" />
+            <translation>Versiunea proprie NVIDIA nu a putut fi instalată pe acest PC, așa că în locul ei este aceasta. Mai rapid în jocuri și în 3D decât driverul deschis. Versiunea 550, așa cum o livrează Debian. Are mai multe erori decât versiunea proprie NVIDIA, mai ales cu VSync: cu VSync dezactivat, jocurile pot pâlpâi și pot avea tearing, iar jocurile care rulează prin Xwayland, precum Minecraft Java Edition, se pot bloca în ecran complet. Activarea VSync în setările jocului evită majoritatea problemelor.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
-            <translation type="unfinished" />
+            <translation>%1 Mai jos puteți încerca în schimb versiunea Debian a driverului NVIDIA.</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>Prism OS a pornit cu driverul deschis pentru ca ecranul să funcționeze în continuare. Alegeți altă versiune mai sus sau reveniți la driverul deschis. Ce s-a întâmplat se află în /var/log/prismos/graphics-driver.log.</translation>
         </message>
     </context>
     <context>
@@ -9277,6 +9341,22 @@
             <source>Technical detail</source>
             <translation>Detalii tehnice</translation>
         </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Dispozitive legate</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 a fost setată ca Serviciu</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>%1 a fost activat pentru rețelele de serviciu</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>%1 a fost dezactivat pentru rețelele de serviciu</translation>
+        </message>
     </context>
     <context>
         <name>HomeLink</name>
@@ -10712,7 +10792,7 @@
         </message>
         <message>
             <source>Waits until this PC is on a network marked Home</source>
-            <translation>Așteaptă până când acest PC este într-o rețea marcată ca Privată</translation>
+            <translation>Așteaptă până când acest PC este într-o rețea marcată ca Acasă</translation>
         </message>
         <message>
             <source>Choose a folder to mirror</source>
@@ -10794,7 +10874,7 @@
         </message>
         <message>
             <source>Waiting for a network marked Home</source>
-            <translation>Se așteaptă o rețea marcată ca Privată</translation>
+            <translation>Se așteaptă o rețea marcată ca Acasă</translation>
         </message>
         <message>
             <source>1 file was changed on both devices. Both copies were kept</source>
@@ -11687,6 +11767,14 @@
             <source>For example 192.168.1.1</source>
             <translation>De exemplu 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>Folosește o adresă privată nouă de fiecare dată când mă conectez</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>Pentru toate rețelele Wi-Fi. Unele routere de acasă rămân fără adrese când aceasta este activată.</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11793,6 +11881,10 @@
         <message>
             <source>VPN, proxy, IP addresses and saved networks</source>
             <translation>VPN, proxy, adrese IP și rețele salvate</translation>
+        </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Conectat, fără internet</translation>
         </message>
     </context>
     <context>
@@ -11928,6 +12020,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>Activați-l din comutatorul lui oricând doriți să îl folosiți.</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>Alegerea adresei private nu a fost modificată</translation>
         </message>
     </context>
     <context>
@@ -13257,7 +13353,7 @@
         </message>
         <message>
             <source>On another Prism OS PC on this network, open Settings &gt; Linked devices and choose Link a device. It shows up here. Both PCs need the network marked Home.</source>
-            <translation>Pe alt PC cu Prism OS din această rețea, deschideți Setări &gt; Dispozitive legate și alegeți Legare dispozitiv. Apare aici. Ambele PC-uri au nevoie ca rețeaua să fie marcată ca Privată.</translation>
+            <translation>Pe alt PC cu Prism OS din această rețea, deschideți Setări &gt; Dispozitive legate și alegeți Legare dispozitiv. Apare aici. Ambele PC-uri au nevoie ca rețeaua să fie marcată ca Acasă.</translation>
         </message>
         <message>
             <source>Link</source>
@@ -13718,7 +13814,7 @@
         </message>
         <message>
             <source>Linked devices is experimental. Phones need Prism OS Mobile, and PCs need to be on a network marked Home.</source>
-            <translation>Dispozitive legate este experimental. Telefoanele au nevoie de Prism OS Mobile, iar PC-urile trebuie să fie într-o rețea marcată ca Privată.</translation>
+            <translation>Dispozitive legate este experimental. Telefoanele au nevoie de Prism OS Mobile, iar PC-urile trebuie să fie într-o rețea marcată ca Acasă.</translation>
         </message>
         <message>
             <source>Link a device</source>
@@ -15147,6 +15243,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>Documentele care o așteaptă sunt anulate. Puteți adăuga imprimanta din nou oricând.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>Salvează în %1</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>Unde se salvează PDF-urile</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>Deschidere folder</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>Folderul nu există încă</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>Se creează prima dată când imprimați la această imprimantă.</translation>
         </message>
     </context>
     <context>
@@ -18402,6 +18518,241 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>Drivere instalate</translation>
+        </message>
+        <message>
+            <source>Prism OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>Prism OS a instalat drivere pentru hardware-ul din acest PC. Reporniți pentru a începe să le folosiți.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>Reporniți pentru a avea sunet</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Prism OS switched it to another one, which works after a restart.</source>
+            <translation>Cipul de sunet al acestui PC nu a pornit cu driverul obișnuit. Prism OS a trecut la altul, care funcționează după o repornire.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>Reporniți pentru a remedia grafica</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Prism OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>Placa dvs. grafică nu a pornit corect, așa că ecranul este desenat de procesor, iar videoclipurile și site-urile web vor fi lente. Prism OS a modificat o setare care nu se potrivește cu acest PC. Reporniți pentru a folosi placa.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>Placa dvs. grafică nu funcționează</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Prism OS nu a putut porni placa grafică a acestui PC, așa că ecranul este desenat de procesor. Videoclipurile, jocurile și unele site-uri web vor fi mai lente decât ar trebui.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>Obțineți driverul NVIDIA</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>Placa dvs. grafică NVIDIA folosește driverul de bază. Driverul NVIDIA este mai rapid și funcționează cu mai multe aplicații și jocuri.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>Treceți la driverul oferit de NVIDIA</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>Driverul NVIDIA de la Debian de pe acest PC funcționează în continuare, dar versiunea oferită chiar de NVIDIA este mai nouă și are mai puține erori în jocuri, mai ales cu VSync. Schimbați-l în Setări când vă convine.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>Wi-Fi are nevoie de un driver</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>Placa Wi-Fi Broadcom a acestui PC are nevoie de driverul Broadcom. Conectați-vă prin cablu sau prin telefon, apoi configurați-o în Setări.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Xbox Wireless Adapter are nevoie de un driver</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>Controlerele nu se pot conecta la Xbox Wireless Adapter până când nu este instalat driverul acestuia. Configurați-l în Setări.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>Camera dvs. are nevoie de un driver</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>Camera FaceTime HD a acestui Mac are nevoie de un driver și de software-ul Apple pentru ea. Configurați-o în Setări.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Configurare</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>Coș de reciclare</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>punctele de restaurare vechi</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>fișierele de actualizare</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>cache-urile aplicațiilor</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>resturile de la aplicațiile eliminate</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>spațiul nefolosit în modul Windows</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>fișiere mari din Descărcări</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>S-a eliberat spațiu automat</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Prism OS cleared %1: %2.</source>
+            <translation>Discul era aproape plin, așa că Prism OS a eliberat %1: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>Deschidere Setări</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>Driverul NVIDIA a fost eliminat</translation>
+        </message>
+        <message>
+            <source>Prism OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/prismos/graphics-driver.</source>
+            <translation>Prism OS a pus la loc driverul open source pentru ca ecranul să funcționeze în continuare, apoi a repornit. Puteți încerca din nou driverul NVIDIA sau puteți alege altă versiune în Setări &gt; Driver grafic. Ce făcea PC-ul este salvat în /var/log/prismos/graphics-driver.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>Driverul NVIDIA nu a pornit</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>Prism OS a pornit cu driverul open source pentru ca ecranul să funcționeze în continuare. Puteți instala din nou driverul NVIDIA în Setări &gt; Driver grafic. Ce s-a întâmplat se află în /var/log/prismos/graphics-driver.log.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>Reporniți încă o dată pentru aplicațiile pe 32 de biți</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Prism OS has updated it now. Restart once more and they will work.</source>
+            <translation>Steam și aplicațiile pe 32 de biți au fost activate, dar meniul de pornire nu a fost actualizat, așa că au rămas oprite. Prism OS l-a actualizat acum. Reporniți încă o dată și vor funcționa.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>Aplicațiile pe 32 de biți nu au putut fi activate</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Prism OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/prismos/32bit.log.</source>
+            <translation>Steam și aplicațiile pe 32 de biți sunt activate, dar Prism OS nu a putut actualiza meniul de pornire, așa că ele sunt în continuare oprite, iar repornirea nu va schimba acest lucru. Ce nu a funcționat se află în /var/log/prismos/32bit.log.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>Economisire memorie este activată</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Prism OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>Acest PC are cel mult 4 GB de memorie, așa că Prism OS comprimă memoria care nu a fost folosită de ceva timp. Puteți dezactiva acest lucru în Setări &gt; Alimentare.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>Economisire memorie este dezactivată</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>Acest PC are suficientă memorie pentru ca aplicațiile să se deschidă cât mai repede. Puteți activa oricând Economisire memorie în Setări &gt; Alimentare.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Activare</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>Păstrați așa cum este</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>Folosiți mai puțină memorie?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Prism OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>Economisire memorie comprimă memoria care nu a fost folosită de ceva timp, astfel încât Prism OS să consume mai puțin. Aplicațiile se pot deschide puțin mai lent după ce PC-ul a fost inactiv. Puteți schimba acest lucru oricând în Setări &gt; Alimentare.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>Driverul NVIDIA</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>Driverul Wi-Fi</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Driverul pentru Xbox Wireless Adapter</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>Driverul camerei</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>Reporniți și, imediat ce apare un ecran albastru, apăsați tasta săgeată în jos (așteaptă doar 10 secunde). Alegeți Enroll MOK, nu Continue boot, apoi Continue, apoi Yes. Tastați codul %1 cu litere mici și apăsați Enter (nu apare nimic în timp ce tastați), apoi alegeți Reboot. Găsiți o imagine a ecranului în Setări.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>%1 nu poate porni cu Bootul securizat activat</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>Firmware-ul acestui PC nu a acceptat solicitarea de a avea încredere în cheia driverului, așa că nu va apărea un ecran albastru pe care să o aprobați. Aflați ce puteți face în Setări.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>Ecranul albastru nu a apărut</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 este dezactivat deoarece cheia sa nu este încă aprobată, iar acest PC a pornit fără să vă întrebe.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>Cheia driverului nu a fost aprobată</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 este dezactivat deoarece ecranul albastru a expirat, a fost închis sau nu a primit codul corect. Ecranul va apărea din nou la următoarea repornire.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1 mai are nevoie de un pas</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>Bootul securizat este activat, așa că acest PC trebuie să aibă încredere în cheia care a semnat driverul.</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchingFilesPage</name>
         <message>
             <source>The index was not rebuilt.</source>
@@ -20168,6 +20519,18 @@
         <message>
             <source>Off. Games run at the processor's usual speed.</source>
             <translation>Dezactivat. Jocurile rulează la viteza obișnuită a procesorului.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Mod Windows</translation>
+        </message>
+        <message>
+            <source>Shut down Windows mode when a game starts</source>
+            <translation>Închide modul Windows când pornește un joc</translation>
+        </message>
+        <message>
+            <source>Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.</source>
+            <translation>Doar când nu este deschisă nicio aplicație Windows, ca jocul să primească memoria folosită de Windows. Cu o aplicație Windows deschisă, modul Windows continuă să ruleze.</translation>
         </message>
     </context>
     <context>
@@ -22597,7 +22960,7 @@
         </message>
         <message>
             <source>Some updates were kept back</source>
-            <translation type="unfinished" />
+            <translation>Unele actualizări au fost amânate</translation>
         </message>
     </context>
     <context>
@@ -22760,11 +23123,11 @@
         </message>
         <message>
             <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Instalarea lor ar elimina software instalat pe acest PC. O actualizare nu elimină niciodată ce ați instalat, așa că așteaptă până se pot instala fără să-l elimine.</translation>
         </message>
         <message>
             <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Instalarea lor ar elimina %1. O actualizare nu elimină niciodată o aplicație pe care ați instalat-o, așa că așteaptă până se pot instala fără s-o elimine.</translation>
         </message>
     </context>
     <context>
@@ -22945,18 +23308,6 @@
         <message>
             <source>Get driver</source>
             <translation>Obțineți driverul</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Încă un pas la următoarea repornire</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Boot securizat este activat, deci PC-ul trebuie să aibă încredere în cheia care a semnat driverul Wi-Fi. La repornire apare un ecran albastru înainte de Prism OS. Apăsați o tastă pentru a continua, apoi alegeți Enroll MOK, Continue și Yes, tastați acest cod și apăsați Enter, apoi alegeți Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>Nimic nu apare pe ecran pe măsură ce îl tastați. Dacă ecranul albastru trece, Wi-Fi rămâne oprit până când cheia este înregistrată. Obțineți din nou driverul de aici pentru a primi un cod nou.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -24316,6 +24667,22 @@
             <source>%1, activated</source>
             <translation>%1, activat</translation>
         </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>Chenar în jurul aplicațiilor Windows</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Prism OS</source>
+            <translation>O margine colorată în jurul fiecărei aplicații Windows, ca să o deosebiți de aceeași aplicație din Prism OS</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>Necesită accelerare grafică, pe care acest calculator nu o folosește</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>Culoarea chenarului</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>
@@ -24419,18 +24786,6 @@
         <message>
             <source>Get driver</source>
             <translation>Obțineți driverul</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Încă un pas la următoarea repornire</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Boot securizat este activat, deci PC-ul trebuie să aibă încredere în cheia care a semnat driverul adaptorului. La repornire apare un ecran albastru înainte de Prism OS. Apăsați o tastă pentru a continua, apoi alegeți Enroll MOK, Continue și Yes, tastați acest cod și apăsați Enter, apoi alegeți Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Nimic nu apare pe ecran pe măsură ce îl tastați. Dacă ecranul albastru trece, adaptorul rămâne oprit până când cheia este înregistrată. Eliminați driverul și obțineți-l din nou de aici pentru a primi un cod nou.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

@@ -2,6 +2,7 @@
 #include "client.h"
 #include "keymap.h"
 
+#include <QInputMethodEvent>
 #include <QKeyEvent>
 
 #include <freerdp/input.h>
@@ -10,6 +11,87 @@
 
 namespace rdpinput
 {
+namespace
+{
+constexpr quint32 backspace = 0x0E;
+constexpr quint32 enter = 0x1C;
+
+void tap(Client *client, quint32 scancode)
+{
+    client->sendKey(true, false, scancode);
+    client->sendKey(false, false, scancode);
+}
+
+void type(Client *client, QStringView text)
+{
+    for (const QChar c : text) {
+        // Windows apps take these as keys, not as characters.
+        if (c == u'\n' || c == u'\r') {
+            tap(client, enter);
+        } else if (c == u'\t') {
+            tap(client, tab);
+        } else {
+            client->sendUnicode(true, c.unicode());
+            client->sendUnicode(false, c.unicode());
+        }
+    }
+}
+
+// Backspace takes away one character, which is two units outside the BMP.
+qsizetype characters(QStringView text)
+{
+    return std::count_if(text.begin(), text.end(), [](QChar c) { return !c.isLowSurrogate(); });
+}
+
+// The scancode of an editing key an input method sends by name, with no
+// physical key behind it.
+quint32 namedKey(int key)
+{
+    switch (key) {
+    case Qt::Key_Backspace: return backspace;
+    case Qt::Key_Return:
+    case Qt::Key_Enter: return enter;
+    case Qt::Key_Tab: return tab;
+    case Qt::Key_Escape: return 0x01;
+    case Qt::Key_Delete: return del;
+    case Qt::Key_Home: return keymap::rdpScancode(102);
+    case Qt::Key_Up: return keymap::rdpScancode(103);
+    case Qt::Key_Left: return keymap::rdpScancode(105);
+    case Qt::Key_Right: return keymap::rdpScancode(106);
+    case Qt::Key_End: return keymap::rdpScancode(107);
+    case Qt::Key_Down: return keymap::rdpScancode(108);
+    default: return 0;
+    }
+}
+
+quint32 scancodeOf(const QKeyEvent *event, quint32 evdev)
+{
+    return evdev ? keymap::rdpScancode(evdev) : namedKey(event->key());
+}
+}
+
+void Composition::take(Client *client, const QInputMethodEvent *event)
+{
+    // Text already in the app that the input method takes back lies before
+    // the unfinished word, so the word has to go first.
+    const int before = std::max(0, -event->replacementStart());
+    const QString next = event->commitString() + event->preeditString();
+    qsizetype same = 0;
+    if (!before) {
+        while (same < m_shown.size() && same < next.size() && m_shown[same] == next[same]) {
+            ++same;
+        }
+        if (same > 0 && m_shown[same - 1].isHighSurrogate()) {
+            --same;
+        }
+    }
+    for (qsizetype n = characters(QStringView(m_shown).sliced(same)) + before; n > 0; --n) {
+        tap(client, backspace);
+    }
+    type(client, QStringView(next).sliced(same));
+    m_shown = event->preeditString();
+}
+
 void button(Client *client, Qt::MouseButton button, bool down, QPoint at)
 {
     const quint16 press = down ? PTR_FLAGS_DOWN : 0;
@@ -79,7 +161,7 @@ void key(Client *client, const QKeyEvent *event, bool press, QList<quint32> &dow
             client->sendPause();
             return;
         }
-        if (const quint32 scancode = keymap::rdpScancode(evdev)) {
+        if (const quint32 scancode = scancodeOf(event, evdev)) {
             client->sendKey(true, event->isAutoRepeat(), scancode);
             if (!down.contains(scancode)) {
                 down.append(scancode);
@@ -95,7 +177,7 @@ void key(Client *client, const QKeyEvent *event, bool press, QList<quint32> &dow
     if (event->isAutoRepeat()) {
         return;
     }
-    if (const quint32 scancode = keymap::rdpScancode(evdev)) {
+    if (const quint32 scancode = scancodeOf(event, evdev)) {
         client->sendKey(false, false, scancode);
         down.removeAll(scancode);
     }

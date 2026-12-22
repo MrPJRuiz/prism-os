@@ -14,6 +14,10 @@ Environment=DEBIAN_FRONTEND=noninteractive
 ExecStart=/usr/bin/apt-get -o DPkg::Lock::Timeout=1800 -o Dpkg::Options::=--force-confold install -y -q --no-install-recommends prismos-write prismos-tables
 ExecStartPost=/usr/bin/rm -f /var/lib/prismos/office-split
 Nice=10
+# A shutdown waits for it: stopped half way, dpkg blocks every later update.
+# SIGCONT leaves apt working, and it is only killed after the time below.
+KillSignal=SIGCONT
+TimeoutStopSec=5min
 
 [Install]
 WantedBy=multi-user.target

@@ -2451,6 +2451,10 @@
             <source>This week's camera and microphone use in History</source>
             <translation>A héten a kamera és a mikrofon használata az Előzményekben</translation>
         </message>
+        <message>
+            <source>In use now</source>
+            <translation>Most használatban</translation>
+        </message>
     </context>
     <context>
         <name>PasswordPill</name>
@@ -2543,6 +2547,77 @@
         <message>
             <source>Now</source>
             <translation>Most</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Turn back on</source>
+            <translation>Visszakapcsolás</translation>
+        </message>
+        <message>
+            <source>The network is off</source>
+            <translation>A hálózat ki van kapcsolva</translation>
+        </message>
+        <message>
+            <source>The panic key cut it. Turn it back on when you are ready.</source>
+            <translation>A pánikbillentyű kapcsolta ki. Kapcsolja vissza, amikor készen áll.</translation>
+        </message>
+        <message>
+            <source>A USB device</source>
+            <translation>USB-eszköz</translation>
+        </message>
+        <message>
+            <source>%1 says it's a keyboard. Allow it only if you plugged in a keyboard.</source>
+            <translation>A(z) %1 billentyűzetként jelentkezik be. Csak akkor engedélyezze, ha billentyűzetet csatlakoztatott.</translation>
+        </message>
+        <message>
+            <source>%1 says it's a network adapter. Allow it only if you recognise it.</source>
+            <translation>A(z) %1 hálózati adapterként jelentkezik be. Csak akkor engedélyezze, ha felismeri.</translation>
+        </message>
+        <message>
+            <source>%1 was plugged in. Allow it only if you recognise it.</source>
+            <translation>Csatlakoztatott eszköz: %1. Csak akkor engedélyezze, ha felismeri.</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Áttekintés</translation>
+        </message>
+        <message>
+            <source>Allow once</source>
+            <translation>Egyszeri engedélyezés</translation>
+        </message>
+        <message>
+            <source>Keep blocked</source>
+            <translation>Tiltás megtartása</translation>
+        </message>
+        <message>
+            <source>Prism OS blocked a USB device</source>
+            <translation>A Prism OS letiltott egy USB-eszközt</translation>
+        </message>
+        <message>
+            <source>You can also allow it from the shield on the taskbar.</source>
+            <translation>A tálcán lévő pajzsnál is engedélyezheti.</translation>
+        </message>
+        <message>
+            <source>A security update has been ready for over a day. Installing it keeps your computer protected.</source>
+            <translation>Egy biztonsági frissítés több mint egy napja telepítésre kész. A telepítése védi a számítógépét.</translation>
+        </message>
+        <message>
+            <source>%1 security updates have been ready for over a day. Installing them keeps your computer protected.</source>
+            <translation>%1 biztonsági frissítés több mint egy napja telepítésre kész. A telepítésük védi a számítógépét.</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>Később</translation>
+        </message>
+        <message>
+            <source>Install now</source>
+            <translation>Telepítés most</translation>
+        </message>
+        <message>
+            <source>Security updates are waiting</source>
+            <translation>Biztonsági frissítések várakoznak</translation>
         </message>
     </context>
     <context>
@@ -3592,6 +3667,10 @@
         <message>
             <source>Instant hotspot, no password needed</source>
             <translation>Azonnali hotspot, jelszó nélkül</translation>
+        </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Csatlakoztatva, nincs internet</translation>
         </message>
     </context>
     <context>

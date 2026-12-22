@@ -130,6 +130,12 @@ LAUNCH_GONE_POLLS = 3
 INSTALLER_POLL_S = 20
 INSTALLER_KEEP_S = 60
 INSTALLER_WATCH_S = 3600
+# While a launch waits for its app's window the service is told so this
+# often, each time for a minute: Windows was paused under a launch still
+# signing in, a minute after Windows had woken for it (#391).
+LAUNCH_KEEP_S = 30
+# A launch stops holding Windows up after this long without a result.
+LAUNCH_KEEP_MAX_S = 5 * 60
 # While the whole Windows desktop is open, the service is told so this often,
 # each time for twice as long, so Windows isn't paused under it (#304) and a
 # hold this agent can no longer renew ends by itself.
@@ -822,7 +828,24 @@ class Agent:
                   "stage_at": started, "stages": {}, "info": {}, "window": None, "result": None, "done_at": None,
                   "known": {w.get("hwnd") for w in self.windows if self.app_for(w) == app_id}}
         self.pending[lid] = launch
+        self.hold_for_launches()
         return launch
+
+    def hold_for_launches(self):
+        """Keeps Windows running while any launch is still waiting for its
+        app's window; the service's own launch hold ends 20 s after the
+        wake, long before a slow first start is over."""
+        if getattr(self, "launch_keep", None):
+            return
+
+        def renew():
+            now = time.monotonic()
+            if not any(not launch["result"] and now - launch["t0"] < LAUNCH_KEEP_MAX_S for launch in self.pending.values()):
+                self.launch_keep = None
+                return False
+            self.call("KeepRunning", (INSTALLER_KEEP_S,), "(u)")
+            return True
+        self.launch_keep = GLib.timeout_add_seconds(LAUNCH_KEEP_S, renew)
 
     def launch_log(self, launch, *parts):
         log(f"launch={launch['id']}", f"+{time.monotonic() - launch['t0']:.3f}s", *parts)
@@ -2435,6 +2458,10 @@ class Agent:
             "vm": h.get("vm"),
             "connection": self.conn.open,
             "windows": len(self.windows),
+            # Whether a Windows app that could hold work is open, the same
+            # test as the question before Prism OS shuts down: a game start
+            # only shuts Windows down when this is false, so it never asks.
+            "appsOpen": self.windows_open(),
             "openFiles": bool(self.options.get("open_files")),
             "idleIn": h.get("idle_in"),
             "lastLaunch": self.last_launch,
@@ -2930,11 +2957,11 @@ class Agent:
         that failed: no command is waiting to say so, so the agent does,
         with Details as the command's own notification has (#237)."""
         if message:
-            self.notify_actions("Windows mode", message, [("details", "Details", lambda: self.remote_details(0))])
+            self.notify_actions(problems.say("Windows mode"), problems.shown(message), [("details", problems.say("Details"), lambda: self.remote_details(0))])
 
     def notify(self, text):
         self.session.call("org.freedesktop.Notifications", "/org/freedesktop/Notifications", "org.freedesktop.Notifications", "Notify",
-                          GLib.Variant("(susssasa{sv}i)", ("Windows mode", 0, "prismos-windows-app", "Windows mode", text, [], {}, -1)),
+                          GLib.Variant("(susssasa{sv}i)", ("Windows mode", 0, "prismos-windows-app", problems.say("Windows mode"), problems.shown(text), [], {}, -1)),
                           None, Gio.DBusCallFlags.NONE, 5000, None, None)
 
     def setup_finished(self):

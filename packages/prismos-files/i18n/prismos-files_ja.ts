@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>このドライブにディスクが入っていません。ディスクを入れると、ここで開きます。</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation>オーディオ CD</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1050,10 +1054,6 @@
             <translation>Prism OS で「%1」が見つかりません。スペルを確認して、もう一度お試しください。</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Prism OS が認識できない場所です。~/Documents などのフォルダーまたはファイル、あるいは Web アドレスを入力してください。</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>ファイルを作成する</translation>
         </message>
@@ -1180,6 +1180,35 @@
         <message>
             <source>extract</source>
             <translation>展開する</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>新しいショートカットをやり直す</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>新しいショートカットを元に戻す</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Prism OS が認識できない場所またはプログラムです。~/Documents などのフォルダーまたはファイル、Web アドレス、あるいはアプリの名前を入力してください。</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - ショートカット</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>ショートカット</translation>
+        </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>新しいファイルをやり直す</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>新しいファイルを元に戻す</translation>
         </message>
     </context>
     <context>
@@ -1888,6 +1917,22 @@
             <source>Double-click to open an item (single-click to select)</source>
             <translation>ダブルクリックで開く (シングルクリックで選択)</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>ショートカットの作成</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>ここに移動</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>ここにコピー</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>ショートカットをここに作成</translation>
+        </message>
     </context>
     <context>
         <name>FolderLook</name>
@@ -2223,6 +2268,10 @@
         <message>
             <source>No disc</source>
             <translation>ディスクなし</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation>開いて曲を再生またはコピーします</translation>
         </message>
     </context>
     <context>
@@ -3342,6 +3391,41 @@
         </message>
     </context>
     <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>セーフ ボックス</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>セーフ ボックスを開けませんでした</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>セーフ ボックスにはデスクトップの Wayland ディスプレイが必要ですが、見つかりません。</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>セーフ ボックスのシステム コール フィルターをセットアップできませんでした。</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>セーフ ボックスをセットアップできませんでした。</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't make the sealed space for it.</source>
+            <translation>Prism OS は隔離された領域を作成できませんでした。</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1 がすぐに終了しました</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>インターネットなど、セーフ ボックスが遮断しているものが必要な可能性があります。</translation>
+        </message>
+    </context>
+    <context>
         <name>SafeBoxPlan</name>
         <message>
             <source>Only files can open in the safe box.</source>
@@ -3497,10 +3581,6 @@
             <translation>ショートカットの作成</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>ショートカットから、ファイル、フォルダー、Web ページを開けます。</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>場所</translation>
         </message>
@@ -3523,6 +3603,30 @@
         <message>
             <source>Create</source>
             <translation>作成</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>ショートカットから、ファイル、フォルダー、アプリ、Web ページを開けます。</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>参照…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>ファイル</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>フォルダー</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>ファイルを選択</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>フォルダーを選択</translation>
         </message>
     </context>
     <context>

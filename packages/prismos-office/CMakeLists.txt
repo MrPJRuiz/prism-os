@@ -45,6 +45,10 @@ install(DIRECTORY templates/write templates/tables templates/slides templates/de
     DESTINATION ${OFFICE_DATA}/templates
     FILES_MATCHING PATTERN "*.ott" PATTERN "*.ots" PATTERN "*.otp" PATTERN "*.png")
 
+# LibreOffice's language packs, fetched for the languages people here use.
+install(PROGRAMS libexec/office-language DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/prismos)
+install(FILES data/languages.tsv DESTINATION ${OFFICE_DATA})
+
 set(LO ${CMAKE_INSTALL_PREFIX}/lib/libreoffice)
 
 # The bundled configuration layer: LibreOffice reads every .xcd in
@@ -52,7 +56,7 @@ set(LO ${CMAKE_INSTALL_PREFIX}/lib/libreoffice)
 # prismos.xcd names only LibreOffice's core. What needs Writer, Calc or Impress
 # is in a file of its own, which debian/rules puts in that app's package:
 # LibreOffice does not start if a layer names a part that is not installed.
-install(FILES lo/registry/prismos.xcd lo/registry/prismos-write.xcd lo/registry/prismos-tables.xcd lo/registry/prismos-slides.xcd
+install(FILES lo/registry/prismos.xcd lo/registry/prismos-menus.xcd lo/registry/prismos-write.xcd lo/registry/prismos-tables.xcd lo/registry/prismos-slides.xcd
     DESTINATION ${LO}/share/registry)
 # The Prism OS ribbons sit beside LibreOffice's own under new names, so
 # LibreOffice updates never overwrite them.
@@ -60,12 +64,14 @@ install(FILES lo/ui/swriter/notebookbar_prismos.ui DESTINATION ${LO}/share/confi
 install(FILES lo/ui/scalc/notebookbar_prismos.ui DESTINATION ${LO}/share/config/soffice.cfg/modules/scalc/ui)
 install(FILES lo/ui/simpress/notebookbar_prismos.ui DESTINATION ${LO}/share/config/soffice.cfg/modules/simpress/ui)
 # The File button's menu, which the ribbon names in its prismos-file-menu
-# property, and the trimmed right-click menus. Those keep LibreOffice's
+# property, the menus of ribbon buttons, which prismos-menus.xcd names, and
+# the trimmed right-click menus. Those last keep LibreOffice's
 # names, as LibreOffice asks for each by name, so the package diverts
 # LibreOffice's copies (debian/preinst, debian/postrm).
-set(WRITER_MENUS prismosfile text table graphic draw)
-set(TABLES_MENUS prismosfile cell graphic draw)
-set(SLIDES_MENUS prismosfile drawtext table graphic draw)
+set(WRITER_MENUS prismosfile prismoslanguage prismoscontents prismoswrap text table graphic draw)
+set(TABLES_MENUS prismosfile prismosfill prismosmerge prismosinsertcells prismosdeletecells
+    prismosformatcells prismosclear prismossort prismosfind cell graphic draw)
+set(SLIDES_MENUS prismosfile prismoslanguage drawtext table graphic draw)
 foreach(app swriter:WRITER_MENUS scalc:TABLES_MENUS simpress:SLIDES_MENUS)
     string(REPLACE ":" ";" pair ${app})
     list(GET pair 0 module)
@@ -93,6 +99,16 @@ add_custom_command(OUTPUT ${ICON_THEMES}
     VERBATIM)
 add_custom_target(icon-themes ALL DEPENDS ${ICON_THEMES})
 install(FILES ${ICON_THEMES} DESTINATION ${LO}/share/config)
+
+# The Prism OS Office logo and artwork for About, the Start Center and the
+# start-up picture; the prismos-brand LibreOffice patch reads program/prismos
+# before LibreOffice's own. tools/gen-brand.py regenerates them.
+install(FILES lo/brand/shell/about.svg lo/brand/shell/logo.svg lo/brand/shell/logo_inverted.svg
+    lo/brand/shell/logo-sc.svg lo/brand/shell/logo-sc_inverted.svg
+    DESTINATION ${LO}/program/prismos/shell)
+# splashrc: the start-up picture's progress bar in the Prism OS accent; the
+# patch reads it ahead of Debian's /etc/libreoffice/sofficerc.
+install(FILES lo/brand/intro.png lo/brand/splashrc DESTINATION ${LO}/program/prismos)
 
 # Unpacked bundled extensions in share/extensions are registered at start.
 # This one carries the Basic library that sets the window titles, and in
@@ -133,17 +149,18 @@ install(FILES ${QM_FILES} DESTINATION ${CMAKE_INSTALL_DATADIR}/prismos/translati
 # The ribbons' tab and group names, File and Find a command come from the
 # same .ts files (context Ribbon) as gettext catalogues in LibreOffice's
 # own resource folders, where the .ui files' "prismosoffice" domain finds
-# them. LibreOffice names its folders pt-BR and zh-CN.
+# them. LibreOffice names its folders pt_BR and zh_CN, as the .ts files do,
+# and has Filipino under its older name, Tagalog.
 set(MO_FILES)
 foreach(ts ${TS_FILES})
     get_filename_component(name ${ts} NAME_WE)
     string(REPLACE "prismos-office_" "" lang ${name})
-    string(REPLACE "_" "-" lolang ${lang})
-    set(mo ${CMAKE_CURRENT_BINARY_DIR}/lo-mo/${lolang}/prismosoffice.mo)
+    string(REGEX REPLACE "^fil$" "tl" lang ${lang})
+    set(mo ${CMAKE_CURRENT_BINARY_DIR}/lo-mo/${lang}/prismosoffice.mo)
     add_custom_command(OUTPUT ${mo}
         COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/ts2mo.py ${ts} Ribbon ${mo}
         DEPENDS tools/ts2mo.py ${ts} VERBATIM)
     list(APPEND MO_FILES ${mo})
-    install(FILES ${mo} DESTINATION ${LO}/program/resource/${lolang}/LC_MESSAGES)
+    install(FILES ${mo} DESTINATION ${LO}/program/resource/${lang}/LC_MESSAGES)
 endforeach()
 add_custom_target(ribbon-translations ALL DEPENDS ${MO_FILES})

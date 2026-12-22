@@ -20,6 +20,7 @@ Architecture: any
 Depends:
  ${shlibs:Depends},
  ${misc:Depends},
+ libkf6crash6,
  qml6-module-qtquick,
  qml6-module-qtquick-templates,
  qml6-module-qtquick-layouts,

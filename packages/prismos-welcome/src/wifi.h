@@ -57,6 +57,9 @@ public:
     Q_INVOKABLE void setRadio(bool on);
     /// Connect automatically, as the Wi-Fi step's tick box sets it.
     Q_INVOKABLE void setAutoConnect(const QString &ssid, bool on);
+    /// home, work or public for the connection with this uuid, through the
+    /// firewall's helper, which polkit lets the setup account ask only this.
+    Q_INVOKABLE void chooseKind(const QString &uuid, const QString &kind);
 
     /// Splits one line of `nmcli -t -e yes` output into its fields.
     static QStringList splitTerse(const QString &line);
@@ -67,6 +70,7 @@ Q_SIGNALS:
     void activeChanged();
     /// @p reason is "" on success, else "password", "range" or "other".
     void connectFinished(const QString &ssid, bool ok, const QString &reason);
+    void kindFinished(const QString &kind, bool ok);
 
 private:
     using Done = std::function<void(int exitCode, const QString &out, const QString &err)>;

@@ -27,7 +27,7 @@ EdgeWidget {
         font.family: UI.Style.fontFamily
         font.pixelSize: 13
         font.features: ({ "tnum": 1 })
-        color: UI.Style.ink
+        color: EdgeInk.ink
         elide: Text.ElideRight
     }
 
@@ -47,7 +47,7 @@ EdgeWidget {
                 anchors.verticalCenter: parent.verticalCenter
                 name: widget.iconName
                 size: 13
-                color: UI.Style.inkMuted
+                color: EdgeInk.sub
             }
 
             Label {
@@ -55,7 +55,7 @@ EdgeWidget {
                 text: widget.title
                 font.pixelSize: 12
                 font.weight: UI.Style.weightMedium
-                color: UI.Style.inkMuted
+                color: EdgeInk.sub
             }
         }
 
@@ -73,7 +73,7 @@ EdgeWidget {
             width: parent.width
             text: qsTr("of %1 GB").arg(Math.ceil(Memory.total / widget.gib))
             font.pixelSize: 12
-            color: UI.Style.inkMuted
+            color: EdgeInk.sub
             visible: Memory.total > 0
         }
 
@@ -81,14 +81,14 @@ EdgeWidget {
             width: parent.width
             height: 5
             radius: 3
-            color: UI.Style.surfaceTrack
+            color: EdgeInk.track
             clip: true
 
             Rectangle {
                 height: parent.height
                 width: Memory.total > 0 ? parent.width * Memory.used / Memory.total : 0
                 radius: 3
-                color: UI.Style.accent
+                color: EdgeInk.accent
 
                 Behavior on width {
                     enabled: widget.animate

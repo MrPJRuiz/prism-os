@@ -595,6 +595,18 @@
             <source>Shaking the mouse makes the pointer bigger for a moment</source>
             <translation>Όταν κουνάτε το ποντίκι, ο δείκτης μεγαλώνει για λίγο</translation>
         </message>
+        <message>
+            <source>Installed pointers</source>
+            <translation>Εγκατεστημένοι δείκτες</translation>
+        </message>
+        <message>
+            <source>Other pointer sets on this PC</source>
+            <translation>Άλλα σετ δεικτών σε αυτόν τον υπολογιστή</translation>
+        </message>
+        <message>
+            <source>Choose a pointer set</source>
+            <translation>Επιλέξτε ένα σετ δεικτών</translation>
+        </message>
     </context>
     <context>
         <name>AccountsPage</name>
@@ -3117,6 +3129,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>Εικόνες (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>Ανοιχτόχρωμη λειτουργία</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>Σκούρα λειτουργία</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>Χρήση διαφορετικής ταπετσαρίας στη σκούρα λειτουργία</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>Περιμένει όσο η ταπετσαρία σας αλλάζει αυτόματα</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>Η ταπετσαρία σας αλλάζει όταν το θέμα περνά από ανοιχτό σε σκούρο και αντίστροφα</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Ενεργό</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Ανενεργό</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -3467,57 +3507,6 @@
         <message>
             <source>That is not a date and time Prism OS can set.</source>
             <translation>Αυτή δεν είναι ημερομηνία και ώρα που μπορεί να ορίσει το Prism OS.</translation>
-        </message>
-    </context>
-    <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>Χρήση αυτού του χρώματος</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>Επιλογή χρώματος</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Άκυρο</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>Σκίαση</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>Απόχρωση</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>Δεκαεξαδικός κωδικός</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>Κόκκινο</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>Πράσινο</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>Μπλε</translation>
         </message>
     </context>
     <context>
@@ -4523,6 +4512,22 @@
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
             <translation>Χρησιμοποιήστε τον διακόπτη Thunderbolt και USB4 στο Bluetooth και συσκευές &gt; Thunderbolt.</translation>
         </message>
+        <message>
+            <source>Not used on this Mac</source>
+            <translation>Δεν χρησιμοποιείται σε αυτό το Mac</translation>
+        </message>
+        <message>
+            <source>This Mac's screens are all connected to its other graphics card, so the Intel graphics has nothing to do and Linux leaves it off.</source>
+            <translation>Όλες οι οθόνες αυτού του Mac συνδέονται στην άλλη κάρτα γραφικών του, οπότε τα γραφικά Intel δεν έχουν τίποτα να κάνουν και το Linux τα αφήνει απενεργοποιημένα.</translation>
+        </message>
+        <message>
+            <source>Off in safe graphics</source>
+            <translation>Απενεργοποιημένη σε ασφαλή γραφικά</translation>
+        </message>
+        <message>
+            <source>Prism OS was started with safe graphics, which leaves graphics drivers off and draws the screen with a basic stand-in. Restart and start Prism OS normally to use this card's driver.</source>
+            <translation>Το Prism OS ξεκίνησε με ασφαλή γραφικά, που αφήνουν τα προγράμματα οδήγησης γραφικών απενεργοποιημένα και σχεδιάζουν την οθόνη με ένα απλό υποκατάστατο. Κάντε επανεκκίνηση και ξεκινήστε το Prism OS κανονικά για να χρησιμοποιήσετε το πρόγραμμα οδήγησης αυτής της κάρτας.</translation>
+        </message>
     </context>
     <context>
         <name>DevicesPage</name>
@@ -4910,6 +4915,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>Το κλειδί δεν εγκρίθηκε.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>Δεν ήταν δυνατό να ζητηθεί από το υλικολογισμικό να εμπιστευτεί το κλειδί. Δοκιμάστε ξανά μετά από επανεκκίνηση.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>Η μπλε οθόνη δεν εμφανίστηκε στην τελευταία επανεκκίνηση, οπότε το πρόγραμμα οδήγησης είναι ακόμα ανενεργό. Κάντε άλλη μία επανεκκίνηση και παρακολουθήστε την οθόνη από την αρχή.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>Στην τελευταία επανεκκίνηση έληξε ο χρόνος της μπλε οθόνης, έκλεισε ή δεν έλαβε τον σωστό κωδικό, οπότε το πρόγραμμα οδήγησης είναι ακόμα ανενεργό. Θα εμφανιστεί ξανά στην επόμενη επανεκκίνηση.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>Ένα ακόμη βήμα στην επόμενη επανεκκίνηση</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Prism OS starts.</source>
+            <translation>Η Ασφαλής εκκίνηση είναι ενεργή, οπότε αυτός ο υπολογιστής πρέπει να εμπιστευτεί το κλειδί που υπέγραψε το πρόγραμμα οδήγησης. Το εγκρίνετε μία φορά, σε μια μπλε οθόνη πριν ξεκινήσει το Prism OS.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>Τι να κάνετε στην μπλε οθόνη</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>Όταν εμφανιστεί η μπλε οθόνη, %1. Περιμένει 10 δευτερόλεπτα και μετά συνεχίζει χωρίς εσάς.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>πατήστε οποιοδήποτε πλήκτρο</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>Επιλέξτε %1, μετά %2, μετά %3.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>Πληκτρολογήστε τον κωδικό σας, %1, και πατήστε Enter. Δεν εμφανίζεται τίποτα καθώς πληκτρολογείτε.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Prism OS then starts as usual.</source>
+            <translation>Επιλέξτε %1. Έπειτα το Prism OS ξεκινά κανονικά.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>Χρησιμοποιήστε τα βελάκια και το Enter. Το ποντίκι δεν λειτουργεί εκεί. Τραβήξτε πρώτα μια φωτογραφία αυτής της σελίδας.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>Μην πατήσετε Enter όσο είναι επισημασμένο το %1, γιατί παραλείπει αυτό το βήμα. Πληκτρολογήστε τον κωδικό χωρίς το κενό, με πεζά γράμματα και με το Caps Lock απενεργοποιημένο.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>Αν συνεχίσει να αποτυγχάνει, μπορείτε να μείνετε χωρίς το πρόγραμμα οδήγησης ή να απενεργοποιήσετε την Ασφαλή εκκίνηση στις ρυθμίσεις υλικολογισμικού του υπολογιστή. Το πρόγραμμα οδήγησης τότε λειτουργεί χωρίς το κλειδί, αλλά ο υπολογιστής δεν ελέγχει πλέον το λογισμικό από το οποίο ξεκινά.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5020,18 +5088,6 @@
         <message>
             <source>Try again</source>
             <translation>Δοκιμάστε ξανά</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Ένα ακόμη βήμα στην επόμενη επανεκκίνηση</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Η Ασφαλής εκκίνηση είναι ενεργή, επομένως το Mac σας πρέπει να εμπιστευτεί το κλειδί που υπέγραψε το πρόγραμμα οδήγησης της κάμερας. Όταν γίνει επανεκκίνηση, εμφανίζεται μια μπλε οθόνη πριν από το Prism OS. Πατήστε ένα πλήκτρο για να συνεχίσετε, μετά επιλέξτε Enroll MOK, Continue και Yes, πληκτρολογήστε αυτόν τον κωδικό και πατήστε Enter και έπειτα επιλέξτε Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Δεν εμφανίζεται τίποτα στην οθόνη καθώς πληκτρολογείτε. Αν η μπλε οθόνη περάσει, η κάμερα παραμένει απενεργοποιημένη μέχρι να εγγραφεί το κλειδί. Αφαιρέστε το πρόγραμμα οδήγησης και λάβετέ το ξανά από εδώ για να πάρετε νέο κωδικό.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -5320,6 +5376,14 @@
         <message>
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>Σύρετε μερικές φορές ακόμη, κάθε φορά λίγο αριστερά ή δεξιά από το κέντρο, ώστε να λειτουργεί όπως κι αν σύρετε.</translation>
+        </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>Αυτή η συσκευή ανάγνωσης χρειάζεται νέο κλειδί σύζευξης</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>Η ρύθμιση ενός δακτύλου εγγράφει νέο κλειδί σύζευξης στη συσκευή ανάγνωσης δακτυλικών αποτυπωμάτων. Αν χρησιμοποιείτε και το Windows Hello σε αυτόν τον υπολογιστή, ίσως σας ζητήσει μία φορά το PIN σας.</translation>
         </message>
     </context>
     <context>
@@ -5638,10 +5702,6 @@
             <translation>Ανενεργό όσο βρίσκεστε σε δημόσιο δίκτυο</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Ανενεργό μέχρι να επιλέξετε Ιδιωτικό για αυτό το δίκτυο</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>ο δρομολογητής σας</translation>
         </message>
@@ -5778,28 +5838,12 @@
             <translation>Χωρίς σύνδεση</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Επιλέξτε Ιδιωτικό ή Δημόσιο για κάθε δίκτυο όταν συνδέεστε σε αυτό.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Δημόσιο δίκτυο. Όλα τα παρακάτω είναι απενεργοποιημένα μέχρι να φύγετε.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>Είναι αυτό δίκτυο που εμπιστεύεστε; Επιλέξτε Ιδιωτικό για να επιτρέψετε ό,τι ενεργοποιείτε παρακάτω ή Δημόσιο για να τα κρατήσετε όλα έξω.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Ένα δίκτυο που εμπιστεύεστε. Σε δημόσιο δίκτυο, όλα τα παρακάτω είναι απενεργοποιημένα μέχρι να φύγετε.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Ιδιωτικό</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Δημόσιο</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5880,6 +5924,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Δείτε τι αποκλείστηκε</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Ανενεργό μέχρι να επιλέξετε Οικιακό ή Εργασίας για αυτό το δίκτυο</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Επιλέξτε Οικιακό, Εργασίας ή Δημόσιο για κάθε δίκτυο όταν συνδέεστε σε αυτό.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Δεν έχει επιλέξει κανείς ακόμη, οπότε αντιμετωπίζεται ως δημόσιο.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Δεν έχει επιλέξει κανείς ακόμη. Μέχρι τότε λειτουργεί μόνο η ανακάλυψη δικτύου.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Ένα δίκτυο εργασίας. Οι παρακάτω διακόπτες ισχύουν μόνο για δίκτυα εργασίας και τα οικιακά έχουν τους δικούς τους.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Συνδεδεμένες συσκευές</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Επιτρέψτε στα συνδεδεμένα τηλέφωνα και τους υπολογιστές σας να φτάνουν σε αυτόν σε δίκτυα εργασίας.</translation>
         </message>
     </context>
     <context>
@@ -7202,10 +7274,6 @@
             <translation>Επιστροφή στο ανοιχτό πρόγραμμα οδήγησης</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Ένα ακόμη βήμα στην επόμενη επανεκκίνηση</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Επανεκκίνηση για ολοκλήρωση</translation>
         </message>
@@ -7318,20 +7386,16 @@
             <translation>Προγράμματα οδήγησης NVIDIA απευθείας από την NVIDIA. Επιλέξτε παρακάτω την έκδοση, αναφέρονται μόνο όσες υποστηρίζουν αυτή την κάρτα. Οι ενημερώσεις εντός της έκδοσης έρχονται μαζί με αυτές του Prism OS.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Prism OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Prism OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
-            <translation type="unfinished" />
+            <translation>Η έκδοση της ίδιας της NVIDIA δεν μπόρεσε να εγκατασταθεί σε αυτόν τον υπολογιστή, γι' αυτό υπάρχει εδώ αυτή στη θέση της. Πιο γρήγορο σε παιχνίδια και 3D από το ανοιχτό πρόγραμμα οδήγησης. Έκδοση 550 όπως την παρέχει το Debian. Έχει περισσότερα σφάλματα από την έκδοση της ίδιας της NVIDIA, ιδίως με το VSync: με απενεργοποιημένο VSync τα παιχνίδια μπορεί να τρεμοπαίζουν και να εμφανίζουν σχίσιμο εικόνας, ενώ τα παιχνίδια που τρέχουν μέσω Xwayland, όπως το Minecraft Java Edition, μπορεί να καταρρεύσουν σε πλήρη οθόνη. Η ενεργοποίηση του VSync στις ρυθμίσεις του παιχνιδιού αποφεύγει τα περισσότερα από αυτά.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
-            <translation type="unfinished" />
+            <translation>%1 Παρακάτω μπορείτε να δοκιμάσετε στη θέση του την έκδοση του Debian για το πρόγραμμα οδήγησης της NVIDIA.</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>Το Prism OS ξεκίνησε με το ανοιχτό πρόγραμμα οδήγησης ώστε η οθόνη να συνεχίσει να λειτουργεί. Επιλέξτε άλλη έκδοση παραπάνω ή επιστρέψτε στο ανοιχτό πρόγραμμα οδήγησης. Το τι συνέβη βρίσκεται στο /var/log/prismos/graphics-driver.log.</translation>
         </message>
     </context>
     <context>
@@ -9063,7 +9127,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>Το %1 ορίστηκε ως Ιδιωτικό</translation>
+            <translation>Το %1 ορίστηκε ως Οικιακό</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9268,6 +9332,22 @@
         <message>
             <source>Technical detail</source>
             <translation>Τεχνικές λεπτομέρειες</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Συνδεδεμένες συσκευές</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>Το %1 ορίστηκε ως Εργασίας</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>Το %1 ενεργοποιήθηκε για δίκτυα εργασίας</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>Το %1 απενεργοποιήθηκε για δίκτυα εργασίας</translation>
         </message>
     </context>
     <context>
@@ -11679,6 +11759,14 @@
             <source>For example 192.168.1.1</source>
             <translation>Για παράδειγμα 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>Χρήση νέας ιδιωτικής διεύθυνσης σε κάθε σύνδεση</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>Για κάθε δίκτυο Wi-Fi. Σε ορισμένους οικιακούς δρομολογητές τελειώνουν οι διευθύνσεις όταν είναι ενεργό.</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11785,6 +11873,10 @@
         <message>
             <source>VPN, proxy, IP addresses and saved networks</source>
             <translation>VPN, διακομιστής μεσολάβησης, διευθύνσεις IP και αποθηκευμένα δίκτυα</translation>
+        </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Συνδεδεμένο, χωρίς Διαδίκτυο</translation>
         </message>
     </context>
     <context>
@@ -11920,6 +12012,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>Ενεργοποιήστε το με τον διακόπτη του όποτε θέλετε να το χρησιμοποιήσετε.</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>Η επιλογή ιδιωτικής διεύθυνσης δεν άλλαξε</translation>
         </message>
     </context>
     <context>
@@ -15133,6 +15229,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>Τα έγγραφα που περιμένουν ακυρώνονται. Μπορείτε να προσθέσετε ξανά τον εκτυπωτή ανά πάσα στιγμή.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>Αποθηκεύει στο %1</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>Πού αποθηκεύονται τα PDF σας</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>Άνοιγμα φακέλου</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>Ο φάκελος δεν υπάρχει ακόμα</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>Δημιουργείται την πρώτη φορά που εκτυπώνετε σε αυτόν τον εκτυπωτή.</translation>
         </message>
     </context>
     <context>
@@ -18387,6 +18503,241 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>Τα προγράμματα οδήγησης εγκαταστάθηκαν</translation>
+        </message>
+        <message>
+            <source>Prism OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>Το Prism OS εγκατέστησε προγράμματα οδήγησης για υλικό αυτού του υπολογιστή. Κάντε επανεκκίνηση για να αρχίσετε να τα χρησιμοποιείτε.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>Κάντε επανεκκίνηση για να έχετε ήχο</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Prism OS switched it to another one, which works after a restart.</source>
+            <translation>Το τσιπ ήχου αυτού του υπολογιστή δεν ξεκίνησε με το συνηθισμένο του πρόγραμμα οδήγησης. Το Prism OS το άλλαξε σε ένα άλλο, που λειτουργεί μετά από επανεκκίνηση.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>Κάντε επανεκκίνηση για να διορθωθούν τα γραφικά</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Prism OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>Η κάρτα γραφικών σας δεν ξεκίνησε σωστά, οπότε η εικόνα δημιουργείται από τον επεξεργαστή και τα βίντεο και οι τοποθεσίες web θα είναι αργά. Το Prism OS άλλαξε μια ρύθμιση που δεν ταιριάζει σε αυτόν τον υπολογιστή. Κάντε επανεκκίνηση για να χρησιμοποιηθεί η κάρτα.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>Η κάρτα γραφικών σας δεν λειτουργεί</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Το Prism OS δεν μπόρεσε να εκκινήσει την κάρτα γραφικών αυτού του υπολογιστή, οπότε η εικόνα δημιουργείται από τον επεξεργαστή. Τα βίντεο, τα παιχνίδια και ορισμένες τοποθεσίες web θα είναι πιο αργά από όσο θα έπρεπε.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>Λήψη του προγράμματος οδήγησης της NVIDIA</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>Τα γραφικά NVIDIA χρησιμοποιούν το βασικό πρόγραμμα οδήγησης. Το πρόγραμμα οδήγησης της NVIDIA είναι ταχύτερο και λειτουργεί με περισσότερες εφαρμογές και παιχνίδια.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>Μετάβαση στο πρόγραμμα οδήγησης της ίδιας της NVIDIA</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>Το πρόγραμμα οδήγησης NVIDIA του Debian συνεχίζει να λειτουργεί σε αυτόν τον υπολογιστή, αλλά η έκδοση της ίδιας της NVIDIA είναι νεότερη και έχει λιγότερα σφάλματα στα παιχνίδια, ιδιαίτερα με VSync. Κάντε την αλλαγή στις Ρυθμίσεις όποτε σας βολεύει.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>Το Wi-Fi χρειάζεται πρόγραμμα οδήγησης</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>Το Wi-Fi Broadcom αυτού του υπολογιστή χρειάζεται το πρόγραμμα οδήγησης της Broadcom. Συνδεθείτε με καλώδιο ή μέσω του τηλεφώνου σας και, στη συνέχεια, ρυθμίστε το στις Ρυθμίσεις.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Το Xbox Wireless Adapter χρειάζεται πρόγραμμα οδήγησης</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>Τα χειριστήρια δεν μπορούν να συνδεθούν στο Xbox Wireless Adapter μέχρι να εγκατασταθεί το πρόγραμμα οδήγησής του. Ρυθμίστε το στις Ρυθμίσεις.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>Η κάμερά σας χρειάζεται πρόγραμμα οδήγησης</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>Η κάμερα FaceTime HD αυτού του Mac χρειάζεται ένα πρόγραμμα οδήγησης και το λογισμικό της Apple. Ρυθμίστε την στις Ρυθμίσεις.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Ρύθμιση</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>Κάδος ανακύκλωσης</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>παλιά σημεία επαναφοράς</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>αρχεία ενημερώσεων</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>προσωρινή μνήμη εφαρμογών</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>υπολείμματα από εφαρμογές που αφαιρέθηκαν</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>αχρησιμοποίητος χώρος μέσα στη Λειτουργία Windows</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>μεγάλα αρχεία στις Λήψεις</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>Αποδεσμεύτηκε χώρος αυτόματα</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Prism OS cleared %1: %2.</source>
+            <translation>Ο δίσκος ήταν σχεδόν γεμάτος, οπότε το Prism OS αποδέσμευσε %1: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>Άνοιγμα των Ρυθμίσεων</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>Το πρόγραμμα οδήγησης της NVIDIA καταργήθηκε</translation>
+        </message>
+        <message>
+            <source>Prism OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/prismos/graphics-driver.</source>
+            <translation>Το Prism OS επανέφερε το ανοιχτό πρόγραμμα οδήγησης ώστε να συνεχίσει να λειτουργεί η οθόνη και έκανε επανεκκίνηση. Μπορείτε να δοκιμάσετε ξανά το πρόγραμμα οδήγησης της NVIDIA ή να επιλέξετε άλλη έκδοση στις Ρυθμίσεις &gt; Πρόγραμμα οδήγησης γραφικών. Το τι έκανε ο υπολογιστής είναι αποθηκευμένο στο /var/log/prismos/graphics-driver.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>Το πρόγραμμα οδήγησης της NVIDIA δεν ξεκίνησε</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>Το Prism OS ξεκίνησε με το ανοιχτό πρόγραμμα οδήγησης ώστε να συνεχίσει να λειτουργεί η οθόνη. Μπορείτε να εγκαταστήσετε ξανά το πρόγραμμα οδήγησης της NVIDIA στις Ρυθμίσεις &gt; Πρόγραμμα οδήγησης γραφικών. Τι συνέβη θα βρείτε στο /var/log/prismos/graphics-driver.log.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>Κάντε άλλη μία επανεκκίνηση για τις εφαρμογές 32 bit</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Prism OS has updated it now. Restart once more and they will work.</source>
+            <translation>Το Steam και οι εφαρμογές 32 bit είχαν ενεργοποιηθεί, αλλά το μενού εκκίνησης δεν ενημερώθηκε ποτέ, οπότε έμειναν ανενεργά. Το Prism OS το ενημέρωσε τώρα. Κάντε άλλη μία επανεκκίνηση και θα λειτουργούν.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>Δεν ήταν δυνατή η ενεργοποίηση των εφαρμογών 32 bit</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Prism OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/prismos/32bit.log.</source>
+            <translation>Το Steam και οι εφαρμογές 32 bit είναι ενεργοποιημένα, αλλά το Prism OS δεν μπόρεσε να ενημερώσει το μενού εκκίνησης, οπότε παραμένουν ανενεργά και η επανεκκίνηση δεν θα το αλλάξει. Τι πήγε στραβά θα βρείτε στο /var/log/prismos/32bit.log.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>Η Εξοικονόμηση μνήμης είναι ενεργοποιημένη</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Prism OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>Αυτός ο υπολογιστής έχει μνήμη 4 GB ή λιγότερη, γι' αυτό το Prism OS συμπιέζει τη μνήμη που δεν έχει χρησιμοποιηθεί για κάποιο διάστημα. Μπορείτε να το απενεργοποιήσετε στις Ρυθμίσεις &gt; Τροφοδοσία.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>Η Εξοικονόμηση μνήμης είναι απενεργοποιημένη</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>Αυτός ο υπολογιστής έχει αρκετή μνήμη ώστε οι εφαρμογές να ανοίγουν όσο πιο γρήγορα γίνεται. Μπορείτε να ενεργοποιήσετε την Εξοικονόμηση μνήμης στις Ρυθμίσεις &gt; Τροφοδοσία οποιαδήποτε στιγμή.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Ενεργοποίηση</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>Διατήρηση ως έχει</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>Να χρησιμοποιείται λιγότερη μνήμη;</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Prism OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>Η Εξοικονόμηση μνήμης συμπιέζει τη μνήμη που δεν έχει χρησιμοποιηθεί για κάποιο διάστημα, ώστε το Prism OS να χρησιμοποιεί λιγότερη. Οι εφαρμογές μπορεί να ανοίγουν λίγο πιο αργά όταν ο υπολογιστής έχει μείνει αδρανής. Μπορείτε να το αλλάξετε οποιαδήποτε στιγμή στις Ρυθμίσεις &gt; Τροφοδοσία.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>Το πρόγραμμα οδήγησης της NVIDIA</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>Το πρόγραμμα οδήγησης Wi-Fi</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Το πρόγραμμα οδήγησης του Xbox Wireless Adapter</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>Το πρόγραμμα οδήγησης της κάμερας</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>Κάντε επανεκκίνηση και, μόλις εμφανιστεί μια μπλε οθόνη, πατήστε το πλήκτρο κάτω βέλους (περιμένει μόνο 10 δευτερόλεπτα). Επιλέξτε Enroll MOK, όχι Continue boot, μετά Continue και μετά Yes. Πληκτρολογήστε τον κωδικό %1 με πεζά γράμματα και πατήστε Enter (δεν εμφανίζεται τίποτα καθώς πληκτρολογείτε) και, στη συνέχεια, επιλέξτε Reboot. Θα βρείτε μια εικόνα της στις Ρυθμίσεις.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>%1 δεν μπορεί να ξεκινήσει με ενεργή την Ασφαλή εκκίνηση</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>Το υλικολογισμικό αυτού του υπολογιστή δεν δέχτηκε το αίτημα να εμπιστευτεί το κλειδί του προγράμματος οδήγησης, οπότε δεν θα εμφανιστεί μπλε οθόνη για να το εγκρίνετε. Στις Ρυθμίσεις θα δείτε τι μπορείτε να κάνετε.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>Η μπλε οθόνη δεν εμφανίστηκε</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 είναι ανενεργό, επειδή το κλειδί του δεν έχει εγκριθεί ακόμα και αυτός ο υπολογιστής ξεκίνησε χωρίς να σας ρωτήσει.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>Το κλειδί του προγράμματος οδήγησης δεν εγκρίθηκε</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 είναι ανενεργό, επειδή η μπλε οθόνη έληξε, έκλεισε ή δεν έλαβε τον σωστό κωδικό. Θα εμφανιστεί ξανά στην επόμενη επανεκκίνηση.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1 χρειάζεται ένα ακόμα βήμα</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>Η Ασφαλής εκκίνηση είναι ενεργή, οπότε αυτός ο υπολογιστής πρέπει να εμπιστευτεί το κλειδί που υπέγραψε το πρόγραμμα οδήγησης.</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchingFilesPage</name>
         <message>
             <source>The index was not rebuilt.</source>
@@ -20153,6 +20504,18 @@
         <message>
             <source>Off. Games run at the processor's usual speed.</source>
             <translation>Ανενεργό. Τα παιχνίδια τρέχουν με τη συνηθισμένη ταχύτητα του επεξεργαστή.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Λειτουργία Windows</translation>
+        </message>
+        <message>
+            <source>Shut down Windows mode when a game starts</source>
+            <translation>Τερματισμός λειτουργίας Windows όταν ξεκινά ένα παιχνίδι</translation>
+        </message>
+        <message>
+            <source>Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.</source>
+            <translation>Μόνο όταν δεν είναι ανοιχτές εφαρμογές Windows, ώστε το παιχνίδι να πάρει τη μνήμη που χρησιμοποιούσαν τα Windows. Με μια εφαρμογή Windows ανοιχτή, η λειτουργία Windows συνεχίζει να εκτελείται.</translation>
         </message>
     </context>
     <context>
@@ -22581,7 +22944,7 @@
         </message>
         <message>
             <source>Some updates were kept back</source>
-            <translation type="unfinished" />
+            <translation>Ορισμένες ενημερώσεις κρατήθηκαν πίσω</translation>
         </message>
     </context>
     <context>
@@ -22744,11 +23107,11 @@
         </message>
         <message>
             <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Η εγκατάστασή τους θα αφαιρούσε λογισμικό που είναι εγκατεστημένο σε αυτόν τον υπολογιστή. Μια ενημέρωση δεν αφαιρεί ποτέ ό,τι έχετε εγκαταστήσει, γι' αυτό περιμένουν μέχρι να μπορούν να εγκατασταθούν χωρίς να το αφαιρέσουν.</translation>
         </message>
         <message>
             <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Η εγκατάστασή τους θα αφαιρούσε %1. Μια ενημέρωση δεν αφαιρεί ποτέ μια εφαρμογή που έχετε εγκαταστήσει, γι' αυτό περιμένουν μέχρι να μπορούν να εγκατασταθούν χωρίς να την αφαιρέσουν.</translation>
         </message>
     </context>
     <context>
@@ -22929,18 +23292,6 @@
         <message>
             <source>Get driver</source>
             <translation>Λήψη προγράμματος οδήγησης</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Ένα ακόμη βήμα στην επόμενη επανεκκίνηση</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Η Ασφαλής εκκίνηση είναι ενεργή, επομένως ο υπολογιστής σας πρέπει να εμπιστευτεί το κλειδί που υπέγραψε το πρόγραμμα οδήγησης του Wi-Fi. Όταν γίνει επανεκκίνηση, εμφανίζεται μια μπλε οθόνη πριν από το Prism OS. Πατήστε ένα πλήκτρο για να συνεχίσετε, μετά επιλέξτε Enroll MOK, Continue και Yes, πληκτρολογήστε αυτόν τον κωδικό και πατήστε Enter και έπειτα επιλέξτε Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>Δεν εμφανίζεται τίποτα στην οθόνη καθώς πληκτρολογείτε. Αν η μπλε οθόνη περάσει, το Wi-Fi παραμένει απενεργοποιημένο μέχρι να εγγραφεί το κλειδί. Λάβετε ξανά το πρόγραμμα οδήγησης από εδώ για να πάρετε νέο κωδικό.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -24298,6 +24649,22 @@
             <source>%1, activated</source>
             <translation>%1, ενεργοποιημένο</translation>
         </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>Περίγραμμα γύρω από τις εφαρμογές Windows</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Prism OS</source>
+            <translation>Χρωματιστό περίγραμμα γύρω από κάθε εφαρμογή Windows, για να την ξεχωρίζετε από την ίδια εφαρμογή στο Prism OS</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>Απαιτείται επιτάχυνση γραφικών, την οποία δεν χρησιμοποιεί αυτός ο υπολογιστής</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>Χρώμα περιγράμματος</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>
@@ -24401,18 +24768,6 @@
         <message>
             <source>Get driver</source>
             <translation>Λήψη προγράμματος οδήγησης</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Ένα ακόμη βήμα στην επόμενη επανεκκίνηση</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Η Ασφαλής εκκίνηση είναι ενεργή, επομένως ο υπολογιστής σας πρέπει να εμπιστευτεί το κλειδί που υπέγραψε το πρόγραμμα οδήγησης του προσαρμογέα. Όταν γίνει επανεκκίνηση, εμφανίζεται μια μπλε οθόνη πριν από το Prism OS. Πατήστε ένα πλήκτρο για να συνεχίσετε, μετά επιλέξτε Enroll MOK, Continue και Yes, πληκτρολογήστε αυτόν τον κωδικό και πατήστε Enter και έπειτα επιλέξτε Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Δεν εμφανίζεται τίποτα στην οθόνη καθώς πληκτρολογείτε. Αν η μπλε οθόνη περάσει, ο προσαρμογέας παραμένει απενεργοποιημένος μέχρι να εγγραφεί το κλειδί. Καταργήστε το πρόγραμμα οδήγησης και λάβετέ το ξανά από εδώ για να πάρετε νέο κωδικό.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>Não há nenhum disco nesta unidade. Insira um e ele abre aqui.</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation>CD de áudio</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1050,10 +1054,6 @@
             <translation>O Prism OS não consegue encontrar “%1”. Verifique a ortografia e tente novamente.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Esse não é um local que o Prism OS conheça. Escreva uma pasta ou um ficheiro, como ~/Documents, ou um endereço Web.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>criar um ficheiro</translation>
         </message>
@@ -1182,6 +1182,35 @@
         <message>
             <source>extract</source>
             <translation>extrair</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Refazer novo atalho</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Anular novo atalho</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Esse não é um local nem um programa que o Prism OS conheça. Escreva uma pasta ou um ficheiro, como ~/Documents, um endereço Web ou o nome de uma aplicação.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Atalho</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Atalho</translation>
+        </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Refazer novo ficheiro</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Anular novo ficheiro</translation>
         </message>
     </context>
     <context>
@@ -1890,6 +1919,22 @@
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Fazer duplo clique para abrir um item (clicar uma vez para selecionar)</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Criar atalho</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Mover para aqui</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Copiar para aqui</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Criar atalhos aqui</translation>
+        </message>
     </context>
     <context>
         <name>FolderLook</name>
@@ -2226,6 +2271,10 @@
         <message>
             <source>No disc</source>
             <translation>Sem disco</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation>Abra-o para reproduzir ou copiar as músicas</translation>
         </message>
     </context>
     <context>
@@ -3354,6 +3403,41 @@
         </message>
     </context>
     <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Caixa segura</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>Não foi possível abrir a caixa segura</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>A caixa segura precisa do ecrã Wayland do ambiente de trabalho, que não está disponível.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>Não foi possível configurar o filtro de chamadas de sistema da caixa segura.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>Não foi possível configurar a caixa segura.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't make the sealed space for it.</source>
+            <translation>O Prism OS não conseguiu criar o espaço isolado para a mesma.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1 fechou de imediato</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>Pode precisar de algo que a caixa segura não deixa entrar, como a Internet.</translation>
+        </message>
+    </context>
+    <context>
         <name>SafeBoxPlan</name>
         <message>
             <source>Only files can open in the safe box.</source>
@@ -3509,10 +3593,6 @@
             <translation>Criar um atalho</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Um atalho abre daqui um ficheiro, uma pasta ou uma página Web.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Localização</translation>
         </message>
@@ -3535,6 +3615,30 @@
         <message>
             <source>Create</source>
             <translation>Criar</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Um atalho abre daqui um ficheiro, uma pasta, uma aplicação ou uma página Web.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Procurar…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Ficheiro</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Pasta</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Escolher um ficheiro</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Escolher uma pasta</translation>
         </message>
     </context>
     <context>

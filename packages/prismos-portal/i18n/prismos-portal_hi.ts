@@ -569,4 +569,11 @@
             <translation>यह PC</translation>
         </message>
     </context>
+    <context>
+        <name>Thumbnails</name>
+        <message>
+            <source>No preview</source>
+            <translation>कोई पूर्वावलोकन नहीं</translation>
+        </message>
+    </context>
 </TS>

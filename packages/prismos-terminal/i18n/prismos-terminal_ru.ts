@@ -95,6 +95,46 @@
             <source>Blurs the desktop behind the text so it stays easy to read.</source>
             <translation>Размывает рабочий стол за текстом, чтобы его было легко читать.</translation>
         </message>
+        <message>
+            <source>Colours</source>
+            <translation>Цвета</translation>
+        </message>
+        <message>
+            <source>Change any of these in the scheme you chose. Choosing another scheme brings its own colours.</source>
+            <translation>Измените любой из этих цветов в выбранной схеме. При выборе другой схемы применяются её цвета.</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>Цвет текста</translation>
+        </message>
+        <message>
+            <source>What you type, and most of what programs print.</source>
+            <translation>То, что вы вводите, и большая часть того, что выводят программы.</translation>
+        </message>
+        <message>
+            <source>Background colour</source>
+            <translation>Цвет фона</translation>
+        </message>
+        <message>
+            <source>Prompt colour</source>
+            <translation>Цвет приглашения</translation>
+        </message>
+        <message>
+            <source>Your name and this PC's before each command. Anything else that programs print in green changes with it.</source>
+            <translation>Ваше имя и имя этого компьютера перед каждой командой. Вместе с ним меняется и всё остальное, что программы выводят зелёным.</translation>
+        </message>
+        <message>
+            <source>Reset to defaults</source>
+            <translation>Сбросить на значения по умолчанию</translation>
+        </message>
+        <message>
+            <source>Puts every setting on this page back to how it came.</source>
+            <translation>Возвращает все параметры на этой странице в исходное состояние.</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>Сбросить</translation>
+        </message>
     </context>
     <context>
         <name>Chrome</name>
@@ -241,6 +281,13 @@
         <message>
             <source>Print selection</source>
             <translation>Печать выделенного</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourRow</name>
+        <message>
+            <source>Use the scheme's colour</source>
+            <translation>Использовать цвет схемы</translation>
         </message>
     </context>
     <context>

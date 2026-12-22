@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>ไม่มีแผ่นดิสก์ในไดรฟ์นี้ ใส่แผ่นแล้วแผ่นจะเปิดที่นี่</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation>ซีดีเพลง</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1050,10 +1054,6 @@
             <translation>Prism OS ไม่พบ “%1” ตรวจสอบการสะกดแล้วลองอีกครั้ง</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>นั่นไม่ใช่ตำแหน่งที่ Prism OS รู้จัก พิมพ์โฟลเดอร์หรือไฟล์ เช่น ~/Documents หรือที่อยู่เว็บ</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>สร้างไฟล์</translation>
         </message>
@@ -1180,6 +1180,35 @@
         <message>
             <source>extract</source>
             <translation>แตกไฟล์</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>ทำทางลัดใหม่ซ้ำ</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>เลิกทำทางลัดใหม่</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>นั่นไม่ใช่ตำแหน่งหรือโปรแกรมที่ Prism OS รู้จัก พิมพ์โฟลเดอร์หรือไฟล์ เช่น ~/Documents ที่อยู่เว็บ หรือชื่อแอป</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - ทางลัด</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>ทางลัด</translation>
+        </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>ทำไฟล์ใหม่ซ้ำ</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>เลิกทำไฟล์ใหม่</translation>
         </message>
     </context>
     <context>
@@ -1888,6 +1917,22 @@
             <source>Double-click to open an item (single-click to select)</source>
             <translation>ดับเบิลคลิกเพื่อเปิดรายการ (คลิกครั้งเดียวเพื่อเลือก)</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>สร้างทางลัด</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>ย้ายมาที่นี่</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>คัดลอกมาที่นี่</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>สร้างทางลัดที่นี่</translation>
+        </message>
     </context>
     <context>
         <name>FolderLook</name>
@@ -2223,6 +2268,10 @@
         <message>
             <source>No disc</source>
             <translation>ไม่มีแผ่นดิสก์</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation>เปิดเพื่อเล่นหรือคัดลอกเพลง</translation>
         </message>
     </context>
     <context>
@@ -2719,7 +2768,7 @@
         </message>
         <message>
             <source>Looking for PCs nearby. They need Prism OS, and this network marked Home on both.</source>
-            <translation>กำลังค้นหาพีซีใกล้เคียง พีซีเหล่านั้นต้องใช้ Prism OS และต้องตั้งเครือข่ายนี้เป็นส่วนตัวทั้งสองเครื่อง</translation>
+            <translation>กำลังค้นหาพีซีใกล้เคียง พีซีเหล่านั้นต้องใช้ Prism OS และต้องตั้งเครือข่ายนี้เป็นบ้านทั้งสองเครื่อง</translation>
         </message>
         <message>
             <source>Send</source>
@@ -3342,6 +3391,41 @@
         </message>
     </context>
     <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>กล่องปลอดภัย</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>เปิดกล่องปลอดภัยไม่ได้</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>กล่องปลอดภัยต้องใช้จอแสดงผล Wayland ของเดสก์ท็อป แต่ไม่พบ</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>ตั้งค่าตัวกรองการเรียกระบบของกล่องปลอดภัยไม่ได้</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>ตั้งค่ากล่องปลอดภัยไม่ได้</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't make the sealed space for it.</source>
+            <translation>Prism OS สร้างพื้นที่ปิดสำหรับรายการนี้ไม่ได้</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1 ปิดลงทันที</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>อาจต้องใช้สิ่งที่กล่องปลอดภัยกันไว้ เช่น อินเทอร์เน็ต</translation>
+        </message>
+    </context>
+    <context>
         <name>SafeBoxPlan</name>
         <message>
             <source>Only files can open in the safe box.</source>
@@ -3497,10 +3581,6 @@
             <translation>สร้างทางลัด</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>ทางลัดจะเปิดไฟล์ โฟลเดอร์ หรือหน้าเว็บจากที่นี่</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>ตำแหน่งที่ตั้ง</translation>
         </message>
@@ -3523,6 +3603,30 @@
         <message>
             <source>Create</source>
             <translation>สร้าง</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>ทางลัดจะเปิดไฟล์ โฟลเดอร์ แอป หรือหน้าเว็บจากที่นี่</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>เรียกดู…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>ไฟล์</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>โฟลเดอร์</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>เลือกไฟล์</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>เลือกโฟลเดอร์</translation>
         </message>
     </context>
     <context>

@@ -31,6 +31,8 @@ SQUASH_LEVEL=${PRISMOS_SQUASH_LEVEL:-6}
 # What the root filesystem is built from, apart from Prism OS's own packages.
 inc_base_stamp() {
     (
+        echo "package-channel=${PRISMOS_PACKAGES_CHANNEL:-stable}"
+        sha256sum "$SRC/tools/build-prism-sqlite.sh"
         cd "$SRC/build"
         find packages.list Dockerfile build.sh prism-dkms.sh run-hooks.sh hooks keys patches -type f -print0 \
             | sort -z | xargs -0 sha256sum
@@ -44,6 +46,8 @@ inc_build_packages() {
     builder=$(dpkg-query -W | sha256sum | cut -c1-16)
     for pkg in "$WORK"/pkgsrc/*/; do
         [ -e "$pkg/NOT-READY" ] && continue
+        # Already in the image as published (PRISMOS_PACKAGES_FROM).
+        [ -e "$pkg/PUBLISHED" ] && continue
         name=$(basename "$pkg")
         key=$( (cd "$pkg" && find . -type f -print0 | sort -z | xargs -0 sha256sum; echo "$builder") \
             | sha256sum | cut -c1-16)
@@ -89,7 +93,7 @@ inc_mount() {
     mount --bind /dev "$r/dev"
     mount --bind /dev/pts "$r/dev/pts"
     mount -t proc proc "$r/proc"
-    mount -t sysfs sysfs "$r/sys"
+    mount -t sysfs -o ro sysfs "$r/sys"
 }
 
 inc_umount() {

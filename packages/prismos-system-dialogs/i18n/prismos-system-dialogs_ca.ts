@@ -626,6 +626,25 @@
         </message>
     </context>
     <context>
+        <name>NetworkCard</name>
+        <message>
+            <source>You're connected to %1. Your answer decides what the other devices on it can see and reach.</source>
+            <translation>Estàs connectat a %1. La teva resposta decideix què hi poden veure i a què poden accedir els altres dispositius.</translation>
+        </message>
+        <message>
+            <source>Waiting for your password</source>
+            <translation>S'està esperant la contrasenya</translation>
+        </message>
+        <message>
+            <source>If you don't choose, it's treated as public. You can change this later in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Si no tries, es tracta com a pública. Ho pots canviar més tard a Configuració &gt; Privadesa i seguretat &gt; Tallafoc.</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>Ara no</translation>
+        </message>
+    </context>
+    <context>
         <name>NotRespondingCard</name>
         <message>
             <source>%1 isn't responding</source>
@@ -751,6 +770,241 @@
         </message>
     </context>
     <context>
+        <name>PolicyMessage</name>
+        <message>
+            <source>Backup needs to read Windows mode's disk to back it up.</source>
+            <translation>Còpia de seguretat ha de llegir el disc del mode Windows per fer-ne una còpia.</translation>
+        </message>
+        <message>
+            <source>Backup needs permission to make its folder on this drive.</source>
+            <translation>Còpia de seguretat necessita permís per crear la seva carpeta en aquesta unitat.</translation>
+        </message>
+        <message>
+            <source>Turn off the camera or microphone for every app?</source>
+            <translation>Vols desactivar la càmera o el micròfon per a totes les aplicacions?</translation>
+        </message>
+        <message>
+            <source>Stop the app using the camera?</source>
+            <translation>Vols impedir que l'aplicació utilitzi la càmera?</translation>
+        </message>
+        <message>
+            <source>Turn this back on for every app?</source>
+            <translation>Vols tornar-ho a activar per a totes les aplicacions?</translation>
+        </message>
+        <message>
+            <source>Allow the USB device Prism OS blocked? It will work until you unplug it.</source>
+            <translation>Vols permetre el dispositiu USB que Prism OS ha blocat? Funcionarà fins que el desconnectis.</translation>
+        </message>
+        <message>
+            <source>Cooler wants to change this PC's cooler</source>
+            <translation>Cooler vol canviar la refrigeració d'aquest PC</translation>
+        </message>
+        <message>
+            <source>Prism OS needs an administrator password to change how this computer checks for updates.</source>
+            <translation>Prism OS necessita una contrasenya d'administrador per canviar com aquest ordinador cerca actualitzacions.</translation>
+        </message>
+        <message>
+            <source>Connect this network drive as a folder?</source>
+            <translation>Vols connectar aquesta unitat de xarxa com a carpeta?</translation>
+        </message>
+        <message>
+            <source>Your phone will be able to approve administrator actions with your fingerprint.</source>
+            <translation>El teu telèfon podrà aprovar accions d'administrador amb la teva empremta digital.</translation>
+        </message>
+        <message>
+            <source>Your phone will no longer approve administrator actions.</source>
+            <translation>El teu telèfon ja no podrà aprovar accions d'administrador.</translation>
+        </message>
+        <message>
+            <source>Protect this PC wants to change how the disk opens</source>
+            <translation>Protegeix aquest PC vol canviar com es desbloca el disc</translation>
+        </message>
+        <message>
+            <source>Lock this PC down</source>
+            <translation>Bloqueja totalment aquest PC</translation>
+        </message>
+        <message>
+            <source>Let Prism OS open this Windows drive at every start-up, so Steam can play the games on it?</source>
+            <translation>Vols permetre que Prism OS obri aquesta unitat del Windows a cada inici perquè Steam pugui executar-ne els jocs?</translation>
+        </message>
+        <message>
+            <source>Change the restore points or how Prism OS starts?</source>
+            <translation>Vols canviar els punts de restauració o la manera com s'inicia Prism OS?</translation>
+        </message>
+        <message>
+            <source>Save a version of your files before putting one back?</source>
+            <translation>Vols desar una versió dels teus fitxers abans de recuperar-ne una?</translation>
+        </message>
+        <message>
+            <source>Change how Rewind keeps earlier versions of files on this PC?</source>
+            <translation>Vols canviar com Retrocés conserva les versions anteriors dels fitxers en aquest PC?</translation>
+        </message>
+        <message>
+            <source>Report a problem needs an administrator password to add the system log to your report.</source>
+            <translation>Informa d'un problema necessita una contrasenya d'administrador per afegir el registre del sistema a l'informe.</translation>
+        </message>
+        <message>
+            <source>Change how Prism OS installs updates?</source>
+            <translation>Vols canviar com Prism OS instal·la les actualitzacions?</translation>
+        </message>
+        <message>
+            <source>Change when Prism OS updates?</source>
+            <translation>Vols canviar quan s'actualitza Prism OS?</translation>
+        </message>
+        <message>
+            <source>Change where Prism OS sets the clock from?</source>
+            <translation>Vols canviar d'on obté l'hora Prism OS?</translation>
+        </message>
+        <message>
+            <source>Change how strongly Prism OS protects this computer?</source>
+            <translation>Vols canviar el nivell de protecció de Prism OS en aquest ordinador?</translation>
+        </message>
+        <message>
+            <source>Change what other computers can reach on this PC?</source>
+            <translation>Vols canviar a què poden accedir altres ordinadors en aquest PC?</translation>
+        </message>
+        <message>
+            <source>Turn the firewall off? Other computers will be able to reach any app on this PC that waits for connections.</source>
+            <translation>Vols desactivar el tallafoc? Altres ordinadors podran accedir a qualsevol aplicació d'aquest PC que esperi connexions.</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses hyper-threading?</source>
+            <translation>Vols canviar si aquest ordinador utilitza Hyper-Threading?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses Thunderbolt and USB4 devices?</source>
+            <translation>Vols canviar si aquest ordinador utilitza dispositius Thunderbolt i USB4?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer runs 32-bit apps such as Steam?</source>
+            <translation>Vols canviar si aquest ordinador executa aplicacions de 32 bits com ara Steam?</translation>
+        </message>
+        <message>
+            <source>Install or remove gamescope for Steam games?</source>
+            <translation>Vols instal·lar o suprimir gamescope per als jocs de Steam?</translation>
+        </message>
+        <message>
+            <source>Install or remove the performance overlay for Steam games?</source>
+            <translation>Vols instal·lar o suprimir la superposició de rendiment per als jocs de Steam?</translation>
+        </message>
+        <message>
+            <source>Change which driver your NVIDIA graphics card uses?</source>
+            <translation>Vols canviar quin controlador utilitza la teva targeta gràfica NVIDIA?</translation>
+        </message>
+        <message>
+            <source>Sign the drivers built on this PC so the firmware can trust them?</source>
+            <translation>Vols signar els controladors creats en aquest PC perquè el microprogramari hi pugui confiar?</translation>
+        </message>
+        <message>
+            <source>Turn on Steam and 32-bit apps or anti-cheat support for games?</source>
+            <translation>Vols activar Steam i les aplicacions de 32 bits o la compatibilitat amb antitrampes per als jocs?</translation>
+        </message>
+        <message>
+            <source>Install Steam from Valve and turn on the 32-bit apps it needs?</source>
+            <translation>Vols instal·lar Steam de Valve i activar les aplicacions de 32 bits que necessita?</translation>
+        </message>
+        <message>
+            <source>Download and install Broadcom's driver for your Wi-Fi?</source>
+            <translation>Vols baixar i instal·lar el controlador de Broadcom per a la Wi-Fi?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for your Xbox Wireless Adapter?</source>
+            <translation>Vols baixar i instal·lar el controlador del teu Xbox Wireless Adapter?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for this Mac's FaceTime HD camera?</source>
+            <translation>Vols baixar i instal·lar el controlador de la càmera FaceTime HD d'aquest Mac?</translation>
+        </message>
+        <message>
+            <source>Download and install the typing method for this keyboard?</source>
+            <translation>Vols baixar i instal·lar el mètode d'escriptura d'aquest teclat?</translation>
+        </message>
+        <message>
+            <source>Download and install this printer's driver?</source>
+            <translation>Vols baixar i instal·lar el controlador d'aquesta impressora?</translation>
+        </message>
+        <message>
+            <source>Change where a fingerprint can be used instead of the password?</source>
+            <translation>Vols canviar on es pot utilitzar l'empremta digital en lloc de la contrasenya?</translation>
+        </message>
+        <message>
+            <source>Let Prism OS write a new pairing key into the fingerprint reader?</source>
+            <translation>Vols permetre que Prism OS escrigui una clau d'aparellament nova al lector d'empremtes digitals?</translation>
+        </message>
+        <message>
+            <source>Add or remove a security key for signing in?</source>
+            <translation>Vols afegir o suprimir una clau de seguretat per iniciar la sessió?</translation>
+        </message>
+        <message>
+            <source>Change Prism OS's advanced protection?</source>
+            <translation>Vols canviar la protecció avançada de Prism OS?</translation>
+        </message>
+        <message>
+            <source>Change whether Prism OS blocks the internet when a VPN drops?</source>
+            <translation>Vols canviar si Prism OS bloca Internet quan cau una VPN?</translation>
+        </message>
+        <message>
+            <source>Change whether Wi-Fi uses a new private address every time it connects?</source>
+            <translation>Vols canviar si la Wi-Fi utilitza una adreça privada nova cada vegada que es connecta?</translation>
+        </message>
+        <message>
+            <source>Measure what Prism OS can clear to free up space?</source>
+            <translation>Vols mesurar què pot esborrar Prism OS per alliberar espai?</translation>
+        </message>
+        <message>
+            <source>Free up space by removing what Prism OS no longer needs?</source>
+            <translation>Vols alliberar espai suprimint el que Prism OS ja no necessita?</translation>
+        </message>
+        <message>
+            <source>Let Prism OS free up space by itself when the disk is nearly full?</source>
+            <translation>Vols permetre que Prism OS alliberi espai per si mateix quan el disc sigui gairebé ple?</translation>
+        </message>
+        <message>
+            <source>Free up space now that the disk is nearly full?</source>
+            <translation>Vols alliberar espai ara que el disc és gairebé ple?</translation>
+        </message>
+        <message>
+            <source>Change the languages Brave checks spelling in?</source>
+            <translation>Vols canviar els idiomes en què Brave revisa l'ortografia?</translation>
+        </message>
+        <message>
+            <source>Change who can use this computer?</source>
+            <translation>Vols canviar qui pot utilitzar aquest ordinador?</translation>
+        </message>
+        <message>
+            <source>Set up a new language on this computer?</source>
+            <translation>Vols configurar un idioma nou en aquest ordinador?</translation>
+        </message>
+        <message>
+            <source>Setup wants to create the first account on this computer.</source>
+            <translation>El programa d'instal·lació vol crear el primer compte en aquest ordinador.</translation>
+        </message>
+        <message>
+            <source>Setup wants to finish and sign in to the new account.</source>
+            <translation>El programa d'instal·lació vol acabar i iniciar la sessió al compte nou.</translation>
+        </message>
+        <message>
+            <source>Look for other systems on this PC?</source>
+            <translation>Vols cercar altres sistemes en aquest PC?</translation>
+        </message>
+        <message>
+            <source>Change what this PC starts?</source>
+            <translation>Vols canviar què inicia aquest PC?</translation>
+        </message>
+        <message>
+            <source>Opening Windows apps from here needs the administrator password.</source>
+            <translation>Per obrir aplicacions del Windows des d'aquí cal la contrasenya d'administrador.</translation>
+        </message>
+        <message>
+            <source>Let Windows use this USB device? It goes to Windows whenever Windows mode is running.</source>
+            <translation>Vols permetre que el Windows utilitzi aquest dispositiu USB? Passa al Windows sempre que el mode Windows està en marxa.</translation>
+        </message>
+        <message>
+            <source>Remove Windows mode? Windows and the programs in it are deleted.</source>
+            <translation>Vols suprimir el mode Windows? Se suprimiran el Windows i els programes que conté.</translation>
+        </message>
+    </context>
+    <context>
         <name>Prompts</name>
         <message>
             <source>Tonight at %1</source>
@@ -859,6 +1113,10 @@
         <message>
             <source>Not now</source>
             <translation>Ara no</translation>
+        </message>
+        <message>
+            <source>Your choice couldn't be saved. Try again in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>No s'ha pogut desar la teva elecció. Torna-ho a provar a Configuració &gt; Privadesa i seguretat &gt; Tallafoc.</translation>
         </message>
     </context>
     <context>

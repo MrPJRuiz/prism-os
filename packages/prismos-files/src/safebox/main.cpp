@@ -21,7 +21,9 @@
 #include <QDBusMessage>
 #include <QDir>
 #include <QFileInfo>
+#include <QLocale>
 #include <QStandardPaths>
+#include <QTranslator>
 #include <QUrl>
 
 #include <cerrno>
@@ -41,18 +43,23 @@
 
 namespace
 {
+QString say(const char *text)
+{
+    return QCoreApplication::translate("SafeBox", text);
+}
+
 void notify(const QString &title, const QString &body)
 {
     QDBusMessage message = QDBusMessage::createMethodCall(QStringLiteral("org.freedesktop.Notifications"), QStringLiteral("/org/freedesktop/Notifications"),
                                                           QStringLiteral("org.freedesktop.Notifications"), QStringLiteral("Notify"));
-    message << QStringLiteral("Safe box") << uint(0) << QStringLiteral("security-high") << title << body << QStringList() << QVariantMap() << int(-1);
+    message << say(QT_TRANSLATE_NOOP("SafeBox", "Safe box")) << uint(0) << QStringLiteral("security-high") << title << body << QStringList() << QVariantMap() << int(-1);
     QDBusConnection::sessionBus().call(message, QDBus::Block, 3000);
 }
 
 int fail(const QString &message)
 {
     std::fprintf(stderr, "%s\n", qPrintable(message));
-    notify(QStringLiteral("The safe box couldn't open"), message);
+    notify(say(QT_TRANSLATE_NOOP("SafeBox", "The safe box couldn't open")), message);
     return 3;
 }
 
@@ -159,6 +166,11 @@ int main(int argc, char *argv[])
         return reap(argv + 3);
     }
     QCoreApplication app(argc, argv);
+    // No QML here to load PrismOS.UI, which brings Files itself these.
+    QTranslator translator;
+    if (translator.load(QLocale(), QStringLiteral("prismos-files"), QStringLiteral("_"), QStringLiteral("/usr/share/prismos/translations"))) {
+        QCoreApplication::installTranslator(&translator);
+    }
     app.setApplicationName(QStringLiteral("prismos-safebox"));
     const QStringList arguments = app.arguments();
     if (arguments.size() != 2 || arguments.at(1).startsWith(QLatin1Char('-'))) {
@@ -178,7 +190,7 @@ int main(int argc, char *argv[])
         wayland = qEnvironmentVariable("XDG_RUNTIME_DIR", runtime) + QLatin1Char('/') + wayland;
     }
     if (!QFileInfo::exists(wayland)) {
-        return fail(QStringLiteral("The safe box needs the desktop's Wayland display, and it isn't there."));
+        return fail(say(QT_TRANSLATE_NOOP("SafeBox", "The safe box needs the desktop's Wayland display, and it isn't there.")));
     }
 
     // The file inside: a program is copied into the box, so it can be made
@@ -213,11 +225,11 @@ int main(int argc, char *argv[])
 
     const int seccomp = seccompFilter();
     if (seccomp < 0) {
-        return fail(QStringLiteral("The safe box's system call filter couldn't be set up."));
+        return fail(say(QT_TRANSLATE_NOOP("SafeBox", "The safe box's system call filter couldn't be set up.")));
     }
     int status[2];
     if (pipe2(status, O_CLOEXEC) != 0) {
-        return fail(QStringLiteral("The safe box couldn't be set up."));
+        return fail(say(QT_TRANSLATE_NOOP("SafeBox", "The safe box couldn't be set up.")));
     }
 
     QStringList args{
@@ -314,7 +326,7 @@ int main(int argc, char *argv[])
     const time_t started = time(nullptr);
     const pid_t child = fork();
     if (child < 0) {
-        return fail(QStringLiteral("The safe box couldn't be set up."));
+        return fail(say(QT_TRANSLATE_NOOP("SafeBox", "The safe box couldn't be set up.")));
     }
     if (child == 0) {
         // bwrap reads these by number, so they must survive exec.
@@ -348,13 +360,13 @@ int main(int argc, char *argv[])
     }
     const int code = WIFEXITED(wstatus) ? WEXITSTATUS(wstatus) : 128 + WTERMSIG(wstatus);
     if (!report.contains("child-pid")) {
-        return fail(QStringLiteral("Prism OS couldn't make the sealed space for it."));
+        return fail(say(QT_TRANSLATE_NOOP("SafeBox", "Prism OS couldn't make the sealed space for it.")));
     }
     // An app that closes at once with an error most likely needs something
     // the box keeps out, such as the network or its own sandbox.
     if (code != 0 && time(nullptr) - started < 4) {
-        notify(QStringLiteral("%1 closed straight away").arg(plan.appName),
-               QStringLiteral("It may need something the safe box keeps out, such as the internet."));
+        notify(say(QT_TRANSLATE_NOOP("SafeBox", "%1 closed straight away")).arg(plan.appName),
+               say(QT_TRANSLATE_NOOP("SafeBox", "It may need something the safe box keeps out, such as the internet.")));
     }
     return code;
 }

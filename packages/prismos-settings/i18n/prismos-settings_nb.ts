@@ -595,6 +595,18 @@
             <source>Shaking the mouse makes the pointer bigger for a moment</source>
             <translation>Når du rister musen, blir pekeren større et øyeblikk</translation>
         </message>
+        <message>
+            <source>Installed pointers</source>
+            <translation>Installerte pekere</translation>
+        </message>
+        <message>
+            <source>Other pointer sets on this PC</source>
+            <translation>Andre pekersett på denne PC-en</translation>
+        </message>
+        <message>
+            <source>Choose a pointer set</source>
+            <translation>Velg et pekersett</translation>
+        </message>
     </context>
     <context>
         <name>AccountsPage</name>
@@ -3117,6 +3129,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>Bilder (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>Lys modus</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>Mørk modus</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>Bruk et annet bakgrunnsbilde i mørk modus</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>Venter mens bakgrunnsbildet endres automatisk</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>Bakgrunnsbildet endres når temaet går fra lyst til mørkt og tilbake</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>På</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Av</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -3467,57 +3507,6 @@
         <message>
             <source>That is not a date and time Prism OS can set.</source>
             <translation>Det er ikke en dato og et klokkeslett Prism OS kan angi.</translation>
-        </message>
-    </context>
-    <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>Bruk denne fargen</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>Velg en farge</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Avbryt</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>Nyanse</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>Fargetone</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>Hex-kode</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>Rød</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>Grønn</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>Blå</translation>
         </message>
     </context>
     <context>
@@ -4523,6 +4512,22 @@
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
             <translation>Bruk bryteren Thunderbolt og USB4 i Bluetooth og enheter &gt; Thunderbolt.</translation>
         </message>
+        <message>
+            <source>Not used on this Mac</source>
+            <translation>Brukes ikke på denne Mac-en</translation>
+        </message>
+        <message>
+            <source>This Mac's screens are all connected to its other graphics card, so the Intel graphics has nothing to do and Linux leaves it off.</source>
+            <translation>Alle skjermene på denne Mac-en er koblet til det andre skjermkortet, så Intel-grafikken har ingenting å gjøre, og Linux lar den være av.</translation>
+        </message>
+        <message>
+            <source>Off in safe graphics</source>
+            <translation>Av i sikker grafikk</translation>
+        </message>
+        <message>
+            <source>Prism OS was started with safe graphics, which leaves graphics drivers off and draws the screen with a basic stand-in. Restart and start Prism OS normally to use this card's driver.</source>
+            <translation>Prism OS ble startet med sikker grafikk, som lar grafikkdriverne være av og tegner skjermen med en enkel erstatning. Start på nytt og start Prism OS som vanlig for å bruke driveren til dette kortet.</translation>
+        </message>
     </context>
     <context>
         <name>DevicesPage</name>
@@ -4910,6 +4915,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>Nøkkelen ble ikke godkjent.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>Fastvaren kunne ikke bes om å stole på nøkkelen. Prøv igjen etter en omstart.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>Den blå skjermen dukket ikke opp ved forrige omstart, så driveren er fortsatt av. Start på nytt en gang til, og følg med på skjermen fra starten.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>Ved forrige omstart gikk tiden ut for den blå skjermen, den ble lukket, eller den fikk ikke riktig kode, så driveren er fortsatt av. Den kommer tilbake ved neste omstart.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>Ett trinn til ved neste omstart</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Prism OS starts.</source>
+            <translation>Sikker oppstart er på, så denne PC-en må stole på nøkkelen driveren er signert med. Du godkjenner den én gang, på en blå skjerm før Prism OS starter.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>Hva du gjør på den blå skjermen</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>Når den blå skjermen vises, %1. Den venter 10 sekunder og fortsetter så uten deg.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>trykk på en hvilken som helst tast</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>Velg %1, så %2, så %3.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>Skriv inn koden din, %1, og trykk på Enter. Ingenting vises mens du skriver.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Prism OS then starts as usual.</source>
+            <translation>Velg %1. Prism OS starter så som vanlig.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>Bruk piltastene og Enter. Musen virker ikke der. Ta et bilde av denne siden først.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>Ikke trykk på Enter mens %1 er uthevet, for det hopper over dette trinnet. Skriv koden uten mellomrommet, med små bokstaver og med Caps Lock av.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>Hvis det fortsetter å mislykkes, kan du klare deg uten driveren eller slå av Sikker oppstart i PC-ens fastvareinnstillinger. Da virker driveren uten nøkkelen, men PC-en kontrollerer ikke lenger programvaren den starter fra.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5020,18 +5088,6 @@
         <message>
             <source>Try again</source>
             <translation>Prøv igjen</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Ett trinn til ved neste omstart</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Sikker oppstart er på, så Mac-en må stole på nøkkelen som signerte driveren til kameraet. Når den starter på nytt, vises en blå skjerm før Prism OS. Trykk på en tast for å fortsette, velg deretter Enroll MOK, Continue og Yes, skriv denne koden og trykk Enter, og velg deretter Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Ingenting vises på skjermen mens du skriver den. Hvis den blå skjermen går forbi, forblir kameraet av til nøkkelen er registrert. Fjern driveren og hent den på nytt herfra for å få en ny kode.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -5320,6 +5376,14 @@
         <message>
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>Sveip noen ganger til, litt til venstre eller høyre for midten hver gang, så det fungerer uansett hvordan du sveiper.</translation>
+        </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>Denne leseren trenger en ny paringsnøkkel</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>Når du konfigurerer en finger, skrives en ny paringsnøkkel til fingeravtrykkleseren. Hvis du også bruker Windows Hello på denne PC-en, kan den be om PIN-koden din én gang.</translation>
         </message>
     </context>
     <context>
@@ -5638,10 +5702,6 @@
             <translation>Av mens du er på et offentlig nettverk</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Av til du velger Privat for dette nettverket</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>ruteren din</translation>
         </message>
@@ -5778,28 +5838,12 @@
             <translation>Ikke tilkoblet</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Velg Privat eller Offentlig for hvert nettverk når du kobler til det.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Et offentlig nettverk. Alt nedenfor er slått av til du forlater det.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>Er dette et nettverk du stoler på? Velg Privat for å slippe inn det du slår på nedenfor, eller Offentlig for å holde alt ute.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Et nettverk du stoler på. På et offentlig nettverk er alt nedenfor slått av til du forlater det.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Privat</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Offentlig</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5880,6 +5924,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Se hva som ble blokkert</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Av til du velger Hjem eller Jobb for dette nettverket</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Velg Hjem, Jobb eller Offentlig for hvert nettverk når du kobler til det.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Ingen har valgt ennå, så det behandles som offentlig.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Ingen har valgt ennå. Bare nettverksoppdagelse virker til du gjør det.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Et jobbnettverk. Bryterne nedenfor gjelder bare for jobbnettverk, og hjemmenettverk har sine egne.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Koblede enheter</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>La de koblede telefonene og PC-ene dine nå denne på jobbnettverk.</translation>
         </message>
     </context>
     <context>
@@ -7202,10 +7274,6 @@
             <translation>Gå tilbake til den åpne driveren</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Ett trinn til ved neste omstart</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Start på nytt for å fullføre</translation>
         </message>
@@ -7318,20 +7386,16 @@
             <translation>NVIDIAs drivere, rett fra NVIDIA. Velg versjon nedenfor: bare de som støtter dette kortet, er med. Oppdateringer innenfor den kommer med Prism OS sine.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Prism OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Prism OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
-            <translation type="unfinished" />
+            <translation>NVIDIAs egen versjon kunne ikke installeres på denne PC-en, så denne er her i stedet. Raskere i spill og 3D enn den åpne driveren. Versjon 550 slik Debian leverer den. Den har flere feil enn NVIDIAs egen versjon, særlig med VSync: med VSync av kan spill flimre og rive, og spill som kjører via Xwayland, som Minecraft Java Edition, kan krasje i fullskjerm. Hvis du slår på VSync i spillets innstillinger, unngår du det meste.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
-            <translation type="unfinished" />
+            <translation>%1 Debians versjon av NVIDIAs driver er nedenfor, så du kan prøve den i stedet.</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>Prism OS startet med den åpne driveren, slik at skjermen fortsetter å virke. Velg en annen versjon ovenfor, eller gå tilbake til den åpne driveren. Det som skjedde, står i /var/log/prismos/graphics-driver.log.</translation>
         </message>
     </context>
     <context>
@@ -9063,7 +9127,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>%1 ble satt til Privat</translation>
+            <translation>%1 ble satt til Hjem</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9268,6 +9332,22 @@
         <message>
             <source>Technical detail</source>
             <translation>Tekniske detaljer</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Koblede enheter</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 ble satt til Jobb</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>%1 ble slått på for jobbnettverk</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>%1 ble slått av for jobbnettverk</translation>
         </message>
     </context>
     <context>
@@ -11679,6 +11759,14 @@
             <source>For example 192.168.1.1</source>
             <translation>For eksempel 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>Bruk en ny privat adresse hver gang jeg kobler til</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>For alle Wi-Fi-nettverk. Noen hjemmerutere går tom for adresser når dette er på.</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11785,6 +11873,10 @@
         <message>
             <source>VPN, proxy, IP addresses and saved networks</source>
             <translation>VPN, proxy, IP-adresser og lagrede nettverk</translation>
+        </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Tilkoblet, ingen Internett-tilgang</translation>
         </message>
     </context>
     <context>
@@ -11920,6 +12012,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>Slå den på med bryteren når du vil bruke den.</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>Valget av privat adresse ble ikke endret</translation>
         </message>
     </context>
     <context>
@@ -15133,6 +15229,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>Dokumenter som venter på den, avbrytes. Du kan legge til skriveren igjen når som helst.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>Lagrer i %1</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>Hvor PDF-filene dine lagres</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>Åpne mappe</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>Mappen finnes ikke ennå</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>Den opprettes første gang du skriver ut til denne skriveren.</translation>
         </message>
     </context>
     <context>
@@ -18387,6 +18503,241 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>Drivere installert</translation>
+        </message>
+        <message>
+            <source>Prism OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>Prism OS installerte drivere for maskinvare i denne PC-en. Start på nytt for å ta dem i bruk.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>Start på nytt for å få lyd</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Prism OS switched it to another one, which works after a restart.</source>
+            <translation>Lydbrikken i denne PC-en startet ikke med den vanlige driveren. Prism OS byttet til en annen, som fungerer etter omstart.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>Start på nytt for å reparere grafikken</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Prism OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>Grafikkortet startet ikke som det skulle, så skjermbildet tegnes av prosessoren, og videoer og nettsteder blir trege. Prism OS endret en innstilling som ikke passer for denne PC-en. Start på nytt for å bruke kortet.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>Grafikkortet ditt virker ikke</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Prism OS kunne ikke starte grafikkortet i denne PC-en, så skjermbildet tegnes av prosessoren. Videoer, spill og enkelte nettsteder blir tregere enn de burde være.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>Hent NVIDIAs driver</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>NVIDIA-grafikken din bruker den enkle driveren. NVIDIAs driver er raskere og fungerer med flere apper og spill.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>Bytt til NVIDIAs egen driver</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>Debians NVIDIA-driver på denne PC-en fungerer fortsatt, men NVIDIAs egen versjon er nyere og har færre feil i spill, spesielt med VSync. Bytt i Innstillinger når det passer deg.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>Wi-Fi trenger en driver</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>Broadcom Wi-Fi på denne PC-en trenger Broadcoms driver. Koble til med kabel eller internettdeling fra telefonen, og konfigurer det deretter i Innstillinger.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Xbox Wireless Adapter trenger en driver</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>Kontrollere kan ikke koble til Xbox Wireless Adapter før driveren er installert. Konfigurer den i Innstillinger.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>Kameraet trenger en driver</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>FaceTime HD-kameraet på denne Mac-en trenger en driver og Apples programvare. Konfigurer det i Innstillinger.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Konfigurer</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>Papirkurv</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>gamle gjenopprettingspunkter</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>oppdateringsfiler</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>appbuffere</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>rester fra fjernede apper</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>ubrukt plass i Windows-modus</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>store filer i Nedlastinger</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>Plass ble frigjort automatisk</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Prism OS cleared %1: %2.</source>
+            <translation>Disken var nesten full, så Prism OS frigjorde %1: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>Åpne Innstillinger</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>NVIDIAs driver ble fjernet</translation>
+        </message>
+        <message>
+            <source>Prism OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/prismos/graphics-driver.</source>
+            <translation>Prism OS satte tilbake den åpne driveren slik at skjermen fortsetter å virke, og startet deretter på nytt. Du kan prøve NVIDIAs driver igjen eller velge en annen versjon i Innstillinger &gt; Grafikkdriver. Hva PC-en holdt på med, er lagret i /var/log/prismos/graphics-driver.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>NVIDIAs driver startet ikke</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>Prism OS startet med den åpne driveren slik at skjermen fortsetter å virke. Du kan installere NVIDIAs driver igjen i Innstillinger &gt; Grafikkdriver. Hva som skjedde, står i /var/log/prismos/graphics-driver.log.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>Start på nytt én gang til for 32-biters apper</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Prism OS has updated it now. Restart once more and they will work.</source>
+            <translation>Steam og 32-biters apper ble slått på, men oppstartsmenyen ble aldri oppdatert, så de forble av. Prism OS har oppdatert den nå. Start på nytt én gang til, så fungerer de.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>32-biters apper kunne ikke slås på</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Prism OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/prismos/32bit.log.</source>
+            <translation>Steam og 32-biters apper er slått på, men Prism OS kunne ikke oppdatere oppstartsmenyen, så de er fortsatt av, og det hjelper ikke å starte på nytt. Hva som gikk galt, står i /var/log/prismos/32bit.log.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>Spar minne er på</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Prism OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>Denne PC-en har 4 GB minne eller mindre, så Prism OS komprimerer minne som ikke har vært brukt på en stund. Du kan slå det av i Innstillinger &gt; Strøm.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>Spar minne er av</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>Denne PC-en har nok minne til at apper åpnes så raskt som mulig. Du kan slå på Spar minne i Innstillinger &gt; Strøm når som helst.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Slå på</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>Behold som det er</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>Vil du bruke mindre minne?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Prism OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>Spar minne komprimerer minne som ikke har vært brukt på en stund, slik at Prism OS bruker mindre. Apper kan åpnes litt tregere etter at PC-en har vært inaktiv. Du kan endre dette når som helst i Innstillinger &gt; Strøm.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>NVIDIAs driver</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>Wi-Fi-driveren</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Driveren for Xbox Wireless Adapter</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>Kameradriveren</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>Start på nytt, og trykk på pil ned så snart en blå skjerm vises (den venter bare i 10 sekunder). Velg Enroll MOK, ikke Continue boot, deretter Continue og så Yes. Skriv inn koden %1 med små bokstaver og trykk på Enter (ingenting vises mens du skriver), og velg deretter Reboot. Du finner et bilde av det i Innstillinger.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>%1 kan ikke starte når sikker oppstart er på</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>Fastvaren i denne PC-en godtok ikke forespørselen om å stole på nøkkelen til driveren, så det kommer ingen blå skjerm der du kan godkjenne den. I Innstillinger ser du hva du kan gjøre.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>Den blå skjermen ble ikke vist</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 er av fordi nøkkelen fortsatt ikke er godkjent, og denne PC-en startet uten å spørre deg.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>Nøkkelen til driveren ble ikke godkjent</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 er av fordi tiden gikk ut for den blå skjermen, den ble lukket, eller den fikk ikke riktig kode. Skjermen kommer tilbake ved neste omstart.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1 trenger ett trinn til</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>Sikker oppstart er på, så denne PC-en må stole på nøkkelen driveren er signert med.</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchingFilesPage</name>
         <message>
             <source>The index was not rebuilt.</source>
@@ -20153,6 +20504,18 @@
         <message>
             <source>Off. Games run at the processor's usual speed.</source>
             <translation>Av. Spill kjører med prosessorens vanlige hastighet.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows-modus</translation>
+        </message>
+        <message>
+            <source>Shut down Windows mode when a game starts</source>
+            <translation>Slå av Windows-modus når et spill starter</translation>
+        </message>
+        <message>
+            <source>Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.</source>
+            <translation>Bare når ingen Windows-apper er åpne, slik at spillet får minnet Windows brukte. Med en Windows-app åpen fortsetter Windows-modus å kjøre.</translation>
         </message>
     </context>
     <context>
@@ -22581,7 +22944,7 @@
         </message>
         <message>
             <source>Some updates were kept back</source>
-            <translation type="unfinished" />
+            <translation>Noen oppdateringer ble holdt tilbake</translation>
         </message>
     </context>
     <context>
@@ -22744,11 +23107,11 @@
         </message>
         <message>
             <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Å installere dem ville fjerne programvare som er installert på denne PC-en. En oppdatering tar aldri bort det du har installert, så de venter til de kan installeres uten å fjerne det.</translation>
         </message>
         <message>
             <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Å installere dem ville fjerne %1. En oppdatering tar aldri bort en app du har installert, så de venter til de kan installeres uten å fjerne den.</translation>
         </message>
     </context>
     <context>
@@ -22929,18 +23292,6 @@
         <message>
             <source>Get driver</source>
             <translation>Hent driver</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Ett trinn til ved neste omstart</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Sikker oppstart er på, så PC-en må stole på nøkkelen som signerte Wi-Fi-driveren. Når den starter på nytt, vises en blå skjerm før Prism OS. Trykk på en tast for å fortsette, velg deretter Enroll MOK, Continue og Yes, skriv denne koden og trykk Enter, og velg deretter Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>Ingenting vises på skjermen mens du skriver den. Hvis den blå skjermen går forbi, forblir Wi-Fi av til nøkkelen er registrert. Hent driveren på nytt herfra for å få en ny kode.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -24298,6 +24649,22 @@
             <source>%1, activated</source>
             <translation>%1, aktivert</translation>
         </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>Ramme rundt Windows-apper</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Prism OS</source>
+            <translation>En farget kant rundt hver Windows-app, så du kan skille den fra den samme appen i Prism OS</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>Dette krever grafikkakselerasjon, som denne datamaskinen ikke bruker</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>Rammefarge</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>
@@ -24401,18 +24768,6 @@
         <message>
             <source>Get driver</source>
             <translation>Hent driver</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Ett trinn til ved neste omstart</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Sikker oppstart er på, så PC-en må stole på nøkkelen som signerte driveren til adapteren. Når den starter på nytt, vises en blå skjerm før Prism OS. Trykk på en tast for å fortsette, velg deretter Enroll MOK, Continue og Yes, skriv denne koden og trykk Enter, og velg deretter Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Ingenting vises på skjermen mens du skriver den. Hvis den blå skjermen går forbi, forblir adapteren av til nøkkelen er registrert. Fjern driveren og hent den på nytt herfra for å få en ny kode.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

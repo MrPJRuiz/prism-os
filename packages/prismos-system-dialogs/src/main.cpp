@@ -1,6 +1,8 @@
 #include "agent.h"
 #include "devices.h"
 #include "installs.h"
+#include "networknotice.h"
+#include "networkquestion.h"
 #include "prompts.h"
 #include "security.h"
 #include "session.h"
@@ -8,6 +10,7 @@
 
 #include <QCommandLineParser>
 #include <QDBusConnection>
+#include <QDBusConnectionInterface>
 #include <QFileInfo>
 #include <QGuiApplication>
 #include <QIcon>
@@ -17,6 +20,7 @@
 #include <QPointer>
 #include <QTimer>
 #include <QQuickStyle>
+#include <QStandardPaths>
 #include <QTextStream>
 #include <QUrl>
 
@@ -313,6 +317,45 @@ int main(int argc, char *argv[])
         agent->start();
         prompts->watch();
         devices->watch();
+        // Late enough for the desktop to be there to show it.
+        QTimer::singleShot(8000, &app, [&engine, &app] {
+            QQmlComponent component(&engine);
+            component.setData("import PrismOS.UI\nNetworkAddress {}", QUrl());
+            if (QObject *address = component.create()) {
+                address->setParent(&app);
+                new NetworkNotice(address, &app);
+            } else {
+                qWarning("prismos-dialogs: no word on networks without an address: %s", qPrintable(component.errorString()));
+            }
+        });
+        if (!NetworkQuestion::liveSession()) {
+            const NetworkQuestion::Hooks hooks{
+                [prompts](qint64 waited) {
+                    // Keep awake in quick settings looks the same as a film
+                    // that never ends, so half an hour is the most either
+                    // puts it off. The card sits below full screen windows
+                    // and never takes the keyboard, so it can't interrupt
+                    // one even then.
+                    constexpr qint64 longEnough = 30 * 60 * 1000;
+                    const auto *names = QDBusConnection::sessionBus().interface();
+                    return prompts->showing().isEmpty() && !names->isServiceRegistered(QStringLiteral("org.prismos.Welcome")).value()
+                        && !NetworkQuestion::signInPage() && !prompts->away()
+                        && (waited > longEnough || !prompts->watching());
+                },
+                [prompts](const QString &uuid, const QString &name) { prompts->askNetwork(uuid, name); },
+                [prompts] { prompts->cancelNetwork(); },
+            };
+            auto *question = new NetworkQuestion(
+                QStringLiteral("/run/prismos/firewall-state.json"),
+                QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation) + QStringLiteral("/prismos-networks-asked-") + SessionInfo::id(), hooks, &app);
+            QObject::connect(prompts, &Prompts::networkSettled, question, &NetworkQuestion::settled);
+            QObject::connect(prompts, &Prompts::showingChanged, question, [prompts, question] {
+                if (prompts->showing() != QLatin1String("network")) {
+                    question->dropped();
+                }
+            });
+            question->start();
+        }
         return app.exec();
     }
 

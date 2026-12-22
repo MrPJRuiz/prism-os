@@ -2,6 +2,100 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="da">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>Starter sikkert</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Angiv din diskadgangskode</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>Den adgangskode virkede ikke. Prøv igen.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Angiv din PIN-kode for at starte</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>Den PIN-kode virkede ikke. Prøv igen.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Angiv PIN-koden til din sikkerhedsnøgle</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Tryk på din sikkerhedsnøgle</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Angiv din adgangskode til nødlås</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>Dine filer er krypteret, indtil den er angivet</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock er slået til</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>Brug denne farve</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>Vælg en farve</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Annuller</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>Nuance</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>Farvetone</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>Hex-kode</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Rød</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Grøn</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Blå</translation>
+        </message>
+    </context>
+    <context>
         <name>ComboBox</name>
         <message>
             <source>%1, %2</source>
@@ -41,6 +135,60 @@
         <message>
             <source>Scrolling strip</source>
             <translation>Rullende strimmel</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>Dette netværk giver ikke din pc en IP-adresse</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>Routeren er måske løbet tør for adresser. Genstart routeren, eller prøv igen.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>Intet indlæses, før den får en. Genstart routeren, eller prøv igen.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>Prøver igen</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Prøv igen</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>Er det dit hjemmenetværk, dit arbejdsnetværk eller et offentligt netværk?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Hjemme</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Du har tillid til enhederne her. Find printere og skærme, del filer og tilknyt din telefon.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Arbejde</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Find og brug printere og delte mapper. Denne pc deler intet af sit eget, medmindre du slår det til.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Offentligt</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Caféer, hoteller og alle andre steder. Denne pc forbliver skjult og leder ikke efter andre enheder.</translation>
         </message>
     </context>
     <context>
@@ -186,6 +334,17 @@
         <message>
             <source>Selection</source>
             <translation>Markering</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>Dette netværk behandles som offentligt.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Skift</translation>
         </message>
     </context>
     <context>

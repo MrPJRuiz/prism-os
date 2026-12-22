@@ -44,10 +44,9 @@ Depends:
 # be without its default format. apt then updates all of them together.
 Breaks: prismos-write (<< 0.1.6~), prismos-tables (<< 0.1.6~)
 Description: Prism OS Write, Tables and Slides, the parts all three share
- Documents, spreadsheets and presentations for Prism OS. Write, Tables and
- Slides are LibreOffice Writer, Calc and Impress with Prism OS start screens,
- ribbons and defaults: Word, Excel and PowerPoint files open with them and
- save back as .docx, .xlsx and .pptx unless asked otherwise. This package
+ Documents, spreadsheets and presentations for Prism OS, the Prism OS Office
+ apps. Word, Excel and PowerPoint files open with them and save back as
+ .docx, .xlsx and .pptx unless asked otherwise. This package
  holds what they share; prismos-write, prismos-tables and prismos-slides are
  the apps, so each can be removed on its own.
 
@@ -60,8 +59,8 @@ Depends:
 Breaks: prismos-office (<< 0.1.4~)
 Replaces: prismos-office (<< 0.1.4~)
 Description: Prism OS Write
- Documents for Prism OS: LibreOffice Writer with the Prism OS start screen,
- ribbon and defaults. Word files open with it and save back as .docx.
+ Documents for Prism OS, part of Prism OS Office. Word files open with it
+ and save back as .docx.
 
 Package: prismos-tables
 Architecture: all
@@ -72,8 +71,8 @@ Depends:
 Breaks: prismos-office (<< 0.1.4~)
 Replaces: prismos-office (<< 0.1.4~)
 Description: Prism OS Tables
- Spreadsheets for Prism OS: LibreOffice Calc with the Prism OS start screen,
- ribbon and defaults. Excel files open with it and save back as .xlsx.
+ Spreadsheets for Prism OS, part of Prism OS Office. Excel files open with
+ it and save back as .xlsx.
 
 Package: prismos-slides
 Architecture: all
@@ -82,6 +81,5 @@ Depends:
  prismos-office (>= 0.1.6),
  libreoffice-impress,
 Description: Prism OS Slides
- Presentations for Prism OS: LibreOffice Impress with the Prism OS start
- screen, ribbon and defaults. PowerPoint files open with it and save back
- as .pptx.
+ Presentations for Prism OS, part of Prism OS Office. PowerPoint files open
+ with it and save back as .pptx.

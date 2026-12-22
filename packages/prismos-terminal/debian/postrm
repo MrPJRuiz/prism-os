@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = "purge" ]; then
+    rm -f /var/lib/prismos-terminal/homebrew-accounts
+    rmdir /var/lib/prismos-terminal 2>/dev/null || true
+fi
+
+#DEBHELPER#

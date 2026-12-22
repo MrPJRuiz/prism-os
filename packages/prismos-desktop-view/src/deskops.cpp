@@ -1,4 +1,5 @@
 #include "deskops.h"
+#include "dropmenu.h"
 #include "regionlocale.h"
 #include "desktopexec.h"
 #include "weblinks.h"
@@ -397,8 +398,8 @@ DeskOps::DeskOps(QObject *parent)
             m_binCount = n;
             Q_EMIT binCountChanged();
             // An emptied bin has nothing left to put back.
-            if (n == 0 && m_undoKind == QLatin1String("delete")) {
-                clearUndo();
+            if (n == 0 && m_undo.removeIf([](const UndoStep &step) { return step.kind == QLatin1String("delete"); }) > 0) {
+                Q_EMIT undoChanged();
             }
         }
     };
@@ -528,7 +529,8 @@ void DeskOps::watchJob(KJob *job, const QString &verb)
 
 void DeskOps::open(const QList<QUrl> &urls)
 {
-    for (const QUrl &url : urls) {
+    for (const QUrl &given : urls) {
+        const QUrl url = Shortcuts::follow(given);
         // prismos: addresses (This computer) are pages inside Files, not
         // places KIO can reach, so they go straight to Files.
         if (url.scheme() == QLatin1String("prismos")) {
@@ -854,7 +856,7 @@ void DeskOps::editEdgeWidgets()
 bool DeskOps::canPaste() const
 {
     const QMimeData *data = QGuiApplication::clipboard()->mimeData();
-    return data && data->hasUrls();
+    return data && (data->hasUrls() || hasWebLink());
 }
 
 void DeskOps::updateCut()
@@ -866,6 +868,7 @@ void DeskOps::updateCut()
         cut = QSet<QUrl>(urls.cbegin(), urls.cend());
     }
     m_cut = cut;
+    m_webLink.reset();
     Q_EMIT clipboardChanged();
 }
 
@@ -902,6 +905,9 @@ void DeskOps::copyPaths(const QList<QUrl> &urls)
 
 void DeskOps::paste(const QUrl &folder)
 {
+    if (pasteWeb(folder)) {
+        return;
+    }
     const QMimeData *data = QGuiApplication::clipboard()->mimeData();
     if (!data || !data->hasUrls()) {
         return;
@@ -954,12 +960,10 @@ void DeskOps::drop(const QList<QUrl> &urls, const QUrl &folder, int action)
         }
         // Dropping a folder onto itself, or an item where it already is,
         // does nothing.
-        if (url == folder || KIO::upUrl(url).adjusted(QUrl::StripTrailingSlash) == folder.adjusted(QUrl::StripTrailingSlash)) {
-            if (action == Qt::MoveAction) {
-                continue;
-            }
+        if (action == Qt::MoveAction && KIO::upUrl(url).adjusted(QUrl::StripTrailingSlash) == folder.adjusted(QUrl::StripTrailingSlash)) {
+            continue;
         }
-        if (url.isParentOf(folder)) {
+        if (url.matches(folder, QUrl::StripTrailingSlash) || url.isParentOf(folder)) {
             continue;
         }
         moving.append(url);
@@ -967,6 +971,11 @@ void DeskOps::drop(const QList<QUrl> &urls, const QUrl &folder, int action)
     if (!moving.isEmpty()) {
         transfer(moving, folder, action == Qt::MoveAction);
     }
+}
+
+QVariantMap DeskOps::dropChoices(const QList<QUrl> &urls, const QUrl &folder) const
+{
+    return DropMenu::choices(urls, folder, dropAction(urls, folder, 0) == Qt::MoveAction);
 }
 
 void DeskOps::transfer(const QList<QUrl> &urls, const QUrl &folder, bool move)
@@ -997,7 +1006,7 @@ void DeskOps::transfer(const QList<QUrl> &urls, const QUrl &folder, bool move)
     });
     connect(job, &KJob::result, this, [this, made, moved, move, folder] {
         if (move && !moved->isEmpty()) {
-            setUndo(QStringLiteral("move"), *moved);
+            remember(QStringLiteral("move"), *moved);
         } else if (!made->isEmpty()) {
             clearUndo();
         }
@@ -1016,6 +1025,11 @@ void DeskOps::transfer(const QList<QUrl> &urls, const QUrl &folder, bool move)
 
 void DeskOps::trash(const QList<QUrl> &urls)
 {
+    bin(urls, true);
+}
+
+void DeskOps::bin(const QList<QUrl> &urls, bool undoable)
+{
     if (urls.isEmpty()) {
         return;
     }
@@ -1027,6 +1041,9 @@ void DeskOps::trash(const QList<QUrl> &urls)
     if (!local.isEmpty()) {
         auto job = KIO::trash(local);
         job->setUiDelegate(delegate());
+        if (!undoable) {
+            watchUndo(job);
+        }
         if (auto tracker = KIO::getJobTracker()) {
             tracker->registerJob(job);
         }
@@ -1039,9 +1056,9 @@ void DeskOps::trash(const QList<QUrl> &urls)
                 binned->append(std::make_pair(QUrl(now), from));
             }
         });
-        connect(job, &KJob::result, this, [this, job, local, binned] {
-            if (!binned->isEmpty()) {
-                setUndo(QStringLiteral("delete"), *binned);
+        connect(job, &KJob::result, this, [this, job, local, binned, undoable] {
+            if (undoable && !binned->isEmpty()) {
+                remember(QStringLiteral("delete"), *binned);
             }
             if (!job->error() || job->error() == KIO::ERR_USER_CANCELED) {
                 return;
@@ -1124,7 +1141,7 @@ void DeskOps::rename(const QUrl &url, const QString &fileName, bool isDir, const
         desktop.desktopGroup().writeEntry("Name", name);
         desktop.sync();
         if (!before.isEmpty()) {
-            setUndo(QStringLiteral("rename"), {std::make_pair(url, url)}, before);
+            remember(QStringLiteral("rename"), {std::make_pair(url, url)}, before);
         } else {
             clearUndo();
         }
@@ -1152,47 +1169,92 @@ void DeskOps::rename(const QUrl &url, const QString &fileName, bool isDir, const
     job->setUiDelegate(delegate());
     connect(job, &KJob::result, this, [this, job, folder, target, url] {
         if (!job->error()) {
-            setUndo(QStringLiteral("rename"), {std::make_pair(target, url)});
+            remember(QStringLiteral("rename"), {std::make_pair(target, url)});
             Q_EMIT created(folder, {target}, false);
         }
     });
     watchJob(job, QCoreApplication::translate("DeskOps", "rename this"));
 }
 
-void DeskOps::setUndo(const QString &kind, const QList<std::pair<QUrl, QUrl>> &steps, const QString &name)
+void DeskOps::remember(const QString &kind, const QList<std::pair<QUrl, QUrl>> &items, const QString &name)
 {
-    m_undoKind = kind;
-    m_undoSteps = steps;
-    m_undoName = name;
+    m_undo.append(UndoStep{kind, items, name});
+    // Further back than anyone retraces their steps.
+    while (m_undo.size() > 20) {
+        m_undo.removeFirst();
+    }
     Q_EMIT undoChanged();
+}
+
+void DeskOps::rememberNew(const QString &kind, const QList<QUrl> &urls)
+{
+    QList<std::pair<QUrl, QUrl>> items;
+    for (const QUrl &url : urls) {
+        items.append(std::make_pair(url, QUrl()));
+    }
+    remember(kind, items);
 }
 
 void DeskOps::clearUndo()
 {
-    if (!m_undoKind.isEmpty()) {
-        setUndo(QString(), {});
+    if (!m_undo.isEmpty()) {
+        m_undo.clear();
+        Q_EMIT undoChanged();
     }
+}
+
+void DeskOps::watchUndo(KJob *job)
+{
+    ++m_undoing;
+    connect(job, &KJob::result, this, [this, job] {
+        --m_undoing;
+        if (job->error()) {
+            clearUndo();
+        }
+        if (m_undoing == 0 && m_undoAgain) {
+            m_undoAgain = false;
+            undo();
+        }
+    });
 }
 
 void DeskOps::undo()
 {
-    if (m_undoKind.isEmpty()) {
+    if (m_undoing > 0) {
+        m_undoAgain = true;
         return;
     }
-    const QString kind = m_undoKind;
-    const QList<std::pair<QUrl, QUrl>> steps = m_undoSteps;
-    const QString name = m_undoName;
-    clearUndo();
+    if (m_undo.isEmpty()) {
+        return;
+    }
+    const UndoStep step = m_undo.takeLast();
+    const QString kind = step.kind;
+    const QList<std::pair<QUrl, QUrl>> steps = step.items;
+    const QString name = step.name;
+    Q_EMIT undoChanged();
 
+    if (kind == QLatin1String("folder") || kind == QLatin1String("file") || kind == QLatin1String("shortcut")) {
+        QList<QUrl> made;
+        for (const auto &item : steps) {
+            // One moved or deleted since has nothing left to take back.
+            const QFileInfo info(item.first.toLocalFile());
+            if (item.first.isLocalFile() && (info.exists() || info.isSymLink())) {
+                made.append(item.first);
+            }
+        }
+        bin(made, false);
+        return;
+    }
     if (kind == QLatin1String("delete")) {
         QList<QUrl> binned;
         QList<QUrl> back;
-        for (const auto &step : steps) {
-            binned.append(step.first);
-            back.append(step.second);
+        for (const auto &item : steps) {
+            binned.append(item.first);
+            back.append(item.second);
         }
         auto job = KIO::restoreFromTrash(binned);
         job->setUiDelegate(delegate());
+        watchUndo(job);
         connect(job, &KJob::result, this, [this, job, back] {
             if (!job->error()) {
                 Q_EMIT created(KIO::upUrl(back.constFirst()), back, false);
@@ -1213,10 +1275,11 @@ void DeskOps::undo()
         Q_EMIT created(KIO::upUrl(url), {url}, false);
         return;
     }
-    for (const auto &step : steps) {
-        const QUrl was = step.second;
-        auto job = KIO::moveAs(step.first, was, KIO::HideProgressInfo);
+    for (const auto &item : steps) {
+        const QUrl was = item.second;
+        auto job = KIO::moveAs(item.first, was, KIO::HideProgressInfo);
         job->setUiDelegate(delegate());
+        watchUndo(job);
         connect(job, &KJob::result, this, [this, job, was] {
             if (!job->error()) {
                 Q_EMIT created(KIO::upUrl(was), {was}, false);
@@ -1245,7 +1308,7 @@ void DeskOps::newFolder(const QUrl &folder)
     auto job = KIO::mkdir(url);
     connect(job, &KJob::result, this, [this, job, folder, url] {
         if (!job->error()) {
-            clearUndo();
+            rememberNew(QStringLiteral("folder"), {url});
             Q_EMIT created(folder, {url}, true);
         }
     });

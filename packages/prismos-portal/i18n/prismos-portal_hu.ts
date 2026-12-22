@@ -569,4 +569,11 @@
             <translation>Ez a számítógép</translation>
         </message>
     </context>
+    <context>
+        <name>Thumbnails</name>
+        <message>
+            <source>No preview</source>
+            <translation>Nincs előnézet</translation>
+        </message>
+    </context>
 </TS>

@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QColor>
 #include <QObject>
 #include <QString>
 #include <QVariantList>
@@ -17,8 +18,8 @@
 //               watch the file, so every write carries KConfig::Notify
 //   kdeglobals  the high contrast colour scheme
 //   kwinrc      the zoom effect, the on-screen keyboard, and the window
-//               outline and background blur effects with the blur's
-//               settings
+//               outline, background blur and Windows mode border effects
+//               with their settings
 //   kcminputrc  the pointer theme and size
 //   prismosrc    what the lock and sign-in screens need to know, the theme
 //               to go back to when high contrast is turned off, and
@@ -73,7 +74,12 @@ void setOnScreenKeyboard(bool on, QObject *context, const std::function<void()> 
 
 // The pointer colours Settings offers, as { id, name, colour, theme }.
 QVariantList pointerColours();
-// "custom" while the pointer is the account's own (customPointerTheme).
+// Pointer themes installed on the PC beyond those colours, from the
+// account's ~/.icons and ~/.local/share/icons and the system's, as
+// { value, text } for a drop-down; value is "theme:" and the folder name.
+QVariantList installedPointers();
+// "custom" while the pointer is the account's own (customPointerTheme),
+// "theme:" and its folder name for an installed theme.
 QString pointerColour();
 // The account's own pointer, made by pointer-import from a Windows pointer
 // or a picture, in ~/.local/share/icons/PrismOS-Custom.
@@ -90,6 +96,13 @@ void setMonoAudio(bool on);
 // the next sign-in. Supported is false where KWin draws without OpenGL.
 bool windowEffectsInstalled();
 bool windowEffectsSupported();
+// The coloured border round Windows mode's windows (Settings > Windows apps
+// > Windows mode), one of the same effects.
+bool windowsBorderSupported();
+bool windowsBorder();
+void setWindowsBorder(bool on);
+QColor windowsBorderColour();
+void setWindowsBorderColour(const QColor &colour);
 bool outlineWindows();
 void setOutlineWindows(bool on);
 // KWin's shake cursor effect: shaking the mouse grows the pointer for a

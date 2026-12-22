@@ -1,3 +1,10 @@
+prismos-facetimehd-dkms (0.1.1) trixie; urgency=medium
+
+  * The camera starts. The driver gave up on it because Prism OS starts its
+    kernel with debugfs=off (#260, #291).
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 10:00:00 +0000
+
 prismos-facetimehd-dkms (0.1.0) trixie; urgency=medium
 
   * Build under the Prism OS package and service namespace.

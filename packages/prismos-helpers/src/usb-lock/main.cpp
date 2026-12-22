@@ -3,9 +3,16 @@
 // With USB protection on (USBGuard), memory sticks, keyboards, mice, webcams
 // and audio devices normally work as soon as they are plugged in, and
 // anything else waits to be allowed from the shield on the taskbar. While the
-// screen of the signed-in person is locked, this holds back every device
-// plugged in, of any kind: USBGuard's InsertedDevicePolicy goes to block for
-// as long as the lock lasts.
+// screen of the signed-in person is locked, this holds back the devices
+// plugged in: USBGuard's InsertedDevicePolicy goes to block for as long as
+// the lock lasts.
+//
+// Keyboards and mice are the exception, as on Windows: one that is only
+// input, and the hubs it may sit behind, is let in at once, or a PC whose
+// keyboard and mouse were unplugged and plugged back in while locked could
+// never be signed in to again. A device that is input and something else
+// too (storage, a network adapter, the maker's own interface), the shape of
+// the tools that pose as a keyboard, still waits for the sign-in.
 //
 // Devices already connected keep working throughout. One that drops off and
 // comes back by itself while the PC is locked (a keyboard's receiver waking
@@ -54,6 +61,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <algorithm>
 #include <optional>
 
 #include <fcntl.h>
@@ -245,6 +253,37 @@ QSet<QString> securityKeyHashes()
             hashes.insert(hash);
     }
     return hashes;
+}
+
+// The interfaces in a rule from list-devices: "with-interface 03:01:01" for
+// one, "with-interface { 03:01:01 03:01:02 }" for more. The quoted values
+// go first: the device writes its own name and serial number, and one named
+// "with-interface { 03:01:01 }" must not pass for a keyboard.
+QStringList interfaces(const QString &rule)
+{
+    static const QRegularExpression quoted(u"\"(?:[^\"\\\\]|\\\\.)*\""_s, RE);
+    static const QRegularExpression list(u"\\bwith-interface \\{ ([^}]*) \\}"_s, RE);
+    static const QRegularExpression single(u"\\bwith-interface ([0-9a-fA-F]{2}:\\S+)"_s, RE);
+    const QString bare = QString(rule).replace(quoted, u"\"\""_s);
+    QRegularExpressionMatch m = list.match(bare);
+    if (m.hasMatch())
+        return m.captured(1).split(u' ', Qt::SkipEmptyParts);
+    m = single.match(bare);
+    return m.hasMatch() ? QStringList{m.captured(1)} : QStringList();
+}
+
+// Only keyboards, mice and the like (every interface HID), or only a hub:
+// what 20-prismos-input.conf lets in at once when the screen is not locked.
+bool plainInput(const QString &rule)
+{
+    const QStringList found = interfaces(rule);
+    if (found.isEmpty())
+        return false;
+    for (const QString &cls : {u"03:"_s, u"09:"_s}) {
+        if (std::all_of(found.begin(), found.end(), [&](const QString &i) { return i.startsWith(cls); }))
+            return true;
+    }
+    return false;
 }
 
 struct Device {
@@ -508,6 +547,11 @@ private:
     void check()
     {
         const bool locked = screenLocked() && storeOn();
+        if (!m_started) {
+            m_started = true;
+            if (!locked)
+                recover();
+        }
         if (locked && !m_locked)
             lock();
         else if (!locked && m_locked)
@@ -537,13 +581,27 @@ private:
         log({u"screen locked: new USB devices are held back"_s});
     }
 
+    // The lock policy lives in USBGuard until it restarts, so if this was
+    // stopped hard while locked (a crash, a kill) every device plugged in
+    // afterwards stayed blocked, keyboards included, signed in or not.
+    void recover()
+    {
+        const QString current = pyStrip(usbguard({u"get-parameter"_s, u"InsertedDevicePolicy"_s}).value_or(QString()));
+        const QString wanted = configuredPolicy();
+        if (current == u"block"_s && wanted != u"block"_s) {
+            usbguard({u"set-parameter"_s, u"InsertedDevicePolicy"_s, wanted});
+            log({u"not locked: USB devices follow the usual policy again"_s});
+        }
+    }
+
     void tick()
     {
         const QSet<QString> keys = securityKeyHashes();
         for (const Device &d : devices().value_or(QList<Device>())) {
             if (d.target == u"allow"_s)
                 continue;
-            if (m_known.contains(identity(d.rule)) || internal(d.rule) || keys.contains(field(d.rule, u"hash"_s)))
+            if (m_known.contains(identity(d.rule)) || internal(d.rule) || plainInput(d.rule)
+                || keys.contains(field(d.rule, u"hash"_s)))
                 usbguard({u"allow-device"_s, d.num});
             else
                 m_arrived.insert(field(d.rule, u"via-port"_s));
@@ -552,6 +610,7 @@ private:
 
     QDBusConnection m_bus;
     bool m_locked = false;
+    bool m_started = false;
     QSet<Identity> m_known;
     QSet<QString> m_arrived;
     QString m_restore;

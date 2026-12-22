@@ -420,6 +420,38 @@
             <source>Edit widgets</source>
             <translation>ウィジェットの編集</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>ショートカットの作成</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>ここに移動</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>ここにコピー</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>ショートカットをここに作成</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>キャンセル</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>新しいフォルダーを元に戻す</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>新しいファイルを元に戻す</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>新しいショートカットを元に戻す</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>
@@ -623,16 +655,25 @@
             <translation>Prism OS で「%1」が見つかりません。スペルを確認して、もう一度お試しください。</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Prism OS が認識できない場所です。~/Documents などのフォルダーまたはファイル、あるいは Web アドレスを入力してください。</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>ファイルを作成する</translation>
         </message>
         <message>
             <source>That kind of document cannot be made any more. The app for it may have been removed.</source>
             <translation>この種類のドキュメントはもう作成できません。対応するアプリが削除された可能性があります。</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Prism OS が認識できない場所またはプログラムです。~/Documents などのフォルダーまたはファイル、Web アドレス、あるいはアプリの名前を入力してください。</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - ショートカット</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>ショートカット</translation>
         </message>
     </context>
     <context>
@@ -762,10 +803,6 @@
             <translation>ショートカットの作成</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>ショートカットから、ファイル、フォルダー、Web ページを開けます。</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>場所</translation>
         </message>
@@ -788,6 +825,30 @@
         <message>
             <source>Cancel</source>
             <translation>キャンセル</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>ショートカットから、ファイル、フォルダー、アプリ、Web ページを開けます。</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>参照…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>ファイル</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>フォルダー</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>ファイルを選択</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>フォルダーを選択</translation>
         </message>
     </context>
     <context>

@@ -1,0 +1,11 @@
+[Unit]
+Description=Accelerate work after I/O waits on Intel HWP desktops
+ConditionKernelVersion=>=7.4
+ConditionPathIsReadWrite=/sys/devices/system/cpu/intel_pstate/hwp_dynamic_boost
+ConditionACPower=true
+ConditionPathExists=!/etc/systemd/system/prism-beta74-hwp.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -ec 'p=/sys/devices/system/cpu/intel_pstate; [ "$(cat "$p/status")" != active ] || echo 1 > "$p/hwp_dynamic_boost"'
+RemainAfterExit=yes

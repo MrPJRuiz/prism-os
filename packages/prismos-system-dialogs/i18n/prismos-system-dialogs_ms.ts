@@ -625,6 +625,25 @@
         </message>
     </context>
     <context>
+        <name>NetworkCard</name>
+        <message>
+            <source>You're connected to %1. Your answer decides what the other devices on it can see and reach.</source>
+            <translation>Anda disambungkan ke %1. Jawapan anda menentukan apa yang boleh dilihat dan dicapai oleh peranti lain padanya.</translation>
+        </message>
+        <message>
+            <source>Waiting for your password</source>
+            <translation>Menunggu kata laluan anda</translation>
+        </message>
+        <message>
+            <source>If you don't choose, it's treated as public. You can change this later in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Jika anda tidak memilih, ia dianggap sebagai awam. Anda boleh menukarnya kemudian dalam Tetapan &gt; Privasi dan keselamatan &gt; Tembok api.</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>Bukan sekarang</translation>
+        </message>
+    </context>
+    <context>
         <name>NotRespondingCard</name>
         <message>
             <source>%1 isn't responding</source>
@@ -750,6 +769,241 @@
         </message>
     </context>
     <context>
+        <name>PolicyMessage</name>
+        <message>
+            <source>Backup needs to read Windows mode's disk to back it up.</source>
+            <translation>Sandaran perlu membaca cakera Mod Windows untuk menyandarkannya.</translation>
+        </message>
+        <message>
+            <source>Backup needs permission to make its folder on this drive.</source>
+            <translation>Sandaran memerlukan kebenaran untuk membuat foldernya pada pemacu ini.</translation>
+        </message>
+        <message>
+            <source>Turn off the camera or microphone for every app?</source>
+            <translation>Matikan kamera atau mikrofon untuk semua apl?</translation>
+        </message>
+        <message>
+            <source>Stop the app using the camera?</source>
+            <translation>Hentikan apl daripada menggunakan kamera?</translation>
+        </message>
+        <message>
+            <source>Turn this back on for every app?</source>
+            <translation>Hidupkan semula ini untuk semua apl?</translation>
+        </message>
+        <message>
+            <source>Allow the USB device Prism OS blocked? It will work until you unplug it.</source>
+            <translation>Benarkan peranti USB yang disekat oleh Prism OS? Ia akan berfungsi sehingga anda mencabutnya.</translation>
+        </message>
+        <message>
+            <source>Cooler wants to change this PC's cooler</source>
+            <translation>Cooler mahu mengubah penyejuk PC ini</translation>
+        </message>
+        <message>
+            <source>Prism OS needs an administrator password to change how this computer checks for updates.</source>
+            <translation>Prism OS memerlukan kata laluan pentadbir untuk mengubah cara komputer ini menyemak kemas kini.</translation>
+        </message>
+        <message>
+            <source>Connect this network drive as a folder?</source>
+            <translation>Sambungkan pemacu rangkaian ini sebagai folder?</translation>
+        </message>
+        <message>
+            <source>Your phone will be able to approve administrator actions with your fingerprint.</source>
+            <translation>Telefon anda akan dapat meluluskan tindakan pentadbir dengan cap jari anda.</translation>
+        </message>
+        <message>
+            <source>Your phone will no longer approve administrator actions.</source>
+            <translation>Telefon anda tidak akan lagi meluluskan tindakan pentadbir.</translation>
+        </message>
+        <message>
+            <source>Protect this PC wants to change how the disk opens</source>
+            <translation>Lindungi PC ini mahu mengubah cara cakera dibuka</translation>
+        </message>
+        <message>
+            <source>Lock this PC down</source>
+            <translation>Kunci rapat PC ini</translation>
+        </message>
+        <message>
+            <source>Let Prism OS open this Windows drive at every start-up, so Steam can play the games on it?</source>
+            <translation>Benarkan Prism OS membuka pemacu Windows ini pada setiap permulaan, supaya Steam boleh memainkan permainan di dalamnya?</translation>
+        </message>
+        <message>
+            <source>Change the restore points or how Prism OS starts?</source>
+            <translation>Ubah titik pemulihan atau cara Prism OS bermula?</translation>
+        </message>
+        <message>
+            <source>Save a version of your files before putting one back?</source>
+            <translation>Simpan satu versi fail anda sebelum mengembalikan yang terdahulu?</translation>
+        </message>
+        <message>
+            <source>Change how Rewind keeps earlier versions of files on this PC?</source>
+            <translation>Ubah cara Putar Balik menyimpan versi terdahulu fail pada PC ini?</translation>
+        </message>
+        <message>
+            <source>Report a problem needs an administrator password to add the system log to your report.</source>
+            <translation>Laporkan masalah memerlukan kata laluan pentadbir untuk menambahkan log sistem pada laporan anda.</translation>
+        </message>
+        <message>
+            <source>Change how Prism OS installs updates?</source>
+            <translation>Ubah cara Prism OS memasang kemas kini?</translation>
+        </message>
+        <message>
+            <source>Change when Prism OS updates?</source>
+            <translation>Ubah masa Prism OS dikemas kini?</translation>
+        </message>
+        <message>
+            <source>Change where Prism OS sets the clock from?</source>
+            <translation>Ubah sumber yang digunakan Prism OS untuk menetapkan jam?</translation>
+        </message>
+        <message>
+            <source>Change how strongly Prism OS protects this computer?</source>
+            <translation>Ubah sekuat mana Prism OS melindungi komputer ini?</translation>
+        </message>
+        <message>
+            <source>Change what other computers can reach on this PC?</source>
+            <translation>Ubah perkara yang boleh dicapai oleh komputer lain pada PC ini?</translation>
+        </message>
+        <message>
+            <source>Turn the firewall off? Other computers will be able to reach any app on this PC that waits for connections.</source>
+            <translation>Matikan tembok api? Komputer lain akan dapat mencapai mana-mana apl pada PC ini yang menunggu sambungan.</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses hyper-threading?</source>
+            <translation>Ubah sama ada komputer ini menggunakan hyper-threading?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses Thunderbolt and USB4 devices?</source>
+            <translation>Ubah sama ada komputer ini menggunakan peranti Thunderbolt dan USB4?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer runs 32-bit apps such as Steam?</source>
+            <translation>Ubah sama ada komputer ini menjalankan apl 32-bit seperti Steam?</translation>
+        </message>
+        <message>
+            <source>Install or remove gamescope for Steam games?</source>
+            <translation>Pasang atau buang gamescope untuk permainan Steam?</translation>
+        </message>
+        <message>
+            <source>Install or remove the performance overlay for Steam games?</source>
+            <translation>Pasang atau buang tindanan prestasi untuk permainan Steam?</translation>
+        </message>
+        <message>
+            <source>Change which driver your NVIDIA graphics card uses?</source>
+            <translation>Ubah pemacu yang digunakan oleh kad grafik NVIDIA anda?</translation>
+        </message>
+        <message>
+            <source>Sign the drivers built on this PC so the firmware can trust them?</source>
+            <translation>Tandatangani pemacu yang dibina pada PC ini supaya perisian tegar boleh mempercayainya?</translation>
+        </message>
+        <message>
+            <source>Turn on Steam and 32-bit apps or anti-cheat support for games?</source>
+            <translation>Hidupkan Steam dan apl 32-bit atau sokongan Anti-cheat untuk permainan?</translation>
+        </message>
+        <message>
+            <source>Install Steam from Valve and turn on the 32-bit apps it needs?</source>
+            <translation>Pasang Steam daripada Valve dan hidupkan apl 32-bit yang diperlukannya?</translation>
+        </message>
+        <message>
+            <source>Download and install Broadcom's driver for your Wi-Fi?</source>
+            <translation>Muat turun dan pasang pemacu Broadcom untuk Wi-Fi anda?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for your Xbox Wireless Adapter?</source>
+            <translation>Muat turun dan pasang pemacu untuk Xbox Wireless Adapter anda?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for this Mac's FaceTime HD camera?</source>
+            <translation>Muat turun dan pasang pemacu untuk kamera FaceTime HD Mac ini?</translation>
+        </message>
+        <message>
+            <source>Download and install the typing method for this keyboard?</source>
+            <translation>Muat turun dan pasang kaedah menaip untuk papan kekunci ini?</translation>
+        </message>
+        <message>
+            <source>Download and install this printer's driver?</source>
+            <translation>Muat turun dan pasang pemacu pencetak ini?</translation>
+        </message>
+        <message>
+            <source>Change where a fingerprint can be used instead of the password?</source>
+            <translation>Ubah tempat cap jari boleh digunakan sebagai ganti kata laluan?</translation>
+        </message>
+        <message>
+            <source>Let Prism OS write a new pairing key into the fingerprint reader?</source>
+            <translation>Benarkan Prism OS menulis kunci gandingan baharu ke dalam pembaca cap jari?</translation>
+        </message>
+        <message>
+            <source>Add or remove a security key for signing in?</source>
+            <translation>Tambah atau buang kunci keselamatan untuk mendaftar masuk?</translation>
+        </message>
+        <message>
+            <source>Change Prism OS's advanced protection?</source>
+            <translation>Ubah perlindungan lanjutan Prism OS?</translation>
+        </message>
+        <message>
+            <source>Change whether Prism OS blocks the internet when a VPN drops?</source>
+            <translation>Ubah sama ada Prism OS menyekat internet apabila VPN terputus?</translation>
+        </message>
+        <message>
+            <source>Change whether Wi-Fi uses a new private address every time it connects?</source>
+            <translation>Ubah sama ada Wi-Fi menggunakan alamat peribadi baharu setiap kali bersambung?</translation>
+        </message>
+        <message>
+            <source>Measure what Prism OS can clear to free up space?</source>
+            <translation>Ukur perkara yang boleh dibersihkan oleh Prism OS untuk mengosongkan ruang?</translation>
+        </message>
+        <message>
+            <source>Free up space by removing what Prism OS no longer needs?</source>
+            <translation>Kosongkan ruang dengan membuang perkara yang tidak lagi diperlukan oleh Prism OS?</translation>
+        </message>
+        <message>
+            <source>Let Prism OS free up space by itself when the disk is nearly full?</source>
+            <translation>Benarkan Prism OS mengosongkan ruang sendiri apabila cakera hampir penuh?</translation>
+        </message>
+        <message>
+            <source>Free up space now that the disk is nearly full?</source>
+            <translation>Kosongkan ruang sekarang kerana cakera hampir penuh?</translation>
+        </message>
+        <message>
+            <source>Change the languages Brave checks spelling in?</source>
+            <translation>Ubah bahasa yang digunakan Brave untuk menyemak ejaan?</translation>
+        </message>
+        <message>
+            <source>Change who can use this computer?</source>
+            <translation>Ubah siapa yang boleh menggunakan komputer ini?</translation>
+        </message>
+        <message>
+            <source>Set up a new language on this computer?</source>
+            <translation>Sediakan bahasa baharu pada komputer ini?</translation>
+        </message>
+        <message>
+            <source>Setup wants to create the first account on this computer.</source>
+            <translation>Persediaan mahu membuat akaun pertama pada komputer ini.</translation>
+        </message>
+        <message>
+            <source>Setup wants to finish and sign in to the new account.</source>
+            <translation>Persediaan mahu selesai dan mendaftar masuk ke akaun baharu.</translation>
+        </message>
+        <message>
+            <source>Look for other systems on this PC?</source>
+            <translation>Cari sistem lain pada PC ini?</translation>
+        </message>
+        <message>
+            <source>Change what this PC starts?</source>
+            <translation>Ubah perkara yang dimulakan oleh PC ini?</translation>
+        </message>
+        <message>
+            <source>Opening Windows apps from here needs the administrator password.</source>
+            <translation>Membuka apl Windows dari sini memerlukan kata laluan pentadbir.</translation>
+        </message>
+        <message>
+            <source>Let Windows use this USB device? It goes to Windows whenever Windows mode is running.</source>
+            <translation>Benarkan Windows menggunakan peranti USB ini? Ia diserahkan kepada Windows setiap kali Mod Windows berjalan.</translation>
+        </message>
+        <message>
+            <source>Remove Windows mode? Windows and the programs in it are deleted.</source>
+            <translation>Buang Mod Windows? Windows dan program di dalamnya akan dipadamkan.</translation>
+        </message>
+    </context>
+    <context>
         <name>Prompts</name>
         <message>
             <source>Tonight at %1</source>
@@ -858,6 +1112,10 @@
         <message>
             <source>Not now</source>
             <translation>Bukan sekarang</translation>
+        </message>
+        <message>
+            <source>Your choice couldn't be saved. Try again in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Pilihan anda tidak dapat disimpan. Cuba lagi dalam Tetapan &gt; Privasi dan keselamatan &gt; Tembok api.</translation>
         </message>
     </context>
     <context>

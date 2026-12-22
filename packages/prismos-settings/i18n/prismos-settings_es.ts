@@ -595,6 +595,18 @@
             <source>Shaking the mouse makes the pointer bigger for a moment</source>
             <translation>Al agitar el ratón, el puntero se agranda un momento</translation>
         </message>
+        <message>
+            <source>Installed pointers</source>
+            <translation>Punteros instalados</translation>
+        </message>
+        <message>
+            <source>Other pointer sets on this PC</source>
+            <translation>Otros conjuntos de punteros en este equipo</translation>
+        </message>
+        <message>
+            <source>Choose a pointer set</source>
+            <translation>Elige un conjunto de punteros</translation>
+        </message>
     </context>
     <context>
         <name>AccountsPage</name>
@@ -3117,6 +3129,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>Imágenes (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>Modo claro</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>Modo oscuro</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>Usar un fondo de pantalla distinto en el modo oscuro</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>Espera mientras el fondo de pantalla cambia automáticamente</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>El fondo de pantalla cambia cuando el tema pasa de claro a oscuro y viceversa</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Activado</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Desactivado</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -3467,57 +3507,6 @@
         <message>
             <source>That is not a date and time Prism OS can set.</source>
             <translation>Esa no es una fecha y hora que Prism OS pueda establecer.</translation>
-        </message>
-    </context>
-    <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>Usar este color</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>Elige un color</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Cancelar</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>Tono</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>Matiz</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>Código hexadecimal</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>Rojo</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>Verde</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>Azul</translation>
         </message>
     </context>
     <context>
@@ -4523,6 +4512,22 @@
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
             <translation>Usa el interruptor de Thunderbolt y USB4 en Bluetooth y dispositivos &gt; Thunderbolt.</translation>
         </message>
+        <message>
+            <source>Not used on this Mac</source>
+            <translation>No se usa en este Mac</translation>
+        </message>
+        <message>
+            <source>This Mac's screens are all connected to its other graphics card, so the Intel graphics has nothing to do and Linux leaves it off.</source>
+            <translation>Todas las pantallas de este Mac están conectadas a su otra tarjeta gráfica, así que la gráfica Intel no tiene nada que hacer y Linux la deja apagada.</translation>
+        </message>
+        <message>
+            <source>Off in safe graphics</source>
+            <translation>Desactivada en modo gráfico seguro</translation>
+        </message>
+        <message>
+            <source>Prism OS was started with safe graphics, which leaves graphics drivers off and draws the screen with a basic stand-in. Restart and start Prism OS normally to use this card's driver.</source>
+            <translation>Prism OS se inició en modo gráfico seguro, que deja los controladores gráficos desactivados y dibuja la pantalla con un sustituto básico. Reinicia e inicia Prism OS con normalidad para usar el controlador de esta tarjeta.</translation>
+        </message>
     </context>
     <context>
         <name>DevicesPage</name>
@@ -4910,6 +4915,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>La clave no se aprobó.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>No se pudo pedir al firmware que confíe en la clave. Vuelve a intentarlo después de reiniciar.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>La pantalla azul no apareció en el último reinicio, así que el controlador sigue desactivado. Reinicia una vez más y mira la pantalla desde el principio.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>En el último reinicio, la pantalla azul agotó el tiempo, se cerró o no recibió el código correcto, así que el controlador sigue desactivado. Volverá a aparecer en el próximo reinicio.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>Un paso más al reiniciar</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Prism OS starts.</source>
+            <translation>El arranque seguro está activado, así que este PC tiene que confiar en la clave que firmó el controlador. La apruebas una sola vez, en una pantalla azul antes de que se inicie Prism OS.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>Qué hacer en la pantalla azul</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>Cuando aparezca la pantalla azul, %1. Espera 10 segundos y luego continúa sin ti.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>pulsa cualquier tecla</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>Elige %1, luego %2 y luego %3.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>Escribe tu código, %1, y pulsa Intro. No se ve nada mientras escribes.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Prism OS then starts as usual.</source>
+            <translation>Elige %1. Después Prism OS se inicia como siempre.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>Usa las teclas de flecha e Intro. El ratón no funciona ahí. Haz antes una foto de esta página.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>No pulses Entrar mientras %1 esté resaltado, porque omite este paso. Escribe el código sin el espacio, en minúsculas y con Bloq Mayús desactivado.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>Si sigue fallando, puedes prescindir del controlador o desactivar el arranque seguro en la configuración del firmware del PC. Entonces el controlador funciona sin la clave, pero el PC deja de comprobar el software con el que arranca.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5020,18 +5088,6 @@
         <message>
             <source>Try again</source>
             <translation>Reintentar</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Un paso más en el próximo reinicio</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>El Arranque seguro está activado, así que tu Mac tiene que confiar en la clave que firmó el controlador de la cámara. Al reiniciarse, aparece una pantalla azul antes de Prism OS. Presiona una tecla para continuar, elige Enroll MOK, Continue y Yes, escribe este código y presiona Entrar, y luego elige Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>No aparece nada en pantalla mientras lo escribes. Si la pantalla azul pasa de largo, la cámara sigue apagada hasta que se inscriba la clave. Quita el controlador y vuelve a obtenerlo desde aquí para tener un código nuevo.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -5320,6 +5376,14 @@
         <message>
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>Desliza unas cuantas veces más, un poco a la izquierda o a la derecha del centro cada vez, para que funcione deslices como deslices.</translation>
+        </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>Este lector necesita una nueva clave de emparejamiento</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>Al configurar un dedo, se escribe una nueva clave de emparejamiento en el lector de huellas digitales. Si también usas Windows Hello en este PC, es posible que te pida el PIN una vez.</translation>
         </message>
     </context>
     <context>
@@ -5638,10 +5702,6 @@
             <translation>Desactivado mientras estás en una red pública</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Desactivado hasta que elijas Privada para esta red</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>tu router</translation>
         </message>
@@ -5778,28 +5838,12 @@
             <translation>No conectado</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Elige Privada o Pública para cada red cuando te unas a ella.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Una red pública. Todo lo de abajo está desactivado hasta que te vayas.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>¿Es una red de confianza? Elige Privada para dejar entrar lo que actives abajo, o Pública para mantenerlo todo fuera.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Una red de confianza. En una red pública, todo lo de abajo está desactivado hasta que te vayas.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Privada</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Pública</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5880,6 +5924,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Ver lo que se bloqueó</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Desactivado hasta que elijas Casa o Trabajo para esta red</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Elige Casa, Trabajo o Pública para cada red cuando te conectes a ella.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Nadie ha elegido todavía, así que se trata como pública.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Nadie ha elegido todavía. Hasta entonces solo funciona la detección de redes.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Una red de trabajo. Los interruptores de abajo son solo para redes de trabajo, y las de casa tienen los suyos.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Dispositivos vinculados</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Permite que tus teléfonos y PC vinculados lleguen a este en redes de trabajo.</translation>
         </message>
     </context>
     <context>
@@ -7202,10 +7274,6 @@
             <translation>Volver al controlador abierto</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Un paso más al reiniciar</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Reinicia para terminar</translation>
         </message>
@@ -7318,20 +7386,16 @@
             <translation>Los controladores de NVIDIA, directamente de NVIDIA. Elige la versión abajo: solo aparecen las que admiten esta tarjeta. Las actualizaciones dentro de ella llegan con las de Prism OS.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Prism OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Prism OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
-            <translation type="unfinished" />
+            <translation>La versión propia de NVIDIA no se pudo instalar en este equipo, así que aquí tienes esta en su lugar. Más rápido en juegos y 3D que el controlador abierto. Versión 550 tal como la distribuye Debian. Tiene más fallos que la versión propia de NVIDIA, sobre todo con VSync: con VSync desactivado, los juegos pueden parpadear y mostrar desgarros de imagen, y los que se ejecutan con Xwayland, como Minecraft Java Edition, pueden cerrarse de golpe en pantalla completa. Activar VSync en los ajustes de un juego evita la mayoría de estos problemas.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
-            <translation type="unfinished" />
+            <translation>%1 Abajo tienes la versión de Debian del controlador de NVIDIA para probarla en su lugar.</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>Prism OS se inició con el controlador abierto para que la pantalla siga funcionando. Elige otra versión arriba o vuelve al controlador abierto. Lo que pasó está en /var/log/prismos/graphics-driver.log.</translation>
         </message>
     </context>
     <context>
@@ -9019,7 +9083,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>%1 se estableció como Privada</translation>
+            <translation>%1 se estableció como Casa</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9268,6 +9332,22 @@
                 <numerusform>%n error</numerusform>
                 <numerusform>%n errores</numerusform>
             </translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Dispositivos vinculados</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 se estableció como Trabajo</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>Se activó %1 para redes de trabajo</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>Se desactivó %1 para redes de trabajo</translation>
         </message>
     </context>
     <context>
@@ -10704,7 +10784,7 @@
         </message>
         <message>
             <source>Waits until this PC is on a network marked Home</source>
-            <translation>Espera hasta que este PC esté en una red marcada como Privada</translation>
+            <translation>Espera hasta que este PC esté en una red marcada como Casa</translation>
         </message>
         <message>
             <source>Choose a folder to mirror</source>
@@ -10786,7 +10866,7 @@
         </message>
         <message>
             <source>Waiting for a network marked Home</source>
-            <translation>Esperando una red marcada como Privada</translation>
+            <translation>Esperando una red marcada como Casa</translation>
         </message>
         <message>
             <source>1 file was changed on both devices. Both copies were kept</source>
@@ -11679,6 +11759,14 @@
             <source>For example 192.168.1.1</source>
             <translation>Por ejemplo 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>Usar una dirección privada nueva cada vez que me conecte</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>Para todas las redes Wi-Fi. Algunos routers domésticos se quedan sin direcciones con esto activado.</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11785,6 +11873,10 @@
         <message>
             <source>VPN, proxy, IP addresses and saved networks</source>
             <translation>VPN, proxy, direcciones IP y redes guardadas</translation>
+        </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Conectado, sin Internet</translation>
         </message>
     </context>
     <context>
@@ -11920,6 +12012,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>Actívala con su interruptor cuando quieras usarla.</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>No se cambió la opción de dirección privada</translation>
         </message>
     </context>
     <context>
@@ -13249,7 +13345,7 @@
         </message>
         <message>
             <source>On another Prism OS PC on this network, open Settings &gt; Linked devices and choose Link a device. It shows up here. Both PCs need the network marked Home.</source>
-            <translation>En otro PC con Prism OS en esta red, abre Configuración &gt; Dispositivos vinculados y elige Vincular un dispositivo. Aparecerá aquí. Ambos PC necesitan la red marcada como Privada.</translation>
+            <translation>En otro PC con Prism OS en esta red, abre Configuración &gt; Dispositivos vinculados y elige Vincular un dispositivo. Aparecerá aquí. Ambos PC necesitan la red marcada como Casa.</translation>
         </message>
         <message>
             <source>Link</source>
@@ -13710,7 +13806,7 @@
         </message>
         <message>
             <source>Linked devices is experimental. Phones need Prism OS Mobile, and PCs need to be on a network marked Home.</source>
-            <translation>Dispositivos vinculados es experimental. Los teléfonos necesitan Prism OS Mobile y los PC tienen que estar en una red marcada como Privada.</translation>
+            <translation>Dispositivos vinculados es experimental. Los teléfonos necesitan Prism OS Mobile y los PC tienen que estar en una red marcada como Casa.</translation>
         </message>
         <message>
             <source>Link a device</source>
@@ -15133,6 +15229,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>Los documentos que esperan en ella se cancelan. Puedes volver a añadir la impresora cuando quieras.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>Guarda en %1</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>Dónde se guardan tus PDF</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>Abrir carpeta</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>La carpeta todavía no existe</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>Se crea la primera vez que imprimes en esta impresora.</translation>
         </message>
     </context>
     <context>
@@ -18387,6 +18503,241 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>Controladores instalados</translation>
+        </message>
+        <message>
+            <source>Prism OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>Prism OS ha instalado controladores para el hardware de este equipo. Reinicia para empezar a usarlos.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>Reinicia para tener sonido</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Prism OS switched it to another one, which works after a restart.</source>
+            <translation>El chip de sonido de este equipo no se inició con su controlador habitual. Prism OS lo ha cambiado por otro, que funciona después de reiniciar.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>Reinicia para arreglar los gráficos</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Prism OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>Tu tarjeta gráfica no se inició correctamente, así que el procesador dibuja la pantalla y los vídeos y sitios web irán lentos. Prism OS ha cambiado un ajuste que no se lleva bien con este equipo. Reinicia para usar la tarjeta.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>Tu tarjeta gráfica no funciona</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Prism OS no pudo iniciar la tarjeta gráfica de este equipo, así que el procesador dibuja la pantalla. Los vídeos, los juegos y algunos sitios web irán más lentos de lo que deberían.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>Obtener el controlador de NVIDIA</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>Tus gráficos NVIDIA usan el controlador básico. El controlador de NVIDIA es más rápido y funciona con más aplicaciones y juegos.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>Cambiar al controlador de la propia NVIDIA</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>El controlador de NVIDIA de Debian sigue funcionando en este equipo, pero la versión de la propia NVIDIA es más reciente y tiene menos errores en los juegos, sobre todo con VSync. Cámbialo en Configuración cuando te venga bien.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>La Wi-Fi necesita un controlador</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>La Wi-Fi Broadcom de este equipo necesita el controlador de Broadcom. Conéctate por cable o compartiendo la conexión del teléfono y configúralo en Configuración.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Xbox Wireless Adapter necesita un controlador</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>Los mandos no se pueden conectar a tu Xbox Wireless Adapter hasta que se instale su controlador. Configúralo en Configuración.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>Tu cámara necesita un controlador</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>La cámara FaceTime HD de este Mac necesita un controlador y el software de Apple. Configúrala en Configuración.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Configurar</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>Papelera de reciclaje</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>puntos de restauración antiguos</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>archivos de actualización</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>cachés de aplicaciones</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>restos de aplicaciones quitadas</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>espacio sin usar dentro del modo Windows</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>archivos grandes en Descargas</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>Se liberó espacio automáticamente</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Prism OS cleared %1: %2.</source>
+            <translation>El disco estaba casi lleno, así que Prism OS liberó %1: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>Abrir Configuración</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>Se quitó el controlador de NVIDIA</translation>
+        </message>
+        <message>
+            <source>Prism OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/prismos/graphics-driver.</source>
+            <translation>Prism OS volvió a poner el controlador abierto para que la pantalla siga funcionando y después reinició. Puedes probar de nuevo el controlador de NVIDIA o elegir otra versión en Configuración &gt; Controlador de gráficos. Lo que estaba haciendo el PC está guardado en /var/log/prismos/graphics-driver.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>El controlador de NVIDIA no se inició</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>Prism OS se inició con el controlador abierto para que la pantalla siga funcionando. Puedes volver a instalar el controlador de NVIDIA en Configuración &gt; Controlador de gráficos. Lo que pasó está en /var/log/prismos/graphics-driver.log.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>Reinicia una vez más para las aplicaciones de 32 bits</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Prism OS has updated it now. Restart once more and they will work.</source>
+            <translation>Steam y las aplicaciones de 32 bits se activaron, pero el menú de inicio del sistema nunca se actualizó, así que siguieron sin funcionar. Prism OS ya lo ha actualizado. Reinicia una vez más y funcionarán.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>No se pudieron activar las aplicaciones de 32 bits</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Prism OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/prismos/32bit.log.</source>
+            <translation>Steam y las aplicaciones de 32 bits están activados, pero Prism OS no pudo actualizar el menú de inicio del sistema, así que siguen sin funcionar y reiniciar no lo cambiará. Lo que falló está en /var/log/prismos/32bit.log.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>Ahorrar memoria está activado</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Prism OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>Este equipo tiene 4 GB de memoria o menos, así que Prism OS comprime la memoria que lleva un tiempo sin usarse. Puedes desactivarlo en Configuración &gt; Energía.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>Ahorrar memoria está desactivado</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>Este equipo tiene memoria suficiente para que las aplicaciones se abran lo más rápido posible. Puedes activar Ahorrar memoria en Configuración &gt; Energía en cualquier momento.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Activar</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>Dejarlo como está</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>¿Usar menos memoria?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Prism OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>Ahorrar memoria comprime la memoria que lleva un tiempo sin usarse para que Prism OS use menos. Las aplicaciones pueden abrirse un poco más despacio cuando el PC ha estado inactivo. Puedes cambiarlo en cualquier momento en Configuración &gt; Energía.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>El controlador de NVIDIA</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>El controlador de la Wi-Fi</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>El controlador del Xbox Wireless Adapter</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>El controlador de la cámara</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>Reinicia y, en cuanto aparezca una pantalla azul, pulsa la tecla de flecha abajo (solo espera 10 segundos). Elige Enroll MOK, no Continue boot, luego Continue y luego Yes. Escribe el código %1 en minúsculas y pulsa Enter (no se muestra nada mientras escribes). Después, elige Reboot. En Configuración hay una imagen de esa pantalla.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>%1 no se puede iniciar con el Arranque seguro activado</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>El firmware de este equipo no aceptó la solicitud de confiar en la clave del controlador, así que no aparecerá ninguna pantalla azul para aprobarla. En Configuración puedes ver qué hacer.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>La pantalla azul no apareció</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 está desactivado porque su clave sigue sin aprobarse y este equipo se inició sin preguntarte.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>La clave del controlador no se aprobó</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 está desactivado porque la pantalla azul agotó el tiempo de espera, se cerró o no recibió el código correcto. Volverá a aparecer en el próximo reinicio.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1 necesita un paso más</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>El Arranque seguro está activado, así que este equipo tiene que confiar en la clave que firmó el controlador.</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchingFilesPage</name>
         <message>
             <source>The index was not rebuilt.</source>
@@ -20153,6 +20504,18 @@
         <message>
             <source>Off. Games run at the processor's usual speed.</source>
             <translation>Desactivado. Los juegos se ejecutan a la velocidad habitual del procesador.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Modo Windows</translation>
+        </message>
+        <message>
+            <source>Shut down Windows mode when a game starts</source>
+            <translation>Apagar el modo Windows al iniciar un juego</translation>
+        </message>
+        <message>
+            <source>Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.</source>
+            <translation>Solo cuando no hay aplicaciones de Windows abiertas, para que el juego tenga la memoria que usaba Windows. Con una aplicación de Windows abierta, el modo Windows sigue funcionando.</translation>
         </message>
     </context>
     <context>
@@ -22581,7 +22944,7 @@
         </message>
         <message>
             <source>Some updates were kept back</source>
-            <translation type="unfinished" />
+            <translation>Algunas actualizaciones se han retenido</translation>
         </message>
     </context>
     <context>
@@ -22744,11 +23107,11 @@
         </message>
         <message>
             <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Instalarlas quitaría software instalado en este equipo. Una actualización nunca quita lo que has instalado, así que esperan hasta poder instalarse sin quitarlo.</translation>
         </message>
         <message>
             <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Instalarlas quitaría %1. Una actualización nunca quita una aplicación que has instalado, así que esperan hasta poder instalarse sin quitarla.</translation>
         </message>
     </context>
     <context>
@@ -22929,18 +23292,6 @@
         <message>
             <source>Get driver</source>
             <translation>Obtener controlador</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Un paso más al reiniciar</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Arranque seguro está activado, así que tu equipo debe confiar en la clave que firmó el controlador del Wi-Fi. Al reiniciar, aparece una pantalla azul antes de Prism OS. Pulsa una tecla para continuar, elige Enroll MOK, Continue y Yes, escribe este código y pulsa Entrar, y después elige Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>No aparece nada en pantalla mientras lo escribes. Si la pantalla azul pasa de largo, el Wi-Fi seguirá desactivado hasta que se registre la clave. Vuelve a obtener el controlador desde aquí para conseguir un código nuevo.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -24298,6 +24649,22 @@
             <source>%1, activated</source>
             <translation>%1, activado</translation>
         </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>Borde alrededor de las aplicaciones de Windows</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Prism OS</source>
+            <translation>Un borde de color alrededor de cada aplicación de Windows, para que la distingas de la misma aplicación en Prism OS</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>Esto necesita aceleración gráfica, que este equipo no está usando</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>Color del borde</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>
@@ -24401,18 +24768,6 @@
         <message>
             <source>Get driver</source>
             <translation>Obtener controlador</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Un paso más al reiniciar</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Arranque seguro está activado, así que tu equipo debe confiar en la clave que firmó el controlador del adaptador. Al reiniciar, aparece una pantalla azul antes de Prism OS. Pulsa una tecla para continuar, elige Enroll MOK, Continue y Yes, escribe este código y pulsa Entrar, y después elige Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>No aparece nada en pantalla mientras lo escribes. Si la pantalla azul pasa de largo, el adaptador seguirá desactivado hasta que se registre la clave. Quita el controlador y vuelve a obtenerlo desde aquí para conseguir un código nuevo.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

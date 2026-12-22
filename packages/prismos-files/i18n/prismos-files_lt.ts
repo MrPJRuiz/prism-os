@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>Šiame diskasukyje nėra disko. Įdėkite diską ir jis atsidarys čia.</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation>Garso kompaktinis diskas</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1050,10 +1054,6 @@
             <translation>Prism OS nerado „%1“. Patikrinkite rašybą ir bandykite dar kartą.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Prism OS tokios vietos nežino. Įveskite aplanką ar failą, pavyzdžiui, ~/Documents, arba žiniatinklio adresą.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>sukurti failą</translation>
         </message>
@@ -1184,6 +1184,35 @@
         <message>
             <source>extract</source>
             <translation>išskleisti</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Perdaryti naują nuorodą</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Anuliuoti naują nuorodą</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Prism OS tokios vietos ar programos nežino. Įveskite aplanką ar failą, pavyzdžiui, ~/Documents, žiniatinklio adresą arba programos pavadinimą.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Nuoroda</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Nuoroda</translation>
+        </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Perdaryti naują failą</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Anuliuoti naują failą</translation>
         </message>
     </context>
     <context>
@@ -1892,6 +1921,22 @@
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Dukart spustelėkite, kad atidarytumėte elementą (spustelėkite vieną kartą, kad pažymėtumėte)</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Sukurti nuorodą</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Perkelti čia</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopijuoti čia</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Sukurti nuorodas čia</translation>
+        </message>
     </context>
     <context>
         <name>FolderLook</name>
@@ -2229,6 +2274,10 @@
         <message>
             <source>No disc</source>
             <translation>Nėra disko</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation>Atidarykite, jei norite leisti arba kopijuoti dainas</translation>
         </message>
     </context>
     <context>
@@ -2731,7 +2780,7 @@
         </message>
         <message>
             <source>Looking for PCs nearby. They need Prism OS, and this network marked Home on both.</source>
-            <translation>Ieškoma netoliese esančių kompiuterių. Juose turi būti Prism OS, o šis tinklas abiejuose pažymėtas kaip Privatusis.</translation>
+            <translation>Ieškoma netoliese esančių kompiuterių. Juose turi būti Prism OS, o šis tinklas abiejuose pažymėtas kaip Namų.</translation>
         </message>
         <message>
             <source>Send</source>
@@ -3366,6 +3415,41 @@
         </message>
     </context>
     <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Saugi dėžė</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>Nepavyko atidaryti saugios dėžės</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>Saugiai dėžei reikia darbalaukio Wayland ekrano, bet jo nėra.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>Nepavyko nustatyti saugios dėžės sistemos iškvietų filtro.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>Nepavyko nustatyti saugios dėžės.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't make the sealed space for it.</source>
+            <translation>Prism OS nepavyko sukurti jai izoliuotos erdvės.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>Programa %1 iškart užsidarė</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>Jai gali reikėti to, ko saugi dėžė nepraleidžia, pavyzdžiui, interneto.</translation>
+        </message>
+    </context>
+    <context>
         <name>SafeBoxPlan</name>
         <message>
             <source>Only files can open in the safe box.</source>
@@ -3521,10 +3605,6 @@
             <translation>Sukurti nuorodą</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Nuoroda iš čia atidaro failą, aplanką ar žiniatinklio puslapį.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Vieta</translation>
         </message>
@@ -3547,6 +3627,30 @@
         <message>
             <source>Create</source>
             <translation>Sukurti</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Nuoroda iš čia atidaro failą, aplanką, programą ar žiniatinklio puslapį.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Naršyti…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Failas</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Aplankas</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Pasirinkite failą</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Pasirinkite aplanką</translation>
         </message>
     </context>
     <context>

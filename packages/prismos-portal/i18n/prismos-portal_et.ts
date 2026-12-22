@@ -569,4 +569,11 @@
             <translation>See arvuti</translation>
         </message>
     </context>
+    <context>
+        <name>Thumbnails</name>
+        <message>
+            <source>No preview</source>
+            <translation>Eelvaadet pole</translation>
+        </message>
+    </context>
 </TS>

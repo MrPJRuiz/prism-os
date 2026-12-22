@@ -39,7 +39,7 @@ EdgeWidget {
         font.family: UI.Style.fontFamily
         font.pixelSize: 13
         font.features: ({ "tnum": 1 })
-        color: UI.Style.ink
+        color: EdgeInk.ink
         elide: Text.ElideRight
     }
 
@@ -62,7 +62,7 @@ EdgeWidget {
                 width: 13
                 height: 13
                 path: "M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2zM3 14h18M7 17h.01"
-                color: UI.Style.inkMuted
+                color: EdgeInk.sub
             }
 
             Label {
@@ -70,7 +70,7 @@ EdgeWidget {
                 text: widget.title
                 font.pixelSize: 12
                 font.weight: UI.Style.weightMedium
-                color: UI.Style.inkMuted
+                color: EdgeInk.sub
             }
         }
 
@@ -81,7 +81,7 @@ EdgeWidget {
             width: parent.width
             text: qsTr("No disks to show")
             font.pixelSize: 12
-            color: UI.Style.inkMuted
+            color: EdgeInk.sub
         }
 
         // By count, so new figures update the rows in place.
@@ -116,7 +116,7 @@ EdgeWidget {
                         anchors.right: parent.right
                         anchors.verticalCenter: parent.verticalCenter
                         text: widget.free(disk.entry.free)
-                        color: UI.Style.inkMuted
+                        color: EdgeInk.sub
                     }
                 }
 
@@ -125,14 +125,14 @@ EdgeWidget {
                     // A strip squeezes the bars to fit two disks.
                     height: widget.strip ? 3 : 5
                     radius: height / 2
-                    color: UI.Style.surfaceTrack
+                    color: EdgeInk.track
                     clip: true
 
                     Rectangle {
                         height: parent.height
                         width: disk.entry.total > 0 ? parent.width * (1 - disk.entry.free / disk.entry.total) : 0
                         radius: parent.radius
-                        color: UI.Style.accent
+                        color: EdgeInk.accent
 
                         Behavior on width {
                             enabled: widget.animate

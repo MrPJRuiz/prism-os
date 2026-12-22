@@ -759,6 +759,153 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>The Windows app</source>
+            <translation>Windows ॲप</translation>
+        </message>
+        <message>
+            <source>Windows mode is still being set up. Windows apps open once it's finished.</source>
+            <translation>Windows मोड अजून सेट अप होत आहे. ते पूर्ण झाल्यावर Windows ॲप्स उघडतील.</translation>
+        </message>
+        <message>
+            <source>Windows mode is busy. Try again in a moment.</source>
+            <translation>Windows मोड व्यस्त आहे. थोड्या वेळाने पुन्हा प्रयत्न करा.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't set up on this PC. Set it up again from Settings.</source>
+            <translation>या PC वर Windows मोड सेट अप केलेला नाही. तो सेटिंग्जमधून पुन्हा सेट अप करा.</translation>
+        </message>
+        <message>
+            <source>Windows mode on this PC is set up for another account.</source>
+            <translation>या PC वरील Windows मोड दुसऱ्या खात्यासाठी सेट अप केलेला आहे.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC is short of free memory. Close some apps, then try again.</source>
+            <translation>या PC मध्ये मोकळी मेमरी कमी असल्याने Windows सुरू होऊ शकले नाही. काही ॲप्स बंद करा, नंतर पुन्हा प्रयत्न करा.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC's disk is full. Free up some space, then try again.</source>
+            <translation>या PC ची डिस्क भरली असल्याने Windows सुरू होऊ शकले नाही. थोडी जागा मोकळी करा, नंतर पुन्हा प्रयत्न करा.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because virtualisation isn't available. Check it's switched on in the PC's firmware settings.</source>
+            <translation>व्हर्च्युअलायझेशन उपलब्ध नसल्याने Windows सुरू होऊ शकले नाही. PC च्या फर्मवेअर सेटिंग्जमध्ये ते चालू आहे का ते तपासा.</translation>
+        </message>
+        <message>
+            <source>The part of Prism OS that runs Windows isn't answering. Restart the PC, then try again.</source>
+            <translation>Windows चालवणारा Prism OS चा भाग प्रतिसाद देत नाही. PC रीस्टार्ट करा, नंतर पुन्हा प्रयत्न करा.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because Prism OS is using its drive. Close anything open from it, then try again.</source>
+            <translation>Prism OS Windows चा ड्राइव्ह वापरत असल्याने Windows सुरू होऊ शकले नाही. त्यावरून उघडलेले सर्व काही बंद करा, नंतर पुन्हा प्रयत्न करा.</translation>
+        </message>
+        <message>
+            <source>Windows started but stopped responding. Try again, or restart the PC.</source>
+            <translation>Windows सुरू झाले पण त्याने प्रतिसाद देणे थांबवले. पुन्हा प्रयत्न करा किंवा PC रीस्टार्ट करा.</translation>
+        </message>
+        <message>
+            <source>Windows started but isn't letting Prism OS connect yet. Try again in a minute.</source>
+            <translation>Windows सुरू झाले पण अजून Prism OS ला कनेक्ट होऊ देत नाही. एका मिनिटाने पुन्हा प्रयत्न करा.</translation>
+        </message>
+        <message>
+            <source>Windows took too long to start. Try again, or restart the PC.</source>
+            <translation>Windows सुरू होण्यास खूप वेळ लागला. पुन्हा प्रयत्न करा किंवा PC रीस्टार्ट करा.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start. Try again, or restart the PC.</source>
+            <translation>Windows सुरू होऊ शकले नाही. पुन्हा प्रयत्न करा किंवा PC रीस्टार्ट करा.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't answering. Restart the PC, then try again.</source>
+            <translation>Windows मोड प्रतिसाद देत नाही. PC रीस्टार्ट करा, मग पुन्हा प्रयत्न करा.</translation>
+        </message>
+        <message>
+            <source>Windows mode couldn't sign in to Windows. Restart the PC, then try again.</source>
+            <translation>Windows मोडला Windows मध्ये साइन इन करता आले नाही. PC रीस्टार्ट करा, नंतर पुन्हा प्रयत्न करा.</translation>
+        </message>
+        <message>
+            <source>Windows didn't accept Windows mode's sign-in. Try again, and Windows mode signs in afresh.</source>
+            <translation>Windows ने Windows मोडचे साइन-इन स्वीकारले नाही. पुन्हा प्रयत्न करा, Windows मोड नव्याने साइन इन करेल.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't connect to Windows. Try again, or restart the PC.</source>
+            <translation>Prism OS ला Windows शी कनेक्ट करता आले नाही. पुन्हा प्रयत्न करा किंवा PC रीस्टार्ट करा.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't open the window for %1. Try again, or restart the PC.</source>
+            <translation>Prism OS ला %1 ची विंडो उघडता आली नाही. पुन्हा प्रयत्न करा किंवा PC रीस्टार्ट करा.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start %1. Try again.</source>
+            <translation>Windows ला %1 सुरू करता आले नाही. पुन्हा प्रयत्न करा.</translation>
+        </message>
+        <message>
+            <source>Windows signed in but wasn't ready to open %1 in time. Try again.</source>
+            <translation>Windows ने साइन इन केले पण %1 उघडण्यासाठी ते वेळेत तयार झाले नाही. पुन्हा प्रयत्न करा.</translation>
+        </message>
+        <message>
+            <source>The connection to Windows ended while %1 was opening. Try again.</source>
+            <translation>%1 उघडत असताना Windows शी कनेक्शन तुटले. पुन्हा प्रयत्न करा.</translation>
+        </message>
+        <message>
+            <source>%1 started, but Windows kept its window hidden.</source>
+            <translation>%1 सुरू झाले, पण Windows ने त्याची विंडो लपवून ठेवली.</translation>
+        </message>
+        <message>
+            <source>%1 didn't show a window.</source>
+            <translation>%1 ने विंडो दाखवली नाही.</translation>
+        </message>
+        <message>
+            <source>%1 closed before it opened. It may have run into a problem.</source>
+            <translation>%1 उघडण्याआधीच बंद झाले. त्यात काही समस्या आली असावी.</translation>
+        </message>
+        <message>
+            <source>Opening %1 was cancelled.</source>
+            <translation>%1 उघडणे रद्द केले गेले.</translation>
+        </message>
+        <message>
+            <source>%1 is already running in Windows, in the background, and didn't open a window this time.</source>
+            <translation>%1 आधीच Windows मध्ये बॅकग्राउंडला चालू आहे आणि या वेळी विंडो उघडली नाही.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open, and Windows mode never heard why.</source>
+            <translation>%1 उघडले नाही आणि त्याचे कारण Windows मोडला कळले नाही.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open. Try again, or restart the PC.</source>
+            <translation>%1 उघडले नाही. पुन्हा प्रयत्न करा किंवा PC रीस्टार्ट करा.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows मोड</translation>
+        </message>
+        <message>
+            <source>%1 didn't open</source>
+            <translation>%1 उघडले नाही</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>तपशील</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Copy %1 into Documents and open the copy?</source>
+            <translation>Windows ॲप्स फक्त तुमच्या शेअर केलेल्या फोल्डर्समधील फायली उघडू शकतात. %1 दस्तऐवजमध्ये कॉपी करून ती प्रत उघडायची?</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Move it to Documents, then try again.</source>
+            <translation>Windows ॲप्स फक्त तुमच्या शेअर केलेल्या फोल्डर्समधील फायली उघडू शकतात. ती दस्तऐवजमध्ये हलवा, नंतर पुन्हा प्रयत्न करा.</translation>
+        </message>
+        <message>
+            <source>The file couldn't be copied to Documents. Check there's space on this PC.</source>
+            <translation>फाइल दस्तऐवजमध्ये कॉपी करता आली नाही. या PC वर जागा आहे का ते तपासा.</translation>
+        </message>
+        <message>
+            <source>Restart this PC to finish.</source>
+            <translation>पूर्ण करण्यासाठी हा PC रीस्टार्ट करा.</translation>
+        </message>
+    </context>
+    <context>
         <name>SetupApp</name>
         <message>
             <source>Up to %1 GB</source>
@@ -1566,6 +1713,26 @@
         <message>
             <source>Windows stopped partway through getting ready. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
             <translation>तयार होत असताना Windows मध्येच थांबले. पुन्हा प्रयत्न करा, आणि पुन्हा असे झाल्यास आम्ही ते दुरुस्त करू शकू म्हणून 'समस्येची तक्रार करा' मधून पाठवा.</translation>
+        </message>
+        <message>
+            <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
+            <translation>इंस्टॉल होत असताना Windows मध्येच थांबले. पुन्हा प्रयत्न करा, आणि पुन्हा असे झाल्यास आम्ही ते दुरुस्त करू शकू म्हणून 'समस्येची तक्रार करा' मधून पाठवा.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Windows सेटअप लोड झाला, पण काहीही इंस्टॉल करण्याआधी थांबला. 'समस्येची तक्रार करा' मधून पाठवा, ज्यात Windows कुठे थांबले त्याचे चित्र जोडले जाते.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Windows सेटअप तुमच्या फाइलमधून लोड झाला, पण काहीही इंस्टॉल करण्याआधी थांबला. पुन्हा सुरुवातीपासून सुरू करा आणि Windows मोडला Microsoft कडून Windows 11 डाउनलोड करू द्या.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>या PC चा प्रोसेसर Windows 11 च्या सध्याच्या आवृत्त्या चालवू शकत नाही, त्यामुळे त्यावर Windows मोड चालणार नाही.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>ही फाइल स्वतःची सेटअप उत्तरे असलेली Windows 11 ची बदललेली प्रत आहे, आणि ती Windows मोडला सेटअप करू देत नाहीत. Microsoft ची मूळ फाइल वापरा.</translation>
         </message>
     </context>
 </TS>

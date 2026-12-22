@@ -569,4 +569,11 @@
             <translation>Questo PC</translation>
         </message>
     </context>
+    <context>
+        <name>Thumbnails</name>
+        <message>
+            <source>No preview</source>
+            <translation>Nessuna anteprima</translation>
+        </message>
+    </context>
 </TS>

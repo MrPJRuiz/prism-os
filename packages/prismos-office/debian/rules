@@ -34,3 +34,9 @@ override_dh_auto_install:
 override_dh_installsystemd:
 	dh_installsystemd --name=prismos-office-split --no-start
 	dh_installsystemd --name=prismos-office-slides --no-start
+	dh_installsystemd --name=prismos-office-language@ --no-start --no-enable
+	dh_installsystemd -pprismos-office --name=prismos-office-language prismos-office-language.timer prismos-office-language.path prismos-office-language.socket
+
+# The languages' user units go by a name of their own.
+override_dh_installsystemduser:
+	dh_installsystemduser --name=prismos-office-language

@@ -4,8 +4,14 @@
 // import PrismOS.UI, so loading them here covers all of them without each
 // app's main() having to do it.
 
+#include "translations.h"
+
+#include <KConfigGroup>
+#include <KSharedConfig>
+
 #include <QCoreApplication>
 #include <QDir>
+#include <QFile>
 #include <QLocale>
 #include <QSet>
 #include <QTranslator>
@@ -14,17 +20,21 @@ namespace {
 
 constexpr auto kDir = "/usr/share/prismos/translations";
 
-void loadPrismOSTranslations()
+QList<QTranslator *> &loaded()
 {
-    auto *app = QCoreApplication::instance();
-    if (!app || app->property("prismosTranslationsLoaded").toBool())
-        return;
-    app->setProperty("prismosTranslationsLoaded", true);
+    static QList<QTranslator *> list;
+    return list;
+}
 
-    // The display language (LANGUAGE, from Settings) can differ from the
-    // regional format (LANG), so this goes by uiLanguages, not language().
-    const QLocale locale;
-    const QStringList languages = locale.uiLanguages();
+void install(QCoreApplication *app, const QStringList &languages)
+{
+    for (QTranslator *translator : std::as_const(loaded())) {
+        QCoreApplication::removeTranslator(translator);
+        delete translator;
+    }
+    loaded().clear();
+    static QTranslator us;
+    QCoreApplication::removeTranslator(&us);
     if (languages.isEmpty() || languages.first() == QLatin1String("C"))
         return;
 
@@ -35,30 +45,75 @@ void loadPrismOSTranslations()
         if (english.territory() == QLocale::UnitedStates) {
             // The QML loader may import this plugin on a worker thread.
             // Keep the catalog alive without parenting across threads.
-            static QTranslator us;
             if (us.load(QStringLiteral("prismos-ui_en_US.qm"), QString::fromLatin1(kDir)))
                 QCoreApplication::installTranslator(&us);
         }
         return;
     }
 
+    const QString dir = QString::fromLatin1(kDir);
     QSet<QString> packages;
-    const auto files = QDir(QString::fromLatin1(kDir)).entryList({QStringLiteral("*.qm")}, QDir::Files);
+    const auto files = QDir(dir).entryList({QStringLiteral("*.qm")}, QDir::Files);
     for (const QString &file : files) {
         const int cut = file.indexOf(QLatin1Char('_'));
         if (cut > 0)
             packages.insert(file.left(cut));
     }
     for (const QString &package : std::as_const(packages)) {
-        auto *translator = new QTranslator(app);
-        // Tries fr_CA, then fr, in the order the session's languages are listed.
-        if (translator->load(locale, package, QStringLiteral("_"), QString::fromLatin1(kDir)))
-            QCoreApplication::installTranslator(translator);
-        else
-            delete translator;
+        // Tries fr_CA, then fr, in the order the languages are listed. The
+        // apps are written in English, so one listed there ends the search.
+        for (QString language : languages) {
+            language.replace(QLatin1Char('-'), QLatin1Char('_'));
+            if (language.startsWith(QLatin1String("en")))
+                break;
+            QString file;
+            for (QString code = language; file.isEmpty() && !code.isEmpty(); code.truncate(qMax(0, code.lastIndexOf(QLatin1Char('_'))))) {
+                const QString path = dir + QLatin1Char('/') + package + QLatin1Char('_') + code + QStringLiteral(".qm");
+                if (QFile::exists(path))
+                    file = path;
+            }
+            if (file.isEmpty())
+                continue;
+            auto *translator = new QTranslator(app);
+            if (translator->load(file) && QCoreApplication::installTranslator(translator))
+                loaded().append(translator);
+            else
+                delete translator;
+            break;
+        }
     }
 }
 
+void loadPrismOSTranslations()
+{
+    auto *app = QCoreApplication::instance();
+    if (!app || app->property("prismosTranslationsLoaded").toBool())
+        return;
+    app->setProperty("prismosTranslationsLoaded", true);
+
+    // The display language (LANGUAGE, from Settings) can differ from the
+    // regional format (LANG), so this goes by uiLanguages, not language().
+    install(app, QLocale().uiLanguages());
+}
+
+}
+
+Translations::Translations(QObject *parent)
+    : QObject(parent)
+{
+}
+
+void Translations::useAccount(const QString &user)
+{
+    auto config = KSharedConfig::openConfig(QStringLiteral("prismosrc"), KConfig::NoGlobals);
+    config->reparseConfiguration();
+    const QString chosen = user.isEmpty() ? QString() : KConfigGroup(config, QStringLiteral("Languages")).readEntry(user, QString());
+    if (chosen == m_shown)
+        return;
+    m_shown = chosen;
+    install(QCoreApplication::instance(), chosen.isEmpty() ? QLocale::system().uiLanguages() : chosen.split(QLatin1Char(':'), Qt::SkipEmptyParts));
+    if (QQmlEngine *engine = qmlEngine(this))
+        engine->retranslate();
 }
 
 // Runs when the plugin is loaded, which is after the application object

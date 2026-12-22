@@ -2,6 +2,100 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="tr">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>Güvenle başlatılıyor</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Disk parolanızı girin</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>Bu parola işe yaramadı. Yeniden deneyin.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Başlatmak için PIN'inizi girin</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>Bu PIN işe yaramadı. Yeniden deneyin.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Güvenlik anahtarınızın PIN'ini girin</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Güvenlik anahtarınıza dokunun</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Tam kilit parolanızı girin</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>Bu girilene kadar dosyalarınız şifrelidir</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock açık</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>Bu rengi kullan</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>Renk seçin</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>İptal</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>Gölge</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>Renk tonu</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>Onaltılık kod</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Kırmızı</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Yeşil</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Mavi</translation>
+        </message>
+    </context>
+    <context>
         <name>ComboBox</name>
         <message>
             <source>%1, %2</source>
@@ -41,6 +135,60 @@
         <message>
             <source>Scrolling strip</source>
             <translation>Kayan şerit</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>Bu ağ, bilgisayarınıza IP adresi vermiyor</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>Yönlendiricinin verebileceği adresler tükenmiş olabilir. Yönlendiriciyi yeniden başlatın veya yeniden deneyin.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>Adres alınana kadar hiçbir şey yüklenmez. Yönlendiriciyi yeniden başlatın veya yeniden deneyin.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>Yeniden deneniyor</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Yeniden dene</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>Bu ev ağınız mı, iş ağınız mı yoksa ortak bir ağ mı?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Ev</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Buradaki cihazlara güveniyorsunuz. Yazıcıları ve ekranları bulun, dosya paylaşın ve telefonunuzu bağlayın.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>İş</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Yazıcıları ve paylaşılan klasörleri bulup kullanın. Siz açmadıkça bu bilgisayar kendinden hiçbir şey paylaşmaz.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Genel</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Kafeler, oteller ve diğer her yer. Bu bilgisayar gizli kalır ve başka cihaz aramaz.</translation>
         </message>
     </context>
     <context>
@@ -184,6 +332,17 @@
         <message>
             <source>Selection</source>
             <translation>Seçim</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>Bu ağ genel ağ olarak değerlendiriliyor.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Değiştir</translation>
         </message>
     </context>
     <context>

@@ -95,6 +95,46 @@
             <source>Blurs the desktop behind the text so it stays easy to read.</source>
             <translation>Розмиває робочий стіл за текстом, щоб його було легко читати.</translation>
         </message>
+        <message>
+            <source>Colours</source>
+            <translation>Кольори</translation>
+        </message>
+        <message>
+            <source>Change any of these in the scheme you chose. Choosing another scheme brings its own colours.</source>
+            <translation>Змініть будь-який із цих кольорів у вибраній схемі. Вибір іншої схеми застосує її кольори.</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>Колір тексту</translation>
+        </message>
+        <message>
+            <source>What you type, and most of what programs print.</source>
+            <translation>Те, що ви вводите, і більшість того, що виводять програми.</translation>
+        </message>
+        <message>
+            <source>Background colour</source>
+            <translation>Колір тла</translation>
+        </message>
+        <message>
+            <source>Prompt colour</source>
+            <translation>Колір запрошення</translation>
+        </message>
+        <message>
+            <source>Your name and this PC's before each command. Anything else that programs print in green changes with it.</source>
+            <translation>Ваше ім'я та ім'я цього комп'ютера перед кожною командою. Разом із ним змінюється й усе інше, що програми виводять зеленим.</translation>
+        </message>
+        <message>
+            <source>Reset to defaults</source>
+            <translation>Скинути до стандартних</translation>
+        </message>
+        <message>
+            <source>Puts every setting on this page back to how it came.</source>
+            <translation>Повертає всі параметри на цій сторінці до початкового стану.</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>Скинути</translation>
+        </message>
     </context>
     <context>
         <name>Chrome</name>
@@ -241,6 +281,13 @@
         <message>
             <source>Print selection</source>
             <translation>Друк виділеного</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourRow</name>
+        <message>
+            <source>Use the scheme's colour</source>
+            <translation>Використати колір схеми</translation>
         </message>
     </context>
     <context>

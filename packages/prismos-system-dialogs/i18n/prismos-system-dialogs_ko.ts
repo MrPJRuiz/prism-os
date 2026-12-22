@@ -625,6 +625,25 @@
         </message>
     </context>
     <context>
+        <name>NetworkCard</name>
+        <message>
+            <source>You're connected to %1. Your answer decides what the other devices on it can see and reach.</source>
+            <translation>%1에 연결되었습니다. 선택에 따라 네트워크의 다른 장치가 보고 접근할 수 있는 항목이 정해집니다.</translation>
+        </message>
+        <message>
+            <source>Waiting for your password</source>
+            <translation>암호를 기다리는 중</translation>
+        </message>
+        <message>
+            <source>If you don't choose, it's treated as public. You can change this later in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>선택하지 않으면 공용으로 취급됩니다. 나중에 설정 &gt; 개인 정보 및 보안 &gt; 방화벽에서 변경할 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>나중에</translation>
+        </message>
+    </context>
+    <context>
         <name>NotRespondingCard</name>
         <message>
             <source>%1 isn't responding</source>
@@ -750,6 +769,241 @@
         </message>
     </context>
     <context>
+        <name>PolicyMessage</name>
+        <message>
+            <source>Backup needs to read Windows mode's disk to back it up.</source>
+            <translation>Windows 모드를 백업하려면 백업에서 해당 디스크를 읽어야 합니다.</translation>
+        </message>
+        <message>
+            <source>Backup needs permission to make its folder on this drive.</source>
+            <translation>백업에서 이 드라이브에 폴더를 만들려면 권한이 필요합니다.</translation>
+        </message>
+        <message>
+            <source>Turn off the camera or microphone for every app?</source>
+            <translation>모든 앱에서 카메라 또는 마이크를 끄시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Stop the app using the camera?</source>
+            <translation>앱의 카메라 사용을 중지하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Turn this back on for every app?</source>
+            <translation>모든 앱에서 이 기능을 다시 켜시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Allow the USB device Prism OS blocked? It will work until you unplug it.</source>
+            <translation>Prism OS에서 차단한 USB 장치를 허용하시겠습니까? 연결을 해제할 때까지 작동합니다.</translation>
+        </message>
+        <message>
+            <source>Cooler wants to change this PC's cooler</source>
+            <translation>Cooler에서 이 PC의 쿨러를 변경하려고 합니다</translation>
+        </message>
+        <message>
+            <source>Prism OS needs an administrator password to change how this computer checks for updates.</source>
+            <translation>Prism OS에서 이 컴퓨터가 업데이트를 확인하는 방식을 변경하려면 관리자 암호가 필요합니다.</translation>
+        </message>
+        <message>
+            <source>Connect this network drive as a folder?</source>
+            <translation>이 네트워크 드라이브를 폴더로 연결하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Your phone will be able to approve administrator actions with your fingerprint.</source>
+            <translation>휴대폰에서 지문으로 관리자 작업을 승인할 수 있게 됩니다.</translation>
+        </message>
+        <message>
+            <source>Your phone will no longer approve administrator actions.</source>
+            <translation>휴대폰에서 더 이상 관리자 작업을 승인하지 않습니다.</translation>
+        </message>
+        <message>
+            <source>Protect this PC wants to change how the disk opens</source>
+            <translation>이 PC 보호에서 디스크를 여는 방식을 변경하려고 합니다</translation>
+        </message>
+        <message>
+            <source>Lock this PC down</source>
+            <translation>이 PC 긴급 잠금</translation>
+        </message>
+        <message>
+            <source>Let Prism OS open this Windows drive at every start-up, so Steam can play the games on it?</source>
+            <translation>Steam에서 이 Windows 드라이브의 게임을 플레이할 수 있도록 시작할 때마다 Prism OS에서 이 드라이브를 열도록 허용하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Change the restore points or how Prism OS starts?</source>
+            <translation>복원 지점 또는 Prism OS의 시작 방식을 변경하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Save a version of your files before putting one back?</source>
+            <translation>이전 버전으로 되돌리기 전에 파일의 현재 버전을 저장하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Change how Rewind keeps earlier versions of files on this PC?</source>
+            <translation>되감기가 이 PC에서 파일의 이전 버전을 보관하는 방식을 변경하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Report a problem needs an administrator password to add the system log to your report.</source>
+            <translation>문제 보고에서 보고서에 시스템 로그를 추가하려면 관리자 암호가 필요합니다.</translation>
+        </message>
+        <message>
+            <source>Change how Prism OS installs updates?</source>
+            <translation>Prism OS에서 업데이트를 설치하는 방식을 변경하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Change when Prism OS updates?</source>
+            <translation>Prism OS의 업데이트 시기를 변경하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Change where Prism OS sets the clock from?</source>
+            <translation>Prism OS에서 시계를 맞추는 기준을 변경하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Change how strongly Prism OS protects this computer?</source>
+            <translation>Prism OS에서 이 컴퓨터를 보호하는 수준을 변경하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Change what other computers can reach on this PC?</source>
+            <translation>다른 컴퓨터가 이 PC에서 접근할 수 있는 항목을 변경하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Turn the firewall off? Other computers will be able to reach any app on this PC that waits for connections.</source>
+            <translation>방화벽을 끄시겠습니까? 다른 컴퓨터가 이 PC에서 연결을 기다리는 모든 앱에 접근할 수 있게 됩니다.</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses hyper-threading?</source>
+            <translation>이 컴퓨터에서 하이퍼스레딩을 사용할지 여부를 변경하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses Thunderbolt and USB4 devices?</source>
+            <translation>이 컴퓨터에서 Thunderbolt 및 USB4 장치를 사용할지 여부를 변경하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer runs 32-bit apps such as Steam?</source>
+            <translation>이 컴퓨터에서 Steam 같은 32비트 앱을 실행할지 여부를 변경하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Install or remove gamescope for Steam games?</source>
+            <translation>Steam 게임용 gamescope를 설치하거나 제거하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Install or remove the performance overlay for Steam games?</source>
+            <translation>Steam 게임용 성능 오버레이를 설치하거나 제거하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Change which driver your NVIDIA graphics card uses?</source>
+            <translation>NVIDIA 그래픽 카드에서 사용하는 드라이버를 변경하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Sign the drivers built on this PC so the firmware can trust them?</source>
+            <translation>펌웨어가 신뢰할 수 있도록 이 PC에서 빌드한 드라이버에 서명하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Turn on Steam and 32-bit apps or anti-cheat support for games?</source>
+            <translation>Steam 및 32비트 앱 또는 게임용 안티치트 지원을 켜시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Install Steam from Valve and turn on the 32-bit apps it needs?</source>
+            <translation>Valve의 Steam을 설치하고 필요한 32비트 앱을 켜시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Download and install Broadcom's driver for your Wi-Fi?</source>
+            <translation>Wi-Fi용 Broadcom 드라이버를 다운로드하여 설치하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for your Xbox Wireless Adapter?</source>
+            <translation>Xbox Wireless Adapter용 드라이버를 다운로드하여 설치하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for this Mac's FaceTime HD camera?</source>
+            <translation>이 Mac의 FaceTime HD 카메라용 드라이버를 다운로드하여 설치하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Download and install the typing method for this keyboard?</source>
+            <translation>이 키보드의 입력 방법을 다운로드하여 설치하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Download and install this printer's driver?</source>
+            <translation>이 프린터의 드라이버를 다운로드하여 설치하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Change where a fingerprint can be used instead of the password?</source>
+            <translation>암호 대신 지문을 사용할 수 있는 곳을 변경하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Let Prism OS write a new pairing key into the fingerprint reader?</source>
+            <translation>Prism OS에서 지문 인식기에 새 페어링 키를 쓰도록 허용하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Add or remove a security key for signing in?</source>
+            <translation>로그인용 보안 키를 추가하거나 제거하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Change Prism OS's advanced protection?</source>
+            <translation>Prism OS의 고급 보호를 변경하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Change whether Prism OS blocks the internet when a VPN drops?</source>
+            <translation>VPN 연결이 끊어지면 Prism OS에서 인터넷을 차단할지 여부를 변경하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Change whether Wi-Fi uses a new private address every time it connects?</source>
+            <translation>Wi-Fi에 연결할 때마다 새 개인 주소를 사용할지 여부를 변경하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Measure what Prism OS can clear to free up space?</source>
+            <translation>공간을 확보하기 위해 Prism OS에서 정리할 수 있는 항목을 확인하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Free up space by removing what Prism OS no longer needs?</source>
+            <translation>Prism OS에 더 이상 필요하지 않은 항목을 제거하여 공간을 확보하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Let Prism OS free up space by itself when the disk is nearly full?</source>
+            <translation>디스크가 거의 가득 차면 Prism OS에서 자동으로 공간을 확보하도록 허용하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Free up space now that the disk is nearly full?</source>
+            <translation>디스크가 거의 가득 찼습니다. 지금 공간을 확보하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Change the languages Brave checks spelling in?</source>
+            <translation>Brave에서 맞춤법을 검사하는 언어를 변경하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Change who can use this computer?</source>
+            <translation>이 컴퓨터를 사용할 수 있는 사람을 변경하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Set up a new language on this computer?</source>
+            <translation>이 컴퓨터에 새 언어를 설정하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Setup wants to create the first account on this computer.</source>
+            <translation>설치 프로그램에서 이 컴퓨터에 첫 번째 계정을 만들려고 합니다.</translation>
+        </message>
+        <message>
+            <source>Setup wants to finish and sign in to the new account.</source>
+            <translation>설치 프로그램에서 설정을 마치고 새 계정에 로그인하려고 합니다.</translation>
+        </message>
+        <message>
+            <source>Look for other systems on this PC?</source>
+            <translation>이 PC에서 다른 시스템을 찾으시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Change what this PC starts?</source>
+            <translation>이 PC에서 시작하는 항목을 변경하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Opening Windows apps from here needs the administrator password.</source>
+            <translation>여기에서 Windows 앱을 열려면 관리자 암호가 필요합니다.</translation>
+        </message>
+        <message>
+            <source>Let Windows use this USB device? It goes to Windows whenever Windows mode is running.</source>
+            <translation>Windows에서 이 USB 장치를 사용하도록 허용하시겠습니까? Windows 모드가 실행 중일 때는 항상 Windows에 연결됩니다.</translation>
+        </message>
+        <message>
+            <source>Remove Windows mode? Windows and the programs in it are deleted.</source>
+            <translation>Windows 모드를 제거하시겠습니까? Windows와 그 안의 프로그램이 삭제됩니다.</translation>
+        </message>
+    </context>
+    <context>
         <name>Prompts</name>
         <message>
             <source>Tonight at %1</source>
@@ -858,6 +1112,10 @@
         <message>
             <source>Not now</source>
             <translation>나중에</translation>
+        </message>
+        <message>
+            <source>Your choice couldn't be saved. Try again in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>선택 내용을 저장할 수 없습니다. 설정 &gt; 개인 정보 및 보안 &gt; 방화벽에서 다시 시도하세요.</translation>
         </message>
     </context>
     <context>

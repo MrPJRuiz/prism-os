@@ -13,8 +13,8 @@ class QProcess;
 // it, in a series that drives the card. NVIDIA's driver as Debian builds it
 // (550) is offered only to a card none of those series drive.
 // settings-graphics-driver does the switching as root and reports its steps;
-// with Secure Boot on it also queues this PC's module key and prints the code
-// the firmware asks for at the next restart.
+// with Secure Boot on it also has the firmware asked to trust this PC's module
+// key (DriverKey).
 class Graphics : public QObject
 {
     Q_OBJECT
@@ -63,6 +63,9 @@ class Graphics : public QObject
     // The code to type into the firmware's key enrolment screen, once queued.
     Q_PROPERTY(QString enrolCode READ enrolCode NOTIFY changed)
     Q_PROPERTY(bool driverKeyTrusted READ driverKeyTrusted NOTIFY changed)
+    // Why this start-up fell back to the open driver (graphics-driver-fallback):
+    // "key" (Secure Boot does not trust the driver's key), "other", or empty.
+    Q_PROPERTY(QString fallback READ fallback NOTIFY changed)
     // Why the last switch failed, in plain words, or empty.
     Q_PROPERTY(QString error READ error NOTIFY changed)
     // The desktop never appeared on the first start-up with NVIDIA's driver,
@@ -101,6 +104,7 @@ public:
     QString log() const { return m_log; }
     QString enrolCode() const { return m_code; }
     bool driverKeyTrusted() const { return m_keyTrusted; }
+    QString fallback() const;
     QString error() const { return m_error; }
     bool trialFailed() const;
     bool nvidiaBuildRefused() const;

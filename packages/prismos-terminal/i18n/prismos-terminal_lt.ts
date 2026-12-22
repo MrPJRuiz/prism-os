@@ -95,6 +95,46 @@
             <source>Blurs the desktop behind the text so it stays easy to read.</source>
             <translation>Susulieja darbalaukį už teksto, kad jis liktų lengvai skaitomas.</translation>
         </message>
+        <message>
+            <source>Colours</source>
+            <translation>Spalvos</translation>
+        </message>
+        <message>
+            <source>Change any of these in the scheme you chose. Choosing another scheme brings its own colours.</source>
+            <translation>Pakeiskite bet kurią iš šių spalvų pasirinktoje schemoje. Pasirinkus kitą schemą, naudojamos jos spalvos.</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>Teksto spalva</translation>
+        </message>
+        <message>
+            <source>What you type, and most of what programs print.</source>
+            <translation>Tai, ką rašote, ir didžioji dalis to, ką išveda programos.</translation>
+        </message>
+        <message>
+            <source>Background colour</source>
+            <translation>Fono spalva</translation>
+        </message>
+        <message>
+            <source>Prompt colour</source>
+            <translation>Raginimo spalva</translation>
+        </message>
+        <message>
+            <source>Your name and this PC's before each command. Anything else that programs print in green changes with it.</source>
+            <translation>Jūsų vardas ir šio kompiuterio pavadinimas prieš kiekvieną komandą. Kartu keičiasi ir visa kita, ką programos išveda žaliai.</translation>
+        </message>
+        <message>
+            <source>Reset to defaults</source>
+            <translation>Atstatyti numatytuosius</translation>
+        </message>
+        <message>
+            <source>Puts every setting on this page back to how it came.</source>
+            <translation>Grąžina visus šio puslapio nustatymus į pradinę būseną.</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>Atstatyti</translation>
+        </message>
     </context>
     <context>
         <name>Chrome</name>
@@ -241,6 +281,13 @@
         <message>
             <source>Print selection</source>
             <translation>Spausdinti pažymėtą</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourRow</name>
+        <message>
+            <source>Use the scheme's colour</source>
+            <translation>Naudoti schemos spalvą</translation>
         </message>
     </context>
     <context>

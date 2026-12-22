@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>Tidak ada disk di drive ini. Masukkan disk dan disk akan terbuka di sini.</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation>CD Audio</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1050,10 +1054,6 @@
             <translation>Prism OS tidak dapat menemukan “%1”. Periksa ejaannya lalu coba lagi.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Itu bukan tempat yang dikenal Prism OS. Ketik folder atau berkas seperti ~/Documents, atau alamat web.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>membuat berkas</translation>
         </message>
@@ -1180,6 +1180,35 @@
         <message>
             <source>extract</source>
             <translation>mengekstrak</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Ulangi pintasan baru</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Urungkan pintasan baru</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Itu bukan tempat atau program yang dikenal Prism OS. Ketik folder atau berkas seperti ~/Documents, alamat web, atau nama aplikasi.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Pintasan</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Pintasan</translation>
+        </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Ulangi berkas baru</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Urungkan berkas baru</translation>
         </message>
     </context>
     <context>
@@ -1888,6 +1917,22 @@
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Klik dua kali untuk membuka item (klik sekali untuk memilih)</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Buat pintasan</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Pindahkan ke sini</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Salin ke sini</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Buat pintasan di sini</translation>
+        </message>
     </context>
     <context>
         <name>FolderLook</name>
@@ -2223,6 +2268,10 @@
         <message>
             <source>No disc</source>
             <translation>Tidak ada disk</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation>Buka untuk memutar atau menyalin lagunya</translation>
         </message>
     </context>
     <context>
@@ -3342,6 +3391,41 @@
         </message>
     </context>
     <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Kotak aman</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>Kotak aman tidak dapat dibuka</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>Kotak aman memerlukan tampilan Wayland desktop, tetapi tampilan itu tidak ada.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>Filter panggilan sistem kotak aman tidak dapat disiapkan.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>Kotak aman tidak dapat disiapkan.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't make the sealed space for it.</source>
+            <translation>Prism OS tidak dapat membuat ruang tertutup untuknya.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1 langsung tertutup</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>Mungkin aplikasi ini memerlukan sesuatu yang ditahan kotak aman, seperti internet.</translation>
+        </message>
+    </context>
+    <context>
         <name>SafeBoxPlan</name>
         <message>
             <source>Only files can open in the safe box.</source>
@@ -3497,10 +3581,6 @@
             <translation>Buat pintasan</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Pintasan membuka berkas, folder, atau halaman web dari sini.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Lokasi</translation>
         </message>
@@ -3523,6 +3603,30 @@
         <message>
             <source>Create</source>
             <translation>Buat</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Pintasan membuka berkas, folder, aplikasi, atau halaman web dari sini.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Telusuri…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Berkas</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Folder</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Pilih berkas</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Pilih folder</translation>
         </message>
     </context>
     <context>

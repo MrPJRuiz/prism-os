@@ -95,6 +95,46 @@
             <source>Blurs the desktop behind the text so it stays easy to read.</source>
             <translation>Izpludina darbvirsmu aiz teksta, lai tas paliktu viegli lasāms.</translation>
         </message>
+        <message>
+            <source>Colours</source>
+            <translation>Krāsas</translation>
+        </message>
+        <message>
+            <source>Change any of these in the scheme you chose. Choosing another scheme brings its own colours.</source>
+            <translation>Mainiet jebkuru no šīm krāsām izvēlētajā shēmā. Izvēloties citu shēmu, tiek lietotas tās krāsas.</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>Teksta krāsa</translation>
+        </message>
+        <message>
+            <source>What you type, and most of what programs print.</source>
+            <translation>Tas, ko rakstāt, un lielākā daļa no tā, ko izvada programmas.</translation>
+        </message>
+        <message>
+            <source>Background colour</source>
+            <translation>Fona krāsa</translation>
+        </message>
+        <message>
+            <source>Prompt colour</source>
+            <translation>Uzvednes krāsa</translation>
+        </message>
+        <message>
+            <source>Your name and this PC's before each command. Anything else that programs print in green changes with it.</source>
+            <translation>Jūsu vārds un šī datora nosaukums pirms katras komandas. Līdz ar to mainās arī viss pārējais, ko programmas izvada zaļā krāsā.</translation>
+        </message>
+        <message>
+            <source>Reset to defaults</source>
+            <translation>Atiestatīt uz noklusējumu</translation>
+        </message>
+        <message>
+            <source>Puts every setting on this page back to how it came.</source>
+            <translation>Atjauno visus šīs lapas iestatījumus sākotnējā stāvoklī.</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>Atiestatīt</translation>
+        </message>
     </context>
     <context>
         <name>Chrome</name>
@@ -241,6 +281,13 @@
         <message>
             <source>Print selection</source>
             <translation>Drukāt atlasi</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourRow</name>
+        <message>
+            <source>Use the scheme's colour</source>
+            <translation>Lietot shēmas krāsu</translation>
         </message>
     </context>
     <context>

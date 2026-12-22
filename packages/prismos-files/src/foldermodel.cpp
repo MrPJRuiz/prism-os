@@ -562,6 +562,9 @@ QString FolderModel::title() const
         return QFileInfo(clean).fileName();
     }
     const QString name = m_url.fileName();
+    if (name.isEmpty() && m_url.scheme() == QLatin1String("audiocd")) {
+        return QCoreApplication::translate("Drives", "Audio CD");
+    }
     return name.isEmpty() ? m_url.host() : name;
 }
 
@@ -685,6 +688,10 @@ QVariantList FolderModel::crumbs() const
         // administrator mode.
         add(QCoreApplication::translate("FolderModel", "This computer"), computerUrl());
         add(Drives::instance()->driveFor(QStringLiteral("/")).name, QUrl::fromLocalFile(QStringLiteral("/")));
+    } else if (m_url.scheme() == QLatin1String("audiocd")) {
+        // A music CD reads as the drive it is in, not as "audiocd".
+        add(QCoreApplication::translate("FolderModel", "This computer"), computerUrl());
+        add(QCoreApplication::translate("Drives", "Audio CD"), url);
     } else {
         add(m_url.host().isEmpty() ? m_url.scheme() : m_url.host(), url);
     }
@@ -1726,7 +1733,8 @@ QList<FolderModel::Entry> FolderModel::driveEntries() const
         e.icon = drive.themeIcon + QStringLiteral(",drive-harddisk");
         const bool cloud = drive.kind == QLatin1String("cloud");
         const bool phone = drive.kind == QLatin1String("phone");
-        const bool network = !phone && drive.url.isValid() && !drive.url.isEmpty();
+        const bool audioCd = drive.kind == QLatin1String("audiocd");
+        const bool network = !phone && !audioCd && drive.url.isValid() && !drive.url.isEmpty();
         e.url = drive.target();
         e.col2 = cloud ? QCoreApplication::translate("FolderModel", "Cloud drive")
             : phone ? QCoreApplication::translate("FolderModel", "Portable device")
@@ -1745,6 +1753,8 @@ QList<FolderModel::Entry> FolderModel::driveEntries() const
                                        : QCoreApplication::translate("FolderModel", "Disconnected, open it to connect");
         } else if (phone) {
             e.subtitle = QCoreApplication::translate("FolderModel", "Connected by USB");
+        } else if (audioCd) {
+            e.subtitle = QCoreApplication::translate("FolderModel", "Open it to play or copy the songs");
         } else if (network) {
             // Where it is, written the way Windows writes a share.
             e.subtitle = drive.url.scheme() == QLatin1String("smb")

@@ -41,6 +41,7 @@ namespace
 {
 const QString killSwitchFile = QStringLiteral("/etc/prismos/vpn-kill-switch");
 const QString killSwitchStateFile = QStringLiteral("/run/prismos/kill-switch");
+const QString wifiNewFile = QStringLiteral("/etc/prismos/wifi-new-address");
 const QString networkHelper = QStringLiteral("/usr/libexec/prismos/settings-network");
 
 const QString wifiType = QStringLiteral("802-11-wireless");
@@ -199,6 +200,11 @@ void NetworkSettings::refresh()
     const bool killSwitch = m_killSwitch;
     const QString killSwitchState = m_killSwitchState;
     readKillSwitch();
+    const bool wifiNew = QFile::exists(wifiNewFile);
+    if (wifiNew != m_wifiNewAddress) {
+        m_wifiNewAddress = wifiNew;
+        Q_EMIT wifiNewAddressChanged();
+    }
 
     const auto active = NetworkManager::activeConnections();
     QHash<QString, NetworkManager::ActiveConnection::Ptr> activeByUuid;
@@ -405,10 +411,20 @@ QVariantMap NetworkSettings::readCurrent()
 
     // An empty choice means the default (NetworkManager.conf.d): Wi-Fi gets
     // a new random address every time it connects, as GrapheneOS does, and
-    // Ethernet an address of its own for each network.
+    // Ethernet an address of its own for each network. prismos-network gives
+    // Wi-Fi with a password of its own one address for good (stable-ssid,
+    // NetShared::keepsOneAddress) once it has disconnected, unless every
+    // network is to get a new one every time (wifiNewFile).
     const QString assigned = str(p.value(wifi ? wifiType : wiredType), "assigned-mac-address");
-    current.insert(QStringLiteral("privateAddress"),
-                   assigned == QLatin1String("stable") || assigned == QLatin1String("random") || assigned.isEmpty());
+    const bool kept = assigned == QLatin1String("stable") || assigned == QLatin1String("stable-ssid");
+    const bool isPrivate = kept || assigned == QLatin1String("random") || assigned.isEmpty();
+    const bool passwordWifi = wifi && NetShared::keepsOneAddress(p);
+    const bool oneAddress = passwordWifi && !m_wifiNewAddress;
+    current.insert(QStringLiteral("privateAddress"), isPrivate);
+    current.insert(QStringLiteral("oneAddress"), oneAddress);
+    current.insert(QStringLiteral("passwordWifi"), passwordWifi);
+    // Switched off, what switching it on would give.
+    current.insert(QStringLiteral("privateKept"), isPrivate ? kept || (!wifi && assigned.isEmpty()) : !wifi || oneAddress);
 
     NetworkManager::Device::Ptr device;
     if (!chosen->devices().isEmpty()) {
@@ -423,6 +439,13 @@ QVariantMap NetworkSettings::readCurrent()
     static const QStringList tethering = {QStringLiteral("rndis_host"), QStringLiteral("cdc_ether"), QStringLiteral("cdc_ncm"),
                                           QStringLiteral("huawei_cdc_ncm"), QStringLiteral("cdc_eem"), QStringLiteral("ipheth")};
     if (assigned.isEmpty() && tethering.contains(device->driver())) {
+        current.insert(QStringLiteral("privateAddress"), false);
+    }
+    // Broadcom's own Wi-Fi driver keeps the chip's address, and a private
+    // one would stop the network from being joined at all.
+    const bool fixedAddress = wifi && QFile::exists(NetShared::fixedAddressModule);
+    current.insert(QStringLiteral("fixedAddress"), fixedAddress);
+    if (fixedAddress) {
         current.insert(QStringLiteral("privateAddress"), false);
     }
 
@@ -662,8 +685,16 @@ void NetworkSettings::setPrivateAddress(bool on)
     const bool wifi = m_current.value(QStringLiteral("wifi")).toBool();
     const QString key = wifi ? QStringLiteral("802-11-wireless.cloned-mac-address") : QStringLiteral("802-3-ethernet.cloned-mac-address");
     const QString off = wifi ? QStringLiteral("permanent") : QStringLiteral("preserve");
+    const bool kept = !wifi || m_current.value(QStringLiteral("oneAddress")).toBool();
     m_current.insert(QStringLiteral("privateAddress"), on);
-    const QString private_ = wifi ? QStringLiteral("random") : QStringLiteral("stable");
+    m_current.insert(QStringLiteral("privateKept"), kept);
+    QString private_ = !wifi ? QStringLiteral("stable") : kept ? QStringLiteral("stable-ssid") : QStringLiteral("random");
+    // A network with a password, while every network gets a new address
+    // every time, goes back to the default (empty) rather than a fixed
+    // "random", so turning that switch off gives it one address again.
+    if (wifi && !kept && m_current.value(QStringLiteral("passwordWifi")).toBool()) {
+        private_.clear();
+    }
     modifyCurrent(QStringLiteral("private"), {key, on ? private_ : off}, true, tr("The hardware address was not changed"));
 }
 
@@ -746,6 +777,31 @@ void NetworkSettings::setKillSwitch(bool on)
         QTimer::singleShot(1500, this, &NetworkSettings::refresh);
     });
     process->start(QStringLiteral("pkexec"), {networkHelper, QStringLiteral("kill-switch"), on ? QStringLiteral("on") : QStringLiteral("off")});
+}
+
+// prismos-network changes the saved networks still on the default as each
+// one is not in use, so the network in use moves over the next time it
+// joins rather than dropping now.
+void NetworkSettings::setWifiNewAddress(bool on)
+{
+    if (!m_busy.isEmpty() || on == m_wifiNewAddress) {
+        Q_EMIT wifiNewAddressChanged();
+        return;
+    }
+    setBusy(QStringLiteral("wifinew"));
+    auto process = new QProcess(this);
+    connect(process, &QProcess::finished, this, [this, process](int code) {
+        process->deleteLater();
+        setBusy(QString());
+        if (code == 126 || code == 127) {
+            Q_EMIT failed(tr("The private address choice was not changed"), tr("The password was not given."));
+        } else if (code != 0) {
+            Q_EMIT failed(tr("The private address choice was not changed"), tr("Prism OS could not change it. Try again."));
+        }
+        Q_EMIT wifiNewAddressChanged();
+        refresh();
+    });
+    process->start(QStringLiteral("pkexec"), {networkHelper, QStringLiteral("wifi-new-address"), on ? QStringLiteral("on") : QStringLiteral("off")});
 }
 
 QString NetworkSettings::checkWireGuard(const QVariantMap &details) const

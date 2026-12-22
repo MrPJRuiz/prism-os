@@ -2451,6 +2451,10 @@
             <source>This week's camera and microphone use in History</source>
             <translation>履歴で今週のカメラとマイクの使用状況を確認</translation>
         </message>
+        <message>
+            <source>In use now</source>
+            <translation>使用中</translation>
+        </message>
     </context>
     <context>
         <name>PasswordPill</name>
@@ -2543,6 +2547,77 @@
         <message>
             <source>Now</source>
             <translation>現在</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Turn back on</source>
+            <translation>オンに戻す</translation>
+        </message>
+        <message>
+            <source>The network is off</source>
+            <translation>ネットワークはオフです</translation>
+        </message>
+        <message>
+            <source>The panic key cut it. Turn it back on when you are ready.</source>
+            <translation>パニック キーによって切断されました。準備ができたらオンに戻してください。</translation>
+        </message>
+        <message>
+            <source>A USB device</source>
+            <translation>USB デバイス</translation>
+        </message>
+        <message>
+            <source>%1 says it's a keyboard. Allow it only if you plugged in a keyboard.</source>
+            <translation>%1 はキーボードとして認識されています。キーボードを接続した場合にのみ許可してください。</translation>
+        </message>
+        <message>
+            <source>%1 says it's a network adapter. Allow it only if you recognise it.</source>
+            <translation>%1 はネットワーク アダプターとして認識されています。心当たりがある場合にのみ許可してください。</translation>
+        </message>
+        <message>
+            <source>%1 was plugged in. Allow it only if you recognise it.</source>
+            <translation>%1 が接続されました。心当たりがある場合にのみ許可してください。</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>確認</translation>
+        </message>
+        <message>
+            <source>Allow once</source>
+            <translation>1 回だけ許可</translation>
+        </message>
+        <message>
+            <source>Keep blocked</source>
+            <translation>ブロックしたままにする</translation>
+        </message>
+        <message>
+            <source>Prism OS blocked a USB device</source>
+            <translation>Prism OS が USB デバイスをブロックしました</translation>
+        </message>
+        <message>
+            <source>You can also allow it from the shield on the taskbar.</source>
+            <translation>タスク バーの盾のアイコンから許可することもできます。</translation>
+        </message>
+        <message>
+            <source>A security update has been ready for over a day. Installing it keeps your computer protected.</source>
+            <translation>セキュリティ更新プログラムが 1 日以上前から準備できています。インストールすると、コンピューターが保護された状態に保たれます。</translation>
+        </message>
+        <message>
+            <source>%1 security updates have been ready for over a day. Installing them keeps your computer protected.</source>
+            <translation>%1 件のセキュリティ更新プログラムが 1 日以上前から準備できています。インストールすると、コンピューターが保護された状態に保たれます。</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>後で</translation>
+        </message>
+        <message>
+            <source>Install now</source>
+            <translation>今すぐインストール</translation>
+        </message>
+        <message>
+            <source>Security updates are waiting</source>
+            <translation>セキュリティ更新プログラムが待機中です</translation>
         </message>
     </context>
     <context>
@@ -3592,6 +3667,10 @@
         <message>
             <source>Instant hotspot, no password needed</source>
             <translation>インスタント ホットスポット、パスワード不要</translation>
+        </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>接続済み、インターネットなし</translation>
         </message>
     </context>
     <context>

@@ -678,6 +678,569 @@
         </message>
     </context>
     <context>
+        <name>Curated</name>
+        <message>
+            <source>Painting and photo editing</source>
+            <translation>Vẽ tranh và chỉnh sửa ảnh</translation>
+        </message>
+        <message>
+            <source>Photoshop</source>
+            <translation>Photoshop</translation>
+        </message>
+        <message>
+            <source>Free, opens PSD files</source>
+            <translation>Miễn phí, mở được tệp PSD</translation>
+        </message>
+        <message>
+            <source>Opens PSD files</source>
+            <translation>Mở tệp PSD</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop</source>
+            <translation>Thay thế tốt cho Photoshop</translation>
+        </message>
+        <message>
+            <source>Opens your PSD files and keeps their layers.</source>
+            <translation>Mở tệp PSD của bạn và giữ nguyên các lớp.</translation>
+        </message>
+        <message>
+            <source>Plays almost any video or audio</source>
+            <translation>Phát hầu hết mọi video hoặc âm thanh</translation>
+        </message>
+        <message>
+            <source>Windows Media Player</source>
+            <translation>Windows Media Player</translation>
+        </message>
+        <message>
+            <source>Free, no codecs to hunt for</source>
+            <translation>Miễn phí, không cần tìm codec</translation>
+        </message>
+        <message>
+            <source>Plays almost anything</source>
+            <translation>Phát hầu hết mọi thứ</translation>
+        </message>
+        <message>
+            <source>A good swap for Windows Media Player</source>
+            <translation>Thay thế tốt cho Windows Media Player</translation>
+        </message>
+        <message>
+            <source>Plays the files Media Player could, and plenty it couldn't, with nothing extra to install.</source>
+            <translation>Phát các tệp mà Media Player phát được và nhiều tệp nó không phát được, không cần cài thêm gì.</translation>
+        </message>
+        <message>
+            <source>A fast web browser that blocks ads and trackers</source>
+            <translation>Trình duyệt web nhanh, chặn quảng cáo và trình theo dõi</translation>
+        </message>
+        <message>
+            <source>A private web browser</source>
+            <translation>Trình duyệt web riêng tư</translation>
+        </message>
+        <message>
+            <source>Microsoft Edge</source>
+            <translation>Microsoft Edge</translation>
+        </message>
+        <message>
+            <source>Free, blocks ads and trackers</source>
+            <translation>Miễn phí, chặn quảng cáo và trình theo dõi</translation>
+        </message>
+        <message>
+            <source>Blocks ads</source>
+            <translation>Chặn quảng cáo</translation>
+        </message>
+        <message>
+            <source>A good swap for Edge and Chrome</source>
+            <translation>Thay thế tốt cho Edge và Chrome</translation>
+        </message>
+        <message>
+            <source>Built on the same engine as Chrome, so your sites and extensions work, without the tracking.</source>
+            <translation>Xây dựng trên cùng công cụ với Chrome nên các trang web và tiện ích mở rộng của bạn vẫn hoạt động mà không bị theo dõi.</translation>
+        </message>
+        <message>
+            <source>Brave is a fast web browser built on the same engine as Chrome, so websites and Chrome extensions work as you expect. It blocks ads and trackers out of the box and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Brave là trình duyệt web nhanh, xây dựng trên cùng công cụ với Chrome nên các trang web và tiện ích mở rộng Chrome hoạt động như bạn mong đợi. Brave chặn quảng cáo và trình theo dõi ngay từ đầu, đồng thời có thể nhập dấu trang và mật khẩu của bạn từ Edge hoặc Chrome.</translation>
+        </message>
+        <message>
+            <source>A private browser that makes you look like every other user</source>
+            <translation>Trình duyệt riêng tư khiến bạn trông giống mọi người dùng khác</translation>
+        </message>
+        <message>
+            <source>Private browsing, nothing kept</source>
+            <translation>Duyệt web riêng tư, không lưu lại gì</translation>
+        </message>
+        <message>
+            <source>InPrivate browsing</source>
+            <translation>Duyệt InPrivate</translation>
+        </message>
+        <message>
+            <source>Free, forgets everything when closed</source>
+            <translation>Miễn phí, quên mọi thứ khi đóng</translation>
+        </message>
+        <message>
+            <source>Forgets everything</source>
+            <translation>Quên mọi thứ</translation>
+        </message>
+        <message>
+            <source>A good swap for InPrivate windows</source>
+            <translation>Thay thế tốt cho cửa sổ InPrivate</translation>
+        </message>
+        <message>
+            <source>Every window is private, and sites see the same browser as everyone else's.</source>
+            <translation>Mọi cửa sổ đều riêng tư và các trang web thấy trình duyệt của bạn giống hệt của mọi người khác.</translation>
+        </message>
+        <message>
+            <source>Mullvad Browser is made with the Tor Project to stop websites telling you apart from other people. It keeps no history, blocks trackers and clears everything when you close it.</source>
+            <translation>Mullvad Browser được xây dựng cùng Tor Project để ngăn các trang web phân biệt bạn với người khác. Trình duyệt này không lưu lịch sử, chặn trình theo dõi và xóa mọi thứ khi bạn đóng.</translation>
+        </message>
+        <message>
+            <source>Mozilla's web browser</source>
+            <translation>Trình duyệt web của Mozilla</translation>
+        </message>
+        <message>
+            <source>Firefox is the web browser made by Mozilla, a non-profit. It runs on its own engine rather than Chrome's, and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Firefox là trình duyệt web do Mozilla, một tổ chức phi lợi nhuận, tạo ra. Firefox chạy trên công cụ riêng thay vì của Chrome và có thể nhập dấu trang và mật khẩu của bạn từ Edge hoặc Chrome.</translation>
+        </message>
+        <message>
+            <source>Email, calendar and contacts</source>
+            <translation>Email, lịch và danh bạ</translation>
+        </message>
+        <message>
+            <source>Outlook</source>
+            <translation>Outlook</translation>
+        </message>
+        <message>
+            <source>Free, works with Outlook.com and Gmail</source>
+            <translation>Miễn phí, dùng được với Outlook.com và Gmail</translation>
+        </message>
+        <message>
+            <source>Works with Outlook.com</source>
+            <translation>Dùng với Outlook.com</translation>
+        </message>
+        <message>
+            <source>A good swap for Outlook</source>
+            <translation>Thay thế tốt cho Outlook</translation>
+        </message>
+        <message>
+            <source>Signs in to Outlook.com, Microsoft 365 and Gmail accounts, with your calendar alongside.</source>
+            <translation>Đăng nhập vào tài khoản Outlook.com, Microsoft 365 và Gmail, với lịch của bạn ngay bên cạnh.</translation>
+        </message>
+        <message>
+            <source>Fortnite and your Epic library</source>
+            <translation>Fortnite và thư viện Epic của bạn</translation>
+        </message>
+        <message>
+            <source>Free, from Epic</source>
+            <translation>Miễn phí, từ Epic</translation>
+        </message>
+        <message>
+            <source>Prism OS recommends getting the Epic Games Launcher straight from Epic. The Flathub version isn't made by Epic and runs in a sandbox, which can stop games finding their install folder and stops games with anti-cheat, such as Fortnite, from starting. Download it from Epic's site and open it.</source>
+            <translation>Prism OS khuyên bạn nên tải Epic Games Launcher trực tiếp từ Epic. Phiên bản Flathub không do Epic tạo ra và chạy trong hộp cát, điều này có thể khiến trò chơi không tìm thấy thư mục cài đặt và khiến các trò chơi có tính năng chống gian lận như Fortnite không khởi động được. Hãy tải xuống từ trang web của Epic rồi mở.</translation>
+        </message>
+        <message>
+            <source>Get the Epic Games Launcher from Epic</source>
+            <translation>Tải Epic Games Launcher từ Epic</translation>
+        </message>
+        <message>
+            <source>For your Windows games</source>
+            <translation>Dành cho trò chơi Windows của bạn</translation>
+        </message>
+        <message>
+            <source>Steam for Windows</source>
+            <translation>Steam cho Windows</translation>
+        </message>
+        <message>
+            <source>Free, plays most Windows games</source>
+            <translation>Miễn phí, chơi hầu hết trò chơi Windows</translation>
+        </message>
+        <message>
+            <source>Prism OS recommends Valve's own Steam. This Flathub version runs games in a sandbox, which can stop controllers, overlays and games with anti-cheat from working. Uninstall it, and Get installs Valve's.</source>
+            <translation>Prism OS khuyên dùng Steam của chính Valve. Phiên bản Flathub này chạy trò chơi trong hộp cát, điều này có thể khiến tay cầm, lớp phủ và trò chơi có tính năng chống gian lận không hoạt động. Hãy gỡ cài đặt phiên bản này, sau đó nút Tải về sẽ cài đặt bản của Valve.</translation>
+        </message>
+        <message>
+            <source>Plays Windows games</source>
+            <translation>Chơi trò chơi Windows</translation>
+        </message>
+        <message>
+            <source>Your Steam library comes with you</source>
+            <translation>Thư viện Steam theo bạn sang đây</translation>
+        </message>
+        <message>
+            <source>Sign in and most of your Windows games install and play as they did before.</source>
+            <translation>Đăng nhập và hầu hết trò chơi Windows của bạn sẽ cài đặt và chơi được như trước.</translation>
+        </message>
+        <message>
+            <source>Steam on Prism OS runs most Windows games through Proton, which is built in. Sign in and your library is there, with saves synced through Steam Cloud.</source>
+            <translation>Steam trên Prism OS chạy hầu hết trò chơi Windows qua Proton được tích hợp sẵn. Hãy đăng nhập và thư viện của bạn sẽ có ở đó, với các bản lưu được đồng bộ qua Steam Cloud.</translation>
+        </message>
+        <message>
+            <source>Photo retouching and editing</source>
+            <translation>Chỉnh sửa và làm đẹp ảnh</translation>
+        </message>
+        <message>
+            <source>Photoshop Elements</source>
+            <translation>Photoshop Elements</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop Elements</source>
+            <translation>Thay thế tốt cho Photoshop Elements</translation>
+        </message>
+        <message>
+            <source>Retouch, crop and fix photos with layers, masks and filters.</source>
+            <translation>Làm đẹp, cắt và sửa ảnh bằng các lớp, mặt nạ và bộ lọc.</translation>
+        </message>
+        <message>
+            <source>Vector drawing and logos</source>
+            <translation>Vẽ vector và logo</translation>
+        </message>
+        <message>
+            <source>Illustrator</source>
+            <translation>Illustrator</translation>
+        </message>
+        <message>
+            <source>Free, opens SVG and PDF files</source>
+            <translation>Miễn phí, mở được tệp SVG và PDF</translation>
+        </message>
+        <message>
+            <source>Opens SVG and PDF</source>
+            <translation>Mở SVG và PDF</translation>
+        </message>
+        <message>
+            <source>A good swap for Illustrator</source>
+            <translation>Thay thế tốt cho Illustrator</translation>
+        </message>
+        <message>
+            <source>Draws logos, diagrams and print work, and opens SVG, PDF and many AI files.</source>
+            <translation>Vẽ logo, sơ đồ và bản in, mở được tệp SVG, PDF và nhiều tệp AI.</translation>
+        </message>
+        <message>
+            <source>Video editing</source>
+            <translation>Chỉnh sửa video</translation>
+        </message>
+        <message>
+            <source>Clipchamp</source>
+            <translation>Clipchamp</translation>
+        </message>
+        <message>
+            <source>Free, edits in 4K</source>
+            <translation>Miễn phí, chỉnh sửa 4K</translation>
+        </message>
+        <message>
+            <source>Edits in 4K</source>
+            <translation>Chỉnh sửa 4K</translation>
+        </message>
+        <message>
+            <source>A good swap for Clipchamp</source>
+            <translation>Thay thế tốt cho Clipchamp</translation>
+        </message>
+        <message>
+            <source>Cut, trim and add titles and music on a proper timeline, then export for YouTube or your phone.</source>
+            <translation>Cắt, tỉa, thêm tiêu đề và nhạc trên dòng thời gian đầy đủ, rồi xuất cho YouTube hoặc điện thoại của bạn.</translation>
+        </message>
+        <message>
+            <source>Screen recording and streaming</source>
+            <translation>Quay màn hình và phát trực tiếp</translation>
+        </message>
+        <message>
+            <source>Xbox Game Bar recording</source>
+            <translation>Quay bằng Xbox Game Bar</translation>
+        </message>
+        <message>
+            <source>Free, records and streams</source>
+            <translation>Miễn phí, quay và phát trực tiếp</translation>
+        </message>
+        <message>
+            <source>Records and streams</source>
+            <translation>Quay và phát trực tiếp</translation>
+        </message>
+        <message>
+            <source>A good swap for Game Bar recording</source>
+            <translation>Thay thế tốt cho tính năng quay của Game Bar</translation>
+        </message>
+        <message>
+            <source>Records your screen or a game, or streams it live to Twitch and YouTube.</source>
+            <translation>Quay màn hình hoặc trò chơi, hoặc phát trực tiếp lên Twitch và YouTube.</translation>
+        </message>
+        <message>
+            <source>Record and edit audio</source>
+            <translation>Ghi và chỉnh sửa âm thanh</translation>
+        </message>
+        <message>
+            <source>Sound Recorder</source>
+            <translation>Trình ghi âm</translation>
+        </message>
+        <message>
+            <source>Free, records and edits sound</source>
+            <translation>Miễn phí, ghi và chỉnh sửa âm thanh</translation>
+        </message>
+        <message>
+            <source>Edits audio</source>
+            <translation>Chỉnh sửa âm thanh</translation>
+        </message>
+        <message>
+            <source>A good swap for Sound Recorder</source>
+            <translation>Thay thế tốt cho Trình ghi âm</translation>
+        </message>
+        <message>
+            <source>Records from your microphone and lets you cut, clean up and export the result.</source>
+            <translation>Ghi từ micrô, cho phép bạn cắt, làm sạch và xuất kết quả.</translation>
+        </message>
+        <message>
+            <source>Reads PDFs and fills in forms</source>
+            <translation>Đọc PDF và điền biểu mẫu</translation>
+        </message>
+        <message>
+            <source>Adobe Acrobat Reader</source>
+            <translation>Adobe Acrobat Reader</translation>
+        </message>
+        <message>
+            <source>Free, signs and fills in PDFs</source>
+            <translation>Miễn phí, ký và điền PDF</translation>
+        </message>
+        <message>
+            <source>Fills in PDF forms</source>
+            <translation>Điền biểu mẫu PDF</translation>
+        </message>
+        <message>
+            <source>A good swap for Acrobat Reader</source>
+            <translation>Thay thế tốt cho Acrobat Reader</translation>
+        </message>
+        <message>
+            <source>Reads, annotates and fills in PDF forms, and can add your signature.</source>
+            <translation>Đọc, chú thích và điền biểu mẫu PDF, đồng thời có thể thêm chữ ký của bạn.</translation>
+        </message>
+        <message>
+            <source>Plain text notes and files</source>
+            <translation>Ghi chú và tệp văn bản thuần</translation>
+        </message>
+        <message>
+            <source>Notepad</source>
+            <translation>Notepad</translation>
+        </message>
+        <message>
+            <source>Free, opens any text file</source>
+            <translation>Miễn phí, mở mọi tệp văn bản</translation>
+        </message>
+        <message>
+            <source>Plain text</source>
+            <translation>Văn bản thuần</translation>
+        </message>
+        <message>
+            <source>A good swap for Notepad</source>
+            <translation>Thay thế tốt cho Notepad</translation>
+        </message>
+        <message>
+            <source>Opens any text file instantly, with tabs and colour for code.</source>
+            <translation>Mở tức thì mọi tệp văn bản, có tab và tô màu cho mã.</translation>
+        </message>
+        <message>
+            <source>Simple drawing</source>
+            <translation>Vẽ đơn giản</translation>
+        </message>
+        <message>
+            <source>Paint</source>
+            <translation>Paint</translation>
+        </message>
+        <message>
+            <source>Free, quick and simple</source>
+            <translation>Miễn phí, nhanh và đơn giản</translation>
+        </message>
+        <message>
+            <source>Quick sketches</source>
+            <translation>Phác thảo nhanh</translation>
+        </message>
+        <message>
+            <source>A good swap for Paint</source>
+            <translation>Thay thế tốt cho Paint</translation>
+        </message>
+        <message>
+            <source>Quick drawings, crops and annotations without learning anything new.</source>
+            <translation>Vẽ, cắt và chú thích nhanh mà không cần học gì mới.</translation>
+        </message>
+        <message>
+            <source>Zip, 7z and RAR files</source>
+            <translation>Tệp Zip, 7z và RAR</translation>
+        </message>
+        <message>
+            <source>WinRAR and 7-Zip</source>
+            <translation>WinRAR và 7-Zip</translation>
+        </message>
+        <message>
+            <source>Free, opens RAR and 7z</source>
+            <translation>Miễn phí, mở được RAR và 7z</translation>
+        </message>
+        <message>
+            <source>Opens RAR and 7z</source>
+            <translation>Mở RAR và 7z</translation>
+        </message>
+        <message>
+            <source>A good swap for WinRAR and 7-Zip</source>
+            <translation>Thay thế tốt cho WinRAR và 7-Zip</translation>
+        </message>
+        <message>
+            <source>Opens and makes zip, 7z and RAR archives straight from Files.</source>
+            <translation>Mở và tạo tệp nén zip, 7z và RAR ngay trong Tệp.</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen clips</source>
+            <translation>Ảnh chụp và đoạn quay màn hình</translation>
+        </message>
+        <message>
+            <source>Snipping Tool</source>
+            <translation>Công cụ Cắt</translation>
+        </message>
+        <message>
+            <source>Free, grabs any part of the screen</source>
+            <translation>Miễn phí, chụp mọi phần của màn hình</translation>
+        </message>
+        <message>
+            <source>Press Print Screen</source>
+            <translation>Nhấn Print Screen</translation>
+        </message>
+        <message>
+            <source>A good swap for Snipping Tool</source>
+            <translation>Thay thế tốt cho Công cụ Cắt</translation>
+        </message>
+        <message>
+            <source>Press Print Screen to grab the screen, a window or an area, then mark it up.</source>
+            <translation>Nhấn Print Screen để chụp màn hình, một cửa sổ hoặc một vùng, rồi đánh dấu lên ảnh.</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>Ghi</translation>
+        </message>
+        <message>
+            <source>Opens your Word files.</source>
+            <translation>Mở tệp Word của bạn.</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Tables</translation>
+        </message>
+        <message>
+            <source>Opens your Excel files.</source>
+            <translation>Mở tệp Excel của bạn.</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Slides</translation>
+        </message>
+        <message>
+            <source>Opens your PowerPoint files.</source>
+            <translation>Mở tệp PowerPoint của bạn.</translation>
+        </message>
+        <message>
+            <source>Mail</source>
+            <translation>Thư</translation>
+        </message>
+        <message>
+            <source>Mail, calendar and people.</source>
+            <translation>Thư, lịch và mọi người.</translation>
+        </message>
+        <message>
+            <source>PDF</source>
+            <translation>PDF</translation>
+        </message>
+        <message>
+            <source>Read, fill in and sign.</source>
+            <translation>Đọc, điền và ký.</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>Chụp</translation>
+        </message>
+        <message>
+            <source>Screenshots and recording.</source>
+            <translation>Chụp và quay màn hình.</translation>
+        </message>
+        <message>
+            <source>Notes</source>
+            <translation>Ghi chú</translation>
+        </message>
+        <message>
+            <source>Notes that stay on this PC.</source>
+            <translation>Ghi chú chỉ lưu trên PC này.</translation>
+        </message>
+        <message>
+            <source>Remote</source>
+            <translation>Truy cập từ xa</translation>
+        </message>
+        <message>
+            <source>Remote Desktop and SSH.</source>
+            <translation>Máy tính Từ xa và SSH.</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>Nhạc</translation>
+        </message>
+        <message>
+            <source>Plays your own music files.</source>
+            <translation>Phát tệp nhạc của riêng bạn.</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>Video</translation>
+        </message>
+        <message>
+            <source>Plays your own videos.</source>
+            <translation>Phát video của riêng bạn.</translation>
+        </message>
+        <message>
+            <source>Voice</source>
+            <translation>Giọng đọc</translation>
+        </message>
+        <message>
+            <source>Record, with a transcript.</source>
+            <translation>Ghi âm, kèm bản chép lời.</translation>
+        </message>
+        <message>
+            <source>Backup</source>
+            <translation>Sao lưu</translation>
+        </message>
+        <message>
+            <source>Encrypted backups to a drive.</source>
+            <translation>Bản sao lưu được mã hóa vào ổ đĩa.</translation>
+        </message>
+        <message>
+            <source>Archive</source>
+            <translation>Archive</translation>
+        </message>
+        <message>
+            <source>Open and make zip files.</source>
+            <translation>Mở và tạo tệp zip.</translation>
+        </message>
+        <message>
+            <source>Calculator</source>
+            <translation>Máy tính</translation>
+        </message>
+        <message>
+            <source>Standard and scientific.</source>
+            <translation>Tiêu chuẩn và khoa học.</translation>
+        </message>
+        <message>
+            <source>Terminal</source>
+            <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>The command line.</source>
+            <translation>Dòng lệnh.</translation>
+        </message>
+        <message>
+            <source>Ganger</source>
+            <translation>Ganger</translation>
+        </message>
+        <message>
+            <source>AI coding agents on this PC. Beta.</source>
+            <translation>Tác nhân lập trình AI trên PC này. Beta.</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Bộ tản nhiệt</translation>
+        </message>
+        <message>
+            <source>The screen, pump and fans of an NZXT Kraken.</source>
+            <translation>Màn hình, bơm và quạt của NZXT Kraken.</translation>
+        </message>
+    </context>
+    <context>
         <name>DiscoverPage</name>
         <message>
             <source>Discover</source>

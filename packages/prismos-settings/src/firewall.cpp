@@ -27,6 +27,7 @@ const QString sessionFile = QStringLiteral("/run/prismos/firewall-session.json")
 const QString markFile = QStringLiteral("/run/prismos/firewall");
 const QString logDir = QStringLiteral("/var/lib/prismos/firewall");
 const QString logFile = QStringLiteral("/var/lib/prismos/firewall/blocked.log");
+const QString linkService = QStringLiteral("/usr/libexec/prismos/prismos-link");
 const QString krdpUnit = QStringLiteral("app-org.kde.krdpserver.service");
 
 // The servers Settings can switch on, as settings-firewall knows them.
@@ -63,7 +64,14 @@ QVariantMap ruleMap(const QJsonObject &r, bool session)
             {QStringLiteral("address"), r.value(QStringLiteral("address")).toString()},
             {QStringLiteral("until"), until > 0 ? QDateTime::fromSecsSinceEpoch(until) : QDateTime()},
             {QStringLiteral("on"), r.value(QStringLiteral("on")).toBool(true)},
+            {QStringLiteral("work"), r.value(QStringLiteral("work")).toBool(false)},
             {QStringLiteral("session"), session}};
+}
+
+// settings-firewall's last word when a change is for Work networks.
+QStringList forWork(bool work)
+{
+    return work ? QStringList{QStringLiteral("work")} : QStringList{};
 }
 
 QString prettyProcess(const QString &process)
@@ -129,15 +137,10 @@ void Firewall::refresh()
     m_discovery = cfg.value(QStringLiteral("discovery")).toBool(true);
     m_loaded = QFileInfo::exists(markFile);
 
-    m_public.clear();
-    m_home.clear();
+    m_networks.clear();
     const QJsonObject nets = cfg.value(QStringLiteral("networks")).toObject();
     for (auto it = nets.begin(); it != nets.end(); ++it) {
-        if (it.value().toString() == QLatin1String("public")) {
-            m_public.insert(it.key(), true);
-        } else if (it.value().toString() == QLatin1String("home")) {
-            m_home.insert(it.key(), true);
-        }
+        m_networks.insert(it.key(), it.value().toString());
     }
 
     // Automatic Ethernet trust follows the active LAN, not a saved UUID.
@@ -147,27 +150,32 @@ void Firewall::refresh()
             const auto net = entry.toObject();
             const auto id = net.value(QStringLiteral("uuid")).toString();
             if (!nets.contains(id) && net.value(QStringLiteral("trust")).toString() == QLatin1String("home"))
-                m_home.insert(id, true);
+                m_networks.insert(id, QStringLiteral("home"));
         }
     }
     const auto ssh = readObject(QStringLiteral("/etc/prismos/ssh.json"));
     m_sshPort = ssh.value(QStringLiteral("port")).toInt(22);
     m_services.clear();
     const QJsonObject chosen = cfg.value(QStringLiteral("services")).toObject();
+    const QJsonObject work = cfg.value(QStringLiteral("work")).toObject();
     for (const Server &s : servers) {
         const QString name = QString::fromLatin1(s.name);
         const bool installed = QFileInfo::exists(QString::fromLatin1(s.binary));
-        QVariantMap state{{QStringLiteral("on"), installed && chosen.value(name).toBool()}, {QStringLiteral("installed"), installed}};
+        QVariantMap state{{QStringLiteral("on"), installed && chosen.value(name).toBool()},
+                          {QStringLiteral("work"), installed && work.value(name).toBool()},
+                          {QStringLiteral("installed"), installed}};
         if (name == QLatin1String("ssh") && !ssh.isEmpty() && !ssh.value(QStringLiteral("boot")).toBool()
             && !QFileInfo::exists(QStringLiteral("/run/prismos/ssh-session"))) {
             state.insert(QStringLiteral("on"), false);
         }
-        if (name == QLatin1String("remote") && state.value(QStringLiteral("on")).toBool()) {
+        if (name == QLatin1String("remote") && (state.value(QStringLiteral("on")).toBool() || state.value(QStringLiteral("work")).toBool())) {
             state.insert(QStringLiteral("running"),
                          QProcess::execute(QStringLiteral("systemctl"), {QStringLiteral("--user"), QStringLiteral("is-active"), QStringLiteral("--quiet"), krdpUnit}) == 0);
         }
         m_services.insert(name, state);
     }
+    m_services.insert(QStringLiteral("link"), QVariantMap{{QStringLiteral("work"), work.value(QStringLiteral("link")).toBool()},
+                                                          {QStringLiteral("installed"), QFileInfo::exists(linkService)}});
 
     m_rules.clear();
     const qint64 now = QDateTime::currentSecsSinceEpoch();
@@ -264,7 +272,8 @@ bool Firewall::allowed(int port, const QString &proto) const
     for (const QVariant &v : m_rules) {
         const QVariantMap r = v.toMap();
         const QString p = r.value(QStringLiteral("proto")).toString();
-        if (r.value(QStringLiteral("port")).toInt() == port && (p == proto || p == QLatin1String("both")) && r.value(QStringLiteral("on")).toBool()) {
+        if (r.value(QStringLiteral("port")).toInt() == port && (p == proto || p == QLatin1String("both"))
+            && (r.value(QStringLiteral("on")).toBool() || r.value(QStringLiteral("work")).toBool())) {
             return true;
         }
     }
@@ -376,9 +385,12 @@ void Firewall::run(const QStringList &args, const QString &what, const QString &
         m_process = nullptr;
         const bool ok = status == QProcess::NormalExit && code == 0;
         // Remote Desktop runs in the person's own session, so its service is
-        // theirs to start.
+        // theirs to start. It stays up while either kind of network still
+        // wants it.
         if (ok && what == QLatin1String("remote")) {
-            const bool on = args.value(2) == QLatin1String("on");
+            const QJsonObject cfg = readObject(configFile);
+            const bool on = cfg.value(QStringLiteral("services")).toObject().value(what).toBool()
+                || cfg.value(QStringLiteral("work")).toObject().value(what).toBool();
             QProcess::execute(QStringLiteral("systemctl"), {QStringLiteral("--user"), on ? QStringLiteral("enable") : QStringLiteral("disable"),
                                                             QStringLiteral("--now"), krdpUnit});
             // It stops again within a moment when no account can sign in yet.
@@ -408,9 +420,9 @@ void Firewall::setEnabled(bool on)
     }
 }
 
-void Firewall::setPublic(const QString &uuid, bool isPublic)
+void Firewall::setKind(const QString &uuid, const QString &kind)
 {
-    run({QStringLiteral("trust"), uuid, isPublic ? QStringLiteral("public") : QStringLiteral("home")}, QStringLiteral("trust"));
+    run({QStringLiteral("trust"), uuid, kind}, QStringLiteral("trust"));
 }
 
 void Firewall::setDiscovery(bool on)
@@ -418,24 +430,24 @@ void Firewall::setDiscovery(bool on)
     run({QStringLiteral("discovery"), on ? QStringLiteral("on") : QStringLiteral("off")}, QStringLiteral("discovery"));
 }
 
-void Firewall::setService(const QString &name, bool on)
+void Firewall::setService(const QString &name, bool on, bool work)
 {
-    if (name != QLatin1String("ssh") && name != QLatin1String("files") && name != QLatin1String("remote")) {
+    if (name != QLatin1String("ssh") && name != QLatin1String("files") && name != QLatin1String("remote") && !(work && name == QLatin1String("link"))) {
         return;
     }
-    run({QStringLiteral("service"), name, on ? QStringLiteral("on") : QStringLiteral("off")}, name);
+    run(QStringList{QStringLiteral("service"), name, on ? QStringLiteral("on") : QStringLiteral("off")} + forWork(work), name);
 }
 
-void Firewall::allow(const QString &name, int port, const QString &proto, const QString &scope, const QString &address, const QString &duration)
+void Firewall::allow(const QString &name, int port, const QString &proto, const QString &scope, const QString &address, const QString &duration, bool work)
 {
-    run({QStringLiteral("allow"), name, QString::number(port), proto, scope, address.trimmed().isEmpty() ? QStringLiteral("-") : address.trimmed(),
-         duration},
+    run(QStringList{QStringLiteral("allow"), name, QString::number(port), proto, scope, address.trimmed().isEmpty() ? QStringLiteral("-") : address.trimmed(),
+                    duration} + forWork(work),
         QStringLiteral("allow"));
 }
 
-void Firewall::setRuleOn(const QString &id, bool on)
+void Firewall::setRuleOn(const QString &id, bool on, bool work)
 {
-    run({QStringLiteral("rule"), id, on ? QStringLiteral("on") : QStringLiteral("off")}, id);
+    run(QStringList{QStringLiteral("rule"), id, on ? QStringLiteral("on") : QStringLiteral("off")} + forWork(work), id);
 }
 
 void Firewall::removeRule(const QString &id)

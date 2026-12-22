@@ -36,6 +36,11 @@ if ! git rev-parse --git-dir >/dev/null 2>&1 && [ -f .git ] && command -v wslpat
 fi
 git rev-parse --git-dir >/dev/null 2>&1 || { echo "git cannot read this checkout, so the build would miss the rebuild cache." >&2; exit 1; }
 
+# A local Beta checkout should use Beta packages even for an incremental ISO.
+if [ -z "${PRISMOS_PACKAGES_CHANNEL:-}" ] && [ "$(git branch --show-current)" = beta ]; then
+    export PRISMOS_PACKAGES_CHANNEL=beta
+fi
+
 if [ "${1:-}" = --packages ] && [ -z "${PRISMOS_ONLY+set}" ] && [ "${PRISMOS_ALL:-}" != 1 ]; then
     base=$(git merge-base HEAD origin/main 2>/dev/null || git merge-base HEAD main)
     # branding/ is copied into prismos-branding when it builds.
@@ -91,13 +96,22 @@ if [ "${1:-}" = --fetch-rebuilds ] || [ -n "${PRISMOS_REBUILDS_FROM:-}" ]; then
     if [ "${1:-}" = --fetch-rebuilds ]; then exit 0; fi
 fi
 
-docker run --rm --privileged \
+# Never --privileged: that hands the container this PC's own devices, screens
+# and disks included, and the right to restart it. Compiling needs nothing.
+# An image needs to mount things inside its own root filesystem, which is
+# what SYS_ADMIN is for; its /dev is still the container's own.
+rights=()
+if [ "${1:-}" != --packages ]; then
+    rights=(--cap-add SYS_ADMIN --security-opt apparmor=unconfined)
+fi
+docker run --rm ${rights[@]+"${rights[@]}"} \
     --memory "${PRISMOS_BUILD_MEMORY:-10g}" --memory-swap "${PRISMOS_BUILD_MEMORY:-10g}" \
     -e PRISMOS_REVISION="${PRISMOS_REVISION:-}" \
     -e PRISMOS_PATCH_COUNTS="$patch_counts" \
     -e PRISMOS_ONLY \
     -e PRISMOS_PUBLISH \
     -e PRISMOS_PACKAGES_FROM \
+    -e PRISMOS_PACKAGES_CHANNEL \
     -e PRISMOS_BUILD_SLOTS     -e PRISMOS_UPDATES_KEY \
     -e PRISMOS_CHECKOUT="$PWD" \
     -v "$PWD":/src:ro \

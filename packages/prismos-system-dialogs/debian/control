@@ -26,7 +26,7 @@ Architecture: any
 Depends:
  ${shlibs:Depends},
  ${misc:Depends},
- prismos-ui (>= 0.1.46),
+ prismos-ui (>= 0.1.85),
  fonts-cascadia-code,
  polkitd,
  kwin-common,

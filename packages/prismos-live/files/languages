@@ -1,23 +1,53 @@
-# The languages the USB start-up menu offers. One per line, tab separated:
-# locale, keyboard layout (XKB, a second one for typing in Latin letters),
-# the name in that language, and in English. The first is the default.
+# The languages the USB start-up menu and the installer's first page offer: the
+# ones Prism OS's own apps speak. One per line, tab separated:
+# locale, keyboard layout (XKB; two for a language not written in Latin
+# letters, the first for typing addresses and passwords, and a variant after a
+# colon), the name in that language, and in English. The first is the default.
 # build.sh makes the menu from this file, the image build generates each
-# locale, and prismos-live-language applies the one chosen.
+# locale, prismos-live-language applies the one chosen, and the installer
+# suggests the layout.
 en_US	us	English (US)	English (US)
 en_GB	gb	English (UK)	English (UK)
+id_ID	us	Bahasa Indonesia	Indonesian
+ms_MY	us	Bahasa Melayu	Malay
+ca_ES	es	Català	Catalan
+cs_CZ	cz	Čeština	Czech
+da_DK	dk	Dansk	Danish
 de_DE	de	Deutsch	German
-fr_FR	fr	Français	French
+et_EE	ee	Eesti	Estonian
 es_ES	es	Español	Spanish
+fil_PH	us	Filipino	Filipino
+fr_FR	fr	Français	French
+hr_HR	hr	Hrvatski	Croatian
 it_IT	it	Italiano	Italian
+lv_LV	lv	Latviešu	Latvian
+lt_LT	lt	Lietuvių	Lithuanian
+hu_HU	hu	Magyar	Hungarian
 nl_NL	us	Nederlands	Dutch
+nb_NO	no	Norsk	Norwegian
+pl_PL	pl	Polski	Polish
 pt_PT	pt	Português	Portuguese
 pt_BR	br	Português (Brasil)	Portuguese (Brazil)
-pl_PL	pl	Polski	Polish
-sv_SE	se	Svenska	Swedish
-nb_NO	no	Norsk	Norwegian
-da_DK	dk	Dansk	Danish
+ro_RO	ro	Română	Romanian
+sk_SK	sk	Slovenčina	Slovak
+sl_SI	si	Slovenščina	Slovenian
 fi_FI	fi	Suomi	Finnish
-cs_CZ	cz	Čeština	Czech
+sv_SE	se	Svenska	Swedish
+vi_VN	us	Tiếng Việt	Vietnamese
 tr_TR	tr	Türkçe	Turkish
 el_GR	us,gr	Ελληνικά	Greek
+bg_BG	us,bg	Български	Bulgarian
+ru_RU	us,ru	Русский	Russian
+sr_RS	us,rs	Српски	Serbian
 uk_UA	us,ua	Українська	Ukrainian
+ar_SA	us,ara	العربية	Arabic
+hi_IN	us,in	हिन्दी	Hindi
+mr_IN	us,in:marathi	मराठी	Marathi
+bn_BD	us,bd	বাংলা	Bengali
+ta_IN	us,in:tamilnet	தமிழ்	Tamil
+te_IN	us,in:tel	తెలుగు	Telugu
+th_TH	us,th	ไทย	Thai
+ko_KR	kr	한국어	Korean
+ja_JP	jp	日本語	Japanese
+zh_CN	cn	简体中文	Chinese (Simplified)
+zh_TW	tw	繁體中文	Chinese (Traditional)

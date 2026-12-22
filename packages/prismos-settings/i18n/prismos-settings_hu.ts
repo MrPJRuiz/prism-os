@@ -595,6 +595,18 @@
             <source>Shaking the mouse makes the pointer bigger for a moment</source>
             <translation>Az egér megrázására a mutató egy pillanatra megnő</translation>
         </message>
+        <message>
+            <source>Installed pointers</source>
+            <translation>Telepített mutatók</translation>
+        </message>
+        <message>
+            <source>Other pointer sets on this PC</source>
+            <translation>További mutatókészletek ezen a számítógépen</translation>
+        </message>
+        <message>
+            <source>Choose a pointer set</source>
+            <translation>Válasszon mutatókészletet</translation>
+        </message>
     </context>
     <context>
         <name>AccountsPage</name>
@@ -3115,6 +3127,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>Képek (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>Világos mód</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>Sötét mód</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>Másik háttérkép használata sötét módban</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>Várakozik, amíg a háttérkép automatikusan változik</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>A háttérkép megváltozik, amikor a téma világosról sötétre vagy vissza vált</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Be</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Ki</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -3464,57 +3504,6 @@
         <message>
             <source>That is not a date and time Prism OS can set.</source>
             <translation>Ez nem olyan dátum és idő, amelyet a Prism OS be tudna állítani.</translation>
-        </message>
-    </context>
-    <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>Szín használata</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>Szín kiválasztása</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Mégse</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>Tónus</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>Színárnyalat</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>Hexadecimális kód</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>Piros</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>Zöld</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>Kék</translation>
         </message>
     </context>
     <context>
@@ -4520,6 +4509,22 @@
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
             <translation>Használja a Thunderbolt és USB4 kapcsolót a Bluetooth és eszközök &gt; Thunderbolt lapon.</translation>
         </message>
+        <message>
+            <source>Not used on this Mac</source>
+            <translation>Ezen a Macen nincs használatban</translation>
+        </message>
+        <message>
+            <source>This Mac's screens are all connected to its other graphics card, so the Intel graphics has nothing to do and Linux leaves it off.</source>
+            <translation>Ennek a Macnek minden kijelzője a másik videokártyájához csatlakozik, ezért az Intel grafikának nincs dolga, és a Linux kikapcsolva hagyja.</translation>
+        </message>
+        <message>
+            <source>Off in safe graphics</source>
+            <translation>Kikapcsolva biztonságos grafikus módban</translation>
+        </message>
+        <message>
+            <source>Prism OS was started with safe graphics, which leaves graphics drivers off and draws the screen with a basic stand-in. Restart and start Prism OS normally to use this card's driver.</source>
+            <translation>A Prism OS biztonságos grafikus módban indult, amely kikapcsolva hagyja a grafikus illesztőprogramokat, és egy egyszerű helyettesítővel rajzolja a képernyőt. Indítsa újra a gépet, és indítsa a Prism OS-t a szokásos módon, hogy a kártya saját illesztőprogramját használja.</translation>
+        </message>
     </context>
     <context>
         <name>DevicesPage</name>
@@ -4907,6 +4912,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>A kulcs nem lett jóváhagyva.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>Nem sikerült megkérni a firmware-t, hogy fogadja el a kulcsot. Próbálja újra egy újraindítás után.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>A kék képernyő nem jelent meg a legutóbbi újraindításkor, ezért az illesztőprogram még mindig ki van kapcsolva. Indítsa újra még egyszer, és figyelje a képernyőt a kezdetektől.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>A legutóbbi újraindításkor a kék képernyő ideje lejárt, bezárták, vagy nem a megfelelő kódot kapta, ezért az illesztőprogram még mindig ki van kapcsolva. A következő újraindításkor újra megjelenik.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>Még egy lépés a következő újraindításkor</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Prism OS starts.</source>
+            <translation>A biztonságos rendszerindítás be van kapcsolva, ezért ennek a PC-nek meg kell bíznia az illesztőprogramot aláíró kulcsban. Ezt egyszer kell jóváhagynia, egy kék képernyőn a Prism OS indulása előtt.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>Teendők a kék képernyőn</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>Amikor megjelenik a kék képernyő, %1. 10 másodpercig vár, aztán ön nélkül folytatja.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>nyomjon meg egy tetszőleges billentyűt</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>Válassza ezt: %1, majd ezt: %2, majd ezt: %3.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>Írja be a kódját (%1), és nyomja meg az Entert. Gépelés közben semmi sem látszik.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Prism OS then starts as usual.</source>
+            <translation>Válassza ezt: %1. A Prism OS ezután a szokásos módon elindul.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>Használja a nyílbillentyűket és az Entert. Az egér ott nem működik. Előbb fényképezze le ezt az oldalt.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>Ne nyomja meg az Entert, amíg a(z) %1 van kijelölve, mert az kihagyja ezt a lépést. A kódot szóköz nélkül, kisbetűkkel, kikapcsolt Caps Lock mellett írja be.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>Ha továbbra sem sikerül, lemondhat az illesztőprogramról, vagy kikapcsolhatja a biztonságos rendszerindítást a PC belső vezérlőprogramjának beállításaiban. Az illesztőprogram ekkor kulcs nélkül is működik, de a PC többé nem ellenőrzi azt a szoftvert, amelyről elindul.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5017,18 +5085,6 @@
         <message>
             <source>Try again</source>
             <translation>Próbálja újra</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Még egy lépés a következő újraindításkor</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>A biztonságos rendszerindítás be van kapcsolva, ezért a Macnek meg kell bíznia a kamera illesztőprogramját aláíró kulcsban. Újraindításkor kék képernyő jelenik meg a Prism OS előtt. Nyomjon meg egy billentyűt a folytatáshoz, majd válassza az Enroll MOK, a Continue és a Yes lehetőséget, írja be ezt a kódot, nyomja meg az Entert, végül válassza a Reboot lehetőséget.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Gépelés közben semmi nem jelenik meg a képernyőn. Ha a kék képernyő elmarad, a kamera kikapcsolva marad, amíg a kulcs nincs beállítva. Az új kódhoz távolítsa el az illesztőprogramot, és szerezze be itt újra.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -5317,6 +5373,14 @@
         <message>
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>Húzza végig még néhányszor, minden alkalommal kicsit a középtől balra vagy jobbra, hogy bárhogy húzza is, működjön.</translation>
+        </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>Ennek az olvasónak új párosítási kulcsra van szüksége</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>Egy ujj beállításakor új párosítási kulcs kerül az ujjlenyomat-olvasóba. Ha ezen a számítógépen a Windows Hellót is használja, az egyszer kérheti a PIN-kódját.</translation>
         </message>
     </context>
     <context>
@@ -5635,10 +5699,6 @@
             <translation>Ki van kapcsolva, amíg nyilvános hálózaton van</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Ki van kapcsolva, amíg nem a Magán lehetőséget választja ehhez a hálózathoz</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>az útválasztó</translation>
         </message>
@@ -5775,28 +5835,12 @@
             <translation>Nincs csatlakoztatva</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Minden hálózatnál válassza a Magán vagy a Nyilvános lehetőséget, amikor csatlakozik hozzá.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Nyilvános hálózat. Minden alább kikapcsolva marad, amíg el nem hagyja.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>Megbízik ebben a hálózatban? Válassza a Magán lehetőséget az alább bekapcsoltak beengedéséhez, vagy a Nyilvános lehetőséget mindennek a kizárásához.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Megbízható hálózat. Nyilvános hálózaton minden alább kikapcsolva marad, amíg el nem hagyja.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Magán</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Nyilvános</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5877,6 +5921,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>A blokkolt elemek megtekintése</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Ki van kapcsolva, amíg nem az Otthoni vagy a Munkahelyi lehetőséget választja ehhez a hálózathoz</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Válassza az Otthoni, a Munkahelyi vagy a Nyilvános lehetőséget minden hálózathoz, amikor csatlakozik hozzá.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Még senki sem választott, ezért nyilvánosként kezeli a rendszer.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Még senki sem választott. Addig csak a hálózatfelderítés működik.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Munkahelyi hálózat. Az alábbi kapcsolók csak a munkahelyi hálózatokra vonatkoznak, az otthoniaknak sajátjuk van.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Társított eszközök</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Engedélyezi, hogy a társított telefonok és számítógépek munkahelyi hálózaton elérjék ezt a gépet.</translation>
         </message>
     </context>
     <context>
@@ -7198,10 +7270,6 @@
             <translation>Visszatérés a nyílt illesztőprogramhoz</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Még egy lépés a következő újraindításkor</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Újraindítás a befejezéshez</translation>
         </message>
@@ -7314,20 +7382,16 @@
             <translation>Az NVIDIA illesztőprogramjai közvetlenül az NVIDIA-tól. Válassza ki lent a verziót, csak a kártyát támogatók szerepelnek a listán. A frissítések ezen belül a Prism OS frissítéseivel érkeznek.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Prism OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Prism OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
-            <translation type="unfinished" />
+            <translation>Az NVIDIA saját buildjét nem sikerült telepíteni erre a számítógépre, ezért helyette ez található itt. Gyorsabb játékokban és 3D-ben, mint a nyílt illesztőprogram. A Debian által szállított 550-es verzió. Hibásabb az NVIDIA saját buildjénél, különösen VSync mellett: kikapcsolt VSync esetén a játékok villoghatnak és szakadhatnak, az Xwayland alatt futó játékok, például a Minecraft Java Edition, pedig összeomolhatnak teljes képernyőn. A játék beállításaiban a VSync bekapcsolása a legtöbb problémát megoldja.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
-            <translation type="unfinished" />
+            <translation>%1 Lent helyette kipróbálhatja az NVIDIA illesztőprogramjának Debian-buildjét.</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>A Prism OS a nyílt illesztőprogrammal indult el, hogy a képernyő tovább működjön. Válasszon fent másik verziót, vagy térjen vissza a nyílt illesztőprogramhoz. A történtek a /var/log/prismos/graphics-driver.log fájlban találhatók.</translation>
         </message>
     </context>
     <context>
@@ -9055,7 +9119,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>A(z) %1 beállítása: Magán</translation>
+            <translation>A(z) %1 beállítása: Otthoni</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9260,6 +9324,22 @@
         <message>
             <source>Technical detail</source>
             <translation>Műszaki részletek</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Társított eszközök</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>A(z) %1 beállítása: Munkahelyi</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>A(z) %1 be lett kapcsolva a munkahelyi hálózatokhoz</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>A(z) %1 ki lett kapcsolva a munkahelyi hálózatokhoz</translation>
         </message>
     </context>
     <context>
@@ -11671,6 +11751,14 @@
             <source>For example 192.168.1.1</source>
             <translation>Például 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>Új privát cím használata minden csatlakozáskor</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>Minden Wi-Fi-hálózatra. Egyes otthoni routereknek elfogynak a címeik, ha ez be van kapcsolva.</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11777,6 +11865,10 @@
         <message>
             <source>VPN, proxy, IP addresses and saved networks</source>
             <translation>VPN, proxy, IP-címek és mentett hálózatok</translation>
+        </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Csatlakoztatva, nincs internet</translation>
         </message>
     </context>
     <context>
@@ -11912,6 +12004,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>Kapcsolja be a kapcsolójával, amikor használni szeretné.</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>A privát cím beállítása nem változott</translation>
         </message>
     </context>
     <context>
@@ -15119,6 +15215,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>A rá váró dokumentumok megszakadnak. A nyomtatót bármikor újra hozzáadhatja.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>Mentés ide: %1</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>A PDF-fájlok mentési helye</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>Mappa megnyitása</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>A mappa még nem létezik</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>Akkor jön létre, amikor először nyomtat ezzel a nyomtatóval.</translation>
         </message>
     </context>
     <context>
@@ -18372,6 +18488,241 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>Illesztőprogramok telepítve</translation>
+        </message>
+        <message>
+            <source>Prism OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>A Prism OS illesztőprogramokat telepített a számítógép hardvereihez. A használatukhoz indítsa újra a számítógépet.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>Indítsa újra, hogy legyen hang</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Prism OS switched it to another one, which works after a restart.</source>
+            <translation>A számítógép hangchipje nem indult el a szokásos illesztőprogrammal. A Prism OS átváltott egy másikra, amely újraindítás után működik.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>Indítsa újra a grafika javításához</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Prism OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>A videokártya nem indult el megfelelően, ezért a képet a processzor rajzolja, a videók és a webhelyek pedig lassúak lesznek. A Prism OS módosított egy beállítást, amely nem felel meg ennek a számítógépnek. A kártya használatához indítsa újra a számítógépet.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>A videokártya nem működik</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>A Prism OS nem tudta elindítani a számítógép videokártyáját, ezért a képet a processzor rajzolja. A videók, a játékok és egyes webhelyek lassabbak lesznek a kelleténél.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>NVIDIA-illesztőprogram beszerzése</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>Az NVIDIA videokártya az alapszintű illesztőprogramot használja. Az NVIDIA illesztőprogramja gyorsabb, és több alkalmazással és játékkal működik.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>Váltás az NVIDIA saját illesztőprogramjára</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>A Debian NVIDIA-illesztőprogramja továbbra is működik ezen a számítógépen, de az NVIDIA saját kiadása újabb, és kevesebb a hibája játékokban, különösen VSync mellett. Váltson a Beállításokban, amikor Önnek megfelel.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>A Wi-Fi-hez illesztőprogram szükséges</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>A számítógép Broadcom Wi-Fi-jéhez a Broadcom illesztőprogramja szükséges. Csatlakozzon kábellel vagy a telefon internetmegosztásával, majd állítsa be a Beállításokban.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Az Xbox Wireless Adapter eszközhöz illesztőprogram szükséges</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>A kontrollerek nem tudnak csatlakozni az Xbox Wireless Adapter eszközhöz, amíg az illesztőprogramja nincs telepítve. Állítsa be a Beállításokban.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>A kamerához illesztőprogram szükséges</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>A Mac FaceTime HD kamerájához illesztőprogram és az Apple hozzá való szoftvere szükséges. Állítsa be a Beállításokban.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Beállítás</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>Lomtár</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>régi visszaállítási pontok</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>frissítési fájlok</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>alkalmazás-gyorsítótárak</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>eltávolított alkalmazások maradványai</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>fel nem használt hely a Windows-módban</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>nagy fájlok a Letöltések mappában</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>Hely szabadult fel automatikusan</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Prism OS cleared %1: %2.</source>
+            <translation>A lemez majdnem megtelt, ezért a Prism OS felszabadított %1 helyet: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>Beállítások megnyitása</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>Az NVIDIA illesztőprogramja el lett távolítva</translation>
+        </message>
+        <message>
+            <source>Prism OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/prismos/graphics-driver.</source>
+            <translation>A Prism OS visszatette a nyílt illesztőprogramot, hogy a képernyő továbbra is működjön, majd újraindította a számítógépet. Újra kipróbálhatja az NVIDIA illesztőprogramját, vagy választhat másik verziót itt: Beállítások &gt; Grafikus illesztőprogram. A számítógép akkori működésének adatai itt találhatók: /var/log/prismos/graphics-driver.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>Az NVIDIA illesztőprogramja nem indult el</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>A Prism OS a nyílt illesztőprogrammal indult el, hogy a képernyő továbbra is működjön. Az NVIDIA illesztőprogramját újra telepítheti itt: Beállítások &gt; Grafikus illesztőprogram. A történtek leírása itt található: /var/log/prismos/graphics-driver.log.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>Indítsa újra még egyszer a 32 bites alkalmazásokhoz</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Prism OS has updated it now. Restart once more and they will work.</source>
+            <translation>A Steam és a 32 bites alkalmazások be lettek kapcsolva, de az indítási menü nem frissült, ezért kikapcsolva maradtak. A Prism OS most frissítette. Indítsa újra még egyszer a számítógépet, és működni fognak.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>A 32 bites alkalmazásokat nem sikerült bekapcsolni</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Prism OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/prismos/32bit.log.</source>
+            <translation>A Steam és a 32 bites alkalmazások be vannak kapcsolva, de a Prism OS nem tudta frissíteni az indítási menüt, ezért továbbra sem működnek, és ezen az újraindítás sem változtat. A hiba leírása itt található: /var/log/prismos/32bit.log.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>A Memória kímélése be van kapcsolva</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Prism OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>Ebben a számítógépben legfeljebb 4 GB memória van, ezért a Prism OS tömöríti a régebben használt memóriát. Itt kapcsolhatja ki: Beállítások &gt; Be/ki.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>A Memória kímélése ki van kapcsolva</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>Ebben a számítógépben elég memória van ahhoz, hogy az alkalmazások a lehető leggyorsabban nyíljanak meg. A Memória kímélése bármikor bekapcsolható itt: Beállítások &gt; Be/ki.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Bekapcsolás</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>Maradjon így</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>Kevesebb memóriát használjon?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Prism OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>A Memória kímélése tömöríti a régebben használt memóriát, így a Prism OS kevesebbet foglal. Az alkalmazások kicsit lassabban nyílhatnak meg, ha a számítógép tétlen volt. Ezt bármikor módosíthatja itt: Beállítások &gt; Be/ki.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>Az NVIDIA illesztőprogramja</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>A Wi-Fi illesztőprogramja</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Az Xbox Wireless Adapter illesztőprogramja</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>A kamera illesztőprogramja</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>Indítsa újra a számítógépet, és amint megjelenik egy kék képernyő, nyomja meg a lefelé mutató nyílbillentyűt (csak 10 másodpercig vár). Válassza az Enroll MOK lehetőséget, ne a Continue boot lehetőséget, majd a Continue, végül a Yes lehetőséget. Írja be a(z) %1 kódot kisbetűkkel, és nyomja meg az Enter billentyűt (gépelés közben semmi sem látszik), majd válassza ezt: Reboot. A Beállításokban képet is talál róla.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>%1 nem tud elindulni, amíg a biztonságos rendszerindítás be van kapcsolva</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>A számítógép belső vezérlőprogramja nem fogadta el a kérést, hogy megbízzon az illesztőprogram kulcsában, ezért nem jelenik meg kék képernyő a jóváhagyáshoz. A Beállításokban megtalálja, mit tehet.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>A kék képernyő nem jelent meg</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 ki van kapcsolva, mert a kulcsa még nincs jóváhagyva, és a számítógép úgy indult el, hogy nem kérte a jóváhagyást.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>Az illesztőprogram kulcsa nem lett jóváhagyva</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 ki van kapcsolva, mert a kék képernyő ideje lejárt, bezárták, vagy nem a megfelelő kódot kapta. A kék képernyő a következő újraindításkor újra megjelenik.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1 még egy lépést igényel</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>A biztonságos rendszerindítás be van kapcsolva, ezért ennek a PC-nek meg kell bíznia az illesztőprogramot aláíró kulcsban.</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchingFilesPage</name>
         <message>
             <source>The index was not rebuilt.</source>
@@ -20138,6 +20489,18 @@
         <message>
             <source>Off. Games run at the processor's usual speed.</source>
             <translation>Ki. A játékok a processzor szokásos sebességén futnak.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows-mód</translation>
+        </message>
+        <message>
+            <source>Shut down Windows mode when a game starts</source>
+            <translation>Windows-mód leállítása játék indításakor</translation>
+        </message>
+        <message>
+            <source>Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.</source>
+            <translation>Csak akkor, ha nincs megnyitva Windows-alkalmazás, hogy a játék megkapja a Windows által használt memóriát. Ha egy Windows-alkalmazás meg van nyitva, a Windows-mód tovább fut.</translation>
         </message>
     </context>
     <context>
@@ -22565,7 +22928,7 @@
         </message>
         <message>
             <source>Some updates were kept back</source>
-            <translation type="unfinished" />
+            <translation>Néhány frissítés visszatartva</translation>
         </message>
     </context>
     <context>
@@ -22728,11 +23091,11 @@
         </message>
         <message>
             <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Telepítésük eltávolítana a számítógépre telepített szoftvereket. Egy frissítés soha nem veszi el, amit Ön telepített, ezért megvárják, amíg eltávolítás nélkül telepíthetők.</translation>
         </message>
         <message>
             <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Telepítésük eltávolítaná a következőt: %1. Egy frissítés soha nem vesz el olyan alkalmazást, amelyet Ön telepített, ezért megvárják, amíg eltávolítás nélkül telepíthetők.</translation>
         </message>
     </context>
     <context>
@@ -22913,18 +23276,6 @@
         <message>
             <source>Get driver</source>
             <translation>Illesztőprogram beszerzése</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Még egy lépés a következő újraindításkor</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>A biztonságos rendszerindítás be van kapcsolva, ezért a számítógépnek meg kell bíznia a Wi-Fi illesztőprogramját aláíró kulcsban. Újraindításkor kék képernyő jelenik meg a Prism OS előtt. Nyomjon meg egy billentyűt a folytatáshoz, majd válassza az Enroll MOK, a Continue és a Yes lehetőséget, írja be ezt a kódot, nyomja meg az Entert, végül válassza a Reboot lehetőséget.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>Gépelés közben semmi nem jelenik meg a képernyőn. Ha a kék képernyő elmarad, a Wi-Fi kikapcsolva marad, amíg a kulcs nincs beállítva. Az új kódhoz szerezze be itt újra az illesztőprogramot.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -24280,6 +24631,22 @@
             <source>%1, activated</source>
             <translation>%1, aktiválva</translation>
         </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>Szegély a Windows-alkalmazások körül</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Prism OS</source>
+            <translation>Színes szegély minden Windows-alkalmazás körül, hogy megkülönböztethesse ugyanattól az alkalmazástól a Prism OS-ben</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>Ehhez grafikus gyorsítás szükséges, amelyet ez a számítógép nem használ</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>Szegély színe</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>
@@ -24383,18 +24750,6 @@
         <message>
             <source>Get driver</source>
             <translation>Illesztőprogram beszerzése</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Még egy lépés a következő újraindításkor</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>A biztonságos rendszerindítás be van kapcsolva, ezért a számítógépnek meg kell bíznia az adapter illesztőprogramját aláíró kulcsban. Újraindításkor kék képernyő jelenik meg a Prism OS előtt. Nyomjon meg egy billentyűt a folytatáshoz, majd válassza az Enroll MOK, a Continue és a Yes lehetőséget, írja be ezt a kódot, nyomja meg az Entert, végül válassza a Reboot lehetőséget.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Gépelés közben semmi nem jelenik meg a képernyőn. Ha a kék képernyő elmarad, az adapter kikapcsolva marad, amíg a kulcs nincs beállítva. Az új kódhoz távolítsa el az illesztőprogramot, és szerezze be itt újra.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

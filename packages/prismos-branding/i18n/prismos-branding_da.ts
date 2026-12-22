@@ -2452,6 +2452,10 @@
             <source>This week's camera and microphone use in History</source>
             <translation>Ugens brug af kamera og mikrofon i Historik</translation>
         </message>
+        <message>
+            <source>In use now</source>
+            <translation>I brug nu</translation>
+        </message>
     </context>
     <context>
         <name>PasswordPill</name>
@@ -2544,6 +2548,77 @@
         <message>
             <source>Now</source>
             <translation>Nu</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Turn back on</source>
+            <translation>Slå til igen</translation>
+        </message>
+        <message>
+            <source>The network is off</source>
+            <translation>Netværket er slået fra</translation>
+        </message>
+        <message>
+            <source>The panic key cut it. Turn it back on when you are ready.</source>
+            <translation>Paniktasten afbrød det. Slå det til igen, når du er klar.</translation>
+        </message>
+        <message>
+            <source>A USB device</source>
+            <translation>En USB-enhed</translation>
+        </message>
+        <message>
+            <source>%1 says it's a keyboard. Allow it only if you plugged in a keyboard.</source>
+            <translation>%1 siger, at det er et tastatur. Tillad det kun, hvis du har tilsluttet et tastatur.</translation>
+        </message>
+        <message>
+            <source>%1 says it's a network adapter. Allow it only if you recognise it.</source>
+            <translation>%1 siger, at det er et netværkskort. Tillad det kun, hvis du genkender det.</translation>
+        </message>
+        <message>
+            <source>%1 was plugged in. Allow it only if you recognise it.</source>
+            <translation>%1 blev tilsluttet. Tillad det kun, hvis du genkender det.</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Gennemgå</translation>
+        </message>
+        <message>
+            <source>Allow once</source>
+            <translation>Tillad én gang</translation>
+        </message>
+        <message>
+            <source>Keep blocked</source>
+            <translation>Hold blokeret</translation>
+        </message>
+        <message>
+            <source>Prism OS blocked a USB device</source>
+            <translation>Prism OS blokerede en USB-enhed</translation>
+        </message>
+        <message>
+            <source>You can also allow it from the shield on the taskbar.</source>
+            <translation>Du kan også tillade den fra skjoldet på proceslinjen.</translation>
+        </message>
+        <message>
+            <source>A security update has been ready for over a day. Installing it keeps your computer protected.</source>
+            <translation>En sikkerhedsopdatering har været klar i over et døgn. Installer den for at holde computeren beskyttet.</translation>
+        </message>
+        <message>
+            <source>%1 security updates have been ready for over a day. Installing them keeps your computer protected.</source>
+            <translation>%1 sikkerhedsopdateringer har været klar i over et døgn. Installer dem for at holde computeren beskyttet.</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>Senere</translation>
+        </message>
+        <message>
+            <source>Install now</source>
+            <translation>Installer nu</translation>
+        </message>
+        <message>
+            <source>Security updates are waiting</source>
+            <translation>Der venter sikkerhedsopdateringer</translation>
         </message>
     </context>
     <context>
@@ -3594,6 +3669,10 @@
         <message>
             <source>Instant hotspot, no password needed</source>
             <translation>Øjeblikkeligt hotspot, ingen adgangskode nødvendig</translation>
+        </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Tilsluttet, intet internet</translation>
         </message>
     </context>
     <context>

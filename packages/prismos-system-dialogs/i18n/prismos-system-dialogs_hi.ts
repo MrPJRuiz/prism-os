@@ -626,6 +626,25 @@
         </message>
     </context>
     <context>
+        <name>NetworkCard</name>
+        <message>
+            <source>You're connected to %1. Your answer decides what the other devices on it can see and reach.</source>
+            <translation>आप %1 से जुड़े हैं। आपका जवाब तय करता है कि उस पर मौजूद दूसरे डिवाइस क्या देख और इस्तेमाल कर सकते हैं।</translation>
+        </message>
+        <message>
+            <source>Waiting for your password</source>
+            <translation>आपके पासवर्ड की प्रतीक्षा हो रही है</translation>
+        </message>
+        <message>
+            <source>If you don't choose, it's treated as public. You can change this later in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>अगर आप नहीं चुनते, तो इसे सार्वजनिक माना जाता है। आप इसे बाद में सेटिंग &gt; गोपनीयता और सुरक्षा &gt; फ़ायरवॉल में बदल सकते हैं।</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>अभी नहीं</translation>
+        </message>
+    </context>
+    <context>
         <name>NotRespondingCard</name>
         <message>
             <source>%1 isn't responding</source>
@@ -751,6 +770,241 @@
         </message>
     </context>
     <context>
+        <name>PolicyMessage</name>
+        <message>
+            <source>Backup needs to read Windows mode's disk to back it up.</source>
+            <translation>Windows मोड की डिस्क का बैकअप लेने के लिए बैकअप को उसे पढ़ना होगा।</translation>
+        </message>
+        <message>
+            <source>Backup needs permission to make its folder on this drive.</source>
+            <translation>बैकअप को इस ड्राइव पर अपना फ़ोल्डर बनाने के लिए अनुमति चाहिए।</translation>
+        </message>
+        <message>
+            <source>Turn off the camera or microphone for every app?</source>
+            <translation>सभी ऐप्स के लिए कैमरा या माइक्रोफ़ोन बंद करें?</translation>
+        </message>
+        <message>
+            <source>Stop the app using the camera?</source>
+            <translation>ऐप को कैमरा इस्तेमाल करने से रोकें?</translation>
+        </message>
+        <message>
+            <source>Turn this back on for every app?</source>
+            <translation>इसे सभी ऐप्स के लिए वापस चालू करें?</translation>
+        </message>
+        <message>
+            <source>Allow the USB device Prism OS blocked? It will work until you unplug it.</source>
+            <translation>Prism OS द्वारा ब्लॉक किए गए USB डिवाइस को अनुमति दें? यह तब तक काम करेगा जब तक आप इसे निकाल नहीं देते।</translation>
+        </message>
+        <message>
+            <source>Cooler wants to change this PC's cooler</source>
+            <translation>Cooler इस PC का कूलर बदलना चाहता है</translation>
+        </message>
+        <message>
+            <source>Prism OS needs an administrator password to change how this computer checks for updates.</source>
+            <translation>यह कंप्यूटर अपडेट कैसे जाँचता है, इसे बदलने के लिए Prism OS को व्यवस्थापक पासवर्ड चाहिए।</translation>
+        </message>
+        <message>
+            <source>Connect this network drive as a folder?</source>
+            <translation>इस नेटवर्क ड्राइव को फ़ोल्डर के रूप में कनेक्ट करें?</translation>
+        </message>
+        <message>
+            <source>Your phone will be able to approve administrator actions with your fingerprint.</source>
+            <translation>आपका फ़ोन आपके फ़िंगरप्रिंट से व्यवस्थापक कार्रवाइयों को मंज़ूरी दे सकेगा।</translation>
+        </message>
+        <message>
+            <source>Your phone will no longer approve administrator actions.</source>
+            <translation>आपका फ़ोन अब व्यवस्थापक कार्रवाइयों को मंज़ूरी नहीं देगा।</translation>
+        </message>
+        <message>
+            <source>Protect this PC wants to change how the disk opens</source>
+            <translation>इस PC को सुरक्षित करें, डिस्क के खुलने का तरीका बदलना चाहता है</translation>
+        </message>
+        <message>
+            <source>Lock this PC down</source>
+            <translation>इस PC पर लॉकडाउन चालू करें</translation>
+        </message>
+        <message>
+            <source>Let Prism OS open this Windows drive at every start-up, so Steam can play the games on it?</source>
+            <translation>Prism OS को हर स्टार्टअप पर यह Windows ड्राइव खोलने दें, ताकि Steam इस पर मौजूद गेम चला सके?</translation>
+        </message>
+        <message>
+            <source>Change the restore points or how Prism OS starts?</source>
+            <translation>रिस्टोर पॉइंट या Prism OS के शुरू होने का तरीका बदलें?</translation>
+        </message>
+        <message>
+            <source>Save a version of your files before putting one back?</source>
+            <translation>कोई पुराना संस्करण वापस लाने से पहले अपनी फ़ाइलों का एक संस्करण सहेजें?</translation>
+        </message>
+        <message>
+            <source>Change how Rewind keeps earlier versions of files on this PC?</source>
+            <translation>रीवाइंड इस PC पर फ़ाइलों के पुराने संस्करण कैसे रखता है, यह बदलें?</translation>
+        </message>
+        <message>
+            <source>Report a problem needs an administrator password to add the system log to your report.</source>
+            <translation>आपकी रिपोर्ट में सिस्टम लॉग जोड़ने के लिए समस्या की रिपोर्ट करें को व्यवस्थापक पासवर्ड चाहिए।</translation>
+        </message>
+        <message>
+            <source>Change how Prism OS installs updates?</source>
+            <translation>Prism OS अपडेट कैसे इंस्टॉल करता है, यह बदलें?</translation>
+        </message>
+        <message>
+            <source>Change when Prism OS updates?</source>
+            <translation>Prism OS कब अपडेट होता है, यह बदलें?</translation>
+        </message>
+        <message>
+            <source>Change where Prism OS sets the clock from?</source>
+            <translation>Prism OS घड़ी का समय कहाँ से लेता है, यह बदलें?</translation>
+        </message>
+        <message>
+            <source>Change how strongly Prism OS protects this computer?</source>
+            <translation>Prism OS इस कंप्यूटर की कितनी मज़बूती से सुरक्षा करता है, यह बदलें?</translation>
+        </message>
+        <message>
+            <source>Change what other computers can reach on this PC?</source>
+            <translation>दूसरे कंप्यूटर इस PC पर किन चीज़ों तक पहुँच सकते हैं, यह बदलें?</translation>
+        </message>
+        <message>
+            <source>Turn the firewall off? Other computers will be able to reach any app on this PC that waits for connections.</source>
+            <translation>फ़ायरवॉल बंद करें? दूसरे कंप्यूटर इस PC के ऐसे किसी भी ऐप तक पहुँच सकेंगे जो कनेक्शन की प्रतीक्षा करता है।</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses hyper-threading?</source>
+            <translation>क्या यह कंप्यूटर हाइपर-थ्रेडिंग इस्तेमाल करे, यह बदलें?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses Thunderbolt and USB4 devices?</source>
+            <translation>क्या यह कंप्यूटर Thunderbolt और USB4 डिवाइस इस्तेमाल करे, यह बदलें?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer runs 32-bit apps such as Steam?</source>
+            <translation>क्या यह कंप्यूटर Steam जैसे 32-bit ऐप्स चलाए, यह बदलें?</translation>
+        </message>
+        <message>
+            <source>Install or remove gamescope for Steam games?</source>
+            <translation>Steam गेम के लिए gamescope इंस्टॉल करें या हटाएँ?</translation>
+        </message>
+        <message>
+            <source>Install or remove the performance overlay for Steam games?</source>
+            <translation>Steam गेम के लिए परफ़ॉर्मेंस ओवरले इंस्टॉल करें या हटाएँ?</translation>
+        </message>
+        <message>
+            <source>Change which driver your NVIDIA graphics card uses?</source>
+            <translation>आपका NVIDIA ग्राफ़िक्स कार्ड कौन सा ड्राइवर इस्तेमाल करता है, यह बदलें?</translation>
+        </message>
+        <message>
+            <source>Sign the drivers built on this PC so the firmware can trust them?</source>
+            <translation>इस PC पर बनाए गए ड्राइवर साइन करें, ताकि फ़र्मवेयर उन पर भरोसा कर सके?</translation>
+        </message>
+        <message>
+            <source>Turn on Steam and 32-bit apps or anti-cheat support for games?</source>
+            <translation>Steam और 32-bit ऐप्स या गेम के लिए एंटी-चीट सपोर्ट चालू करें?</translation>
+        </message>
+        <message>
+            <source>Install Steam from Valve and turn on the 32-bit apps it needs?</source>
+            <translation>Valve से Steam इंस्टॉल करें और उसके लिए ज़रूरी 32-bit ऐप्स चालू करें?</translation>
+        </message>
+        <message>
+            <source>Download and install Broadcom's driver for your Wi-Fi?</source>
+            <translation>आपके Wi-Fi के लिए Broadcom का ड्राइवर डाउनलोड और इंस्टॉल करें?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for your Xbox Wireless Adapter?</source>
+            <translation>आपके Xbox Wireless Adapter का ड्राइवर डाउनलोड और इंस्टॉल करें?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for this Mac's FaceTime HD camera?</source>
+            <translation>इस Mac के FaceTime HD कैमरे का ड्राइवर डाउनलोड और इंस्टॉल करें?</translation>
+        </message>
+        <message>
+            <source>Download and install the typing method for this keyboard?</source>
+            <translation>इस कीबोर्ड के लिए टाइपिंग का तरीका डाउनलोड और इंस्टॉल करें?</translation>
+        </message>
+        <message>
+            <source>Download and install this printer's driver?</source>
+            <translation>इस प्रिंटर का ड्राइवर डाउनलोड और इंस्टॉल करें?</translation>
+        </message>
+        <message>
+            <source>Change where a fingerprint can be used instead of the password?</source>
+            <translation>पासवर्ड की जगह फ़िंगरप्रिंट कहाँ इस्तेमाल किया जा सकता है, यह बदलें?</translation>
+        </message>
+        <message>
+            <source>Let Prism OS write a new pairing key into the fingerprint reader?</source>
+            <translation>Prism OS को फ़िंगरप्रिंट रीडर में नई पेयरिंग कुंजी लिखने दें?</translation>
+        </message>
+        <message>
+            <source>Add or remove a security key for signing in?</source>
+            <translation>साइन इन करने के लिए सुरक्षा कुंजी जोड़ें या हटाएँ?</translation>
+        </message>
+        <message>
+            <source>Change Prism OS's advanced protection?</source>
+            <translation>Prism OS की उन्नत सुरक्षा बदलें?</translation>
+        </message>
+        <message>
+            <source>Change whether Prism OS blocks the internet when a VPN drops?</source>
+            <translation>क्या VPN कटने पर Prism OS इंटरनेट ब्लॉक करे, यह बदलें?</translation>
+        </message>
+        <message>
+            <source>Change whether Wi-Fi uses a new private address every time it connects?</source>
+            <translation>क्या Wi-Fi हर बार कनेक्ट होने पर नया निजी पता इस्तेमाल करे, यह बदलें?</translation>
+        </message>
+        <message>
+            <source>Measure what Prism OS can clear to free up space?</source>
+            <translation>स्थान खाली करने के लिए Prism OS क्या-क्या साफ़ कर सकता है, यह मापें?</translation>
+        </message>
+        <message>
+            <source>Free up space by removing what Prism OS no longer needs?</source>
+            <translation>Prism OS को जिन चीज़ों की अब ज़रूरत नहीं है, उन्हें हटाकर स्थान खाली करें?</translation>
+        </message>
+        <message>
+            <source>Let Prism OS free up space by itself when the disk is nearly full?</source>
+            <translation>डिस्क लगभग भर जाने पर Prism OS को अपने आप स्थान खाली करने दें?</translation>
+        </message>
+        <message>
+            <source>Free up space now that the disk is nearly full?</source>
+            <translation>डिस्क लगभग भर गई है, अभी स्थान खाली करें?</translation>
+        </message>
+        <message>
+            <source>Change the languages Brave checks spelling in?</source>
+            <translation>Brave जिन भाषाओं में वर्तनी जाँचता है, उन्हें बदलें?</translation>
+        </message>
+        <message>
+            <source>Change who can use this computer?</source>
+            <translation>इस कंप्यूटर का इस्तेमाल कौन कर सकता है, यह बदलें?</translation>
+        </message>
+        <message>
+            <source>Set up a new language on this computer?</source>
+            <translation>इस कंप्यूटर पर नई भाषा सेट अप करें?</translation>
+        </message>
+        <message>
+            <source>Setup wants to create the first account on this computer.</source>
+            <translation>सेटअप इस कंप्यूटर पर पहला खाता बनाना चाहता है।</translation>
+        </message>
+        <message>
+            <source>Setup wants to finish and sign in to the new account.</source>
+            <translation>सेटअप प्रक्रिया पूरी करके नए खाते में साइन इन करना चाहता है।</translation>
+        </message>
+        <message>
+            <source>Look for other systems on this PC?</source>
+            <translation>इस PC पर दूसरे सिस्टम खोजें?</translation>
+        </message>
+        <message>
+            <source>Change what this PC starts?</source>
+            <translation>यह PC क्या शुरू करता है, यह बदलें?</translation>
+        </message>
+        <message>
+            <source>Opening Windows apps from here needs the administrator password.</source>
+            <translation>यहाँ से Windows ऐप्स खोलने के लिए व्यवस्थापक पासवर्ड चाहिए।</translation>
+        </message>
+        <message>
+            <source>Let Windows use this USB device? It goes to Windows whenever Windows mode is running.</source>
+            <translation>Windows को यह USB डिवाइस इस्तेमाल करने दें? जब भी Windows मोड चलता है, यह Windows के पास चला जाता है।</translation>
+        </message>
+        <message>
+            <source>Remove Windows mode? Windows and the programs in it are deleted.</source>
+            <translation>Windows मोड हटाएँ? Windows और उसमें मौजूद प्रोग्राम हटा दिए जाएँगे।</translation>
+        </message>
+    </context>
+    <context>
         <name>Prompts</name>
         <message>
             <source>Tonight at %1</source>
@@ -859,6 +1113,10 @@
         <message>
             <source>Not now</source>
             <translation>अभी नहीं</translation>
+        </message>
+        <message>
+            <source>Your choice couldn't be saved. Try again in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>आपका चुनाव सहेजा नहीं जा सका। सेटिंग &gt; गोपनीयता और सुरक्षा &gt; फ़ायरवॉल में फिर से कोशिश करें।</translation>
         </message>
     </context>
     <context>

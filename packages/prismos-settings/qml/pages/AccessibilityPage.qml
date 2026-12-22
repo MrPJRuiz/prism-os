@@ -191,6 +191,28 @@ PageScroll {
                         }
                     }
 
+                    // Pointer themes installed the Linux way, in ~/.icons or
+                    // ~/.local/share/icons, as KDE's own page lists them.
+                    UI.SettingRow {
+                        visible: Accessibility.installedPointers.length > 0
+                        title: qsTr("Installed pointers")
+                        description: qsTr("Other pointer sets on this PC")
+
+                        UI.ComboBox {
+                            anchors.verticalCenter: parent.verticalCenter
+                            accessibleName: qsTr("Installed pointers")
+                            model: Accessibility.installedPointers.some(o => o.value === Accessibility.pointerColour) ? Accessibility.installedPointers
+                                : [{ value: "", text: qsTr("Choose a pointer set") }].concat(Accessibility.installedPointers)
+                            readonly property string choice: Accessibility.installedPointers.some(o => o.value === Accessibility.pointerColour) ? Accessibility.pointerColour : ""
+                            currentIndex: model.findIndex(o => o.value === choice)
+                            onActivated: index => {
+                                if (model[index].value.length > 0) {
+                                    Accessibility.setPointerColour(model[index].value);
+                                }
+                            }
+                        }
+                    }
+
                     UI.SettingRow {
                         title: qsTr("Shake to find the pointer")
                         description: qsTr("Shaking the mouse makes the pointer bigger for a moment")

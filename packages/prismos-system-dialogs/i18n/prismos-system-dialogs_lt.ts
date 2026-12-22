@@ -627,6 +627,25 @@
         </message>
     </context>
     <context>
+        <name>NetworkCard</name>
+        <message>
+            <source>You're connected to %1. Your answer decides what the other devices on it can see and reach.</source>
+            <translation>Esate prisijungę prie „%1“. Jūsų atsakymas lemia, ką kiti jo įrenginiai gali matyti ir pasiekti.</translation>
+        </message>
+        <message>
+            <source>Waiting for your password</source>
+            <translation>Laukiama jūsų slaptažodžio</translation>
+        </message>
+        <message>
+            <source>If you don't choose, it's treated as public. You can change this later in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Jei nepasirinksite, jis bus laikomas viešuoju. Vėliau tai galite pakeisti čia: Nustatymai &gt; Privatumas ir sauga &gt; Užkarda.</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>Ne dabar</translation>
+        </message>
+    </context>
+    <context>
         <name>NotRespondingCard</name>
         <message>
             <source>%1 isn't responding</source>
@@ -752,6 +771,241 @@
         </message>
     </context>
     <context>
+        <name>PolicyMessage</name>
+        <message>
+            <source>Backup needs to read Windows mode's disk to back it up.</source>
+            <translation>Kad būtų sukurta „Windows“ režimo atsarginė kopija, reikia nuskaityti jo diską.</translation>
+        </message>
+        <message>
+            <source>Backup needs permission to make its folder on this drive.</source>
+            <translation>Atsarginei kopijai reikia leidimo sukurti savo aplanką šiame diske.</translation>
+        </message>
+        <message>
+            <source>Turn off the camera or microphone for every app?</source>
+            <translation>Išjungti kamerą arba mikrofoną visoms programoms?</translation>
+        </message>
+        <message>
+            <source>Stop the app using the camera?</source>
+            <translation>Neleisti programai naudoti kameros?</translation>
+        </message>
+        <message>
+            <source>Turn this back on for every app?</source>
+            <translation>Vėl tai įjungti visoms programoms?</translation>
+        </message>
+        <message>
+            <source>Allow the USB device Prism OS blocked? It will work until you unplug it.</source>
+            <translation>Leisti USB įrenginį, kurį užblokavo Prism OS? Jis veiks, kol jį atjungsite.</translation>
+        </message>
+        <message>
+            <source>Cooler wants to change this PC's cooler</source>
+            <translation>Cooler nori pakeisti šio kompiuterio aušintuvą</translation>
+        </message>
+        <message>
+            <source>Prism OS needs an administrator password to change how this computer checks for updates.</source>
+            <translation>Prism OS reikia administratoriaus slaptažodžio, kad pakeistų, kaip šis kompiuteris ieško naujinimų.</translation>
+        </message>
+        <message>
+            <source>Connect this network drive as a folder?</source>
+            <translation>Prijungti šį tinklo diską kaip aplanką?</translation>
+        </message>
+        <message>
+            <source>Your phone will be able to approve administrator actions with your fingerprint.</source>
+            <translation>Jūsų telefonas galės patvirtinti administratoriaus veiksmus jūsų piršto atspaudu.</translation>
+        </message>
+        <message>
+            <source>Your phone will no longer approve administrator actions.</source>
+            <translation>Jūsų telefonas nebegalės patvirtinti administratoriaus veiksmų.</translation>
+        </message>
+        <message>
+            <source>Protect this PC wants to change how the disk opens</source>
+            <translation>„Apsaugoti šį kompiuterį“ nori pakeisti disko atidarymo būdą</translation>
+        </message>
+        <message>
+            <source>Lock this PC down</source>
+            <translation>Visiškai užrakinti šį kompiuterį</translation>
+        </message>
+        <message>
+            <source>Let Prism OS open this Windows drive at every start-up, so Steam can play the games on it?</source>
+            <translation>Leisti Prism OS atidaryti šį „Windows“ diską kaskart paleidžiant kompiuterį, kad Steam galėtų paleisti jame esančius žaidimus?</translation>
+        </message>
+        <message>
+            <source>Change the restore points or how Prism OS starts?</source>
+            <translation>Pakeisti atkūrimo taškus arba Prism OS paleidimą?</translation>
+        </message>
+        <message>
+            <source>Save a version of your files before putting one back?</source>
+            <translation>Įrašyti failų versiją prieš grąžinant ankstesnę?</translation>
+        </message>
+        <message>
+            <source>Change how Rewind keeps earlier versions of files on this PC?</source>
+            <translation>Pakeisti, kaip Atsukimas saugo ankstesnes failų versijas šiame kompiuteryje?</translation>
+        </message>
+        <message>
+            <source>Report a problem needs an administrator password to add the system log to your report.</source>
+            <translation>„Pranešti apie problemą“ reikia administratoriaus slaptažodžio, kad prie jūsų pranešimo būtų pridėtas sistemos žurnalas.</translation>
+        </message>
+        <message>
+            <source>Change how Prism OS installs updates?</source>
+            <translation>Pakeisti, kaip Prism OS diegia naujinimus?</translation>
+        </message>
+        <message>
+            <source>Change when Prism OS updates?</source>
+            <translation>Pakeisti, kada Prism OS atnaujinama?</translation>
+        </message>
+        <message>
+            <source>Change where Prism OS sets the clock from?</source>
+            <translation>Pakeisti, pagal ką Prism OS nustato laikrodį?</translation>
+        </message>
+        <message>
+            <source>Change how strongly Prism OS protects this computer?</source>
+            <translation>Pakeisti, kaip stipriai Prism OS saugo šį kompiuterį?</translation>
+        </message>
+        <message>
+            <source>Change what other computers can reach on this PC?</source>
+            <translation>Pakeisti, ką kiti kompiuteriai gali pasiekti šiame kompiuteryje?</translation>
+        </message>
+        <message>
+            <source>Turn the firewall off? Other computers will be able to reach any app on this PC that waits for connections.</source>
+            <translation>Išjungti užkardą? Kiti kompiuteriai galės pasiekti bet kurią šio kompiuterio programą, kuri laukia ryšių.</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses hyper-threading?</source>
+            <translation>Pakeisti, ar šis kompiuteris naudoja hipergijas (hyper-threading)?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses Thunderbolt and USB4 devices?</source>
+            <translation>Pakeisti, ar šis kompiuteris naudoja Thunderbolt ir USB4 įrenginius?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer runs 32-bit apps such as Steam?</source>
+            <translation>Pakeisti, ar šis kompiuteris vykdo 32 bitų programas, pvz., Steam?</translation>
+        </message>
+        <message>
+            <source>Install or remove gamescope for Steam games?</source>
+            <translation>Įdiegti arba pašalinti gamescope, skirtą Steam žaidimams?</translation>
+        </message>
+        <message>
+            <source>Install or remove the performance overlay for Steam games?</source>
+            <translation>Įdiegti arba pašalinti našumo rodinį, skirtą Steam žaidimams?</translation>
+        </message>
+        <message>
+            <source>Change which driver your NVIDIA graphics card uses?</source>
+            <translation>Pakeisti, kurią tvarkyklę naudoja jūsų NVIDIA vaizdo plokštė?</translation>
+        </message>
+        <message>
+            <source>Sign the drivers built on this PC so the firmware can trust them?</source>
+            <translation>Pasirašyti šiame kompiuteryje sukurtas tvarkykles, kad programinė aparatinė įranga galėtų jomis pasitikėti?</translation>
+        </message>
+        <message>
+            <source>Turn on Steam and 32-bit apps or anti-cheat support for games?</source>
+            <translation>Įjungti Steam ir 32 bitų programas arba žaidimų anti-cheat palaikymą?</translation>
+        </message>
+        <message>
+            <source>Install Steam from Valve and turn on the 32-bit apps it needs?</source>
+            <translation>Įdiegti „Valve“ programą Steam ir įjungti jai reikalingas 32 bitų programas?</translation>
+        </message>
+        <message>
+            <source>Download and install Broadcom's driver for your Wi-Fi?</source>
+            <translation>Atsisiųsti ir įdiegti Broadcom tvarkyklę jūsų „Wi-Fi“?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for your Xbox Wireless Adapter?</source>
+            <translation>Atsisiųsti ir įdiegti jūsų Xbox Wireless Adapter tvarkyklę?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for this Mac's FaceTime HD camera?</source>
+            <translation>Atsisiųsti ir įdiegti šio „Mac“ FaceTime HD kameros tvarkyklę?</translation>
+        </message>
+        <message>
+            <source>Download and install the typing method for this keyboard?</source>
+            <translation>Atsisiųsti ir įdiegti šios klaviatūros įvesties metodą?</translation>
+        </message>
+        <message>
+            <source>Download and install this printer's driver?</source>
+            <translation>Atsisiųsti ir įdiegti šio spausdintuvo tvarkyklę?</translation>
+        </message>
+        <message>
+            <source>Change where a fingerprint can be used instead of the password?</source>
+            <translation>Pakeisti, kur vietoj slaptažodžio galima naudoti piršto atspaudą?</translation>
+        </message>
+        <message>
+            <source>Let Prism OS write a new pairing key into the fingerprint reader?</source>
+            <translation>Leisti Prism OS įrašyti naują susiejimo raktą į pirštų atspaudų skaitytuvą?</translation>
+        </message>
+        <message>
+            <source>Add or remove a security key for signing in?</source>
+            <translation>Pridėti arba pašalinti prisijungimo saugos raktą?</translation>
+        </message>
+        <message>
+            <source>Change Prism OS's advanced protection?</source>
+            <translation>Pakeisti Prism OS išplėstinę apsaugą?</translation>
+        </message>
+        <message>
+            <source>Change whether Prism OS blocks the internet when a VPN drops?</source>
+            <translation>Pakeisti, ar Prism OS blokuoja internetą nutrūkus VPN ryšiui?</translation>
+        </message>
+        <message>
+            <source>Change whether Wi-Fi uses a new private address every time it connects?</source>
+            <translation>Pakeisti, ar „Wi-Fi“ kaskart jungiantis naudoja naują privatų adresą?</translation>
+        </message>
+        <message>
+            <source>Measure what Prism OS can clear to free up space?</source>
+            <translation>Įvertinti, ką Prism OS gali išvalyti, kad atlaisvintų vietos?</translation>
+        </message>
+        <message>
+            <source>Free up space by removing what Prism OS no longer needs?</source>
+            <translation>Atlaisvinti vietos pašalinant tai, ko Prism OS nebereikia?</translation>
+        </message>
+        <message>
+            <source>Let Prism OS free up space by itself when the disk is nearly full?</source>
+            <translation>Leisti Prism OS pačiai atlaisvinti vietos, kai diskas beveik pilnas?</translation>
+        </message>
+        <message>
+            <source>Free up space now that the disk is nearly full?</source>
+            <translation>Atlaisvinti vietos dabar, kai diskas beveik pilnas?</translation>
+        </message>
+        <message>
+            <source>Change the languages Brave checks spelling in?</source>
+            <translation>Pakeisti kalbas, kurių rašybą tikrina Brave?</translation>
+        </message>
+        <message>
+            <source>Change who can use this computer?</source>
+            <translation>Pakeisti, kas gali naudotis šiuo kompiuteriu?</translation>
+        </message>
+        <message>
+            <source>Set up a new language on this computer?</source>
+            <translation>Nustatyti naują kalbą šiame kompiuteryje?</translation>
+        </message>
+        <message>
+            <source>Setup wants to create the first account on this computer.</source>
+            <translation>Sąranka nori sukurti pirmąją paskyrą šiame kompiuteryje.</translation>
+        </message>
+        <message>
+            <source>Setup wants to finish and sign in to the new account.</source>
+            <translation>Sąranka nori baigti darbą ir prisijungti prie naujos paskyros.</translation>
+        </message>
+        <message>
+            <source>Look for other systems on this PC?</source>
+            <translation>Ieškoti kitų sistemų šiame kompiuteryje?</translation>
+        </message>
+        <message>
+            <source>Change what this PC starts?</source>
+            <translation>Pakeisti, ką šis kompiuteris paleidžia?</translation>
+        </message>
+        <message>
+            <source>Opening Windows apps from here needs the administrator password.</source>
+            <translation>Norint iš čia atidaryti „Windows“ programas, reikia administratoriaus slaptažodžio.</translation>
+        </message>
+        <message>
+            <source>Let Windows use this USB device? It goes to Windows whenever Windows mode is running.</source>
+            <translation>Leisti „Windows“ naudoti šį USB įrenginį? Jis perduodamas „Windows“ kaskart, kai veikia „Windows“ režimas.</translation>
+        </message>
+        <message>
+            <source>Remove Windows mode? Windows and the programs in it are deleted.</source>
+            <translation>Pašalinti „Windows“ režimą? „Windows“ ir joje esančios programos bus panaikintos.</translation>
+        </message>
+    </context>
+    <context>
         <name>Prompts</name>
         <message>
             <source>Tonight at %1</source>
@@ -860,6 +1114,10 @@
         <message>
             <source>Not now</source>
             <translation>Ne dabar</translation>
+        </message>
+        <message>
+            <source>Your choice couldn't be saved. Try again in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Jūsų pasirinkimo nepavyko įrašyti. Bandykite dar kartą čia: Nustatymai &gt; Privatumas ir sauga &gt; Užkarda.</translation>
         </message>
     </context>
     <context>

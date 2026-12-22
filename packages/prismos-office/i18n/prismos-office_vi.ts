@@ -237,6 +237,14 @@
             <source>Opening %1</source>
             <translation>Đang mở %1</translation>
         </message>
+        <message>
+            <source>The menus in your language haven't downloaded yet. Prism OS tries again when this PC is online.</source>
+            <translation>Các menu bằng ngôn ngữ của bạn chưa được tải xuống. Prism OS sẽ thử lại khi PC này có mạng.</translation>
+        </message>
+        <message>
+            <source>Downloading the menus in your language. They show the next time you open a document.</source>
+            <translation>Đang tải xuống các menu bằng ngôn ngữ của bạn. Chúng sẽ hiện vào lần tới bạn mở tài liệu.</translation>
+        </message>
     </context>
     <context>
         <name>Office</name>
@@ -865,10 +873,6 @@
         <message>
             <source>Opens and saves Word files</source>
             <translation>Mở và lưu tệp Word</translation>
-        </message>
-        <message>
-            <source>Built on LibreOffice</source>
-            <translation>Xây dựng trên LibreOffice</translation>
         </message>
     </context>
 </TS>

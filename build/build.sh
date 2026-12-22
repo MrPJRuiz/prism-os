@@ -168,6 +168,8 @@ prismos_suffix() {
 # numbers (the signed Prism archive takes precedence). A source whose version
 # is published, every one of its packages, is taken from there and checked
 # against the repository's SHA-256 sums; anything not published is built.
+# PRISMOS_PACKAGES_CHANNEL=beta takes them from beta, for an image made ready
+# before the day's build reaches stable.
 if [ -n "${PRISMOS_PACKAGES_FROM:-}" ]; then
     log "Taking published Prism OS packages from $PRISMOS_PACKAGES_FROM"
     # As tools/fetch-rebuilds.sh does: the builder has Python, not curl.
@@ -178,7 +180,7 @@ with urllib.request.urlopen(request, timeout=120) as r, open(sys.argv[2], "wb") 
     shutil.copyfileobj(r, f, 1 << 20)' "$1" "$2" || { echo "ERROR: could not download $1" >&2; exit 1; }
     }
     index="$WORK/published-Packages"
-    fetch "$PRISMOS_PACKAGES_FROM/dists/stable/main/binary-amd64/Packages" "$index"
+    fetch "$PRISMOS_PACKAGES_FROM/dists/${PRISMOS_PACKAGES_CHANNEL:-stable}/main/binary-amd64/Packages" "$index"
     published_srcs=
     for pkg in "$WORK"/pkgsrc/*/; do
         [ -e "$pkg/NOT-READY" ] && continue
@@ -289,6 +291,10 @@ else
     rm -f "$WORK"/build-*.log
 fi
 find "$WORK/pkgsrc" -maxdepth 1 -name '*.deb' -exec mv {} "$WORK/repo/" \;
+if [[ ${PRISMOS_PACKAGES_CHANNEL:-} = beta && ( $PACKAGES_ONLY = 0 || -z ${PRISMOS_ONLY:-} ||
+      " ${PRISMOS_ONLY:-} " = *" prismos-mail "* || " ${PRISMOS_ONLY:-} " = *" prismos-sqlite "* ) ]]; then
+    (cd "$WORK/repo" && bash "$SRC/tools/build-prism-sqlite.sh")
+fi
 # Every package asked for has to have come out of it.
 for name in "${built[@]:-}"; do
     [ -z "$name" ] && continue
@@ -803,13 +809,15 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
     cp "$cached"/*.deb "$WORK/repo/"
 )
 # libfprint with the patches from build/patches/libfprint: the open driver for
-# the Goodix 27c6:533c reader in the Dell XPS 13 9300 and 9310 (only its
-# 533c family, which never writes a key or firmware to the sensor), and Elan
+# the Goodix 27c6:533c reader in the Dell XPS 13 9300 and 9310 (never writes
+# a key or firmware to the sensor) and 27c6:5395 in the Precision 5540 and
+# XPS 15 7590 (writes its own pairing key, never firmware), and Elan
 # swipe readers asking for a swipe again when a calibration slips instead of
 # ending an enrolment, the validity driver for the Synaptics 06cb:009a
-# reader in ThinkPads (its data is in prismos-validity-data), and the egis0575
-# driver for the EgisTec EH575 swipe reader in Acer Swift 3 laptops. Every
-# other reader Debian's libfprint drives is unchanged. Its own test suite
+# reader in ThinkPads and 06cb:00b7 in HP's G6 laptops (their data is in
+# prismos-validity-data), and the egis0575 driver for the EgisTec EH575 swipe
+# reader in Acer Swift 3 laptops. Every other reader Debian's libfprint
+# drives is unchanged. Its own test suite
 # runs once, when the rebuild is made. Republished +prismos1 like KIO, since
 # its packages require each other's exact version. Cached like Calamares.
 (
@@ -1122,6 +1130,51 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
     fi
     cp "$cached"/*.deb "$WORK/repo/"
 )
+# KCrash, the crash handler in KDE's programs (Plasma, KWin, KDE apps and,
+# through PrismOS.UI, Prism OS's own), with the patch from
+# build/patches/kcrash: on a crash it writes the list of functions the
+# program stopped in, never its memory, for Report a problem. Republished
+# +prismos1 like KIO.
+(
+    cd "$WORK"
+    version=$(apt-cache policy libkf6crash6 | sed -n 's/^  Candidate: //p')
+    if [ -z "$version" ] || [ "$version" = "(none)" ]; then
+        apt-get update -qq
+        version=$(apt-cache policy libkf6crash6 | sed -n 's/^  Candidate: //p')
+    fi
+    stamp=$(cat "$SRC"/build/patches/kcrash/*.patch | sha256sum | cut -c1-12)
+    cached="$REBUILDS/kcrash/$version$(prismos_suffix kcrash)-$stamp"
+    if [ ! -d "$cached" ]; then
+        log "Building patched KCrash $version"
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/prismos-src.list
+        apt-get update -qq
+        DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "kf6-kcrash=$version" >/dev/null
+        rm -rf kcrash-src && mkdir kcrash-src && cd kcrash-src
+        apt-get source -qq "kf6-kcrash=$version" >/dev/null
+        cd kf6-kcrash-*/
+        mkdir -p debian/patches
+        for patch in "$SRC"/build/patches/kcrash/*.patch; do
+            cp "$patch" debian/patches/
+            basename "$patch" >> debian/patches/series
+        done
+        {
+            printf 'kf6-kcrash (%s%s) %s; urgency=medium\n\n' "$version" "$(prismos_suffix kcrash)" "$SUITE"
+            printf '  * Prism OS patches: %s\n\n' "$(cd "$SRC/build/patches/kcrash" && ls *.patch | tr '\n' ' ')"
+            printf ' -- Prism OS Developers <updates@sysvoid.com>  %s\n\n' "$(date -R)"
+            cat debian/changelog
+        } > debian/changelog.new
+        mv debian/changelog.new debian/changelog
+        DEB_BUILD_OPTIONS="nocheck nodoc parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
+        fill="$cached.part.$BASHPID"
+        rm -rf "$fill" && mkdir -p "$fill"
+        cp ../*+prismos[0-9]*_*.deb "$fill/"
+        rm -f "$fill"/*dbgsym*
+        cd "$WORK" && rm -rf kcrash-src
+        # Another build may have made the same one meanwhile; either copy is good.
+        mv -T "$fill" "$cached" 2>/dev/null || rm -rf "$fill"
+    fi
+    cp "$cached"/*.deb "$WORK/repo/"
+)
 # KWallet with the patch from build/patches/kwallet: kwalletd can change the
 # key a wallet opens with when the account's password changes, without its
 # own dialog, so Settings keeps the wallet opening at sign-in after a
@@ -1351,10 +1404,13 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
     fi
     cp "$cached"/*.deb "$WORK/repo/"
 )
-# Qt's Wayland support with the patch from build/patches/qt6-wayland: slow
+# Qt's Wayland support with the patches from build/patches/qt6-wayland: slow
 # two-finger scrolling on a touchpad reached apps as wheel events with no
 # pixels, which Qt Quick flicks on from, so slow scrolling shook and jumped
-# back up near the end of a list, in every Qt app and the shell (#246).
+# back up near the end of a list, in every Qt app and the shell (#246). And
+# a new window with two monitors could keep the screen it first touched
+# instead of the one it opened on, so full screen went to the other monitor
+# (#408).
 (
     cd "$WORK"
     version=$(apt-cache policy libqt6waylandclient6 | sed -n 's/^  Candidate: //p')
@@ -1664,7 +1720,9 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
 # monitor's brightness over DDC/CI is written as soon as it changes instead of
 # a second after the last change, so a click shows at once and a drag follows
 # the slider, and the power mode picked by hand is no longer put back to
-# balanced at every sign-in and every saved power setting.
+# balanced at every sign-in and every saved power setting, and at the lock
+# screen the power button set to ask what to do sleeps the PC (or shuts down
+# one that cannot sleep) instead of opening a prompt behind the lock.
 (
     cd "$WORK"
     version=$(apt-cache policy powerdevil | sed -n 's/^  Candidate: //p')
@@ -2261,6 +2319,7 @@ install -Dm644 "$SRC/build/keys/mullvad.asc" "$MULLVAD_KEY"
 
 DEBIAN_COMPONENTS="main contrib non-free non-free-firmware"
 PACKAGES=$(grep -vE '^\s*(#|$)' "$SRC/build/packages.list" | tr '\n' ',' | sed 's/,$//')
+if [ "${PRISMOS_PACKAGES_CHANNEL:-}" = beta ]; then PACKAGES="$PACKAGES,prismos-sqlite"; fi
 # The image installs no Recommends, but those of Prism OS's own packages are
 # the default apps and the helpers each package was written to use. Taken
 # from their control files so a new Recommends reaches the image without a
@@ -2365,7 +2424,9 @@ grep -v '^#' "$LANGUAGES" | awk -F '\t' '{
 }' > "$WORK/grub-languages.cfg"
 sed "s/@VOLID@/$VOLID/g; s/@VERSION@/$VERSION/g" "$SRC/build/iso/grub.cfg" \
     | sed -e "/^@LANGUAGES@\$/{r $WORK/grub-languages.cfg" -e 'd}' > "$WORK/iso/boot/grub/grub.cfg"
-bash "$SRC/packages/prismos-branding/tools/grub-theme.sh" usb "$WORK/iso/boot/grub/themes/prismos" \
+# With the image's own fonts: the builder has none for Thai, Hindi or Chinese.
+PRISMOS_FONTS="$ROOTFS/usr/share/fonts" \
+    bash "$SRC/packages/prismos-branding/tools/grub-theme.sh" usb "$WORK/iso/boot/grub/themes/prismos" \
     "$SRC/branding/logo/prism-os-icon.svg" "$VERSION" "$LANGUAGES"
 
 log "Compressing root filesystem"

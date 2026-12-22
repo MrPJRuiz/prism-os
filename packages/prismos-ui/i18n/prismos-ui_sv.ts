@@ -2,6 +2,100 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="sv">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>Startar säkert</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Ange ditt disklösenord</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>Lösenordet fungerade inte. Försök igen.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Ange din PIN-kod för att starta</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>PIN-koden fungerade inte. Försök igen.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Ange PIN-koden för din säkerhetsnyckel</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Rör vid din säkerhetsnyckel</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Ange ditt låsningslösenord</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>Dina filer är krypterade tills det har angetts</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock är på</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>Använd den här färgen</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>Välj en färg</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Avbryt</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>Nyans</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>Färgton</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>Hexkod</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Röd</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Grön</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Blå</translation>
+        </message>
+    </context>
+    <context>
         <name>ComboBox</name>
         <message>
             <source>%1, %2</source>
@@ -41,6 +135,60 @@
         <message>
             <source>Scrolling strip</source>
             <translation>Rullande remsa</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>Det här nätverket ger inte din dator någon IP-adress</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>Routern kan ha slut på lediga adresser. Starta om routern eller försök igen.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>Inget läses in förrän den får en. Starta om routern eller försök igen.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>Försöker igen</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Försök igen</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>Är det här ditt hemnätverk, ett arbetsnätverk eller ett offentligt nätverk?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Hem</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Du litar på enheterna här. Hitta skrivare och skärmar, dela filer och länka din telefon.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Arbete</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Hitta och använd skrivare och delade mappar. Den här datorn delar inget eget om du inte aktiverar det.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Offentligt</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Kaféer, hotell och alla andra platser. Den här datorn håller sig dold och letar inte efter andra enheter.</translation>
         </message>
     </context>
     <context>
@@ -186,6 +334,17 @@
         <message>
             <source>Selection</source>
             <translation>Markering</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>Det här nätverket behandlas som offentligt.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Ändra</translation>
         </message>
     </context>
     <context>

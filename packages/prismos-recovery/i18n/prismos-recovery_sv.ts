@@ -511,4 +511,31 @@
             <translation>Bakåt</translation>
         </message>
     </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Keep this version</source>
+            <translation>Behåll den här versionen</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>Starta om</translation>
+        </message>
+        <message>
+            <source>You're trying a restore point</source>
+            <translation>Du provar en återställningspunkt</translation>
+        </message>
+        <message>
+            <source>This is your PC as it was at an earlier restore point. Nothing has changed yet. Keep this version, or restart to return to your PC as it was.</source>
+            <translation>Så här var datorn vid en tidigare återställningspunkt. Ingenting har ändrats än. Behåll den här versionen, eller starta om för att återgå till datorn som den var.</translation>
+        </message>
+        <message>
+            <source>Prism OS could not go back</source>
+            <translation>Prism OS kunde inte gå tillbaka</translation>
+        </message>
+        <message>
+            <source>Nothing was changed. You can try again, or restart and hold Shift for start-up recovery, which can also go back.</source>
+            <translation>Ingenting har ändrats. Du kan försöka igen, eller starta om och hålla ned Skift för startåterställning, där du också kan gå tillbaka.</translation>
+        </message>
+    </context>
 </TS>

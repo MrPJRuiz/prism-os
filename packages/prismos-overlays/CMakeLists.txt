@@ -38,6 +38,7 @@ qt_add_qml_module(prismosoverlays
 )
 qt6_generate_wayland_protocol_client_sources(prismosoverlays FILES
     ${PLASMA_WAYLAND_PROTOCOLS_DIR}/kde-output-order-v1.xml
+    ${PLASMA_WAYLAND_PROTOCOLS_DIR}/keystate.xml
 )
 target_include_directories(prismosoverlays PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/plugin ${CMAKE_CURRENT_BINARY_DIR})
 target_link_libraries(prismosoverlays PRIVATE

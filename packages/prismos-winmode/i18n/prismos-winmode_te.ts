@@ -759,6 +759,153 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>The Windows app</source>
+            <translation>Windows యాప్</translation>
+        </message>
+        <message>
+            <source>Windows mode is still being set up. Windows apps open once it's finished.</source>
+            <translation>Windows మోడ్ ఇంకా సెటప్ అవుతోంది. అది పూర్తయ్యాక Windows యాప్‌లు తెరుచుకుంటాయి.</translation>
+        </message>
+        <message>
+            <source>Windows mode is busy. Try again in a moment.</source>
+            <translation>Windows మోడ్ బిజీగా ఉంది. కాసేపట్లో మళ్లీ ప్రయత్నించండి.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't set up on this PC. Set it up again from Settings.</source>
+            <translation>ఈ PCలో Windows మోడ్ సెటప్ చేయబడలేదు. సెట్టింగ్‌లు నుండి దాన్ని మళ్లీ సెటప్ చేయండి.</translation>
+        </message>
+        <message>
+            <source>Windows mode on this PC is set up for another account.</source>
+            <translation>ఈ PCలో Windows మోడ్ మరొక ఖాతా కోసం సెటప్ చేయబడింది.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC is short of free memory. Close some apps, then try again.</source>
+            <translation>ఈ PCలో ఖాళీ మెమరీ తక్కువగా ఉన్నందున Windows ప్రారంభం కాలేకపోయింది. కొన్ని యాప్‌లను మూసివేసి, మళ్లీ ప్రయత్నించండి.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC's disk is full. Free up some space, then try again.</source>
+            <translation>ఈ PC డిస్క్ నిండినందున Windows ప్రారంభం కాలేకపోయింది. కొంత స్థలాన్ని ఖాళీ చేసి, మళ్లీ ప్రయత్నించండి.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because virtualisation isn't available. Check it's switched on in the PC's firmware settings.</source>
+            <translation>వర్చువలైజేషన్ అందుబాటులో లేనందున Windows ప్రారంభం కాలేకపోయింది. PC ఫర్మ్‌వేర్ సెట్టింగ్‌లలో అది ఆన్‌లో ఉందో లేదో చూడండి.</translation>
+        </message>
+        <message>
+            <source>The part of Prism OS that runs Windows isn't answering. Restart the PC, then try again.</source>
+            <translation>Windowsను నడిపే Prism OS భాగం స్పందించడం లేదు. PCని పునఃప్రారంభించి, మళ్లీ ప్రయత్నించండి.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because Prism OS is using its drive. Close anything open from it, then try again.</source>
+            <translation>Prism OS దాని డ్రైవ్‌ను ఉపయోగిస్తున్నందున Windows ప్రారంభం కాలేకపోయింది. అందులో నుండి తెరిచిన వాటన్నింటినీ మూసివేసి, మళ్లీ ప్రయత్నించండి.</translation>
+        </message>
+        <message>
+            <source>Windows started but stopped responding. Try again, or restart the PC.</source>
+            <translation>Windows ప్రారంభమైంది, కానీ స్పందించడం ఆగిపోయింది. మళ్లీ ప్రయత్నించండి, లేదా PCని పునఃప్రారంభించండి.</translation>
+        </message>
+        <message>
+            <source>Windows started but isn't letting Prism OS connect yet. Try again in a minute.</source>
+            <translation>Windows ప్రారంభమైంది, కానీ Prism OSను ఇంకా కనెక్ట్ కానివ్వడం లేదు. ఒక నిమిషంలో మళ్లీ ప్రయత్నించండి.</translation>
+        </message>
+        <message>
+            <source>Windows took too long to start. Try again, or restart the PC.</source>
+            <translation>Windows ప్రారంభం కావడానికి చాలా ఎక్కువ సమయం పట్టింది. మళ్లీ ప్రయత్నించండి, లేదా PCని పునఃప్రారంభించండి.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start. Try again, or restart the PC.</source>
+            <translation>Windows ప్రారంభం కాలేకపోయింది. మళ్లీ ప్రయత్నించండి, లేదా PCని పునఃప్రారంభించండి.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't answering. Restart the PC, then try again.</source>
+            <translation>Windows మోడ్ స్పందించడం లేదు. PCని పునఃప్రారంభించి, మళ్లీ ప్రయత్నించండి.</translation>
+        </message>
+        <message>
+            <source>Windows mode couldn't sign in to Windows. Restart the PC, then try again.</source>
+            <translation>Windows మోడ్ Windowsలోకి సైన్ ఇన్ చేయలేకపోయింది. PCని పునఃప్రారంభించి, మళ్లీ ప్రయత్నించండి.</translation>
+        </message>
+        <message>
+            <source>Windows didn't accept Windows mode's sign-in. Try again, and Windows mode signs in afresh.</source>
+            <translation>Windows మోడ్ సైన్-ఇన్‌ను Windows అంగీకరించలేదు. మళ్లీ ప్రయత్నించండి, Windows మోడ్ కొత్తగా సైన్ ఇన్ చేస్తుంది.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't connect to Windows. Try again, or restart the PC.</source>
+            <translation>Prism OS Windowsకు కనెక్ట్ కాలేకపోయింది. మళ్లీ ప్రయత్నించండి, లేదా PCని పునఃప్రారంభించండి.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't open the window for %1. Try again, or restart the PC.</source>
+            <translation>Prism OS %1 కోసం విండోను తెరవలేకపోయింది. మళ్లీ ప్రయత్నించండి, లేదా PCని పునఃప్రారంభించండి.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start %1. Try again.</source>
+            <translation>Windows %1ని ప్రారంభించలేకపోయింది. మళ్లీ ప్రయత్నించండి.</translation>
+        </message>
+        <message>
+            <source>Windows signed in but wasn't ready to open %1 in time. Try again.</source>
+            <translation>Windows సైన్ ఇన్ చేసింది, కానీ %1ని తెరవడానికి సమయానికి సిద్ధం కాలేదు. మళ్లీ ప్రయత్నించండి.</translation>
+        </message>
+        <message>
+            <source>The connection to Windows ended while %1 was opening. Try again.</source>
+            <translation>%1 తెరుచుకుంటున్నప్పుడు Windowsతో కనెక్షన్ ముగిసింది. మళ్లీ ప్రయత్నించండి.</translation>
+        </message>
+        <message>
+            <source>%1 started, but Windows kept its window hidden.</source>
+            <translation>%1 ప్రారంభమైంది, కానీ Windows దాని విండోను దాచి ఉంచింది.</translation>
+        </message>
+        <message>
+            <source>%1 didn't show a window.</source>
+            <translation>%1 విండోను చూపించలేదు.</translation>
+        </message>
+        <message>
+            <source>%1 closed before it opened. It may have run into a problem.</source>
+            <translation>%1 తెరుచుకోకముందే మూసివేయబడింది. దానికి ఏదైనా సమస్య ఎదురై ఉండవచ్చు.</translation>
+        </message>
+        <message>
+            <source>Opening %1 was cancelled.</source>
+            <translation>%1ని తెరవడం రద్దు చేయబడింది.</translation>
+        </message>
+        <message>
+            <source>%1 is already running in Windows, in the background, and didn't open a window this time.</source>
+            <translation>%1 ఇప్పటికే Windowsలో నేపథ్యంలో నడుస్తోంది, ఈసారి విండోను తెరవలేదు.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open, and Windows mode never heard why.</source>
+            <translation>%1 తెరుచుకోలేదు, ఎందుకో Windows మోడ్‌కు తెలియలేదు.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open. Try again, or restart the PC.</source>
+            <translation>%1 తెరుచుకోలేదు. మళ్లీ ప్రయత్నించండి, లేదా PCని పునఃప్రారంభించండి.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows మోడ్</translation>
+        </message>
+        <message>
+            <source>%1 didn't open</source>
+            <translation>%1 తెరుచుకోలేదు</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>వివరాలు</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Copy %1 into Documents and open the copy?</source>
+            <translation>Windows యాప్‌లు మీ షేర్ చేసిన ఫోల్డర్‌లలోని ఫైళ్లను మాత్రమే తెరవగలవు. %1ని పత్రాలుకు కాపీ చేసి, ఆ కాపీని తెరవాలా?</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Move it to Documents, then try again.</source>
+            <translation>Windows యాప్‌లు మీ షేర్ చేసిన ఫోల్డర్‌లలోని ఫైళ్లను మాత్రమే తెరవగలవు. దాన్ని పత్రాలుకు తరలించి, మళ్లీ ప్రయత్నించండి.</translation>
+        </message>
+        <message>
+            <source>The file couldn't be copied to Documents. Check there's space on this PC.</source>
+            <translation>ఫైల్‌ను పత్రాలుకు కాపీ చేయడం సాధ్యపడలేదు. ఈ PCలో స్థలం ఉందో లేదో చూడండి.</translation>
+        </message>
+        <message>
+            <source>Restart this PC to finish.</source>
+            <translation>పూర్తి చేయడానికి ఈ PCని పునఃప్రారంభించండి.</translation>
+        </message>
+    </context>
+    <context>
         <name>SetupApp</name>
         <message>
             <source>Up to %1 GB</source>
@@ -1566,6 +1713,26 @@
         <message>
             <source>Windows stopped partway through getting ready. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
             <translation>సిద్ధమవుతూ మధ్యలోనే Windows ఆగిపోయింది. మళ్లీ ప్రయత్నించండి, మళ్లీ ఇలా జరిగితే, మేము సరిచేయడానికి దీన్ని సమస్యను నివేదించండి ద్వారా పంపండి.</translation>
+        </message>
+        <message>
+            <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
+            <translation>ఇన్‌స్టాల్ అవుతూ మధ్యలోనే Windows ఆగిపోయింది. మళ్లీ ప్రయత్నించండి, మళ్లీ ఇలా జరిగితే, మేము సరిచేయడానికి దీన్ని సమస్యను నివేదించండి ద్వారా పంపండి.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Windows సెటప్ లోడ్ అయింది, కానీ ఏదీ ఇన్‌స్టాల్ చేయకముందే ఆగిపోయింది. దీన్ని సమస్యను నివేదించండి ద్వారా పంపండి, అది Windows ఎక్కడ ఆగిందో చూపే చిత్రాన్ని జోడిస్తుంది.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Windows సెటప్ మీ ఫైల్ నుండి లోడ్ అయింది, కానీ ఏదీ ఇన్‌స్టాల్ చేయకముందే ఆగిపోయింది. మళ్లీ మొదలుపెట్టి, Windows మోడ్‌ను Microsoft నుండి Windows 11 డౌన్‌లోడ్ చేయనివ్వండి.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>ఈ PC ప్రాసెసర్ ప్రస్తుత Windows 11 వెర్షన్‌లను నడపలేదు, కాబట్టి దీనిపై Windows మోడ్ పనిచేయదు.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>ఈ ఫైల్ సొంత సెటప్ సమాధానాలు ఉన్న, మార్చబడిన Windows 11 కాపీ. అవి Windows మోడ్ దీన్ని సెటప్ చేయకుండా ఆపుతాయి. Microsoft నుండి వచ్చిన అసలు ఫైల్‌ను ఉపయోగించండి.</translation>
         </message>
     </context>
 </TS>

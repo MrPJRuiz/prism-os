@@ -2,6 +2,100 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="lt">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>Saugiai paleidžiama</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Įveskite disko slaptažodį</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>Šis slaptažodis netiko. Bandykite dar kartą.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Norėdami paleisti, įveskite PIN kodą</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>Šis PIN kodas netiko. Bandykite dar kartą.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Įveskite saugos rakto PIN kodą</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Palieskite saugos raktą</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Įveskite visiško užrakinimo slaptažodį</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>Kol jo neįvesite, jūsų failai bus užšifruoti</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock įjungtas</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>Naudoti šią spalvą</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>Pasirinkite spalvą</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Atšaukti</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>Atspalvis</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>Spalvos tonas</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>Šešioliktainis kodas</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Raudona</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Žalia</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Mėlyna</translation>
+        </message>
+    </context>
+    <context>
         <name>ComboBox</name>
         <message>
             <source>%1, %2</source>
@@ -41,6 +135,60 @@
         <message>
             <source>Scrolling strip</source>
             <translation>Slenkanti juosta</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>Šis tinklas nesuteikia jūsų kompiuteriui IP adreso</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>Maršrutizatoriuje galėjo baigtis laisvi adresai. Paleiskite maršrutizatorių iš naujo arba bandykite dar kartą.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>Kol jo nebus, niekas nebus įkeliama. Paleiskite maršrutizatorių iš naujo arba bandykite dar kartą.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>Bandoma dar kartą</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Bandyti dar kartą</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>Ar tai namų, darbo, ar viešasis tinklas?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Namų</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Pasitikite čia esančiais įrenginiais. Raskite spausdintuvus ir ekranus, bendrinkite failus ir susiekite telefoną.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Darbo</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Raskite ir naudokite spausdintuvus ir bendrinamus aplankus. Šis kompiuteris nieko savo nebendrina, kol to neįjungiate.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Viešasis</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Kavinės, viešbučiai ir visos kitos vietos. Šis kompiuteris lieka paslėptas ir neieško kitų įrenginių.</translation>
         </message>
     </context>
     <context>
@@ -188,6 +336,17 @@
         <message>
             <source>Selection</source>
             <translation>Pažymėta sritis</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>Šis tinklas laikomas viešuoju.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Keisti</translation>
         </message>
     </context>
     <context>

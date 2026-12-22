@@ -678,6 +678,569 @@
         </message>
     </context>
     <context>
+        <name>Curated</name>
+        <message>
+            <source>Painting and photo editing</source>
+            <translation>Malowanie i edycja zdjęć</translation>
+        </message>
+        <message>
+            <source>Photoshop</source>
+            <translation>Photoshop</translation>
+        </message>
+        <message>
+            <source>Free, opens PSD files</source>
+            <translation>Bezpłatny, otwiera pliki PSD</translation>
+        </message>
+        <message>
+            <source>Opens PSD files</source>
+            <translation>Otwiera pliki PSD</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop</source>
+            <translation>Dobry zamiennik programu Photoshop</translation>
+        </message>
+        <message>
+            <source>Opens your PSD files and keeps their layers.</source>
+            <translation>Otwiera pliki PSD i zachowuje ich warstwy.</translation>
+        </message>
+        <message>
+            <source>Plays almost any video or audio</source>
+            <translation>Odtwarza niemal każde wideo i audio</translation>
+        </message>
+        <message>
+            <source>Windows Media Player</source>
+            <translation>Windows Media Player</translation>
+        </message>
+        <message>
+            <source>Free, no codecs to hunt for</source>
+            <translation>Bezpłatny, bez szukania kodeków</translation>
+        </message>
+        <message>
+            <source>Plays almost anything</source>
+            <translation>Odtwarza prawie wszystko</translation>
+        </message>
+        <message>
+            <source>A good swap for Windows Media Player</source>
+            <translation>Dobry zamiennik programu Windows Media Player</translation>
+        </message>
+        <message>
+            <source>Plays the files Media Player could, and plenty it couldn't, with nothing extra to install.</source>
+            <translation>Odtwarza pliki, z którymi radził sobie Media Player, i wiele takich, z którymi sobie nie radził, bez instalowania czegokolwiek więcej.</translation>
+        </message>
+        <message>
+            <source>A fast web browser that blocks ads and trackers</source>
+            <translation>Szybka przeglądarka internetowa, która blokuje reklamy i elementy śledzące</translation>
+        </message>
+        <message>
+            <source>A private web browser</source>
+            <translation>Prywatna przeglądarka internetowa</translation>
+        </message>
+        <message>
+            <source>Microsoft Edge</source>
+            <translation>Microsoft Edge</translation>
+        </message>
+        <message>
+            <source>Free, blocks ads and trackers</source>
+            <translation>Bezpłatna, blokuje reklamy i śledzenie</translation>
+        </message>
+        <message>
+            <source>Blocks ads</source>
+            <translation>Blokuje reklamy</translation>
+        </message>
+        <message>
+            <source>A good swap for Edge and Chrome</source>
+            <translation>Dobry zamiennik przeglądarek Edge i Chrome</translation>
+        </message>
+        <message>
+            <source>Built on the same engine as Chrome, so your sites and extensions work, without the tracking.</source>
+            <translation>Działa na tym samym silniku co Chrome, więc Twoje witryny i rozszerzenia działają, ale bez śledzenia.</translation>
+        </message>
+        <message>
+            <source>Brave is a fast web browser built on the same engine as Chrome, so websites and Chrome extensions work as you expect. It blocks ads and trackers out of the box and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Brave to szybka przeglądarka internetowa oparta na tym samym silniku co Chrome, więc witryny i rozszerzenia Chrome działają zgodnie z oczekiwaniami. Od razu blokuje reklamy i elementy śledzące oraz może zaimportować zakładki i hasła z przeglądarki Edge lub Chrome.</translation>
+        </message>
+        <message>
+            <source>A private browser that makes you look like every other user</source>
+            <translation>Prywatna przeglądarka, dzięki której wyglądasz jak każdy inny użytkownik</translation>
+        </message>
+        <message>
+            <source>Private browsing, nothing kept</source>
+            <translation>Prywatne przeglądanie, nic nie jest zapisywane</translation>
+        </message>
+        <message>
+            <source>InPrivate browsing</source>
+            <translation>Przeglądanie InPrivate</translation>
+        </message>
+        <message>
+            <source>Free, forgets everything when closed</source>
+            <translation>Bezpłatna, po zamknięciu zapomina wszystko</translation>
+        </message>
+        <message>
+            <source>Forgets everything</source>
+            <translation>Zapomina wszystko</translation>
+        </message>
+        <message>
+            <source>A good swap for InPrivate windows</source>
+            <translation>Dobry zamiennik okien InPrivate</translation>
+        </message>
+        <message>
+            <source>Every window is private, and sites see the same browser as everyone else's.</source>
+            <translation>Każde okno jest prywatne, a witryny widzą taką samą przeglądarkę jak u wszystkich innych.</translation>
+        </message>
+        <message>
+            <source>Mullvad Browser is made with the Tor Project to stop websites telling you apart from other people. It keeps no history, blocks trackers and clears everything when you close it.</source>
+            <translation>Przeglądarka Mullvad Browser powstaje we współpracy z Tor Project, aby witryny nie mogły odróżnić Cię od innych osób. Nie zapisuje historii, blokuje elementy śledzące i czyści wszystko po zamknięciu.</translation>
+        </message>
+        <message>
+            <source>Mozilla's web browser</source>
+            <translation>Przeglądarka internetowa Mozilli</translation>
+        </message>
+        <message>
+            <source>Firefox is the web browser made by Mozilla, a non-profit. It runs on its own engine rather than Chrome's, and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Firefox to przeglądarka internetowa tworzona przez organizację non-profit Mozilla. Działa na własnym silniku, a nie na silniku Chrome, i może zaimportować zakładki i hasła z przeglądarki Edge lub Chrome.</translation>
+        </message>
+        <message>
+            <source>Email, calendar and contacts</source>
+            <translation>Poczta e-mail, kalendarz i kontakty</translation>
+        </message>
+        <message>
+            <source>Outlook</source>
+            <translation>Outlook</translation>
+        </message>
+        <message>
+            <source>Free, works with Outlook.com and Gmail</source>
+            <translation>Bezpłatny, działa z Outlook.com i Gmailem</translation>
+        </message>
+        <message>
+            <source>Works with Outlook.com</source>
+            <translation>Działa z Outlook.com</translation>
+        </message>
+        <message>
+            <source>A good swap for Outlook</source>
+            <translation>Dobry zamiennik programu Outlook</translation>
+        </message>
+        <message>
+            <source>Signs in to Outlook.com, Microsoft 365 and Gmail accounts, with your calendar alongside.</source>
+            <translation>Loguje się do kont Outlook.com, Microsoft 365 i Gmail, a kalendarz jest tuż obok.</translation>
+        </message>
+        <message>
+            <source>Fortnite and your Epic library</source>
+            <translation>Fortnite i Twoja biblioteka Epic</translation>
+        </message>
+        <message>
+            <source>Free, from Epic</source>
+            <translation>Bezpłatny, od Epic</translation>
+        </message>
+        <message>
+            <source>Prism OS recommends getting the Epic Games Launcher straight from Epic. The Flathub version isn't made by Epic and runs in a sandbox, which can stop games finding their install folder and stops games with anti-cheat, such as Fortnite, from starting. Download it from Epic's site and open it.</source>
+            <translation>Prism OS zaleca pobranie Epic Games Launcher bezpośrednio od Epic. Wersja z Flathub nie jest tworzona przez Epic i działa w izolowanym środowisku, przez co gry mogą nie znajdować swojego folderu instalacji, a gry z Anti-cheat, takie jak Fortnite, się nie uruchamiają. Pobierz program z witryny Epic i otwórz go.</translation>
+        </message>
+        <message>
+            <source>Get the Epic Games Launcher from Epic</source>
+            <translation>Pobierz Epic Games Launcher od Epic</translation>
+        </message>
+        <message>
+            <source>For your Windows games</source>
+            <translation>Do Twoich gier z systemu Windows</translation>
+        </message>
+        <message>
+            <source>Steam for Windows</source>
+            <translation>Steam dla systemu Windows</translation>
+        </message>
+        <message>
+            <source>Free, plays most Windows games</source>
+            <translation>Bezpłatny, uruchamia większość gier z Windows</translation>
+        </message>
+        <message>
+            <source>Prism OS recommends Valve's own Steam. This Flathub version runs games in a sandbox, which can stop controllers, overlays and games with anti-cheat from working. Uninstall it, and Get installs Valve's.</source>
+            <translation>Prism OS zaleca wersję Steam pochodzącą od firmy Valve. Ta wersja z Flathub uruchamia gry w izolowanym środowisku, przez co kontrolery, nakładki i gry z Anti-cheat mogą nie działać. Odinstaluj ją, a przycisk Pobierz zainstaluje wersję firmy Valve.</translation>
+        </message>
+        <message>
+            <source>Plays Windows games</source>
+            <translation>Uruchamia gry z Windows</translation>
+        </message>
+        <message>
+            <source>Your Steam library comes with you</source>
+            <translation>Twoja biblioteka Steam idzie z Tobą</translation>
+        </message>
+        <message>
+            <source>Sign in and most of your Windows games install and play as they did before.</source>
+            <translation>Zaloguj się, a większość Twoich gier z systemu Windows zainstaluje się i będzie działać tak jak wcześniej.</translation>
+        </message>
+        <message>
+            <source>Steam on Prism OS runs most Windows games through Proton, which is built in. Sign in and your library is there, with saves synced through Steam Cloud.</source>
+            <translation>Steam w Prism OS uruchamia większość gier z systemu Windows za pomocą wbudowanego Protona. Zaloguj się, a zobaczysz swoją bibliotekę wraz z zapisami gier zsynchronizowanymi przez Steam Cloud.</translation>
+        </message>
+        <message>
+            <source>Photo retouching and editing</source>
+            <translation>Retusz i edycja zdjęć</translation>
+        </message>
+        <message>
+            <source>Photoshop Elements</source>
+            <translation>Photoshop Elements</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop Elements</source>
+            <translation>Dobry zamiennik programu Photoshop Elements</translation>
+        </message>
+        <message>
+            <source>Retouch, crop and fix photos with layers, masks and filters.</source>
+            <translation>Retuszuj, kadruj i poprawiaj zdjęcia za pomocą warstw, masek i filtrów.</translation>
+        </message>
+        <message>
+            <source>Vector drawing and logos</source>
+            <translation>Grafika wektorowa i logo</translation>
+        </message>
+        <message>
+            <source>Illustrator</source>
+            <translation>Illustrator</translation>
+        </message>
+        <message>
+            <source>Free, opens SVG and PDF files</source>
+            <translation>Bezpłatny, otwiera pliki SVG i PDF</translation>
+        </message>
+        <message>
+            <source>Opens SVG and PDF</source>
+            <translation>Otwiera SVG i PDF</translation>
+        </message>
+        <message>
+            <source>A good swap for Illustrator</source>
+            <translation>Dobry zamiennik programu Illustrator</translation>
+        </message>
+        <message>
+            <source>Draws logos, diagrams and print work, and opens SVG, PDF and many AI files.</source>
+            <translation>Tworzy logo, diagramy i materiały do druku oraz otwiera pliki SVG, PDF i wiele plików AI.</translation>
+        </message>
+        <message>
+            <source>Video editing</source>
+            <translation>Edycja wideo</translation>
+        </message>
+        <message>
+            <source>Clipchamp</source>
+            <translation>Clipchamp</translation>
+        </message>
+        <message>
+            <source>Free, edits in 4K</source>
+            <translation>Bezpłatny, edycja w 4K</translation>
+        </message>
+        <message>
+            <source>Edits in 4K</source>
+            <translation>Edycja w 4K</translation>
+        </message>
+        <message>
+            <source>A good swap for Clipchamp</source>
+            <translation>Dobry zamiennik programu Clipchamp</translation>
+        </message>
+        <message>
+            <source>Cut, trim and add titles and music on a proper timeline, then export for YouTube or your phone.</source>
+            <translation>Tnij, przycinaj oraz dodawaj napisy i muzykę na prawdziwej osi czasu, a następnie eksportuj na YouTube lub telefon.</translation>
+        </message>
+        <message>
+            <source>Screen recording and streaming</source>
+            <translation>Nagrywanie ekranu i transmisje</translation>
+        </message>
+        <message>
+            <source>Xbox Game Bar recording</source>
+            <translation>Nagrywanie w Xbox Game Bar</translation>
+        </message>
+        <message>
+            <source>Free, records and streams</source>
+            <translation>Bezpłatny, nagrywa i transmituje</translation>
+        </message>
+        <message>
+            <source>Records and streams</source>
+            <translation>Nagrywa i transmituje</translation>
+        </message>
+        <message>
+            <source>A good swap for Game Bar recording</source>
+            <translation>Dobry zamiennik nagrywania w Game Bar</translation>
+        </message>
+        <message>
+            <source>Records your screen or a game, or streams it live to Twitch and YouTube.</source>
+            <translation>Nagrywa ekran lub grę albo transmituje je na żywo w serwisach Twitch i YouTube.</translation>
+        </message>
+        <message>
+            <source>Record and edit audio</source>
+            <translation>Nagrywanie i edycja dźwięku</translation>
+        </message>
+        <message>
+            <source>Sound Recorder</source>
+            <translation>Rejestrator dźwięku</translation>
+        </message>
+        <message>
+            <source>Free, records and edits sound</source>
+            <translation>Bezpłatny, nagrywa i edytuje dźwięk</translation>
+        </message>
+        <message>
+            <source>Edits audio</source>
+            <translation>Edytuje dźwięk</translation>
+        </message>
+        <message>
+            <source>A good swap for Sound Recorder</source>
+            <translation>Dobry zamiennik Rejestratora dźwięku</translation>
+        </message>
+        <message>
+            <source>Records from your microphone and lets you cut, clean up and export the result.</source>
+            <translation>Nagrywa z mikrofonu i pozwala przyciąć, oczyścić i wyeksportować nagranie.</translation>
+        </message>
+        <message>
+            <source>Reads PDFs and fills in forms</source>
+            <translation>Odczytuje pliki PDF i wypełnia formularze</translation>
+        </message>
+        <message>
+            <source>Adobe Acrobat Reader</source>
+            <translation>Adobe Acrobat Reader</translation>
+        </message>
+        <message>
+            <source>Free, signs and fills in PDFs</source>
+            <translation>Bezpłatny, podpisuje i wypełnia PDF</translation>
+        </message>
+        <message>
+            <source>Fills in PDF forms</source>
+            <translation>Wypełnia formularze PDF</translation>
+        </message>
+        <message>
+            <source>A good swap for Acrobat Reader</source>
+            <translation>Dobry zamiennik programu Acrobat Reader</translation>
+        </message>
+        <message>
+            <source>Reads, annotates and fills in PDF forms, and can add your signature.</source>
+            <translation>Odczytuje i wypełnia formularze PDF, dodaje do nich adnotacje i może wstawić Twój podpis.</translation>
+        </message>
+        <message>
+            <source>Plain text notes and files</source>
+            <translation>Notatki i pliki tekstowe</translation>
+        </message>
+        <message>
+            <source>Notepad</source>
+            <translation>Notatnik</translation>
+        </message>
+        <message>
+            <source>Free, opens any text file</source>
+            <translation>Bezpłatny, otwiera każdy plik tekstowy</translation>
+        </message>
+        <message>
+            <source>Plain text</source>
+            <translation>Zwykły tekst</translation>
+        </message>
+        <message>
+            <source>A good swap for Notepad</source>
+            <translation>Dobry zamiennik Notatnika</translation>
+        </message>
+        <message>
+            <source>Opens any text file instantly, with tabs and colour for code.</source>
+            <translation>Błyskawicznie otwiera każdy plik tekstowy, z kartami i kolorowaniem kodu.</translation>
+        </message>
+        <message>
+            <source>Simple drawing</source>
+            <translation>Proste rysowanie</translation>
+        </message>
+        <message>
+            <source>Paint</source>
+            <translation>Paint</translation>
+        </message>
+        <message>
+            <source>Free, quick and simple</source>
+            <translation>Bezpłatny, szybki i prosty</translation>
+        </message>
+        <message>
+            <source>Quick sketches</source>
+            <translation>Szybkie szkice</translation>
+        </message>
+        <message>
+            <source>A good swap for Paint</source>
+            <translation>Dobry zamiennik programu Paint</translation>
+        </message>
+        <message>
+            <source>Quick drawings, crops and annotations without learning anything new.</source>
+            <translation>Szybkie rysunki, kadrowanie i adnotacje bez uczenia się czegokolwiek nowego.</translation>
+        </message>
+        <message>
+            <source>Zip, 7z and RAR files</source>
+            <translation>Pliki zip, 7z i RAR</translation>
+        </message>
+        <message>
+            <source>WinRAR and 7-Zip</source>
+            <translation>WinRAR i 7-Zip</translation>
+        </message>
+        <message>
+            <source>Free, opens RAR and 7z</source>
+            <translation>Bezpłatny, otwiera RAR i 7z</translation>
+        </message>
+        <message>
+            <source>Opens RAR and 7z</source>
+            <translation>Otwiera RAR i 7z</translation>
+        </message>
+        <message>
+            <source>A good swap for WinRAR and 7-Zip</source>
+            <translation>Dobry zamiennik programów WinRAR i 7-Zip</translation>
+        </message>
+        <message>
+            <source>Opens and makes zip, 7z and RAR archives straight from Files.</source>
+            <translation>Otwiera i tworzy archiwa zip, 7z i RAR bezpośrednio w aplikacji Pliki.</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen clips</source>
+            <translation>Zrzuty ekranu i wycinki</translation>
+        </message>
+        <message>
+            <source>Snipping Tool</source>
+            <translation>Narzędzie Wycinanie</translation>
+        </message>
+        <message>
+            <source>Free, grabs any part of the screen</source>
+            <translation>Bezpłatne, przechwytuje dowolną część ekranu</translation>
+        </message>
+        <message>
+            <source>Press Print Screen</source>
+            <translation>Naciśnij Print Screen</translation>
+        </message>
+        <message>
+            <source>A good swap for Snipping Tool</source>
+            <translation>Dobry zamiennik Narzędzia Wycinanie</translation>
+        </message>
+        <message>
+            <source>Press Print Screen to grab the screen, a window or an area, then mark it up.</source>
+            <translation>Naciśnij Print Screen, aby przechwycić ekran, okno lub obszar, a następnie dodaj adnotacje.</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>Zapis</translation>
+        </message>
+        <message>
+            <source>Opens your Word files.</source>
+            <translation>Otwiera pliki programu Word.</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Tables</translation>
+        </message>
+        <message>
+            <source>Opens your Excel files.</source>
+            <translation>Otwiera pliki programu Excel.</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Slides</translation>
+        </message>
+        <message>
+            <source>Opens your PowerPoint files.</source>
+            <translation>Otwiera pliki programu PowerPoint.</translation>
+        </message>
+        <message>
+            <source>Mail</source>
+            <translation>Poczta</translation>
+        </message>
+        <message>
+            <source>Mail, calendar and people.</source>
+            <translation>Poczta, kalendarz i kontakty.</translation>
+        </message>
+        <message>
+            <source>PDF</source>
+            <translation>PDF</translation>
+        </message>
+        <message>
+            <source>Read, fill in and sign.</source>
+            <translation>Czytaj, wypełniaj i podpisuj.</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>Przechwytywanie</translation>
+        </message>
+        <message>
+            <source>Screenshots and recording.</source>
+            <translation>Zrzuty ekranu i nagrywanie.</translation>
+        </message>
+        <message>
+            <source>Notes</source>
+            <translation>Notatki</translation>
+        </message>
+        <message>
+            <source>Notes that stay on this PC.</source>
+            <translation>Notatki, które zostają na tym komputerze.</translation>
+        </message>
+        <message>
+            <source>Remote</source>
+            <translation>Dostęp zdalny</translation>
+        </message>
+        <message>
+            <source>Remote Desktop and SSH.</source>
+            <translation>Pulpit zdalny i SSH.</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>Muzyka</translation>
+        </message>
+        <message>
+            <source>Plays your own music files.</source>
+            <translation>Odtwarza Twoje własne pliki muzyczne.</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>Wideo</translation>
+        </message>
+        <message>
+            <source>Plays your own videos.</source>
+            <translation>Odtwarza Twoje własne filmy.</translation>
+        </message>
+        <message>
+            <source>Voice</source>
+            <translation>Głos</translation>
+        </message>
+        <message>
+            <source>Record, with a transcript.</source>
+            <translation>Nagrywaj, z transkrypcją.</translation>
+        </message>
+        <message>
+            <source>Backup</source>
+            <translation>Kopia zapasowa</translation>
+        </message>
+        <message>
+            <source>Encrypted backups to a drive.</source>
+            <translation>Szyfrowane kopie zapasowe na dysku.</translation>
+        </message>
+        <message>
+            <source>Archive</source>
+            <translation>Archiwum</translation>
+        </message>
+        <message>
+            <source>Open and make zip files.</source>
+            <translation>Otwieraj i twórz pliki zip.</translation>
+        </message>
+        <message>
+            <source>Calculator</source>
+            <translation>Kalkulator</translation>
+        </message>
+        <message>
+            <source>Standard and scientific.</source>
+            <translation>Standardowy i naukowy.</translation>
+        </message>
+        <message>
+            <source>Terminal</source>
+            <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>The command line.</source>
+            <translation>Wiersz polecenia.</translation>
+        </message>
+        <message>
+            <source>Ganger</source>
+            <translation>Ganger</translation>
+        </message>
+        <message>
+            <source>AI coding agents on this PC. Beta.</source>
+            <translation>Agenci AI do programowania na tym komputerze. Beta.</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Chłodzenie</translation>
+        </message>
+        <message>
+            <source>The screen, pump and fans of an NZXT Kraken.</source>
+            <translation>Ekran, pompa i wentylatory NZXT Kraken.</translation>
+        </message>
+    </context>
+    <context>
         <name>DiscoverPage</name>
         <message>
             <source>Discover</source>

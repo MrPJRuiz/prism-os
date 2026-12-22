@@ -9,8 +9,8 @@ class QProcess;
 // Settings > Network and internet: Broadcom's own Wi-Fi driver for the
 // Broadcom chips the open drivers don't cover, which otherwise leave a PC
 // with no Wi-Fi. settings-wifi-driver installs it as root and reports its
-// steps; with Secure Boot on it also queues this PC's module key and prints
-// the code the firmware asks for at the next restart.
+// steps; with Secure Boot on it also asks the firmware to trust the key that
+// signed it (DriverKey has the code and what came of it).
 class WifiDriver : public QObject
 {
     Q_OBJECT
@@ -26,7 +26,6 @@ class WifiDriver : public QObject
     Q_PROPERTY(bool restartNeeded READ restartNeeded NOTIFY changed)
     Q_PROPERTY(bool busy READ busy NOTIFY changed)
     Q_PROPERTY(QString step READ step NOTIFY changed)
-    Q_PROPERTY(QString enrolCode READ enrolCode NOTIFY changed)
     Q_PROPERTY(QString error READ error NOTIFY changed)
 
 public:
@@ -39,7 +38,6 @@ public:
     bool restartNeeded() const;
     bool busy() const { return m_process != nullptr; }
     QString step() const { return m_step; }
-    QString enrolCode() const { return m_code; }
     QString error() const { return m_error; }
 
     Q_INVOKABLE void install();
@@ -55,6 +53,5 @@ private:
     QString m_name;
     QProcess *m_process = nullptr;
     QString m_step;
-    QString m_code;
     QString m_error;
 };

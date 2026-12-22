@@ -678,6 +678,569 @@
         </message>
     </context>
     <context>
+        <name>Curated</name>
+        <message>
+            <source>Painting and photo editing</source>
+            <translation>আঁকা ও ছবি সম্পাদনা</translation>
+        </message>
+        <message>
+            <source>Photoshop</source>
+            <translation>Photoshop</translation>
+        </message>
+        <message>
+            <source>Free, opens PSD files</source>
+            <translation>বিনামূল্যে, PSD ফাইল খোলে</translation>
+        </message>
+        <message>
+            <source>Opens PSD files</source>
+            <translation>PSD ফাইল খোলে</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop</source>
+            <translation>Photoshop এর ভালো বিকল্প</translation>
+        </message>
+        <message>
+            <source>Opens your PSD files and keeps their layers.</source>
+            <translation>আপনার PSD ফাইল খোলে এবং লেয়ারগুলি ঠিক রাখে।</translation>
+        </message>
+        <message>
+            <source>Plays almost any video or audio</source>
+            <translation>প্রায় সব ভিডিও ও অডিও চালায়</translation>
+        </message>
+        <message>
+            <source>Windows Media Player</source>
+            <translation>Windows Media Player</translation>
+        </message>
+        <message>
+            <source>Free, no codecs to hunt for</source>
+            <translation>বিনামূল্যে, কোডেক খুঁজতে হয় না</translation>
+        </message>
+        <message>
+            <source>Plays almost anything</source>
+            <translation>প্রায় সবই চালায়</translation>
+        </message>
+        <message>
+            <source>A good swap for Windows Media Player</source>
+            <translation>Windows Media Player এর ভালো বিকল্প</translation>
+        </message>
+        <message>
+            <source>Plays the files Media Player could, and plenty it couldn't, with nothing extra to install.</source>
+            <translation>Media Player যেসব ফাইল চালাতে পারত সেগুলি তো চালায়ই, যা পারত না এমন অনেক ফাইলও চালায়, বাড়তি কিছু ইনস্টল করতে হয় না।</translation>
+        </message>
+        <message>
+            <source>A fast web browser that blocks ads and trackers</source>
+            <translation>বিজ্ঞাপন ও ট্র্যাকার ব্লক করে এমন দ্রুত ওয়েব ব্রাউজার</translation>
+        </message>
+        <message>
+            <source>A private web browser</source>
+            <translation>একটি প্রাইভেট ওয়েব ব্রাউজার</translation>
+        </message>
+        <message>
+            <source>Microsoft Edge</source>
+            <translation>Microsoft Edge</translation>
+        </message>
+        <message>
+            <source>Free, blocks ads and trackers</source>
+            <translation>বিনামূল্যে, বিজ্ঞাপন ও ট্র্যাকার ব্লক করে</translation>
+        </message>
+        <message>
+            <source>Blocks ads</source>
+            <translation>বিজ্ঞাপন ব্লক করে</translation>
+        </message>
+        <message>
+            <source>A good swap for Edge and Chrome</source>
+            <translation>Edge ও Chrome এর ভালো বিকল্প</translation>
+        </message>
+        <message>
+            <source>Built on the same engine as Chrome, so your sites and extensions work, without the tracking.</source>
+            <translation>Chrome এর একই ইঞ্জিনে তৈরি, তাই আপনার সাইট ও এক্সটেনশন কাজ করে, শুধু ট্র্যাকিং থাকে না।</translation>
+        </message>
+        <message>
+            <source>Brave is a fast web browser built on the same engine as Chrome, so websites and Chrome extensions work as you expect. It blocks ads and trackers out of the box and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Brave একটি দ্রুত ওয়েব ব্রাউজার, যা Chrome এর একই ইঞ্জিনে তৈরি, তাই ওয়েবসাইট ও Chrome এক্সটেনশন আপনার প্রত্যাশামতোই কাজ করে। এটি শুরু থেকেই বিজ্ঞাপন ও ট্র্যাকার ব্লক করে এবং Edge বা Chrome থেকে আপনার বুকমার্ক ও পাসওয়ার্ড আনতে পারে।</translation>
+        </message>
+        <message>
+            <source>A private browser that makes you look like every other user</source>
+            <translation>একটি প্রাইভেট ব্রাউজার, যাতে আপনাকে অন্য সব ব্যবহারকারীর মতোই দেখায়</translation>
+        </message>
+        <message>
+            <source>Private browsing, nothing kept</source>
+            <translation>প্রাইভেট ব্রাউজিং, কিছুই জমা থাকে না</translation>
+        </message>
+        <message>
+            <source>InPrivate browsing</source>
+            <translation>InPrivate ব্রাউজিং</translation>
+        </message>
+        <message>
+            <source>Free, forgets everything when closed</source>
+            <translation>বিনামূল্যে, বন্ধ করলে সব ভুলে যায়</translation>
+        </message>
+        <message>
+            <source>Forgets everything</source>
+            <translation>সব ভুলে যায়</translation>
+        </message>
+        <message>
+            <source>A good swap for InPrivate windows</source>
+            <translation>InPrivate উইন্ডোর ভালো বিকল্প</translation>
+        </message>
+        <message>
+            <source>Every window is private, and sites see the same browser as everyone else's.</source>
+            <translation>প্রতিটি উইন্ডো প্রাইভেট, আর সাইটগুলি সবার ক্ষেত্রে একই ব্রাউজার দেখে।</translation>
+        </message>
+        <message>
+            <source>Mullvad Browser is made with the Tor Project to stop websites telling you apart from other people. It keeps no history, blocks trackers and clears everything when you close it.</source>
+            <translation>ওয়েবসাইট যাতে আপনাকে অন্যদের থেকে আলাদা করতে না পারে, সেজন্য Tor Project এর সঙ্গে মিলে Mullvad Browser তৈরি করা হয়েছে। এটি কোনও ইতিহাস রাখে না, ট্র্যাকার ব্লক করে এবং বন্ধ করলে সবকিছু মুছে দেয়।</translation>
+        </message>
+        <message>
+            <source>Mozilla's web browser</source>
+            <translation>Mozilla এর ওয়েব ব্রাউজার</translation>
+        </message>
+        <message>
+            <source>Firefox is the web browser made by Mozilla, a non-profit. It runs on its own engine rather than Chrome's, and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Firefox হল অলাভজনক সংস্থা Mozilla এর তৈরি ওয়েব ব্রাউজার। এটি Chrome এর নয়, নিজস্ব ইঞ্জিনে চলে এবং Edge বা Chrome থেকে আপনার বুকমার্ক ও পাসওয়ার্ড আনতে পারে।</translation>
+        </message>
+        <message>
+            <source>Email, calendar and contacts</source>
+            <translation>ইমেল, ক্যালেন্ডার ও পরিচিতি</translation>
+        </message>
+        <message>
+            <source>Outlook</source>
+            <translation>Outlook</translation>
+        </message>
+        <message>
+            <source>Free, works with Outlook.com and Gmail</source>
+            <translation>বিনামূল্যে, Outlook.com ও Gmail এ কাজ করে</translation>
+        </message>
+        <message>
+            <source>Works with Outlook.com</source>
+            <translation>Outlook.com এ কাজ করে</translation>
+        </message>
+        <message>
+            <source>A good swap for Outlook</source>
+            <translation>Outlook এর ভালো বিকল্প</translation>
+        </message>
+        <message>
+            <source>Signs in to Outlook.com, Microsoft 365 and Gmail accounts, with your calendar alongside.</source>
+            <translation>Outlook.com, Microsoft 365 ও Gmail অ্যাকাউন্টে সাইন ইন করে, পাশেই থাকে আপনার ক্যালেন্ডার।</translation>
+        </message>
+        <message>
+            <source>Fortnite and your Epic library</source>
+            <translation>Fortnite ও আপনার Epic লাইব্রেরি</translation>
+        </message>
+        <message>
+            <source>Free, from Epic</source>
+            <translation>বিনামূল্যে, Epic থেকে</translation>
+        </message>
+        <message>
+            <source>Prism OS recommends getting the Epic Games Launcher straight from Epic. The Flathub version isn't made by Epic and runs in a sandbox, which can stop games finding their install folder and stops games with anti-cheat, such as Fortnite, from starting. Download it from Epic's site and open it.</source>
+            <translation>Prism OS সরাসরি Epic থেকে Epic Games Launcher নেওয়ার পরামর্শ দেয়। Flathub সংস্করণটি Epic এর তৈরি নয় এবং এটি স্যান্ডবক্সে চলে, ফলে গেম তার ইনস্টল ফোল্ডার খুঁজে নাও পেতে পারে এবং Fortnite এর মতো অ্যান্টি-চিট থাকা গেম চালু হয় না। Epic এর সাইট থেকে এটি ডাউনলোড করে খুলুন।</translation>
+        </message>
+        <message>
+            <source>Get the Epic Games Launcher from Epic</source>
+            <translation>Epic থেকে Epic Games Launcher নিন</translation>
+        </message>
+        <message>
+            <source>For your Windows games</source>
+            <translation>আপনার Windows গেমের জন্য</translation>
+        </message>
+        <message>
+            <source>Steam for Windows</source>
+            <translation>Windows এর জন্য Steam</translation>
+        </message>
+        <message>
+            <source>Free, plays most Windows games</source>
+            <translation>বিনামূল্যে, বেশিরভাগ Windows গেম চালায়</translation>
+        </message>
+        <message>
+            <source>Prism OS recommends Valve's own Steam. This Flathub version runs games in a sandbox, which can stop controllers, overlays and games with anti-cheat from working. Uninstall it, and Get installs Valve's.</source>
+            <translation>Prism OS Valve এর নিজস্ব Steam ব্যবহারের পরামর্শ দেয়। এই Flathub সংস্করণটি স্যান্ডবক্সে গেম চালায়, ফলে কন্ট্রোলার, ওভারলে ও অ্যান্টি-চিট থাকা গেম কাজ নাও করতে পারে। এটি আনইনস্টল করুন, তারপর নিন বোতামটি Valve এর সংস্করণ ইনস্টল করবে।</translation>
+        </message>
+        <message>
+            <source>Plays Windows games</source>
+            <translation>Windows গেম চালায়</translation>
+        </message>
+        <message>
+            <source>Your Steam library comes with you</source>
+            <translation>আপনার Steam লাইব্রেরি সঙ্গেই থাকে</translation>
+        </message>
+        <message>
+            <source>Sign in and most of your Windows games install and play as they did before.</source>
+            <translation>সাইন ইন করলেই আপনার বেশিরভাগ Windows গেম আগের মতো ইনস্টল হবে ও চলবে।</translation>
+        </message>
+        <message>
+            <source>Steam on Prism OS runs most Windows games through Proton, which is built in. Sign in and your library is there, with saves synced through Steam Cloud.</source>
+            <translation>Prism OS এ Steam বেশিরভাগ Windows গেম বিল্ট-ইন Proton দিয়ে চালায়। সাইন ইন করলেই আপনার লাইব্রেরি পেয়ে যাবেন, আর সেভ করা গেম Steam Cloud দিয়ে সিঙ্ক হবে।</translation>
+        </message>
+        <message>
+            <source>Photo retouching and editing</source>
+            <translation>ছবি রিটাচ ও সম্পাদনা</translation>
+        </message>
+        <message>
+            <source>Photoshop Elements</source>
+            <translation>Photoshop Elements</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop Elements</source>
+            <translation>Photoshop Elements এর ভালো বিকল্প</translation>
+        </message>
+        <message>
+            <source>Retouch, crop and fix photos with layers, masks and filters.</source>
+            <translation>লেয়ার, মাস্ক ও ফিল্টার দিয়ে ছবি রিটাচ, ক্রপ ও ঠিক করুন।</translation>
+        </message>
+        <message>
+            <source>Vector drawing and logos</source>
+            <translation>ভেক্টর আঁকা ও লোগো</translation>
+        </message>
+        <message>
+            <source>Illustrator</source>
+            <translation>Illustrator</translation>
+        </message>
+        <message>
+            <source>Free, opens SVG and PDF files</source>
+            <translation>বিনামূল্যে, SVG ও PDF ফাইল খোলে</translation>
+        </message>
+        <message>
+            <source>Opens SVG and PDF</source>
+            <translation>SVG ও PDF খোলে</translation>
+        </message>
+        <message>
+            <source>A good swap for Illustrator</source>
+            <translation>Illustrator এর ভালো বিকল্প</translation>
+        </message>
+        <message>
+            <source>Draws logos, diagrams and print work, and opens SVG, PDF and many AI files.</source>
+            <translation>লোগো, ডায়াগ্রাম ও ছাপার কাজ আঁকে এবং SVG, PDF ও অনেক AI ফাইল খোলে।</translation>
+        </message>
+        <message>
+            <source>Video editing</source>
+            <translation>ভিডিও সম্পাদনা</translation>
+        </message>
+        <message>
+            <source>Clipchamp</source>
+            <translation>Clipchamp</translation>
+        </message>
+        <message>
+            <source>Free, edits in 4K</source>
+            <translation>বিনামূল্যে, 4K তে সম্পাদনা</translation>
+        </message>
+        <message>
+            <source>Edits in 4K</source>
+            <translation>4K তে সম্পাদনা</translation>
+        </message>
+        <message>
+            <source>A good swap for Clipchamp</source>
+            <translation>Clipchamp এর ভালো বিকল্প</translation>
+        </message>
+        <message>
+            <source>Cut, trim and add titles and music on a proper timeline, then export for YouTube or your phone.</source>
+            <translation>সত্যিকারের টাইমলাইনে কাটুন, ছাঁটুন, শিরোনাম ও মিউজিক যোগ করুন, তারপর YouTube বা ফোনের জন্য এক্সপোর্ট করুন।</translation>
+        </message>
+        <message>
+            <source>Screen recording and streaming</source>
+            <translation>স্ক্রিন রেকর্ডিং ও স্ট্রিমিং</translation>
+        </message>
+        <message>
+            <source>Xbox Game Bar recording</source>
+            <translation>Xbox Game Bar রেকর্ডিং</translation>
+        </message>
+        <message>
+            <source>Free, records and streams</source>
+            <translation>বিনামূল্যে, রেকর্ড ও স্ট্রিম করে</translation>
+        </message>
+        <message>
+            <source>Records and streams</source>
+            <translation>রেকর্ড ও স্ট্রিম করে</translation>
+        </message>
+        <message>
+            <source>A good swap for Game Bar recording</source>
+            <translation>Game Bar রেকর্ডিংয়ের ভালো বিকল্প</translation>
+        </message>
+        <message>
+            <source>Records your screen or a game, or streams it live to Twitch and YouTube.</source>
+            <translation>আপনার স্ক্রিন বা গেম রেকর্ড করে, অথবা Twitch ও YouTube এ লাইভ স্ট্রিম করে।</translation>
+        </message>
+        <message>
+            <source>Record and edit audio</source>
+            <translation>অডিও রেকর্ড ও সম্পাদনা</translation>
+        </message>
+        <message>
+            <source>Sound Recorder</source>
+            <translation>সাউন্ড রেকর্ডার</translation>
+        </message>
+        <message>
+            <source>Free, records and edits sound</source>
+            <translation>বিনামূল্যে, সাউন্ড রেকর্ড ও সম্পাদনা করে</translation>
+        </message>
+        <message>
+            <source>Edits audio</source>
+            <translation>অডিও সম্পাদনা করে</translation>
+        </message>
+        <message>
+            <source>A good swap for Sound Recorder</source>
+            <translation>সাউন্ড রেকর্ডারের ভালো বিকল্প</translation>
+        </message>
+        <message>
+            <source>Records from your microphone and lets you cut, clean up and export the result.</source>
+            <translation>আপনার মাইক্রোফোন থেকে রেকর্ড করে, তারপর ফলাফল কাটতে, পরিষ্কার করতে ও এক্সপোর্ট করতে দেয়।</translation>
+        </message>
+        <message>
+            <source>Reads PDFs and fills in forms</source>
+            <translation>PDF পড়ে ও ফর্ম পূরণ করে</translation>
+        </message>
+        <message>
+            <source>Adobe Acrobat Reader</source>
+            <translation>Adobe Acrobat Reader</translation>
+        </message>
+        <message>
+            <source>Free, signs and fills in PDFs</source>
+            <translation>বিনামূল্যে, PDF সই ও পূরণ করে</translation>
+        </message>
+        <message>
+            <source>Fills in PDF forms</source>
+            <translation>PDF ফর্ম পূরণ করে</translation>
+        </message>
+        <message>
+            <source>A good swap for Acrobat Reader</source>
+            <translation>Acrobat Reader এর ভালো বিকল্প</translation>
+        </message>
+        <message>
+            <source>Reads, annotates and fills in PDF forms, and can add your signature.</source>
+            <translation>PDF ফর্ম পড়ে, টীকা যোগ করে ও পূরণ করে, আপনার সইও যোগ করতে পারে।</translation>
+        </message>
+        <message>
+            <source>Plain text notes and files</source>
+            <translation>সাধারণ টেক্সট নোট ও ফাইল</translation>
+        </message>
+        <message>
+            <source>Notepad</source>
+            <translation>নোটপ্যাড</translation>
+        </message>
+        <message>
+            <source>Free, opens any text file</source>
+            <translation>বিনামূল্যে, যেকোনও টেক্সট ফাইল খোলে</translation>
+        </message>
+        <message>
+            <source>Plain text</source>
+            <translation>সাধারণ টেক্সট</translation>
+        </message>
+        <message>
+            <source>A good swap for Notepad</source>
+            <translation>নোটপ্যাডের ভালো বিকল্প</translation>
+        </message>
+        <message>
+            <source>Opens any text file instantly, with tabs and colour for code.</source>
+            <translation>যেকোনও টেক্সট ফাইল সঙ্গে সঙ্গে খোলে, ট্যাব ও কোডের জন্য রঙ সহ।</translation>
+        </message>
+        <message>
+            <source>Simple drawing</source>
+            <translation>সহজ আঁকা</translation>
+        </message>
+        <message>
+            <source>Paint</source>
+            <translation>পেইন্ট</translation>
+        </message>
+        <message>
+            <source>Free, quick and simple</source>
+            <translation>বিনামূল্যে, দ্রুত ও সহজ</translation>
+        </message>
+        <message>
+            <source>Quick sketches</source>
+            <translation>চটজলদি স্কেচ</translation>
+        </message>
+        <message>
+            <source>A good swap for Paint</source>
+            <translation>পেইন্টের ভালো বিকল্প</translation>
+        </message>
+        <message>
+            <source>Quick drawings, crops and annotations without learning anything new.</source>
+            <translation>নতুন কিছু না শিখেই চটজলদি আঁকা, ক্রপ ও টীকা।</translation>
+        </message>
+        <message>
+            <source>Zip, 7z and RAR files</source>
+            <translation>Zip, 7z ও RAR ফাইল</translation>
+        </message>
+        <message>
+            <source>WinRAR and 7-Zip</source>
+            <translation>WinRAR ও 7-Zip</translation>
+        </message>
+        <message>
+            <source>Free, opens RAR and 7z</source>
+            <translation>বিনামূল্যে, RAR ও 7z খোলে</translation>
+        </message>
+        <message>
+            <source>Opens RAR and 7z</source>
+            <translation>RAR ও 7z খোলে</translation>
+        </message>
+        <message>
+            <source>A good swap for WinRAR and 7-Zip</source>
+            <translation>WinRAR ও 7-Zip এর ভালো বিকল্প</translation>
+        </message>
+        <message>
+            <source>Opens and makes zip, 7z and RAR archives straight from Files.</source>
+            <translation>ফাইল অ্যাপ থেকেই zip, 7z ও RAR আর্কাইভ খোলে ও তৈরি করে।</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen clips</source>
+            <translation>স্ক্রিনশট ও স্ক্রিন ক্লিপ</translation>
+        </message>
+        <message>
+            <source>Snipping Tool</source>
+            <translation>স্নিপিং টুল</translation>
+        </message>
+        <message>
+            <source>Free, grabs any part of the screen</source>
+            <translation>বিনামূল্যে, স্ক্রিনের যেকোনও অংশ তোলে</translation>
+        </message>
+        <message>
+            <source>Press Print Screen</source>
+            <translation>Print Screen চাপুন</translation>
+        </message>
+        <message>
+            <source>A good swap for Snipping Tool</source>
+            <translation>স্নিপিং টুলের ভালো বিকল্প</translation>
+        </message>
+        <message>
+            <source>Press Print Screen to grab the screen, a window or an area, then mark it up.</source>
+            <translation>স্ক্রিন, উইন্ডো বা কোনও অংশের ছবি তুলতে Print Screen চাপুন, তারপর তাতে দাগ দিন।</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>লেখা</translation>
+        </message>
+        <message>
+            <source>Opens your Word files.</source>
+            <translation>আপনার Word ফাইল খোলে।</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Tables</translation>
+        </message>
+        <message>
+            <source>Opens your Excel files.</source>
+            <translation>আপনার Excel ফাইল খোলে।</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Slides</translation>
+        </message>
+        <message>
+            <source>Opens your PowerPoint files.</source>
+            <translation>আপনার PowerPoint ফাইল খোলে।</translation>
+        </message>
+        <message>
+            <source>Mail</source>
+            <translation>মেইল</translation>
+        </message>
+        <message>
+            <source>Mail, calendar and people.</source>
+            <translation>মেল, ক্যালেন্ডার ও পরিচিতি।</translation>
+        </message>
+        <message>
+            <source>PDF</source>
+            <translation>PDF</translation>
+        </message>
+        <message>
+            <source>Read, fill in and sign.</source>
+            <translation>পড়ুন, পূরণ করুন ও সই করুন।</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>ক্যাপচার</translation>
+        </message>
+        <message>
+            <source>Screenshots and recording.</source>
+            <translation>স্ক্রিনশট ও রেকর্ডিং।</translation>
+        </message>
+        <message>
+            <source>Notes</source>
+            <translation>নোট</translation>
+        </message>
+        <message>
+            <source>Notes that stay on this PC.</source>
+            <translation>এই পিসিতেই থাকে এমন নোট।</translation>
+        </message>
+        <message>
+            <source>Remote</source>
+            <translation>রিমোট অ্যাক্সেস</translation>
+        </message>
+        <message>
+            <source>Remote Desktop and SSH.</source>
+            <translation>রিমোট ডেস্কটপ ও SSH।</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>সংগীত</translation>
+        </message>
+        <message>
+            <source>Plays your own music files.</source>
+            <translation>আপনার নিজের মিউজিক ফাইল চালায়।</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>ভিডিও</translation>
+        </message>
+        <message>
+            <source>Plays your own videos.</source>
+            <translation>আপনার নিজের ভিডিও চালায়।</translation>
+        </message>
+        <message>
+            <source>Voice</source>
+            <translation>কণ্ঠ</translation>
+        </message>
+        <message>
+            <source>Record, with a transcript.</source>
+            <translation>রেকর্ড করুন, ট্রান্সক্রিপ্ট সহ।</translation>
+        </message>
+        <message>
+            <source>Backup</source>
+            <translation>ব্যাকআপ</translation>
+        </message>
+        <message>
+            <source>Encrypted backups to a drive.</source>
+            <translation>ড্রাইভে এনক্রিপ্ট করা ব্যাকআপ।</translation>
+        </message>
+        <message>
+            <source>Archive</source>
+            <translation>Archive</translation>
+        </message>
+        <message>
+            <source>Open and make zip files.</source>
+            <translation>zip ফাইল খুলুন ও তৈরি করুন।</translation>
+        </message>
+        <message>
+            <source>Calculator</source>
+            <translation>ক্যালকুলেটর</translation>
+        </message>
+        <message>
+            <source>Standard and scientific.</source>
+            <translation>সাধারণ ও বৈজ্ঞানিক।</translation>
+        </message>
+        <message>
+            <source>Terminal</source>
+            <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>The command line.</source>
+            <translation>কমান্ড লাইন।</translation>
+        </message>
+        <message>
+            <source>Ganger</source>
+            <translation>Ganger</translation>
+        </message>
+        <message>
+            <source>AI coding agents on this PC. Beta.</source>
+            <translation>এই পিসিতে AI কোডিং এজেন্ট। বিটা।</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Cooler</translation>
+        </message>
+        <message>
+            <source>The screen, pump and fans of an NZXT Kraken.</source>
+            <translation>NZXT Kraken এর স্ক্রিন, পাম্প ও ফ্যান।</translation>
+        </message>
+    </context>
+    <context>
         <name>DiscoverPage</name>
         <message>
             <source>Discover</source>

@@ -2,6 +2,100 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="id">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>Memulai dengan aman</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Masukkan kata sandi disk Anda</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>Kata sandi itu tidak berhasil. Coba lagi.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Masukkan PIN Anda untuk memulai</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>PIN itu tidak berhasil. Coba lagi.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Masukkan PIN kunci keamanan Anda</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Sentuh kunci keamanan Anda</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Masukkan kata sandi penguncian total</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>File Anda terenkripsi sampai ini dimasukkan</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock aktif</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>Gunakan warna ini</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>Pilih warna</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Batal</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>Gradasi</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>Rona</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>Kode heksa</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Merah</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Hijau</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Biru</translation>
+        </message>
+    </context>
+    <context>
         <name>ComboBox</name>
         <message>
             <source>%1, %2</source>
@@ -41,6 +135,60 @@
         <message>
             <source>Scrolling strip</source>
             <translation>Strip gulir</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>Jaringan ini tidak memberi alamat IP ke PC Anda</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>Router mungkin sudah kehabisan alamat untuk diberikan. Mulai ulang router, atau coba lagi.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>Tidak ada yang akan dimuat sampai PC mendapatkannya. Mulai ulang router, atau coba lagi.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>Mencoba lagi</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Coba lagi</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>Apakah ini jaringan rumah, kantor, atau jaringan publik?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Rumah</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Anda memercayai perangkat di sini. Temukan printer dan layar, bagikan file, dan tautkan ponsel Anda.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Kantor</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Temukan dan gunakan printer dan folder bersama. PC ini tidak membagikan apa pun miliknya kecuali Anda mengaktifkannya.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Publik</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Kafe, hotel, dan tempat lainnya. PC ini tetap tersembunyi dan tidak mencari perangkat lain.</translation>
         </message>
     </context>
     <context>
@@ -184,6 +332,17 @@
         <message>
             <source>Selection</source>
             <translation>Pilihan</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>Jaringan ini diperlakukan sebagai publik.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Ubah</translation>
         </message>
     </context>
     <context>

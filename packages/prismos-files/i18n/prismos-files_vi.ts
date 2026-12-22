@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>Không có đĩa trong ổ này. Hãy cho đĩa vào và đĩa sẽ mở ở đây.</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation>CD âm thanh</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1050,10 +1054,6 @@
             <translation>Prism OS không tìm thấy “%1”. Hãy kiểm tra chính tả và thử lại.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Đó không phải nơi Prism OS biết. Hãy nhập một thư mục hoặc tệp như ~/Documents, hoặc một địa chỉ web.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>tạo tệp</translation>
         </message>
@@ -1180,6 +1180,35 @@
         <message>
             <source>extract</source>
             <translation>giải nén</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Làm lại lối tắt mới</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Hoàn tác lối tắt mới</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Đó không phải nơi hay chương trình Prism OS biết. Hãy nhập một thư mục hoặc tệp như ~/Documents, một địa chỉ web hoặc tên một ứng dụng.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Lối tắt</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Lối tắt</translation>
+        </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Làm lại tệp mới</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Hoàn tác tệp mới</translation>
         </message>
     </context>
     <context>
@@ -1888,6 +1917,22 @@
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Bấm đúp để mở mục (bấm một lần để chọn)</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Tạo lối tắt</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Di chuyển vào đây</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Sao chép vào đây</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Tạo lối tắt tại đây</translation>
+        </message>
     </context>
     <context>
         <name>FolderLook</name>
@@ -2223,6 +2268,10 @@
         <message>
             <source>No disc</source>
             <translation>Không có đĩa</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation>Mở để phát hoặc sao chép các bài hát</translation>
         </message>
     </context>
     <context>
@@ -2719,7 +2768,7 @@
         </message>
         <message>
             <source>Looking for PCs nearby. They need Prism OS, and this network marked Home on both.</source>
-            <translation>Đang tìm PC ở gần. Cả hai cần chạy Prism OS và đều đánh dấu mạng này là Riêng tư.</translation>
+            <translation>Đang tìm PC ở gần. Cả hai cần chạy Prism OS và đều đánh dấu mạng này là Nhà.</translation>
         </message>
         <message>
             <source>Send</source>
@@ -3342,6 +3391,41 @@
         </message>
     </context>
     <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Hộp an toàn</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>Không thể mở hộp an toàn</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>Hộp an toàn cần màn hình Wayland của máy tính nhưng không tìm thấy.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>Không thể thiết lập bộ lọc lệnh gọi hệ thống của hộp an toàn.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>Không thể thiết lập hộp an toàn.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't make the sealed space for it.</source>
+            <translation>Prism OS không thể tạo không gian cách ly cho mục này.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1 đã đóng ngay lập tức</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>Có thể ứng dụng cần thứ mà hộp an toàn chặn lại, chẳng hạn như internet.</translation>
+        </message>
+    </context>
+    <context>
         <name>SafeBoxPlan</name>
         <message>
             <source>Only files can open in the safe box.</source>
@@ -3497,10 +3581,6 @@
             <translation>Tạo lối tắt</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Lối tắt mở một tệp, một thư mục hoặc một trang web từ đây.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Vị trí</translation>
         </message>
@@ -3523,6 +3603,30 @@
         <message>
             <source>Create</source>
             <translation>Tạo</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Lối tắt mở một tệp, một thư mục, một ứng dụng hoặc một trang web từ đây.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Duyệt…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Tệp</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Thư mục</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Chọn tệp</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Chọn thư mục</translation>
         </message>
     </context>
     <context>

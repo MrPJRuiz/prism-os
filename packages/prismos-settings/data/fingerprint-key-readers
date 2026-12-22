@@ -1,0 +1,6 @@
+# Fingerprint readers whose driver writes its own pairing key into the reader,
+# as USB vendor:product in lower case, one a line. Settings explains that and
+# asks before the first finger; settings-fingerprint-key then notes the yes in
+# /etc/prismos/fingerprint-keys, and the driver writes nothing without it
+# (build/patches/libfprint).
+27c6:5395

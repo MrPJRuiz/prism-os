@@ -12,6 +12,15 @@
 export LC_ALL=C
 icon=/usr/share/plasma/plasmoids/org.prismos.protected/contents/images/shield.svg
 
+# In the person's language (prismos-ui), or in English without it.
+say() {
+    prismos-text "$@" 2>/dev/null && return
+    case $1 in
+    *%1*) printf '%s%s%s\n' "${1%%\%1*}" "${2:-}" "${1#*%1}" ;;
+    *) printf '%s\n' "$1" ;;
+    esac
+}
+
 # The screen lock (kscreenlocker's org.freedesktop.ScreenSaver).
 locked() {
     gdbus call --session --dest org.freedesktop.ScreenSaver --object-path /ScreenSaver \
@@ -42,30 +51,30 @@ case $1 in
         [ -n "$line" ] || exit 0
         kind=$(printf '%s' "$line" | cut -f2)
         name=$(printf '%s' "$line" | cut -f3)
-        [ -n "$name" ] || name="A USB device"
+        [ -n "$name" ] || name=$(say "A USB device")
         case $kind in
-            keyboard) body="$name says it's a keyboard. Allow it only if you plugged in a keyboard." ;;
-            network) body="$name says it's a network adapter. Allow it only if you recognise it." ;;
-            *) body="$name was plugged in. Allow it only if you recognise it." ;;
+            keyboard) body=$(say "%1 says it's a keyboard. Allow it only if you plugged in a keyboard." "$name") ;;
+            network) body=$(say "%1 says it's a network adapter. Allow it only if you recognise it." "$name") ;;
+            *) body=$(say "%1 was plugged in. Allow it only if you recognise it." "$name") ;;
         esac
         # Resident, so its buttons still work from the notification list
         # once the pop-up has gone. Without it the pop-up's time running
         # out closed the notification and took Allow once with it, and
         # nothing said where else to allow the device.
-        send --action=default="Review" --action=allow="Allow once" --action=keep="Keep blocked" \
+        send --action=default="$(say "Review")" --action=allow="$(say "Allow once")" --action=keep="$(say "Keep blocked")" \
             --hint=boolean:resident:true \
-            "Prism OS blocked a USB device" "$body You can also allow it from the shield on the taskbar."
+            "$(say "Prism OS blocked a USB device")" "$body $(say "You can also allow it from the shield on the taskbar.")"
         ;;
     updates)
         count=$2
         case $count in ''|*[!0-9]*) exit 2 ;; esac
         if [ "$count" -eq 1 ]; then
-            body="A security update has been ready for over a day. Installing it keeps your computer protected."
+            body=$(say "A security update has been ready for over a day. Installing it keeps your computer protected.")
         else
-            body="$count security updates have been ready for over a day. Installing them keeps your computer protected."
+            body=$(say "%1 security updates have been ready for over a day. Installing them keeps your computer protected." "$count")
         fi
-        send --action=later="Later" --action=install="Install now" \
-            "Security updates are waiting" "$body"
+        send --action=later="$(say "Later")" --action=install="$(say "Install now")" \
+            "$(say "Security updates are waiting")" "$body"
         ;;
     *)
         echo "usage: security-notify usb PORT | updates COUNT" >&2

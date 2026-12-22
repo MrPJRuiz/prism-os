@@ -1,0 +1,32 @@
+// Apps installed for everyone update without the administrator password,
+// for an administrator signed in at this PC, as Flatpak itself allows.
+// security-misc turns every Flatpak action into a password prompt, and an
+// update whose prompt never came up or was closed failed with "not allowed
+// for user" (#405).
+//
+// Only updates to what is already installed: flatpak-system-helper picks
+// app-update or runtime-update itself, from whether the ref is installed,
+// and it imports only commits signed by the remote's own key, so an
+// unsigned remote cannot be used to swap an app. Flatpak's policy has
+// app-update imply runtime-install, so a runtime an updated app now needs
+// comes along, signed and from a remote already set up. Installing an app
+// or a bundle, removing anything, and adding or changing a remote still
+// ask.
+// The rest are the steps an update takes on the way: the download area
+// (modify-repo), each remote's signed metadata (update-remote), and the
+// app lists (metadata-update, appstream-update). polkit can't tell which
+// program asks, so this holds for any app in that person's session, as
+// the packagekit rule for upgrade-system does.
+polkit.addRule(function (action, subject) {
+    var updates = [
+        "org.freedesktop.Flatpak.app-update",
+        "org.freedesktop.Flatpak.runtime-update",
+        "org.freedesktop.Flatpak.modify-repo",
+        "org.freedesktop.Flatpak.update-remote",
+        "org.freedesktop.Flatpak.metadata-update",
+        "org.freedesktop.Flatpak.appstream-update"
+    ];
+    if (updates.indexOf(action.id) >= 0 && subject.local && subject.active && subject.isInGroup("sudo")) {
+        return polkit.Result.YES;
+    }
+});

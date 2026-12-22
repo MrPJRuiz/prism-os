@@ -31,7 +31,7 @@ Item {
         timeFormat: /a/i.test(UI.TimeFormat.shortFormat.replace(/'[^']*'/g, "")) ? "h:mm" : "HH:mm"
         // The regional long date without its year, and no comma after the
         // weekday, as the taskbar clock writes it.
-        dateFormat: Qt.locale(UI.RegionFormat.time).dateFormat(Locale.LongFormat).replace(/[,.\s]*y+[.年]?/, "").trim().replace(/^dddd, d MMMM$/, "dddd d MMMM")
+        dateFormat: UI.RegionFormat.weekdayAndDay
         pictureFolder: CoolerApp.pictureFolder
         // Each picture shows the way it is set, asked again whenever any
         // picture's options change (the three below say when).

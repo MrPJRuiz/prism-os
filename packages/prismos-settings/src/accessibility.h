@@ -20,6 +20,9 @@ class Accessibility : public QObject
 
     Q_PROPERTY(QVariantList pointerColours READ pointerColours CONSTANT)
     Q_PROPERTY(QList<int> pointerSizes READ pointerSizes CONSTANT)
+    // Other pointer themes installed on the PC, read again with every change
+    // so one added while Settings is open shows up.
+    Q_PROPERTY(QVariantList installedPointers READ installedPointers NOTIFY changed)
     Q_PROPERTY(QString pointerColour READ pointerColour NOTIFY changed)
     Q_PROPERTY(int pointerSize READ pointerSize NOTIFY changed)
     // The account's own pointer: whether there is one, its picture for the
@@ -61,6 +64,7 @@ public:
 
     QVariantList pointerColours() const { return m_pointerColours; }
     QList<int> pointerSizes() const;
+    QVariantList installedPointers() const { return m_installedPointers; }
     QString pointerColour() const { return m_pointerColour; }
     int pointerSize() const { return m_pointerSize; }
     bool customPointer() const { return m_customPointer; }
@@ -144,6 +148,7 @@ private:
     static void linkForX11();
 
     QVariantList m_pointerColours;
+    QVariantList m_installedPointers;
     QString m_pointerColour;
     int m_pointerSize = 24;
     bool m_customPointer = false;

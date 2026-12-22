@@ -327,6 +327,21 @@ PageScroll {
                             chevron: true
                             onClicked: page.view = "saved"
                         }
+
+                        UI.SettingRow {
+                            minHeight: 58
+                            title: qsTr("Use a new private address every time I connect")
+                            description: qsTr("For every Wi-Fi network. Some home routers run out of addresses with this on.")
+                            status: NetworkSettings.wifiNewAddress ? qsTr("On") : qsTr("Off")
+
+                            UI.Toggle {
+                                anchors.verticalCenter: parent.verticalCenter
+                                checked: NetworkSettings.wifiNewAddress
+                                enabled: page.busy.length === 0
+                                Accessible.name: qsTr("Use a new private address every time I connect")
+                                onToggled: NetworkSettings.setWifiNewAddress(checked)
+                            }
+                        }
                     }
                 }
             }
@@ -490,13 +505,13 @@ PageScroll {
                             visible: page.connected
                             minHeight: 52
                             title: qsTr("Private hardware address")
-                            description: page.current.wifi ? qsTr("A new random address every time you connect") : qsTr("A random address of its own for this network")
+                            description: page.current.privateKept ? qsTr("A random address of its own for this network") : qsTr("A new random address every time you connect")
                             status: page.current.privateAddress ? qsTr("On") : qsTr("Off")
 
                             UI.Toggle {
                                 anchors.verticalCenter: parent.verticalCenter
                                 checked: page.current.privateAddress === true
-                                enabled: page.busy.length === 0
+                                enabled: page.busy.length === 0 && page.current.fixedAddress !== true
                                 Accessible.name: qsTr("Private hardware address")
                                 onToggled: NetworkSettings.setPrivateAddress(checked)
                             }

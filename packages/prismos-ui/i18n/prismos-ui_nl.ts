@@ -2,6 +2,100 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="nl">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>Veilig opstarten</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Voer je schijfwachtwoord in</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>Dat wachtwoord werkte niet. Probeer het opnieuw.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Voer je pincode in om te starten</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>Die pincode werkte niet. Probeer het opnieuw.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Voer de pincode van je beveiligingssleutel in</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Raak je beveiligingssleutel aan</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Voer je lockdownwachtwoord in</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>Je bestanden blijven versleuteld tot je dit invoert</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock staat aan</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>Deze kleur gebruiken</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>Kies een kleur</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Annuleren</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>Tint</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>Kleurtoon</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>Hexcode</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Rood</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Groen</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Blauw</translation>
+        </message>
+    </context>
+    <context>
         <name>ComboBox</name>
         <message>
             <source>%1, %2</source>
@@ -41,6 +135,60 @@
         <message>
             <source>Scrolling strip</source>
             <translation>Schuivende strook</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>Dit netwerk geeft je pc geen IP-adres</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>Misschien heeft de router geen vrije adressen meer. Start de router opnieuw op of probeer het nog eens.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>Tot die tijd wordt er niets geladen. Start de router opnieuw op of probeer het nog eens.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>Nieuwe poging</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Opnieuw proberen</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>Is dit je thuisnetwerk, je werknetwerk of een openbaar netwerk?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Thuis</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Je vertrouwt de apparaten hier. Vind printers en schermen, deel bestanden en koppel je telefoon.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Werk</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Vind en gebruik printers en gedeelde mappen. Deze pc deelt niets van zichzelf, tenzij je dat inschakelt.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Openbaar</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Cafés, hotels en overal elders. Deze pc blijft verborgen en zoekt niet naar andere apparaten.</translation>
         </message>
     </context>
     <context>
@@ -186,6 +334,17 @@
         <message>
             <source>Selection</source>
             <translation>Selectie</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>Dit netwerk wordt als openbaar behandeld.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Wijzigen</translation>
         </message>
     </context>
     <context>

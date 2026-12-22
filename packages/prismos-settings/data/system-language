@@ -1,0 +1,404 @@
+#!/usr/bin/python3 -I
+"""The computer's own language: what the sign-in screen and the services
+outside any session speak.
+
+  system-language follow   puts the computer in the language of the account
+                           that signed in or out last, when it follows that
+                           account, and makes that language's locale.
+  system-language packs    the slow rest: spelling dictionaries, apps'
+                           translations and the start-up screen's words.
+
+Settings writes a language to the account alone, which needs no password.
+It used to stop there, so the computer kept the language it was installed
+in: a German desktop behind an English sign-in screen, with English
+notifications from every system service.
+
+The computer follows an account that chose a language in Settings when that
+account runs it (an administrator, or the only one), and no other account
+still relies on the computer's language because it never chose its own.
+
+None of this runs during a sign-in. greeter-access notes who it was in the
+sign-in screen's own folder, prismos-language.path sees that file change,
+and the services start from there, so nobody ever waits for a language.
+"""
+
+import grp
+import json
+import os
+import pwd
+import re
+import shutil
+import signal
+import subprocess
+import sys
+
+# Debian links the first to the second. PAM reads one and systemd the other,
+# and they come apart once a program has replaced the link with a file.
+DEFAULT = "/etc/default/locale"
+SYSTEMD = "/etc/locale.conf"
+SUPPORTED = "/usr/share/i18n/SUPPORTED"
+STATE = "/var/lib/prismos/language"
+PENDING = STATE + "/pending"
+APPLIED = STATE + "/applied.json"
+PACKS = "/usr/share/prismos/language-packs.d"
+THEME = "/usr/share/plymouth/themes/prismos"
+WORDS = THEME + "/words"
+GREETER = "sddm"
+FORMATS = ("LC_NUMERIC", "LC_TIME", "LC_MONETARY", "LC_MEASUREMENT", "LC_COLLATE", "LC_CTYPE", "LC_PAPER",
+           "LC_ADDRESS", "LC_NAME", "LC_TELEPHONE", "LC_IDENTIFICATION")
+# The country a language is written for when the choice names none, as CLDR
+# has it.
+COUNTRY = {
+    "ar": "SA", "bg": "BG", "bn": "BD", "ca": "ES", "cs": "CZ", "da": "DK", "de": "DE", "el": "GR", "en": "GB", "es": "ES",
+    "et": "EE", "fi": "FI", "fil": "PH", "fr": "FR", "hi": "IN", "hr": "HR", "hu": "HU", "id": "ID", "it": "IT",
+    "ja": "JP", "ko": "KR", "lt": "LT", "lv": "LV", "mr": "IN", "ms": "MY", "nb": "NO", "nl": "NL", "pl": "PL",
+    "pt": "PT", "ro": "RO", "ru": "RU", "sk": "SK", "sl": "SI", "sr": "RS", "sv": "SE", "ta": "IN", "te": "IN",
+    "th": "TH", "tr": "TR", "uk": "UA", "vi": "VN",
+}
+CODE = re.compile(r"[a-z]{2,3}(_[A-Z]{2})?")
+LOCALE = re.compile(r"[a-z]{2,3}_[A-Z]{2}\.UTF-8(@[a-z]+)?")
+
+
+def read_text(path):
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            return f.read()
+    except OSError:
+        return ""
+
+
+def write_text(path, text):
+    """All of the new file or all of the old one, whatever happens halfway."""
+    path = os.path.realpath(path)
+    tmp = path + ".prismos-new"
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write(text)
+        f.flush()
+        os.fsync(f.fileno())
+    os.chmod(tmp, 0o644)
+    os.replace(tmp, path)
+
+
+def run(command, seconds, **options):
+    """A helper that hangs or is missing is one that failed."""
+    options.setdefault("stdout", subprocess.DEVNULL)
+    try:
+        return subprocess.run(command, stdin=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=seconds,
+                              check=False, **options)
+    except (OSError, subprocess.TimeoutExpired):
+        return subprocess.CompletedProcess(command, 1, "", "")
+
+
+def supported():
+    """The UTF-8 locales Debian can make: name as Prism OS writes it, and the
+    line /etc/locale.gen has for it (hi_IN has no .UTF-8 there)."""
+    out = {}
+    for line in read_text(SUPPORTED).splitlines():
+        name, _, charset = line.strip().partition(" ")
+        if charset == "UTF-8" and "@" not in name:
+            out[name.split(".")[0] + ".UTF-8"] = name
+    return out
+
+
+def people():
+    """The accounts people sign in to."""
+    found = []
+    for p in pwd.getpwall():
+        if 1000 <= p.pw_uid < 60000 and p.pw_name != "guest" and os.path.isdir(p.pw_dir) \
+                and not p.pw_shell.endswith(("/nologin", "/false")):
+            found.append(p)
+    return found
+
+
+def read_as(person, path):
+    """Read as its owner, so a link or a pipe there cannot make root read
+    anything for them, or wait."""
+    out = run(["setpriv", f"--reuid={person.pw_uid}", f"--regid={person.pw_gid}", "--clear-groups", "--",
+               "head", "-c", "20000", os.path.join(person.pw_dir, path)],
+              3, stdout=subprocess.PIPE, env={"PATH": "/usr/bin:/bin"}).stdout
+    return out.decode("utf-8", "replace") if out else ""
+
+
+def ini(text, wanted):
+    group, values = "", {}
+    for line in text.splitlines():
+        line = line.strip()
+        if line.startswith("["):
+            group = line.strip("[]")
+        elif "=" in line and group in wanted:
+            key, _, value = line.partition("=")
+            values[key.split("[")[0].strip()] = value.strip()
+    return values
+
+
+def settings_of(person):
+    """The language and formats Settings saved for this account."""
+    return ini(read_as(person, ".config/plasma-localerc"), ("Translations", "Formats"))
+
+
+def language_of(settings):
+    code = settings.get("LANGUAGE", "").split(":")[0].split(".")[0]
+    return code if CODE.fullmatch(code) else ""
+
+
+def locale_for(code, settings, known):
+    """The locale a language is read in: the person's regional format when it
+    is the same language (de_AT), or the language's main country."""
+    formats = settings.get("LANG", "").replace(".utf8", ".UTF-8")
+    language = code.split("_")[0]
+    if "_" not in code and formats.split("_")[0] == language and formats in known:
+        return formats
+    name = (code if "_" in code else f"{code}_{COUNTRY.get(code, '')}") + ".UTF-8"
+    return name if name in known else ""
+
+
+def generated():
+    out = run(["locale", "-a"], 20, stdout=subprocess.PIPE, text=True).stdout
+    return {re.sub(r"\.utf-?8", ".UTF-8", line.strip(), flags=re.I) for line in out.splitlines()}
+
+
+def make(locales, known):
+    """Generates the ones the computer doesn't have yet, a few seconds each."""
+    have = generated()
+    missing = [name for name in locales if name in known and name not in have]
+    if not missing:
+        return True
+    text = read_text("/etc/locale.gen")
+    for name in missing:
+        line = known[name] + " UTF-8"
+        if re.search(rf"^{re.escape(line)}\s*$", text, re.M):
+            continue
+        text, changed = re.subn(rf"^# *{re.escape(line)}\s*$", line, text, flags=re.M)
+        if not changed:
+            text = text.rstrip("\n") + "\n" + line + "\n"
+    write_text("/etc/locale.gen", text)
+    # Without the option it deletes every locale first, and whoever signs in
+    # before it is done gets none.
+    run(["locale-gen", "--keep-existing"], 240)
+    have = generated()
+    return all(name in have for name in missing)
+
+
+def computer():
+    values = {}
+    for line in read_text(DEFAULT).splitlines():
+        key, eq, value = line.strip().partition("=")
+        if eq and not key.startswith("#"):
+            values[key] = value.strip().strip("\"'")
+    return values
+
+
+def set_computer(wanted):
+    """Only names of locales this computer has get here, so the lines need
+    no quotes. Comments and other settings stay; a damaged line doesn't."""
+    kept = [line for line in read_text(DEFAULT).splitlines()
+            if re.fullmatch(r"#[^\x00-\x08\x0e-\x1f\ufffd]*|[A-Z_]+=[!-~ ]*", line.strip())
+            # LANGUAGE is written by some tools and would outrank LANG on
+            # the sign-in screen and in every service.
+            and line.strip().partition("=")[0] not in (*wanted, "LANGUAGE")]
+    text = "".join(line + "\n" for line in [*kept, *(f"{key}={value}" for key, value in wanted.items())])
+    for path in (DEFAULT, SYSTEMD):
+        if read_text(path) != text:
+            write_text(path, text)
+
+
+def administrator(person):
+    try:
+        return person.pw_name in grp.getgrnam("sudo").gr_mem
+    except KeyError:
+        return False
+
+
+def follow(person, settings, code, others):
+    known = supported()
+    locale = locale_for(code, settings, known)
+    if not locale:
+        return
+    # The formats too, or gettext and glibc fall back to C for this account.
+    formats = {key: settings.get(key, "").replace(".utf8", ".UTF-8") for key in FORMATS}
+    formats = {key: value for key, value in formats.items() if LOCALE.fullmatch(value) and value in known}
+    if not make(dict.fromkeys([locale, *formats.values()]), known):
+        return
+    if (others and not administrator(person)) or not all(language_of(settings_of(p)) for p in others):
+        return
+    now, wanted = computer(), {"LANG": locale, **formats}
+    if "LANGUAGE" in now or any(now.get(key) != value for key, value in wanted.items()):
+        set_computer(wanted)
+
+
+def last_account():
+    """Who greeter-access saw sign in or out last."""
+    try:
+        greeter = pwd.getpwnam(GREETER)
+    except KeyError:
+        return ""
+    return read_as(greeter, ".local/state/prismos/last-account").strip()
+
+
+def follow_last():
+    # The live session's language is the start-up menu's, and nothing there
+    # is kept.
+    if os.path.isdir("/run/initramfs/live") or os.path.isdir("/run/live/medium"):
+        return
+    name, everyone = last_account(), people()
+    person = next((p for p in everyone if p.pw_name == name), None)
+    if person is None:
+        return
+    settings = settings_of(person)
+    code = language_of(settings)
+    # Without a choice of its own the account speaks the computer's language.
+    if code:
+        follow(person, settings, code, [p for p in everyone if p.pw_name != name])
+    if state() != applied():
+        os.makedirs(STATE, exist_ok=True)
+        write_text(PENDING, "")
+
+
+def state():
+    """What apply works from; a change in it is a reason to run."""
+    codes = {language_of(settings_of(p)) for p in people()} - {""}
+    lang = computer().get("LANG", "").split(".")[0]
+    if lang:
+        codes.add(ours(lang))
+    return {"computer": lang, "languages": sorted(codes), "words": words_version(ours(lang))}
+
+
+def words_version(language):
+    """Changes when an update brings new translations, so the pictures drawn
+    from the old ones are drawn again."""
+    try:
+        return int(os.stat(f"/usr/share/prismos/translations/prismos-ui_{language}.qm").st_mtime)
+    except OSError:
+        return 0
+
+
+def applied():
+    try:
+        return json.loads(read_text(APPLIED))
+    except ValueError:
+        return {}
+
+
+def ours(lang):
+    """de_AT is de to Prism OS, pt_BR and zh_TW are themselves."""
+    return lang if os.path.exists(f"/usr/share/prismos/translations/prismos-settings_{lang}.qm") else lang.split("_")[0]
+
+
+def packs(languages):
+    """The packages these languages need, from every package's own list
+    (language, packages, and the package they are for, if any)."""
+    wanted = []
+    try:
+        files = sorted(f for f in os.listdir(PACKS) if f.endswith(".tsv"))
+    except OSError:
+        return []
+    for name in files:
+        for line in read_text(os.path.join(PACKS, name)).splitlines():
+            if not line.strip() or line.startswith("#"):
+                continue
+            language, packages, only = (line.split("\t") + ["", ""])[:3]
+            if language in languages and (not only.strip() or installed(only.strip())):
+                wanted += packages.split()
+    return [p for p in dict.fromkeys(wanted) if not installed(p)]
+
+
+def installed(package):
+    p = run(["dpkg-query", "-W", "-f=${db:Status-Status}", package], 30, stdout=subprocess.PIPE, text=True)
+    return p.returncode == 0 and p.stdout == "installed"
+
+
+def drawn(folder):
+    pictures = {}
+    for root, _, files in os.walk(folder):
+        for name in files:
+            path = os.path.join(root, name)
+            with open(path, "rb") as f:
+                pictures[os.path.relpath(path, folder)] = f.read()
+    return pictures
+
+
+def draw_words(lang):
+    """The sentences of the start-up screen and the disk unlock prompt, for
+    the next time the start-up files are made (each kernel update). They are
+    not made again for this: a language is no reason to touch what starts the
+    computer, and the English ones are in there until then."""
+    if not os.path.isdir(THEME) or not os.path.exists("/usr/libexec/prismos/boot-words"):
+        return
+    fresh = STATE + "/words"
+    shutil.rmtree(fresh, ignore_errors=True)
+    os.makedirs(fresh)
+    done = run(["/usr/libexec/prismos/boot-words", fresh], 300,
+               env={"PATH": "/usr/bin:/bin", "HOME": STATE, "LANG": "C.UTF-8", "LANGUAGE": lang})
+    if done.returncode == 0 and drawn(fresh) != drawn(WORDS):
+        shutil.rmtree(WORDS, ignore_errors=True)
+        if os.listdir(fresh):
+            shutil.rmtree(WORDS + ".new", ignore_errors=True)
+            shutil.copytree(fresh, WORDS + ".new")
+            os.rename(WORDS + ".new", WORDS)
+    shutil.rmtree(fresh, ignore_errors=True)
+
+
+stopping = False
+download = None
+
+
+def stop(*_):
+    global stopping
+    stopping = True
+    if download:
+        download.terminate()
+
+
+def apt(*arguments, may_stop=False):
+    """Shutting down ends a download there and then, and the next start-up
+    carries on. A package being set up has to finish: cut short, it blocks
+    every later update."""
+    global download
+    child = subprocess.Popen(
+        ["apt-get", "-qq", "-y", "-o", "DPkg::Lock::Timeout=900", "--no-install-recommends", "--no-remove", *arguments],
+        env={"PATH": "/usr/sbin:/usr/bin:/sbin:/bin", "DEBIAN_FRONTEND": "noninteractive", "LANG": "C.UTF-8", "HOME": "/root"},
+        stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL)
+    if may_stop:
+        download = child
+        if stopping:
+            child.terminate()
+    result = child.wait()
+    download = None
+    if stopping:
+        sys.exit(0)
+    return result
+
+
+def bring_packs():
+    now = state()
+    draw_words(ours(now["computer"]))
+    if os.path.exists("/usr/bin/flatpak"):
+        # Flatpak downloads apps' translations for the computer's language;
+        # the other accounts' go here. The next app update fetches them.
+        run(["flatpak", "config", "--system", "--set", "extra-languages", ";".join(now["languages"])], 60)
+    missing = packs(now["languages"])
+    if missing:
+        # One at a time: a package missing from the archive must not keep
+        # the others out.
+        apt("update", may_stop=True)
+        failed = [p for p in missing if apt("--download-only", "install", p, may_stop=True) or apt("install", p)]
+        if failed:
+            sys.exit("could not get " + ", ".join(failed))
+    write_text(APPLIED, json.dumps(now))
+    if os.path.exists(PENDING):
+        os.unlink(PENDING)
+
+
+def main():
+    if sys.argv[1:] == ["follow"]:
+        follow_last()
+    elif sys.argv[1:] == ["packs"]:
+        os.makedirs(STATE, exist_ok=True)
+        signal.signal(signal.SIGTERM, stop)
+        bring_packs()
+    else:
+        sys.exit(__doc__)
+
+
+if __name__ == "__main__":
+    main()

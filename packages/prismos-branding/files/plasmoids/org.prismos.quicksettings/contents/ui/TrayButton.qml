@@ -107,12 +107,15 @@ MouseArea {
         } else if (quick.connected) {
             const where = net.wifiConnected ? net.activeWifiName : qsTr("Ethernet");
             summary = net.portal ? qsTr("%1, sign-in needed").arg(where)
-                : net.internetKnown && !net.internet ? qsTr("%1, no internet").arg(where)
+                : quick.noInternet ? qsTr("%1, no internet").arg(where)
                 : qsTr("%1, connected").arg(where);
         }
         const entries = [{ header: summary }];
         if (net && net.portal) {
             entries.push({ text: qsTr("Open sign-in page"), icon: "globe", run: () => Qt.openUrlExternally(net.networkCheckUrl) });
+        }
+        if (net && net.address.missing && !net.address.trying) {
+            entries.push({ text: net.address.actionText, icon: "globe", run: () => net.address.retry() });
         }
         entries.push({ text: qsTr("Network and internet settings"), icon: "menu-settings", run: () => quick.openSettings("network") });
         return entries;
@@ -238,7 +241,12 @@ MouseArea {
             id: networkIcon
 
             readonly property bool vpn: button.quick.network !== null && button.quick.network.vpnConnected
-                && button.quick.networkKind !== "offline" && button.quick.networkKind !== "flight"
+                && button.quick.networkKind !== "offline" && button.quick.networkKind !== "flight" && !alert
+            // Connected, but the network gave no address: an exclamation
+            // mark takes the shield's place, as Windows marks it.
+            readonly property bool alert: button.quick.network !== null && button.quick.network.address.missing
+                && (button.quick.networkKind === "wifi" || button.quick.networkKind === "wired")
+            readonly property string badge: alert ? Icons.alertBadge : Icons.vpnBadge
 
             Layout.alignment: button.vertical ? Qt.AlignHCenter : 0
             Layout.preferredWidth: Math.round(18 * button.s)
@@ -248,7 +256,7 @@ MouseArea {
             // apart on any taskbar colour, as Windows draws it.
             Item {
                 anchors.fill: parent
-                layer.enabled: networkIcon.vpn
+                layer.enabled: networkIcon.vpn || networkIcon.alert
                 layer.effect: MultiEffect {
                     maskEnabled: true
                     maskInverted: true
@@ -266,8 +274,10 @@ MouseArea {
                 UI.Glyph {
                     anchors.fill: parent
                     visible: button.quick.networkKind === "wired"
-                    path: Icons.ethernet
-                    fillPath: Icons.ethernetPlug
+                    // What the exclamation mark would leave of the plug
+                    // looks like a second one.
+                    path: networkIcon.alert ? Icons.ethernetScreen : Icons.ethernet
+                    fillPath: networkIcon.alert ? "" : Icons.ethernetPlug
                     color: UI.Style.iconInk
                 }
                 UI.Glyph {
@@ -292,7 +302,7 @@ MouseArea {
                 id: badgeGap
                 anchors.fill: parent
                 visible: false
-                layer.enabled: networkIcon.vpn
+                layer.enabled: networkIcon.vpn || networkIcon.alert
 
                 Shape {
                     width: 24
@@ -305,15 +315,15 @@ MouseArea {
                         strokeWidth: 3.5
                         fillColor: "black"
                         joinStyle: ShapePath.RoundJoin
-                        PathSvg { path: Icons.vpnBadge }
+                        PathSvg { path: networkIcon.badge }
                     }
                 }
             }
 
             UI.Glyph {
                 anchors.fill: parent
-                visible: networkIcon.vpn
-                fillPath: Icons.vpnBadge
+                visible: networkIcon.vpn || networkIcon.alert
+                fillPath: networkIcon.badge
                 color: UI.Style.iconInk
             }
         }

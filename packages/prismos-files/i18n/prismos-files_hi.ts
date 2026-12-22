@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>इस ड्राइव में कोई डिस्क नहीं है। एक डिस्क डालें, वह यहाँ खुल जाएगी।</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation>ऑडियो CD</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1050,10 +1054,6 @@
             <translation>Prism OS को “%1” नहीं मिल रहा। वर्तनी जाँचें और दोबारा कोशिश करें।</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>यह ऐसी जगह नहीं है जिसे Prism OS जानता हो। कोई फ़ोल्डर या फ़ाइल टाइप करें, जैसे ~/Documents, या वेब पता।</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>फ़ाइल बनाने</translation>
         </message>
@@ -1182,6 +1182,35 @@
         <message>
             <source>extract</source>
             <translation>निकालने</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>नया शॉर्टकट फिर से करें</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>नया शॉर्टकट पूर्ववत करें</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>यह ऐसी जगह या प्रोग्राम नहीं है जिसे Prism OS जानता हो। कोई फ़ोल्डर या फ़ाइल टाइप करें, जैसे ~/Documents, वेब पता या किसी ऐप का नाम।</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - शॉर्टकट</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>शॉर्टकट</translation>
+        </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>नई फ़ाइल फिर से करें</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>नई फ़ाइल पूर्ववत करें</translation>
         </message>
     </context>
     <context>
@@ -1890,6 +1919,22 @@
             <source>Double-click to open an item (single-click to select)</source>
             <translation>आइटम खोलने के लिए डबल-क्लिक करें (चयन के लिए एकल-क्लिक करें)</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>शॉर्टकट बनाएँ</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>यहाँ ले जाएँ</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>यहाँ कॉपी करें</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>यहाँ शॉर्टकट बनाएँ</translation>
+        </message>
     </context>
     <context>
         <name>FolderLook</name>
@@ -2226,6 +2271,10 @@
         <message>
             <source>No disc</source>
             <translation>कोई डिस्क नहीं</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation>गाने चलाने या कॉपी करने के लिए इसे खोलें</translation>
         </message>
     </context>
     <context>
@@ -3354,6 +3403,41 @@
         </message>
     </context>
     <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>सुरक्षित बॉक्स</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>सुरक्षित बॉक्स नहीं खुल सका</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>सुरक्षित बॉक्स को डेस्कटॉप का Wayland डिस्प्ले चाहिए, और वह उपलब्ध नहीं है।</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>सुरक्षित बॉक्स का सिस्टम कॉल फ़िल्टर सेट अप नहीं किया जा सका।</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>सुरक्षित बॉक्स सेट अप नहीं किया जा सका।</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't make the sealed space for it.</source>
+            <translation>Prism OS इसके लिए अलग सुरक्षित जगह नहीं बना सका।</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1 तुरंत बंद हो गया</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>इसे शायद ऐसी चीज़ चाहिए जिसे सुरक्षित बॉक्स रोकता है, जैसे इंटरनेट।</translation>
+        </message>
+    </context>
+    <context>
         <name>SafeBoxPlan</name>
         <message>
             <source>Only files can open in the safe box.</source>
@@ -3509,10 +3593,6 @@
             <translation>शॉर्टकट बनाएँ</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>शॉर्टकट यहाँ से किसी फ़ाइल, फ़ोल्डर या वेब पेज को खोलता है।</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>स्थान</translation>
         </message>
@@ -3535,6 +3615,30 @@
         <message>
             <source>Create</source>
             <translation>बनाएँ</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>शॉर्टकट यहाँ से किसी फ़ाइल, फ़ोल्डर, ऐप या वेब पेज को खोलता है।</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>ब्राउज़ करें…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>फ़ाइल</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>फ़ोल्डर</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>फ़ाइल चुनें</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>फ़ोल्डर चुनें</translation>
         </message>
     </context>
     <context>

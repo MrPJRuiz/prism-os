@@ -2452,6 +2452,10 @@
             <source>This week's camera and microphone use in History</source>
             <translation>Selle nädala kaamera ja mikrofoni kasutus ajaloos</translation>
         </message>
+        <message>
+            <source>In use now</source>
+            <translation>Praegu kasutusel</translation>
+        </message>
     </context>
     <context>
         <name>PasswordPill</name>
@@ -2544,6 +2548,77 @@
         <message>
             <source>Now</source>
             <translation>Praegu</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Turn back on</source>
+            <translation>Lülita uuesti sisse</translation>
+        </message>
+        <message>
+            <source>The network is off</source>
+            <translation>Võrk on välja lülitatud</translation>
+        </message>
+        <message>
+            <source>The panic key cut it. Turn it back on when you are ready.</source>
+            <translation>Paanikaklahv katkestas selle. Lülita see uuesti sisse, kui oled valmis.</translation>
+        </message>
+        <message>
+            <source>A USB device</source>
+            <translation>USB-seade</translation>
+        </message>
+        <message>
+            <source>%1 says it's a keyboard. Allow it only if you plugged in a keyboard.</source>
+            <translation>%1 väidab, et on klaviatuur. Luba see ainult siis, kui ühendasid klaviatuuri.</translation>
+        </message>
+        <message>
+            <source>%1 says it's a network adapter. Allow it only if you recognise it.</source>
+            <translation>%1 väidab, et on võrguadapter. Luba see ainult siis, kui tunned selle ära.</translation>
+        </message>
+        <message>
+            <source>%1 was plugged in. Allow it only if you recognise it.</source>
+            <translation>Ühendati seade %1. Luba see ainult siis, kui tunned selle ära.</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Vaata üle</translation>
+        </message>
+        <message>
+            <source>Allow once</source>
+            <translation>Luba üks kord</translation>
+        </message>
+        <message>
+            <source>Keep blocked</source>
+            <translation>Hoia blokeerituna</translation>
+        </message>
+        <message>
+            <source>Prism OS blocked a USB device</source>
+            <translation>Prism OS blokeeris USB-seadme</translation>
+        </message>
+        <message>
+            <source>You can also allow it from the shield on the taskbar.</source>
+            <translation>Saad selle lubada ka tegumiriba kilbi kaudu.</translation>
+        </message>
+        <message>
+            <source>A security update has been ready for over a day. Installing it keeps your computer protected.</source>
+            <translation>Turvavärskendus on oodanud üle ööpäeva. Selle installimine hoiab arvuti kaitstuna.</translation>
+        </message>
+        <message>
+            <source>%1 security updates have been ready for over a day. Installing them keeps your computer protected.</source>
+            <translation>%1 turvavärskendust on oodanud üle ööpäeva. Nende installimine hoiab arvuti kaitstuna.</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>Hiljem</translation>
+        </message>
+        <message>
+            <source>Install now</source>
+            <translation>Installi kohe</translation>
+        </message>
+        <message>
+            <source>Security updates are waiting</source>
+            <translation>Turvavärskendused on ootel</translation>
         </message>
     </context>
     <context>
@@ -3594,6 +3669,10 @@
         <message>
             <source>Instant hotspot, no password needed</source>
             <translation>Kiire kuumkoht, parooli pole vaja</translation>
+        </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Ühendatud, internetita</translation>
         </message>
     </context>
     <context>

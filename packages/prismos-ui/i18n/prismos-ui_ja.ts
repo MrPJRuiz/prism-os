@@ -2,6 +2,100 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ja">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>安全に起動しています</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>ディスク パスワードを入力してください</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>パスワードが正しくありません。もう一度お試しください。</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>起動するには PIN を入力してください</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>PIN が正しくありません。もう一度お試しください。</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>セキュリティ キーの PIN を入力してください</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>セキュリティ キーにタッチしてください</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>ロックダウン パスワードを入力してください</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>入力するまでファイルは暗号化されています</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock がオンです</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>この色を使用</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>色の選択</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>キャンセル</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>濃淡</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>色相</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>16 進コード</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>赤</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>緑</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>青</translation>
+        </message>
+    </context>
+    <context>
         <name>ComboBox</name>
         <message>
             <source>%1, %2</source>
@@ -41,6 +135,60 @@
         <message>
             <source>Scrolling strip</source>
             <translation>スクロール ストリップ</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>このネットワークから PC に IP アドレスが割り当てられていません</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>ルーターで割り当てられるアドレスがなくなった可能性があります。ルーターを再起動するか、もう一度お試しください。</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>割り当てられるまで、何も読み込まれません。ルーターを再起動するか、もう一度お試しください。</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>再試行しています</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>再試行</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>これは自宅、職場、公共のどのネットワークですか?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>ホーム</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>ここにあるデバイスを信頼します。プリンターや画面の検索、ファイルの共有、スマートフォンのリンクができます。</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>職場</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>プリンターや共有フォルダーを見つけて使えます。オンにしない限り、この PC のものは何も共有されません。</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>パブリック</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>カフェ、ホテル、その他の場所。この PC は表示されず、ほかのデバイスも探しません。</translation>
         </message>
     </context>
     <context>
@@ -184,6 +332,17 @@
         <message>
             <source>Selection</source>
             <translation>選択範囲</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>このネットワークはパブリックとして扱われています。</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>変更</translation>
         </message>
     </context>
     <context>

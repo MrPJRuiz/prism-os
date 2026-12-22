@@ -324,6 +324,22 @@ void Wifi::finishConnect(const QString &ssid, int code, const QString &text, boo
     listNetworks();
 }
 
+void Wifi::chooseKind(const QString &uuid, const QString &kind)
+{
+    auto *p = new QProcess(this);
+    connect(p, &QProcess::finished, this, [this, p, kind](int code, QProcess::ExitStatus status) {
+        p->deleteLater();
+        Q_EMIT kindFinished(kind, status == QProcess::NormalExit && code == 0);
+    });
+    connect(p, &QProcess::errorOccurred, this, [this, p, kind](QProcess::ProcessError error) {
+        if (error == QProcess::FailedToStart) {
+            p->deleteLater();
+            Q_EMIT kindFinished(kind, false);
+        }
+    });
+    p->start(QStringLiteral("pkexec"), {QStringLiteral("/usr/libexec/prismos/settings-firewall"), QStringLiteral("trust"), uuid, kind});
+}
+
 void Wifi::setRadio(bool on)
 {
     run({QStringLiteral("radio"), QStringLiteral("wifi"), on ? QStringLiteral("on") : QStringLiteral("off")}, [this](int, const QString &, const QString &) {

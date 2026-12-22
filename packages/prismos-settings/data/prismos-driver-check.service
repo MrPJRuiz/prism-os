@@ -13,3 +13,7 @@ ExecStart=/usr/libexec/prismos/driver-check scan
 Nice=10
 IOSchedulingClass=idle
 TimeoutStartSec=30min
+# The script is told, not apt: it stops a download at once and lets packages
+# being set up finish.
+KillMode=mixed
+TimeoutStopSec=15min

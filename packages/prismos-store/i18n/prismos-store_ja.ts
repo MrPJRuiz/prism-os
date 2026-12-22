@@ -678,6 +678,569 @@
         </message>
     </context>
     <context>
+        <name>Curated</name>
+        <message>
+            <source>Painting and photo editing</source>
+            <translation>ペイントと写真編集</translation>
+        </message>
+        <message>
+            <source>Photoshop</source>
+            <translation>Photoshop</translation>
+        </message>
+        <message>
+            <source>Free, opens PSD files</source>
+            <translation>無料、PSD ファイルに対応</translation>
+        </message>
+        <message>
+            <source>Opens PSD files</source>
+            <translation>PSD ファイルに対応</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop</source>
+            <translation>Photoshop の代わりに最適</translation>
+        </message>
+        <message>
+            <source>Opens your PSD files and keeps their layers.</source>
+            <translation>PSD ファイルをレイヤーを保ったまま開けます。</translation>
+        </message>
+        <message>
+            <source>Plays almost any video or audio</source>
+            <translation>ほぼすべてのビデオとオーディオを再生</translation>
+        </message>
+        <message>
+            <source>Windows Media Player</source>
+            <translation>Windows Media Player</translation>
+        </message>
+        <message>
+            <source>Free, no codecs to hunt for</source>
+            <translation>無料、コーデックを探す必要なし</translation>
+        </message>
+        <message>
+            <source>Plays almost anything</source>
+            <translation>ほぼ何でも再生</translation>
+        </message>
+        <message>
+            <source>A good swap for Windows Media Player</source>
+            <translation>Windows Media Player の代わりに最適</translation>
+        </message>
+        <message>
+            <source>Plays the files Media Player could, and plenty it couldn't, with nothing extra to install.</source>
+            <translation>Media Player で再生できたファイルはもちろん、再生できなかった多くのファイルも、追加のインストールなしで再生できます。</translation>
+        </message>
+        <message>
+            <source>A fast web browser that blocks ads and trackers</source>
+            <translation>広告とトラッカーをブロックする高速な Web ブラウザー</translation>
+        </message>
+        <message>
+            <source>A private web browser</source>
+            <translation>プライバシー重視の Web ブラウザー</translation>
+        </message>
+        <message>
+            <source>Microsoft Edge</source>
+            <translation>Microsoft Edge</translation>
+        </message>
+        <message>
+            <source>Free, blocks ads and trackers</source>
+            <translation>無料、広告とトラッカーをブロック</translation>
+        </message>
+        <message>
+            <source>Blocks ads</source>
+            <translation>広告をブロック</translation>
+        </message>
+        <message>
+            <source>A good swap for Edge and Chrome</source>
+            <translation>Edge や Chrome の代わりに最適</translation>
+        </message>
+        <message>
+            <source>Built on the same engine as Chrome, so your sites and extensions work, without the tracking.</source>
+            <translation>Chrome と同じエンジンで作られているため、いつものサイトや拡張機能が追跡なしで使えます。</translation>
+        </message>
+        <message>
+            <source>Brave is a fast web browser built on the same engine as Chrome, so websites and Chrome extensions work as you expect. It blocks ads and trackers out of the box and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Brave は Chrome と同じエンジンで作られた高速な Web ブラウザーで、Web サイトや Chrome の拡張機能がいつもどおり動作します。最初から広告とトラッカーをブロックし、Edge や Chrome からブックマークとパスワードをインポートできます。</translation>
+        </message>
+        <message>
+            <source>A private browser that makes you look like every other user</source>
+            <translation>他のユーザーと見分けがつかなくなるプライベート ブラウザー</translation>
+        </message>
+        <message>
+            <source>Private browsing, nothing kept</source>
+            <translation>何も残さないプライベート ブラウズ</translation>
+        </message>
+        <message>
+            <source>InPrivate browsing</source>
+            <translation>InPrivate ブラウズ</translation>
+        </message>
+        <message>
+            <source>Free, forgets everything when closed</source>
+            <translation>無料、閉じるとすべて消去</translation>
+        </message>
+        <message>
+            <source>Forgets everything</source>
+            <translation>すべて消去</translation>
+        </message>
+        <message>
+            <source>A good swap for InPrivate windows</source>
+            <translation>InPrivate ウィンドウの代わりに最適</translation>
+        </message>
+        <message>
+            <source>Every window is private, and sites see the same browser as everyone else's.</source>
+            <translation>すべてのウィンドウがプライベートで、サイトからは全員が同じブラウザーに見えます。</translation>
+        </message>
+        <message>
+            <source>Mullvad Browser is made with the Tor Project to stop websites telling you apart from other people. It keeps no history, blocks trackers and clears everything when you close it.</source>
+            <translation>Mullvad Browser は、Web サイトが個人を見分けられないように Tor Project と共同で作られています。履歴を残さず、トラッカーをブロックし、閉じるとすべてを消去します。</translation>
+        </message>
+        <message>
+            <source>Mozilla's web browser</source>
+            <translation>Mozilla の Web ブラウザー</translation>
+        </message>
+        <message>
+            <source>Firefox is the web browser made by Mozilla, a non-profit. It runs on its own engine rather than Chrome's, and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Firefox は非営利組織の Mozilla が作る Web ブラウザーです。Chrome のエンジンではなく独自のエンジンで動作し、Edge や Chrome からブックマークとパスワードをインポートできます。</translation>
+        </message>
+        <message>
+            <source>Email, calendar and contacts</source>
+            <translation>メール、予定表、連絡先</translation>
+        </message>
+        <message>
+            <source>Outlook</source>
+            <translation>Outlook</translation>
+        </message>
+        <message>
+            <source>Free, works with Outlook.com and Gmail</source>
+            <translation>無料、Outlook.com と Gmail に対応</translation>
+        </message>
+        <message>
+            <source>Works with Outlook.com</source>
+            <translation>Outlook.com に対応</translation>
+        </message>
+        <message>
+            <source>A good swap for Outlook</source>
+            <translation>Outlook の代わりに最適</translation>
+        </message>
+        <message>
+            <source>Signs in to Outlook.com, Microsoft 365 and Gmail accounts, with your calendar alongside.</source>
+            <translation>Outlook.com、Microsoft 365、Gmail のアカウントにサインインでき、予定表も一緒に使えます。</translation>
+        </message>
+        <message>
+            <source>Fortnite and your Epic library</source>
+            <translation>Fortnite と Epic のライブラリ</translation>
+        </message>
+        <message>
+            <source>Free, from Epic</source>
+            <translation>無料、Epic 提供</translation>
+        </message>
+        <message>
+            <source>Prism OS recommends getting the Epic Games Launcher straight from Epic. The Flathub version isn't made by Epic and runs in a sandbox, which can stop games finding their install folder and stops games with anti-cheat, such as Fortnite, from starting. Download it from Epic's site and open it.</source>
+            <translation>Prism OS では、Epic Games Launcher を Epic から直接入手することをお勧めします。Flathub 版は Epic が作ったものではなく、サンドボックス内で動作します。そのため、ゲームがインストール フォルダーを見つけられないことがあり、Fortnite などアンチチートを使うゲームは起動しません。Epic のサイトからダウンロードして開いてください。</translation>
+        </message>
+        <message>
+            <source>Get the Epic Games Launcher from Epic</source>
+            <translation>Epic Games Launcher を Epic から入手</translation>
+        </message>
+        <message>
+            <source>For your Windows games</source>
+            <translation>Windows ゲーム用</translation>
+        </message>
+        <message>
+            <source>Steam for Windows</source>
+            <translation>Windows 版 Steam</translation>
+        </message>
+        <message>
+            <source>Free, plays most Windows games</source>
+            <translation>無料、ほとんどの Windows ゲームに対応</translation>
+        </message>
+        <message>
+            <source>Prism OS recommends Valve's own Steam. This Flathub version runs games in a sandbox, which can stop controllers, overlays and games with anti-cheat from working. Uninstall it, and Get installs Valve's.</source>
+            <translation>Prism OS では、Valve 純正の Steam をお勧めします。この Flathub 版はゲームをサンドボックス内で実行するため、コントローラー、オーバーレイ、アンチチートを使うゲームが動作しないことがあります。アンインストールしてから [入手] を選ぶと、Valve 版がインストールされます。</translation>
+        </message>
+        <message>
+            <source>Plays Windows games</source>
+            <translation>Windows ゲームに対応</translation>
+        </message>
+        <message>
+            <source>Your Steam library comes with you</source>
+            <translation>Steam ライブラリをそのまま使えます</translation>
+        </message>
+        <message>
+            <source>Sign in and most of your Windows games install and play as they did before.</source>
+            <translation>サインインすれば、ほとんどの Windows ゲームをこれまでどおりインストールしてプレイできます。</translation>
+        </message>
+        <message>
+            <source>Steam on Prism OS runs most Windows games through Proton, which is built in. Sign in and your library is there, with saves synced through Steam Cloud.</source>
+            <translation>Prism OS の Steam は、内蔵の Proton を使ってほとんどの Windows ゲームを実行します。サインインすればライブラリが表示され、セーブ データは Steam Cloud で同期されます。</translation>
+        </message>
+        <message>
+            <source>Photo retouching and editing</source>
+            <translation>写真のレタッチと編集</translation>
+        </message>
+        <message>
+            <source>Photoshop Elements</source>
+            <translation>Photoshop Elements</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop Elements</source>
+            <translation>Photoshop Elements の代わりに最適</translation>
+        </message>
+        <message>
+            <source>Retouch, crop and fix photos with layers, masks and filters.</source>
+            <translation>レイヤー、マスク、フィルターを使って、写真のレタッチ、トリミング、修正ができます。</translation>
+        </message>
+        <message>
+            <source>Vector drawing and logos</source>
+            <translation>ベクター描画とロゴ</translation>
+        </message>
+        <message>
+            <source>Illustrator</source>
+            <translation>Illustrator</translation>
+        </message>
+        <message>
+            <source>Free, opens SVG and PDF files</source>
+            <translation>無料、SVG と PDF ファイルに対応</translation>
+        </message>
+        <message>
+            <source>Opens SVG and PDF</source>
+            <translation>SVG と PDF に対応</translation>
+        </message>
+        <message>
+            <source>A good swap for Illustrator</source>
+            <translation>Illustrator の代わりに最適</translation>
+        </message>
+        <message>
+            <source>Draws logos, diagrams and print work, and opens SVG, PDF and many AI files.</source>
+            <translation>ロゴ、図、印刷物を作成でき、SVG、PDF、多くの AI ファイルを開けます。</translation>
+        </message>
+        <message>
+            <source>Video editing</source>
+            <translation>ビデオ編集</translation>
+        </message>
+        <message>
+            <source>Clipchamp</source>
+            <translation>Clipchamp</translation>
+        </message>
+        <message>
+            <source>Free, edits in 4K</source>
+            <translation>無料、4K で編集</translation>
+        </message>
+        <message>
+            <source>Edits in 4K</source>
+            <translation>4K で編集</translation>
+        </message>
+        <message>
+            <source>A good swap for Clipchamp</source>
+            <translation>Clipchamp の代わりに最適</translation>
+        </message>
+        <message>
+            <source>Cut, trim and add titles and music on a proper timeline, then export for YouTube or your phone.</source>
+            <translation>本格的なタイムラインでカット、トリミング、タイトルや音楽の追加を行い、YouTube やスマートフォン用にエクスポートできます。</translation>
+        </message>
+        <message>
+            <source>Screen recording and streaming</source>
+            <translation>画面の録画と配信</translation>
+        </message>
+        <message>
+            <source>Xbox Game Bar recording</source>
+            <translation>Xbox Game Bar の録画</translation>
+        </message>
+        <message>
+            <source>Free, records and streams</source>
+            <translation>無料、録画と配信</translation>
+        </message>
+        <message>
+            <source>Records and streams</source>
+            <translation>録画と配信</translation>
+        </message>
+        <message>
+            <source>A good swap for Game Bar recording</source>
+            <translation>Game Bar の録画の代わりに最適</translation>
+        </message>
+        <message>
+            <source>Records your screen or a game, or streams it live to Twitch and YouTube.</source>
+            <translation>画面やゲームを録画したり、Twitch や YouTube にライブ配信したりできます。</translation>
+        </message>
+        <message>
+            <source>Record and edit audio</source>
+            <translation>オーディオの録音と編集</translation>
+        </message>
+        <message>
+            <source>Sound Recorder</source>
+            <translation>サウンド レコーダー</translation>
+        </message>
+        <message>
+            <source>Free, records and edits sound</source>
+            <translation>無料、音声を録音して編集</translation>
+        </message>
+        <message>
+            <source>Edits audio</source>
+            <translation>オーディオを編集</translation>
+        </message>
+        <message>
+            <source>A good swap for Sound Recorder</source>
+            <translation>サウンド レコーダーの代わりに最適</translation>
+        </message>
+        <message>
+            <source>Records from your microphone and lets you cut, clean up and export the result.</source>
+            <translation>マイクから録音し、カット、ノイズ除去、エクスポートができます。</translation>
+        </message>
+        <message>
+            <source>Reads PDFs and fills in forms</source>
+            <translation>PDF の閲覧とフォームの入力</translation>
+        </message>
+        <message>
+            <source>Adobe Acrobat Reader</source>
+            <translation>Adobe Acrobat Reader</translation>
+        </message>
+        <message>
+            <source>Free, signs and fills in PDFs</source>
+            <translation>無料、PDF に署名と入力</translation>
+        </message>
+        <message>
+            <source>Fills in PDF forms</source>
+            <translation>PDF フォームに入力</translation>
+        </message>
+        <message>
+            <source>A good swap for Acrobat Reader</source>
+            <translation>Acrobat Reader の代わりに最適</translation>
+        </message>
+        <message>
+            <source>Reads, annotates and fills in PDF forms, and can add your signature.</source>
+            <translation>PDF フォームの閲覧、注釈の追加、入力ができ、署名も追加できます。</translation>
+        </message>
+        <message>
+            <source>Plain text notes and files</source>
+            <translation>プレーン テキストのメモとファイル</translation>
+        </message>
+        <message>
+            <source>Notepad</source>
+            <translation>メモ帳</translation>
+        </message>
+        <message>
+            <source>Free, opens any text file</source>
+            <translation>無料、あらゆるテキスト ファイルに対応</translation>
+        </message>
+        <message>
+            <source>Plain text</source>
+            <translation>テキスト</translation>
+        </message>
+        <message>
+            <source>A good swap for Notepad</source>
+            <translation>メモ帳の代わりに最適</translation>
+        </message>
+        <message>
+            <source>Opens any text file instantly, with tabs and colour for code.</source>
+            <translation>あらゆるテキスト ファイルをすぐに開けます。タブとコードの色分けにも対応しています。</translation>
+        </message>
+        <message>
+            <source>Simple drawing</source>
+            <translation>シンプルなお絵かき</translation>
+        </message>
+        <message>
+            <source>Paint</source>
+            <translation>ペイント</translation>
+        </message>
+        <message>
+            <source>Free, quick and simple</source>
+            <translation>無料、手軽でシンプル</translation>
+        </message>
+        <message>
+            <source>Quick sketches</source>
+            <translation>手早くスケッチ</translation>
+        </message>
+        <message>
+            <source>A good swap for Paint</source>
+            <translation>ペイントの代わりに最適</translation>
+        </message>
+        <message>
+            <source>Quick drawings, crops and annotations without learning anything new.</source>
+            <translation>新しい操作を覚えなくても、手早く描画、トリミング、注釈の追加ができます。</translation>
+        </message>
+        <message>
+            <source>Zip, 7z and RAR files</source>
+            <translation>Zip、7z、RAR ファイル</translation>
+        </message>
+        <message>
+            <source>WinRAR and 7-Zip</source>
+            <translation>WinRAR と 7-Zip</translation>
+        </message>
+        <message>
+            <source>Free, opens RAR and 7z</source>
+            <translation>無料、RAR と 7z に対応</translation>
+        </message>
+        <message>
+            <source>Opens RAR and 7z</source>
+            <translation>RAR と 7z に対応</translation>
+        </message>
+        <message>
+            <source>A good swap for WinRAR and 7-Zip</source>
+            <translation>WinRAR や 7-Zip の代わりに最適</translation>
+        </message>
+        <message>
+            <source>Opens and makes zip, 7z and RAR archives straight from Files.</source>
+            <translation>[ファイル] から直接、zip、7z、RAR のアーカイブを開いたり作成したりできます。</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen clips</source>
+            <translation>スクリーンショットと画面の切り取り</translation>
+        </message>
+        <message>
+            <source>Snipping Tool</source>
+            <translation>Snipping Tool</translation>
+        </message>
+        <message>
+            <source>Free, grabs any part of the screen</source>
+            <translation>無料、画面のどの部分でもキャプチャ</translation>
+        </message>
+        <message>
+            <source>Press Print Screen</source>
+            <translation>PrintScreen キーを押す</translation>
+        </message>
+        <message>
+            <source>A good swap for Snipping Tool</source>
+            <translation>Snipping Tool の代わりに最適</translation>
+        </message>
+        <message>
+            <source>Press Print Screen to grab the screen, a window or an area, then mark it up.</source>
+            <translation>PrintScreen キーを押して画面、ウィンドウ、または領域をキャプチャし、書き込みを加えられます。</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>書き込み</translation>
+        </message>
+        <message>
+            <source>Opens your Word files.</source>
+            <translation>Word ファイルを開きます。</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Tables</translation>
+        </message>
+        <message>
+            <source>Opens your Excel files.</source>
+            <translation>Excel ファイルを開きます。</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Slides</translation>
+        </message>
+        <message>
+            <source>Opens your PowerPoint files.</source>
+            <translation>PowerPoint ファイルを開きます。</translation>
+        </message>
+        <message>
+            <source>Mail</source>
+            <translation>メール</translation>
+        </message>
+        <message>
+            <source>Mail, calendar and people.</source>
+            <translation>メール、予定表、連絡先。</translation>
+        </message>
+        <message>
+            <source>PDF</source>
+            <translation>PDF</translation>
+        </message>
+        <message>
+            <source>Read, fill in and sign.</source>
+            <translation>閲覧、入力、署名。</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>キャプチャ</translation>
+        </message>
+        <message>
+            <source>Screenshots and recording.</source>
+            <translation>スクリーンショットと録画。</translation>
+        </message>
+        <message>
+            <source>Notes</source>
+            <translation>メモ</translation>
+        </message>
+        <message>
+            <source>Notes that stay on this PC.</source>
+            <translation>この PC だけに保存されるメモ。</translation>
+        </message>
+        <message>
+            <source>Remote</source>
+            <translation>リモート アクセス</translation>
+        </message>
+        <message>
+            <source>Remote Desktop and SSH.</source>
+            <translation>リモート デスクトップと SSH。</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>ミュージック</translation>
+        </message>
+        <message>
+            <source>Plays your own music files.</source>
+            <translation>手持ちの音楽ファイルを再生します。</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>ビデオ</translation>
+        </message>
+        <message>
+            <source>Plays your own videos.</source>
+            <translation>手持ちのビデオを再生します。</translation>
+        </message>
+        <message>
+            <source>Voice</source>
+            <translation>音声</translation>
+        </message>
+        <message>
+            <source>Record, with a transcript.</source>
+            <translation>文字起こし付きの録音。</translation>
+        </message>
+        <message>
+            <source>Backup</source>
+            <translation>バックアップ</translation>
+        </message>
+        <message>
+            <source>Encrypted backups to a drive.</source>
+            <translation>ドライブへの暗号化バックアップ。</translation>
+        </message>
+        <message>
+            <source>Archive</source>
+            <translation>Archive</translation>
+        </message>
+        <message>
+            <source>Open and make zip files.</source>
+            <translation>zip ファイルを開いて作成します。</translation>
+        </message>
+        <message>
+            <source>Calculator</source>
+            <translation>電卓</translation>
+        </message>
+        <message>
+            <source>Standard and scientific.</source>
+            <translation>標準と関数電卓。</translation>
+        </message>
+        <message>
+            <source>Terminal</source>
+            <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>The command line.</source>
+            <translation>コマンド ライン。</translation>
+        </message>
+        <message>
+            <source>Ganger</source>
+            <translation>Ganger</translation>
+        </message>
+        <message>
+            <source>AI coding agents on this PC. Beta.</source>
+            <translation>この PC で動く AI コーディング エージェント。ベータ版。</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Cooler</translation>
+        </message>
+        <message>
+            <source>The screen, pump and fans of an NZXT Kraken.</source>
+            <translation>NZXT Kraken の画面、ポンプ、ファン。</translation>
+        </message>
+    </context>
+    <context>
         <name>DiscoverPage</name>
         <message>
             <source>Discover</source>

@@ -1,0 +1,16 @@
+[Unit]
+Description=See whether the firmware now trusts this PC's driver key
+Documentation=file:///usr/libexec/prismos/driver-key
+# Only while the firmware's answer is awaited.
+ConditionPathExists=|/var/lib/prismos/graphics-driver/enrol-code
+ConditionPathExists=|/var/lib/prismos/graphics-driver/enrol-asked
+ConditionPathExists=|/var/lib/prismos/graphics-driver/enrol-result
+Before=prismos-graphics-driver-fallback.service display-manager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/prismos/driver-key settle
+TimeoutStartSec=1min
+
+[Install]
+WantedBy=multi-user.target

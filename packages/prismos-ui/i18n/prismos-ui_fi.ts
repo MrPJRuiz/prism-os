@@ -2,6 +2,100 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="fi">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>Käynnistetään suojatusti</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Anna levysalasanasi</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>Tämä salasana ei toiminut. Yritä uudelleen.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Käynnistä antamalla PIN-koodi</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>Tämä PIN-koodi ei toiminut. Yritä uudelleen.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Anna suojausavaimesi PIN-koodi</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Kosketa suojausavaintasi</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Anna lukitustilan salasana</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>Tiedostosi ovat salattuja, kunnes tämä on annettu</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock on käytössä</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>Käytä tätä väriä</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>Valitse väri</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Peruuta</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>Sävy</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>Värisävy</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>Heksadesimaalikoodi</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Punainen</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Vihreä</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Sininen</translation>
+        </message>
+    </context>
+    <context>
         <name>ComboBox</name>
         <message>
             <source>%1, %2</source>
@@ -41,6 +135,60 @@
         <message>
             <source>Scrolling strip</source>
             <translation>Vierivä nauha</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>Tämä verkko ei anna tietokoneellesi IP-osoitetta</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>Reitittimen vapaat osoitteet ovat ehkä loppuneet. Käynnistä reititin uudelleen tai yritä uudelleen.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>Mitään ei lataudu, ennen kuin osoite saadaan. Käynnistä reititin uudelleen tai yritä uudelleen.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>Yritetään uudelleen</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Yritä uudelleen</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>Onko tämä koti-, työ- vai julkinen verkko?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Koti</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Luotat täällä oleviin laitteisiin. Löydä tulostimet ja näytöt, jaa tiedostoja ja linkitä puhelimesi.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Työ</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Löydä ja käytä tulostimia ja jaettuja kansioita. Tämä tietokone ei jaa mitään omaansa, ellet ota sitä käyttöön.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Julkinen</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Kahvilat, hotellit ja kaikki muut paikat. Tämä tietokone pysyy piilossa eikä etsi muita laitteita.</translation>
         </message>
     </context>
     <context>
@@ -186,6 +334,17 @@
         <message>
             <source>Selection</source>
             <translation>Valinta</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>Tätä verkkoa käsitellään julkisena.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Muuta</translation>
         </message>
     </context>
     <context>

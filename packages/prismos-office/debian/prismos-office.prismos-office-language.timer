@@ -1,0 +1,15 @@
+[Unit]
+Description=Check for languages Write, Tables and Slides need
+Documentation=file:///usr/libexec/prismos/office-language
+ConditionKernelCommandLine=!prismos.mode=recovery
+ConditionKernelCommandLine=!prismos.snapshot
+# Not in the live session from the USB stick, where nothing is kept.
+ConditionPathExists=!/run/initramfs/live
+
+[Timer]
+# After start-up has settled, then now and again for a PC that was offline.
+OnBootSec=2min
+OnUnitInactiveSec=15min
+
+[Install]
+WantedBy=timers.target

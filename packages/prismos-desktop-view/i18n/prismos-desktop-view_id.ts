@@ -420,6 +420,38 @@
             <source>Edit widgets</source>
             <translation>Edit widget</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Buat pintasan</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Pindahkan ke sini</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Salin ke sini</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Buat pintasan di sini</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Batal</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>Urungkan folder baru</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Urungkan berkas baru</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Urungkan pintasan baru</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>
@@ -623,16 +655,25 @@
             <translation>Prism OS tidak dapat menemukan “%1”. Periksa ejaannya lalu coba lagi.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Itu bukan tempat yang dikenal Prism OS. Ketik folder atau berkas seperti ~/Documents, atau alamat web.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>membuat berkas</translation>
         </message>
         <message>
             <source>That kind of document cannot be made any more. The app for it may have been removed.</source>
             <translation>Jenis dokumen itu tidak dapat dibuat lagi. Aplikasinya mungkin sudah dihapus.</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Itu bukan tempat atau program yang dikenal Prism OS. Ketik folder atau berkas seperti ~/Documents, alamat web, atau nama aplikasi.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Pintasan</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Pintasan</translation>
         </message>
     </context>
     <context>
@@ -762,10 +803,6 @@
             <translation>Buat pintasan</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Pintasan membuka berkas, folder, atau halaman web dari sini.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Lokasi</translation>
         </message>
@@ -788,6 +825,30 @@
         <message>
             <source>Cancel</source>
             <translation>Batal</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Pintasan membuka berkas, folder, aplikasi, atau halaman web dari sini.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Telusuri…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Berkas</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Folder</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Pilih berkas</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Pilih folder</translation>
         </message>
     </context>
     <context>

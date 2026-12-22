@@ -168,6 +168,31 @@ def set_memory(domain, kib):
     run("setmem", domain, str(int(kib)), "--live", timeout=30)
 
 
+def io_bytes(domain, dev):
+    """Bytes the running virtual PC has read from and written to one of its
+    drives together since QEMU started, or None when it can't say."""
+    try:
+        out = run("domblkstat", domain, dev, timeout=10)
+    except VirshError:
+        return None
+    total = None
+    for line in out.splitlines():
+        parts = line.split()
+        if len(parts) == 3 and parts[1] in ("rd_bytes", "wr_bytes") and parts[2].isdigit():
+            total = (total or 0) + int(parts[2])
+    return total
+
+
+def screenshot(domain, path):
+    """The virtual PC's screen saved to `path`, in whichever format QEMU
+    gives (PNG or PPM). True when it was saved."""
+    try:
+        run("screenshot", domain, path, timeout=30)
+        return True
+    except VirshError:
+        return False
+
+
 def read_bytes(domain, dev):
     """Bytes the running virtual PC has read from one of its drives (its
     target name, sda say) since QEMU started, or None when it can't say."""

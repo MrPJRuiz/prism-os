@@ -6,12 +6,13 @@
      /usr/libexec/prismos, which takes only its own fixed requests:
      settings-update-policy and settings-update-schedule (Updates),
      settings-users and
-     settings-fingerprint and settings-security-keys (Accounts),
+     settings-fingerprint, settings-fingerprint-key and
+     settings-security-keys (Accounts),
      settings-locale and settings-time-source (Time and language),
      settings-protection,
      settings-firewall and settings-firewall-off (Privacy and security),
      settings-advanced (Advanced protection), settings-network (the VPN
-     kill switch), settings-brave-spelling (Typing)
+     kill switch, Wi-Fi private addresses), settings-brave-spelling (Typing)
      and settings-free-space (Storage). settings-cpu-threads and
      settings-32bit change start-up options. settings-thunderbolt lets the
      Thunderbolt driver load (Devices > Thunderbolt). settings-game-ready is the
@@ -276,6 +277,20 @@
     <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/prismos/settings-fingerprint</annotate>
   </action>
 
+  <!-- Your own password, like fprintd's question when it saves a finger:
+       the setup dialog answers both with the one it just checked. -->
+  <action id="org.prismos.settings.fingerprint-key">
+    <description>Give a fingerprint reader a new pairing key</description>
+    <message>Let Prism OS write a new pairing key into the fingerprint reader?</message>
+    <icon_name>security-high</icon_name>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_self</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/prismos/settings-fingerprint-key</annotate>
+  </action>
+
   <action id="org.prismos.settings.security-keys">
     <description>Add or remove a security key</description>
     <message>Add or remove a security key for signing in?</message>
@@ -310,6 +325,20 @@
       <allow_active>auth_admin_keep</allow_active>
     </defaults>
     <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/prismos/settings-network</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">kill-switch</annotate>
+  </action>
+
+  <action id="org.prismos.settings.network.wifi-address">
+    <description>Choose how Wi-Fi networks get a private hardware address</description>
+    <message>Change whether Wi-Fi uses a new private address every time it connects?</message>
+    <icon_name>network-wireless</icon_name>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/prismos/settings-network</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">wifi-new-address</annotate>
   </action>
 
   <!-- No password: Free up space measuring what it could give back. It

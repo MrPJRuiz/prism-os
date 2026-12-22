@@ -1,3 +1,20 @@
+prismos-recovery (0.1.23) trixie; urgency=medium
+
+  * The notice while looking at an earlier restore point is in your
+    language.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 11:00:56 +0000
+
+prismos-recovery (0.1.22) trixie; urgency=medium
+
+  * Rewind leaves installed Steam games out of the versions it keeps.
+    A game is tens of GB and Steam downloads it again, but one version
+    holding it kept the space after the game was uninstalled. Proton's
+    game saves are still kept. Versions saved before this get the same
+    treatment on the next tick.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Mon, 21 Dec 2026 11:43:53 +0000
+
 prismos-recovery (0.1.21+prism3+r1685~beta5) trixie; urgency=medium
 
   * Retain the newest two system restore points by default.

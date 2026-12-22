@@ -153,6 +153,32 @@ if [ -n "$time_format" ]; then
     fi
 fi
 
+# The display language (Settings > Language and region), kept for each
+# account: the sign-in screen speaks the chosen account's (PrismOS.UI's
+# Translations). An account without a choice has an empty entry and gets the
+# computer's. Each step has two seconds, and one that is stuck, missing or
+# fails leaves the sign-in screen as it was.
+language=$(timeout -k 1 2 setpriv --reuid="$user" --regid="$(id -g "$user")" --init-groups -- \
+    env -i HOME="$home" PATH="$PATH" kreadconfig6 --file "$home/.config/plasma-localerc" \
+    --group Translations --key LANGUAGE --default "" 2>/dev/null </dev/null | head -c 200)
+case $language in
+    *[!A-Za-z_:]*) language= ;;
+esac
+case $user in
+    *[!A-Za-z0-9_.-]*) ;;
+    *)
+        timeout -k 1 2 setpriv --reuid=sddm --regid="$(id -g sddm)" --init-groups -- \
+            env -i HOME="$greeter_home" PATH="$PATH" kwriteconfig6 --file "$greeter_home/.config/prismosrc" \
+            --group Languages --key "$user" --type=string "$language" >/dev/null 2>&1 </dev/null
+        # Who it was: prismos-language.path sees this and puts the computer
+        # itself in that language, after the sign-in and never as part of it.
+        # Written in place, once, so the watcher finds it whole.
+        timeout -k 1 2 setpriv --reuid=sddm --regid="$(id -g sddm)" --init-groups -- \
+            env -i PATH="$PATH" sh -c 'mkdir -p "$1" && printf "%s\n" "$2" > "$1/last-account"' sh \
+            "$greeter_home/.local/state/prismos" "$user" >/dev/null 2>&1 </dev/null
+        ;;
+esac
+
 # Num Lock (Settings > Keyboard): 0 on, 1 off, 2 as it was. The sign-in
 # screen's KWin sets it as it starts, so a PIN can be typed on the number
 # pad straight away.

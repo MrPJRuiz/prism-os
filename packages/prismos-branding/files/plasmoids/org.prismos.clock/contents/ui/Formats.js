@@ -23,18 +23,13 @@ function shortDate(when) {
     return names().toString(when, Qt.locale(UI.RegionFormat.time).dateFormat(Locale.ShortFormat));
 }
 
-// Qt writes UK dates as "Monday, 9 November"; the design has no comma.
-function longFormat() {
-    return Qt.locale(UI.RegionFormat.time).dateFormat(Locale.LongFormat).replace(/^dddd, d MMMM/, "dddd d MMMM");
-}
-
 function longDate(when) {
-    return names().toString(when, longFormat());
+    return names().toString(when, UI.RegionFormat.longDate);
 }
 
 // The long date without its year: "Monday 9 November", "Monday, November 9".
 function dayAndMonth(when) {
-    return names().toString(when, longFormat().replace(/[,.\s]*y+[.年]?/, "").trim());
+    return names().toString(when, UI.RegionFormat.weekdayAndDay);
 }
 
 // The day and month alone, both as two digits, in the order and with the

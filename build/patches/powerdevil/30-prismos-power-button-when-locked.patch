@@ -1,0 +1,50 @@
+Description: The power button sleeps the PC at the lock screen
+ With the power button set to ask what to do, which is the default,
+ HandleButtonEvents asked ksmserver for the logout prompt. At the lock screen
+ that prompt opens behind the locker, where it cannot be seen or answered,
+ so the button seemed dead and the prompt was waiting after sign-in. While
+ the session's screen locker is active the button now sleeps the PC, as
+ Windows does, or shuts it down when the PC cannot sleep. Every other
+ setting, and the button on an unlocked session, are unchanged.
+Author: Prism OS Developers <updates@sysvoid.com>
+Forwarded: no
+
+--- a/daemon/actions/bundled/handlebuttonevents.cpp
++++ b/daemon/actions/bundled/handlebuttonevents.cpp
+@@ -14,6 +14,8 @@
+ #include <powerdevilenums.h>
+ 
+ #include <QAction>
++#include <QDBusConnection>
++#include <QDBusMessage>
+ 
+ #include <KActionCollection>
+ #include <KIdleTime>
+@@ -159,8 +161,27 @@
+     }
+ }
+ 
++// The screen locker of this session (ksmserver's org.freedesktop.ScreenSaver).
++static bool screenLocked()
++{
++    const QDBusMessage call = QDBusMessage::createMethodCall(u"org.freedesktop.ScreenSaver"_s,
++                                                             u"/ScreenSaver"_s,
++                                                             u"org.freedesktop.ScreenSaver"_s,
++                                                             u"GetActive"_s);
++    const QDBusMessage reply = QDBusConnection::sessionBus().call(call, QDBus::Block, 1000);
++    return reply.type() == QDBusMessage::ReplyMessage && !reply.arguments().isEmpty() && reply.arguments().constFirst().toBool();
++}
++
+ void HandleButtonEvents::processAction(PowerDevil::PowerButtonAction action)
+ {
++    // The logout prompt opens behind the lock screen, where nobody can see
++    // or answer it, so the button seemed to do nothing and the prompt was
++    // waiting after sign-in. While locked it sleeps instead, as Windows does
++    // with its power button, or shuts down a PC that cannot sleep.
++    if (action == PowerDevil::PowerButtonAction::PromptLogoutDialog && screenLocked()) {
++        action = core()->suspendController()->canSuspend() ? PowerDevil::PowerButtonAction::Sleep : PowerDevil::PowerButtonAction::Shutdown;
++    }
++
+     // Basically, we simply trigger other actions :)
+     switch (action) {
+     case PowerDevil::PowerButtonAction::TurnOffScreen:

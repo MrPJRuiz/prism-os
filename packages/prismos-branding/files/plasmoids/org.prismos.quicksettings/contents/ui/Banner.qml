@@ -7,8 +7,10 @@ import PrismOS.UI as UI
 Rectangle {
     id: banner
 
+    property string title
     property string text
     property string actionText
+    property bool actionEnabled: true
     property bool warning: false
 
     signal action()
@@ -28,16 +30,32 @@ Rectangle {
         anchors.verticalCenter: parent.verticalCenter
         spacing: 8
 
-        UI.Label {
+        ColumnLayout {
             Layout.fillWidth: true
-            text: banner.text
-            size: 12
-            wrapMode: Text.WordWrap
-            elide: Text.ElideNone
+            spacing: 2
+
+            UI.Label {
+                Layout.fillWidth: true
+                visible: banner.title.length > 0
+                text: banner.title
+                size: 12
+                font.weight: UI.Style.weightSemiBold
+                wrapMode: Text.WordWrap
+                elide: Text.ElideNone
+            }
+
+            UI.Label {
+                Layout.fillWidth: true
+                text: banner.text
+                size: 12
+                wrapMode: Text.WordWrap
+                elide: Text.ElideNone
+            }
         }
 
         UI.LinkButton {
             visible: banner.actionText.length > 0
+            enabled: banner.actionEnabled
             text: banner.actionText
             size: 12
             onClicked: banner.action()

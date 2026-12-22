@@ -1,6 +1,8 @@
 /* Licence (InstallerLicence.dc), a notesqml step and the first page. It says
  * in plain words that Prism OS is GPL software with no warranty and that its
  * makers are not liable, and the person ticks the box before going on.
+ * Being first, it is also where the language can be changed, for anyone
+ * who missed the USB start-up menu.
  *
  * The tick lives in Installer.licenceAccepted, so it starts clear on every
  * run and is still ticked after Back. Continue in the footer waits for it,
@@ -24,6 +26,19 @@ WPage {
     title: qsTr("Free software, with no warranty")
     subtitle: qsTr("Prism OS is free and open source. Please read what that means before you install it.")
     gap: 18
+
+    // The name of the language in itself, so it can be found by someone who
+    // reads nothing else on the page.
+    corner: UI.Button {
+        visible: Language.available.length > 0
+        iconName: "globe"
+        dropDown: true
+        text: Language.current.name || ""
+        accessKeys: false
+        //: Read out by a screen reader for the button that changes the language; %1 is the one in use.
+        Accessible.name: qsTr("Language, %1").arg(text)
+        onClicked: languageWindow.open()
+    }
 
     function store() {
         Global.insert("prismosLicenceAccepted", Installer.licenceAccepted);
@@ -215,4 +230,5 @@ WPage {
     Item { Layout.fillHeight: true }
 
     LicenceWindow { id: licenceWindow }
+    LanguageWindow { id: languageWindow }
 }

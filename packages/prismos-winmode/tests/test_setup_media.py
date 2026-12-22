@@ -393,7 +393,16 @@ class SlowStart(unittest.TestCase):
         self.answer_at = None
         setup.qga.ping = lambda d, t: self.answer_at is not None and self.clock[0] >= self.answer_at
         setup.slow_disk = lambda path: False
-        setup.log_file = lambda text: None
+        self.logged = []
+        setup.log_file = self.logged.append
+        self.shots = []
+        self.saved_more = (setup.virsh.screenshot, setup.virsh.io_bytes, setup._virtio_mirror, setup.VIRTIO,
+                           setup.CACHE, setup.config.STATE_DIR)
+        setup.virsh.screenshot = lambda d, path: self.shots.append(path)
+        setup.virsh.io_bytes = lambda d, dev: None
+        setup._virtio_mirror = lambda: None
+        setup.CACHE = setup.config.STATE_DIR = self.tmp
+        setup.VIRTIO = os.path.join(self.tmp, "virtio-win.iso")
         self.s = setup.Setup(Svc())
         self.s.prepare_start = lambda domain: "running"
         self.s.press_to_boot = lambda domain: None
@@ -401,6 +410,8 @@ class SlowStart(unittest.TestCase):
     def tearDown(self):
         (setup.DISK, setup.virsh.state, setup.virsh.run, setup.virsh.read_bytes, setup.qga.ping,
          setup.time.time, setup.time.sleep, setup.slow_disk, setup.log_file) = self.saved
+        (setup.virsh.screenshot, setup.virsh.io_bytes, setup._virtio_mirror, setup.VIRTIO, setup.CACHE,
+         setup.config.STATE_DIR) = self.saved_more
         shutil.rmtree(self.tmp, ignore_errors=True)
 
     def test_a_missed_key_is_pressed_again(self):
@@ -427,6 +438,100 @@ class SlowStart(unittest.TestCase):
         with self.assertRaises(setup.Problem):
             self.s.step_install()
         self.assertGreater(self.resets[0] - 1_000_000, 3 * setup.BOOT_WAIT)
+
+    def loads(self):
+        """Each start reads the installer's 645 MB and then nothing."""
+        self.read = 645 * 1000 ** 2
+        run = setup.virsh.run
+
+        def reset(*a, **kw):
+            run(*a, **kw)
+            if a[0] == "reset":
+                self.read += 645 * 1000 ** 2
+        setup.virsh.run = reset
+
+    def test_one_that_loads_and_stops_twice_says_so(self):
+        # Issue 426: hours at 25%, with the same stop every fifteen minutes.
+        self.loads()
+        with self.assertRaises(setup.Problem) as e:
+            self.s.step_install()
+        self.assertEqual(e.exception.text, setup.SETUP_STUCK)
+        self.assertFalse(e.exception.retry)
+        self.assertEqual(len(self.resets), 1)
+        self.assertEqual(len(self.shots), 2)
+        # Try again begins from the installer, not from the stuck Windows.
+        self.assertIsNone(self.s.rec.get("install_started"))
+
+    def test_an_own_file_that_stops_suggests_the_download(self):
+        self.loads()
+        self.s.save(iso={"path": "/x.iso"})
+        with self.assertRaises(setup.Problem) as e:
+            self.s.step_install()
+        self.assertEqual(e.exception.text, setup.SETUP_STUCK_OWN)
+
+    def test_a_key_missed_after_a_restart_isnt_taken_for_loading(self):
+        self.read = 645 * 1000 ** 2
+        with self.assertRaises(setup.Problem) as e:
+            self.s.step_install()
+        self.assertIn("didn't start", e.exception.text)
+        self.assertLess(self.resets[1] - self.resets[0], setup.BOOT_WAIT + 60)
+
+    def test_a_restored_windows_that_had_loaded_isnt_called_a_missed_key(self):
+        self.s.save(install_started=1_000_000, booted_at=1_000_000, boot_tries=1, setup_loaded=True)
+        self.read = 1000 ** 2
+        with self.assertRaises(setup.Problem):
+            self.s.step_install()
+        self.assertGreater(self.resets[0] - 1_000_000, 3 * setup.BOOT_WAIT)
+
+    def test_a_different_drivers_disc_is_fetched_again_once(self):
+        self.loads()
+        with open(setup.VIRTIO, "wb") as f:
+            f.write(b"half a disc")
+        setup._virtio_mirror = lambda: {"url": "", "sha256": "0" * 64}
+        with self.assertRaises(setup.Redo):
+            self.s.step_install()
+        self.assertFalse(os.path.exists(setup.VIRTIO))
+        with open(setup.VIRTIO, "wb") as f:
+            f.write(b"half a disc")
+        with self.assertRaises(setup.Problem):
+            self.s.step_install()
+
+    def test_a_slow_pc_still_busy_at_the_limit_gets_longer(self):
+        with open(setup.DISK, "wb") as f:
+            f.truncate(0)
+        setup.disk_used, saved = (lambda path: 5 * 1000 ** 3), setup.disk_used
+        clock, setup.time.monotonic = setup.time.monotonic, lambda: self.clock[0]
+        try:
+            setup.virsh.io_bytes = lambda d, dev: int((self.clock[0] - 999_000) * 1000 ** 2)
+            self.answer_at = 1_000_000 + setup.INSTALL_LIMIT + 3600
+            self.s.step_install()
+            self.assertTrue(self.s.done("install"))
+            self.s = setup.Setup(Svc())
+            self.s.prepare_start = lambda domain: "running"
+            self.answer_at = None
+            began = self.clock[0]
+            with self.assertRaises(setup.Problem):
+                self.s.step_install()
+            self.assertGreater(self.clock[0] - began, setup.INSTALL_BUSY_LIMIT)
+        finally:
+            setup.disk_used, setup.time.monotonic = saved, clock
+
+
+class OldProcessors(unittest.TestCase):
+    def setUp(self):
+        self.saved = setup._read
+
+    def tearDown(self):
+        setup._read = self.saved
+
+    def test_current_windows_needs_sse42_and_popcnt(self):
+        # D416's iMac: a Core 2 Duo, where Windows Setup loaded three times
+        # in half a minute and never got further.
+        core2 = "flags\t\t: fpu vme sse sse2 ssse3 cx16 sse4_1 lahf_lm\n"
+        for text, build, runs in ((core2, 26300, False), (core2, 22631, True), ("", 26300, True),
+                                  (core2.replace("sse4_1", "sse4_1 sse4_2 popcnt"), 26300, True)):
+            setup._read = lambda path, t=text: t
+            self.assertEqual(setup.cpu_runs(build), runs)
 
 
 class SetupLog(unittest.TestCase):

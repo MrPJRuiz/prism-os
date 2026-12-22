@@ -1,3 +1,191 @@
+prismos-settings (0.1.300) trixie; urgency=medium
+
+  * The computer's own language follows the one chosen in Settings, for the
+    sign-in screen, services and start-up. An administrator's choice counts,
+    or that of the only account.
+  * Spelling dictionaries for the languages in use are fetched in the
+    background.
+  * Driver, Secure Boot, memory and free space notifications are translated.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 11:00:56 +0000
+
+prismos-settings (0.1.299) trixie; urgency=medium
+
+  * Networks can be Work as well as Home and Public. Work finds and uses
+    printers, shared folders and other devices, but shares nothing of this
+    PC's own until you turn it on for work. The switches on the Firewall
+    page are kept apart for home and work. Networks already set stay as
+    they are.
+  * Apps can find routers, TVs and media servers over UPnP on Home and
+    Work networks. The firewall turned away their answers.
+  * Printers and screens found on a network no longer vanish after a few
+    minutes on routers and switches that check who is still listening. The
+    firewall turned the check away.
+  * IPv6 addresses arrive from routers that answer from an unusual port.
+  * A USB Wi-Fi stick or a dock's network socket is no longer taken for a
+    phone's cable, which let linked devices in on networks not marked Home.
+  * The Network and Printers pages say when a network is treated as public.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 13:00:00 +0000
+
+prismos-settings (0.1.298) trixie; urgency=medium
+
+  * prismos-network notices when Wi-Fi or a cable is connected but no address
+    arrives, or the router refuses one, and Network and internet says so
+    with Try again.
+  * Shutting down while a driver is being installed in the background lets it
+    finish, instead of leaving updates blocked.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 13:00:00 +0000
+
+prismos-settings (0.1.296) trixie; urgency=medium
+
+  * After a restart that did not get Secure Boot's driver key approved,
+    Settings and the notice at sign-in say what happened (the blue screen
+    timed out or was closed, never appeared, or the firmware would not take
+    the request) instead of the same request again. The steps come with a
+    picture, and after a second miss with what else can be done.
+  * The code for the blue screen is letters that are in the same place on
+    every keyboard. Digits need Shift on French, Belgian, Czech and other
+    keyboards, and Num Lock on the number pad.
+  * The key asked for is the one that signed the driver, for NVIDIA's, Wi-Fi,
+    Xbox Wireless Adapter and FaceTime camera drivers alike, and they share
+    one code: a second driver used to show a code the firmware never got.
+  * A request the firmware refuses is noticed. Installing NVIDIA's driver
+    used to stop halfway there, blaming the internet connection.
+  * A key that was approved is no longer asked for when NVIDIA's driver
+    fails to start for another reason.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 10:40:13 +0000
+
+prismos-settings (0.1.295) trixie; urgency=medium
+
+  * Setting up a finger on a reader whose driver writes its own pairing key
+    into it (Goodix 27c6:5395) first says so, with Cancel or Continue. The
+    driver writes nothing until then. Readers it applies to are listed in
+    fingerprint-key-readers. Both sentences are in every language.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 12:45:00 +0000
+
+prismos-settings (0.1.294) trixie; urgency=medium
+
+  * Settings, Windows apps, Windows mode has a new switch, "Border round
+    Windows apps", with a choice of colour. It is off until turned on
+    (D422).
+  * Settings > Personalisation > Background can keep one wallpaper for light
+    mode and another for dark mode, changing with the theme and with the
+    automatic theme. Off until chosen (discussion #410).
+  * Settings > Printers and scanners says which folder a PDF printer
+    (cups-pdf) saves to, read from its configuration, with a button that
+    opens it (discussion #417).
+  * Wi-Fi gives its IP address back to the network when it disconnects, so
+    using a new private address every time no longer leaves a router
+    without any to lend (#386).
+  * The firewall counts what it drops, for Report a problem.
+  * The driver check also reads the log of the last ordinary start-up when
+    the PC is in safe graphics, so an AMD graphics card that failed there
+    gets its IOMMU fix. It only looked at the running start-up before, where
+    safe graphics keeps the driver off (#353).
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 13:00:00 +0000
+
+prismos-settings (0.1.293) trixie; urgency=medium
+
+  * Wi-Fi with Broadcom's own driver (wl) connects again on chips that
+    refuse a private hardware address, such as the BCM4322 in 2009 iMacs
+    (D415). The chip keeps its own address, networks already saved with a
+    private one are put right, and Advanced network settings shows Private
+    hardware address off for them.
+  * The colour picker comes from the shared controls. Free up space also
+    finds the colours Terminal leaves behind once it is uninstalled.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 12:00:00 +0000
+
+prismos-settings (0.1.292) trixie; urgency=medium
+
+  * Settings > Gaming > Steam and games has a new switch, "Shut down
+    Windows mode when a game starts". It is on by default and only ever
+    shuts Windows mode down when no Windows apps are open.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Mon, 21 Dec 2026 13:13:31 +0000
+
+prismos-settings (0.1.291) trixie; urgency=medium
+
+  * Settings lets go of the fingerprint reader as soon as a finger is set
+    up, so the lock screen takes the new finger straight away instead of
+    turning it down while the setup dialog is still open (#361).
+
+ -- Prism OS Developers <updates@sysvoid.com>  Mon, 21 Dec 2026 10:42:59 +0000
+
+prismos-settings (0.1.290) trixie; urgency=medium
+
+  * Settings, Accessibility lists pointer themes installed the Linux way,
+    in ~/.icons, ~/.local/share/icons or for the whole PC, under Installed
+    pointers, so a theme such as Bibata can be chosen there. Before, only
+    the four colours and Your own were offered, and KDE's pointer page
+    opens this one, so an installed theme could not be picked anywhere.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Mon, 21 Dec 2026 12:00:00 +0000
+
+prismos-settings (0.1.289) trixie; urgency=medium
+
+  * Advanced network settings can give Wi-Fi a new private address every
+    time it connects again, for every network, for anyone who prefers that
+    over one address per home network. Off by default, since some home
+    routers run out of addresses with it on.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Sun, 20 Dec 2026 21:13:15 +0000
+
+prismos-settings (0.1.288) trixie; urgency=medium
+
+  * The NVIDIA driver page's Secure Boot steps, the note about Debian's
+    build of the driver and the updates that were kept back are translated
+    in every language.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Sun, 20 Dec 2026 18:41:32 +0000
+
+prismos-settings (0.1.287) trixie; urgency=medium
+
+  * The safe graphics line and its explanation in Devices are translated in
+    every language (#353).
+
+ -- Prism OS Developers <updates@sysvoid.com>  Sun, 20 Dec 2026 18:32:35 +0000
+
+prismos-settings (0.1.286) trixie; urgency=medium
+
+  * Starting with safe graphics no longer counts as a broken graphics card:
+    Devices says the card is off in safe graphics instead of asking for a
+    report, and the driver check no longer changes the IOMMU setting or
+    says the card isn't working because of it (#353).
+
+ -- Prism OS Developers <updates@sysvoid.com>  Sun, 20 Dec 2026 18:28:20 +0000
+
+prismos-settings (0.1.285) trixie; urgency=medium
+
+  * The Mac graphics line and its explanation in Devices are translated in
+    every language (#390).
+
+ -- Prism OS Developers <updates@sysvoid.com>  Sun, 20 Dec 2026 18:14:42 +0000
+
+prismos-settings (0.1.284) trixie; urgency=medium
+
+  * The speakers, headphones and microphone work on the 2011 Mac mini with
+    AMD graphics, and Devices no longer says its Intel graphics need a
+    driver: the Intel graphics have no screens to drive on that Mac and
+    are shown as not used.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Sun, 20 Dec 2026 18:08:49 +0000
+
+prismos-settings (0.1.283) trixie; urgency=medium
+
+  * Wi-Fi at home keeps working after waking from sleep or reconnecting.
+    Networks with a password of their own now keep one private hardware
+    address each, rather than a new one every time, which some home routers
+    ran out of addresses for: Wi-Fi showed connected but nothing loaded
+    (#386). Open and company networks still get a new address every time.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Sun, 20 Dec 2026 16:50:20 +0000
+
 prismos-settings (0.1.283+r1685~beta5) trixie; urgency=medium
 
   * Offer two restore points and use that limit by default.

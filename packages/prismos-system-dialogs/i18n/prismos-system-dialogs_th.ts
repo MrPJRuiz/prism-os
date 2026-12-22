@@ -625,6 +625,25 @@
         </message>
     </context>
     <context>
+        <name>NetworkCard</name>
+        <message>
+            <source>You're connected to %1. Your answer decides what the other devices on it can see and reach.</source>
+            <translation>คุณเชื่อมต่อกับ %1 อยู่ คำตอบของคุณจะกำหนดว่าอุปกรณ์อื่นในเครือข่ายมองเห็นและเข้าถึงอะไรได้บ้าง</translation>
+        </message>
+        <message>
+            <source>Waiting for your password</source>
+            <translation>กำลังรอรหัสผ่านของคุณ</translation>
+        </message>
+        <message>
+            <source>If you don't choose, it's treated as public. You can change this later in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>หากคุณไม่เลือก จะถือเป็นเครือข่ายสาธารณะ คุณเปลี่ยนได้ภายหลังใน การตั้งค่า &gt; ความเป็นส่วนตัวและความปลอดภัย &gt; ไฟร์วอลล์</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>ไม่ใช่ตอนนี้</translation>
+        </message>
+    </context>
+    <context>
         <name>NotRespondingCard</name>
         <message>
             <source>%1 isn't responding</source>
@@ -750,6 +769,241 @@
         </message>
     </context>
     <context>
+        <name>PolicyMessage</name>
+        <message>
+            <source>Backup needs to read Windows mode's disk to back it up.</source>
+            <translation>การสำรองข้อมูลต้องอ่านดิสก์ของโหมด Windows เพื่อสำรองข้อมูล</translation>
+        </message>
+        <message>
+            <source>Backup needs permission to make its folder on this drive.</source>
+            <translation>การสำรองข้อมูลต้องได้รับสิทธิ์เพื่อสร้างโฟลเดอร์บนไดรฟ์นี้</translation>
+        </message>
+        <message>
+            <source>Turn off the camera or microphone for every app?</source>
+            <translation>ปิดกล้องหรือไมโครโฟนสำหรับทุกแอปไหม</translation>
+        </message>
+        <message>
+            <source>Stop the app using the camera?</source>
+            <translation>หยุดแอปที่ใช้กล้องอยู่ไหม</translation>
+        </message>
+        <message>
+            <source>Turn this back on for every app?</source>
+            <translation>เปิดอีกครั้งสำหรับทุกแอปไหม</translation>
+        </message>
+        <message>
+            <source>Allow the USB device Prism OS blocked? It will work until you unplug it.</source>
+            <translation>อนุญาตอุปกรณ์ USB ที่ Prism OS บล็อกไว้ไหม อุปกรณ์จะใช้งานได้จนกว่าคุณจะถอดออก</translation>
+        </message>
+        <message>
+            <source>Cooler wants to change this PC's cooler</source>
+            <translation>Cooler ต้องการเปลี่ยนการทำงานของชุดระบายความร้อนของพีซีเครื่องนี้</translation>
+        </message>
+        <message>
+            <source>Prism OS needs an administrator password to change how this computer checks for updates.</source>
+            <translation>Prism OS ต้องใช้รหัสผ่านผู้ดูแลระบบเพื่อเปลี่ยนวิธีที่คอมพิวเตอร์เครื่องนี้ตรวจหาการอัปเดต</translation>
+        </message>
+        <message>
+            <source>Connect this network drive as a folder?</source>
+            <translation>เชื่อมต่อไดรฟ์เครือข่ายนี้เป็นโฟลเดอร์ไหม</translation>
+        </message>
+        <message>
+            <source>Your phone will be able to approve administrator actions with your fingerprint.</source>
+            <translation>โทรศัพท์ของคุณจะอนุมัติการดำเนินการของผู้ดูแลระบบด้วยลายนิ้วมือดิจิทัลของคุณได้</translation>
+        </message>
+        <message>
+            <source>Your phone will no longer approve administrator actions.</source>
+            <translation>โทรศัพท์ของคุณจะอนุมัติการดำเนินการของผู้ดูแลระบบไม่ได้อีกต่อไป</translation>
+        </message>
+        <message>
+            <source>Protect this PC wants to change how the disk opens</source>
+            <translation>ปกป้องพีซีเครื่องนี้ต้องการเปลี่ยนวิธีเปิดดิสก์</translation>
+        </message>
+        <message>
+            <source>Lock this PC down</source>
+            <translation>ล็อกดาวน์พีซีเครื่องนี้</translation>
+        </message>
+        <message>
+            <source>Let Prism OS open this Windows drive at every start-up, so Steam can play the games on it?</source>
+            <translation>ให้ Prism OS เปิดไดรฟ์ Windows นี้ทุกครั้งที่เริ่มระบบ เพื่อให้ Steam เล่นเกมในไดรฟ์ได้ไหม</translation>
+        </message>
+        <message>
+            <source>Change the restore points or how Prism OS starts?</source>
+            <translation>เปลี่ยนจุดคืนค่าหรือวิธีที่ Prism OS เริ่มทำงานไหม</translation>
+        </message>
+        <message>
+            <source>Save a version of your files before putting one back?</source>
+            <translation>บันทึกเวอร์ชันของไฟล์ของคุณก่อนนำเวอร์ชันเก่ากลับมาไหม</translation>
+        </message>
+        <message>
+            <source>Change how Rewind keeps earlier versions of files on this PC?</source>
+            <translation>เปลี่ยนวิธีที่ย้อนเวลาเก็บไฟล์เวอร์ชันก่อนหน้าบนพีซีเครื่องนี้ไหม</translation>
+        </message>
+        <message>
+            <source>Report a problem needs an administrator password to add the system log to your report.</source>
+            <translation>รายงานปัญหาต้องใช้รหัสผ่านผู้ดูแลระบบเพื่อเพิ่มบันทึกของระบบลงในรายงานของคุณ</translation>
+        </message>
+        <message>
+            <source>Change how Prism OS installs updates?</source>
+            <translation>เปลี่ยนวิธีที่ Prism OS ติดตั้งการอัปเดตไหม</translation>
+        </message>
+        <message>
+            <source>Change when Prism OS updates?</source>
+            <translation>เปลี่ยนเวลาที่ Prism OS อัปเดตไหม</translation>
+        </message>
+        <message>
+            <source>Change where Prism OS sets the clock from?</source>
+            <translation>เปลี่ยนแหล่งที่ Prism OS ใช้ตั้งนาฬิกาไหม</translation>
+        </message>
+        <message>
+            <source>Change how strongly Prism OS protects this computer?</source>
+            <translation>เปลี่ยนระดับความเข้มงวดที่ Prism OS ปกป้องคอมพิวเตอร์เครื่องนี้ไหม</translation>
+        </message>
+        <message>
+            <source>Change what other computers can reach on this PC?</source>
+            <translation>เปลี่ยนสิ่งที่คอมพิวเตอร์เครื่องอื่นเข้าถึงได้บนพีซีเครื่องนี้ไหม</translation>
+        </message>
+        <message>
+            <source>Turn the firewall off? Other computers will be able to reach any app on this PC that waits for connections.</source>
+            <translation>ปิดไฟร์วอลล์ไหม คอมพิวเตอร์เครื่องอื่นจะเข้าถึงแอปใดก็ได้บนพีซีเครื่องนี้ที่รอการเชื่อมต่ออยู่</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses hyper-threading?</source>
+            <translation>เปลี่ยนการตั้งค่าว่าจะให้คอมพิวเตอร์เครื่องนี้ใช้ไฮเปอร์เธรดดิงหรือไม่</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses Thunderbolt and USB4 devices?</source>
+            <translation>เปลี่ยนการตั้งค่าว่าจะให้คอมพิวเตอร์เครื่องนี้ใช้อุปกรณ์ Thunderbolt และ USB4 หรือไม่</translation>
+        </message>
+        <message>
+            <source>Change whether this computer runs 32-bit apps such as Steam?</source>
+            <translation>เปลี่ยนการตั้งค่าว่าจะให้คอมพิวเตอร์เครื่องนี้เรียกใช้แอป 32 บิต เช่น Steam หรือไม่</translation>
+        </message>
+        <message>
+            <source>Install or remove gamescope for Steam games?</source>
+            <translation>ติดตั้งหรือนำ gamescope สำหรับเกม Steam ออกไหม</translation>
+        </message>
+        <message>
+            <source>Install or remove the performance overlay for Steam games?</source>
+            <translation>ติดตั้งหรือนำโอเวอร์เลย์ประสิทธิภาพสำหรับเกม Steam ออกไหม</translation>
+        </message>
+        <message>
+            <source>Change which driver your NVIDIA graphics card uses?</source>
+            <translation>เปลี่ยนไดรเวอร์ที่การ์ดจอ NVIDIA ของคุณใช้ไหม</translation>
+        </message>
+        <message>
+            <source>Sign the drivers built on this PC so the firmware can trust them?</source>
+            <translation>ลงนามไดรเวอร์ที่สร้างบนพีซีเครื่องนี้เพื่อให้เฟิร์มแวร์เชื่อถือได้ไหม</translation>
+        </message>
+        <message>
+            <source>Turn on Steam and 32-bit apps or anti-cheat support for games?</source>
+            <translation>เปิด Steam และแอป 32 บิต หรือการรองรับระบบป้องกันการโกงสำหรับเกมไหม</translation>
+        </message>
+        <message>
+            <source>Install Steam from Valve and turn on the 32-bit apps it needs?</source>
+            <translation>ติดตั้ง Steam จาก Valve และเปิดแอป 32 บิตที่จำเป็นไหม</translation>
+        </message>
+        <message>
+            <source>Download and install Broadcom's driver for your Wi-Fi?</source>
+            <translation>ดาวน์โหลดและติดตั้งไดรเวอร์ของ Broadcom สำหรับ Wi-Fi ของคุณไหม</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for your Xbox Wireless Adapter?</source>
+            <translation>ดาวน์โหลดและติดตั้งไดรเวอร์สำหรับ Xbox Wireless Adapter ของคุณไหม</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for this Mac's FaceTime HD camera?</source>
+            <translation>ดาวน์โหลดและติดตั้งไดรเวอร์สำหรับกล้อง FaceTime HD ของ Mac เครื่องนี้ไหม</translation>
+        </message>
+        <message>
+            <source>Download and install the typing method for this keyboard?</source>
+            <translation>ดาวน์โหลดและติดตั้งวิธีป้อนข้อมูลสำหรับคีย์บอร์ดนี้ไหม</translation>
+        </message>
+        <message>
+            <source>Download and install this printer's driver?</source>
+            <translation>ดาวน์โหลดและติดตั้งไดรเวอร์ของเครื่องพิมพ์นี้ไหม</translation>
+        </message>
+        <message>
+            <source>Change where a fingerprint can be used instead of the password?</source>
+            <translation>เปลี่ยนตำแหน่งที่ใช้ลายนิ้วมือดิจิทัลแทนรหัสผ่านได้ไหม</translation>
+        </message>
+        <message>
+            <source>Let Prism OS write a new pairing key into the fingerprint reader?</source>
+            <translation>ให้ Prism OS เขียนคีย์การจับคู่ใหม่ลงในเครื่องอ่านลายนิ้วมือดิจิทัลไหม</translation>
+        </message>
+        <message>
+            <source>Add or remove a security key for signing in?</source>
+            <translation>เพิ่มหรือนำคีย์ความปลอดภัยสำหรับการลงชื่อเข้าใช้ออกไหม</translation>
+        </message>
+        <message>
+            <source>Change Prism OS's advanced protection?</source>
+            <translation>เปลี่ยนการป้องกันขั้นสูงของ Prism OS ไหม</translation>
+        </message>
+        <message>
+            <source>Change whether Prism OS blocks the internet when a VPN drops?</source>
+            <translation>เปลี่ยนการตั้งค่าว่าจะให้ Prism OS บล็อกอินเทอร์เน็ตเมื่อ VPN หลุดหรือไม่</translation>
+        </message>
+        <message>
+            <source>Change whether Wi-Fi uses a new private address every time it connects?</source>
+            <translation>เปลี่ยนการตั้งค่าว่าจะให้ Wi-Fi ใช้ที่อยู่ส่วนตัวใหม่ทุกครั้งที่เชื่อมต่อหรือไม่</translation>
+        </message>
+        <message>
+            <source>Measure what Prism OS can clear to free up space?</source>
+            <translation>วัดสิ่งที่ Prism OS ล้างได้เพื่อเพิ่มพื้นที่ว่างไหม</translation>
+        </message>
+        <message>
+            <source>Free up space by removing what Prism OS no longer needs?</source>
+            <translation>เพิ่มพื้นที่ว่างโดยลบสิ่งที่ Prism OS ไม่ต้องใช้แล้วไหม</translation>
+        </message>
+        <message>
+            <source>Let Prism OS free up space by itself when the disk is nearly full?</source>
+            <translation>ให้ Prism OS เพิ่มพื้นที่ว่างเองเมื่อดิสก์ใกล้เต็มไหม</translation>
+        </message>
+        <message>
+            <source>Free up space now that the disk is nearly full?</source>
+            <translation>ดิสก์ใกล้เต็มแล้ว เพิ่มพื้นที่ว่างตอนนี้ไหม</translation>
+        </message>
+        <message>
+            <source>Change the languages Brave checks spelling in?</source>
+            <translation>เปลี่ยนภาษาที่ Brave ใช้ตรวจตัวสะกดไหม</translation>
+        </message>
+        <message>
+            <source>Change who can use this computer?</source>
+            <translation>เปลี่ยนผู้ที่ใช้คอมพิวเตอร์เครื่องนี้ได้ไหม</translation>
+        </message>
+        <message>
+            <source>Set up a new language on this computer?</source>
+            <translation>ตั้งค่าภาษาใหม่บนคอมพิวเตอร์เครื่องนี้ไหม</translation>
+        </message>
+        <message>
+            <source>Setup wants to create the first account on this computer.</source>
+            <translation>โปรแกรมติดตั้งต้องการสร้างบัญชีแรกบนคอมพิวเตอร์เครื่องนี้</translation>
+        </message>
+        <message>
+            <source>Setup wants to finish and sign in to the new account.</source>
+            <translation>โปรแกรมติดตั้งต้องการดำเนินการให้เสร็จสิ้นและลงชื่อเข้าใช้บัญชีใหม่</translation>
+        </message>
+        <message>
+            <source>Look for other systems on this PC?</source>
+            <translation>ค้นหาระบบอื่นบนพีซีเครื่องนี้ไหม</translation>
+        </message>
+        <message>
+            <source>Change what this PC starts?</source>
+            <translation>เปลี่ยนสิ่งที่พีซีเครื่องนี้เริ่มทำงานไหม</translation>
+        </message>
+        <message>
+            <source>Opening Windows apps from here needs the administrator password.</source>
+            <translation>การเปิดแอป Windows จากที่นี่ต้องใช้รหัสผ่านผู้ดูแลระบบ</translation>
+        </message>
+        <message>
+            <source>Let Windows use this USB device? It goes to Windows whenever Windows mode is running.</source>
+            <translation>ให้ Windows ใช้อุปกรณ์ USB นี้ไหม อุปกรณ์จะไปที่ Windows ทุกครั้งที่โหมด Windows ทำงานอยู่</translation>
+        </message>
+        <message>
+            <source>Remove Windows mode? Windows and the programs in it are deleted.</source>
+            <translation>นำโหมด Windows ออกไหม Windows และโปรแกรมในนั้นจะถูกลบ</translation>
+        </message>
+    </context>
+    <context>
         <name>Prompts</name>
         <message>
             <source>Tonight at %1</source>
@@ -858,6 +1112,10 @@
         <message>
             <source>Not now</source>
             <translation>ไม่ใช่ตอนนี้</translation>
+        </message>
+        <message>
+            <source>Your choice couldn't be saved. Try again in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>บันทึกตัวเลือกของคุณไม่ได้ ลองอีกครั้งใน การตั้งค่า &gt; ความเป็นส่วนตัวและความปลอดภัย &gt; ไฟร์วอลล์</translation>
         </message>
     </context>
     <context>

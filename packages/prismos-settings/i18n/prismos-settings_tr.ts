@@ -595,6 +595,18 @@
             <source>Shaking the mouse makes the pointer bigger for a moment</source>
             <translation>Fareyi sallamak işaretçiyi bir an için büyütür</translation>
         </message>
+        <message>
+            <source>Installed pointers</source>
+            <translation>Yüklü işaretçiler</translation>
+        </message>
+        <message>
+            <source>Other pointer sets on this PC</source>
+            <translation>Bu bilgisayardaki diğer işaretçi kümeleri</translation>
+        </message>
+        <message>
+            <source>Choose a pointer set</source>
+            <translation>İşaretçi kümesi seçin</translation>
+        </message>
     </context>
     <context>
         <name>AccountsPage</name>
@@ -3115,6 +3127,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>Resimler (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>Açık mod</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>Koyu mod</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>Koyu modda farklı bir duvar kağıdı kullan</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>Duvar kağıdınız otomatik değişirken bekler</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>Tema açıktan koyuya ve geri geçtiğinde duvar kağıdınız değişir</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Açık</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Kapalı</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -3464,57 +3504,6 @@
         <message>
             <source>That is not a date and time Prism OS can set.</source>
             <translation>Bu, Prism OS'un ayarlayabileceği bir tarih ve saat değil.</translation>
-        </message>
-    </context>
-    <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>Bu rengi kullan</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>Renk seçin</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>İptal</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>Gölge</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>Renk tonu</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>Onaltılık kod</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>Kırmızı</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>Yeşil</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>Mavi</translation>
         </message>
     </context>
     <context>
@@ -4520,6 +4509,22 @@
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
             <translation>Bluetooth ve cihazlar &gt; Thunderbolt bölümündeki Thunderbolt ve USB4 anahtarını kullanın.</translation>
         </message>
+        <message>
+            <source>Not used on this Mac</source>
+            <translation>Bu Mac'te kullanılmıyor</translation>
+        </message>
+        <message>
+            <source>This Mac's screens are all connected to its other graphics card, so the Intel graphics has nothing to do and Linux leaves it off.</source>
+            <translation>Bu Mac'in tüm ekranları diğer ekran kartına bağlı, bu yüzden Intel grafiğin yapacağı bir iş yok ve Linux onu kapalı bırakıyor.</translation>
+        </message>
+        <message>
+            <source>Off in safe graphics</source>
+            <translation>Güvenli grafik modunda kapalı</translation>
+        </message>
+        <message>
+            <source>Prism OS was started with safe graphics, which leaves graphics drivers off and draws the screen with a basic stand-in. Restart and start Prism OS normally to use this card's driver.</source>
+            <translation>Prism OS güvenli grafik moduyla başlatıldı. Bu mod grafik sürücülerini kapalı bırakır ve ekranı basit bir yedekle çizer. Bu kartın sürücüsünü kullanmak için yeniden başlatın ve Prism OS'u normal şekilde başlatın.</translation>
+        </message>
     </context>
     <context>
         <name>DevicesPage</name>
@@ -4907,6 +4912,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>Anahtar onaylanmadı.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>Üretici yazılımından anahtara güvenmesi istenemedi. Yeniden başlattıktan sonra tekrar deneyin.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>Son yeniden başlatmada mavi ekran görünmedi, bu yüzden sürücü hâlâ kapalı. Bir kez daha yeniden başlatın ve ekranı en baştan izleyin.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>Son yeniden başlatmada mavi ekranın süresi doldu, ekran kapatıldı veya doğru kod girilmedi, bu yüzden sürücü hâlâ kapalı. Bir sonraki yeniden başlatmada tekrar gelir.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>Bir sonraki yeniden başlatmada bir adım daha</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Prism OS starts.</source>
+            <translation>Güvenli Önyükleme açık, bu yüzden bu bilgisayarın sürücüyü imzalayan anahtara güvenmesi gerekir. Onu bir kez, Prism OS başlamadan önce mavi bir ekranda onaylarsınız.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>Mavi ekranda ne yapılmalı</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>Mavi ekran açıldığında %1. 10 saniye bekler, sonra sizsiz devam eder.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>herhangi bir tuşa basın</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>%1, ardından %2, ardından %3 seçeneğini seçin.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>Kodunuzu (%1) yazın ve Enter tuşuna basın. Yazarken hiçbir şey görünmez.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Prism OS then starts as usual.</source>
+            <translation>%1 seçeneğini seçin. Ardından Prism OS her zamanki gibi başlar.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>Ok tuşlarını ve Enter tuşunu kullanın. Fare orada çalışmaz. Önce bu sayfanın fotoğrafını çekin.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>%1 vurgulanmışken Enter'a basmayın, çünkü bu adımı atlar. Kodu boşluk olmadan, küçük harflerle ve Caps Lock kapalıyken yazın.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>Başarısız olmaya devam ederse sürücüden vazgeçebilir veya bilgisayarınızın üretici yazılımı ayarlarından Güvenli Önyükleme'yi kapatabilirsiniz. Sürücü o zaman anahtar olmadan çalışır, ancak bilgisayarınız başlatıldığı yazılımı artık denetlemez.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5017,18 +5085,6 @@
         <message>
             <source>Try again</source>
             <translation>Yeniden dene</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Bir sonraki yeniden başlatmada bir adım daha</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Güvenli Önyükleme açık, bu yüzden Mac'inizin kamera sürücüsünü imzalayan anahtara güvenmesi gerekir. Yeniden başlatıldığında Prism OS'tan önce mavi bir ekran görünür. Devam etmek için bir tuşa basın, sonra Enroll MOK, Continue ve Yes'i seçin, bu kodu yazın ve Enter'a basın, sonra Reboot'u seçin.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Yazarken ekranda hiçbir şey görünmez. Mavi ekran geçip giderse, anahtar kaydedilene kadar kamera kapalı kalır. Yeni bir kod için sürücüyü kaldırıp buradan yeniden edinin.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -5317,6 +5373,14 @@
         <message>
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>Birkaç kez daha kaydırın, her seferinde ortanın biraz soluna veya sağına, böylece nasıl kaydırırsanız kaydırın çalışır.</translation>
+        </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>Bu okuyucunun yeni bir eşleştirme anahtarına ihtiyacı var</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>Parmak ayarlandığında parmak izi okuyucunuza yeni bir eşleştirme anahtarı yazılır. Bu bilgisayarda Windows Hello'yu da kullanıyorsanız PIN'inizi bir kez isteyebilir.</translation>
         </message>
     </context>
     <context>
@@ -5635,10 +5699,6 @@
             <translation>Genel bir ağdayken kapalı</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Bu ağ için Özel'i seçene kadar kapalı</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>yönlendiriciniz</translation>
         </message>
@@ -5775,28 +5835,12 @@
             <translation>Bağlı değil</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Bir ağa katıldığınızda her biri için Özel veya Genel'i seçin.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Genel bir ağ. Ayrılana kadar aşağıdakilerin hepsi kapalıdır.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>Bu güvendiğiniz bir ağ mı? Aşağıda açtıklarınıza izin vermek için Özel'i, hepsini dışarıda tutmak için Genel'i seçin.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Güvendiğiniz bir ağ. Genel bir ağda, ayrılana kadar aşağıdakilerin hepsi kapalıdır.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Özel</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Genel</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5877,6 +5921,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Nelerin engellendiğini gör</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Bu ağ için Ev veya İş'i seçene kadar kapalı</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Bir ağa her katıldığınızda onun için Ev, İş veya Genel'i seçin.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Henüz kimse seçmedi, bu yüzden genel ağ olarak değerlendiriliyor.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Henüz kimse seçmedi. O zamana kadar yalnızca ağ bulma çalışır.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Bir iş ağı. Aşağıdaki anahtarlar yalnızca iş ağları içindir, ev ağlarının kendi anahtarları vardır.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Bağlantılı cihazlar</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Bağlantılı telefonlarınızın ve bilgisayarlarınızın iş ağlarında bu bilgisayara ulaşmasına izin verin.</translation>
         </message>
     </context>
     <context>
@@ -7198,10 +7270,6 @@
             <translation>Açık sürücüye geri dön</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Bir sonraki yeniden başlatmada bir adım daha</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Bitirmek için yeniden başlat</translation>
         </message>
@@ -7314,20 +7382,16 @@
             <translation>NVIDIA'nın sürücüleri, doğrudan NVIDIA'dan. Aşağıdan sürümü seçin: yalnızca bu kartı destekleyenler listelenir. Bu sürümün güncellemeleri Prism OS'un güncellemeleriyle gelir.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Prism OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Prism OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
-            <translation type="unfinished" />
+            <translation>NVIDIA'nın kendi sürümü bu bilgisayara kurulamadı, bu yüzden onun yerine bu sunuluyor. Oyunlarda ve 3B işlerde açık sürücüden daha hızlı. Debian'ın sunduğu 550 sürümü. NVIDIA'nın kendi sürümünden daha hatalı, özellikle VSync ile: VSync kapalıyken oyunlarda titreme ve görüntü yırtılması olabilir, Xwayland üzerinden çalışan oyunlar, örneğin Minecraft Java Edition, tam ekranda çökebilir. Oyunun ayarlarında VSync'i açmak sorunların çoğunu önler.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
-            <translation type="unfinished" />
+            <translation>%1 Bunun yerine denemek için NVIDIA sürücüsünün Debian sürümü aşağıda.</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>Ekran çalışmaya devam etsin diye Prism OS açık sürücüyle başladı. Yukarıdan başka bir sürüm seçin veya açık sürücüye geri dönün. Neler olduğu /var/log/prismos/graphics-driver.log dosyasında.</translation>
         </message>
     </context>
     <context>
@@ -9055,7 +9119,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>%1 Özel olarak ayarlandı</translation>
+            <translation>%1 Ev olarak ayarlandı</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9260,6 +9324,22 @@
         <message>
             <source>Technical detail</source>
             <translation>Teknik ayrıntı</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Bağlantılı cihazlar</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 İş olarak ayarlandı</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>%1 iş ağları için açıldı</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>%1 iş ağları için kapatıldı</translation>
         </message>
     </context>
     <context>
@@ -11671,6 +11751,14 @@
             <source>For example 192.168.1.1</source>
             <translation>Örneğin 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>Her bağlandığımda yeni bir özel adres kullan</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>Tüm Wi-Fi ağları için. Bu açıkken bazı ev modemlerinin adresleri tükenir.</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11777,6 +11865,10 @@
         <message>
             <source>VPN, proxy, IP addresses and saved networks</source>
             <translation>VPN, proxy, IP adresleri ve kayıtlı ağlar</translation>
+        </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Bağlı, internet yok</translation>
         </message>
     </context>
     <context>
@@ -11912,6 +12004,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>Kullanmak istediğinizde anahtarıyla açın.</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>Özel adres seçimi değiştirilmedi</translation>
         </message>
     </context>
     <context>
@@ -15119,6 +15215,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>Yazıcıyı bekleyen belgeler iptal edilir. İstediğiniz zaman yazıcıyı yeniden ekleyebilirsiniz.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>%1 konumuna kaydeder</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>PDF'lerinizin kaydedildiği yer</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>Klasörü aç</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>Klasör henüz yok</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>Bu yazıcıya ilk kez yazdırdığınızda oluşturulur.</translation>
         </message>
     </context>
     <context>
@@ -18372,6 +18488,241 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>Sürücüler yüklendi</translation>
+        </message>
+        <message>
+            <source>Prism OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>Prism OS bu bilgisayardaki donanımlar için sürücüler yükledi. Kullanmaya başlamak için yeniden başlatın.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>Sesin gelmesi için yeniden başlatın</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Prism OS switched it to another one, which works after a restart.</source>
+            <translation>Bu bilgisayarın ses yongası her zamanki sürücüsüyle başlamadı. Prism OS başka bir sürücüye geçti, yeniden başlattıktan sonra çalışacak.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>Grafikleri düzeltmek için yeniden başlatın</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Prism OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>Grafik kartınız düzgün başlamadı, bu yüzden ekranı işlemci çiziyor ve videolar ile web siteleri yavaş çalışacak. Prism OS, bu bilgisayarla uyuşmayan bir ayarı değiştirdi. Kartı kullanmak için yeniden başlatın.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>Grafik kartınız çalışmıyor</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Prism OS bu bilgisayarın grafik kartını başlatamadı, bu yüzden ekranı işlemci çiziyor. Videolar, oyunlar ve bazı web siteleri olması gerekenden yavaş çalışacak.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>NVIDIA'nın sürücüsünü al</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>NVIDIA grafik kartınız temel sürücüyü kullanıyor. NVIDIA'nın sürücüsü daha hızlıdır ve daha fazla uygulama ve oyunla çalışır.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>NVIDIA'nın kendi sürücüsüne geç</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>Debian'ın NVIDIA sürücüsü bu bilgisayarda çalışmaya devam ediyor ancak NVIDIA'nın kendi sürümü daha yeni ve özellikle VSync ile oyunlarda daha az hatalı. Size uygun olduğunda Ayarlar'dan geçiş yapın.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>Wi-Fi için sürücü gerekiyor</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>Bu bilgisayarın Broadcom Wi-Fi donanımı için Broadcom'un sürücüsü gerekiyor. Kabloyla veya telefonunuzun internetini paylaşarak bağlanın, ardından Ayarlar'da kurun.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Xbox Wireless Adapter için sürücü gerekiyor</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>Sürücüsü yüklenene kadar oyun kumandaları Xbox Wireless Adapter'a bağlanamaz. Ayarlar'da kurun.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>Kameranız için sürücü gerekiyor</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>Bu Mac'in FaceTime HD kamerası için bir sürücü ve Apple'ın kamera yazılımı gerekiyor. Ayarlar'da kurun.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Kurulum</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>Geri Dönüşüm Kutusu</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>eski geri yükleme noktaları</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>güncelleştirme dosyaları</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>uygulama önbellekleri</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>kaldırılan uygulamalardan kalanlar</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>Windows modu içindeki kullanılmayan alan</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>İndirilenler'deki büyük dosyalar</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>Yer otomatik olarak boşaltıldı</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Prism OS cleared %1: %2.</source>
+            <translation>Disk neredeyse doluydu, bu yüzden Prism OS %1 temizledi: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>Ayarlar'ı aç</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>NVIDIA'nın sürücüsü kaldırıldı</translation>
+        </message>
+        <message>
+            <source>Prism OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/prismos/graphics-driver.</source>
+            <translation>Prism OS, ekran çalışmaya devam etsin diye açık sürücüyü geri koydu ve bilgisayarı yeniden başlattı. Ayarlar &gt; Grafik sürücüsü bölümünden NVIDIA'nın sürücüsünü yeniden deneyebilir veya başka bir sürüm seçebilirsiniz. Bilgisayarın o sırada ne yaptığı şuraya kaydedildi: /var/log/prismos/graphics-driver.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>NVIDIA'nın sürücüsü başlamadı</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>Prism OS, ekran çalışmaya devam etsin diye açık sürücüyle başladı. NVIDIA'nın sürücüsünü Ayarlar &gt; Grafik sürücüsü bölümünden yeniden yükleyebilirsiniz. Ne olduğu şurada: /var/log/prismos/graphics-driver.log.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>32 bit uygulamalar için bir kez daha yeniden başlatın</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Prism OS has updated it now. Restart once more and they will work.</source>
+            <translation>Steam ve 32 bit uygulamalar açılmıştı ancak başlangıç menüsü hiç güncelleştirilmediği için kapalı kaldılar. Prism OS menüyü şimdi güncelleştirdi. Bir kez daha yeniden başlattığınızda çalışacaklar.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>32 bit uygulamalar açılamadı</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Prism OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/prismos/32bit.log.</source>
+            <translation>Steam ve 32 bit uygulamalar açıldı ancak Prism OS başlangıç menüsünü güncelleştiremedi, bu yüzden hâlâ kapalılar ve yeniden başlatmak bunu değiştirmez. Sorunun ne olduğu şurada: /var/log/prismos/32bit.log.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>Bellek tasarrufu açık</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Prism OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>Bu bilgisayarda 4 GB veya daha az bellek var, bu yüzden Prism OS bir süredir kullanılmayan belleği sıkıştırıyor. Bunu Ayarlar &gt; Güç bölümünden kapatabilirsiniz.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>Bellek tasarrufu kapalı</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>Bu bilgisayarda uygulamaların olabildiğince hızlı açılması için yeterli bellek var. Bellek tasarrufu özelliğini istediğiniz zaman Ayarlar &gt; Güç bölümünden açabilirsiniz.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Aç</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>Olduğu gibi bırak</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>Daha az bellek kullanılsın mı?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Prism OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>Bellek tasarrufu, bir süredir kullanılmayan belleği sıkıştırır, böylece Prism OS daha az bellek kullanır. Bilgisayar boşta kaldıktan sonra uygulamalar biraz daha yavaş açılabilir. Bunu istediğiniz zaman Ayarlar &gt; Güç bölümünden değiştirebilirsiniz.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>NVIDIA'nın sürücüsü</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>Wi-Fi sürücüsü</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Xbox Wireless Adapter sürücüsü</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>Kamera sürücüsü</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>Yeniden başlatın ve mavi ekran görünür görünmez aşağı ok tuşuna basın (ekran yalnızca 10 saniye bekler). Continue boot değil, Enroll MOK seçeneğini, ardından Continue ve Yes seçeneklerini belirleyin. %1 kodunu küçük harflerle yazıp Enter tuşuna basın (yazarken hiçbir şey görünmez), sonra Reboot seçeneğini belirleyin. Ekranın resmi Ayarlar'da var.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>%1 Güvenli Önyükleme açıkken başlayamıyor</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>Bu bilgisayarın üretici yazılımı, sürücünün anahtarına güvenme isteğini kabul etmedi, bu yüzden anahtarı onaylayacağınız mavi ekran görünmeyecek. Neler yapabileceğiniz Ayarlar'da.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>Mavi ekran görünmedi</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 kapalı, çünkü anahtarı hâlâ onaylanmadı ve bu bilgisayar size sormadan başladı.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>Sürücünün anahtarı onaylanmadı</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 kapalı, çünkü mavi ekranın süresi doldu, ekran kapatıldı veya doğru kod girilmedi. Mavi ekran bir sonraki yeniden başlatmada tekrar gelir.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1 için bir adım daha gerekiyor</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>Güvenli Önyükleme açık, bu yüzden bu bilgisayarın sürücüyü imzalayan anahtara güvenmesi gerekir.</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchingFilesPage</name>
         <message>
             <source>The index was not rebuilt.</source>
@@ -20138,6 +20489,18 @@
         <message>
             <source>Off. Games run at the processor's usual speed.</source>
             <translation>Kapalı. Oyunlar işlemcinin olağan hızında çalışır.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows modu</translation>
+        </message>
+        <message>
+            <source>Shut down Windows mode when a game starts</source>
+            <translation>Oyun başladığında Windows modunu kapat</translation>
+        </message>
+        <message>
+            <source>Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.</source>
+            <translation>Yalnızca açık Windows uygulaması yokken, böylece oyun Windows'un kullandığı belleği alır. Açık bir Windows uygulaması varsa Windows modu çalışmaya devam eder.</translation>
         </message>
     </context>
     <context>
@@ -22565,7 +22928,7 @@
         </message>
         <message>
             <source>Some updates were kept back</source>
-            <translation type="unfinished" />
+            <translation>Bazı güncellemeler bekletildi</translation>
         </message>
     </context>
     <context>
@@ -22728,11 +23091,11 @@
         </message>
         <message>
             <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Bunları yüklemek bu bilgisayarda yüklü yazılımları kaldırır. Bir güncelleme yüklediğiniz şeyi asla kaldırmaz, bu yüzden bunlar onu kaldırmadan yüklenebilene kadar bekler.</translation>
         </message>
         <message>
             <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Bunları yüklemek şunu kaldırır: %1. Bir güncelleme yüklediğiniz bir uygulamayı asla kaldırmaz, bu yüzden bunlar onu kaldırmadan yüklenebilene kadar bekler.</translation>
         </message>
     </context>
     <context>
@@ -22913,18 +23276,6 @@
         <message>
             <source>Get driver</source>
             <translation>Sürücüyü al</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Bir sonraki yeniden başlatmada bir adım daha</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Güvenli Önyükleme açık, bu yüzden bilgisayarınızın Wi-Fi sürücüsünü imzalayan anahtara güvenmesi gerekir. Yeniden başlatıldığında Prism OS'tan önce mavi bir ekran görünür. Devam etmek için bir tuşa basın, sonra Enroll MOK, Continue ve Yes'i seçin, bu kodu yazın ve Enter'a basın, sonra Reboot'u seçin.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>Yazarken ekranda hiçbir şey görünmez. Mavi ekran geçip giderse, anahtar kaydedilene kadar Wi-Fi kapalı kalır. Yeni bir kod almak için sürücüyü buradan yeniden alın.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -24280,6 +24631,22 @@
             <source>%1, activated</source>
             <translation>%1, etkinleştirildi</translation>
         </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>Windows uygulamalarının çevresinde kenarlık</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Prism OS</source>
+            <translation>Her Windows uygulamasının çevresinde renkli bir kenar; böylece onu Prism OS'teki aynı uygulamadan ayırt edebilirsiniz</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>Bu, bu bilgisayarın kullanmadığı grafik hızlandırma gerektirir</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>Kenarlık rengi</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>
@@ -24383,18 +24750,6 @@
         <message>
             <source>Get driver</source>
             <translation>Sürücüyü al</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Bir sonraki yeniden başlatmada bir adım daha</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Güvenli Önyükleme açık, bu yüzden bilgisayarınızın adaptör sürücüsünü imzalayan anahtara güvenmesi gerekir. Yeniden başlatıldığında Prism OS'tan önce mavi bir ekran görünür. Devam etmek için bir tuşa basın, sonra Enroll MOK, Continue ve Yes'i seçin, bu kodu yazın ve Enter'a basın, sonra Reboot'u seçin.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Yazarken ekranda hiçbir şey görünmez. Mavi ekran geçip giderse, anahtar kaydedilene kadar adaptör kapalı kalır. Yeni bir kod almak için sürücüyü kaldırın ve buradan yeniden alın.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

@@ -595,6 +595,18 @@
             <source>Shaking the mouse makes the pointer bigger for a moment</source>
             <translation>Ko stresete miško, se kazalec za trenutek poveča</translation>
         </message>
+        <message>
+            <source>Installed pointers</source>
+            <translation>Nameščeni kazalci</translation>
+        </message>
+        <message>
+            <source>Other pointer sets on this PC</source>
+            <translation>Drugi nabori kazalcev v tem računalniku</translation>
+        </message>
+        <message>
+            <source>Choose a pointer set</source>
+            <translation>Izberite nabor kazalcev</translation>
+        </message>
     </context>
     <context>
         <name>AccountsPage</name>
@@ -3121,6 +3133,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>Slike (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>Svetli način</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>Temni način</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>V temnem načinu uporabi drugo ozadje</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>Čaka, dokler se ozadje samodejno spreminja</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>Ozadje se spremeni, ko tema preide iz svetle v temno in nazaj</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Vklopljeno</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Izklopljeno</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -3473,57 +3513,6 @@
         <message>
             <source>That is not a date and time Prism OS can set.</source>
             <translation>To ni datum in ura, ki ju Prism OS lahko nastavi.</translation>
-        </message>
-    </context>
-    <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>Uporabi to barvo</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>Izberite barvo</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Prekliči</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>Odtenek</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>Barvni ton</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>Šestnajstiška koda</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>Rdeča</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>Zelena</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>Modra</translation>
         </message>
     </context>
     <context>
@@ -4529,6 +4518,22 @@
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
             <translation>Uporabite stikalo Thunderbolt in USB4 v razdelku Bluetooth in naprave &gt; Thunderbolt.</translation>
         </message>
+        <message>
+            <source>Not used on this Mac</source>
+            <translation>Na tem Macu se ne uporablja</translation>
+        </message>
+        <message>
+            <source>This Mac's screens are all connected to its other graphics card, so the Intel graphics has nothing to do and Linux leaves it off.</source>
+            <translation>Vsi zasloni tega Maca so priključeni na njegovo drugo grafično kartico, zato Intelova grafika nima kaj početi in jo Linux pusti izklopljeno.</translation>
+        </message>
+        <message>
+            <source>Off in safe graphics</source>
+            <translation>Izklopljena v varni grafiki</translation>
+        </message>
+        <message>
+            <source>Prism OS was started with safe graphics, which leaves graphics drivers off and draws the screen with a basic stand-in. Restart and start Prism OS normally to use this card's driver.</source>
+            <translation>Prism OS je bil zagnan z varno grafiko, ki pusti grafične gonilnike izklopljene in zaslon izrisuje s preprostim nadomestkom. Znova zaženite računalnik in Prism OS zaženite običajno, da bo uporabljen gonilnik te kartice.</translation>
+        </message>
     </context>
     <context>
         <name>DevicesPage</name>
@@ -4916,6 +4921,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>Ključ ni bil odobren.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>Vdelane programske opreme ni bilo mogoče prositi, naj zaupa ključu. Poskusite znova po ponovnem zagonu.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>Modri zaslon se ob zadnjem vnovičnem zagonu ni prikazal, zato je gonilnik še vedno izklopljen. Znova zaženite še enkrat in opazujte zaslon od začetka.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>Ob zadnjem vnovičnem zagonu je modremu zaslonu potekel čas, bil je zaprt ali ni dobil prave kode, zato je gonilnik še vedno izklopljen. Znova se prikaže ob naslednjem vnovičnem zagonu.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>Še en korak ob naslednjem ponovnem zagonu</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Prism OS starts.</source>
+            <translation>Varni zagon je vklopljen, zato mora ta računalnik zaupati ključu, s katerim je podpisan gonilnik. Odobrite ga enkrat, na modrem zaslonu pred zagonom sistema Prism OS.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>Kaj storiti na modrem zaslonu MOK</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>Ko se prikaže modri zaslon MOK, %1. Počaka 10 sekund, nato nadaljuje brez vas.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>pritisnite katero koli tipko</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>Izberite %1, nato %2, nato %3.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>Vnesite svojo kodo, %1, in pritisnite Enter. Med tipkanjem se nič ne prikaže.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Prism OS then starts as usual.</source>
+            <translation>Izberite %1. Prism OS se nato zažene kot običajno.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>Uporabljajte puščične tipke in Enter. Miška tam ne deluje. Najprej fotografirajte to stran.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>Ne pritisnite tipke Enter, ko je označeno %1, ker s tem preskočite ta korak. Kodo vnesite brez presledka, z malimi črkami in z izklopljeno tipko Caps Lock.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>Če še vedno ne uspe, lahko shajate brez gonilnika ali izklopite varni zagon v nastavitvah vdelane programske opreme računalnika. Gonilnik nato deluje brez ključa, vendar računalnik ne preverja več programske opreme, iz katere se zažene.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5026,18 +5094,6 @@
         <message>
             <source>Try again</source>
             <translation>Poskusi znova</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Še en korak ob naslednjem ponovnem zagonu</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Varni zagon je vklopljen, zato mora vaš Mac zaupati ključu, ki je podpisal gonilnik kamere. Ob ponovnem zagonu se pred sistemom Prism OS prikaže modri zaslon. Pritisnite tipko za nadaljevanje, nato izberite Enroll MOK, Continue in Yes, vnesite to kodo in pritisnite Enter, nato izberite Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Med tipkanjem se na zaslonu ne prikaže nič. Če modri zaslon mine, kamera ostane izklopljena, dokler ključ ni vpisan. Za novo kodo odstranite gonilnik in ga znova pridobite od tu.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -5326,6 +5382,14 @@
         <message>
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>Povlecite še nekajkrat, vsakič malo levo ali desno od sredine, da bo delovalo, kakor koli povlečete.</translation>
+        </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>Ta bralnik potrebuje nov ključ za seznanjanje</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>Pri nastavitvi prsta se v bralnik prstnih odtisov zapiše nov ključ za seznanjanje. Če v tem računalniku uporabljate tudi Windows Hello, bo morda enkrat zahteval vašo kodo PIN.</translation>
         </message>
     </context>
     <context>
@@ -5644,10 +5708,6 @@
             <translation>Izklopljeno, dokler ste v javnem omrežju</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Izklopljeno, dokler za to omrežje ne izberete Domače</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>vaš usmerjevalnik</translation>
         </message>
@@ -5784,28 +5844,12 @@
             <translation>Ni povezave</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Ob vsaki pridružitvi omrežju izberite Domače ali Javno.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Javno omrežje. Vse spodaj je izklopljeno, dokler ga ne zapustite.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>Je to omrežje, ki mu zaupate? Izberite Domače, da spustite noter, kar vklopite spodaj, ali Javno, da vse ostane zunaj.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Omrežje, ki mu zaupate. V javnem omrežju je vse spodaj izklopljeno, dokler ga ne zapustite.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Zasebno</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Javno</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5886,6 +5930,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Poglejte, kaj je bilo blokirano</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Izklopljeno, dokler za to omrežje ne izberete Domače ali Službeno</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Za vsako omrežje ob povezavi izberite Domače, Službeno ali Javno.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Nihče še ni izbral, zato se obravnava kot javno.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Nihče še ni izbral. Do takrat deluje samo odkrivanje omrežja.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Službeno omrežje. Stikala spodaj veljajo samo za službena omrežja, domača imajo svoja.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Povezane naprave</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Dovolite povezanim telefonom in računalnikom dostop do tega v službenih omrežjih.</translation>
         </message>
     </context>
     <context>
@@ -7210,10 +7282,6 @@
             <translation>Vrni se na odprti gonilnik</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Še en korak ob naslednjem ponovnem zagonu</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Znova zaženi za dokončanje</translation>
         </message>
@@ -7326,20 +7394,16 @@
             <translation>Gonilniki NVIDIA neposredno od podjetja NVIDIA. Spodaj izberite različico: navedene so samo tiste, ki podpirajo to kartico. Posodobitve znotraj nje pridejo skupaj s posodobitvami Prism OS.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Prism OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Prism OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
-            <translation type="unfinished" />
+            <translation>Lastne izdaje podjetja NVIDIA ni bilo mogoče namestiti v ta računalnik, zato je tu namesto nje ta. Hitrejši v igrah in 3D kot odprti gonilnik. Različica 550, kot jo dobavlja Debian. Ima več napak kot lastna izdaja podjetja NVIDIA, zlasti z VSync: ko je VSync izklopljen, lahko igre utripajo in kažejo trganje slike, igre, ki tečejo prek Xwayland, na primer Minecraft Java Edition, pa se lahko na celotnem zaslonu zrušijo. Vklop VSync v nastavitvah igre večino težav prepreči.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
-            <translation type="unfinished" />
+            <translation>%1 Spodaj lahko namesto tega preizkusite Debianovo izdajo gonilnika NVIDIA.</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>Prism OS se je zagnal z odprtim gonilnikom, da zaslon še naprej deluje. Zgoraj izberite drugo različico ali se vrnite na odprti gonilnik. Kaj se je zgodilo, je zapisano v /var/log/prismos/graphics-driver.log.</translation>
         </message>
     </context>
     <context>
@@ -9284,6 +9348,22 @@
         <message>
             <source>Technical detail</source>
             <translation>Tehnične podrobnosti</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Povezane naprave</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 je bilo nastavljeno na Službeno</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>Vklopljeno za službena omrežja: %1</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>Izklopljeno za službena omrežja: %1</translation>
         </message>
     </context>
     <context>
@@ -11695,6 +11775,14 @@
             <source>For example 192.168.1.1</source>
             <translation>Na primer 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>Ob vsaki povezavi uporabi nov zasebni naslov</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>Za vsa omrežja Wi-Fi. Nekaterim domačim usmerjevalnikom ob vklopu zmanjka naslovov.</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11801,6 +11889,10 @@
         <message>
             <source>VPN, proxy, IP addresses and saved networks</source>
             <translation>VPN, proxy, naslovi IP in shranjena omrežja</translation>
+        </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Povezano, brez interneta</translation>
         </message>
     </context>
     <context>
@@ -11936,6 +12028,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>Vklopite ga s stikalom, kadar ga želite uporabiti.</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>Izbira zasebnega naslova ni bila spremenjena</translation>
         </message>
     </context>
     <context>
@@ -15161,6 +15257,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>Dokumenti, ki čakajo nanj, so preklicani. Tiskalnik lahko kadar koli znova dodate.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>Shranjuje v %1</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>Kam se shranjujejo datoteke PDF</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>Odpri mapo</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>Mapa še ne obstaja</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>Ustvari se ob prvem tiskanju s tem tiskalnikom.</translation>
         </message>
     </context>
     <context>
@@ -18417,6 +18533,241 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>Gonilniki so nameščeni</translation>
+        </message>
+        <message>
+            <source>Prism OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>Prism OS je namestil gonilnike za strojno opremo v tem računalniku. Znova zaženite, da jih začnete uporabljati.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>Znova zaženite za zvok</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Prism OS switched it to another one, which works after a restart.</source>
+            <translation>Zvočni čip tega računalnika se z običajnim gonilnikom ni zagnal. Prism OS je preklopil na drugega, ki bo deloval po vnovičnem zagonu.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>Znova zaženite za popravilo grafike</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Prism OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>Vaša grafična kartica se ni pravilno zagnala, zato zaslon izrisuje procesor, videoposnetki in spletna mesta pa bodo počasni. Prism OS je spremenil nastavitev, ki temu računalniku ne ustreza. Znova zaženite za uporabo kartice.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>Vaša grafična kartica ne deluje</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Prism OS ni mogel zagnati grafične kartice tega računalnika, zato zaslon izrisuje procesor. Videoposnetki, igre in nekatera spletna mesta bodo počasnejši, kot bi morali biti.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>Pridobi gonilnik NVIDIA</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>Vaša grafična kartica NVIDIA uporablja osnovni gonilnik. Gonilnik NVIDIA je hitrejši in deluje z več aplikacijami in igrami.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>Preklopi na gonilnik podjetja NVIDIA</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>Debianov gonilnik NVIDIA v tem računalniku še naprej deluje, vendar je različica podjetja NVIDIA novejša in ima v igrah manj napak, zlasti z VSync. Zamenjajte ga v Nastavitvah, ko vam ustreza.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>Wi-Fi potrebuje gonilnik</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>Broadcomov Wi-Fi v tem računalniku potrebuje gonilnik Broadcom. Povežite se s kablom ali prek telefona, nato ga nastavite v Nastavitvah.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Xbox Wireless Adapter potrebuje gonilnik</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>Igralni ploščki se ne morejo povezati z napravo Xbox Wireless Adapter, dokler ni nameščen njen gonilnik. Nastavite ga v Nastavitvah.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>Vaša kamera potrebuje gonilnik</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>Kamera FaceTime HD v tem Macu potrebuje gonilnik in Applovo programsko opremo. Nastavite jo v Nastavitvah.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Nastavitev</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>Koš</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>stare obnovitvene točke</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>posodobitvene datoteke</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>predpomnilniki aplikacij</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>ostanki odstranjenih aplikacij</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>neuporabljen prostor v načinu Windows</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>velike datoteke v Prenosih</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>Prostor je bil sproščen samodejno</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Prism OS cleared %1: %2.</source>
+            <translation>Disk je bil skoraj poln, zato je Prism OS počistil %1: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>Odpri Nastavitve</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>Gonilnik NVIDIA je bil odstranjen</translation>
+        </message>
+        <message>
+            <source>Prism OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/prismos/graphics-driver.</source>
+            <translation>Prism OS je vrnil odprti gonilnik, da zaslon še naprej deluje, in se nato znova zagnal. Gonilnik NVIDIA lahko poskusite znova ali izberete drugo različico v razdelku Nastavitve &gt; Grafični gonilnik. Kaj je računalnik počel, je shranjeno v /var/log/prismos/graphics-driver.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>Gonilnik NVIDIA se ni zagnal</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>Prism OS se je zagnal z odprtim gonilnikom, da zaslon še naprej deluje. Gonilnik NVIDIA lahko znova namestite v razdelku Nastavitve &gt; Grafični gonilnik. Kaj se je zgodilo, piše v /var/log/prismos/graphics-driver.log.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>Za 32-bitne aplikacije še enkrat znova zaženite</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Prism OS has updated it now. Restart once more and they will work.</source>
+            <translation>Steam in 32-bitne aplikacije so bili vklopljeni, vendar zagonski meni ni bil posodobljen, zato niso delovali. Prism OS ga je zdaj posodobil. Še enkrat znova zaženite in bodo delovali.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>32-bitnih aplikacij ni bilo mogoče vklopiti</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Prism OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/prismos/32bit.log.</source>
+            <translation>Steam in 32-bitne aplikacije so vklopljeni, vendar Prism OS ni mogel posodobiti zagonskega menija, zato še vedno ne delujejo in vnovični zagon tega ne bo spremenil. Kaj je šlo narobe, piše v /var/log/prismos/32bit.log.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>Varčuj s pomnilnikom je vklopljeno</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Prism OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>Ta računalnik ima največ 4 GB pomnilnika, zato Prism OS stisne pomnilnik, ki nekaj časa ni bil uporabljen. To lahko izklopite v razdelku Nastavitve &gt; Napajanje.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>Varčuj s pomnilnikom je izklopljeno</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>Ta računalnik ima dovolj pomnilnika, da se aplikacije odpirajo kar najhitreje. Varčuj s pomnilnikom lahko kadar koli vklopite v razdelku Nastavitve &gt; Napajanje.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Vklopi</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>Pusti, kot je</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>Želite porabiti manj pomnilnika?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Prism OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>Varčuj s pomnilnikom stisne pomnilnik, ki nekaj časa ni bil uporabljen, zato ga Prism OS porabi manj. Po nedejavnosti računalnika se lahko aplikacije odpirajo nekoliko počasneje. To lahko kadar koli spremenite v razdelku Nastavitve &gt; Napajanje.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>Gonilnik NVIDIA</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>Gonilnik za Wi-Fi</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Gonilnik za Xbox Wireless Adapter</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>Gonilnik kamere</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>Znova zaženite računalnik in takoj, ko se prikaže modri zaslon, pritisnite tipko s puščico dol (počaka le 10 sekund). Izberite Enroll MOK, ne Continue boot, nato Continue, nato Yes. Vnesite kodo %1 z malimi črkami in pritisnite Enter (med tipkanjem se nič ne prikaže), nato izberite Reboot. Slika zaslona je v Nastavitvah.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>%1 se ne more zagnati, ko je varni zagon vklopljen</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>Vdelana programska oprema tega računalnika ni sprejela zahteve za zaupanje ključu gonilnika, zato se modri zaslon za njegovo odobritev ne bo prikazal. Kaj lahko storite, piše v Nastavitvah.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>Modri zaslon se ni prikazal</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 je izklopljen, ker njegov ključ še ni odobren, ta računalnik pa se je zagnal, ne da bi vas vprašal.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>Ključ gonilnika ni bil odobren</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 je izklopljen, ker je modremu zaslonu potekel čas, je bil zaprt ali ni dobil prave kode. Modri zaslon se znova prikaže ob naslednjem vnovičnem zagonu.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1 potrebuje še en korak</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>Varni zagon je vklopljen, zato mora ta računalnik zaupati ključu, s katerim je podpisan gonilnik.</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchingFilesPage</name>
         <message>
             <source>The index was not rebuilt.</source>
@@ -20183,6 +20534,18 @@
         <message>
             <source>Off. Games run at the processor's usual speed.</source>
             <translation>Izklopljeno. Igre tečejo z običajno hitrostjo procesorja.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Način Windows</translation>
+        </message>
+        <message>
+            <source>Shut down Windows mode when a game starts</source>
+            <translation>Zaustavi način Windows, ko se igra zažene</translation>
+        </message>
+        <message>
+            <source>Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.</source>
+            <translation>Samo kadar ni odprta nobena aplikacija za Windows, da igra dobi pomnilnik, ki ga je uporabljal Windows. Če je odprta aplikacija za Windows, način Windows še naprej deluje.</translation>
         </message>
     </context>
     <context>
@@ -22613,7 +22976,7 @@
         </message>
         <message>
             <source>Some updates were kept back</source>
-            <translation type="unfinished" />
+            <translation>Nekatere posodobitve so bile zadržane</translation>
         </message>
     </context>
     <context>
@@ -22776,11 +23139,11 @@
         </message>
         <message>
             <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Njihova namestitev bi odstranila programsko opremo, nameščeno v tem računalniku. Posodobitev nikoli ne odstrani tega, kar ste namestili, zato počakajo, dokler se ne bodo mogle namestiti brez odstranjevanja.</translation>
         </message>
         <message>
             <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Njihova namestitev bi odstranila %1. Posodobitev nikoli ne odstrani aplikacije, ki ste jo namestili, zato počakajo, dokler se ne bodo mogle namestiti brez njene odstranitve.</translation>
         </message>
     </context>
     <context>
@@ -22961,18 +23324,6 @@
         <message>
             <source>Get driver</source>
             <translation>Pridobi gonilnik</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Še en korak ob naslednjem ponovnem zagonu</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Varni zagon je vklopljen, zato mora vaš računalnik zaupati ključu, ki je podpisal gonilnik Wi-Fi. Ob ponovnem zagonu se pred sistemom Prism OS prikaže modri zaslon. Pritisnite tipko za nadaljevanje, nato izberite Enroll MOK, Continue in Yes, vnesite to kodo in pritisnite Enter, nato izberite Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>Med tipkanjem se na zaslonu ne prikaže nič. Če modri zaslon mine, Wi-Fi ostane izklopljen, dokler ključ ni vpisan. Za novo kodo znova pridobite gonilnik od tu.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -24334,6 +24685,22 @@
             <source>%1, activated</source>
             <translation>%1, aktivirano</translation>
         </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>Obroba okoli aplikacij za Windows</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Prism OS</source>
+            <translation>Barvni rob okoli vsake aplikacije za Windows, da jo ločite od iste aplikacije v sistemu Prism OS</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>To zahteva grafični pospešek, ki ga ta računalnik ne uporablja</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>Barva obrobe</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>
@@ -24437,18 +24804,6 @@
         <message>
             <source>Get driver</source>
             <translation>Pridobi gonilnik</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Še en korak ob naslednjem ponovnem zagonu</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Varni zagon je vklopljen, zato mora vaš računalnik zaupati ključu, ki je podpisal gonilnik vmesnika. Ob ponovnem zagonu se pred sistemom Prism OS prikaže modri zaslon. Pritisnite tipko za nadaljevanje, nato izberite Enroll MOK, Continue in Yes, vnesite to kodo in pritisnite Enter, nato izberite Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Med tipkanjem se na zaslonu ne prikaže nič. Če modri zaslon mine, vmesnik ostane izklopljen, dokler ključ ni vpisan. Za novo kodo odstranite gonilnik in ga znova pridobite od tu.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

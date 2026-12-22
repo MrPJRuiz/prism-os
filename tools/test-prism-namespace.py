@@ -33,11 +33,14 @@ class NamespaceTests(unittest.TestCase):
         self.assertIn("prismos-installer", binaries)
 
     def test_installer_translations(self):
-        lang = PACKAGES / "prismos-installer/files/calamares/lang"
-        for locale in ("en", "en_GB"):
-            data = (lang / f"calamares_{locale}.qm").read_bytes()
-            self.assertIn("Install Prism OS now?".encode("utf-16-be"), data)
-            self.assertFalse(audit["stale"](data))
+        root = PACKAGES / "prismos-installer"
+        source = (root / "strings/en.ts").read_bytes()
+        self.assertIn(b"Install Prism OS now?", source)
+        self.assertFalse(audit["stale"](source))
+        catalogs = list((root / "i18n").glob("prismos-installer_*.ts"))
+        self.assertTrue(catalogs)
+        for catalog in catalogs:
+            self.assertFalse(audit["stale"](catalog.read_bytes()), catalog)
 
     def test_logo_copies(self):
         master = (ROOT / "branding/logo/prism-os-icon.svg").read_bytes()

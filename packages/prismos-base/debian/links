@@ -16,3 +16,4 @@ dev/null etc/systemd/system/rpcbind.socket
 usr/lib/systemd/system/prismos-windows-clock.service usr/lib/systemd/system/multi-user.target.wants/prismos-windows-clock.service
 usr/lib/systemd/system/prismos-memory-mode.service usr/lib/systemd/system/multi-user.target.wants/prismos-memory-mode.service
 usr/lib/systemd/system/prismos-memory-mode.path usr/lib/systemd/system/paths.target.wants/prismos-memory-mode.path
+usr/lib/systemd/system/prismos-hwp.service usr/lib/systemd/system/multi-user.target.wants/prismos-hwp.service

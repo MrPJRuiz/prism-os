@@ -92,7 +92,7 @@ Row {
         onClicked: chooser.show(System.folderCustomColour.valid ? System.folderCustomColour : "#ffcb52")
     }
 
-    ColourPickerDialog {
+    UI.ColourPickerDialog {
         id: chooser
         title: qsTr("Your own folder colour")
         onPicked: colour => System.setFolderCustomColour(colour)

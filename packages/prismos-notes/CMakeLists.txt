@@ -35,6 +35,7 @@ qt_add_qml_module(prismos-notes
         src/notesapp.cpp src/notesapp.h
         src/notefile.cpp src/notefile.h
         src/clockformat.h
+        src/longdate.h
 )
 
 target_include_directories(prismos-notes PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)

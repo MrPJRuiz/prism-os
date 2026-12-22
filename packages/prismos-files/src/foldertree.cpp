@@ -340,20 +340,29 @@ void FolderTree::applyExpansion(Node *node)
     }
 }
 
-void FolderTree::renumberPlaces()
+QList<FolderTree::Node *> FolderTree::renumberPlaces()
 {
     int next = 0;
+    QList<Node *> renumbered;
+    const auto number = [&](Node *node) {
+        if (node->place != next) {
+            node->place = next;
+            renumbered.append(node);
+        }
+        ++next;
+    };
     for (const auto &root : m_roots) {
         if (root->place >= 0) {
-            root->place = next++;
+            number(root.get());
         } else if (root->key == desktopRootKey) {
             for (const auto &child : root->children) {
                 if (child->place >= 0) {
-                    child->place = next++;
+                    number(child.get());
                 }
             }
         }
     }
+    return renumbered;
 }
 
 // A pin dragged to another place: its rows and everything open under it
@@ -385,12 +394,17 @@ void FolderTree::onPlacesMoved(int start, int destination)
     auto taken = std::move(m_roots[from]);
     m_roots.erase(m_roots.begin() + from);
     m_roots.insert(m_roots.begin() + (to > from ? to - 1 : to), std::move(taken));
-    renumberPlaces();
+    const QList<Node *> renumbered = renumberPlaces();
     m_rows.clear();
     for (const auto &root : m_roots) {
         flatten(root.get(), m_rows);
     }
     endMoveRows();
+    // The sidebar goes by these to tell which pin is being dragged; left
+    // unsaid, the next drag would take the pin that used to be there.
+    for (Node *node : renumbered) {
+        changed(node, {PlaceRole});
+    }
     bump();
 }
 

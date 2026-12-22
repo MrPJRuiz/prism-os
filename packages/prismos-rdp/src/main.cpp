@@ -28,6 +28,7 @@
 #include "service.h"
 #include "workareas.h"
 
+#include <QCoreApplication>
 #include <QDBusConnection>
 #include <QDBusMessage>
 #include <QDBusServiceWatcher>
@@ -155,7 +156,7 @@ void flushBus()
 int runDesktop(QGuiApplication &app, const Options &options)
 {
     QList<QByteArray> args = options.freerdp;
-    QString title = QStringLiteral("Windows desktop");
+    QString title = QCoreApplication::translate("DesktopWindow", "Windows desktop");
     QFile in;
     if (options.fromStdin && in.open(stdin, QIODevice::ReadOnly)) {
         while (!in.atEnd()) {

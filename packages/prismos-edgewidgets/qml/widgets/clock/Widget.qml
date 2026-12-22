@@ -24,8 +24,7 @@ EdgeWidget {
 
     // The regional long date without its year: "Tuesday 30 November",
     // "Tuesday, November 30", "Dienstag, 30. November".
-    readonly property string dateFormat: Qt.locale(UI.RegionFormat.time).dateFormat(Locale.LongFormat)
-        .replace(/[\s,.\/-]*y+[\s,.年년]*/g, " ").trim().replace(/[,.]$/, "")
+    readonly property string dateFormat: UI.RegionFormat.weekdayAndDay
 
     AppsConfig {
         id: config
@@ -68,6 +67,7 @@ EdgeWidget {
 
             UI.Label {
                 id: timeLabel
+                color: EdgeInk.ink
                 size: widget.strip ? 30 : 36
                 font.weight: UI.Style.weightLight
                 font.features: { "tnum": 1 }
@@ -79,7 +79,7 @@ EdgeWidget {
                 visible: widget.marker.length > 0
                 anchors.baseline: timeLabel.baseline
                 size: 13
-                color: UI.Style.inkMuted
+                color: EdgeInk.sub
                 text: widget.marker
             }
         }
@@ -87,7 +87,7 @@ EdgeWidget {
         UI.Label {
             width: parent.width
             size: widget.subSize
-            color: UI.Style.inkMuted
+            color: EdgeInk.sub
             text: EdgeLocale.date(widget.now, widget.dateFormat)
         }
 
@@ -105,11 +105,12 @@ EdgeWidget {
 
                     UI.Label {
                         size: 12
-                        color: UI.Style.inkMuted
+                        color: EdgeInk.sub
                         text: WorldClock.city(city.modelData)
                     }
 
                     UI.Label {
+                        color: EdgeInk.ink
                         size: 12
                         font.weight: UI.Style.weightMedium
                         font.features: { "tnum": 1 }
@@ -136,6 +137,7 @@ EdgeWidget {
         height: 26
         visible: !widget.strip && !widget.editing && (hover.hovered || activeFocus || pickerLoader.active)
         iconName: "cog"
+        iconColor: EdgeInk.icon
         iconSize: 14
         tip: qsTr("Choose other cities")
         onClicked: widget.openPicker()

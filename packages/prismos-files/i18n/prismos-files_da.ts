@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>Der er ingen disk i dette drev. Sæt en i, så åbnes den her.</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation>Lyd-cd</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1050,10 +1054,6 @@
             <translation>Prism OS kan ikke finde »%1«. Tjek stavningen, og prøv igen.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Det er ikke et sted, Prism OS kender. Skriv en mappe eller fil som ~/Documents eller en webadresse.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>oprette en fil</translation>
         </message>
@@ -1182,6 +1182,35 @@
         <message>
             <source>extract</source>
             <translation>udpakke</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Gentag ny genvej</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Fortryd ny genvej</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Det er ikke et sted eller et program, Prism OS kender. Skriv en mappe eller fil som ~/Documents, en webadresse eller navnet på en app.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Genvej</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Genvej</translation>
+        </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Gentag ny fil</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Fortryd ny fil</translation>
         </message>
     </context>
     <context>
@@ -1890,6 +1919,22 @@
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Dobbeltklik for at åbne et element (enkeltklik for at markere)</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Opret genvej</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Flyt hertil</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopiér hertil</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Opret genveje her</translation>
+        </message>
     </context>
     <context>
         <name>FolderLook</name>
@@ -2226,6 +2271,10 @@
         <message>
             <source>No disc</source>
             <translation>Ingen disk</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation>Åbn den for at afspille eller kopiere sangene</translation>
         </message>
     </context>
     <context>
@@ -2725,7 +2774,7 @@
         </message>
         <message>
             <source>Looking for PCs nearby. They need Prism OS, and this network marked Home on both.</source>
-            <translation>Leder efter pc'er i nærheden. De skal have Prism OS, og dette netværk skal være markeret som Privat på dem begge.</translation>
+            <translation>Leder efter pc'er i nærheden. De skal have Prism OS, og dette netværk skal være markeret som Hjemme på dem begge.</translation>
         </message>
         <message>
             <source>Send</source>
@@ -3354,6 +3403,41 @@
         </message>
     </context>
     <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Sikker boks</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>Den sikre boks kunne ikke åbnes</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>Den sikre boks skal bruge skrivebordets Wayland-skærm, og den findes ikke.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>Den sikre boks' filter til systemkald kunne ikke konfigureres.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>Den sikre boks kunne ikke konfigureres.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't make the sealed space for it.</source>
+            <translation>Prism OS kunne ikke oprette det lukkede område til den.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1 lukkede med det samme</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>Der mangler måske noget, som den sikre boks holder ude, f.eks. internettet.</translation>
+        </message>
+    </context>
+    <context>
         <name>SafeBoxPlan</name>
         <message>
             <source>Only files can open in the safe box.</source>
@@ -3509,10 +3593,6 @@
             <translation>Opret en genvej</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>En genvej åbner en fil, en mappe eller en webside herfra.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Placering</translation>
         </message>
@@ -3535,6 +3615,30 @@
         <message>
             <source>Create</source>
             <translation>Opret</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>En genvej åbner en fil, en mappe, en app eller en webside herfra.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Gennemse…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Fil</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Mappe</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Vælg en fil</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Vælg en mappe</translation>
         </message>
     </context>
     <context>

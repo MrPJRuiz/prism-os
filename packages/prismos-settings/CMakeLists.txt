@@ -55,6 +55,7 @@ qt_add_qml_module(prismos-settings
     SOURCES
         src/kcmhost.cpp src/kcmhost.h
         src/system.cpp src/system.h
+        src/wallpaperpair.cpp src/wallpaperpair.h
         src/themes.cpp src/themes.h
         src/updates.cpp src/updates.h
         src/flatpakupdates.cpp src/flatpakupdates.h
@@ -68,6 +69,7 @@ qt_add_qml_module(prismos-settings
         src/graphics.cpp src/graphics.h
         src/anticheat.cpp src/anticheat.h
         src/wifidriver.cpp src/wifidriver.h
+        src/driverkey.cpp src/driverkey.h
         src/xboxadapter.cpp src/xboxadapter.h
         src/facetimecamera.cpp src/facetimecamera.h
         src/typingmethods.h
@@ -80,6 +82,7 @@ qt_add_qml_module(prismos-settings
         src/startupapps.cpp src/startupapps.h
         src/keyboard.cpp src/keyboard.h
         src/printers.cpp src/printers.h
+        src/pdfprinter.cpp src/pdfprinter.h
         src/users.cpp src/users.h
         src/fingerprint.cpp src/fingerprint.h
         src/pin.cpp src/pin.h
@@ -159,7 +162,9 @@ target_link_libraries(prismos-settings PRIVATE
 )
 
 # The Storage page's scanner against a tree made by the test, and About's
-# build number against a made-up dpkg status file:
+# build number against a made-up dpkg status file, and the installed
+# pointer themes Accessibility offers, where a PDF printer's files go and
+# the pair of wallpapers for light and dark mode:
 # cmake -DPRISMOS_SETTINGS_TESTS=ON, then ctest.
 option(PRISMOS_SETTINGS_TESTS "Build the unit tests" OFF)
 if(PRISMOS_SETTINGS_TESTS)
@@ -175,10 +180,30 @@ if(PRISMOS_SETTINGS_TESTS)
     target_link_libraries(osbuild-test PRIVATE Qt6::Core Qt6::Test)
     add_test(NAME osbuild COMMAND osbuild-test)
 
+    qt_add_executable(addresswatch-test tests/addresswatch_test.cpp src/networkd/addresswatch.cpp)
+    target_include_directories(addresswatch-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/networkd)
+    target_link_libraries(addresswatch-test PRIVATE Qt6::Core Qt6::Test)
+    add_test(NAME addresswatch COMMAND addresswatch-test)
+
     qt_add_executable(suntimes-test tests/suntimes_test.cpp src/suntimes.cpp)
     target_include_directories(suntimes-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
     target_link_libraries(suntimes-test PRIVATE Qt6::Core Qt6::Test)
     add_test(NAME suntimes COMMAND suntimes-test)
+
+    qt_add_executable(pointerthemes-test tests/pointerthemes_test.cpp src/accesscore.cpp src/osklangs.cpp)
+    target_include_directories(pointerthemes-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+    target_link_libraries(pointerthemes-test PRIVATE Qt6::Core Qt6::Gui Qt6::DBus Qt6::Test KF6::ConfigCore)
+    add_test(NAME pointerthemes COMMAND pointerthemes-test)
+
+    qt_add_executable(pdfprinter-test tests/pdfprinter_test.cpp src/pdfprinter.cpp)
+    target_include_directories(pdfprinter-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+    target_link_libraries(pdfprinter-test PRIVATE Qt6::Core Qt6::Test)
+    add_test(NAME pdfprinter COMMAND pdfprinter-test)
+
+    qt_add_executable(wallpaperpair-test tests/wallpaperpair_test.cpp src/wallpaperpair.cpp)
+    target_include_directories(wallpaperpair-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+    target_link_libraries(wallpaperpair-test PRIVATE Qt6::Core Qt6::Gui Qt6::Qml Qt6::Test KF6::ConfigCore)
+    add_test(NAME wallpaperpair COMMAND wallpaperpair-test)
 endif()
 
 install(TARGETS prismos-settings RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
@@ -188,7 +213,9 @@ install(FILES data/org.prismos.settings.desktop DESTINATION ${CMAKE_INSTALL_DATA
 install(FILES data/prism_ssh.py DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/prismos)
 install(FILES data/prism_dns.py data/prism_network.py DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/prismos)
 install(FILES data/org.prism.network-choice.desktop DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/xdg/autostart)
-install(PROGRAMS data/settings-update-policy data/settings-users data/settings-locale data/settings-protection data/settings-firewall data/settings-firewall-off data/settings-history data/settings-devices data/settings-network data/settings-cpu-threads data/settings-thunderbolt data/settings-32bit data/settings-game-overlay data/steam-overlay data/settings-gamescope data/settings-graphics-driver data/settings-anticheat data/settings-game-ready data/settings-steam data/anticheat-check data/settings-wifi-driver data/settings-xbox-adapter data/settings-facetime-camera data/settings-input-method data/graphics-driver-trial data/graphics-driver-fallback data/nvidia-kernel-check data/settings-brave-spelling data/settings-fingerprint data/settings-security-keys data/settings-free-space data/settings-advanced data/advanced-protection-apply data/settings-time-source data/settings-update-schedule data/updates-background data/settings-update-keep data/sign-in-notices DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/prismos)
+
+install(PROGRAMS  data/settings-update-policy data/settings-users data/settings-locale data/settings-protection data/settings-firewall data/settings-firewall-off data/settings-history data/settings-devices data/settings-network data/settings-cpu-threads data/settings-thunderbolt data/settings-32bit data/settings-game-overlay data/steam-overlay data/settings-gamescope data/settings-graphics-driver data/driver-key data/settings-anticheat data/settings-game-ready data/settings-steam data/anticheat-check data/settings-wifi-driver data/settings-xbox-adapter data/settings-facetime-camera data/settings-input-method data/graphics-driver-trial data/graphics-driver-fallback data/nvidia-kernel-check data/settings-brave-spelling data/settings-fingerprint data/settings-fingerprint-key data/settings-security-keys data/settings-free-space data/settings-advanced data/advanced-protection-apply data/settings-time-source data/settings-update-schedule data/updates-background data/settings-update-keep data/sign-in-notices DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/prismos)
+install(FILES data/fingerprint-key-readers DESTINATION ${CMAKE_INSTALL_DATADIR}/prismos-settings)
 install(FILES data/org.prismos.settings.policy DESTINATION ${CMAKE_INSTALL_DATADIR}/polkit-1/actions)
 # Not in polkit's own folder: settings-32bit links it in while Steam and
 # 32-bit apps are on.
@@ -217,7 +244,8 @@ install(FILES data/fluent/LICENSE DESTINATION ${CMAKE_INSTALL_DATADIR}/prismos-s
 
 # The automatic theme runs in every session and must not pull in the
 # Settings app's QML and KCM dependencies.
-qt_add_executable(prismos-auto-theme src/autotheme/main.cpp src/autotheme/sun.h)
+qt_add_executable(prismos-auto-theme src/autotheme/main.cpp src/autotheme/sun.h src/wallpaperpair.cpp src/wallpaperpair.h)
+target_include_directories(prismos-auto-theme PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_link_libraries(prismos-auto-theme PRIVATE Qt6::Core Qt6::Gui Qt6::DBus KF6::ConfigCore)
 install(TARGETS prismos-auto-theme RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES data/org.prismos.auto-theme.desktop DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/xdg/autostart)
@@ -282,7 +310,7 @@ install(FILES data/save-memory-auto DESTINATION /etc/skel/.config/prismos)
 install(FILES data/prismos-graphics-driver-trial.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system)
 # NVIDIA's driver installed but unable to load (Secure Boot key not approved):
 # the open driver for this start-up, and the key asked for again.
-install(FILES data/prismos-graphics-driver-fallback.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system)
+install(FILES data/prismos-driver-key.service data/prismos-graphics-driver-fallback.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system)
 # What root did while nobody was signed in (the trial putting the open
 # driver back, the 32-bit repair below), told at the next sign-in.
 install(FILES data/org.prismos.sign-in-notices.desktop DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/xdg/autostart)
@@ -309,20 +337,23 @@ install(FILES data/configure-printer-prismos.conf DESTINATION ${CMAKE_INSTALL_PR
 install(FILES data/71-prismos-printers.rules DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/udev/rules.d)
 # Firmware and vendor drivers from the internet for the hardware a PC has
 # (driver-check), a minute after start-up and when a device is plugged in.
-install(PROGRAMS data/driver-check DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/prismos)
+install(PROGRAMS data/driver-check data/system-language DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/prismos)
 install(FILES data/nvidia_channel.py data/nvidia-templates.sha256 DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/prismos)
 install(FILES data/firmware-packages.tsv data/nvidia-supported.ids data/nvidia-branches.tsv DESTINATION ${CMAKE_INSTALL_DATADIR}/prismos)
 # NVIDIA's key for its own Debian 13 repository (fingerprint 0218 2E60 104F
 # CDC2 6EAE 1B85 97A5 D4CB 8793 F200), for settings-graphics-driver nvidia-own.
 install(FILES data/nvidia-debian13.gpg DESTINATION ${CMAKE_INSTALL_DATADIR}/prismos/nvidia)
-install(FILES data/prismos-driver-check.service data/prismos-driver-check.timer data/prismos-driver-hotplug.timer DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system)
+install(FILES data/prismos-driver-check.service data/prismos-driver-check.timer data/prismos-driver-hotplug.timer data/prismos-language.path data/prismos-language.service data/prismos-language-packs.service data/prismos-language-packs.timer DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system)
+# The spelling dictionaries each language needs (system-language).
+install(FILES data/10-spelling.tsv DESTINATION ${CMAKE_INSTALL_DATADIR}/prismos/language-packs.d)
 install(FILES data/72-prismos-driver-check.rules DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/udev/rules.d)
 
 # The root half of Advanced network settings and the firewall: encrypted DNS
 # for each new network, the VPN kill switch, loading the firewall again as
 # networks change and keeping the list of what it blocked. A system
 # service, so it carries none of the Settings app's QML or KDE dependencies.
-qt_add_executable(prismos-network src/networkd/main.cpp src/networkd/blocked.cpp src/networkd/blocked.h src/netshared.h)
+qt_add_executable(prismos-network src/networkd/main.cpp src/networkd/blocked.cpp src/networkd/blocked.h
+    src/networkd/addresswatch.cpp src/networkd/addresswatch.h src/networkd/noaddress.cpp src/networkd/noaddress.h src/netshared.h)
 target_include_directories(prismos-network PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_link_libraries(prismos-network PRIVATE Qt6::Core Qt6::DBus Qt6::Network)
 install(TARGETS prismos-network RUNTIME DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/prismos)

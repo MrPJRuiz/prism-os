@@ -993,6 +993,10 @@
             <source>Continue</source>
             <translation>Continua</translation>
         </message>
+        <message>
+            <source>That couldn't be saved. Prism OS asks again once you're signed in.</source>
+            <translation>Non è stato possibile salvare. Prism OS lo chiederà di nuovo dopo l'accesso.</translation>
+        </message>
     </context>
     <context>
         <name>WindowsAskStep</name>

@@ -7,7 +7,6 @@
 static const char *const ribbonStrings[] = {
     QT_TRANSLATE_NOOP("Ribbon", "File"),
     QT_TRANSLATE_NOOP("Ribbon", "Find a command"),
-    QT_TRANSLATE_NOOP("Ribbon", "Undo"),
     QT_TRANSLATE_NOOP("Ribbon", "Clipboard"),
     QT_TRANSLATE_NOOP("Ribbon", "Font"),
     QT_TRANSLATE_NOOP("Ribbon", "Paragraph"),

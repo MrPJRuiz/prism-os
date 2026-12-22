@@ -237,6 +237,14 @@
             <source>Each one opens as a new presentation with example slides in it. Type over them; new slides you add follow the same design.</source>
             <translation>Fiecare se deschide ca prezentare nouă cu diapozitive de exemplu. Tastați peste ele; diapozitivele noi pe care le adăugați urmează același design.</translation>
         </message>
+        <message>
+            <source>The menus in your language haven't downloaded yet. Prism OS tries again when this PC is online.</source>
+            <translation>Meniurile în limba dvs. nu s-au descărcat încă. Prism OS încearcă din nou când acest PC este online.</translation>
+        </message>
+        <message>
+            <source>Downloading the menus in your language. They show the next time you open a document.</source>
+            <translation>Se descarcă meniurile în limba dvs. Vor apărea data viitoare când deschideți un document.</translation>
+        </message>
     </context>
     <context>
         <name>Office</name>
@@ -865,10 +873,6 @@
         <message>
             <source>Opens and saves Word files</source>
             <translation>Deschide și salvează fișiere Word</translation>
-        </message>
-        <message>
-            <source>Built on LibreOffice</source>
-            <translation>Construit pe LibreOffice</translation>
         </message>
     </context>
 </TS>

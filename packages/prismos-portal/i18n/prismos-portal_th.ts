@@ -569,4 +569,11 @@
             <translation>พีซีเครื่องนี้</translation>
         </message>
     </context>
+    <context>
+        <name>Thumbnails</name>
+        <message>
+            <source>No preview</source>
+            <translation>ไม่มีตัวอย่าง</translation>
+        </message>
+    </context>
 </TS>

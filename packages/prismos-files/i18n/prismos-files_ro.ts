@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>Nu există niciun disc în această unitate. Introduceți unul și se va deschide aici.</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation>CD audio</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1050,10 +1054,6 @@
             <translation>Prism OS nu poate găsi „%1”. Verificați ortografia și încercați din nou.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Aceasta nu este o locație cunoscută de Prism OS. Tastați un folder sau un fișier, de exemplu ~/Documents, sau o adresă web.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>crea un fișier</translation>
         </message>
@@ -1184,6 +1184,35 @@
         <message>
             <source>extract</source>
             <translation>extrage</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Refacere comandă rapidă nouă</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Anulare comandă rapidă nouă</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Aceasta nu este o locație sau un program cunoscut de Prism OS. Tastați un folder sau un fișier, de exemplu ~/Documents, o adresă web sau numele unei aplicații.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Comandă rapidă</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Comandă rapidă</translation>
+        </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Refacere fișier nou</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Anulare fișier nou</translation>
         </message>
     </context>
     <context>
@@ -1892,6 +1921,22 @@
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Dublu clic pentru deschiderea unui element (un singur clic pentru selectare)</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Creare comandă rapidă</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Mutare aici</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Copiere aici</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Creare comenzi rapide aici</translation>
+        </message>
     </context>
     <context>
         <name>FolderLook</name>
@@ -2229,6 +2274,10 @@
         <message>
             <source>No disc</source>
             <translation>Niciun disc</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation>Deschideți-l pentru a reda sau a copia melodiile</translation>
         </message>
     </context>
     <context>
@@ -2731,7 +2780,7 @@
         </message>
         <message>
             <source>Looking for PCs nearby. They need Prism OS, and this network marked Home on both.</source>
-            <translation>Se caută PC-uri în apropiere. Au nevoie de Prism OS, iar această rețea trebuie marcată ca Privată pe ambele.</translation>
+            <translation>Se caută PC-uri în apropiere. Au nevoie de Prism OS, iar această rețea trebuie marcată ca Acasă pe ambele.</translation>
         </message>
         <message>
             <source>Send</source>
@@ -3366,6 +3415,41 @@
         </message>
     </context>
     <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Spațiu izolat</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>Spațiul izolat nu s-a putut deschide</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>Spațiul izolat are nevoie de afișajul Wayland al desktopului, iar acesta nu este disponibil.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>Filtrul de apeluri de sistem al spațiului izolat nu a putut fi configurat.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>Spațiul izolat nu a putut fi configurat.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't make the sealed space for it.</source>
+            <translation>Prism OS nu a putut crea spațiul închis pentru acesta.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1 s-a închis imediat</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>Poate avea nevoie de ceva ce spațiul izolat nu permite, cum ar fi internetul.</translation>
+        </message>
+    </context>
+    <context>
         <name>SafeBoxPlan</name>
         <message>
             <source>Only files can open in the safe box.</source>
@@ -3521,10 +3605,6 @@
             <translation>Creare comandă rapidă</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>O comandă rapidă deschide de aici un fișier, un folder sau o pagină web.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Locație</translation>
         </message>
@@ -3547,6 +3627,30 @@
         <message>
             <source>Create</source>
             <translation>Creare</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>O comandă rapidă deschide de aici un fișier, un folder, o aplicație sau o pagină web.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Răsfoire…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Fișier</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Folder</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Alegeți un fișier</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Alegeți un folder</translation>
         </message>
     </context>
     <context>

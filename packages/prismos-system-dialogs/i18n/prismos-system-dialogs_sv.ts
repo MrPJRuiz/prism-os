@@ -626,6 +626,25 @@
         </message>
     </context>
     <context>
+        <name>NetworkCard</name>
+        <message>
+            <source>You're connected to %1. Your answer decides what the other devices on it can see and reach.</source>
+            <translation>Du är ansluten till %1. Ditt svar avgör vad de andra enheterna där kan se och nå.</translation>
+        </message>
+        <message>
+            <source>Waiting for your password</source>
+            <translation>Väntar på ditt lösenord</translation>
+        </message>
+        <message>
+            <source>If you don't choose, it's treated as public. You can change this later in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Om du inte väljer behandlas det som offentligt. Du kan ändra detta senare i Inställningar &gt; Sekretess och säkerhet &gt; Brandvägg.</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>Inte nu</translation>
+        </message>
+    </context>
+    <context>
         <name>NotRespondingCard</name>
         <message>
             <source>%1 isn't responding</source>
@@ -751,6 +770,241 @@
         </message>
     </context>
     <context>
+        <name>PolicyMessage</name>
+        <message>
+            <source>Backup needs to read Windows mode's disk to back it up.</source>
+            <translation>Säkerhetskopiering behöver läsa disken för Windows-läge för att kunna säkerhetskopiera den.</translation>
+        </message>
+        <message>
+            <source>Backup needs permission to make its folder on this drive.</source>
+            <translation>Säkerhetskopiering behöver behörighet för att skapa sin mapp på den här enheten.</translation>
+        </message>
+        <message>
+            <source>Turn off the camera or microphone for every app?</source>
+            <translation>Vill du stänga av kameran eller mikrofonen för alla appar?</translation>
+        </message>
+        <message>
+            <source>Stop the app using the camera?</source>
+            <translation>Vill du hindra appen från att använda kameran?</translation>
+        </message>
+        <message>
+            <source>Turn this back on for every app?</source>
+            <translation>Vill du aktivera detta igen för alla appar?</translation>
+        </message>
+        <message>
+            <source>Allow the USB device Prism OS blocked? It will work until you unplug it.</source>
+            <translation>Vill du tillåta USB-enheten som Prism OS blockerade? Den fungerar tills du kopplar ur den.</translation>
+        </message>
+        <message>
+            <source>Cooler wants to change this PC's cooler</source>
+            <translation>Cooler vill ändra datorns kylare</translation>
+        </message>
+        <message>
+            <source>Prism OS needs an administrator password to change how this computer checks for updates.</source>
+            <translation>Prism OS behöver ett administratörslösenord för att ändra hur den här datorn söker efter uppdateringar.</translation>
+        </message>
+        <message>
+            <source>Connect this network drive as a folder?</source>
+            <translation>Vill du ansluta den här nätverksenheten som en mapp?</translation>
+        </message>
+        <message>
+            <source>Your phone will be able to approve administrator actions with your fingerprint.</source>
+            <translation>Telefonen kommer att kunna godkänna administratörsåtgärder med ditt fingeravtryck.</translation>
+        </message>
+        <message>
+            <source>Your phone will no longer approve administrator actions.</source>
+            <translation>Telefonen kommer inte längre att godkänna administratörsåtgärder.</translation>
+        </message>
+        <message>
+            <source>Protect this PC wants to change how the disk opens</source>
+            <translation>Skydda den här datorn vill ändra hur disken öppnas</translation>
+        </message>
+        <message>
+            <source>Lock this PC down</source>
+            <translation>Lås ned den här datorn</translation>
+        </message>
+        <message>
+            <source>Let Prism OS open this Windows drive at every start-up, so Steam can play the games on it?</source>
+            <translation>Vill du låta Prism OS öppna den här Windows-enheten vid varje start, så att Steam kan köra spelen på den?</translation>
+        </message>
+        <message>
+            <source>Change the restore points or how Prism OS starts?</source>
+            <translation>Vill du ändra återställningspunkterna eller hur Prism OS startar?</translation>
+        </message>
+        <message>
+            <source>Save a version of your files before putting one back?</source>
+            <translation>Vill du spara en version av dina filer innan du återställer en tidigare?</translation>
+        </message>
+        <message>
+            <source>Change how Rewind keeps earlier versions of files on this PC?</source>
+            <translation>Vill du ändra hur Återspolning behåller tidigare versioner av filer på den här datorn?</translation>
+        </message>
+        <message>
+            <source>Report a problem needs an administrator password to add the system log to your report.</source>
+            <translation>Rapportera ett problem behöver ett administratörslösenord för att lägga till systemloggen i rapporten.</translation>
+        </message>
+        <message>
+            <source>Change how Prism OS installs updates?</source>
+            <translation>Vill du ändra hur Prism OS installerar uppdateringar?</translation>
+        </message>
+        <message>
+            <source>Change when Prism OS updates?</source>
+            <translation>Vill du ändra när Prism OS uppdateras?</translation>
+        </message>
+        <message>
+            <source>Change where Prism OS sets the clock from?</source>
+            <translation>Vill du ändra varifrån Prism OS ställer klockan?</translation>
+        </message>
+        <message>
+            <source>Change how strongly Prism OS protects this computer?</source>
+            <translation>Vill du ändra hur starkt Prism OS skyddar den här datorn?</translation>
+        </message>
+        <message>
+            <source>Change what other computers can reach on this PC?</source>
+            <translation>Vill du ändra vad andra datorer kan komma åt på den här datorn?</translation>
+        </message>
+        <message>
+            <source>Turn the firewall off? Other computers will be able to reach any app on this PC that waits for connections.</source>
+            <translation>Vill du inaktivera brandväggen? Andra datorer kommer att kunna nå alla appar på den här datorn som väntar på anslutningar.</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses hyper-threading?</source>
+            <translation>Vill du ändra om den här datorn ska använda hypertrådning?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses Thunderbolt and USB4 devices?</source>
+            <translation>Vill du ändra om den här datorn ska använda Thunderbolt- och USB4-enheter?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer runs 32-bit apps such as Steam?</source>
+            <translation>Vill du ändra om den här datorn ska köra 32-bitarsappar som Steam?</translation>
+        </message>
+        <message>
+            <source>Install or remove gamescope for Steam games?</source>
+            <translation>Vill du installera eller ta bort gamescope för Steam-spel?</translation>
+        </message>
+        <message>
+            <source>Install or remove the performance overlay for Steam games?</source>
+            <translation>Vill du installera eller ta bort prestandaöverlägget för Steam-spel?</translation>
+        </message>
+        <message>
+            <source>Change which driver your NVIDIA graphics card uses?</source>
+            <translation>Vill du ändra vilken drivrutin NVIDIA-grafikkortet använder?</translation>
+        </message>
+        <message>
+            <source>Sign the drivers built on this PC so the firmware can trust them?</source>
+            <translation>Vill du signera drivrutinerna som har byggts på den här datorn så att den inbyggda programvaran kan lita på dem?</translation>
+        </message>
+        <message>
+            <source>Turn on Steam and 32-bit apps or anti-cheat support for games?</source>
+            <translation>Vill du aktivera Steam och 32-bitarsappar eller stöd för anti-fusk i spel?</translation>
+        </message>
+        <message>
+            <source>Install Steam from Valve and turn on the 32-bit apps it needs?</source>
+            <translation>Vill du installera Steam från Valve och aktivera de 32-bitarsappar som det behöver?</translation>
+        </message>
+        <message>
+            <source>Download and install Broadcom's driver for your Wi-Fi?</source>
+            <translation>Vill du ladda ned och installera Broadcoms drivrutin för Wi-Fi?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for your Xbox Wireless Adapter?</source>
+            <translation>Vill du ladda ned och installera drivrutinen för din Xbox Wireless Adapter?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for this Mac's FaceTime HD camera?</source>
+            <translation>Vill du ladda ned och installera drivrutinen för FaceTime HD-kameran i den här Mac-datorn?</translation>
+        </message>
+        <message>
+            <source>Download and install the typing method for this keyboard?</source>
+            <translation>Vill du ladda ned och installera inmatningsmetoden för det här tangentbordet?</translation>
+        </message>
+        <message>
+            <source>Download and install this printer's driver?</source>
+            <translation>Vill du ladda ned och installera skrivarens drivrutin?</translation>
+        </message>
+        <message>
+            <source>Change where a fingerprint can be used instead of the password?</source>
+            <translation>Vill du ändra var ett fingeravtryck kan användas i stället för lösenordet?</translation>
+        </message>
+        <message>
+            <source>Let Prism OS write a new pairing key into the fingerprint reader?</source>
+            <translation>Vill du låta Prism OS skriva en ny parkopplingsnyckel till fingeravtrycksläsaren?</translation>
+        </message>
+        <message>
+            <source>Add or remove a security key for signing in?</source>
+            <translation>Vill du lägga till eller ta bort en säkerhetsnyckel för inloggning?</translation>
+        </message>
+        <message>
+            <source>Change Prism OS's advanced protection?</source>
+            <translation>Vill du ändra det avancerade skyddet i Prism OS?</translation>
+        </message>
+        <message>
+            <source>Change whether Prism OS blocks the internet when a VPN drops?</source>
+            <translation>Vill du ändra om Prism OS ska blockera internet när ett VPN kopplas från?</translation>
+        </message>
+        <message>
+            <source>Change whether Wi-Fi uses a new private address every time it connects?</source>
+            <translation>Vill du ändra om Wi-Fi ska använda en ny privat adress vid varje anslutning?</translation>
+        </message>
+        <message>
+            <source>Measure what Prism OS can clear to free up space?</source>
+            <translation>Vill du mäta vad Prism OS kan rensa för att frigöra utrymme?</translation>
+        </message>
+        <message>
+            <source>Free up space by removing what Prism OS no longer needs?</source>
+            <translation>Vill du frigöra utrymme genom att ta bort det som Prism OS inte längre behöver?</translation>
+        </message>
+        <message>
+            <source>Let Prism OS free up space by itself when the disk is nearly full?</source>
+            <translation>Vill du låta Prism OS frigöra utrymme automatiskt när disken är nästan full?</translation>
+        </message>
+        <message>
+            <source>Free up space now that the disk is nearly full?</source>
+            <translation>Vill du frigöra utrymme nu när disken är nästan full?</translation>
+        </message>
+        <message>
+            <source>Change the languages Brave checks spelling in?</source>
+            <translation>Vill du ändra vilka språk Brave kontrollerar stavningen på?</translation>
+        </message>
+        <message>
+            <source>Change who can use this computer?</source>
+            <translation>Vill du ändra vem som kan använda den här datorn?</translation>
+        </message>
+        <message>
+            <source>Set up a new language on this computer?</source>
+            <translation>Vill du konfigurera ett nytt språk på den här datorn?</translation>
+        </message>
+        <message>
+            <source>Setup wants to create the first account on this computer.</source>
+            <translation>Installationsguiden vill skapa det första kontot på den här datorn.</translation>
+        </message>
+        <message>
+            <source>Setup wants to finish and sign in to the new account.</source>
+            <translation>Installationsguiden vill slutföra och logga in på det nya kontot.</translation>
+        </message>
+        <message>
+            <source>Look for other systems on this PC?</source>
+            <translation>Vill du söka efter andra system på den här datorn?</translation>
+        </message>
+        <message>
+            <source>Change what this PC starts?</source>
+            <translation>Vill du ändra vad den här datorn startar?</translation>
+        </message>
+        <message>
+            <source>Opening Windows apps from here needs the administrator password.</source>
+            <translation>Du behöver administratörslösenordet för att öppna Windows-appar härifrån.</translation>
+        </message>
+        <message>
+            <source>Let Windows use this USB device? It goes to Windows whenever Windows mode is running.</source>
+            <translation>Vill du låta Windows använda den här USB-enheten? Den går till Windows när Windows-läge körs.</translation>
+        </message>
+        <message>
+            <source>Remove Windows mode? Windows and the programs in it are deleted.</source>
+            <translation>Vill du ta bort Windows-läge? Windows och programmen i det tas bort.</translation>
+        </message>
+    </context>
+    <context>
         <name>Prompts</name>
         <message>
             <source>Tonight at %1</source>
@@ -859,6 +1113,10 @@
         <message>
             <source>Not now</source>
             <translation>Inte nu</translation>
+        </message>
+        <message>
+            <source>Your choice couldn't be saved. Try again in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Ditt val kunde inte sparas. Försök igen i Inställningar &gt; Sekretess och säkerhet &gt; Brandvägg.</translation>
         </message>
     </context>
     <context>

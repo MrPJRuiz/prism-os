@@ -2,6 +2,100 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="el">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>Ασφαλής εκκίνηση</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Εισαγάγετε τον κωδικό πρόσβασης του δίσκου</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>Αυτός ο κωδικός πρόσβασης δεν λειτούργησε. Δοκιμάστε ξανά.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Εισαγάγετε το PIN σας για εκκίνηση</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>Αυτό το PIN δεν λειτούργησε. Δοκιμάστε ξανά.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Εισαγάγετε το PIN του κλειδιού ασφαλείας σας</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Αγγίξτε το κλειδί ασφαλείας σας</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Εισαγάγετε τον κωδικό πλήρους κλειδώματος</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>Τα αρχεία σας είναι κρυπτογραφημένα μέχρι να τον εισαγάγετε</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Το Caps Lock είναι ενεργό</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>Χρήση αυτού του χρώματος</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>Επιλογή χρώματος</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Άκυρο</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>Σκίαση</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>Απόχρωση</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>Δεκαεξαδικός κωδικός</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Κόκκινο</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Πράσινο</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Μπλε</translation>
+        </message>
+    </context>
+    <context>
         <name>ComboBox</name>
         <message>
             <source>%1, %2</source>
@@ -41,6 +135,60 @@
         <message>
             <source>Scrolling strip</source>
             <translation>Κυλιόμενη λωρίδα</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>Αυτό το δίκτυο δεν δίνει διεύθυνση IP στον υπολογιστή σας</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>Ίσως ο δρομολογητής δεν έχει άλλες διαθέσιμες διευθύνσεις. Κάντε επανεκκίνηση του δρομολογητή ή δοκιμάστε ξανά.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>Δεν θα φορτώνει τίποτα μέχρι να πάρει μία. Κάντε επανεκκίνηση του δρομολογητή ή δοκιμάστε ξανά.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>Νέα προσπάθεια</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Δοκιμάστε ξανά</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>Είναι οικιακό, εταιρικό ή δημόσιο δίκτυο;</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Οικιακό</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Εμπιστεύεστε τις συσκευές εδώ. Βρείτε εκτυπωτές και οθόνες, μοιραστείτε αρχεία και συνδέστε το τηλέφωνό σας.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Εργασίας</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Βρείτε και χρησιμοποιήστε εκτυπωτές και κοινόχρηστους φακέλους. Αυτός ο υπολογιστής δεν μοιράζεται τίποτα δικό του αν δεν το ενεργοποιήσετε.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Δημόσιο</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Καφετέριες, ξενοδοχεία και οπουδήποτε αλλού. Αυτός ο υπολογιστής μένει κρυφός και δεν αναζητά άλλες συσκευές.</translation>
         </message>
     </context>
     <context>
@@ -186,6 +334,17 @@
         <message>
             <source>Selection</source>
             <translation>Επιλογή</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>Αυτό το δίκτυο αντιμετωπίζεται ως δημόσιο.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Αλλαγή</translation>
         </message>
     </context>
     <context>

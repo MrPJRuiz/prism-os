@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>U ovom pogonu nema diska. Umetnite disk i otvorit će se ovdje.</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation>Audio CD</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1050,10 +1054,6 @@
             <translation>Prism OS ne može pronaći „%1“. Provjerite pravopis i pokušajte ponovno.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>To nije mjesto koje Prism OS poznaje. Upišite mapu ili datoteku, na primjer ~/Documents, ili web adresu.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>izradu datoteke</translation>
         </message>
@@ -1184,6 +1184,35 @@
         <message>
             <source>extract</source>
             <translation>izdvojiti</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Ponovi novi prečac</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Poništi novi prečac</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>To nije mjesto ni program koji Prism OS poznaje. Upišite mapu ili datoteku, na primjer ~/Documents, web adresu ili naziv aplikacije.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Prečac</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Prečac</translation>
+        </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Ponovi novu datoteku</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Poništi novu datoteku</translation>
         </message>
     </context>
     <context>
@@ -1892,6 +1921,22 @@
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Otvori stavku dvostrukim klikom (jednim klikom odaberi)</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Izradi prečac</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Premjesti ovdje</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopiraj ovdje</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Izradi prečace ovdje</translation>
+        </message>
     </context>
     <context>
         <name>FolderLook</name>
@@ -2229,6 +2274,10 @@
         <message>
             <source>No disc</source>
             <translation>Nema diska</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation>Otvorite ga da biste reproducirali ili kopirali pjesme</translation>
         </message>
     </context>
     <context>
@@ -2731,7 +2780,7 @@
         </message>
         <message>
             <source>Looking for PCs nearby. They need Prism OS, and this network marked Home on both.</source>
-            <translation>Traženje računala u blizini. Trebaju imati Prism OS, a ova mreža mora biti označena kao Privatna na oba.</translation>
+            <translation>Traženje računala u blizini. Trebaju imati Prism OS, a ova mreža mora biti označena kao Kućna na oba.</translation>
         </message>
         <message>
             <source>Send</source>
@@ -3366,6 +3415,41 @@
         </message>
     </context>
     <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Sigurna kutija</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>Sigurna kutija nije se mogla otvoriti</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>Sigurna kutija treba Wayland zaslon radne površine, a on nije dostupan.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>Filtar sistemskih poziva sigurne kutije nije bilo moguće postaviti.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>Sigurnu kutiju nije bilo moguće postaviti.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't make the sealed space for it.</source>
+            <translation>Prism OS nije mogao stvoriti zatvoreni prostor za nju.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>Aplikacija %1 odmah se zatvorila</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>Možda joj treba nešto što sigurna kutija ne propušta, primjerice internet.</translation>
+        </message>
+    </context>
+    <context>
         <name>SafeBoxPlan</name>
         <message>
             <source>Only files can open in the safe box.</source>
@@ -3521,10 +3605,6 @@
             <translation>Izradi prečac</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Prečac odavde otvara datoteku, mapu ili web-stranicu.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Lokacija</translation>
         </message>
@@ -3547,6 +3627,30 @@
         <message>
             <source>Create</source>
             <translation>Izradi</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Prečac odavde otvara datoteku, mapu, aplikaciju ili web-stranicu.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Pregledaj…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Datoteka</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Mapa</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Odaberite datoteku</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Odaberite mapu</translation>
         </message>
     </context>
     <context>

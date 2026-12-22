@@ -288,7 +288,10 @@ bool SearchIndex::open()
          " PRIMARY KEY(account, folder, uid)) WITHOUT ROWID;"
          "CREATE INDEX IF NOT EXISTS docs_tid ON docs(tid);"
          "CREATE VIRTUAL TABLE IF NOT EXISTS fts USING fts5(subject, sender, body, tokenize='unicode61 remove_diacritics 2', prefix='2 3');");
-    exec(m_db, QByteArray("PRAGMA user_version=" + QByteArray::number(schemaVersion)).constData());
+    // Setting user_version dirties page one even when the value is unchanged.
+    if (version != schemaVersion) {
+        exec(m_db, QByteArray("PRAGMA user_version=" + QByteArray::number(schemaVersion)).constData());
+    }
     return true;
 }
 
@@ -331,7 +334,10 @@ qint64 SearchIndex::textFor(const QString &accountId, quint64 messageId)
 
 void SearchIndex::place(const QString &accountId, const QString &fullName, const QString &uid, qint64 textId)
 {
-    Statement q(m_db, "INSERT OR REPLACE INTO docs(account, folder, uid, tid) VALUES(?1, ?2, ?3, ?4)");
+    // Cached messages are revisited when opened. Leave unchanged rows and
+    // the secondary index alone, while still handling reassigned UIDs.
+    Statement q(m_db, "INSERT INTO docs(account, folder, uid, tid) VALUES(?1, ?2, ?3, ?4)"
+                      " ON CONFLICT(account, folder, uid) DO UPDATE SET tid=excluded.tid WHERE docs.tid<>excluded.tid");
     q.bind(1, accountId).bind(2, fullName).bind(3, uid).bind(4, textId);
     q.run();
 }

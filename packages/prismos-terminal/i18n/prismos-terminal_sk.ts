@@ -95,6 +95,46 @@
             <source>Blurs the desktop behind the text so it stays easy to read.</source>
             <translation>Rozmaže pracovnú plochu za textom, aby zostal ľahko čitateľný.</translation>
         </message>
+        <message>
+            <source>Colours</source>
+            <translation>Farby</translation>
+        </message>
+        <message>
+            <source>Change any of these in the scheme you chose. Choosing another scheme brings its own colours.</source>
+            <translation>Zmeňte ktorúkoľvek z týchto farieb vo vybranej schéme. Výber inej schémy prinesie jej vlastné farby.</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>Farba textu</translation>
+        </message>
+        <message>
+            <source>What you type, and most of what programs print.</source>
+            <translation>To, čo píšete, a väčšina toho, čo programy vypisujú.</translation>
+        </message>
+        <message>
+            <source>Background colour</source>
+            <translation>Farba pozadia</translation>
+        </message>
+        <message>
+            <source>Prompt colour</source>
+            <translation>Farba výzvy</translation>
+        </message>
+        <message>
+            <source>Your name and this PC's before each command. Anything else that programs print in green changes with it.</source>
+            <translation>Vaše meno a názov tohto počítača pred každým príkazom. Zmení sa s ňou aj všetko ostatné, čo programy vypisujú zelenou.</translation>
+        </message>
+        <message>
+            <source>Reset to defaults</source>
+            <translation>Obnoviť predvolené nastavenia</translation>
+        </message>
+        <message>
+            <source>Puts every setting on this page back to how it came.</source>
+            <translation>Vráti všetky nastavenia na tejto stránke do pôvodného stavu.</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>Obnoviť</translation>
+        </message>
     </context>
     <context>
         <name>Chrome</name>
@@ -241,6 +281,13 @@
         <message>
             <source>Print selection</source>
             <translation>Tlačiť výber</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourRow</name>
+        <message>
+            <source>Use the scheme's colour</source>
+            <translation>Použiť farbu schémy</translation>
         </message>
     </context>
     <context>

@@ -33,6 +33,9 @@ const QString deviceInterface = QStringLiteral("net.reactivated.Fprint.Device");
 const QString errorPrefix = QStringLiteral("net.reactivated.Fprint.Error.");
 const QString useFile = QStringLiteral("/etc/prismos/fingerprint.conf");
 const QString useHelper = QStringLiteral("/usr/libexec/prismos/settings-fingerprint");
+const QString keyHelper = QStringLiteral("/usr/libexec/prismos/settings-fingerprint-key");
+const QString keyReaders = QStringLiteral("/usr/share/prismos-settings/fingerprint-key-readers");
+const QString keysAgreed = QStringLiteral("/etc/prismos/fingerprint-keys/");
 const QString walletKeys = QStringLiteral("org.prismos.WalletKeys1");
 
 // Not waited for: the finger works either way, and without the key the
@@ -63,7 +66,24 @@ struct Readers {
     bool unsupported = false;
     QString place;
     bool usb = false;
+    // One plugged in whose driver writes a pairing key into it.
+    QString key;
 };
+
+QSet<QString> readersGivenAKey()
+{
+    QSet<QString> ids;
+    QFile file(keyReaders);
+    if (file.open(QIODevice::ReadOnly | QIODevice::Text)) {
+        while (!file.atEnd()) {
+            const QString line = QString::fromLatin1(file.readLine()).trimmed();
+            if (!line.isEmpty() && !line.startsWith(QLatin1Char('#'))) {
+                ids.insert(line);
+            }
+        }
+    }
+    return ids;
+}
 
 // libfprint's udev hwdb names every reader it knows, supported ones first
 // and then, under an "unsupported" comment, the ones it can't drive. The
@@ -96,6 +116,8 @@ Readers lookAtReaders()
     // detachable. A reader that isn't removable on one of those is in it.
     const bool portable = QSet<int>{8, 9, 10, 14, 31, 32}.contains(chassisType);
 
+    const QSet<QString> givenAKey = readersGivenAKey();
+
     const QDir usb(QStringLiteral("/sys/bus/usb/devices"));
     const QStringList entries = usb.entryList(QDir::Dirs | QDir::NoDotAndDotDot);
     for (const QString &entry : entries) {
@@ -105,6 +127,9 @@ Readers lookAtReaders()
             continue;
         }
         const QString id = QString::fromLatin1(vendor.readAll().trimmed() + ':' + product.readAll().trimmed()).toLower();
+        if (supported.contains(id) && givenAKey.contains(id)) {
+            readers.key = id;
+        }
         if (unsupported.contains(id)) {
             readers.unsupported = true;
         } else if (supported.contains(id) && readers.place.isEmpty()) {
@@ -384,6 +409,7 @@ void Fingerprint::reload()
         m_unsupported = m_device.isEmpty() && readers.unsupported;
         m_place = readers.place;
         m_usb = readers.usb;
+        m_keyReader = readers.key;
         readFingers();
         Q_EMIT changed();
     });
@@ -476,9 +502,51 @@ void Fingerprint::release()
     }
 }
 
-void Fingerprint::begin(const QString &password)
+// Asked again whenever no finger is set up, even if someone said yes before:
+// Windows may have put its own key back since, or it may be another person.
+bool Fingerprint::newKey() const
+{
+    return !m_keyReader.isEmpty() && (m_fingers.isEmpty() || !QFile::exists(keysAgreed + m_keyReader));
+}
+
+// The reader's driver writes its key only once root has noted that it may.
+// polkit's question about that is answered by the agent begin() started, so
+// this comes before the reader is claimed.
+void Fingerprint::agreeKey(const std::function<void()> &next)
+{
+    if (m_keyReader.isEmpty() || QFile::exists(keysAgreed + m_keyReader)) {
+        next();
+        return;
+    }
+    auto process = new QProcess(this);
+    connect(process, &QProcess::errorOccurred, this, [process](QProcess::ProcessError error) {
+        if (error == QProcess::FailedToStart) {
+            Q_EMIT process->finished(127, QProcess::CrashExit);
+        }
+    });
+    connect(process, &QProcess::finished, this, [this, process, next, attempt = m_attempt](int code, QProcess::ExitStatus status) {
+        process->deleteLater();
+        if (attempt != m_attempt) {
+            return;
+        }
+        if (status != QProcess::NormalExit || code != 0) {
+            dropAgent();
+            setBusy(QString());
+            Q_EMIT failed(QStringLiteral("setup"), tr("The fingerprint reader couldn't be started. Try again."));
+            return;
+        }
+        next();
+    });
+    process->start(QStringLiteral("pkexec"), {keyHelper, m_keyReader});
+}
+
+void Fingerprint::begin(const QString &password, bool keyAgreed)
 {
     if (!m_busy.isEmpty() || m_device.isEmpty() || password.isEmpty()) {
+        return;
+    }
+    if (newKey() && !keyAgreed) {
+        Q_EMIT failed(QStringLiteral("setup"), tr("The fingerprint reader couldn't be started. Try again."));
         return;
     }
     if (nextFinger().isEmpty()) {
@@ -515,7 +583,7 @@ void Fingerprint::begin(const QString &password)
         m_passed = 0;
         m_retry.clear();
         Q_EMIT enrollChanged();
-        claim([this] { startEnroll(); }, QStringLiteral("setup"));
+        agreeKey([this] { claim([this] { startEnroll(); }, QStringLiteral("setup")); });
     });
 }
 
@@ -646,8 +714,12 @@ void Fingerprint::onEnrollStatus(const QString &result, bool done)
     stopEnroll([this, failure, gone, finger = m_finger] {
         readFingers();
         Q_EMIT changed();
+        // The reader is let go as soon as the finger is done, not when the
+        // dialog closes. While Settings held it, the lock screen and the
+        // sign-in screen could not claim it, so locking straight away to try
+        // the new finger turned it down. Another finger claims it again.
+        release();
         if (gone) {
-            release();
             reload();
         }
         if (failure.isEmpty()) {

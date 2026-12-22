@@ -47,7 +47,7 @@ EdgeWidget {
         font.family: UI.Style.fontFamily
         font.pixelSize: 13
         font.features: ({ "tnum": 1 })
-        color: UI.Style.ink
+        color: EdgeInk.ink
         elide: Text.ElideRight
     }
 
@@ -69,7 +69,7 @@ EdgeWidget {
                 width: 13
                 height: 13
                 path: "M4 7h13a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-13a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2zM22 10.5v3"
-                color: UI.Style.inkMuted
+                color: EdgeInk.sub
             }
 
             Label {
@@ -77,7 +77,7 @@ EdgeWidget {
                 text: widget.title
                 font.pixelSize: 12
                 font.weight: UI.Style.weightMedium
-                color: UI.Style.inkMuted
+                color: EdgeInk.sub
             }
         }
 
@@ -106,7 +106,7 @@ EdgeWidget {
                     radius: 5
                     color: "transparent"
                     border.width: 1.5
-                    border.color: UI.Style.inkMuted
+                    border.color: EdgeInk.sub
 
                     Rectangle {
                         x: 3
@@ -114,7 +114,7 @@ EdgeWidget {
                         height: parent.height - 6
                         width: (parent.width - 6) * Math.max(0, Math.min(1, Battery.level / 100))
                         radius: 2
-                        color: UI.Style.accent
+                        color: EdgeInk.accent
 
                         Behavior on width {
                             enabled: widget.animate
@@ -130,7 +130,7 @@ EdgeWidget {
                     height: 9
                     topRightRadius: 2
                     bottomRightRadius: 2
-                    color: UI.Style.inkMuted
+                    color: EdgeInk.sub
                 }
             }
         }
@@ -140,7 +140,7 @@ EdgeWidget {
             visible: text.length > 0
             text: widget.status
             font.pixelSize: 12
-            color: UI.Style.inkMuted
+            color: EdgeInk.sub
         }
     }
 }

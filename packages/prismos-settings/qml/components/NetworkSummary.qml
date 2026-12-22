@@ -1,5 +1,6 @@
 import QtQuick
 import org.kde.plasma.networkmanagement as PlasmaNM
+import PrismOS.UI as UI
 
 // What the computer is connected to, in one line, from the same models the
 // network tray icon uses.
@@ -11,13 +12,15 @@ QtObject {
     property bool connecting: false
     readonly property bool connected: name.length > 0
     readonly property bool wifi: type === PlasmaNM.Enums.Wireless
-    readonly property bool online: status.connectivity === 4
+    readonly property bool online: status.connectivity === 4 && !address.missing
     readonly property string title: connected ? name : connecting ? qsTr("Connecting") : qsTr("Not connected")
     readonly property string caption: connected
         ? (online ? (wifi ? qsTr("Wi-Fi, connected") : qsTr("Connected")) : qsTr("Connected, no internet"))
         : (enabledConnections.wirelessEnabled ? qsTr("No network in use") : qsTr("Wi-Fi is off"))
     readonly property string iconName: connected ? (wifi ? "wifi" : "ethernet") : "wifi-off"
 
+    // Connected to a network that never gave this PC an address.
+    property UI.NetworkAddress address: UI.NetworkAddress {}
     property PlasmaNM.NetworkStatus status: PlasmaNM.NetworkStatus {}
     property PlasmaNM.EnabledConnections enabledConnections: PlasmaNM.EnabledConnections {}
     property PlasmaNM.NetworkModel networkModel: PlasmaNM.NetworkModel {}

@@ -759,6 +759,153 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>The Windows app</source>
+            <translation>A Windows-alkalmazás</translation>
+        </message>
+        <message>
+            <source>Windows mode is still being set up. Windows apps open once it's finished.</source>
+            <translation>A Windows-mód beállítása még folyamatban van. A Windows-alkalmazások a befejezése után nyílnak meg.</translation>
+        </message>
+        <message>
+            <source>Windows mode is busy. Try again in a moment.</source>
+            <translation>A Windows-mód elfoglalt. Próbálja újra egy pillanat múlva.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't set up on this PC. Set it up again from Settings.</source>
+            <translation>A Windows-mód nincs beállítva ezen a számítógépen. Állítsa be újra a Beállításokban.</translation>
+        </message>
+        <message>
+            <source>Windows mode on this PC is set up for another account.</source>
+            <translation>A Windows-mód ezen a számítógépen egy másik fiókhoz van beállítva.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC is short of free memory. Close some apps, then try again.</source>
+            <translation>A Windows nem tudott elindulni, mert kevés a szabad memória ezen a számítógépen. Zárjon be néhány alkalmazást, majd próbálja újra.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC's disk is full. Free up some space, then try again.</source>
+            <translation>A Windows nem tudott elindulni, mert a számítógép lemeze megtelt. Szabadítson fel helyet, majd próbálja újra.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because virtualisation isn't available. Check it's switched on in the PC's firmware settings.</source>
+            <translation>A Windows nem tudott elindulni, mert a virtualizálás nem érhető el. Ellenőrizze, hogy be van-e kapcsolva a számítógép belső vezérlőprogramjának beállításaiban.</translation>
+        </message>
+        <message>
+            <source>The part of Prism OS that runs Windows isn't answering. Restart the PC, then try again.</source>
+            <translation>A Prism OS Windowst futtató része nem válaszol. Indítsa újra a számítógépet, majd próbálja újra.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because Prism OS is using its drive. Close anything open from it, then try again.</source>
+            <translation>A Windows nem tudott elindulni, mert a Prism OS használja a meghajtóját. Zárjon be mindent, ami onnan van megnyitva, majd próbálja újra.</translation>
+        </message>
+        <message>
+            <source>Windows started but stopped responding. Try again, or restart the PC.</source>
+            <translation>A Windows elindult, de már nem válaszol. Próbálja újra, vagy indítsa újra a számítógépet.</translation>
+        </message>
+        <message>
+            <source>Windows started but isn't letting Prism OS connect yet. Try again in a minute.</source>
+            <translation>A Windows elindult, de még nem engedi csatlakozni a Prism OS-t. Próbálja újra egy perc múlva.</translation>
+        </message>
+        <message>
+            <source>Windows took too long to start. Try again, or restart the PC.</source>
+            <translation>A Windows indítása túl sokáig tartott. Próbálja újra, vagy indítsa újra a számítógépet.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start. Try again, or restart the PC.</source>
+            <translation>A Windows nem tudott elindulni. Próbálja újra, vagy indítsa újra a számítógépet.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't answering. Restart the PC, then try again.</source>
+            <translation>A Windows-mód nem válaszol. Indítsa újra a számítógépet, majd próbálja újra.</translation>
+        </message>
+        <message>
+            <source>Windows mode couldn't sign in to Windows. Restart the PC, then try again.</source>
+            <translation>A Windows-mód nem tudott bejelentkezni a Windowsba. Indítsa újra a számítógépet, majd próbálja újra.</translation>
+        </message>
+        <message>
+            <source>Windows didn't accept Windows mode's sign-in. Try again, and Windows mode signs in afresh.</source>
+            <translation>A Windows nem fogadta el a Windows-mód bejelentkezését. Próbálja újra, és a Windows-mód ismét bejelentkezik.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't connect to Windows. Try again, or restart the PC.</source>
+            <translation>A Prism OS nem tudott csatlakozni a Windowshoz. Próbálja újra, vagy indítsa újra a számítógépet.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't open the window for %1. Try again, or restart the PC.</source>
+            <translation>A Prism OS nem tudta megnyitni a(z) %1 ablakát. Próbálja újra, vagy indítsa újra a számítógépet.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start %1. Try again.</source>
+            <translation>A Windows nem tudta elindítani a következőt: %1. Próbálja újra.</translation>
+        </message>
+        <message>
+            <source>Windows signed in but wasn't ready to open %1 in time. Try again.</source>
+            <translation>A Windows bejelentkezett, de nem készült el időben a(z) %1 megnyitására. Próbálja újra.</translation>
+        </message>
+        <message>
+            <source>The connection to Windows ended while %1 was opening. Try again.</source>
+            <translation>A kapcsolat a Windowszal megszakadt a(z) %1 megnyitása közben. Próbálja újra.</translation>
+        </message>
+        <message>
+            <source>%1 started, but Windows kept its window hidden.</source>
+            <translation>A(z) %1 elindult, de a Windows elrejtve tartotta az ablakát.</translation>
+        </message>
+        <message>
+            <source>%1 didn't show a window.</source>
+            <translation>A(z) %1 nem jelenített meg ablakot.</translation>
+        </message>
+        <message>
+            <source>%1 closed before it opened. It may have run into a problem.</source>
+            <translation>A(z) %1 bezárult, mielőtt megnyílt volna. Lehet, hogy hibába ütközött.</translation>
+        </message>
+        <message>
+            <source>Opening %1 was cancelled.</source>
+            <translation>A(z) %1 megnyitása megszakítva.</translation>
+        </message>
+        <message>
+            <source>%1 is already running in Windows, in the background, and didn't open a window this time.</source>
+            <translation>A(z) %1 már fut a Windowsban, a háttérben, és ezúttal nem nyitott ablakot.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open, and Windows mode never heard why.</source>
+            <translation>A(z) %1 nem nyílt meg, és a Windows-mód nem kapott róla információt, miért.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open. Try again, or restart the PC.</source>
+            <translation>A(z) %1 nem nyílt meg. Próbálja újra, vagy indítsa újra a számítógépet.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows-mód</translation>
+        </message>
+        <message>
+            <source>%1 didn't open</source>
+            <translation>%1 nem nyílt meg</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>Részletek</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Copy %1 into Documents and open the copy?</source>
+            <translation>A Windows-alkalmazások csak a megosztott mappáiban lévő fájlokat tudják megnyitni. A Dokumentumok mappába másolja a(z) %1 fájlt, és megnyitja a másolatot?</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Move it to Documents, then try again.</source>
+            <translation>A Windows-alkalmazások csak a megosztott mappáiban lévő fájlokat tudják megnyitni. Helyezze át a Dokumentumok mappába, majd próbálja újra.</translation>
+        </message>
+        <message>
+            <source>The file couldn't be copied to Documents. Check there's space on this PC.</source>
+            <translation>A fájlt nem sikerült a Dokumentumok mappába másolni. Ellenőrizze, van-e elég hely ezen a számítógépen.</translation>
+        </message>
+        <message>
+            <source>Restart this PC to finish.</source>
+            <translation>A befejezéshez indítsa újra a számítógépet.</translation>
+        </message>
+    </context>
+    <context>
         <name>SetupApp</name>
         <message>
             <source>Up to %1 GB</source>
@@ -1566,6 +1713,26 @@
         <message>
             <source>Windows stopped partway through getting ready. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
             <translation>A Windows az előkészülés közben leállt. Próbálja újra, és ha ismét előfordul, küldje el a Probléma jelentése funkcióval, hogy kijavíthassuk.</translation>
+        </message>
+        <message>
+            <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
+            <translation>A Windows a telepítés közben leállt. Próbálja újra, és ha ismét előfordul, küldje el a Probléma jelentése funkcióval, hogy kijavíthassuk.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>A Windows telepítője betöltődött, majd leállt, mielőtt bármit telepített volna. Küldje el a Probléma jelentése funkcióval, amely képet is csatol arról, hol állt le a Windows.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>A Windows telepítője betöltődött az Ön fájljából, majd leállt, mielőtt bármit telepített volna. Kezdje újra, és hagyja, hogy a Windows-mód töltse le a Windows 11-et a Microsofttól.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>Ennek a számítógépnek a processzora nem tudja futtatni a Windows 11 jelenlegi verzióit, ezért a Windows-mód nem fog működni rajta.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>Ez a fájl a Windows 11 módosított másolata saját telepítési válaszokkal, amelyek miatt a Windows-mód nem tudja beállítani. Használja a Microsoft eredeti példányát.</translation>
         </message>
     </context>
 </TS>

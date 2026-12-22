@@ -627,6 +627,25 @@
         </message>
     </context>
     <context>
+        <name>NetworkCard</name>
+        <message>
+            <source>You're connected to %1. Your answer decides what the other devices on it can see and reach.</source>
+            <translation>Ste pripojení k sieti %1. Vaša odpoveď určí, čo v nej ostatné zariadenia uvidia a k čomu sa dostanú.</translation>
+        </message>
+        <message>
+            <source>Waiting for your password</source>
+            <translation>Čaká sa na vaše heslo</translation>
+        </message>
+        <message>
+            <source>If you don't choose, it's treated as public. You can change this later in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Ak nevyberiete, bude sa považovať za verejnú. Neskôr to môžete zmeniť v časti Nastavenia &gt; Ochrana osobných údajov a zabezpečenie &gt; Brána firewall.</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>Teraz nie</translation>
+        </message>
+    </context>
+    <context>
         <name>NotRespondingCard</name>
         <message>
             <source>%1 isn't responding</source>
@@ -752,6 +771,241 @@
         </message>
     </context>
     <context>
+        <name>PolicyMessage</name>
+        <message>
+            <source>Backup needs to read Windows mode's disk to back it up.</source>
+            <translation>Zálohovanie potrebuje čítať disk režimu Windows, aby ho mohlo zálohovať.</translation>
+        </message>
+        <message>
+            <source>Backup needs permission to make its folder on this drive.</source>
+            <translation>Zálohovanie potrebuje povolenie na vytvorenie svojho priečinka na tejto jednotke.</translation>
+        </message>
+        <message>
+            <source>Turn off the camera or microphone for every app?</source>
+            <translation>Vypnúť kameru alebo mikrofón pre všetky aplikácie?</translation>
+        </message>
+        <message>
+            <source>Stop the app using the camera?</source>
+            <translation>Zabrániť aplikácii používať kameru?</translation>
+        </message>
+        <message>
+            <source>Turn this back on for every app?</source>
+            <translation>Znova to zapnúť pre všetky aplikácie?</translation>
+        </message>
+        <message>
+            <source>Allow the USB device Prism OS blocked? It will work until you unplug it.</source>
+            <translation>Povoliť zariadenie USB, ktoré Prism OS zablokoval? Bude fungovať, kým ho neodpojíte.</translation>
+        </message>
+        <message>
+            <source>Cooler wants to change this PC's cooler</source>
+            <translation>Cooler chce zmeniť nastavenie chladiča tohto počítača</translation>
+        </message>
+        <message>
+            <source>Prism OS needs an administrator password to change how this computer checks for updates.</source>
+            <translation>Prism OS potrebuje heslo správcu na zmenu spôsobu, akým tento počítač vyhľadáva aktualizácie.</translation>
+        </message>
+        <message>
+            <source>Connect this network drive as a folder?</source>
+            <translation>Pripojiť túto sieťovú jednotku ako priečinok?</translation>
+        </message>
+        <message>
+            <source>Your phone will be able to approve administrator actions with your fingerprint.</source>
+            <translation>Váš telefón bude môcť schvaľovať akcie správcu pomocou vášho odtlačku.</translation>
+        </message>
+        <message>
+            <source>Your phone will no longer approve administrator actions.</source>
+            <translation>Váš telefón už nebude schvaľovať akcie správcu.</translation>
+        </message>
+        <message>
+            <source>Protect this PC wants to change how the disk opens</source>
+            <translation>Chrániť tento počítač chce zmeniť spôsob otvárania disku</translation>
+        </message>
+        <message>
+            <source>Lock this PC down</source>
+            <translation>Núdzovo uzamknúť tento počítač</translation>
+        </message>
+        <message>
+            <source>Let Prism OS open this Windows drive at every start-up, so Steam can play the games on it?</source>
+            <translation>Povoliť systému Prism OS otvárať túto jednotku Windows pri každom spustení, aby Steam mohol spúšťať hry na nej?</translation>
+        </message>
+        <message>
+            <source>Change the restore points or how Prism OS starts?</source>
+            <translation>Zmeniť body obnovenia alebo spôsob spúšťania systému Prism OS?</translation>
+        </message>
+        <message>
+            <source>Save a version of your files before putting one back?</source>
+            <translation>Uložiť verziu vašich súborov pred obnovením niektorej staršej?</translation>
+        </message>
+        <message>
+            <source>Change how Rewind keeps earlier versions of files on this PC?</source>
+            <translation>Zmeniť, ako Návrat v čase uchováva staršie verzie súborov v tomto počítači?</translation>
+        </message>
+        <message>
+            <source>Report a problem needs an administrator password to add the system log to your report.</source>
+            <translation>Nahlásiť problém potrebuje heslo správcu, aby do vášho hlásenia pridal systémový denník.</translation>
+        </message>
+        <message>
+            <source>Change how Prism OS installs updates?</source>
+            <translation>Zmeniť, ako Prism OS inštaluje aktualizácie?</translation>
+        </message>
+        <message>
+            <source>Change when Prism OS updates?</source>
+            <translation>Zmeniť, kedy sa Prism OS aktualizuje?</translation>
+        </message>
+        <message>
+            <source>Change where Prism OS sets the clock from?</source>
+            <translation>Zmeniť, podľa čoho Prism OS nastavuje hodiny?</translation>
+        </message>
+        <message>
+            <source>Change how strongly Prism OS protects this computer?</source>
+            <translation>Zmeniť, ako prísne Prism OS chráni tento počítač?</translation>
+        </message>
+        <message>
+            <source>Change what other computers can reach on this PC?</source>
+            <translation>Zmeniť, k čomu majú v tomto počítači prístup iné počítače?</translation>
+        </message>
+        <message>
+            <source>Turn the firewall off? Other computers will be able to reach any app on this PC that waits for connections.</source>
+            <translation>Vypnúť bránu firewall? Iné počítače sa budú môcť dostať ku každej aplikácii v tomto počítači, ktorá čaká na pripojenia.</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses hyper-threading?</source>
+            <translation>Zmeniť, či tento počítač používa hyper-threading?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses Thunderbolt and USB4 devices?</source>
+            <translation>Zmeniť, či tento počítač používa zariadenia Thunderbolt a USB4?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer runs 32-bit apps such as Steam?</source>
+            <translation>Zmeniť, či tento počítač spúšťa 32-bitové aplikácie, ako je Steam?</translation>
+        </message>
+        <message>
+            <source>Install or remove gamescope for Steam games?</source>
+            <translation>Nainštalovať alebo odstrániť gamescope pre hry v službe Steam?</translation>
+        </message>
+        <message>
+            <source>Install or remove the performance overlay for Steam games?</source>
+            <translation>Nainštalovať alebo odstrániť prekrytie s výkonom pre hry v službe Steam?</translation>
+        </message>
+        <message>
+            <source>Change which driver your NVIDIA graphics card uses?</source>
+            <translation>Zmeniť, ktorý ovládač používa vaša grafická karta NVIDIA?</translation>
+        </message>
+        <message>
+            <source>Sign the drivers built on this PC so the firmware can trust them?</source>
+            <translation>Podpísať ovládače vytvorené v tomto počítači, aby im firmvér mohol dôverovať?</translation>
+        </message>
+        <message>
+            <source>Turn on Steam and 32-bit apps or anti-cheat support for games?</source>
+            <translation>Zapnúť Steam a 32-bitové aplikácie alebo podporu anti-cheat pre hry?</translation>
+        </message>
+        <message>
+            <source>Install Steam from Valve and turn on the 32-bit apps it needs?</source>
+            <translation>Nainštalovať Steam od spoločnosti Valve a zapnúť 32-bitové aplikácie, ktoré potrebuje?</translation>
+        </message>
+        <message>
+            <source>Download and install Broadcom's driver for your Wi-Fi?</source>
+            <translation>Stiahnuť a nainštalovať ovládač Broadcom pre vašu Wi-Fi?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for your Xbox Wireless Adapter?</source>
+            <translation>Stiahnuť a nainštalovať ovládač pre váš Xbox Wireless Adapter?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for this Mac's FaceTime HD camera?</source>
+            <translation>Stiahnuť a nainštalovať ovládač pre kameru FaceTime HD v tomto Macu?</translation>
+        </message>
+        <message>
+            <source>Download and install the typing method for this keyboard?</source>
+            <translation>Stiahnuť a nainštalovať metódu písania pre túto klávesnicu?</translation>
+        </message>
+        <message>
+            <source>Download and install this printer's driver?</source>
+            <translation>Stiahnuť a nainštalovať ovládač tejto tlačiarne?</translation>
+        </message>
+        <message>
+            <source>Change where a fingerprint can be used instead of the password?</source>
+            <translation>Zmeniť, kde možno namiesto hesla použiť odtlačok?</translation>
+        </message>
+        <message>
+            <source>Let Prism OS write a new pairing key into the fingerprint reader?</source>
+            <translation>Povoliť systému Prism OS zapísať do čítačky odtlačkov nový párovací kľúč?</translation>
+        </message>
+        <message>
+            <source>Add or remove a security key for signing in?</source>
+            <translation>Pridať alebo odstrániť bezpečnostný kľúč na prihlasovanie?</translation>
+        </message>
+        <message>
+            <source>Change Prism OS's advanced protection?</source>
+            <translation>Zmeniť rozšírenú ochranu systému Prism OS?</translation>
+        </message>
+        <message>
+            <source>Change whether Prism OS blocks the internet when a VPN drops?</source>
+            <translation>Zmeniť, či Prism OS pri výpadku siete VPN zablokuje internet?</translation>
+        </message>
+        <message>
+            <source>Change whether Wi-Fi uses a new private address every time it connects?</source>
+            <translation>Zmeniť, či Wi-Fi pri každom pripojení použije novú súkromnú adresu?</translation>
+        </message>
+        <message>
+            <source>Measure what Prism OS can clear to free up space?</source>
+            <translation>Zmerať, čo môže Prism OS vymazať na uvoľnenie miesta?</translation>
+        </message>
+        <message>
+            <source>Free up space by removing what Prism OS no longer needs?</source>
+            <translation>Uvoľniť miesto odstránením toho, čo Prism OS už nepotrebuje?</translation>
+        </message>
+        <message>
+            <source>Let Prism OS free up space by itself when the disk is nearly full?</source>
+            <translation>Povoliť systému Prism OS, aby sám uvoľnil miesto, keď je disk takmer plný?</translation>
+        </message>
+        <message>
+            <source>Free up space now that the disk is nearly full?</source>
+            <translation>Uvoľniť miesto, keď je disk takmer plný?</translation>
+        </message>
+        <message>
+            <source>Change the languages Brave checks spelling in?</source>
+            <translation>Zmeniť jazyky, v ktorých Brave kontroluje pravopis?</translation>
+        </message>
+        <message>
+            <source>Change who can use this computer?</source>
+            <translation>Zmeniť, kto môže používať tento počítač?</translation>
+        </message>
+        <message>
+            <source>Set up a new language on this computer?</source>
+            <translation>Nastaviť v tomto počítači nový jazyk?</translation>
+        </message>
+        <message>
+            <source>Setup wants to create the first account on this computer.</source>
+            <translation>Úvodné nastavenie chce vytvoriť prvé konto v tomto počítači.</translation>
+        </message>
+        <message>
+            <source>Setup wants to finish and sign in to the new account.</source>
+            <translation>Úvodné nastavenie sa chce dokončiť a prihlásiť do nového konta.</translation>
+        </message>
+        <message>
+            <source>Look for other systems on this PC?</source>
+            <translation>Vyhľadať v tomto počítači iné systémy?</translation>
+        </message>
+        <message>
+            <source>Change what this PC starts?</source>
+            <translation>Zmeniť, čo tento počítač spúšťa?</translation>
+        </message>
+        <message>
+            <source>Opening Windows apps from here needs the administrator password.</source>
+            <translation>Na otváranie aplikácií pre Windows odtiaľto je potrebné heslo správcu.</translation>
+        </message>
+        <message>
+            <source>Let Windows use this USB device? It goes to Windows whenever Windows mode is running.</source>
+            <translation>Povoliť systému Windows používať toto zariadenie USB? Systém Windows ho prevezme vždy, keď je spustený režim Windows.</translation>
+        </message>
+        <message>
+            <source>Remove Windows mode? Windows and the programs in it are deleted.</source>
+            <translation>Odstrániť režim Windows? Systém Windows a programy v ňom sa vymažú.</translation>
+        </message>
+    </context>
+    <context>
         <name>Prompts</name>
         <message>
             <source>Tonight at %1</source>
@@ -860,6 +1114,10 @@
         <message>
             <source>Not now</source>
             <translation>Teraz nie</translation>
+        </message>
+        <message>
+            <source>Your choice couldn't be saved. Try again in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Váš výber sa nepodarilo uložiť. Skúste to znova v časti Nastavenia &gt; Ochrana osobných údajov a zabezpečenie &gt; Brána firewall.</translation>
         </message>
     </context>
     <context>

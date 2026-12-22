@@ -626,6 +626,25 @@
         </message>
     </context>
     <context>
+        <name>NetworkCard</name>
+        <message>
+            <source>You're connected to %1. Your answer decides what the other devices on it can see and reach.</source>
+            <translation>Nakakonekta ka sa %1. Ang sagot mo ang magpapasya kung ano ang makikita at maaabot ng ibang device dito.</translation>
+        </message>
+        <message>
+            <source>Waiting for your password</source>
+            <translation>Hinihintay ang password mo</translation>
+        </message>
+        <message>
+            <source>If you don't choose, it's treated as public. You can change this later in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Kung hindi ka pipili, ituturing itong public. Mababago mo ito mamaya sa Mga Setting &gt; Privacy at seguridad &gt; Firewall.</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>Hindi ngayon</translation>
+        </message>
+    </context>
+    <context>
         <name>NotRespondingCard</name>
         <message>
             <source>%1 isn't responding</source>
@@ -751,6 +770,241 @@
         </message>
     </context>
     <context>
+        <name>PolicyMessage</name>
+        <message>
+            <source>Backup needs to read Windows mode's disk to back it up.</source>
+            <translation>Kailangang basahin ng Backup ang disk ng Windows mode para ma-back up ito.</translation>
+        </message>
+        <message>
+            <source>Backup needs permission to make its folder on this drive.</source>
+            <translation>Kailangan ng Backup ng pahintulot para gumawa ng folder nito sa drive na ito.</translation>
+        </message>
+        <message>
+            <source>Turn off the camera or microphone for every app?</source>
+            <translation>I-off ang camera o mikropono para sa lahat ng app?</translation>
+        </message>
+        <message>
+            <source>Stop the app using the camera?</source>
+            <translation>Pigilan ang app sa paggamit ng camera?</translation>
+        </message>
+        <message>
+            <source>Turn this back on for every app?</source>
+            <translation>I-on ito ulit para sa lahat ng app?</translation>
+        </message>
+        <message>
+            <source>Allow the USB device Prism OS blocked? It will work until you unplug it.</source>
+            <translation>Payagan ang USB device na na-block ng Prism OS? Gagana ito hanggang sa bunutin mo ito.</translation>
+        </message>
+        <message>
+            <source>Cooler wants to change this PC's cooler</source>
+            <translation>Gustong baguhin ng Cooler ang cooler ng PC na ito</translation>
+        </message>
+        <message>
+            <source>Prism OS needs an administrator password to change how this computer checks for updates.</source>
+            <translation>Kailangan ng Prism OS ang password ng administrator para baguhin kung paano tumitingin ng mga update ang computer na ito.</translation>
+        </message>
+        <message>
+            <source>Connect this network drive as a folder?</source>
+            <translation>Ikonekta ang network drive na ito bilang folder?</translation>
+        </message>
+        <message>
+            <source>Your phone will be able to approve administrator actions with your fingerprint.</source>
+            <translation>Makakapag-apruba na ang telepono mo ng mga pagkilos ng administrator gamit ang fingerprint mo.</translation>
+        </message>
+        <message>
+            <source>Your phone will no longer approve administrator actions.</source>
+            <translation>Hindi na mag-aapruba ang telepono mo ng mga pagkilos ng administrator.</translation>
+        </message>
+        <message>
+            <source>Protect this PC wants to change how the disk opens</source>
+            <translation>Gustong baguhin ng Protektahan ang PC na ito kung paano nabubuksan ang disk</translation>
+        </message>
+        <message>
+            <source>Lock this PC down</source>
+            <translation>I-lockdown ang PC na ito</translation>
+        </message>
+        <message>
+            <source>Let Prism OS open this Windows drive at every start-up, so Steam can play the games on it?</source>
+            <translation>Hayaan ang Prism OS na buksan ang Windows drive na ito sa bawat startup, para malaro ng Steam ang mga laro rito?</translation>
+        </message>
+        <message>
+            <source>Change the restore points or how Prism OS starts?</source>
+            <translation>Baguhin ang mga restore point o kung paano nagsisimula ang Prism OS?</translation>
+        </message>
+        <message>
+            <source>Save a version of your files before putting one back?</source>
+            <translation>Mag-save ng bersyon ng mga file mo bago magbalik ng isa?</translation>
+        </message>
+        <message>
+            <source>Change how Rewind keeps earlier versions of files on this PC?</source>
+            <translation>Baguhin kung paano nagtatago ang Balikan ng mga naunang bersyon ng mga file sa PC na ito?</translation>
+        </message>
+        <message>
+            <source>Report a problem needs an administrator password to add the system log to your report.</source>
+            <translation>Kailangan ng Mag-ulat ng problema ang password ng administrator para maidagdag ang system log sa ulat mo.</translation>
+        </message>
+        <message>
+            <source>Change how Prism OS installs updates?</source>
+            <translation>Baguhin kung paano nag-i-install ng mga update ang Prism OS?</translation>
+        </message>
+        <message>
+            <source>Change when Prism OS updates?</source>
+            <translation>Baguhin kung kailan nag-a-update ang Prism OS?</translation>
+        </message>
+        <message>
+            <source>Change where Prism OS sets the clock from?</source>
+            <translation>Baguhin kung saan kinukuha ng Prism OS ang oras?</translation>
+        </message>
+        <message>
+            <source>Change how strongly Prism OS protects this computer?</source>
+            <translation>Baguhin kung gaano kahigpit pinoprotektahan ng Prism OS ang computer na ito?</translation>
+        </message>
+        <message>
+            <source>Change what other computers can reach on this PC?</source>
+            <translation>Baguhin kung ano ang maa-access ng ibang computer sa PC na ito?</translation>
+        </message>
+        <message>
+            <source>Turn the firewall off? Other computers will be able to reach any app on this PC that waits for connections.</source>
+            <translation>I-off ang firewall? Maa-access ng ibang computer ang anumang app sa PC na ito na naghihintay ng mga koneksyon.</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses hyper-threading?</source>
+            <translation>Baguhin kung gagamit ang computer na ito ng hyper-threading?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses Thunderbolt and USB4 devices?</source>
+            <translation>Baguhin kung gagamit ang computer na ito ng mga Thunderbolt at USB4 device?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer runs 32-bit apps such as Steam?</source>
+            <translation>Baguhin kung magpapatakbo ang computer na ito ng mga 32-bit na app gaya ng Steam?</translation>
+        </message>
+        <message>
+            <source>Install or remove gamescope for Steam games?</source>
+            <translation>I-install o alisin ang gamescope para sa mga laro sa Steam?</translation>
+        </message>
+        <message>
+            <source>Install or remove the performance overlay for Steam games?</source>
+            <translation>I-install o alisin ang performance overlay para sa mga laro sa Steam?</translation>
+        </message>
+        <message>
+            <source>Change which driver your NVIDIA graphics card uses?</source>
+            <translation>Baguhin kung aling driver ang ginagamit ng NVIDIA graphics card mo?</translation>
+        </message>
+        <message>
+            <source>Sign the drivers built on this PC so the firmware can trust them?</source>
+            <translation>I-sign ang mga driver na ginawa sa PC na ito para mapagkatiwalaan ng firmware ang mga ito?</translation>
+        </message>
+        <message>
+            <source>Turn on Steam and 32-bit apps or anti-cheat support for games?</source>
+            <translation>I-on ang Steam at mga 32-bit na app o ang suporta sa anti-cheat para sa mga laro?</translation>
+        </message>
+        <message>
+            <source>Install Steam from Valve and turn on the 32-bit apps it needs?</source>
+            <translation>I-install ang Steam mula sa Valve at i-on ang mga 32-bit na app na kailangan nito?</translation>
+        </message>
+        <message>
+            <source>Download and install Broadcom's driver for your Wi-Fi?</source>
+            <translation>I-download at i-install ang driver ng Broadcom para sa Wi-Fi mo?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for your Xbox Wireless Adapter?</source>
+            <translation>I-download at i-install ang driver para sa Xbox Wireless Adapter mo?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for this Mac's FaceTime HD camera?</source>
+            <translation>I-download at i-install ang driver para sa FaceTime HD camera ng Mac na ito?</translation>
+        </message>
+        <message>
+            <source>Download and install the typing method for this keyboard?</source>
+            <translation>I-download at i-install ang paraan ng pag-type para sa keyboard na ito?</translation>
+        </message>
+        <message>
+            <source>Download and install this printer's driver?</source>
+            <translation>I-download at i-install ang driver ng printer na ito?</translation>
+        </message>
+        <message>
+            <source>Change where a fingerprint can be used instead of the password?</source>
+            <translation>Baguhin kung saan puwedeng gumamit ng fingerprint sa halip na password?</translation>
+        </message>
+        <message>
+            <source>Let Prism OS write a new pairing key into the fingerprint reader?</source>
+            <translation>Hayaan ang Prism OS na magsulat ng bagong pairing key sa fingerprint reader?</translation>
+        </message>
+        <message>
+            <source>Add or remove a security key for signing in?</source>
+            <translation>Magdagdag o mag-alis ng security key para sa pag-sign in?</translation>
+        </message>
+        <message>
+            <source>Change Prism OS's advanced protection?</source>
+            <translation>Baguhin ang advanced protection ng Prism OS?</translation>
+        </message>
+        <message>
+            <source>Change whether Prism OS blocks the internet when a VPN drops?</source>
+            <translation>Baguhin kung iba-block ng Prism OS ang internet kapag naputol ang VPN?</translation>
+        </message>
+        <message>
+            <source>Change whether Wi-Fi uses a new private address every time it connects?</source>
+            <translation>Baguhin kung gagamit ang Wi-Fi ng bagong pribadong address sa tuwing kokonekta ito?</translation>
+        </message>
+        <message>
+            <source>Measure what Prism OS can clear to free up space?</source>
+            <translation>Sukatin kung ano ang puwedeng i-clear ng Prism OS para magbakante ng espasyo?</translation>
+        </message>
+        <message>
+            <source>Free up space by removing what Prism OS no longer needs?</source>
+            <translation>Magbakante ng espasyo sa pamamagitan ng pag-alis ng hindi na kailangan ng Prism OS?</translation>
+        </message>
+        <message>
+            <source>Let Prism OS free up space by itself when the disk is nearly full?</source>
+            <translation>Hayaan ang Prism OS na kusang magbakante ng espasyo kapag halos puno na ang disk?</translation>
+        </message>
+        <message>
+            <source>Free up space now that the disk is nearly full?</source>
+            <translation>Magbakante ng espasyo ngayong halos puno na ang disk?</translation>
+        </message>
+        <message>
+            <source>Change the languages Brave checks spelling in?</source>
+            <translation>Baguhin ang mga wikang ginagamit ng Brave sa pagsuri ng spelling?</translation>
+        </message>
+        <message>
+            <source>Change who can use this computer?</source>
+            <translation>Baguhin kung sino ang puwedeng gumamit ng computer na ito?</translation>
+        </message>
+        <message>
+            <source>Set up a new language on this computer?</source>
+            <translation>Mag-set up ng bagong wika sa computer na ito?</translation>
+        </message>
+        <message>
+            <source>Setup wants to create the first account on this computer.</source>
+            <translation>Gustong gawin ng Setup ang unang account sa computer na ito.</translation>
+        </message>
+        <message>
+            <source>Setup wants to finish and sign in to the new account.</source>
+            <translation>Gustong tapusin ng Setup ang proseso at mag-sign in sa bagong account.</translation>
+        </message>
+        <message>
+            <source>Look for other systems on this PC?</source>
+            <translation>Maghanap ng ibang system sa PC na ito?</translation>
+        </message>
+        <message>
+            <source>Change what this PC starts?</source>
+            <translation>Baguhin kung ano ang sinisimulan ng PC na ito?</translation>
+        </message>
+        <message>
+            <source>Opening Windows apps from here needs the administrator password.</source>
+            <translation>Kailangan ang password ng administrator para magbukas ng mga Windows app mula rito.</translation>
+        </message>
+        <message>
+            <source>Let Windows use this USB device? It goes to Windows whenever Windows mode is running.</source>
+            <translation>Hayaan ang Windows na gamitin ang USB device na ito? Mapupunta ito sa Windows sa tuwing tumatakbo ang Windows mode.</translation>
+        </message>
+        <message>
+            <source>Remove Windows mode? Windows and the programs in it are deleted.</source>
+            <translation>Alisin ang Windows mode? Made-delete ang Windows at ang mga program na nasa loob nito.</translation>
+        </message>
+    </context>
+    <context>
         <name>Prompts</name>
         <message>
             <source>Tonight at %1</source>
@@ -859,6 +1113,10 @@
         <message>
             <source>Not now</source>
             <translation>Hindi ngayon</translation>
+        </message>
+        <message>
+            <source>Your choice couldn't be saved. Try again in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Hindi na-save ang pinili mo. Subukan ulit sa Mga Setting &gt; Privacy at seguridad &gt; Firewall.</translation>
         </message>
     </context>
     <context>

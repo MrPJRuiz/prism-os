@@ -42,8 +42,18 @@ FocusScope {
     readonly property real pageHeight: 344
     readonly property bool hasVolume: audio !== null && audio.available
     readonly property bool hasBrightness: power !== null && power.brightnessAvailable
-    readonly property real bodyHeight: page === "" ? mainBody.implicitHeight : pageHeight
-    readonly property real glassHeight: 2 * Metrics.glassBorder + Metrics.pad + bodyHeight + Metrics.sectionGap + Metrics.footerHeight
+    // The room between the taskbar and the far edge of the screen, 14 px off
+    // the taskbar as every pop-up sits and 12 px in from the edge. Content
+    // taller than that (music, many tiles and several sliders on a small or
+    // scaled up screen) scrolls above the battery band.
+    readonly property Item trayButton: quick.compactRepresentationItem
+    readonly property real barHeight: PrismOS.TaskbarStyle.vertical || !trayButton || !trayButton.Window.window ? 0 : trayButton.Window.window.height
+    readonly property real chromeHeight: 2 * Metrics.glassBorder + Metrics.pad + Metrics.sectionGap + Metrics.footerHeight
+    readonly property real bodyRoom: trayButton && trayButton.Screen.height > 0
+        ? Math.max(120, trayButton.Screen.height - barHeight - 14 - 12 - chromeHeight) : Number.POSITIVE_INFINITY
+    readonly property bool overflowing: page === "" && mainBody.implicitHeight > bodyRoom
+    readonly property real bodyHeight: Math.min(bodyRoom, page === "" ? mainBody.implicitHeight : pageHeight)
+    readonly property real glassHeight: chromeHeight + bodyHeight
 
     readonly property real contentWidth: Metrics.flyoutWidth - edgeLeft - edgeRight
     readonly property real contentHeight: glassHeight - edgeTop - edgeBottom
@@ -573,6 +583,7 @@ FocusScope {
         page = "";
         editing = false;
         Nav.keyboard = false;
+        scroller.contentY = 0;
         flyout.forceActiveFocus();
     }
 
@@ -614,173 +625,244 @@ FocusScope {
         width: flyout.innerWidth
         height: flyout.bodyHeight
 
-        // Laid out by hand: the sliders are 44 px tall for touch, but the design
-        // spaces them by their 20 px visible height, so each row sits 12 px
-        // above and below where the design draws it.
-        Item {
-            id: mainBody
+        // Reaches out to the sides, over the top and down to the band, so a
+        // knob, a focus ring or a badge at the edge is not cut off when it
+        // scrolls.
+        Flickable {
+            id: scroller
+            readonly property real sideRoom: 12
+            readonly property real topRoom: 8
+
             visible: flyout.page === ""
-            width: parent.width
-            // Back from a detail page, the tiles slide in from the left, as
-            // the page slid in from the right.
-            transform: UI.Reveal {
-                item: mainBody
-                dx: -UI.Style.travelMedium
+            x: -sideRoom
+            y: -topRoom
+            width: parent.width + 2 * sideRoom
+            height: parent.height + topRoom + Metrics.sectionGap
+            contentWidth: width
+            contentHeight: flyout.overflowing ? mainBody.implicitHeight + topRoom + Metrics.sectionGap : height
+            clip: flyout.overflowing
+            // In edit mode a drag moves a tile, so only the wheel and the
+            // scroll bar scroll.
+            interactive: flyout.overflowing && !flyout.editing
+            boundsBehavior: Flickable.StopAtBounds
+            T.ScrollBar.vertical: UI.ScrollBar {}
+            onContentHeightChanged: returnToBounds()
+
+            function scrollTo(position: real): void {
+                contentY = Math.max(0, Math.min(contentHeight - height, position));
             }
 
-            // EmptyStates.dc: the 18 px icon rows sit 14 px apart, 18 px
-            // under the tiles. A row for hardware that is not there (no
-            // sound device, no built-in screen) is left out entirely.
-            readonly property real gridHeight: grid.visible ? grid.implicitHeight : 0
-            // What is playing sits above the tiles, a section of its own.
-            readonly property real mediaHeight: mediaLoader.item && mediaLoader.item.available ? mediaLoader.item.implicitHeight : 0
-            readonly property real gridTop: mediaHeight > 0 ? mediaHeight + Metrics.sectionGap : 0
-            readonly property real slidersTop: gridTop + (grid.visible ? gridHeight + Metrics.sectionGap : 0) - 13
-            implicitHeight: volumeRow.visible ? volumeRow.y + 44 - 13
-                : brightnessRow.visible ? brightnessRow.y + brightnessRow.implicitHeight - 13
-                : grid.visible ? gridTop + gridHeight
-                : mediaHeight
-
-            // Loaded on its own, like the backends, so a computer without
-            // Plasma's media player support still gets the rest.
-            Loader {
-                id: mediaLoader
-                width: parent.width
-                source: "MediaCard.qml"
+            // Tab and the arrows bring what they land on into view.
+            function reveal(item: Item): void {
+                let owner = item;
+                while (owner && owner !== mainBody) {
+                    owner = owner.parent;
+                }
+                if (!flyout.overflowing || !owner) {
+                    return;
+                }
+                const top = item.mapToItem(contentItem, 0, 0).y;
+                if (top - topRoom < contentY) {
+                    scrollTo(top - topRoom);
+                } else if (top + item.height + topRoom > contentY + height) {
+                    scrollTo(top + item.height + topRoom - height);
+                }
             }
 
-            GridLayout {
-                id: grid
-                y: mainBody.gridTop
-                width: parent.width
-                visible: tiles.count > 0
-                columns: 3
-                columnSpacing: Metrics.tileGap
-                rowSpacing: Metrics.tileGap
-
-                Repeater {
-                    id: tiles
-                    model: flyout.shownTiles
-
-                    Tile {
-                        id: tile
-                        required property string modelData
-                        readonly property var info: flyout.tileInfo(modelData)
-
-                        // Equal thirds whatever the label lengths.
-                        Layout.preferredWidth: (grid.width - 2 * Metrics.tileGap) / 3
-                        Layout.maximumWidth: Layout.preferredWidth
-                        // A row is as tall as its tallest tile, so a wrapped name lines up.
-                        Layout.fillHeight: true
-                        label: info.label
-                        status: info.status
-                        iconPath: info.icon
-                        iconFill: info.fill
-                        checked: info.checked
-                        switchable: info.switchable !== false
-                        hasPage: info.hasPage
-                        pageName: info.pageName
-                        description: info.description
-                        editing: flyout.editing
-                        shown: flyout.visibleTiles.indexOf(modelData) >= 0
-                        dragging: flyout.dragTile === modelData
-                        dropTarget: flyout.dropTile === modelData && flyout.dragTile !== modelData
-                        onDragStarted: flyout.dragTile = modelData
-                        onDragMoved: (x, y) => {
-                            const at = tile.mapToItem(grid, x, y);
-                            flyout.dropTile = flyout.tileAt(at.x, at.y);
-                        }
-                        onDragEnded: drop => {
-                            const id = flyout.dragTile;
-                            const onto = flyout.dropTile;
-                            flyout.dragTile = "";
-                            flyout.dropTile = "";
-                            // After this tile's own handler has returned:
-                            // the new order rebuilds every tile.
-                            if (drop && onto.length > 0) {
-                                Qt.callLater(() => flyout.moveTile(id, onto));
-                            }
-                        }
-                        onMoveRequested: step => flyout.stepTile(modelData, step)
-                        onToggled: flyout.toggle(modelData)
-                        onPageRequested: flyout.showPage(modelData)
-                        onEditToggled: flyout.quick.setTileShown(modelData, !shown)
-                        onMenuRequested: (x, y) => flyout.openTileMenu(modelData, tile, x, y)
+            Connections {
+                target: flyout.Window.window
+                enabled: flyout.overflowing
+                function onActiveFocusItemChanged() {
+                    if (Nav.keyboard) {
+                        scroller.reveal(flyout.Window.window.activeFocusItem);
                     }
                 }
             }
 
-            BrightnessRows {
-                id: brightnessRow
-                visible: flyout.hasBrightness
-                y: mainBody.slidersTop
-                width: parent.width
-                power: flyout.power
-                quick: flyout.quick
-                onAdjusted: flyout.levelAdjusted()
+            WheelHandler {
+                enabled: flyout.overflowing && flyout.editing
+                onWheel: event => scroller.scrollTo(scroller.contentY - event.angleDelta.y / 2)
             }
 
+            // Laid out by hand: the sliders are 44 px tall for touch, but the design
+            // spaces them by their 20 px visible height, so each row sits 12 px
+            // above and below where the design draws it.
             Item {
-                id: volumeRow
-                visible: flyout.hasVolume
-                y: brightnessRow.visible ? brightnessRow.y + brightnessRow.pitch : mainBody.slidersTop
-                width: parent.width
-                height: 44
-
-                UI.IconButton {
-                    // Centred on the design's 18 px icon at the left edge.
-                    x: 9 - width / 2
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: 32
-                    height: 32
-                    tip: flyout.hasVolume && flyout.audio.muted ? qsTr("Unmute") : qsTr("Mute")
-
-                    VolumeGlyph {
-                        anchors.centerIn: parent
-                        width: 18
-                        height: 18
-                        oneWave: true
-                        strokeWidth: 2
-                        percent: flyout.audio ? flyout.audio.percent : 0
-                        muted: flyout.hasVolume && flyout.audio.muted
-                    }
-
-                    onClicked: flyout.audio.toggleMute()
+                id: mainBody
+                visible: flyout.page === ""
+                x: scroller.sideRoom
+                y: scroller.topRoom
+                width: flyout.innerWidth
+                // Back from a detail page, the tiles slide in from the left, as
+                // the page slid in from the right.
+                transform: UI.Reveal {
+                    item: mainBody
+                    dx: -UI.Style.travelMedium
                 }
 
-                UI.Slider {
-                    id: volumeSlider
-                    anchors.left: parent.left
-                    anchors.leftMargin: 32
-                    anchors.right: parent.right
-                    anchors.rightMargin: 32
-                    anchors.verticalCenter: parent.verticalCenter
+                // EmptyStates.dc: the 18 px icon rows sit 14 px apart, 18 px
+                // under the tiles. A row for hardware that is not there (no
+                // sound device, no built-in screen) is left out entirely.
+                readonly property real gridHeight: grid.visible ? grid.implicitHeight : 0
+                // What is playing sits above the tiles, a section of its own.
+                readonly property real mediaHeight: mediaLoader.item && mediaLoader.item.available ? mediaLoader.item.implicitHeight : 0
+                readonly property real mediaTop: addressBanner.needed ? addressBanner.implicitHeight + Metrics.sectionGap : 0
+                readonly property real gridTop: mediaTop + (mediaHeight > 0 ? mediaHeight + Metrics.sectionGap : 0)
+                readonly property real slidersTop: gridTop + (grid.visible ? gridHeight + Metrics.sectionGap : 0) - 13
+                implicitHeight: volumeRow.visible ? volumeRow.y + 44 - 13
+                    : brightnessRow.visible ? brightnessRow.y + brightnessRow.implicitHeight - 13
+                    : grid.visible ? gridTop + gridHeight
+                    : mediaTop + mediaHeight
+
+                AddressBanner {
+                    id: addressBanner
+                    width: parent.width
+                    network: flyout.network
+                    visible: needed
+                }
+
+                // Loaded on its own, like the backends, so a computer without
+                // Plasma's media player support still gets the rest.
+                Loader {
+                    id: mediaLoader
+                    y: mainBody.mediaTop
+                    width: parent.width
+                    source: "MediaCard.qml"
+                }
+
+                GridLayout {
+                    id: grid
+                    y: mainBody.gridTop
+                    width: parent.width
+                    visible: tiles.count > 0
+                    columns: 3
+                    columnSpacing: Metrics.tileGap
+                    rowSpacing: Metrics.tileGap
+
+                    Repeater {
+                        id: tiles
+                        model: flyout.shownTiles
+
+                        Tile {
+                            id: tile
+                            required property string modelData
+                            readonly property var info: flyout.tileInfo(modelData)
+
+                            // Equal thirds whatever the label lengths.
+                            Layout.preferredWidth: (grid.width - 2 * Metrics.tileGap) / 3
+                            Layout.maximumWidth: Layout.preferredWidth
+                            // A row is as tall as its tallest tile, so a wrapped name lines up.
+                            Layout.fillHeight: true
+                            label: info.label
+                            status: info.status
+                            iconPath: info.icon
+                            iconFill: info.fill
+                            checked: info.checked
+                            switchable: info.switchable !== false
+                            hasPage: info.hasPage
+                            pageName: info.pageName
+                            description: info.description
+                            editing: flyout.editing
+                            shown: flyout.visibleTiles.indexOf(modelData) >= 0
+                            dragging: flyout.dragTile === modelData
+                            dropTarget: flyout.dropTile === modelData && flyout.dragTile !== modelData
+                            onDragStarted: flyout.dragTile = modelData
+                            onDragMoved: (x, y) => {
+                                const at = tile.mapToItem(grid, x, y);
+                                flyout.dropTile = flyout.tileAt(at.x, at.y);
+                            }
+                            onDragEnded: drop => {
+                                const id = flyout.dragTile;
+                                const onto = flyout.dropTile;
+                                flyout.dragTile = "";
+                                flyout.dropTile = "";
+                                // After this tile's own handler has returned:
+                                // the new order rebuilds every tile.
+                                if (drop && onto.length > 0) {
+                                    Qt.callLater(() => flyout.moveTile(id, onto));
+                                }
+                            }
+                            onMoveRequested: step => flyout.stepTile(modelData, step)
+                            onToggled: flyout.toggle(modelData)
+                            onPageRequested: flyout.showPage(modelData)
+                            onEditToggled: flyout.quick.setTileShown(modelData, !shown)
+                            onMenuRequested: (x, y) => flyout.openTileMenu(modelData, tile, x, y)
+                        }
+                    }
+                }
+
+                BrightnessRows {
+                    id: brightnessRow
+                    visible: flyout.hasBrightness
+                    y: mainBody.slidersTop
+                    width: parent.width
+                    power: flyout.power
+                    quick: flyout.quick
+                    onAdjusted: flyout.levelAdjusted()
+                }
+
+                Item {
+                    id: volumeRow
+                    visible: flyout.hasVolume
+                    y: brightnessRow.visible ? brightnessRow.y + brightnessRow.pitch : mainBody.slidersTop
+                    width: parent.width
                     height: 44
-                    flat: true
-                    wheelEnabled: true
-                    accessibleName: qsTr("Volume")
-                    dimmed: flyout.hasVolume && flyout.audio.muted
-                    value: flyout.hasVolume ? flyout.audio.percent : 0
-                    onMoved: {
-                        flyout.audio.setPercent(value);
-                        flyout.levelAdjusted();
-                    }
-                }
 
-                // Speakers or headphones: the list of where sound can play,
-                // as the chevron beside Windows' volume slider opens.
-                UI.IconButton {
-                    id: outputButton
-                    // Its chevron mirrors the speaker at the other end.
-                    x: parent.width - 9 - width / 2
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: 32
-                    height: 32
-                    iconName: "chevron"
-                    iconSize: 14
-                    stroke: 2.2
-                    tip: qsTr("Choose a sound output")
-                    onClicked: flyout.showPage("output")
+                    UI.IconButton {
+                        // Centred on the design's 18 px icon at the left edge.
+                        x: 9 - width / 2
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: 32
+                        height: 32
+                        tip: flyout.hasVolume && flyout.audio.muted ? qsTr("Unmute") : qsTr("Mute")
+
+                        VolumeGlyph {
+                            anchors.centerIn: parent
+                            width: 18
+                            height: 18
+                            oneWave: true
+                            strokeWidth: 2
+                            percent: flyout.audio ? flyout.audio.percent : 0
+                            muted: flyout.hasVolume && flyout.audio.muted
+                        }
+
+                        onClicked: flyout.audio.toggleMute()
+                    }
+
+                    UI.Slider {
+                        id: volumeSlider
+                        anchors.left: parent.left
+                        anchors.leftMargin: 32
+                        anchors.right: parent.right
+                        anchors.rightMargin: 32
+                        anchors.verticalCenter: parent.verticalCenter
+                        height: 44
+                        flat: true
+                        wheelEnabled: true
+                        accessibleName: qsTr("Volume")
+                        dimmed: flyout.hasVolume && flyout.audio.muted
+                        value: flyout.hasVolume ? flyout.audio.percent : 0
+                        onMoved: {
+                            flyout.audio.setPercent(value);
+                            flyout.levelAdjusted();
+                        }
+                    }
+
+                    // Speakers or headphones: the list of where sound can play,
+                    // as the chevron beside Windows' volume slider opens.
+                    UI.IconButton {
+                        id: outputButton
+                        // Its chevron mirrors the speaker at the other end.
+                        x: parent.width - 9 - width / 2
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: 32
+                        height: 32
+                        iconName: "chevron"
+                        iconSize: 14
+                        stroke: 2.2
+                        tip: qsTr("Choose a sound output")
+                        onClicked: flyout.showPage("output")
+                    }
                 }
             }
         }

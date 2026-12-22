@@ -511,4 +511,31 @@
             <translation>Takaisin</translation>
         </message>
     </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Keep this version</source>
+            <translation>Säilytä tämä versio</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>Käynnistä uudelleen</translation>
+        </message>
+        <message>
+            <source>You're trying a restore point</source>
+            <translation>Kokeilet palautuspistettä</translation>
+        </message>
+        <message>
+            <source>This is your PC as it was at an earlier restore point. Nothing has changed yet. Keep this version, or restart to return to your PC as it was.</source>
+            <translation>Tämä on tietokoneesi sellaisena kuin se oli aiemmassa palautuspisteessä. Mikään ei ole vielä muuttunut. Säilytä tämä versio tai palaa tietokoneesi entiseen tilaan käynnistämällä uudelleen.</translation>
+        </message>
+        <message>
+            <source>Prism OS could not go back</source>
+            <translation>Prism OS ei voinut palata aiempaan</translation>
+        </message>
+        <message>
+            <source>Nothing was changed. You can try again, or restart and hold Shift for start-up recovery, which can also go back.</source>
+            <translation>Mitään ei muutettu. Voit yrittää uudelleen tai käynnistää uudelleen ja pitää Vaihto-näppäintä painettuna, jolloin avautuu käynnistyksen palautus. Senkin avulla voi palata aiempaan.</translation>
+        </message>
+    </context>
 </TS>

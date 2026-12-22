@@ -237,6 +237,14 @@
             <source>Each one opens as a new presentation with example slides in it. Type over them; new slides you add follow the same design.</source>
             <translation>Var och en öppnas som en ny presentation med exempelbilder. Skriv över dem. Nya bilder du lägger till får samma design.</translation>
         </message>
+        <message>
+            <source>The menus in your language haven't downloaded yet. Prism OS tries again when this PC is online.</source>
+            <translation>Menyerna på ditt språk har inte laddats ned än. Prism OS försöker igen när den här datorn är online.</translation>
+        </message>
+        <message>
+            <source>Downloading the menus in your language. They show the next time you open a document.</source>
+            <translation>Laddar ned menyerna på ditt språk. De visas nästa gång du öppnar ett dokument.</translation>
+        </message>
     </context>
     <context>
         <name>Office</name>
@@ -865,10 +873,6 @@
         <message>
             <source>Opens and saves Word files</source>
             <translation>Öppnar och sparar Word-filer</translation>
-        </message>
-        <message>
-            <source>Built on LibreOffice</source>
-            <translation>Byggt på LibreOffice</translation>
         </message>
     </context>
 </TS>

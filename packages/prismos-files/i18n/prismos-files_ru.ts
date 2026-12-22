@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>В этом дисководе нет диска. Вставьте диск, и он откроется здесь.</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation>Аудио-CD</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1050,10 +1054,6 @@
             <translation>Prism OS не находит «%1». Проверьте написание и повторите попытку.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Prism OS не знает такого места. Введите папку или файл, например ~/Documents, или веб-адрес.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>создать файл</translation>
         </message>
@@ -1184,6 +1184,35 @@
         <message>
             <source>extract</source>
             <translation>извлечь</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Повторить создание ярлыка</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Отменить создание ярлыка</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Prism OS не знает такого места или программы. Введите папку или файл, например ~/Documents, веб-адрес или название приложения.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Ярлык</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Ярлык</translation>
+        </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Повторить создание файла</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Отменить создание файла</translation>
         </message>
     </context>
     <context>
@@ -1892,6 +1921,22 @@
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Открывать двойным, а выделять одним щелчком</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Создать ярлык</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Переместить сюда</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Копировать сюда</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Создать ярлыки здесь</translation>
+        </message>
     </context>
     <context>
         <name>FolderLook</name>
@@ -2229,6 +2274,10 @@
         <message>
             <source>No disc</source>
             <translation>Нет диска</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation>Откройте, чтобы воспроизвести или скопировать песни</translation>
         </message>
     </context>
     <context>
@@ -3366,6 +3415,41 @@
         </message>
     </context>
     <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Песочница</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>Не удалось открыть песочницу</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>Песочнице нужен дисплей Wayland рабочего стола, но он недоступен.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>Не удалось настроить фильтр системных вызовов песочницы.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>Не удалось настроить песочницу.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't make the sealed space for it.</source>
+            <translation>Prism OS не удалось создать для неё изолированное пространство.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1: сразу закрылось</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>Возможно, нужно что-то, к чему песочница не даёт доступа, например интернет.</translation>
+        </message>
+    </context>
+    <context>
         <name>SafeBoxPlan</name>
         <message>
             <source>Only files can open in the safe box.</source>
@@ -3521,10 +3605,6 @@
             <translation>Создать ярлык</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Ярлык открывает отсюда файл, папку или веб-страницу.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Расположение</translation>
         </message>
@@ -3547,6 +3627,30 @@
         <message>
             <source>Create</source>
             <translation>Создать</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Ярлык открывает отсюда файл, папку, приложение или веб-страницу.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Обзор…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Файл</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Папка</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Выберите файл</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Выберите папку</translation>
         </message>
     </context>
     <context>

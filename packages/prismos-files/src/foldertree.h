@@ -152,7 +152,8 @@ private:
     std::unique_ptr<Node> placeNode(int row, Node *parent) const;
     std::unique_ptr<Node> fixedNode(const QString &name, const QString &icon, const QUrl &url, const QString &kind, Node *parent) const;
     void addDrives(Node *computer) const;
-    void renumberPlaces();
+    // The nodes whose PlacesModel row is now another.
+    QList<Node *> renumberPlaces();
     void onPlacesMoved(int start, int destination);
 
     void flatten(Node *node, QList<Node *> &rows) const;

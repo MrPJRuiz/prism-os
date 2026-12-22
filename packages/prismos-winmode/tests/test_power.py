@@ -143,6 +143,17 @@ class Power(unittest.TestCase):
         a.notify = lambda text: a.calls.append(("notify", text))
         return a
 
+    def test_apps_open_counts_only_windows_that_could_hold_work(self):
+        # Status' appsOpen: a game start shuts Windows down only when false.
+        a = self.agent([])
+        self.assertFalse(a.windows_open())
+        a.windows = [window(r"C:\Windows\explorer.exe", "Documents"),
+                     window(r"C:\Q\Starter.exe", "Hidden", visible=False),
+                     window(r"C:\Q\Starter.exe", "Options", tool=True)]
+        self.assertFalse(a.windows_open())
+        a.windows.append(window(r"C:\Quantower\Starter.exe", "Quantower"))
+        self.assertTrue(a.windows_open())
+
     def test_shut_down_with_nothing_unsaved_goes_ahead(self):
         a = self.agent([{"app": "Notepad", "document": "a.txt", "unsaved": False}])
         d = Defer()

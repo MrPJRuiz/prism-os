@@ -1,3 +1,88 @@
+prismos-files (0.1.80) trixie; urgency=medium
+
+  * The Safe Box prompts are in your language.
+  * Three empty translation files with the wrong names are gone.
+  * Files closes cleanly when it is told to quit with a window open.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 11:00:56 +0000
+
+prismos-files (0.1.79) trixie; urgency=medium
+
+  * Network and Send to a PC nearby say when nothing shows up because the
+    network is treated as public, with a link to change it.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 13:00:00 +0000
+
+prismos-files (0.1.78) trixie; urgency=medium
+
+  * Dragging with the right button asks what to do where it is dropped, as
+    on Windows: Copy here, Move here, Create shortcuts here or Cancel, with
+    what a left-button drag would do in bold. It works in Files, on the
+    desktop and between the two. Move here is off for items in a folder
+    that cannot be changed.
+  * Undo takes back a new file as well as a new folder or shortcut.
+  * Dragging with the middle button no longer drags a file.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 17:00:00 +0000
+
+prismos-files (0.1.76) trixie; urgency=medium
+
+  * Dragging pins in the sidebar moves the one you picked up. After the
+    first move, the next drag took whichever folder used to be in that
+    place (#347).
+  * The line keeps up while the list scrolls under a held pin, the list
+    scrolls no further than the pins, and the line for a folder dropped
+    below an open pin shows under the last of its folders.
+  * A shortcut to a web page gets the site's own large icon instead of a
+    tiny 16 px one, and a site that only has a small icon gets it drawn on
+    a page. The icon is only ever fetched for a link you drop, paste or
+    type, never for an address found in a .url or .desktop file (#299).
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 16:00:00 +0000
+
+prismos-files (0.1.75) trixie; urgency=medium
+
+  * Create shortcut in the right-click menu of files and folders makes a
+    shortcut beside each one straight away, called "Name - Shortcut" as on
+    Windows. Send to > Desktop (create shortcut) names them the same way.
+  * Create shortcut in the menu of a folder's empty space opens the Create a
+    shortcut dialog, which starts with the web address or path you copied,
+    has a Browse button, and takes an app or a program with its arguments
+    as well as files, folders, web and mail addresses.
+  * Paste with a single web address copied makes a shortcut to the page.
+  * Undo takes back a new shortcut.
+  * A shortcut to a downloaded program or a Windows program opens as the
+    program itself does, asking first where that would.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 12:00:00 +0000
+
+prismos-files (0.1.74) trixie; urgency=medium
+
+  * The mouse wheel scrolls a folder in List view, a column at a time.
+    List runs sideways, and the wheel only did anything in views that run
+    downwards (#431).
+  * A network share that will not connect says so instead of asking
+    whether it is plugged in, and Details shows what the system reported.
+    The log now says why when the PC cannot load its network drive
+    support (#430).
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 10:15:00 +0000
+
+prismos-files (0.1.73) trixie; urgency=medium
+
+  * Putting back a folder from Rewind keeps today's installed Steam
+    games in it, as versions on this PC no longer hold them.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Mon, 21 Dec 2026 11:43:53 +0000
+
+prismos-files (0.1.72) trixie; urgency=medium
+
+  * A music CD opens in Files as Audio CD, a file per song, to play in
+    Music or copy to the Music folder, instead of the drive reading as
+    empty (#400). Album and song names are not looked up online.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Mon, 21 Dec 2026 10:37:19 +0000
+
 prismos-files (0.1.71+prism2+r1683) trixie; urgency=medium
 
   * Refraction RC5.3 responsiveness and driver discovery update.

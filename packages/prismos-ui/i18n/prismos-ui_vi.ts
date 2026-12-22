@@ -2,6 +2,100 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="vi">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>Đang khởi động an toàn</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Nhập mật khẩu ổ đĩa của bạn</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>Mật khẩu đó không đúng. Hãy thử lại.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Nhập mã PIN để khởi động</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>Mã PIN đó không đúng. Hãy thử lại.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Nhập mã PIN của khóa bảo mật</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Chạm vào khóa bảo mật của bạn</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Nhập mật khẩu khóa chặt</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>Các tệp của bạn được mã hóa cho đến khi bạn nhập mật khẩu này</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock đang bật</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>Dùng màu này</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>Chọn màu</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Hủy</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>Sắc độ</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>Sắc màu</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>Mã hex</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Đỏ</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Xanh lá</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Xanh dương</translation>
+        </message>
+    </context>
+    <context>
         <name>ComboBox</name>
         <message>
             <source>%1, %2</source>
@@ -41,6 +135,60 @@
         <message>
             <source>Scrolling strip</source>
             <translation>Dải cuộn</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>Mạng này không cấp địa chỉ IP cho PC của bạn</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>Có thể bộ định tuyến đã hết địa chỉ để cấp. Hãy khởi động lại bộ định tuyến hoặc thử lại.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>Sẽ không tải được gì cho đến khi có địa chỉ. Hãy khởi động lại bộ định tuyến hoặc thử lại.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>Đang thử lại</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Thử lại</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>Đây là mạng ở nhà, ở nơi làm việc hay mạng công cộng?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Nhà</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Bạn tin cậy các thiết bị ở đây. Tìm máy in và màn hình, chia sẻ tệp và liên kết điện thoại của bạn.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Nơi làm việc</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Tìm và dùng máy in cùng thư mục dùng chung. PC này không chia sẻ gì của riêng nó trừ khi bạn bật.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Công cộng</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Quán cà phê, khách sạn và mọi nơi khác. PC này luôn ẩn và không tìm các thiết bị khác.</translation>
         </message>
     </context>
     <context>
@@ -184,6 +332,17 @@
         <message>
             <source>Selection</source>
             <translation>Vùng chọn</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>Mạng này được coi là mạng công cộng.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Thay đổi</translation>
         </message>
     </context>
     <context>

@@ -177,6 +177,40 @@ private Q_SLOTS:
         write("LC_TIME", QStringLiteral("en_US.UTF-8"));
         QVERIFY(TimeFormat().shortFormat().contains(QLatin1Char('a'), Qt::CaseInsensitive));
     }
+
+    void longDateParts_data()
+    {
+        QTest::addColumn<QString>("region");
+        QTest::addColumn<QString>("weekdayAndDay");
+        QTest::addColumn<QString>("dayMonthYear");
+        QTest::addColumn<QString>("dayAndMonth");
+        QTest::addColumn<QString>("monthAndYear");
+        const auto row = [](const char *region, const char *a, const char *b, const char *c, const char *d) {
+            QTest::newRow(region) << QString::fromUtf8(region) << QString::fromUtf8(a) << QString::fromUtf8(b) << QString::fromUtf8(c) << QString::fromUtf8(d);
+        };
+        row("en_GB", "Tuesday 22 December", "22 December 2026", "22 December", "December 2026");
+        row("en_US", "Tuesday, December 22", "December 22, 2026", "December 22", "December 2026");
+        row("es_ES", "martes, 22 de diciembre", "22 de diciembre de 2026", "22 de diciembre", "diciembre de 2026");
+        row("da_DK", "tirsdag den 22. december", "22. december 2026", "22. december", "december 2026");
+        row("ru_RU", "вторник 22 декабря", "22 декабря 2026 г.", "22 декабря", "декабря 2026 г.");
+        row("lt_LT", "gruodžio 22 d., antradienis", "2026 m. gruodžio 22 d.", "gruodžio 22 d.", "2026 m. gruodžio");
+        row("ja_JP", "12月22日火曜日", "2026年12月22日", "12月22日", "2026年12月");
+        row("ko_KR", "12월 22일 화요일", "2026년 12월 22일", "12월 22일", "2026년 12월");
+    }
+
+    void longDateParts()
+    {
+        QFETCH(QString, region);
+        write("LC_TIME", region + QStringLiteral(".UTF-8"));
+        const RegionFormat format;
+        const QDate day(2026, 12, 22);
+        // CLDR uses narrow and no-break spaces here and there.
+        const auto text = [&](const QString &pattern) { return QLocale(region).toString(day, pattern).simplified().replace(QChar(0x202f), QLatin1Char(' ')); };
+        QTEST(text(format.weekdayAndDay()), "weekdayAndDay");
+        QTEST(text(format.dayMonthYear()), "dayMonthYear");
+        QTEST(text(format.dayAndMonth()), "dayAndMonth");
+        QTEST(text(format.monthAndYear()), "monthAndYear");
+    }
 };
 
 QTEST_GUILESS_MAIN(RegionFormatTest)

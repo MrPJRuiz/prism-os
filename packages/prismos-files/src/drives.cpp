@@ -56,6 +56,24 @@ const QString loopIface = QStringLiteral("org.freedesktop.UDisks2.Loop");
 const QString filesystemIface = QStringLiteral("org.freedesktop.UDisks2.Filesystem");
 const QString propertiesIface = QStringLiteral("org.freedesktop.DBus.Properties");
 
+// audiocd:/ for the music CD in an optical drive, as KDE's own places
+// open one; empty when there is none or kio-audiocd is missing.
+QUrl audioCdUrl(const QString &driveUdi)
+{
+    if (!KProtocolInfo::isKnownProtocol(QStringLiteral("audiocd"))) {
+        return {};
+    }
+    const auto discs = Solid::Device::listFromType(Solid::DeviceInterface::OpticalDisc, driveUdi);
+    for (const Solid::Device &disc : discs) {
+        auto optical = disc.as<Solid::OpticalDisc>();
+        auto block = disc.as<Solid::Block>();
+        if (optical && block && (optical->availableContent() & Solid::OpticalDisc::Audio)) {
+            return QUrl(QStringLiteral("audiocd:/?device=") + QString::fromLatin1(QUrl::toPercentEncoding(block->device())));
+        }
+    }
+    return {};
+}
+
 QVariant udisksProperty(const QString &object, const QString &iface, const QString &name)
 {
     QDBusMessage get = QDBusMessage::createMethodCall(udisks, object, propertiesIface, QStringLiteral("Get"));
@@ -473,6 +491,19 @@ QList<Drive> Drives::scan() const
         drive.chip = QCoreApplication::translate("Drives", "Removable");
         drive.themeIcon = QIcon::hasThemeIcon(QStringLiteral("drive-optical")) ? QStringLiteral("drive-optical") : QStringLiteral("media-optical");
         drive.lineIcon = QStringLiteral("usb");
+        // A music CD has no file system, so it never comes up with the
+        // discs above and the drive read as empty (#400). File Explorer
+        // shows it as "Audio CD" with a file per song; kio-audiocd does the
+        // same here, so the songs play or copy to Music like any file. The
+        // drive keeps its udi, so Eject still opens the tray.
+        const QUrl audio = audioCdUrl(device.udi());
+        if (!audio.isEmpty()) {
+            drive.kind = QStringLiteral("audiocd");
+            drive.name = QCoreApplication::translate("Drives", "Audio CD");
+            drive.url = audio;
+            drive.mounted = true;
+            drive.themeIcon = QIcon::hasThemeIcon(QStringLiteral("media-optical-audio")) ? QStringLiteral("media-optical-audio") : QStringLiteral("media-optical");
+        }
         drives.append(drive);
     }
 
@@ -906,8 +937,8 @@ void Drives::runShareHelper(const QUrl &url, const QString &user, const QString 
         const QString folder = QJsonDocument::fromJson(p->readAllStandardOutput()).object().value(QStringLiteral("folder")).toString();
         // In the session log, which Report a problem includes: the helper's
         // own reason (never a password) and how Files went on from it.
-        qInfo().noquote() << "Network drive" << shareText(url) << "attempt" << int(attempt) << "exit" << code
-                          << QString::fromUtf8(p->readAllStandardError()).trimmed();
+        const QString said = QString::fromUtf8(p->readAllStandardError()).trimmed();
+        qInfo().noquote() << "Network drive" << shareText(url) << "attempt" << int(attempt) << "exit" << code << said;
         if (code == 10 && attempt == Attempt::Kept) {
             tryWallet(url);
             return;
@@ -928,7 +959,7 @@ void Drives::runShareHelper(const QUrl &url, const QString &user, const QString 
                 server.addAuthInfo(info, 0);
             });
         }
-        shareDone(url, code, folder, typed);
+        shareDone(url, code, folder, typed, said);
     });
     connect(p, &QProcess::errorOccurred, this, [this, p, url, typed](QProcess::ProcessError error) {
         if (error == QProcess::FailedToStart) {
@@ -941,7 +972,7 @@ void Drives::runShareHelper(const QUrl &url, const QString &user, const QString 
     p->closeWriteChannel();
 }
 
-void Drives::shareDone(const QUrl &url, int code, const QString &folder, bool typed)
+void Drives::shareDone(const QUrl &url, int code, const QString &folder, bool typed, const QString &detail)
 {
     m_connecting.remove(url);
     const bool quiet = m_quiet.contains(url) && !typed;
@@ -1013,7 +1044,12 @@ void Drives::shareDone(const QUrl &url, int code, const QString &folder, bool ty
     }
     Q_EMIT shareResult(url, QStringLiteral("failed"), message, QString());
     if (opening && !typed && !message.isEmpty()) {
-        Q_EMIT failed(message);
+        // The other codes have a sentence that says what is wrong.
+        if ((code == 14 || code == 16) && !detail.isEmpty()) {
+            Q_EMIT failedInDetail(message, detail);
+        } else {
+            Q_EMIT failed(message);
+        }
     }
 }
 
@@ -1091,12 +1127,27 @@ void Drives::mount(const QString &udi)
         Q_EMIT mounted(udi, access->filePath());
         return;
     }
-    connect(access, &Solid::StorageAccess::setupDone, this, [this, udi](Solid::ErrorType error, const QVariant &, const QString &) {
+    connect(access, &Solid::StorageAccess::setupDone, this, [this, udi](Solid::ErrorType error, const QVariant &reason, const QString &) {
         Solid::Device device(udi);
         auto access = device.as<Solid::StorageAccess>();
         if (error == Solid::NoError && access) {
             Q_EMIT mounted(udi, access->filePath());
-        } else if (error != Solid::UserCanceled) {
+        } else if (error == Solid::UserCanceled) {
+            return;
+        } else if (const auto share = device.as<Solid::NetworkShare>()) {
+            // A share set up in /etc/fstab: there is nothing to plug in, and
+            // what mount said is the useful part (#430).
+            // Solid's address for one is the share with ":<its folder>" after it.
+            QUrl url = share->url();
+            url.setPath(url.path().section(QStringLiteral(":/"), 0, 0));
+            const QString message = QCoreApplication::translate("Drives", "%1 could not be connected. Try again in a moment.").arg(shareText(url));
+            const QString detail = reason.toString().trimmed();
+            if (detail.isEmpty()) {
+                Q_EMIT failed(message);
+            } else {
+                Q_EMIT failedInDetail(message, detail);
+            }
+        } else {
             Q_EMIT failed(QCoreApplication::translate("Drives", "This drive could not be opened. Check that it is plugged in properly and try again."));
         }
     }, Qt::SingleShotConnection);

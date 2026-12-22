@@ -38,7 +38,9 @@ Item {
     x: posX
     y: posY
     width: view.itemWidth
-    height: column.implicitHeight + 16
+    // Kept inside its grid cell, so the selection plate of a two-line name
+    // never reaches the icon below.
+    height: Math.min(column.implicitHeight + 16, view.cellHeight - 2)
     z: selected || renaming ? 2 : hover.containsMouse ? 1 : 0
 
     Accessible.role: Accessible.ListItem
@@ -129,8 +131,10 @@ Item {
                 lineHeight: UI.Style.px(12) * 1.3
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.WrapAtWordBoundaryOrAnywhere
-                // A selected name is shown in full, as on Windows.
-                maximumLineCount: tile.selected ? 6 : 2
+                // Two lines at most, then an ellipsis, selected or not: a
+                // longer name spilled over the icon below it. The whole name
+                // shows in a tooltip while the pointer rests on the icon.
+                maximumLineCount: 2
                 elide: Text.ElideRight
                 textFormat: Text.PlainText
                 font.underline: DeskOps.singleClick && (DeskOps.underlineTitles === "always" || hover.containsMouse)
@@ -206,14 +210,14 @@ Item {
 
         onPositionChanged: mouse => {
             modifiersHeld = (mouse.modifiers & (Qt.ControlModifier | Qt.ShiftModifier)) !== 0;
-            if (!(mouse.buttons & Qt.LeftButton) || tile.view.dragging) {
+            if (!(mouse.buttons & (Qt.LeftButton | Qt.RightButton)) || tile.view.dragging) {
                 return;
             }
             if (Math.abs(mouse.x - pressPoint.x) + Math.abs(mouse.y - pressPoint.y) >= Qt.styleHints.startDragDistance) {
                 deferSelect = false;
                 dragged = true;
                 const p = mapToItem(tile.view, pressPoint.x, pressPoint.y);
-                tile.view.startDrag(tile, p);
+                tile.view.startDrag(tile, p, !(mouse.buttons & Qt.LeftButton));
             }
         }
 
@@ -245,6 +249,11 @@ Item {
         }
     }
 
+    UI.Tooltip {
+        text: tile.name
+        visible: hover.containsMouse && label.truncated && !hover.pressed && !tile.renaming && !tile.view.dragging
+    }
+
     // Point to select: resting the pointer on an icon selects it alone,
     // after Windows' hover time. Not while a name is being edited, a menu
     // is open or a band is being drawn.
@@ -272,6 +281,9 @@ Item {
                 drag.accepted = false;
             }
         }
-        onDropped: drop => tile.view.dropOnItem(tile.index, drop)
+        onDropped: drop => {
+            const p = mapToItem(tile.view, drop.x, drop.y);
+            tile.view.dropOnItem(tile.index, drop, p.x, p.y);
+        }
     }
 }

@@ -509,4 +509,31 @@
             <translation>戻る</translation>
         </message>
     </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Keep this version</source>
+            <translation>このバージョンを維持</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>再起動</translation>
+        </message>
+        <message>
+            <source>You're trying a restore point</source>
+            <translation>復元ポイントを試しています</translation>
+        </message>
+        <message>
+            <source>This is your PC as it was at an earlier restore point. Nothing has changed yet. Keep this version, or restart to return to your PC as it was.</source>
+            <translation>これは以前の復元ポイントの時点の PC です。まだ何も変更されていません。このバージョンを維持するか、再起動して元の状態の PC に戻してください。</translation>
+        </message>
+        <message>
+            <source>Prism OS could not go back</source>
+            <translation>Prism OS は以前の状態に戻せませんでした</translation>
+        </message>
+        <message>
+            <source>Nothing was changed. You can try again, or restart and hold Shift for start-up recovery, which can also go back.</source>
+            <translation>何も変更されていません。もう一度試すか、Shift キーを押しながら再起動してスタートアップ回復を開いてください。そこからも以前の状態に戻せます。</translation>
+        </message>
+    </context>
 </TS>

@@ -2,6 +2,100 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ar">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>بدء التشغيل الآمن</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>أدخل كلمة مرور القرص</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>كلمة المرور هذه لم تنجح. حاول مرة أخرى.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>أدخل رمز PIN لبدء التشغيل</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>رمز PIN هذا لم ينجح. حاول مرة أخرى.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>أدخل رقم التعريف الشخصي (PIN) الخاص بمفتاح الأمان</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>المس مفتاح الأمان</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>أدخل كلمة مرور الإغلاق التام</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>ملفاتك مشفّرة إلى أن يتم إدخالها</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock قيد التشغيل</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>استخدام هذا اللون</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>اختيار لون</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>إلغاء الأمر</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>الظل</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>تدرج اللون</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>الرمز السداسي العشري</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>أحمر</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>أخضر</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>أزرق</translation>
+        </message>
+    </context>
+    <context>
         <name>ComboBox</name>
         <message>
             <source>%1, %2</source>
@@ -41,6 +135,60 @@
         <message>
             <source>Scrolling strip</source>
             <translation>شريط متمرر</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>هذه الشبكة لا تمنح الكمبيوتر عنوان IP</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>ربما نفدت العناوين المتاحة لدى جهاز التوجيه. أعد تشغيل جهاز التوجيه، أو حاول مرة أخرى.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>لن يتم تحميل أي شيء حتى تمنحه عنوانًا. أعد تشغيل جهاز التوجيه، أو حاول مرة أخرى.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>جارٍ المحاولة مرة أخرى</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>حاول مرة أخرى</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>هل هذه شبكة منزلك أم عملك أم شبكة عامة؟</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>منزلية</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>أنت تثق بالأجهزة هنا. اعثر على الطابعات والشاشات، وشارك الملفات، واربط هاتفك.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>عمل</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>اعثر على الطابعات والمجلدات المشتركة واستخدمها. لا يشارك هذا الكمبيوتر أي شيء خاص به ما لم تشغّل ذلك.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>عامة</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>المقاهي والفنادق وأي مكان آخر. يبقى هذا الكمبيوتر مخفيًا ولا يبحث عن أجهزة أخرى.</translation>
         </message>
     </context>
     <context>
@@ -194,6 +342,17 @@
         <message>
             <source>Selection</source>
             <translation>التحديد</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>تُعامَل هذه الشبكة كشبكة عامة.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>تغيير</translation>
         </message>
     </context>
     <context>

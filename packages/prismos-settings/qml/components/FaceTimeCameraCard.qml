@@ -31,51 +31,14 @@ ColumnLayout {
         }
     }
 
-    // Secure Boot: the driver was built on this PC, so the firmware has to be
-    // told to trust this PC's key. It asks once, at the next restart.
-    UI.Card {
-        Layout.fillWidth: true
-        visible: !FaceTimeCamera.busy && FaceTimeCamera.restartNeeded && FaceTimeCamera.enrolCode.length > 0
-        padding: 18
-
-        ColumnLayout {
-            width: parent.width
-            spacing: 12
-
-            UI.Label {
-                Layout.fillWidth: true
-                text: qsTr("One more step at the next restart")
-                font.weight: UI.Style.weightSemiBold
-                wrapMode: Text.WordWrap
-            }
-
-            UI.Label {
-                Layout.fillWidth: true
-                text: qsTr("Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.")
-                wrapMode: Text.WordWrap
-                color: UI.Style.inkMuted
-            }
-
-            UI.Label {
-                text: FaceTimeCamera.enrolCode
-                size: 28
-                font.weight: UI.Style.weightSemiBold
-                font.letterSpacing: 3
-            }
-
-            UI.Label {
-                Layout.fillWidth: true
-                text: qsTr("Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.")
-                size: 13
-                color: UI.Style.inkMuted
-                wrapMode: Text.WordWrap
-            }
-        }
+    DriverKeyCard {
+        id: key
+        active: FaceTimeCamera.installed && !FaceTimeCamera.busy && !FaceTimeCamera.working
     }
 
     UI.Card {
         Layout.fillWidth: true
-        visible: !FaceTimeCamera.busy && FaceTimeCamera.restartNeeded
+        visible: !FaceTimeCamera.busy && (FaceTimeCamera.restartNeeded || key.waiting) && DriverKey.result !== "refused"
 
         Column {
             width: parent.width
@@ -104,7 +67,8 @@ ColumnLayout {
             UI.SettingRow {
                 iconName: "camera"
                 title: qsTr("FaceTime HD camera")
-                description: FaceTimeCamera.working
+                description: key.waiting ? ""
+                    : FaceTimeCamera.working
                     ? qsTr("Ready. Your apps can use the camera now.")
                     : qsTr("Driver installed, but the camera didn't start. Restart your Mac to try again.")
 

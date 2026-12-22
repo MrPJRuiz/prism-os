@@ -993,6 +993,10 @@
             <source>Continue</source>
             <translation>जारी रखें</translation>
         </message>
+        <message>
+            <source>That couldn't be saved. Prism OS asks again once you're signed in.</source>
+            <translation>इसे सहेजा नहीं जा सका। साइन इन करने के बाद Prism OS फिर से पूछेगा।</translation>
+        </message>
     </context>
     <context>
         <name>WindowsAskStep</name>

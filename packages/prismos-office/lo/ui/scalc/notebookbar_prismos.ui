@@ -33,129 +33,6 @@
                     <property name="margin_end">6</property>
                     <property name="vexpand">True</property>
                     <child>
-                      <object class="VclOptionalBox" id="Home-Undo">
-                        <property name="visible">True</property>
-                        <property name="can_focus">False</property>
-                        <property name="vexpand">True</property>
-                        <child>
-                          <object class="GtkBox" id="Home-Undo-stack">
-                            <property name="visible">True</property>
-                            <property name="can_focus">False</property>
-                            <property name="margin_start">10</property>
-                            <property name="margin_end">10</property>
-                            <property name="margin_top">4</property>
-                            <property name="margin_bottom">4</property>
-                            <property name="orientation">vertical</property>
-                            <child>
-                              <object class="GtkBox" id="Home-Undo-content">
-                                <property name="visible">True</property>
-                                <property name="can_focus">False</property>
-                                <property name="valign">center</property>
-                                <property name="vexpand">True</property>
-                                <property name="spacing">4</property>
-                                <child>
-                                  <object class="GtkBox" id="Home-Undo-rows">
-                                    <property name="visible">True</property>
-                                    <property name="can_focus">False</property>
-                                    <property name="valign">center</property>
-                                    <property name="orientation">vertical</property>
-                                    <property name="spacing">2</property>
-                                    <child>
-                                      <object class="sfxlo-NotebookbarToolBox" id="Home-Undo-tb">
-                                        <property name="visible">True</property>
-                                        <property name="can_focus">True</property>
-                                        <property name="valign">center</property>
-                                        <property name="show_arrow">False</property>
-                                        <property name="prismos-row-height">24</property>
-                                        <child>
-                                          <object class="GtkMenuToolButton" id="Home-Undo-Undo">
-                                            <property name="visible">True</property>
-                                            <property name="action_name">.uno:Undo</property>
-                                          </object>
-                                          <packing>
-                                            <property name="expand">False</property>
-                                            <property name="homogeneous">False</property>
-                                          </packing>
-                                        </child>
-                                      </object>
-                                      <packing>
-                                        <property name="expand">False</property>
-                                        <property name="fill">True</property>
-                                        <property name="position">0</property>
-                                      </packing>
-                                    </child>
-                                    <child>
-                                      <object class="sfxlo-NotebookbarToolBox" id="Home-Undo-tb2">
-                                        <property name="visible">True</property>
-                                        <property name="can_focus">True</property>
-                                        <property name="valign">center</property>
-                                        <property name="show_arrow">False</property>
-                                        <property name="prismos-row-height">24</property>
-                                        <child>
-                                          <object class="GtkToolButton" id="Home-Undo-Redo">
-                                            <property name="visible">True</property>
-                                            <property name="action_name">.uno:Redo</property>
-                                          </object>
-                                          <packing>
-                                            <property name="expand">False</property>
-                                            <property name="homogeneous">False</property>
-                                          </packing>
-                                        </child>
-                                      </object>
-                                      <packing>
-                                        <property name="expand">False</property>
-                                        <property name="fill">True</property>
-                                        <property name="position">1</property>
-                                      </packing>
-                                    </child>
-                                  </object>
-                                  <packing>
-                                    <property name="expand">False</property>
-                                    <property name="fill">True</property>
-                                    <property name="position">0</property>
-                                  </packing>
-                                </child>
-                              </object>
-                              <packing>
-                                <property name="expand">True</property>
-                                <property name="fill">True</property>
-                                <property name="position">0</property>
-                              </packing>
-                            </child>
-                            <child>
-                              <object class="GtkLabel" id="Home-Undo-label">
-                                <property name="visible">True</property>
-                                <property name="can_focus">False</property>
-                                <property name="label" translatable="yes">Undo</property>
-                                <property name="halign">center</property>
-                                <attributes>
-                                  <attribute name="scale" value="0.85"/>
-                                </attributes>
-                              </object>
-                              <packing>
-                                <property name="expand">False</property>
-                                <property name="fill">True</property>
-                                <property name="position">1</property>
-                              </packing>
-                            </child>
-                          </object>
-                          <packing>
-                            <property name="expand">False</property>
-                            <property name="fill">True</property>
-                            <property name="position">0</property>
-                          </packing>
-                        </child>
-                        <style>
-                          <class name="priority-9"/>
-                        </style>
-                      </object>
-                      <packing>
-                        <property name="expand">False</property>
-                        <property name="fill">True</property>
-                        <property name="position">0</property>
-                      </packing>
-                    </child>
-                    <child>
                       <object class="VclOptionalBox" id="Home-Clipboard">
                         <property name="visible">True</property>
                         <property name="can_focus">False</property>
@@ -327,7 +204,7 @@
                       <packing>
                         <property name="expand">False</property>
                         <property name="fill">True</property>
-                        <property name="position">1</property>
+                        <property name="position">0</property>
                       </packing>
                     </child>
                     <child>
@@ -558,7 +435,7 @@
                       <packing>
                         <property name="expand">False</property>
                         <property name="fill">True</property>
-                        <property name="position">2</property>
+                        <property name="position">1</property>
                       </packing>
                     </child>
                     <child>
@@ -803,7 +680,7 @@
                       <packing>
                         <property name="expand">False</property>
                         <property name="fill">True</property>
-                        <property name="position">3</property>
+                        <property name="position">2</property>
                       </packing>
                     </child>
                     <child>
@@ -967,7 +844,7 @@
                       <packing>
                         <property name="expand">False</property>
                         <property name="fill">True</property>
-                        <property name="position">4</property>
+                        <property name="position">3</property>
                       </packing>
                     </child>
                     <child>
@@ -1063,7 +940,7 @@
                       <packing>
                         <property name="expand">False</property>
                         <property name="fill">True</property>
-                        <property name="position">5</property>
+                        <property name="position">4</property>
                       </packing>
                     </child>
                     <child>
@@ -1169,7 +1046,7 @@
                       <packing>
                         <property name="expand">False</property>
                         <property name="fill">True</property>
-                        <property name="position">6</property>
+                        <property name="position">5</property>
                       </packing>
                     </child>
                     <child>
@@ -1209,7 +1086,7 @@
                                         <property name="show_arrow">False</property>
                                         <property name="prismos-row-height">24</property>
                                         <child>
-                                          <object class="GtkMenuToolButton" id="Home-Editing-AutoSum">
+                                          <object class="GtkToolButton" id="Home-Editing-AutoSum">
                                             <property name="visible">True</property>
                                             <property name="action_name">.uno:AutoSum</property>
                                           </object>
@@ -1354,7 +1231,7 @@
                       <packing>
                         <property name="expand">False</property>
                         <property name="fill">True</property>
-                        <property name="position">7</property>
+                        <property name="position">6</property>
                       </packing>
                     </child>
                   </object>
@@ -3026,6 +2903,7 @@
                                     <property name="toolbar_style">both</property>
                                     <property name="show_arrow">False</property>
                                     <property name="icon_size">3</property>
+                                    <property name="prismos-no-arrows">True</property>
                                     <child>
                                       <object class="GtkToolButton" id="Data-SortFilter-DataSort">
                                         <property name="visible">True</property>
@@ -5289,7 +5167,7 @@
                                         <property name="show_arrow">False</property>
                                         <property name="prismos-row-height">24</property>
                                         <child>
-                                          <object class="GtkMenuToolButton" id="Sheet-Sheets-SetTabBgColor">
+                                          <object class="GtkToolButton" id="Sheet-Sheets-SetTabBgColor">
                                             <property name="visible">True</property>
                                             <property name="action_name">.uno:SetTabBgColor</property>
                                           </object>
@@ -5709,6 +5587,7 @@
                                     <property name="toolbar_style">both</property>
                                     <property name="show_arrow">False</property>
                                     <property name="icon_size">3</property>
+                                    <property name="prismos-no-arrows">True</property>
                                     <child>
                                       <object class="GtkToolButton" id="Sheet-SheetCells-InsertCell">
                                         <property name="visible">True</property>
@@ -5776,6 +5655,7 @@
                                         <property name="toolbar_style">both-horiz</property>
                                         <property name="show_arrow">False</property>
                                         <property name="prismos-row-height">24</property>
+                                        <property name="prismos-no-arrows">True</property>
                                         <child>
                                           <object class="GtkToolButton" id="Sheet-SheetCells-Delete">
                                             <property name="visible">True</property>

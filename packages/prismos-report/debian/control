@@ -54,7 +54,8 @@ Description: Prism OS Report a problem
  .
  After an app crashes, a notice offers to report it, at most once per app
  per day. systemd-coredump records which program crashed, never its
- memory.
+ memory, and Prism OS's crash handler notes the functions it stopped in,
+ which the report's crash details show.
  .
  Prism OS guide in Start opens the help centre's quick guide to Prism OS in
  the person's language.

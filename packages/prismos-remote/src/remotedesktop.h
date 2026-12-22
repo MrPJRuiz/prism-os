@@ -33,7 +33,9 @@ class RemoteDesktop : public QObject
     Q_PROPERTY(QString endTitle READ endTitle NOTIFY stateChanged)
     Q_PROPERTY(QString endText READ endText NOTIFY stateChanged)
     Q_PROPERTY(QString display READ display WRITE setDisplay NOTIFY displayChanged)
-    Q_PROPERTY(bool multiMonitor READ multiMonitor CONSTANT)
+    Q_PROPERTY(bool multiMonitor READ multiMonitor NOTIFY displayChanged)
+    // The screen it was started from, which full screen fills.
+    Q_PROPERTY(QString screen READ screen CONSTANT)
     // With all monitors: [{ screen (its name), rect (its part of the
     // desktop) }], as the desktop was laid out.
     Q_PROPERTY(QVariantList monitors READ monitors NOTIFY stateChanged)
@@ -45,7 +47,7 @@ class RemoteDesktop : public QObject
     Q_PROPERTY(QObject *session READ sessionObject CONSTANT)
 
 public:
-    RemoteDesktop(const QVariantMap &host, const QString &display, QObject *parent = nullptr);
+    RemoteDesktop(const QVariantMap &host, const QString &display, const QString &screen, QObject *parent = nullptr);
     ~RemoteDesktop() override;
 
     QString hostId() const { return m_host.value(QStringLiteral("id")).toString(); }
@@ -60,7 +62,9 @@ public:
     QString endTitle() const { return m_endTitle; }
     QString endText() const { return m_endText; }
     QString display() const { return m_display; }
+    // Leaving all monitors, the desktop is one monitor from then on.
     void setDisplay(const QString &display);
+    QString screen() const { return m_screen; }
     bool multiMonitor() const { return m_monitors.size() > 1; }
     QVariantList monitors() const { return m_monitors; }
     QSize desktopSize() const;
@@ -72,6 +76,15 @@ public:
     void setSendShortcuts(bool on);
     DesktopSession *session() const { return m_session; }
     QObject *sessionObject() const;
+
+    // The size a window for it opens at, title bar included, on the screen
+    // named.
+    Q_INVOKABLE QSize windowSize(const QString &screen) const;
+    // Lays the desktop out for a picture of this many pixels on a screen at
+    // this scale, if it isn't already. False when the other end can't, and
+    // the picture is scaled instead.
+    bool fit(const QSize &physical, double screenScale);
+    Q_INVOKABLE bool canResize() const;
 
     // Begins connecting; a password from the keyring comes along if the
     // host keeps one there.
@@ -95,6 +108,8 @@ Q_SIGNALS:
     void latencyChanged();
     void displayChanged();
     void desktopSizeChanged();
+    // The other end takes new sizes from now on.
+    void resizable();
     void sharingChanged();
     void sendShortcutsChanged();
     void certificateNeeded(const QVariantMap &info, bool changed);
@@ -114,6 +129,7 @@ private:
 
     QVariantMap m_host;
     QString m_display;
+    QString m_screen;
     QVariantList m_monitors;
     QString m_user;
     QString m_state = QStringLiteral("connecting");
@@ -131,6 +147,10 @@ private:
     DesktopSession *m_session = nullptr;
     QTimer m_latencyTimer;
     QImage m_lastFrame;
+    QSize m_shownSize;
+    // As last asked for: a size still on its way counts as asked for.
+    QSize m_askedSize;
+    double m_askedScale = 1.0;
 };
 
 // Starting desktops from QML, and the ones open now.
@@ -145,10 +165,8 @@ public:
     static Desktops *create(QQmlEngine *, QJSEngine *);
 
     // display: "window", "full", "all", or empty for the host's own choice.
-    Q_INVOKABLE RemoteDesktop *start(const QVariantMap &host, const QString &display);
-    // A window of a new size: Windows lays the desktop out for it when it
-    // can (dynamic resolution), otherwise the picture is scaled.
-    Q_INVOKABLE bool resizeTo(RemoteDesktop *desktop, const QSize &physical, double scale);
+    // screen: the name of the one it opens on, or empty for the primary.
+    Q_INVOKABLE RemoteDesktop *start(const QVariantMap &host, const QString &display, const QString &screen);
     // From Windows mode: FreeRDP's arguments as they come for xfreerdp3.
     RemoteDesktop *startWithArguments(const QString &title, const QList<QByteArray> &args);
 

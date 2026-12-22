@@ -237,6 +237,14 @@
             <source>Each one opens as a new presentation with example slides in it. Type over them; new slides you add follow the same design.</source>
             <translation>Svaki se otvara kao nova prezentacija s primjerima slajdova. Upišite preko njih; novi slajdovi koje dodate imat će isti dizajn.</translation>
         </message>
+        <message>
+            <source>The menus in your language haven't downloaded yet. Prism OS tries again when this PC is online.</source>
+            <translation>Izbornici na vašem jeziku još nisu preuzeti. Prism OS pokušat će ponovno kad ovo računalo bude na mreži.</translation>
+        </message>
+        <message>
+            <source>Downloading the menus in your language. They show the next time you open a document.</source>
+            <translation>Preuzimaju se izbornici na vašem jeziku. Prikazat će se kad sljedeći put otvorite dokument.</translation>
+        </message>
     </context>
     <context>
         <name>Office</name>
@@ -865,10 +873,6 @@
         <message>
             <source>Opens and saves Word files</source>
             <translation>Otvara i sprema Word datoteke</translation>
-        </message>
-        <message>
-            <source>Built on LibreOffice</source>
-            <translation>Izrađeno na LibreOfficeu</translation>
         </message>
     </context>
 </TS>

@@ -759,6 +759,153 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>The Windows app</source>
+            <translation>Windows 应用</translation>
+        </message>
+        <message>
+            <source>Windows mode is still being set up. Windows apps open once it's finished.</source>
+            <translation>Windows 模式仍在设置中。设置完成后即可打开 Windows 应用。</translation>
+        </message>
+        <message>
+            <source>Windows mode is busy. Try again in a moment.</source>
+            <translation>Windows 模式正忙。请稍后重试。</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't set up on this PC. Set it up again from Settings.</source>
+            <translation>这台电脑上未设置 Windows 模式。请从“设置”中重新设置。</translation>
+        </message>
+        <message>
+            <source>Windows mode on this PC is set up for another account.</source>
+            <translation>这台电脑上的 Windows 模式是为另一个帐户设置的。</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC is short of free memory. Close some apps, then try again.</source>
+            <translation>Windows 无法启动，因为这台电脑的可用内存不足。请关闭一些应用，然后重试。</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC's disk is full. Free up some space, then try again.</source>
+            <translation>Windows 无法启动，因为这台电脑的磁盘已满。请释放一些空间，然后重试。</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because virtualisation isn't available. Check it's switched on in the PC's firmware settings.</source>
+            <translation>Windows 无法启动，因为虚拟化不可用。请检查是否已在电脑的固件设置中将其打开。</translation>
+        </message>
+        <message>
+            <source>The part of Prism OS that runs Windows isn't answering. Restart the PC, then try again.</source>
+            <translation>Prism OS 中负责运行 Windows 的组件没有响应。请重启电脑，然后重试。</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because Prism OS is using its drive. Close anything open from it, then try again.</source>
+            <translation>Windows 无法启动，因为 Prism OS 正在使用它的驱动器。请关闭从中打开的所有内容，然后重试。</translation>
+        </message>
+        <message>
+            <source>Windows started but stopped responding. Try again, or restart the PC.</source>
+            <translation>Windows 已启动，但停止了响应。请重试，或重启电脑。</translation>
+        </message>
+        <message>
+            <source>Windows started but isn't letting Prism OS connect yet. Try again in a minute.</source>
+            <translation>Windows 已启动，但尚未允许 Prism OS 连接。请在一分钟后重试。</translation>
+        </message>
+        <message>
+            <source>Windows took too long to start. Try again, or restart the PC.</source>
+            <translation>Windows 启动时间过长。请重试，或重启电脑。</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start. Try again, or restart the PC.</source>
+            <translation>Windows 无法启动。请重试，或重启电脑。</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't answering. Restart the PC, then try again.</source>
+            <translation>Windows 模式没有响应。请重启电脑，然后重试。</translation>
+        </message>
+        <message>
+            <source>Windows mode couldn't sign in to Windows. Restart the PC, then try again.</source>
+            <translation>Windows 模式无法登录 Windows。请重启电脑，然后重试。</translation>
+        </message>
+        <message>
+            <source>Windows didn't accept Windows mode's sign-in. Try again, and Windows mode signs in afresh.</source>
+            <translation>Windows 未接受 Windows 模式的登录。请重试，Windows 模式会重新登录。</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't connect to Windows. Try again, or restart the PC.</source>
+            <translation>Prism OS 无法连接到 Windows。请重试，或重启电脑。</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't open the window for %1. Try again, or restart the PC.</source>
+            <translation>Prism OS 无法打开 %1 的窗口。请重试，或重启电脑。</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start %1. Try again.</source>
+            <translation>Windows 无法启动 %1。请重试。</translation>
+        </message>
+        <message>
+            <source>Windows signed in but wasn't ready to open %1 in time. Try again.</source>
+            <translation>Windows 已登录，但未能及时准备好打开 %1。请重试。</translation>
+        </message>
+        <message>
+            <source>The connection to Windows ended while %1 was opening. Try again.</source>
+            <translation>打开 %1 时，与 Windows 的连接已断开。请重试。</translation>
+        </message>
+        <message>
+            <source>%1 started, but Windows kept its window hidden.</source>
+            <translation>%1 已启动，但 Windows 隐藏了它的窗口。</translation>
+        </message>
+        <message>
+            <source>%1 didn't show a window.</source>
+            <translation>%1 未显示窗口。</translation>
+        </message>
+        <message>
+            <source>%1 closed before it opened. It may have run into a problem.</source>
+            <translation>%1 还没打开就关闭了。它可能遇到了问题。</translation>
+        </message>
+        <message>
+            <source>Opening %1 was cancelled.</source>
+            <translation>已取消打开 %1。</translation>
+        </message>
+        <message>
+            <source>%1 is already running in Windows, in the background, and didn't open a window this time.</source>
+            <translation>%1 已在 Windows 后台运行，这次没有打开窗口。</translation>
+        </message>
+        <message>
+            <source>%1 didn't open, and Windows mode never heard why.</source>
+            <translation>%1 未打开，Windows 模式也未收到原因。</translation>
+        </message>
+        <message>
+            <source>%1 didn't open. Try again, or restart the PC.</source>
+            <translation>%1 未打开。请重试，或重启电脑。</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows 模式</translation>
+        </message>
+        <message>
+            <source>%1 didn't open</source>
+            <translation>%1 没有打开</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>详细信息</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Copy %1 into Documents and open the copy?</source>
+            <translation>Windows 应用只能打开共享文件夹中的文件。要将 %1 复制到“文档”并打开副本吗？</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Move it to Documents, then try again.</source>
+            <translation>Windows 应用只能打开共享文件夹中的文件。请将该文件移到“文档”，然后重试。</translation>
+        </message>
+        <message>
+            <source>The file couldn't be copied to Documents. Check there's space on this PC.</source>
+            <translation>无法将文件复制到“文档”。请检查这台电脑是否有可用空间。</translation>
+        </message>
+        <message>
+            <source>Restart this PC to finish.</source>
+            <translation>重启这台电脑以完成操作。</translation>
+        </message>
+    </context>
+    <context>
         <name>SetupApp</name>
         <message>
             <source>Up to %1 GB</source>
@@ -1566,6 +1713,26 @@
         <message>
             <source>Windows stopped partway through getting ready. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
             <translation>Windows 在准备过程中中途停止。请重试，如果再次出现，请通过“报告问题”发送给我们，以便我们修复。</translation>
+        </message>
+        <message>
+            <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
+            <translation>Windows 在安装过程中中途停止。请重试，如果再次出现，请通过“报告问题”发送给我们，以便我们修复。</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Windows 安装程序已加载，但在安装任何内容之前就停止了。请通过“报告问题”发送给我们，其中会附上 Windows 停止时的画面。</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Windows 安装程序已从你的文件加载，但在安装任何内容之前就停止了。请从头开始，让 Windows 模式改为从 Microsoft 下载 Windows 11。</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>这台电脑的处理器无法运行当前版本的 Windows 11，因此 Windows 模式无法在上面使用。</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>此文件是经过修改的 Windows 11 副本，自带安装应答，会妨碍 Windows 模式进行设置。请使用 Microsoft 的原版文件。</translation>
         </message>
     </context>
 </TS>

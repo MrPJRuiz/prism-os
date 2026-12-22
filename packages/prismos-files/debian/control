@@ -42,6 +42,8 @@ Depends:
  fonts-jetbrains-mono,
  kio6,
  kio-admin,
+# Music CDs open in Files as Audio CD, a file per song (#400).
+ kio-audiocd,
  libimage-exiftool-perl,
  ntfs-3g,
  python3,
@@ -50,6 +52,7 @@ Depends:
  qml6-module-qtmultimedia,
  qml6-module-qtquick,
  qml6-module-qtquick-controls,
+ qml6-module-qtquick-dialogs,
  qml6-module-qtquick-effects,
  qml6-module-qtquick-layouts,
  qml6-module-qtquick-pdf,
@@ -61,7 +64,7 @@ Depends:
  qpdf,
  rclone,
  udisks2,
- prismos-ui (>= 0.1.57),
+ prismos-ui (>= 0.1.85),
 Recommends:
 # Rewind: versions kept on this PC and put back through its helper
 # (prismos-recovery), and versions on the backup drive (prismos-backup).

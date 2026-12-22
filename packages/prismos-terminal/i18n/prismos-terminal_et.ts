@@ -95,6 +95,46 @@
             <source>Blurs the desktop behind the text so it stays easy to read.</source>
             <translation>Hägustab teksti taga oleva töölaua, et see jääks hästi loetavaks.</translation>
         </message>
+        <message>
+            <source>Colours</source>
+            <translation>Värvid</translation>
+        </message>
+        <message>
+            <source>Change any of these in the scheme you chose. Choosing another scheme brings its own colours.</source>
+            <translation>Muuda valitud skeemis neist mis tahes värvi. Teise skeemi valimine toob kaasa selle enda värvid.</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>Teksti värv</translation>
+        </message>
+        <message>
+            <source>What you type, and most of what programs print.</source>
+            <translation>See, mida kirjutad, ja enamik sellest, mida programmid väljastavad.</translation>
+        </message>
+        <message>
+            <source>Background colour</source>
+            <translation>Taustavärv</translation>
+        </message>
+        <message>
+            <source>Prompt colour</source>
+            <translation>Käsuviiba värv</translation>
+        </message>
+        <message>
+            <source>Your name and this PC's before each command. Anything else that programs print in green changes with it.</source>
+            <translation>Sinu nimi ja selle arvuti nimi iga käsu ees. Koos sellega muutub ka kõik muu, mida programmid roheliselt väljastavad.</translation>
+        </message>
+        <message>
+            <source>Reset to defaults</source>
+            <translation>Lähtesta vaikeväärtustele</translation>
+        </message>
+        <message>
+            <source>Puts every setting on this page back to how it came.</source>
+            <translation>Taastab kõik selle lehe sätted algsele kujule.</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>Lähtesta</translation>
+        </message>
     </context>
     <context>
         <name>Chrome</name>
@@ -239,6 +279,13 @@
         <message>
             <source>Print selection</source>
             <translation>Prindi valik</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourRow</name>
+        <message>
+            <source>Use the scheme's colour</source>
+            <translation>Kasuta skeemi värvi</translation>
         </message>
     </context>
     <context>

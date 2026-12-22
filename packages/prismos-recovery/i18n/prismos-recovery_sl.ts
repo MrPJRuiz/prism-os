@@ -515,4 +515,31 @@
             <translation>Nazaj</translation>
         </message>
     </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Keep this version</source>
+            <translation>Obdrži to različico</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>Znova zaženi</translation>
+        </message>
+        <message>
+            <source>You're trying a restore point</source>
+            <translation>Preizkušate obnovitveno točko</translation>
+        </message>
+        <message>
+            <source>This is your PC as it was at an earlier restore point. Nothing has changed yet. Keep this version, or restart to return to your PC as it was.</source>
+            <translation>To je vaš računalnik, kakršen je bil ob prejšnji obnovitveni točki. Nič se še ni spremenilo. Obdržite to različico ali pa znova zaženite računalnik, da ga vrnete v prejšnje stanje.</translation>
+        </message>
+        <message>
+            <source>Prism OS could not go back</source>
+            <translation>Prism OS se ni mogel vrniti nazaj</translation>
+        </message>
+        <message>
+            <source>Nothing was changed. You can try again, or restart and hold Shift for start-up recovery, which can also go back.</source>
+            <translation>Nič ni bilo spremenjeno. Poskusite znova ali pa znova zaženite računalnik in držite Shift za obnovitev ob zagonu, ki prav tako omogoča vrnitev.</translation>
+        </message>
+    </context>
 </TS>

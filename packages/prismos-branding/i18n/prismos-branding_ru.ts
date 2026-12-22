@@ -2453,6 +2453,10 @@
             <source>This week's camera and microphone use in History</source>
             <translation>Использование камеры и микрофона на этой неделе в журнале</translation>
         </message>
+        <message>
+            <source>In use now</source>
+            <translation>Сейчас используется</translation>
+        </message>
     </context>
     <context>
         <name>PasswordPill</name>
@@ -2545,6 +2549,77 @@
         <message>
             <source>Now</source>
             <translation>Сейчас</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Turn back on</source>
+            <translation>Включить снова</translation>
+        </message>
+        <message>
+            <source>The network is off</source>
+            <translation>Сеть отключена</translation>
+        </message>
+        <message>
+            <source>The panic key cut it. Turn it back on when you are ready.</source>
+            <translation>Её отключила клавиша паники. Включите сеть снова, когда будете готовы.</translation>
+        </message>
+        <message>
+            <source>A USB device</source>
+            <translation>USB-устройство</translation>
+        </message>
+        <message>
+            <source>%1 says it's a keyboard. Allow it only if you plugged in a keyboard.</source>
+            <translation>%1 определяется как клавиатура. Разрешайте, только если вы подключили клавиатуру.</translation>
+        </message>
+        <message>
+            <source>%1 says it's a network adapter. Allow it only if you recognise it.</source>
+            <translation>%1 определяется как сетевой адаптер. Разрешайте, только если вам знакомо это устройство.</translation>
+        </message>
+        <message>
+            <source>%1 was plugged in. Allow it only if you recognise it.</source>
+            <translation>Подключено: %1. Разрешайте, только если вам знакомо это устройство.</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Просмотреть</translation>
+        </message>
+        <message>
+            <source>Allow once</source>
+            <translation>Разрешить один раз</translation>
+        </message>
+        <message>
+            <source>Keep blocked</source>
+            <translation>Оставить заблокированным</translation>
+        </message>
+        <message>
+            <source>Prism OS blocked a USB device</source>
+            <translation>Prism OS заблокировала USB-устройство</translation>
+        </message>
+        <message>
+            <source>You can also allow it from the shield on the taskbar.</source>
+            <translation>Разрешить его можно и через значок щита на панели задач.</translation>
+        </message>
+        <message>
+            <source>A security update has been ready for over a day. Installing it keeps your computer protected.</source>
+            <translation>Обновление безопасности готово к установке больше суток. Установите его, чтобы компьютер оставался под защитой.</translation>
+        </message>
+        <message>
+            <source>%1 security updates have been ready for over a day. Installing them keeps your computer protected.</source>
+            <translation>Обновления безопасности готовы к установке больше суток: %1. Установите их, чтобы компьютер оставался под защитой.</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>Позже</translation>
+        </message>
+        <message>
+            <source>Install now</source>
+            <translation>Установить сейчас</translation>
+        </message>
+        <message>
+            <source>Security updates are waiting</source>
+            <translation>Ожидают обновления безопасности</translation>
         </message>
     </context>
     <context>
@@ -3596,6 +3671,10 @@
         <message>
             <source>Instant hotspot, no password needed</source>
             <translation>Мгновенная точка доступа, пароль не нужен</translation>
+        </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Подключено, без интернета</translation>
         </message>
     </context>
     <context>

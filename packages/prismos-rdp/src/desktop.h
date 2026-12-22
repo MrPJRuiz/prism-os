@@ -11,8 +11,6 @@
 #include <condition_variable>
 #include <mutex>
 
-#include <freerdp/client/disp.h>
-
 class Client;
 
 // A whole remote desktop, the engine's second mode beside Windows mode's
@@ -61,7 +59,13 @@ public:
 
     // Asks Windows to lay the desktop out for a new window size (dynamic
     // resolution); false when it can't, and the picture is scaled instead.
+    // Every monitor's layout becomes one monitor of that size.
     bool resize(const QSize &physical, double scale);
+    // Whether the other end takes new sizes; known a moment after the
+    // desktop appears (resizable).
+    bool canResize() const;
+    // The nearest size resize() can ask for.
+    static QSize allowedSize(const QSize &physical);
 
 Q_SIGNALS:
     // info: host, port, commonName, subject, issuer, fingerprint (SHA-256,
@@ -77,6 +81,9 @@ Q_SIGNALS:
     // ended normally or was ended here); `authFailed` when Windows refused
     // the account.
     void finished(const QString &code, bool authFailed);
+    // The other end takes new sizes from now on (resize); again after each
+    // reconnection.
+    void resizable();
     void frameChanged(const QRegion &damage);
     void pointerImage(const QImage &image, const QPoint &hotspot);
     void pointerHidden();
@@ -101,5 +108,4 @@ private:
     bool m_stopping = false;
     bool m_passwordGiven = false;
     int m_attempts = 5;
-    DispClientContext *m_disp = nullptr;
 };

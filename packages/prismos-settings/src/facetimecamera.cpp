@@ -89,7 +89,6 @@ void FaceTimeCamera::run(const QString &what)
         return;
     }
     m_error.clear();
-    m_code.clear();
     m_removing = what == QLatin1String("remove");
     m_step = tr("Waiting for your password");
     m_process = new QProcess(this);
@@ -98,8 +97,6 @@ void FaceTimeCamera::run(const QString &what)
             const QString line = QString::fromUtf8(m_process->readLine()).trimmed();
             if (line.startsWith(QLatin1String("step "))) {
                 m_step = line.mid(5);
-            } else if (line.startsWith(QLatin1String("code "))) {
-                m_code = line.mid(5);
             }
             Q_EMIT changed();
         }

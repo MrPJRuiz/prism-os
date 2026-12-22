@@ -44,13 +44,27 @@ PageScroll {
 
     StatusCard {
         iconName: summary.iconName
-        warning: summary.connected && !summary.online
-        title: summary.connected ? qsTr("Connected to %1").arg(summary.name) : summary.title
-        description: summary.connected
+        warning: summary.address.missing || (summary.connected && !summary.online)
+        title: summary.address.missing ? summary.address.title : summary.connected ? qsTr("Connected to %1").arg(summary.name) : summary.title
+        description: summary.address.missing ? summary.address.text : summary.connected
             ? (summary.online ? qsTr("You are online.") : qsTr("This network is not giving internet access. You might need to sign in to it in your browser."))
             : PlasmaNM.Configuration.airplaneModeEnabled ? qsTr("Flight mode is on, so wireless connections are off.")
             : summary.enabledConnections.wirelessEnabled ? qsTr("Pick a network below to connect.")
             : qsTr("Turn on Wi-Fi to see networks nearby.")
+
+        UI.Button {
+            visible: summary.address.missing
+            text: summary.address.actionText
+            busy: summary.address.trying
+            enabled: !summary.address.trying
+            onClicked: summary.address.retry()
+        }
+    }
+
+    UI.PublicNetworkNote {
+        Layout.fillWidth: true
+        launches: false
+        onChangeAsked: Navigator.open("firewall")
     }
 
     ToolLink { destination: "networktools" }
@@ -132,7 +146,8 @@ PageScroll {
                         implicitHeight: showPassword ? 62 + 56 : 62
                         iconName: model.Signal > 66 ? "wifi" : model.Signal > 33 ? "wifi-mid" : "wifi-low"
                         title: model.ItemUniqueName
-                        description: active ? (secured ? qsTr("Connected, secured") : qsTr("Connected"))
+                        description: active && summary.address.missing && summary.address.problem.uuid === model.Uuid ? qsTr("Connected, no internet")
+                            : active ? (secured ? qsTr("Connected, secured") : qsTr("Connected"))
                             : activating ? qsTr("Connecting")
                             : secured ? (model.Uuid.length > 0 ? qsTr("Secured, saved") : qsTr("Secured")) : qsTr("Open network")
                         bottomPadding: showPassword ? 56 : 0
@@ -211,7 +226,8 @@ PageScroll {
                 visible: devices.wiredDeviceAvailable
                 iconName: "ethernet"
                 title: "Ethernet"
-                description: summary.connected && !summary.wifi ? qsTr("Connected. Addresses and other details are in the advanced settings.") : qsTr("Not connected. Plug in a network cable to use it.")
+                description: summary.connected && !summary.wifi && summary.address.missing ? qsTr("Connected, no internet")
+                    : summary.connected && !summary.wifi ? qsTr("Connected. Addresses and other details are in the advanced settings.") : qsTr("Not connected. Plug in a network cable to use it.")
                 chevron: true
                 onClicked: Navigator.open("networkadvanced")
             }

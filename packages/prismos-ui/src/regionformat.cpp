@@ -1,5 +1,6 @@
 #include "regionformat.h"
 
+#include "longdate.h"
 #include "regionlocale.h"
 
 #include <KConfigGroup>
@@ -20,6 +21,32 @@ RegionFormat::RegionFormat(QObject *parent)
         });
     }
     read();
+}
+
+QString RegionFormat::longDate() const
+{
+    return LongDate::format(QLocale(m_time));
+}
+
+QString RegionFormat::weekdayAndDay() const
+{
+    return LongDate::format(QLocale(m_time), LongDate::Year);
+}
+
+QString RegionFormat::dayMonthYear() const
+{
+    return LongDate::format(QLocale(m_time), LongDate::Weekday);
+}
+
+QString RegionFormat::dayAndMonth() const
+{
+    return LongDate::format(QLocale(m_time), LongDate::Weekday | LongDate::Year);
+}
+
+QString RegionFormat::monthAndYear() const
+{
+    // "December 2026" where the whole date is "December 22, 2026".
+    return LongDate::format(QLocale(m_time), LongDate::Weekday | LongDate::Day).replace(QLatin1String("MMMM, "), QLatin1String("MMMM "));
 }
 
 bool RegionFormat::fahrenheit() const

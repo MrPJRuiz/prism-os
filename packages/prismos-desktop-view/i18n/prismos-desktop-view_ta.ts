@@ -420,6 +420,38 @@
             <source>Edit widgets</source>
             <translation>விட்ஜெட்களைத் திருத்து</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>சுருக்குவழியை உருவாக்கு</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>இங்கே நகர்த்து</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>இங்கே நகலெடு</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>இங்கே சுருக்குவழிகளை உருவாக்கு</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>ரத்துசெய்</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>புதிய கோப்புறையைச் செயல்தவிர்</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>புதிய கோப்பைச் செயல்தவிர்</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>புதிய சுருக்குவழியைச் செயல்தவிர்</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>
@@ -626,16 +658,25 @@
             <translation>Prism OS ஆல் “%1” ஐக் கண்டுபிடிக்க முடியவில்லை. எழுத்துப்பிழையைச் சரிபார்த்து மீண்டும் முயலவும்.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>அது Prism OS க்குத் தெரிந்த இடம் அல்ல. ~/Documents போன்ற ஒரு கோப்புறை அல்லது கோப்பை, அல்லது ஒரு இணைய முகவரியைத் தட்டச்சு செய்யவும்.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>கோப்பை உருவாக்க</translation>
         </message>
         <message>
             <source>That kind of document cannot be made any more. The app for it may have been removed.</source>
             <translation>அந்த வகை ஆவணத்தை இனி உருவாக்க முடியாது. அதற்கான பயன்பாடு அகற்றப்பட்டிருக்கலாம்.</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>அது Prism OS க்குத் தெரிந்த இடமோ நிரலோ அல்ல. ~/Documents போன்ற ஒரு கோப்புறை அல்லது கோப்பை, ஒரு இணைய முகவரியை அல்லது ஒரு செயலியின் பெயரைத் தட்டச்சு செய்யவும்.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - சுருக்குவழி</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>சுருக்குவழி</translation>
         </message>
     </context>
     <context>
@@ -765,10 +806,6 @@
             <translation>சுருக்குவழியை உருவாக்கு</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>ஒரு சுருக்குவழி இங்கிருந்து ஒரு கோப்பை, ஒரு கோப்புறையை அல்லது ஒரு வலைப்பக்கத்தைத் திறக்கும்.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>இடம்</translation>
         </message>
@@ -791,6 +828,30 @@
         <message>
             <source>Cancel</source>
             <translation>ரத்துசெய்</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>ஒரு சுருக்குவழி இங்கிருந்து ஒரு கோப்பை, ஒரு கோப்புறையை, ஒரு செயலியை அல்லது ஒரு வலைப்பக்கத்தைத் திறக்கும்.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>உலாவு…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>கோப்பு</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>கோப்புறை</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>ஒரு கோப்பைத் தேர்ந்தெடு</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>ஒரு கோப்புறையைத் தேர்ந்தெடு</translation>
         </message>
     </context>
     <context>

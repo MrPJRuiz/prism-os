@@ -1,3 +1,12 @@
+prismos-proton (0.1.7+prism12) trixie; urgency=medium
+
+  * Starting a game no longer asks whether to close your Windows apps.
+    Windows mode is only shut down for a game when no Windows apps are
+    open; with one open, the game starts straight away and Windows mode
+    keeps running.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Mon, 21 Dec 2026 13:13:31 +0000
+
 prismos-proton (0.1.7+prism11) trixie; urgency=medium
 
   * Build under the Prism OS package and service namespace.

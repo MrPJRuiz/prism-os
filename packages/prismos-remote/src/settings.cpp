@@ -14,6 +14,7 @@
 #include <QStandardPaths>
 
 #include <algorithm>
+#include <unistd.h>
 
 namespace
 {
@@ -49,6 +50,24 @@ QColor schemeColour(const QString &path, const QString &group, const QColor &fal
         return fallback;
     }
     return QColor(parts[0].toInt(), parts[1].toInt(), parts[2].toInt());
+}
+
+// The scheme Terminal uses while none is saved. Accounts that had Terminal
+// while Homebrew was its default keep it; Terminal saves that for them when
+// it next starts, so this is the same test (its config.cpp, usedBefore) for
+// the time until then.
+QString defaultScheme(const KConfigGroup &terminal)
+{
+    bool old = false;
+    if (!terminal.hasKey("DefaultSchemeSettled")) {
+        old = QFileInfo::exists(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/prismosterminalrc"))
+            || QFileInfo::exists(QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/prismos-terminal"));
+        QFile accounts(QStringLiteral("/var/lib/prismos-terminal/homebrew-accounts"));
+        if (!old && accounts.open(QIODevice::ReadOnly)) {
+            old = accounts.readAll().split('\n').contains(QByteArray::number(getuid()));
+        }
+    }
+    return old ? QStringLiteral("Homebrew") : QStringLiteral("PrismOS");
 }
 
 // Terminal's own default font (prismos-terminal config.cpp defaultFont), so
@@ -171,7 +190,12 @@ void RemoteSettings::readTerminal()
 
     // Terminal's settings, with Terminal's defaults for anything not set
     // there, so a session looks and behaves like Terminal.
-    m_schemePath = terminalScheme(g.readEntry("ColourScheme", QStringLiteral("Homebrew")));
+    m_schemePath = terminalScheme(g.readEntry("ColourScheme", defaultScheme(g)));
+    // Colours of the user's own on top of the scheme, as Terminal wrote them.
+    const QString customised = g.readEntry("ColourSchemeFile", QString());
+    if (!customised.isEmpty() && !m_schemePath.isEmpty() && QFileInfo::exists(customised)) {
+        m_schemePath = customised;
+    }
     if (m_schemePath.isEmpty()) {
         m_schemePath = ownScheme();
     }

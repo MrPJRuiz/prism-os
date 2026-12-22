@@ -759,6 +759,153 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>The Windows app</source>
+            <translation>Apl Windows</translation>
+        </message>
+        <message>
+            <source>Windows mode is still being set up. Windows apps open once it's finished.</source>
+            <translation>Mod Windows masih disediakan. Apl Windows boleh dibuka setelah selesai.</translation>
+        </message>
+        <message>
+            <source>Windows mode is busy. Try again in a moment.</source>
+            <translation>Mod Windows sedang sibuk. Cuba lagi sebentar lagi.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't set up on this PC. Set it up again from Settings.</source>
+            <translation>Mod Windows tidak disediakan pada PC ini. Sediakannya semula daripada Tetapan.</translation>
+        </message>
+        <message>
+            <source>Windows mode on this PC is set up for another account.</source>
+            <translation>Mod Windows pada PC ini disediakan untuk akaun lain.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC is short of free memory. Close some apps, then try again.</source>
+            <translation>Windows tidak dapat bermula kerana PC ini kekurangan memori kosong. Tutup beberapa apl, kemudian cuba lagi.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC's disk is full. Free up some space, then try again.</source>
+            <translation>Windows tidak dapat bermula kerana cakera PC ini penuh. Kosongkan sedikit ruang, kemudian cuba lagi.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because virtualisation isn't available. Check it's switched on in the PC's firmware settings.</source>
+            <translation>Windows tidak dapat bermula kerana pemayaan tidak tersedia. Pastikan ia dihidupkan dalam tetapan perisian tegar PC.</translation>
+        </message>
+        <message>
+            <source>The part of Prism OS that runs Windows isn't answering. Restart the PC, then try again.</source>
+            <translation>Bahagian Prism OS yang menjalankan Windows tidak menjawab. Mulakan semula PC, kemudian cuba lagi.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because Prism OS is using its drive. Close anything open from it, then try again.</source>
+            <translation>Windows tidak dapat bermula kerana Prism OS sedang menggunakan pemacunya. Tutup apa-apa yang dibuka daripadanya, kemudian cuba lagi.</translation>
+        </message>
+        <message>
+            <source>Windows started but stopped responding. Try again, or restart the PC.</source>
+            <translation>Windows telah bermula tetapi berhenti memberi respons. Cuba lagi, atau mulakan semula PC.</translation>
+        </message>
+        <message>
+            <source>Windows started but isn't letting Prism OS connect yet. Try again in a minute.</source>
+            <translation>Windows telah bermula tetapi belum membenarkan Prism OS menyambung. Cuba lagi dalam seminit.</translation>
+        </message>
+        <message>
+            <source>Windows took too long to start. Try again, or restart the PC.</source>
+            <translation>Windows mengambil masa terlalu lama untuk bermula. Cuba lagi, atau mulakan semula PC.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start. Try again, or restart the PC.</source>
+            <translation>Windows tidak dapat bermula. Cuba lagi, atau mulakan semula PC.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't answering. Restart the PC, then try again.</source>
+            <translation>Mod Windows tidak menjawab. Mulakan semula PC, kemudian cuba lagi.</translation>
+        </message>
+        <message>
+            <source>Windows mode couldn't sign in to Windows. Restart the PC, then try again.</source>
+            <translation>Mod Windows tidak dapat mendaftar masuk ke Windows. Mulakan semula PC, kemudian cuba lagi.</translation>
+        </message>
+        <message>
+            <source>Windows didn't accept Windows mode's sign-in. Try again, and Windows mode signs in afresh.</source>
+            <translation>Windows tidak menerima daftar masuk Mod Windows. Cuba lagi, dan Mod Windows akan mendaftar masuk semula.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't connect to Windows. Try again, or restart the PC.</source>
+            <translation>Prism OS tidak dapat menyambung ke Windows. Cuba lagi, atau mulakan semula PC.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't open the window for %1. Try again, or restart the PC.</source>
+            <translation>Prism OS tidak dapat membuka tetingkap untuk %1. Cuba lagi, atau mulakan semula PC.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start %1. Try again.</source>
+            <translation>Windows tidak dapat memulakan %1. Cuba lagi.</translation>
+        </message>
+        <message>
+            <source>Windows signed in but wasn't ready to open %1 in time. Try again.</source>
+            <translation>Windows telah mendaftar masuk tetapi tidak sempat bersedia untuk membuka %1. Cuba lagi.</translation>
+        </message>
+        <message>
+            <source>The connection to Windows ended while %1 was opening. Try again.</source>
+            <translation>Sambungan ke Windows terputus semasa %1 sedang dibuka. Cuba lagi.</translation>
+        </message>
+        <message>
+            <source>%1 started, but Windows kept its window hidden.</source>
+            <translation>%1 bermula, tetapi Windows terus menyembunyikan tetingkapnya.</translation>
+        </message>
+        <message>
+            <source>%1 didn't show a window.</source>
+            <translation>%1 tidak menunjukkan tetingkap.</translation>
+        </message>
+        <message>
+            <source>%1 closed before it opened. It may have run into a problem.</source>
+            <translation>%1 tertutup sebelum sempat dibuka. Ia mungkin menghadapi masalah.</translation>
+        </message>
+        <message>
+            <source>Opening %1 was cancelled.</source>
+            <translation>Pembukaan %1 telah dibatalkan.</translation>
+        </message>
+        <message>
+            <source>%1 is already running in Windows, in the background, and didn't open a window this time.</source>
+            <translation>%1 sudah berjalan dalam Windows, di latar belakang, dan tidak membuka tetingkap kali ini.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open, and Windows mode never heard why.</source>
+            <translation>%1 tidak dibuka, dan Mod Windows tidak menerima sebabnya.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open. Try again, or restart the PC.</source>
+            <translation>%1 tidak dibuka. Cuba lagi, atau mulakan semula PC.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Mod Windows</translation>
+        </message>
+        <message>
+            <source>%1 didn't open</source>
+            <translation>%1 tidak dibuka</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>Butiran</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Copy %1 into Documents and open the copy?</source>
+            <translation>Apl Windows hanya boleh membuka fail dalam folder kongsi anda. Salin %1 ke Dokumen dan buka salinan itu?</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Move it to Documents, then try again.</source>
+            <translation>Apl Windows hanya boleh membuka fail dalam folder kongsi anda. Alihkannya ke Dokumen, kemudian cuba lagi.</translation>
+        </message>
+        <message>
+            <source>The file couldn't be copied to Documents. Check there's space on this PC.</source>
+            <translation>Fail tidak dapat disalin ke Dokumen. Pastikan ada ruang pada PC ini.</translation>
+        </message>
+        <message>
+            <source>Restart this PC to finish.</source>
+            <translation>Mulakan semula PC ini untuk selesai.</translation>
+        </message>
+    </context>
+    <context>
         <name>SetupApp</name>
         <message>
             <source>Up to %1 GB</source>
@@ -1566,6 +1713,26 @@
         <message>
             <source>Windows stopped partway through getting ready. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
             <translation>Windows berhenti separuh jalan semasa bersiap. Cuba lagi, dan jika ia berlaku lagi, hantarkannya melalui Laporkan masalah supaya kami boleh membetulkannya.</translation>
+        </message>
+        <message>
+            <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
+            <translation>Windows berhenti separuh jalan semasa memasang. Cuba lagi, dan jika ia berlaku lagi, hantarkannya melalui Laporkan masalah supaya kami boleh membetulkannya.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Persediaan Windows telah dimuatkan, kemudian berhenti sebelum memasang apa-apa. Hantarkannya melalui Laporkan masalah, yang menambah gambar tempat Windows berhenti.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Persediaan Windows telah dimuatkan daripada fail anda, kemudian berhenti sebelum memasang apa-apa. Mula semula dan biarkan Mod Windows memuat turun Windows 11 daripada Microsoft.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>Pemproses PC ini tidak dapat menjalankan versi semasa Windows 11, jadi Mod Windows tidak akan berfungsi padanya.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>Fail ini ialah salinan Windows 11 yang diubah dengan jawapan persediaannya sendiri, yang menghalang Mod Windows daripada menyediakannya. Gunakan yang asal daripada Microsoft.</translation>
         </message>
     </context>
 </TS>

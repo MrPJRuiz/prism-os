@@ -23,6 +23,9 @@ WPage {
     readonly property int layoutKeyRole: 257
     readonly property int variantKeyRole: 256
     property string detectedKey: ""
+    property string detectedVariant: ""
+    // Someone who chose a layout keeps it, whatever the language becomes.
+    property bool chosen: false
     property var rows: []
 
     title: qsTr("Choose your keyboard")
@@ -66,22 +69,38 @@ WPage {
     }
 
     function pickFromLanguage() {
+        // The list of languages says which keyboard goes with each.
+        var known = Language.code ? Language.current : ({});
         var conf = Global.value("localeConf");
         var lang = conf && conf.LANG ? String(conf.LANG).split(".")[0] : "en_US";
-        var candidates = [layoutFor[lang], lang.split("_")[1], lang.split("_")[0], "us"];
+        var candidates = [known.layout, layoutFor[lang], lang.split("_")[1], lang.split("_")[0], "us"];
         for (var i = 0; i < candidates.length; ++i) {
             var key = candidates[i] ? String(candidates[i]).toLowerCase() : "";
             for (var r = 0; key !== "" && r < layouts.rowCount(); ++r) {
                 if (cell(layouts, r, layoutKeyRole) === key) {
                     detectedKey = key;
+                    detectedVariant = i === 0 && known.variant ? known.variant : "";
                     layouts.currentIndex = r;
+                    pickVariant(detectedVariant);
                     return;
                 }
             }
         }
     }
 
+    // "" is the layout as it comes.
+    function pickVariant(key) {
+        for (var v = 0; v < variants.rowCount(); ++v) {
+            if ((cell(variants, v, variantKeyRole) || "") === key) {
+                variants.currentIndex = v;
+                return;
+            }
+        }
+    }
+
     // One list: the current layout, its variants, then the other layouts.
+    // A variant that goes with the language comes first of all, or it could
+    // be too far down the list to see that it is the one picked.
     function rebuildRows() {
         var out = [];
         var query = search.text.trim().toLowerCase();
@@ -91,8 +110,12 @@ WPage {
                 return true;
             return !!key && (key === query || (searchWords[key] || "").indexOf(query) >= 0);
         }
-        function note(key, label) {
-            if (key === detectedKey)
+        // By its English name too, which is what guides and forums use.
+        function hit(english, key) {
+            return matches(Language.layoutName(english), key) || matches(english, key);
+        }
+        function note(key, label, variant) {
+            if (key === detectedKey && variant === detectedVariant)
                 return qsTr("Detected from your language");
             if (/mac/i.test(label))
                 return qsTr("For Apple keyboards");
@@ -101,13 +124,18 @@ WPage {
         if (current >= 0) {
             var label = cell(layouts, current, Qt.DisplayRole);
             var key = cell(layouts, current, layoutKeyRole);
-            if (matches(label, key))
-                out.push({ layout: current, variant: -1, label: label, note: note(key, label) });
+            if (hit(label, key))
+                out.push({ layout: current, variant: -1, label: Language.layoutName(label), note: note(key, label, "") });
             for (var v = 0; v < variants.rowCount(); ++v) {
                 var vkey = cell(variants, v, variantKeyRole);
                 var vlabel = cell(variants, v, Qt.DisplayRole);
-                if (vkey && matches(vlabel, key))
-                    out.push({ layout: current, variant: v, label: vlabel, note: note("", vlabel) });
+                if (!vkey || !hit(vlabel, key))
+                    continue;
+                var row = { layout: current, variant: v, label: Language.layoutName(vlabel), note: note(key, vlabel, vkey) };
+                if (key === detectedKey && vkey === detectedVariant)
+                    out.unshift(row);
+                else
+                    out.push(row);
             }
         }
         var others = [];
@@ -115,8 +143,8 @@ WPage {
             if (r === current)
                 continue;
             var l = cell(layouts, r, Qt.DisplayRole);
-            if (matches(l, cell(layouts, r, layoutKeyRole)))
-                others.push({ layout: r, variant: -1, label: l, note: "" });
+            if (hit(l, cell(layouts, r, layoutKeyRole)))
+                others.push({ layout: r, variant: -1, label: Language.layoutName(l), note: "" });
         }
         others.sort(function(a, b) {
             var au = cell(layouts, a.layout, layoutKeyRole) === "us" ? 0 : 1;
@@ -138,16 +166,13 @@ WPage {
     }
 
     function pick(row) {
+        chosen = true;
         if (row.layout !== layouts.currentIndex)
             layouts.currentIndex = row.layout;
-        if (row.variant >= 0) {
+        if (row.variant >= 0)
             variants.currentIndex = row.variant;
-        } else {
-            for (var v = 0; v < variants.rowCount(); ++v) {
-                if (!cell(variants, v, variantKeyRole))
-                    variants.currentIndex = v;
-            }
-        }
+        else
+            pickVariant("");
         rebuildRows();
     }
 
@@ -157,6 +182,14 @@ WPage {
         rebuildRows();
     }
 
+    Connections {
+        target: Language
+        function onChanged() {
+            if (!page.chosen)
+                page.pickFromLanguage();
+            page.rebuildRows();
+        }
+    }
     Connections {
         target: page.layouts
         function onCurrentIndexChanged() { Qt.callLater(page.rebuildRows); }
@@ -195,6 +228,8 @@ WPage {
     Rectangle {
         Layout.fillWidth: true
         Layout.fillHeight: true
+        // Room for three layouts however long the words around it are.
+        Layout.minimumHeight: 150
         radius: UI.Style.radiusMd
         color: UI.Style.surfaceRaised
         border.width: 1
@@ -203,6 +238,9 @@ WPage {
 
         Text {
             anchors.centerIn: parent
+            width: parent.width - 48
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.WordWrap
             visible: page.rows.length === 0
             text: qsTr("No layout matches \"%1\"").arg(search.text)
             color: UI.Style.inkMuted
@@ -265,6 +303,8 @@ WPage {
                             font.weight: row.picked ? UI.Style.weightSemiBold : UI.Style.weightRegular
                         }
                         Text {
+                            Layout.fillWidth: true
+                            elide: Text.ElideRight
                             visible: text !== ""
                             text: row.modelData.note
                             color: UI.Style.inkMuted
@@ -287,6 +327,7 @@ WPage {
     WField {
         Layout.fillWidth: true
         label: qsTr("Try it")
-        placeholder: qsTr("Type here, for example £ @ \" # ~ \\ |")
+        //: %1 is a few characters whose keys differ between layouts.
+        placeholder: qsTr("Type here, for example %1").arg("£ @ \" # ~ \\ |")
     }
 }

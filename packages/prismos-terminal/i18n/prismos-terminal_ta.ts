@@ -95,6 +95,46 @@
             <source>Blurs the desktop behind the text so it stays easy to read.</source>
             <translation>படிக்க எளிதாக இருக்க உரைக்குப் பின்னால் உள்ள டெஸ்க்டாப்பை மங்கலாக்கும்.</translation>
         </message>
+        <message>
+            <source>Colours</source>
+            <translation>நிறங்கள்</translation>
+        </message>
+        <message>
+            <source>Change any of these in the scheme you chose. Choosing another scheme brings its own colours.</source>
+            <translation>நீங்கள் தேர்ந்தெடுத்த திட்டத்தில் இவற்றில் எதையும் மாற்றலாம். வேறு திட்டத்தைத் தேர்ந்தெடுத்தால் அதன் சொந்த நிறங்கள் வரும்.</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>உரையின் நிறம்</translation>
+        </message>
+        <message>
+            <source>What you type, and most of what programs print.</source>
+            <translation>நீங்கள் தட்டச்சு செய்வதும், நிரல்கள் காட்டுவதில் பெரும்பாலானவையும்.</translation>
+        </message>
+        <message>
+            <source>Background colour</source>
+            <translation>பின்னணி நிறம்</translation>
+        </message>
+        <message>
+            <source>Prompt colour</source>
+            <translation>ப்ராம்ட் நிறம்</translation>
+        </message>
+        <message>
+            <source>Your name and this PC's before each command. Anything else that programs print in green changes with it.</source>
+            <translation>ஒவ்வொரு கட்டளைக்கும் முன் வரும் உங்கள் பெயரும் இந்த PC இன் பெயரும். நிரல்கள் பச்சையில் காட்டும் மற்றவையும் இதனுடன் மாறும்.</translation>
+        </message>
+        <message>
+            <source>Reset to defaults</source>
+            <translation>இயல்புநிலைகளுக்கு மீட்டமை</translation>
+        </message>
+        <message>
+            <source>Puts every setting on this page back to how it came.</source>
+            <translation>இந்தப் பக்கத்தின் எல்லா அமைப்புகளையும் தொடக்க நிலைக்குத் திருப்பும்.</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>மீட்டமை</translation>
+        </message>
     </context>
     <context>
         <name>Chrome</name>
@@ -239,6 +279,13 @@
         <message>
             <source>Print selection</source>
             <translation>தேர்வை அச்சிடு</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourRow</name>
+        <message>
+            <source>Use the scheme's colour</source>
+            <translation>திட்டத்தின் நிறத்தைப் பயன்படுத்து</translation>
         </message>
     </context>
     <context>

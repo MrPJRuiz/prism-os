@@ -1,5 +1,6 @@
 #include "report.h"
 #include "clockformat.h"
+#include "longdate.h"
 #include "regionlocale.h"
 #include "issuewatch.h"
 #include "parts.h"
@@ -117,10 +118,7 @@ static QString dayAndMonth(const QDate &day)
     const QLocale names = languages.isEmpty() || languages.first().startsWith(QLatin1String("en")) || languages.first() == QLatin1String("C")
         ? QLocale(QLocale::English, QLocale::UnitedKingdom)
         : QLocale(languages.first());
-    QString format = RegionLocale::time().dateFormat(QLocale::LongFormat);
-    format.remove(QRegularExpression(QStringLiteral("d{4}[,.\\s]*")));
-    format.remove(QRegularExpression(QStringLiteral("[,.\\s]*y+[.\u5e74]?")));
-    return names.toString(day, format.trimmed());
+    return names.toString(day, LongDate::format(RegionLocale::time(), LongDate::Weekday | LongDate::Year));
 }
 
 // The local files among `urls` that open as pictures. A copied file in
@@ -209,11 +207,18 @@ QString fileLines(const QString &lines)
     return out;
 }
 
-// The log lines, then for a report about Windows mode its setup log, its
+// The log lines, how the network stands, then the graphics cards and the
+// start-ups before, and for a report about Windows mode its setup log, its
 // last launches and the end of its connection log, when it has them.
 QString logsText(const RawReport &raw)
 {
     QString text = raw.logs.join(QLatin1Char('\n'));
+    if (!raw.network.isEmpty()) {
+        text += QStringLiteral("\n\nThe network when this report was made:\n") + raw.network;
+    }
+    if (!raw.graphics.isEmpty()) {
+        text += QStringLiteral("\n\nGraphics now, and the kernel's lines about it in the start-ups before:\n") + raw.graphics;
+    }
     if (!raw.setupLog.isEmpty()) {
         text += QStringLiteral("\n\nWindows mode setup log (/var/lib/prismos/winmode/setup.log):\n") + raw.setupLog;
     }
@@ -935,6 +940,15 @@ void Report::collected(const RawReport &raw)
     section(QStringLiteral("logs"))->raw = logsText(raw);
     section(QStringLiteral("updates"))->raw = raw.updates;
     section(QStringLiteral("fulllog"))->raw = raw.boot.join(QLatin1Char('\n'));
+    // What Windows showed when Windows mode setup gave up waiting for it
+    // (#395, #402): before Windows' agent runs, nothing else says where it
+    // stopped. Added once, as a screenshot the person sees and can remove.
+    const QFileInfo screen(QStringLiteral("/var/lib/prismos/winmode/windows-screen.png"));
+    if (m_part == QLatin1String("windows") && !m_windowsScreenAdded && screen.isReadable()
+        && screen.lastModified() >= QDateTime::currentDateTime().addDays(-7)) {
+        m_windowsScreenAdded = true;
+        addScreenshotFiles({QUrl::fromLocalFile(screen.filePath())});
+    }
     Q_EMIT busyChanged();
     Q_EMIT itemsChanged();
     redactAll();

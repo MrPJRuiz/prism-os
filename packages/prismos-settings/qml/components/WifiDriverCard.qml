@@ -31,51 +31,14 @@ ColumnLayout {
         }
     }
 
-    // Secure Boot: the module was built on this PC, so the firmware has to be
-    // told to trust this PC's key. It asks once, at the next restart.
-    UI.Card {
-        Layout.fillWidth: true
-        visible: !WifiDriver.busy && WifiDriver.restartNeeded && WifiDriver.enrolCode.length > 0
-        padding: 18
-
-        ColumnLayout {
-            width: parent.width
-            spacing: 12
-
-            UI.Label {
-                Layout.fillWidth: true
-                text: qsTr("One more step at the next restart")
-                font.weight: UI.Style.weightSemiBold
-                wrapMode: Text.WordWrap
-            }
-
-            UI.Label {
-                Layout.fillWidth: true
-                text: qsTr("Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.")
-                wrapMode: Text.WordWrap
-                color: UI.Style.inkMuted
-            }
-
-            UI.Label {
-                text: WifiDriver.enrolCode
-                size: 28
-                font.weight: UI.Style.weightSemiBold
-                font.letterSpacing: 3
-            }
-
-            UI.Label {
-                Layout.fillWidth: true
-                text: qsTr("Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.")
-                size: 13
-                color: UI.Style.inkMuted
-                wrapMode: Text.WordWrap
-            }
-        }
+    DriverKeyCard {
+        id: key
+        active: WifiDriver.installed && !WifiDriver.busy
     }
 
     UI.Card {
         Layout.fillWidth: true
-        visible: !WifiDriver.busy && WifiDriver.restartNeeded
+        visible: !WifiDriver.busy && WifiDriver.restartNeeded && DriverKey.result !== "refused"
 
         Column {
             width: parent.width

@@ -23,6 +23,14 @@ class RegionFormat : public QObject
     QML_SINGLETON
     // Dates, times and the first day of the week (LC_TIME).
     Q_PROPERTY(QString time READ time NOTIFY changed)
+    // The regional long date, and the same with parts left out, ready for
+    // toString(): "Monday 9 November 2026", "Monday 9 November",
+    // "9 November 2026", "9 November" and "November 2026" in the UK.
+    Q_PROPERTY(QString longDate READ longDate NOTIFY changed)
+    Q_PROPERTY(QString weekdayAndDay READ weekdayAndDay NOTIFY changed)
+    Q_PROPERTY(QString dayMonthYear READ dayMonthYear NOTIFY changed)
+    Q_PROPERTY(QString dayAndMonth READ dayAndMonth NOTIFY changed)
+    Q_PROPERTY(QString monthAndYear READ monthAndYear NOTIFY changed)
     // Decimal point and thousands separator (LC_NUMERIC).
     Q_PROPERTY(QString numeric READ numeric NOTIFY changed)
     // Currency symbol and where it goes (LC_MONETARY).
@@ -37,6 +45,11 @@ public:
     explicit RegionFormat(QObject *parent = nullptr);
 
     QString time() const { return m_time; }
+    QString longDate() const;
+    QString weekdayAndDay() const;
+    QString dayMonthYear() const;
+    QString dayAndMonth() const;
+    QString monthAndYear() const;
     QString numeric() const { return m_numeric; }
     QString monetary() const { return m_monetary; }
     QString measurement() const { return m_measurement; }

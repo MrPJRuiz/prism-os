@@ -11,6 +11,28 @@ case ":${XDG_DATA_DIRS:-}:" in
 esac
 
 # Keep the selected regional formats. Never override a US session with UK dates.
+# Programs that go by LC_MESSAGES or LANG and never look at LANGUAGE (Firefox,
+# LibreOffice, Java) spoke the regional format's language: English menus for
+# someone who reads German and keeps UK formats. The locale is made by
+# system-language.
+if [ -n "${LANGUAGE:-}" ] && [ -z "${LC_ALL:-}${LC_MESSAGES:-}" ]; then
+    code=${LANGUAGE%%:*}
+    case $code in
+        '' | *[!A-Za-z_]*) ;;
+        *)
+            case "${LANG:-C}" in
+                "$code".* | "$code"_*) ;;
+                *)
+                    locale=$(timeout -k 1 2 locale -a 2>/dev/null </dev/null | grep -iE "^${code}(_[A-Z]{2})?\.utf-?8\$" | head -n 1)
+                    [ -n "$locale" ] && export LC_MESSAGES="$locale"
+                    unset locale
+                    ;;
+            esac
+            ;;
+    esac
+    unset code
+fi
+
 # The Files sidebar for a new account: the personal folders in File
 # Explorer's order, without KDE's Network, Recent and Search sections. Files
 # would otherwise write KDE's own list on first start.

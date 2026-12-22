@@ -59,6 +59,10 @@ const known = [
     QT_TRANSLATE_NOOP("WinmodeService", "Windows didn't start. Try again, and if it happens twice, restart the PC first."),
     QT_TRANSLATE_NOOP("WinmodeService", "Windows didn't finish getting ready. Try again."),
     QT_TRANSLATE_NOOP("WinmodeService", "Windows couldn't finish getting ready. Try again."),
+    QT_TRANSLATE_NOOP("WinmodeService", "Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right."),
+    QT_TRANSLATE_NOOP("WinmodeService", "Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped."),
+    QT_TRANSLATE_NOOP("WinmodeService", "Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead."),
+    QT_TRANSLATE_NOOP("WinmodeService", "This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it."),
     QT_TRANSLATE_NOOP("WinmodeService", "Windows stopped partway through getting ready. Try again, and if it happens again, send it with Report a problem so we can put it right."),
     QT_TRANSLATE_NOOP("WinmodeService", "Microsoft 365 couldn't be downloaded. Add it later from Settings."),
     QT_TRANSLATE_NOOP("WinmodeService", "Microsoft 365 didn't finish installing. Add it later from Settings."),
@@ -96,6 +100,7 @@ const known = [
     QT_TRANSLATE_NOOP("WinmodeService", "This file is Windows 11 for ARM PCs. Windows mode needs the version for Intel and AMD PCs."),
     QT_TRANSLATE_NOOP("WinmodeService", "This file isn't the 64-bit version of Windows 11, which Windows mode needs."),
     QT_TRANSLATE_NOOP("WinmodeService", "This file doesn't include Windows 11 Pro."),
+    QT_TRANSLATE_NOOP("WinmodeService", "This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft."),
 
     // Activation's outcome, a reason followed by activationSuffix.
     QT_TRANSLATE_NOOP("WinmodeService", "Not activated yet."),

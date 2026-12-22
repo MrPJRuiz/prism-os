@@ -1,3 +1,54 @@
+prismos-office (0.1.26) trixie; urgency=medium
+
+  * Write, Tables and Slides are in your language all the way through, not
+    just the ribbon: menus, dialogs, styles, function names, spelling,
+    hyphenation and synonyms. Prism OS downloads what your display language
+    needs by itself, with no password to type, when you choose the language,
+    at first start and on PCs already set to one. Until it is there, or
+    while the PC is offline, the start screen says so.
+  * New documents, spreadsheets and presentations start in your language
+    instead of always in British English, so spelling is checked in it, and
+    a new spreadsheet's first sheet is named in it too.
+  * The ribbon is in Brazilian Portuguese, Simplified or Traditional Chinese
+    or Filipino when that is your language. It was in European Portuguese or
+    English.
+  * Shutting down while a part of Office is being installed in the background
+    lets it finish, instead of leaving updates blocked.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 12:30:00 +0000
+
+prismos-office (0.1.25) trixie; urgency=medium
+
+  * Language on Write's and Slides' Review tab, Contents on Write's
+    References tab, Wrap text in Write, Fill in Tables and Text box in
+    Write no longer crash the app. The first four open their menu, and
+    Text box draws one.
+  * The arrows beside Merge and centre, Insert, Delete, Format, Clear,
+    Sort and Find in Tables open a menu. Buttons that have no menu no
+    longer show an arrow.
+  * Discarding the documents after a crash goes to the start screen of
+    Write, Tables or Slides, not LibreOffice's Start Center.
+  * The Home tab starts with Paste. Undo and Redo are beside the File
+    button only.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 10:38:40 +0000
+
+prismos-office (0.1.23) trixie; urgency=medium
+
+  * Write, Tables and Slides call themselves Prism OS Office everywhere
+    inside: dialogs, messages, tooltips, About, the Start Center and the
+    start-up picture, in every language, and no longer show LibreOffice's
+    donation, Get involved, feedback or What's new links. Writer, Calc
+    and Impress read as Write, Tables and Slides there too, the "Get more
+    online" buttons that led to LibreOffice's website are gone, and the
+    start-up picture's progress bar is in the Prism OS accent.
+  * File has About Prism OS Office, and Help opens the Prism OS help
+    article for Write, Tables and Slides.
+  * Word, Excel and PowerPoint files you save name Prism OS Office as the
+    program that saved them.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Mon, 21 Dec 2026 11:26:53 +0000
+
 prismos-office (0.1.22) trixie; urgency=medium
 
   * Build under the Prism OS package and service namespace.

@@ -595,6 +595,18 @@
             <source>Shaking the mouse makes the pointer bigger for a moment</source>
             <translation>Zatrasenie myšou na chvíľu zväčší ukazovateľ</translation>
         </message>
+        <message>
+            <source>Installed pointers</source>
+            <translation>Nainštalované ukazovatele</translation>
+        </message>
+        <message>
+            <source>Other pointer sets on this PC</source>
+            <translation>Ďalšie sady ukazovateľov v tomto počítači</translation>
+        </message>
+        <message>
+            <source>Choose a pointer set</source>
+            <translation>Vyberte sadu ukazovateľov</translation>
+        </message>
     </context>
     <context>
         <name>AccountsPage</name>
@@ -3119,6 +3131,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>Obrázky (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>Svetlý režim</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>Tmavý režim</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>Použiť v tmavom režime inú tapetu</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>Čaká, kým sa tapeta mení automaticky</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>Tapeta sa zmení, keď motív prejde zo svetlého na tmavý a späť</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Zapnuté</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Vypnuté</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -3470,57 +3510,6 @@
         <message>
             <source>That is not a date and time Prism OS can set.</source>
             <translation>Toto nie je dátum a čas, ktorý Prism OS dokáže nastaviť.</translation>
-        </message>
-    </context>
-    <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>Použiť túto farbu</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>Vyberte farbu</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Zrušiť</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>Tón</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>Odtieň</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>Šestnástkový kód</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>Červená</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>Zelená</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>Modrá</translation>
         </message>
     </context>
     <context>
@@ -4526,6 +4515,22 @@
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
             <translation>Použite prepínač Thunderbolt a USB4 v časti Bluetooth a zariadenia &gt; Thunderbolt.</translation>
         </message>
+        <message>
+            <source>Not used on this Mac</source>
+            <translation>Na tomto Macu sa nepoužíva</translation>
+        </message>
+        <message>
+            <source>This Mac's screens are all connected to its other graphics card, so the Intel graphics has nothing to do and Linux leaves it off.</source>
+            <translation>Všetky obrazovky tohto Macu sú pripojené k jeho druhej grafickej karte, takže grafika Intel nemá čo robiť a Linux ju necháva vypnutú.</translation>
+        </message>
+        <message>
+            <source>Off in safe graphics</source>
+            <translation>Vypnutá v bezpečnej grafike</translation>
+        </message>
+        <message>
+            <source>Prism OS was started with safe graphics, which leaves graphics drivers off and draws the screen with a basic stand-in. Restart and start Prism OS normally to use this card's driver.</source>
+            <translation>Prism OS bol spustený s bezpečnou grafikou, ktorá necháva grafické ovládače vypnuté a obraz vykresľuje jednoduchou náhradou. Reštartujte a spustite Prism OS normálne, aby sa použil ovládač tejto karty.</translation>
+        </message>
     </context>
     <context>
         <name>DevicesPage</name>
@@ -4913,6 +4918,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>Kľúč nebol schválený.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>Firmvér sa nepodarilo požiadať, aby kľúču dôveroval. Skúste to znova po reštarte.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>Modrá obrazovka sa pri poslednom reštarte nezobrazila, takže ovládač je stále vypnutý. Reštartujte ešte raz a sledujte obrazovku od začiatku.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>Pri poslednom reštarte modrej obrazovke vypršal čas, bola zatvorená alebo nedostala správny kód, takže ovládač je stále vypnutý. Pri ďalšom reštarte sa zobrazí znova.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>Ešte jeden krok pri ďalšom reštarte</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Prism OS starts.</source>
+            <translation>Zabezpečené spustenie je zapnuté, takže tento počítač musí dôverovať kľúču, ktorým je ovládač podpísaný. Schválite ho raz, na modrej obrazovke pred spustením Prism OS.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>Čo robiť na modrej obrazovke MOK</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>Keď sa zobrazí modrá obrazovka MOK, %1. Čaká 10 sekúnd a potom pokračuje bez vás.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>stlačte ľubovoľný kláves</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>Zvoľte %1, potom %2, potom %3.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>Zadajte svoj kód, %1, a stlačte Enter. Pri písaní sa nič nezobrazuje.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Prism OS then starts as usual.</source>
+            <translation>Zvoľte %1. Prism OS sa potom spustí ako obvykle.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>Používajte šípky a Enter. Myš tam nefunguje. Najprv si túto stránku odfoťte.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>Nestláčajte Enter, keď je zvýraznené %1, lebo sa tým tento krok preskočí. Kód napíšte bez medzery, malými písmenami a s vypnutým Caps Lockom.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>Ak sa to stále nedarí, môžete sa zaobísť bez ovládača alebo vypnúť zabezpečené spustenie v nastaveniach firmvéru počítača. Ovládač potom funguje bez kľúča, ale počítač už nekontroluje softvér, z ktorého sa spúšťa.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5023,18 +5091,6 @@
         <message>
             <source>Try again</source>
             <translation>Skúsiť znova</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Ešte jeden krok pri ďalšom reštarte</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Zabezpečené spustenie je zapnuté, takže váš Mac musí dôverovať kľúču, ktorým je podpísaný ovládač kamery. Po reštarte sa pred Prism OS zobrazí modrá obrazovka. Pokračujte stlačením klávesu, potom vyberte Enroll MOK, Continue a Yes, zadajte tento kód, stlačte Enter a vyberte Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Pri písaní sa na obrazovke nič nezobrazuje. Ak modrá obrazovka zmizne, kamera zostane vypnutá, kým sa kľúč nezaregistruje. Nový kód získate, keď ovládač odstránite a odtiaľto ho stiahnete znova.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -5323,6 +5379,14 @@
         <message>
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>Potiahnite ešte niekoľkokrát, zakaždým trochu vľavo alebo vpravo od stredu, aby to fungovalo bez ohľadu na to, ako potiahnete.</translation>
+        </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>Táto čítačka potrebuje nový párovací kľúč</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>Nastavením prsta sa do čítačky odtlačkov prstov zapíše nový párovací kľúč. Ak na tomto počítači používate aj Windows Hello, môže vás raz požiadať o PIN.</translation>
         </message>
     </context>
     <context>
@@ -5641,10 +5705,6 @@
             <translation>Vypnuté, kým ste vo verejnej sieti</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Vypnuté, kým pre túto sieť nevyberiete „Domov“</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>váš router</translation>
         </message>
@@ -5781,28 +5841,12 @@
             <translation>Nepripojené</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Pri pripojení ku každej sieti vyberte „Domov“ alebo „Verejná“.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Verejná sieť. Všetko nižšie je vypnuté, kým ju neopustíte.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>Je to sieť, ktorej dôverujete? Vyberte „Domov“, aby sa pustilo to, čo nižšie zapnete, alebo „Verejná“, aby sa všetko zadržalo.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Sieť, ktorej dôverujete. Vo verejnej sieti je všetko nižšie vypnuté, kým ju neopustíte.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Domov</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Verejná</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5883,6 +5927,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Zobraziť, čo bolo zablokované</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Vypnuté, kým pre túto sieť nevyberiete „Domov“ alebo „Práca“</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Pri pripojení ku každej sieti vyberte „Domov“, „Práca“ alebo „Verejná“.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Zatiaľ nikto nevybral, preto sa považuje za verejnú.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Zatiaľ nikto nevybral. Dovtedy funguje iba zisťovanie siete.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Pracovná sieť. Prepínače nižšie platia iba pre pracovné siete, domáce majú vlastné.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Prepojené zariadenia</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Umožní prepojeným telefónom a počítačom spojiť sa s týmto v pracovných sieťach.</translation>
         </message>
     </context>
     <context>
@@ -7206,10 +7278,6 @@
             <translation>Vrátiť sa na otvorený ovládač</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Ešte jeden krok pri ďalšom reštarte</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Dokončiť reštartom</translation>
         </message>
@@ -7322,20 +7390,16 @@
             <translation>Ovládače NVIDIA priamo od NVIDIA. Vyberte nižšie verziu: uvedené sú len tie, ktoré túto kartu podporujú. Aktualizácie v rámci verzie prichádzajú spolu s aktualizáciami Prism OS.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Prism OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Prism OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
-            <translation type="unfinished" />
+            <translation>Vlastné zostavenie od NVIDIA sa na tento počítač nepodarilo nainštalovať, preto je tu namiesto neho toto. Rýchlejší v hrách a 3D ako otvorený ovládač. Verzia 550 tak, ako ju dodáva Debian. Má viac chýb ako vlastné zostavenie od NVIDIA, najmä s VSync: pri vypnutom VSync môžu hry blikať a trhať obraz a hry bežiace cez Xwayland, napríklad Minecraft Java Edition, môžu na celej obrazovke padať. Zapnutie VSync v nastaveniach hry väčšine problémov zabráni.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
-            <translation type="unfinished" />
+            <translation>%1 Nižšie môžete namiesto toho vyskúšať zostavenie ovládača NVIDIA od Debianu.</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>Prism OS sa spustil s otvoreným ovládačom, aby obrazovka ďalej fungovala. Vyberte vyššie inú verziu alebo sa vráťte k otvorenému ovládaču. Čo sa stalo, nájdete v súbore /var/log/prismos/graphics-driver.log.</translation>
         </message>
     </context>
     <context>
@@ -9276,6 +9340,22 @@
         <message>
             <source>Technical detail</source>
             <translation>Technické podrobnosti</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Prepojené zariadenia</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>Sieť %1 bola nastavená ako „Práca“</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>Zapnuté pre pracovné siete: %1</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>Vypnuté pre pracovné siete: %1</translation>
         </message>
     </context>
     <context>
@@ -11687,6 +11767,14 @@
             <source>For example 192.168.1.1</source>
             <translation>Napríklad 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>Pri každom pripojení použiť novú súkromnú adresu</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>Pre všetky siete Wi-Fi. Niektorým domácim smerovačom sa pri zapnutí minú adresy.</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11793,6 +11881,10 @@
         <message>
             <source>VPN, proxy, IP addresses and saved networks</source>
             <translation>VPN, proxy, adresy IP a uložené siete</translation>
+        </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Pripojené, bez internetu</translation>
         </message>
     </context>
     <context>
@@ -11928,6 +12020,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>Zapnite ho prepínačom, kedykoľvek ho chcete použiť.</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>Voľba súkromnej adresy sa nezmenila</translation>
         </message>
     </context>
     <context>
@@ -15147,6 +15243,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>Dokumenty, ktoré na ňu čakajú, sa zrušia. Tlačiareň môžete kedykoľvek pridať znova.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>Ukladá do %1</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>Kam sa ukladajú súbory PDF</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>Otvoriť priečinok</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>Priečinok zatiaľ neexistuje</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>Vytvorí sa pri prvej tlači na tejto tlačiarni.</translation>
         </message>
     </context>
     <context>
@@ -18402,6 +18518,241 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>Ovládače sú nainštalované</translation>
+        </message>
+        <message>
+            <source>Prism OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>Prism OS nainštaloval ovládače pre hardvér v tomto počítači. Reštartujte ho, aby sa začali používať.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>Reštartujte, aby fungoval zvuk</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Prism OS switched it to another one, which works after a restart.</source>
+            <translation>Zvukový čip tohto počítača sa s bežným ovládačom nespustil. Prism OS ho prepol na iný, ktorý bude fungovať po reštarte.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>Reštartujte a opravte grafiku</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Prism OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>Vaša grafická karta sa nespustila správne, preto obraz vykresľuje procesor a videá a webové stránky budú pomalé. Prism OS zmenil nastavenie, ktoré tomuto počítaču nevyhovuje. Reštartujte ho, aby sa karta začala používať.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>Vaša grafická karta nefunguje</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Prism OS nedokázal spustiť grafickú kartu tohto počítača, preto obraz vykresľuje procesor. Videá, hry a niektoré webové stránky budú pomalšie, než by mali byť.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>Získať ovládač od NVIDIA</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>Vaša grafická karta NVIDIA používa základný ovládač. Ovládač od NVIDIA je rýchlejší a funguje s viacerými aplikáciami a hrami.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>Prepnúť na ovládač priamo od NVIDIA</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>Ovládač NVIDIA od Debianu v tomto počítači funguje ďalej, ale verzia priamo od spoločnosti NVIDIA je novšia a má v hrách menej chýb, najmä s funkciou VSync. Prepnite ho v Nastaveniach, keď vám to bude vyhovovať.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>Wi-Fi potrebuje ovládač</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>Wi-Fi od spoločnosti Broadcom v tomto počítači potrebuje ovládač Broadcom. Pripojte sa káblom alebo cez telefón a potom ju nastavte v Nastaveniach.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Xbox Wireless Adapter potrebuje ovládač</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>Ovládače hier sa k adaptéru Xbox Wireless Adapter nepripoja, kým nebude nainštalovaný jeho ovládač. Nastavte ho v Nastaveniach.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>Vaša kamera potrebuje ovládač</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>Kamera FaceTime HD v tomto Macu potrebuje ovládač a softvér od spoločnosti Apple. Nastavte ju v Nastaveniach.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Nastaviť</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>Kôš</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>staré body obnovenia</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>súbory aktualizácií</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>vyrovnávacie pamäte aplikácií</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>zvyšky po odstránených aplikáciách</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>nevyužité miesto v Režime Windows</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>veľké súbory v Stiahnutých súboroch</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>Miesto sa uvoľnilo automaticky</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Prism OS cleared %1: %2.</source>
+            <translation>Disk bol takmer plný, preto Prism OS uvoľnil %1: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>Otvoriť Nastavenia</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>Ovládač od NVIDIA bol odstránený</translation>
+        </message>
+        <message>
+            <source>Prism OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/prismos/graphics-driver.</source>
+            <translation>Prism OS vrátil otvorený ovládač, aby obrazovka fungovala ďalej, a potom sa reštartoval. Ovládač od NVIDIA môžete skúsiť znova alebo si vybrať inú verziu v časti Nastavenia &gt; Grafický ovládač. Záznam o tom, čo počítač robil, je v /var/log/prismos/graphics-driver.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>Ovládač od NVIDIA sa nespustil</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>Prism OS sa spustil s otvoreným ovládačom, aby obrazovka fungovala ďalej. Ovládač od NVIDIA môžete znova nainštalovať v časti Nastavenia &gt; Grafický ovládač. Čo sa stalo, nájdete v /var/log/prismos/graphics-driver.log.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>Reštartujte ešte raz pre 32-bitové aplikácie</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Prism OS has updated it now. Restart once more and they will work.</source>
+            <translation>Steam a 32-bitové aplikácie boli zapnuté, ale ponuka pri spustení sa neaktualizovala, takže nefungovali. Prism OS ju teraz aktualizoval. Reštartujte ešte raz a budú fungovať.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>32-bitové aplikácie sa nepodarilo zapnúť</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Prism OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/prismos/32bit.log.</source>
+            <translation>Steam a 32-bitové aplikácie sú zapnuté, ale Prism OS nedokázal aktualizovať ponuku pri spustení, takže stále nefungujú a reštart to nezmení. Čo sa pokazilo, nájdete v /var/log/prismos/32bit.log.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>Funkcia Šetriť pamäť je zapnutá</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Prism OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>Tento počítač má najviac 4 GB pamäte, preto Prism OS komprimuje pamäť, ktorá sa dlhšie nepoužívala. Môžete to vypnúť v časti Nastavenia &gt; Napájanie.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>Funkcia Šetriť pamäť je vypnutá</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>Tento počítač má dosť pamäte na to, aby sa aplikácie otvárali čo najrýchlejšie. Funkciu Šetriť pamäť môžete kedykoľvek zapnúť v časti Nastavenia &gt; Napájanie.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Zapnúť</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>Ponechať tak, ako je</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>Používať menej pamäte?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Prism OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>Funkcia Šetriť pamäť komprimuje pamäť, ktorá sa dlhšie nepoužívala, takže Prism OS jej spotrebuje menej. Po nečinnosti počítača sa môžu aplikácie otvárať o niečo pomalšie. Môžete to kedykoľvek zmeniť v časti Nastavenia &gt; Napájanie.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>Ovládač od NVIDIA</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>Ovládač Wi-Fi</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Ovládač pre Xbox Wireless Adapter</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>Ovládač kamery</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>Reštartujte počítač a hneď ako sa zobrazí modrá obrazovka, stlačte kláves so šípkou nadol (čaká iba 10 sekúnd). Vyberte Enroll MOK, nie Continue boot, potom Continue, potom Yes. Zadajte kód %1 malými písmenami a stlačte Enter (pri písaní sa nič nezobrazuje), potom vyberte Reboot. Obrázok nájdete v Nastaveniach.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>%1 sa nemôže spustiť so zapnutým zabezpečeným spustením</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>Firmvér tohto počítača neprijal žiadosť o dôveru ku kľúču ovládača, takže sa nezobrazí modrá obrazovka na jeho schválenie. Čo môžete urobiť, nájdete v Nastaveniach.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>Modrá obrazovka sa nezobrazila</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 je vypnutý, pretože jeho kľúč ešte nie je schválený a tento počítač sa spustil bez toho, aby sa vás opýtal.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>Kľúč ovládača nebol schválený</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 je vypnutý, pretože modrej obrazovke vypršal čas, bola zatvorená alebo nedostala správny kód. Pri ďalšom reštarte sa zobrazí znova.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1 potrebuje ešte jeden krok</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>Zabezpečené spustenie je zapnuté, takže tento počítač musí dôverovať kľúču, ktorým je ovládač podpísaný.</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchingFilesPage</name>
         <message>
             <source>The index was not rebuilt.</source>
@@ -20168,6 +20519,18 @@
         <message>
             <source>Off. Games run at the processor's usual speed.</source>
             <translation>Vypnuté. Hry bežia pri bežnej rýchlosti procesora.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Režim Windows</translation>
+        </message>
+        <message>
+            <source>Shut down Windows mode when a game starts</source>
+            <translation>Vypnúť režim Windows pri spustení hry</translation>
+        </message>
+        <message>
+            <source>Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.</source>
+            <translation>Len keď nie sú otvorené žiadne aplikácie pre Windows, aby hra dostala pamäť, ktorú používal Windows. Keď je otvorená aplikácia pre Windows, režim Windows beží ďalej.</translation>
         </message>
     </context>
     <context>
@@ -22597,7 +22960,7 @@
         </message>
         <message>
             <source>Some updates were kept back</source>
-            <translation type="unfinished" />
+            <translation>Niektoré aktualizácie boli pozdržané</translation>
         </message>
     </context>
     <context>
@@ -22760,11 +23123,11 @@
         </message>
         <message>
             <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Ich inštalácia by odstránila softvér nainštalovaný v tomto počítači. Aktualizácia nikdy neodstráni to, čo ste nainštalovali, preto počkajú, kým sa budú dať nainštalovať bez jeho odstránenia.</translation>
         </message>
         <message>
             <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Ich inštalácia by odstránila %1. Aktualizácia nikdy neodstráni aplikáciu, ktorú ste nainštalovali, preto počkajú, kým sa budú dať nainštalovať bez jej odstránenia.</translation>
         </message>
     </context>
     <context>
@@ -22945,18 +23308,6 @@
         <message>
             <source>Get driver</source>
             <translation>Získať ovládač</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Ešte jeden krok pri ďalšom reštarte</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Zabezpečené spustenie je zapnuté, takže váš počítač musí dôverovať kľúču, ktorým je podpísaný ovládač Wi-Fi. Po reštarte sa pred Prism OS zobrazí modrá obrazovka. Pokračujte stlačením klávesu, potom vyberte Enroll MOK, Continue a Yes, zadajte tento kód, stlačte Enter a vyberte Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>Pri písaní sa na obrazovke nič nezobrazuje. Ak modrá obrazovka zmizne, Wi-Fi zostane vypnuté, kým sa kľúč nezaregistruje. Nový kód získate opätovným stiahnutím ovládača odtiaľto.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -24316,6 +24667,22 @@
             <source>%1, activated</source>
             <translation>%1, aktivované</translation>
         </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>Orámovanie aplikácií pre Windows</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Prism OS</source>
+            <translation>Farebný okraj okolo každej aplikácie pre Windows, aby ste ju odlíšili od rovnakej aplikácie vo Prism OS</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>Vyžaduje grafickú akceleráciu, ktorú tento počítač nepoužíva</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>Farba orámovania</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>
@@ -24419,18 +24786,6 @@
         <message>
             <source>Get driver</source>
             <translation>Získať ovládač</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Ešte jeden krok pri ďalšom reštarte</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Zabezpečené spustenie je zapnuté, takže váš počítač musí dôverovať kľúču, ktorým je podpísaný ovládač adaptéra. Po reštarte sa pred Prism OS zobrazí modrá obrazovka. Pokračujte stlačením klávesu, potom vyberte Enroll MOK, Continue a Yes, zadajte tento kód, stlačte Enter a vyberte Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Pri písaní sa na obrazovke nič nezobrazuje. Ak modrá obrazovka zmizne, adaptér zostane vypnutý, kým sa kľúč nezaregistruje. Nový kód získate tak, že ovládač odstránite a znova ho odtiaľto stiahnete.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

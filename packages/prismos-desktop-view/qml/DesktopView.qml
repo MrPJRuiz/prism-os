@@ -194,7 +194,7 @@ FocusScope {
 
     // Drag and drop
 
-    function startDrag(tile, pressPoint) {
+    function startDrag(tile, pressPoint, rightButton) {
         if (dragging || renameRow >= 0) {
             return;
         }
@@ -205,6 +205,9 @@ FocusScope {
         const mime = { "application/x-prismos-desktop": dragToken };
         if (urls.length > 0) {
             mime["text/uri-list"] = urls.map(u => u.toString()).join("\r\n");
+        }
+        if (rightButton) {
+            mime[rightDragFormat] = "1";
         }
         dragProxy.Drag.mimeData = mime;
         dragProxy.Drag.supportedActions = urls.length > 0 ? (Qt.CopyAction | Qt.MoveAction | Qt.LinkAction) : Qt.MoveAction;
@@ -220,6 +223,44 @@ FocusScope {
     function isOurs(drop) {
         return drop.formats.indexOf("application/x-prismos-desktop") >= 0
             && drop.getDataAsString("application/x-prismos-desktop") === dragToken;
+    }
+
+    // Dragged with the right button, here or in Files: Windows asks what to
+    // do. Where the drag ends has no other way to know, so it is said along
+    // with what is dragged.
+    readonly property string rightDragFormat: "application/x-prismos-right-drag"
+
+    function isRightDrag(drop) {
+        return drop.formats.indexOf(rightDragFormat) >= 0;
+    }
+
+    function askDrop(urls, target, x, y, arrange) {
+        const can = DeskOps.dropChoices(urls, target);
+        const place = () => {
+            if (target.toString() === desktopModel.folder.toString()) {
+                const p = inGrid(x, y);
+                desktopModel.setPlaceHint(p.x, p.y);
+            }
+        };
+        const moveHere = {
+            text: qsTr("Move here"), icon: "cut", enabled: can.move || !!arrange, bold: !!arrange || can.preferred === "move",
+            run: () => {
+                if (arrange) {
+                    arrange();
+                    return;
+                }
+                place();
+                DeskOps.drop(urls, target, Qt.MoveAction);
+            }
+        };
+        const entries = can.bin || urls.length === 0 ? [moveHere] : [
+            { text: qsTr("Copy here"), icon: "copy", enabled: can.copy, bold: !arrange && can.preferred === "copy", run: () => { place(); DeskOps.drop(urls, target, Qt.CopyAction); } },
+            moveHere,
+            { text: qsTr("Create shortcuts here"), icon: "external", enabled: can.link, run: () => { place(); DeskOps.createShortcuts(urls, target); } }
+        ];
+        entries.push({ separator: true }, { text: qsTr("Cancel"), icon: "close", run: () => {} });
+        // Once the drag itself is over: it still holds the pointer here.
+        Qt.callLater(() => showMenu(entries, x, y, 220));
     }
 
     // A web address dragged out of a browser becomes a shortcut to the page
@@ -241,8 +282,21 @@ FocusScope {
     function dropOnDesktop(drop) {
         DeskOps.activeView = view;
         if (isOurs(drop)) {
-            desktopModel.moveSelection(dragAnchorRow, drop.x - dragStart.x, drop.y - dragStart.y);
+            const row = dragAnchorRow;
+            const dx = drop.x - dragStart.x;
+            const dy = drop.y - dragStart.y;
+            if (isRightDrag(drop)) {
+                drop.accept(Qt.MoveAction);
+                askDrop(desktopModel.selectedUrls(), desktopModel.folder, drop.x, drop.y, () => desktopModel.moveSelection(row, dx, dy));
+                return;
+            }
+            desktopModel.moveSelection(row, dx, dy);
             drop.accept(Qt.MoveAction);
+            return;
+        }
+        if (isRightDrag(drop) && drop.urls.length > 0) {
+            drop.accept(Qt.CopyAction);
+            askDrop(Array.from(drop.urls), desktopModel.folder, drop.x, drop.y);
             return;
         }
         const p = inGrid(drop.x, drop.y);
@@ -259,12 +313,17 @@ FocusScope {
         DeskOps.drop(urls, desktopModel.folder, action);
     }
 
-    function dropOnItem(row, drop) {
+    function dropOnItem(row, drop, x, y) {
         DeskOps.activeView = view;
         const target = desktopModel.urlAt(row);
         const urls = isOurs(drop) ? desktopModel.selectedUrls().filter(u => u.toString() !== target.toString()) : drop.urls;
         if (!urls || urls.length === 0) {
             drop.accept(Qt.IgnoreAction);
+            return;
+        }
+        if (isRightDrag(drop)) {
+            drop.accept(Qt.CopyAction);
+            askDrop(Array.from(urls), target, x, y);
             return;
         }
         if (desktopModel.kindAt(row) === "bin") {
@@ -333,6 +392,7 @@ FocusScope {
             { text: qsTr("Refresh"), icon: "menu-refresh", shortcut: "F5", run: () => desktopModel.refresh() },
             { separator: true },
             { text: qsTr("New"), icon: "plus", submenu: newEntries(), submenuWidth: 250 },
+            { text: qsTr("Create shortcut"), icon: "external", run: () => shortcutDialog.show(desktopModel.folder) },
             { text: qsTr("Paste"), icon: "menu-paste", shortcut: "Ctrl+V", enabled: DeskOps.canPaste, run: () => DeskOps.paste(desktopModel.folder) },
             { separator: true },
             { text: qsTr("Display settings"), icon: "menu-desktop", run: () => DeskOps.openSettings("display") },
@@ -368,8 +428,16 @@ FocusScope {
         // on Windows.
         const kind = DeskOps.undoKind;
         if (kind.length > 0) {
-            const text = kind === "delete" ? qsTr("Undo delete") : kind === "move" ? qsTr("Undo move") : qsTr("Undo rename");
-            entries.splice(6, 0, { text: text, icon: "undo", shortcut: "Ctrl+Z", run: () => DeskOps.undo() });
+            const text = {
+                delete: qsTr("Undo delete"),
+                move: qsTr("Undo move"),
+                rename: qsTr("Undo rename"),
+                folder: qsTr("Undo new folder"),
+                file: qsTr("Undo new file"),
+                shortcut: qsTr("Undo new shortcut")
+            }[kind];
+            const paste = entries.findIndex(e => e.shortcut === "Ctrl+V");
+            entries.splice(paste + 1, 0, { text: text, icon: "undo", shortcut: "Ctrl+Z", run: () => DeskOps.undo() });
         }
         return entries;
     }
@@ -436,6 +504,8 @@ FocusScope {
             entries.push({ text: qsTr("Paste into folder"), icon: "paste", enabled: DeskOps.canPaste, run: () => DeskOps.paste(urls[0]) });
         }
         entries.push({ text: qsTr("Copy path"), icon: "link", enabled: urls.length > 0, run: () => DeskOps.copyPaths(urls) });
+        // Beside the original, with no questions, as on Windows.
+        entries.push({ text: qsTr("Create shortcut"), icon: "external", enabled: urls.length > 0, run: () => DeskOps.createShortcuts(urls) });
         entries.push({ separator: true });
         entries.push({ text: qsTr("Rename"), icon: "rename", shortcut: "F2", enabled: one, run: () => view.rename() });
         entries.push({ text: qsTr("Delete"), icon: "delete", shortcut: qsTranslate("Keys", "Delete"), enabled: urls.length > 0, run: () => view.remove(false) });

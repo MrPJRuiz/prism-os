@@ -208,7 +208,7 @@ QString StoreApp::name() const
         return m_key;
     }
     if (r->curated && !r->curated->name.isEmpty()) {
-        return r->curated->name;
+        return curatedText(r->curated->name);
     }
     const bool flat = source() == QLatin1String("flatpak");
     const QString &first = flat ? r->flatName : r->aptName;
@@ -223,7 +223,7 @@ QString StoreApp::summary() const
         return {};
     }
     if (r->curated && !r->curated->summary.isEmpty()) {
-        return r->curated->summary;
+        return curatedText(r->curated->summary);
     }
     const bool flat = source() == QLatin1String("flatpak");
     const QString &first = flat ? r->flatSummary : r->aptSummary;
@@ -234,7 +234,7 @@ QString StoreApp::tagline() const
 {
     const Record *r = m_catalog->record(m_key);
     if (r && r->curated && !r->curated->tagline.isEmpty()) {
-        return r->curated->tagline;
+        return curatedText(r->curated->tagline);
     }
     return summary();
 }
@@ -273,7 +273,7 @@ QString StoreApp::description() const
     const auto c = primary(r, source());
     QString text = c ? c->description() : QString();
     if (text.trimmed().isEmpty() && r && r->curated) {
-        text = QStringLiteral("<p>") + r->curated->description.toHtmlEscaped() + QStringLiteral("</p>");
+        text = QStringLiteral("<p>") + curatedText(r->curated->description).toHtmlEscaped() + QStringLiteral("</p>");
     }
     // AppStream markup is a small subset of HTML; Qt's rich text reads it,
     // but needs the list items tightened and inline code kept plain.
@@ -431,7 +431,7 @@ QString StoreApp::homepage() const
     QString StoreApp::fn() const                                    \
     {                                                               \
         const Record *r = m_catalog->record(m_key);                 \
-        return r && r->curated ? r->curated->field : QString();     \
+        return r && r->curated ? curatedText(r->curated->field) : QString(); \
     }
 
 CURATED_FIELD(insteadOf, insteadOf)

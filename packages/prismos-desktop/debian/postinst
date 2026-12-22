@@ -26,8 +26,26 @@ geoclue-demo-agent.desktop
 "
 
 if [ "$1" = "triggered" ]; then
-    /usr/libexec/prismos/prismos-app-names
-    /usr/libexec/prismos/prismos-strings
+    names=false
+    for trigger in $2; do
+        case "$trigger" in
+            */libfprint-2.so.*)
+                # fprintd runs for as long as the PC is on (--no-timeout in
+                # fprintd.service.d/prismos.conf), so it kept the library it
+                # started with. A reader driver or a driver fix that came
+                # with an update did nothing until the PC was restarted.
+                # try-restart leaves a stopped fprintd stopped.
+                if [ -d /run/systemd/system ]; then
+                    systemctl try-restart fprintd.service >/dev/null 2>&1 || true
+                fi
+                ;;
+            *) names=true ;;
+        esac
+    done
+    if $names; then
+        /usr/libexec/prismos/prismos-app-names
+        /usr/libexec/prismos/prismos-strings
+    fi
 fi
 
 if [ "$1" = "configure" ]; then

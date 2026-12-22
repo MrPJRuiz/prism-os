@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Effects
 import PrismOS.UI
+import org.prismos.edgewidgets
 
 // The root of every widget's Widget.qml. The core sizes it and sets the
 // first group of properties; the widget sets the second and puts its
@@ -49,13 +50,32 @@ Item {
     readonly property real spacing: strip ? 4 : 6
 
     // The model's colours, from the theme: --tx, --sub, --faint, --track,
-    // --accent and the deeper accent its gradients end on.
-    readonly property color ink: Style.ink
-    readonly property color sub: Style.inkMuted
-    readonly property color faint: Style.inkSubtle
-    readonly property color track: Style.surfaceTrack
-    readonly property color accent: Style.accent
-    readonly property color accentDeep: Qt.darker(Style.accent, Style.dark ? 1.5 : 1.15)
+    // --accent and the deeper accent its gradients end on. A bare widget
+    // sits on the wallpaper, not on a light plate, so it keeps the dark
+    // scheme's light ink and accent in light mode too, the way desktop icon
+    // labels stay white in a light Windows; dark ink on a photo is lost.
+    readonly property bool wallpaperInk: bare && !Style.dark
+    readonly property bool inkOnDark: Style.dark || wallpaperInk
+    readonly property color ink: wallpaperInk ? "#ffffff" : Style.ink
+    readonly property color sub: wallpaperInk ? Qt.rgba(1, 1, 1, Style.legible(0.786)) : Style.inkMuted
+    readonly property color faint: wallpaperInk ? Qt.rgba(1, 1, 1, Style.legible(0.545)) : Style.inkSubtle
+    readonly property color iconInk: wallpaperInk ? Qt.rgba(238 / 255, 241 / 255, 248 / 255, Style.legible(0.75)) : Style.iconMuted
+    readonly property color track: wallpaperInk ? Qt.rgba(1, 1, 1, 0.12) : Style.surfaceTrack
+    readonly property color accent: wallpaperInk ? Style.lift(Style.systemAccent, 4.5) : Style.accent
+    readonly property color warning: wallpaperInk ? "#f2c46b" : Style.warning
+    readonly property color accentDeep: Qt.darker(accent, inkOnDark ? 1.5 : 1.15)
+
+    // Everything inside, inline components included, reads these as
+    // EdgeInk.ink and so on.
+    EdgeInk.ink: ink
+    EdgeInk.sub: sub
+    EdgeInk.faint: faint
+    EdgeInk.icon: iconInk
+    EdgeInk.track: track
+    EdgeInk.accent: accent
+    EdgeInk.warning: warning
+    EdgeInk.dark: inkOnDark
+
     // Text sizes at 1x: the heading line, the big reading, the line under
     // it.
     readonly property real headingSize: 11.5
@@ -90,11 +110,12 @@ Item {
         width: widget.availableWidth
         height: widget.availableHeight
 
-        // Bare text needs a soft shadow to read on any wallpaper.
+        // Bare text needs a soft shadow to read on any wallpaper. Its ink is
+        // always light, so the shadow is always dark.
         layer.enabled: widget.bare
         layer.effect: MultiEffect {
             shadowEnabled: true
-            shadowColor: Style.dark ? Qt.rgba(0, 0, 0, 0.35) : Qt.rgba(1, 1, 1, 0.6)
+            shadowColor: Qt.rgba(0, 0, 0, 0.45)
             shadowVerticalOffset: 1
             shadowHorizontalOffset: 0
             shadowBlur: 0.5

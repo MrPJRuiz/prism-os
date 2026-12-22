@@ -1,9 +1,11 @@
 #!/bin/sh
 # Reads what Report a problem needs from the system journal, which only
 # administrators can read: the log for a time window, the crash records and
-# this boot's whole log, plus the PC's serial numbers so the app can remove
-# them. Runs through pkexec (org.prismos.report.read-logs), or as root from
-# start-up recovery.
+# this boot's whole log, how the network stands now, what the graphics cards
+# run on, whether Secure Boot trusts the drivers built here and what the
+# kernel said about graphics in the start-ups before, plus the PC's serial
+# numbers so the app can remove them. Runs through pkexec
+# (org.prismos.report.read-logs), or as root from start-up recovery.
 #
 #   report-logs collect SINCE UNTIL [BOOT]
 #
@@ -48,6 +50,36 @@ for f in /sys/class/nvme/*/serial /sys/block/*/device/serial; do
     [ -r "$f" ] && printf 'disk_serial=%s\n' "$(tr -d ' \n' < "$f")"
 done
 
+# How the network stands right now: "connected but nothing loads" can't be
+# told apart from the log alone (#386). Connection names, search domains and
+# the names of encrypted DNS servers, which can hold an account's ID, are
+# left out here; the app replaces the addresses.
+echo "@@ network"
+show() {
+    echo "== $*"
+    LC_ALL=C timeout 5 "$@" 2>&1 | head -n 80 || true
+}
+show nmcli -f STATE,CONNECTIVITY,WIFI-HW,WIFI general
+show nmcli -f DEVICE,TYPE,STATE,IP4-CONNECTIVITY,IP6-CONNECTIVITY device
+show ip -o address
+show ip -4 route
+show ip -6 route
+show ip neigh
+show resolvectl --no-pager status | sed 's/#[^ ]*/#name/g' | awk '/DNS Domain:/ { skip = 1; next } /: / || /^$/ { skip = 0 } !skip'
+show cat /proc/net/wireless
+show nstat -asz IpInReceives IpInAddrErrors IpOutNoRoutes IpInNoRoutes Ip6InReceives Ip6OutNoRoutes TcpExtIPReversePathFilter
+show cat /proc/sys/net/netfilter/nf_conntrack_count /proc/sys/net/netfilter/nf_conntrack_max
+show nft list tables
+for table in $(nft list tables inet 2>/dev/null | awk '$3 ~ /^prismos_/ { print $3 }'); do
+    show nft list table inet "$table"
+done
+# The address each network last lent this computer, and when.
+for f in /var/lib/NetworkManager/internal-*.lease; do
+    [ -r "$f" ] || continue
+    name=${f##*/internal-}
+    echo "lease $(date -r "$f" '+%Y-%m-%d %H:%M') $(printf '%.36s' "$name") $(sed -n 's/^ADDRESS=//p' "$f")"
+done
+
 echo "@@ logs"
 journalctl --no-pager -q -o json --output-fields="$fields" --since "@$since" --until "@$until" -n 20000 "$@" 2>/dev/null || true
 
@@ -60,3 +92,48 @@ fi
 
 echo "@@ boot"
 journalctl --no-pager -q -o json --output-fields="$fields" -b "$boot" -n 60000 "$@" 2>/dev/null || true
+
+# A start-up that ends in a blank screen is reported from a later one, often
+# in safe graphics, so what the driver said is in an older log, and which
+# firmware the card runs is nowhere in any log.
+echo "@@ graphics"
+for dev in /sys/bus/pci/devices/*; do
+    case $(cat "$dev/class" 2>/dev/null) in 0x03*) ;; *) continue ;; esac
+    driver=$(basename "$(readlink "$dev/driver" 2>/dev/null)")
+    echo "${dev##*/}: $(cat "$dev/vendor"):$(cat "$dev/device") revision $(cat "$dev/revision" 2>/dev/null), driver ${driver:-none}"
+    if [ -e "$dev/iommu_group" ]; then
+        echo "  IOMMU group $(basename "$(readlink "$dev/iommu_group")"), $(cat "$dev/iommu_group/type" 2>/dev/null)"
+    else
+        echo "  no IOMMU group"
+    fi
+    for f in vbios_version mem_info_vram_total mem_info_gtt_total; do
+        [ -r "$dev/$f" ] && echo "  $f $(cat "$dev/$f" 2>/dev/null)"
+    done
+    # amdgpu's own list, one file per part of the chip.
+    for f in "$dev"/fw_version/*; do
+        [ -r "$f" ] && printf '  %s %s\n' "${f##*/}" "$(cat "$f" 2>/dev/null)"
+    done
+    for f in "$dev"/drm/card*/card*-*/status; do
+        [ -r "$f" ] && printf '  %s %s, %s\n' "$(basename "${f%/status}")" "$(cat "$f")" "$(cat "${f%status}enabled" 2>/dev/null)"
+    done
+done
+dpkg-query -W -f '${Package} ${Version}\n' amd64-microcode firmware-amd-graphics firmware-intel-graphics \
+    firmware-nvidia-graphics libgl1-mesa-dri mesa-va-drivers 2>/dev/null | grep ' .' || true
+# A driver built here that Secure Boot doesn't trust yet looks the same in the
+# log however it came about: which key signed it, whether the firmware has it
+# and which file the firmware started. The one-time code is never printed.
+[ -x /usr/libexec/prismos/driver-key ] && { timeout 20 /usr/libexec/prismos/driver-key status 2>/dev/null || true; }
+current=$(efibootmgr 2>/dev/null | sed -n 's/^BootCurrent: //p')
+[ -n "$current" ] && { efibootmgr -v 2>/dev/null | grep "^Boot$current" | tr -dc '[:print:]\n' | cut -c1-200 || true; }
+grep -aE '^[0-9-]{10} [0-9:]{8} (key|fallback|sign|kernel-check|install|remove): ' /var/log/prismos/graphics-driver.log 2>/dev/null | tail -n 40 | cut -c1-300 || true
+last=$boot
+while [ "$last" -gt "$((boot - 3))" ]; do
+    last=$((last - 1))
+    kernel=$(journalctl --no-pager -q -k -b "$last" -o short-iso 2>/dev/null) || break
+    [ -n "$kernel" ] || break
+    echo
+    echo "Start-up $last:"
+    printf '%s\n' "$kernel" | grep -v 'audit' \
+        | grep -E 'Command line: |amdgpu|radeon|i915|nouveau|nvidia|NVRM| xe |\[drm|simple-framebuffer|simpledrm|iommu: |AMD-Vi|DMAR|IO_PAGE_FAULT' \
+        | cut -d' ' -f1,3- | cut -c1-400 | head -n 250 || true
+done

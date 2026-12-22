@@ -1,4 +1,5 @@
 #include "collector.h"
+#include "crashtrace.h"
 #include "sysinfo.h"
 #include "winmodelog.h"
 
@@ -422,6 +423,8 @@ void Collector::finish(const QByteArray &helperOutput, const QByteArray &ownLogs
             report.boot = lines(parseJournal(sections.value(QStringLiteral("boot")), inBoot));
             report.crash = crashRecords(QString::fromUtf8(sections.value(QStringLiteral("crashes"))), part, &report.crashProgram, &report.crashTime,
                                         &report.crashTrace);
+            report.network = QString::fromUtf8(sections.value(QStringLiteral("network"))).trimmed();
+            report.graphics = QString::fromUtf8(sections.value(QStringLiteral("graphics"))).trimmed();
             for (const QString &line : QString::fromUtf8(sections.value(QStringLiteral("ids"))).split(QLatin1Char('\n'))) {
                 const QString value = line.section(QLatin1Char('='), 1).trimmed();
                 if (value.size() >= 4) {
@@ -434,6 +437,21 @@ void Collector::finish(const QByteArray &helperOutput, const QByteArray &ownLogs
         }
         if (report.crash.isEmpty()) {
             report.crash = crashNotes(since, until, part, &report.crashProgram, &report.crashTime);
+        }
+        // Where it stopped, from Prism OS's crash handler: systemd-coredump
+        // keeps no core, so its record says only which program and signal.
+        QString traceProgram;
+        QDateTime traceTime;
+        const QString traces = CrashTrace::collect(CrashTrace::folder(), since, until, part, &traceProgram, &traceTime);
+        if (!traces.isEmpty()) {
+            report.crash = report.crash.isEmpty() ? traces : report.crash + QStringLiteral("\n\n") + traces;
+            report.crashTrace = true;
+            if (report.crashProgram.isEmpty()) {
+                report.crashProgram = traceProgram;
+            }
+            if (!report.crashTime.isValid()) {
+                report.crashTime = traceTime;
+            }
         }
         report.updates = updates(&report.updateDays);
         if (part.id == QLatin1String("windows")) {

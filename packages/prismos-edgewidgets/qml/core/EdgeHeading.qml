@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import PrismOS.UI as UI
+import org.prismos.edgewidgets
 
 // The model's `h4`: a 13px line icon and the widget's name in 11.5px
 // muted text, with room on the right for a reading (Processor's
@@ -10,7 +11,7 @@ RowLayout {
 
     property string text
     property string iconName
-    property color color: UI.Style.inkMuted
+    property color color: EdgeInk.sub
     default property alias trailing: end.data
 
     spacing: 6

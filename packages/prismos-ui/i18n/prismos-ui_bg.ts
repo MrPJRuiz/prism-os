@@ -2,6 +2,100 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="bg">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>Защитено стартиране</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Въведете паролата на диска</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>Тази парола не проработи. Опитайте отново.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Въведете своя ПИН, за да стартирате</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>Този ПИН не проработи. Опитайте отново.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Въведете ПИН на ключа си за защита</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Докоснете ключа си за защита</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Въведете паролата за блокиране</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>Файловете ви са шифровани, докато не я въведете</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock е включен</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>Използване на този цвят</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>Изберете цвят</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Отказ</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>Нюанс</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>Оттенък</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>Шестнадесетичен код</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Червен</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Зелен</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Син</translation>
+        </message>
+    </context>
+    <context>
         <name>ComboBox</name>
         <message>
             <source>%1, %2</source>
@@ -41,6 +135,60 @@
         <message>
             <source>Scrolling strip</source>
             <translation>Плъзгаща се лента</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>Тази мрежа не дава IP адрес на компютъра</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>Свободните адреси на рутера може да са свършили. Рестартирайте рутера или опитайте отново.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>Нищо няма да се зарежда, докато не получи адрес. Рестартирайте рутера или опитайте отново.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>Нов опит</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Опитайте отново</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>Това домашна, служебна или обществена мрежа ли е?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Домашна</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Имате доверие на устройствата тук. Намирайте принтери и екрани, споделяйте файлове и свържете телефона си.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Служебна</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Намирайте и използвайте принтери и споделени папки. Този компютър не споделя нищо свое, докато не го включите.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Обществена</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Кафенета, хотели и всичко останало. Този компютър остава скрит и не търси други устройства.</translation>
         </message>
     </context>
     <context>
@@ -186,6 +334,17 @@
         <message>
             <source>Selection</source>
             <translation>Селекция</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>Тази мрежа се третира като обществена.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Промяна</translation>
         </message>
     </context>
     <context>

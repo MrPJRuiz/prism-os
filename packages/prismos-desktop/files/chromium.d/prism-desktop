@@ -19,3 +19,7 @@ prism_initialize_chromium() {
     /usr/libexec/prismos/prism-chromium-profile || :
 }
 prism_initialize_chromium "$@"
+
+if [ "$(sh /usr/libexec/prismos/prism-chromium-gpu)" = off ]; then
+    export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --disable-gpu"
+fi

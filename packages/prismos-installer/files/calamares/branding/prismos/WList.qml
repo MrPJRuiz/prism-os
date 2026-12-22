@@ -1,8 +1,8 @@
 /* Single-choice list in a card, used for languages, time zones and keyboard
  * layouts. The parent supplies the model and names the roles that hold the
- * visible text ("modelData" for a plain string list); picking a row emits
- * picked(index). Colours, hover and the focus ring are PrismOS.UI's, the
- * ring only after the keyboard has been used, as everywhere in Prism OS.
+ * visible text; picking a row emits picked(index). Colours, hover and the
+ * focus ring are PrismOS.UI's, the ring only after the keyboard has been
+ * used, as everywhere in Prism OS.
  */
 import QtQuick
 import QtQuick.Layouts
@@ -27,7 +27,8 @@ Rectangle {
     function roleText(rowModel, role) {
         if (role === "")
             return "";
-        var value = rowModel[role];
+        // An array's entries are one object each, in modelData.
+        var value = (rowModel.modelData || rowModel)[role];
         return (value === undefined || value === null) ? "" : String(value);
     }
 
@@ -64,6 +65,8 @@ Rectangle {
                 Text {
                     Layout.fillWidth: true
                     text: card.roleText(row.model, card.textRole)
+                    // Arabic would otherwise sit at the far end of its row.
+                    horizontalAlignment: Text.AlignLeft
                     elide: Text.ElideRight
                     color: UI.Style.ink
                     font.family: "Albert Sans"

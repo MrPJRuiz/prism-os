@@ -237,6 +237,14 @@
             <source>Each one opens as a new presentation with example slides in it. Type over them; new slides you add follow the same design.</source>
             <translation>Каждый шаблон открывается как новая презентация с примерами слайдов. Печатайте поверх них; новые слайды, которые вы добавите, будут в том же оформлении.</translation>
         </message>
+        <message>
+            <source>The menus in your language haven't downloaded yet. Prism OS tries again when this PC is online.</source>
+            <translation>Меню на вашем языке ещё не загружены. Prism OS повторит попытку, когда этот компьютер будет в сети.</translation>
+        </message>
+        <message>
+            <source>Downloading the menus in your language. They show the next time you open a document.</source>
+            <translation>Загружаются меню на вашем языке. Они появятся, когда вы в следующий раз откроете документ.</translation>
+        </message>
     </context>
     <context>
         <name>Office</name>
@@ -865,10 +873,6 @@
         <message>
             <source>Opens and saves Word files</source>
             <translation>Открывает и сохраняет файлы Word</translation>
-        </message>
-        <message>
-            <source>Built on LibreOffice</source>
-            <translation>Построено на LibreOffice</translation>
         </message>
     </context>
 </TS>

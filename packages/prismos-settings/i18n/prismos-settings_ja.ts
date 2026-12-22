@@ -595,6 +595,18 @@
             <source>Shaking the mouse makes the pointer bigger for a moment</source>
             <translation>マウスを振ると、ポインターが一時的に大きくなります</translation>
         </message>
+        <message>
+            <source>Installed pointers</source>
+            <translation>インストール済みのポインター</translation>
+        </message>
+        <message>
+            <source>Other pointer sets on this PC</source>
+            <translation>この PC のその他のポインター セット</translation>
+        </message>
+        <message>
+            <source>Choose a pointer set</source>
+            <translation>ポインター セットの選択</translation>
+        </message>
     </context>
     <context>
         <name>AccountsPage</name>
@@ -3115,6 +3127,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>画像 (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>ライト モード</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>ダーク モード</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>ダーク モードで別の壁紙を使う</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>壁紙が自動的に変更されている間は待機します</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>テーマがライトとダークの間で切り替わると、壁紙も変わります</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>オン</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>オフ</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -3464,57 +3504,6 @@
         <message>
             <source>That is not a date and time Prism OS can set.</source>
             <translation>Prism OS で設定できる日付と時刻ではありません。</translation>
-        </message>
-    </context>
-    <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>この色を使用</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>色の選択</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>キャンセル</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>濃淡</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>色相</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>16 進コード</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>赤</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>緑</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>青</translation>
         </message>
     </context>
     <context>
@@ -4520,6 +4509,22 @@
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
             <translation>[Bluetooth とデバイス] &gt; [Thunderbolt] の Thunderbolt と USB4 のスイッチを使用します。</translation>
         </message>
+        <message>
+            <source>Not used on this Mac</source>
+            <translation>この Mac では使われていません</translation>
+        </message>
+        <message>
+            <source>This Mac's screens are all connected to its other graphics card, so the Intel graphics has nothing to do and Linux leaves it off.</source>
+            <translation>この Mac の画面はすべてもう一方のグラフィックカードにつながっているため、Intel グラフィックスには役割がなく、Linux はオフのままにしています。</translation>
+        </message>
+        <message>
+            <source>Off in safe graphics</source>
+            <translation>セーフグラフィックスではオフ</translation>
+        </message>
+        <message>
+            <source>Prism OS was started with safe graphics, which leaves graphics drivers off and draws the screen with a basic stand-in. Restart and start Prism OS normally to use this card's driver.</source>
+            <translation>Prism OS はセーフグラフィックスで起動されました。このモードではグラフィックスドライバーはオフのままで、画面は簡易的な代わりの方法で描画されます。このカードのドライバーを使うには、再起動して Prism OS を通常どおり起動してください。</translation>
+        </message>
     </context>
     <context>
         <name>DevicesPage</name>
@@ -4907,6 +4912,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>キーは承認されませんでした。</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>キーを信頼するようファームウェアに依頼できませんでした。再起動してからもう一度試してください。</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>前回の再起動時に青い画面が表示されなかったため、ドライバーはまだオフです。もう一度再起動し、最初から画面を見ていてください。</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>前回の再起動時に青い画面が時間切れになったか、閉じられたか、正しいコードが入力されなかったため、ドライバーはまだオフです。次の再起動時にもう一度表示されます。</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>次回の再起動時にもう 1 手順あります</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Prism OS starts.</source>
+            <translation>セキュア ブートがオンのため、この PC はドライバーに署名したキーを信頼する必要があります。Prism OS が起動する前の青い画面で、一度だけ承認します。</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>青い画面で行うこと</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>青い画面が表示されたら、%1。10 秒待つと、操作がなくても先に進みます。</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>いずれかのキーを押してください</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>%1、%2、%3 の順に選びます。</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>コード %1 を入力して Enter キーを押します。入力中は何も表示されません。</translation>
+        </message>
+        <message>
+            <source>Choose %1. Prism OS then starts as usual.</source>
+            <translation>%1 を選びます。その後 Prism OS はいつもどおり起動します。</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>矢印キーと Enter キーを使います。そこではマウスは使えません。先にこのページの写真を撮ってください。</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>%1 が選択されている間は Enter キーを押さないでください。この手順が飛ばされます。コードは空白を入れず、小文字で、Caps Lock をオフにして入力してください。</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>何度も失敗する場合は、ドライバーを使わずに続けるか、PC のファームウェア設定でセキュア ブートをオフにすることができます。その場合ドライバーはキーなしで動作しますが、PC は起動に使うソフトウェアを確認しなくなります。</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5017,18 +5085,6 @@
         <message>
             <source>Try again</source>
             <translation>再試行</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>次回の再起動時にもう 1 手順あります</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>セキュア ブートがオンのため、カメラのドライバーに署名したキーを Mac が信頼する必要があります。再起動すると、Prism OS の前に青い画面が表示されます。いずれかのキーを押して続行し、[Enroll MOK]、[Continue]、[Yes] を選び、このコードを入力して Enter キーを押してから、[Reboot] を選んでください。</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>入力しても画面には何も表示されません。青い画面を通り過ぎてしまった場合、キーが登録されるまでカメラはオフのままです。新しいコードを取得するには、ドライバーを削除してから、ここでもう一度入手してください。</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -5317,6 +5373,14 @@
         <message>
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>どのようにスワイプしても使えるよう、毎回中央から少し左または右にずらして、さらに何回かスワイプしてください。</translation>
+        </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>このリーダーには新しいペアリング キーが必要です</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>指を設定すると、指紋リーダーに新しいペアリング キーが書き込まれます。この PC で Windows Hello も使用している場合、PIN の入力を一度求められることがあります。</translation>
         </message>
     </context>
     <context>
@@ -5635,10 +5699,6 @@
             <translation>パブリック ネットワークに接続している間はオフです</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>このネットワークに [プライベート] を選ぶまでオフです</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>ルーター</translation>
         </message>
@@ -5775,28 +5835,12 @@
             <translation>未接続</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>ネットワークに参加するときに、それぞれ [プライベート] か [パブリック] を選んでください。</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>パブリック ネットワークです。ネットワークから離れるまで、下の項目はすべてオフになります。</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>信頼できるネットワークですか? 下でオンにした項目を許可するには [プライベート]、すべて遮断するには [パブリック] を選んでください。</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>信頼できるネットワークです。パブリック ネットワークでは、ネットワークから離れるまで下の項目はすべてオフになります。</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>プライベート</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>パブリック</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5877,6 +5921,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>ブロックされたものを表示</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>このネットワークに [ホーム] か [職場] を選ぶまでオフです</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>ネットワークに接続するときに、それぞれ [ホーム]、[職場]、[パブリック] から選びます。</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>まだ選ばれていないため、パブリックとして扱われています。</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>まだ選ばれていません。選ぶまではネットワーク探索だけが動作します。</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>職場のネットワークです。下のスイッチは職場のネットワーク専用で、ホームには別の設定があります。</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>リンクされたデバイス</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>職場のネットワークで、リンクされたスマートフォンや PC からこの PC への接続を許可します。</translation>
         </message>
     </context>
     <context>
@@ -7198,10 +7270,6 @@
             <translation>オープン ドライバーに戻す</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>次回の再起動時にもう 1 手順あります</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>再起動して完了</translation>
         </message>
@@ -7314,20 +7382,16 @@
             <translation>NVIDIA が直接提供するドライバーです。下でバージョンを選んでください。このカードをサポートするものだけが表示されます。同じバージョン内の更新は Prism OS の更新と一緒に届きます。</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Prism OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Prism OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
-            <translation type="unfinished" />
+            <translation>NVIDIA 公式ビルドをこの PC にインストールできなかったため、代わりにこちらを用意しています。オープン ドライバーよりもゲームや 3D が高速です。Debian が提供するバージョン 550 です。NVIDIA 公式ビルドより不具合が多く、特に VSync で顕著です。VSync をオフにするとゲームでちらつきやティアリングが起こることがあり、Minecraft Java Edition のように Xwayland で動作するゲームは全画面表示でクラッシュすることがあります。ゲームの設定で VSync をオンにすると、ほとんど避けられます。</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
-            <translation type="unfinished" />
+            <translation>%1 代わりに試せる、Debian がビルドした NVIDIA ドライバーを下に表示しています。</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>画面が使えるように、Prism OS はオープン ドライバーで起動しました。上で別のバージョンを選ぶか、オープン ドライバーに戻してください。何が起きたかは /var/log/prismos/graphics-driver.log にあります。</translation>
         </message>
     </context>
     <context>
@@ -9055,7 +9119,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>%1 がプライベートに設定されました</translation>
+            <translation>%1 がホームに設定されました</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9260,6 +9324,22 @@
         <message>
             <source>Technical detail</source>
             <translation>技術的な詳細</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>リンクされたデバイス</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 が職場に設定されました</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>職場のネットワークで %1 がオンになりました</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>職場のネットワークで %1 がオフになりました</translation>
         </message>
     </context>
     <context>
@@ -11671,6 +11751,14 @@
             <source>For example 192.168.1.1</source>
             <translation>例: 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>接続するたびに新しいプライベート アドレスを使う</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>すべての Wi-Fi ネットワークが対象です。オンにすると、家庭用ルーターによってはアドレスが足りなくなります。</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11777,6 +11865,10 @@
         <message>
             <source>VPN, proxy, IP addresses and saved networks</source>
             <translation>VPN、プロキシ、IP アドレス、保存済みのネットワーク</translation>
+        </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>接続済み、インターネットなし</translation>
         </message>
     </context>
     <context>
@@ -11912,6 +12004,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>使いたいときに、スイッチでオンにしてください。</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>プライベート アドレスの設定は変更されませんでした</translation>
         </message>
     </context>
     <context>
@@ -15119,6 +15215,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>待機中のドキュメントはキャンセルされます。プリンターはいつでも再び追加できます。</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>%1 に保存</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>PDF の保存先</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>フォルダーを開く</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>フォルダーはまだありません</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>このプリンターで初めて印刷したときに作成されます。</translation>
         </message>
     </context>
     <context>
@@ -18372,6 +18488,241 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>ドライバーがインストールされました</translation>
+        </message>
+        <message>
+            <source>Prism OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>Prism OS がこの PC のハードウェア用のドライバーをインストールしました。使用を開始するには再起動してください。</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>再起動するとサウンドが使えるようになります</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Prism OS switched it to another one, which works after a restart.</source>
+            <translation>この PC のサウンド チップが通常のドライバーで起動しませんでした。Prism OS が別のドライバーに切り替えました。再起動後に使えるようになります。</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>再起動してグラフィックスを修正してください</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Prism OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>グラフィックス カードが正しく起動しなかったため、画面はプロセッサで描画されており、ビデオや Web サイトの動作が遅くなります。Prism OS がこの PC に合わない設定を変更しました。カードを使用するには再起動してください。</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>グラフィックス カードが動作していません</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Prism OS がこの PC のグラフィックス カードを起動できなかったため、画面はプロセッサで描画されています。ビデオ、ゲーム、一部の Web サイトの動作が本来より遅くなります。</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>NVIDIA のドライバーを入手</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>NVIDIA グラフィックスは基本ドライバーを使用しています。NVIDIA のドライバーのほうが高速で、より多くのアプリやゲームに対応しています。</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>NVIDIA 純正のドライバーに切り替える</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>この PC の Debian 版 NVIDIA ドライバーは引き続き動作しますが、NVIDIA 純正版のほうが新しく、特に VSync 使用時のゲームでの不具合が少なくなっています。都合のよいときに設定で切り替えてください。</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>Wi-Fi にはドライバーが必要です</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>この PC の Broadcom Wi-Fi には Broadcom のドライバーが必要です。ケーブルまたはスマートフォンのテザリングで接続してから、設定でセットアップしてください。</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Xbox Wireless Adapter にはドライバーが必要です</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>ドライバーをインストールするまで、コントローラーは Xbox Wireless Adapter に接続できません。設定でセットアップしてください。</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>カメラにはドライバーが必要です</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>この Mac の FaceTime HD カメラには、ドライバーと Apple のソフトウェアが必要です。設定でセットアップしてください。</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>設定</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>ごみ箱</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>古い復元ポイント</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>更新ファイル</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>アプリのキャッシュ</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>削除済みアプリの残りデータ</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>Windows モード内の未使用領域</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>ダウンロード内の大きなファイル</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>空き領域を自動的に確保しました</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Prism OS cleared %1: %2.</source>
+            <translation>ディスクの空き容量がほとんどなかったため、Prism OS が %1 を解放しました: %2。</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>設定を開く</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>NVIDIA のドライバーは削除されました</translation>
+        </message>
+        <message>
+            <source>Prism OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/prismos/graphics-driver.</source>
+            <translation>Prism OS は画面が引き続き表示されるようにオープン ドライバーに戻し、再起動しました。[設定] &gt; [グラフィックス ドライバー] で、NVIDIA のドライバーをもう一度試すか、別のバージョンを選択できます。そのときの PC の動作は /var/log/prismos/graphics-driver に保存されています。</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>NVIDIA のドライバーが起動しませんでした</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>Prism OS は画面が引き続き表示されるようにオープン ドライバーで起動しました。NVIDIA のドライバーは [設定] &gt; [グラフィックス ドライバー] でもう一度インストールできます。発生した内容は /var/log/prismos/graphics-driver.log に記録されています。</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>32 ビット アプリを使うにはもう一度再起動してください</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Prism OS has updated it now. Restart once more and they will work.</source>
+            <translation>Steam と 32 ビット アプリはオンに設定されていましたが、スタートアップ メニューが更新されていなかったため、無効のままでした。Prism OS が更新を完了しました。もう一度再起動すると使えるようになります。</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>32 ビット アプリをオンにできませんでした</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Prism OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/prismos/32bit.log.</source>
+            <translation>Steam と 32 ビット アプリはオンに設定されていますが、Prism OS がスタートアップ メニューを更新できなかったため、まだ無効のままです。再起動しても変わりません。問題の内容は /var/log/prismos/32bit.log に記録されています。</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>[メモリを節約] はオンです</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Prism OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>この PC のメモリは 4 GB 以下のため、Prism OS はしばらく使用されていないメモリを圧縮します。これは [設定] &gt; [電源] でオフにできます。</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>[メモリを節約] はオフです</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>この PC には、アプリを最速で開くのに十分なメモリがあります。[メモリを節約] は [設定] &gt; [電源] でいつでもオンにできます。</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>オンにする</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>このままにする</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>メモリの使用量を減らしますか?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Prism OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>[メモリを節約] は、しばらく使用されていないメモリを圧縮して、Prism OS のメモリ使用量を減らします。PC がアイドル状態になった後は、アプリが開くのが少し遅くなることがあります。これは [設定] &gt; [電源] でいつでも変更できます。</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>NVIDIA のドライバー</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>Wi-Fi のドライバー</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Xbox Wireless Adapter のドライバー</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>カメラのドライバー</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>再起動し、青い画面が表示されたらすぐに下方向キーを押してください (10 秒しか待ちません)。Continue boot ではなく Enroll MOK を選び、次に Continue、Yes の順に選択します。コード %1 を小文字で入力して Enter キーを押し (入力中は何も表示されません)、最後に Reboot を選択してください。画面の画像は設定にあります。</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>セキュア ブートがオンのため、%1を起動できません</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>この PC のファームウェアがドライバーのキーを信頼する要求を受け付けなかったため、承認用の青い画面は表示されません。対処方法は設定で確認できます。</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>青い画面が表示されませんでした</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>キーがまだ承認されておらず、この PC が確認を求めずに起動したため、%1はオフになっています。</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>ドライバーのキーが承認されませんでした</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>青い画面が時間切れになったか、閉じられたか、正しいコードが入力されなかったため、%1はオフになっています。青い画面は次の再起動時にもう一度表示されます。</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1にはあと 1 つ手順が必要です</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>セキュア ブートがオンのため、この PC はドライバーに署名したキーを信頼する必要があります。</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchingFilesPage</name>
         <message>
             <source>The index was not rebuilt.</source>
@@ -20138,6 +20489,18 @@
         <message>
             <source>Off. Games run at the processor's usual speed.</source>
             <translation>オフ。ゲームはプロセッサーの通常の速度で動きます。</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows モード</translation>
+        </message>
+        <message>
+            <source>Shut down Windows mode when a game starts</source>
+            <translation>ゲームの起動時に Windows モードをシャットダウンする</translation>
+        </message>
+        <message>
+            <source>Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.</source>
+            <translation>Windows アプリが開いていないときだけで、Windows が使っていたメモリをゲームが使えるようになります。Windows アプリが開いているときは、Windows モードは動作し続けます。</translation>
         </message>
     </context>
     <context>
@@ -22565,7 +22928,7 @@
         </message>
         <message>
             <source>Some updates were kept back</source>
-            <translation type="unfinished" />
+            <translation>一部の更新が保留されました</translation>
         </message>
     </context>
     <context>
@@ -22728,11 +23091,11 @@
         </message>
         <message>
             <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>これらをインストールすると、この PC にインストールされているソフトウェアが削除されます。更新によってインストールしたものが削除されることはないため、削除せずにインストールできるようになるまで待機します。</translation>
         </message>
         <message>
             <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>これらをインストールすると %1 が削除されます。更新によってインストールしたアプリが削除されることはないため、削除せずにインストールできるようになるまで待機します。</translation>
         </message>
     </context>
     <context>
@@ -22913,18 +23276,6 @@
         <message>
             <source>Get driver</source>
             <translation>ドライバーを入手</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>次回の再起動時にもう 1 手順あります</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>セキュア ブートがオンのため、Wi-Fi ドライバーに署名したキーを PC が信頼する必要があります。再起動すると、Prism OS の前に青い画面が表示されます。いずれかのキーを押して続行し、[Enroll MOK]、[Continue]、[Yes] を選び、このコードを入力して Enter キーを押してから、[Reboot] を選んでください。</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>入力しても画面には何も表示されません。青い画面を通り過ぎてしまった場合、キーが登録されるまで Wi-Fi はオフのままです。新しいコードを取得するには、ここからもう一度ドライバーを入手してください。</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -24280,6 +24631,22 @@
             <source>%1, activated</source>
             <translation>%1、アクティブ化済み</translation>
         </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>Windows アプリの枠線</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Prism OS</source>
+            <translation>すべての Windows アプリに色付きの枠線を付け、Prism OS の同じアプリと見分けられるようにします</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>グラフィックス アクセラレーションが必要ですが、この PC では使用されていません</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>枠線の色</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>
@@ -24383,18 +24750,6 @@
         <message>
             <source>Get driver</source>
             <translation>ドライバーを入手</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>次回の再起動時にもう 1 手順あります</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>セキュア ブートがオンのため、アダプターのドライバーに署名したキーを PC が信頼する必要があります。再起動すると、Prism OS の前に青い画面が表示されます。いずれかのキーを押して続行し、[Enroll MOK]、[Continue]、[Yes] を選び、このコードを入力して Enter キーを押してから、[Reboot] を選んでください。</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>入力しても画面には何も表示されません。青い画面を通り過ぎてしまった場合、キーが登録されるまでアダプターはオフのままです。新しいコードを取得するには、ドライバーを削除して、ここからもう一度入手してください。</translation>
         </message>
         <message>
             <source>Restart to finish</source>

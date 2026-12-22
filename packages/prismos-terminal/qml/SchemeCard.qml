@@ -141,7 +141,7 @@ T.AbstractButton {
 
         UI.Label {
             anchors.verticalCenter: parent.verticalCenter
-            visible: card.scheme.id === "Homebrew"
+            visible: card.scheme.id === "PrismOS"
             text: qsTr("Default")
             size: 12
             color: UI.Style.inkMuted

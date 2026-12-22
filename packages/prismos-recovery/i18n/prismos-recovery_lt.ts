@@ -513,4 +513,31 @@
             <translation>Atgal</translation>
         </message>
     </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Keep this version</source>
+            <translation>Palikti šią versiją</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>Paleisti iš naujo</translation>
+        </message>
+        <message>
+            <source>You're trying a restore point</source>
+            <translation>Bandote atkūrimo tašką</translation>
+        </message>
+        <message>
+            <source>This is your PC as it was at an earlier restore point. Nothing has changed yet. Keep this version, or restart to return to your PC as it was.</source>
+            <translation>Tai jūsų kompiuteris, koks jis buvo ankstesniame atkūrimo taške. Kol kas niekas nepakeista. Palikite šią versiją arba paleiskite iš naujo, kad kompiuteris vėl būtų toks, koks buvo.</translation>
+        </message>
+        <message>
+            <source>Prism OS could not go back</source>
+            <translation>Prism OS nepavyko grįžti atgal</translation>
+        </message>
+        <message>
+            <source>Nothing was changed. You can try again, or restart and hold Shift for start-up recovery, which can also go back.</source>
+            <translation>Niekas nepakeista. Galite bandyti dar kartą arba paleisti iš naujo laikydami nuspaustą Shift, kad atidarytumėte paleisties atkūrimą, kuriuo taip pat galima grįžti atgal.</translation>
+        </message>
+    </context>
 </TS>

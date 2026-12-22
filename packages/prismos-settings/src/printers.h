@@ -31,6 +31,9 @@
 // which only remembers it for this account, since sane-airscan finds it
 // without being told.
 //
+// A PDF printer (cups-pdf, if someone installs it) carries the folder its
+// files go to: folder, and folderText as a person would write it.
+//
 // Adding and removing are CUPS administration. Members of lpadmin (every
 // administrator Prism OS creates) are let in by CUPS itself over the local
 // socket; anyone else is asked for an administrator's password through
@@ -95,6 +98,10 @@ public:
     Q_INVOKABLE void cancelJobs(const QString &name);
     Q_INVOKABLE void cancelJob(const QString &name, int job);
     Q_INVOKABLE void pause(const QString &name);
+
+    // Opens a PDF printer's folder in Files; false when there is none yet
+    // (cups-pdf makes it with the first file).
+    Q_INVOKABLE bool openFolder(const QString &name) const;
 
     // Paper size, two-sided and colour for one printer: { media, sides,
     // color } each { value, choices: [{ value, text }] }, a choice missing

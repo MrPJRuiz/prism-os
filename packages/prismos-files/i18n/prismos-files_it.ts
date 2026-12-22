@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>Nessun disco in questa unità. Inseriscine uno e si aprirà qui.</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation>CD audio</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1050,10 +1054,6 @@
             <translation>Prism OS non trova “%1”. Controlla l'ortografia e riprova.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Non è un posto che Prism OS conosce. Digita una cartella o un file come ~/Documents, oppure un indirizzo web.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>creare un file</translation>
         </message>
@@ -1182,6 +1182,35 @@
         <message>
             <source>extract</source>
             <translation>estrarre</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Ripeti nuovo collegamento</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Annulla nuovo collegamento</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Non è un posto o un programma che Prism OS conosce. Digita una cartella o un file come ~/Documents, un indirizzo web o il nome di un'app.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Collegamento</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Collegamento</translation>
+        </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Ripeti nuovo file</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Annulla nuovo file</translation>
         </message>
     </context>
     <context>
@@ -1890,6 +1919,22 @@
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Apri gli elementi con un doppio clic (seleziona con un clic)</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Crea collegamento</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Sposta qui</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Copia qui</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Crea collegamenti qui</translation>
+        </message>
     </context>
     <context>
         <name>FolderLook</name>
@@ -2226,6 +2271,10 @@
         <message>
             <source>No disc</source>
             <translation>Nessun disco</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation>Aprilo per riprodurre o copiare i brani</translation>
         </message>
     </context>
     <context>
@@ -2725,7 +2774,7 @@
         </message>
         <message>
             <source>Looking for PCs nearby. They need Prism OS, and this network marked Home on both.</source>
-            <translation>Ricerca di PC nelle vicinanze. Serve Prism OS, con questa rete impostata come Privata su entrambi.</translation>
+            <translation>Ricerca di PC nelle vicinanze. Serve Prism OS, con questa rete impostata come Casa su entrambi.</translation>
         </message>
         <message>
             <source>Send</source>
@@ -3354,6 +3403,41 @@
         </message>
     </context>
     <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Box sicuro</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>Non è stato possibile aprire il box sicuro</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>Il box sicuro ha bisogno del display Wayland del desktop, che non è disponibile.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>Non è stato possibile configurare il filtro delle chiamate di sistema del box sicuro.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>Non è stato possibile configurare il box sicuro.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't make the sealed space for it.</source>
+            <translation>Prism OS non è riuscito a creare lo spazio isolato necessario.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1 si è chiusa subito</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>Potrebbe aver bisogno di qualcosa che il box sicuro non lascia passare, ad esempio Internet.</translation>
+        </message>
+    </context>
+    <context>
         <name>SafeBoxPlan</name>
         <message>
             <source>Only files can open in the safe box.</source>
@@ -3509,10 +3593,6 @@
             <translation>Crea un collegamento</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Un collegamento apre da qui un file, una cartella o una pagina web.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Posizione</translation>
         </message>
@@ -3535,6 +3615,30 @@
         <message>
             <source>Create</source>
             <translation>Crea</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Un collegamento apre da qui un file, una cartella, un'app o una pagina web.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Sfoglia…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>File</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Cartella</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Scegli un file</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Scegli una cartella</translation>
         </message>
     </context>
     <context>

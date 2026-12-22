@@ -420,6 +420,38 @@
             <source>Edit widgets</source>
             <translation>編輯小工具</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>建立捷徑</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>移動到這裡</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>複製到這裡</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>在這裡建立捷徑</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>取消</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>復原新增資料夾</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>復原新增檔案</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>復原新增捷徑</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>
@@ -623,16 +655,25 @@
             <translation>Prism OS 找不到「%1」。請檢查拼字後再試一次。</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>這不是 Prism OS 認得的位置。請輸入資料夾或檔案，例如 ~/Documents，或輸入網址。</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>建立檔案</translation>
         </message>
         <message>
             <source>That kind of document cannot be made any more. The app for it may have been removed.</source>
             <translation>已無法建立該種類的文件。對應的應用程式可能已被移除。</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>這不是 Prism OS 認得的位置或程式。請輸入資料夾或檔案，例如 ~/Documents，或輸入網址或應用程式的名稱。</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - 捷徑</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>捷徑</translation>
         </message>
     </context>
     <context>
@@ -762,10 +803,6 @@
             <translation>建立捷徑</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>捷徑可從這裡開啟檔案、資料夾或網頁。</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>位置</translation>
         </message>
@@ -788,6 +825,30 @@
         <message>
             <source>Cancel</source>
             <translation>取消</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>捷徑可從這裡開啟檔案、資料夾、應用程式或網頁。</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>瀏覽…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>檔案</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>資料夾</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>選擇檔案</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>選擇資料夾</translation>
         </message>
     </context>
     <context>

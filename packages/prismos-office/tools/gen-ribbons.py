@@ -2,7 +2,8 @@
 """Writes the Prism OS ribbons for Write, Tables and Slides.
 
     tools/gen-ribbons.py            regenerate lo/ui/{swriter,scalc,simpress}/notebookbar_prismos.ui
-                                    and lo/popupmenu/{swriter,scalc,simpress}/prismosfile.xml
+                                    and lo/popupmenu/{swriter,scalc,simpress}/*.xml
+                                    and lo/registry/prismos-menus.xcd
     tools/gen-ribbons.py --label-files [--lo-translations DIR] main.xcd writer.xcd calc.xcd impress.xcd
                                     regenerate the command label overrides in
                                     lo/extension/prismos-office/registry; DIR is
@@ -124,7 +125,7 @@ FILE_MENU = {
         ".uno:ExportToPDF", ".uno:ExportTo", ".uno:SendMailDocAsPDF", "-",
         ".uno:PrintPreview", ".uno:Print", "-",
         ".uno:SetDocumentProperties", ".uno:Signature", "-",
-        ".uno:OptionsTreeDialog", ".uno:HelpIndex", "-",
+        ".uno:OptionsTreeDialog", ".uno:HelpIndex", ".uno:About", "-",
         CLOSE,
     ],
     "scalc": [
@@ -133,7 +134,7 @@ FILE_MENU = {
         ".uno:ExportToPDF", ".uno:ExportTo", ".uno:SendMailDocAsPDF", "-",
         ".uno:PrintPreview", ".uno:Print", ".uno:PrinterSetup", "-",
         ".uno:SetDocumentProperties", ".uno:Signature", "-",
-        ".uno:OptionsTreeDialog", ".uno:HelpIndex", "-",
+        ".uno:OptionsTreeDialog", ".uno:HelpIndex", ".uno:About", "-",
         CLOSE,
     ],
     "simpress": [
@@ -142,18 +143,12 @@ FILE_MENU = {
         ".uno:ExportToPDF", ".uno:ExportTo", ".uno:SendMailDocAsPDF", "-",
         ".uno:Print", ".uno:PrinterSetup", "-",
         ".uno:SetDocumentProperties", ".uno:Signature", "-",
-        ".uno:OptionsTreeDialog", ".uno:HelpIndex", "-",
+        ".uno:OptionsTreeDialog", ".uno:HelpIndex", ".uno:About", "-",
         CLOSE,
     ],
 }
 
 SPEECH = ("Speech", "Speech", 2, [big(READ_ALOUD)])
-
-# Undo with its history drop-down, then Redo, at the far left of Home as in
-# Word and Excel. LibreOffice's own Undo control draws the history list.
-UNDO = ("Undo", "Undo", 1, [
-    rows([".uno:Undo|menu"], [".uno:Redo"]),
-])
 
 CLIPBOARD = ("Clipboard", "Clipboard", 1, [
     big(".uno:Paste|menu"),
@@ -162,7 +157,6 @@ CLIPBOARD = ("Clipboard", "Clipboard", 1, [
 
 WRITER = [
     ("Home", "Home", [
-        UNDO,
         CLIPBOARD,
         ("Font", "Font", 1, [
             rows([".uno:CharFontName|w=150", ".uno:FontHeight|w=54|gap", ".uno:Grow", ".uno:Shrink"],
@@ -206,7 +200,7 @@ WRITER = [
                  [".uno:PageNumberWizard|text"]),
         ]),
         ("TextObjects", "Text", 3, [
-            big(".uno:Text"),
+            big(".uno:DrawText"),
             rows([".uno:InsertFieldCtrl|menu|text"], [".uno:InsertSection|text"]),
         ]),
         ("Symbols", "Symbols", 3, [
@@ -300,7 +294,6 @@ WRITER = [
 
 CALC = [
     ("Home", "Home", [
-        UNDO,
         CLIPBOARD,
         ("Font", "Font", 1, [
             rows([".uno:CharFontName|w=128", ".uno:FontHeight|w=54|gap", ".uno:Grow", ".uno:Shrink"],
@@ -325,7 +318,7 @@ CALC = [
             big(".uno:InsertCell|menu", ".uno:DeleteCell|menu", ".uno:FormatCellDialog|menu"),
         ]),
         ("Editing", "Editing", 2, [
-            rows([".uno:AutoSum|menu|text"], [".uno:FillCellsMenu|menu|text"], [".uno:Delete|menu|text"]),
+            rows([".uno:AutoSum|text"], [".uno:FillCellsMenu|menu|text"], [".uno:Delete|menu|text"]),
             big(".uno:DataSort|menu", FIND + "|menu"),
         ]),
     ]),
@@ -377,7 +370,7 @@ CALC = [
     ("Data", "Data", [
         ("SortFilter", "Sort and filter", 1, [
             rows([".uno:SortAscending"], [".uno:SortDescending"]),
-            big(".uno:DataSort", ".uno:DataFilterAutoFilter"),
+            big(".uno:DataSort|noarrow", ".uno:DataFilterAutoFilter"),
             rows([".uno:DataFilterStandardFilter|text"], [".uno:DataFilterRemoveFilter|text"]),
         ]),
         ("Tools", "Data tools", 1, [
@@ -437,7 +430,7 @@ CALC = [
     ("Sheet", "Sheet", [
         ("Sheets", "Sheets", 1, [
             big(".uno:Insert", ".uno:Remove"),
-            rows([".uno:RenameTable|text"], [".uno:Move|text"], [".uno:SetTabBgColor|menu|text"]),
+            rows([".uno:RenameTable|text"], [".uno:Move|text"], [".uno:SetTabBgColor|text"]),
             rows([".uno:Hide|text"], [".uno:Show|text"], [".uno:InsertSheetFromFile|text"]),
         ]),
         ("Rows", "Rows and columns", 1, [
@@ -447,8 +440,8 @@ CALC = [
                  [".uno:DeleteColumns|text"]),
         ]),
         ("SheetCells", "Cells", 2, [
-            big(".uno:InsertCell", ".uno:DeleteCell"),
-            rows([".uno:FillDown|text"], [".uno:Delete|text"]),
+            big(".uno:InsertCell|noarrow", ".uno:DeleteCell"),
+            rows([".uno:FillDown|text"], [".uno:Delete|text|noarrow"]),
         ]),
     ]),
 ]
@@ -459,7 +452,6 @@ CALC = [
 # hold what Impress offers, grouped as Write's and Tables' are.
 IMPRESS = [
     ("Home", "Home", [
-        UNDO,
         CLIPBOARD,
         ("Slides", "Slides", 1, [
             big(".uno:InsertPage|menu"),
@@ -1214,6 +1206,67 @@ POPUPS = {
     },
 }
 
+# The menus of the ribbon buttons LibreOffice has no drop-down of its own
+# for: {command: (menu file, entries, split)}. A split button runs its command
+# and its arrow opens the menu; the others open it wherever they are pressed,
+# as their commands only name a menu in LibreOffice's menu bar and running
+# one crashes LibreOffice. "|menu" alone draws an arrow that does nothing, so
+# a "|menu" button needs either a LibreOffice drop-down or an entry here
+# (check_menus()). ribbon_menus() registers them in lo/registry/prismos-menus.xcd.
+RIBBON_MENUS = {
+    "swriter": {
+        ".uno:LanguageMenu": ("prismoslanguage", [
+            ".uno:SetLanguageSelectionMenu", ".uno:SetLanguageParagraphMenu",
+            ".uno:SetLanguageAllTextMenu", "-", ".uno:Hyphenate", ".uno:MoreDictionaries"], False),
+        ".uno:IndexesMenu": ("prismoscontents", [
+            ".uno:InsertMultiIndex", ".uno:InsertIndexesEntry", ".uno:InsertAuthoritiesEntry"], False),
+        ".uno:WrapMenu": ("prismoswrap", WRAP[1], False),
+    },
+    "scalc": {
+        ".uno:FillCellsMenu": ("prismosfill", [
+            ".uno:FillDown", ".uno:FillRight", ".uno:FillUp", ".uno:FillLeft", "-",
+            ".uno:FillTable", ".uno:FillSeries"], False),
+        ".uno:ToggleMergeCells": ("prismosmerge", [
+            ".uno:ToggleMergeCells", ".uno:MergeCells", ".uno:SplitCell"], True),
+        ".uno:InsertCell": ("prismosinsertcells", [
+            ".uno:InsertCell", "-", ".uno:InsertRowsBefore", ".uno:InsertRowsAfter", "-",
+            ".uno:InsertColumnsBefore", ".uno:InsertColumnsAfter", "-", ".uno:Insert"], True),
+        ".uno:DeleteCell": ("prismosdeletecells", [
+            ".uno:DeleteCell", "-", ".uno:DeleteRows", ".uno:DeleteColumns", "-", ".uno:Remove"], True),
+        ".uno:FormatCellDialog": ("prismosformatcells", [
+            ".uno:FormatCellDialog", "-", ".uno:RowHeight", ".uno:SetOptimalRowHeight", "-",
+            ".uno:ColumnWidth", ".uno:SetOptimalColumnWidth"], True),
+        ".uno:Delete": ("prismosclear", [
+            ".uno:Delete", ".uno:ClearContents", ".uno:ResetAttributes"], True),
+        ".uno:DataSort": ("prismossort", [
+            ".uno:SortAscending", ".uno:SortDescending", "-", ".uno:DataSort"], True),
+        FIND: ("prismosfind", [FIND, ".uno:SearchDialog"], True),
+    },
+    "simpress": {
+        ".uno:LanguageMenu": ("prismoslanguage", [
+            ".uno:SetLanguageAllTextMenu", "-", ".uno:Hyphenation", ".uno:MoreDictionaries"], False),
+    },
+}
+
+# The drop-downs LibreOffice draws itself.
+OWN_MENUS = {
+    ".uno:AnchorMenu", ".uno:ArrowShapes", ".uno:AttributePageSize", ".uno:BackgroundColor",
+    ".uno:BasicShapes", ".uno:CharBackColor", ".uno:CharmapControl", ".uno:Color",
+    ".uno:ConditionalFormatMenu", ".uno:ConnectorToolbox", ".uno:DefaultBullet",
+    ".uno:DefaultNumbering", ".uno:FillColor", ".uno:FrameLineColor", ".uno:FreezePanes",
+    ".uno:GraphicFilterToolbox", ".uno:InsertFieldCtrl", ".uno:InsertPage", ".uno:InsertTable",
+    ".uno:LineSpacing", ".uno:LineStyle", ".uno:LineToolbox", ".uno:NumberFormatCurrency",
+    ".uno:ObjectAlign", ".uno:OptimizeTable", ".uno:Orientation", ".uno:PageColumnType",
+    ".uno:PageMargin", ".uno:Paste", ".uno:SetBorderStyle", ".uno:SetOutline",
+    ".uno:TableCellBackgroundColor", ".uno:Underline", ".uno:XLineColor",
+}
+
+MODULES = {
+    "swriter": "com.sun.star.text.TextDocument",
+    "scalc": "com.sun.star.sheet.SpreadsheetDocument",
+    "simpress": "com.sun.star.presentation.PresentationDocument",
+}
+
 # What the right-click menus call their entries: the words Word and Excel
 # use, in sentence case like the File menu. A menu reads these before a
 # command's ribbon label.
@@ -1848,6 +1901,51 @@ def popup_menu(entries):
     return "\n".join(out) + "\n"
 
 
+def check_menus():
+    for module, tabs in (("swriter", WRITER), ("scalc", CALC), ("simpress", IMPRESS)):
+        for tab in tabs:
+            for _, _, _, cols in tab[2]:
+                for kind, body in cols:
+                    for it in (body if kind != "rows" else [i for r in body for i in r]):
+                        cmd, *flags = it.split("|")
+                        if "menu" in flags and cmd not in OWN_MENUS and cmd not in RIBBON_MENUS[module]:
+                            sys.exit("%s: %s has a drop-down arrow but no menu" % (module, cmd))
+
+
+def ribbon_menus():
+    """lo/registry/prismos-menus.xcd: gives each RIBBON_MENUS button
+    LibreOffice's drop-down control, and names the menu it opens."""
+    popups, bars = [], []
+
+    def node(name, props):
+        return (['        <node oor:name="%s" oor:op="replace">' % name]
+                + ['          <prop oor:name="%s"><value>%s</value></prop>' % (k, escape(v)) for k, v in props]
+                + ["        </node>"])
+    for module, menus in RIBBON_MENUS.items():
+        for cmd, (menu, _, split) in menus.items():
+            name = "PrismOS_%s_%s" % (module, menu)
+            # A split button's menu goes by a name of its own, which is what
+            # tells the control to keep the button's own command.
+            opens = ".uno:%s" % name if split else cmd
+            popups += node(name, [("Command", opens), ("Module", MODULES[module]),
+                                  ("Controller", "com.sun.star.comp.framework.ResourceMenuController"),
+                                  ("Value", menu)])
+            bars += node(name, [("Command", cmd), ("Module", MODULES[module]),
+                                ("Controller", "com.sun.star.comp.framework.GenericPopupToolbarController")]
+                         + ([("Value", opens)] if split else []))
+    return "\n".join(
+        ['<?xml version="1.0" encoding="UTF-8"?>',
+         "<!-- Generated by packages/prismos-office/tools/gen-ribbons.py (RIBBON_MENUS); edit that, not this. -->",
+         '<oor:data xmlns:xs="http://www.w3.org/2001/XMLSchema" '
+         'xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" '
+         'xmlns:oor="http://openoffice.org/2001/registry">',
+         '  <dependency file="main"/>',
+         '  <oor:component-data oor:package="org.openoffice.Office.UI" oor:name="Controller">',
+         '    <node oor:name="Registered">',
+         '      <node oor:name="PopupMenu">'] + popups + ["      </node>", '      <node oor:name="ToolBar">']
+        + bars + ["      </node>", "    </node>", "  </oor:component-data>", "</oor:data>"]) + "\n"
+
+
 def file_menu(module):
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            "<!-- Generated by packages/prismos-office/tools/gen-ribbons.py; edit that, not this. -->",
@@ -1883,16 +1981,22 @@ def main():
                         % (name, body))
             print(path)
         return
+    check_menus()
     ui_texts = []
     for module, tabs in (("swriter", WRITER), ("scalc", CALC), ("simpress", IMPRESS)):
         ui_texts.append(Writer(module).build(tabs))
     with open(os.path.join(HERE, "..", "lo", "ribbon-strings.h"), "w", encoding="utf-8", newline="\n") as f:
         f.write(strings_for_lupdate(ui_texts))
+    with open(os.path.join(HERE, "..", "lo", "registry", "prismos-menus.xcd"), "w",
+              encoding="utf-8", newline="\n") as f:
+        f.write(ribbon_menus())
     for module, tabs in (("swriter", WRITER), ("scalc", CALC), ("simpress", IMPRESS)):
         files = [(os.path.join(UI, module, "notebookbar_prismos.ui"), Writer(module).build(tabs)),
                  (os.path.join(POPUPMENU, module, FILE_MENU_NAME + ".xml"), file_menu(module))]
         files += [(os.path.join(POPUPMENU, module, name + ".xml"), popup_menu(entries))
                   for name, entries in sorted(POPUPS[module].items())]
+        files += [(os.path.join(POPUPMENU, module, name + ".xml"), popup_menu(entries))
+                  for name, entries, _ in RIBBON_MENUS[module].values()]
         for path, text in files:
             os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path, "w", encoding="utf-8", newline="\n") as f:

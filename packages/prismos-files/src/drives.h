@@ -34,7 +34,8 @@ struct Drive {
     // "cloud" for a cloud drive (udi "cloud:<remote>"), "phone" for a phone
     // or tablet plugged in by USB, which opens at url through KIO's mtp:/ or
     // afc:/, "optical" for a DVD, CD or Blu-ray drive with no readable disc
-    // in it. Empty for everything else.
+    // in it, "audiocd" for a drive with a music CD in it, which opens at url
+    // through kio-audiocd. Empty for everything else.
     QString kind;
 
     // Where opening the drive goes; empty while it is not mounted.
@@ -106,6 +107,8 @@ Q_SIGNALS:
     void changed();
     void mounted(const QString &udi, const QString &path);
     void failed(const QString &message);
+    // The same with what the system reported, kept for "Details".
+    void failedInDetail(const QString &message, const QString &detail);
     // Opening a blank drive: Files offers to format it, as Windows does.
     void needsFormat(const QString &udi, const QString &name);
     // How connecting a share went: "connected" (folder is where it is),
@@ -127,7 +130,7 @@ private:
     void saveNetworkDrives(const QList<QUrl> &urls);
     // Takes a drive off the list, once it is disconnected.
     void forgetNetworkDrive(const QUrl &url);
-    void shareDone(const QUrl &url, int code, const QString &folder, bool typed);
+    void shareDone(const QUrl &url, int code, const QString &folder, bool typed, const QString &detail = QString());
     void adoptShares();
 
     mutable QList<Drive> m_cache;

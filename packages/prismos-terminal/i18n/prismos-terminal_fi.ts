@@ -95,6 +95,46 @@
             <source>Blurs the desktop behind the text so it stays easy to read.</source>
             <translation>Sumentaa tekstin takana olevan työpöydän, jotta se pysyy helposti luettavana.</translation>
         </message>
+        <message>
+            <source>Colours</source>
+            <translation>Värit</translation>
+        </message>
+        <message>
+            <source>Change any of these in the scheme you chose. Choosing another scheme brings its own colours.</source>
+            <translation>Muuta mitä tahansa näistä valitsemassasi teemassa. Toisen teeman valinta tuo sen omat värit.</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>Tekstin väri</translation>
+        </message>
+        <message>
+            <source>What you type, and most of what programs print.</source>
+            <translation>Kirjoittamasi teksti ja suurin osa ohjelmien tulosteesta.</translation>
+        </message>
+        <message>
+            <source>Background colour</source>
+            <translation>Taustaväri</translation>
+        </message>
+        <message>
+            <source>Prompt colour</source>
+            <translation>Kehotteen väri</translation>
+        </message>
+        <message>
+            <source>Your name and this PC's before each command. Anything else that programs print in green changes with it.</source>
+            <translation>Nimesi ja tämän tietokoneen nimi ennen jokaista komentoa. Myös kaikki muu, minkä ohjelmat tulostavat vihreällä, muuttuu.</translation>
+        </message>
+        <message>
+            <source>Reset to defaults</source>
+            <translation>Palauta oletukset</translation>
+        </message>
+        <message>
+            <source>Puts every setting on this page back to how it came.</source>
+            <translation>Palauttaa kaikki tämän sivun asetukset alkuperäisiksi.</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>Palauta</translation>
+        </message>
     </context>
     <context>
         <name>Chrome</name>
@@ -239,6 +279,13 @@
         <message>
             <source>Print selection</source>
             <translation>Tulosta valinta</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourRow</name>
+        <message>
+            <source>Use the scheme's colour</source>
+            <translation>Käytä teeman väriä</translation>
         </message>
     </context>
     <context>

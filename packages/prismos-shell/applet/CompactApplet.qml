@@ -364,6 +364,50 @@ PlasmaCore.ToolTipArea {
         backgroundHints: (Plasmoid.containmentDisplayHints & PlasmaCore.Types.ContainmentPrefersOpaqueBackground) ? PlasmaCore.AppletPopup.SolidBackground : PlasmaCore.AppletPopup.StandardBackground
         appletInterface: root.plasmoidItem
 
+        // Prism OS: while a pop-up opens, KWin can answer with the size it had
+        // a moment before (telling it that it has the keyboard carries one),
+        // and Qt takes that over a size set in between. Contents that grew
+        // just as it opened, such as the music in quick settings, were then
+        // left without room for their last rows, on every later open too,
+        // as Plasma keeps the size and nothing asked again (#429). So a
+        // window outside the smallest and largest size its contents allow is
+        // put back within them. A few tries only, so it never argues on.
+        property int sizeTries: 0
+        function holdSize() {
+            const h = Math.min(Math.max(height, minimumHeight), maximumHeight);
+            const w = Math.min(Math.max(width, minimumWidth), maximumWidth);
+            if (h === height && w === width) {
+                return;
+            }
+            if (visible && sizeTries < 10) {
+                holdSizeLater.start();
+            }
+        }
+        function newSizeWanted() {
+            sizeTries = 0;
+            holdSize();
+        }
+        onHeightChanged: holdSize()
+        onWidthChanged: holdSize()
+        onMinimumHeightChanged: newSizeWanted()
+        onMaximumHeightChanged: newSizeWanted()
+        onMinimumWidthChanged: newSizeWanted()
+        onMaximumWidthChanged: newSizeWanted()
+
+        // After the window has finished taking the size it was sent.
+        property Timer holdSizeLater: Timer {
+            interval: 20
+            onTriggered: {
+                const h = Math.min(Math.max(dialog.height, dialog.minimumHeight), dialog.maximumHeight);
+                const w = Math.min(Math.max(dialog.width, dialog.minimumWidth), dialog.maximumWidth);
+                if (h !== dialog.height || w !== dialog.width) {
+                    dialog.sizeTries += 1;
+                    dialog.height = h;
+                    dialog.width = w;
+                }
+            }
+        }
+
         property var oldStatus: PlasmaCore.Types.UnknownStatus
 
         // Set while the unseen first draw is on screen, so its showing and
@@ -382,6 +426,9 @@ PlasmaCore.ToolTipArea {
             if (!visible && warmShown) {
                 warmShown = false;
                 return;
+            }
+            if (visible) {
+                newSizeWanted();
             }
             if (!visible) {
                 expandedSync.restart();

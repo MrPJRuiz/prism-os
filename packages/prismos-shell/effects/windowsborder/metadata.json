@@ -1,0 +1,10 @@
+{
+    "KPlugin": {
+        "Category": "Appearance",
+        "Description": "Draws a coloured border round the windows of Windows mode",
+        "EnabledByDefault": false,
+        "License": "GPL",
+        "Name": "Border round Windows apps"
+    },
+    "X-KWin-Internal": true
+}

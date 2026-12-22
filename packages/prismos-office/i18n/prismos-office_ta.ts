@@ -237,6 +237,14 @@
             <source>Each one opens as a new presentation with example slides in it. Type over them; new slides you add follow the same design.</source>
             <translation>ஒவ்வொன்றும் எடுத்துக்காட்டு ஸ்லைடுகளுடன் புதிய விளக்கக்காட்சியாகத் திறக்கும். அவற்றின் மேல் தட்டச்சு செய்யவும்; நீங்கள் சேர்க்கும் புதிய ஸ்லைடுகளும் அதே வடிவமைப்பைப் பின்பற்றும்.</translation>
         </message>
+        <message>
+            <source>The menus in your language haven't downloaded yet. Prism OS tries again when this PC is online.</source>
+            <translation>உங்கள் மொழியிலான மெனுக்கள் இன்னும் பதிவிறக்கப்படவில்லை. இந்த PC ஆன்லைனில் இருக்கும்போது Prism OS மீண்டும் முயலும்.</translation>
+        </message>
+        <message>
+            <source>Downloading the menus in your language. They show the next time you open a document.</source>
+            <translation>உங்கள் மொழியிலான மெனுக்கள் பதிவிறக்கப்படுகின்றன. அடுத்த முறை ஆவணத்தைத் திறக்கும்போது அவை தோன்றும்.</translation>
+        </message>
     </context>
     <context>
         <name>Office</name>
@@ -865,10 +873,6 @@
         <message>
             <source>Opens and saves Word files</source>
             <translation>Word கோப்புகளைத் திறந்து சேமிக்கும்</translation>
-        </message>
-        <message>
-            <source>Built on LibreOffice</source>
-            <translation>LibreOffice இன் மேல் கட்டப்பட்டது</translation>
         </message>
     </context>
 </TS>

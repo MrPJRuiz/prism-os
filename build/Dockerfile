@@ -4,6 +4,7 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         apt-utils \
         build-essential \
+        tcl8.6 unzip openssl curl zlib1g-dev \
         cmake \
         extra-cmake-modules \
         qt6-base-dev \

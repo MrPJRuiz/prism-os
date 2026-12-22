@@ -595,6 +595,18 @@
             <source>Shaking the mouse makes the pointer bigger for a moment</source>
             <translation>Pinalalaki sandali ang pointer kapag inalog ang mouse</translation>
         </message>
+        <message>
+            <source>Installed pointers</source>
+            <translation>Mga naka-install na pointer</translation>
+        </message>
+        <message>
+            <source>Other pointer sets on this PC</source>
+            <translation>Iba pang set ng pointer sa PC na ito</translation>
+        </message>
+        <message>
+            <source>Choose a pointer set</source>
+            <translation>Pumili ng set ng pointer</translation>
+        </message>
     </context>
     <context>
         <name>AccountsPage</name>
@@ -3117,6 +3129,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>Mga Larawan (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>Light mode</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>Dark mode</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>Gumamit ng ibang wallpaper sa dark mode</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>Naghihintay habang awtomatikong nagbabago ang wallpaper mo</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>Nagbabago ang wallpaper mo kapag lumipat ang tema mula maliwanag patungong madilim at pabalik</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Naka-on</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Naka-off</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -3467,57 +3507,6 @@
         <message>
             <source>That is not a date and time Prism OS can set.</source>
             <translation>Hindi iyon petsa at oras na maitatakda ng Prism OS.</translation>
-        </message>
-    </context>
-    <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>Gamitin ang kulay na ito</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>Pumili ng kulay</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Kanselahin</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>Shade</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>Hue</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>Hex code</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>Pula</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>Berde</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>Asul</translation>
         </message>
     </context>
     <context>
@@ -4523,6 +4512,22 @@
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
             <translation>Gamitin ang switch ng Thunderbolt at USB4 sa Bluetooth at mga device &gt; Thunderbolt.</translation>
         </message>
+        <message>
+            <source>Not used on this Mac</source>
+            <translation>Hindi ginagamit sa Mac na ito</translation>
+        </message>
+        <message>
+            <source>This Mac's screens are all connected to its other graphics card, so the Intel graphics has nothing to do and Linux leaves it off.</source>
+            <translation>Lahat ng screen ng Mac na ito ay nakakonekta sa isa pa nitong graphics card, kaya walang gagawin ang Intel graphics at hinahayaan itong naka-off ng Linux.</translation>
+        </message>
+        <message>
+            <source>Off in safe graphics</source>
+            <translation>Naka-off sa safe graphics</translation>
+        </message>
+        <message>
+            <source>Prism OS was started with safe graphics, which leaves graphics drivers off and draws the screen with a basic stand-in. Restart and start Prism OS normally to use this card's driver.</source>
+            <translation>Sinimulan ang Prism OS gamit ang safe graphics, na nag-iiwang naka-off ang mga graphics driver at gumuguhit ng screen gamit ang isang simpleng pamalit. Mag-restart at simulan nang normal ang Prism OS para magamit ang driver ng card na ito.</translation>
+        </message>
     </context>
     <context>
         <name>DevicesPage</name>
@@ -4910,6 +4915,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>Hindi naaprubahan ang key.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>Hindi nahiling sa firmware na pagkatiwalaan ang key. Subukan ulit pagkatapos mag-restart.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>Hindi lumabas ang asul na screen noong huling pag-restart, kaya naka-off pa rin ang driver. Mag-restart ulit at bantayan ang screen mula sa simula.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>Noong huling pag-restart, naubusan ng oras ang asul na screen, isinara ito o hindi nito nakuha ang tamang code, kaya naka-off pa rin ang driver. Lalabas ulit ito sa susunod na pag-restart.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>May isa pang hakbang sa susunod na restart</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Prism OS starts.</source>
+            <translation>Naka-on ang Secure Boot, kaya kailangang pagkatiwalaan ng PC na ito ang key na pumirma sa driver. Isang beses mo lang itong aaprubahan, sa isang asul na screen bago magsimula ang Prism OS.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>Ano ang gagawin sa asul na screen</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>Kapag lumabas ang asul na screen, %1. Maghihintay ito ng 10 segundo, pagkatapos ay magpapatuloy nang wala ka.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>pindutin ang anumang key</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>Piliin ang %1, pagkatapos ang %2, pagkatapos ang %3.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>I-type ang iyong code, %1, at pindutin ang Enter. Walang lumalabas habang nagta-type ka.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Prism OS then starts as usual.</source>
+            <translation>Piliin ang %1. Pagkatapos, magsisimula ang Prism OS gaya ng dati.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>Gamitin ang mga arrow key at Enter. Hindi gumagana roon ang mouse. Kunan muna ng litrato ang page na ito.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>Huwag pindutin ang Enter habang naka-highlight ang %1, dahil nilalaktawan nito ang hakbang na ito. I-type ang code nang walang espasyo, sa maliliit na titik, nang naka-off ang Caps Lock.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>Kung patuloy itong pumapalya, puwedeng hindi mo na gamitin ang driver, o i-off ang Secure Boot sa mga setting ng firmware ng PC mo. Gagana na ang driver nang walang key, pero hindi na susuriin ng PC mo ang software na pinagsisimulan nito.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5020,18 +5088,6 @@
         <message>
             <source>Try again</source>
             <translation>Subukan ulit</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Isa pang hakbang sa susunod na pag-restart</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Naka-on ang Secure Boot, kaya kailangang pagkatiwalaan ng iyong Mac ang key na lumagda sa driver ng camera. Pag-restart nito, may lalabas na asul na screen bago ang Prism OS. Pumindot ng key para magpatuloy, pagkatapos piliin ang Enroll MOK, Continue at Yes, i-type ang code na ito at pindutin ang Enter, pagkatapos piliin ang Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Walang lalabas sa screen habang tina-type mo ito. Kung lumampas ang asul na screen, mananatiling naka-off ang camera hanggang ma-enroll ang key. Alisin ang driver at kunin ulit ito mula rito para sa bagong code.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -5320,6 +5376,14 @@
         <message>
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>Mag-swipe nang ilang beses pa, bahagyang pakaliwa o pakanan sa gitna bawat beses, para gumana ito kahit paano ka mag-swipe.</translation>
+        </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>Kailangan ng reader na ito ng bagong pairing key</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>Kapag nag-set up ng daliri, may isinusulat na bagong pairing key sa iyong fingerprint reader. Kung ginagamit mo rin ang Windows Hello sa PC na ito, maaaring hingin nito ang iyong PIN nang isang beses.</translation>
         </message>
     </context>
     <context>
@@ -5638,10 +5702,6 @@
             <translation>Naka-off habang nasa pampublikong network ka</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Naka-off hanggang piliin mo ang Home para sa network na ito</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>ang iyong router</translation>
         </message>
@@ -5778,28 +5838,12 @@
             <translation>Hindi nakakonekta</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Piliin ang Home o Public para sa bawat network kapag sumali ka rito.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Pampublikong network. Naka-off ang lahat sa ibaba hanggang umalis ka.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>Network ba ito na pinagkakatiwalaan mo? Piliin ang Home para papasukin ang ino-on mo sa ibaba, o Public para harangan ang lahat.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Network na pinagkakatiwalaan mo. Sa pampublikong network, naka-off ang lahat sa ibaba hanggang umalis ka.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Pribado</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Public</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5880,6 +5924,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Tingnan ang na-block</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Naka-off hanggang piliin mo ang Home o Trabaho para sa network na ito</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Piliin ang Home, Trabaho o Public para sa bawat network kapag sumali ka rito.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Wala pang pumipili, kaya itinuturing itong public.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Wala pang pumipili. Network discovery lang ang gumagana hanggang doon.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Isang network sa trabaho. Para lang sa mga network sa trabaho ang mga switch sa ibaba, at may sarili ang mga nasa bahay.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Mga naka-link na device</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Hayaang maabot ng mga naka-link mong telepono at PC ang isang ito sa mga network sa trabaho.</translation>
         </message>
     </context>
     <context>
@@ -7202,10 +7274,6 @@
             <translation>Bumalik sa open driver</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>May isa pang hakbang sa susunod na restart</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>I-restart para matapos</translation>
         </message>
@@ -7318,20 +7386,16 @@
             <translation>Mga driver ng NVIDIA, diretso mula sa NVIDIA. Piliin ang bersyon sa ibaba: mga sumusuporta lang sa card na ito ang nakalista. Kasama ng mga update ng Prism OS ang mga update sa loob nito.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Prism OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Prism OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
-            <translation type="unfinished" />
+            <translation>Hindi ma-install sa PC na ito ang sariling build ng NVIDIA, kaya ito ang narito sa halip. Mas mabilis sa mga laro at 3D kaysa sa open driver. Bersyon 550 gaya ng ibinibigay ng Debian. Mas marami itong bug kaysa sa sariling build ng NVIDIA, lalo na sa VSync: kapag naka-off ang VSync, puwedeng mag-flicker at mag-tear ang mga laro, at puwedeng mag-crash sa full screen ang mga larong tumatakbo sa Xwayland, tulad ng Minecraft Java Edition. Naiiwasan ang karamihan nito kapag in-on ang VSync sa mga setting ng laro.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
-            <translation type="unfinished" />
+            <translation>%1 Nasa ibaba ang build ng Debian ng driver ng NVIDIA para subukan sa halip.</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>Nagsimula ang Prism OS gamit ang open driver para patuloy na gumana ang screen. Pumili ng ibang bersyon sa itaas, o bumalik sa open driver. Nasa /var/log/prismos/graphics-driver.log ang nangyari.</translation>
         </message>
     </context>
     <context>
@@ -9268,6 +9332,22 @@
         <message>
             <source>Technical detail</source>
             <translation>Teknikal na detalye</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Mga naka-link na device</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>Itinakda sa Trabaho ang %1</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>Na-on ang %1 para sa mga network sa trabaho</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>Na-off ang %1 para sa mga network sa trabaho</translation>
         </message>
     </context>
     <context>
@@ -11679,6 +11759,14 @@
             <source>For example 192.168.1.1</source>
             <translation>Halimbawa 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>Gumamit ng bagong pribadong address tuwing kumokonekta ako</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>Para sa bawat Wi-Fi network. Nauubusan ng address ang ilang router sa bahay kapag naka-on ito.</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11785,6 +11873,10 @@
         <message>
             <source>VPN, proxy, IP addresses and saved networks</source>
             <translation>VPN, proxy, mga IP address at mga naka-save na network</translation>
+        </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Nakakonekta, walang internet</translation>
         </message>
     </context>
     <context>
@@ -11920,6 +12012,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>I-on ito gamit ang switch nito kapag gusto mo itong gamitin.</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>Hindi binago ang pagpili ng pribadong address</translation>
         </message>
     </context>
     <context>
@@ -15133,6 +15229,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>Kakanselahin ang mga dokumentong naghihintay dito. Maaari mong idagdag muli ang printer anumang oras.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>Nagse-save sa %1</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>Kung saan nase-save ang mga PDF mo</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>Buksan ang folder</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>Wala pa ang folder</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>Ginagawa ito sa unang beses na mag-print ka sa printer na ito.</translation>
         </message>
     </context>
     <context>
@@ -18387,6 +18503,241 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>Na-install ang mga driver</translation>
+        </message>
+        <message>
+            <source>Prism OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>Nag-install ang Prism OS ng mga driver para sa hardware ng PC na ito. Mag-restart para simulang gamitin ang mga ito.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>Mag-restart para magkaroon ng tunog</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Prism OS switched it to another one, which works after a restart.</source>
+            <translation>Hindi nagsimula ang sound chip ng PC na ito gamit ang karaniwan nitong driver. Inilipat ito ng Prism OS sa iba, na gagana pagkatapos mag-restart.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>Mag-restart para ayusin ang graphics mo</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Prism OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>Hindi nagsimula nang maayos ang graphics card mo, kaya ang processor ang gumuguhit ng screen at magiging mabagal ang mga video at website. Binago ng Prism OS ang isang setting na hindi nababagay sa PC na ito. Mag-restart para magamit ang card.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>Hindi gumagana ang graphics card mo</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Hindi masimulan ng Prism OS ang graphics card ng PC na ito, kaya ang processor ang gumuguhit ng screen. Magiging mas mabagal kaysa dapat ang mga video, laro, at ilang website.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>Kunin ang driver ng NVIDIA</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>Ginagamit ng NVIDIA graphics mo ang basic na driver. Mas mabilis ang driver ng NVIDIA at gumagana ito sa mas maraming app at laro.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>Lumipat sa sariling driver ng NVIDIA</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>Patuloy na gumagana ang NVIDIA driver ng Debian sa PC na ito, pero mas bago at mas kaunti ang bug sa mga laro ng sariling build ng NVIDIA, lalo na kapag may VSync. Lumipat sa Mga Setting kung kailan mo gusto.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>Kailangan ng Wi-Fi ng driver</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>Kailangan ng Broadcom Wi-Fi ng PC na ito ang driver ng Broadcom. Kumonekta gamit ang cable o phone tethering, pagkatapos ay i-set up ito sa Mga Setting.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Kailangan ng Xbox Wireless Adapter ng driver</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>Hindi makakakonekta ang mga controller sa Xbox Wireless Adapter mo hangga't hindi naka-install ang driver nito. I-set up ito sa Mga Setting.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>Kailangan ng camera mo ng driver</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>Kailangan ng FaceTime HD camera ng Mac na ito ng driver at ng software ng Apple para dito. I-set up ito sa Mga Setting.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>I-set up</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>Recycle Bin</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>mga lumang restore point</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>mga update file</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>mga cache ng app</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>mga natira mula sa inalis na app</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>hindi nagamit na espasyo sa loob ng Windows mode</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>malalaking file sa Mga Download</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>Awtomatikong napalaya ang espasyo</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Prism OS cleared %1: %2.</source>
+            <translation>Halos puno na ang disk, kaya nag-clear ang Prism OS ng %1: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>Buksan ang Mga Setting</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>Inalis ang driver ng NVIDIA</translation>
+        </message>
+        <message>
+            <source>Prism OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/prismos/graphics-driver.</source>
+            <translation>Ibinalik ng Prism OS ang open driver para patuloy na gumana ang screen, pagkatapos ay nag-restart. Puwede mong subukan ulit ang driver ng NVIDIA o pumili ng ibang bersyon sa Mga Setting &gt; Graphics driver. Naka-save sa /var/log/prismos/graphics-driver kung ano ang ginagawa ng PC noon.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>Hindi nagsimula ang driver ng NVIDIA</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>Nagsimula ang Prism OS gamit ang open driver para patuloy na gumana ang screen. Puwede mong i-install ulit ang driver ng NVIDIA sa Mga Setting &gt; Graphics driver. Ang nangyari ay nasa /var/log/prismos/graphics-driver.log.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>Mag-restart nang isa pang beses para sa mga 32-bit na app</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Prism OS has updated it now. Restart once more and they will work.</source>
+            <translation>In-on ang Steam at mga 32-bit na app, pero hindi kailanman na-update ang startup menu, kaya nanatiling hindi gumagana ang mga ito. Na-update na ito ngayon ng Prism OS. Mag-restart nang isa pang beses at gagana na ang mga ito.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>Hindi ma-on ang mga 32-bit na app</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Prism OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/prismos/32bit.log.</source>
+            <translation>Naka-on ang Steam at mga 32-bit na app, pero hindi na-update ng Prism OS ang startup menu, kaya hindi pa rin gumagana ang mga ito at hindi ito mababago ng pag-restart. Nasa /var/log/prismos/32bit.log ang naging problema.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>Naka-on ang Tipirin ang memory</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Prism OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>May 4 GB o mas mababang memory ang PC na ito, kaya kino-compress ng Prism OS ang memory na matagal-tagal nang hindi nagagamit. Puwede mo itong i-off sa Mga Setting &gt; Power.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>Naka-off ang Tipirin ang memory</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>May sapat na memory ang PC na ito para mabuksan ang mga app nang pinakamabilis. Puwede mong i-on ang Tipirin ang memory sa Mga Setting &gt; Power anumang oras.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>I-on</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>Panatilihin kung ano ito</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>Gumamit ng mas kaunting memory?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Prism OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>Kino-compress ng Tipirin ang memory ang memory na matagal-tagal nang hindi nagagamit, para mas kaunti ang gamitin ng Prism OS. Puwedeng bahagyang bumagal ang pagbukas ng mga app pagkatapos maging idle ng PC. Mababago mo ito anumang oras sa Mga Setting &gt; Power.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>Ang driver ng NVIDIA</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>Ang driver ng Wi-Fi</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Ang driver ng Xbox Wireless Adapter</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>Ang driver ng camera</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>Mag-restart, at sa sandaling may lumabas na asul na screen, pindutin ang down arrow key (10 segundo lang itong maghihintay). Piliin ang Enroll MOK, hindi ang Continue boot, pagkatapos ay Continue, pagkatapos ay Yes. I-type ang code na %1 sa maliliit na titik at pindutin ang Enter (walang lalabas habang nagta-type ka), pagkatapos ay piliin ang Reboot. May larawan nito sa Mga Setting.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>%1 ay hindi makapagsimula habang naka-on ang Secure Boot</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>Hindi tinanggap ng firmware ng PC na ito ang kahilingang pagkatiwalaan ang key ng driver, kaya walang lalabas na asul na screen kung saan ito maaaprubahan. Nasa Mga Setting ang puwede mong gawin.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>Hindi lumabas ang asul na screen</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 ay naka-off dahil hindi pa rin naaprubahan ang key nito, at nagsimula ang PC na ito nang hindi ka tinatanong.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>Hindi naaprubahan ang key ng driver</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 ay naka-off dahil nag-time out ang asul na screen, isinara ito, o hindi nito nakuha ang tamang code. Lalabas ito ulit sa susunod na pag-restart.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1 ay nangangailangan ng isa pang hakbang</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>Naka-on ang Secure Boot, kaya kailangang pagkatiwalaan ng PC na ito ang key na nag-sign sa driver.</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchingFilesPage</name>
         <message>
             <source>The index was not rebuilt.</source>
@@ -20153,6 +20504,18 @@
         <message>
             <source>Off. Games run at the processor's usual speed.</source>
             <translation>Naka-off. Tumatakbo ang mga laro sa karaniwang bilis ng processor.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows mode</translation>
+        </message>
+        <message>
+            <source>Shut down Windows mode when a game starts</source>
+            <translation>I-shut down ang Windows mode kapag nagsimula ang laro</translation>
+        </message>
+        <message>
+            <source>Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.</source>
+            <translation>Kapag walang bukas na Windows app lang, para makuha ng laro ang memory na ginagamit ng Windows. Kapag may bukas na Windows app, patuloy na tatakbo ang Windows mode.</translation>
         </message>
     </context>
     <context>
@@ -22581,7 +22944,7 @@
         </message>
         <message>
             <source>Some updates were kept back</source>
-            <translation type="unfinished" />
+            <translation>May ilang update na pinigil</translation>
         </message>
     </context>
     <context>
@@ -22744,11 +23107,11 @@
         </message>
         <message>
             <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Kapag in-install ang mga ito, maaalis ang software na naka-install sa PC na ito. Hindi kailanman inaalis ng update ang in-install mo, kaya naghihintay ang mga ito hanggang ma-install nang hindi ito inaalis.</translation>
         </message>
         <message>
             <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Kapag in-install ang mga ito, maaalis ang %1. Hindi kailanman inaalis ng update ang app na in-install mo, kaya naghihintay ang mga ito hanggang ma-install nang hindi ito inaalis.</translation>
         </message>
     </context>
     <context>
@@ -22929,18 +23292,6 @@
         <message>
             <source>Get driver</source>
             <translation>Kunin ang driver</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>May isa pang hakbang sa susunod na restart</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Naka-on ang Secure Boot, kaya kailangang pagkatiwalaan ng iyong PC ang key na lumagda sa driver ng Wi-Fi. Pag-restart nito, may lalabas na asul na screen bago ang Prism OS. Pumindot ng key para magpatuloy, pagkatapos piliin ang Enroll MOK, Continue at Yes, i-type ang code na ito at pindutin ang Enter, pagkatapos piliin ang Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>Walang lalabas sa screen habang nagta-type ka. Kung lumampas ang asul na screen, mananatiling naka-off ang Wi-Fi hanggang ma-enroll ang key. Kunin ulit ang driver mula rito para makakuha ng bagong code.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -24298,6 +24649,22 @@
             <source>%1, activated</source>
             <translation>%1, naka-activate</translation>
         </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>Border sa paligid ng mga Windows app</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Prism OS</source>
+            <translation>May kulay na gilid sa paligid ng bawat Windows app, para makilala mo ito sa kaparehong app sa Prism OS</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>Kailangan nito ng graphics acceleration, na hindi ginagamit ng computer na ito</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>Kulay ng border</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>
@@ -24401,18 +24768,6 @@
         <message>
             <source>Get driver</source>
             <translation>Kunin ang driver</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>May isa pang hakbang sa susunod na restart</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Naka-on ang Secure Boot, kaya kailangang pagkatiwalaan ng iyong PC ang key na lumagda sa driver ng adapter. Pag-restart nito, may lalabas na asul na screen bago ang Prism OS. Pumindot ng key para magpatuloy, pagkatapos piliin ang Enroll MOK, Continue at Yes, i-type ang code na ito at pindutin ang Enter, pagkatapos piliin ang Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Walang lalabas sa screen habang nagta-type ka. Kung lumampas ang asul na screen, mananatiling naka-off ang adapter hanggang ma-enroll ang key. Alisin ang driver at kunin ulit mula rito para makakuha ng bagong code.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

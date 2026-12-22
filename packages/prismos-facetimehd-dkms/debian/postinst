@@ -19,6 +19,14 @@ if [ "$1" = configure ]; then
         kernel=${kernel##*/}
         dkms install -m "$NAME" -v "$VERSION" -k "$kernel" || echo "prismos-facetimehd-dkms: facetimehd did not build for $kernel" >&2
     done
+    # The driver from before an update stays loaded until a restart. When it
+    # never got the camera going, Settings offers the restart, as after an
+    # install.
+    if [ -n "$2" ] && [ -d /sys/module/facetimehd ] && ! ls -d /sys/bus/pci/drivers/facetimehd/*:* >/dev/null 2>&1 &&
+        ls "/lib/modules/$(uname -r)/updates/dkms/"facetimehd.ko* >/dev/null 2>&1; then
+        mkdir -p /run/prismos
+        : > /run/prismos/facetime-camera-restart
+    fi
 fi
 
 #DEBHELPER#

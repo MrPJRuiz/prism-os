@@ -1,3 +1,32 @@
+prismos-installer (0.1.19) trixie; urgency=medium
+
+  * Picking where to install no longer draws an extra box around the circle
+    or the divider. The keyboard focus shows on the whole card instead.
+  * The circles beside the choices are drawn whole, without gaps.
+  * The arrow keys no longer pick a choice that isn't on the page.
+  * The outline around the language button isn't cut off.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 13:00:00 +0000
+
+prismos-installer (0.1.18) trixie; urgency=medium
+
+  * The installer speaks every language Prism OS speaks.
+  * The first page has a language button. Picking one switches the whole
+    installer at once, and sets the installed system's language, formats,
+    time zone and suggested keyboard.
+  * Pages scroll when a language needs more room than the window has, and
+    long texts wrap instead of being cut off.
+  * The pages load one after another, which stops the installer now and then
+    closing by itself as it opens.
+  * Starting in Arabic shows Arabic instead of English, and sentences that
+    mix Arabic with names such as Windows read in the right order.
+  * Tamil page titles keep the tops of their letters, and a long word on the
+    install page no longer runs into the card beside it.
+  * The keyboard that goes with the language is always first in the list,
+    also when it is a variant such as Tamil.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 12:00:00 +0000
+
 prismos-installer (0.1.17+prism5+r1685~beta2) trixie; urgency=medium
 
   * Show the OS selector at startup with a three-second countdown.

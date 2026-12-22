@@ -44,7 +44,7 @@ qt_add_qml_module(prismos-files
         src/foldertree.cpp src/foldertree.h
         src/home.cpp src/home.h
         src/gallery.cpp src/gallery.h src/foldermodelgallery.cpp
-        src/fileops.cpp src/fileops.h src/desktopexec.h src/weblinks.h
+        src/fileops.cpp src/fileops.h src/desktopexec.h src/weblinks.h src/shortcuts.h src/dropmenu.h
         src/safetransfer.cpp src/safetransfer.h
         src/newitems.cpp
         src/iteminfo.cpp src/iteminfo.h
@@ -69,18 +69,20 @@ qt_add_qml_module(prismos-files
         src/protectionops.cpp
         src/safeboxplan.cpp src/safeboxplan.h
         src/tabdrag.cpp src/tabdrag.h
+        src/siteicon.h
         src/searchquery.cpp src/searchquery.h
         src/searchengine.cpp src/searchengine.h
 )
 
 target_include_directories(prismos-files PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 
-target_link_libraries(prismos-files PRIVATE
+set(PRISMOS_FILES_LIBRARIES
     Qt6::Widgets Qt6::DBus Qt6::Qml Qt6::Quick Qt6::QuickControls2 Qt6::Svg Qt6::Concurrent
     KF6::KIOCore KF6::KIOGui KF6::KIOWidgets KF6::Solid KF6::ConfigCore KF6::I18n
     KF6::CoreAddons KF6::Service KF6::WindowSystem KF6::Purpose
     KF6::Archive KF6::FileMetaData LibArchive::LibArchive
 )
+target_link_libraries(prismos-files PRIVATE ${PRISMOS_FILES_LIBRARIES})
 
 # The safe box: a small program of its own, so the box outlives the Files
 # window it was opened from.
@@ -111,6 +113,26 @@ if(PRISMOS_FILES_TESTS)
     target_include_directories(sharer-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
     target_link_libraries(sharer-test PRIVATE Qt6::Widgets Qt6::Test KF6::Purpose KF6::CoreAddons)
     add_test(NAME sharer COMMAND sharer-test)
+    # On Files' own code, everything but its main(). The sidebar's needs an
+    # installed prismos-ui.
+    foreach(name sidebar siteicon)
+        qt_add_executable(${name}-test tests/${name}_test.cpp)
+        target_sources(${name}-test PRIVATE $<FILTER:$<TARGET_OBJECTS:prismos-files>,EXCLUDE,/main\\.cpp\\.>)
+        target_include_directories(${name}-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+        target_link_libraries(${name}-test PRIVATE ${PRISMOS_FILES_LIBRARIES} Qt6::Test)
+        add_test(NAME ${name} COMMAND ${name}-test)
+    endforeach()
+    # Needs an installed prismos-ui.
+    add_test(NAME qml COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/tests/qml/run.sh)
+    qt_add_executable(shortcuts-test tests/shortcuts_test.cpp src/shortcuts.h src/weblinks.h src/desktopexec.h)
+    target_include_directories(shortcuts-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+    target_compile_definitions(shortcuts-test PRIVATE SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
+    target_link_libraries(shortcuts-test PRIVATE Qt6::Gui Qt6::Test KF6::KIOCore KF6::KIOGui KF6::ConfigCore KF6::CoreAddons KF6::Service)
+    add_test(NAME shortcuts COMMAND shortcuts-test)
+    qt_add_executable(dropmenu-test tests/dropmenu_test.cpp src/dropmenu.h)
+    target_include_directories(dropmenu-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+    target_link_libraries(dropmenu-test PRIVATE Qt6::Core Qt6::Test KF6::KIOCore)
+    add_test(NAME dropmenu COMMAND dropmenu-test)
 endif()
 
 install(TARGETS prismos-files prismos-safebox RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
@@ -133,6 +155,7 @@ install(PROGRAMS data/advanced-protection/scrub_files data/advanced-protection/s
 install(FILES data/org.prismos.files.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 install(FILES data/org.prismos.Files.service data/org.prismos.files.FileManager1.service DESTINATION ${CMAKE_INSTALL_DATADIR}/dbus-1/services)
 install(FILES data/fm-shim-prismos-files.conf DESTINATION lib/systemd/user/fm-shim.service.d RENAME 50-prismos-files.conf)
+install(FILES data/kcmcddbrc DESTINATION /etc/xdg)
 
 # Translations: i18n/<package>_<lang>.ts, compiled to .qm and loaded by
 # PrismOS.UI for the language chosen in Settings.

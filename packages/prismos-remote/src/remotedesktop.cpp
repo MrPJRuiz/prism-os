@@ -24,7 +24,7 @@ QByteArray arg(const QString &text)
 // to a whole number (105% reads as 2, 225% as 3); only a window on it gets
 // the fractional one. Remote's own window is open whenever a desktop is
 // started, so it says what the screen is really set to.
-double scaleOf(QScreen *screen)
+double scaleOf(const QScreen *screen)
 {
     if (!screen) {
         return 1.0;
@@ -36,6 +36,31 @@ double scaleOf(QScreen *screen)
         }
     }
     return screen->devicePixelRatio();
+}
+
+QScreen *screenNamed(const QString &name)
+{
+    const QList<QScreen *> screens = QGuiApplication::screens();
+    for (QScreen *screen : screens) {
+        if (screen->name() == name) {
+            return screen;
+        }
+    }
+    return QGuiApplication::primaryScreen();
+}
+
+// The scale the host's settings ask for, on a screen at this one.
+double chosenScale(const QVariantMap &host, double screenScale)
+{
+    const QString scaling = host.value(QStringLiteral("desktop")).toMap().value(QStringLiteral("scaling"), QStringLiteral("auto")).toString();
+    return scaling == QLatin1String("auto") ? screenScale : scaling.toDouble() / 100.0;
+}
+
+// The picture in a new window, in logical units, below its title bar.
+constexpr int titleBarHeight = 40;
+QSize windowPicture(const QScreen *screen)
+{
+    return screen->availableSize() * 0.8 - QSize(0, titleBarHeight);
 }
 
 // What FreeRDP's names for an ending mean to the person.
@@ -80,10 +105,11 @@ QPair<QString, QString> explain(const QString &code, const QString &name, const 
 }
 }
 
-RemoteDesktop::RemoteDesktop(const QVariantMap &host, const QString &display, QObject *parent)
+RemoteDesktop::RemoteDesktop(const QVariantMap &host, const QString &display, const QString &screen, QObject *parent)
     : QObject(parent)
     , m_host(host)
     , m_display(display)
+    , m_screen(screen)
     , m_user(host.value(QStringLiteral("user")).toString())
 {
     const QVariantMap d = host.value(QStringLiteral("desktop")).toMap();
@@ -134,8 +160,54 @@ void RemoteDesktop::setDisplay(const QString &display)
 {
     if (display != m_display) {
         m_display = display;
+        if (display != QLatin1String("all")) {
+            m_monitors.clear();
+        }
         Q_EMIT displayChanged();
     }
+}
+
+QSize RemoteDesktop::windowSize(const QString &name) const
+{
+    const QScreen *screen = screenNamed(name);
+    if (!screen) {
+        return QSize(1280, 800);
+    }
+    const bool match = m_host.value(QStringLiteral("desktop")).toMap().value(QStringLiteral("resolution"), QStringLiteral("match")).toString() == QLatin1String("match");
+    QSize picture = windowPicture(screen);
+    if (!match || (m_askedSize.isValid() && m_askedSize != desktopSize() && !canResize())) {
+        // A desktop that keeps its own size: that size and shape, as far as
+        // the screen has room.
+        const QSize own = desktopSize() / scaleOf(screen);
+        const QSize room = screen->availableSize() - QSize(40, 40 + titleBarHeight);
+        if (!own.isEmpty()) {
+            picture = own.width() > room.width() || own.height() > room.height() ? own.scaled(room, Qt::KeepAspectRatio) : own;
+        }
+    }
+    return picture + QSize(0, titleBarHeight);
+}
+
+bool RemoteDesktop::canResize() const
+{
+    return m_session && m_session->canResize();
+}
+
+bool RemoteDesktop::fit(const QSize &physical, double screenScale)
+{
+    if (!m_session || physical.isEmpty()) {
+        return false;
+    }
+    const QSize wanted = DesktopSession::allowedSize(physical);
+    const double scale = chosenScale(m_host, screenScale);
+    if (wanted == desktopSize() && wanted == m_askedSize && qFuzzyCompare(scale, m_askedScale)) {
+        return true;
+    }
+    if (!m_session->resize(wanted, scale)) {
+        return false;
+    }
+    m_askedSize = wanted;
+    m_askedScale = scale;
+    return true;
 }
 
 QList<QByteArray> RemoteDesktop::arguments(const QString &password) const
@@ -221,11 +293,12 @@ void RemoteDesktop::start(const QString &password)
     }
     // Laid out for the screen the window will be on, at that screen's
     // scale; a chosen resolution or scaling wins.
-    QScreen *screen = QGuiApplication::primaryScreen();
+    QScreen *screen = m_display == QLatin1String("all") ? QGuiApplication::primaryScreen() : screenNamed(m_screen);
     const QVariantMap d = m_host.value(QStringLiteral("desktop")).toMap();
-    const QString scaling = d.value(QStringLiteral("scaling"), QStringLiteral("auto")).toString();
     const double dpr = scaleOf(screen);
-    const double scale = scaling == QLatin1String("auto") ? dpr : scaling.toDouble() / 100.0;
+    const double scale = chosenScale(m_host, dpr);
+    m_askedSize = QSize();
+    m_askedScale = scale;
     if (m_display == QLatin1String("all") && QGuiApplication::screens().size() > 1) {
         // The primary screen first; each in its own pixels, beside the same
         // neighbour as here. Scaling each screen's place by its own scale
@@ -257,8 +330,10 @@ void RemoteDesktop::start(const QString &password)
         if (m_display == QLatin1String("window")) {
             // A window a little smaller than the screen, its title bar
             // above the picture.
-            size = (screen->availableSize() * 0.8 - QSize(0, 40)) * dpr;
+            size = windowPicture(screen) * dpr;
         }
+        size = DesktopSession::allowedSize(size);
+        m_askedSize = size;
         m_session->setDisplay(size, scale);
     }
 
@@ -293,10 +368,12 @@ void RemoteDesktop::start(const QString &password)
         setState(QStringLiteral("connected"));
     });
     connect(m_session, &DesktopSession::frameChanged, this, [this] {
-        if (desktopSize() != m_lastFrame.size()) {
+        if (const QSize size = desktopSize(); size != m_shownSize) {
+            m_shownSize = size;
             Q_EMIT desktopSizeChanged();
         }
     });
+    connect(m_session, &DesktopSession::resizable, this, &RemoteDesktop::resizable);
     connect(m_session, &DesktopSession::finished, this, &RemoteDesktop::finished);
     m_session->start();
 }
@@ -486,9 +563,9 @@ Desktops::Desktops(QObject *parent)
 {
 }
 
-RemoteDesktop *Desktops::start(const QVariantMap &host, const QString &display)
+RemoteDesktop *Desktops::start(const QVariantMap &host, const QString &display, const QString &screen)
 {
-    auto *desktop = new RemoteDesktop(host, display, this);
+    auto *desktop = new RemoteDesktop(host, display, screen, this);
     QJSEngine::setObjectOwnership(desktop, QJSEngine::CppOwnership);
     m_open.append(desktop);
     Q_EMIT started(desktop);
@@ -517,17 +594,12 @@ RemoteDesktop *Desktops::startWithArguments(const QString &title, const QList<QB
         }
     }
     host.insert(QStringLiteral("arguments"), QVariant::fromValue(args));
-    auto *desktop = new RemoteDesktop(host, QStringLiteral("window"), this);
+    auto *desktop = new RemoteDesktop(host, QStringLiteral("window"), QString(), this);
     QJSEngine::setObjectOwnership(desktop, QJSEngine::CppOwnership);
     m_open.append(desktop);
     Q_EMIT started(desktop);
     desktop->start(QString());
     return desktop;
-}
-
-bool Desktops::resizeTo(RemoteDesktop *desktop, const QSize &physical, double scale)
-{
-    return desktop && desktop->session() && desktop->session()->resize(physical, scale);
 }
 
 void Desktops::closeAll()

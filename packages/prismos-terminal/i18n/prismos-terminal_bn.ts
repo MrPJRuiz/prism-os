@@ -95,6 +95,46 @@
             <source>Blurs the desktop behind the text so it stays easy to read.</source>
             <translation>লেখার পেছনের ডেস্কটপ ঝাপসা করে, যাতে পড়তে সহজ থাকে।</translation>
         </message>
+        <message>
+            <source>Colours</source>
+            <translation>রং</translation>
+        </message>
+        <message>
+            <source>Change any of these in the scheme you chose. Choosing another scheme brings its own colours.</source>
+            <translation>আপনার বেছে নেওয়া স্কিমে এগুলোর যেকোনোটি বদলান। অন্য স্কিম বেছে নিলে তার নিজের রং আসে।</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>টেক্সটের রং</translation>
+        </message>
+        <message>
+            <source>What you type, and most of what programs print.</source>
+            <translation>আপনি যা টাইপ করেন এবং প্রোগ্রামগুলো যা দেখায় তার বেশিরভাগ।</translation>
+        </message>
+        <message>
+            <source>Background colour</source>
+            <translation>পটভূমির রং</translation>
+        </message>
+        <message>
+            <source>Prompt colour</source>
+            <translation>প্রম্পটের রং</translation>
+        </message>
+        <message>
+            <source>Your name and this PC's before each command. Anything else that programs print in green changes with it.</source>
+            <translation>প্রতিটি কমান্ডের আগে আপনার ও এই পিসির নাম। প্রোগ্রামগুলো সবুজে আর যা কিছু দেখায় তাও এর সঙ্গে বদলায়।</translation>
+        </message>
+        <message>
+            <source>Reset to defaults</source>
+            <translation>ডিফল্টে ফিরিয়ে আনুন</translation>
+        </message>
+        <message>
+            <source>Puts every setting on this page back to how it came.</source>
+            <translation>এই পৃষ্ঠার সব সেটিং শুরুতে যেমন ছিল তেমন করে দেয়।</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>রিসেট</translation>
+        </message>
     </context>
     <context>
         <name>Chrome</name>
@@ -239,6 +279,13 @@
         <message>
             <source>Print selection</source>
             <translation>নির্বাচিত অংশ প্রিন্ট করুন</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourRow</name>
+        <message>
+            <source>Use the scheme's colour</source>
+            <translation>স্কিমের রং ব্যবহার করুন</translation>
         </message>
     </context>
     <context>

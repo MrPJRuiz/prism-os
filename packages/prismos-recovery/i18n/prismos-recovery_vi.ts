@@ -509,4 +509,31 @@
             <translation>Quay lại</translation>
         </message>
     </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Keep this version</source>
+            <translation>Giữ phiên bản này</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>Khởi động lại</translation>
+        </message>
+        <message>
+            <source>You're trying a restore point</source>
+            <translation>Bạn đang dùng thử một điểm khôi phục</translation>
+        </message>
+        <message>
+            <source>This is your PC as it was at an earlier restore point. Nothing has changed yet. Keep this version, or restart to return to your PC as it was.</source>
+            <translation>Đây là PC của bạn tại một điểm khôi phục trước đó. Chưa có gì thay đổi. Hãy giữ phiên bản này, hoặc khởi động lại để đưa PC về như cũ.</translation>
+        </message>
+        <message>
+            <source>Prism OS could not go back</source>
+            <translation>Prism OS không thể quay lại</translation>
+        </message>
+        <message>
+            <source>Nothing was changed. You can try again, or restart and hold Shift for start-up recovery, which can also go back.</source>
+            <translation>Chưa có gì thay đổi. Bạn có thể thử lại, hoặc khởi động lại và giữ phím Shift để vào phần khôi phục khi khởi động, tại đó cũng có thể quay lại.</translation>
+        </message>
+    </context>
 </TS>

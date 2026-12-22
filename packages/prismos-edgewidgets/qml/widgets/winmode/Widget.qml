@@ -99,6 +99,7 @@ EdgeWidget {
 
             UI.Label {
                 id: bigLabel
+                color: EdgeInk.ink
                 size: widget.strip ? 23 : 27
                 font.weight: UI.Style.weightLight
                 lineHeight: 1.08
@@ -109,7 +110,7 @@ EdgeWidget {
                 anchors.baseline: bigLabel.baseline
                 width: parent.width - bigLabel.width - parent.spacing
                 size: 12
-                color: UI.Style.inkMuted
+                color: EdgeInk.sub
                 text: widget.detail
             }
         }
@@ -118,7 +119,7 @@ EdgeWidget {
             width: parent.width
             visible: text.length > 0
             size: 12
-            color: UI.Style.inkMuted
+            color: EdgeInk.sub
             text: widget.third
         }
     }

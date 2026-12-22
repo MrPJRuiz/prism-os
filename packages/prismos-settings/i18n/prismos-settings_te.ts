@@ -595,6 +595,18 @@
             <source>Shaking the mouse makes the pointer bigger for a moment</source>
             <translation>మౌస్‌ను షేక్ చేస్తే పాయింటర్ కొద్దిసేపు పెద్దదవుతుంది</translation>
         </message>
+        <message>
+            <source>Installed pointers</source>
+            <translation>ఇన్‌స్టాల్ చేసిన పాయింటర్‌లు</translation>
+        </message>
+        <message>
+            <source>Other pointer sets on this PC</source>
+            <translation>ఈ PCలోని ఇతర పాయింటర్ సెట్‌లు</translation>
+        </message>
+        <message>
+            <source>Choose a pointer set</source>
+            <translation>పాయింటర్ సెట్‌ను ఎంచుకోండి</translation>
+        </message>
     </context>
     <context>
         <name>AccountsPage</name>
@@ -3117,6 +3129,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>చిత్రాలు (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>లైట్ మోడ్</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>డార్క్ మోడ్</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>డార్క్ మోడ్‌లో వేరే వాల్‌పేపర్‌ను ఉపయోగించు</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>మీ వాల్‌పేపర్ ఆటోమేటిక్‌గా మారుతున్నంత సేపు వేచి ఉంటుంది</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>థీమ్ లేత నుండి డార్క్‌కు, తిరిగి లేతకు మారినప్పుడు మీ వాల్‌పేపర్ మారుతుంది</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>ఆన్</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>ఆఫ్</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -3467,57 +3507,6 @@
         <message>
             <source>That is not a date and time Prism OS can set.</source>
             <translation>అది Prism OS సెట్ చేయగల తేదీ మరియు సమయం కాదు.</translation>
-        </message>
-    </context>
-    <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>ఈ రంగును ఉపయోగించు</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>రంగును ఎంచుకోండి</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>రద్దు చేయి</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>ఛాయ</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>వర్ణం</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>హెక్స్ కోడ్</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>ఎరుపు</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>ఆకుపచ్చ</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>నీలం</translation>
         </message>
     </context>
     <context>
@@ -4523,6 +4512,22 @@
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
             <translation>బ్లూటూత్ మరియు పరికరాలు &gt; Thunderbolt లోని Thunderbolt మరియు USB4 స్విచ్‌ను ఉపయోగించండి.</translation>
         </message>
+        <message>
+            <source>Not used on this Mac</source>
+            <translation>ఈ Macలో వాడటం లేదు</translation>
+        </message>
+        <message>
+            <source>This Mac's screens are all connected to its other graphics card, so the Intel graphics has nothing to do and Linux leaves it off.</source>
+            <translation>ఈ Mac స్క్రీన్‌లన్నీ దాని మరో గ్రాఫిక్స్ కార్డ్‌కు కనెక్ట్ అయి ఉన్నాయి, కాబట్టి Intel గ్రాఫిక్స్‌కు పని లేదు, Linux దాన్ని ఆఫ్‌లోనే ఉంచుతుంది.</translation>
+        </message>
+        <message>
+            <source>Off in safe graphics</source>
+            <translation>సురక్షిత గ్రాఫిక్స్‌లో ఆఫ్</translation>
+        </message>
+        <message>
+            <source>Prism OS was started with safe graphics, which leaves graphics drivers off and draws the screen with a basic stand-in. Restart and start Prism OS normally to use this card's driver.</source>
+            <translation>Prism OS సురక్షిత గ్రాఫిక్స్‌తో ప్రారంభించబడింది, ఇది గ్రాఫిక్స్ డ్రైవర్‌లను ఆఫ్‌లో ఉంచి, ఒక సాధారణ ప్రత్యామ్నాయంతో స్క్రీన్‌ను చూపిస్తుంది. ఈ కార్డ్ డ్రైవర్‌ను ఉపయోగించడానికి రీస్టార్ట్ చేసి Prism OS ను సాధారణంగా ప్రారంభించండి.</translation>
+        </message>
     </context>
     <context>
         <name>DevicesPage</name>
@@ -4910,6 +4915,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>కీ ఆమోదించబడలేదు.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>కీని నమ్మమని ఫర్మ్‌వేర్‌ను అడగలేకపోయింది. పునఃప్రారంభించిన తర్వాత మళ్లీ ప్రయత్నించండి.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>గతసారి పునఃప్రారంభించినప్పుడు నీలం స్క్రీన్ కనిపించలేదు, కాబట్టి డ్రైవర్ ఇంకా ఆఫ్‌లో ఉంది. మరోసారి పునఃప్రారంభించి, మొదటి నుండి స్క్రీన్‌ను గమనించండి.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>గతసారి పునఃప్రారంభించినప్పుడు నీలం స్క్రీన్ సమయం ముగిసింది, దాన్ని మూసివేశారు లేదా దానికి సరైన కోడ్ అందలేదు, కాబట్టి డ్రైవర్ ఇంకా ఆఫ్‌లో ఉంది. తదుపరి పునఃప్రారంభంలో అది మళ్లీ వస్తుంది.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>తదుపరి పునఃప్రారంభంలో మరో దశ</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Prism OS starts.</source>
+            <translation>సెక్యూర్ బూట్ ఆన్‌లో ఉంది, కాబట్టి డ్రైవర్‌పై సంతకం చేసిన కీని ఈ PC విశ్వసించాలి. Prism OS ప్రారంభం కావడానికి ముందు నీలం స్క్రీన్‌పై మీరు దాన్ని ఒక్కసారి ఆమోదిస్తారు.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>నీలి స్క్రీన్‌పై ఏమి చేయాలి</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>నీలి స్క్రీన్ కనిపించినప్పుడు, %1. అది 10 సెకన్లు వేచి ఉండి, తర్వాత మీరు లేకుండానే కొనసాగుతుంది.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>ఏదైనా కీని నొక్కండి</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>%1, తర్వాత %2, తర్వాత %3 ఎంచుకోండి.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>మీ కోడ్ %1ని టైప్ చేసి Enter నొక్కండి. టైప్ చేసేటప్పుడు ఏదీ కనిపించదు.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Prism OS then starts as usual.</source>
+            <translation>%1 ఎంచుకోండి. తర్వాత Prism OS మామూలుగా ప్రారంభమవుతుంది.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>బాణం కీలు మరియు Enter వాడండి. అక్కడ మౌస్ పని చేయదు. ముందుగా ఈ పేజీని ఫోటో తీయండి.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>%1 హైలైట్ అయి ఉన్నప్పుడు Enter నొక్కవద్దు, ఎందుకంటే అది ఈ దశను దాటవేస్తుంది. కోడ్‌ను ఖాళీ లేకుండా, చిన్న అక్షరాలతో, Caps Lock ఆఫ్‌లో ఉంచి టైప్ చేయండి.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>ఇది పదేపదే విఫలమైతే, మీరు డ్రైవర్ లేకుండా కొనసాగవచ్చు లేదా మీ PC ఫర్మ్‌వేర్ సెట్టింగ్‌లలో సెక్యూర్ బూట్‌ను ఆఫ్ చేయవచ్చు. అప్పుడు డ్రైవర్ కీ లేకుండానే పని చేస్తుంది, కానీ మీ PC తాను ప్రారంభమయ్యే సాఫ్ట్‌వేర్‌ను ఇకపై తనిఖీ చేయదు.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5020,18 +5088,6 @@
         <message>
             <source>Try again</source>
             <translation>మళ్లీ ప్రయత్నించు</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>తదుపరి పునఃప్రారంభంలో మరో దశ</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>సెక్యూర్ బూట్ ఆన్‌లో ఉంది, కాబట్టి కెమెరా డ్రైవర్‌పై సంతకం చేసిన కీని మీ Mac విశ్వసించాలి. అది పునఃప్రారంభమైనప్పుడు, Prism OS కంటే ముందు ఒక నీలి స్క్రీన్ కనిపిస్తుంది. కొనసాగడానికి ఏదైనా కీని నొక్కండి, ఆపై Enroll MOK, Continue మరియు Yes ఎంచుకోండి, ఈ కోడ్‌ను టైప్ చేసి Enter నొక్కండి, ఆపై Reboot ఎంచుకోండి.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>మీరు టైప్ చేస్తున్నప్పుడు స్క్రీన్‌పై ఏమీ కనిపించదు. నీలి స్క్రీన్ దాటిపోతే, కీ నమోదయ్యే వరకు కెమెరా ఆఫ్‌లోనే ఉంటుంది. కొత్త కోడ్ కోసం డ్రైవర్‌ను తీసివేసి, ఇక్కడి నుండి మళ్లీ పొందండి.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -5320,6 +5376,14 @@
         <message>
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>మరికొన్ని సార్లు స్వైప్ చేయండి, ప్రతిసారీ మధ్య నుండి కొంచెం ఎడమకు లేదా కుడికి, తద్వారా మీరు ఎలా స్వైప్ చేసినా పని చేస్తుంది.</translation>
+        </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>ఈ రీడర్‌కు కొత్త జత చేసే కీ అవసరం</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>వేలిని సెటప్ చేసినప్పుడు మీ వేలిముద్ర రీడర్‌లో కొత్త జత చేసే కీ రాయబడుతుంది. మీరు ఈ PCలో Windows Helloను కూడా ఉపయోగిస్తుంటే, అది ఒకసారి మీ PINను అడగవచ్చు.</translation>
         </message>
     </context>
     <context>
@@ -5638,10 +5702,6 @@
             <translation>మీరు పబ్లిక్ నెట్‌వర్క్‌లో ఉన్నప్పుడు ఆఫ్</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>ఈ నెట్‌వర్క్‌కు ప్రైవేట్ ఎంచుకునే వరకు ఆఫ్</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>మీ రౌటర్</translation>
         </message>
@@ -5778,28 +5838,12 @@
             <translation>కనెక్ట్ కాలేదు</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>ప్రతి నెట్‌వర్క్‌లో చేరినప్పుడు ప్రైవేట్ లేదా పబ్లిక్ ఎంచుకోండి.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>పబ్లిక్ నెట్‌వర్క్. మీరు వదిలి వెళ్ళే వరకు కింద ఉన్నవన్నీ ఆఫ్ చేయబడతాయి.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>ఇది మీరు విశ్వసించే నెట్‌వర్క్ కాదా? మీరు కింద ఆన్ చేసినవాటిని అనుమతించడానికి ప్రైవేట్ ఎంచుకోండి, లేదా అన్నిటినీ బయటే ఉంచడానికి పబ్లిక్ ఎంచుకోండి.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>మీరు విశ్వసించే నెట్‌వర్క్. పబ్లిక్ నెట్‌వర్క్‌లో, మీరు వదిలి వెళ్ళే వరకు కింద ఉన్నవన్నీ ఆఫ్ చేయబడతాయి.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>ప్రైవేట్</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>పబ్లిక్</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5880,6 +5924,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>ఏమి బ్లాక్ చేయబడిందో చూడు</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>ఈ నెట్‌వర్క్‌కు హోమ్ లేదా పని ఎంచుకునే వరకు ఆఫ్</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>ప్రతి నెట్‌వర్క్‌లో చేరేటప్పుడు హోమ్, పని లేదా పబ్లిక్ ఎంచుకోండి.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>ఇంకా ఎవరూ ఎంచుకోలేదు, కాబట్టి ఇది పబ్లిక్‌గా పరిగణించబడుతుంది.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>ఇంకా ఎవరూ ఎంచుకోలేదు. అప్పటి వరకు నెట్‌వర్క్ ఆవిష్కరణ మాత్రమే పని చేస్తుంది.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>పని నెట్‌వర్క్. కింది స్విచ్‌లు పని నెట్‌వర్క్‌లకు మాత్రమే, ఇంటి నెట్‌వర్క్‌లకు వాటి సొంతవి ఉన్నాయి.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>లింక్ చేసిన పరికరాలు</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>పని నెట్‌వర్క్‌లలో మీ లింక్ చేసిన ఫోన్‌లు, PCలు ఈ PCని చేరుకోనివ్వండి.</translation>
         </message>
     </context>
     <context>
@@ -7202,10 +7274,6 @@
             <translation>ఓపెన్ డ్రైవర్‌కు తిరిగి వెళ్ళు</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>తదుపరి పునఃప్రారంభంలో మరో దశ</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>పూర్తి చేయడానికి పునఃప్రారంభించండి</translation>
         </message>
@@ -7318,20 +7386,16 @@
             <translation>NVIDIA డ్రైవర్‌లు, నేరుగా NVIDIA నుండి. కింద వెర్షన్‌ను ఎంచుకోండి: ఈ కార్డ్‌కు మద్దతు ఇచ్చేవి మాత్రమే జాబితాలో ఉన్నాయి. దానిలోని నవీకరణలు Prism OS నవీకరణలతో వస్తాయి.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Prism OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Prism OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
-            <translation type="unfinished" />
+            <translation>NVIDIA సొంత బిల్డ్‌ను ఈ PCలో ఇన్‌స్టాల్ చేయడం సాధ్యం కాలేదు, కాబట్టి దానికి బదులుగా ఇది ఇక్కడ ఉంది. ఓపెన్ డ్రైవర్ కంటే గేమ్‌లు మరియు 3Dలో వేగంగా ఉంటుంది. Debian అందించే వెర్షన్ 550. ఇది NVIDIA సొంత బిల్డ్ కంటే ఎక్కువ బగ్‌లు కలిగి ఉంది, ముఖ్యంగా VSyncతో: VSync ఆఫ్‌లో ఉంటే గేమ్‌లు మినుకుమినుకుమనవచ్చు మరియు చిరగవచ్చు, Minecraft Java Edition వంటి Xwayland ద్వారా నడిచే గేమ్‌లు పూర్తి స్క్రీన్‌లో క్రాష్ కావచ్చు. గేమ్ సెట్టింగ్‌లలో VSync ఆన్ చేస్తే చాలావరకు తప్పించుకోవచ్చు.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
-            <translation type="unfinished" />
+            <translation>%1 బదులుగా ప్రయత్నించడానికి NVIDIA డ్రైవర్ యొక్క Debian బిల్డ్ కింద ఉంది.</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>స్క్రీన్ పని చేస్తూ ఉండేందుకు Prism OS ఓపెన్ డ్రైవర్‌తో ప్రారంభమైంది. పైన మరో వెర్షన్‌ను ఎంచుకోండి లేదా ఓపెన్ డ్రైవర్‌కు తిరిగి వెళ్లండి. ఏమి జరిగిందో /var/log/prismos/graphics-driver.log లో ఉంది.</translation>
         </message>
     </context>
     <context>
@@ -9063,7 +9127,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>%1 ప్రైవేట్‌కు సెట్ చేయబడింది</translation>
+            <translation>%1 హోమ్‌కు సెట్ చేయబడింది</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9268,6 +9332,22 @@
         <message>
             <source>Technical detail</source>
             <translation>సాంకేతిక వివరాలు</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>లింక్ చేసిన పరికరాలు</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 పనికి సెట్ చేయబడింది</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>పని నెట్‌వర్క్‌ల కోసం %1 ఆన్ చేయబడింది</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>పని నెట్‌వర్క్‌ల కోసం %1 ఆఫ్ చేయబడింది</translation>
         </message>
     </context>
     <context>
@@ -11679,6 +11759,14 @@
             <source>For example 192.168.1.1</source>
             <translation>ఉదాహరణకు 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>కనెక్ట్ అయిన ప్రతిసారీ కొత్త ప్రైవేట్ చిరునామాను ఉపయోగించు</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>ప్రతి Wi-Fi నెట్‌వర్క్‌కు. ఇది ఆన్‌లో ఉన్నప్పుడు కొన్ని ఇంటి రౌటర్లకు చిరునామాలు అయిపోతాయి.</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11785,6 +11873,10 @@
         <message>
             <source>VPN, proxy, IP addresses and saved networks</source>
             <translation>VPN, ప్రాక్సీ, IP చిరునామాలు మరియు సేవ్ చేసిన నెట్‌వర్క్‌లు</translation>
+        </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>కనెక్ట్ అయింది, ఇంటర్నెట్ లేదు</translation>
         </message>
     </context>
     <context>
@@ -11920,6 +12012,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>మీరు దీన్ని ఉపయోగించాలనుకున్నప్పుడల్లా దాని స్విచ్‌తో ఆన్ చేయండి.</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>ప్రైవేట్ చిరునామా ఎంపిక మార్చబడలేదు</translation>
         </message>
     </context>
     <context>
@@ -15133,6 +15229,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>దాని కోసం వేచి ఉన్న పత్రాలు రద్దు చేయబడతాయి. మీరు ఎప్పుడైనా ప్రింటర్‌ను మళ్లీ జోడించవచ్చు.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>%1లో సేవ్ చేస్తుంది</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>మీ PDFలు సేవ్ అయ్యే చోటు</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>ఫోల్డర్‌ను తెరువు</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>ఫోల్డర్ ఇంకా లేదు</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>ఈ ప్రింటర్‌లో మీరు మొదటిసారి ప్రింట్ చేసినప్పుడు ఇది సృష్టించబడుతుంది.</translation>
         </message>
     </context>
     <context>
@@ -18387,6 +18503,241 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>డ్రైవర్‌లు ఇన్‌స్టాల్ అయ్యాయి</translation>
+        </message>
+        <message>
+            <source>Prism OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>ఈ PCలోని హార్డ్‌వేర్ కోసం Prism OS డ్రైవర్‌లను ఇన్‌స్టాల్ చేసింది. వాటిని ఉపయోగించడం ప్రారంభించడానికి పునఃప్రారంభించండి.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>సౌండ్ రావడానికి పునఃప్రారంభించండి</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Prism OS switched it to another one, which works after a restart.</source>
+            <translation>ఈ PC సౌండ్ చిప్ దాని సాధారణ డ్రైవర్‌తో ప్రారంభం కాలేదు. Prism OS దాన్ని మరొక డ్రైవర్‌కు మార్చింది, అది పునఃప్రారంభించిన తర్వాత పని చేస్తుంది.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>మీ గ్రాఫిక్స్‌ను సరిచేయడానికి పునఃప్రారంభించండి</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Prism OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>మీ గ్రాఫిక్స్ కార్డ్ సరిగ్గా ప్రారంభం కాలేదు, కాబట్టి స్క్రీన్‌ను ప్రాసెసర్ గీస్తోంది, వీడియోలు, వెబ్‌సైట్‌లు నెమ్మదిగా ఉంటాయి. ఈ PCకి సరిపడని ఒక సెట్టింగ్‌ను Prism OS మార్చింది. కార్డ్‌ను ఉపయోగించడానికి పునఃప్రారంభించండి.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>మీ గ్రాఫిక్స్ కార్డ్ పని చేయడం లేదు</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Prism OS ఈ PC గ్రాఫిక్స్ కార్డ్‌ను ప్రారంభించలేకపోయింది, కాబట్టి స్క్రీన్‌ను ప్రాసెసర్ గీస్తోంది. వీడియోలు, గేమ్‌లు, కొన్ని వెబ్‌సైట్‌లు ఉండాల్సిన దానికంటే నెమ్మదిగా ఉంటాయి.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>NVIDIA డ్రైవర్‌ను పొందండి</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>మీ NVIDIA గ్రాఫిక్స్ ప్రాథమిక డ్రైవర్‌ను ఉపయోగిస్తోంది. NVIDIA డ్రైవర్ వేగవంతమైనది, మరిన్ని యాప్‌లు, గేమ్‌లతో పని చేస్తుంది.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>NVIDIA సొంత డ్రైవర్‌కు మారండి</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>ఈ PCలో Debian NVIDIA డ్రైవర్ పని చేస్తూనే ఉంటుంది, కానీ NVIDIA సొంత బిల్డ్ కొత్తది, గేమ్‌లలో, ముఖ్యంగా VSyncతో, తక్కువ బగ్‌లు కలిగి ఉంటుంది. మీకు వీలైనప్పుడు సెట్టింగ్‌లులో మారండి.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>Wi-Fiకి డ్రైవర్ అవసరం</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>ఈ PC యొక్క Broadcom Wi-Fiకి Broadcom డ్రైవర్ అవసరం. కేబుల్ లేదా ఫోన్ టెథరింగ్‌తో కనెక్ట్ చేసి, ఆపై సెట్టింగ్‌లులో దాన్ని సెటప్ చేయండి.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Xbox Wireless Adapterకు డ్రైవర్ అవసరం</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>Xbox Wireless Adapter డ్రైవర్ ఇన్‌స్టాల్ అయ్యే వరకు కంట్రోలర్‌లు దానికి కనెక్ట్ కాలేవు. సెట్టింగ్‌లులో దాన్ని సెటప్ చేయండి.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>మీ కెమెరాకు డ్రైవర్ అవసరం</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>ఈ Mac యొక్క FaceTime HD కెమెరాకు డ్రైవర్, దాని కోసం Apple సాఫ్ట్‌వేర్ అవసరం. సెట్టింగ్‌లులో దాన్ని సెటప్ చేయండి.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>సెటప్</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>రీసైకిల్ బిన్</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>పాత పునరుద్ధరణ పాయింట్‌లు</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>నవీకరణ ఫైళ్లు</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>యాప్ కాష్‌లు</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>తీసివేసిన యాప్‌ల మిగిలినవి</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>Windows మోడ్ లోపల ఉపయోగించని స్థలం</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>డౌన్‌లోడ్‌లలో పెద్ద ఫైళ్లు</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>స్థలం ఆటోమేటిక్‌గా ఖాళీ చేయబడింది</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Prism OS cleared %1: %2.</source>
+            <translation>డిస్క్ దాదాపు నిండిపోయింది, కాబట్టి Prism OS %1 ఖాళీ చేసింది: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>సెట్టింగ్‌లను తెరువు</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>NVIDIA డ్రైవర్ తీసివేయబడింది</translation>
+        </message>
+        <message>
+            <source>Prism OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/prismos/graphics-driver.</source>
+            <translation>స్క్రీన్ పని చేస్తూ ఉండేలా Prism OS ఓపెన్ డ్రైవర్‌ను తిరిగి ఉంచి, పునఃప్రారంభించింది. మీరు సెట్టింగ్‌లు &gt; గ్రాఫిక్స్ డ్రైవర్‌లో NVIDIA డ్రైవర్‌ను మళ్లీ ప్రయత్నించవచ్చు లేదా మరొక వెర్షన్‌ను ఎంచుకోవచ్చు. PC ఏం చేస్తోందో ఇక్కడ సేవ్ చేయబడింది: /var/log/prismos/graphics-driver.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>NVIDIA డ్రైవర్ ప్రారంభం కాలేదు</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>స్క్రీన్ పని చేస్తూ ఉండేలా Prism OS ఓపెన్ డ్రైవర్‌తో ప్రారంభమైంది. మీరు సెట్టింగ్‌లు &gt; గ్రాఫిక్స్ డ్రైవర్‌లో NVIDIA డ్రైవర్‌ను మళ్లీ ఇన్‌స్టాల్ చేయవచ్చు. ఏం జరిగిందో ఇందులో ఉంది: /var/log/prismos/graphics-driver.log.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>32-బిట్ యాప్‌ల కోసం మరోసారి పునఃప్రారంభించండి</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Prism OS has updated it now. Restart once more and they will work.</source>
+            <translation>Steam మరియు 32-బిట్ యాప్‌లు ఆన్ చేయబడ్డాయి, కానీ స్టార్టప్ మెనూ అప్‌డేట్ కాలేదు, కాబట్టి అవి ఆఫ్‌లోనే ఉండిపోయాయి. Prism OS ఇప్పుడు దాన్ని అప్‌డేట్ చేసింది. మరోసారి పునఃప్రారంభిస్తే అవి పని చేస్తాయి.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>32-బిట్ యాప్‌లను ఆన్ చేయడం సాధ్యపడలేదు</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Prism OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/prismos/32bit.log.</source>
+            <translation>Steam మరియు 32-బిట్ యాప్‌లు ఆన్ చేయబడ్డాయి, కానీ Prism OS స్టార్టప్ మెనూను అప్‌డేట్ చేయలేకపోయింది, కాబట్టి అవి ఇంకా ఆఫ్‌లోనే ఉన్నాయి, పునఃప్రారంభించినా అది మారదు. ఏం తప్పు జరిగిందో ఇందులో ఉంది: /var/log/prismos/32bit.log.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>మెమరీని ఆదా చేయి ఆన్‌లో ఉంది</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Prism OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>ఈ PCలో 4 GB లేదా అంతకంటే తక్కువ మెమరీ ఉంది, కాబట్టి కొంతకాలంగా ఉపయోగించని మెమరీని Prism OS కుదిస్తుంది. మీరు దీన్ని సెట్టింగ్‌లు &gt; పవర్‌లో ఆఫ్ చేయవచ్చు.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>మెమరీని ఆదా చేయి ఆఫ్‌లో ఉంది</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>యాప్‌లు వీలైనంత వేగంగా తెరుచుకోవడానికి ఈ PCలో తగినంత మెమరీ ఉంది. మీరు ఎప్పుడైనా సెట్టింగ్‌లు &gt; పవర్‌లో మెమరీని ఆదా చేయిని ఆన్ చేయవచ్చు.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>ఆన్ చేయి</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>ఇలాగే ఉంచు</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>తక్కువ మెమరీని ఉపయోగించాలా?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Prism OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>మెమరీని ఆదా చేయి కొంతకాలంగా ఉపయోగించని మెమరీని కుదిస్తుంది, కాబట్టి Prism OS తక్కువ ఉపయోగిస్తుంది. PC ఖాళీగా ఉన్న తర్వాత యాప్‌లు కొంచెం నెమ్మదిగా తెరుచుకోవచ్చు. మీరు దీన్ని ఎప్పుడైనా సెట్టింగ్‌లు &gt; పవర్‌లో మార్చవచ్చు.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>NVIDIA డ్రైవర్</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>Wi-Fi డ్రైవర్</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Xbox Wireless Adapter డ్రైవర్</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>కెమెరా డ్రైవర్</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>పునఃప్రారంభించి, నీలి స్క్రీన్ కనిపించిన వెంటనే కింది బాణం కీని నొక్కండి (అది 10 సెకన్లు మాత్రమే వేచి ఉంటుంది). Continue boot కాకుండా Enroll MOK ఎంచుకుని, తర్వాత Continue, తర్వాత Yes ఎంచుకోండి. %1 కోడ్‌ను చిన్న అక్షరాలతో టైప్ చేసి Enter నొక్కండి (టైప్ చేసేటప్పుడు ఏదీ కనిపించదు), తర్వాత Reboot ఎంచుకోండి. సెట్టింగ్‌లులో దీని చిత్రం ఉంది.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>సెక్యూర్ బూట్ ఆన్‌లో ఉన్నప్పుడు %1 ప్రారంభం కాదు</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>డ్రైవర్ కీని విశ్వసించాలనే అభ్యర్థనను ఈ PC ఫర్మ్‌వేర్ అంగీకరించలేదు, కాబట్టి దాన్ని ఆమోదించడానికి నీలి స్క్రీన్ రాదు. మీరు ఏమి చేయవచ్చో సెట్టింగ్‌లులో ఉంది.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>నీలి స్క్రీన్ కనిపించలేదు</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 ఆఫ్‌లో ఉంది, ఎందుకంటే దాని కీ ఇంకా ఆమోదించబడలేదు, ఈ PC మిమ్మల్ని అడగకుండానే ప్రారంభమైంది.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>డ్రైవర్ కీ ఆమోదించబడలేదు</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 ఆఫ్‌లో ఉంది, ఎందుకంటే నీలి స్క్రీన్ సమయం ముగిసింది, దాన్ని మూసివేశారు లేదా దానికి సరైన కోడ్ అందలేదు. తదుపరి పునఃప్రారంభంలో నీలి స్క్రీన్ మళ్లీ వస్తుంది.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1 కోసం మరో దశ మిగిలి ఉంది</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>సెక్యూర్ బూట్ ఆన్‌లో ఉంది, కాబట్టి డ్రైవర్‌పై సంతకం చేసిన కీని ఈ PC విశ్వసించాలి.</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchingFilesPage</name>
         <message>
             <source>The index was not rebuilt.</source>
@@ -20153,6 +20504,18 @@
         <message>
             <source>Off. Games run at the processor's usual speed.</source>
             <translation>ఆఫ్. గేమ్‌లు ప్రాసెసర్ సాధారణ వేగంతో నడుస్తాయి.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows మోడ్</translation>
+        </message>
+        <message>
+            <source>Shut down Windows mode when a game starts</source>
+            <translation>గేమ్ ప్రారంభమైనప్పుడు Windows మోడ్‌ను షట్ డౌన్ చేయండి</translation>
+        </message>
+        <message>
+            <source>Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.</source>
+            <translation>Windows యాప్‌లు ఏవీ తెరిచి లేనప్పుడు మాత్రమే, దీనివల్ల Windows ఉపయోగిస్తున్న మెమరీ గేమ్‌కు లభిస్తుంది. Windows యాప్ తెరిచి ఉంటే, Windows మోడ్ నడుస్తూనే ఉంటుంది.</translation>
         </message>
     </context>
     <context>
@@ -22581,7 +22944,7 @@
         </message>
         <message>
             <source>Some updates were kept back</source>
-            <translation type="unfinished" />
+            <translation>కొన్ని అప్‌డేట్‌లు నిలిపి ఉంచబడ్డాయి</translation>
         </message>
     </context>
     <context>
@@ -22744,11 +23107,11 @@
         </message>
         <message>
             <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>వీటిని ఇన్‌స్టాల్ చేస్తే ఈ PCలో ఇన్‌స్టాల్ చేసిన సాఫ్ట్‌వేర్ తీసివేయబడుతుంది. మీరు ఇన్‌స్టాల్ చేసినదాన్ని అప్‌డేట్ ఎప్పుడూ తీసివేయదు, కాబట్టి దాన్ని తీసివేయకుండా ఇన్‌స్టాల్ చేయగలిగే వరకు ఇవి వేచి ఉంటాయి.</translation>
         </message>
         <message>
             <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>వీటిని ఇన్‌స్టాల్ చేస్తే %1 తీసివేయబడుతుంది. మీరు ఇన్‌స్టాల్ చేసిన యాప్‌ను అప్‌డేట్ ఎప్పుడూ తీసివేయదు, కాబట్టి దాన్ని తీసివేయకుండా ఇన్‌స్టాల్ చేయగలిగే వరకు ఇవి వేచి ఉంటాయి.</translation>
         </message>
     </context>
     <context>
@@ -22929,18 +23292,6 @@
         <message>
             <source>Get driver</source>
             <translation>డ్రైవర్‌ను పొందండి</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>తదుపరి పునఃప్రారంభంలో మరో దశ</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>సెక్యూర్ బూట్ ఆన్‌లో ఉంది, కాబట్టి మీ PC Wi-Fi డ్రైవర్‌పై సంతకం చేసిన కీని విశ్వసించాలి. అది పునఃప్రారంభమైనప్పుడు, Prism OSకు ముందు నీలి స్క్రీన్ కనిపిస్తుంది. కొనసాగించడానికి ఒక కీని నొక్కండి, ఆపై Enroll MOK, Continue మరియు Yes ఎంచుకోండి, ఈ కోడ్‌ను టైప్ చేసి Enter నొక్కండి, ఆపై Reboot ఎంచుకోండి.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>మీరు టైప్ చేస్తున్నప్పుడు స్క్రీన్‌పై ఏదీ కనిపించదు. నీలి స్క్రీన్ దాటిపోతే, కీ నమోదు అయ్యే వరకు Wi-Fi ఆఫ్‌లోనే ఉంటుంది. కొత్త కోడ్ పొందడానికి ఇక్కడ నుండి మళ్ళీ డ్రైవర్‌ను పొందండి.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -24298,6 +24649,22 @@
             <source>%1, activated</source>
             <translation>%1, యాక్టివేట్ చేయబడింది</translation>
         </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>Windows యాప్‌ల చుట్టూ బార్డర్</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Prism OS</source>
+            <translation>ప్రతి Windows యాప్ చుట్టూ రంగు అంచు, Prism OSలోని అదే యాప్ నుండి దాన్ని మీరు వేరుగా గుర్తించడానికి</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>దీనికి గ్రాఫిక్స్ యాక్సిలరేషన్ అవసరం, ఈ కంప్యూటర్ దాన్ని ఉపయోగించడం లేదు</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>బార్డర్ రంగు</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>
@@ -24401,18 +24768,6 @@
         <message>
             <source>Get driver</source>
             <translation>డ్రైవర్‌ను పొందండి</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>తదుపరి పునఃప్రారంభంలో మరో దశ</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>సెక్యూర్ బూట్ ఆన్‌లో ఉంది, కాబట్టి మీ PC అడాప్టర్ డ్రైవర్‌పై సంతకం చేసిన కీని విశ్వసించాలి. అది పునఃప్రారంభమైనప్పుడు, Prism OSకు ముందు నీలి స్క్రీన్ కనిపిస్తుంది. కొనసాగించడానికి ఒక కీని నొక్కండి, ఆపై Enroll MOK, Continue మరియు Yes ఎంచుకోండి, ఈ కోడ్‌ను టైప్ చేసి Enter నొక్కండి, ఆపై Reboot ఎంచుకోండి.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>మీరు టైప్ చేస్తున్నప్పుడు స్క్రీన్‌పై ఏదీ కనిపించదు. నీలి స్క్రీన్ దాటిపోతే, కీ నమోదు అయ్యే వరకు అడాప్టర్ ఆఫ్‌లోనే ఉంటుంది. కొత్త కోడ్ కోసం డ్రైవర్‌ను తీసివేసి, ఇక్కడ నుండి మళ్ళీ పొందండి.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

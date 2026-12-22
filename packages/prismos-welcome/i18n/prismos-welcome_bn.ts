@@ -993,6 +993,10 @@
             <source>Continue</source>
             <translation>চালিয়ে যান</translation>
         </message>
+        <message>
+            <source>That couldn't be saved. Prism OS asks again once you're signed in.</source>
+            <translation>এটি সংরক্ষণ করা যায়নি। আপনি সাইন ইন করলে Prism OS আবার জিজ্ঞাসা করবে।</translation>
+        </message>
     </context>
     <context>
         <name>WindowsAskStep</name>

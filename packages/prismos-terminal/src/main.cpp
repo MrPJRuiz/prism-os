@@ -86,6 +86,10 @@ int main(int argc, char *argv[])
     QQuickStyle::setStyle(QStringLiteral("Basic"));
     QQuickWindow::setDefaultAlphaBuffer(true);
 
+    // Before any QML loads: Config tells an account that has used Terminal
+    // before by its cache folder, which loading QML creates.
+    Config::instance();
+
     auto *window = new TerminalWindow(directory, command);
     if (!relayed.isEmpty()) {
         if (TerminalView *view = window->firstView()) {

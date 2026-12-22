@@ -313,8 +313,6 @@ void Graphics::readLine(const QString &line)
         m_step = rest;
     } else if (word == QLatin1String("reason")) {
         m_reason = rest;
-    } else if (word == QLatin1String("code")) {
-        m_code = rest;
     } else if (word == QLatin1String("plan")) {
         const int count = rest == QLatin1String("install") ? 5 : 2;
         if (m_plan != rest || m_stages.size() != count) {
@@ -420,6 +418,11 @@ qreal Graphics::progress() const
 bool Graphics::trialFailed() const
 {
     return QFile::exists(QStringLiteral("/var/lib/prismos/graphics-driver/failed"));
+}
+
+QString Graphics::fallback() const
+{
+    return QString::fromLatin1(readFile(QStringLiteral("/run/prismos/graphics-fallback")));
 }
 
 bool Graphics::nvidiaBuildRefused() const

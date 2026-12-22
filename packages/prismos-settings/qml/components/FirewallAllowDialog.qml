@@ -13,6 +13,8 @@ RecoveryDialog {
     id: dialog
 
     property string networkName
+    // On a Work network the rule is for work networks, otherwise for home.
+    property bool work: false
     property string what: "app"
     property int appIndex: 0
     property string portText
@@ -70,7 +72,7 @@ RecoveryDialog {
         error = "";
         const known = Firewall.serviceName(port, app ? app.proto : "tcp");
         const name = app ? app.name : known.length > 0 ? known : "Port " + port;
-        Firewall.allow(name, port, app ? app.proto : "both", scope, scope === "device" ? address : "", duration);
+        Firewall.allow(name, port, app ? app.proto : "both", scope, scope === "device" ? address : "", duration, work);
     }
 
     title: qsTr("Allow an app or port")

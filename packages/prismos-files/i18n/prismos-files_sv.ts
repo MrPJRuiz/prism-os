@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>Det finns ingen skiva i den här enheten. Sätt i en så öppnas den här.</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation>Ljud-cd</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1050,10 +1054,6 @@
             <translation>Prism OS hittar inte ”%1”. Kontrollera stavningen och försök igen.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Det är inte en plats som Prism OS känner till. Skriv en mapp eller fil, till exempel ~/Documents, eller en webbadress.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>skapa en fil</translation>
         </message>
@@ -1182,6 +1182,35 @@
         <message>
             <source>extract</source>
             <translation>extrahera</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Gör om ny genväg</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Ångra ny genväg</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Det är inte en plats eller ett program som Prism OS känner till. Skriv en mapp eller fil, till exempel ~/Documents, en webbadress eller namnet på en app.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Genväg</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Genväg</translation>
+        </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Gör om ny fil</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Ångra ny fil</translation>
         </message>
     </context>
     <context>
@@ -1890,6 +1919,22 @@
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Dubbelklicka för att öppna ett objekt (enkelklicka för att markera)</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Skapa genväg</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Flytta hit</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopiera hit</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Skapa genvägar här</translation>
+        </message>
     </context>
     <context>
         <name>FolderLook</name>
@@ -2226,6 +2271,10 @@
         <message>
             <source>No disc</source>
             <translation>Ingen skiva</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation>Öppna den för att spela upp eller kopiera låtarna</translation>
         </message>
     </context>
     <context>
@@ -3354,6 +3403,41 @@
         </message>
     </context>
     <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Säkert fack</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>Det gick inte att öppna det säkra facket</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>Det säkra facket behöver skrivbordets Wayland-skärm, och den finns inte.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>Det gick inte att konfigurera det säkra fackets filter för systemanrop.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>Det gick inte att konfigurera det säkra facket.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't make the sealed space for it.</source>
+            <translation>Prism OS kunde inte skapa det slutna utrymmet för det.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1 stängdes direkt</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>Det kan behövas något som det säkra facket stänger ute, till exempel internet.</translation>
+        </message>
+    </context>
+    <context>
         <name>SafeBoxPlan</name>
         <message>
             <source>Only files can open in the safe box.</source>
@@ -3509,10 +3593,6 @@
             <translation>Skapa en genväg</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>En genväg öppnar en fil, en mapp eller en webbsida härifrån.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Plats</translation>
         </message>
@@ -3535,6 +3615,30 @@
         <message>
             <source>Create</source>
             <translation>Skapa</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>En genväg öppnar en fil, en mapp, en app eller en webbsida härifrån.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Bläddra…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Fil</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Mapp</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Välj en fil</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Välj en mapp</translation>
         </message>
     </context>
     <context>

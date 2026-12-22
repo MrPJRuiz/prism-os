@@ -95,6 +95,46 @@
             <source>Blurs the desktop behind the text so it stays easy to read.</source>
             <translation>मजकुराच्या मागील डेस्कटॉप अस्पष्ट करते, म्हणजे तो वाचायला सोपा राहतो.</translation>
         </message>
+        <message>
+            <source>Colours</source>
+            <translation>रंग</translation>
+        </message>
+        <message>
+            <source>Change any of these in the scheme you chose. Choosing another scheme brings its own colours.</source>
+            <translation>तुम्ही निवडलेल्या रंगसंगतीत यांपैकी कोणताही रंग बदला. दुसरी रंगसंगती निवडल्यास तिचे स्वतःचे रंग येतात.</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>मजकूराचा रंग</translation>
+        </message>
+        <message>
+            <source>What you type, and most of what programs print.</source>
+            <translation>तुम्ही जे टाइप करता आणि प्रोग्राम जे दाखवतात त्यातील बहुतेक.</translation>
+        </message>
+        <message>
+            <source>Background colour</source>
+            <translation>पार्श्वभूमीचा रंग</translation>
+        </message>
+        <message>
+            <source>Prompt colour</source>
+            <translation>प्रॉम्प्टचा रंग</translation>
+        </message>
+        <message>
+            <source>Your name and this PC's before each command. Anything else that programs print in green changes with it.</source>
+            <translation>प्रत्येक कमांडच्या आधी तुमचे आणि या पीसीचे नाव. प्रोग्राम हिरव्या रंगात दाखवतात ते इतर सर्वही त्यासोबत बदलते.</translation>
+        </message>
+        <message>
+            <source>Reset to defaults</source>
+            <translation>डीफॉल्टवर रीसेट करा</translation>
+        </message>
+        <message>
+            <source>Puts every setting on this page back to how it came.</source>
+            <translation>या पेजवरील प्रत्येक सेटिंग मूळ स्थितीत आणते.</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>रीसेट करा</translation>
+        </message>
     </context>
     <context>
         <name>Chrome</name>
@@ -239,6 +279,13 @@
         <message>
             <source>Print selection</source>
             <translation>निवड प्रिंट करा</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourRow</name>
+        <message>
+            <source>Use the scheme's colour</source>
+            <translation>रंगसंगतीचा रंग वापरा</translation>
         </message>
     </context>
     <context>

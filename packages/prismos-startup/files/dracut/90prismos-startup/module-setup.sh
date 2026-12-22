@@ -29,7 +29,7 @@ nvidia_own() {
 installkernel() {
     # FAT to look for other systems' boot loaders, NTFS for a Windows on a
     # PC without UEFI, and the keyboards the choice is made with.
-    hostonly='' instmods vfat nls_cp437 nls_ascii nls_utf8 ntfs3 evdev hid_generic usbhid xhci_pci xhci_hcd ehci_pci
+    hostonly='' instmods vfat nls_cp437 nls_ascii nls_utf8 ntfs3 ntfs evdev hid_generic usbhid xhci_pci xhci_hcd ehci_pci
     if nvidia_own; then
         hostonly='' instmods nvidia nvidia-modeset nvidia-drm || true
     fi

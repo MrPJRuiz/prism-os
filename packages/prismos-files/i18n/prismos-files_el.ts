@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>Δεν υπάρχει δίσκος σε αυτή τη μονάδα. Τοποθετήστε έναν και θα ανοίξει εδώ.</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation>CD ήχου</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1050,10 +1054,6 @@
             <translation>Το Prism OS δεν βρίσκει το «%1». Ελέγξτε την ορθογραφία και δοκιμάστε ξανά.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Αυτή δεν είναι τοποθεσία που γνωρίζει το Prism OS. Πληκτρολογήστε έναν φάκελο ή αρχείο όπως ~/Documents ή μια διεύθυνση web.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>δημιουργία αρχείου</translation>
         </message>
@@ -1182,6 +1182,35 @@
         <message>
             <source>extract</source>
             <translation>κάνει εξαγωγή</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Επανάληψη νέας συντόμευσης</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Αναίρεση νέας συντόμευσης</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Αυτή δεν είναι τοποθεσία ή πρόγραμμα που γνωρίζει το Prism OS. Πληκτρολογήστε έναν φάκελο ή αρχείο όπως ~/Documents, μια διεύθυνση web ή το όνομα μιας εφαρμογής.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Συντόμευση</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Συντόμευση</translation>
+        </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Επανάληψη νέου αρχείου</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Αναίρεση νέου αρχείου</translation>
         </message>
     </context>
     <context>
@@ -1890,6 +1919,22 @@
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Διπλό κλικ για άνοιγμα στοιχείου (μονό κλικ για επιλογή)</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Δημιουργία συντόμευσης</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Μετακίνηση εδώ</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Αντιγραφή εδώ</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Δημιουργία συντομεύσεων εδώ</translation>
+        </message>
     </context>
     <context>
         <name>FolderLook</name>
@@ -2226,6 +2271,10 @@
         <message>
             <source>No disc</source>
             <translation>Χωρίς δίσκο</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation>Ανοίξτε το για να αναπαραγάγετε ή να αντιγράψετε τα τραγούδια</translation>
         </message>
     </context>
     <context>
@@ -3354,6 +3403,41 @@
         </message>
     </context>
     <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Ασφαλές κουτί</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>Δεν ήταν δυνατό το άνοιγμα του Ασφαλούς κουτιού</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>Το Ασφαλές κουτί χρειάζεται την οθόνη Wayland της επιφάνειας εργασίας, αλλά δεν είναι διαθέσιμη.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>Δεν ήταν δυνατή η ρύθμιση του φίλτρου κλήσεων συστήματος του Ασφαλούς κουτιού.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>Δεν ήταν δυνατή η ρύθμιση του Ασφαλούς κουτιού.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't make the sealed space for it.</source>
+            <translation>Το Prism OS δεν μπόρεσε να δημιουργήσει τον απομονωμένο χώρο για την εφαρμογή.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>Η εφαρμογή %1 έκλεισε αμέσως</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>Μπορεί να χρειάζεται κάτι που το Ασφαλές κουτί δεν επιτρέπει, όπως το internet.</translation>
+        </message>
+    </context>
+    <context>
         <name>SafeBoxPlan</name>
         <message>
             <source>Only files can open in the safe box.</source>
@@ -3509,10 +3593,6 @@
             <translation>Δημιουργία συντόμευσης</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Μια συντόμευση ανοίγει από εδώ ένα αρχείο, έναν φάκελο ή μια ιστοσελίδα.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Θέση</translation>
         </message>
@@ -3535,6 +3615,30 @@
         <message>
             <source>Create</source>
             <translation>Δημιουργία</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Μια συντόμευση ανοίγει από εδώ ένα αρχείο, έναν φάκελο, μια εφαρμογή ή μια ιστοσελίδα.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Αναζήτηση…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Αρχείο</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Φάκελος</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Επιλογή αρχείου</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Επιλογή φακέλου</translation>
         </message>
     </context>
     <context>

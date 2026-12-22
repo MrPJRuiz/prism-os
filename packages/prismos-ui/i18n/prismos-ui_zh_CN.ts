@@ -2,6 +2,100 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="zh_CN">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>正在安全启动</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>输入磁盘密码</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>密码不正确。请重试。</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>输入 PIN 以启动</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>PIN 不正确。请重试。</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>输入安全密钥的 PIN</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>请触摸你的安全密钥</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>输入紧急锁定密码</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>输入之前，你的文件将保持加密</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>大写锁定已打开</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>使用此颜色</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>选择颜色</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>取消</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>深浅</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>色调</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>十六进制代码</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>红色</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>绿色</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>蓝色</translation>
+        </message>
+    </context>
+    <context>
         <name>ComboBox</name>
         <message>
             <source>%1, %2</source>
@@ -41,6 +135,60 @@
         <message>
             <source>Scrolling strip</source>
             <translation>滚动长条</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>此网络没有为你的电脑分配 IP 地址</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>路由器可能已没有可分配的地址。请重启路由器，或重试。</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>在获得地址之前，任何内容都无法加载。请重启路由器，或重试。</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>正在重试</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>重试</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>这是家庭网络、工作网络还是公用网络？</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>家庭</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>你信任这里的设备。可以查找打印机和屏幕、共享文件并关联手机。</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>工作</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>查找并使用打印机和共享文件夹。除非你打开相应选项，否则这台电脑不会共享自己的任何内容。</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>公用</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>咖啡馆、酒店和其他任何地方。这台电脑保持隐藏，也不会查找其他设备。</translation>
         </message>
     </context>
     <context>
@@ -184,6 +332,17 @@
         <message>
             <source>Selection</source>
             <translation>所选内容</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>此网络被视为公用网络。</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>更改</translation>
         </message>
     </context>
     <context>

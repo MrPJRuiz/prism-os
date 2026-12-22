@@ -237,6 +237,14 @@
             <source>Each one opens as a new presentation with example slides in it. Type over them; new slides you add follow the same design.</source>
             <translation>แต่ละอันเปิดเป็นงานนำเสนอใหม่ที่มีสไลด์ตัวอย่าง พิมพ์ทับได้เลย สไลด์ใหม่ที่คุณเพิ่มจะใช้ดีไซน์เดียวกัน</translation>
         </message>
+        <message>
+            <source>The menus in your language haven't downloaded yet. Prism OS tries again when this PC is online.</source>
+            <translation>เมนูในภาษาของคุณยังไม่ได้ดาวน์โหลด Prism OS จะลองอีกครั้งเมื่อพีซีเครื่องนี้ออนไลน์</translation>
+        </message>
+        <message>
+            <source>Downloading the menus in your language. They show the next time you open a document.</source>
+            <translation>กำลังดาวน์โหลดเมนูในภาษาของคุณ เมนูจะแสดงเมื่อคุณเปิดเอกสารครั้งถัดไป</translation>
+        </message>
     </context>
     <context>
         <name>Office</name>
@@ -865,10 +873,6 @@
         <message>
             <source>Opens and saves Word files</source>
             <translation>เปิดและบันทึกไฟล์ Word</translation>
-        </message>
-        <message>
-            <source>Built on LibreOffice</source>
-            <translation>สร้างบน LibreOffice</translation>
         </message>
     </context>
 </TS>

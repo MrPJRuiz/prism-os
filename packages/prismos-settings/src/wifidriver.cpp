@@ -98,8 +98,6 @@ void WifiDriver::install()
             const QString line = QString::fromUtf8(m_process->readLine()).trimmed();
             if (line.startsWith(QLatin1String("step "))) {
                 m_step = line.mid(5);
-            } else if (line.startsWith(QLatin1String("code "))) {
-                m_code = line.mid(5);
             }
             Q_EMIT changed();
         }

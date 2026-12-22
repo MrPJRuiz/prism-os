@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>এই ড্রাইভে কোনো ডিস্ক নেই। একটি ডিস্ক ঢোকান, এটি এখানে খুলবে।</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation>অডিও সিডি</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1050,10 +1054,6 @@
             <translation>Prism OS “%1” খুঁজে পাচ্ছে না। বানান দেখে নিয়ে আবার চেষ্টা করুন।</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>এটি Prism OS-এর চেনা জায়গা নয়। ~/Documents-এর মতো একটি ফোল্ডার বা ফাইল, অথবা একটি ওয়েব ঠিকানা টাইপ করুন।</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>ফাইল তৈরি করা</translation>
         </message>
@@ -1182,6 +1182,35 @@
         <message>
             <source>extract</source>
             <translation>এক্সট্র্যাক্ট করতে</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>আবার নতুন শর্টকাট তৈরি করুন</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>নতুন শর্টকাট পূর্বাবস্থায় ফেরান</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>এটি Prism OS-এর চেনা জায়গা বা প্রোগ্রাম নয়। ~/Documents-এর মতো একটি ফোল্ডার বা ফাইল, একটি ওয়েব ঠিকানা, অথবা একটি অ্যাপের নাম টাইপ করুন।</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - শর্টকাট</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>শর্টকাট</translation>
+        </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>আবার নতুন ফাইল তৈরি করুন</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>নতুন ফাইল পূর্বাবস্থায় ফেরান</translation>
         </message>
     </context>
     <context>
@@ -1890,6 +1919,22 @@
             <source>Double-click to open an item (single-click to select)</source>
             <translation>একটি আইটেম খুলতে ডাবল ক্লিক করুন (নির্বাচন করতে একক ক্লিক করুন)</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>শর্টকাট তৈরি করুন</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>এখানে সরান</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>এখানে কপি করুন</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>এখানে শর্টকাট তৈরি করুন</translation>
+        </message>
     </context>
     <context>
         <name>FolderLook</name>
@@ -2226,6 +2271,10 @@
         <message>
             <source>No disc</source>
             <translation>কোনো ডিস্ক নেই</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation>গান চালাতে বা কপি করতে এটি খুলুন</translation>
         </message>
     </context>
     <context>
@@ -2725,7 +2774,7 @@
         </message>
         <message>
             <source>Looking for PCs nearby. They need Prism OS, and this network marked Home on both.</source>
-            <translation>কাছের পিসি খোঁজা হচ্ছে। সেগুলোতে Prism OS লাগবে, আর দুটোতেই এই নেটওয়ার্ক ব্যক্তিগত হিসেবে চিহ্নিত থাকতে হবে।</translation>
+            <translation>কাছের পিসি খোঁজা হচ্ছে। সেগুলোতে Prism OS লাগবে, আর দুটোতেই এই নেটওয়ার্ক বাড়ি হিসেবে চিহ্নিত থাকতে হবে।</translation>
         </message>
         <message>
             <source>Send</source>
@@ -3354,6 +3403,41 @@
         </message>
     </context>
     <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>সেফ বক্স</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>সেফ বক্স খোলা যায়নি</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>সেফ বক্সের জন্য ডেস্কটপের Wayland ডিসপ্লে দরকার, কিন্তু সেটি নেই।</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>সেফ বক্সের সিস্টেম কল ফিল্টার সেট আপ করা যায়নি।</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>সেফ বক্স সেট আপ করা যায়নি।</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't make the sealed space for it.</source>
+            <translation>Prism OS এর জন্য আলাদা সুরক্ষিত জায়গা তৈরি করতে পারেনি।</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1 সঙ্গে সঙ্গে বন্ধ হয়ে গেছে</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>এর হয়তো এমন কিছু দরকার যা সেফ বক্স ঢুকতে দেয় না, যেমন ইন্টারনেট।</translation>
+        </message>
+    </context>
+    <context>
         <name>SafeBoxPlan</name>
         <message>
             <source>Only files can open in the safe box.</source>
@@ -3509,10 +3593,6 @@
             <translation>একটি শর্টকাট তৈরি করুন</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>শর্টকাট এখান থেকে একটি ফাইল, ফোল্ডার বা ওয়েব পৃষ্ঠা খোলে।</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>অবস্থান</translation>
         </message>
@@ -3535,6 +3615,30 @@
         <message>
             <source>Create</source>
             <translation>তৈরি করুন</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>শর্টকাট এখান থেকে একটি ফাইল, ফোল্ডার, অ্যাপ বা ওয়েব পৃষ্ঠা খোলে।</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>ব্রাউজ করুন…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>ফাইল</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>ফোল্ডার</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>একটি ফাইল বেছে নিন</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>একটি ফোল্ডার বেছে নিন</translation>
         </message>
     </context>
     <context>

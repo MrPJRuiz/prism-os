@@ -2,6 +2,100 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="sl">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>Varen zagon</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Vnesite geslo za disk</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>To geslo ni delovalo. Poskusite znova.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Za zagon vnesite PIN</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>Ta PIN ni deloval. Poskusite znova.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Vnesite PIN varnostnega ključa</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Dotaknite se varnostnega ključa</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Vnesite geslo za zaklep</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>Dokler ga ne vnesete, so datoteke šifrirane</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock je vklopljen</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>Uporabi to barvo</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>Izberite barvo</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Prekliči</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>Odtenek</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>Barvni ton</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>Šestnajstiška koda</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Rdeča</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Zelena</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Modra</translation>
+        </message>
+    </context>
+    <context>
         <name>ComboBox</name>
         <message>
             <source>%1, %2</source>
@@ -41,6 +135,60 @@
         <message>
             <source>Scrolling strip</source>
             <translation>Drsni trak</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>To omrežje vašemu računalniku ne dodeli naslova IP</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>Usmerjevalniku je morda zmanjkalo prostih naslovov. Znova zaženite usmerjevalnik ali poskusite znova.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>Dokler ga ne dobi, se ne bo nič naložilo. Znova zaženite usmerjevalnik ali poskusite znova.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>Ponovni poskus</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Poskusi znova</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>Je to domače, službeno ali javno omrežje?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Domače</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Napravam tukaj zaupate. Najdite tiskalnike in zaslone, delite datoteke in povežite telefon.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Službeno</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Najdite in uporabljajte tiskalnike in mape v skupni rabi. Ta računalnik ne deli ničesar svojega, dokler tega ne vklopite.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Javno</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Kavarne, hoteli in vse drugo. Ta računalnik ostane skrit in ne išče drugih naprav.</translation>
         </message>
     </context>
     <context>
@@ -190,6 +338,17 @@
         <message>
             <source>Selection</source>
             <translation>Izbor</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>To omrežje se obravnava kot javno.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Spremeni</translation>
         </message>
     </context>
     <context>

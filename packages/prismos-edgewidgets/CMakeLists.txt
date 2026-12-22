@@ -54,6 +54,7 @@ qt_add_qml_module(prismos-edgewidgets
         src/core/edgeconfig.cpp src/core/edgeconfig.h
         src/core/stacksurface.cpp src/core/stacksurface.h
         src/core/edgecore.cpp src/core/edgecore.h
+        src/core/edgeink.cpp src/core/edgeink.h
         ${WIDGET_SOURCES}
 )
 target_include_directories(prismos-edgewidgets PRIVATE

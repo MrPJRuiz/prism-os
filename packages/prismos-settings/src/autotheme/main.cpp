@@ -2,11 +2,13 @@
 // and sunset while Settings' theme is Automatic, and keeps the window title
 // bars, the icons and the Plasma style (the glass of Start and the flyouts)
 // in step with the colour scheme, the theme and stronger text on glass
-// however they were changed (Settings, Welcome, the switch here). Started
-// with every session.
+// however they were changed (Settings, Welcome, the switch here). It also
+// changes the wallpaper with the scheme for anyone who chose one for light
+// mode and another for dark mode. Started with every session.
 
 #include "sun.h"
 #include "../scene.h"
+#include "wallpaperpair.h"
 
 #include <KConfig>
 #include <KConfigGroup>
@@ -18,7 +20,10 @@
 #include <QDBusConnection>
 #include <QDBusMessage>
 #include <QDBusPendingCall>
+#include <QDBusPendingCallWatcher>
+#include <QDBusPendingReply>
 #include <QFile>
+#include <QFileInfo>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QProcess>
@@ -79,6 +84,7 @@ public:
         connect(m_globals.data(), &KConfigWatcher::configChanged, this, &Switcher::matchDecoration);
         connect(m_globals.data(), &KConfigWatcher::configChanged, this, &Switcher::matchIcons);
         connect(m_globals.data(), &KConfigWatcher::configChanged, this, &Switcher::matchStyle);
+        connect(m_globals.data(), &KConfigWatcher::configChanged, this, &Switcher::matchWallpaper);
 
         // Checking once a minute also covers waking from sleep, a changed
         // time zone and a clock set by hand, which a timer aimed at the next
@@ -90,16 +96,34 @@ public:
         connect(&m_tick, &QTimer::timeout, this, &Switcher::matchDecoration);
         connect(&m_tick, &QTimer::timeout, this, &Switcher::matchIcons);
         connect(&m_tick, &QTimer::timeout, this, &Switcher::matchStyle);
+        connect(&m_tick, &QTimer::timeout, this, &Switcher::matchWallpaper);
         m_tick.start();
 
         QDBusConnection::systemBus().connect(QStringLiteral("org.freedesktop.login1"), QStringLiteral("/org/freedesktop/login1"),
                                              QStringLiteral("org.freedesktop.login1.Manager"), QStringLiteral("PrepareForSleep"), this,
                                              SLOT(check()));
+
+        m_wallpaperRetry.setSingleShot(true);
+        m_wallpaperRetry.setInterval(5000);
+        connect(&m_wallpaperRetry, &QTimer::timeout, this, &Switcher::matchWallpaper);
+        // A screen plugged back in shows the picture it had when it went,
+        // which can be the other mode's. Plasma needs a moment to give it a
+        // desktop.
+        m_screens.setSingleShot(true);
+        m_screens.setInterval(4000);
+        connect(&m_screens, &QTimer::timeout, this, [this] {
+            m_wallpaperAgain = true;
+            matchWallpaper();
+        });
+        QDBusConnection::sessionBus().connect(QString(), QStringLiteral("/backend"), QStringLiteral("org.kde.kscreen.Backend"),
+                                              QStringLiteral("configChanged"), &m_screens, SLOT(start()));
+
         refreshScheme();
         check();
         matchDecoration();
         matchIcons();
         matchStyle();
+        matchWallpaper();
     }
 
     // Applying a colour scheme copies its colours into the user's own
@@ -293,6 +317,57 @@ public:
         process->start(tool, {wanted});
     }
 
+    // The pair chosen in Settings > Personalisation > Background. Only a
+    // change of mode (or a screen arriving) touches the desktop, so a picture
+    // someone sets in between stays until then.
+    Q_SLOT void matchWallpaper()
+    {
+        if (m_wallpapering) {
+            return;
+        }
+        const WallpaperPair::Pair pair = WallpaperPair::read();
+        const bool light = WallpaperPair::lightMode();
+        const bool changed = light != pair.lightShown;
+        if (!pair.on || (!changed && !m_wallpaperAgain)) {
+            m_wallpaperAgain = false;
+            return;
+        }
+        // A picture that has gone (a drive not plugged in) would leave the
+        // desktop black.
+        if (!QFileInfo::exists(pair.picture(light))) {
+            return;
+        }
+        m_wallpaperAgain = false;
+        m_wallpapering = true;
+        auto message = QDBusMessage::createMethodCall(QStringLiteral("org.kde.plasmashell"), QStringLiteral("/PlasmaShell"),
+                                                      QStringLiteral("org.kde.PlasmaShell"), QStringLiteral("evaluateScript"));
+        message << WallpaperPair::switchScript(pair, light, changed, WallpaperPair::pluginFor(pair.picture(light)));
+        message.setAutoStartService(false);
+        auto watcher = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(message), this);
+        connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher, light, changed] {
+            watcher->deleteLater();
+            m_wallpapering = false;
+            const QDBusPendingReply<QString> reply = *watcher;
+            QString adopted;
+            if (reply.isError() || !WallpaperPair::readAnswer(reply.value(), &adopted)) {
+                // This starts before Plasma does at sign-in.
+                m_wallpaperAgain = !changed;
+                m_wallpaperRetry.start();
+                return;
+            }
+            if (changed) {
+                WallpaperPair::Pair now = WallpaperPair::read();
+                if (!adopted.isEmpty()) {
+                    (light ? now.dark : now.light) = adopted;
+                }
+                now.lightShown = light;
+                WallpaperPair::write(now);
+            }
+            // The theme may have been changed back meanwhile.
+            matchWallpaper();
+        });
+    }
+
     Q_SLOT void check()
     {
         const auto mode = appearanceMode();
@@ -364,10 +439,14 @@ private:
     KConfigWatcher::Ptr m_prismos;
     KConfigWatcher::Ptr m_globals;
     QTimer m_tick;
+    QTimer m_wallpaperRetry;
+    QTimer m_screens;
     bool m_applying = false;
     bool m_styling = false;
     bool m_iconing = false;
     bool m_restyle = false;
+    bool m_wallpapering = false;
+    bool m_wallpaperAgain = false;
 };
 }
 

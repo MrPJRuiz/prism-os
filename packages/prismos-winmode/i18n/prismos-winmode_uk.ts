@@ -759,6 +759,153 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>The Windows app</source>
+            <translation>Програма Windows</translation>
+        </message>
+        <message>
+            <source>Windows mode is still being set up. Windows apps open once it's finished.</source>
+            <translation>Режим Windows ще налаштовується. Програми Windows відкриватимуться після завершення.</translation>
+        </message>
+        <message>
+            <source>Windows mode is busy. Try again in a moment.</source>
+            <translation>Режим Windows зайнятий. Повторіть спробу за мить.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't set up on this PC. Set it up again from Settings.</source>
+            <translation>Режим Windows не налаштовано на цьому ПК. Налаштуйте його знову в Параметрах.</translation>
+        </message>
+        <message>
+            <source>Windows mode on this PC is set up for another account.</source>
+            <translation>Режим Windows на цьому ПК налаштовано для іншого облікового запису.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC is short of free memory. Close some apps, then try again.</source>
+            <translation>Не вдалося запустити Windows, оскільки на цьому ПК замало вільної пам'яті. Закрийте деякі програми й повторіть спробу.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC's disk is full. Free up some space, then try again.</source>
+            <translation>Не вдалося запустити Windows, оскільки диск цього ПК заповнений. Звільніть місце й повторіть спробу.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because virtualisation isn't available. Check it's switched on in the PC's firmware settings.</source>
+            <translation>Не вдалося запустити Windows, оскільки віртуалізація недоступна. Перевірте, чи ввімкнуто її в параметрах мікропрограми ПК.</translation>
+        </message>
+        <message>
+            <source>The part of Prism OS that runs Windows isn't answering. Restart the PC, then try again.</source>
+            <translation>Компонент Prism OS, який запускає Windows, не відповідає. Перезавантажте ПК і повторіть спробу.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because Prism OS is using its drive. Close anything open from it, then try again.</source>
+            <translation>Не вдалося запустити Windows, оскільки Prism OS використовує її диск. Закрийте все, що з нього відкрито, і повторіть спробу.</translation>
+        </message>
+        <message>
+            <source>Windows started but stopped responding. Try again, or restart the PC.</source>
+            <translation>Windows запустилася, але перестала відповідати. Повторіть спробу або перезавантажте ПК.</translation>
+        </message>
+        <message>
+            <source>Windows started but isn't letting Prism OS connect yet. Try again in a minute.</source>
+            <translation>Windows запустилася, але ще не дозволяє Prism OS підключитися. Повторіть спробу за хвилину.</translation>
+        </message>
+        <message>
+            <source>Windows took too long to start. Try again, or restart the PC.</source>
+            <translation>Windows запускалася надто довго. Повторіть спробу або перезавантажте ПК.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start. Try again, or restart the PC.</source>
+            <translation>Не вдалося запустити Windows. Повторіть спробу або перезавантажте ПК.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't answering. Restart the PC, then try again.</source>
+            <translation>Режим Windows не відповідає. Перезавантажте ПК і спробуйте ще раз.</translation>
+        </message>
+        <message>
+            <source>Windows mode couldn't sign in to Windows. Restart the PC, then try again.</source>
+            <translation>Режиму Windows не вдалося ввійти у Windows. Перезавантажте ПК і повторіть спробу.</translation>
+        </message>
+        <message>
+            <source>Windows didn't accept Windows mode's sign-in. Try again, and Windows mode signs in afresh.</source>
+            <translation>Windows не прийняла вхід режиму Windows. Повторіть спробу, і режим Windows увійде заново.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't connect to Windows. Try again, or restart the PC.</source>
+            <translation>Prism OS не вдалося підключитися до Windows. Повторіть спробу або перезавантажте ПК.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't open the window for %1. Try again, or restart the PC.</source>
+            <translation>Prism OS не вдалося відкрити вікно %1. Повторіть спробу або перезавантажте ПК.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start %1. Try again.</source>
+            <translation>Windows не вдалося запустити %1. Повторіть спробу.</translation>
+        </message>
+        <message>
+            <source>Windows signed in but wasn't ready to open %1 in time. Try again.</source>
+            <translation>Вхід у Windows виконано, але вона не встигла підготуватися до відкриття %1. Повторіть спробу.</translation>
+        </message>
+        <message>
+            <source>The connection to Windows ended while %1 was opening. Try again.</source>
+            <translation>З'єднання з Windows перервалося під час відкриття %1. Повторіть спробу.</translation>
+        </message>
+        <message>
+            <source>%1 started, but Windows kept its window hidden.</source>
+            <translation>%1 працює, але Windows приховала вікно.</translation>
+        </message>
+        <message>
+            <source>%1 didn't show a window.</source>
+            <translation>%1 не показує вікна.</translation>
+        </message>
+        <message>
+            <source>%1 closed before it opened. It may have run into a problem.</source>
+            <translation>%1: закрито ще до відкриття. Можливо, сталася помилка.</translation>
+        </message>
+        <message>
+            <source>Opening %1 was cancelled.</source>
+            <translation>Відкриття %1 скасовано.</translation>
+        </message>
+        <message>
+            <source>%1 is already running in Windows, in the background, and didn't open a window this time.</source>
+            <translation>%1 вже працює у Windows у фоновому режимі й цього разу не відкриває вікна.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open, and Windows mode never heard why.</source>
+            <translation>Не вдалося відкрити %1, і режим Windows не отримав відомостей про причину.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open. Try again, or restart the PC.</source>
+            <translation>Не вдалося відкрити %1. Повторіть спробу або перезавантажте ПК.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Режим Windows</translation>
+        </message>
+        <message>
+            <source>%1 didn't open</source>
+            <translation>%1 не відкрився</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>Подробиці</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Copy %1 into Documents and open the copy?</source>
+            <translation>Програми Windows можуть відкривати файли лише у ваших спільних папках. Скопіювати %1 до Документів і відкрити копію?</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Move it to Documents, then try again.</source>
+            <translation>Програми Windows можуть відкривати файли лише у ваших спільних папках. Перемістіть файл до Документів і повторіть спробу.</translation>
+        </message>
+        <message>
+            <source>The file couldn't be copied to Documents. Check there's space on this PC.</source>
+            <translation>Не вдалося скопіювати файл до Документів. Перевірте, чи є місце на цьому ПК.</translation>
+        </message>
+        <message>
+            <source>Restart this PC to finish.</source>
+            <translation>Перезавантажте цей ПК, щоб завершити.</translation>
+        </message>
+    </context>
+    <context>
         <name>SetupApp</name>
         <message>
             <source>Up to %1 GB</source>
@@ -1566,6 +1713,26 @@
         <message>
             <source>Windows stopped partway through getting ready. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
             <translation>Підготовку Windows перервано на півдорозі. Повторіть спробу, а якщо це станеться знову, надішліть це через «Повідомити про проблему», щоб ми все виправили.</translation>
+        </message>
+        <message>
+            <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
+            <translation>Встановлення Windows перервано на півдорозі. Повторіть спробу, а якщо це станеться знову, надішліть це через «Повідомити про проблему», щоб ми все виправили.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Програма встановлення Windows завантажилася, але зупинилася, нічого не встановивши. Надішліть це через «Повідомити про проблему», що додає знімок місця, де зупинилася Windows.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Програма встановлення Windows завантажилася з вашого файлу, але зупинилася, нічого не встановивши. Почніть спочатку й дозвольте режиму Windows завантажити Windows 11 від Microsoft.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>Процесор цього ПК не підтримує поточні версії Windows 11, тому режим Windows на ньому не працюватиме.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>Цей файл є зміненою копією Windows 11 із власними відповідями для встановлення, які заважають режиму Windows її налаштувати. Використайте оригінал від Microsoft.</translation>
         </message>
     </context>
 </TS>

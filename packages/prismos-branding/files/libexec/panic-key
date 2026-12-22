@@ -101,13 +101,18 @@ offer() {
     # Critical, so it waits on screen until answered instead of timing out
     # into the history, where its button would no longer work.
     answer=$(notify-send --app-name="Prism OS" --icon=network-offline --urgency=critical \
-        --action=on="Turn back on" --wait \
-        "The network is off" "The panic key cut it. Turn it back on when you are ready.")
+        --action=on="$(say "Turn back on")" --wait \
+        "$(say "The network is off")" "$(say "The panic key cut it. Turn it back on when you are ready.")")
     [ "$answer" = on ] || exit 0
 
     [ "$networking" = yes ] && nmcli networking on
     [ "$bluetooth" = yes ] && rfkill unblock bluetooth
     rm -f "$cut"
+}
+
+# In the person's language (prismos-ui), or in English without it.
+say() {
+    prismos-text "$@" 2>/dev/null || printf '%s\n' "$1"
 }
 
 case ${1:-} in

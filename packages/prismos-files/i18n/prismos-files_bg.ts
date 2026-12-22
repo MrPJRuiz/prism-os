@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>В това устройство няма диск. Поставете диск и той ще се отвори тук.</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation>Аудио CD</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1050,10 +1054,6 @@
             <translation>Prism OS не може да намери „%1“. Проверете правописа и опитайте отново.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Това не е място, което Prism OS познава. Въведете папка или файл, например ~/Documents, или уеб адрес.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>създаване на файл</translation>
         </message>
@@ -1182,6 +1182,35 @@
         <message>
             <source>extract</source>
             <translation>извлечете</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Повторно създаване на пряк път</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Отмяна на новия пряк път</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Това не е място или програма, които Prism OS познава. Въведете папка или файл, например ~/Documents, уеб адрес или името на приложение.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Пряк път</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Пряк път</translation>
+        </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Повторно създаване на файл</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Отмяна на новия файл</translation>
         </message>
     </context>
     <context>
@@ -1890,6 +1919,22 @@
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Отваряне на елемент с двойно щракване (едно щракване за избиране)</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Създаване на пряк път</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Преместване тук</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Копиране тук</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Създаване на преки пътища тук</translation>
+        </message>
     </context>
     <context>
         <name>FolderLook</name>
@@ -2226,6 +2271,10 @@
         <message>
             <source>No disc</source>
             <translation>Няма диск</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation>Отворете го, за да пуснете или копирате песните</translation>
         </message>
     </context>
     <context>
@@ -2725,7 +2774,7 @@
         </message>
         <message>
             <source>Looking for PCs nearby. They need Prism OS, and this network marked Home on both.</source>
-            <translation>Търсене на компютри наблизо. На тях трябва да има Prism OS и тази мрежа да е отбелязана като Частна и на двата.</translation>
+            <translation>Търсене на компютри наблизо. На тях трябва да има Prism OS и тази мрежа да е отбелязана като Домашна и на двата.</translation>
         </message>
         <message>
             <source>Send</source>
@@ -3354,6 +3403,41 @@
         </message>
     </context>
     <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Защитена кутия</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>Защитената кутия не можа да се отвори</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>Защитената кутия се нуждае от Wayland дисплея на работния плот, а той липсва.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>Филтърът за системни извиквания на защитената кутия не можа да бъде настроен.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>Защитената кутия не можа да бъде настроена.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't make the sealed space for it.</source>
+            <translation>Prism OS не можа да създаде изолираното пространство.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1 се затвори веднага</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>Може да е нужно нещо, което защитената кутия не допуска, например интернет.</translation>
+        </message>
+    </context>
+    <context>
         <name>SafeBoxPlan</name>
         <message>
             <source>Only files can open in the safe box.</source>
@@ -3509,10 +3593,6 @@
             <translation>Създаване на пряк път</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Прякият път отваря файл, папка или уеб страница оттук.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Местоположение</translation>
         </message>
@@ -3535,6 +3615,30 @@
         <message>
             <source>Create</source>
             <translation>Създаване</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Прекият път отваря файл, папка, приложение или уеб страница оттук.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Преглед…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Файл</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Папка</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Избор на файл</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Избор на папка</translation>
         </message>
     </context>
     <context>

@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>V tem pogonu ni diska. Vstavite disk in odprl se bo tukaj.</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation>Zvočni CD</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1050,10 +1054,6 @@
             <translation>Prism OS ne najde „%1“. Preverite črkovanje in poskusite znova.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>To ni mesto, ki ga Prism OS pozna. Vnesite mapo ali datoteko, na primer ~/Documents, ali spletni naslov.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>ustvarjanje datoteke</translation>
         </message>
@@ -1186,6 +1186,35 @@
         <message>
             <source>extract</source>
             <translation>razširiti</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Ponovi novo bližnjico</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Razveljavi novo bližnjico</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>To ni mesto ali program, ki ga Prism OS pozna. Vnesite mapo ali datoteko, na primer ~/Documents, spletni naslov ali ime aplikacije.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Bližnjica</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Bližnjica</translation>
+        </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Ponovi novo datoteko</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Razveljavi novo datoteko</translation>
         </message>
     </context>
     <context>
@@ -1894,6 +1923,22 @@
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Za odpiranje elementa dvokliknite (za izbiro enkrat kliknite)</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Ustvari bližnjico</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Premakni sem</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopiraj sem</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Ustvari bližnjice tukaj</translation>
+        </message>
     </context>
     <context>
         <name>FolderLook</name>
@@ -2232,6 +2277,10 @@
         <message>
             <source>No disc</source>
             <translation>Ni diska</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation>Odprite ga za predvajanje ali kopiranje skladb</translation>
         </message>
     </context>
     <context>
@@ -3378,6 +3427,41 @@
         </message>
     </context>
     <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Varna škatla</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>Varne škatle ni bilo mogoče odpreti</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>Varna škatla potrebuje zaslon Wayland namizja, ki pa ni na voljo.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>Filtra sistemskih klicev varne škatle ni bilo mogoče nastaviti.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>Varne škatle ni bilo mogoče nastaviti.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't make the sealed space for it.</source>
+            <translation>Prism OS zanjo ni mogel ustvariti zaprtega prostora.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1: takojšnje zaprtje</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>Morda potrebuje nekaj, česar varna škatla ne prepušča, na primer internet.</translation>
+        </message>
+    </context>
+    <context>
         <name>SafeBoxPlan</name>
         <message>
             <source>Only files can open in the safe box.</source>
@@ -3533,10 +3617,6 @@
             <translation>Ustvari bližnjico</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Bližnjica od tu odpre datoteko, mapo ali spletno stran.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Mesto</translation>
         </message>
@@ -3559,6 +3639,30 @@
         <message>
             <source>Create</source>
             <translation>Ustvari</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Bližnjica od tu odpre datoteko, mapo, aplikacijo ali spletno stran.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Prebrskaj …</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Datoteka</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Mapa</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Izberite datoteko</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Izberite mapo</translation>
         </message>
     </context>
     <context>

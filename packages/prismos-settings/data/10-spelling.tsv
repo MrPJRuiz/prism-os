@@ -1,0 +1,40 @@
+# Packages a display language needs, fetched by system-language once an
+# account uses it: language, packages, and optionally the package they are
+# only for. Any package can add a file here. This one: spelling, for Mail,
+# Notes, Write and every other text box. Finnish, Marathi, Tamil, Malay and
+# Filipino have none that Hunspell reads; Chinese and Japanese need none.
+ar	hunspell-ar
+bg	hunspell-bg
+bn	hunspell-bn
+ca	hunspell-ca
+cs	hunspell-cs
+da	hunspell-da
+de	hunspell-de-de
+el	hunspell-el
+es	hunspell-es
+et	myspell-et
+fr	hunspell-fr
+hi	hunspell-hi
+hr	hunspell-hr
+hu	hunspell-hu
+id	hunspell-id
+it	hunspell-it
+ko	hunspell-ko
+lt	hunspell-lt
+lv	hunspell-lv
+nb	hunspell-no
+nl	hunspell-nl
+pl	hunspell-pl
+pt	hunspell-pt-pt
+pt_BR	hunspell-pt-br
+ro	hunspell-ro
+ru	hunspell-ru
+sk	hunspell-sk
+sl	hunspell-sl
+sr	hunspell-sr
+sv	hunspell-sv
+te	hunspell-te
+th	hunspell-th
+tr	hunspell-tr
+uk	hunspell-uk
+vi	hunspell-vi

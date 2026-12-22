@@ -420,6 +420,38 @@
             <source>Edit widgets</source>
             <translation>Upravit widgety</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Vytvořit zástupce</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Přesunout sem</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopírovat sem</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Vytvořit zástupce zde</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Zrušit</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>Vrátit vytvoření nové složky zpět</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Vrátit vytvoření souboru zpět</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Vrátit vytvoření zástupce zpět</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>
@@ -629,16 +661,25 @@
             <translation>Prism OS nemůže najít „%1“. Zkontrolujte pravopis a zkuste to znovu.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Toto není místo, které Prism OS zná. Zadejte složku nebo soubor, například ~/Documents, nebo webovou adresu.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>vytvořit soubor</translation>
         </message>
         <message>
             <source>That kind of document cannot be made any more. The app for it may have been removed.</source>
             <translation>Tento druh dokumentu už nelze vytvořit. Odpovídající aplikace mohla být odebrána.</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Toto není místo ani program, které Prism OS zná. Zadejte složku nebo soubor, například ~/Documents, webovou adresu nebo název aplikace.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Zástupce</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Zástupce</translation>
         </message>
     </context>
     <context>
@@ -768,10 +809,6 @@
             <translation>Vytvořit zástupce</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Zástupce odsud otevře soubor, složku nebo webovou stránku.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Umístění</translation>
         </message>
@@ -794,6 +831,30 @@
         <message>
             <source>Cancel</source>
             <translation>Zrušit</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Zástupce odsud otevře soubor, složku, aplikaci nebo webovou stránku.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Procházet…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Soubor</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Složka</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Vybrat soubor</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Vybrat složku</translation>
         </message>
     </context>
     <context>

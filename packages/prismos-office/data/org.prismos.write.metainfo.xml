@@ -14,9 +14,7 @@
     <p>
       Word files open in Write and save back as .docx unless you
       choose otherwise, so they still open in Word. It also saves
-      OpenDocument, rich text and plain text, and exports PDFs. Write
-      is LibreOffice Writer with the Prism OS start screen, ribbon and
-      defaults.
+      OpenDocument, rich text and plain text, and exports PDFs.
     </p>
   </description>
   <launchable type="desktop-id">libreoffice-writer.desktop</launchable>

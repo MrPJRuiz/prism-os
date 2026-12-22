@@ -95,6 +95,46 @@
             <source>Blurs the desktop behind the text so it stays easy to read.</source>
             <translation>Suddar ut skrivbordet bakom texten så att den förblir lätt att läsa.</translation>
         </message>
+        <message>
+            <source>Colours</source>
+            <translation>Färger</translation>
+        </message>
+        <message>
+            <source>Change any of these in the scheme you chose. Choosing another scheme brings its own colours.</source>
+            <translation>Ändra någon av färgerna i schemat du valt. Väljer du ett annat schema följer dess egna färger med.</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>Textfärg</translation>
+        </message>
+        <message>
+            <source>What you type, and most of what programs print.</source>
+            <translation>Det du skriver och det mesta som program skriver ut.</translation>
+        </message>
+        <message>
+            <source>Background colour</source>
+            <translation>Bakgrundsfärg</translation>
+        </message>
+        <message>
+            <source>Prompt colour</source>
+            <translation>Promptfärg</translation>
+        </message>
+        <message>
+            <source>Your name and this PC's before each command. Anything else that programs print in green changes with it.</source>
+            <translation>Ditt namn och den här datorns namn före varje kommando. Allt annat som program skriver ut i grönt ändras också.</translation>
+        </message>
+        <message>
+            <source>Reset to defaults</source>
+            <translation>Återställ till standard</translation>
+        </message>
+        <message>
+            <source>Puts every setting on this page back to how it came.</source>
+            <translation>Återställer alla inställningar på den här sidan till hur de var från början.</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>Återställ</translation>
+        </message>
     </context>
     <context>
         <name>Chrome</name>
@@ -239,6 +279,13 @@
         <message>
             <source>Print selection</source>
             <translation>Skriv ut markering</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourRow</name>
+        <message>
+            <source>Use the scheme's colour</source>
+            <translation>Använd schemats färg</translation>
         </message>
     </context>
     <context>

@@ -27,15 +27,17 @@ class Firewall : public QObject
     // means they failed to load.
     Q_PROPERTY(bool loaded READ loaded NOTIFY changed)
     Q_PROPERTY(bool discovery READ discovery NOTIFY changed)
-    // Connection uuids marked public, and those marked home. A network in
-    // neither has not been chosen yet: only discovery is let in there.
-    Q_PROPERTY(QVariantMap publicNetworks READ publicNetworks NOTIFY changed)
-    Q_PROPERTY(QVariantMap homeNetworks READ homeNetworks NOTIFY changed)
-    // ssh, files, remote: {on, installed}; remote also {running}, KRdp's
-    // server being up in this session (it stops until an account is added).
+    // Connection uuid to home, work, public, or unanswered: the question was
+    // closed without an answer, so it counts as public. A network that is
+    // not here has not been asked about: only discovery is let in there.
+    Q_PROPERTY(QVariantMap networks READ networks NOTIFY changed)
+    // ssh, files, remote: {on, work, installed}, on being for Home networks
+    // and work for Work ones; remote also {running}, KRdp's server being up
+    // in this session (it stops until an account is added). link: {work,
+    // installed}, linked devices, which Home networks always have.
     Q_PROPERTY(QVariantMap services READ services NOTIFY changed)
     // Rules the person added, oldest first: {id, name, port, proto, scope,
-    // address, until (date, invalid when none), on, session}.
+    // address, until (date, invalid when none), on, work, session}.
     Q_PROPERTY(QVariantList rules READ rules NOTIFY changed)
     // Newest first: {when (date), source, proto, port, kind}, kind being
     // router, local, internet or other.
@@ -58,8 +60,7 @@ public:
     bool enabled() const { return m_enabled; }
     bool loaded() const { return m_loaded; }
     bool discovery() const { return m_discovery; }
-    QVariantMap publicNetworks() const { return m_public; }
-    QVariantMap homeNetworks() const { return m_home; }
+    QVariantMap networks() const { return m_networks; }
     QVariantMap services() const { return m_services; }
     QVariantList rules() const { return m_rules; }
     QVariantList blocked() const { return m_blocked; }
@@ -76,14 +77,17 @@ public:
     Q_INVOKABLE void refresh();
     Q_INVOKABLE void refreshListening();
     Q_INVOKABLE void setEnabled(bool on);
-    Q_INVOKABLE void setPublic(const QString &uuid, bool isPublic);
+    // kind home, work or public.
+    Q_INVOKABLE void setKind(const QString &uuid, const QString &kind);
     Q_INVOKABLE void setDiscovery(bool on);
     // ssh, files or remote. The first time on, the server is downloaded.
-    Q_INVOKABLE void setService(const QString &name, bool on);
+    // work: for Work networks rather than Home ones, where link (linked
+    // devices) can be switched too.
+    Q_INVOKABLE void setService(const QString &name, bool on, bool work = false);
     // scope network, device or anyone; duration forever, restart or hour.
     Q_INVOKABLE void allow(const QString &name, int port, const QString &proto, const QString &scope, const QString &address,
-                           const QString &duration);
-    Q_INVOKABLE void setRuleOn(const QString &id, bool on);
+                           const QString &duration, bool work = false);
+    Q_INVOKABLE void setRuleOn(const QString &id, bool on, bool work = false);
     Q_INVOKABLE void removeRule(const QString &id);
     Q_INVOKABLE void clearBlocked();
     // Empty when the address is fine, otherwise why not, in words.
@@ -119,8 +123,7 @@ private:
     bool m_enabled = true;
     bool m_loaded = false;
     bool m_discovery = true;
-    QVariantMap m_public;
-    QVariantMap m_home;
+    QVariantMap m_networks;
     int m_sshPort = 22;
     QVariantMap m_services;
     QVariantList m_rules;

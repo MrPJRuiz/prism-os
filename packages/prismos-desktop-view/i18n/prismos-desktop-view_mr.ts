@@ -420,6 +420,38 @@
             <source>Edit widgets</source>
             <translation>विजेट्स संपादित करा</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>शॉर्टकट तयार करा</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>इथे हलवा</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>इथे कॉपी करा</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>इथे शॉर्टकट तयार करा</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>रद्द करा</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>नवीन फोल्डर पूर्ववत करा</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>नवीन फाइल पूर्ववत करा</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>नवीन शॉर्टकट पूर्ववत करा</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>
@@ -626,16 +658,25 @@
             <translation>Prism OS ला “%1” सापडत नाही. स्पेलिंग तपासा आणि पुन्हा प्रयत्न करा.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>ते Prism OS ला माहीत असलेले ठिकाण नाही. ~/Documents सारखा फोल्डर किंवा फाइल, किंवा वेब पत्ता टाइप करा.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>फाइल तयार करण्यासाठी</translation>
         </message>
         <message>
             <source>That kind of document cannot be made any more. The app for it may have been removed.</source>
             <translation>त्या प्रकारचा दस्तऐवज आता तयार करता येत नाही. त्यासाठीचे ॲप काढून टाकले असू शकते.</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>ते Prism OS ला माहीत असलेले ठिकाण किंवा प्रोग्राम नाही. ~/Documents सारखा फोल्डर किंवा फाइल, वेब पत्ता किंवा अ‍ॅपचे नाव टाइप करा.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - शॉर्टकट</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>शॉर्टकट</translation>
         </message>
     </context>
     <context>
@@ -765,10 +806,6 @@
             <translation>शॉर्टकट तयार करा</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>शॉर्टकट इथून फाइल, फोल्डर किंवा वेब पेज उघडतो.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>स्थान</translation>
         </message>
@@ -791,6 +828,30 @@
         <message>
             <source>Cancel</source>
             <translation>रद्द करा</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>शॉर्टकट इथून फाइल, फोल्डर, अ‍ॅप किंवा वेब पेज उघडतो.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>ब्राउझ करा…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>फाइल</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>फोल्डर</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>फाइल निवडा</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>फोल्डर निवडा</translation>
         </message>
     </context>
     <context>

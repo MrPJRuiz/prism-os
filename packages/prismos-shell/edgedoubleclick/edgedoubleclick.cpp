@@ -14,15 +14,11 @@
 #include <QStyleHints>
 #include <QTimer>
 
-#include <cmath>
-
 namespace PrismOS
 {
 
 namespace
 {
-// How far the pointer may drift between the two clicks.
-constexpr qreal slop = 4;
 // Prism OS's decoration has a 7 px resize band outside the 1 px frame
 // (prismos-shell's aurorae.qml); a little more allows for rounding at
 // fractional scales.
@@ -62,15 +58,13 @@ KWin::Window *EdgeDoubleClick::edgeWindow(const QPointF &pos) const
 void EdgeDoubleClick::pointerButton(KWin::PointerButtonEvent *event)
 {
     if (event->button != Qt::LeftButton) {
-        m_presses = 0;
+        m_clicks.reset();
         return;
     }
     if (event->state == KWin::PointerButtonState::Released) {
-        if (!m_armed) {
+        if (!m_clicks.release(event->position)) {
             return;
         }
-        m_armed = false;
-        m_presses = 0;
         // After KWin has finished the resize the second press started.
         QTimer::singleShot(0, this, [window = m_window]() {
             if (!window || window->isDeleted()) {
@@ -84,23 +78,12 @@ void EdgeDoubleClick::pointerButton(KWin::PointerButtonEvent *event)
 
     KWin::Window *window = edgeWindow(event->position);
     if (!window) {
-        m_presses = 0;
+        m_clicks.reset();
         return;
     }
     const auto interval = std::chrono::milliseconds(QGuiApplication::styleHints()->mouseDoubleClickInterval());
-    const bool second = m_presses == 1 && window == m_window
-        && event->timestamp - m_pressTime <= interval
-        && std::abs(event->position.x() - m_pressAt.x()) <= slop
-        && std::abs(event->position.y() - m_pressAt.y()) <= slop;
-    if (second) {
-        m_armed = true;
-        m_presses = 0;
-        return;
-    }
+    m_clicks.press(event->position, event->timestamp, interval, window);
     m_window = window;
-    m_pressAt = event->position;
-    m_pressTime = event->timestamp;
-    m_presses = 1;
 }
 
 }

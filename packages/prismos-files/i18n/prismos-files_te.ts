@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>ఈ డ్రైవ్‌లో డిస్క్ లేదు. ఒక డిస్క్ పెడితే అది ఇక్కడ తెరుచుకుంటుంది.</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation>ఆడియో CD</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1050,10 +1054,6 @@
             <translation>Prism OS “%1”ను కనుగొనలేకపోయింది. స్పెల్లింగ్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>అది Prism OSకి తెలిసిన స్థలం కాదు. ~/Documents వంటి ఫోల్డర్ లేదా ఫైల్‌ను, లేదా వెబ్ చిరునామాను టైప్ చేయండి.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>ఫైల్‌ను తయారు చేయడానికి</translation>
         </message>
@@ -1182,6 +1182,35 @@
         <message>
             <source>extract</source>
             <translation>సంగ్రహించడానికి</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>కొత్త షార్ట్‌కట్‌ను మళ్లీ చేయి</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>కొత్త షార్ట్‌కట్‌ను చర్యరద్దు చేయి</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>అది Prism OSకి తెలిసిన స్థలం లేదా ప్రోగ్రామ్ కాదు. ~/Documents వంటి ఫోల్డర్ లేదా ఫైల్‌ను, వెబ్ చిరునామాను లేదా యాప్ పేరును టైప్ చేయండి.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - షార్ట్‌కట్</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>షార్ట్‌కట్</translation>
+        </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>కొత్త ఫైల్‌ను మళ్లీ చేయి</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>కొత్త ఫైల్‌ను చర్యరద్దు చేయి</translation>
         </message>
     </context>
     <context>
@@ -1890,6 +1919,22 @@
             <source>Double-click to open an item (single-click to select)</source>
             <translation>అంశాన్ని తెరవడానికి డబుల్ క్లిక్ (ఎంచుకోవడానికి ఒకే క్లిక్)</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>షార్ట్‌కట్‌ను సృష్టించు</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>ఇక్కడికి తరలించు</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>ఇక్కడ కాపీ చేయి</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>ఇక్కడ షార్ట్‌కట్‌లను సృష్టించు</translation>
+        </message>
     </context>
     <context>
         <name>FolderLook</name>
@@ -2226,6 +2271,10 @@
         <message>
             <source>No disc</source>
             <translation>డిస్క్ లేదు</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation>పాటలను ప్లే చేయడానికి లేదా కాపీ చేయడానికి దీన్ని తెరవండి</translation>
         </message>
     </context>
     <context>
@@ -3354,6 +3403,41 @@
         </message>
     </context>
     <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>సేఫ్ బాక్స్</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>సేఫ్ బాక్స్ తెరవబడలేదు</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>సేఫ్ బాక్స్‌కు డెస్క్‌టాప్ Wayland డిస్‌ప్లే అవసరం, కానీ అది లేదు.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>సేఫ్ బాక్స్ సిస్టమ్ కాల్ ఫిల్టర్‌ను సెటప్ చేయడం సాధ్యపడలేదు.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>సేఫ్ బాక్స్‌ను సెటప్ చేయడం సాధ్యపడలేదు.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't make the sealed space for it.</source>
+            <translation>Prism OS దాని కోసం మూసివున్న స్థలాన్ని సృష్టించలేకపోయింది.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1 వెంటనే మూసివేయబడింది</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>ఇంటర్నెట్ లాంటి, సేఫ్ బాక్స్ అనుమతించనిది ఏదైనా దానికి అవసరం కావచ్చు.</translation>
+        </message>
+    </context>
+    <context>
         <name>SafeBoxPlan</name>
         <message>
             <source>Only files can open in the safe box.</source>
@@ -3509,10 +3593,6 @@
             <translation>షార్ట్‌కట్‌ను సృష్టించు</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>షార్ట్‌కట్ ఇక్కడినుండి ఫైల్‌ను, ఫోల్డర్‌ను లేదా వెబ్ పేజీని తెరుస్తుంది.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>స్థానం</translation>
         </message>
@@ -3535,6 +3615,30 @@
         <message>
             <source>Create</source>
             <translation>సృష్టించు</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>షార్ట్‌కట్ ఇక్కడినుండి ఫైల్‌ను, ఫోల్డర్‌ను, యాప్‌ను లేదా వెబ్ పేజీని తెరుస్తుంది.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>బ్రౌజ్ చేయి…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>ఫైల్</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>ఫోల్డర్</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>ఫైల్‌ను ఎంచుకోండి</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>ఫోల్డర్‌ను ఎంచుకోండి</translation>
         </message>
     </context>
     <context>

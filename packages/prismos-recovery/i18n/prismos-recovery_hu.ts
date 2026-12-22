@@ -509,4 +509,31 @@
             <translation>Vissza</translation>
         </message>
     </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Keep this version</source>
+            <translation>Verzió megtartása</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>Újraindítás</translation>
+        </message>
+        <message>
+            <source>You're trying a restore point</source>
+            <translation>Egy visszaállítási pontot próbál ki</translation>
+        </message>
+        <message>
+            <source>This is your PC as it was at an earlier restore point. Nothing has changed yet. Keep this version, or restart to return to your PC as it was.</source>
+            <translation>Ez a számítógépe egy korábbi visszaállítási pont szerinti állapotban. Még semmi sem változott. Tartsa meg ezt a verziót, vagy indítsa újra a számítógépet, ha vissza szeretne térni az eredeti állapothoz.</translation>
+        </message>
+        <message>
+            <source>Prism OS could not go back</source>
+            <translation>A Prism OS nem tudott visszatérni</translation>
+        </message>
+        <message>
+            <source>Nothing was changed. You can try again, or restart and hold Shift for start-up recovery, which can also go back.</source>
+            <translation>Semmi sem változott. Megpróbálhatja újra, vagy újraindításkor a Shift nyomva tartásával megnyithatja az indítási helyreállítást, amellyel szintén vissza lehet térni.</translation>
+        </message>
+    </context>
 </TS>

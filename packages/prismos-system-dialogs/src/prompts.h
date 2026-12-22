@@ -52,6 +52,11 @@
 //   gameready      turn on Steam and 32-bit apps and anti-cheat support,
 //                  then restart now or later
 //
+// Asked by NetworkQuestion when this PC joins a network nobody has called
+// anything yet:
+//   network    Home, Work or Public. Closing it leaves the network treated
+//              as public, and it is asked again in the next session.
+//
 // Asked by Windows mode over D-Bus (session.h), answered when chosen:
 //   windowsshutdown  Windows apps are open as the session ends (9.9); the
 //                    safe choice, keep, is taken after 60 seconds
@@ -119,6 +124,15 @@ public:
     // A Settings page by its id (gaming, anticheat, privacy); closes the
     // prompt.
     Q_INVOKABLE void openSettings(const QString &page);
+    void askNetwork(const QString &uuid, const QString &name);
+    // The network went, or was answered for in Settings.
+    void cancelNetwork();
+    // home, work or public
+    Q_INVOKABLE void chooseNetwork(const QString &kind);
+    // Nobody is here to see a prompt: idle, or the screen is locked.
+    bool away() const;
+    // A game, or an app keeping the screen on (a film, a presentation).
+    bool watching() const;
     void stickyKeysShortcut();
     Q_INVOKABLE void turnOnStickyKeys();
     Q_INVOKABLE void openKeyboardSettings();
@@ -143,10 +157,13 @@ Q_SIGNALS:
     void showingChanged();
     void infoChanged();
     void countdownChanged();
+    // The network prompt was answered, or closed by the person.
+    void networkSettled(const QString &uuid);
     void autoPlayChosen(int token, const QString &choice, bool always);
 
 private:
     void show(const QString &kind);
+    void keepPublic(const QString &uuid, bool chosen);
     void readBattery();
     void listen32bit();
     void read32bit();
@@ -162,7 +179,6 @@ private:
     bool checkAutoRestart(const QDateTime &now);
     void dropAutoRestart();
     void startCountdown(bool automatic);
-    bool away() const;
     bool busy(bool strict) const;
     bool aloneOnPc() const;
     void restartUnattended();

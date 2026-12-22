@@ -2,6 +2,100 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ru">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>Безопасный запуск</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Введите пароль диска</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>Этот пароль не подошёл. Повторите попытку.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Введите ПИН-код для запуска</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>Этот ПИН-код не подошёл. Повторите попытку.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Введите ПИН-код ключа безопасности</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Коснитесь ключа безопасности</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Введите пароль экстренной блокировки</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>Файлы зашифрованы, пока вы его не введёте</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock включён</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>Использовать этот цвет</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>Выберите цвет</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Отмена</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>Оттенок</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>Тон</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>Шестнадцатеричный код</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Красный</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Зелёный</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Синий</translation>
+        </message>
+    </context>
+    <context>
         <name>ComboBox</name>
         <message>
             <source>%1, %2</source>
@@ -41,6 +135,60 @@
         <message>
             <source>Scrolling strip</source>
             <translation>Прокручиваемая лента</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>Эта сеть не выдаёт компьютеру IP-адрес</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>Возможно, у маршрутизатора закончились свободные адреса. Перезагрузите маршрутизатор или повторите попытку.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>Пока адреса нет, ничего не будет загружаться. Перезагрузите маршрутизатор или повторите попытку.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>Повторная попытка</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Повторить</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>Это домашняя, рабочая или общедоступная сеть?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Домашняя</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Вы доверяете устройствам в ней. Находите принтеры и экраны, делитесь файлами и свяжите телефон.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Рабочая</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Находите и используйте принтеры и общие папки. Этот компьютер не открывает ничего своего, пока вы это не включите.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Общедоступная</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Кафе, гостиницы и любые другие места. Этот компьютер остаётся скрытым и не ищет другие устройства.</translation>
         </message>
     </context>
     <context>
@@ -188,6 +336,17 @@
         <message>
             <source>Selection</source>
             <translation>Выделенный фрагмент</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>Эта сеть считается общедоступной.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Изменить</translation>
         </message>
     </context>
     <context>

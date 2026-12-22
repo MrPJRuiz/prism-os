@@ -513,4 +513,31 @@
             <translation>Späť</translation>
         </message>
     </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Keep this version</source>
+            <translation>Ponechať túto verziu</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>Reštartovať</translation>
+        </message>
+        <message>
+            <source>You're trying a restore point</source>
+            <translation>Skúšate bod obnovenia</translation>
+        </message>
+        <message>
+            <source>This is your PC as it was at an earlier restore point. Nothing has changed yet. Keep this version, or restart to return to your PC as it was.</source>
+            <translation>Toto je váš počítač v stave zo staršieho bodu obnovenia. Zatiaľ sa nič nezmenilo. Ponechajte si túto verziu alebo počítač reštartujte a vráťte sa do pôvodného stavu.</translation>
+        </message>
+        <message>
+            <source>Prism OS could not go back</source>
+            <translation>Prism OS sa nedokázal vrátiť späť</translation>
+        </message>
+        <message>
+            <source>Nothing was changed. You can try again, or restart and hold Shift for start-up recovery, which can also go back.</source>
+            <translation>Nič sa nezmenilo. Môžete to skúsiť znova alebo reštartovať počítač a podržať Shift, čím otvoríte obnovenie pri spustení, ktoré tiež umožňuje návrat.</translation>
+        </message>
+    </context>
 </TS>

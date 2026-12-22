@@ -759,6 +759,153 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>The Windows app</source>
+            <translation>Windows uygulaması</translation>
+        </message>
+        <message>
+            <source>Windows mode is still being set up. Windows apps open once it's finished.</source>
+            <translation>Windows modu hâlâ kuruluyor. Tamamlandığında Windows uygulamaları açılır.</translation>
+        </message>
+        <message>
+            <source>Windows mode is busy. Try again in a moment.</source>
+            <translation>Windows modu meşgul. Birazdan yeniden deneyin.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't set up on this PC. Set it up again from Settings.</source>
+            <translation>Windows modu bu bilgisayarda kurulu değil. Ayarlar'dan yeniden kurun.</translation>
+        </message>
+        <message>
+            <source>Windows mode on this PC is set up for another account.</source>
+            <translation>Bu bilgisayardaki Windows modu başka bir hesap için kurulmuş.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC is short of free memory. Close some apps, then try again.</source>
+            <translation>Bu bilgisayarda boş bellek az olduğu için Windows başlatılamadı. Bazı uygulamaları kapatıp yeniden deneyin.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC's disk is full. Free up some space, then try again.</source>
+            <translation>Bu bilgisayarın diski dolu olduğu için Windows başlatılamadı. Biraz yer açıp yeniden deneyin.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because virtualisation isn't available. Check it's switched on in the PC's firmware settings.</source>
+            <translation>Sanallaştırma kullanılamadığı için Windows başlatılamadı. Bilgisayarın üretici yazılımı ayarlarında açık olduğunu denetleyin.</translation>
+        </message>
+        <message>
+            <source>The part of Prism OS that runs Windows isn't answering. Restart the PC, then try again.</source>
+            <translation>Prism OS'in Windows'u çalıştıran bölümü yanıt vermiyor. Bilgisayarı yeniden başlatıp yeniden deneyin.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because Prism OS is using its drive. Close anything open from it, then try again.</source>
+            <translation>Prism OS sürücüsünü kullandığı için Windows başlatılamadı. O sürücüden açık olan her şeyi kapatıp yeniden deneyin.</translation>
+        </message>
+        <message>
+            <source>Windows started but stopped responding. Try again, or restart the PC.</source>
+            <translation>Windows başladı ancak yanıt vermeyi durdurdu. Yeniden deneyin veya bilgisayarı yeniden başlatın.</translation>
+        </message>
+        <message>
+            <source>Windows started but isn't letting Prism OS connect yet. Try again in a minute.</source>
+            <translation>Windows başladı ancak Prism OS'in bağlanmasına henüz izin vermiyor. Bir dakika sonra yeniden deneyin.</translation>
+        </message>
+        <message>
+            <source>Windows took too long to start. Try again, or restart the PC.</source>
+            <translation>Windows'un başlaması çok uzun sürdü. Yeniden deneyin veya bilgisayarı yeniden başlatın.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start. Try again, or restart the PC.</source>
+            <translation>Windows başlatılamadı. Yeniden deneyin veya bilgisayarı yeniden başlatın.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't answering. Restart the PC, then try again.</source>
+            <translation>Windows modu yanıt vermiyor. Bilgisayarı yeniden başlatıp tekrar deneyin.</translation>
+        </message>
+        <message>
+            <source>Windows mode couldn't sign in to Windows. Restart the PC, then try again.</source>
+            <translation>Windows modu Windows'ta oturum açamadı. Bilgisayarı yeniden başlatıp yeniden deneyin.</translation>
+        </message>
+        <message>
+            <source>Windows didn't accept Windows mode's sign-in. Try again, and Windows mode signs in afresh.</source>
+            <translation>Windows, Windows modunun oturum açma bilgilerini kabul etmedi. Yeniden denediğinizde Windows modu baştan oturum açar.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't connect to Windows. Try again, or restart the PC.</source>
+            <translation>Prism OS Windows'a bağlanamadı. Yeniden deneyin veya bilgisayarı yeniden başlatın.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't open the window for %1. Try again, or restart the PC.</source>
+            <translation>Prism OS %1 penceresini açamadı. Yeniden deneyin veya bilgisayarı yeniden başlatın.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start %1. Try again.</source>
+            <translation>Windows %1 uygulamasını başlatamadı. Yeniden deneyin.</translation>
+        </message>
+        <message>
+            <source>Windows signed in but wasn't ready to open %1 in time. Try again.</source>
+            <translation>Windows oturum açtı ancak %1 uygulamasını açmaya zamanında hazır olmadı. Yeniden deneyin.</translation>
+        </message>
+        <message>
+            <source>The connection to Windows ended while %1 was opening. Try again.</source>
+            <translation>%1 açılırken Windows bağlantısı sona erdi. Yeniden deneyin.</translation>
+        </message>
+        <message>
+            <source>%1 started, but Windows kept its window hidden.</source>
+            <translation>%1 başladı ancak Windows penceresini gizli tuttu.</translation>
+        </message>
+        <message>
+            <source>%1 didn't show a window.</source>
+            <translation>%1 pencere göstermedi.</translation>
+        </message>
+        <message>
+            <source>%1 closed before it opened. It may have run into a problem.</source>
+            <translation>%1 açılmadan kapandı. Bir sorunla karşılaşmış olabilir.</translation>
+        </message>
+        <message>
+            <source>Opening %1 was cancelled.</source>
+            <translation>%1 açma işlemi iptal edildi.</translation>
+        </message>
+        <message>
+            <source>%1 is already running in Windows, in the background, and didn't open a window this time.</source>
+            <translation>%1 zaten Windows'ta arka planda çalışıyor ve bu kez pencere açmadı.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open, and Windows mode never heard why.</source>
+            <translation>%1 açılmadı ve Windows modu nedenini öğrenemedi.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open. Try again, or restart the PC.</source>
+            <translation>%1 açılmadı. Yeniden deneyin veya bilgisayarı yeniden başlatın.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows modu</translation>
+        </message>
+        <message>
+            <source>%1 didn't open</source>
+            <translation>%1 açılmadı</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>Ayrıntılar</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Copy %1 into Documents and open the copy?</source>
+            <translation>Windows uygulamaları yalnızca paylaşılan klasörlerinizdeki dosyaları açabilir. %1 Belgeler'e kopyalanıp kopyası açılsın mı?</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Move it to Documents, then try again.</source>
+            <translation>Windows uygulamaları yalnızca paylaşılan klasörlerinizdeki dosyaları açabilir. Dosyayı Belgeler'e taşıyıp yeniden deneyin.</translation>
+        </message>
+        <message>
+            <source>The file couldn't be copied to Documents. Check there's space on this PC.</source>
+            <translation>Dosya Belgeler'e kopyalanamadı. Bu bilgisayarda yer olup olmadığını denetleyin.</translation>
+        </message>
+        <message>
+            <source>Restart this PC to finish.</source>
+            <translation>Bitirmek için bu bilgisayarı yeniden başlatın.</translation>
+        </message>
+    </context>
+    <context>
         <name>SetupApp</name>
         <message>
             <source>Up to %1 GB</source>
@@ -1566,6 +1713,26 @@
         <message>
             <source>Windows stopped partway through getting ready. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
             <translation>Windows hazırlanırken yarıda durdu. Yeniden deneyin, yine olursa düzeltebilmemiz için bunu Sorun bildir ile gönderin.</translation>
+        </message>
+        <message>
+            <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
+            <translation>Windows yüklenirken yarıda durdu. Yeniden deneyin, yine olursa düzeltebilmemiz için bunu Sorun bildir ile gönderin.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Windows Kurulumu yüklendi, ardından hiçbir şey kurmadan durdu. Bunu Sorun bildir ile gönderin; Windows'un durduğu yerin bir resmini ekler.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Windows Kurulumu dosyanızdan yüklendi, ardından hiçbir şey kurmadan durdu. Baştan başlayın ve Windows modunun Windows 11'i Microsoft'tan indirmesine izin verin.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>Bu bilgisayarın işlemcisi Windows 11'in güncel sürümlerini çalıştıramaz, bu yüzden Windows modu bu bilgisayarda çalışmaz.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>Bu dosya, Windows 11'in kendi kurulum yanıtlarını içeren değiştirilmiş bir kopyası ve bu yanıtlar Windows modunun onu kurmasını engelliyor. Microsoft'un özgün dosyasını kullanın.</translation>
         </message>
     </context>
 </TS>

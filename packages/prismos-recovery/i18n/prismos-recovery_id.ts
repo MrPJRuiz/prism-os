@@ -509,4 +509,31 @@
             <translation>Kembali</translation>
         </message>
     </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Keep this version</source>
+            <translation>Pertahankan versi ini</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>Mulai ulang</translation>
+        </message>
+        <message>
+            <source>You're trying a restore point</source>
+            <translation>Anda sedang mencoba titik pemulihan</translation>
+        </message>
+        <message>
+            <source>This is your PC as it was at an earlier restore point. Nothing has changed yet. Keep this version, or restart to return to your PC as it was.</source>
+            <translation>Ini PC Anda seperti pada titik pemulihan sebelumnya. Belum ada yang berubah. Pertahankan versi ini, atau mulai ulang untuk mengembalikan PC Anda seperti semula.</translation>
+        </message>
+        <message>
+            <source>Prism OS could not go back</source>
+            <translation>Prism OS tidak dapat kembali</translation>
+        </message>
+        <message>
+            <source>Nothing was changed. You can try again, or restart and hold Shift for start-up recovery, which can also go back.</source>
+            <translation>Tidak ada yang diubah. Anda dapat mencoba lagi, atau memulai ulang sambil menahan Shift untuk pemulihan saat mulai, yang juga dapat mengembalikan PC.</translation>
+        </message>
+    </context>
 </TS>

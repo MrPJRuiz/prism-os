@@ -40,6 +40,7 @@ fi
 
 if [ "$1" = "purge" ]; then
     rm -f /etc/prismos/vpn-kill-switch /var/lib/prismos/network-dns-defaulted
+    rm -f /etc/prismos/wifi-new-address /var/lib/prismos/network-address-defaulted /var/lib/prismos/network-address-mode
 fi
 
 #DEBHELPER#

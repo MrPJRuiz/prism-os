@@ -88,10 +88,10 @@ EdgeWidget {
                             centerX: artBox.width * 0.4
                             centerY: artBox.height * 0.6
                             angle: 240
-                            GradientStop { position: 0; color: UI.Style.accent }
+                            GradientStop { position: 0; color: widget.accent }
                             GradientStop { position: 0.33; color: "#7b5cff" }
                             GradientStop { position: 0.67; color: widget.accentDeep }
-                            GradientStop { position: 1; color: UI.Style.accent }
+                            GradientStop { position: 1; color: widget.accent }
                         }
                         PathRectangle {
                             width: artBox.width
@@ -143,6 +143,7 @@ EdgeWidget {
                 spacing: 1
 
                 UI.Label {
+                    color: EdgeInk.ink
                     width: parent.width
                     size: 13.5
                     font.weight: UI.Style.weightMedium
@@ -154,7 +155,7 @@ EdgeWidget {
                     width: parent.width
                     visible: text.length > 0
                     size: 12
-                    color: UI.Style.inkMuted
+                    color: EdgeInk.sub
                     text: widget.current ? (widget.current.artist || widget.current.identity || "") : ""
                 }
             }
@@ -184,7 +185,7 @@ EdgeWidget {
                         height: meter.height * level
                         y: meter.height - height
                         radius: width / 2
-                        color: UI.Style.accent
+                        color: EdgeInk.accent
                     }
                 }
             }
@@ -226,14 +227,14 @@ EdgeWidget {
                 width: parent.width - buttons.width - parent.spacing
                 height: 5
                 radius: 3
-                color: UI.Style.surfaceTrack
+                color: EdgeInk.track
                 visible: widget.length > 0
 
                 Rectangle {
                     width: parent.width * Math.max(0, Math.min(1, widget.position / widget.length))
                     height: parent.height
                     radius: 3
-                    color: UI.Style.accent
+                    color: EdgeInk.accent
                 }
             }
         }
@@ -243,6 +244,6 @@ EdgeWidget {
         width: 23
         height: 23
         iconSize: 17
-        iconColor: UI.Style.ink
+        iconColor: EdgeInk.ink
     }
 }

@@ -8,8 +8,12 @@
 <oor:data xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:oor="http://openoffice.org/2001/registry">
   <dependency file="main"/>
 
+  <!-- The product name every dialog, message and saved file's metadata uses
+       in place of LibreOffice's. A LibreOffice patch (prismos-brand) makes
+       strings that spell LibreOffice out follow it too. -->
   <oor:component-data oor:package="org.openoffice" oor:name="Setup">
     <node oor:name="Product">
+      <prop oor:name="ooName"><value>Prism OS Office</value></prop>
       <prop oor:name="ooSetupLastVersion"><value>99.0</value></prop>
       <prop oor:name="LastTimeDonateShown"><value>9999999999</value></prop>
       <prop oor:name="WhatsNew"><value>false</value></prop>
@@ -50,6 +54,18 @@
     <node oor:name="History">
       <prop oor:name="ShowCurrentModuleOnly"><value>false</value></prop>
     </node>
+    <!-- Help opens the Write, Tables and Slides article on the Prism OS help
+         site straight away, not LibreOffice's online help behind a "help is
+         not installed" question. -->
+    <!-- No website behind the Start Center's Extensions button: the patch
+         hides the button when this is empty. -->
+    <node oor:name="Menus">
+      <prop oor:name="ExtensionsURL"><value/></prop>
+    </node>
+    <node oor:name="Help">
+      <prop oor:name="HelpRootURL"><value>https://www.sysvoid.com/prism-os-guide/?</value></prop>
+      <prop oor:name="BuiltInHelpNotInstalledPopUp"><value>false</value></prop>
+    </node>
     <!-- Print opens with More options folded, and the page order section
          inside it open, so unfolding More options shows everything. Both
          keys are named for the old layout's sections. -->
@@ -65,6 +81,51 @@
        files on the PC. The document itself is only saved when its owner
        saves it: writing a Word or Excel file back on a timer could drop
        features LibreOffice can't keep. -->
+  <!-- LibreOffice's own promotions and web pages (donations, Get involved,
+       feedback, its user guides and forums, What's new, tips, its extension
+       catalogue) are not part of Prism OS Office: their commands are switched
+       off, which also takes them out of every menu. -->
+  <oor:component-data oor:package="org.openoffice.Office" oor:name="Commands">
+    <node oor:name="Execute">
+      <node oor:name="Disabled">
+      <node oor:name="PrismOSDonation" oor:op="replace">
+        <prop oor:name="Command"><value>Donation</value></prop>
+      </node>
+      <node oor:name="PrismOSGetInvolved" oor:op="replace">
+        <prop oor:name="Command"><value>GetInvolved</value></prop>
+      </node>
+      <node oor:name="PrismOSSendFeedback" oor:op="replace">
+        <prop oor:name="Command"><value>SendFeedback</value></prop>
+      </node>
+      <node oor:name="PrismOSQuestionAnswers" oor:op="replace">
+        <prop oor:name="Command"><value>QuestionAnswers</value></prop>
+      </node>
+      <node oor:name="PrismOSDocumentation" oor:op="replace">
+        <prop oor:name="Command"><value>Documentation</value></prop>
+      </node>
+      <node oor:name="PrismOSWhatsNew" oor:op="replace">
+        <prop oor:name="Command"><value>WhatsNew</value></prop>
+      </node>
+      <node oor:name="PrismOSTipOfTheDay" oor:op="replace">
+        <prop oor:name="Command"><value>TipOfTheDay</value></prop>
+      </node>
+      <node oor:name="PrismOSCredits" oor:op="replace">
+        <prop oor:name="Command"><value>Credits</value></prop>
+      </node>
+      <node oor:name="PrismOSAdditionsDialog" oor:op="replace">
+        <prop oor:name="Command"><value>AdditionsDialog</value></prop>
+      </node>
+      </node>
+    </node>
+  </oor:component-data>
+
+  <!-- No link to LibreOffice's extension website in the Extension Manager. -->
+  <oor:component-data oor:package="org.openoffice.Office" oor:name="ExtensionManager">
+    <node oor:name="ExtensionRepositories">
+      <prop oor:name="WebsiteLink"><value/></prop>
+    </node>
+  </oor:component-data>
+
   <oor:component-data oor:package="org.openoffice.Office" oor:name="Recovery">
     <node oor:name="AutoSave">
       <prop oor:name="UserAutoSaveEnabled"><value>false</value></prop>
@@ -185,6 +246,11 @@
   <oor:component-data oor:package="org.openoffice.Office" oor:name="Events">
     <node oor:name="ApplicationEvents">
       <node oor:name="Bindings">
+      <!-- Discarding the documents after a crash goes to the app's own start
+           screen rather than LibreOffice's Start Center. -->
+      <node oor:name="OnStartApp" oor:op="replace">
+        <prop oor:name="BindingURL"><value>vnd.sun.star.script:PrismOSOffice.Window.AppStarted?language=Basic&amp;location=application</value></prop>
+      </node>
       <node oor:name="OnNew" oor:op="replace">
         <prop oor:name="BindingURL"><value>vnd.sun.star.script:PrismOSOffice.Title.Update?language=Basic&amp;location=application</value></prop>
       </node>

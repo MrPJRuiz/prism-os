@@ -21,7 +21,8 @@ const QList<Part> &all()
         {QStringLiteral("calendar"), QStringLiteral(QT_TRANSLATE_NOOP("Parts", "Calendar")),
          {QStringLiteral("prismos-calendar"), QStringLiteral("prismos-mail"), QStringLiteral("evolution-calendar-factory"), QStringLiteral("plasmashell"),
           QStringLiteral("kwin_wayland")},
-         QStringLiteral("prismos-mail")},
+         QStringLiteral("prismos-mail"),
+         {QStringLiteral("prismos-mail"), QStringLiteral("plasmashell"), QStringLiteral("kwin_wayland")}},
         {QStringLiteral("remote"), QStringLiteral(QT_TRANSLATE_NOOP("Parts", "Remote")), {QStringLiteral("prismos-remote")}, QStringLiteral("prismos-remote")},
         {QStringLiteral("pdf"), QStringLiteral(QT_TRANSLATE_NOOP("Parts", "PDF")), {QStringLiteral("prismos-pdf")}, QStringLiteral("prismos-pdf")},
         {QStringLiteral("notes"), QStringLiteral(QT_TRANSLATE_NOOP("Parts", "Notes")), {QStringLiteral("prismos-notes")}, QStringLiteral("prismos-notes")},
@@ -82,7 +83,7 @@ const Part &byProgram(const QString &program)
 {
     const QString name = QFileInfo(program).fileName();
     for (const Part &part : all()) {
-        if (part.programs.contains(name)) {
+        if (part.programs.contains(name) && !part.borrowed.contains(name)) {
             return part;
         }
     }

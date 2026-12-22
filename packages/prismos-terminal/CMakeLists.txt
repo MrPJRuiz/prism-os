@@ -48,6 +48,7 @@ install(TARGETS prismos-terminal RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES data/org.prismos.terminal.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 install(FILES data/org.prismos.terminal.metainfo.xml DESTINATION ${CMAKE_INSTALL_DATADIR}/metainfo)
 install(DIRECTORY data/schemes DESTINATION ${CMAKE_INSTALL_DATADIR}/prismos-terminal)
+install(FILES data/bash-integration.sh DESTINATION ${CMAKE_INSTALL_DATADIR}/prismos-terminal)
 
 # Translations: i18n/<package>_<lang>.ts, compiled to .qm and loaded by
 # PrismOS.UI for the language chosen in Settings.

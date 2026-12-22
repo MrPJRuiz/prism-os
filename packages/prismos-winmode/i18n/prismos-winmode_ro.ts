@@ -759,6 +759,153 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>The Windows app</source>
+            <translation>Aplicația Windows</translation>
+        </message>
+        <message>
+            <source>Windows mode is still being set up. Windows apps open once it's finished.</source>
+            <translation>Mod Windows este încă în curs de configurare. Aplicațiile Windows se vor deschide după finalizare.</translation>
+        </message>
+        <message>
+            <source>Windows mode is busy. Try again in a moment.</source>
+            <translation>Mod Windows este ocupat. Încercați din nou imediat.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't set up on this PC. Set it up again from Settings.</source>
+            <translation>Mod Windows nu este configurat pe acest PC. Configurați-l din nou din Setări.</translation>
+        </message>
+        <message>
+            <source>Windows mode on this PC is set up for another account.</source>
+            <translation>Mod Windows de pe acest PC este configurat pentru alt cont.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC is short of free memory. Close some apps, then try again.</source>
+            <translation>Windows nu a putut porni deoarece acest PC are prea puțină memorie liberă. Închideți câteva aplicații, apoi încercați din nou.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC's disk is full. Free up some space, then try again.</source>
+            <translation>Windows nu a putut porni deoarece discul acestui PC este plin. Eliberați spațiu, apoi încercați din nou.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because virtualisation isn't available. Check it's switched on in the PC's firmware settings.</source>
+            <translation>Windows nu a putut porni deoarece virtualizarea nu este disponibilă. Verificați dacă este activată în setările de firmware ale PC-ului.</translation>
+        </message>
+        <message>
+            <source>The part of Prism OS that runs Windows isn't answering. Restart the PC, then try again.</source>
+            <translation>Partea din Prism OS care rulează Windows nu răspunde. Reporniți PC-ul, apoi încercați din nou.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because Prism OS is using its drive. Close anything open from it, then try again.</source>
+            <translation>Windows nu a putut porni deoarece Prism OS îi folosește unitatea. Închideți tot ce este deschis de pe ea, apoi încercați din nou.</translation>
+        </message>
+        <message>
+            <source>Windows started but stopped responding. Try again, or restart the PC.</source>
+            <translation>Windows a pornit, dar nu mai răspunde. Încercați din nou sau reporniți PC-ul.</translation>
+        </message>
+        <message>
+            <source>Windows started but isn't letting Prism OS connect yet. Try again in a minute.</source>
+            <translation>Windows a pornit, dar încă nu permite conectarea Prism OS. Încercați din nou peste un minut.</translation>
+        </message>
+        <message>
+            <source>Windows took too long to start. Try again, or restart the PC.</source>
+            <translation>Pornirea Windows a durat prea mult. Încercați din nou sau reporniți PC-ul.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start. Try again, or restart the PC.</source>
+            <translation>Windows nu a putut porni. Încercați din nou sau reporniți PC-ul.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't answering. Restart the PC, then try again.</source>
+            <translation>Modul Windows nu răspunde. Reporniți PC-ul, apoi încercați din nou.</translation>
+        </message>
+        <message>
+            <source>Windows mode couldn't sign in to Windows. Restart the PC, then try again.</source>
+            <translation>Mod Windows nu s-a putut conecta la Windows. Reporniți PC-ul, apoi încercați din nou.</translation>
+        </message>
+        <message>
+            <source>Windows didn't accept Windows mode's sign-in. Try again, and Windows mode signs in afresh.</source>
+            <translation>Windows nu a acceptat conectarea din Mod Windows. Încercați din nou, iar Mod Windows se va conecta de la zero.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't connect to Windows. Try again, or restart the PC.</source>
+            <translation>Prism OS nu s-a putut conecta la Windows. Încercați din nou sau reporniți PC-ul.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't open the window for %1. Try again, or restart the PC.</source>
+            <translation>Prism OS nu a putut deschide fereastra pentru %1. Încercați din nou sau reporniți PC-ul.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start %1. Try again.</source>
+            <translation>Windows nu a putut porni %1. Încercați din nou.</translation>
+        </message>
+        <message>
+            <source>Windows signed in but wasn't ready to open %1 in time. Try again.</source>
+            <translation>Windows s-a conectat, dar nu a fost pregătit la timp pentru a deschide %1. Încercați din nou.</translation>
+        </message>
+        <message>
+            <source>The connection to Windows ended while %1 was opening. Try again.</source>
+            <translation>Conexiunea la Windows s-a încheiat în timp ce se deschidea %1. Încercați din nou.</translation>
+        </message>
+        <message>
+            <source>%1 started, but Windows kept its window hidden.</source>
+            <translation>%1 a pornit, dar Windows i-a ținut fereastra ascunsă.</translation>
+        </message>
+        <message>
+            <source>%1 didn't show a window.</source>
+            <translation>%1 nu a afișat nicio fereastră.</translation>
+        </message>
+        <message>
+            <source>%1 closed before it opened. It may have run into a problem.</source>
+            <translation>%1 s-a închis înainte de a se deschide. Este posibil să fi apărut o problemă.</translation>
+        </message>
+        <message>
+            <source>Opening %1 was cancelled.</source>
+            <translation>Deschiderea %1 a fost anulată.</translation>
+        </message>
+        <message>
+            <source>%1 is already running in Windows, in the background, and didn't open a window this time.</source>
+            <translation>%1 rulează deja în Windows, în fundal, și nu a deschis o fereastră de data aceasta.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open, and Windows mode never heard why.</source>
+            <translation>%1 nu s-a deschis, iar Mod Windows nu a aflat de ce.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open. Try again, or restart the PC.</source>
+            <translation>%1 nu s-a deschis. Încercați din nou sau reporniți PC-ul.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Mod Windows</translation>
+        </message>
+        <message>
+            <source>%1 didn't open</source>
+            <translation>%1 nu s-a deschis</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>Detalii</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Copy %1 into Documents and open the copy?</source>
+            <translation>Aplicațiile Windows pot deschide doar fișiere din folderele dvs. partajate. Copiați %1 în Documente și deschideți copia?</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Move it to Documents, then try again.</source>
+            <translation>Aplicațiile Windows pot deschide doar fișiere din folderele dvs. partajate. Mutați-l în Documente, apoi încercați din nou.</translation>
+        </message>
+        <message>
+            <source>The file couldn't be copied to Documents. Check there's space on this PC.</source>
+            <translation>Fișierul nu a putut fi copiat în Documente. Verificați dacă există spațiu pe acest PC.</translation>
+        </message>
+        <message>
+            <source>Restart this PC to finish.</source>
+            <translation>Reporniți acest PC pentru a finaliza.</translation>
+        </message>
+    </context>
+    <context>
         <name>SetupApp</name>
         <message>
             <source>Up to %1 GB</source>
@@ -1566,6 +1713,26 @@
         <message>
             <source>Windows stopped partway through getting ready. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
             <translation>Windows s-a oprit la jumătatea pregătirii. Încercați din nou, iar dacă se întâmplă iar, trimiteți problema prin Raportați o problemă, ca să o putem remedia.</translation>
+        </message>
+        <message>
+            <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
+            <translation>Windows s-a oprit la jumătatea instalării. Încercați din nou, iar dacă se întâmplă iar, trimiteți problema prin Raportați o problemă, ca să o putem remedia.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Programul de instalare Windows s-a încărcat, apoi s-a oprit înainte de a instala ceva. Trimiteți problema prin Raportați o problemă, care adaugă o imagine cu locul în care s-a oprit Windows.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Programul de instalare Windows s-a încărcat din fișierul dvs., apoi s-a oprit înainte de a instala ceva. Reluați de la început și lăsați modul Windows să descarce Windows 11 de la Microsoft.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>Procesorul acestui PC nu poate rula versiunile actuale de Windows 11, așa că modul Windows nu va funcționa pe el.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>Acest fișier este o copie modificată de Windows 11, cu propriile răspunsuri de instalare, care împiedică modul Windows să o configureze. Folosiți originalul de la Microsoft.</translation>
         </message>
     </context>
 </TS>

@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>이 드라이브에 디스크가 없습니다. 디스크를 넣으면 여기에서 열립니다.</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation>오디오 CD</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1050,10 +1054,6 @@
             <translation>Prism OS에서 “%1”을(를) 찾을 수 없습니다. 철자를 확인한 다음 다시 시도하세요.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Prism OS에서 아는 위치가 아닙니다. ~/Documents 같은 폴더나 파일 또는 웹 주소를 입력하세요.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>파일 만들기</translation>
         </message>
@@ -1180,6 +1180,35 @@
         <message>
             <source>extract</source>
             <translation>압축을 풀</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>새 바로 가기 다시 실행</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>새 바로 가기 실행 취소</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Prism OS에서 아는 위치나 프로그램이 아닙니다. ~/Documents 같은 폴더나 파일, 웹 주소 또는 앱 이름을 입력하세요.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - 바로 가기</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>바로 가기</translation>
+        </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>새 파일 다시 실행</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>새 파일 실행 취소</translation>
         </message>
     </context>
     <context>
@@ -1888,6 +1917,22 @@
             <source>Double-click to open an item (single-click to select)</source>
             <translation>두 번 클릭해서 열기(한 번 클릭하면 선택)</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>바로 가기 만들기</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>여기로 이동</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>여기에 복사</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>여기에 바로 가기 만들기</translation>
+        </message>
     </context>
     <context>
         <name>FolderLook</name>
@@ -2223,6 +2268,10 @@
         <message>
             <source>No disc</source>
             <translation>디스크 없음</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation>열어서 노래를 재생하거나 복사하세요</translation>
         </message>
     </context>
     <context>
@@ -3342,6 +3391,41 @@
         </message>
     </context>
     <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>안전 상자</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>안전 상자를 열 수 없습니다</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>안전 상자에는 데스크톱의 Wayland 디스플레이가 필요하지만 찾을 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>안전 상자의 시스템 호출 필터를 설정할 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>안전 상자를 설정할 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't make the sealed space for it.</source>
+            <translation>Prism OS에서 격리된 공간을 만들 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1이(가) 바로 닫혔습니다</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>인터넷처럼 안전 상자에서 차단하는 항목이 필요할 수 있습니다.</translation>
+        </message>
+    </context>
+    <context>
         <name>SafeBoxPlan</name>
         <message>
             <source>Only files can open in the safe box.</source>
@@ -3497,10 +3581,6 @@
             <translation>바로 가기 만들기</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>바로 가기를 사용하면 여기서 파일, 폴더 또는 웹 페이지를 열 수 있습니다.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>위치</translation>
         </message>
@@ -3523,6 +3603,30 @@
         <message>
             <source>Create</source>
             <translation>만들기</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>바로 가기를 사용하면 여기서 파일, 폴더, 앱 또는 웹 페이지를 열 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>찾아보기…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>파일</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>폴더</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>파일 선택</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>폴더 선택</translation>
         </message>
     </context>
     <context>

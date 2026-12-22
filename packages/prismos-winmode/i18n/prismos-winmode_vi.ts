@@ -759,6 +759,153 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>The Windows app</source>
+            <translation>Ứng dụng Windows</translation>
+        </message>
+        <message>
+            <source>Windows mode is still being set up. Windows apps open once it's finished.</source>
+            <translation>Chế độ Windows vẫn đang được thiết lập. Ứng dụng Windows sẽ mở được sau khi hoàn tất.</translation>
+        </message>
+        <message>
+            <source>Windows mode is busy. Try again in a moment.</source>
+            <translation>Chế độ Windows đang bận. Hãy thử lại sau giây lát.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't set up on this PC. Set it up again from Settings.</source>
+            <translation>Chế độ Windows chưa được thiết lập trên PC này. Hãy thiết lập lại từ Cài đặt.</translation>
+        </message>
+        <message>
+            <source>Windows mode on this PC is set up for another account.</source>
+            <translation>Chế độ Windows trên PC này được thiết lập cho một tài khoản khác.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC is short of free memory. Close some apps, then try again.</source>
+            <translation>Windows không thể khởi động vì PC này thiếu bộ nhớ trống. Hãy đóng một số ứng dụng rồi thử lại.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC's disk is full. Free up some space, then try again.</source>
+            <translation>Windows không thể khởi động vì ổ đĩa của PC này đã đầy. Hãy giải phóng dung lượng rồi thử lại.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because virtualisation isn't available. Check it's switched on in the PC's firmware settings.</source>
+            <translation>Windows không thể khởi động vì tính năng ảo hóa không khả dụng. Hãy kiểm tra xem tính năng này đã được bật trong cài đặt vi chương trình của PC chưa.</translation>
+        </message>
+        <message>
+            <source>The part of Prism OS that runs Windows isn't answering. Restart the PC, then try again.</source>
+            <translation>Thành phần chạy Windows của Prism OS không phản hồi. Hãy khởi động lại PC rồi thử lại.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because Prism OS is using its drive. Close anything open from it, then try again.</source>
+            <translation>Windows không thể khởi động vì Prism OS đang dùng ổ đĩa của Windows. Hãy đóng mọi thứ đang mở từ ổ đĩa đó rồi thử lại.</translation>
+        </message>
+        <message>
+            <source>Windows started but stopped responding. Try again, or restart the PC.</source>
+            <translation>Windows đã khởi động nhưng ngừng phản hồi. Hãy thử lại hoặc khởi động lại PC.</translation>
+        </message>
+        <message>
+            <source>Windows started but isn't letting Prism OS connect yet. Try again in a minute.</source>
+            <translation>Windows đã khởi động nhưng chưa cho phép Prism OS kết nối. Hãy thử lại sau một phút.</translation>
+        </message>
+        <message>
+            <source>Windows took too long to start. Try again, or restart the PC.</source>
+            <translation>Windows mất quá nhiều thời gian để khởi động. Hãy thử lại hoặc khởi động lại PC.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start. Try again, or restart the PC.</source>
+            <translation>Windows không thể khởi động. Hãy thử lại hoặc khởi động lại PC.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't answering. Restart the PC, then try again.</source>
+            <translation>Chế độ Windows không phản hồi. Hãy khởi động lại PC, rồi thử lại.</translation>
+        </message>
+        <message>
+            <source>Windows mode couldn't sign in to Windows. Restart the PC, then try again.</source>
+            <translation>Chế độ Windows không thể đăng nhập vào Windows. Hãy khởi động lại PC rồi thử lại.</translation>
+        </message>
+        <message>
+            <source>Windows didn't accept Windows mode's sign-in. Try again, and Windows mode signs in afresh.</source>
+            <translation>Windows không chấp nhận thông tin đăng nhập của chế độ Windows. Hãy thử lại, chế độ Windows sẽ đăng nhập lại từ đầu.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't connect to Windows. Try again, or restart the PC.</source>
+            <translation>Prism OS không thể kết nối với Windows. Hãy thử lại hoặc khởi động lại PC.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't open the window for %1. Try again, or restart the PC.</source>
+            <translation>Prism OS không thể mở cửa sổ cho %1. Hãy thử lại hoặc khởi động lại PC.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start %1. Try again.</source>
+            <translation>Windows không thể khởi động %1. Hãy thử lại.</translation>
+        </message>
+        <message>
+            <source>Windows signed in but wasn't ready to open %1 in time. Try again.</source>
+            <translation>Windows đã đăng nhập nhưng chưa kịp sẵn sàng để mở %1. Hãy thử lại.</translation>
+        </message>
+        <message>
+            <source>The connection to Windows ended while %1 was opening. Try again.</source>
+            <translation>Kết nối với Windows đã kết thúc khi đang mở %1. Hãy thử lại.</translation>
+        </message>
+        <message>
+            <source>%1 started, but Windows kept its window hidden.</source>
+            <translation>%1 đã khởi động nhưng Windows vẫn ẩn cửa sổ của ứng dụng.</translation>
+        </message>
+        <message>
+            <source>%1 didn't show a window.</source>
+            <translation>%1 không hiển thị cửa sổ nào.</translation>
+        </message>
+        <message>
+            <source>%1 closed before it opened. It may have run into a problem.</source>
+            <translation>%1 đã đóng trước khi mở xong. Có thể ứng dụng đã gặp sự cố.</translation>
+        </message>
+        <message>
+            <source>Opening %1 was cancelled.</source>
+            <translation>Đã hủy mở %1.</translation>
+        </message>
+        <message>
+            <source>%1 is already running in Windows, in the background, and didn't open a window this time.</source>
+            <translation>%1 đang chạy trong nền trên Windows và lần này không mở cửa sổ.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open, and Windows mode never heard why.</source>
+            <translation>%1 không mở và chế độ Windows không nhận được lý do.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open. Try again, or restart the PC.</source>
+            <translation>%1 không mở. Hãy thử lại hoặc khởi động lại PC.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Chế độ Windows</translation>
+        </message>
+        <message>
+            <source>%1 didn't open</source>
+            <translation>%1 không mở</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>Chi tiết</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Copy %1 into Documents and open the copy?</source>
+            <translation>Ứng dụng Windows chỉ có thể mở tệp trong các thư mục được chia sẻ của bạn. Sao chép %1 vào Tài liệu và mở bản sao?</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Move it to Documents, then try again.</source>
+            <translation>Ứng dụng Windows chỉ có thể mở tệp trong các thư mục được chia sẻ của bạn. Hãy chuyển tệp vào Tài liệu rồi thử lại.</translation>
+        </message>
+        <message>
+            <source>The file couldn't be copied to Documents. Check there's space on this PC.</source>
+            <translation>Không thể sao chép tệp vào Tài liệu. Hãy kiểm tra xem PC này còn dung lượng không.</translation>
+        </message>
+        <message>
+            <source>Restart this PC to finish.</source>
+            <translation>Khởi động lại PC này để hoàn tất.</translation>
+        </message>
+    </context>
+    <context>
         <name>SetupApp</name>
         <message>
             <source>Up to %1 GB</source>
@@ -1566,6 +1713,26 @@
         <message>
             <source>Windows stopped partway through getting ready. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
             <translation>Windows đã dừng giữa chừng khi đang chuẩn bị. Hãy thử lại, và nếu vẫn xảy ra, hãy gửi qua Báo cáo sự cố để chúng tôi khắc phục.</translation>
+        </message>
+        <message>
+            <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
+            <translation>Windows đã dừng giữa chừng khi đang cài đặt. Hãy thử lại, và nếu vẫn xảy ra, hãy gửi qua Báo cáo sự cố để chúng tôi khắc phục.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Trình thiết lập Windows đã tải, rồi dừng trước khi cài đặt bất cứ thứ gì. Hãy gửi qua Báo cáo sự cố, tính năng này thêm hình ảnh chỗ Windows đã dừng.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Trình thiết lập Windows đã tải từ tệp của bạn, rồi dừng trước khi cài đặt bất cứ thứ gì. Hãy bắt đầu lại và để Chế độ Windows tải Windows 11 từ Microsoft.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>Bộ xử lý của PC này không chạy được các phiên bản Windows 11 hiện tại, nên Chế độ Windows sẽ không hoạt động trên PC này.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>Tệp này là bản sao Windows 11 đã bị sửa đổi, có câu trả lời thiết lập riêng khiến Chế độ Windows không thể thiết lập. Hãy dùng bản gốc từ Microsoft.</translation>
         </message>
     </context>
 </TS>

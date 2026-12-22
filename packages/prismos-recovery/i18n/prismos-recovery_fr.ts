@@ -511,4 +511,31 @@
             <translation>Retour</translation>
         </message>
     </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Keep this version</source>
+            <translation>Conserver cette version</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>Redémarrer</translation>
+        </message>
+        <message>
+            <source>You're trying a restore point</source>
+            <translation>Vous essayez un point de restauration</translation>
+        </message>
+        <message>
+            <source>This is your PC as it was at an earlier restore point. Nothing has changed yet. Keep this version, or restart to return to your PC as it was.</source>
+            <translation>Voici votre PC tel qu'il était à un point de restauration antérieur. Rien n'a encore changé. Conservez cette version, ou redémarrez pour retrouver votre PC tel qu'il était.</translation>
+        </message>
+        <message>
+            <source>Prism OS could not go back</source>
+            <translation>Prism OS n'a pas pu revenir en arrière</translation>
+        </message>
+        <message>
+            <source>Nothing was changed. You can try again, or restart and hold Shift for start-up recovery, which can also go back.</source>
+            <translation>Rien n'a été modifié. Vous pouvez réessayer, ou redémarrer en maintenant la touche Maj enfoncée pour ouvrir la récupération au démarrage, qui permet aussi de revenir en arrière.</translation>
+        </message>
+    </context>
 </TS>

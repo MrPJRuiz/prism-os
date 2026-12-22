@@ -759,6 +759,153 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>The Windows app</source>
+            <translation>L'application Windows</translation>
+        </message>
+        <message>
+            <source>Windows mode is still being set up. Windows apps open once it's finished.</source>
+            <translation>Le Mode Windows est encore en cours de configuration. Les applications Windows s'ouvriront une fois celle-ci terminée.</translation>
+        </message>
+        <message>
+            <source>Windows mode is busy. Try again in a moment.</source>
+            <translation>Le Mode Windows est occupé. Réessayez dans un instant.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't set up on this PC. Set it up again from Settings.</source>
+            <translation>Le Mode Windows n'est pas configuré sur ce PC. Configurez-le à nouveau dans Paramètres.</translation>
+        </message>
+        <message>
+            <source>Windows mode on this PC is set up for another account.</source>
+            <translation>Le Mode Windows de ce PC est configuré pour un autre compte.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC is short of free memory. Close some apps, then try again.</source>
+            <translation>Windows n'a pas pu démarrer, car ce PC manque de mémoire libre. Fermez quelques applications, puis réessayez.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC's disk is full. Free up some space, then try again.</source>
+            <translation>Windows n'a pas pu démarrer, car le disque de ce PC est plein. Libérez de l'espace, puis réessayez.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because virtualisation isn't available. Check it's switched on in the PC's firmware settings.</source>
+            <translation>Windows n'a pas pu démarrer, car la virtualisation n'est pas disponible. Vérifiez qu'elle est activée dans les paramètres du microprogramme du PC.</translation>
+        </message>
+        <message>
+            <source>The part of Prism OS that runs Windows isn't answering. Restart the PC, then try again.</source>
+            <translation>Le composant de Prism OS qui exécute Windows ne répond pas. Redémarrez le PC, puis réessayez.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because Prism OS is using its drive. Close anything open from it, then try again.</source>
+            <translation>Windows n'a pas pu démarrer, car Prism OS utilise son lecteur. Fermez tout ce qui est ouvert depuis ce lecteur, puis réessayez.</translation>
+        </message>
+        <message>
+            <source>Windows started but stopped responding. Try again, or restart the PC.</source>
+            <translation>Windows a démarré, mais ne répond plus. Réessayez ou redémarrez le PC.</translation>
+        </message>
+        <message>
+            <source>Windows started but isn't letting Prism OS connect yet. Try again in a minute.</source>
+            <translation>Windows a démarré, mais ne laisse pas encore Prism OS se connecter. Réessayez dans une minute.</translation>
+        </message>
+        <message>
+            <source>Windows took too long to start. Try again, or restart the PC.</source>
+            <translation>Windows a mis trop de temps à démarrer. Réessayez ou redémarrez le PC.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start. Try again, or restart the PC.</source>
+            <translation>Windows n'a pas pu démarrer. Réessayez ou redémarrez le PC.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't answering. Restart the PC, then try again.</source>
+            <translation>Le mode Windows ne répond pas. Redémarrez le PC, puis réessayez.</translation>
+        </message>
+        <message>
+            <source>Windows mode couldn't sign in to Windows. Restart the PC, then try again.</source>
+            <translation>Le Mode Windows n'a pas pu se connecter à Windows. Redémarrez le PC, puis réessayez.</translation>
+        </message>
+        <message>
+            <source>Windows didn't accept Windows mode's sign-in. Try again, and Windows mode signs in afresh.</source>
+            <translation>Windows n'a pas accepté la connexion du Mode Windows. Réessayez, et le Mode Windows se connectera à nouveau depuis le début.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't connect to Windows. Try again, or restart the PC.</source>
+            <translation>Prism OS n'a pas pu se connecter à Windows. Réessayez ou redémarrez le PC.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't open the window for %1. Try again, or restart the PC.</source>
+            <translation>Prism OS n'a pas pu ouvrir la fenêtre de %1. Réessayez ou redémarrez le PC.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start %1. Try again.</source>
+            <translation>Windows n'a pas pu démarrer %1. Réessayez.</translation>
+        </message>
+        <message>
+            <source>Windows signed in but wasn't ready to open %1 in time. Try again.</source>
+            <translation>Windows a ouvert la session, mais n'était pas prêt à temps pour ouvrir %1. Réessayez.</translation>
+        </message>
+        <message>
+            <source>The connection to Windows ended while %1 was opening. Try again.</source>
+            <translation>La connexion à Windows s'est interrompue pendant l'ouverture de %1. Réessayez.</translation>
+        </message>
+        <message>
+            <source>%1 started, but Windows kept its window hidden.</source>
+            <translation>%1 a démarré, mais Windows a gardé sa fenêtre masquée.</translation>
+        </message>
+        <message>
+            <source>%1 didn't show a window.</source>
+            <translation>%1 n'a pas affiché de fenêtre.</translation>
+        </message>
+        <message>
+            <source>%1 closed before it opened. It may have run into a problem.</source>
+            <translation>%1 s'est fermé avant de s'ouvrir. Un problème est peut-être survenu.</translation>
+        </message>
+        <message>
+            <source>Opening %1 was cancelled.</source>
+            <translation>L'ouverture de %1 a été annulée.</translation>
+        </message>
+        <message>
+            <source>%1 is already running in Windows, in the background, and didn't open a window this time.</source>
+            <translation>%1 s'exécute déjà dans Windows, en arrière-plan, et n'a pas ouvert de fenêtre cette fois-ci.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open, and Windows mode never heard why.</source>
+            <translation>%1 ne s'est pas ouvert, et le Mode Windows n'a pas été informé de la raison.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open. Try again, or restart the PC.</source>
+            <translation>%1 ne s'est pas ouvert. Réessayez ou redémarrez le PC.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Mode Windows</translation>
+        </message>
+        <message>
+            <source>%1 didn't open</source>
+            <translation>%1 ne s'est pas ouvert</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>Détails</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Copy %1 into Documents and open the copy?</source>
+            <translation>Les applications Windows ne peuvent ouvrir que les fichiers de vos dossiers partagés. Copier %1 dans Documents et ouvrir la copie ?</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Move it to Documents, then try again.</source>
+            <translation>Les applications Windows ne peuvent ouvrir que les fichiers de vos dossiers partagés. Déplacez-le dans Documents, puis réessayez.</translation>
+        </message>
+        <message>
+            <source>The file couldn't be copied to Documents. Check there's space on this PC.</source>
+            <translation>Impossible de copier le fichier dans Documents. Vérifiez qu'il y a de l'espace sur ce PC.</translation>
+        </message>
+        <message>
+            <source>Restart this PC to finish.</source>
+            <translation>Redémarrez ce PC pour terminer.</translation>
+        </message>
+    </context>
+    <context>
         <name>SetupApp</name>
         <message>
             <source>Up to %1 GB</source>
@@ -1566,6 +1713,26 @@
         <message>
             <source>Windows stopped partway through getting ready. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
             <translation>Windows s'est arrêté en cours de préparation. Réessayez, et si cela se reproduit, envoyez-le avec Signaler un problème pour que nous puissions corriger cela.</translation>
+        </message>
+        <message>
+            <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
+            <translation>Windows s'est arrêté en cours d'installation. Réessayez, et si cela se reproduit, envoyez-le avec Signaler un problème pour que nous puissions corriger cela.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Le programme d'installation de Windows s'est chargé, puis s'est arrêté avant d'installer quoi que ce soit. Envoyez-le avec Signaler un problème, qui ajoute une image de l'endroit où Windows s'est arrêté.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Le programme d'installation de Windows s'est chargé depuis votre fichier, puis s'est arrêté avant d'installer quoi que ce soit. Recommencez et laissez le mode Windows télécharger Windows 11 auprès de Microsoft.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>Le processeur de ce PC ne peut pas exécuter les versions actuelles de Windows 11, le mode Windows n'y fonctionnera donc pas.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>Ce fichier est une copie modifiée de Windows 11 avec ses propres réponses d'installation, qui empêchent le mode Windows de la configurer. Utilisez l'original de Microsoft.</translation>
         </message>
     </context>
 </TS>

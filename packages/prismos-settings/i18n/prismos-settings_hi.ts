@@ -595,6 +595,18 @@
             <source>Shaking the mouse makes the pointer bigger for a moment</source>
             <translation>माउस हिलाने पर पॉइंटर कुछ पल के लिए बड़ा हो जाता है</translation>
         </message>
+        <message>
+            <source>Installed pointers</source>
+            <translation>इंस्टॉल किए गए पॉइंटर</translation>
+        </message>
+        <message>
+            <source>Other pointer sets on this PC</source>
+            <translation>इस PC पर अन्य पॉइंटर सेट</translation>
+        </message>
+        <message>
+            <source>Choose a pointer set</source>
+            <translation>पॉइंटर सेट चुनें</translation>
+        </message>
     </context>
     <context>
         <name>AccountsPage</name>
@@ -3117,6 +3129,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>चित्र (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>लाइट मोड</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>डार्क मोड</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>डार्क मोड में अलग वॉलपेपर इस्तेमाल करें</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>जब तक आपका वॉलपेपर अपने आप बदलता है, यह रुका रहता है</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>थीम हल्के से गहरे में और वापस बदलने पर आपका वॉलपेपर बदलता है</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>चालू</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>बंद</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -3467,57 +3507,6 @@
         <message>
             <source>That is not a date and time Prism OS can set.</source>
             <translation>यह ऐसी तारीख़ और समय नहीं है जिसे Prism OS सेट कर सके।</translation>
-        </message>
-    </context>
-    <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>यह रंग उपयोग करें</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>रंग चुनें</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>रद्द करें</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>शेड</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>ह्यू</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>हेक्स कोड</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>लाल</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>हरा</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>नीला</translation>
         </message>
     </context>
     <context>
@@ -4523,6 +4512,22 @@
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
             <translation>Bluetooth और डिवाइस &gt; Thunderbolt में Thunderbolt और USB4 स्विच का उपयोग करें।</translation>
         </message>
+        <message>
+            <source>Not used on this Mac</source>
+            <translation>इस Mac पर इस्तेमाल नहीं होता</translation>
+        </message>
+        <message>
+            <source>This Mac's screens are all connected to its other graphics card, so the Intel graphics has nothing to do and Linux leaves it off.</source>
+            <translation>इस Mac की सभी स्क्रीन इसके दूसरे ग्राफ़िक्स कार्ड से जुड़ी हैं, इसलिए Intel ग्राफ़िक्स के पास कोई काम नहीं है और Linux इसे बंद रखता है।</translation>
+        </message>
+        <message>
+            <source>Off in safe graphics</source>
+            <translation>सुरक्षित ग्राफ़िक्स में बंद</translation>
+        </message>
+        <message>
+            <source>Prism OS was started with safe graphics, which leaves graphics drivers off and draws the screen with a basic stand-in. Restart and start Prism OS normally to use this card's driver.</source>
+            <translation>Prism OS सुरक्षित ग्राफ़िक्स के साथ शुरू हुआ था, जो ग्राफ़िक्स ड्राइवर बंद रखता है और स्क्रीन को एक साधारण विकल्प से दिखाता है। इस कार्ड का ड्राइवर इस्तेमाल करने के लिए रीस्टार्ट करें और Prism OS को सामान्य रूप से शुरू करें।</translation>
+        </message>
     </context>
     <context>
         <name>DevicesPage</name>
@@ -4910,6 +4915,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>कुंजी को मंज़ूरी नहीं मिली।</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>फ़र्मवेयर से कुंजी पर भरोसा करने को नहीं कहा जा सका। पुनः आरंभ करने के बाद दोबारा कोशिश करें।</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>पिछली बार रीस्टार्ट करने पर नीली स्क्रीन नहीं आई, इसलिए ड्राइवर अब भी बंद है। एक बार और रीस्टार्ट करें और शुरू से ही स्क्रीन पर नज़र रखें।</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>पिछली बार रीस्टार्ट करने पर नीली स्क्रीन का समय समाप्त हो गया, वह बंद कर दी गई या उसे सही कोड नहीं मिला, इसलिए ड्राइवर अब भी बंद है। अगली बार रीस्टार्ट करने पर वह फिर आएगी।</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>अगले पुनः आरंभ पर एक और चरण</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Prism OS starts.</source>
+            <translation>Secure Boot चालू है, इसलिए इस PC को उस कुंजी पर भरोसा करना होगा जिससे ड्राइवर पर हस्ताक्षर किए गए हैं। आप इसे एक ही बार, Prism OS शुरू होने से पहले नीली स्क्रीन पर स्वीकृत करते हैं।</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>नीली स्क्रीन पर क्या करें</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>जब नीली स्क्रीन आए, तो %1। यह 10 सेकंड इंतज़ार करती है, फिर आपके बिना आगे बढ़ जाती है।</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>कोई भी कुंजी दबाएँ</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>%1 चुनें, फिर %2, फिर %3।</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>अपना कोड, %1, टाइप करें और Enter दबाएँ। टाइप करते समय कुछ नहीं दिखता।</translation>
+        </message>
+        <message>
+            <source>Choose %1. Prism OS then starts as usual.</source>
+            <translation>%1 चुनें। फिर Prism OS हमेशा की तरह शुरू होता है।</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>तीर कुंजियों और Enter का उपयोग करें। वहाँ माउस काम नहीं करता। पहले इस पेज की फ़ोटो ले लें।</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>जब %1 हाइलाइट हो तब Enter न दबाएँ, क्योंकि इससे यह चरण छूट जाता है। कोड को बिना खाली जगह के, छोटे अक्षरों में और Caps Lock बंद रखकर टाइप करें।</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>अगर यह बार-बार विफल हो, तो आप ड्राइवर के बिना काम चला सकते हैं या अपने PC की फ़र्मवेयर सेटिंग में Secure Boot बंद कर सकते हैं। तब ड्राइवर कुंजी के बिना काम करेगा, लेकिन आपका PC उस सॉफ़्टवेयर की जाँच नहीं करेगा जिससे वह शुरू होता है।</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5020,18 +5088,6 @@
         <message>
             <source>Try again</source>
             <translation>दोबारा कोशिश करें</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>अगले पुनः आरंभ पर एक और चरण</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot चालू है, इसलिए आपके Mac को उस कुंजी पर भरोसा करना होगा जिसने कैमरे के ड्राइवर पर हस्ताक्षर किए हैं। पुनः आरंभ होने पर Prism OS से पहले एक नीली स्क्रीन दिखाई देती है। जारी रखने के लिए कोई कुंजी दबाएँ, फिर Enroll MOK, Continue और Yes चुनें, यह कोड टाइप करके Enter दबाएँ, फिर Reboot चुनें।</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>टाइप करते समय स्क्रीन पर कुछ दिखाई नहीं देता। अगर नीली स्क्रीन निकल जाती है, तो कुंजी दर्ज होने तक कैमरा बंद रहता है। नए कोड के लिए ड्राइवर हटाएँ और उसे यहाँ से फिर से प्राप्त करें।</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -5320,6 +5376,14 @@
         <message>
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>कुछ बार और स्वाइप करें, हर बार बीच से थोड़ा बाएँ या दाएँ, ताकि आप जैसे भी स्वाइप करें यह काम करे।</translation>
+        </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>इस रीडर को एक नई पेयरिंग कुंजी चाहिए</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>उंगली सेट अप करने पर आपके फ़िंगरप्रिंट रीडर में एक नई पेयरिंग कुंजी लिखी जाती है। अगर आप इस पीसी पर Windows Hello भी इस्तेमाल करते हैं, तो वह एक बार आपका पिन मांग सकता है।</translation>
         </message>
     </context>
     <context>
@@ -5638,10 +5702,6 @@
             <translation>सार्वजनिक नेटवर्क पर होने पर बंद</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>इस नेटवर्क के लिए निजी चुनने तक बंद</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>आपका राउटर</translation>
         </message>
@@ -5778,28 +5838,12 @@
             <translation>कनेक्ट नहीं है</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>हर नेटवर्क से जुड़ते समय उसके लिए निजी या सार्वजनिक चुनें।</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>एक सार्वजनिक नेटवर्क। आपके जाने तक नीचे का सब कुछ बंद है।</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>क्या यह ऐसा नेटवर्क है जिस पर आप भरोसा करते हैं? नीचे चालू की हुई चीज़ों को आने देने के लिए निजी चुनें, या सब कुछ बाहर रखने के लिए सार्वजनिक।</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>ऐसा नेटवर्क जिस पर आप भरोसा करते हैं। सार्वजनिक नेटवर्क पर, आपके जाने तक नीचे का सब कुछ बंद रहता है।</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>निजी</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>सार्वजनिक</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5880,6 +5924,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>देखें कि क्या ब्लॉक हुआ</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>इस नेटवर्क के लिए होम या काम चुनने तक बंद</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>हर नेटवर्क से जुड़ते समय उसके लिए होम, काम या सार्वजनिक चुनें।</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>अभी तक किसी ने नहीं चुना है, इसलिए इसे सार्वजनिक माना जा रहा है।</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>अभी तक किसी ने नहीं चुना है। चुनने तक केवल नेटवर्क खोज काम करती है।</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>काम का नेटवर्क। नीचे के स्विच केवल काम के नेटवर्क के लिए हैं, और होम के अपने अलग हैं।</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>लिंक किए गए डिवाइस</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>काम के नेटवर्क पर अपने लिंक किए गए फ़ोन और PC को इस PC तक पहुँचने दें।</translation>
         </message>
     </context>
     <context>
@@ -7202,10 +7274,6 @@
             <translation>ओपन ड्राइवर पर वापस जाएँ</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>अगले पुनः आरंभ पर एक और चरण</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>पूरा करने के लिए पुनः आरंभ करें</translation>
         </message>
@@ -7318,20 +7386,16 @@
             <translation>NVIDIA के ड्राइवर, सीधे NVIDIA से। नीचे से संस्करण चुनें: केवल वही सूचीबद्ध हैं जो इस कार्ड को सपोर्ट करते हैं। इसके भीतर के अपडेट Prism OS के अपडेट के साथ आते हैं।</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Prism OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Prism OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
-            <translation type="unfinished" />
+            <translation>NVIDIA का अपना बिल्ड इस PC पर इंस्टॉल नहीं हो सका, इसलिए उसकी जगह यह यहाँ है। गेम और 3D में ओपन ड्राइवर से तेज़। संस्करण 550, जैसा Debian देता है। इसमें NVIDIA के अपने बिल्ड से ज़्यादा बग हैं, खासकर VSync के साथ: VSync बंद होने पर गेम में झिलमिलाहट और टियरिंग हो सकती है, और Xwayland से चलने वाले गेम, जैसे Minecraft Java Edition, फ़ुल स्क्रीन में क्रैश हो सकते हैं। गेम की सेटिंग में VSync चालू करने से इनमें से ज़्यादातर से बचाव हो जाता है।</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
-            <translation type="unfinished" />
+            <translation>%1 इसकी जगह आज़माने के लिए NVIDIA के ड्राइवर का Debian बिल्ड नीचे है।</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>स्क्रीन काम करती रहे, इसलिए Prism OS ओपन ड्राइवर के साथ शुरू हुआ। ऊपर कोई दूसरा संस्करण चुनें या ओपन ड्राइवर पर वापस जाएँ। क्या हुआ, यह /var/log/prismos/graphics-driver.log में है।</translation>
         </message>
     </context>
     <context>
@@ -9063,7 +9127,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>%1 को निजी पर सेट किया गया</translation>
+            <translation>%1 को होम पर सेट किया गया</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9268,6 +9332,22 @@
         <message>
             <source>Technical detail</source>
             <translation>तकनीकी ब्योरा</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>लिंक किए गए डिवाइस</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 को काम पर सेट किया गया</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>काम के नेटवर्क के लिए %1 चालू किया गया</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>काम के नेटवर्क के लिए %1 बंद किया गया</translation>
         </message>
     </context>
     <context>
@@ -11679,6 +11759,14 @@
             <source>For example 192.168.1.1</source>
             <translation>उदाहरण के लिए 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>हर बार कनेक्ट करने पर नया निजी पता इस्तेमाल करें</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>हर Wi-Fi नेटवर्क के लिए। इसे चालू रखने पर कुछ घरेलू राउटर के पते खत्म हो जाते हैं।</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11785,6 +11873,10 @@
         <message>
             <source>VPN, proxy, IP addresses and saved networks</source>
             <translation>VPN, प्रॉक्सी, IP पते और सहेजे नेटवर्क</translation>
+        </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>कनेक्ट है, इंटरनेट नहीं</translation>
         </message>
     </context>
     <context>
@@ -11920,6 +12012,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>जब भी इसे उपयोग करना चाहें, इसके स्विच से चालू करें।</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>निजी पते का विकल्प नहीं बदला गया</translation>
         </message>
     </context>
     <context>
@@ -15133,6 +15229,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>इसके लिए प्रतीक्षा कर रहे दस्तावेज़ रद्द कर दिए जाते हैं। आप प्रिंटर को कभी भी फिर से जोड़ सकते हैं।</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>%1 में सहेजता है</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>आपकी PDF फ़ाइलें कहाँ सहेजी जाती हैं</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>फ़ोल्डर खोलें</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>फ़ोल्डर अभी मौजूद नहीं है</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>इस प्रिंटर पर पहली बार प्रिंट करने पर यह बनता है।</translation>
         </message>
     </context>
     <context>
@@ -18387,6 +18503,241 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>ड्राइवर इंस्टॉल हो गए</translation>
+        </message>
+        <message>
+            <source>Prism OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>Prism OS ने इस PC के हार्डवेयर के लिए ड्राइवर इंस्टॉल किए हैं। उनका इस्तेमाल शुरू करने के लिए पुनः आरंभ करें।</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>ध्वनि पाने के लिए पुनः आरंभ करें</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Prism OS switched it to another one, which works after a restart.</source>
+            <translation>इस PC की साउंड चिप अपने सामान्य ड्राइवर के साथ शुरू नहीं हुई। Prism OS ने इसे दूसरे ड्राइवर पर बदल दिया है, जो पुनः आरंभ करने के बाद काम करेगा।</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>ग्राफ़िक्स ठीक करने के लिए पुनः आरंभ करें</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Prism OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>आपका ग्राफ़िक्स कार्ड ठीक से शुरू नहीं हुआ, इसलिए स्क्रीन को प्रोसेसर बना रहा है और वीडियो और वेबसाइटें धीमी चलेंगी। Prism OS ने एक ऐसी सेटिंग बदली है जो इस PC के अनुकूल नहीं है। कार्ड का इस्तेमाल करने के लिए पुनः आरंभ करें।</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>आपका ग्राफ़िक्स कार्ड काम नहीं कर रहा है</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Prism OS इस PC का ग्राफ़िक्स कार्ड शुरू नहीं कर सका, इसलिए स्क्रीन को प्रोसेसर बना रहा है। वीडियो, गेम और कुछ वेबसाइटें सामान्य से धीमी चलेंगी।</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>NVIDIA का ड्राइवर पाएँ</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>आपका NVIDIA ग्राफ़िक्स बेसिक ड्राइवर इस्तेमाल कर रहा है। NVIDIA का ड्राइवर ज़्यादा तेज़ है और ज़्यादा ऐप्स और गेम के साथ काम करता है।</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>NVIDIA के अपने ड्राइवर पर जाएँ</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>इस PC पर Debian का NVIDIA ड्राइवर काम करता रहेगा, लेकिन NVIDIA का अपना संस्करण ज़्यादा नया है और गेम में कम गड़बड़ियाँ करता है, खासकर VSync के साथ। जब सुविधाजनक हो, सेटिंग में इसे बदलें।</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>Wi-Fi को ड्राइवर चाहिए</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>इस PC के Broadcom Wi-Fi को Broadcom का ड्राइवर चाहिए। केबल या फ़ोन टेदरिंग से कनेक्ट करें, फिर इसे सेटिंग में सेट अप करें।</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Xbox Wireless Adapter को ड्राइवर चाहिए</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>जब तक ड्राइवर इंस्टॉल नहीं होता, कंट्रोलर आपके Xbox Wireless Adapter से कनेक्ट नहीं हो सकते। इसे सेटिंग में सेट अप करें।</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>आपके कैमरे को ड्राइवर चाहिए</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>इस Mac के FaceTime HD कैमरे को ड्राइवर और उसके लिए Apple का सॉफ़्टवेयर चाहिए। इसे सेटिंग में सेट अप करें।</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>सेट अप</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>रीसायकल बिन</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>पुराने रिस्टोर पॉइंट</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>अपडेट फ़ाइलें</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>ऐप कैश</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>हटाए गए ऐप्स के बचे हुए अंश</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>Windows मोड के अंदर अनुपयोगी जगह</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>डाउनलोड में बड़ी फ़ाइलें</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>जगह अपने आप खाली की गई</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Prism OS cleared %1: %2.</source>
+            <translation>डिस्क लगभग भर गई थी, इसलिए Prism OS ने %1 खाली किया: %2।</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>सेटिंग खोलें</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>NVIDIA का ड्राइवर हटा दिया गया</translation>
+        </message>
+        <message>
+            <source>Prism OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/prismos/graphics-driver.</source>
+            <translation>स्क्रीन चलती रहे, इसके लिए Prism OS ने ओपन ड्राइवर वापस लगाया और फिर पुनः आरंभ हुआ। आप सेटिंग &gt; ग्राफ़िक्स ड्राइवर में NVIDIA का ड्राइवर फिर से आज़मा सकते हैं या कोई दूसरा संस्करण चुन सकते हैं। PC उस समय क्या कर रहा था, यह यहाँ सहेजा गया है: /var/log/prismos/graphics-driver</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>NVIDIA का ड्राइवर शुरू नहीं हुआ</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>स्क्रीन चलती रहे, इसके लिए Prism OS ओपन ड्राइवर के साथ शुरू हुआ। आप सेटिंग &gt; ग्राफ़िक्स ड्राइवर में NVIDIA का ड्राइवर फिर से इंस्टॉल कर सकते हैं। क्या हुआ, इसकी जानकारी यहाँ है: /var/log/prismos/graphics-driver.log</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>32-bit ऐप्स के लिए एक बार और पुनः आरंभ करें</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Prism OS has updated it now. Restart once more and they will work.</source>
+            <translation>Steam और 32-bit ऐप्स चालू किए गए थे, लेकिन स्टार्टअप मेनू कभी अपडेट नहीं हुआ, इसलिए वे बंद ही रहे। Prism OS ने अब इसे अपडेट कर दिया है। एक बार और पुनः आरंभ करें और वे काम करने लगेंगे।</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>32-bit ऐप्स चालू नहीं किए जा सके</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Prism OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/prismos/32bit.log.</source>
+            <translation>Steam और 32-bit ऐप्स चालू हैं, लेकिन Prism OS स्टार्टअप मेनू को अपडेट नहीं कर सका, इसलिए वे अब भी काम नहीं कर रहे हैं और पुनः आरंभ करने से यह नहीं बदलेगा। क्या गड़बड़ी हुई, इसकी जानकारी यहाँ है: /var/log/prismos/32bit.log</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>मेमोरी बचाएँ चालू है</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Prism OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>इस PC में 4 GB या उससे कम मेमोरी है, इसलिए Prism OS उस मेमोरी को कंप्रेस करता है जो कुछ समय से इस्तेमाल नहीं हुई है। आप इसे सेटिंग &gt; पावर में बंद कर सकते हैं।</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>मेमोरी बचाएँ बंद है</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>इस PC में इतनी मेमोरी है कि ऐप्स पूरी तेज़ी से खुल सकें। आप कभी भी सेटिंग &gt; पावर में मेमोरी बचाएँ चालू कर सकते हैं।</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>चालू करें</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>जैसा है वैसा ही रखें</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>कम मेमोरी इस्तेमाल करें?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Prism OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>मेमोरी बचाएँ उस मेमोरी को कंप्रेस करता है जो कुछ समय से इस्तेमाल नहीं हुई है, ताकि Prism OS कम मेमोरी इस्तेमाल करे। PC के निष्क्रिय रहने के बाद ऐप्स थोड़े धीरे खुल सकते हैं। आप इसे कभी भी सेटिंग &gt; पावर में बदल सकते हैं।</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>NVIDIA का ड्राइवर</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>Wi-Fi का ड्राइवर</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Xbox Wireless Adapter का ड्राइवर</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>कैमरे का ड्राइवर</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>पुनः आरंभ करें, और नीली स्क्रीन आते ही डाउन ऐरो कुंजी दबाएँ (यह सिर्फ़ 10 सेकंड इंतज़ार करती है)। Enroll MOK चुनें, Continue boot नहीं, फिर Continue, फिर Yes। कोड %1 छोटे अक्षरों में टाइप करें और Enter दबाएँ (टाइप करते समय कुछ नहीं दिखता), फिर Reboot चुनें। सेटिंग में इसकी तस्वीर है।</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>%1 Secure Boot चालू होने पर शुरू नहीं हो सकता</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>इस PC के फ़र्मवेयर ने ड्राइवर की कुंजी पर भरोसा करने का अनुरोध स्वीकार नहीं किया, इसलिए उसे मंज़ूरी देने के लिए नीली स्क्रीन नहीं आएगी। आप क्या कर सकते हैं, यह सेटिंग में दिया गया है।</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>नीली स्क्रीन नहीं आई</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 बंद है क्योंकि उसकी कुंजी को अब भी मंज़ूरी नहीं मिली है, और यह PC आपसे पूछे बिना शुरू हो गया।</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>ड्राइवर की कुंजी को मंज़ूरी नहीं मिली</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 बंद है क्योंकि नीली स्क्रीन का समय खत्म हो गया, उसे बंद कर दिया गया या उसे सही कोड नहीं मिला। अगली बार पुनः आरंभ करने पर वह फिर आएगी।</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1 के लिए एक और चरण बाकी है</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>Secure Boot चालू है, इसलिए इस PC को उस कुंजी पर भरोसा करना होगा जिससे ड्राइवर साइन किया गया है।</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchingFilesPage</name>
         <message>
             <source>The index was not rebuilt.</source>
@@ -20153,6 +20504,18 @@
         <message>
             <source>Off. Games run at the processor's usual speed.</source>
             <translation>बंद। गेम प्रोसेसर की सामान्य गति पर चलते हैं।</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows मोड</translation>
+        </message>
+        <message>
+            <source>Shut down Windows mode when a game starts</source>
+            <translation>गेम शुरू होने पर Windows मोड शट डाउन करें</translation>
+        </message>
+        <message>
+            <source>Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.</source>
+            <translation>सिर्फ़ तब जब कोई Windows ऐप खुला न हो, ताकि गेम को वह मेमोरी मिले जो Windows इस्तेमाल कर रहा था। कोई Windows ऐप खुला हो तो Windows मोड चलता रहता है।</translation>
         </message>
     </context>
     <context>
@@ -22581,7 +22944,7 @@
         </message>
         <message>
             <source>Some updates were kept back</source>
-            <translation type="unfinished" />
+            <translation>कुछ अपडेट रोक दिए गए</translation>
         </message>
     </context>
     <context>
@@ -22744,11 +23107,11 @@
         </message>
         <message>
             <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>इन्हें इंस्टॉल करने से इस PC पर इंस्टॉल किया गया सॉफ़्टवेयर हट जाएगा। कोई अपडेट आपका इंस्टॉल किया हुआ कभी नहीं हटाता, इसलिए ये तब तक इंतज़ार करते हैं जब तक इन्हें उसे हटाए बिना इंस्टॉल न किया जा सके।</translation>
         </message>
         <message>
             <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>इन्हें इंस्टॉल करने से %1 हट जाएगा। कोई अपडेट आपका इंस्टॉल किया हुआ ऐप कभी नहीं हटाता, इसलिए ये तब तक इंतज़ार करते हैं जब तक इन्हें उसे हटाए बिना इंस्टॉल न किया जा सके।</translation>
         </message>
     </context>
     <context>
@@ -22929,18 +23292,6 @@
         <message>
             <source>Get driver</source>
             <translation>ड्राइवर पाएँ</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>अगले पुनः आरंभ पर एक और चरण</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot चालू है, इसलिए आपके PC को उस कुंजी पर भरोसा करना होगा जिसने Wi-Fi ड्राइवर पर हस्ताक्षर किए। पुनः आरंभ होने पर Prism OS से पहले एक नीली स्क्रीन आती है। जारी रखने के लिए कोई कुंजी दबाएँ, फिर Enroll MOK, Continue और Yes चुनें, यह कोड टाइप करके Enter दबाएँ, फिर Reboot चुनें।</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>टाइप करते समय स्क्रीन पर कुछ नहीं दिखता। नीली स्क्रीन निकल जाए तो कुंजी दर्ज होने तक Wi-Fi बंद रहता है। नया कोड पाने के लिए यहाँ से ड्राइवर फिर पाएँ।</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -24298,6 +24649,22 @@
             <source>%1, activated</source>
             <translation>%1, सक्रिय</translation>
         </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>Windows ऐप्स के चारों ओर बॉर्डर</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Prism OS</source>
+            <translation>हर Windows ऐप के चारों ओर रंगीन किनारा, ताकि आप उसे Prism OS के उसी ऐप से अलग पहचान सकें</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>इसके लिए ग्राफ़िक्स एक्सेलरेशन चाहिए, जिसका यह कंप्यूटर उपयोग नहीं कर रहा</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>बॉर्डर का रंग</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>
@@ -24401,18 +24768,6 @@
         <message>
             <source>Get driver</source>
             <translation>ड्राइवर पाएँ</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>अगले पुनः आरंभ पर एक और चरण</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot चालू है, इसलिए आपके PC को उस कुंजी पर भरोसा करना होगा जिसने एडैप्टर के ड्राइवर पर हस्ताक्षर किए। पुनः आरंभ होने पर Prism OS से पहले एक नीली स्क्रीन आती है। जारी रखने के लिए कोई कुंजी दबाएँ, फिर Enroll MOK, Continue और Yes चुनें, यह कोड टाइप करके Enter दबाएँ, फिर Reboot चुनें।</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>टाइप करते समय स्क्रीन पर कुछ नहीं दिखता। नीली स्क्रीन निकल जाए तो कुंजी दर्ज होने तक एडैप्टर बंद रहता है। नया कोड पाने के लिए ड्राइवर हटाएँ और यहाँ से फिर पाएँ।</translation>
         </message>
         <message>
             <source>Restart to finish</source>

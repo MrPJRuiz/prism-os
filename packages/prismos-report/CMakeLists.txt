@@ -33,6 +33,7 @@ qt_add_qml_module(prismos-report
         src/report.cpp src/report.h
         src/collector.cpp src/collector.h
         src/crashnotify.cpp src/crashnotify.h
+        src/crashtrace.cpp src/crashtrace.h
         src/issuewatch.cpp src/issuewatch.h
         src/parts.cpp src/parts.h
         src/redactor.cpp src/redactor.h
@@ -66,6 +67,14 @@ if(PRISMOS_REPORT_TESTS)
     target_include_directories(videos-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
     target_link_libraries(videos-test PRIVATE Qt6::Core Qt6::Test)
     add_test(NAME videos COMMAND videos-test)
+    qt_add_executable(parts-test tests/parts_test.cpp src/parts.cpp)
+    target_include_directories(parts-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+    target_link_libraries(parts-test PRIVATE Qt6::Core Qt6::Test)
+    add_test(NAME parts COMMAND parts-test)
+    qt_add_executable(crashtrace-test tests/crashtrace_test.cpp src/crashtrace.cpp src/parts.cpp)
+    target_include_directories(crashtrace-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+    target_link_libraries(crashtrace-test PRIVATE Qt6::Core Qt6::Test)
+    add_test(NAME crashtrace COMMAND crashtrace-test)
 endif()
 
 install(TARGETS prismos-report RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})

@@ -11,6 +11,9 @@
 #                   and whoever is signed in is told to restart;
 #                 - a sound chip whose DSP fails to start is switched to
 #                   the older driver, which works after a restart;
+#                 - a Mac's sound chip held back by Intel graphics that
+#                   never start (the 2011 Mac mini with AMD graphics) is started now and
+#                   at every start-up after;
 #                 - an AMD graphics card that fails to start with the IOMMU
 #                   forced on gets direct memory access after a restart;
 #                 - an NVIDIA card a driver in Settings supports, still on
@@ -59,8 +62,20 @@ people() {
 as_person() {
     uid=$1 user=$2
     shift 2
-    timeout 15 runuser -u "$user" -- env XDG_RUNTIME_DIR="/run/user/$uid" \
+    timeout 15 runuser -u "$user" -- env HOME="$(getent passwd "$user" | cut -d: -f6)" XDG_RUNTIME_DIR="/run/user/$uid" \
         DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$uid/bus" "$@"
+}
+
+# In the person's language (prismos-ui), or in English without it.
+say() {
+    prismos-text "$@" 2>/dev/null || printf '%s\n' "$1"
+}
+
+# The same for a person signed in, from root.
+say_to() {
+    who=$1 whose=$2
+    shift 2
+    as_person "$who" "$whose" prismos-text "$@" 2>/dev/null || printf '%s\n' "$1"
 }
 
 # Firmware files the kernel asked for in this start-up and didn't get.
@@ -86,21 +101,48 @@ firmware_packages() {
     done | sort -u
 }
 
+# Shutting down stops this service. A download can end there and then, but
+# packages being set up have to finish: cut short, they block every later
+# update. The shell acts on the signal only once a command it waits for in
+# the foreground is done, so what may stop runs in the background.
+stopping=
+child=
+stop_if_asked() {
+    [ -z "$stopping" ] && return 0
+    log "stopped, as the PC is shutting down; carrying on at the next start-up"
+    exit 0
+}
+interruptible() {
+    stop_if_asked
+    "$@" >> "$LOG" 2>&1 &
+    child=$!
+    wait "$child"
+    result=$?
+    child=
+    stop_if_asked
+    return $result
+}
+
 firmware() {
     packages=$(firmware_packages | tr '\n' ' ')
     [ -n "${packages% }" ] || return 0
     log "firmware: installing $packages"
-    apt-get -q -o DPkg::Lock::Timeout=600 update >> "$LOG" 2>&1 || true
+    trap 'stopping=1; [ -z "$child" ] || kill "$child" 2>/dev/null' TERM
+    interruptible apt-get -q -o DPkg::Lock::Timeout=600 update || true
     # shellcheck disable=SC2086
-    if ! $APT install $packages >> "$LOG" 2>&1; then
+    if ! interruptible $APT --download-only install $packages || ! $APT install $packages >> "$LOG" 2>&1; then
+        stop_if_asked
         log "firmware: install failed, trying again at the next start-up"
+        trap - TERM
         return 0
     fi
     log "firmware: installed"
+    stop_if_asked
+    trap - TERM
     people | while read -r uid user; do
         as_person "$uid" "$user" notify-send --app-name="Prism OS" --icon=system-reboot \
-            "Drivers installed" \
-            "Prism OS installed drivers for hardware in this PC. Restart to start using them." || true
+            "$(say_to "$uid" "$user" "Drivers installed")" \
+            "$(say_to "$uid" "$user" "Prism OS installed drivers for hardware in this PC. Restart to start using them.")" || true
     done
 }
 
@@ -181,9 +223,70 @@ options snd_intel_dspcfg dsp_driver=1
 EOF
     people | while read -r uid user; do
         as_person "$uid" "$user" notify-send --app-name="Prism OS" --icon=audio-speakers \
-            "Restart to get sound" \
-            "This PC's sound chip didn't start with its usual driver. Prism OS switched it to another one, which works after a restart." || true
+            "$(say_to "$uid" "$user" "Restart to get sound")" \
+            "$(say_to "$uid" "$user" "This PC's sound chip didn't start with its usual driver. Prism OS switched it to another one, which works after a restart.")" || true
     done
+}
+
+# Intel's sound driver waits for Intel's graphics driver before it starts,
+# to send sound over the Intel graphics' own screens. On Macs with a second
+# graphics card, Linux holds Intel's graphics driver back until the chip
+# that switches the screens between the cards (gmux) is ready. The 2011 Mac
+# mini with AMD graphics describes that chip in its firmware but doesn't
+# have it, so the graphics driver waits for ever, and the sound
+# driver with it: no speaker, headphones or microphone, only sound over
+# HDMI from the AMD card (#390). Its screens are all on the AMD card, so
+# the Intel graphics has no sound to carry and the sound driver can start
+# without it. Applied once per Mac: delete the file and restart to go back.
+MAC_SOUND=/etc/modprobe.d/prismos-mac-sound.conf
+
+# The Intel sound controller held back that way: prints its PCI slot.
+held_mac_sound() {
+    ls -d /sys/bus/acpi/devices/APP000B:* > /dev/null 2>&1 || return 1
+    ls -d /sys/bus/pnp/drivers/apple-gmux/*:* > /dev/null 2>&1 && return 1
+    held=
+    for dev in /sys/bus/pci/devices/*; do
+        [ "$(cat "$dev/vendor" 2>/dev/null)" = 0x8086 ] || continue
+        case $(cat "$dev/class" 2>/dev/null) in 0x03*) ;; *) continue ;; esac
+        [ -e "$dev/driver" ] && continue
+        [ "$(cat "$dev/boot_vga" 2>/dev/null)" = 0 ] || continue
+        held=1
+    done
+    [ -n "$held" ] || return 1
+    for dev in /sys/bus/pci/devices/*; do
+        [ "$(cat "$dev/vendor" 2>/dev/null)" = 0x8086 ] || continue
+        case $(cat "$dev/class" 2>/dev/null) in 0x0403*) ;; *) continue ;; esac
+        [ -e "$dev/driver" ] && continue
+        basename "$dev"
+        return 0
+    done
+    return 1
+}
+
+mac_sound() {
+    slot=$(held_mac_sound) || return 0
+    if [ ! -e "$MAC_SOUND" ]; then
+        log "sound: $slot is waiting for Intel graphics that never start, starting it without them"
+        cat > "$MAC_SOUND" <<'EOF'
+# Written by Prism OS's driver check: this Mac's Intel graphics never start
+# (its firmware describes a graphics switch it doesn't have), so its sound
+# starts without waiting for them. Delete this file and restart to go back.
+options snd_hda_core gpu_bind=0
+EOF
+    fi
+    # Started now as well, so there is sound without a restart.
+    param=/sys/module/snd_hda_core/parameters/gpu_bind
+    if [ -e "$param" ]; then
+        echo 0 > "$param" 2>> "$LOG" || return 0
+        echo "$slot" > /sys/bus/pci/drivers_probe 2>> "$LOG" || true
+    else
+        modprobe snd_hda_intel >> "$LOG" 2>&1 || true
+    fi
+    if [ -e "/sys/bus/pci/devices/$slot/driver" ]; then
+        log "sound: $slot started"
+    else
+        log "sound: $slot still not started"
+    fi
 }
 
 # Kicksecure forces every device's memory access through the IOMMU
@@ -197,17 +300,39 @@ EOF
 # lets devices reach memory directly, as Debian does. Applied once per PC:
 # delete the file and run update-grub to go back.
 GPU_FALLBACK=/etc/default/grub.d/95_prismos_gpu_iommu.cfg
+IOMMU_OPTIONS='(^| )(iommu=force|amd_iommu=force_isolation|iommu\.passthrough=0)( |$)'
+OFF_OPTIONS='(^| )(nomodeset|amdgpu\.modeset=0|radeon\.modeset=0)( |$)'
+
+# amd_gpu_failed SLOT: whether the start-up log on standard input shows the
+# AMD graphics card at SLOT failing its start-up tests or stopped by the
+# IOMMU.
+amd_gpu_failed() {
+    log_lines=$(cat)
+    # radeon's DRM_ERROR lines carry no slot, only the driver's name.
+    printf '%s\n' "$log_lines" | grep -E "(^| |\[)(radeon|amdgpu)( |\]|:)" | grep -qiE \
+        -e 'disabling GPU acceleration' \
+        -e 'ring [^ ]+ test failed' \
+        -e 'failed testing IB' \
+        -e 'IB test failed' \
+        -e 'Fatal error during GPU init' \
+        -e 'probe .* failed with error' && return 0
+    printf '%s\n' "$log_lines" | grep -E 'IO_PAGE_FAULT|DMAR: \[DMA' | grep -qF "${1#0000:}"
+}
+
+# The PCI slots of this PC's AMD graphics cards.
+amd_gpus() {
+    for dev in /sys/bus/pci/devices/*; do
+        [ "$(cat "$dev/vendor" 2>/dev/null)" = 0x1002 ] || continue
+        case $(cat "$dev/class" 2>/dev/null) in 0x03*) basename "$dev" ;; esac
+    done
+}
 
 # The first AMD graphics card whose driver didn't bind, failed its start-up
 # tests, or was stopped by the IOMMU in this start-up: prints its PCI slot.
 broken_amd_gpu() {
     kernel=$(journalctl -k -b -o cat --no-pager 2>/dev/null)
-    for dev in /sys/bus/pci/devices/*; do
-        [ "$(cat "$dev/vendor" 2>/dev/null)" = 0x1002 ] || continue
-        case $(cat "$dev/class" 2>/dev/null) in 0x03*) ;; *) continue ;; esac
-        slot=$(basename "$dev")
-        short=${slot#0000:}
-        driver=$(basename "$(readlink "$dev/driver" 2>/dev/null)" 2>/dev/null)
+    for slot in $(amd_gpus); do
+        driver=$(basename "$(readlink "/sys/bus/pci/devices/$slot/driver" 2>/dev/null)" 2>/dev/null)
         case $driver in
         '')
             echo "$slot"
@@ -217,18 +342,7 @@ broken_amd_gpu() {
         # vfio-pci for Windows mode's passthrough, or anything else chosen.
         *) continue ;;
         esac
-        # radeon's DRM_ERROR lines carry no slot, only the driver's name.
-        if printf '%s\n' "$kernel" | grep -E "(^| |\[)(radeon|amdgpu)( |\]|:)" | grep -qiE \
-            -e 'disabling GPU acceleration' \
-            -e 'ring [^ ]+ test failed' \
-            -e 'failed testing IB' \
-            -e 'IB test failed' \
-            -e 'Fatal error during GPU init' \
-            -e 'probe .* failed with error'; then
-            echo "$slot"
-            return 0
-        fi
-        if printf '%s\n' "$kernel" | grep -E 'IO_PAGE_FAULT|DMAR: \[DMA' | grep -qF "$short"; then
+        if printf '%s\n' "$kernel" | amd_gpu_failed "$slot"; then
             echo "$slot"
             return 0
         fi
@@ -236,12 +350,47 @@ broken_amd_gpu() {
     return 1
 }
 
+# The same for the last ordinary start-up, read while in safe graphics. When
+# the screen stays blank the PC is switched off, often before this service
+# has run, and the next start is the safe one, so that log is the only place
+# the failure shows.
+broken_before() {
+    slots=$(amd_gpus)
+    [ -n "$slots" ] || return 1
+    for boot in -1 -2 -3; do
+        kernel=$(journalctl -k -b "$boot" -o cat --no-pager 2>/dev/null) || return 1
+        line=$(printf '%s\n' "$kernel" | grep -m1 'Command line: ') || continue
+        printf '%s\n' "$line" | grep -qE "$OFF_OPTIONS" && continue
+        # Only a start with the IOMMU forced says anything about it.
+        printf '%s\n' "$line" | grep -qE "$IOMMU_OPTIONS" || return 1
+        for slot in $slots; do
+            if printf '%s\n' "$kernel" | amd_gpu_failed "$slot"; then
+                echo "$slot"
+                return 0
+            fi
+        done
+        return 1
+    done
+    return 1
+}
+
 iommu_forced() {
-    grep -qE '(^| )(iommu=force|amd_iommu=force_isolation|iommu\.passthrough=0)( |$)' /proc/cmdline
+    grep -qE "$IOMMU_OPTIONS" /proc/cmdline
+}
+
+# Safe graphics (nomodeset), or a driver switched off on the start-up line,
+# keeps the card's driver from starting on purpose. Taken for a failure, that
+# switched the IOMMU setting for good and said the card was broken (#353).
+drivers_off() {
+    grep -qE "$OFF_OPTIONS" /proc/cmdline
 }
 
 graphics() {
-    slot=$(broken_amd_gpu) || return 0
+    if drivers_off; then
+        [ ! -e "$GPU_FALLBACK" ] && slot=$(broken_before) || return 0
+    else
+        slot=$(broken_amd_gpu) || return 0
+    fi
     if [ ! -e "$GPU_FALLBACK" ] && iommu_forced; then
         log "graphics: $slot failed to start with the IOMMU forced on, letting it reach memory directly from the next start-up"
         cat > "$GPU_FALLBACK" <<'EOF'
@@ -262,8 +411,8 @@ EOF
         fi
         people | while read -r uid user; do
             as_person "$uid" "$user" notify-send --app-name="Prism OS" --icon=system-reboot \
-                "Restart to fix your graphics" \
-                "Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Prism OS changed a setting that this PC doesn't get on with. Restart to use the card." || true
+                "$(say_to "$uid" "$user" "Restart to fix your graphics")" \
+                "$(say_to "$uid" "$user" "Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Prism OS changed a setting that this PC doesn't get on with. Restart to use the card.")" || true
         done
         return 0
     fi
@@ -275,8 +424,8 @@ EOF
     shown=
     while read -r uid user; do
         as_person "$uid" "$user" notify-send --app-name="Prism OS" --icon=video-display \
-            "Your graphics card isn't working" \
-            "Prism OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be." && shown=1
+            "$(say_to "$uid" "$user" "Your graphics card isn't working")" \
+            "$(say_to "$uid" "$user" "Prism OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.")" && shown=1
     done <<EOF
 $(people)
 EOF
@@ -312,6 +461,7 @@ scan)
     flock 9
     firmware
     sound
+    mac_sound
     graphics
     offers
     ;;
@@ -319,33 +469,33 @@ offer)
     case "${2:-}" in
     nvidia)
         page=graphicsdriver icon=video-display
-        title="Get NVIDIA's driver"
-        body="Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games."
+        title=$(say "Get NVIDIA's driver")
+        body=$(say "Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.")
         ;;
     nvidia-switch)
         page=graphicsdriver icon=video-display
-        title="Switch to NVIDIA's own driver"
-        body="Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you."
+        title=$(say "Switch to NVIDIA's own driver")
+        body=$(say "Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.")
         ;;
     broadcom)
         page=network icon=network-wireless
-        title="Wi-Fi needs a driver"
-        body="This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings."
+        title=$(say "Wi-Fi needs a driver")
+        body=$(say "This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.")
         ;;
     xbox)
         page=gamecontrollers icon=input-gaming
-        title="Xbox Wireless Adapter needs a driver"
-        body="Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings."
+        title=$(say "Xbox Wireless Adapter needs a driver")
+        body=$(say "Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.")
         ;;
     facetime)
         page=hardware icon=camera-web
-        title="Your camera needs a driver"
-        body="This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings."
+        title=$(say "Your camera needs a driver")
+        body=$(say "This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.")
         ;;
     *) exit 2 ;;
     esac
     choice=$(notify-send --app-name="Prism OS" --icon="$icon" --expire-time=0 \
-        --action=default="Set up" --action=open="Set up" --wait "$title" "$body" 2>/dev/null)
+        --action=default="$(say "Set up")" --action=open="$(say "Set up")" --wait "$title" "$body" 2>/dev/null)
     case $choice in
     default | open) exec prismos-settings --page "$page" ;;
     esac

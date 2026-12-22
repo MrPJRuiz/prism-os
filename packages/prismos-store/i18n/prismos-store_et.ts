@@ -678,6 +678,569 @@
         </message>
     </context>
     <context>
+        <name>Curated</name>
+        <message>
+            <source>Painting and photo editing</source>
+            <translation>Maalimine ja fototöötlus</translation>
+        </message>
+        <message>
+            <source>Photoshop</source>
+            <translation>Photoshop</translation>
+        </message>
+        <message>
+            <source>Free, opens PSD files</source>
+            <translation>Tasuta, avab PSD-faile</translation>
+        </message>
+        <message>
+            <source>Opens PSD files</source>
+            <translation>Avab PSD-faile</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop</source>
+            <translation>Hea asendus Photoshopile</translation>
+        </message>
+        <message>
+            <source>Opens your PSD files and keeps their layers.</source>
+            <translation>Avab sinu PSD-failid ja säilitab nende kihid.</translation>
+        </message>
+        <message>
+            <source>Plays almost any video or audio</source>
+            <translation>Esitab peaaegu iga videot ja heli</translation>
+        </message>
+        <message>
+            <source>Windows Media Player</source>
+            <translation>Windows Media Player</translation>
+        </message>
+        <message>
+            <source>Free, no codecs to hunt for</source>
+            <translation>Tasuta, koodekeid pole vaja otsida</translation>
+        </message>
+        <message>
+            <source>Plays almost anything</source>
+            <translation>Esitab peaaegu kõike</translation>
+        </message>
+        <message>
+            <source>A good swap for Windows Media Player</source>
+            <translation>Hea asendus Windows Media Playerile</translation>
+        </message>
+        <message>
+            <source>Plays the files Media Player could, and plenty it couldn't, with nothing extra to install.</source>
+            <translation>Esitab faile, mida Media Player suutis esitada, ja paljusid, mida see ei suutnud, ilma et peaksid midagi lisaks installima.</translation>
+        </message>
+        <message>
+            <source>A fast web browser that blocks ads and trackers</source>
+            <translation>Kiire veebibrauser, mis blokeerib reklaamid ja jälgijad</translation>
+        </message>
+        <message>
+            <source>A private web browser</source>
+            <translation>Privaatne veebibrauser</translation>
+        </message>
+        <message>
+            <source>Microsoft Edge</source>
+            <translation>Microsoft Edge</translation>
+        </message>
+        <message>
+            <source>Free, blocks ads and trackers</source>
+            <translation>Tasuta, blokeerib reklaamid ja jälgijad</translation>
+        </message>
+        <message>
+            <source>Blocks ads</source>
+            <translation>Blokeerib reklaamid</translation>
+        </message>
+        <message>
+            <source>A good swap for Edge and Chrome</source>
+            <translation>Hea asendus Edge'ile ja Chrome'ile</translation>
+        </message>
+        <message>
+            <source>Built on the same engine as Chrome, so your sites and extensions work, without the tracking.</source>
+            <translation>Kasutab sama mootorit nagu Chrome, seega sinu saidid ja laiendused töötavad, kuid ilma jälgimiseta.</translation>
+        </message>
+        <message>
+            <source>Brave is a fast web browser built on the same engine as Chrome, so websites and Chrome extensions work as you expect. It blocks ads and trackers out of the box and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Brave on kiire veebibrauser, mis kasutab sama mootorit nagu Chrome, seega töötavad veebisaidid ja Chrome'i laiendused ootuspäraselt. See blokeerib kohe algusest peale reklaamid ja jälgijad ning saab importida sinu järjehoidjad ja paroolid Edge'ist või Chrome'ist.</translation>
+        </message>
+        <message>
+            <source>A private browser that makes you look like every other user</source>
+            <translation>Privaatne brauser, millega näed välja nagu iga teine kasutaja</translation>
+        </message>
+        <message>
+            <source>Private browsing, nothing kept</source>
+            <translation>Privaatne sirvimine, midagi ei säilitata</translation>
+        </message>
+        <message>
+            <source>InPrivate browsing</source>
+            <translation>InPrivate-sirvimine</translation>
+        </message>
+        <message>
+            <source>Free, forgets everything when closed</source>
+            <translation>Tasuta, unustab sulgemisel kõik</translation>
+        </message>
+        <message>
+            <source>Forgets everything</source>
+            <translation>Unustab kõik</translation>
+        </message>
+        <message>
+            <source>A good swap for InPrivate windows</source>
+            <translation>Hea asendus InPrivate-akendele</translation>
+        </message>
+        <message>
+            <source>Every window is private, and sites see the same browser as everyone else's.</source>
+            <translation>Iga aken on privaatne ja saidid näevad sama brauserit nagu kõigil teistel.</translation>
+        </message>
+        <message>
+            <source>Mullvad Browser is made with the Tor Project to stop websites telling you apart from other people. It keeps no history, blocks trackers and clears everything when you close it.</source>
+            <translation>Mullvad Browser on loodud koos Tor Projectiga, et veebisaidid ei saaks sind teistest inimestest eristada. See ei säilita ajalugu, blokeerib jälgijad ja kustutab sulgemisel kõik.</translation>
+        </message>
+        <message>
+            <source>Mozilla's web browser</source>
+            <translation>Mozilla veebibrauser</translation>
+        </message>
+        <message>
+            <source>Firefox is the web browser made by Mozilla, a non-profit. It runs on its own engine rather than Chrome's, and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Firefox on mittetulundusühingu Mozilla veebibrauser. See kasutab Chrome'i mootori asemel enda oma ning saab importida sinu järjehoidjad ja paroolid Edge'ist või Chrome'ist.</translation>
+        </message>
+        <message>
+            <source>Email, calendar and contacts</source>
+            <translation>Meil, kalender ja kontaktid</translation>
+        </message>
+        <message>
+            <source>Outlook</source>
+            <translation>Outlook</translation>
+        </message>
+        <message>
+            <source>Free, works with Outlook.com and Gmail</source>
+            <translation>Tasuta, töötab Outlook.com-i ja Gmailiga</translation>
+        </message>
+        <message>
+            <source>Works with Outlook.com</source>
+            <translation>Töötab Outlook.com-iga</translation>
+        </message>
+        <message>
+            <source>A good swap for Outlook</source>
+            <translation>Hea asendus Outlookile</translation>
+        </message>
+        <message>
+            <source>Signs in to Outlook.com, Microsoft 365 and Gmail accounts, with your calendar alongside.</source>
+            <translation>Logib sisse Outlook.com-i, Microsoft 365 ja Gmaili kontodele, kalender kohe kõrval.</translation>
+        </message>
+        <message>
+            <source>Fortnite and your Epic library</source>
+            <translation>Fortnite ja sinu Epicu kogu</translation>
+        </message>
+        <message>
+            <source>Free, from Epic</source>
+            <translation>Tasuta, Epicult</translation>
+        </message>
+        <message>
+            <source>Prism OS recommends getting the Epic Games Launcher straight from Epic. The Flathub version isn't made by Epic and runs in a sandbox, which can stop games finding their install folder and stops games with anti-cheat, such as Fortnite, from starting. Download it from Epic's site and open it.</source>
+            <translation>Prism OS soovitab hankida Epic Games Launcheri otse Epicult. Flathubi versioon ei ole Epicu tehtud ja töötab liivakastis, mis võib takistada mängudel oma installikausta leidmast ega lase käivituda petutõrjega mängudel, nagu Fortnite. Laadi see alla Epicu saidilt ja ava.</translation>
+        </message>
+        <message>
+            <source>Get the Epic Games Launcher from Epic</source>
+            <translation>Hangi Epic Games Launcher Epicult</translation>
+        </message>
+        <message>
+            <source>For your Windows games</source>
+            <translation>Sinu Windowsi mängude jaoks</translation>
+        </message>
+        <message>
+            <source>Steam for Windows</source>
+            <translation>Steam Windowsile</translation>
+        </message>
+        <message>
+            <source>Free, plays most Windows games</source>
+            <translation>Tasuta, enamik Windowsi mänge töötab</translation>
+        </message>
+        <message>
+            <source>Prism OS recommends Valve's own Steam. This Flathub version runs games in a sandbox, which can stop controllers, overlays and games with anti-cheat from working. Uninstall it, and Get installs Valve's.</source>
+            <translation>Prism OS soovitab Valve'i enda Steami. See Flathubi versioon käitab mänge liivakastis, mis võib takistada pultide, ülekatete ja petutõrjega mängude tööd. Desinstalli see ja nupp Hangi installib Valve'i versiooni.</translation>
+        </message>
+        <message>
+            <source>Plays Windows games</source>
+            <translation>Käitab Windowsi mänge</translation>
+        </message>
+        <message>
+            <source>Your Steam library comes with you</source>
+            <translation>Sinu Steami kogu tuleb kaasa</translation>
+        </message>
+        <message>
+            <source>Sign in and most of your Windows games install and play as they did before.</source>
+            <translation>Logi sisse ning enamik sinu Windowsi mänge installitakse ja töötab nagu varem.</translation>
+        </message>
+        <message>
+            <source>Steam on Prism OS runs most Windows games through Proton, which is built in. Sign in and your library is there, with saves synced through Steam Cloud.</source>
+            <translation>Prism OS-is käitab Steam enamikku Windowsi mänge sisseehitatud Protoni kaudu. Logi sisse ja sinu kogu on olemas, salvestused sünkroonitakse Steam Cloudi kaudu.</translation>
+        </message>
+        <message>
+            <source>Photo retouching and editing</source>
+            <translation>Fotode retušeerimine ja töötlus</translation>
+        </message>
+        <message>
+            <source>Photoshop Elements</source>
+            <translation>Photoshop Elements</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop Elements</source>
+            <translation>Hea asendus Photoshop Elementsile</translation>
+        </message>
+        <message>
+            <source>Retouch, crop and fix photos with layers, masks and filters.</source>
+            <translation>Retušeeri, kärbi ja paranda fotosid kihtide, maskide ja filtritega.</translation>
+        </message>
+        <message>
+            <source>Vector drawing and logos</source>
+            <translation>Vektorjoonised ja logod</translation>
+        </message>
+        <message>
+            <source>Illustrator</source>
+            <translation>Illustrator</translation>
+        </message>
+        <message>
+            <source>Free, opens SVG and PDF files</source>
+            <translation>Tasuta, avab SVG- ja PDF-faile</translation>
+        </message>
+        <message>
+            <source>Opens SVG and PDF</source>
+            <translation>Avab SVG ja PDF</translation>
+        </message>
+        <message>
+            <source>A good swap for Illustrator</source>
+            <translation>Hea asendus Illustratorile</translation>
+        </message>
+        <message>
+            <source>Draws logos, diagrams and print work, and opens SVG, PDF and many AI files.</source>
+            <translation>Joonistab logosid, skeeme ja trükiseid ning avab SVG-, PDF- ja paljusid AI-faile.</translation>
+        </message>
+        <message>
+            <source>Video editing</source>
+            <translation>Videotöötlus</translation>
+        </message>
+        <message>
+            <source>Clipchamp</source>
+            <translation>Clipchamp</translation>
+        </message>
+        <message>
+            <source>Free, edits in 4K</source>
+            <translation>Tasuta, 4K-töötlus</translation>
+        </message>
+        <message>
+            <source>Edits in 4K</source>
+            <translation>4K-töötlus</translation>
+        </message>
+        <message>
+            <source>A good swap for Clipchamp</source>
+            <translation>Hea asendus Clipchampile</translation>
+        </message>
+        <message>
+            <source>Cut, trim and add titles and music on a proper timeline, then export for YouTube or your phone.</source>
+            <translation>Lõika, kärbi ning lisa tiitreid ja muusikat korralikul ajaskaalal, seejärel ekspordi YouTube'i või telefoni jaoks.</translation>
+        </message>
+        <message>
+            <source>Screen recording and streaming</source>
+            <translation>Ekraani salvestamine ja voogedastus</translation>
+        </message>
+        <message>
+            <source>Xbox Game Bar recording</source>
+            <translation>Xbox Game Bari salvestus</translation>
+        </message>
+        <message>
+            <source>Free, records and streams</source>
+            <translation>Tasuta, salvestab ja voogedastab</translation>
+        </message>
+        <message>
+            <source>Records and streams</source>
+            <translation>Salvestab ja voogedastab</translation>
+        </message>
+        <message>
+            <source>A good swap for Game Bar recording</source>
+            <translation>Hea asendus Game Bari salvestusele</translation>
+        </message>
+        <message>
+            <source>Records your screen or a game, or streams it live to Twitch and YouTube.</source>
+            <translation>Salvestab sinu ekraani või mängu või edastab seda otse Twitchi ja YouTube'i.</translation>
+        </message>
+        <message>
+            <source>Record and edit audio</source>
+            <translation>Salvesta ja töötle heli</translation>
+        </message>
+        <message>
+            <source>Sound Recorder</source>
+            <translation>Helisalvesti</translation>
+        </message>
+        <message>
+            <source>Free, records and edits sound</source>
+            <translation>Tasuta, salvestab ja töötleb heli</translation>
+        </message>
+        <message>
+            <source>Edits audio</source>
+            <translation>Töötleb heli</translation>
+        </message>
+        <message>
+            <source>A good swap for Sound Recorder</source>
+            <translation>Hea asendus Helisalvestile</translation>
+        </message>
+        <message>
+            <source>Records from your microphone and lets you cut, clean up and export the result.</source>
+            <translation>Salvestab mikrofonist ning võimaldab tulemust lõigata, puhastada ja eksportida.</translation>
+        </message>
+        <message>
+            <source>Reads PDFs and fills in forms</source>
+            <translation>Loeb PDF-e ja täidab vorme</translation>
+        </message>
+        <message>
+            <source>Adobe Acrobat Reader</source>
+            <translation>Adobe Acrobat Reader</translation>
+        </message>
+        <message>
+            <source>Free, signs and fills in PDFs</source>
+            <translation>Tasuta, allkirjastab ja täidab PDF-e</translation>
+        </message>
+        <message>
+            <source>Fills in PDF forms</source>
+            <translation>Täidab PDF-vorme</translation>
+        </message>
+        <message>
+            <source>A good swap for Acrobat Reader</source>
+            <translation>Hea asendus Acrobat Readerile</translation>
+        </message>
+        <message>
+            <source>Reads, annotates and fills in PDF forms, and can add your signature.</source>
+            <translation>Loeb, kommenteerib ja täidab PDF-vorme ning saab lisada sinu allkirja.</translation>
+        </message>
+        <message>
+            <source>Plain text notes and files</source>
+            <translation>Lihttekstis märkmed ja failid</translation>
+        </message>
+        <message>
+            <source>Notepad</source>
+            <translation>Notepad</translation>
+        </message>
+        <message>
+            <source>Free, opens any text file</source>
+            <translation>Tasuta, avab iga tekstifaili</translation>
+        </message>
+        <message>
+            <source>Plain text</source>
+            <translation>Lihttekstina</translation>
+        </message>
+        <message>
+            <source>A good swap for Notepad</source>
+            <translation>Hea asendus Notepadile</translation>
+        </message>
+        <message>
+            <source>Opens any text file instantly, with tabs and colour for code.</source>
+            <translation>Avab iga tekstifaili silmapilkselt, vahekaartide ja värvilise koodiga.</translation>
+        </message>
+        <message>
+            <source>Simple drawing</source>
+            <translation>Lihtne joonistamine</translation>
+        </message>
+        <message>
+            <source>Paint</source>
+            <translation>Paint</translation>
+        </message>
+        <message>
+            <source>Free, quick and simple</source>
+            <translation>Tasuta, kiire ja lihtne</translation>
+        </message>
+        <message>
+            <source>Quick sketches</source>
+            <translation>Kiired visandid</translation>
+        </message>
+        <message>
+            <source>A good swap for Paint</source>
+            <translation>Hea asendus Paintile</translation>
+        </message>
+        <message>
+            <source>Quick drawings, crops and annotations without learning anything new.</source>
+            <translation>Kiired joonised, kärpimised ja märkused, ilma et peaksid midagi uut õppima.</translation>
+        </message>
+        <message>
+            <source>Zip, 7z and RAR files</source>
+            <translation>Zip-, 7z- ja RAR-failid</translation>
+        </message>
+        <message>
+            <source>WinRAR and 7-Zip</source>
+            <translation>WinRAR ja 7-Zip</translation>
+        </message>
+        <message>
+            <source>Free, opens RAR and 7z</source>
+            <translation>Tasuta, avab RAR-i ja 7z</translation>
+        </message>
+        <message>
+            <source>Opens RAR and 7z</source>
+            <translation>Avab RAR-i ja 7z</translation>
+        </message>
+        <message>
+            <source>A good swap for WinRAR and 7-Zip</source>
+            <translation>Hea asendus WinRAR-ile ja 7-Zipile</translation>
+        </message>
+        <message>
+            <source>Opens and makes zip, 7z and RAR archives straight from Files.</source>
+            <translation>Avab ja loob zip-, 7z- ja RAR-arhiive otse rakenduses Failid.</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen clips</source>
+            <translation>Kuvatõmmised ja ekraanilõiked</translation>
+        </message>
+        <message>
+            <source>Snipping Tool</source>
+            <translation>Lõikeriist</translation>
+        </message>
+        <message>
+            <source>Free, grabs any part of the screen</source>
+            <translation>Tasuta, jäädvustab iga ekraaniosa</translation>
+        </message>
+        <message>
+            <source>Press Print Screen</source>
+            <translation>Vajuta Print Screen</translation>
+        </message>
+        <message>
+            <source>A good swap for Snipping Tool</source>
+            <translation>Hea asendus Lõikeriistale</translation>
+        </message>
+        <message>
+            <source>Press Print Screen to grab the screen, a window or an area, then mark it up.</source>
+            <translation>Vajuta Print Screen, et jäädvustada ekraan, aken või ala, ja lisa siis märkused.</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>Kirjutamine</translation>
+        </message>
+        <message>
+            <source>Opens your Word files.</source>
+            <translation>Avab sinu Wordi failid.</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Tables</translation>
+        </message>
+        <message>
+            <source>Opens your Excel files.</source>
+            <translation>Avab sinu Exceli failid.</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Slides</translation>
+        </message>
+        <message>
+            <source>Opens your PowerPoint files.</source>
+            <translation>Avab sinu PowerPointi failid.</translation>
+        </message>
+        <message>
+            <source>Mail</source>
+            <translation>Meil</translation>
+        </message>
+        <message>
+            <source>Mail, calendar and people.</source>
+            <translation>Meil, kalender ja kontaktid.</translation>
+        </message>
+        <message>
+            <source>PDF</source>
+            <translation>PDF</translation>
+        </message>
+        <message>
+            <source>Read, fill in and sign.</source>
+            <translation>Loe, täida ja allkirjasta.</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>Hõive</translation>
+        </message>
+        <message>
+            <source>Screenshots and recording.</source>
+            <translation>Kuvatõmmised ja salvestamine.</translation>
+        </message>
+        <message>
+            <source>Notes</source>
+            <translation>Märkmed</translation>
+        </message>
+        <message>
+            <source>Notes that stay on this PC.</source>
+            <translation>Märkmed, mis jäävad sellesse arvutisse.</translation>
+        </message>
+        <message>
+            <source>Remote</source>
+            <translation>Kaugjuurdepääs</translation>
+        </message>
+        <message>
+            <source>Remote Desktop and SSH.</source>
+            <translation>Kaugtöölaud ja SSH.</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>Muusika</translation>
+        </message>
+        <message>
+            <source>Plays your own music files.</source>
+            <translation>Esitab sinu enda muusikafaile.</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>Videod</translation>
+        </message>
+        <message>
+            <source>Plays your own videos.</source>
+            <translation>Esitab sinu enda videoid.</translation>
+        </message>
+        <message>
+            <source>Voice</source>
+            <translation>Hääl</translation>
+        </message>
+        <message>
+            <source>Record, with a transcript.</source>
+            <translation>Salvesta koos transkriptsiooniga.</translation>
+        </message>
+        <message>
+            <source>Backup</source>
+            <translation>Varundus</translation>
+        </message>
+        <message>
+            <source>Encrypted backups to a drive.</source>
+            <translation>Krüptitud varukoopiad draivile.</translation>
+        </message>
+        <message>
+            <source>Archive</source>
+            <translation>Arhiiv</translation>
+        </message>
+        <message>
+            <source>Open and make zip files.</source>
+            <translation>Ava ja loo zip-faile.</translation>
+        </message>
+        <message>
+            <source>Calculator</source>
+            <translation>Kalkulaator</translation>
+        </message>
+        <message>
+            <source>Standard and scientific.</source>
+            <translation>Tavaline ja teaduslik.</translation>
+        </message>
+        <message>
+            <source>Terminal</source>
+            <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>The command line.</source>
+            <translation>Käsurida.</translation>
+        </message>
+        <message>
+            <source>Ganger</source>
+            <translation>Ganger</translation>
+        </message>
+        <message>
+            <source>AI coding agents on this PC. Beta.</source>
+            <translation>Tehisintellektiga programmeerimisagendid selles arvutis. Beeta.</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Jahuti</translation>
+        </message>
+        <message>
+            <source>The screen, pump and fans of an NZXT Kraken.</source>
+            <translation>NZXT Krakeni ekraan, pump ja ventilaatorid.</translation>
+        </message>
+    </context>
+    <context>
         <name>DiscoverPage</name>
         <message>
             <source>Discover</source>

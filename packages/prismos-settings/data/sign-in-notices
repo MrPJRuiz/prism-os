@@ -11,7 +11,9 @@
 # - graphics-driver-fallback started this start-up on the open driver
 #   because NVIDIA's could not load, mostly because the firmware's blue
 #   screen asking to trust the driver's key went by (#339). Told at every
-#   start-up it happens, with the code and what to press.
+#   start-up it happens, with what became of the last request (driver-key),
+#   the code and what to press. The same for the other drivers built on
+#   this PC that wait for that key.
 # - settings-32bit repair found Steam and 32-bit apps switched on but the
 #   start-up menu still turning them off, and fixed it or could not (#263).
 
@@ -21,6 +23,16 @@ TRIAL_FAILED=/var/lib/prismos/graphics-driver/failed
 COMPAT_REPAIR=/var/lib/prismos/32bit-repair
 FALLBACK=/run/prismos/graphics-fallback
 ENROL_CODE=/var/lib/prismos/graphics-driver/enrol-code
+ENROL_RESULT=/var/lib/prismos/graphics-driver/enrol-result
+
+# In the person's language (prismos-ui), or in English without it.
+say() {
+    prismos-text "$@" 2>/dev/null && return
+    case $1 in
+    *%1*) printf '%s%s%s\n' "${1%%\%1*}" "${2:-}" "${1#*%1}" ;;
+    *) printf '%s\n' "$1" ;;
+    esac
+}
 
 # Prints the file's time when it is newer than what this person was told.
 untold() {
@@ -48,7 +60,7 @@ notice() {
     mkdir -p "$TOLD"
     echo "$when" > "$TOLD/$key"
     choice=$(notify-send --app-name="Prism OS" --icon="$icon" --expire-time=0 \
-        --action=default="Open Settings" --action=open="Open Settings" --wait "$title" "$body" 2>/dev/null)
+        --action=default="$(say "Open Settings")" --action=open="$(say "Open Settings")" --wait "$title" "$body" 2>/dev/null)
     case $choice in
     default | open) prismos-settings --page "$page" ;;
     esac
@@ -57,34 +69,73 @@ notice() {
 if when=$(untold graphics-driver "$TRIAL_FAILED"); then
     reason=$(head -n 1 "$TRIAL_FAILED")
     notice graphics-driver "$when" video-display graphicsdriver \
-        "NVIDIA's driver was taken out" \
-        "${reason:+$reason }Prism OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings > Graphics driver. What the PC was doing is saved in /var/log/prismos/graphics-driver." &
+        "$(say "NVIDIA's driver was taken out")" \
+        "${reason:+$reason }$(say "Prism OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings > Graphics driver. What the PC was doing is saved in /var/log/prismos/graphics-driver.")" &
 fi
 
-if when=$(untold graphics-fallback "$FALLBACK"); then
-    code=$(cat "$ENROL_CODE" 2>/dev/null)
-    if [ "$(head -n 1 "$FALLBACK")" = key ] && [ -n "$code" ]; then
-        notice graphics-fallback "$when" video-display graphicsdriver \
-            "Restart to finish installing NVIDIA's driver" \
-            "Secure Boot is waiting for you to trust the key that signed NVIDIA's driver, so Prism OS started with the open driver for now. Restart, and when a blue screen appears press any key immediately (requested countdown is 30 seconds). Choose Enroll MOK, then Continue, then Yes, type the code $code and press Enter (nothing shows as you type), then choose Reboot." &
-    else
-        notice graphics-fallback "$when" video-display graphicsdriver \
-            "NVIDIA's driver didn't start" \
-            "Prism OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings > Graphics driver. What happened is in /var/log/prismos/graphics-driver.log." &
+installed() { [ -e "/var/lib/dpkg/info/$1.list" ]; }
+
+# The page of the driver that waits for the key.
+key_page=
+if [ "$(head -n 1 "$FALLBACK" 2>/dev/null)" = key ]; then
+    key_page=graphicsdriver driver=$(say "NVIDIA's driver") when=$(untold graphics-fallback "$FALLBACK") || when=
+elif [ ! -e "$FALLBACK" ] && [ -e "$ENROL_RESULT" ]; then
+    # Settings knows best whether these run; here it is enough that one of
+    # them is installed and the key they all share is not trusted.
+    if installed broadcom-sta-dkms; then
+        key_page=network driver=$(say "The Wi-Fi driver")
+    elif installed prismos-xone-dkms; then
+        key_page=gamecontrollers driver=$(say "The Xbox Wireless Adapter's driver")
+    elif installed prismos-facetimehd-dkms; then
+        key_page=hardware driver=$(say "The camera's driver")
     fi
+    when=$(untold driver-key "$ENROL_RESULT") || when=
+fi
+
+if [ -n "$key_page" ] && [ -n "${when:-}" ]; then
+    code=$(cat "$ENROL_CODE" 2>/dev/null)
+    result=$(cat "$ENROL_RESULT" 2>/dev/null)
+    case $key_page in graphicsdriver) told=graphics-fallback ;; *) told=driver-key ;; esac
+    steps=$(say "Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it." "$code")
+    case $result in
+    refused*)
+        notice "$told" "$when" dialog-warning "$key_page" \
+            "$(say "%1 can't start with Secure Boot on" "$driver")" \
+            "$(say "This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.")" &
+        ;;
+    unseen*)
+        notice "$told" "$when" dialog-warning "$key_page" \
+            "$(say "The blue screen didn't appear")" \
+            "$(say "%1 is off because its key still isn't approved, and this PC started without asking you." "$driver") $steps" &
+        ;;
+    missed*)
+        notice "$told" "$when" dialog-warning "$key_page" \
+            "$(say "The driver's key wasn't approved")" \
+            "$(say "%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart." "$driver") $steps" &
+        ;;
+    *)
+        notice "$told" "$when" video-display "$key_page" \
+            "$(say "%1 needs one more step" "$driver")" \
+            "$(say "Secure Boot is on, so this PC has to trust the key that signed the driver.") $steps" &
+        ;;
+    esac
+elif [ "$(head -n 1 "$FALLBACK" 2>/dev/null)" = other ] && when=$(untold graphics-fallback "$FALLBACK"); then
+    notice graphics-fallback "$when" video-display graphicsdriver \
+        "$(say "NVIDIA's driver didn't start")" \
+        "$(say "Prism OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings > Graphics driver. What happened is in /var/log/prismos/graphics-driver.log.")" &
 fi
 
 if when=$(untold 32bit-repair "$COMPAT_REPAIR"); then
     case $(head -n 1 "$COMPAT_REPAIR") in
     fixed)
         notice 32bit-repair "$when" system-reboot steamgames \
-            "Restart once more for 32-bit apps" \
-            "Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Prism OS has updated it now. Restart once more and they will work." &
+            "$(say "Restart once more for 32-bit apps")" \
+            "$(say "Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Prism OS has updated it now. Restart once more and they will work.")" &
         ;;
     failed)
         notice 32bit-repair "$when" dialog-warning steamgames \
-            "32-bit apps couldn't be turned on" \
-            "Steam and 32-bit apps are switched on, but Prism OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/prismos/32bit.log." &
+            "$(say "32-bit apps couldn't be turned on")" \
+            "$(say "Steam and 32-bit apps are switched on, but Prism OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/prismos/32bit.log.")" &
         ;;
     esac
 fi

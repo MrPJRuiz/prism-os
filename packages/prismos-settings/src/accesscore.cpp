@@ -7,6 +7,7 @@
 #include <KDesktopFile>
 #include <KSharedConfig>
 
+#include <QCollator>
 #include <QColor>
 #include <QCoreApplication>
 #include <QDBusConnection>
@@ -199,12 +200,16 @@ const PointerColour pointerList[] = {
 
 const QString customId = QStringLiteral("custom");
 const QString customTheme = QStringLiteral("PrismOS-Custom");
+// Ids of installed themes, so none can be taken for a colour's id.
+const QString installedPrefix = QStringLiteral("theme:");
 
 // prismos-shell's effects, by their KWin plugin ids.
 const QString outlineEffect = QStringLiteral("prismos_outline");
 const QString blurEffect = QStringLiteral("prismos_blurinactive");
 const QString blurGroup = QStringLiteral("Effect-prismos_blurinactive");
 const QString outlineGroup = QStringLiteral("Effect-prismos_outline");
+const QString borderEffect = QStringLiteral("prismos_windowsborder");
+const QString borderGroup = QStringLiteral("Effect-prismos_windowsborder");
 
 void callEffects(const QString &method, const QString &effect)
 {
@@ -216,6 +221,17 @@ void callEffects(const QString &method, const QString &effect)
 bool effectEnabled(const QString &effect)
 {
     return fresh(QStringLiteral("kwinrc"))->group(QStringLiteral("Plugins")).readEntry(effect + QStringLiteral("Enabled"), false);
+}
+
+bool effectSupported(const QString &effect)
+{
+    QDBusMessage message = QDBusMessage::createMethodCall(kwinService, QStringLiteral("/Effects"), QStringLiteral("org.kde.kwin.Effects"),
+                                                          QStringLiteral("isEffectSupported"));
+    message << effect;
+    const QDBusReply<bool> reply = QDBusConnection::sessionBus().call(message, QDBus::Block, 2000);
+    // No answer (KWin busy or not running) is not a reason to lock the
+    // switches; KWin refuses to load an effect it cannot run anyway.
+    return !reply.isValid() || reply.value();
 }
 
 // What System Settings' effects page does: the Plugins key is what KWin
@@ -609,6 +625,66 @@ QVariantList pointerColours()
     return list;
 }
 
+// Where libXcursor and KWin look for pointer themes, the account's own
+// folders first so a theme there wins over one of the same name.
+static QStringList pointerThemeDirs()
+{
+    QStringList dirs{QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/icons"),
+                     QDir::homePath() + QStringLiteral("/.icons")};
+    for (const QString &dir : QStandardPaths::locateAll(QStandardPaths::GenericDataLocation, QStringLiteral("icons"), QStandardPaths::LocateDirectory)) {
+        if (!dirs.contains(dir)) {
+            dirs.append(dir);
+        }
+    }
+    dirs.append(QStringLiteral("/usr/share/pixmaps"));
+    return dirs;
+}
+
+static bool isPointerTheme(const QString &name)
+{
+    if (name.isEmpty() || name.contains(QLatin1Char('/')) || name.startsWith(QLatin1Char('.'))) {
+        return false;
+    }
+    for (const QString &dir : pointerThemeDirs()) {
+        if (QFileInfo(dir + QLatin1Char('/') + name + QStringLiteral("/cursors")).isDir()) {
+            return true;
+        }
+    }
+    return false;
+}
+
+QVariantList installedPointers()
+{
+    // Every Xcursor theme a Linux desktop would offer, apart from the ones
+    // the colour swatches already stand for. "default" is Debian's pointer
+    // to one of the others, not a theme of its own.
+    QStringList skip{customTheme, QStringLiteral("default")};
+    for (const PointerColour &p : pointerList) {
+        skip.append(QString::fromLatin1(p.theme));
+    }
+    QStringList seen;
+    QVariantList list;
+    for (const QString &dir : pointerThemeDirs()) {
+        const QStringList entries = QDir(dir).entryList(QDir::Dirs | QDir::NoDotAndDotDot);
+        for (const QString &theme : entries) {
+            if (skip.contains(theme) || seen.contains(theme) || !QFileInfo(dir + QLatin1Char('/') + theme + QStringLiteral("/cursors")).isDir()) {
+                continue;
+            }
+            seen.append(theme);
+            const KConfig index(dir + QLatin1Char('/') + theme + QStringLiteral("/index.theme"), KConfig::SimpleConfig);
+            const QString name = index.group(QStringLiteral("Icon Theme")).readEntry("Name", QString()).trimmed();
+            list.append(QVariantMap{{QStringLiteral("value"), installedPrefix + theme}, {QStringLiteral("text"), name.isEmpty() ? theme : name}});
+        }
+    }
+    QCollator collator;
+    collator.setCaseSensitivity(Qt::CaseInsensitive);
+    collator.setNumericMode(true);
+    std::sort(list.begin(), list.end(), [&collator](const QVariant &a, const QVariant &b) {
+        return collator.compare(a.toMap().value(QStringLiteral("text")).toString(), b.toMap().value(QStringLiteral("text")).toString()) < 0;
+    });
+    return list;
+}
+
 QString customPointerTheme()
 {
     return customTheme;
@@ -630,7 +706,7 @@ QString pointerColour()
             return QString::fromLatin1(p.id);
         }
     }
-    return {};
+    return installedPrefix + theme;
 }
 
 QList<int> pointerSizes()
@@ -655,6 +731,9 @@ void setPointer(const QString &colourId, int size)
     }
     if (colourId == customId && QFileInfo::exists(customPointerDir() + QStringLiteral("/index.theme"))) {
         theme = customTheme;
+    }
+    if (colourId.startsWith(installedPrefix) && isPointerTheme(colourId.mid(installedPrefix.size()))) {
+        theme = colourId.mid(installedPrefix.size());
     }
     KSharedConfigPtr input = fresh(QStringLiteral("kcminputrc"));
     KConfigGroup mouse = input->group(QStringLiteral("Mouse"));
@@ -714,13 +793,35 @@ bool windowEffectsInstalled()
 
 bool windowEffectsSupported()
 {
-    QDBusMessage message = QDBusMessage::createMethodCall(kwinService, QStringLiteral("/Effects"), QStringLiteral("org.kde.kwin.Effects"),
-                                                          QStringLiteral("isEffectSupported"));
-    message << outlineEffect;
-    const QDBusReply<bool> reply = QDBusConnection::sessionBus().call(message, QDBus::Block, 2000);
-    // No answer (KWin busy or not running) is not a reason to lock the
-    // switches; KWin refuses to load an effect it cannot run anyway.
-    return !reply.isValid() || reply.value();
+    return effectSupported(outlineEffect);
+}
+
+bool windowsBorderSupported()
+{
+    return effectSupported(borderEffect);
+}
+
+bool windowsBorder()
+{
+    return effectEnabled(borderEffect);
+}
+
+void setWindowsBorder(bool on)
+{
+    setEffectEnabled(borderEffect, on);
+}
+
+QColor windowsBorderColour()
+{
+    const QColor colour(fresh(QStringLiteral("kwinrc"))->group(borderGroup).readEntry("Colour", QString()));
+    // Dusk, unlike the usual accent (Glacier), so the border doesn't look
+    // like the ring round the window in use. The effect's default too.
+    return colour.isValid() ? colour : QColor(0xf2, 0xa0, 0x8a);
+}
+
+void setWindowsBorderColour(const QColor &colour)
+{
+    writeEffectSetting(borderEffect, borderGroup, "Colour", colour.name());
 }
 
 bool outlineWindows()

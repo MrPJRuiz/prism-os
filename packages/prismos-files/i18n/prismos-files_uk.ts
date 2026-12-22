@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>У цьому дисководі немає диска. Вставте диск, і він відкриється тут.</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation>Аудіо-CD</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1050,10 +1054,6 @@
             <translation>Prism OS не може знайти «%1». Перевірте правопис і повторіть спробу.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Prism OS не знає такого розташування. Введіть папку або файл, наприклад ~/Documents, чи вебадресу.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>створити файл</translation>
         </message>
@@ -1184,6 +1184,35 @@
         <message>
             <source>extract</source>
             <translation>видобути</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Повторити створення ярлика</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Скасувати створення ярлика</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Prism OS не знає такого розташування або програми. Введіть папку або файл, наприклад ~/Documents, вебадресу чи назву програми.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Ярлик</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Ярлик</translation>
+        </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Повторити створення файлу</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Скасувати створення файлу</translation>
         </message>
     </context>
     <context>
@@ -1892,6 +1921,22 @@
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Відкривати подвійним, а виділяти одним клацанням</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Створити ярлик</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Перемістити сюди</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Копіювати сюди</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Створити ярлики тут</translation>
+        </message>
     </context>
     <context>
         <name>FolderLook</name>
@@ -2229,6 +2274,10 @@
         <message>
             <source>No disc</source>
             <translation>Немає диска</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation>Відкрийте, щоб відтворити або скопіювати пісні</translation>
         </message>
     </context>
     <context>
@@ -3366,6 +3415,41 @@
         </message>
     </context>
     <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Безпечний контейнер</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>Не вдалося відкрити безпечний контейнер</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>Безпечному контейнеру потрібен дисплей Wayland робочого стола, але його немає.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>Не вдалося налаштувати фільтр системних викликів безпечного контейнера.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>Не вдалося налаштувати безпечний контейнер.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't make the sealed space for it.</source>
+            <translation>Prism OS не вдалося створити для цього ізольований простір.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1: закрито одразу після запуску</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>Можливо, потрібне щось, до чого безпечний контейнер не дає доступу, наприклад інтернет.</translation>
+        </message>
+    </context>
+    <context>
         <name>SafeBoxPlan</name>
         <message>
             <source>Only files can open in the safe box.</source>
@@ -3521,10 +3605,6 @@
             <translation>Створити ярлик</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Ярлик відкриває звідси файл, папку або вебсторінку.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Розташування</translation>
         </message>
@@ -3547,6 +3627,30 @@
         <message>
             <source>Create</source>
             <translation>Створити</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Ярлик відкриває звідси файл, папку, програму або вебсторінку.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Огляд…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Файл</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Папка</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Виберіть файл</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Виберіть папку</translation>
         </message>
     </context>
     <context>

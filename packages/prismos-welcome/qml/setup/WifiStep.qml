@@ -286,6 +286,78 @@ StepPage {
         }
     }
 
+    // Once a network is joined, what it is, so the question doesn't come up
+    // on the new desktop. Carrying on without an answer leaves it for then.
+    ColumnLayout {
+        id: kindQuestion
+
+        // The network answered for stays shown with its answer.
+        property var network: null
+        property string chosen
+        property string asking
+        property bool failed: false
+        readonly property var waiting: trust.unanswered
+        onWaitingChanged: {
+            if (waiting.uuid && (!network || waiting.uuid !== network.uuid)) {
+                network = waiting;
+                chosen = "";
+                asking = "";
+                failed = false;
+            }
+        }
+
+        Layout.fillWidth: true
+        visible: network !== null && page.wifi.online
+        spacing: 10
+
+        UI.NetworkTrust {
+            id: trust
+        }
+
+        UI.Label {
+            Layout.fillWidth: true
+            text: kinds.question
+            size: 15
+            font.weight: UI.Style.weightSemiBold
+            wrapMode: Text.WordWrap
+            elide: Text.ElideNone
+            Accessible.role: Accessible.Heading
+        }
+
+        UI.NetworkKinds {
+            id: kinds
+            Layout.fillWidth: true
+            value: kindQuestion.chosen
+            busy: kindQuestion.asking
+            onPicked: kind => {
+                kindQuestion.failed = false;
+                kindQuestion.asking = kind;
+                page.wifi.chooseKind(kindQuestion.network.uuid, kind);
+            }
+        }
+
+        UI.Label {
+            Layout.fillWidth: true
+            visible: kindQuestion.failed
+            text: qsTr("That couldn't be saved. Prism OS asks again once you're signed in.")
+            size: 12
+            color: UI.Style.danger
+            wrapMode: Text.WordWrap
+            elide: Text.ElideNone
+        }
+
+        Connections {
+            target: page.wifi
+            function onKindFinished(kind, ok) {
+                kindQuestion.asking = "";
+                kindQuestion.failed = !ok;
+                if (ok) {
+                    kindQuestion.chosen = kind;
+                }
+            }
+        }
+    }
+
     // The time zone lookup on the region page needs the internet, which most
     // people only have from this page on, so it is offered again here once
     // connected, while the zone is still only the language's guess. As

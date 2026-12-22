@@ -2,6 +2,100 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="cs">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>Bezpečné spouštění</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Zadejte heslo disku</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>Toto heslo nefungovalo. Zkuste to znovu.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Pro spuštění zadejte PIN</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>Tento PIN nefungoval. Zkuste to znovu.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Zadejte PIN bezpečnostního klíče</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Dotkněte se bezpečnostního klíče</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Zadejte heslo k uzamčení</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>Dokud ho nezadáte, soubory zůstanou zašifrované</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock je zapnutý</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>Použít tuto barvu</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>Vyberte barvu</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Zrušit</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>Tón</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>Odstín</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>Šestnáctkový kód</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Červená</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Zelená</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Modrá</translation>
+        </message>
+    </context>
+    <context>
         <name>ComboBox</name>
         <message>
             <source>%1, %2</source>
@@ -41,6 +135,60 @@
         <message>
             <source>Scrolling strip</source>
             <translation>Posuvný pás</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>Tato síť nepřiděluje počítači adresu IP</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>Směrovači možná došly volné adresy. Restartujte směrovač nebo to zkuste znovu.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>Dokud ji nepřidělí, nic se nenačte. Restartujte směrovač nebo to zkuste znovu.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>Nový pokus</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Zkusit znovu</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>Je to domácí, pracovní, nebo veřejná síť?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Domácí</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Zařízením v ní důvěřujete. Najdete tiskárny a obrazovky, můžete sdílet soubory a propojit telefon.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Pracovní</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Najdete a použijete tiskárny a sdílené složky. Tento počítač nesdílí nic svého, dokud to nezapnete.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Veřejná</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Kavárny, hotely a všechno ostatní. Tento počítač zůstane skrytý a nehledá jiná zařízení.</translation>
         </message>
     </context>
     <context>
@@ -188,6 +336,17 @@
         <message>
             <source>Selection</source>
             <translation>Výběr</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>S touto sítí se zachází jako s veřejnou.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Změnit</translation>
         </message>
     </context>
     <context>

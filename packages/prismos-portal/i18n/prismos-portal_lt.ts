@@ -569,4 +569,11 @@
             <translation>Šis kompiuteris</translation>
         </message>
     </context>
+    <context>
+        <name>Thumbnails</name>
+        <message>
+            <source>No preview</source>
+            <translation>Peržiūros nėra</translation>
+        </message>
+    </context>
 </TS>

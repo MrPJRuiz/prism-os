@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>У овом уређају нема диска. Убаците диск и отвориће се овде.</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation>Аудио CD</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1050,10 +1054,6 @@
             <translation>Prism OS не може да пронађе „%1“. Проверите правопис и покушајте поново.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>То није место које Prism OS познаје. Унесите фасциклу или датотеку као што је ~/Documents или веб адресу.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>прављење датотеке</translation>
         </message>
@@ -1184,6 +1184,35 @@
         <message>
             <source>extract</source>
             <translation>издвојите</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Понови нову пречицу</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Опозови нову пречицу</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>То није место ни програм који Prism OS познаје. Унесите фасциклу или датотеку као што је ~/Documents, веб адресу или име апликације.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Пречица</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Пречица</translation>
+        </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Понови нову датотеку</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Опозови нову датотеку</translation>
         </message>
     </context>
     <context>
@@ -1892,6 +1921,22 @@
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Отвори ставку двоструким кликом (један клик за избор)</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Направи пречицу</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Премести овде</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Копирај овде</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Направи пречице овде</translation>
+        </message>
     </context>
     <context>
         <name>FolderLook</name>
@@ -2229,6 +2274,10 @@
         <message>
             <source>No disc</source>
             <translation>Нема диска</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation>Отворите га да бисте пуштали или копирали песме</translation>
         </message>
     </context>
     <context>
@@ -3366,6 +3415,41 @@
         </message>
     </context>
     <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Безбедна кутија</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>Отварање безбедне кутије није успело</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>Безбедној кутији је потребан Wayland приказ радне површине, а он није доступан.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>Подешавање филтера системских позива безбедне кутије није успело.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>Подешавање безбедне кутије није успело.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't make the sealed space for it.</source>
+            <translation>Prism OS није могао да направи затворени простор за њу.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1: одмах затворено</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>Можда је потребно нешто што безбедна кутија не пропушта, на пример интернет.</translation>
+        </message>
+    </context>
+    <context>
         <name>SafeBoxPlan</name>
         <message>
             <source>Only files can open in the safe box.</source>
@@ -3521,10 +3605,6 @@
             <translation>Направи пречицу</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Пречица отвара датотеку, фасциклу или веб страницу одавде.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Локација</translation>
         </message>
@@ -3547,6 +3627,30 @@
         <message>
             <source>Create</source>
             <translation>Направи</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Пречица отвара датотеку, фасциклу, апликацију или веб страницу одавде.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Потражи…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Датотека</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Фасцикла</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Изаберите датотеку</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Изаберите фасциклу</translation>
         </message>
     </context>
     <context>

@@ -95,6 +95,46 @@
             <source>Blurs the desktop behind the text so it stays easy to read.</source>
             <translation>Metnin kolay okunması için arkasındaki masaüstünü bulanıklaştırır.</translation>
         </message>
+        <message>
+            <source>Colours</source>
+            <translation>Renkler</translation>
+        </message>
+        <message>
+            <source>Change any of these in the scheme you chose. Choosing another scheme brings its own colours.</source>
+            <translation>Seçtiğiniz düzende bu renklerden herhangi birini değiştirin. Başka bir düzen seçmek kendi renklerini getirir.</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>Metin rengi</translation>
+        </message>
+        <message>
+            <source>What you type, and most of what programs print.</source>
+            <translation>Yazdıklarınız ve programların yazdırdıklarının çoğu.</translation>
+        </message>
+        <message>
+            <source>Background colour</source>
+            <translation>Arka plan rengi</translation>
+        </message>
+        <message>
+            <source>Prompt colour</source>
+            <translation>İstem rengi</translation>
+        </message>
+        <message>
+            <source>Your name and this PC's before each command. Anything else that programs print in green changes with it.</source>
+            <translation>Her komuttan önce gelen adınız ve bu bilgisayarın adı. Programların yeşil yazdırdığı diğer her şey de onunla değişir.</translation>
+        </message>
+        <message>
+            <source>Reset to defaults</source>
+            <translation>Varsayılanlara sıfırla</translation>
+        </message>
+        <message>
+            <source>Puts every setting on this page back to how it came.</source>
+            <translation>Bu sayfadaki tüm ayarları ilk hâline döndürür.</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>Sıfırla</translation>
+        </message>
     </context>
     <context>
         <name>Chrome</name>
@@ -237,6 +277,13 @@
         <message>
             <source>Print selection</source>
             <translation>Seçimi yazdır</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourRow</name>
+        <message>
+            <source>Use the scheme's colour</source>
+            <translation>Düzenin rengini kullan</translation>
         </message>
     </context>
     <context>

@@ -95,6 +95,9 @@ Item {
         Text {
             Layout.fillWidth: true
             text: footer.note
+            // Two lines where one is not enough; the footer has the height.
+            wrapMode: Text.WordWrap
+            maximumLineCount: 3
             elide: Text.ElideRight
             color: UI.Style.inkMuted
             font.family: UI.Style.fontFamily
@@ -103,6 +106,7 @@ Item {
         }
 
         WButton {
+            //: On a button, while the computer is being checked.
             text: Installer.checking ? qsTr("Checking") : qsTr("Check again")
             visible: footer.current === footer.checksStep
             enabled: !Installer.checking

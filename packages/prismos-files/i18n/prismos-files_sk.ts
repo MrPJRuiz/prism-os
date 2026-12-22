@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>V tejto jednotke nie je žiadny disk. Vložte disk a otvorí sa tu.</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation>Zvukové CD</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1050,10 +1054,6 @@
             <translation>Prism OS nenašiel „%1“. Skontrolujte pravopis a skúste to znova.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Toto nie je miesto, ktoré Prism OS pozná. Zadajte priečinok alebo súbor, napríklad ~/Documents, alebo webovú adresu.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>vytvoriť súbor</translation>
         </message>
@@ -1184,6 +1184,35 @@
         <message>
             <source>extract</source>
             <translation>rozbaliť</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Znova vytvoriť skratku</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Vrátiť novú skratku</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Toto nie je miesto ani program, ktorý Prism OS pozná. Zadajte priečinok alebo súbor, napríklad ~/Documents, webovú adresu alebo názov aplikácie.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Skratka</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Skratka</translation>
+        </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Znova vytvoriť súbor</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Vrátiť nový súbor</translation>
         </message>
     </context>
     <context>
@@ -1892,6 +1921,22 @@
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Otvárať položku dvojitým kliknutím (vybrať jedným kliknutím)</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Vytvoriť skratku</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Presunúť sem</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopírovať sem</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Vytvoriť skratky tu</translation>
+        </message>
     </context>
     <context>
         <name>FolderLook</name>
@@ -2229,6 +2274,10 @@
         <message>
             <source>No disc</source>
             <translation>Žiadny disk</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation>Otvorte ho a prehrajte alebo skopírujte skladby</translation>
         </message>
     </context>
     <context>
@@ -3366,6 +3415,41 @@
         </message>
     </context>
     <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Bezpečný box</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>Bezpečný box sa nepodarilo otvoriť</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>Bezpečný box potrebuje zobrazenie Wayland pracovnej plochy a to nie je k dispozícii.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>Filter systémových volaní bezpečného boxu sa nepodarilo nastaviť.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>Bezpečný box sa nepodarilo nastaviť.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't make the sealed space for it.</source>
+            <translation>Prism OS preň nedokázal vytvoriť uzavretý priestor.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1: okamžité zatvorenie</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>Možno potrebuje niečo, čo bezpečný box nepustí dnu, napríklad internet.</translation>
+        </message>
+    </context>
+    <context>
         <name>SafeBoxPlan</name>
         <message>
             <source>Only files can open in the safe box.</source>
@@ -3521,10 +3605,6 @@
             <translation>Vytvoriť skratku</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Skratka odtiaľto otvorí súbor, priečinok alebo webovú stránku.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Umiestnenie</translation>
         </message>
@@ -3547,6 +3627,30 @@
         <message>
             <source>Create</source>
             <translation>Vytvoriť</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Skratka odtiaľto otvorí súbor, priečinok, aplikáciu alebo webovú stránku.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Prehľadávať…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Súbor</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Priečinok</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Vyberte súbor</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Vyberte priečinok</translation>
         </message>
     </context>
     <context>

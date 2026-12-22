@@ -1,3 +1,47 @@
+prismos-desktop-view (0.1.41) trixie; urgency=medium
+
+  * Ctrl+Z and Undo on the desktop take back new folders, files and
+    shortcuts, which go to the Recycle Bin with anything put in them since.
+    Undo again takes back what was done before that, up to 20 steps.
+  * Dragging with the right button asks what to do where it is dropped, as
+    on Windows: Copy here, Move here, Create shortcuts here or Cancel, with
+    what a left-button drag would do in bold. It works on the desktop, in
+    Files and between the two.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 17:00:00 +0000
+
+prismos-desktop-view (0.1.40) trixie; urgency=medium
+
+  * A shortcut to a web page gets the site's own large icon instead of a
+    tiny 16 px one, and a site that only has a small icon gets it drawn on
+    a page. The icon is only ever fetched for a link you drop, paste or
+    type, never for an address found in a .url or .desktop file (#299).
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 16:00:00 +0000
+
+prismos-desktop-view (0.1.39) trixie; urgency=medium
+
+  * Create shortcut is in the desktop's right-click menu. The dialog starts
+    with the web address or path you copied, has a Browse button, and takes
+    an app or a program with its arguments as well as files, folders, web
+    and mail addresses.
+  * Create shortcut in the right-click menu of icons makes a shortcut
+    beside each one straight away, called "Name - Shortcut" as on Windows.
+  * Paste with a single web address copied makes a shortcut to the page.
+  * A shortcut to a downloaded program or a Windows program opens as the
+    program itself does, asking first where that would.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 12:00:00 +0000
+
+prismos-desktop-view (0.1.38) trixie; urgency=medium
+
+  * A long file name on the desktop no longer spills over the icon below
+    it when the file is selected. Names wrap to two lines and end in an
+    ellipsis, as on Windows, and the whole name shows in a tooltip while
+    the pointer rests on the icon.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Mon, 21 Dec 2026 12:00:00 +0000
+
 prismos-desktop-view (0.1.37+prism1) trixie; urgency=medium
 
   * Build under the Prism OS package and service namespace.

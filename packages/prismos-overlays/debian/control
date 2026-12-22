@@ -31,7 +31,7 @@ Depends:
  ${shlibs:Depends},
  ${misc:Depends},
  prismos-session (>= 0.1.0),
- prismos-ui,
+ prismos-ui (>= 0.1.86),
  prismos-shell,
  kwin-wayland,
  layer-shell-qt,

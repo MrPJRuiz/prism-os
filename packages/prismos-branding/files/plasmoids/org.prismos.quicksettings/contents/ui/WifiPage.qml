@@ -108,6 +108,12 @@ FocusScope {
             }
         }
 
+        AddressBanner {
+            Layout.fillWidth: true
+            network: page.network
+            visible: needed && network.address.problem.wifi
+        }
+
         Banner {
             Layout.fillWidth: true
             visible: page.failure.length > 0
@@ -186,7 +192,9 @@ FocusScope {
                     title: model.ItemUniqueName
                     active: connState === PlasmaNM.Enums.Activated
                     expanded: page.openRow === index
-                    subtitle: connState === PlasmaNM.Enums.Activated ? (secured ? qsTr("Connected, secured") : qsTr("Connected"))
+                    subtitle: connState === PlasmaNM.Enums.Activated && page.network.address.missing
+                            && page.network.address.problem.uuid === model.Uuid ? qsTr("Connected, no internet")
+                        : connState === PlasmaNM.Enums.Activated ? (secured ? qsTr("Connected, secured") : qsTr("Connected"))
                         : connState === PlasmaNM.Enums.Activating ? qsTr("Connecting")
                         : connState === PlasmaNM.Enums.Deactivating ? qsTr("Disconnecting")
                         : saved ? qsTr("Saved")
@@ -382,6 +390,12 @@ FocusScope {
                     }
                 }
             }
+        }
+
+        UI.PublicNetworkNote {
+            Layout.fillWidth: true
+            visible: needed && !page.joiningHidden
+            onChangeAsked: page.quick.expanded = false
         }
 
         // The links shrink and end in an ellipsis when both do not fit. At

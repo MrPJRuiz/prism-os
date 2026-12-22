@@ -8,16 +8,22 @@
 #include "kwin.h"
 #include "rail.h"
 
+#include <KConfig>
+#include <KConfigGroup>
 #include <KWindowEffects>
 
 #include <QCoreApplication>
 #include <QGuiApplication>
+#include <QInputMethod>
+#include <QInputMethodEvent>
 #include <QPainter>
 #include <QPainterPath>
 #include <QPlatformSurfaceEvent>
+#include <QPointer>
 #include <QResizeEvent>
 #include <QScreen>
 #include <QTimer>
+#include <qpa/qwindowsysteminterface.h>
 
 #include <freerdp/input.h>
 #include <freerdp/rail.h>
@@ -28,6 +34,21 @@
 
 namespace
 {
+// Whether an input method that writes text runs on the desktop: one KWin
+// starts (Settings' Vietnamese, Chinese and the rest) or one of the person's
+// own. Only then does a Windows app's window take its text. Otherwise keys
+// stay plain keys: Qt would put dead keys together here instead of Windows,
+// and the on-screen keyboard would come up at every window.
+bool typingMethodInUse()
+{
+    const auto writes = [](const QString &name) {
+        return name.contains(QLatin1String("fcitx"), Qt::CaseInsensitive) || name.contains(QLatin1String("ibus"), Qt::CaseInsensitive);
+    };
+    const KConfig kwin(QStringLiteral("kwinrc"), KConfig::NoGlobals);
+    return writes(kwin.group(QStringLiteral("Wayland")).readPathEntry("InputMethod", QString())) || writes(qEnvironmentVariable("QT_IM_MODULE"))
+           || writes(qEnvironmentVariable("QT_IM_MODULES"));
+}
+
 constexpr quint32 stateMinimized = 0x02;
 constexpr quint32 stateMaximized = 0x03;
 // The largest size a window can have, Qt's own limit for "none".
@@ -294,6 +315,9 @@ void RailWindow::stopLoading()
         return;
     }
     m_loading = false;
+    if (QGuiApplication::focusObject() == this) {
+        QGuiApplication::inputMethod()->update(Qt::ImQueryAll);
+    }
     m_handoffTimer.stop();
     KWindowEffects::enableBlurBehind(this, false);
     const QString title = property("remoteTitle").toString();
@@ -773,6 +797,19 @@ bool RailWindow::event(QEvent *event)
             rdpinput::pinch(m_client, gesture->gestureType(), gesture->value(), toRemote(gesture->position()), m_pinch);
         }
         return true;
+    case QEvent::InputMethodQuery:
+        answerInputMethod(static_cast<QInputMethodQueryEvent *>(event));
+        return true;
+    case QEvent::InputMethod: {
+        // Qt delivers this at once but queues keys, and Lotus corrects a word
+        // with Backspace keys before it writes: those go to Windows first.
+        const QPointer<RailWindow> self(this);
+        QWindowSystemInterface::flushWindowSystemEvents();
+        if (self && m_id && !m_loading) {
+            m_composition.take(m_client, static_cast<QInputMethodEvent *>(event));
+        }
+        return true;
+    }
     case QEvent::Hide:
         // A window shown again is a new toplevel to the compositor.
         m_iconSent = false;
@@ -1175,6 +1212,12 @@ void RailWindow::mousePressEvent(QMouseEvent *event)
     if (!m_popup) {
         m_rail->windowActivated(this, true);
     }
+    if (m_composition.active()) {
+        // The click moves Windows' cursor away from the unfinished word.
+        QGuiApplication::inputMethod()->commit();
+        m_composition.forget();
+    }
+    m_pressLocal = event->position();
     if (event->button() == Qt::LeftButton) {
         m_pressRemote = toRemote(event->position());
     }
@@ -1270,6 +1313,23 @@ void RailWindow::keyReleaseEvent(QKeyEvent *event)
     rdpinput::key(m_client, event, false, m_keysDown);
 }
 
+void RailWindow::answerInputMethod(QInputMethodQueryEvent *event) const
+{
+    const Qt::InputMethodQueries queries = event->queries();
+    if (queries & Qt::ImEnabled) {
+        event->setValue(Qt::ImEnabled, m_id && !m_loading && typingMethodInUse());
+    }
+    if (queries & Qt::ImHints) {
+        // Windows' apps have their own capitals and suggestions.
+        event->setValue(Qt::ImHints, int(Qt::ImhNoAutoUppercase | Qt::ImhNoPredictiveText));
+    }
+    if (queries & Qt::ImCursorRectangle) {
+        const QPointF at = m_pressLocal.isNull() ? QPointF(width() / 2.0, height() / 2.0) : m_pressLocal;
+        event->setValue(Qt::ImCursorRectangle, QRectF(at.x(), at.y() - 12, 1, 24));
+    }
+    event->accept();
+}
+
 void RailWindow::releaseKeys()
 {
     // Keys held when the window lost the keyboard would otherwise stay down
@@ -1286,6 +1346,7 @@ void RailWindow::focusInEvent(QFocusEvent *)
 
 void RailWindow::focusOutEvent(QFocusEvent *)
 {
+    m_composition.forget();
     releaseKeys();
     if (m_id && !m_loading && !m_popup) {
         m_rail->windowActivated(this, false);

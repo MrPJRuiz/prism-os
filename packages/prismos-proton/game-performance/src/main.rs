@@ -23,14 +23,15 @@
 //! Num Lock card (prismos-overlays) show anything.
 //!
 //! When a game starts it also shuts Windows mode down if it is running or
-//! paused, so the game gets the memory Windows holds, unless prismosrc
-//! [Gaming] ShutDownWindowsMode is false. Prism OS Proton's launcher asks
+//! paused with no Windows app open, so the game gets the memory Windows
+//! holds, unless prismosrc [Gaming] ShutDownWindowsMode is false (Settings >
+//! Gaming). With a Windows app open it is left running, so starting a game
+//! never asks about the work in Windows apps. Prism OS Proton's launcher asks
 //! first, before the game itself starts, by leaving game-starting in
 //! ~/.cache/prismos-proton, the one folder both sides of Steam's container
 //! see: this renames it game-starting.wait while Windows shuts down and
 //! removes it when done, and the launcher waits for that. A native game
-//! has no such step, so Windows is shut down as it starts. Windows mode's
-//! own shutdown asks about unsaved work in Windows apps first.
+//! has no such step, so Windows is shut down as it starts.
 //!
 //! It runs all session on every PC, so it is a small native program that
 //! sleeps between checks rather than an interpreter with a main loop.
@@ -134,6 +135,20 @@ fn json_value<'a>(text: &'a str, key: &str) -> Option<&'a str> {
         return quoted.split('"').next();
     }
     rest.split([',', '}']).next().map(str::trim)
+}
+
+/// Whether Windows mode's Status says Windows can be shut down for a game:
+/// running or paused with no Windows app open. Shut down or saved to disk,
+/// Windows holds no memory; while it is being set up or removed it must not
+/// be stopped. With an app open its shutdown would ask about the work in it
+/// every time a game starts, so the game goes ahead and Windows stays. A
+/// Windows mode too old to say whether apps are open is left alone too.
+fn windows_idle(status: &str) -> bool {
+    let lifecycle = json_value(status, "lifecycle").unwrap_or("");
+    json_value(status, "state") == Some("ready")
+        && json_value(status, "removing") != Some("true")
+        && (lifecycle == "Running" || lifecycle == "Paused")
+        && json_value(status, "appsOpen") == Some("false")
 }
 
 fn running_game() -> Option<String> {
@@ -287,13 +302,7 @@ impl GameMode {
         let Some(status) = call(&self.session, WINMODE, "Status", |m| m).ok().and_then(|r| r.read1::<String>().ok()) else {
             return false;
         };
-        let lifecycle = json_value(&status, "lifecycle").unwrap_or("");
-        // Shut down or saved to disk, Windows holds no memory; while it is
-        // being set up or removed it must not be stopped.
-        if json_value(&status, "state") != Some("ready")
-            || json_value(&status, "removing") == Some("true")
-            || (lifecycle != "Running" && lifecycle != "Paused")
-        {
+        if !windows_idle(&status) {
             return false;
         }
         let mut msg = Message::new_method_call(WINMODE.0, WINMODE.1, WINMODE.0, "Power").expect("valid D-Bus names").append1("shutdown");
@@ -513,4 +522,30 @@ fn main() {
     // A hold granted after this point would outlive the game, so a reply
     // still out is waited for and handed back.
     hold.wait(None, Instant::now());
+}
+
+#[cfg(test)]
+mod tests {
+    use super::windows_idle;
+
+    const RUNNING: &str = r#"{"state": "ready", "lifecycle": "Running", "removing": false, "windows": 2, "appsOpen": false}"#;
+
+    #[test]
+    fn idle_windows_is_shut_down() {
+        assert!(windows_idle(RUNNING));
+        assert!(windows_idle(&RUNNING.replace("Running", "Paused")));
+    }
+
+    #[test]
+    fn an_open_app_keeps_windows_running() {
+        assert!(!windows_idle(&RUNNING.replace("\"appsOpen\": false", "\"appsOpen\": true")));
+        assert!(!windows_idle(&RUNNING.replace(", \"appsOpen\": false", "")));
+    }
+
+    #[test]
+    fn windows_off_or_busy_is_left_alone() {
+        assert!(!windows_idle(&RUNNING.replace("Running", "Saved")));
+        assert!(!windows_idle(&RUNNING.replace("\"ready\"", "\"setup\"")));
+        assert!(!windows_idle(&RUNNING.replace("\"removing\": false", "\"removing\": true")));
+    }
 }

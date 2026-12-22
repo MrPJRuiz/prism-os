@@ -2,6 +2,100 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="fil">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>Ligtas na nagsisimula</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Ilagay ang iyong disk password</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>Hindi gumana ang password na iyon. Subukan ulit.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Ilagay ang iyong PIN para magsimula</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>Hindi gumana ang PIN na iyon. Subukan ulit.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Ilagay ang PIN ng iyong security key</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Tapikin ang iyong security key</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Ilagay ang iyong password ng Lockdown</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>Naka-encrypt ang iyong mga file hanggang mailagay ito</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Naka-on ang Caps Lock</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>Gamitin ang kulay na ito</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>Pumili ng kulay</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Kanselahin</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>Shade</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>Hue</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>Hex code</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Pula</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Berde</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Asul</translation>
+        </message>
+    </context>
+    <context>
         <name>ComboBox</name>
         <message>
             <source>%1, %2</source>
@@ -41,6 +135,60 @@
         <message>
             <source>Scrolling strip</source>
             <translation>Scrolling strip</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>Hindi binibigyan ng network na ito ng IP address ang PC mo</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>Baka naubusan na ang router ng maibibigay na address. I-restart ang router, o subukan ulit.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>Walang maglo-load hangga't wala itong address. I-restart ang router, o subukan ulit.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>Sinusubukan ulit</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Subukan ulit</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>Ito ba ang network mo sa bahay, sa trabaho, o isang public na network?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Home</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Pinagkakatiwalaan mo ang mga device dito. Maghanap ng mga printer at screen, magbahagi ng mga file at i-link ang telepono mo.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Trabaho</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Maghanap at gumamit ng mga printer at nakabahaging folder. Walang ibinabahaging sarili nito ang PC na ito maliban kung i-on mo.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Public</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Mga café, hotel at iba pang lugar. Nananatiling nakatago ang PC na ito at hindi naghahanap ng ibang device.</translation>
         </message>
     </context>
     <context>
@@ -186,6 +334,17 @@
         <message>
             <source>Selection</source>
             <translation>Pinili</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>Itinuturing na public ang network na ito.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Baguhin</translation>
         </message>
     </context>
     <context>

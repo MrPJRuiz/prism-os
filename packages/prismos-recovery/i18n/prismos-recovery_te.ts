@@ -511,4 +511,31 @@
             <translation>వెనుకకు</translation>
         </message>
     </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Keep this version</source>
+            <translation>ఈ వెర్షన్‌ను ఉంచు</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>పునఃప్రారంభించండి</translation>
+        </message>
+        <message>
+            <source>You're trying a restore point</source>
+            <translation>మీరు ఒక పునరుద్ధరణ పాయింట్‌ను ప్రయత్నిస్తున్నారు</translation>
+        </message>
+        <message>
+            <source>This is your PC as it was at an earlier restore point. Nothing has changed yet. Keep this version, or restart to return to your PC as it was.</source>
+            <translation>ఇది మునుపటి పునరుద్ధరణ పాయింట్ వద్ద ఉన్నట్లుగా మీ PC. ఇంకా ఏదీ మారలేదు. ఈ వెర్షన్‌ను ఉంచండి, లేదా మీ PCని ముందున్న స్థితికి తీసుకురావడానికి పునఃప్రారంభించండి.</translation>
+        </message>
+        <message>
+            <source>Prism OS could not go back</source>
+            <translation>Prism OS వెనక్కి వెళ్లలేకపోయింది</translation>
+        </message>
+        <message>
+            <source>Nothing was changed. You can try again, or restart and hold Shift for start-up recovery, which can also go back.</source>
+            <translation>ఏదీ మారలేదు. మీరు మళ్లీ ప్రయత్నించవచ్చు, లేదా పునఃప్రారంభించి Shiftని నొక్కి పట్టుకుని స్టార్టప్ రికవరీని తెరవవచ్చు. అక్కడి నుండి కూడా వెనక్కి వెళ్లవచ్చు.</translation>
+        </message>
+    </context>
 </TS>

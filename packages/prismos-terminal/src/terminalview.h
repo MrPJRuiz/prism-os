@@ -4,6 +4,7 @@
 #include <QUrl>
 #include <qtermwidget.h>
 
+class QKeyEvent;
 class TermLinks;
 
 // One shell: QTermWidget, the emulator LXQt's terminal is built on, set up
@@ -16,6 +17,7 @@ class TerminalView : public QTermWidget
 
 public:
     TerminalView(const QVariantMap &profile, const QString &directory, const QStringList &command, QWidget *parent = nullptr);
+    ~TerminalView() override;
 
     QString profileId() const { return m_profileId; }
     QString iconName() const { return m_icon; }
@@ -54,6 +56,14 @@ protected:
 
 private:
     QWidget *display() const;
+    void styleScrollBar();
+    // Reads the marks the bash integration writes around each prompt.
+    void watchShell(const QString &data);
+    // With text selected in the line being typed at a bash prompt, takes
+    // it out as Windows does for Delete, Backspace and a typed character.
+    // False when the key should go to the terminal as it always has.
+    bool editSelectedInput(const QKeyEvent *key);
+    void clearSelection();
 
     QString m_profileId;
     QString m_profileName;
@@ -62,4 +72,11 @@ private:
     QWidget *m_outline = nullptr;
     TermLinks *m_links = nullptr;
     int m_zoom = 0;
+    // Where the bash integration looks for an edit, empty when this shell
+    // is not bash with the integration.
+    QString m_editFile;
+    // A bash prompt is waiting for input; off from the moment a command is
+    // sent until the next prompt is drawn.
+    bool m_atPrompt = false;
+    QString m_markTail;
 };

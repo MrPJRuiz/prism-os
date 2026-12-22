@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>V této jednotce není žádný disk. Vložte disk a otevře se tady.</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation>Zvukové CD</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1050,10 +1054,6 @@
             <translation>Prism OS nemůže najít „%1“. Zkontrolujte pravopis a zkuste to znovu.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Toto není místo, které Prism OS zná. Zadejte složku nebo soubor, například ~/Documents, nebo webovou adresu.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>vytvořit soubor</translation>
         </message>
@@ -1184,6 +1184,35 @@
         <message>
             <source>extract</source>
             <translation>extrahovat</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Znovu vytvořit zástupce</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Vrátit vytvoření zástupce zpět</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Toto není místo ani program, které Prism OS zná. Zadejte složku nebo soubor, například ~/Documents, webovou adresu nebo název aplikace.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Zástupce</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Zástupce</translation>
+        </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Znovu vytvořit soubor</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Vrátit vytvoření souboru zpět</translation>
         </message>
     </context>
     <context>
@@ -1892,6 +1921,22 @@
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Otevírat položky poklepáním (vybírat kliknutím)</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Vytvořit zástupce</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Přesunout sem</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopírovat sem</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Vytvořit zástupce zde</translation>
+        </message>
     </context>
     <context>
         <name>FolderLook</name>
@@ -2229,6 +2274,10 @@
         <message>
             <source>No disc</source>
             <translation>Žádný disk</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation>Otevřete ho a přehrajte nebo zkopírujte skladby</translation>
         </message>
     </context>
     <context>
@@ -3366,6 +3415,41 @@
         </message>
     </context>
     <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Izolovaný prostor</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>Izolovaný prostor se nepodařilo otevřít</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>Izolovaný prostor potřebuje displej Wayland pracovní plochy, a ten není k dispozici.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>Filtr systémových volání izolovaného prostoru se nepodařilo nastavit.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>Izolovaný prostor se nepodařilo nastavit.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't make the sealed space for it.</source>
+            <translation>Prism OS pro ni nedokázal vytvořit uzavřený prostor.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>Aplikace %1 se hned zavřela</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>Možná potřebuje něco, co izolovaný prostor nepouští dovnitř, třeba internet.</translation>
+        </message>
+    </context>
+    <context>
         <name>SafeBoxPlan</name>
         <message>
             <source>Only files can open in the safe box.</source>
@@ -3521,10 +3605,6 @@
             <translation>Vytvořit zástupce</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Zástupce odsud otevře soubor, složku nebo webovou stránku.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Umístění</translation>
         </message>
@@ -3547,6 +3627,30 @@
         <message>
             <source>Create</source>
             <translation>Vytvořit</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Zástupce odsud otevře soubor, složku, aplikaci nebo webovou stránku.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Procházet…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Soubor</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Složka</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Vybrat soubor</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Vybrat složku</translation>
         </message>
     </context>
     <context>

@@ -30,7 +30,7 @@ EdgeWidget {
         font.family: UI.Style.fontFamily
         font.pixelSize: 13
         font.features: ({ "tnum": 1 })
-        color: UI.Style.ink
+        color: EdgeInk.ink
         elide: Text.ElideRight
     }
 
@@ -73,7 +73,7 @@ EdgeWidget {
                 anchors.verticalCenter: parent.verticalCenter
                 name: widget.iconName
                 size: 13
-                color: UI.Style.inkMuted
+                color: EdgeInk.sub
             }
 
             Label {
@@ -81,7 +81,7 @@ EdgeWidget {
                 text: widget.title
                 font.pixelSize: 12
                 font.weight: UI.Style.weightMedium
-                color: UI.Style.inkMuted
+                color: EdgeInk.sub
             }
         }
 
@@ -114,14 +114,14 @@ EdgeWidget {
                         width: parent.width
                         height: 5
                         radius: 3
-                        color: UI.Style.surfaceTrack
+                        color: EdgeInk.track
                         clip: true
 
                         Rectangle {
                             height: parent.height
                             width: parent.width * Math.max(0, Math.min(1, (row.entry.degrees - 20) / 70))
                             radius: 3
-                            color: UI.Style.accent
+                            color: EdgeInk.accent
 
                             Behavior on width {
                                 enabled: widget.animate
@@ -157,7 +157,7 @@ EdgeWidget {
             width: parent.width
             text: qsTr("No sensors on this PC")
             font.pixelSize: 12
-            color: UI.Style.inkMuted
+            color: EdgeInk.sub
         }
     }
 }

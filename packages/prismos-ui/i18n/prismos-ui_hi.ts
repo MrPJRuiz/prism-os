@@ -2,6 +2,100 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="hi">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>सुरक्षित रूप से शुरू हो रहा है</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>अपना डिस्क पासवर्ड दर्ज करें</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>वह पासवर्ड काम नहीं आया। फिर से कोशिश करें।</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>शुरू करने के लिए अपना PIN दर्ज करें</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>वह PIN काम नहीं आया। फिर से कोशिश करें।</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>अपनी सिक्योरिटी की का PIN दर्ज करें</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>अपनी सिक्योरिटी की को छुएँ</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>अपना लॉकडाउन पासवर्ड दर्ज करें</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>इसे दर्ज करने तक आपकी फ़ाइलें एन्क्रिप्टेड रहती हैं</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock चालू है</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>यह रंग उपयोग करें</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>रंग चुनें</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>रद्द करें</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>शेड</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>ह्यू</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>हेक्स कोड</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>लाल</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>हरा</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>नीला</translation>
+        </message>
+    </context>
+    <context>
         <name>ComboBox</name>
         <message>
             <source>%1, %2</source>
@@ -41,6 +135,60 @@
         <message>
             <source>Scrolling strip</source>
             <translation>स्क्रॉलिंग स्ट्रिप</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>यह नेटवर्क आपके PC को IP पता नहीं दे रहा है</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>हो सकता है राउटर के पास देने के लिए पते खत्म हो गए हों। राउटर को पुनः आरंभ करें, या दोबारा कोशिश करें।</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>पता मिलने तक कुछ भी लोड नहीं होगा। राउटर को पुनः आरंभ करें, या दोबारा कोशिश करें।</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>फिर कोशिश हो रही है</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>दोबारा कोशिश करें</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>क्या यह आपका होम, काम का या सार्वजनिक नेटवर्क है?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>होम</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>आपको यहाँ के डिवाइस पर भरोसा है। प्रिंटर और स्क्रीन ढूँढें, फ़ाइलें साझा करें और अपना फ़ोन लिंक करें।</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>काम</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>प्रिंटर और साझा फ़ोल्डर ढूँढें और इस्तेमाल करें। जब तक आप चालू न करें, यह PC अपना कुछ भी साझा नहीं करता।</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>सार्वजनिक</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>कैफ़े, होटल और बाकी सभी जगहें। यह PC छिपा रहता है और दूसरे डिवाइस नहीं ढूँढता।</translation>
         </message>
     </context>
     <context>
@@ -186,6 +334,17 @@
         <message>
             <source>Selection</source>
             <translation>चयन</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>इस नेटवर्क को सार्वजनिक माना जा रहा है।</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>बदलें</translation>
         </message>
     </context>
     <context>

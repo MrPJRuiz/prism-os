@@ -237,6 +237,14 @@
             <source>Each one opens as a new presentation with example slides in it. Type over them; new slides you add follow the same design.</source>
             <translation>Ognuno si apre come una nuova presentazione con diapositive di esempio. Scrivici sopra: le nuove diapositive che aggiungi seguono lo stesso design.</translation>
         </message>
+        <message>
+            <source>The menus in your language haven't downloaded yet. Prism OS tries again when this PC is online.</source>
+            <translation>I menu nella tua lingua non sono ancora stati scaricati. Prism OS riprova quando questo PC è online.</translation>
+        </message>
+        <message>
+            <source>Downloading the menus in your language. They show the next time you open a document.</source>
+            <translation>Download dei menu nella tua lingua in corso. Verranno visualizzati alla prossima apertura di un documento.</translation>
+        </message>
     </context>
     <context>
         <name>Office</name>
@@ -334,7 +342,7 @@
         </message>
         <message>
             <source>Letter</source>
-            <translation>Letter</translation>
+            <translation>Lettera</translation>
         </message>
         <message>
             <source>A formal letter with your address, the date and a reference line.</source>
@@ -865,10 +873,6 @@
         <message>
             <source>Opens and saves Word files</source>
             <translation>Apre e salva file di Word</translation>
-        </message>
-        <message>
-            <source>Built on LibreOffice</source>
-            <translation>Basato su LibreOffice</translation>
         </message>
     </context>
 </TS>

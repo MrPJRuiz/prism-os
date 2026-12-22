@@ -2453,6 +2453,10 @@
             <source>This week's camera and microphone use in History</source>
             <translation>Šios savaitės kameros ir mikrofono naudojimas Istorijoje</translation>
         </message>
+        <message>
+            <source>In use now</source>
+            <translation>Dabar naudojama</translation>
+        </message>
     </context>
     <context>
         <name>PasswordPill</name>
@@ -2545,6 +2549,77 @@
         <message>
             <source>Now</source>
             <translation>Dabar</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Turn back on</source>
+            <translation>Vėl įjungti</translation>
+        </message>
+        <message>
+            <source>The network is off</source>
+            <translation>Tinklas išjungtas</translation>
+        </message>
+        <message>
+            <source>The panic key cut it. Turn it back on when you are ready.</source>
+            <translation>Jį atjungė panikos klavišas. Vėl įjunkite, kai būsite pasiruošę.</translation>
+        </message>
+        <message>
+            <source>A USB device</source>
+            <translation>USB įrenginys</translation>
+        </message>
+        <message>
+            <source>%1 says it's a keyboard. Allow it only if you plugged in a keyboard.</source>
+            <translation>%1 prisistato kaip klaviatūra. Leiskite tik tada, jei prijungėte klaviatūrą.</translation>
+        </message>
+        <message>
+            <source>%1 says it's a network adapter. Allow it only if you recognise it.</source>
+            <translation>%1 prisistato kaip tinklo adapteris. Leiskite tik tada, jei jį atpažįstate.</translation>
+        </message>
+        <message>
+            <source>%1 was plugged in. Allow it only if you recognise it.</source>
+            <translation>Prijungtas įrenginys %1. Leiskite tik tada, jei jį atpažįstate.</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Peržiūrėti</translation>
+        </message>
+        <message>
+            <source>Allow once</source>
+            <translation>Leisti vieną kartą</translation>
+        </message>
+        <message>
+            <source>Keep blocked</source>
+            <translation>Palikti užblokuotą</translation>
+        </message>
+        <message>
+            <source>Prism OS blocked a USB device</source>
+            <translation>Prism OS užblokavo USB įrenginį</translation>
+        </message>
+        <message>
+            <source>You can also allow it from the shield on the taskbar.</source>
+            <translation>Leisti jį taip pat galite spustelėję skydą užduočių juostoje.</translation>
+        </message>
+        <message>
+            <source>A security update has been ready for over a day. Installing it keeps your computer protected.</source>
+            <translation>Saugos naujinimas paruoštas jau ilgiau nei parą. Jį įdiegus kompiuteris liks apsaugotas.</translation>
+        </message>
+        <message>
+            <source>%1 security updates have been ready for over a day. Installing them keeps your computer protected.</source>
+            <translation>Saugos naujinimai (%1) paruošti jau ilgiau nei parą. Juos įdiegus kompiuteris liks apsaugotas.</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>Vėliau</translation>
+        </message>
+        <message>
+            <source>Install now</source>
+            <translation>Įdiegti dabar</translation>
+        </message>
+        <message>
+            <source>Security updates are waiting</source>
+            <translation>Laukia saugos naujinimų</translation>
         </message>
     </context>
     <context>
@@ -3596,6 +3671,10 @@
         <message>
             <source>Instant hotspot, no password needed</source>
             <translation>Akimirksniu veikiantis prieigos taškas, slaptažodžio nereikia</translation>
+        </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Prisijungta, be interneto</translation>
         </message>
     </context>
     <context>

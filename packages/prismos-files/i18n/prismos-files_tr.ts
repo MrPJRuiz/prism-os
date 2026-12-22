@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>Bu sürücüde disk yok. Bir disk takın, burada açılır.</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation>Ses CD'si</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1050,10 +1054,6 @@
             <translation>Prism OS “%1” öğesini bulamıyor. Yazımı denetleyip yeniden deneyin.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Bu, Prism OS'un tanıdığı bir yer değil. ~/Documents gibi bir klasör ya da dosya veya bir web adresi yazın.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>dosya oluşturmak</translation>
         </message>
@@ -1180,6 +1180,35 @@
         <message>
             <source>extract</source>
             <translation>ayıklamak</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Yeni kısayolu yinele</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Yeni kısayolu geri al</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Bu, Prism OS'un tanıdığı bir yer ya da program değil. ~/Documents gibi bir klasör ya da dosya, bir web adresi veya bir uygulamanın adını yazın.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Kısayol</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Kısayol</translation>
+        </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Yeni dosyayı yinele</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Yeni dosyayı geri al</translation>
         </message>
     </context>
     <context>
@@ -1888,6 +1917,22 @@
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Öğe açmak için çift tıklat (seçmek için tek tıklat)</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Kısayol oluştur</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Buraya taşı</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Buraya kopyala</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Burada kısayol oluştur</translation>
+        </message>
     </context>
     <context>
         <name>FolderLook</name>
@@ -2223,6 +2268,10 @@
         <message>
             <source>No disc</source>
             <translation>Disk yok</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation>Şarkıları çalmak veya kopyalamak için açın</translation>
         </message>
     </context>
     <context>
@@ -3342,6 +3391,41 @@
         </message>
     </context>
     <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Güvenli kutu</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>Güvenli kutu açılamadı</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>Güvenli kutu için masaüstünün Wayland ekranı gerekiyor ancak bulunamadı.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>Güvenli kutunun sistem çağrısı filtresi ayarlanamadı.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>Güvenli kutu ayarlanamadı.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't make the sealed space for it.</source>
+            <translation>Prism OS bunun için yalıtılmış alanı oluşturamadı.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1 hemen kapandı</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>İnternet gibi, güvenli kutunun dışarıda tuttuğu bir şeye ihtiyacı olabilir.</translation>
+        </message>
+    </context>
+    <context>
         <name>SafeBoxPlan</name>
         <message>
             <source>Only files can open in the safe box.</source>
@@ -3497,10 +3581,6 @@
             <translation>Kısayol oluştur</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Kısayol buradan bir dosyayı, klasörü ya da web sayfasını açar.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Konum</translation>
         </message>
@@ -3523,6 +3603,30 @@
         <message>
             <source>Create</source>
             <translation>Oluştur</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Kısayol buradan bir dosyayı, klasörü, uygulamayı ya da web sayfasını açar.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Gözat…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Dosya</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Klasör</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Dosya seçin</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Klasör seçin</translation>
         </message>
     </context>
     <context>

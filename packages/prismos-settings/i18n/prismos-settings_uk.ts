@@ -595,6 +595,18 @@
             <source>Shaking the mouse makes the pointer bigger for a moment</source>
             <translation>Якщо струснути мишу, вказівник ненадовго збільшиться</translation>
         </message>
+        <message>
+            <source>Installed pointers</source>
+            <translation>Інстальовані вказівники</translation>
+        </message>
+        <message>
+            <source>Other pointer sets on this PC</source>
+            <translation>Інші набори вказівників на цьому ПК</translation>
+        </message>
+        <message>
+            <source>Choose a pointer set</source>
+            <translation>Виберіть набір вказівників</translation>
+        </message>
     </context>
     <context>
         <name>AccountsPage</name>
@@ -3119,6 +3131,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>Зображення (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>Світлий режим</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>Темний режим</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>Інші шпалери в темному режимі</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>Очікує, поки шпалери змінюються автоматично</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>Шпалери змінюються, коли тема переходить зі світлої на темну й назад</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Увімк.</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Вимк.</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -3470,57 +3510,6 @@
         <message>
             <source>That is not a date and time Prism OS can set.</source>
             <translation>Prism OS не може встановити таку дату й час.</translation>
-        </message>
-    </context>
-    <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>Використати цей колір</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>Виберіть колір</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Скасувати</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>Відтінок</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>Тон</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>Шістнадцятковий код</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>Червоний</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>Зелений</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>Синій</translation>
         </message>
     </context>
     <context>
@@ -4526,6 +4515,22 @@
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
             <translation>Скористайтеся перемикачем Thunderbolt і USB4 у розділі Bluetooth і пристрої &gt; Thunderbolt.</translation>
         </message>
+        <message>
+            <source>Not used on this Mac</source>
+            <translation>Не використовується на цьому Mac</translation>
+        </message>
+        <message>
+            <source>This Mac's screens are all connected to its other graphics card, so the Intel graphics has nothing to do and Linux leaves it off.</source>
+            <translation>Усі екрани цього Mac підключені до іншої його відеокарти, тож графіці Intel нічого робити і Linux залишає її вимкненою.</translation>
+        </message>
+        <message>
+            <source>Off in safe graphics</source>
+            <translation>Вимкнена в безпечному графічному режимі</translation>
+        </message>
+        <message>
+            <source>Prism OS was started with safe graphics, which leaves graphics drivers off and draws the screen with a basic stand-in. Restart and start Prism OS normally to use this card's driver.</source>
+            <translation>Prism OS запущено в безпечному графічному режимі, у якому графічні драйвери вимкнені, а екран малюється простою заміною. Перезавантажте комп'ютер і запустіть Prism OS як зазвичай, щоб використовувати драйвер цієї карти.</translation>
+        </message>
     </context>
     <context>
         <name>DevicesPage</name>
@@ -4913,6 +4918,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>Ключ не підтверджено.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>Не вдалося попросити мікропрограму довіряти ключу. Спробуйте ще раз після перезавантаження.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>Під час останнього перезапуску синій екран не з'явився, тому драйвер досі вимкнено. Перезапустіть ще раз і стежте за екраном від самого початку.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>Під час останнього перезапуску час синього екрана минув, його закрили або він не отримав правильного коду, тому драйвер досі вимкнено. Він з'явиться знову під час наступного перезапуску.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>Ще один крок після наступного перезавантаження</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Prism OS starts.</source>
+            <translation>Безпечне завантаження ввімкнено, тому цей комп'ютер має довіряти ключу, яким підписано драйвер. Ви схвалюєте його один раз, на синьому екрані перед запуском Prism OS.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>Що робити в синьому меню</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>Коли з'явиться синє меню, %1. Воно чекає 10 секунд, а потім продовжує без вас.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>натисніть будь-яку клавішу</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>Виберіть %1, потім %2, потім %3.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>Введіть свій код %1 і натисніть Enter. Введені символи не відображаються.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Prism OS then starts as usual.</source>
+            <translation>Виберіть %1. Потім Prism OS запуститься як зазвичай.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>Використовуйте клавіші зі стрілками та Enter. Миша там не працює. Спершу сфотографуйте цю сторінку.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>Не натискайте Enter, поки виділено %1, бо це пропускає цей крок. Введіть код без пробілу, малими літерами, з вимкненим Caps Lock.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>Якщо це й далі не вдається, можна обійтися без драйвера або вимкнути безпечне завантаження в параметрах мікропрограми комп'ютера. Тоді драйвер працює без ключа, але комп'ютер більше не перевіряє програми, з яких запускається.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5023,18 +5091,6 @@
         <message>
             <source>Try again</source>
             <translation>Повторити</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Ще один крок після наступного перезавантаження</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Безпечне завантаження ввімкнено, тому ваш Mac має довіряти ключу, яким підписано драйвер камери. Після перезавантаження перед Prism OS з'явиться синій екран. Натисніть будь-яку клавішу, щоб продовжити, потім виберіть Enroll MOK, Continue і Yes, введіть цей код і натисніть Enter, потім виберіть Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Під час введення на екрані нічого не з'являється. Якщо синій екран пропущено, камера залишиться вимкненою, доки ключ не буде зареєстровано. Вилучіть драйвер і завантажте його знову звідси, щоб отримати новий код.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -5323,6 +5379,14 @@
         <message>
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>Проведіть ще кілька разів, щоразу трохи лівіше або правіше від середини, щоб це працювало, як би ви не проводили пальцем.</translation>
+        </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>Цьому сканеру потрібен новий ключ сполучення</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>Під час налаштування пальця у сканер відбитків записується новий ключ сполучення. Якщо ви також користуєтеся Windows Hello на цьому комп'ютері, він може один раз запитати ваш PIN-код.</translation>
         </message>
     </context>
     <context>
@@ -5641,10 +5705,6 @@
             <translation>Вимкнено, поки ви в загальнодоступній мережі</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Вимкнено, доки ви не виберете «Домашній» для цієї мережі</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>ваш маршрутизатор</translation>
         </message>
@@ -5781,28 +5841,12 @@
             <translation>Не підключено</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Вибирайте «Домашній» або «Загальнодоступна» для кожної мережі, коли до неї приєднуєтеся.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Загальнодоступна мережа. Усе нижче вимкнено, доки ви її не залишите.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>Це мережа, якій ви довіряєте? Виберіть «Домашній», щоб пропустити те, що ви вмикаєте нижче, або «Загальнодоступна», щоб не пропускати нічого.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Мережа, якій ви довіряєте. У загальнодоступній мережі все нижче вимкнено, доки ви її не залишите.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Домашній</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Загальнодоступна</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5883,6 +5927,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Переглянути, що було заблоковано</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Вимкнено, доки ви не виберете «Домашня» або «Робоча» для цієї мережі</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Вибирайте «Домашня», «Робоча» або «Загальнодоступна» для кожної мережі під час підключення до неї.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Ніхто ще не вибрав, тому вона вважається загальнодоступною.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Ніхто ще не вибрав. До того часу працює лише виявлення мережі.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Робоча мережа. Перемикачі нижче діють лише для робочих мереж, а домашні мають свої.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Пов'язані пристрої</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Дозволити пов'язаним телефонам і ПК підключатися до цього в робочих мережах.</translation>
         </message>
     </context>
     <context>
@@ -7206,10 +7278,6 @@
             <translation>Повернутися до відкритого драйвера</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Ще один крок після наступного перезавантаження</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Перезавантажте, щоб завершити</translation>
         </message>
@@ -7322,20 +7390,16 @@
             <translation>Драйвери NVIDIA безпосередньо від NVIDIA. Виберіть версію нижче, у списку лише ті, що підтримують цю відеокарту. Оновлення в межах версії надходять разом з оновленнями Prism OS.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Prism OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Prism OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
-            <translation type="unfinished" />
+            <translation>Власну збірку NVIDIA не вдалося встановити на цей ПК, тому замість неї тут ця. Швидше в іграх і 3D, ніж відкритий драйвер. Версія 550 у такому вигляді, як її постачає Debian. У ній більше помилок, ніж у збірці від самої NVIDIA, особливо з VSync: коли VSync вимкнено, в іграх можливі мерехтіння та розриви зображення, а ігри, що працюють через Xwayland, як-от Minecraft Java Edition, можуть вилітати в повноекранному режимі. Якщо ввімкнути VSync у параметрах гри, більшість проблем зникне.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
-            <translation type="unfinished" />
+            <translation>%1 Нижче можна натомість спробувати збірку драйвера NVIDIA від Debian.</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>Prism OS запустилася з відкритим драйвером, щоб екран і далі працював. Виберіть іншу версію вище або поверніться до відкритого драйвера. Що сталося, записано в /var/log/prismos/graphics-driver.log.</translation>
         </message>
     </context>
     <context>
@@ -9276,6 +9340,22 @@
         <message>
             <source>Technical detail</source>
             <translation>Технічні відомості</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Пов'язані пристрої</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 задано як робочу</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>%1 увімкнено для робочих мереж</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>%1 вимкнено для робочих мереж</translation>
         </message>
     </context>
     <context>
@@ -11687,6 +11767,14 @@
             <source>For example 192.168.1.1</source>
             <translation>Наприклад, 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>Використовувати нову приватну адресу під час кожного підключення</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>Для всіх мереж Wi-Fi. Деяким домашнім роутерам при цьому бракує адрес.</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11793,6 +11881,10 @@
         <message>
             <source>VPN, proxy, IP addresses and saved networks</source>
             <translation>VPN, проксі, IP-адреси та збережені мережі</translation>
+        </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Підключено, без інтернету</translation>
         </message>
     </context>
     <context>
@@ -11928,6 +12020,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>Увімкніть його перемикачем, коли захочете ним скористатися.</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>Вибір приватної адреси не змінено</translation>
         </message>
     </context>
     <context>
@@ -15147,6 +15243,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>Документи, що чекають на нього, буде скасовано. Ви можете будь-коли додати принтер знову.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>Зберігає в %1</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>Де зберігаються ваші PDF</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>Відкрити папку</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>Папки ще немає</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>Вона створюється під час першого друку на цьому принтері.</translation>
         </message>
     </context>
     <context>
@@ -18402,6 +18518,241 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>Драйвери інстальовано</translation>
+        </message>
+        <message>
+            <source>Prism OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>Prism OS інсталювала драйвери для обладнання цього ПК. Перезавантажте, щоб почати їх використовувати.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>Перезавантажте, щоб з'явився звук</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Prism OS switched it to another one, which works after a restart.</source>
+            <translation>Звукова мікросхема цього ПК не запустилася зі звичайним драйвером. Prism OS перемкнула її на інший, він запрацює після перезавантаження.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>Перезавантажте, щоб виправити графіку</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Prism OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>Відеокарта не запустилася належним чином, тому зображення на екрані формує процесор, а відео та вебсайти працюватимуть повільно. Prism OS змінила параметр, який не підходить цьому ПК. Перезавантажте, щоб використовувати відеокарту.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>Ваша відеокарта не працює</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Prism OS не вдалося запустити відеокарту цього ПК, тому зображення на екрані формує процесор. Відео, ігри та деякі вебсайти працюватимуть повільніше, ніж мали б.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>Отримати драйвер NVIDIA</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>Ваша відеокарта NVIDIA використовує базовий драйвер. Драйвер NVIDIA швидший і працює з більшою кількістю програм та ігор.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>Перейти на власний драйвер NVIDIA</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>Драйвер NVIDIA від Debian на цьому ПК працює й далі, але власна збірка NVIDIA новіша та має менше помилок в іграх, особливо з VSync. Перейдіть на неї в Параметрах, коли вам буде зручно.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>Для Wi-Fi потрібен драйвер</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>Для Wi-Fi Broadcom на цьому ПК потрібен драйвер Broadcom. Підключіться кабелем або через телефон у режимі модема, а потім налаштуйте його в Параметрах.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Для Xbox Wireless Adapter потрібен драйвер</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>Контролери не зможуть підключитися до Xbox Wireless Adapter, доки не буде інстальовано його драйвер. Налаштуйте його в Параметрах.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>Вашій камері потрібен драйвер</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>Камері FaceTime HD цього Mac потрібні драйвер і програмне забезпечення Apple для неї. Налаштуйте їх у Параметрах.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Налаштування</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>Кошик</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>старі точки відновлення</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>файли оновлень</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>кеші програм</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>залишки від вилучених програм</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>невикористаний простір у режимі Windows</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>великі файли в «Завантаженнях»</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>Місце звільнено автоматично</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Prism OS cleared %1: %2.</source>
+            <translation>Диск був майже заповнений, тому Prism OS очистила %1: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>Відкрити параметри</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>Драйвер NVIDIA вилучено</translation>
+        </message>
+        <message>
+            <source>Prism OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/prismos/graphics-driver.</source>
+            <translation>Prism OS повернула відкритий драйвер, щоб екран і далі працював, і перезавантажила ПК. Спробувати драйвер NVIDIA ще раз або вибрати іншу версію можна в розділі Параметри &gt; Графічний драйвер. Відомості про те, що робив ПК, збережено в /var/log/prismos/graphics-driver.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>Драйвер NVIDIA не запустився</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>Prism OS запустилася з відкритим драйвером, щоб екран і далі працював. Інсталювати драйвер NVIDIA знову можна в розділі Параметри &gt; Графічний драйвер. Відомості про те, що сталося, містяться у файлі /var/log/prismos/graphics-driver.log.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>Перезавантажте ще раз для 32-розрядних програм</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Prism OS has updated it now. Restart once more and they will work.</source>
+            <translation>Steam і 32-розрядні програми було ввімкнуто, але меню запуску так і не оновилося, тому вони не працювали. Тепер Prism OS його оновила. Перезавантажте ще раз, і вони запрацюють.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>Не вдалося ввімкнути 32-розрядні програми</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Prism OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/prismos/32bit.log.</source>
+            <translation>Steam і 32-розрядні програми ввімкнуто, але Prism OS не вдалося оновити меню запуску, тому вони досі не працюють, і перезавантаження цього не змінить. Відомості про помилку містяться у файлі /var/log/prismos/32bit.log.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>Функцію «Економити пам'ять» увімкнуто</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Prism OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>Цей ПК має 4 ГБ пам'яті або менше, тому Prism OS стискає пам'ять, яка певний час не використовувалася. Це можна вимкнути в розділі Параметри &gt; Живлення.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>Функцію «Економити пам'ять» вимкнуто</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>Цей ПК має достатньо пам'яті, щоб програми відкривалися якнайшвидше. Функцію «Економити пам'ять» можна будь-коли ввімкнути в розділі Параметри &gt; Живлення.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Увімкнути</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>Залишити як є</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>Використовувати менше пам'яті?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Prism OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>Функція «Економити пам'ять» стискає пам'ять, яка певний час не використовувалася, тож Prism OS займає її менше. Після простою ПК програми можуть відкриватися трохи повільніше. Це можна будь-коли змінити в розділі Параметри &gt; Живлення.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>Драйвер NVIDIA</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>Драйвер Wi-Fi</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Драйвер Xbox Wireless Adapter</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>Драйвер камери</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>Перезавантажте ПК і, щойно з'явиться синій екран, натисніть клавішу зі стрілкою вниз (він чекає лише 10 секунд). Виберіть Enroll MOK, а не Continue boot, потім Continue, потім Yes. Введіть код %1 малими літерами й натисніть Enter (під час введення нічого не відображається), а тоді виберіть Reboot. Зображення цього екрана є в Параметрах.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>%1 не може запуститися, коли ввімкнено безпечне завантаження</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>Мікропрограма цього ПК не прийняла запит довіряти ключу драйвера, тому синій екран для його підтвердження не з'явиться. Що можна зробити, описано в Параметрах.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>Синій екран не з'явився</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 не працює, оскільки його ключ досі не підтверджено, а цей ПК запустився, не запитавши вас.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>Ключ драйвера не підтверджено</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 не працює, оскільки час синього екрана минув, його закрили або він не отримав правильного коду. Синій екран з'явиться знову під час наступного перезавантаження.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1 потребує ще одного кроку</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>Безпечне завантаження ввімкнено, тому цей ПК має довіряти ключу, яким підписано драйвер.</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchingFilesPage</name>
         <message>
             <source>The index was not rebuilt.</source>
@@ -20168,6 +20519,18 @@
         <message>
             <source>Off. Games run at the processor's usual speed.</source>
             <translation>Вимкнено. Ігри працюють зі звичайною швидкістю процесора.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Режим Windows</translation>
+        </message>
+        <message>
+            <source>Shut down Windows mode when a game starts</source>
+            <translation>Завершувати роботу режиму Windows під час запуску гри</translation>
+        </message>
+        <message>
+            <source>Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.</source>
+            <translation>Лише коли не відкрито жодної програми Windows, щоб гра отримала пам'ять, яку використовувала Windows. Якщо програму Windows відкрито, режим Windows працює далі.</translation>
         </message>
     </context>
     <context>
@@ -22597,7 +22960,7 @@
         </message>
         <message>
             <source>Some updates were kept back</source>
-            <translation type="unfinished" />
+            <translation>Деякі оновлення відкладено</translation>
         </message>
     </context>
     <context>
@@ -22760,11 +23123,11 @@
         </message>
         <message>
             <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Їх встановлення видалило б програми, встановлені на цьому ПК. Оновлення ніколи не видаляє те, що ви встановили, тому вони чекають, доки їх можна буде встановити, нічого не видаляючи.</translation>
         </message>
         <message>
             <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Їх встановлення видалило б %1. Оновлення ніколи не видаляє встановлені вами програми, тому вони чекають, доки їх можна буде встановити, нічого не видаляючи.</translation>
         </message>
     </context>
     <context>
@@ -22945,18 +23308,6 @@
         <message>
             <source>Get driver</source>
             <translation>Отримати драйвер</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Ще один крок після наступного перезавантаження</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Безпечне завантаження ввімкнено, тому ваш ПК має довіряти ключу, яким підписано драйвер Wi-Fi. Після перезавантаження перед Prism OS з'явиться синій екран. Натисніть будь-яку клавішу, щоб продовжити, потім виберіть Enroll MOK, Continue і Yes, введіть цей код і натисніть Enter, потім виберіть Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>Під час введення на екрані нічого не з'являється. Якщо синій екран пропущено, Wi-Fi залишиться вимкненим, доки ключ не буде зареєстровано. Завантажте драйвер знову звідси, щоб отримати новий код.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -24316,6 +24667,22 @@
             <source>%1, activated</source>
             <translation>%1, активовано</translation>
         </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>Рамка навколо програм Windows</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Prism OS</source>
+            <translation>Кольорова межа навколо кожної програми Windows, щоб відрізняти її від такої самої програми у Prism OS</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>Для цього потрібне графічне прискорення, яке цей комп'ютер не використовує</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>Колір рамки</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>
@@ -24419,18 +24786,6 @@
         <message>
             <source>Get driver</source>
             <translation>Отримати драйвер</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Ще один крок після наступного перезавантаження</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Безпечне завантаження ввімкнено, тому ваш ПК має довіряти ключу, яким підписано драйвер адаптера. Після перезавантаження перед Prism OS з'явиться синій екран. Натисніть будь-яку клавішу, щоб продовжити, потім виберіть Enroll MOK, Continue і Yes, введіть цей код і натисніть Enter, потім виберіть Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Під час введення на екрані нічого не з'являється. Якщо синій екран пропущено, адаптер залишиться вимкненим, доки ключ не буде зареєстровано. Вилучіть драйвер і завантажте його знову звідси, щоб отримати новий код.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

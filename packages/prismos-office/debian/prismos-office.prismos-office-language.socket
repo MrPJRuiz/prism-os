@@ -1,0 +1,18 @@
+[Unit]
+Description=Ask for Write, Tables and Slides in the language just chosen
+Documentation=file:///usr/libexec/prismos/office-language
+ConditionKernelCommandLine=!prismos.mode=recovery
+ConditionKernelCommandLine=!prismos.snapshot
+# Not in the live session from the USB stick, where nothing is kept.
+ConditionPathExists=!/run/initramfs/live
+
+[Socket]
+# Anyone signed in may ask. Connecting only starts the check early: nothing
+# is read from the connection.
+ListenStream=/run/prismos-office-language.sock
+SocketMode=0666
+Accept=yes
+MaxConnections=1
+
+[Install]
+WantedBy=sockets.target

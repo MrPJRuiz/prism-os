@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>Er zit geen schijf in dit station. Plaats er een en die wordt hier geopend.</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation>Audio-cd</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1050,10 +1054,6 @@
             <translation>Prism OS kan "%1" niet vinden. Controleer de spelling en probeer het opnieuw.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Dat is geen plek die Prism OS kent. Typ een map of bestand zoals ~/Documents, of een webadres.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>een bestand te maken</translation>
         </message>
@@ -1182,6 +1182,35 @@
         <message>
             <source>extract</source>
             <translation>uitpakken</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Nieuwe snelkoppeling opnieuw uitvoeren</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Nieuwe snelkoppeling ongedaan maken</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Dat is geen plek of programma dat Prism OS kent. Typ een map of bestand zoals ~/Documents, een webadres of de naam van een app.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Snelkoppeling</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Snelkoppeling</translation>
+        </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Nieuw bestand opnieuw uitvoeren</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Nieuw bestand ongedaan maken</translation>
         </message>
     </context>
     <context>
@@ -1890,6 +1919,22 @@
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Dubbelklik om een item te openen (klik één keer om te selecteren)</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Snelkoppeling maken</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Hierheen verplaatsen</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Hierheen kopiëren</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Hier snelkoppelingen maken</translation>
+        </message>
     </context>
     <context>
         <name>FolderLook</name>
@@ -2226,6 +2271,10 @@
         <message>
             <source>No disc</source>
             <translation>Geen schijf</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation>Open de cd om de nummers af te spelen of te kopiëren</translation>
         </message>
     </context>
     <context>
@@ -3354,6 +3403,41 @@
         </message>
     </context>
     <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Veilige box</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>De veilige box kan niet worden geopend</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>De veilige box heeft het Wayland-scherm van het bureaublad nodig, maar dat is er niet.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>Het systeemaanroepfilter van de veilige box kan niet worden ingesteld.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>De veilige box kan niet worden ingesteld.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't make the sealed space for it.</source>
+            <translation>Prism OS kan er geen afgesloten ruimte voor maken.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1 werd meteen gesloten</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>Misschien is er iets nodig dat de veilige box buiten houdt, zoals internet.</translation>
+        </message>
+    </context>
+    <context>
         <name>SafeBoxPlan</name>
         <message>
             <source>Only files can open in the safe box.</source>
@@ -3509,10 +3593,6 @@
             <translation>Een snelkoppeling maken</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Een snelkoppeling opent hier een bestand, een map of een webpagina.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Locatie</translation>
         </message>
@@ -3535,6 +3615,30 @@
         <message>
             <source>Create</source>
             <translation>Maken</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Een snelkoppeling opent hier een bestand, een map, een app of een webpagina.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Bladeren…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Bestand</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Map</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Kies een bestand</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Kies een map</translation>
         </message>
     </context>
     <context>

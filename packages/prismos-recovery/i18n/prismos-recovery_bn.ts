@@ -511,4 +511,31 @@
             <translation>পিছনে</translation>
         </message>
     </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Keep this version</source>
+            <translation>এই সংস্করণটি রাখুন</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>রিস্টার্ট</translation>
+        </message>
+        <message>
+            <source>You're trying a restore point</source>
+            <translation>আপনি একটি রিস্টোর পয়েন্ট পরখ করছেন</translation>
+        </message>
+        <message>
+            <source>This is your PC as it was at an earlier restore point. Nothing has changed yet. Keep this version, or restart to return to your PC as it was.</source>
+            <translation>আগের একটি রিস্টোর পয়েন্টে আপনার পিসি এরকম ছিল। এখনও কিছু বদলায়নি। এই সংস্করণটি রাখুন, অথবা পিসির আগের অবস্থায় ফিরতে রিস্টার্ট করুন।</translation>
+        </message>
+        <message>
+            <source>Prism OS could not go back</source>
+            <translation>Prism OS আগের অবস্থায় ফিরতে পারেনি</translation>
+        </message>
+        <message>
+            <source>Nothing was changed. You can try again, or restart and hold Shift for start-up recovery, which can also go back.</source>
+            <translation>কিছুই বদলানো হয়নি। আপনি আবার চেষ্টা করতে পারেন, অথবা রিস্টার্ট করে Shift চেপে ধরে স্টার্ট-আপ রিকভারি খুলতে পারেন, সেখান থেকেও আগের অবস্থায় ফেরা যায়।</translation>
+        </message>
+    </context>
 </TS>

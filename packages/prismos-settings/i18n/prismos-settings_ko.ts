@@ -595,6 +595,18 @@
             <source>Shaking the mouse makes the pointer bigger for a moment</source>
             <translation>마우스를 흔들면 잠시 포인터가 커집니다</translation>
         </message>
+        <message>
+            <source>Installed pointers</source>
+            <translation>설치된 포인터</translation>
+        </message>
+        <message>
+            <source>Other pointer sets on this PC</source>
+            <translation>이 PC의 다른 포인터 집합</translation>
+        </message>
+        <message>
+            <source>Choose a pointer set</source>
+            <translation>포인터 집합 선택</translation>
+        </message>
     </context>
     <context>
         <name>AccountsPage</name>
@@ -3115,6 +3127,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>사진(*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>밝은 모드</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>어두운 모드</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>어두운 모드에서 다른 배경 화면 사용</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>배경 화면이 자동으로 변경되는 동안에는 대기합니다</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>테마가 밝음과 어두움 사이에서 바뀌면 배경 화면도 바뀝니다</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>켬</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>꺼짐</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -3464,57 +3504,6 @@
         <message>
             <source>That is not a date and time Prism OS can set.</source>
             <translation>Prism OS에서 설정할 수 없는 날짜와 시간입니다.</translation>
-        </message>
-    </context>
-    <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>이 색 사용</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>색 선택</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>취소</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>음영</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>색조</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>16진수 코드</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>빨강</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>초록</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>파랑</translation>
         </message>
     </context>
     <context>
@@ -4520,6 +4509,22 @@
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
             <translation>Bluetooth 및 장치 &gt; Thunderbolt에서 Thunderbolt 및 USB4 스위치를 사용하세요.</translation>
         </message>
+        <message>
+            <source>Not used on this Mac</source>
+            <translation>이 Mac에서는 사용하지 않음</translation>
+        </message>
+        <message>
+            <source>This Mac's screens are all connected to its other graphics card, so the Intel graphics has nothing to do and Linux leaves it off.</source>
+            <translation>이 Mac의 모든 화면이 다른 그래픽 카드에 연결되어 있어 Intel 그래픽은 할 일이 없으므로 Linux가 꺼 둡니다.</translation>
+        </message>
+        <message>
+            <source>Off in safe graphics</source>
+            <translation>안전 그래픽에서 꺼짐</translation>
+        </message>
+        <message>
+            <source>Prism OS was started with safe graphics, which leaves graphics drivers off and draws the screen with a basic stand-in. Restart and start Prism OS normally to use this card's driver.</source>
+            <translation>Prism OS가 안전 그래픽으로 시작되었습니다. 이 모드에서는 그래픽 드라이버가 꺼진 채로 기본 대체 방식으로 화면을 그립니다. 이 카드의 드라이버를 사용하려면 다시 시작한 다음 Prism OS를 평소처럼 시작하세요.</translation>
+        </message>
     </context>
     <context>
         <name>DevicesPage</name>
@@ -4907,6 +4912,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>키가 승인되지 않았습니다.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>펌웨어에 키를 신뢰하도록 요청하지 못했습니다. 다시 시작한 후 다시 시도하세요.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>지난번 다시 시작할 때 파란색 화면이 나타나지 않아 드라이버가 아직 꺼져 있습니다. 한 번 더 다시 시작하고 처음부터 화면을 지켜보세요.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>지난번 다시 시작할 때 파란색 화면의 시간이 초과되었거나, 화면이 닫혔거나, 올바른 코드가 입력되지 않아 드라이버가 아직 꺼져 있습니다. 다음에 다시 시작할 때 또 나타납니다.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>다시 시작할 때 한 단계 더 필요합니다</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Prism OS starts.</source>
+            <translation>보안 부팅이 켜져 있으므로 이 PC가 드라이버에 서명한 키를 신뢰해야 합니다. Prism OS가 시작되기 전에 파란색 화면에서 한 번만 승인하면 됩니다.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>파란 화면에서 할 일</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>파란 화면이 나타나면 %1. 10초 동안 기다린 다음 그냥 넘어갑니다.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>아무 키나 누르세요</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>%1, %2, %3 순서로 선택하세요.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>코드 %1을(를) 입력하고 Enter 키를 누르세요. 입력할 때 아무것도 표시되지 않습니다.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Prism OS then starts as usual.</source>
+            <translation>%1을(를) 선택하세요. 그러면 Prism OS가 평소처럼 시작됩니다.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>화살표 키와 Enter 키를 사용하세요. 이 화면에서는 마우스가 작동하지 않습니다. 먼저 이 페이지를 사진으로 찍어 두세요.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>%1이(가) 강조 표시되어 있을 때 Enter 키를 누르지 마세요. 이 단계를 건너뛰게 됩니다. 코드는 공백 없이 소문자로, Caps Lock을 끄고 입력하세요.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>계속 실패하면 드라이버 없이 사용하거나 PC의 펌웨어 설정에서 보안 부팅을 끌 수 있습니다. 그러면 드라이버가 키 없이 작동하지만, PC가 시작에 사용하는 소프트웨어를 더 이상 확인하지 않습니다.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5017,18 +5085,6 @@
         <message>
             <source>Try again</source>
             <translation>다시 시도</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>다시 시작할 때 한 단계 더 필요합니다</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>보안 부팅이 켜져 있어서 Mac에서 카메라 드라이버에 서명한 키를 신뢰해야 합니다. 다시 시작하면 Prism OS보다 먼저 파란 화면이 나타납니다. 아무 키나 눌러 계속한 다음 Enroll MOK, Continue, Yes를 차례로 선택하고 이 코드를 입력한 후 Enter 키를 누르고 Reboot를 선택하세요.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>입력해도 화면에는 아무것도 표시되지 않습니다. 파란 화면을 놓치면 키를 등록할 때까지 카메라가 꺼진 상태로 유지됩니다. 새 코드를 받으려면 드라이버를 제거한 후 여기에서 다시 받으세요.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -5317,6 +5373,14 @@
         <message>
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>어떻게 밀어도 인식되도록 매번 가운데에서 조금 왼쪽이나 오른쪽으로 몇 번 더 밀어 주세요.</translation>
+        </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>이 판독기에 새 페어링 키가 필요합니다</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>손가락을 설정하면 지문 판독기에 새 페어링 키가 기록됩니다. 이 PC에서 Windows Hello도 사용하는 경우 PIN을 한 번 입력하라는 메시지가 표시될 수 있습니다.</translation>
         </message>
     </context>
     <context>
@@ -5635,10 +5699,6 @@
             <translation>공용 네트워크에서는 꺼짐</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>이 네트워크를 개인으로 선택할 때까지 꺼짐</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>내 라우터</translation>
         </message>
@@ -5775,28 +5835,12 @@
             <translation>연결되지 않음</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>네트워크에 연결할 때마다 개인 또는 공용을 선택하세요.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>공용 네트워크입니다. 이 네트워크를 벗어날 때까지 아래 항목이 모두 꺼져 있습니다.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>신뢰하는 네트워크입니까? 아래에서 켠 항목을 허용하려면 개인을, 모두 차단하려면 공용을 선택하세요.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>신뢰하는 네트워크입니다. 공용 네트워크에서는 이 네트워크를 벗어날 때까지 아래 항목이 모두 꺼져 있습니다.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>개인</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>공용</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5877,6 +5921,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>차단된 항목 보기</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>이 네트워크를 홈 또는 직장으로 선택할 때까지 꺼짐</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>네트워크에 연결할 때 각각 홈, 직장, 공용 중에서 선택하세요.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>아직 선택하지 않아 공용으로 취급됩니다.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>아직 선택하지 않았습니다. 선택할 때까지 네트워크 검색만 작동합니다.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>직장 네트워크입니다. 아래 스위치는 직장 네트워크에만 적용되며 홈에는 별도의 스위치가 있습니다.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>연결된 장치</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>직장 네트워크에서 연결된 휴대폰과 PC가 이 PC에 접근하도록 허용합니다.</translation>
         </message>
     </context>
     <context>
@@ -7198,10 +7270,6 @@
             <translation>오픈 드라이버로 되돌리기</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>다시 시작할 때 한 단계 더 필요합니다</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>다시 시작하여 완료</translation>
         </message>
@@ -7314,20 +7382,16 @@
             <translation>NVIDIA에서 직접 제공하는 드라이버입니다. 아래에서 버전을 선택하세요. 이 카드를 지원하는 버전만 표시됩니다. 같은 버전 안의 업데이트는 Prism OS 업데이트와 함께 제공됩니다.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Prism OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Prism OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
-            <translation type="unfinished" />
+            <translation>NVIDIA 자체 빌드를 이 PC에 설치할 수 없어서 대신 이 드라이버를 제공합니다. 오픈 드라이버보다 게임과 3D에서 더 빠릅니다. Debian에서 제공하는 버전 550입니다. NVIDIA 자체 빌드보다 오류가 많고 특히 VSync에서 두드러집니다. VSync를 끄면 게임에서 깜박임이나 화면 찢어짐이 생길 수 있고, Minecraft Java Edition처럼 Xwayland로 실행되는 게임은 전체 화면에서 충돌할 수 있습니다. 게임 설정에서 VSync를 켜면 대부분 피할 수 있습니다.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
-            <translation type="unfinished" />
+            <translation>%1 대신 사용해 볼 수 있는 NVIDIA 드라이버의 Debian 빌드가 아래에 있습니다.</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>화면이 계속 작동하도록 Prism OS가 오픈 드라이버로 시작되었습니다. 위에서 다른 버전을 선택하거나 오픈 드라이버로 돌아가세요. 자세한 내용은 /var/log/prismos/graphics-driver.log에 있습니다.</translation>
         </message>
     </context>
     <context>
@@ -9055,7 +9119,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>%1을(를) 개인으로 설정했습니다</translation>
+            <translation>%1을(를) 홈으로 설정했습니다</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9260,6 +9324,22 @@
         <message>
             <source>Technical detail</source>
             <translation>기술 세부 정보</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>연결된 장치</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1을(를) 직장으로 설정했습니다</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>직장 네트워크에서 %1을(를) 켰습니다</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>직장 네트워크에서 %1을(를) 껐습니다</translation>
         </message>
     </context>
     <context>
@@ -11671,6 +11751,14 @@
             <source>For example 192.168.1.1</source>
             <translation>예: 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>연결할 때마다 새 개인 주소 사용</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>모든 Wi-Fi 네트워크에 적용됩니다. 이 기능을 켜면 일부 가정용 공유기의 주소가 부족해집니다.</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11777,6 +11865,10 @@
         <message>
             <source>VPN, proxy, IP addresses and saved networks</source>
             <translation>VPN, 프록시, IP 주소 및 저장된 네트워크</translation>
+        </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>연결됨, 인터넷 없음</translation>
         </message>
     </context>
     <context>
@@ -11912,6 +12004,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>사용하려면 스위치로 켜세요.</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>개인 주소 설정이 변경되지 않았습니다</translation>
         </message>
     </context>
     <context>
@@ -15119,6 +15215,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>대기 중인 문서가 취소됩니다. 언제든지 프린터를 다시 추가할 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>%1에 저장</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>PDF가 저장되는 위치</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>폴더 열기</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>폴더가 아직 없습니다</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>이 프린터로 처음 인쇄할 때 만들어집니다.</translation>
         </message>
     </context>
     <context>
@@ -18372,6 +18488,241 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>드라이버가 설치됨</translation>
+        </message>
+        <message>
+            <source>Prism OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>Prism OS에서 이 PC의 하드웨어용 드라이버를 설치했습니다. 사용하려면 다시 시작하세요.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>소리를 사용하려면 다시 시작하세요</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Prism OS switched it to another one, which works after a restart.</source>
+            <translation>이 PC의 사운드 칩이 기본 드라이버로 시작되지 않았습니다. Prism OS에서 다른 드라이버로 전환했으며, 다시 시작하면 작동합니다.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>그래픽 문제를 해결하려면 다시 시작하세요</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Prism OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>그래픽 카드가 제대로 시작되지 않아 프로세서가 화면을 그리고 있으며 비디오와 웹 사이트가 느려집니다. Prism OS에서 이 PC와 맞지 않는 설정을 변경했습니다. 그래픽 카드를 사용하려면 다시 시작하세요.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>그래픽 카드가 작동하지 않습니다</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Prism OS에서 이 PC의 그래픽 카드를 시작할 수 없어 프로세서가 화면을 그리고 있습니다. 비디오, 게임 및 일부 웹 사이트가 평소보다 느려집니다.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>NVIDIA 드라이버 받기</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>NVIDIA 그래픽에서 기본 드라이버를 사용하고 있습니다. NVIDIA 드라이버가 더 빠르고 더 많은 앱과 게임에서 작동합니다.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>NVIDIA 자체 드라이버로 전환</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>이 PC의 Debian용 NVIDIA 드라이버는 계속 작동하지만, NVIDIA에서 직접 제공하는 버전이 더 최신이고 특히 VSync를 사용하는 게임에서 버그가 적습니다. 편한 시간에 설정에서 전환하세요.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>Wi-Fi에 드라이버가 필요합니다</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>이 PC의 Broadcom Wi-Fi에는 Broadcom 드라이버가 필요합니다. 케이블이나 휴대폰 테더링으로 연결한 다음 설정에서 설치하세요.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Xbox Wireless Adapter에 드라이버가 필요합니다</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>드라이버를 설치해야 컨트롤러를 Xbox Wireless Adapter에 연결할 수 있습니다. 설정에서 설치하세요.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>카메라에 드라이버가 필요합니다</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>이 Mac의 FaceTime HD 카메라에는 드라이버와 Apple 소프트웨어가 필요합니다. 설정에서 설치하세요.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>설정</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>휴지통</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>오래된 복원 지점</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>업데이트 파일</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>앱 캐시</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>제거한 앱의 잔여 파일</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>Windows 모드 내부의 사용하지 않는 공간</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>다운로드의 큰 파일</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>공간을 자동으로 확보했습니다</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Prism OS cleared %1: %2.</source>
+            <translation>디스크가 거의 가득 차서 Prism OS에서 %1을(를) 정리했습니다: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>설정 열기</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>NVIDIA 드라이버가 제거되었습니다</translation>
+        </message>
+        <message>
+            <source>Prism OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/prismos/graphics-driver.</source>
+            <translation>Prism OS에서 화면이 계속 작동하도록 오픈 소스 드라이버로 되돌린 다음 다시 시작했습니다. 설정 &gt; 그래픽 드라이버에서 NVIDIA 드라이버를 다시 시도하거나 다른 버전을 선택할 수 있습니다. 당시 PC의 작업 내용은 /var/log/prismos/graphics-driver 폴더에 저장되어 있습니다.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>NVIDIA 드라이버가 시작되지 않았습니다</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>화면이 계속 작동하도록 Prism OS가 오픈 소스 드라이버로 시작되었습니다. 설정 &gt; 그래픽 드라이버에서 NVIDIA 드라이버를 다시 설치할 수 있습니다. 발생한 문제는 /var/log/prismos/graphics-driver.log 파일에 있습니다.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>32비트 앱을 사용하려면 한 번 더 다시 시작하세요</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Prism OS has updated it now. Restart once more and they will work.</source>
+            <translation>Steam 및 32비트 앱을 켰지만 부팅 메뉴가 업데이트되지 않아 꺼진 상태로 남아 있었습니다. 이제 Prism OS에서 업데이트했습니다. 한 번 더 다시 시작하면 작동합니다.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>32비트 앱을 켤 수 없습니다</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Prism OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/prismos/32bit.log.</source>
+            <translation>Steam 및 32비트 앱을 켰지만 Prism OS에서 부팅 메뉴를 업데이트할 수 없어 아직 꺼져 있으며, 다시 시작해도 달라지지 않습니다. 문제의 원인은 /var/log/prismos/32bit.log 파일에 있습니다.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>메모리 절약이 켜져 있습니다</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Prism OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>이 PC의 메모리가 4GB 이하이므로 Prism OS에서 한동안 사용하지 않은 메모리를 압축합니다. 설정 &gt; 전원에서 끌 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>메모리 절약이 꺼져 있습니다</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>이 PC에는 앱을 최대한 빠르게 열 수 있을 만큼 메모리가 충분합니다. 설정 &gt; 전원에서 언제든지 메모리 절약을 켤 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>켜기</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>그대로 유지</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>메모리를 적게 사용하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Prism OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>메모리 절약은 한동안 사용하지 않은 메모리를 압축하여 Prism OS의 메모리 사용량을 줄입니다. PC가 유휴 상태였다면 앱이 조금 느리게 열릴 수 있습니다. 설정 &gt; 전원에서 언제든지 변경할 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>NVIDIA 드라이버</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>Wi-Fi 드라이버</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Xbox Wireless Adapter 드라이버</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>카메라 드라이버</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>다시 시작한 후 파란색 화면이 나타나면 바로 아래쪽 화살표 키를 누르세요(10초 동안만 기다립니다). Continue boot가 아닌 Enroll MOK를 선택한 다음 Continue, Yes를 차례로 선택하세요. 코드 %1을(를) 소문자로 입력하고 Enter 키를 누른 다음(입력하는 동안 아무것도 표시되지 않음) Reboot를 선택하세요. 설정에서 화면 그림을 볼 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>보안 부팅이 켜져 있어 %1를 시작할 수 없습니다</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>이 PC의 펌웨어가 드라이버 키를 신뢰하라는 요청을 수락하지 않아 키를 승인할 파란색 화면이 나타나지 않습니다. 설정에서 해결 방법을 확인하세요.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>파란색 화면이 나타나지 않았습니다</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>키가 아직 승인되지 않았고 이 PC가 승인을 요청하지 않은 채 시작되어 %1가 꺼져 있습니다.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>드라이버 키가 승인되지 않았습니다</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>파란색 화면의 시간이 초과되었거나, 화면이 닫혔거나, 올바른 코드가 입력되지 않아 %1가 꺼져 있습니다. 파란색 화면은 다음에 다시 시작할 때 또 나타납니다.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1에 한 단계가 더 필요합니다</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>보안 부팅이 켜져 있으므로 이 PC가 드라이버에 서명한 키를 신뢰해야 합니다.</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchingFilesPage</name>
         <message>
             <source>The index was not rebuilt.</source>
@@ -20138,6 +20489,18 @@
         <message>
             <source>Off. Games run at the processor's usual speed.</source>
             <translation>꺼짐. 게임은 평소 프로세서 속도로 실행됩니다.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows 모드</translation>
+        </message>
+        <message>
+            <source>Shut down Windows mode when a game starts</source>
+            <translation>게임이 시작되면 Windows 모드 종료</translation>
+        </message>
+        <message>
+            <source>Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.</source>
+            <translation>열려 있는 Windows 앱이 없을 때만 종료하여 Windows가 사용하던 메모리를 게임이 쓸 수 있게 합니다. Windows 앱이 열려 있으면 Windows 모드는 계속 실행됩니다.</translation>
         </message>
     </context>
     <context>
@@ -22565,7 +22928,7 @@
         </message>
         <message>
             <source>Some updates were kept back</source>
-            <translation type="unfinished" />
+            <translation>일부 업데이트가 보류되었습니다</translation>
         </message>
     </context>
     <context>
@@ -22728,11 +23091,11 @@
         </message>
         <message>
             <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>설치하면 이 PC에 설치된 소프트웨어가 제거됩니다. 업데이트는 사용자가 설치한 것을 절대 제거하지 않으므로, 제거하지 않고 설치할 수 있을 때까지 기다립니다.</translation>
         </message>
         <message>
             <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>설치하면 %1이(가) 제거됩니다. 업데이트는 사용자가 설치한 앱을 절대 제거하지 않으므로, 제거하지 않고 설치할 수 있을 때까지 기다립니다.</translation>
         </message>
     </context>
     <context>
@@ -22913,18 +23276,6 @@
         <message>
             <source>Get driver</source>
             <translation>드라이버 받기</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>다시 시작할 때 한 단계 더 필요합니다</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>보안 부팅이 켜져 있어서 PC에서 Wi-Fi 드라이버에 서명한 키를 신뢰해야 합니다. 다시 시작하면 Prism OS보다 먼저 파란 화면이 나타납니다. 아무 키나 눌러 계속한 다음 Enroll MOK, Continue, Yes를 차례로 선택하고 이 코드를 입력한 후 Enter 키를 누르고 Reboot를 선택하세요.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>입력해도 화면에는 아무것도 표시되지 않습니다. 파란 화면을 놓치면 키를 등록할 때까지 Wi-Fi가 꺼진 상태로 유지됩니다. 새 코드를 받으려면 여기에서 드라이버를 다시 받으세요.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -24280,6 +24631,22 @@
             <source>%1, activated</source>
             <translation>%1, 정품 인증됨</translation>
         </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>Windows 앱 테두리</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Prism OS</source>
+            <translation>모든 Windows 앱에 색 테두리를 표시하여 Prism OS의 같은 앱과 구별할 수 있게 합니다</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>그래픽 가속이 필요한데 이 PC에서는 사용하고 있지 않습니다</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>테두리 색</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>
@@ -24383,18 +24750,6 @@
         <message>
             <source>Get driver</source>
             <translation>드라이버 받기</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>다시 시작할 때 한 단계 더 필요합니다</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>보안 부팅이 켜져 있어서 PC에서 어댑터 드라이버에 서명한 키를 신뢰해야 합니다. 다시 시작하면 Prism OS보다 먼저 파란 화면이 나타납니다. 아무 키나 눌러 계속한 다음 Enroll MOK, Continue, Yes를 차례로 선택하고 이 코드를 입력한 후 Enter 키를 누르고 Reboot를 선택하세요.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>입력해도 화면에는 아무것도 표시되지 않습니다. 파란 화면을 놓치면 키를 등록할 때까지 어댑터가 꺼진 상태로 유지됩니다. 새 코드를 받으려면 드라이버를 제거하고 여기에서 다시 받으세요.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

@@ -2452,6 +2452,10 @@
             <source>This week's camera and microphone use in History</source>
             <translation>Het gebruik van camera en microfoon deze week in Geschiedenis</translation>
         </message>
+        <message>
+            <source>In use now</source>
+            <translation>Nu in gebruik</translation>
+        </message>
     </context>
     <context>
         <name>PasswordPill</name>
@@ -2544,6 +2548,77 @@
         <message>
             <source>Now</source>
             <translation>Nu</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Turn back on</source>
+            <translation>Weer inschakelen</translation>
+        </message>
+        <message>
+            <source>The network is off</source>
+            <translation>Het netwerk is uitgeschakeld</translation>
+        </message>
+        <message>
+            <source>The panic key cut it. Turn it back on when you are ready.</source>
+            <translation>De paniektoets heeft het verbroken. Schakel het weer in wanneer je er klaar voor bent.</translation>
+        </message>
+        <message>
+            <source>A USB device</source>
+            <translation>Een USB-apparaat</translation>
+        </message>
+        <message>
+            <source>%1 says it's a keyboard. Allow it only if you plugged in a keyboard.</source>
+            <translation>%1 geeft aan een toetsenbord te zijn. Sta dit alleen toe als je een toetsenbord hebt aangesloten.</translation>
+        </message>
+        <message>
+            <source>%1 says it's a network adapter. Allow it only if you recognise it.</source>
+            <translation>%1 geeft aan een netwerkadapter te zijn. Sta dit alleen toe als je het apparaat herkent.</translation>
+        </message>
+        <message>
+            <source>%1 was plugged in. Allow it only if you recognise it.</source>
+            <translation>%1 is aangesloten. Sta dit alleen toe als je het apparaat herkent.</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Bekijken</translation>
+        </message>
+        <message>
+            <source>Allow once</source>
+            <translation>Eenmalig toestaan</translation>
+        </message>
+        <message>
+            <source>Keep blocked</source>
+            <translation>Geblokkeerd houden</translation>
+        </message>
+        <message>
+            <source>Prism OS blocked a USB device</source>
+            <translation>Prism OS heeft een USB-apparaat geblokkeerd</translation>
+        </message>
+        <message>
+            <source>You can also allow it from the shield on the taskbar.</source>
+            <translation>Je kunt het ook toestaan via het schild op de taakbalk.</translation>
+        </message>
+        <message>
+            <source>A security update has been ready for over a day. Installing it keeps your computer protected.</source>
+            <translation>Er staat al meer dan een dag een beveiligingsupdate klaar. Installeer deze om je computer beveiligd te houden.</translation>
+        </message>
+        <message>
+            <source>%1 security updates have been ready for over a day. Installing them keeps your computer protected.</source>
+            <translation>%1 beveiligingsupdates staan al meer dan een dag klaar. Installeer ze om je computer beveiligd te houden.</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>Later</translation>
+        </message>
+        <message>
+            <source>Install now</source>
+            <translation>Nu installeren</translation>
+        </message>
+        <message>
+            <source>Security updates are waiting</source>
+            <translation>Beveiligingsupdates wachten</translation>
         </message>
     </context>
     <context>
@@ -3594,6 +3669,10 @@
         <message>
             <source>Instant hotspot, no password needed</source>
             <translation>Directe hotspot, geen wachtwoord nodig</translation>
+        </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Verbonden, geen internet</translation>
         </message>
     </context>
     <context>

@@ -2451,6 +2451,10 @@
             <source>This week's camera and microphone use in History</source>
             <translation>Penggunaan kamera dan mikrofon minggu ini dalam Sejarah</translation>
         </message>
+        <message>
+            <source>In use now</source>
+            <translation>Sedang digunakan</translation>
+        </message>
     </context>
     <context>
         <name>PasswordPill</name>
@@ -2543,6 +2547,77 @@
         <message>
             <source>Now</source>
             <translation>Sekarang</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Turn back on</source>
+            <translation>Hidupkan semula</translation>
+        </message>
+        <message>
+            <source>The network is off</source>
+            <translation>Rangkaian dimatikan</translation>
+        </message>
+        <message>
+            <source>The panic key cut it. Turn it back on when you are ready.</source>
+            <translation>Kekunci panik telah memutuskannya. Hidupkan semula apabila anda bersedia.</translation>
+        </message>
+        <message>
+            <source>A USB device</source>
+            <translation>Peranti USB</translation>
+        </message>
+        <message>
+            <source>%1 says it's a keyboard. Allow it only if you plugged in a keyboard.</source>
+            <translation>%1 mengatakan ia papan kekunci. Benarkan hanya jika anda memasang papan kekunci.</translation>
+        </message>
+        <message>
+            <source>%1 says it's a network adapter. Allow it only if you recognise it.</source>
+            <translation>%1 mengatakan ia penyesuai rangkaian. Benarkan hanya jika anda mengenalinya.</translation>
+        </message>
+        <message>
+            <source>%1 was plugged in. Allow it only if you recognise it.</source>
+            <translation>%1 telah dipasang. Benarkan hanya jika anda mengenalinya.</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Semak</translation>
+        </message>
+        <message>
+            <source>Allow once</source>
+            <translation>Benarkan sekali</translation>
+        </message>
+        <message>
+            <source>Keep blocked</source>
+            <translation>Kekalkan disekat</translation>
+        </message>
+        <message>
+            <source>Prism OS blocked a USB device</source>
+            <translation>Prism OS menyekat peranti USB</translation>
+        </message>
+        <message>
+            <source>You can also allow it from the shield on the taskbar.</source>
+            <translation>Anda juga boleh membenarkannya daripada ikon perisai pada bar tugas.</translation>
+        </message>
+        <message>
+            <source>A security update has been ready for over a day. Installing it keeps your computer protected.</source>
+            <translation>Satu kemas kini keselamatan telah sedia lebih daripada sehari. Memasangnya memastikan komputer anda terlindung.</translation>
+        </message>
+        <message>
+            <source>%1 security updates have been ready for over a day. Installing them keeps your computer protected.</source>
+            <translation>%1 kemas kini keselamatan telah sedia lebih daripada sehari. Memasangnya memastikan komputer anda terlindung.</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>Nanti</translation>
+        </message>
+        <message>
+            <source>Install now</source>
+            <translation>Pasang sekarang</translation>
+        </message>
+        <message>
+            <source>Security updates are waiting</source>
+            <translation>Kemas kini keselamatan menunggu</translation>
         </message>
     </context>
     <context>
@@ -3592,6 +3667,10 @@
         <message>
             <source>Instant hotspot, no password needed</source>
             <translation>Titik panas segera, tiada kata laluan diperlukan</translation>
+        </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Disambungkan, tiada internet</translation>
         </message>
     </context>
     <context>

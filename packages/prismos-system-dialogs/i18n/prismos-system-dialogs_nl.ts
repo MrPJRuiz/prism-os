@@ -626,6 +626,25 @@
         </message>
     </context>
     <context>
+        <name>NetworkCard</name>
+        <message>
+            <source>You're connected to %1. Your answer decides what the other devices on it can see and reach.</source>
+            <translation>Je bent verbonden met %1. Je antwoord bepaalt wat de andere apparaten erop kunnen zien en bereiken.</translation>
+        </message>
+        <message>
+            <source>Waiting for your password</source>
+            <translation>Wachten op je wachtwoord</translation>
+        </message>
+        <message>
+            <source>If you don't choose, it's treated as public. You can change this later in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Als je niets kiest, wordt het als openbaar behandeld. Je kunt dit later wijzigen in Instellingen &gt; Privacy en beveiliging &gt; Firewall.</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>Niet nu</translation>
+        </message>
+    </context>
+    <context>
         <name>NotRespondingCard</name>
         <message>
             <source>%1 isn't responding</source>
@@ -751,6 +770,241 @@
         </message>
     </context>
     <context>
+        <name>PolicyMessage</name>
+        <message>
+            <source>Backup needs to read Windows mode's disk to back it up.</source>
+            <translation>Back-up moet de schijf van Windows-modus lezen om er een back-up van te maken.</translation>
+        </message>
+        <message>
+            <source>Backup needs permission to make its folder on this drive.</source>
+            <translation>Back-up heeft toestemming nodig om een eigen map te maken op dit station.</translation>
+        </message>
+        <message>
+            <source>Turn off the camera or microphone for every app?</source>
+            <translation>De camera of microfoon voor alle apps uitschakelen?</translation>
+        </message>
+        <message>
+            <source>Stop the app using the camera?</source>
+            <translation>Voorkomen dat de app de camera gebruikt?</translation>
+        </message>
+        <message>
+            <source>Turn this back on for every app?</source>
+            <translation>Dit weer inschakelen voor alle apps?</translation>
+        </message>
+        <message>
+            <source>Allow the USB device Prism OS blocked? It will work until you unplug it.</source>
+            <translation>Het USB-apparaat toestaan dat Prism OS heeft geblokkeerd? Het werkt totdat je het loskoppelt.</translation>
+        </message>
+        <message>
+            <source>Cooler wants to change this PC's cooler</source>
+            <translation>Cooler wil de koeler van deze pc wijzigen</translation>
+        </message>
+        <message>
+            <source>Prism OS needs an administrator password to change how this computer checks for updates.</source>
+            <translation>Prism OS heeft een beheerderswachtwoord nodig om te wijzigen hoe deze computer naar updates zoekt.</translation>
+        </message>
+        <message>
+            <source>Connect this network drive as a folder?</source>
+            <translation>Dit netwerkstation als map verbinden?</translation>
+        </message>
+        <message>
+            <source>Your phone will be able to approve administrator actions with your fingerprint.</source>
+            <translation>Je telefoon kan beheerdersacties goedkeuren met je vingerafdruk.</translation>
+        </message>
+        <message>
+            <source>Your phone will no longer approve administrator actions.</source>
+            <translation>Je telefoon keurt geen beheerdersacties meer goed.</translation>
+        </message>
+        <message>
+            <source>Protect this PC wants to change how the disk opens</source>
+            <translation>Deze pc beveiligen wil wijzigen hoe de schijf wordt geopend</translation>
+        </message>
+        <message>
+            <source>Lock this PC down</source>
+            <translation>Lockdown van deze pc starten</translation>
+        </message>
+        <message>
+            <source>Let Prism OS open this Windows drive at every start-up, so Steam can play the games on it?</source>
+            <translation>Prism OS dit Windows-station bij elke start laten openen, zodat Steam de games erop kan spelen?</translation>
+        </message>
+        <message>
+            <source>Change the restore points or how Prism OS starts?</source>
+            <translation>De herstelpunten wijzigen of hoe Prism OS opstart?</translation>
+        </message>
+        <message>
+            <source>Save a version of your files before putting one back?</source>
+            <translation>Een versie van je bestanden opslaan voordat je er een terugzet?</translation>
+        </message>
+        <message>
+            <source>Change how Rewind keeps earlier versions of files on this PC?</source>
+            <translation>Wijzigen hoe Terugspoelen eerdere versies van bestanden op deze pc bewaart?</translation>
+        </message>
+        <message>
+            <source>Report a problem needs an administrator password to add the system log to your report.</source>
+            <translation>Probleem melden heeft een beheerderswachtwoord nodig om het systeemlogboek aan je melding toe te voegen.</translation>
+        </message>
+        <message>
+            <source>Change how Prism OS installs updates?</source>
+            <translation>Wijzigen hoe Prism OS updates installeert?</translation>
+        </message>
+        <message>
+            <source>Change when Prism OS updates?</source>
+            <translation>Wijzigen wanneer Prism OS wordt bijgewerkt?</translation>
+        </message>
+        <message>
+            <source>Change where Prism OS sets the clock from?</source>
+            <translation>Wijzigen waarmee Prism OS de klok gelijkzet?</translation>
+        </message>
+        <message>
+            <source>Change how strongly Prism OS protects this computer?</source>
+            <translation>Wijzigen hoe sterk Prism OS deze computer beveiligt?</translation>
+        </message>
+        <message>
+            <source>Change what other computers can reach on this PC?</source>
+            <translation>Wijzigen wat andere computers op deze pc kunnen bereiken?</translation>
+        </message>
+        <message>
+            <source>Turn the firewall off? Other computers will be able to reach any app on this PC that waits for connections.</source>
+            <translation>De firewall uitschakelen? Andere computers kunnen dan elke app op deze pc bereiken die op verbindingen wacht.</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses hyper-threading?</source>
+            <translation>Wijzigen of deze computer hyperthreading gebruikt?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses Thunderbolt and USB4 devices?</source>
+            <translation>Wijzigen of deze computer Thunderbolt- en USB4-apparaten gebruikt?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer runs 32-bit apps such as Steam?</source>
+            <translation>Wijzigen of deze computer 32-bits apps zoals Steam uitvoert?</translation>
+        </message>
+        <message>
+            <source>Install or remove gamescope for Steam games?</source>
+            <translation>gamescope voor Steam-games installeren of verwijderen?</translation>
+        </message>
+        <message>
+            <source>Install or remove the performance overlay for Steam games?</source>
+            <translation>De prestatie-overlay voor Steam-games installeren of verwijderen?</translation>
+        </message>
+        <message>
+            <source>Change which driver your NVIDIA graphics card uses?</source>
+            <translation>Wijzigen welk stuurprogramma je NVIDIA-kaart gebruikt?</translation>
+        </message>
+        <message>
+            <source>Sign the drivers built on this PC so the firmware can trust them?</source>
+            <translation>De stuurprogramma's ondertekenen die op deze pc zijn gebouwd, zodat de firmware ze kan vertrouwen?</translation>
+        </message>
+        <message>
+            <source>Turn on Steam and 32-bit apps or anti-cheat support for games?</source>
+            <translation>Steam en 32-bits apps of anti-cheat-ondersteuning voor games inschakelen?</translation>
+        </message>
+        <message>
+            <source>Install Steam from Valve and turn on the 32-bit apps it needs?</source>
+            <translation>Steam van Valve installeren en de benodigde 32-bits apps inschakelen?</translation>
+        </message>
+        <message>
+            <source>Download and install Broadcom's driver for your Wi-Fi?</source>
+            <translation>Het stuurprogramma van Broadcom voor je wifi downloaden en installeren?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for your Xbox Wireless Adapter?</source>
+            <translation>Het stuurprogramma voor je Xbox Wireless Adapter downloaden en installeren?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for this Mac's FaceTime HD camera?</source>
+            <translation>Het stuurprogramma voor de FaceTime HD-camera van deze Mac downloaden en installeren?</translation>
+        </message>
+        <message>
+            <source>Download and install the typing method for this keyboard?</source>
+            <translation>De invoermethode voor dit toetsenbord downloaden en installeren?</translation>
+        </message>
+        <message>
+            <source>Download and install this printer's driver?</source>
+            <translation>Het stuurprogramma van deze printer downloaden en installeren?</translation>
+        </message>
+        <message>
+            <source>Change where a fingerprint can be used instead of the password?</source>
+            <translation>Wijzigen waar een vingerafdruk kan worden gebruikt in plaats van het wachtwoord?</translation>
+        </message>
+        <message>
+            <source>Let Prism OS write a new pairing key into the fingerprint reader?</source>
+            <translation>Prism OS een nieuwe koppelingssleutel naar de vingerafdruklezer laten schrijven?</translation>
+        </message>
+        <message>
+            <source>Add or remove a security key for signing in?</source>
+            <translation>Een beveiligingssleutel voor aanmelden toevoegen of verwijderen?</translation>
+        </message>
+        <message>
+            <source>Change Prism OS's advanced protection?</source>
+            <translation>De geavanceerde beveiliging van Prism OS wijzigen?</translation>
+        </message>
+        <message>
+            <source>Change whether Prism OS blocks the internet when a VPN drops?</source>
+            <translation>Wijzigen of Prism OS internet blokkeert wanneer een VPN wegvalt?</translation>
+        </message>
+        <message>
+            <source>Change whether Wi-Fi uses a new private address every time it connects?</source>
+            <translation>Wijzigen of wifi bij elke verbinding een nieuw privéadres gebruikt?</translation>
+        </message>
+        <message>
+            <source>Measure what Prism OS can clear to free up space?</source>
+            <translation>Meten wat Prism OS kan opruimen om ruimte vrij te maken?</translation>
+        </message>
+        <message>
+            <source>Free up space by removing what Prism OS no longer needs?</source>
+            <translation>Ruimte vrijmaken door te verwijderen wat Prism OS niet meer nodig heeft?</translation>
+        </message>
+        <message>
+            <source>Let Prism OS free up space by itself when the disk is nearly full?</source>
+            <translation>Prism OS zelf ruimte laten vrijmaken wanneer de schijf bijna vol is?</translation>
+        </message>
+        <message>
+            <source>Free up space now that the disk is nearly full?</source>
+            <translation>Ruimte vrijmaken nu de schijf bijna vol is?</translation>
+        </message>
+        <message>
+            <source>Change the languages Brave checks spelling in?</source>
+            <translation>De talen wijzigen waarin Brave de spelling controleert?</translation>
+        </message>
+        <message>
+            <source>Change who can use this computer?</source>
+            <translation>Wijzigen wie deze computer kan gebruiken?</translation>
+        </message>
+        <message>
+            <source>Set up a new language on this computer?</source>
+            <translation>Een nieuwe taal instellen op deze computer?</translation>
+        </message>
+        <message>
+            <source>Setup wants to create the first account on this computer.</source>
+            <translation>Setup wil het eerste account op deze computer maken.</translation>
+        </message>
+        <message>
+            <source>Setup wants to finish and sign in to the new account.</source>
+            <translation>Setup wil voltooien en aanmelden bij het nieuwe account.</translation>
+        </message>
+        <message>
+            <source>Look for other systems on this PC?</source>
+            <translation>Naar andere systemen op deze pc zoeken?</translation>
+        </message>
+        <message>
+            <source>Change what this PC starts?</source>
+            <translation>Wijzigen wat deze pc start?</translation>
+        </message>
+        <message>
+            <source>Opening Windows apps from here needs the administrator password.</source>
+            <translation>Voor het openen van Windows-apps vanaf hier is het beheerderswachtwoord nodig.</translation>
+        </message>
+        <message>
+            <source>Let Windows use this USB device? It goes to Windows whenever Windows mode is running.</source>
+            <translation>Windows dit USB-apparaat laten gebruiken? Het gaat naar Windows zodra Windows-modus actief is.</translation>
+        </message>
+        <message>
+            <source>Remove Windows mode? Windows and the programs in it are deleted.</source>
+            <translation>Windows-modus verwijderen? Windows en de programma's erin worden verwijderd.</translation>
+        </message>
+    </context>
+    <context>
         <name>Prompts</name>
         <message>
             <source>Tonight at %1</source>
@@ -859,6 +1113,10 @@
         <message>
             <source>Not now</source>
             <translation>Niet nu</translation>
+        </message>
+        <message>
+            <source>Your choice couldn't be saved. Try again in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Je keuze kon niet worden opgeslagen. Probeer het opnieuw in Instellingen &gt; Privacy en beveiliging &gt; Firewall.</translation>
         </message>
     </context>
     <context>

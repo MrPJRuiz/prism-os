@@ -20,10 +20,13 @@ override_dh_installsystemd:
 	dh_installsystemd --no-enable --no-start prismos-radios-idle.service
 	dh_installsystemd --no-start prismos-graphics-driver-trial.service
 	dh_installsystemd --no-start prismos-graphics-driver-fallback.service
+	dh_installsystemd --no-start prismos-driver-key.service
 	dh_installsystemd --no-start prismos-32bit-repair.service
 	dh_installsystemd --no-start prismos-nvidia-kernel-check.service
 	dh_installsystemd --no-start prismos-driver-check.service
 	dh_installsystemd prismos-driver-check.timer
+	dh_installsystemd prismos-language.path
+	dh_installsystemd prismos-language-packs.timer
 	dh_installsystemd --no-start prismos-auto-update.service prismos-active-hours.service prismos-update-restart.service
 	dh_installsystemd prismos-auto-update.timer prismos-active-hours.timer prismos-update-restart.timer
 	dh_installsystemd prismos-protection.service prismos-network.service prismos-usb-lock.service \

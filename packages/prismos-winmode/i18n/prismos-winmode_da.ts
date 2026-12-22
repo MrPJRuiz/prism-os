@@ -759,6 +759,153 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>The Windows app</source>
+            <translation>Windows-appen</translation>
+        </message>
+        <message>
+            <source>Windows mode is still being set up. Windows apps open once it's finished.</source>
+            <translation>Windows-tilstand er stadig ved at blive konfigureret. Windows-apps kan åbnes, når det er færdigt.</translation>
+        </message>
+        <message>
+            <source>Windows mode is busy. Try again in a moment.</source>
+            <translation>Windows-tilstand er optaget. Prøv igen om lidt.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't set up on this PC. Set it up again from Settings.</source>
+            <translation>Windows-tilstand er ikke konfigureret på denne pc. Konfigurer den igen i Indstillinger.</translation>
+        </message>
+        <message>
+            <source>Windows mode on this PC is set up for another account.</source>
+            <translation>Windows-tilstand på denne pc er konfigureret til en anden konto.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC is short of free memory. Close some apps, then try again.</source>
+            <translation>Windows kunne ikke starte, fordi denne pc mangler ledig hukommelse. Luk nogle apps, og prøv igen.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC's disk is full. Free up some space, then try again.</source>
+            <translation>Windows kunne ikke starte, fordi disken i denne pc er fuld. Frigør noget plads, og prøv igen.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because virtualisation isn't available. Check it's switched on in the PC's firmware settings.</source>
+            <translation>Windows kunne ikke starte, fordi virtualisering ikke er tilgængelig. Kontrollér, at det er slået til i pc'ens firmwareindstillinger.</translation>
+        </message>
+        <message>
+            <source>The part of Prism OS that runs Windows isn't answering. Restart the PC, then try again.</source>
+            <translation>Den del af Prism OS, der kører Windows, svarer ikke. Genstart pc'en, og prøv igen.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because Prism OS is using its drive. Close anything open from it, then try again.</source>
+            <translation>Windows kunne ikke starte, fordi Prism OS bruger dets drev. Luk alt, der er åbnet fra drevet, og prøv igen.</translation>
+        </message>
+        <message>
+            <source>Windows started but stopped responding. Try again, or restart the PC.</source>
+            <translation>Windows startede, men holdt op med at svare. Prøv igen, eller genstart pc'en.</translation>
+        </message>
+        <message>
+            <source>Windows started but isn't letting Prism OS connect yet. Try again in a minute.</source>
+            <translation>Windows er startet, men lader ikke Prism OS oprette forbindelse endnu. Prøv igen om et minut.</translation>
+        </message>
+        <message>
+            <source>Windows took too long to start. Try again, or restart the PC.</source>
+            <translation>Windows var for længe om at starte. Prøv igen, eller genstart pc'en.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start. Try again, or restart the PC.</source>
+            <translation>Windows kunne ikke starte. Prøv igen, eller genstart pc'en.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't answering. Restart the PC, then try again.</source>
+            <translation>Windows-tilstand svarer ikke. Genstart pc'en, og prøv igen.</translation>
+        </message>
+        <message>
+            <source>Windows mode couldn't sign in to Windows. Restart the PC, then try again.</source>
+            <translation>Windows-tilstand kunne ikke logge på Windows. Genstart pc'en, og prøv igen.</translation>
+        </message>
+        <message>
+            <source>Windows didn't accept Windows mode's sign-in. Try again, and Windows mode signs in afresh.</source>
+            <translation>Windows accepterede ikke login fra Windows-tilstand. Prøv igen, så logger Windows-tilstand på forfra.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't connect to Windows. Try again, or restart the PC.</source>
+            <translation>Prism OS kunne ikke oprette forbindelse til Windows. Prøv igen, eller genstart pc'en.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't open the window for %1. Try again, or restart the PC.</source>
+            <translation>Prism OS kunne ikke åbne vinduet til %1. Prøv igen, eller genstart pc'en.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start %1. Try again.</source>
+            <translation>Windows kunne ikke starte %1. Prøv igen.</translation>
+        </message>
+        <message>
+            <source>Windows signed in but wasn't ready to open %1 in time. Try again.</source>
+            <translation>Windows loggede på, men var ikke klar til at åbne %1 i tide. Prøv igen.</translation>
+        </message>
+        <message>
+            <source>The connection to Windows ended while %1 was opening. Try again.</source>
+            <translation>Forbindelsen til Windows blev afbrudt, mens %1 blev åbnet. Prøv igen.</translation>
+        </message>
+        <message>
+            <source>%1 started, but Windows kept its window hidden.</source>
+            <translation>%1 startede, men Windows holdt vinduet skjult.</translation>
+        </message>
+        <message>
+            <source>%1 didn't show a window.</source>
+            <translation>%1 viste ikke noget vindue.</translation>
+        </message>
+        <message>
+            <source>%1 closed before it opened. It may have run into a problem.</source>
+            <translation>%1 lukkede, før vinduet blev åbnet. Der kan være opstået et problem.</translation>
+        </message>
+        <message>
+            <source>Opening %1 was cancelled.</source>
+            <translation>Åbningen af %1 blev annulleret.</translation>
+        </message>
+        <message>
+            <source>%1 is already running in Windows, in the background, and didn't open a window this time.</source>
+            <translation>%1 kører allerede i baggrunden i Windows og åbnede ikke et vindue denne gang.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open, and Windows mode never heard why.</source>
+            <translation>%1 åbnede ikke, og Windows-tilstand fik aldrig at vide hvorfor.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open. Try again, or restart the PC.</source>
+            <translation>%1 åbnede ikke. Prøv igen, eller genstart pc'en.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows-tilstand</translation>
+        </message>
+        <message>
+            <source>%1 didn't open</source>
+            <translation>%1 åbnede ikke</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>Detaljer</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Copy %1 into Documents and open the copy?</source>
+            <translation>Windows-apps kan kun åbne filer i dine delte mapper. Vil du kopiere %1 til Dokumenter og åbne kopien?</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Move it to Documents, then try again.</source>
+            <translation>Windows-apps kan kun åbne filer i dine delte mapper. Flyt filen til Dokumenter, og prøv igen.</translation>
+        </message>
+        <message>
+            <source>The file couldn't be copied to Documents. Check there's space on this PC.</source>
+            <translation>Filen kunne ikke kopieres til Dokumenter. Kontrollér, at der er plads på denne pc.</translation>
+        </message>
+        <message>
+            <source>Restart this PC to finish.</source>
+            <translation>Genstart denne pc for at afslutte.</translation>
+        </message>
+    </context>
+    <context>
         <name>SetupApp</name>
         <message>
             <source>Up to %1 GB</source>
@@ -1566,6 +1713,26 @@
         <message>
             <source>Windows stopped partway through getting ready. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
             <translation>Windows stoppede halvvejs, mens det gjorde klar. Prøv igen, og hvis det sker igen, så send det med Rapportér et problem, så vi kan rette det.</translation>
+        </message>
+        <message>
+            <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
+            <translation>Windows stoppede halvvejs under installationen. Prøv igen, og hvis det sker igen, så send det med Rapportér et problem, så vi kan rette det.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Windows Setup blev indlæst, men stoppede, før noget blev installeret. Send det med Rapportér et problem, som tilføjer et billede af, hvor Windows stoppede.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Windows Setup blev indlæst fra din fil, men stoppede, før noget blev installeret. Start forfra, og lad Windows-tilstand hente Windows 11 fra Microsoft i stedet.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>Denne pc's processor kan ikke køre de nuværende versioner af Windows 11, så Windows-tilstand kommer ikke til at virke på den.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>Denne fil er en ændret kopi af Windows 11 med sine egne installationssvar, som forhindrer Windows-tilstand i at konfigurere den. Brug originalen fra Microsoft.</translation>
         </message>
     </context>
 </TS>

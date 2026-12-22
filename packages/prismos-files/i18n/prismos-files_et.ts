@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>Selles draivis pole plaati. Pange plaat sisse ja see avaneb siin.</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation>Heli-CD</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1050,10 +1054,6 @@
             <translation>Prism OS ei leia „%1“. Kontrolli õigekirja ja proovi uuesti.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>See ei ole koht, mida Prism OS tunneb. Sisesta kaust või fail, näiteks ~/Documents, või veebiaadress.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>faili luua</translation>
         </message>
@@ -1182,6 +1182,35 @@
         <message>
             <source>extract</source>
             <translation>lahti pakkida</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Tee uus otsetee uuesti</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Võta uus otsetee tagasi</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>See ei ole koht ega programm, mida Prism OS tunneb. Sisesta kaust või fail, näiteks ~/Documents, veebiaadress või rakenduse nimi.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Otsetee</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Otsetee</translation>
+        </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Tee uus fail uuesti</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Võta uus fail tagasi</translation>
         </message>
     </context>
     <context>
@@ -1890,6 +1919,22 @@
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Üksuse avamiseks topeltklõpsa (valimiseks klõpsa üks kord)</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Loo otsetee</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Teisalda siia</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopeeri siia</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Loo siia otseteed</translation>
+        </message>
     </context>
     <context>
         <name>FolderLook</name>
@@ -2226,6 +2271,10 @@
         <message>
             <source>No disc</source>
             <translation>Plaati pole</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation>Ava see, et lugusid esitada või kopeerida</translation>
         </message>
     </context>
     <context>
@@ -3354,6 +3403,41 @@
         </message>
     </context>
     <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Turvakast</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>Turvakasti ei saanud avada</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>Turvakast vajab töölaua Waylandi kuva, kuid seda pole.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>Turvakasti süsteemikutsete filtrit ei saanud seadistada.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>Turvakasti ei saanud seadistada.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't make the sealed space for it.</source>
+            <translation>Prism OS ei saanud rakenduse jaoks eraldatud ruumi luua.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1 sulgus kohe</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>See võib vajada midagi, mida turvakast sisse ei lase, näiteks internetti.</translation>
+        </message>
+    </context>
+    <context>
         <name>SafeBoxPlan</name>
         <message>
             <source>Only files can open in the safe box.</source>
@@ -3509,10 +3593,6 @@
             <translation>Loo otsetee</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Otsetee avab siit faili, kausta või veebilehe.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Asukoht</translation>
         </message>
@@ -3535,6 +3615,30 @@
         <message>
             <source>Create</source>
             <translation>Loo</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Otsetee avab siit faili, kausta, rakenduse või veebilehe.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Sirvi…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Fail</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Kaust</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Vali fail</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Vali kaust</translation>
         </message>
     </context>
     <context>

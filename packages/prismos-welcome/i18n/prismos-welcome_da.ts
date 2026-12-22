@@ -993,6 +993,10 @@
             <source>Continue</source>
             <translation>Fortsæt</translation>
         </message>
+        <message>
+            <source>That couldn't be saved. Prism OS asks again once you're signed in.</source>
+            <translation>Det kunne ikke gemmes. Prism OS spørger igen, når du er logget på.</translation>
+        </message>
     </context>
     <context>
         <name>WindowsAskStep</name>

@@ -569,4 +569,11 @@
             <translation>这台电脑</translation>
         </message>
     </context>
+    <context>
+        <name>Thumbnails</name>
+        <message>
+            <source>No preview</source>
+            <translation>无预览</translation>
+        </message>
+    </context>
 </TS>

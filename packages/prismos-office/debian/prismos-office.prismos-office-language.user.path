@@ -1,0 +1,8 @@
+[Unit]
+Description=Get Write, Tables and Slides in the display language when it changes
+
+[Path]
+PathChanged=%h/.config/plasma-localerc
+
+[Install]
+WantedBy=paths.target

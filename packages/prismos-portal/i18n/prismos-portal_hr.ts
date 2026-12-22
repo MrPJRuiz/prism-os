@@ -569,4 +569,11 @@
             <translation>Ovo računalo</translation>
         </message>
     </context>
+    <context>
+        <name>Thumbnails</name>
+        <message>
+            <source>No preview</source>
+            <translation>Nema pregleda</translation>
+        </message>
+    </context>
 </TS>

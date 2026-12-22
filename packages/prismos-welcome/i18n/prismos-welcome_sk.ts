@@ -993,6 +993,10 @@
             <source>Continue</source>
             <translation>Pokračovať</translation>
         </message>
+        <message>
+            <source>That couldn't be saved. Prism OS asks again once you're signed in.</source>
+            <translation>Uloženie sa nepodarilo. Prism OS sa opýta znova, keď sa prihlásite.</translation>
+        </message>
     </context>
     <context>
         <name>WindowsAskStep</name>

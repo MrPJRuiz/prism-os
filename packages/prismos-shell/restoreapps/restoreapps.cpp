@@ -18,6 +18,8 @@
 #include <QDBusConnectionInterface>
 #include <QDBusMessage>
 #include <QDBusObjectPath>
+#include <QRegularExpression>
+#include <QStandardPaths>
 #include <QDBusPendingCallWatcher>
 #include <QDBusPendingReply>
 #include <QDBusServiceWatcher>
@@ -41,6 +43,19 @@ const QString AutostartTarget = QStringLiteral("xdg-desktop-autostart.target");
 // How long to wait for that before going ahead anyway: a sign-in that slow
 // has bigger problems than a list of apps.
 constexpr int MaxRestorePolls = 90;
+
+// Apps that never come back by themselves at sign-in. Capture opened with
+// nothing asked of it starts a new snip, so bringing it back put the snip
+// overlay over the new session (#394).
+const QStringList NeverRestored{QStringLiteral("org.prismos.screenshot")};
+
+QString withoutDesktop(QString appId)
+{
+    if (appId.endsWith(QLatin1String(".desktop"))) {
+        appId.chop(8);
+    }
+    return appId.toLower();
+}
 
 }
 
@@ -101,6 +116,8 @@ RestoreApps::RestoreApps()
     });
     m_ending = QDBusConnection::sessionBus().interface()->isServiceRegistered(Shutdown);
 
+    forgetNeverRestored();
+
     m_restorePoll.setSingleShot(true);
     m_restorePoll.setInterval(2s);
     connect(&m_restorePoll, &QTimer::timeout, this, &RestoreApps::checkRestoreDone);
@@ -125,6 +142,39 @@ bool RestoreApps::restoringPreviousLogout()
     const KConfig config(QStringLiteral("ksmserverrc"), KConfig::SimpleConfig);
     return config.group(QStringLiteral("General")).readEntry("loginMode", QStringLiteral("restorePreviousLogout"))
         == QLatin1String("restorePreviousLogout");
+}
+
+// Plasma's list writers leave out ksmserverrc's excludeApps but its restore
+// program doesn't read it, and a list written before this went in may
+// already hold such an app. So the list is cleaned here: KWin starts well
+// before Plasma's autostart opens the list.
+void RestoreApps::forgetNeverRestored()
+{
+    QStringList never;
+    for (const QString &appId : NeverRestored) {
+        never << withoutDesktop(appId);
+    }
+    const KConfig ksmserver(QStringLiteral("ksmserverrc"));
+    const QStringList excluded = ksmserver.group(QStringLiteral("General"))
+                                     .readEntry("excludeApps", QString())
+                                     .split(QRegularExpression(QStringLiteral("[,:]")), Qt::SkipEmptyParts);
+    for (const QString &appId : excluded) {
+        never << withoutDesktop(appId.trimmed());
+    }
+
+    // KSharedConfig::openStateConfig() in Plasma's programs, whose
+    // application name is plasmasessionrestore.
+    KConfig list(QStringLiteral("plasmasessionrestorestaterc"), KConfig::SimpleConfig, QStandardPaths::GenericStateLocation);
+    bool changed = false;
+    for (const QString &name : list.groupList()) {
+        if (never.contains(withoutDesktop(list.group(name).readEntry("appId", QString())))) {
+            list.deleteGroup(name);
+            changed = true;
+        }
+    }
+    if (changed) {
+        list.sync();
+    }
 }
 
 int RestoreApps::openWindows() const

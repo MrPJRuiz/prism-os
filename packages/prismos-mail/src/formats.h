@@ -2,9 +2,9 @@
 
 #include <QDateTime>
 #include <QLocale>
-#include <QRegularExpression>
 
 #include "clockformat.h"
+#include "longdate.h"
 #include "regionlocale.h"
 
 // Dates and times in the regional format chosen in Settings (LC_TIME, read
@@ -35,9 +35,7 @@ inline QString shortDate(const QDate &day)
 // "Mon 9 Nov", "Mon, Nov 9": the long date without its year, with short names.
 inline QString shortDayAndMonth(const QDate &day)
 {
-    QString format = RegionLocale::time().dateFormat(QLocale::LongFormat);
-    format.remove(QRegularExpression(QStringLiteral("[,.\s]*y+[.\u5e74]?")));
-    format.replace(QStringLiteral("dddd, d MMMM"), QStringLiteral("dddd d MMMM"));
+    QString format = LongDate::format(RegionLocale::time(), LongDate::Year);
     format.replace(QStringLiteral("dddd"), QStringLiteral("ddd"));
     format.replace(QStringLiteral("MMMM"), QStringLiteral("MMM"));
     return names().toString(day, format.trimmed());

@@ -63,6 +63,9 @@ MINUTES = {"media": 15, "install": 12, "activate": 1, "tune": 4, "office": 2}
 # A Windows 11 disk holds about this much once Setup has copied it.
 INSTALLED_BYTES = 16 * 1000 ** 3
 INSTALL_LIMIT = 2 * 3600
+# A slow PC still reading and writing at INSTALL_LIMIT isn't stuck (issue
+# 395 finished an hour after setup said it had failed), so it gets this long.
+INSTALL_BUSY_LIMIT = 4 * 3600
 # Windows Setup has written this much within a few minutes of starting; a
 # disk still under it after BOOT_WAIT seconds means it never started.
 BOOT_WRITTEN = 200 * 1000 ** 2
@@ -74,6 +77,33 @@ SLOW_BOOT_WAIT = 900
 # caught and Windows Setup is loading: a missed key reads only a few MB.
 BOOT_READ = 100 * 1000 ** 2
 BOOT_TRIES = 3
+# Windows Setup that loaded and then wrote nothing does the same again, so it
+# gets one more start and then setup says so (issue 426 sat at 25% for hours).
+LOADED_TRIES = 2
+# Windows Setup copying, and Windows' first starts after it, keep the disks
+# busy. Less than this read and written in INSTALL_QUIET while the agent is
+# still silent means Windows sits on a screen: an error from Setup, or one
+# waiting for someone (issues 395 and 402 waited an hour and more with
+# nothing in the log). Setup then saves the screen and tries again, rather
+# than waiting out INSTALL_LIMIT.
+INSTALL_QUIET = 20 * 60
+INSTALL_QUIET_BYTES = 64 * 1000 ** 2
+# _guest_json's PowerShell fallback: how long one read may take, and how
+# often a file the agent's own reads call missing is looked for again.
+GUEST_READ_TIMEOUT = 20
+GUEST_READ_CHECK = 120
+# How often the install logs where it is, so a log ends somewhere telling.
+INSTALL_LOG_EVERY = 10 * 60
+INSTALL_STALLED = ("Windows stopped partway through installing. Try again, and if it happens again, "
+                   "send it with Report a problem so we can put it right.")
+SETUP_STUCK = ("Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, "
+               "which adds a picture of where Windows stopped.")
+SETUP_STUCK_OWN = ("Windows Setup loaded from your file, then stopped before it installed anything. Start over and let "
+                   "Windows mode download Windows 11 from Microsoft instead.")
+# Windows 11 from this build on (24H2) uses SSE4.2 and POPCNT to start, and
+# restarts over and over while it loads on a processor without them.
+NEW_CPU_BUILD = 26080
+OLD_CPU = "This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it."
 # How long setup.ps1 has inside Windows, from the start of the tune stage.
 TUNE_LIMIT = 2 * 3600
 # How long Windows has to answer its agent once started for a later stage.
@@ -230,6 +260,13 @@ def secure_boot_vars():
     os.chmod(path + ".new", 0o644)
     os.replace(path + ".new", path)
     return path
+
+
+def cpu_runs(build):
+    """Whether this PC's processor has what a Windows 11 of this build needs
+    to start. True when the processor can't be read."""
+    flags = re.search(r"^flags\s*:(.*)$", _read("/proc/cpuinfo"), re.M)
+    return build < NEW_CPU_BUILD or not flags or {"sse4_2", "popcnt"} <= set(flags.group(1).split())
 
 
 class Stopped(Exception):
@@ -442,6 +479,27 @@ def recovered(recovery, stage):
     the stage which failed, so a later stage starts with its own tries."""
     r = recovery or {}
     return None if r.get("stage") == stage else (r or None)
+
+
+def parse_guest_json(data):
+    """A JSON object from bytes PowerShell 5 wrote (UTF-8 with a byte order
+    mark, or UTF-16), or None for anything else, a half written file too."""
+    if not data:
+        return None
+    try:
+        text = data.decode("utf-16") if data[:2] in (b"\xff\xfe", b"\xfe\xff") else data.decode("utf-8-sig")
+        value = json.loads(text) if text.strip() else None
+    except ValueError:
+        return None
+    return value if isinstance(value, dict) else None
+
+
+def disk_used(path):
+    """Bytes a sparse disk image really holds."""
+    try:
+        return os.stat(path).st_blocks * 512
+    except OSError:
+        return 0
 
 
 def size_text(n):
@@ -739,6 +797,11 @@ class Setup:
         self.thread = None
         self.stop = threading.Event()
         self.resume_event = threading.Event()
+        # How _guest_json reads inside Windows: the agent's own file reads
+        # until they fail, then PowerShell, one at a time.
+        self.native_reads = True
+        self.ps_pid = None
+        self.ps_checked = {}
         self.speed = 0.0
 
     # The record in the state file.
@@ -953,6 +1016,8 @@ class Setup:
             own, why = check_own_iso(request.get("iso"), owner_uid)
             if why:
                 return why
+        if not cpu_runs((own or {}).get("build") or NEW_CPU_BUILD):
+            return OLD_CPU
         forget_windows_iso(own=bool(own))
         os.makedirs(SECRETS, mode=0o700, exist_ok=True)
         os.chmod(SECRETS, 0o700)
@@ -1420,6 +1485,8 @@ class Setup:
             self.set_stage("media", "done", 100, "")
             self.stage_done("media")
             return
+        if self.needs()[WINDOWS_ISO] and not cpu_runs((self.rec.get("iso") or {}).get("build") or NEW_CPU_BUILD):
+            raise Problem("failed", OLD_CPU, retry=False)
         self.prepare_licence()
         # The drivers come from a much slower server than Windows does, and
         # fetched afterwards they added ten minutes to a 52 minute setup on
@@ -1942,15 +2009,37 @@ class Setup:
         self.weigh(domain, spare=True)
         if not started:
             started = int(time.time())
-            self.save(install_started=started, boot_tries=1, booted_at=started)
+            self.save(install_started=started, boot_tries=1, booted_at=started, setup_loaded=None)
         slow = slow_disk(DISK)
         boot_wait = SLOW_BOOT_WAIT if slow else BOOT_WAIT
         log(f"installing Windows; {'hard disk' if slow else 'solid state disk'}, "
             f"waiting up to {boot_wait} s for Windows Setup to start")
+        log(f"Windows gets {(self.rec.get('options') or {}).get('memoryGb', 4)} GB of memory; "
+            f"{size_text(memory_available())} was free for it and everything else")
+        # What had been read from the installer when this start began: the
+        # count runs on through a reset, and from nothing after a restore.
+        read_base = 0
         loading_logged = False
+        setup_logged = bool(self.rec.get("copied_at"))
+        # Clocks for the quiet disk, leaving out time paused or asleep.
+        quiet_since = logged_at = polled = time.monotonic()
+        io_seen = None
+        overdue = False
         while True:
             self.check()
-            if time.time() - started > INSTALL_LIMIT:
+            now = time.monotonic()
+            if now - polled > 120:
+                quiet_since += now - polled
+                logged_at += now - polled
+            polled = now
+            spent = time.time() - started
+            if spent > INSTALL_LIMIT and io_seen and spent <= INSTALL_BUSY_LIMIT:
+                if not overdue:
+                    overdue = True
+                    self.save_screen(domain, f"Windows hadn't finished installing after {INSTALL_LIMIT // 60} minutes, "
+                                             "but is still busy; giving it longer")
+            elif spent > INSTALL_LIMIT:
+                self.save_screen(domain, f"Windows hadn't finished installing after {int(spent) // 60} minutes")
                 raise Problem("failed", "Windows didn't finish installing. Try again, and if it happens twice, restart the PC first.")
             st = virsh.state(domain)
             if st == "shut off":
@@ -1959,10 +2048,23 @@ class Setup:
                 virsh.resume(domain)
             if qga.ping(domain, 3):
                 break
-            try:
-                used = os.stat(DISK).st_blocks * 512
-            except OSError:
-                used = 0
+            used = disk_used(DISK)
+            counts = [n for n in (virsh.io_bytes(domain, "vda"), virsh.io_bytes(domain, "sda")) if n is not None]
+            io = sum(counts)
+            if not counts or io_seen is None or io < io_seen or io - io_seen >= INSTALL_QUIET_BYTES:
+                io_seen, quiet_since = io, now
+            elif used >= BOOT_WRITTEN and now - quiet_since > INSTALL_QUIET:
+                self.save_screen(domain, f"Windows has read and written under {size_text(INSTALL_QUIET_BYTES)} in "
+                                         f"{INSTALL_QUIET // 60} minutes, with {size_text(used)} on its disk and its "
+                                         "agent not answering")
+                raise Problem("failed", INSTALL_STALLED, detail=f"Stopped with {size_text(used)} installed")
+            if now - logged_at > INSTALL_LOG_EVERY:
+                logged_at = now
+                busy = f"{size_text(io)} read and written since it started" if counts else "its disk counts unreadable"
+                log(f"installing: {size_text(used)} on Windows' disk, {busy}, agent not answering yet")
+            if used >= BOOT_WRITTEN and not setup_logged:
+                setup_logged = True
+                log(f"Windows Setup has started ({size_text(used)} written)")
             # Windows Setup writes to the disk within a minute or two of
             # starting. A disk still empty after five means the virtual PC
             # never started it: the key for "Press any key to boot from CD
@@ -1973,23 +2075,32 @@ class Setup:
             tries = self.rec.get("boot_tries", 1)
             waited = time.time() - self.rec.get("booted_at", started)
             if used < BOOT_WRITTEN and waited > boot_wait:
-                read = virsh.read_bytes(domain, "sda") or 0
-                if read >= BOOT_READ and waited <= 3 * boot_wait:
+                total = virsh.read_bytes(domain, "sda") or 0
+                read = total - read_base if total >= read_base else total
+                if read >= BOOT_READ and not self.rec.get("setup_loaded"):
+                    # Kept in the record: a Windows saved as the PC shut down
+                    # comes back with its counts at nothing.
+                    self.save(setup_loaded=True)
+                loaded = bool(self.rec.get("setup_loaded"))
+                if loaded and waited <= 3 * boot_wait:
                     if not loading_logged:
                         loading_logged = True
                         log(f"Windows Setup is loading ({size_text(read)} read from the installer, "
                             f"{size_text(used)} written); giving it longer")
                     time.sleep(15)
                     continue
-                log(f"after {int(waited)} s Windows Setup had written {size_text(used)} and read "
-                    f"{size_text(read)} from the installer")
+                self.save_screen(domain, f"after {int(waited)} s Windows Setup had written {size_text(used)} and read "
+                                         f"{size_text(read)} from the installer")
+                if loaded and tries >= LOADED_TRIES:
+                    self.setup_stuck()
                 if tries >= BOOT_TRIES:
                     raise Problem("failed", "Windows Setup didn't start. Try again, and if it happens twice, restart the PC first.")
                 log("Windows Setup hasn't started; starting the virtual PC again")
                 loading_logged = False
+                read_base = total
                 virsh.run("reset", domain)
                 self.press_to_boot(domain)
-                self.save(boot_tries=tries + 1, booted_at=int(time.time()))
+                self.save(boot_tries=tries + 1, booted_at=int(time.time()), setup_loaded=None)
                 continue
             # The disk shows the copying; after it, Windows spends ten minutes
             # or so on its first start writing little, so the bar keeps
@@ -1999,11 +2110,45 @@ class Setup:
             else:
                 if not self.rec.get("copied_at"):
                     self.save(copied_at=int(time.time()))
+                    log(f"Windows has copied itself ({size_text(used)}); waiting for its first start and sign-in")
                 pct = 70 + min(25, (time.time() - self.rec["copied_at"]) / 60 * 2.5)
             self.set_stage("install", "active", int(pct))
             time.sleep(15)
         self.set_stage("install", "done", 100)
         self.stage_done("install")
+
+    def setup_stuck(self):
+        """Windows Setup loaded and stopped with nothing written, more than
+        once. A drivers disc that isn't the one we publish is worth one more
+        go with a fresh one: Setup sees no disk without its driver. Anything
+        else would only stop again, so setup says so, with the virtual PC
+        cleared away for Try again to start from the installer."""
+        own = bool(self.rec.get("iso"))
+        if not self.rec.get("drivers_checked"):
+            self.save(drivers_checked=True)
+            mirror = _virtio_mirror()
+            if mirror and os.path.exists(VIRTIO) and _sha256(VIRTIO, self.check) != mirror["sha256"]:
+                log("the drivers disc isn't the one from the Prism OS download server; getting it again")
+                self.purge("install")
+                _remove(VIRTIO)
+                raise Redo("install", "Windows Setup stopped before installing, with a different drivers disc")
+        self.purge("install")
+        raise Problem("failed", SETUP_STUCK_OWN if own else SETUP_STUCK, retry=False)
+
+    @staticmethod
+    def save_screen(domain, why):
+        """Logs why, and keeps what Windows shows as windows-screen in the
+        state folder, for Report a problem: with no agent yet, the screen is
+        the only thing that says where Windows stopped. Best effort."""
+        log(why)
+        path = os.path.join(config.STATE_DIR, "windows-screen.png")
+        if virsh.screenshot(domain, path + ".new"):
+            try:
+                os.chmod(path + ".new", 0o644)
+                os.replace(path + ".new", path)
+                log(f"saved what Windows was showing to {path}")
+            except OSError as e:
+                log("saving what Windows was showing:", e)
 
     @staticmethod
     def weigh(domain, spare):
@@ -2592,21 +2737,68 @@ Set-LocalUser -Name '{account}' -Password (ConvertTo-SecureString $pw -AsPlainTe
 $a = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-NoProfile -ExecutionPolicy Bypass -File `"$($cd.Root)prismos\setup.ps1`""
 Register-ScheduledTask -TaskName '{RERUN_TASK}' -Action $a -User '{account}' -Password $pw -RunLevel Highest -Force | Out-Null
 Start-ScheduledTask -TaskName '{RERUN_TASK}'
-'started'
+# A task that Windows refused to start said nothing, and setup waited out
+# its two hours for a setup.ps1 that never ran (issue 402).
+for ($i = 0; $i -lt 60; $i++) {{
+    $t = Get-ScheduledTask -TaskName '{RERUN_TASK}'
+    $info = $t | Get-ScheduledTaskInfo
+    if ($t.State -eq 'Running' -or (Test-Path 'C:\ProgramData\PrismOS\stage.json')) {{ 'started'; exit 0 }}
+    if ($t.State -eq 'Ready' -and $info.LastTaskResult -notin 0, 267009, 267011) {{
+        throw "the task ended at once with $('0x{{0:X8}}' -f $info.LastTaskResult)"
+    }}
+    Start-Sleep -Seconds 2
+}}
+throw "the task didn't start in two minutes"
 """
-        code, out, err = qga.powershell(domain, script, 120)
+        code, out, err = qga.powershell(domain, script, 240)
         if code != 0 or "started" not in out:
             raise RuntimeError(f"running setup.ps1 again: {(err or out).strip()[-300:]}")
         log("running setup.ps1 inside Windows again")
         self.save(rerun_guest=False)
 
     def _guest_json(self, path):
+        """One of setup.ps1's small JSON files, or None while it isn't there
+        or is half written. Read by the agent itself, which starts nothing in
+        Windows; PowerShell is the fallback should those reads fail, and
+        checks now and then that a file they call missing really is."""
+        if not self.native_reads:
+            return parse_guest_json(self._powershell_read(path))
         try:
-            code, out, _ = qga.powershell(self.cfg["domain"],
-                                          f"if (Test-Path '{path}') {{ Get-Content -Raw '{path}' }} else {{ exit 3 }}", 20)
-            return json.loads(out) if code == 0 and out.strip() else None
+            data = qga.read_file(self.cfg["domain"], path)
+        except qga.ReadFailed as e:
+            log(f"reading files through Windows' agent failed ({e}); reading them with PowerShell instead")
+            self.native_reads = False
+            return parse_guest_json(self._powershell_read(path))
+        if data is None:
+            now = time.monotonic()
+            if now - self.ps_checked.get(path, -GUEST_READ_CHECK) < GUEST_READ_CHECK:
+                return None
+            self.ps_checked[path] = now
+            data = self._powershell_read(path)
+            if data:
+                log(f"Windows' agent said {path} wasn't there, but it was; reading with PowerShell from now on")
+                self.native_reads = False
+        return parse_guest_json(data)
+
+    def _powershell_read(self, path):
+        """A file's bytes through PowerShell, one at a time: one that outlasts
+        its time is ended, and while one can't be ended no other starts, so
+        a slow Windows never collects them (issue 402)."""
+        domain = self.cfg["domain"]
+        if self.ps_pid is not None:
+            if qga.running(domain, self.ps_pid) and not qga.kill(domain, self.ps_pid):
+                return None
+            self.ps_pid = None
+        try:
+            code, out, _ = qga.powershell(domain, f"if (Test-Path '{path}') {{ Get-Content -Raw '{path}' }} else {{ exit 3 }}",
+                                          GUEST_READ_TIMEOUT)
+        except qga.GuestTimeout as e:
+            if not qga.kill(domain, e.pid):
+                self.ps_pid = e.pid
+            return None
         except (virsh.VirshError, ValueError, KeyError, TimeoutError):
             return None
+        return out.encode("utf-8") if code == 0 and out.strip() else None
 
     # office
     def step_office(self):
@@ -2763,6 +2955,11 @@ $d = 'C:\ProgramData\PrismOS\odt'
 $p = Start-Process "$d\setup.exe" -ArgumentList '/configure', "$d\office.xml" -WorkingDirectory $d -PassThru
 "pid=$($p.Id)"
 """
+
+
+def memory_available():
+    found = re.search(r"^MemAvailable:\s*(\d+)", _read("/proc/meminfo"), re.M)
+    return int(found.group(1)) * 1024 if found else 0
 
 
 def about_pc():

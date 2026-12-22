@@ -569,4 +569,11 @@
             <translation>Aquest ordinador</translation>
         </message>
     </context>
+    <context>
+        <name>Thumbnails</name>
+        <message>
+            <source>No preview</source>
+            <translation>Sense vista prèvia</translation>
+        </message>
+    </context>
 </TS>

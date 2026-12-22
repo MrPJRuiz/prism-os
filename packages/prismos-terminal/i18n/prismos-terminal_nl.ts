@@ -95,6 +95,46 @@
             <source>Blurs the desktop behind the text so it stays easy to read.</source>
             <translation>Vervaagt het bureaublad achter de tekst zodat die goed leesbaar blijft.</translation>
         </message>
+        <message>
+            <source>Colours</source>
+            <translation>Kleuren</translation>
+        </message>
+        <message>
+            <source>Change any of these in the scheme you chose. Choosing another scheme brings its own colours.</source>
+            <translation>Wijzig een of meer van deze kleuren in het gekozen schema. Een ander schema brengt zijn eigen kleuren mee.</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>Tekstkleur</translation>
+        </message>
+        <message>
+            <source>What you type, and most of what programs print.</source>
+            <translation>Wat je typt en het meeste wat programma's weergeven.</translation>
+        </message>
+        <message>
+            <source>Background colour</source>
+            <translation>Achtergrondkleur</translation>
+        </message>
+        <message>
+            <source>Prompt colour</source>
+            <translation>Kleur van de opdrachtprompt</translation>
+        </message>
+        <message>
+            <source>Your name and this PC's before each command. Anything else that programs print in green changes with it.</source>
+            <translation>Je naam en die van deze pc voor elke opdracht. Al het andere dat programma's in groen weergeven, verandert mee.</translation>
+        </message>
+        <message>
+            <source>Reset to defaults</source>
+            <translation>Standaardwaarden herstellen</translation>
+        </message>
+        <message>
+            <source>Puts every setting on this page back to how it came.</source>
+            <translation>Zet alle instellingen op deze pagina terug naar hoe ze oorspronkelijk waren.</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>Opnieuw instellen</translation>
+        </message>
     </context>
     <context>
         <name>Chrome</name>
@@ -239,6 +279,13 @@
         <message>
             <source>Print selection</source>
             <translation>Selectie afdrukken</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourRow</name>
+        <message>
+            <source>Use the scheme's colour</source>
+            <translation>Kleur van het schema gebruiken</translation>
         </message>
     </context>
     <context>

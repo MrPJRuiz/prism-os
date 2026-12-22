@@ -12,7 +12,7 @@ Replaces: prism-plasma68 (<< 6.8.4-1+prism20)
 Depends:
  ${misc:Depends},
  prismos-fonts,
- prismos-ui (>= 0.1.74),
+ prismos-ui (>= 0.1.86),
 # kwinrc turns squash and maximise off for its window motion effect.
  prismos-shell (>= 0.1.115),
 # camera-mic and shutdown-guard, which its services and the lights run.

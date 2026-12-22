@@ -6,6 +6,9 @@
 
 #include "roundcorners.h"
 
+#include "../focus/windowsapp.h"
+#include "../ring/ring.h"
+
 #include <core/output.h>
 #include <core/pixelgrid.h>
 #include <core/renderviewport.h>
@@ -37,7 +40,7 @@ namespace KWin
 
 // These mirror packages/prismos-branding/files/aurorae/generate.py (RADIUS,
 // the 1px edge and the shadow-window token) and must change with it.
-static constexpr qreal s_radius = 14.0;
+static constexpr qreal s_radius = PrismOS::decoratedRadius;
 static constexpr qreal s_edgeWidth = 1.0;
 static constexpr qreal s_shadowAlpha = 0.45;
 static constexpr qreal s_shadowSigma = 40.0;
@@ -65,24 +68,6 @@ static bool isFramelessPrismOSApp(EffectWindow *w)
     return apps.contains(window->resourceClass()) || apps.contains(window->resourceName()) || apps.contains(window->desktopFileName());
 }
 
-// A window of prismos-rdp, the Windows mode client: prismos-winmode-<app> for
-// the apps Windows mode knows, windows-<program> for the rest.
-static bool isWindowsApp(const Window *window)
-{
-    const QString app = window->desktopFileName();
-    return app.startsWith(QLatin1String("prismos-winmode-")) || app.startsWith(QLatin1String("windows-"));
-}
-
-// prismos-rdp marks a window solid (its opaque region) only while it shows a
-// Windows app's own rectangular picture: never while it is a loading window,
-// a layered window such as a splash screen with its own shape and see-through
-// pixels, or a menu.
-static bool isSolid(const Window *window)
-{
-    const SurfaceInterface *surface = window->surface();
-    return surface && !surface->opaque().isEmpty();
-}
-
 RoundCornersEffect::RoundCornersEffect()
 {
     reconfigure(ReconfigureAll);
@@ -98,6 +83,11 @@ RoundCornersEffect::RoundCornersEffect()
 
 RoundCornersEffect::~RoundCornersEffect()
 {
+    for (auto it = m_shapes.cbegin(); it != m_shapes.cend(); ++it) {
+        if (it.value() == Shape::RoundedAll) {
+            it.key()->setData(PrismOS::CornerRadiusRole, QVariant());
+        }
+    }
     for (const auto &connections : std::as_const(m_connections)) {
         for (const auto &connection : connections) {
             disconnect(connection);
@@ -215,9 +205,9 @@ RoundCornersEffect::Shape RoundCornersEffect::shapeFor(EffectWindow *w) const
     if (!window || window->isShade() || w->isFullScreen()) {
         return Shape::Untouched;
     }
-    if (!w->hasDecoration() && isWindowsApp(window)) {
+    if (!w->hasDecoration() && PrismOS::isWindowsApp(window)) {
         // Square when maximised or snapped, as on Windows 11.
-        if (!isSolid(window) || window->maximizeMode() == MaximizeFull || window->tile()
+        if (!PrismOS::isSolid(window) || window->maximizeMode() == MaximizeFull || window->tile()
             || window->quickTileMode() != QuickTileMode(QuickTileFlag::None)) {
             return Shape::Untouched;
         }
@@ -260,6 +250,7 @@ void RoundCornersEffect::update(EffectWindow *w)
         setShader(w, m_shader.get());
     }
     it.value() = shape;
+    w->setData(PrismOS::CornerRadiusRole, shape == Shape::RoundedAll ? QVariant(s_radius) : QVariant());
     w->addRepaintFull();
 }
 

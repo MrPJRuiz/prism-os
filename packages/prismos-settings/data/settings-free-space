@@ -91,10 +91,6 @@ SYSTEM_ITEMS = ("restorePoints", "updates", "leftovers", "winmode")
 HOME_ITEMS = ("bin", "caches", "leftovers", "downloads")
 # Downloads are only ever cleared from Review, never automatically.
 AUTO_ITEMS = ("bin", "restorePoints", "updates", "caches", "leftovers", "winmode")
-LABELS = {"bin": "Recycle Bin", "restorePoints": "old restore points", "updates": "update files",
-          "caches": "app caches", "leftovers": "leftovers from removed apps",
-          "winmode": "unused space inside Windows mode", "downloads": "large files in Downloads"}
-
 DOWNLOADS_MIN = 100 * 1024 * 1024
 DOWNLOADS_DAYS = 90
 
@@ -119,7 +115,7 @@ PRISMOS_APP_FOLDERS = {
     "prismos-pdf": [".config/prismos-pdf.conf", ".local/share/prismos-pdf", ".cache/prismos-pdf"],
     "prismos-remote": [".config/prismos-remote", ".local/share/prismos-remote", ".cache/prismos-remote"],
     "prismos-capture": [".config/prismosscreenshotrc"],
-    "prismos-terminal": [".config/prismosterminalrc"],
+    "prismos-terminal": [".config/prismosterminalrc", ".local/share/prismos-terminal"],
     "prismos-office": [".local/share/prismos-office"],
 }
 
@@ -1219,10 +1215,6 @@ def size_text(n):
     return "%d KB" % max(1, n // 1024)
 
 
-def word_list(words):
-    return words[0] if len(words) == 1 else ", ".join(words[:-1]) + " and " + words[-1]
-
-
 def prefs_path():
     return os.path.join(home(), ".config/prismos/free-space.json")
 
@@ -1234,6 +1226,25 @@ def read_prefs():
         return p if isinstance(p, dict) else {}
     except (OSError, ValueError):
         return {}
+
+
+def say(sentence, *values):
+    """In the person's language (prismos-ui), or in English without it."""
+    try:
+        out = subprocess.run(["prismos-text", sentence, *values], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=10)
+        if out.returncode == 0:
+            return out.stdout.decode().rstrip("\n")
+    except (OSError, subprocess.TimeoutExpired):
+        pass
+    for n, value in enumerate(values, 1):
+        sentence = sentence.replace("%%%d" % n, value)
+    return sentence
+
+
+def labels():
+    return {"bin": say("Recycle Bin"), "restorePoints": say("old restore points"), "updates": say("update files"),
+            "caches": say("app caches"), "leftovers": say("leftovers from removed apps"),
+            "winmode": say("unused space inside Windows mode"), "downloads": say("large files in Downloads")}
 
 
 def notify(title, body):
@@ -1291,11 +1302,10 @@ def person_run(items, downloads, auto):
         syslog.openlog("settings-free-space")
         syslog.syslog(syslog.LOG_INFO, "FREED " + json.dumps(summary, sort_keys=True))
         if auto:
-            names = [LABELS[k] for k in PAGE_ITEMS if k in freed]
-            names[0] = names[0][0].upper() + names[0][1:]
-            notify("Space was freed up automatically",
-                   "The disk was nearly full, so Prism OS cleared %s: %s."
-                   % (size_text(sum(freed.values())), word_list(names)))
+            words = labels()
+            names = [words[k] for k in PAGE_ITEMS if k in freed]
+            notify(say("Space was freed up automatically"),
+                   say("The disk was nearly full, so Prism OS cleared %1: %2.", size_text(sum(freed.values())), ", ".join(names)))
     os.close(fd)
     return {"items": out, "freed": summary["bytes"], "auto": auto}
 

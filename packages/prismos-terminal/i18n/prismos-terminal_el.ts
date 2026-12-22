@@ -95,6 +95,46 @@
             <source>Blurs the desktop behind the text so it stays easy to read.</source>
             <translation>Θολώνει την επιφάνεια εργασίας πίσω από το κείμενο ώστε να διαβάζεται εύκολα.</translation>
         </message>
+        <message>
+            <source>Colours</source>
+            <translation>Χρώματα</translation>
+        </message>
+        <message>
+            <source>Change any of these in the scheme you chose. Choosing another scheme brings its own colours.</source>
+            <translation>Αλλάξτε όποιο από αυτά θέλετε στον συνδυασμό που επιλέξατε. Αν επιλέξετε άλλον συνδυασμό, έρχεται με τα δικά του χρώματα.</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>Χρώμα κειμένου</translation>
+        </message>
+        <message>
+            <source>What you type, and most of what programs print.</source>
+            <translation>Όσα πληκτρολογείτε και τα περισσότερα από όσα εμφανίζουν τα προγράμματα.</translation>
+        </message>
+        <message>
+            <source>Background colour</source>
+            <translation>Χρώμα φόντου</translation>
+        </message>
+        <message>
+            <source>Prompt colour</source>
+            <translation>Χρώμα προτροπής</translation>
+        </message>
+        <message>
+            <source>Your name and this PC's before each command. Anything else that programs print in green changes with it.</source>
+            <translation>Το όνομά σας και το όνομα αυτού του υπολογιστή πριν από κάθε εντολή. Μαζί του αλλάζει και ό,τι άλλο εμφανίζουν τα προγράμματα με πράσινο.</translation>
+        </message>
+        <message>
+            <source>Reset to defaults</source>
+            <translation>Επαναφορά στις προεπιλογές</translation>
+        </message>
+        <message>
+            <source>Puts every setting on this page back to how it came.</source>
+            <translation>Επαναφέρει κάθε ρύθμιση αυτής της σελίδας στην αρχική της τιμή.</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>Επαναφορά</translation>
+        </message>
     </context>
     <context>
         <name>Chrome</name>
@@ -239,6 +279,13 @@
         <message>
             <source>Print selection</source>
             <translation>Εκτύπωση επιλογής</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourRow</name>
+        <message>
+            <source>Use the scheme's colour</source>
+            <translation>Χρήση του χρώματος του συνδυασμού</translation>
         </message>
     </context>
     <context>

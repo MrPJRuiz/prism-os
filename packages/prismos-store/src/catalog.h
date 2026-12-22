@@ -30,6 +30,10 @@ struct FlatpakPlan;
 struct FlatpakUpdate;
 struct FlatpakDeployed;
 
+// The Store's own words from curated.json, which tools/i18n.py gathers under
+// this name. An app's own name or a link comes back as it is.
+QString curatedText(const QString &english);
+
 // Hand-picked details that AppStream does not carry: what an app replaces
 // on Windows, the short lines the design shows on cards, and which source to
 // prefer when an app is in both catalogues. Read from curated.json.

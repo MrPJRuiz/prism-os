@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>No hi ha cap disc en aquesta unitat. Poseu-n'hi un i s'obrirà aquí.</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation>CD d'àudio</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1050,10 +1054,6 @@
             <translation>Prism OS no troba «%1». Comprova l'ortografia i torna-ho a provar.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Aquest no és un lloc que conegui Prism OS. Escriu una carpeta o un fitxer com ~/Documents, o una adreça web.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>crear un fitxer</translation>
         </message>
@@ -1182,6 +1182,35 @@
         <message>
             <source>extract</source>
             <translation>extreure-ho</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Refés la drecera nova</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Desfés la drecera nova</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Aquest no és un lloc ni un programa que conegui Prism OS. Escriu una carpeta o un fitxer com ~/Documents, una adreça web o el nom d'una aplicació.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Drecera</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Drecera</translation>
+        </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Refés el fitxer nou</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Desfés el fitxer nou</translation>
         </message>
     </context>
     <context>
@@ -1890,6 +1919,22 @@
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Fes doble clic per obrir un element (un sol clic per seleccionar)</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Crea una drecera</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Mou aquí</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Copia aquí</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Crea dreceres aquí</translation>
+        </message>
     </context>
     <context>
         <name>FolderLook</name>
@@ -2226,6 +2271,10 @@
         <message>
             <source>No disc</source>
             <translation>Sense disc</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation>Obre'l per reproduir o copiar les cançons</translation>
         </message>
     </context>
     <context>
@@ -2725,7 +2774,7 @@
         </message>
         <message>
             <source>Looking for PCs nearby. They need Prism OS, and this network marked Home on both.</source>
-            <translation>S'estan cercant PC propers. Necessiten Prism OS i aquesta xarxa marcada com a Privada a tots dos.</translation>
+            <translation>S'estan cercant PC propers. Necessiten Prism OS i aquesta xarxa marcada com a Casa a tots dos.</translation>
         </message>
         <message>
             <source>Send</source>
@@ -3354,6 +3403,41 @@
         </message>
     </context>
     <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Caixa segura</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>No s'ha pogut obrir la caixa segura</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>La caixa segura necessita la pantalla Wayland de l'escriptori, i no hi és.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>No s'ha pogut configurar el filtre de crides al sistema de la caixa segura.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>No s'ha pogut configurar la caixa segura.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't make the sealed space for it.</source>
+            <translation>Prism OS no ha pogut crear-hi l'espai aïllat.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1 s'ha tancat de seguida</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>Potser necessita alguna cosa que la caixa segura no deixa entrar, com ara Internet.</translation>
+        </message>
+    </context>
+    <context>
         <name>SafeBoxPlan</name>
         <message>
             <source>Only files can open in the safe box.</source>
@@ -3509,10 +3593,6 @@
             <translation>Crea una drecera</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Una drecera obre des d'aquí un fitxer, una carpeta o una pàgina web.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Ubicació</translation>
         </message>
@@ -3535,6 +3615,30 @@
         <message>
             <source>Create</source>
             <translation>Crea</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Una drecera obre des d'aquí un fitxer, una carpeta, una aplicació o una pàgina web.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Examina…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Fitxer</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Carpeta</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Tria un fitxer</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Tria una carpeta</translation>
         </message>
     </context>
     <context>

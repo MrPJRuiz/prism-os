@@ -1,3 +1,58 @@
+prismos-report (0.1.35) trixie; urgency=medium
+
+  * Dates read properly in every language, and its notifications carry the
+    app's translated name.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 11:00:56 +0000
+
+prismos-report (0.1.34) trixie; urgency=medium
+
+  * The logs in a report say whether Secure Boot trusts the drivers built on
+    this PC, which key signed them, which entry the firmware started and what
+    the graphics driver log noted. The one-time code is left out.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 10:40:13 +0000
+
+prismos-report (0.1.33) trixie; urgency=medium
+
+  * A report says how the network stands: addresses, routes, neighbours, DNS
+    servers, firewall counts and the address each network last lent, with
+    private details replaced (#386).
+  * The router's and this computer's hardware addresses are also replaced
+    where the kernel logs them as bare bytes ("ll header").
+  * The logs in a report end with what the graphics cards run on (driver,
+    VBIOS, firmware versions, IOMMU group, screens) and the kernel's lines
+    about graphics from the three start-ups before, so a start-up that ended
+    in a blank screen can be looked into afterwards (#353).
+  * Long translations stay inside their boxes: the steps on the left, what is
+    included, the ways to send and the picture and video buttons go onto
+    another line instead of running over the edge (#432).
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 10:00:00 +0000
+
+prismos-report (0.1.32) trixie; urgency=medium
+  * A report about Windows mode attaches what Windows was showing when
+    setup gave up waiting for it, as a screenshot that can be removed
+    (#395, #402).
+ -- Prism OS Developers <updates@sysvoid.com>  Mon, 21 Dec 2026 10:39:06 +0000
+
+prismos-report (0.1.31) trixie; urgency=medium
+
+  * Crash reports include where the app stopped, without saving any of its
+    memory: the crash details show the functions the app was in when it
+    crashed, written by Prism OS's crash handler since core dumps stay off.
+    They stay on the PC, readable only by the account, and go nowhere
+    unless a report is shared.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Sun, 20 Dec 2026 21:20:19 +0000
+
+prismos-report (0.1.30) trixie; urgency=medium
+
+  * When the desktop closes unexpectedly, Report a problem names the
+    desktop as the part that went wrong instead of Calendar (#385).
+
+ -- Prism OS Developers <updates@sysvoid.com>  Sun, 20 Dec 2026 18:30:00 +0000
+
 prismos-report (0.1.30) trixie; urgency=medium
 
   * Open the WordPress user guide from the desktop and Start.

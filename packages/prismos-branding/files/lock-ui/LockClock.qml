@@ -16,8 +16,7 @@ Item {
     readonly property int unit: ready ? Number(settings.value("Unit", 0)) : 0
     property date now: new Date()
     readonly property var locale: Qt.locale(qsTr("en_GB", "locale for day and month names"))
-    readonly property string datePattern: Qt.locale(UI.RegionFormat.time).dateFormat(Locale.LongFormat)
-        .replace(/[, .]*y+[.年]?/, "").replace(/d{3,4}/, "").replace(/^[ ,.-]+|[ ,.-]+$/g, "")
+    readonly property string datePattern: UI.RegionFormat.dayAndMonth
 
     function shows(key) {
         return preview ? preview[key] : ready && String(settings.value(key, true)) !== "false";

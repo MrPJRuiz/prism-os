@@ -2452,6 +2452,10 @@
             <source>This week's camera and microphone use in History</source>
             <translation>Den här veckans användning av kamera och mikrofon i Historik</translation>
         </message>
+        <message>
+            <source>In use now</source>
+            <translation>Används nu</translation>
+        </message>
     </context>
     <context>
         <name>PasswordPill</name>
@@ -2544,6 +2548,77 @@
         <message>
             <source>Now</source>
             <translation>Nu</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Turn back on</source>
+            <translation>Slå på igen</translation>
+        </message>
+        <message>
+            <source>The network is off</source>
+            <translation>Nätverket är avstängt</translation>
+        </message>
+        <message>
+            <source>The panic key cut it. Turn it back on when you are ready.</source>
+            <translation>Panikknappen stängde av det. Slå på det igen när du är redo.</translation>
+        </message>
+        <message>
+            <source>A USB device</source>
+            <translation>En USB-enhet</translation>
+        </message>
+        <message>
+            <source>%1 says it's a keyboard. Allow it only if you plugged in a keyboard.</source>
+            <translation>%1 uppger sig vara ett tangentbord. Tillåt det bara om du har anslutit ett tangentbord.</translation>
+        </message>
+        <message>
+            <source>%1 says it's a network adapter. Allow it only if you recognise it.</source>
+            <translation>%1 uppger sig vara ett nätverkskort. Tillåt det bara om du känner igen det.</translation>
+        </message>
+        <message>
+            <source>%1 was plugged in. Allow it only if you recognise it.</source>
+            <translation>%1 anslöts. Tillåt enheten bara om du känner igen den.</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Granska</translation>
+        </message>
+        <message>
+            <source>Allow once</source>
+            <translation>Tillåt en gång</translation>
+        </message>
+        <message>
+            <source>Keep blocked</source>
+            <translation>Håll blockerad</translation>
+        </message>
+        <message>
+            <source>Prism OS blocked a USB device</source>
+            <translation>Prism OS blockerade en USB-enhet</translation>
+        </message>
+        <message>
+            <source>You can also allow it from the shield on the taskbar.</source>
+            <translation>Du kan också tillåta den från skölden i Aktivitetsfältet.</translation>
+        </message>
+        <message>
+            <source>A security update has been ready for over a day. Installing it keeps your computer protected.</source>
+            <translation>En säkerhetsuppdatering har varit klar i över ett dygn. Installera den så att datorn förblir skyddad.</translation>
+        </message>
+        <message>
+            <source>%1 security updates have been ready for over a day. Installing them keeps your computer protected.</source>
+            <translation>%1 säkerhetsuppdateringar har varit klara i över ett dygn. Installera dem så att datorn förblir skyddad.</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>Senare</translation>
+        </message>
+        <message>
+            <source>Install now</source>
+            <translation>Installera nu</translation>
+        </message>
+        <message>
+            <source>Security updates are waiting</source>
+            <translation>Säkerhetsuppdateringar väntar</translation>
         </message>
     </context>
     <context>
@@ -3594,6 +3669,10 @@
         <message>
             <source>Instant hotspot, no password needed</source>
             <translation>Direkt surfzon, inget lösenord behövs</translation>
+        </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Ansluten, inget internet</translation>
         </message>
     </context>
     <context>

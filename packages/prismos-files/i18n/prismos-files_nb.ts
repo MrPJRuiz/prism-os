@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>Det er ingen plate i denne stasjonen. Sett inn en, så åpnes den her.</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation>Lyd-CD</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1050,10 +1054,6 @@
             <translation>Prism OS finner ikke «%1». Sjekk stavemåten og prøv igjen.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Det er ikke et sted Prism OS kjenner. Skriv en mappe eller fil som ~/Documents, eller en nettadresse.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>opprette en fil</translation>
         </message>
@@ -1182,6 +1182,35 @@
         <message>
             <source>extract</source>
             <translation>pakke ut</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Gjør om ny snarvei</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Angre ny snarvei</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Det er ikke et sted eller program Prism OS kjenner. Skriv en mappe eller fil som ~/Documents, en nettadresse eller navnet på en app.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Snarvei</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Snarvei</translation>
+        </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Gjør om ny fil</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Angre ny fil</translation>
         </message>
     </context>
     <context>
@@ -1890,6 +1919,22 @@
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Dobbeltklikk for å åpne et element (enkeltklikk for å merke)</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Opprett snarvei</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Flytt hit</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopier hit</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Opprett snarveier her</translation>
+        </message>
     </context>
     <context>
         <name>FolderLook</name>
@@ -2226,6 +2271,10 @@
         <message>
             <source>No disc</source>
             <translation>Ingen plate</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation>Åpne den for å spille av eller kopiere sangene</translation>
         </message>
     </context>
     <context>
@@ -3354,6 +3403,41 @@
         </message>
     </context>
     <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Trygg boks</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>Den trygge boksen kunne ikke åpnes</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>Den trygge boksen trenger skrivebordets Wayland-skjerm, og den er ikke tilgjengelig.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>Systemkallfilteret for den trygge boksen kunne ikke konfigureres.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>Den trygge boksen kunne ikke konfigureres.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't make the sealed space for it.</source>
+            <translation>Prism OS kunne ikke lage det lukkede området for den.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1 lukket seg med en gang</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>Det kan hende den trenger noe den trygge boksen stenger ute, for eksempel Internett.</translation>
+        </message>
+    </context>
+    <context>
         <name>SafeBoxPlan</name>
         <message>
             <source>Only files can open in the safe box.</source>
@@ -3509,10 +3593,6 @@
             <translation>Opprett en snarvei</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>En snarvei åpner en fil, en mappe eller en nettside herfra.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Plassering</translation>
         </message>
@@ -3535,6 +3615,30 @@
         <message>
             <source>Create</source>
             <translation>Opprett</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>En snarvei åpner en fil, en mappe, en app eller en nettside herfra.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Bla gjennom…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Fil</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Mappe</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Velg en fil</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Velg en mappe</translation>
         </message>
     </context>
     <context>

@@ -569,4 +569,11 @@
             <translation>Komputer ini</translation>
         </message>
     </context>
+    <context>
+        <name>Thumbnails</name>
+        <message>
+            <source>No preview</source>
+            <translation>Tiada pratonton</translation>
+        </message>
+    </context>
 </TS>

@@ -420,6 +420,38 @@
             <source>Edit widgets</source>
             <translation>Edytuj widżety</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Utwórz skrót</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Przenieś tutaj</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopiuj tutaj</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Utwórz skróty tutaj</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Anuluj</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>Cofnij utworzenie folderu</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Cofnij utworzenie pliku</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Cofnij utworzenie skrótu</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>
@@ -629,16 +661,25 @@
             <translation>Prism OS nie może znaleźć „%1”. Sprawdź pisownię i spróbuj ponownie.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>To nie jest miejsce znane Prism OS. Wpisz folder lub plik, na przykład ~/Documents, albo adres internetowy.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>tworzenie pliku</translation>
         </message>
         <message>
             <source>That kind of document cannot be made any more. The app for it may have been removed.</source>
             <translation>Tego rodzaju dokumentu nie można już utworzyć. Aplikacja do niego mogła zostać usunięta.</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>To nie jest miejsce ani program znany Prism OS. Wpisz folder lub plik, na przykład ~/Documents, adres internetowy albo nazwę aplikacji.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Skrót</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Skrót</translation>
         </message>
     </context>
     <context>
@@ -768,10 +809,6 @@
             <translation>Utwórz skrót</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Skrót otwiera stąd plik, folder lub stronę internetową.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Lokalizacja</translation>
         </message>
@@ -794,6 +831,30 @@
         <message>
             <source>Cancel</source>
             <translation>Anuluj</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Skrót otwiera stąd plik, folder, aplikację lub stronę internetową.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Przeglądaj…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Plik</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Folder</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Wybierz plik</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Wybierz folder</translation>
         </message>
     </context>
     <context>

@@ -1,8 +1,13 @@
 #include "printers.h"
 
+#include "pdfprinter.h"
+
 #include <QCoreApplication>
 #include <QDateTime>
+#include <QDesktopServices>
+#include <QDir>
 #include <QFile>
+#include <QFileInfo>
 #include <QHash>
 #include <QMutex>
 #include <QMutexLocker>
@@ -22,6 +27,7 @@
 #include <cups/cups.h>
 #include <cups/pwg.h>
 
+#include <pwd.h>
 #include <unistd.h>
 
 namespace
@@ -311,6 +317,12 @@ QVariantList readQueues()
         if (!name.isEmpty()) {
             QList<Marker> supplies = markers.markers();
             const QString uri = current.value(QStringLiteral("uri")).toString();
+            const passwd *account = PdfPrinter::isPdf(uri) ? getpwuid(getuid()) : nullptr;
+            const QString folder =
+                account ? PdfPrinter::folder(uri, QFile::decodeName(account->pw_dir), QFile::decodeName(account->pw_name)) : QString();
+            const QString home = QDir::homePath();
+            current.insert(QStringLiteral("folder"), folder);
+            current.insert(QStringLiteral("folderText"), folder.startsWith(home + QLatin1Char('/')) ? QLatin1Char('~') + folder.mid(home.size()) : folder);
             if (supplies.isEmpty() && speaksIpp(uri)) {
                 supplies = askPrinter(uri);
             }
@@ -1520,6 +1532,18 @@ void Printers::removeScanner(const QString &name)
     group.sync();
     Q_EMIT scannersChanged();
     Q_EMIT done(Printers::tr("Scanner removed"), Printers::tr("It's no longer in your list. Capture can still find it on the network."));
+}
+
+bool Printers::openFolder(const QString &name) const
+{
+    for (const QVariant &printer : m_printers) {
+        const QVariantMap map = printer.toMap();
+        if (map.value(QStringLiteral("name")).toString() == name) {
+            const QString folder = map.value(QStringLiteral("folder")).toString();
+            return QFileInfo(folder).isDir() && QDesktopServices::openUrl(QUrl::fromLocalFile(folder));
+        }
+    }
+    return false;
 }
 
 bool Printers::openCapture() const

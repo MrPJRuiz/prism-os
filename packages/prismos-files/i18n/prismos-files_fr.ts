@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>Il n'y a aucun disque dans ce lecteur. Insérez-en un et il s'ouvrira ici.</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation>CD audio</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1014,10 +1018,6 @@
             <translation>Prism OS ne trouve pas « %1 ». Vérifiez l'orthographe et réessayez.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Prism OS ne connaît pas cet emplacement. Tapez un dossier ou un fichier, comme ~/Documents, ou une adresse web.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>créer un fichier</translation>
         </message>
@@ -1182,6 +1182,35 @@
         <message>
             <source>extract</source>
             <translation>extraire</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Rétablir le nouveau raccourci</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Annuler le nouveau raccourci</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Prism OS ne connaît pas cet emplacement ni ce programme. Tapez un dossier ou un fichier, comme ~/Documents, une adresse web ou le nom d'une application.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Raccourci</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Raccourci</translation>
+        </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Rétablir le nouveau fichier</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Annuler le nouveau fichier</translation>
         </message>
     </context>
     <context>
@@ -1890,6 +1919,22 @@
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Ouvrir les éléments par double-clic (sélection par simple clic)</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Créer un raccourci</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Déplacer ici</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Copier ici</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Créer les raccourcis ici</translation>
+        </message>
     </context>
     <context>
         <name>FolderLook</name>
@@ -2226,6 +2271,10 @@
         <message>
             <source>No disc</source>
             <translation>Aucun disque</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation>Ouvrez-le pour écouter ou copier les morceaux</translation>
         </message>
     </context>
     <context>
@@ -3354,6 +3403,41 @@
         </message>
     </context>
     <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Coffre isolé</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>Impossible d'ouvrir le Coffre isolé</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>Le Coffre isolé a besoin de l'affichage Wayland du bureau, et celui-ci est introuvable.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>Impossible de configurer le filtre d'appels système du Coffre isolé.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>Impossible de configurer le Coffre isolé.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't make the sealed space for it.</source>
+            <translation>Prism OS n'a pas pu créer l'espace isolé pour l'application.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1 s'est fermé aussitôt</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>L'application a peut-être besoin d'un élément que le Coffre isolé bloque, comme Internet.</translation>
+        </message>
+    </context>
+    <context>
         <name>SafeBoxPlan</name>
         <message>
             <source>Only files can open in the safe box.</source>
@@ -3509,10 +3593,6 @@
             <translation>Créer un raccourci</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Un raccourci ouvre un fichier, un dossier ou une page web depuis cet emplacement.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Emplacement</translation>
         </message>
@@ -3535,6 +3615,30 @@
         <message>
             <source>Create</source>
             <translation>Créer</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Un raccourci ouvre un fichier, un dossier, une application ou une page web depuis cet emplacement.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Parcourir…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Fichier</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Dossier</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Choisir un fichier</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Choisir un dossier</translation>
         </message>
     </context>
     <context>

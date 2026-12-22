@@ -420,6 +420,38 @@
             <source>Edit widgets</source>
             <translation>Redaguoti valdiklius</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Sukurti nuorodą</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Perkelti čia</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopijuoti čia</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Sukurti nuorodas čia</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Atšaukti</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>Anuliuoti naują aplanką</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Anuliuoti naują failą</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Anuliuoti naują nuorodą</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>
@@ -629,16 +661,25 @@
             <translation>Prism OS nerado „%1“. Patikrinkite rašybą ir bandykite dar kartą.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Prism OS tokios vietos nežino. Įveskite aplanką ar failą, pavyzdžiui, ~/Documents, arba žiniatinklio adresą.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>sukurti failą</translation>
         </message>
         <message>
             <source>That kind of document cannot be made any more. The app for it may have been removed.</source>
             <translation>Šio tipo dokumento kurti nebegalima. Jo programa galėjo būti pašalinta.</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Prism OS tokios vietos ar programos nežino. Įveskite aplanką ar failą, pavyzdžiui, ~/Documents, žiniatinklio adresą arba programos pavadinimą.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Nuoroda</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Nuoroda</translation>
         </message>
     </context>
     <context>
@@ -768,10 +809,6 @@
             <translation>Sukurti nuorodą</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Nuoroda iš čia atidaro failą, aplanką ar žiniatinklio puslapį.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Vieta</translation>
         </message>
@@ -794,6 +831,30 @@
         <message>
             <source>Cancel</source>
             <translation>Atšaukti</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Nuoroda iš čia atidaro failą, aplanką, programą ar žiniatinklio puslapį.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Naršyti…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Failas</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Aplankas</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Pasirinkite failą</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Pasirinkite aplanką</translation>
         </message>
     </context>
     <context>

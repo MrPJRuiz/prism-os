@@ -5,10 +5,18 @@
 // ever shown as it is. Each message is either recognised as a reason the
 // person cannot sign in right now, or dropped.
 
-const wrongPassword = qsTr("That password did not work");
-const wrongPasswordOrPin = qsTr("That password or PIN did not work");
-const wrongPin = qsTr("That PIN did not work");
-const unavailable = qsTr("You can't sign in right now. Try again in a moment.");
+function wrongPassword() {
+    return qsTr("That password did not work");
+}
+function wrongPasswordOrPin() {
+    return qsTr("That password or PIN did not work");
+}
+function wrongPin() {
+    return qsTr("That PIN did not work");
+}
+function unavailable() {
+    return qsTr("You can't sign in right now. Try again in a moment.");
+}
 
 // pam_prismos_pin, after too many wrong PINs: the password still works.
 const pinWait = /wrong PINs\b.*\bin (a|\d+) minutes?/i;
@@ -32,7 +40,7 @@ function translate(message) {
     }
     for (const pattern of blockingPatterns) {
         if (pattern.test(text))
-            return unavailable;
+            return unavailable();
     }
     return "";
 }

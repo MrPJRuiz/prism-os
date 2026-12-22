@@ -1,5 +1,7 @@
 #pragma once
 
+#include "schemes.h"
+
 #include <KConfigWatcher>
 #include <KSharedConfig>
 #include <QColor>
@@ -17,6 +19,13 @@ class Config : public QObject
     QML_SINGLETON
 
     Q_PROPERTY(QString scheme READ scheme WRITE setScheme NOTIFY changed)
+    // Colours of the user's own as #rrggbb, empty for the scheme's. Another
+    // scheme brings its own colours, so choosing one clears them.
+    Q_PROPERTY(QString textColour READ textColour WRITE setTextColour NOTIFY changed)
+    Q_PROPERTY(QString backgroundColour READ backgroundColour WRITE setBackgroundColour NOTIFY changed)
+    Q_PROPERTY(QString promptColour READ promptColour WRITE setPromptColour NOTIFY changed)
+    // The scheme as the terminals draw it, those colours included.
+    Q_PROPERTY(QVariantMap currentScheme READ currentSchemeMap NOTIFY changed)
     Q_PROPERTY(QString fontFamily READ fontFamily WRITE setFontFamily NOTIFY changed)
     Q_PROPERTY(int fontSize READ fontSize WRITE setFontSize NOTIFY changed)
     Q_PROPERTY(QString cursorShape READ cursorShape WRITE setCursorShape NOTIFY changed)
@@ -47,6 +56,11 @@ public:
     static Config *create(QQmlEngine *, QJSEngine *);
 
     QString scheme() const { return m_scheme; }
+    QString textColour() const { return m_textColour; }
+    QString backgroundColour() const { return m_backgroundColour; }
+    QString promptColour() const { return m_promptColour; }
+    const Scheme &currentScheme() const { return m_current; }
+    QVariantMap currentSchemeMap() const { return Schemes::toVariant(m_current); }
     QString fontFamily() const { return m_fontFamily; }
     int fontSize() const { return m_fontSize; }
     QString cursorShape() const { return m_cursorShape; }
@@ -66,6 +80,9 @@ public:
     int scrollback() const { return m_scrollback; }
 
     void setScheme(const QString &v);
+    void setTextColour(const QString &v);
+    void setBackgroundColour(const QString &v);
+    void setPromptColour(const QString &v);
     void setFontFamily(const QString &v);
     void setFontSize(int v);
     void setCursorShape(const QString &v);
@@ -100,9 +117,10 @@ public:
     Q_INVOKABLE void setProfileValue(const QString &id, const QString &key, const QString &value);
     Q_INVOKABLE void moveProfile(const QString &id, int step);
 
+    // Everything on the Appearance page back to its default.
+    Q_INVOKABLE void resetAppearance();
+
     QFont terminalFont() const;
-    QString schemePath() const;
-    QColor schemeBackground() const;
 
 Q_SIGNALS:
     void changed();
@@ -111,10 +129,13 @@ Q_SIGNALS:
 
 private:
     explicit Config(QObject *parent = nullptr);
+    void keepOldDefault();
     void read();
     void readProfiles();
     void writeProfiles();
     void readAccent();
+    void updateScheme();
+    void writeScheme();
     void write(const char *key, const QVariant &value);
     QString newId() const;
 
@@ -123,6 +144,10 @@ private:
     KConfigWatcher::Ptr m_globals;
 
     QString m_scheme;
+    QString m_textColour;
+    QString m_backgroundColour;
+    QString m_promptColour;
+    Scheme m_current;
     QString m_fontFamily;
     int m_fontSize = 11;
     QString m_cursorShape;

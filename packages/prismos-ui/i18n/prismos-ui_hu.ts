@@ -2,6 +2,100 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="hu">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>Biztonságos indítás</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Adja meg a lemezjelszót</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>Ez a jelszó nem működött. Próbálja újra.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Az indításhoz adja meg a PIN-kódját</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>Ez a PIN-kód nem működött. Próbálja újra.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Adja meg a biztonsági kulcs PIN-kódját</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Érintse meg a biztonsági kulcsot</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Adja meg a zárlati jelszót</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>A fájljai titkosítva vannak, amíg meg nem adja</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>A Caps Lock be van kapcsolva</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>Szín használata</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>Szín kiválasztása</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Mégse</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>Tónus</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>Színárnyalat</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>Hexadecimális kód</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Piros</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Zöld</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Kék</translation>
+        </message>
+    </context>
+    <context>
         <name>ComboBox</name>
         <message>
             <source>%1, %2</source>
@@ -41,6 +135,60 @@
         <message>
             <source>Scrolling strip</source>
             <translation>Görgethető sáv</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>Ez a hálózat nem ad IP-címet a számítógépnek</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>Lehet, hogy az útválasztónak elfogytak a kiosztható címei. Indítsa újra az útválasztót, vagy próbálja újra.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>Amíg nem kap címet, semmi sem fog betöltődni. Indítsa újra az útválasztót, vagy próbálja újra.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>Újrapróbálkozás</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Próbálja újra</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>Ez otthoni, munkahelyi vagy nyilvános hálózat?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Otthoni</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Megbízik az itteni eszközökben. Nyomtatókat és képernyőket találhat, fájlokat oszthat meg, és társíthatja a telefonját.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Munkahelyi</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Nyomtatókat és megosztott mappákat találhat és használhat. Ez a számítógép semmit nem oszt meg magából, amíg be nem kapcsolja.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Nyilvános</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Kávézók, szállodák és minden más hely. Ez a számítógép rejtve marad, és nem keres más eszközöket.</translation>
         </message>
     </context>
     <context>
@@ -184,6 +332,17 @@
         <message>
             <source>Selection</source>
             <translation>Kijelölés</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>Ezt a hálózatot nyilvánosként kezeli a rendszer.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Módosítás</translation>
         </message>
     </context>
     <context>

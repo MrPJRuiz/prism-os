@@ -1,3 +1,65 @@
+prismos-winmode (0.3.75) trixie; urgency=medium
+
+  * Windows mode's notifications and messages, and its name in Start, are in
+    your language.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 11:00:56 +0000
+
+prismos-winmode (0.3.73) trixie; urgency=medium
+
+  * Windows mode setup no longer goes round and round at 25% (#426). When
+    Windows Setup loads and then stops with nothing written to its disk,
+    setup starts it once more and then says so, instead of repeating for
+    hours. Every such stop now saves a picture of the Windows screen for
+    Report a problem, which only later stops did.
+  * A drivers disc that differs from the published one is fetched again
+    after such a stop, once: without its driver Windows Setup sees no disk.
+  * A Windows 11 file with setup answers of its own, such as Tiny11, is
+    turned down with the reason: Windows Setup would use its answers in
+    place of ours and wait on a screen nobody sees.
+  * Processors without SSE4.2 and POPCNT, which Windows 11 24H2 and later
+    can't start on, are told so before anything downloads.
+  * An install still busy after two hours carries on, for up to four,
+    rather than being called failed (#395).
+  * A missed "Press any key" after a restart is no longer taken for Windows
+    Setup loading, nor a restored Windows Setup for a missed key. The setup
+    log also says how much memory Windows gets and how much was free.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 10:30:00 +0000
+
+prismos-winmode (0.3.72) trixie; urgency=medium
+
+  * Windows mode tells game mode whether any Windows apps are open, so
+    starting a game never shuts Windows down with your work in it.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Mon, 21 Dec 2026 13:13:31 +0000
+
+prismos-winmode (0.3.71) trixie; urgency=medium
+
+  * Windows mode setup no longer sits silently while Windows installs
+    (#395, #402). When Windows has read and written almost nothing for 20
+    minutes and isn't answering yet, setup saves a picture of the Windows
+    screen, which Report a problem attaches, and tries again; the setup
+    log now says every 10 minutes how far the install has got.
+  * Setup reads its progress from inside Windows through the guest agent's
+    own file reading, rather than starting two PowerShells every 10
+    seconds, which piled up and starved slow virtual PCs (#402). Should
+    those reads fail, it goes back to PowerShell, one at a time, ending
+    any that hangs.
+  * setup.ps1 swaps each progress line in whole, Windows gets three
+    automatic sign-ins instead of one so an update restart during its first
+    start no longer leaves it on the sign-in screen, and running setup.ps1
+    again checks its task really started.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Mon, 21 Dec 2026 10:55:21 +0000
+
+prismos-winmode (0.3.70) trixie; urgency=medium
+
+  * Windows is no longer paused while an app is still opening (#391): a
+    slow first start after Windows woke up was paused a minute in.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Mon, 21 Dec 2026 10:40:46 +0000
+
 prismos-winmode (0.3.69+prism1+r1685) trixie; urgency=medium
 
   * Open the WordPress user guide from the Windows desktop.

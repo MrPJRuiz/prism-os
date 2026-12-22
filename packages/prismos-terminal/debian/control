@@ -22,7 +22,7 @@ Depends:
  ${shlibs:Depends},
  ${misc:Depends},
  qtermwidget-data,
- prismos-ui (>= 0.1.28),
+ prismos-ui (>= 0.1.83),
  qml6-module-qtcore,
  qml6-module-qtquick,
  qml6-module-qtquick-controls,
@@ -41,6 +41,6 @@ Description: Prism OS Terminal
  Terminal is the Prism OS command line app, laid out like Windows
  Terminal: tabs in the title bar with a menu of profiles beside them,
  split panes, and settings that look and work like the rest of Prism OS.
- It opens with the Homebrew colour scheme (green on black) and Cascadia
- Mono, and also ships Prism OS, Campbell, One Half and Solarized schemes.
+ It opens with the Prism OS colour scheme and Cascadia Mono, and also
+ ships Homebrew (green on black), Campbell, One Half and Solarized schemes.
  The terminal itself is QTermWidget, the emulator LXQt's terminal uses.

@@ -2,6 +2,100 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ta">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>பாதுகாப்பாகத் தொடங்குகிறது</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>உங்கள் வட்டுக் கடவுச்சொல்லை உள்ளிடவும்</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>அந்தக் கடவுச்சொல் வேலை செய்யவில்லை. மீண்டும் முயலவும்.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>தொடங்க உங்கள் பின்னை உள்ளிடவும்</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>அந்தப் பின் வேலை செய்யவில்லை. மீண்டும் முயலவும்.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>உங்கள் பாதுகாப்பு விசையின் பின்னை உள்ளிடவும்</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>உங்கள் பாதுகாப்புச் சாவியைத் தொடவும்</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>உங்கள் முழுப் பூட்டுக் கடவுச்சொல்லை உள்ளிடவும்</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>இதை உள்ளிடும் வரை உங்கள் கோப்புகள் குறியாக்கத்தில் இருக்கும்</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock இயக்கத்தில் உள்ளது</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>இந்த நிறத்தைப் பயன்படுத்து</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>நிறத்தைத் தேர்வுசெய்</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>ரத்துசெய்</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>நிழல்</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>சாயல்</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>ஹெக்ஸ் குறியீடு</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>சிவப்பு</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>பச்சை</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>நீலம்</translation>
+        </message>
+    </context>
+    <context>
         <name>ComboBox</name>
         <message>
             <source>%1, %2</source>
@@ -41,6 +135,60 @@
         <message>
             <source>Scrolling strip</source>
             <translation>உருளும் பட்டை</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>இந்த நெட்வொர்க் உங்கள் கணினிக்கு IP முகவரியை வழங்கவில்லை</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>திசைவியிடம் வழங்குவதற்கான முகவரிகள் தீர்ந்திருக்கலாம். திசைவியை மறுதொடக்கம் செய்யவும், அல்லது மீண்டும் முயலவும்.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>முகவரி கிடைக்கும் வரை எதுவும் ஏற்றப்படாது. திசைவியை மறுதொடக்கம் செய்யவும், அல்லது மீண்டும் முயலவும்.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>மீண்டும் முயல்கிறது</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>மீண்டும் முயல்</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>இது உங்கள் வீட்டு, பணியிட அல்லது பொது நெட்வொர்க்கா?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>வீடு</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>இங்குள்ள சாதனங்களை நம்புகிறீர்கள். அச்சுப்பொறிகளையும் திரைகளையும் கண்டறியுங்கள், கோப்புகளைப் பகிருங்கள், உங்கள் ஃபோனை இணையுங்கள்.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>பணி</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>அச்சுப்பொறிகளையும் பகிரப்பட்ட கோப்புறைகளையும் கண்டறிந்து பயன்படுத்துங்கள். நீங்கள் இயக்கும் வரை இந்தக் கணினி தன்னுடைய எதையும் பகிராது.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>பொது</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>கஃபேக்கள், ஹோட்டல்கள் மற்றும் பிற இடங்கள். இந்தக் கணினி மறைந்திருக்கும், பிற சாதனங்களைத் தேடாது.</translation>
         </message>
     </context>
     <context>
@@ -186,6 +334,17 @@
         <message>
             <source>Selection</source>
             <translation>தேர்வு</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>இந்த நெட்வொர்க் பொதுவானதாகக் கருதப்படுகிறது.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>மாற்று</translation>
         </message>
     </context>
     <context>

@@ -22,6 +22,8 @@ pkg_check_modules(GIO REQUIRED IMPORTED_TARGET gio-2.0)
 qt_standard_project_setup(REQUIRES 6.8)
 
 qt_add_executable(prismos-mail src/main.cpp)
+# Prefer the private Beta runtime where installed. Debian remains the fallback.
+set_target_properties(prismos-mail PROPERTIES INSTALL_RPATH "/usr/lib/prismos/sqlite")
 target_compile_definitions(prismos-mail PRIVATE PRISMOS_MAIL_VERSION="${PROJECT_VERSION}" QT_NO_KEYWORDS)
 
 file(GLOB QML_SOURCES RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} qml/*.qml qml/*.js)

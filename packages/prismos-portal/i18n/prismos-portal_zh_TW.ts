@@ -569,4 +569,11 @@
             <translation>這部電腦</translation>
         </message>
     </context>
+    <context>
+        <name>Thumbnails</name>
+        <message>
+            <source>No preview</source>
+            <translation>沒有預覽</translation>
+        </message>
+    </context>
 </TS>

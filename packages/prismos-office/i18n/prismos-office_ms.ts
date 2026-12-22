@@ -237,6 +237,14 @@
             <source>Each one opens as a new presentation with example slides in it. Type over them; new slides you add follow the same design.</source>
             <translation>Setiap satu dibuka sebagai pembentangan baharu dengan slaid contoh di dalamnya. Taip di atasnya; slaid baharu yang anda tambah akan mengikut reka bentuk yang sama.</translation>
         </message>
+        <message>
+            <source>The menus in your language haven't downloaded yet. Prism OS tries again when this PC is online.</source>
+            <translation>Menu dalam bahasa anda belum dimuat turun. Prism OS akan mencuba lagi apabila PC ini dalam talian.</translation>
+        </message>
+        <message>
+            <source>Downloading the menus in your language. They show the next time you open a document.</source>
+            <translation>Memuat turun menu dalam bahasa anda. Menu akan dipaparkan apabila anda membuka dokumen seterusnya.</translation>
+        </message>
     </context>
     <context>
         <name>Office</name>
@@ -865,10 +873,6 @@
         <message>
             <source>Opens and saves Word files</source>
             <translation>Membuka dan menyimpan fail Word</translation>
-        </message>
-        <message>
-            <source>Built on LibreOffice</source>
-            <translation>Dibina di atas LibreOffice</translation>
         </message>
     </context>
 </TS>

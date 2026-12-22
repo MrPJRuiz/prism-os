@@ -2,6 +2,100 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ro">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>Pornire securizată</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Introduceți parola discului</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>Parola nu a funcționat. Încercați din nou.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Introduceți PIN-ul pentru a porni</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>PIN-ul nu a funcționat. Încercați din nou.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Introduceți PIN-ul cheii de securitate</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Atingeți cheia de securitate</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Introduceți parola de blocare totală</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>Fișierele sunt criptate până când o introduceți</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock este activat</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>Utilizați această culoare</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>Alegeți o culoare</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Anulare</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>Nuanță</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>Tentă</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>Cod hexazecimal</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Roșu</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Verde</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Albastru</translation>
+        </message>
+    </context>
+    <context>
         <name>ComboBox</name>
         <message>
             <source>%1, %2</source>
@@ -41,6 +135,60 @@
         <message>
             <source>Scrolling strip</source>
             <translation>Bandă derulantă</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>Această rețea nu îi dă PC-ului o adresă IP</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>Este posibil ca routerul să nu mai aibă adrese libere. Reporniți routerul sau încercați din nou.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>Nu se va încărca nimic până nu primește una. Reporniți routerul sau încercați din nou.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>Se reîncearcă</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Încercați din nou</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>Este rețeaua de acasă, de la serviciu sau una publică?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Acasă</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Aveți încredere în dispozitivele de aici. Găsiți imprimante și ecrane, partajați fișiere și legați telefonul.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Serviciu</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Găsiți și folosiți imprimante și foldere partajate. Acest PC nu partajează nimic propriu decât dacă activați acest lucru.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Publică</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Cafenele, hoteluri și oriunde altundeva. Acest PC rămâne ascuns și nu caută alte dispozitive.</translation>
         </message>
     </context>
     <context>
@@ -188,6 +336,17 @@
         <message>
             <source>Selection</source>
             <translation>Selecția</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>Această rețea este tratată ca publică.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Modificați</translation>
         </message>
     </context>
     <context>

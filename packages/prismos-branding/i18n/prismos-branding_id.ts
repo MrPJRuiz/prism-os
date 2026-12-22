@@ -2451,6 +2451,10 @@
             <source>This week's camera and microphone use in History</source>
             <translation>Penggunaan kamera dan mikrofon minggu ini di Riwayat</translation>
         </message>
+        <message>
+            <source>In use now</source>
+            <translation>Sedang digunakan</translation>
+        </message>
     </context>
     <context>
         <name>PasswordPill</name>
@@ -2543,6 +2547,77 @@
         <message>
             <source>Now</source>
             <translation>Sekarang</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Turn back on</source>
+            <translation>Aktifkan lagi</translation>
+        </message>
+        <message>
+            <source>The network is off</source>
+            <translation>Jaringan nonaktif</translation>
+        </message>
+        <message>
+            <source>The panic key cut it. Turn it back on when you are ready.</source>
+            <translation>Tombol panik memutusnya. Aktifkan lagi saat Anda siap.</translation>
+        </message>
+        <message>
+            <source>A USB device</source>
+            <translation>Perangkat USB</translation>
+        </message>
+        <message>
+            <source>%1 says it's a keyboard. Allow it only if you plugged in a keyboard.</source>
+            <translation>%1 mengaku sebagai keyboard. Izinkan hanya jika Anda mencolokkan keyboard.</translation>
+        </message>
+        <message>
+            <source>%1 says it's a network adapter. Allow it only if you recognise it.</source>
+            <translation>%1 mengaku sebagai adaptor jaringan. Izinkan hanya jika Anda mengenalinya.</translation>
+        </message>
+        <message>
+            <source>%1 was plugged in. Allow it only if you recognise it.</source>
+            <translation>%1 dicolokkan. Izinkan hanya jika Anda mengenalinya.</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Tinjau</translation>
+        </message>
+        <message>
+            <source>Allow once</source>
+            <translation>Izinkan sekali</translation>
+        </message>
+        <message>
+            <source>Keep blocked</source>
+            <translation>Tetap blokir</translation>
+        </message>
+        <message>
+            <source>Prism OS blocked a USB device</source>
+            <translation>Prism OS memblokir perangkat USB</translation>
+        </message>
+        <message>
+            <source>You can also allow it from the shield on the taskbar.</source>
+            <translation>Anda juga dapat mengizinkannya dari ikon perisai di bilah tugas.</translation>
+        </message>
+        <message>
+            <source>A security update has been ready for over a day. Installing it keeps your computer protected.</source>
+            <translation>Pembaruan keamanan sudah siap lebih dari sehari. Menginstalnya menjaga komputer Anda tetap terlindungi.</translation>
+        </message>
+        <message>
+            <source>%1 security updates have been ready for over a day. Installing them keeps your computer protected.</source>
+            <translation>%1 pembaruan keamanan sudah siap lebih dari sehari. Menginstalnya menjaga komputer Anda tetap terlindungi.</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>Nanti</translation>
+        </message>
+        <message>
+            <source>Install now</source>
+            <translation>Instal sekarang</translation>
+        </message>
+        <message>
+            <source>Security updates are waiting</source>
+            <translation>Pembaruan keamanan menunggu</translation>
         </message>
     </context>
     <context>
@@ -3592,6 +3667,10 @@
         <message>
             <source>Instant hotspot, no password needed</source>
             <translation>Hotspot instan, tanpa kata sandi</translation>
+        </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Tersambung, tanpa internet</translation>
         </message>
     </context>
     <context>

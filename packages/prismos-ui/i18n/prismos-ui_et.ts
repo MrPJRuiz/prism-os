@@ -2,6 +2,100 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="et">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>Turvaline käivitamine</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Sisesta kettaparool</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>See parool ei töötanud. Proovi uuesti.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Käivitamiseks sisesta PIN-kood</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>See PIN-kood ei töötanud. Proovi uuesti.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Sisesta oma turvavõtme PIN-kood</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Puuduta oma turvavõtit</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Sisesta täislukustuse parool</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>Su failid on krüptitud, kuni oled selle sisestanud</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock on sees</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>Kasuta seda värvi</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>Vali värv</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Loobu</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>Varjund</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>Toon</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>Hex-kood</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Punane</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Roheline</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Sinine</translation>
+        </message>
+    </context>
+    <context>
         <name>ComboBox</name>
         <message>
             <source>%1, %2</source>
@@ -41,6 +135,60 @@
         <message>
             <source>Scrolling strip</source>
             <translation>Keritav riba</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>See võrk ei anna sinu arvutile IP-aadressi</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>Ruuteril võivad vabad aadressid otsas olla. Taaskäivita ruuter või proovi uuesti.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>Enne seda ei laadita midagi. Taaskäivita ruuter või proovi uuesti.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>Uuesti proovimine</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Proovi uuesti</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>Kas see on sinu kodu-, töö- või avalik võrk?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Kodu</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Usaldad siinseid seadmeid. Leia printereid ja ekraane, jaga faile ja lingi oma telefon.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Töö</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Leia ja kasuta printereid ja jagatud kaustu. See arvuti ei jaga midagi enda omast, kui sa seda sisse ei lülita.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Avalik</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Kohvikud, hotellid ja kõik muud kohad. See arvuti jääb peidetuks ega otsi teisi seadmeid.</translation>
         </message>
     </context>
     <context>
@@ -186,6 +334,17 @@
         <message>
             <source>Selection</source>
             <translation>Valik</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>Seda võrku käsitletakse avalikuna.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Muuda</translation>
         </message>
     </context>
     <context>

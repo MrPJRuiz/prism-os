@@ -1,4 +1,4 @@
-Description: Validity/Synaptics VCSFW driver (ThinkPad 06cb:009a and HP 138a:00ab)
+Description: Validity/Synaptics VCSFW driver (ThinkPad 06cb:009a, HP 138a:00ab and 06cb:00b7)
  The validity driver from libfprint merge request 626, head
  fa2892d9f854a811b1f160c832831858469a01fc of
  ggiesen/libfprint wip/validity-vcsfw-driver (LGPL-2.1-or-later), which
@@ -6,11 +6,11 @@ Description: Validity/Synaptics VCSFW driver (ThinkPad 06cb:009a and HP 138a:00a
  Synaptics/Validity readers that libfprint lists as unsupported, among them
  06cb:009a in the ThinkPad T480, T480s, T580, X280 and X1 Carbon 6th gen.
  Prism OS changes: the meson registration is moved to 1.94.9's layout; the
- driver claims only 06cb:009a and 138a:00ab, the readers that use the Lenovo
- data set from python-validity (MIT, shipped in prismos-validity-data), and
- leaves out 06cb:00cb, 06cb:00b7 and 06cb:00d2, which need HP's reset payload
- whose redistribution terms are not established; the udev hwdb is
- regenerated to match. The binary replay tests/validity/custom.pcapng comes
+ driver claims only the readers whose data prismos-validity-data ships,
+ 06cb:009a and 138a:00ab with the Lenovo data set from python-validity (MIT)
+ and 06cb:00b7 in HP's G6 laptops with HP's reset payload; 06cb:00cb and
+ 06cb:00d2 take the same HP payload but are not claimed yet; the udev hwdb
+ is regenerated to match. The binary replay tests/validity/custom.pcapng comes
  from build/patches/libfprint/files, as quilt can't carry it.
 Origin: https://gitlab.freedesktop.org/libfprint/libfprint/-/merge_requests/626
 Forwarded: not-needed
@@ -19,20 +19,21 @@ diff --git a/data/autosuspend.hwdb b/data/autosuspend.hwdb
 index 816f3c7..2729c6d 100644
 --- a/data/autosuspend.hwdb
 +++ b/data/autosuspend.hwdb
-@@ -302,6 +302,12 @@ usb:v05BAp000A*
+@@ -302,6 +302,13 @@ usb:v05BAp000A*
   ID_AUTOSUSPEND=1
   ID_PERSIST=0
  
 +# Supported by libfprint driver validity
 +usb:v06CBp009A*
 +usb:v138Ap00AB*
++usb:v06CBp00B7*
 + ID_AUTOSUSPEND=1
 + ID_PERSIST=0
 +
  # Supported by libfprint driver vcom5s
  usb:v061Ap0110*
   ID_AUTOSUSPEND=1
-@@ -371,7 +377,6 @@ usb:v06CBp0051*
+@@ -371,11 +378,9 @@ usb:v06CBp0051*
  usb:v06CBp0081*
  usb:v06CBp0088*
  usb:v06CBp008A*
@@ -40,6 +41,10 @@ index 816f3c7..2729c6d 100644
  usb:v06CBp009B*
  usb:v06CBp00A2*
  usb:v06CBp00A8*
+-usb:v06CBp00B7*
+ usb:v06CBp00BB*
+ usb:v06CBp00BE*
+ usb:v06CBp00CB*
 @@ -421,7 +426,6 @@ usb:v138Ap0092*
  usb:v138Ap0094*
  usb:v138Ap0097*
@@ -53,7 +58,7 @@ new file mode 100644
 index 0000000..ec046d3
 --- /dev/null
 +++ b/libfprint/drivers/validity/validity.c
-@@ -0,0 +1,1752 @@
+@@ -0,0 +1,1754 @@
 +/*
 + * Main driver for Validity/Synaptics VCSFW fingerprint sensors
 + *
@@ -87,10 +92,11 @@ index 0000000..ec046d3
 +
 +G_DEFINE_TYPE (FpiDeviceValidity, fpi_device_validity, FP_TYPE_DEVICE)
 +
-+/* Prism OS: only the readers that use the Lenovo data set, which comes from
-+ * python-validity under the MIT licence. 06cb:00cb, 06cb:00b7 and 06cb:00d2
-+ * need HP's reset payload, whose redistribution terms are not established,
-+ * so they stay unclaimed rather than show up as a reader that cannot open.
++/* Prism OS: only the readers whose data Prism OS ships. 06cb:009a and
++ * 138a:00ab use the Lenovo data set from python-validity (MIT); 06cb:00b7 uses
++ * HP's reset payload from libfprint-validity-data. 06cb:00cb and 06cb:00d2
++ * take the same HP payload and can be added the same way once a Prism OS user
++ * has one to try.
 + *
 + * 138a:0090, 138a:0097 and 138a:009d have HAL data but are left out:
 + * 0097's 55E sensor (hardware 0x0071/0x000d, type 0x00db) has no capture
@@ -98,6 +104,7 @@ index 0000000..ec046d3
 +static const FpIdEntry id_table[] = {
 +  { .vid = 0x06CB, .pid = 0x009A, .driver_data = VALIDITY_DEV_9A },
 +  { .vid = 0x138A, .pid = 0x00AB, .driver_data = VALIDITY_DEV_AB },
++  { .vid = 0x06CB, .pid = 0x00B7, .driver_data = VALIDITY_DEV_B7 },
 +  { .vid = 0,      .pid = 0,      .driver_data = 0 },
 +};
 +
@@ -16579,7 +16586,7 @@ diff --git a/libfprint/fprint-list-udev-hwdb.c b/libfprint/fprint-list-udev-hwdb
 index 90f6f9c..6f4f8ee 100644
 --- a/libfprint/fprint-list-udev-hwdb.c
 +++ b/libfprint/fprint-list-udev-hwdb.c
-@@ -62,7 +62,6 @@ static const FpIdEntry allowlist_id_table[] = {
+@@ -62,11 +62,9 @@ static const FpIdEntry allowlist_id_table[] = {
    { .vid = 0x06cb, .pid = 0x0081 },
    { .vid = 0x06cb, .pid = 0x0088 },
    { .vid = 0x06cb, .pid = 0x008a },
@@ -16587,7 +16594,11 @@ index 90f6f9c..6f4f8ee 100644
    { .vid = 0x06cb, .pid = 0x009b },
    { .vid = 0x06cb, .pid = 0x00a2 },
    { .vid = 0x06cb, .pid = 0x00a8 },
-@@ -112,7 +111,6 @@ static const FpIdEntry allowlist_id_table[] = {
+-  { .vid = 0x06cb, .pid = 0x00b7 },
+   { .vid = 0x06cb, .pid = 0x00bb },
+   { .vid = 0x06cb, .pid = 0x00be },
+   { .vid = 0x06cb, .pid = 0x00cb },
+@@ -112,7 +110,6 @@ static const FpIdEntry allowlist_id_table[] = {
    { .vid = 0x138a, .pid = 0x0094 },
    { .vid = 0x138a, .pid = 0x0097 },
    { .vid = 0x138a, .pid = 0x009d },

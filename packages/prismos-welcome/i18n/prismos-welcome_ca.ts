@@ -993,6 +993,10 @@
             <source>Continue</source>
             <translation>Continua</translation>
         </message>
+        <message>
+            <source>That couldn't be saved. Prism OS asks again once you're signed in.</source>
+            <translation>No s'ha pogut desar. Prism OS t'ho tornarà a preguntar quan hagis iniciat la sessió.</translation>
+        </message>
     </context>
     <context>
         <name>WindowsAskStep</name>

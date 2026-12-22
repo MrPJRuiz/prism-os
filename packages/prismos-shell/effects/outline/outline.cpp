@@ -9,32 +9,14 @@
 #include "../focus/focus.h"
 
 #include <core/output.h>
-#include <core/pixelgrid.h>
-#include <core/rendertarget.h>
-#include <core/renderviewport.h>
 #include <effect/effecthandler.h>
 #include <effect/effectwindow.h>
-#include <opengl/glplatform.h>
-#include <opengl/glshader.h>
-#include <opengl/glshadermanager.h>
-#include <opengl/glvertexbuffer.h>
-#include <opengl/openglcontext.h>
 #include <window.h>
 
 #include <KConfigGroup>
 #include <KSharedConfig>
 
-#include <QFile>
-#include <QVector2D>
-
 #include <cmath>
-
-Q_LOGGING_CATEGORY(PRISMOS_OUTLINE, "prismos.outline", QtWarningMsg)
-
-static void ensureResources()
-{
-    Q_INIT_RESOURCE(outline);
-}
 
 namespace KWin
 {
@@ -44,11 +26,14 @@ namespace KWin
 static constexpr qreal s_lineWidth = 1.5;
 static constexpr qreal s_edgeWidth = 1.0;
 static constexpr qreal s_focusWidth = 4.0;
-// The Prism OS title bar and the corner effect round windows to 14
-// (packages/prismos-branding/files/aurorae/generate.py); GTK, browsers and
-// Windows mode draw their own corners at about 12.
-static constexpr qreal s_decoratedRadius = 14.0;
+// GTK and browsers draw their own corners at about this.
 static constexpr qreal s_clientRadius = 12.0;
+
+// What the Windows mode border takes up round the window.
+static qreal borderWidth(EffectWindow *w)
+{
+    return w->data(PrismOS::BorderWidthRole).toReal();
+}
 
 static QColor readRgb(const KConfigGroup &group, const char *key)
 {
@@ -122,6 +107,12 @@ OutlineEffect::OutlineEffect()
             m_focus = nullptr;
         }
     });
+    connect(effects, &EffectsHandler::windowDataChanged, this, [](EffectWindow *w, int role) {
+        // The ring moves in or out, or curves differently.
+        if (role == PrismOS::BorderWidthRole || role == PrismOS::CornerRadiusRole) {
+            effects->addRepaintFull();
+        }
+    });
     connect(effects, &EffectsHandler::screenLockingChanged, this, [] {
         effects->addRepaintFull();
     });
@@ -139,10 +130,6 @@ OutlineEffect::OutlineEffect()
 
 OutlineEffect::~OutlineEffect()
 {
-    if (m_shader) {
-        effects->makeOpenGLContextCurrent();
-        m_shader.reset();
-    }
     effects->addRepaintFull();
 }
 
@@ -239,11 +226,14 @@ bool OutlineEffect::fillsScreen(EffectWindow *w) const
 
 OutlineEffect::Shape OutlineEffect::shapeFor(EffectWindow *w) const
 {
-    const Window *window = w->window();
-    if (window && (window->maximizeMode() == MaximizeFull || window->tile() || window->quickTileMode() != QuickTileMode(QuickTileFlag::None))) {
+    if (PrismOS::isMaximisedOrSnapped(w)) {
         return Shape{.inset = true, .radius = 0};
     }
-    return Shape{.inset = false, .radius = w->hasDecoration() ? s_decoratedRadius : s_clientRadius};
+    if (w->hasDecoration()) {
+        return Shape{.inset = false, .radius = PrismOS::decoratedRadius};
+    }
+    const QVariant cut = w->data(PrismOS::CornerRadiusRole);
+    return Shape{.inset = false, .radius = cut.isValid() ? cut.toReal() : s_clientRadius};
 }
 
 QRectF OutlineEffect::ringRect(EffectWindow *w, const QRectF &frame) const
@@ -251,7 +241,7 @@ QRectF OutlineEffect::ringRect(EffectWindow *w, const QRectF &frame) const
     if (shapeFor(w).inset) {
         return frame;
     }
-    const qreal reach = s_focusWidth + s_edgeWidth + 1.0;
+    const qreal reach = borderWidth(w) + s_focusWidth + s_edgeWidth + 1.0;
     return frame.adjusted(-reach, -reach, reach, reach);
 }
 
@@ -321,82 +311,9 @@ void OutlineEffect::prePaintWindow(EffectWindow *w, WindowPrePaintData &data, st
     // The ring's own repaints are asked for when it changes (focus, moves,
     // the animation), so nothing is added to the window's damage here.
     if (outlined(w)) {
-        const QRect ring = ringRect(w, w->frameGeometry()).toAlignedRect();
-        // KWin clips an untransformed window to its own extent. A window
-        // with a shadow covers the outline; one without needs the clip
-        // lifted, at the cost of not hiding the windows under it.
-        if (!w->expandedGeometry().toAlignedRect().contains(ring)) {
-            data.mask |= PAINT_WINDOW_TRANSFORMED;
-        }
+        PrismOS::makeRoom(w, data, ringRect(w, w->frameGeometry()));
     }
     effects->prePaintWindow(w, data, presentTime);
-}
-
-bool OutlineEffect::ensureShader()
-{
-    if (m_shader) {
-        return true;
-    }
-    if (m_shaderFailed) {
-        return false;
-    }
-    ensureResources();
-    QFile file(QStringLiteral(":/prismos/outline/outline.frag"));
-    if (!file.open(QIODevice::ReadOnly)) {
-        qCWarning(PRISMOS_OUTLINE) << "Could not read the outline shader";
-        m_shaderFailed = true;
-        return false;
-    }
-    // Same choice of dialect as KWin's own generated shaders.
-    const auto context = OpenGlContext::currentContext();
-    QByteArray header;
-    bool modern;
-    if (context->isOpenGLES()) {
-        modern = context->glslVersion() >= Version(3, 0);
-        header = modern ? QByteArrayLiteral("#version 300 es\n") : QByteArray();
-        header += QByteArrayLiteral("precision highp float;\n");
-    } else {
-        modern = context->glslVersion() >= Version(1, 40);
-        header = modern ? QByteArrayLiteral("#version 140\n") : QByteArray();
-    }
-    if (modern) {
-        header += QByteArrayLiteral("#define IN in\n#define FRAG_COLOR fragColor\nout vec4 fragColor;\n");
-    } else {
-        header += QByteArrayLiteral("#define IN varying\n#define FRAG_COLOR gl_FragColor\n");
-    }
-    // MapTexture only for the generated vertex shader's texcoord, which
-    // carries each point's place relative to the frame.
-    m_shader = ShaderManager::instance()->generateCustomShader(ShaderTrait::MapTexture | ShaderTrait::TransformColorspace, QByteArray(), header + file.readAll());
-    if (!m_shader || !m_shader->isValid()) {
-        qCWarning(PRISMOS_OUTLINE) << "The outline shader failed to build";
-        m_shader.reset();
-        m_shaderFailed = true;
-        return false;
-    }
-    m_frameSizeLocation = m_shader->uniformLocation("frameSize");
-    m_radiusLocation = m_shader->uniformLocation("radius");
-    m_insetLocation = m_shader->uniformLocation("inset");
-    m_mainWidthLocation = m_shader->uniformLocation("mainWidth");
-    m_edgeWidthLocation = m_shader->uniformLocation("edgeWidth");
-    m_mainColourLocation = m_shader->uniformLocation("mainColour");
-    m_edgeColourLocation = m_shader->uniformLocation("edgeColour");
-    m_devicePixelLocation = m_shader->uniformLocation("devicePixel");
-    return true;
-}
-
-static void appendRect(GLVertex2D *map, int &index, const QRectF &r, qreal scale)
-{
-    if (r.width() <= 0 || r.height() <= 0) {
-        return;
-    }
-    const QVector2D tl(r.left(), r.top());
-    const QVector2D tr(r.right(), r.top());
-    const QVector2D br(r.right(), r.bottom());
-    const QVector2D bl(r.left(), r.bottom());
-    const float s = scale;
-    for (const QVector2D &p : {tl, br, bl, tl, tr, br}) {
-        map[index++] = GLVertex2D{.position = p * s, .texcoord = p};
-    }
 }
 
 void OutlineEffect::drawWindow(const RenderTarget &renderTarget, const RenderViewport &viewport, EffectWindow *w, int mask, const QRegion &region, WindowPaintData &data)
@@ -408,69 +325,26 @@ void OutlineEffect::drawWindow(const RenderTarget &renderTarget, const RenderVie
     // in use, which is what both settings are for.
     const qreal opacity = data.opacity() * (1.0 - std::clamp(w->data(PrismOS::BlurProgressRole).toReal(), 0.0, 1.0));
 
-    if (!outlined(w) || opacity <= 0 || !ensureShader()) {
+    if (!outlined(w) || opacity <= 0) {
         return;
     }
 
-    const qreal scale = viewport.scale();
-    const QRectF frame = snapToPixels(w->frameGeometry(), scale);
     const Shape shape = shapeFor(w);
     const qreal focus = m_progress.value(w, 0.0);
-    const qreal mainWidth = s_lineWidth + (s_focusWidth - s_lineWidth) * focus;
-    const qreal reach = mainWidth + s_edgeWidth + 1.0;
-
-    // Four strips round the frame, so the shader runs only where the ring
-    // can be and never across the window itself. Outside the frame they
-    // reach in as far as the corner radius, where the ring curves in.
-    const QRectF local(0, 0, frame.width(), frame.height());
-    const QRectF outer = shape.inset ? local : local.adjusted(-reach, -reach, reach, reach);
-    const qreal in = shape.inset ? reach : shape.radius;
-    const QRectF inner = local.adjusted(in, in, -in, -in);
-
-    GLVertexBuffer *vbo = GLVertexBuffer::streamingBuffer();
-    vbo->reset();
-    vbo->setAttribLayout(std::span(GLVertexBuffer::GLVertex2DLayout), sizeof(GLVertex2D));
-    const auto map = vbo->map<GLVertex2D>(24);
-    if (!map) {
-        return;
-    }
-    int count = 0;
-    appendRect(map->data(), count, QRectF(outer.left(), outer.top(), outer.width(), inner.top() - outer.top()), scale);
-    appendRect(map->data(), count, QRectF(outer.left(), inner.bottom(), outer.width(), outer.bottom() - inner.bottom()), scale);
-    appendRect(map->data(), count, QRectF(outer.left(), inner.top(), inner.left() - outer.left(), inner.height()), scale);
-    appendRect(map->data(), count, QRectF(inner.right(), inner.top(), outer.right() - inner.right(), inner.height()), scale);
-    vbo->unmap();
-    vbo->bindArrays();
-
-    const QVector4D main = m_line + (m_accent - m_line) * focus;
-
-    ShaderBinder binder(m_shader.get());
-    QMatrix4x4 mvp = viewport.projectionMatrix();
-    mvp.translate(std::round(frame.x() * scale), std::round(frame.y() * scale));
-    m_shader->setUniform(GLShader::Mat4Uniform::ModelViewProjectionMatrix, mvp * data.toMatrix(scale));
-    m_shader->setColorspaceUniforms(ColorDescription::sRGB, renderTarget.colorDescription(), RenderingIntent::Perceptual);
-    m_shader->setUniform(m_frameSizeLocation, QVector2D(frame.width(), frame.height()));
-    m_shader->setUniform(m_radiusLocation, float(shape.radius));
-    m_shader->setUniform(m_insetLocation, shape.inset ? 1.0f : 0.0f);
-    m_shader->setUniform(m_mainWidthLocation, float(mainWidth));
-    m_shader->setUniform(m_edgeWidthLocation, float(s_edgeWidth));
-    m_shader->setUniform(m_mainColourLocation, QVector4D(main.x(), main.y(), main.z(), main.w() * opacity));
-    m_shader->setUniform(m_edgeColourLocation, QVector4D(m_edge.x(), m_edge.y(), m_edge.z(), m_edge.w() * opacity));
-    m_shader->setUniform(m_devicePixelLocation, float(1.0 / scale));
-
-    const bool clipping = region != infiniteRegion();
-    const QRegion clipRegion = clipping ? viewport.mapToRenderTarget(region) : infiniteRegion();
-    if (clipping) {
-        glEnable(GL_SCISSOR_TEST);
-    }
-    glEnable(GL_BLEND);
-    glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
-    vbo->draw(clipRegion, GL_TRIANGLES, 0, count, clipping);
-    glDisable(GL_BLEND);
-    if (clipping) {
-        glDisable(GL_SCISSOR_TEST);
-    }
-    vbo->unbindArrays();
+    QVector4D main = m_line + (m_accent - m_line) * focus;
+    main.setW(main.w() * opacity);
+    QVector4D edge = m_edge;
+    edge.setW(edge.w() * opacity);
+    m_ring.draw(renderTarget, viewport, w, region, data,
+                PrismOS::Ring{
+                    .inset = shape.inset,
+                    .radius = shape.radius,
+                    .offset = borderWidth(w),
+                    .width = s_lineWidth + (s_focusWidth - s_lineWidth) * focus,
+                    .edgeWidth = s_edgeWidth,
+                    .colour = main,
+                    .edgeColour = edge,
+                });
 }
 
 bool OutlineEffect::isActive() const

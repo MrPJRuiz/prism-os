@@ -34,61 +34,51 @@ function dayAndShortDate(when) {
     return names().toString(when, "ddd " + Qt.locale(UI.RegionFormat.time).dateFormat(Locale.ShortFormat));
 }
 
-// Qt writes UK dates as "Monday, 9 November 2026"; the design has no comma.
-function longFormat() {
-    return Qt.locale(UI.RegionFormat.time).dateFormat(Locale.LongFormat).replace(/^dddd, d MMMM/, "dddd d MMMM");
-}
-
-function withoutYear(format) {
-    return format.replace(/[,.\s]*y+[.年]?/, "").trim();
-}
-
-function withoutWeekday(format) {
-    return format.replace(/d{4}[,.\s]*/, "").trim();
-}
-
 // "Monday 9 November 2026", "Monday, November 9, 2026".
 function longDate(when) {
-    return names().toString(when, longFormat());
+    return names().toString(when, UI.RegionFormat.longDate);
 }
 
 // "Mon 9 November 2026", "Mon, November 9, 2026".
 function mediumDate(when) {
-    return names().toString(when, longFormat().replace("dddd", "ddd"));
+    return names().toString(when, UI.RegionFormat.longDate.replace("dddd", "ddd"));
 }
 
 // "Mon 9 Nov 2026", "Mon, Nov 9, 2026".
 function compactDate(when) {
-    return names().toString(when, longFormat().replace("dddd", "ddd").replace("MMMM", "MMM"));
+    return names().toString(when, UI.RegionFormat.longDate.replace("dddd", "ddd").replace("MMMM", "MMM"));
 }
 
 // "Monday 9 November", "Monday, November 9".
 function weekdayAndDay(when) {
-    return names().toString(when, withoutYear(longFormat()));
+    return names().toString(when, UI.RegionFormat.weekdayAndDay);
 }
 
 // "9 November 2026", "November 9, 2026".
 function dayMonthYear(when) {
-    return names().toString(when, withoutWeekday(longFormat()));
+    return names().toString(when, UI.RegionFormat.dayMonthYear);
 }
 
 // "9 November", "November 9".
 function dayAndMonth(when) {
-    return names().toString(when, withoutWeekday(withoutYear(longFormat())));
+    return names().toString(when, UI.RegionFormat.dayAndMonth);
 }
 
 // "9 Nov", "Nov 9".
 function shortDayAndMonth(when) {
-    return names().toString(when, withoutWeekday(withoutYear(longFormat())).replace("MMMM", "MMM"));
+    return names().toString(when, UI.RegionFormat.dayAndMonth.replace("MMMM", "MMM"));
 }
 
-// "November 2026" in most formats, "2026年11月" where the year comes first.
+// "November 2026" in most formats, "2026年11月" where the year comes first. The
+// month stands without a day here, which many languages spell differently
+// ("listopad" beside "9 listopada"), so its name is put in afterwards.
 function monthAndYear(when) {
-    return names().toString(when, withoutWeekday(longFormat()).replace(/d{1,2}[,.\s日]*/, "").trim());
+    const mark = "\uE000";
+    return names().toString(when, UI.RegionFormat.monthAndYear.replace("MMMM", mark)).replace(mark, () => names().standaloneMonthName(when.getMonth(), Locale.LongFormat));
 }
 
 // True when the day comes before the month, as in "9 November".
 function dayFirst() {
-    const f = withoutWeekday(longFormat());
+    const f = UI.RegionFormat.dayMonthYear;
     return f.indexOf("d") < f.indexOf("M");
 }

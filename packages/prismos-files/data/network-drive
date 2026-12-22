@@ -440,12 +440,15 @@ def ensure_cifs():
         raise Failure(UNAVAILABLE, "mount.cifs missing (cifs-utils not installed)")
     if has_cifs():
         return
-    load_module("cifs", set())
+    problems = []
+    load_module("cifs", set(), problems)
     if not has_cifs():
-        raise Failure(UNAVAILABLE, "cifs did not load")
+        # What modprobe said is the only clue to why: a kernel updated but
+        # not restarted into, a missing module, or module loading locked.
+        raise Failure(UNAVAILABLE, "cifs did not load on %s: %s" % (os.uname().release, "; ".join(problems) or "no error given"))
 
 
-def load_module(name, seen):
+def load_module(name, seen, problems):
     # The block is on cifs and on cifs_md4, which it needs, so each module
     # in the chain is loaded on its own, the ones it needs first.
     if name in seen:
@@ -453,8 +456,10 @@ def load_module(name, seen):
     seen.add(name)
     info = subprocess.run(["/usr/sbin/modinfo", "-F", "depends", name], capture_output=True, text=True)
     for dep in [d for d in info.stdout.strip().split(",") if d]:
-        load_module(dep, seen)
-    subprocess.run(["/usr/sbin/modprobe", "--ignore-install", name], capture_output=True)
+        load_module(dep, seen, problems)
+    run = subprocess.run(["/usr/sbin/modprobe", "--ignore-install", name], capture_output=True, text=True)
+    if run.returncode != 0:
+        problems.append("%s: %s" % (name, " ".join(run.stderr.split()) or "exit %d" % run.returncode))
 
 
 def has_cifs():

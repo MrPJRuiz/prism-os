@@ -197,6 +197,8 @@ Window {
                         Layout.fillWidth: true
                         spacing: 3
                         Text {
+                            Layout.fillWidth: true
+                            wrapMode: Text.WordWrap
                             text: modelData.t
                             color: UI.Style.ink
                             font.family: UI.Style.fontFamily

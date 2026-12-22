@@ -128,6 +128,20 @@ FocusScope {
             onWheel: event => icons.view.wheelLayout(event.angleDelta.y)
         }
 
+        // List flows down in columns, so it scrolls sideways, and a view
+        // that only scrolls sideways ignores an ordinary wheel (#431). A
+        // notch moves it by one column. A touchpad's sideways swipe still
+        // goes to the view itself.
+        WheelHandler {
+            acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+            acceptedModifiers: Qt.NoModifier
+            enabled: icons.flowDown && grid.contentWidth > grid.width
+            onWheel: event => {
+                const step = event.pixelDelta.y || event.angleDelta.y / 120 * grid.cellWidth;
+                grid.contentX = Math.max(0, Math.min(grid.contentWidth - grid.width, grid.contentX - step));
+            }
+        }
+
         Background {
             view: icons.view
             target: icons

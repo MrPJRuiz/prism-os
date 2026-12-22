@@ -993,6 +993,10 @@
             <source>Continue</source>
             <translation>Teruskan</translation>
         </message>
+        <message>
+            <source>That couldn't be saved. Prism OS asks again once you're signed in.</source>
+            <translation>Itu tidak dapat disimpan. Prism OS akan bertanya lagi setelah anda log masuk.</translation>
+        </message>
     </context>
     <context>
         <name>WindowsAskStep</name>

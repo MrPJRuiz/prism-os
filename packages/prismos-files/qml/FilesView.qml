@@ -524,7 +524,37 @@ Item {
         return true;
     }
 
+    readonly property var dropWindow: root.Window.window
+    onDropWindowChanged: FileOps.watchDrops(dropWindow)
+
+    // Dragged with the right button, here or on the desktop: Windows asks
+    // what to do. Where the drag ends has no other way to know, so it is
+    // said along with what is dragged.
+    readonly property string rightDragFormat: "application/x-prismos-right-drag"
+
+    function askDrop(urls, target) {
+        const at = root.mapFromItem(null, FileOps.dropPoint());
+        const can = FileOps.dropChoices(urls, target);
+        const moveHere = { text: qsTr("Move here"), icon: "cut", enabled: can.move, bold: can.preferred === "move", run: () => FileOps.drop(urls, target, Qt.MoveAction) };
+        const entries = can.bin ? [moveHere] : [
+            { text: qsTr("Copy here"), icon: "copy", enabled: can.copy, bold: can.preferred === "copy", run: () => FileOps.drop(urls, target, Qt.CopyAction) },
+            moveHere,
+            { text: qsTr("Create shortcuts here"), icon: "external", enabled: can.link, run: () => FileOps.createShortcuts(urls, target) }
+        ];
+        entries.push({ separator: true }, { text: qsTr("Cancel"), icon: "close", run: () => {} });
+        // The menu closes when its window stops being the active one, and a
+        // drag from elsewhere ends in a window that never was.
+        root.Window.window.requestActivate();
+        // Once the drag itself is over: it still holds the pointer here.
+        Qt.callLater(() => openMenu(entries, root, false, at.x, at.y, 220));
+    }
+
     function dropUrls(drop, target) {
+        if (drop.formats.indexOf(rightDragFormat) >= 0 && drop.urls.length > 0) {
+            drop.accept(Qt.CopyAction);
+            askDrop(Array.from(drop.urls), target);
+            return;
+        }
         if (dropWeb(drop, target)) {
             return;
         }
@@ -1033,6 +1063,10 @@ Item {
             entries.push({ text: qsTr("Open file location"), icon: "open-folder", enabled: one, run: () => root.folder.openUrl(urls[0]) });
         }
         entries.push({ text: qsTr("Copy as path"), icon: "link", shortcut: qsTr("Ctrl+Shift+C"), run: () => FileOps.copyPaths(urls) });
+        // Beside the original, with no questions, as on Windows.
+        if (f.kind === "folder") {
+            entries.push({ text: qsTr("Create shortcut"), icon: "external", enabled: f.writable, run: () => FileOps.createShortcuts(urls) });
+        }
         if (local && FileOps.canPinToStart()) {
             entries.push({ text: qsTr("Pin to Start"), icon: "pin", run: () => FileOps.pinToStart(urls) });
         }
@@ -1211,6 +1245,7 @@ Item {
             const rows = [
                 { text: qsTr("New folder"), icon: "new-folder", shortcut: qsTr("Ctrl+Shift+N"), enabled: f.writable, run: () => FileOps.newFolder(root.folder.url) },
                 { text: qsTr("New"), icon: "plus", enabled: f.writable, submenu: types, submenuWidth: 168 },
+                { text: qsTr("Create shortcut"), icon: "external", enabled: f.writable, run: () => shortcutDialog.show(root.folder.url) },
                 { text: qsTr("Paste"), icon: "menu-paste", shortcut: "Ctrl+V", enabled: FileOps.canPaste && f.writable, run: () => root.paste() },
                 { text: FileOps.undoText, icon: "undo", shortcut: "Ctrl+Z", enabled: FileOps.canUndo, run: () => FileOps.undo() }
             ];
@@ -1652,10 +1687,34 @@ Item {
             onBackToNow: root.stopRewind()
         }
 
+        // Network, on a network the firewall treats as public: why no other
+        // PC or NAS shows up here.
+        Loader {
+            id: publicNote
+            readonly property bool needed: !!item && item.needed
+            width: parent.width
+            height: needed ? item.implicitHeight : 0
+            visible: needed
+            active: !!root.folder && /^(remote|network|smb):\/*$/.test(root.folder.url.toString())
+            sourceComponent: Item {
+                readonly property bool needed: noteText.needed
+                implicitHeight: noteText.implicitHeight + 16
+
+                UI.PublicNetworkNote {
+                    id: noteText
+                    anchors.left: parent.left
+                    anchors.leftMargin: (sidebar.visible ? sidebar.width : 0) + 22
+                    anchors.right: parent.right
+                    anchors.rightMargin: 22
+                    anchors.verticalCenter: parent.verticalCenter
+                }
+            }
+        }
+
         Item {
             width: parent.width
             height: parent.height - titleBar.height - nav.height - Metrics.commandHeight - (status.visible ? status.height : 0)
-                    - (root.rewinding ? rewindBar.height + rewindDock.height : 0)
+                    - (root.rewinding ? rewindBar.height + rewindDock.height : 0) - publicNote.height
 
             Sidebar {
                 id: sidebar
@@ -2274,6 +2333,7 @@ Item {
 
     ShortcutDialog {
         id: shortcutDialog
+        hostWindow: root.Window.window
         onClosed: root.focusContent()
     }
 

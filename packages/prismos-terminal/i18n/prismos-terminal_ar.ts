@@ -95,6 +95,46 @@
             <source>Blurs the desktop behind the text so it stays easy to read.</source>
             <translation>يطمس سطح المكتب خلف النص ليبقى سهل القراءة.</translation>
         </message>
+        <message>
+            <source>Colours</source>
+            <translation>الألوان</translation>
+        </message>
+        <message>
+            <source>Change any of these in the scheme you chose. Choosing another scheme brings its own colours.</source>
+            <translation>غيّر أيًا من هذه الألوان في النظام الذي اخترته. اختيار نظام آخر يأتي بألوانه الخاصة.</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>لون النص</translation>
+        </message>
+        <message>
+            <source>What you type, and most of what programs print.</source>
+            <translation>ما تكتبه ومعظم ما تطبعه البرامج.</translation>
+        </message>
+        <message>
+            <source>Background colour</source>
+            <translation>لون الخلفية</translation>
+        </message>
+        <message>
+            <source>Prompt colour</source>
+            <translation>لون موجّه الأوامر</translation>
+        </message>
+        <message>
+            <source>Your name and this PC's before each command. Anything else that programs print in green changes with it.</source>
+            <translation>اسمك واسم هذا الكمبيوتر قبل كل أمر. يتغير معه أي نص آخر تطبعه البرامج بالأخضر.</translation>
+        </message>
+        <message>
+            <source>Reset to defaults</source>
+            <translation>إعادة التعيين إلى الإعدادات الافتراضية</translation>
+        </message>
+        <message>
+            <source>Puts every setting on this page back to how it came.</source>
+            <translation>يعيد كل إعدادات هذه الصفحة إلى ما كانت عليه في الأصل.</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>إعادة تعيين</translation>
+        </message>
     </context>
     <context>
         <name>Chrome</name>
@@ -247,6 +287,13 @@
         <message>
             <source>Print selection</source>
             <translation>طباعة التحديد</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourRow</name>
+        <message>
+            <source>Use the scheme's colour</source>
+            <translation>استخدام لون النظام</translation>
         </message>
     </context>
     <context>

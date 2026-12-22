@@ -16,7 +16,8 @@ QtObject {
     // from its lower left corner, so it does not read as a plain monitor.
     // A screen on its stand with the network plug and cable beside it, as
     // Windows 11 draws a wired connection; the plug is ethernetPlug, filled.
-    readonly property string ethernet: "M3.5 4.5h10a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 2 13V6a1.5 1.5 0 0 1 1.5-1.5zM8.5 14.5v3.5M5.5 18h6M20 8.5V20.5"
+    readonly property string ethernetScreen: "M3.5 4.5h10a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 2 13V6a1.5 1.5 0 0 1 1.5-1.5zM8.5 14.5v3.5M5.5 18h6"
+    readonly property string ethernet: ethernetScreen + "M20 8.5V20.5"
     readonly property string ethernetPlug: "M18 3h4v5.5h-4z"
     // The Ethernet port drawn on the desktop quick settings (EmptyStates.dc).
     readonly property string ethernetPort: "M6 4h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9 16v4h6v-4M8 8v3M12 8v3M16 8v3"
@@ -31,6 +32,8 @@ QtObject {
     // The VPN shield at half size in the lower right corner, filled, as
     // Windows 11 badges its network icon while a VPN is connected.
     readonly property string vpnBadge: "M19 13.5l3.5 1.5v3c0 2.2-1.5 3.8-3.5 4.5-2-.7-3.5-2.3-3.5-4.5v-3z"
+    // The same corner, for a network that gives this PC no address.
+    readonly property string alertBadge: "M18.1 11.8h2.8v6.4h-2.8zM17.9 21.2a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0z"
     readonly property string speaker: "M4 9.5h4l5-4v13l-5-4H4z"
     readonly property string waveNear: "M16.5 9a4.5 4.5 0 0 1 0 6"
     readonly property string waveFar: "M19 6.5a8 8 0 0 1 0 11"

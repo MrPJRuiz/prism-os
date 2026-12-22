@@ -595,6 +595,18 @@
             <source>Shaking the mouse makes the pointer bigger for a moment</source>
             <translation>Supurčius pelę žymiklis akimirkai padidėja</translation>
         </message>
+        <message>
+            <source>Installed pointers</source>
+            <translation>Įdiegti žymikliai</translation>
+        </message>
+        <message>
+            <source>Other pointer sets on this PC</source>
+            <translation>Kiti žymiklių rinkiniai šiame kompiuteryje</translation>
+        </message>
+        <message>
+            <source>Choose a pointer set</source>
+            <translation>Pasirinkite žymiklių rinkinį</translation>
+        </message>
     </context>
     <context>
         <name>AccountsPage</name>
@@ -3119,6 +3131,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>Paveikslėliai (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>Šviesusis režimas</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>Tamsusis režimas</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>Tamsiajame režime naudoti kitą darbalaukio foną</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>Laukia, kol darbalaukio fonas keičiamas automatiškai</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>Darbalaukio fonas pasikeičia, kai tema iš šviesios tampa tamsi ir atvirkščiai</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Įjungta</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Išjungta</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -3470,57 +3510,6 @@
         <message>
             <source>That is not a date and time Prism OS can set.</source>
             <translation>Tai nėra data ir laikas, kuriuos Prism OS gali nustatyti.</translation>
-        </message>
-    </context>
-    <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>Naudoti šią spalvą</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>Pasirinkite spalvą</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Atšaukti</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>Atspalvis</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>Spalvos tonas</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>Šešioliktainis kodas</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>Raudona</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>Žalia</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>Mėlyna</translation>
         </message>
     </context>
     <context>
@@ -4526,6 +4515,22 @@
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
             <translation>Naudokite jungiklį Thunderbolt ir USB4, esantį Bluetooth ir įrenginiai &gt; Thunderbolt.</translation>
         </message>
+        <message>
+            <source>Not used on this Mac</source>
+            <translation>Šiame „Mac“ nenaudojama</translation>
+        </message>
+        <message>
+            <source>This Mac's screens are all connected to its other graphics card, so the Intel graphics has nothing to do and Linux leaves it off.</source>
+            <translation>Visi šio „Mac“ ekranai prijungti prie kitos jo vaizdo plokštės, todėl „Intel“ grafikai nėra ką veikti ir „Linux“ palieka ją išjungtą.</translation>
+        </message>
+        <message>
+            <source>Off in safe graphics</source>
+            <translation>Išjungta saugios grafikos režimu</translation>
+        </message>
+        <message>
+            <source>Prism OS was started with safe graphics, which leaves graphics drivers off and draws the screen with a basic stand-in. Restart and start Prism OS normally to use this card's driver.</source>
+            <translation>Prism OS paleista saugios grafikos režimu, kuris palieka grafikos tvarkykles išjungtas ir piešia ekraną paprastu pakaitalu. Paleiskite iš naujo ir paleiskite Prism OS įprastai, kad būtų naudojama šios plokštės tvarkyklė.</translation>
+        </message>
     </context>
     <context>
         <name>DevicesPage</name>
@@ -4913,6 +4918,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>Raktas nepatvirtintas.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>Nepavyko paprašyti programinės aparatinės įrangos pasitikėti raktu. Bandykite dar kartą paleidę iš naujo.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>Per paskutinį paleidimą iš naujo mėlynas ekranas nepasirodė, todėl tvarkyklė vis dar išjungta. Paleiskite iš naujo dar kartą ir stebėkite ekraną nuo pat pradžių.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>Per paskutinį paleidimą iš naujo baigėsi mėlyno ekrano laikas, jis buvo uždarytas arba negavo teisingo kodo, todėl tvarkyklė vis dar išjungta. Jis vėl pasirodys kitą kartą paleidžiant iš naujo.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>Dar vienas žingsnis kitą kartą paleidus iš naujo</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Prism OS starts.</source>
+            <translation>Saugusis įkrovimas įjungtas, todėl šis kompiuteris turi pasitikėti raktu, kuriuo pasirašyta tvarkyklė. Jį patvirtinate vieną kartą, mėlyname ekrane prieš paleidžiant „Prism OS“.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>Ką daryti mėlyname meniu</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>Kai pasirodys mėlynas meniu, %1. Jis laukia 10 sekundžių, tada tęsia be jūsų.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>paspauskite bet kurį klavišą</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>Pasirinkite %1, tada %2, tada %3.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>Įveskite savo kodą, %1, ir paspauskite Enter. Rašant nieko nerodoma.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Prism OS then starts as usual.</source>
+            <translation>Pasirinkite %1. Tada Prism OS pasileis kaip įprastai.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>Naudokite rodyklių klavišus ir Enter. Pelė ten neveikia. Pirmiausia nufotografuokite šį puslapį.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>Nespauskite „Enter“, kol pažymėta %1, nes taip šis veiksmas praleidžiamas. Kodą įveskite be tarpo, mažosiomis raidėmis ir išjungę „Caps Lock“.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>Jei vis nepavyksta, galite apsieiti be tvarkyklės arba išjungti saugųjį įkrovimą kompiuterio programinės aparatinės įrangos nustatymuose. Tada tvarkyklė veikia be rakto, bet kompiuteris nebetikrina programinės įrangos, iš kurios paleidžiamas.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5023,18 +5091,6 @@
         <message>
             <source>Try again</source>
             <translation>Bandyti dar kartą</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Dar vienas žingsnis kitą kartą paleidus iš naujo</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Saugusis įkrovimas įjungtas, todėl jūsų Mac turi pasitikėti raktu, kuriuo pasirašyta kameros tvarkyklė. Paleidus iš naujo, prieš Prism OS pasirodo mėlynas ekranas. Paspauskite klavišą, kad tęstumėte, tada pasirinkite Enroll MOK, Continue ir Yes, įveskite šį kodą ir paspauskite Enter, tada pasirinkite Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Įvedant nieko nesimato ekrane. Jei mėlynas ekranas praslinko, kamera lieka išjungta, kol raktas neįregistruotas. Pašalinkite tvarkyklę ir gaukite ją dar kartą iš čia, kad gautumėte naują kodą.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -5323,6 +5379,14 @@
         <message>
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>Perbraukite dar kelis kartus, kaskart šiek tiek kairiau ar dešiniau vidurio, kad veiktų, kaip bebrauktumėte.</translation>
+        </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>Šiam skaitytuvui reikia naujo susiejimo rakto</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>Nustatant pirštą į pirštų atspaudų skaitytuvą įrašomas naujas susiejimo raktas. Jei šiame kompiuteryje naudojate ir „Windows Hello“, ji gali vieną kartą paprašyti jūsų PIN kodo.</translation>
         </message>
     </context>
     <context>
@@ -5641,10 +5705,6 @@
             <translation>Išjungta, kol esate viešajame tinkle</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Išjungta, kol šiam tinklui pasirinksite Privatų</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>jūsų maršrutizatorius</translation>
         </message>
@@ -5781,28 +5841,12 @@
             <translation>Neprisijungta</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Prisijungdami prie kiekvieno tinklo pasirinkite Privatų arba Viešąjį.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Viešasis tinklas. Viskas žemiau išjungta, kol išeisite.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>Ar šis tinklas patikimas? Pasirinkite Privatų, kad įleistumėte tai, ką įjungsite žemiau, arba Viešąjį, kad viską laikytumėte lauke.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Patikimas tinklas. Viešajame tinkle viskas žemiau išjungta, kol išeisite.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Privatusis</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Viešasis</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5883,6 +5927,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Žiūrėti, kas buvo užblokuota</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Išjungta, kol šiam tinklui pasirinksite Namų arba Darbo</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Prisijungę prie kiekvieno tinklo pasirinkite Namų, Darbo arba Viešasis.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Dar niekas nepasirinko, todėl jis laikomas viešuoju.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Dar niekas nepasirinko. Iki tol veikia tik tinklo aptikimas.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Darbo tinklas. Toliau esantys jungikliai skirti tik darbo tinklams, o namų tinklai turi savo.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Susieti įrenginiai</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Leiskite susietiems telefonams ir kompiuteriams pasiekti šį darbo tinkluose.</translation>
         </message>
     </context>
     <context>
@@ -7206,10 +7278,6 @@
             <translation>Grįžti prie atvirojo kodo tvarkyklės</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Dar vienas žingsnis kitą kartą paleidus iš naujo</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Paleiskite iš naujo, kad užbaigtumėte</translation>
         </message>
@@ -7322,20 +7390,16 @@
             <translation>„NVIDIA“ tvarkyklės tiesiai iš „NVIDIA“. Žemiau pasirinkite versiją: išvardytos tik tos, kurios palaiko šią plokštę. Jos atnaujinimai pateikiami kartu su „Prism OS“ naujinimais.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Prism OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Prism OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
-            <translation type="unfinished" />
+            <translation>Paties „NVIDIA“ versijos nepavyko įdiegti šiame kompiuteryje, todėl vietoj jos čia yra ši. Greitesnė žaidimuose ir 3D nei atvirojo kodo tvarkyklė. 550 versija tokia, kokią pateikia „Debian“. Joje daugiau klaidų nei paties „NVIDIA“ versijoje, ypač su VSync: išjungus VSync žaidimai gali mirgėti ir plyšti, o per „Xwayland“ veikiantys žaidimai, pavyzdžiui, „Minecraft Java Edition“, viso ekrano režimu gali strigti. Įjungus VSync žaidimo nustatymuose išvengiama daugumos šių problemų.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
-            <translation type="unfinished" />
+            <translation>%1 Žemiau galite vietoj jos išbandyti „Debian“ parengtą „NVIDIA“ tvarkyklės versiją.</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>„Prism OS“ paleista su atvirojo kodo tvarkykle, kad ekranas toliau veiktų. Aukščiau pasirinkite kitą versiją arba grįžkite prie atvirojo kodo tvarkyklės. Kas įvyko, parašyta faile /var/log/prismos/graphics-driver.log.</translation>
         </message>
     </context>
     <context>
@@ -9071,7 +9135,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>„%1“ nustatytas kaip privatus</translation>
+            <translation>„%1“ nustatytas kaip namų</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9276,6 +9340,22 @@
         <message>
             <source>Technical detail</source>
             <translation>Techninė informacija</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Susieti įrenginiai</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>„%1“ nustatytas kaip darbo</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>„%1“ buvo įjungta darbo tinklams</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>„%1“ buvo išjungta darbo tinklams</translation>
         </message>
     </context>
     <context>
@@ -10712,7 +10792,7 @@
         </message>
         <message>
             <source>Waits until this PC is on a network marked Home</source>
-            <translation>Laukiama, kol šis kompiuteris bus tinkle, pažymėtame kaip Privatusis</translation>
+            <translation>Laukiama, kol šis kompiuteris bus tinkle, pažymėtame kaip Namų</translation>
         </message>
         <message>
             <source>Choose a folder to mirror</source>
@@ -10794,7 +10874,7 @@
         </message>
         <message>
             <source>Waiting for a network marked Home</source>
-            <translation>Laukiama tinklo, pažymėto kaip Privatusis</translation>
+            <translation>Laukiama tinklo, pažymėto kaip Namų</translation>
         </message>
         <message>
             <source>1 file was changed on both devices. Both copies were kept</source>
@@ -11687,6 +11767,14 @@
             <source>For example 192.168.1.1</source>
             <translation>Pavyzdžiui, 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>Kaskart jungiantis naudoti naują privatų adresą</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>Visiems Wi-Fi tinklams. Kai kuriems namų maršrutizatoriams, kai tai įjungta, pritrūksta adresų.</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11793,6 +11881,10 @@
         <message>
             <source>VPN, proxy, IP addresses and saved networks</source>
             <translation>VPN, tarpinis serveris, IP adresai ir įrašyti tinklai</translation>
+        </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Prisijungta, be interneto</translation>
         </message>
     </context>
     <context>
@@ -11928,6 +12020,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>Įjunkite jį jungikliu, kai norėsite naudoti.</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>Privataus adreso pasirinkimas nepakeistas</translation>
         </message>
     </context>
     <context>
@@ -13257,7 +13353,7 @@
         </message>
         <message>
             <source>On another Prism OS PC on this network, open Settings &gt; Linked devices and choose Link a device. It shows up here. Both PCs need the network marked Home.</source>
-            <translation>Kitame šio tinklo Prism OS kompiuteryje atidarykite Parametrai &gt; Susieti įrenginiai ir pasirinkite Susieti įrenginį. Jis atsiras čia. Abiejuose kompiuteriuose tinklas turi būti pažymėtas kaip Privatusis.</translation>
+            <translation>Kitame šio tinklo Prism OS kompiuteryje atidarykite Parametrai &gt; Susieti įrenginiai ir pasirinkite Susieti įrenginį. Jis atsiras čia. Abiejuose kompiuteriuose tinklas turi būti pažymėtas kaip Namų.</translation>
         </message>
         <message>
             <source>Link</source>
@@ -13718,7 +13814,7 @@
         </message>
         <message>
             <source>Linked devices is experimental. Phones need Prism OS Mobile, and PCs need to be on a network marked Home.</source>
-            <translation>Susieti įrenginiai yra eksperimentinė funkcija. Telefonams reikia Prism OS Mobile, o kompiuteriai turi būti tinkle, pažymėtame kaip Privatusis.</translation>
+            <translation>Susieti įrenginiai yra eksperimentinė funkcija. Telefonams reikia Prism OS Mobile, o kompiuteriai turi būti tinkle, pažymėtame kaip Namų.</translation>
         </message>
         <message>
             <source>Link a device</source>
@@ -15147,6 +15243,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>Jo laukiantys dokumentai atšaukiami. Galite pridėti spausdintuvą iš naujo bet kada.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>Įrašo į %1</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>Kur įrašomi jūsų PDF failai</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>Atidaryti aplanką</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>Aplanko dar nėra</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>Jis sukuriamas, kai pirmą kartą spausdinate šiuo spausdintuvu.</translation>
         </message>
     </context>
     <context>
@@ -18402,6 +18518,241 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>Tvarkyklės įdiegtos</translation>
+        </message>
+        <message>
+            <source>Prism OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>Prism OS įdiegė šio kompiuterio aparatūros tvarkykles. Paleiskite iš naujo, kad pradėtumėte jas naudoti.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>Paleiskite iš naujo, kad veiktų garsas</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Prism OS switched it to another one, which works after a restart.</source>
+            <translation>Šio kompiuterio garso lustas nepasileido su įprasta tvarkykle. Prism OS perjungė jį į kitą, kuri veiks paleidus iš naujo.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>Paleiskite iš naujo, kad sutvarkytumėte grafiką</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Prism OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>Jūsų vaizdo plokštė tinkamai nepasileido, todėl ekrano vaizdą kuria procesorius, o vaizdo įrašai ir svetainės veiks lėtai. Prism OS pakeitė nustatymą, kuris šiam kompiuteriui netinka. Paleiskite iš naujo, kad naudotumėte plokštę.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>Jūsų vaizdo plokštė neveikia</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Prism OS nepavyko paleisti šio kompiuterio vaizdo plokštės, todėl ekrano vaizdą kuria procesorius. Vaizdo įrašai, žaidimai ir kai kurios svetainės veiks lėčiau, nei turėtų.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>Gauti NVIDIA tvarkyklę</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>Jūsų NVIDIA grafika naudoja bazinę tvarkyklę. NVIDIA tvarkyklė yra spartesnė ir veikia su daugiau programų ir žaidimų.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>Perjungti į pačios NVIDIA tvarkyklę</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>Šiame kompiuteryje esanti Debian NVIDIA tvarkyklė veikia toliau, bet pačios NVIDIA versija yra naujesnė ir žaidimuose turi mažiau klaidų, ypač naudojant VSync. Perjunkite skyriuje Nustatymai, kai jums bus patogu.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>„Wi-Fi“ reikia tvarkyklės</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>Šio kompiuterio Broadcom „Wi-Fi“ reikia Broadcom tvarkyklės. Prisijunkite kabeliu arba per telefono internetą, tada nustatykite ją skyriuje Nustatymai.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Xbox Wireless Adapter reikia tvarkyklės</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>Valdikliai negali prisijungti prie Xbox Wireless Adapter, kol neįdiegta jo tvarkyklė. Nustatykite ją skyriuje Nustatymai.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>Jūsų kamerai reikia tvarkyklės</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>Šio „Mac“ FaceTime HD kamerai reikia tvarkyklės ir jai skirtos „Apple“ programinės įrangos. Nustatykite ją skyriuje Nustatymai.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Sąranka</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>Šiukšlinė</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>seni atkūrimo taškai</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>naujinimų failai</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>programų talpykla</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>pašalintų programų likučiai</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>nenaudojama vieta „Windows“ režime</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>dideli failai Atsisiuntimuose</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>Vieta atlaisvinta automatiškai</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Prism OS cleared %1: %2.</source>
+            <translation>Diskas buvo beveik pilnas, todėl Prism OS išvalė %1: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>Atidaryti Parametrus</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>NVIDIA tvarkyklė pašalinta</translation>
+        </message>
+        <message>
+            <source>Prism OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/prismos/graphics-driver.</source>
+            <translation>Prism OS grąžino atvirąją tvarkyklę, kad ekranas toliau veiktų, ir paleido kompiuterį iš naujo. Galite dar kartą išbandyti NVIDIA tvarkyklę arba pasirinkti kitą versiją skyriuje Nustatymai &gt; Grafikos tvarkyklė. Ką kompiuteris tuo metu darė, įrašyta aplanke /var/log/prismos/graphics-driver.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>NVIDIA tvarkyklė nepasileido</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>Prism OS paleista su atvirąja tvarkykle, kad ekranas toliau veiktų. NVIDIA tvarkyklę galite vėl įdiegti skyriuje Nustatymai &gt; Grafikos tvarkyklė. Kas nutiko, įrašyta faile /var/log/prismos/graphics-driver.log.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>Dar kartą paleiskite iš naujo, kad veiktų 32 bitų programos</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Prism OS has updated it now. Restart once more and they will work.</source>
+            <translation>Steam ir 32 bitų programos buvo įjungtos, bet paleisties meniu nebuvo atnaujintas, todėl jos liko išjungtos. Dabar Prism OS jį atnaujino. Dar kartą paleiskite iš naujo ir jos veiks.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>Nepavyko įjungti 32 bitų programų</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Prism OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/prismos/32bit.log.</source>
+            <translation>Steam ir 32 bitų programos įjungtos, bet Prism OS nepavyko atnaujinti paleisties meniu, todėl jos vis dar neveikia ir paleidimas iš naujo to nepakeis. Kas nepavyko, įrašyta faile /var/log/prismos/32bit.log.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>„Taupyti atmintį“ įjungta</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Prism OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>Šiame kompiuteryje yra ne daugiau kaip 4 GB atminties, todėl Prism OS suglaudina kurį laiką nenaudotą atmintį. Tai galite išjungti skyriuje Nustatymai &gt; Maitinimas.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>„Taupyti atmintį“ išjungta</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>Šiame kompiuteryje pakanka atminties, kad programos atsidarytų kuo greičiau. „Taupyti atmintį“ galite bet kada įjungti skyriuje Nustatymai &gt; Maitinimas.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Įjungti</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>Palikti kaip yra</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>Naudoti mažiau atminties?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Prism OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>„Taupyti atmintį“ suglaudina kurį laiką nenaudotą atmintį, todėl Prism OS jos naudoja mažiau. Kompiuteriui pabuvus neaktyviam, programos gali atsidaryti šiek tiek lėčiau. Tai galite bet kada pakeisti skyriuje Nustatymai &gt; Maitinimas.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>NVIDIA tvarkyklė</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>„Wi-Fi“ tvarkyklė</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Xbox Wireless Adapter tvarkyklė</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>Kameros tvarkyklė</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>Paleiskite iš naujo ir, vos pasirodžius mėlynam ekranui, paspauskite rodyklės žemyn klavišą (laukiama tik 10 sekundžių). Pasirinkite Enroll MOK, o ne Continue boot, tada Continue, tada Yes. Mažosiomis raidėmis įveskite kodą %1 ir paspauskite Enter (rašant nieko nerodoma), tada pasirinkite Reboot. Paveikslėlį rasite skyriuje Nustatymai.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>%1 negali pasileisti, kai įjungtas saugusis įkrovimas</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>Šio kompiuterio programinė aparatinė įranga nepriėmė prašymo pasitikėti tvarkyklės raktu, todėl mėlynas ekranas, kuriame galėtumėte jį patvirtinti, nepasirodys. Ką galite padaryti, rasite skyriuje Nustatymai.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>Mėlynas ekranas nepasirodė</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 išjungta, nes jos raktas vis dar nepatvirtintas, o šis kompiuteris pasileido jūsų neatsiklausęs.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>Tvarkyklės raktas nepatvirtintas</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 išjungta, nes baigėsi mėlyno ekrano laikas, jis buvo uždarytas arba negavo teisingo kodo. Mėlynas ekranas vėl pasirodys kitą kartą paleidžiant iš naujo.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1: reikia dar vieno veiksmo</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>Saugusis įkrovimas įjungtas, todėl šis kompiuteris turi pasitikėti raktu, kuriuo pasirašyta tvarkyklė.</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchingFilesPage</name>
         <message>
             <source>The index was not rebuilt.</source>
@@ -20168,6 +20519,18 @@
         <message>
             <source>Off. Games run at the processor's usual speed.</source>
             <translation>Išjungta. Žaidimai veikia įprastu procesoriaus greičiu.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>„Windows“ režimas</translation>
+        </message>
+        <message>
+            <source>Shut down Windows mode when a game starts</source>
+            <translation>Paleidus žaidimą išjungti „Windows“ režimą</translation>
+        </message>
+        <message>
+            <source>Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.</source>
+            <translation>Tik kai neatidaryta jokia „Windows“ programa, kad žaidimas gautų atmintį, kurią naudojo „Windows“. Kai atidaryta „Windows“ programa, „Windows“ režimas veikia toliau.</translation>
         </message>
     </context>
     <context>
@@ -22597,7 +22960,7 @@
         </message>
         <message>
             <source>Some updates were kept back</source>
-            <translation type="unfinished" />
+            <translation>Kai kurie naujinimai sulaikyti</translation>
         </message>
     </context>
     <context>
@@ -22760,11 +23123,11 @@
         </message>
         <message>
             <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Juos įdiegus būtų pašalinta šiame kompiuteryje įdiegta programinė įranga. Naujinimas niekada nepašalina to, ką įdiegėte, todėl jie laukia, kol galės būti įdiegti to nepašalindami.</translation>
         </message>
         <message>
             <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Juos įdiegus būtų pašalinta: %1. Naujinimas niekada nepašalina jūsų įdiegtos programos, todėl jie laukia, kol galės būti įdiegti jos nepašalindami.</translation>
         </message>
     </context>
     <context>
@@ -22945,18 +23308,6 @@
         <message>
             <source>Get driver</source>
             <translation>Gauti tvarkyklę</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Dar vienas žingsnis kitą kartą paleidus iš naujo</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Saugusis įkrovimas įjungtas, todėl jūsų kompiuteris turi pasitikėti raktu, kuriuo pasirašyta Wi-Fi tvarkyklė. Paleidus iš naujo, prieš Prism OS pasirodo mėlynas ekranas. Paspauskite klavišą, kad tęstumėte, tada pasirinkite Enroll MOK, Continue ir Yes, įveskite šį kodą ir paspauskite Enter, tada pasirinkite Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>Įvedant nieko nesimato ekrane. Jei mėlynas ekranas praslinko, Wi-Fi lieka išjungtas, kol raktas neįregistruotas. Gaukite tvarkyklę dar kartą iš čia, kad gautumėte naują kodą.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -24316,6 +24667,22 @@
             <source>%1, activated</source>
             <translation>%1, suaktyvinta</translation>
         </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>Rėmelis aplink „Windows“ programas</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Prism OS</source>
+            <translation>Spalvotas kraštas aplink kiekvieną „Windows“ programą, kad atskirtumėte ją nuo tos pačios programos sistemoje „Prism OS“</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>Tam reikia grafikos spartinimo, kurio šis kompiuteris nenaudoja</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>Rėmelio spalva</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>
@@ -24419,18 +24786,6 @@
         <message>
             <source>Get driver</source>
             <translation>Gauti tvarkyklę</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Dar vienas žingsnis kitą kartą paleidus iš naujo</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Saugusis įkrovimas įjungtas, todėl jūsų kompiuteris turi pasitikėti raktu, kuriuo pasirašyta adapterio tvarkyklė. Paleidus iš naujo, prieš Prism OS pasirodo mėlynas ekranas. Paspauskite klavišą, kad tęstumėte, tada pasirinkite Enroll MOK, Continue ir Yes, įveskite šį kodą ir paspauskite Enter, tada pasirinkite Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Įvedant nieko nesimato ekrane. Jei mėlynas ekranas praslinko, adapteris lieka išjungtas, kol raktas neįregistruotas. Pašalinkite tvarkyklę ir gaukite ją dar kartą iš čia, kad gautumėte naują kodą.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

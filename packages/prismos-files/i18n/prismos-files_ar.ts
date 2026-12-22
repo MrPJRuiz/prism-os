@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>لا يوجد قرص في محرك الأقراص هذا. أدخل قرصًا وسيُفتح هنا.</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation>قرص صوتي مضغوط</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1050,10 +1054,6 @@
             <translation>لا يستطيع Prism OS العثور على «%1». تحقق من الإملاء وحاول مرة أخرى.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>هذا ليس مكانًا يعرفه Prism OS. اكتب مجلدًا أو ملفًا مثل ~/Documents، أو عنوان ويب.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>إنشاء ملف</translation>
         </message>
@@ -1190,6 +1190,35 @@
         <message>
             <source>extract</source>
             <translation>الاستخراج</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>إعادة إنشاء الاختصار الجديد</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>التراجع عن الاختصار الجديد</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>هذا ليس مكانًا أو برنامجًا يعرفه Prism OS. اكتب مجلدًا أو ملفًا مثل ~/Documents، أو عنوان ويب، أو اسم تطبيق.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - اختصار</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>اختصار</translation>
+        </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>إعادة إنشاء الملف الجديد</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>التراجع عن الملف الجديد</translation>
         </message>
     </context>
     <context>
@@ -1898,6 +1927,22 @@
             <source>Double-click to open an item (single-click to select)</source>
             <translation>نقر مزدوج لفتح عنصر (نقرة مفردة للتحديد)</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>إنشاء اختصار</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>نقل إلى هنا</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>نسخ هنا</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>إنشاء اختصارات هنا</translation>
+        </message>
     </context>
     <context>
         <name>FolderLook</name>
@@ -2238,6 +2283,10 @@
         <message>
             <source>No disc</source>
             <translation>لا يوجد قرص</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation>افتحه لتشغيل الأغاني أو نسخها</translation>
         </message>
     </context>
     <context>
@@ -3402,6 +3451,41 @@
         </message>
     </context>
     <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>صندوق آمن</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>تعذر فتح الصندوق الآمن</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>يحتاج الصندوق الآمن إلى شاشة Wayland الخاصة بسطح المكتب، وهي غير موجودة.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>تعذر إعداد عامل تصفية استدعاءات النظام الخاص بالصندوق الآمن.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>تعذر إعداد الصندوق الآمن.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't make the sealed space for it.</source>
+            <translation>تعذر على Prism OS إنشاء المساحة المعزولة له.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>تم إغلاق %1 على الفور</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>قد يحتاج إلى شيء يمنعه الصندوق الآمن، مثل الإنترنت.</translation>
+        </message>
+    </context>
+    <context>
         <name>SafeBoxPlan</name>
         <message>
             <source>Only files can open in the safe box.</source>
@@ -3557,10 +3641,6 @@
             <translation>إنشاء اختصار</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>يفتح الاختصار ملفًا أو مجلدًا أو صفحة ويب من هنا.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>الموقع</translation>
         </message>
@@ -3583,6 +3663,30 @@
         <message>
             <source>Create</source>
             <translation>إنشاء</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>يفتح الاختصار ملفًا أو مجلدًا أو تطبيقًا أو صفحة ويب من هنا.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>استعراض…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>ملف</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>مجلد</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>اختيار ملف</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>اختيار مجلد</translation>
         </message>
     </context>
     <context>

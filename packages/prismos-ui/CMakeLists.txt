@@ -45,9 +45,12 @@ qt_add_qml_module(prismosui
         src/nopaste.cpp src/nopaste.h
         src/nopopupresize.cpp src/nopopupresize.h
         src/secretcopy.cpp src/secretcopy.h
-        src/timeformat.cpp src/timeformat.h src/clockformat.h
+        src/timeformat.cpp src/timeformat.h src/clockformat.h src/longdate.h
         src/regionformat.cpp src/regionformat.h src/regionlocale.h
-        src/translations.cpp
+        src/networkaddress.cpp src/networkaddress.h
+        src/networktrust.cpp src/networktrust.h
+        src/translations.cpp src/translations.h
+        src/crashtrace.cpp
         src/smoothwheel.cpp
 )
 
@@ -83,6 +86,17 @@ file(GLOB QML_SCRIPTS ${CMAKE_CURRENT_SOURCE_DIR}/qml/*.js)
 install(FILES ${QML_SCRIPTS} DESTINATION ${PRISMOS_UI_QML_DIR})
 install(FILES gallery/Gallery.qml DESTINATION ${CMAKE_INSTALL_DATADIR}/prismos-ui)
 
+# The same translations for scripts and services (prismos-text), and for the
+# start-up screen, whose words are pictures (boot-words).
+add_executable(prismos-text src/text/main.cpp src/uilanguage.h)
+target_include_directories(prismos-text PRIVATE src)
+target_link_libraries(prismos-text PRIVATE Qt6::Core)
+install(TARGETS prismos-text RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+add_executable(boot-words src/bootwords/main.cpp src/uilanguage.h)
+target_include_directories(boot-words PRIVATE src)
+target_link_libraries(boot-words PRIVATE Qt6::Gui)
+install(TARGETS boot-words RUNTIME DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/prismos)
+
 if(PRISMOS_UI_GALLERY)
     add_executable(prismos-ui-gallery gallery/main.cpp)
     target_link_libraries(prismos-ui-gallery PRIVATE Qt6::Gui Qt6::Qml Qt6::Quick)
@@ -113,6 +127,12 @@ if(PRISMOS_UI_TESTS)
     target_include_directories(regionformat-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
     target_link_libraries(regionformat-test PRIVATE Qt6::Qml Qt6::DBus Qt6::Test KF6::ConfigCore)
     add_test(NAME regionformat COMMAND regionformat-test)
+
+    add_executable(networkaddress-test tests/networkaddress_test.cpp src/networkaddress.cpp)
+    set_target_properties(networkaddress-test PROPERTIES AUTOMOC ON)
+    target_include_directories(networkaddress-test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+    target_link_libraries(networkaddress-test PRIVATE Qt6::Qml Qt6::Test)
+    add_test(NAME networkaddress COMMAND networkaddress-test)
 endif()
 
 # Translations: i18n/<package>_<lang>.ts, compiled to .qm and loaded by

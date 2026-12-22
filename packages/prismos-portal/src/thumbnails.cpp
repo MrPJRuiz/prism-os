@@ -51,7 +51,7 @@ public:
 
     QString errorString() const override
     {
-        return m_image.isNull() ? QStringLiteral("No preview") : QString();
+        return m_image.isNull() ? QCoreApplication::translate("Thumbnails", "No preview") : QString();
     }
 
     void cancel() override

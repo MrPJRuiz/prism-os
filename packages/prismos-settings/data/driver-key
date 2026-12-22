@@ -1,0 +1,266 @@
+#!/bin/sh
+# Secure Boot and the drivers built on this PC (NVIDIA's, the Xbox Wireless
+# Adapter's, Broadcom Wi-Fi's, the FaceTime HD camera's): which key signed
+# them, whether the firmware trusts it, and asking it to. Run as root by the
+# scripts that install them, and at each start-up while an answer is awaited
+# (prismos-driver-key.service).
+#
+#   cert [MODULE]   print the certificate of the key that signed the module
+#                   file MODULE, or without one of the key dkms signs with.
+#                   Exit 1 when there is none.
+#   needed CERT     exit 0 when Secure Boot is on and CERT isn't trusted yet
+#   ask CERT [-]    ask the firmware to trust CERT at the next restart and
+#                   print the code its blue screen wants, or with - read the
+#                   code to use from stdin. The code still waiting to be
+#                   typed is kept, so one written down stays right. Exit 1
+#                   when the firmware did not take the request.
+#   settle          at start-up: see what became of the last request, and
+#                   ask again when the key still isn't trusted
+#   release         withdraw the request when no driver built here is left
+#   status          a few lines for a problem report, without the code
+#
+# shim's MokManager (the blue screen) deletes the request as soon as it
+# starts, before it shows anything. So a request still there after a restart
+# means the blue screen never ran, and one gone without the key being
+# trusted means it timed out, was closed or never got the right code.
+#
+# In /var/lib/prismos/graphics-driver, where Settings reads them:
+#   enrol-code      the code, until the key is trusted
+#   enrol-asked     the start-up it was asked in, then the certificate
+#   enrol-result    "missed N" (the blue screen ran), "unseen N" (it did
+#                   not), N being the restarts gone by, or "refused 0"
+
+set -u
+export LC_ALL=C.UTF-8
+
+STATE=/var/lib/prismos/graphics-driver
+CODE_FILE=$STATE/enrol-code
+ASKED=$STATE/enrol-asked
+RESULT=$STATE/enrol-result
+LOG=/var/log/prismos/graphics-driver.log
+OWN_CONF=/etc/dkms/framework.conf.d/50-prismos-driver-signing.conf
+OWN_CERT=/var/lib/prismos/driver-signing/cert.der
+DKMS_CERT=/var/lib/dkms/mok.pub
+
+# The blue screen reads keys as the firmware sees them: on some PCs that is
+# always a US keyboard, on others the keyboard's own layout, and it shows
+# nothing typed. Digits need Shift on French, Belgian, Czech and other
+# keyboards in the second case and must not have it in the first, and the
+# number pad needs Num Lock. These letters are in the same place, without
+# Shift, on all of them (not a, q, w, y, z and m, which move, nor i, l and
+# o, which are easily misread).
+LETTERS=bcdefghjknprstuvx
+
+log() {
+    mkdir -p "$(dirname "$LOG")"
+    echo "$(date '+%F %T') key: $*" >> "$LOG"
+}
+
+boot_id() { cat /proc/sys/kernel/random/boot_id 2>/dev/null; }
+
+# Off as well when shim was told not to check signatures: the kernel then
+# loads any driver.
+secure_boot() {
+    out=$(mokutil --sb-state 2>/dev/null)
+    case $out in
+    *"validation is disabled"*) return 1 ;;
+    *"SecureBoot enabled"*) return 0 ;;
+    esac
+    return 1
+}
+
+# enrolled, pending (asked for, the blue screen not seen yet), blocked or
+# missing.
+key_state() {
+    out=$(mokutil --test-key "$1" 2>&1)
+    case $out in
+    *"already enrolled"* | *"already in db"* | *"already in the built-in trusted keyring"*) echo enrolled ;;
+    *"enrollment request"*) echo pending ;;
+    *"blocked in"*) echo blocked ;;
+    *) echo missing ;;
+    esac
+}
+
+configured_cert() {
+    if [ -s "$OWN_CONF" ] && [ -s "$OWN_CERT" ]; then
+        echo "$OWN_CERT"
+    elif [ -s "$DKMS_CERT" ]; then
+        echo "$DKMS_CERT"
+    else
+        return 1
+    fi
+}
+
+# Hex digits alone, upper case, no leading zeros: modinfo and openssl write
+# the same serial number differently.
+plain_hex() { tr -dc '0-9A-Fa-f' | tr a-f A-F | sed 's/^0*//'; }
+
+# Two keys can be on one PC, dkms's own and the one Anti-cheat makes, and
+# trusting the one that did not sign the driver leads nowhere.
+module_cert() {
+    signed=$(modinfo -F sig_key "$1" 2>/dev/null | plain_hex)
+    [ -n "$signed" ] || return 1
+    for cert in "$OWN_CERT" "$DKMS_CERT" \
+        $(sed -n 's/^[[:space:]]*mok_certificate=//p' /etc/dkms/framework.conf /etc/dkms/framework.conf.d/*.conf 2>/dev/null | tr -d "\"'"); do
+        [ -s "$cert" ] || continue
+        serial=$(openssl x509 -inform DER -in "$cert" -noout -serial 2>/dev/null | sed 's/^serial=//' | plain_hex)
+        if [ "$serial" = "$signed" ]; then
+            echo "$cert"
+            return 0
+        fi
+    done
+    return 1
+}
+
+save() {
+    mkdir -p "$STATE"
+    chmod 755 "$STATE"
+    printf '%s\n' "$2" > "$1.new" && chmod 644 "$1.new" && mv -f "$1.new" "$1"
+}
+
+clear_all() { rm -f "$CODE_FILE" "$ASKED" "$RESULT"; }
+
+new_code() {
+    head -c 4096 /dev/urandom | LC_ALL=C tr -dc "$LETTERS" | cut -c1-8
+}
+
+refused() {
+    log "$1"
+    rm -f "$CODE_FILE" "$ASKED"
+    save "$RESULT" "refused 0"
+    return 1
+}
+
+# $2: a code the person was shown elsewhere (Anti-cheat keeps its own).
+ask() {
+    cert=$1 given=$2
+    saved=$(cat "$CODE_FILE" 2>/dev/null)
+    case $(key_state "$cert") in
+    enrolled)
+        clear_all
+        return 0
+        ;;
+    blocked)
+        refused "the firmware's own list blocks $cert"
+        return 1
+        ;;
+    pending)
+        if [ -z "$given" ] && [ -n "$saved" ]; then
+            [ -s "$ASKED" ] || save "$ASKED" "$(boot_id)
+$cert"
+            printf '%s\n' "$saved"
+            return 0
+        fi
+        # mokutil leaves a request that is already there as it was, with
+        # its old code, and says nothing went wrong. It can only withdraw
+        # all of it, so a key another program queued goes too; that program
+        # can ask again.
+        mokutil --revoke-import >/dev/null 2>&1
+        ;;
+    esac
+    code=$given
+    if [ -z "$code" ]; then
+        code=$saved
+        case $code in
+        ????????) case $code in *[!$LETTERS]*) code=$(new_code) ;; esac ;;
+        *) code=$(new_code) ;;
+        esac
+    fi
+    said=$(printf '%s\n%s\n' "$code" "$code" | mokutil --import "$cert" 2>&1)
+    status=$?
+    # Asked of the firmware's own store rather than trusting the exit
+    # status alone: one that is full or read-only must not end in a code
+    # for a blue screen that never comes.
+    if [ "$status" != 0 ] || [ "$(key_state "$cert")" != pending ]; then
+        refused "the firmware did not take the request for $cert (mokutil $status): $(printf '%s' "$said" | grep -v 'password' | tr '\n' ' ')"
+        return 1
+    fi
+    log "asked the firmware to trust $cert at the next restart"
+    case $(cat "$RESULT" 2>/dev/null) in refused*) rm -f "$RESULT" ;; esac
+    # Anti-cheat's code is only noted here when a driver's is, which it
+    # has just replaced.
+    if [ -z "$given" ] || [ -n "$saved" ]; then
+        save "$CODE_FILE" "$code"
+        save "$ASKED" "$(boot_id)
+$cert"
+    fi
+    printf '%s\n' "$code"
+}
+
+settle() {
+    [ -s "$CODE_FILE" ] || [ -s "$ASKED" ] || [ -s "$RESULT" ] || return 0
+    [ "$(sed -n 1p "$ASKED" 2>/dev/null)" != "$(boot_id)" ] || return 0
+    cert=$(sed -n 2p "$ASKED" 2>/dev/null)
+    [ -s "$cert" ] || cert=$(configured_cert) || { clear_all; return 0; }
+    state=$(key_state "$cert")
+    if [ "$state" = enrolled ]; then
+        log "the key was approved: $cert"
+        clear_all
+        return 0
+    fi
+    if ! secure_boot; then
+        # Drivers load without the key, so there is nothing left to approve.
+        [ "$state" != pending ] || mokutil --revoke-import >/dev/null 2>&1
+        clear_all
+        return 0
+    fi
+    # A refused request left nothing to come of it.
+    [ -s "$CODE_FILE" ] || [ -s "$ASKED" ] || return 0
+    tries=$(sed -n 's/^[a-z]* \([0-9][0-9]*\)$/\1/p' "$RESULT" 2>/dev/null)
+    tries=$((${tries:-0} + 1))
+    if [ "$state" = pending ]; then
+        log "the blue screen did not run at this start-up, the request is still waiting ($tries)"
+        save "$RESULT" "unseen $tries"
+        save "$ASKED" "$(boot_id)
+$cert"
+    else
+        log "the blue screen ran but the key was not approved ($tries)"
+        save "$RESULT" "missed $tries"
+        ask "$cert" "" >/dev/null
+    fi
+}
+
+release() {
+    [ -z "$(dkms status 2>/dev/null)" ] || return 0
+    if cert=$(sed -n 2p "$ASKED" 2>/dev/null) && [ -s "$cert" ] || cert=$(configured_cert); then
+        [ "$(key_state "$cert")" != pending ] || mokutil --revoke-import >/dev/null 2>&1
+    fi
+    clear_all
+}
+
+status() {
+    if secure_boot; then echo "Secure Boot: on"; else echo "Secure Boot: off, or drivers are not checked"; fi
+    for cert in "$OWN_CERT" "$DKMS_CERT"; do
+        [ -s "$cert" ] && echo "Key $cert: $(key_state "$cert")"
+    done
+    for ko in "/lib/modules/$(uname -r)/updates/dkms/"*.ko*; do
+        [ -e "$ko" ] && echo "$(basename "$ko"): signed with $(module_cert "$ko" || echo "no key known here")"
+    done
+    [ -s "$RESULT" ] && echo "Last request: $(cat "$RESULT")"
+    return 0
+}
+
+case "${1:-}" in
+cert)
+    if [ -n "${2:-}" ]; then module_cert "$2"; else configured_cert; fi
+    ;;
+needed)
+    secure_boot && [ -s "${2:-}" ] && [ "$(key_state "$2")" != enrolled ]
+    ;;
+ask)
+    given=
+    if [ "${3:-}" = - ]; then
+        IFS= read -r given || true
+        case $given in "" | *[!0-9a-z]*) echo "The code has to be digits or small letters." >&2; exit 2 ;; esac
+    fi
+    [ -s "${2:-}" ] || { echo "There is no key to approve yet." >&2; exit 1; }
+    ask "$2" "$given"
+    ;;
+settle | release | status)
+    "$1"
+    ;;
+*)
+    echo "usage: $0 cert [module] | needed cert | ask cert [-] | settle | release | status" >&2
+    exit 2
+    ;;
+esac

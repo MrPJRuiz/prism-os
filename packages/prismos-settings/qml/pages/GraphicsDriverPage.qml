@@ -11,7 +11,7 @@ import PrismOS.UI as UI
 // exists, where it is installed already, or where NVIDIA's own build could
 // not be installed on this PC (#368). Everything happens here; with Secure Boot on,
 // the one step outside Prism OS is typing a code into the firmware's own blue
-// screen at the next restart, so the page shows that code and what to press.
+// screen at the next restart, so the page shows that code and what to press (DriverKeyCard).
 PageScroll {
     id: page
 
@@ -42,6 +42,8 @@ PageScroll {
     onChannelChanged: page.checkMessage = ""
     readonly property bool changing: page.choice !== page.installed
         || (page.choice === "nvidia-own" && page.targetVersion.length > 0 && (!page.sameChannel || page.updateAvailable))
+
+    readonly property bool didNotStart: !Graphics.busy && Graphics.nvidiaInstalled && Graphics.fallback === "other"
 
     // 550 lacks the explicit sync Xwayland needs (555 and newer), so
     // Minecraft Java and other X11 games flicker, tear or crash in full
@@ -102,44 +104,6 @@ PageScroll {
                     ? qsTr("%1 Debian's build of NVIDIA's driver is below to try instead.").arg(Graphics.error) : Graphics.error, true);
                 page.choice = page.installed;
                 page.channel = page.installedChannel;
-            }
-        }
-    }
-
-    Rectangle {
-        Layout.fillWidth: true
-        visible: !Graphics.busy && Graphics.enrolCode.length > 0
-        onVisibleChanged: if (visible) page.contentY = 0
-        implicitHeight: instructions.implicitHeight + 40
-        color: "#101010"
-        border.color: "#ffdc36"
-        border.width: 4
-        radius: 12
-        ColumnLayout {
-            id: instructions
-            anchors.fill: parent
-            anchors.margins: 20
-            spacing: 10
-            UI.Label {
-                Layout.fillWidth: true
-                text: qsTr("Secure Boot · Save this code before restarting")
-                size: 21
-                color: "#ffdc36"
-                font.weight: UI.Style.weightSemiBold
-                wrapMode: Text.WordWrap
-            }
-            UI.Label {
-                text: Graphics.enrolCode
-                size: 34
-                color: "white"
-                font.letterSpacing: 3
-            }
-            UI.Label {
-                Layout.fillWidth: true
-                text: qsTr("1. On the blue screen, press any key immediately. Prism OS requests 30 seconds, but the countdown may be shorter.\n2. Choose Enroll MOK → Continue → Yes to trust the driver key.\n3. Type the code above and press Enter. Nothing appears as you type.\n4. Choose Reboot. If you miss the screen, restart again with the same code.")
-                size: 16
-                color: "white"
-                wrapMode: Text.WordWrap
             }
         }
     }
@@ -534,10 +498,42 @@ PageScroll {
         }
     }
 
+    DriverKeyCard {
+        active: Graphics.nvidiaInstalled && !Graphics.busy && Graphics.driverInUse !== "nvidia"
+    }
+
+    // The key is trusted, or was never the trouble, and the driver still did
+    // not load at this start-up: another restart would only do the same.
+    UI.Card {
+        Layout.fillWidth: true
+        visible: page.didNotStart
+        tinted: true
+        padding: 18
+
+        ColumnLayout {
+            width: parent.width
+            spacing: 8
+
+            UI.Label {
+                Layout.fillWidth: true
+                text: qsTr("NVIDIA's driver did not start on this PC")
+                font.weight: UI.Style.weightSemiBold
+                wrapMode: Text.WordWrap
+            }
+
+            UI.Label {
+                Layout.fillWidth: true
+                text: qsTr("Prism OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/prismos/graphics-driver.log.")
+                color: UI.Style.inkMuted
+                wrapMode: Text.WordWrap
+            }
+        }
+    }
 
     UI.Card {
         Layout.fillWidth: true
-        visible: Graphics.hasNvidia && !Graphics.busy && Graphics.restartNeeded
+        visible: !Graphics.busy && Graphics.restartNeeded && !page.didNotStart
+            && !(DriverKey.result === "refused" && Graphics.fallback === "key")
 
         Column {
             width: parent.width

@@ -95,6 +95,46 @@
             <source>Blurs the desktop behind the text so it stays easy to read.</source>
             <translation>文字の背後のデスクトップをぼかして、読みやすくします。</translation>
         </message>
+        <message>
+            <source>Colours</source>
+            <translation>色</translation>
+        </message>
+        <message>
+            <source>Change any of these in the scheme you chose. Choosing another scheme brings its own colours.</source>
+            <translation>選んだ配色の色を個別に変更できます。別の配色を選ぶと、その配色の色になります。</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>文字の色</translation>
+        </message>
+        <message>
+            <source>What you type, and most of what programs print.</source>
+            <translation>入力した文字と、プログラムが表示するほとんどの文字。</translation>
+        </message>
+        <message>
+            <source>Background colour</source>
+            <translation>背景の色</translation>
+        </message>
+        <message>
+            <source>Prompt colour</source>
+            <translation>プロンプトの色</translation>
+        </message>
+        <message>
+            <source>Your name and this PC's before each command. Anything else that programs print in green changes with it.</source>
+            <translation>各コマンドの前に表示されるユーザー名とこの PC の名前。プログラムが緑で表示するほかの文字も一緒に変わります。</translation>
+        </message>
+        <message>
+            <source>Reset to defaults</source>
+            <translation>既定値にリセット</translation>
+        </message>
+        <message>
+            <source>Puts every setting on this page back to how it came.</source>
+            <translation>このページのすべての設定を最初の状態に戻します。</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>リセット</translation>
+        </message>
     </context>
     <context>
         <name>Chrome</name>
@@ -237,6 +277,13 @@
         <message>
             <source>Print selection</source>
             <translation>選択範囲を印刷</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourRow</name>
+        <message>
+            <source>Use the scheme's colour</source>
+            <translation>配色の色を使う</translation>
         </message>
     </context>
     <context>

@@ -2452,6 +2452,10 @@
             <source>This week's camera and microphone use in History</source>
             <translation>इतिहास में इस सप्ताह कैमरे और माइक्रोफ़ोन का उपयोग</translation>
         </message>
+        <message>
+            <source>In use now</source>
+            <translation>अभी उपयोग में</translation>
+        </message>
     </context>
     <context>
         <name>PasswordPill</name>
@@ -2544,6 +2548,77 @@
         <message>
             <source>Now</source>
             <translation>अभी</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Turn back on</source>
+            <translation>वापस चालू करें</translation>
+        </message>
+        <message>
+            <source>The network is off</source>
+            <translation>नेटवर्क बंद है</translation>
+        </message>
+        <message>
+            <source>The panic key cut it. Turn it back on when you are ready.</source>
+            <translation>पैनिक कुंजी ने इसे बंद किया। जब आप तैयार हों, तो इसे वापस चालू करें।</translation>
+        </message>
+        <message>
+            <source>A USB device</source>
+            <translation>एक USB डिवाइस</translation>
+        </message>
+        <message>
+            <source>%1 says it's a keyboard. Allow it only if you plugged in a keyboard.</source>
+            <translation>%1 खुद को कीबोर्ड बता रहा है। इसे तभी अनुमति दें जब आपने कीबोर्ड लगाया हो।</translation>
+        </message>
+        <message>
+            <source>%1 says it's a network adapter. Allow it only if you recognise it.</source>
+            <translation>%1 खुद को नेटवर्क एडाप्टर बता रहा है। इसे तभी अनुमति दें जब आप इसे पहचानते हों।</translation>
+        </message>
+        <message>
+            <source>%1 was plugged in. Allow it only if you recognise it.</source>
+            <translation>%1 को प्लग इन किया गया। इसे तभी अनुमति दें जब आप इसे पहचानते हों।</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>समीक्षा करें</translation>
+        </message>
+        <message>
+            <source>Allow once</source>
+            <translation>एक बार अनुमति दें</translation>
+        </message>
+        <message>
+            <source>Keep blocked</source>
+            <translation>अवरुद्ध रखें</translation>
+        </message>
+        <message>
+            <source>Prism OS blocked a USB device</source>
+            <translation>Prism OS ने एक USB डिवाइस को ब्लॉक किया</translation>
+        </message>
+        <message>
+            <source>You can also allow it from the shield on the taskbar.</source>
+            <translation>आप इसे टास्कबार पर मौजूद शील्ड से भी अनुमति दे सकते हैं।</translation>
+        </message>
+        <message>
+            <source>A security update has been ready for over a day. Installing it keeps your computer protected.</source>
+            <translation>एक सुरक्षा अपडेट एक दिन से ज़्यादा समय से तैयार है। इसे इंस्टॉल करने से आपका कंप्यूटर सुरक्षित रहता है।</translation>
+        </message>
+        <message>
+            <source>%1 security updates have been ready for over a day. Installing them keeps your computer protected.</source>
+            <translation>%1 सुरक्षा अपडेट एक दिन से ज़्यादा समय से तैयार हैं। इन्हें इंस्टॉल करने से आपका कंप्यूटर सुरक्षित रहता है।</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>बाद में</translation>
+        </message>
+        <message>
+            <source>Install now</source>
+            <translation>अभी इंस्टॉल करें</translation>
+        </message>
+        <message>
+            <source>Security updates are waiting</source>
+            <translation>सुरक्षा अपडेट प्रतीक्षा में हैं</translation>
         </message>
     </context>
     <context>
@@ -3594,6 +3669,10 @@
         <message>
             <source>Instant hotspot, no password needed</source>
             <translation>इंस्टेंट हॉटस्पॉट, पासवर्ड की ज़रूरत नहीं</translation>
+        </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>कनेक्ट है, इंटरनेट नहीं</translation>
         </message>
     </context>
     <context>

@@ -5,11 +5,13 @@
 // ever shown as it is. Each message is either recognised as a reason the
 // person cannot sign in right now, or dropped.
 
-const wrongPassword = qsTr("That password did not work");
-const wrongPasswordOrPin = qsTr("That password or PIN did not work");
-const wrongPin = qsTr("That PIN did not work");
-const unavailable = qsTr("You can't sign in right now. Try again in a moment.");
-const fingerprintFailed = qsTr("That fingerprint wasn't recognised. Try again, or type your password");
+// Functions, so each is read in the language on the screen now: the sign-in
+// screen changes language with the account chosen.
+const wrongPassword = () => qsTr("That password did not work");
+const wrongPasswordOrPin = () => qsTr("That password or PIN did not work");
+const wrongPin = () => qsTr("That PIN did not work");
+const unavailable = () => qsTr("You can't sign in right now. Try again in a moment.");
+const fingerprintFailed = () => qsTr("That fingerprint wasn't recognised. Try again, or type your password");
 
 // pam_prismos_pin, after too many wrong PINs: the password still works.
 const pinWait = /wrong PINs\b.*\bin (a|\d+) minutes?/i;
@@ -33,7 +35,7 @@ function translate(message) {
     }
     for (const pattern of blockingPatterns) {
         if (pattern.test(text))
-            return unavailable;
+            return unavailable();
     }
     return "";
 }

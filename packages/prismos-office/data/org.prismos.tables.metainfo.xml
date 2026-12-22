@@ -13,9 +13,7 @@
     </p>
     <p>
       Excel files open in Tables and save back as .xlsx unless you
-      choose otherwise, so they still open in Excel. Tables is
-      LibreOffice Calc with the Prism OS start screen, ribbon and
-      defaults.
+      choose otherwise, so they still open in Excel.
     </p>
   </description>
   <launchable type="desktop-id">libreoffice-calc.desktop</launchable>

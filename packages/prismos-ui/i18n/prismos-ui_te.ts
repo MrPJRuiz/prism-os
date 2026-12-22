@@ -2,6 +2,100 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="te">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>సురక్షితంగా ప్రారంభమవుతోంది</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>మీ డిస్క్ పాస్‌వర్డ్ నమోదు చేయండి</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>ఆ పాస్‌వర్డ్ పని చేయలేదు. మళ్ళీ ప్రయత్నించండి.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>ప్రారంభించడానికి మీ పిన్ నమోదు చేయండి</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>ఆ పిన్ పని చేయలేదు. మళ్ళీ ప్రయత్నించండి.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>మీ సెక్యూరిటీ కీ పిన్ నమోదు చేయండి</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>మీ సెక్యూరిటీ కీని తాకండి</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>మీ లాక్‌డౌన్ పాస్‌వర్డ్ నమోదు చేయండి</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>దీన్ని నమోదు చేసే వరకు మీ ఫైల్‌లు ఎన్‌క్రిప్ట్ అయి ఉంటాయి</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock ఆన్‌లో ఉంది</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>ఈ రంగును ఉపయోగించు</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>రంగును ఎంచుకోండి</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>రద్దు చేయి</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>ఛాయ</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>వర్ణం</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>హెక్స్ కోడ్</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>ఎరుపు</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>ఆకుపచ్చ</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>నీలం</translation>
+        </message>
+    </context>
+    <context>
         <name>ComboBox</name>
         <message>
             <source>%1, %2</source>
@@ -41,6 +135,60 @@
         <message>
             <source>Scrolling strip</source>
             <translation>స్క్రోలింగ్ స్ట్రిప్</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>ఈ నెట్‌వర్క్ మీ PCకి IP చిరునామా ఇవ్వడం లేదు</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>రౌటర్ వద్ద ఇవ్వడానికి చిరునామాలు అయిపోయి ఉండవచ్చు. రౌటర్‌ను పునఃప్రారంభించండి, లేదా మళ్లీ ప్రయత్నించండి.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>చిరునామా వచ్చే వరకు ఏదీ లోడ్ కాదు. రౌటర్‌ను పునఃప్రారంభించండి, లేదా మళ్లీ ప్రయత్నించండి.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>మళ్లీ ప్రయత్నిస్తోంది</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>మళ్లీ ప్రయత్నించు</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>ఇది మీ ఇంటి నెట్‌వర్కా, పని నెట్‌వర్కా లేదా పబ్లిక్ నెట్‌వర్కా?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>హోమ్</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>ఇక్కడి పరికరాలను మీరు విశ్వసిస్తారు. ప్రింటర్‌లు, స్క్రీన్‌లను కనుగొనండి, ఫైళ్లను షేర్ చేయండి, మీ ఫోన్‌ను లింక్ చేయండి.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>పని</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>ప్రింటర్‌లు, షేర్ చేసిన ఫోల్డర్‌లను కనుగొని ఉపయోగించండి. మీరు ఆన్ చేసే వరకు ఈ PC తన సొంతవి ఏవీ షేర్ చేయదు.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>పబ్లిక్</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>కేఫ్‌లు, హోటళ్లు మరియు ఇతర చోట్లు. ఈ PC దాగి ఉంటుంది, ఇతర పరికరాల కోసం వెతకదు.</translation>
         </message>
     </context>
     <context>
@@ -186,6 +334,17 @@
         <message>
             <source>Selection</source>
             <translation>ఎంపిక</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>ఈ నెట్‌వర్క్ పబ్లిక్‌గా పరిగణించబడుతోంది.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>మార్చండి</translation>
         </message>
     </context>
     <context>

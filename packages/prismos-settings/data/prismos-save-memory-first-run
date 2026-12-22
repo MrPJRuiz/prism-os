@@ -7,6 +7,11 @@
 # An account that existed before this update has no marker. It keeps what it
 # had and is offered the choice once, as a notification with two buttons;
 # closing it without choosing keeps things as they are.
+# In the person's language (prismos-ui), or in English without it.
+say() {
+    prismos-text "$@" 2>/dev/null || printf '%s\n' "$1"
+}
+
 state="${XDG_STATE_HOME:-$HOME/.local/state}/prismos"
 asked="$state/save-memory-asked"
 marker="$HOME/.config/prismos/save-memory-auto"
@@ -29,9 +34,9 @@ fi
 systemctl --user is-enabled --quiet prismos-save-memory.timer && exit 0
 sleep 30
 choice=$(notify-send --app-name="Prism OS" --icon=preferences-system \
-    --action=on="Turn on" --action=keep="Keep it as it is" \
-    "Use less memory?" \
-    "Save memory compresses memory that hasn't been used for a while, so Prism OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings > Power.")
+    --action=on="$(say "Turn on")" --action=keep="$(say "Keep it as it is")" \
+    "$(say "Use less memory?")" \
+    "$(say "Save memory compresses memory that hasn't been used for a while, so Prism OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings > Power.")")
 if [ "$choice" = "on" ]; then
     systemctl --user enable --now prismos-save-memory.timer
 fi

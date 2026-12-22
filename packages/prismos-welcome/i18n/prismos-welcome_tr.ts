@@ -993,6 +993,10 @@
             <source>Continue</source>
             <translation>Devam</translation>
         </message>
+        <message>
+            <source>That couldn't be saved. Prism OS asks again once you're signed in.</source>
+            <translation>Bu kaydedilemedi. Oturum açtığınızda Prism OS yeniden soracak.</translation>
+        </message>
     </context>
     <context>
         <name>WindowsAskStep</name>

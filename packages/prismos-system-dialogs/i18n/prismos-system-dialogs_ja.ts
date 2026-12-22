@@ -625,6 +625,25 @@
         </message>
     </context>
     <context>
+        <name>NetworkCard</name>
+        <message>
+            <source>You're connected to %1. Your answer decides what the other devices on it can see and reach.</source>
+            <translation>%1 に接続しています。選んだ内容によって、ネットワーク上のほかのデバイスから何が見え、何に接続できるかが決まります。</translation>
+        </message>
+        <message>
+            <source>Waiting for your password</source>
+            <translation>パスワードを待っています</translation>
+        </message>
+        <message>
+            <source>If you don't choose, it's treated as public. You can change this later in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>選ばない場合はパブリックとして扱われます。後から 設定 &gt; プライバシーとセキュリティ &gt; ファイアウォール で変更できます。</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>後で</translation>
+        </message>
+    </context>
+    <context>
         <name>NotRespondingCard</name>
         <message>
             <source>%1 isn't responding</source>
@@ -750,6 +769,241 @@
         </message>
     </context>
     <context>
+        <name>PolicyMessage</name>
+        <message>
+            <source>Backup needs to read Windows mode's disk to back it up.</source>
+            <translation>Windows モードをバックアップするには、バックアップがそのディスクを読み取る必要があります。</translation>
+        </message>
+        <message>
+            <source>Backup needs permission to make its folder on this drive.</source>
+            <translation>バックアップがこのドライブにフォルダーを作成するには、許可が必要です。</translation>
+        </message>
+        <message>
+            <source>Turn off the camera or microphone for every app?</source>
+            <translation>すべてのアプリでカメラまたはマイクをオフにしますか?</translation>
+        </message>
+        <message>
+            <source>Stop the app using the camera?</source>
+            <translation>アプリによるカメラの使用を停止しますか?</translation>
+        </message>
+        <message>
+            <source>Turn this back on for every app?</source>
+            <translation>すべてのアプリでこれをオンに戻しますか?</translation>
+        </message>
+        <message>
+            <source>Allow the USB device Prism OS blocked? It will work until you unplug it.</source>
+            <translation>Prism OS がブロックした USB デバイスを許可しますか? 取り外すまで使用できます。</translation>
+        </message>
+        <message>
+            <source>Cooler wants to change this PC's cooler</source>
+            <translation>Cooler がこの PC のクーラーを変更しようとしています</translation>
+        </message>
+        <message>
+            <source>Prism OS needs an administrator password to change how this computer checks for updates.</source>
+            <translation>このコンピューターが更新プログラムを確認する方法を Prism OS が変更するには、管理者パスワードが必要です。</translation>
+        </message>
+        <message>
+            <source>Connect this network drive as a folder?</source>
+            <translation>このネットワーク ドライブをフォルダーとして接続しますか?</translation>
+        </message>
+        <message>
+            <source>Your phone will be able to approve administrator actions with your fingerprint.</source>
+            <translation>スマートフォンで、指紋を使って管理者の操作を承認できるようになります。</translation>
+        </message>
+        <message>
+            <source>Your phone will no longer approve administrator actions.</source>
+            <translation>スマートフォンで管理者の操作を承認できなくなります。</translation>
+        </message>
+        <message>
+            <source>Protect this PC wants to change how the disk opens</source>
+            <translation>[この PC を保護] がディスクを開く方法を変更しようとしています</translation>
+        </message>
+        <message>
+            <source>Lock this PC down</source>
+            <translation>この PC をロックダウンする</translation>
+        </message>
+        <message>
+            <source>Let Prism OS open this Windows drive at every start-up, so Steam can play the games on it?</source>
+            <translation>Steam でこの Windows ドライブのゲームをプレイできるように、Prism OS が起動のたびにこのドライブを開くことを許可しますか?</translation>
+        </message>
+        <message>
+            <source>Change the restore points or how Prism OS starts?</source>
+            <translation>復元ポイントまたは Prism OS の起動方法を変更しますか?</translation>
+        </message>
+        <message>
+            <source>Save a version of your files before putting one back?</source>
+            <translation>以前のバージョンに戻す前に、ファイルの現在のバージョンを保存しますか?</translation>
+        </message>
+        <message>
+            <source>Change how Rewind keeps earlier versions of files on this PC?</source>
+            <translation>巻き戻しがこの PC でファイルの以前のバージョンを保持する方法を変更しますか?</translation>
+        </message>
+        <message>
+            <source>Report a problem needs an administrator password to add the system log to your report.</source>
+            <translation>[問題の報告] がレポートにシステム ログを追加するには、管理者パスワードが必要です。</translation>
+        </message>
+        <message>
+            <source>Change how Prism OS installs updates?</source>
+            <translation>Prism OS が更新プログラムをインストールする方法を変更しますか?</translation>
+        </message>
+        <message>
+            <source>Change when Prism OS updates?</source>
+            <translation>Prism OS を更新するタイミングを変更しますか?</translation>
+        </message>
+        <message>
+            <source>Change where Prism OS sets the clock from?</source>
+            <translation>Prism OS が時刻を合わせる参照先を変更しますか?</translation>
+        </message>
+        <message>
+            <source>Change how strongly Prism OS protects this computer?</source>
+            <translation>Prism OS によるこのコンピューターの保護の強さを変更しますか?</translation>
+        </message>
+        <message>
+            <source>Change what other computers can reach on this PC?</source>
+            <translation>他のコンピューターがこの PC でアクセスできる対象を変更しますか?</translation>
+        </message>
+        <message>
+            <source>Turn the firewall off? Other computers will be able to reach any app on this PC that waits for connections.</source>
+            <translation>ファイアウォールをオフにしますか? 他のコンピューターが、接続を待機しているこの PC 上のすべてのアプリにアクセスできるようになります。</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses hyper-threading?</source>
+            <translation>このコンピューターでハイパースレッディングを使用するかどうかを変更しますか?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses Thunderbolt and USB4 devices?</source>
+            <translation>このコンピューターで Thunderbolt および USB4 デバイスを使用するかどうかを変更しますか?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer runs 32-bit apps such as Steam?</source>
+            <translation>このコンピューターで Steam などの 32 ビット アプリを実行するかどうかを変更しますか?</translation>
+        </message>
+        <message>
+            <source>Install or remove gamescope for Steam games?</source>
+            <translation>Steam ゲーム用の gamescope をインストールまたは削除しますか?</translation>
+        </message>
+        <message>
+            <source>Install or remove the performance overlay for Steam games?</source>
+            <translation>Steam ゲーム用のパフォーマンス オーバーレイをインストールまたは削除しますか?</translation>
+        </message>
+        <message>
+            <source>Change which driver your NVIDIA graphics card uses?</source>
+            <translation>NVIDIA グラフィックス カードが使用するドライバーを変更しますか?</translation>
+        </message>
+        <message>
+            <source>Sign the drivers built on this PC so the firmware can trust them?</source>
+            <translation>ファームウェアが信頼できるように、この PC でビルドされたドライバーに署名しますか?</translation>
+        </message>
+        <message>
+            <source>Turn on Steam and 32-bit apps or anti-cheat support for games?</source>
+            <translation>Steam と 32 ビット アプリ、またはゲームのアンチチート対応をオンにしますか?</translation>
+        </message>
+        <message>
+            <source>Install Steam from Valve and turn on the 32-bit apps it needs?</source>
+            <translation>Valve の Steam をインストールし、必要な 32 ビット アプリをオンにしますか?</translation>
+        </message>
+        <message>
+            <source>Download and install Broadcom's driver for your Wi-Fi?</source>
+            <translation>Wi-Fi 用の Broadcom のドライバーをダウンロードしてインストールしますか?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for your Xbox Wireless Adapter?</source>
+            <translation>Xbox Wireless Adapter 用のドライバーをダウンロードしてインストールしますか?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for this Mac's FaceTime HD camera?</source>
+            <translation>この Mac の FaceTime HD カメラ用のドライバーをダウンロードしてインストールしますか?</translation>
+        </message>
+        <message>
+            <source>Download and install the typing method for this keyboard?</source>
+            <translation>このキーボード用の入力方式をダウンロードしてインストールしますか?</translation>
+        </message>
+        <message>
+            <source>Download and install this printer's driver?</source>
+            <translation>このプリンターのドライバーをダウンロードしてインストールしますか?</translation>
+        </message>
+        <message>
+            <source>Change where a fingerprint can be used instead of the password?</source>
+            <translation>パスワードの代わりに指紋を使用できる場所を変更しますか?</translation>
+        </message>
+        <message>
+            <source>Let Prism OS write a new pairing key into the fingerprint reader?</source>
+            <translation>Prism OS が指紋リーダーに新しいペアリング キーを書き込むことを許可しますか?</translation>
+        </message>
+        <message>
+            <source>Add or remove a security key for signing in?</source>
+            <translation>サインイン用のセキュリティ キーを追加または削除しますか?</translation>
+        </message>
+        <message>
+            <source>Change Prism OS's advanced protection?</source>
+            <translation>Prism OS の高度な保護を変更しますか?</translation>
+        </message>
+        <message>
+            <source>Change whether Prism OS blocks the internet when a VPN drops?</source>
+            <translation>VPN が切断されたときに Prism OS がインターネットをブロックするかどうかを変更しますか?</translation>
+        </message>
+        <message>
+            <source>Change whether Wi-Fi uses a new private address every time it connects?</source>
+            <translation>Wi-Fi が接続のたびに新しいプライベート アドレスを使用するかどうかを変更しますか?</translation>
+        </message>
+        <message>
+            <source>Measure what Prism OS can clear to free up space?</source>
+            <translation>空き容量を増やすために Prism OS が削除できるものを調べますか?</translation>
+        </message>
+        <message>
+            <source>Free up space by removing what Prism OS no longer needs?</source>
+            <translation>Prism OS で不要になったものを削除して、空き容量を増やしますか?</translation>
+        </message>
+        <message>
+            <source>Let Prism OS free up space by itself when the disk is nearly full?</source>
+            <translation>ディスクの空き容量が残りわずかになったときに、Prism OS が自動的に空き容量を増やすことを許可しますか?</translation>
+        </message>
+        <message>
+            <source>Free up space now that the disk is nearly full?</source>
+            <translation>ディスクの空き容量が残りわずかです。空き容量を増やしますか?</translation>
+        </message>
+        <message>
+            <source>Change the languages Brave checks spelling in?</source>
+            <translation>Brave でスペル チェックを行う言語を変更しますか?</translation>
+        </message>
+        <message>
+            <source>Change who can use this computer?</source>
+            <translation>このコンピューターを使用できるユーザーを変更しますか?</translation>
+        </message>
+        <message>
+            <source>Set up a new language on this computer?</source>
+            <translation>このコンピューターに新しい言語をセットアップしますか?</translation>
+        </message>
+        <message>
+            <source>Setup wants to create the first account on this computer.</source>
+            <translation>セットアップがこのコンピューターに最初のアカウントを作成しようとしています。</translation>
+        </message>
+        <message>
+            <source>Setup wants to finish and sign in to the new account.</source>
+            <translation>セットアップが処理を完了し、新しいアカウントにサインインしようとしています。</translation>
+        </message>
+        <message>
+            <source>Look for other systems on this PC?</source>
+            <translation>この PC で他のシステムを探しますか?</translation>
+        </message>
+        <message>
+            <source>Change what this PC starts?</source>
+            <translation>この PC が起動するものを変更しますか?</translation>
+        </message>
+        <message>
+            <source>Opening Windows apps from here needs the administrator password.</source>
+            <translation>ここから Windows アプリを開くには、管理者パスワードが必要です。</translation>
+        </message>
+        <message>
+            <source>Let Windows use this USB device? It goes to Windows whenever Windows mode is running.</source>
+            <translation>Windows がこの USB デバイスを使用することを許可しますか? Windows モードの実行中は常に Windows に接続されます。</translation>
+        </message>
+        <message>
+            <source>Remove Windows mode? Windows and the programs in it are deleted.</source>
+            <translation>Windows モードを削除しますか? Windows とその中のプログラムは削除されます。</translation>
+        </message>
+    </context>
+    <context>
         <name>Prompts</name>
         <message>
             <source>Tonight at %1</source>
@@ -858,6 +1112,10 @@
         <message>
             <source>Not now</source>
             <translation>後で</translation>
+        </message>
+        <message>
+            <source>Your choice couldn't be saved. Try again in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>選択を保存できませんでした。設定 &gt; プライバシーとセキュリティ &gt; ファイアウォール でもう一度お試しください。</translation>
         </message>
     </context>
     <context>

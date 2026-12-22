@@ -15,11 +15,19 @@ promised a recovery key, so the install does not carry on without one.
 prismosRecoveryAdded tells the finished page the key is in place.
 """
 
+import gettext
 import os
 import subprocess
 import tempfile
 
 import libcalamares
+
+
+def translator():
+    """Our texts in the language picked, which Calamares keeps in global
+    storage; English for a language without them."""
+    return gettext.translation("prismos-installer", languages=libcalamares.utils.gettext_languages(),
+                               fallback=True).gettext
 
 
 def pretty_name():
@@ -50,6 +58,7 @@ def encrypted_devices(partitions):
 
 
 def run():
+    _ = translator()
     gs = libcalamares.globalstorage
     gs.insert("prismosRecoveryAdded", False)
     if not gs.value("prismosRecovery") or not gs.value("prismosEncrypt"):
@@ -57,13 +66,13 @@ def run():
     key = libcalamares.utils.obscure(gs.value("prismosRecoveryKey") or "")
     passphrase = libcalamares.utils.obscure(gs.value("luksPassphrase") or "")
     if not key or not passphrase:
-        return ("The recovery key could not be added",
-                "The installer lost the disk password or the recovery key before it could add the key.")
+        return (_("The recovery key could not be added"),
+                _("The installer lost the disk password or the recovery key before it could add the key."))
 
     devices = encrypted_devices(gs.value("partitions"))
     if not devices:
-        return ("The recovery key could not be added",
-                "The installer found no encrypted partition to add it to.")
+        return (_("The recovery key could not be added"),
+                _("The installer found no encrypted partition to add it to."))
 
     fd, path = tempfile.mkstemp(dir="/run", prefix="prismos-key-")
     try:
@@ -76,8 +85,8 @@ def run():
             if result.returncode != 0:
                 reason = result.stderr.decode(errors="replace").strip()
                 libcalamares.utils.warning("Recovery key not added to {}: {}".format(device, reason))
-                return ("The recovery key could not be added",
-                        "cryptsetup could not add it to {}: {}".format(device, reason))
+                return (_("The recovery key could not be added"),
+                        _("cryptsetup could not add it to {}: {}").format(device, reason))
     finally:
         try:
             os.unlink(path)

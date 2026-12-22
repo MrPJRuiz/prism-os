@@ -95,6 +95,46 @@
             <source>Blurs the desktop behind the text so it stays easy to read.</source>
             <translation>Zamućuje radnu površinu iza teksta da ostane lako čitljiv.</translation>
         </message>
+        <message>
+            <source>Colours</source>
+            <translation>Boje</translation>
+        </message>
+        <message>
+            <source>Change any of these in the scheme you chose. Choosing another scheme brings its own colours.</source>
+            <translation>Promijenite bilo koju od ovih boja u odabranoj shemi. Odabir druge sheme donosi njezine boje.</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>Boja teksta</translation>
+        </message>
+        <message>
+            <source>What you type, and most of what programs print.</source>
+            <translation>Ono što upisujete i većina onoga što programi ispisuju.</translation>
+        </message>
+        <message>
+            <source>Background colour</source>
+            <translation>Boja pozadine</translation>
+        </message>
+        <message>
+            <source>Prompt colour</source>
+            <translation>Boja odzivnika</translation>
+        </message>
+        <message>
+            <source>Your name and this PC's before each command. Anything else that programs print in green changes with it.</source>
+            <translation>Vaše ime i ime ovog računala prije svake naredbe. S njom se mijenja i sve drugo što programi ispisuju zeleno.</translation>
+        </message>
+        <message>
+            <source>Reset to defaults</source>
+            <translation>Vrati na zadano</translation>
+        </message>
+        <message>
+            <source>Puts every setting on this page back to how it came.</source>
+            <translation>Vraća sve postavke na ovoj stranici na početno stanje.</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>Vrati</translation>
+        </message>
     </context>
     <context>
         <name>Chrome</name>
@@ -241,6 +281,13 @@
         <message>
             <source>Print selection</source>
             <translation>Ispiši odabir</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourRow</name>
+        <message>
+            <source>Use the scheme's colour</source>
+            <translation>Koristi boju sheme</translation>
         </message>
     </context>
     <context>

@@ -993,6 +993,10 @@
             <source>Continue</source>
             <translation>Jatka</translation>
         </message>
+        <message>
+            <source>That couldn't be saved. Prism OS asks again once you're signed in.</source>
+            <translation>Tallennus ei onnistunut. Prism OS kysyy uudelleen, kun olet kirjautunut sisään.</translation>
+        </message>
     </context>
     <context>
         <name>WindowsAskStep</name>

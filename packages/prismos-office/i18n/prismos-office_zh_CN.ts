@@ -237,6 +237,14 @@
             <source>Each one opens as a new presentation with example slides in it. Type over them; new slides you add follow the same design.</source>
             <translation>每个模板都会作为带示例幻灯片的新演示文稿打开。直接改写即可；你新添加的幻灯片也会沿用相同的设计。</translation>
         </message>
+        <message>
+            <source>The menus in your language haven't downloaded yet. Prism OS tries again when this PC is online.</source>
+            <translation>你所用语言的菜单尚未下载。此电脑联网后，Prism OS 会重试。</translation>
+        </message>
+        <message>
+            <source>Downloading the menus in your language. They show the next time you open a document.</source>
+            <translation>正在下载你所用语言的菜单。下次打开文档时就会显示。</translation>
+        </message>
     </context>
     <context>
         <name>Office</name>
@@ -865,10 +873,6 @@
         <message>
             <source>Opens and saves Word files</source>
             <translation>打开并保存 Word 文件</translation>
-        </message>
-        <message>
-            <source>Built on LibreOffice</source>
-            <translation>基于 LibreOffice 构建</translation>
         </message>
     </context>
 </TS>

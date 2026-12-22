@@ -2,6 +2,100 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="bn">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>নিরাপদে চালু হচ্ছে</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>আপনার ডিস্ক পাসওয়ার্ড লিখুন</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>ওই পাসওয়ার্ড কাজ করেনি। আবার চেষ্টা করুন।</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>চালু করতে আপনার পিন লিখুন</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>ওই পিন কাজ করেনি। আবার চেষ্টা করুন।</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>আপনার সিকিউরিটি কী-এর পিন লিখুন</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>আপনার সিকিউরিটি কী স্পর্শ করুন</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>আপনার লকডাউন পাসওয়ার্ড লিখুন</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>এটি না লেখা পর্যন্ত আপনার ফাইলগুলি এনক্রিপ্ট করা থাকে</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock চালু আছে</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>এই রং ব্যবহার করুন</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>একটি রং বেছে নিন</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>বাতিল</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>শেড</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>হিউ</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>হেক্স কোড</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>লাল</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>সবুজ</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>নীল</translation>
+        </message>
+    </context>
+    <context>
         <name>ComboBox</name>
         <message>
             <source>%1, %2</source>
@@ -41,6 +135,60 @@
         <message>
             <source>Scrolling strip</source>
             <translation>স্ক্রোলিং স্ট্রিপ</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>এই নেটওয়ার্ক আপনার পিসিকে কোনো IP ঠিকানা দিচ্ছে না</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>রাউটারের দেওয়ার মতো ঠিকানা হয়তো শেষ হয়ে গেছে। রাউটার রিস্টার্ট করুন, অথবা আবার চেষ্টা করুন।</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>ঠিকানা না পাওয়া পর্যন্ত কিছুই লোড হবে না। রাউটার রিস্টার্ট করুন, অথবা আবার চেষ্টা করুন।</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>আবার চেষ্টা হচ্ছে</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>আবার চেষ্টা করুন</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>এটি কি আপনার বাড়ির, কাজের নাকি সর্বজনীন নেটওয়ার্ক?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>বাড়ি</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>এখানকার ডিভাইসগুলোকে আপনি বিশ্বাস করেন। প্রিন্টার ও স্ক্রিন খুঁজুন, ফাইল শেয়ার করুন এবং আপনার ফোন লিঙ্ক করুন।</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>কাজ</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>প্রিন্টার ও শেয়ার করা ফোল্ডার খুঁজে ব্যবহার করুন। আপনি চালু না করলে এই পিসি নিজের কিছুই শেয়ার করে না।</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>সর্বজনীন</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>ক্যাফে, হোটেল ও অন্য সব জায়গা। এই পিসি লুকানো থাকে এবং অন্য ডিভাইস খোঁজে না।</translation>
         </message>
     </context>
     <context>
@@ -186,6 +334,17 @@
         <message>
             <source>Selection</source>
             <translation>নির্বাচন</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>এই নেটওয়ার্কটিকে সর্বজনীন হিসেবে ধরা হচ্ছে।</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>পরিবর্তন করুন</translation>
         </message>
     </context>
     <context>

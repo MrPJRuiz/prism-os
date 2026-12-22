@@ -67,6 +67,9 @@ PlasmoidItem {
 
     readonly property bool connected: network !== null && (network.wiredConnected || network.wifiConnected)
 
+    readonly property bool noInternet: network !== null && !network.portal
+        && (network.address.missing || (network.internetKnown && !network.internet))
+
     // How the connection is doing, in the words Windows uses.
     readonly property string connectionWords: {
         if (!network) {
@@ -81,7 +84,7 @@ PlasmoidItem {
         if (network.portal) {
             return qsTr("Sign-in needed");
         }
-        if (network.internetKnown && !network.internet) {
+        if (noInternet) {
             return qsTr("No internet");
         }
         return qsTr("Connected");
@@ -98,8 +101,11 @@ PlasmoidItem {
         if (network.portal) {
             return qsTr("Network: %1, sign-in needed").arg(where);
         }
+        if (noInternet) {
+            return qsTr("Network: %1, no internet").arg(where);
+        }
         if (network.internetKnown) {
-            return network.internet ? qsTr("Network: %1, internet access").arg(where) : qsTr("Network: %1, no internet").arg(where);
+            return qsTr("Network: %1, internet access").arg(where);
         }
         return qsTr("Network: %1").arg(where);
     }

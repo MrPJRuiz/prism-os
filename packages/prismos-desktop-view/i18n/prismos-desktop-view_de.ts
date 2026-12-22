@@ -420,6 +420,38 @@
             <source>Edit widgets</source>
             <translation>Widgets bearbeiten</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Verknüpfung erstellen</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Hierher verschieben</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Hierher kopieren</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Verknüpfungen hier erstellen</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Abbrechen</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>Erstellen des Ordners rückgängig machen</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Erstellen der Datei rückgängig machen</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Erstellen der Verknüpfung rückgängig machen</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>
@@ -626,16 +658,25 @@
             <translation>Prism OS kann „%1“ nicht finden. Prüfen Sie die Schreibweise und versuchen Sie es erneut.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Das ist kein Ort, den Prism OS kennt. Geben Sie einen Ordner oder eine Datei wie ~/Documents oder eine Webadresse ein.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>eine Datei zu erstellen</translation>
         </message>
         <message>
             <source>That kind of document cannot be made any more. The app for it may have been removed.</source>
             <translation>Diese Art von Dokument kann nicht mehr erstellt werden. Die zugehörige App wurde möglicherweise entfernt.</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Das ist kein Ort und kein Programm, das Prism OS kennt. Geben Sie einen Ordner oder eine Datei wie ~/Documents, eine Webadresse oder den Namen einer App ein.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Verknüpfung</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Verknüpfung</translation>
         </message>
     </context>
     <context>
@@ -765,10 +806,6 @@
             <translation>Verknüpfung erstellen</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Eine Verknüpfung öffnet von hier aus eine Datei, einen Ordner oder eine Webseite.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Speicherort</translation>
         </message>
@@ -791,6 +828,30 @@
         <message>
             <source>Cancel</source>
             <translation>Abbrechen</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Eine Verknüpfung öffnet von hier aus eine Datei, einen Ordner, eine App oder eine Webseite.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Durchsuchen …</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Datei</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Ordner</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Datei auswählen</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Ordner auswählen</translation>
         </message>
     </context>
     <context>

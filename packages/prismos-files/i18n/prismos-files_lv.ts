@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>Šajā diskdzinī nav diska. Ievietojiet disku, un tas tiks atvērts šeit.</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation>Audio CD</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1050,10 +1054,6 @@
             <translation>Prism OS nevar atrast „%1“. Pārbaudiet pareizrakstību un mēģiniet vēlreiz.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Prism OS šādu vietu nepazīst. Ierakstiet mapi vai failu, piemēram, ~/Documents, vai tīmekļa adresi.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>izveidot failu</translation>
         </message>
@@ -1184,6 +1184,35 @@
         <message>
             <source>extract</source>
             <translation>izvilktu</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Atkārtot jaunas saīsnes izveidi</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Atsaukt jaunas saīsnes izveidi</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Prism OS šādu vietu vai programmu nepazīst. Ierakstiet mapi vai failu, piemēram, ~/Documents, tīmekļa adresi vai lietotnes nosaukumu.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Saīsne</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Saīsne</translation>
+        </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Atkārtot jauna faila izveidi</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Atsaukt jauna faila izveidi</translation>
         </message>
     </context>
     <context>
@@ -1892,6 +1921,22 @@
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Veikt dubultklikšķi, lai atvērtu vienumu (noklikšķināt vienreiz, lai atlasītu)</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Izveidot saīsni</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Pārvietot šeit</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopēt šeit</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Izveidot saīsnes šeit</translation>
+        </message>
     </context>
     <context>
         <name>FolderLook</name>
@@ -2229,6 +2274,10 @@
         <message>
             <source>No disc</source>
             <translation>Nav diska</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation>Atveriet to, lai atskaņotu vai kopētu dziesmas</translation>
         </message>
     </context>
     <context>
@@ -3366,6 +3415,41 @@
         </message>
     </context>
     <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Drošā kaste</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>Drošo kasti neizdevās atvērt</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>Drošajai kastei ir vajadzīgs darbvirsmas Wayland displejs, bet tas nav pieejams.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>Drošās kastes sistēmas izsaukumu filtru neizdevās iestatīt.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>Drošo kasti neizdevās iestatīt.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't make the sealed space for it.</source>
+            <translation>Prism OS neizdevās tai izveidot noslēgtu vidi.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1 uzreiz aizvērās</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>Iespējams, tai ir vajadzīgs kas tāds, ko drošā kaste nelaiž iekšā, piemēram, internets.</translation>
+        </message>
+    </context>
+    <context>
         <name>SafeBoxPlan</name>
         <message>
             <source>Only files can open in the safe box.</source>
@@ -3521,10 +3605,6 @@
             <translation>Izveidot saīsni</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Saīsne atver failu, mapi vai tīmekļa lapu no šejienes.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Atrašanās vieta</translation>
         </message>
@@ -3547,6 +3627,30 @@
         <message>
             <source>Create</source>
             <translation>Izveidot</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Saīsne atver failu, mapi, lietotni vai tīmekļa lapu no šejienes.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Pārlūkot…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Fails</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Mape</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Izvēlēties failu</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Izvēlēties mapi</translation>
         </message>
     </context>
     <context>

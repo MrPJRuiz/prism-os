@@ -759,6 +759,153 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>The Windows app</source>
+            <translation>Aplikacija za Windows</translation>
+        </message>
+        <message>
+            <source>Windows mode is still being set up. Windows apps open once it's finished.</source>
+            <translation>Način Windows se še nastavlja. Aplikacije za Windows se bodo odpirale, ko bo končano.</translation>
+        </message>
+        <message>
+            <source>Windows mode is busy. Try again in a moment.</source>
+            <translation>Način Windows je zaseden. Poskusite znova čez trenutek.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't set up on this PC. Set it up again from Settings.</source>
+            <translation>Način Windows v tem računalniku ni nastavljen. Znova ga nastavite v Nastavitvah.</translation>
+        </message>
+        <message>
+            <source>Windows mode on this PC is set up for another account.</source>
+            <translation>Način Windows v tem računalniku je nastavljen za drug račun.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC is short of free memory. Close some apps, then try again.</source>
+            <translation>Windows se ni mogel zagnati, ker v tem računalniku primanjkuje prostega pomnilnika. Zaprite nekaj aplikacij in poskusite znova.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC's disk is full. Free up some space, then try again.</source>
+            <translation>Windows se ni mogel zagnati, ker je disk tega računalnika poln. Sprostite nekaj prostora in poskusite znova.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because virtualisation isn't available. Check it's switched on in the PC's firmware settings.</source>
+            <translation>Windows se ni mogel zagnati, ker virtualizacija ni na voljo. Preverite, ali je vklopljena v nastavitvah vdelane programske opreme računalnika.</translation>
+        </message>
+        <message>
+            <source>The part of Prism OS that runs Windows isn't answering. Restart the PC, then try again.</source>
+            <translation>Del sistema Prism OS, ki poganja Windows, se ne odziva. Znova zaženite računalnik in poskusite znova.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because Prism OS is using its drive. Close anything open from it, then try again.</source>
+            <translation>Windows se ni mogel zagnati, ker Prism OS uporablja njegov pogon. Zaprite vse, kar je odprto z njega, in poskusite znova.</translation>
+        </message>
+        <message>
+            <source>Windows started but stopped responding. Try again, or restart the PC.</source>
+            <translation>Windows se je zagnal, vendar se je nehal odzivati. Poskusite znova ali znova zaženite računalnik.</translation>
+        </message>
+        <message>
+            <source>Windows started but isn't letting Prism OS connect yet. Try again in a minute.</source>
+            <translation>Windows se je zagnal, vendar sistemu Prism OS še ne dovoli povezave. Poskusite znova čez minuto.</translation>
+        </message>
+        <message>
+            <source>Windows took too long to start. Try again, or restart the PC.</source>
+            <translation>Windows se je zaganjal predolgo. Poskusite znova ali znova zaženite računalnik.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start. Try again, or restart the PC.</source>
+            <translation>Windows se ni mogel zagnati. Poskusite znova ali znova zaženite računalnik.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't answering. Restart the PC, then try again.</source>
+            <translation>Način Windows se ne odziva. Znova zaženite računalnik in poskusite znova.</translation>
+        </message>
+        <message>
+            <source>Windows mode couldn't sign in to Windows. Restart the PC, then try again.</source>
+            <translation>Način Windows se ni mogel prijaviti v Windows. Znova zaženite računalnik in poskusite znova.</translation>
+        </message>
+        <message>
+            <source>Windows didn't accept Windows mode's sign-in. Try again, and Windows mode signs in afresh.</source>
+            <translation>Windows ni sprejel prijave načina Windows. Poskusite znova in način Windows se bo prijavil na novo.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't connect to Windows. Try again, or restart the PC.</source>
+            <translation>Prism OS se ni mogel povezati s sistemom Windows. Poskusite znova ali znova zaženite računalnik.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't open the window for %1. Try again, or restart the PC.</source>
+            <translation>Prism OS ni mogel odpreti okna aplikacije %1. Poskusite znova ali znova zaženite računalnik.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start %1. Try again.</source>
+            <translation>Windows ni mogel zagnati aplikacije %1. Poskusite znova.</translation>
+        </message>
+        <message>
+            <source>Windows signed in but wasn't ready to open %1 in time. Try again.</source>
+            <translation>Windows se je prijavil, vendar ni bil pravočasno pripravljen za odpiranje aplikacije %1. Poskusite znova.</translation>
+        </message>
+        <message>
+            <source>The connection to Windows ended while %1 was opening. Try again.</source>
+            <translation>Povezava s sistemom Windows se je prekinila med odpiranjem aplikacije %1. Poskusite znova.</translation>
+        </message>
+        <message>
+            <source>%1 started, but Windows kept its window hidden.</source>
+            <translation>Aplikacija %1 se je zagnala, vendar je Windows njeno okno pustil skrito.</translation>
+        </message>
+        <message>
+            <source>%1 didn't show a window.</source>
+            <translation>Aplikacija %1 ni prikazala okna.</translation>
+        </message>
+        <message>
+            <source>%1 closed before it opened. It may have run into a problem.</source>
+            <translation>Aplikacija %1 se je zaprla, še preden se je odprla. Morda je prišlo do težave.</translation>
+        </message>
+        <message>
+            <source>Opening %1 was cancelled.</source>
+            <translation>Odpiranje aplikacije %1 je bilo preklicano.</translation>
+        </message>
+        <message>
+            <source>%1 is already running in Windows, in the background, and didn't open a window this time.</source>
+            <translation>Aplikacija %1 se v sistemu Windows že izvaja v ozadju in tokrat ni odprla okna.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open, and Windows mode never heard why.</source>
+            <translation>Aplikacija %1 se ni odprla in način Windows ni izvedel, zakaj.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open. Try again, or restart the PC.</source>
+            <translation>Aplikacija %1 se ni odprla. Poskusite znova ali znova zaženite računalnik.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Način Windows</translation>
+        </message>
+        <message>
+            <source>%1 didn't open</source>
+            <translation>%1 se ni odprla</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>Podrobnosti</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Copy %1 into Documents and open the copy?</source>
+            <translation>Aplikacije za Windows lahko odpirajo le datoteke v vaših mapah v skupni rabi. Želite %1 kopirati v mapo Dokumenti in odpreti kopijo?</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Move it to Documents, then try again.</source>
+            <translation>Aplikacije za Windows lahko odpirajo le datoteke v vaših mapah v skupni rabi. Premaknite datoteko v mapo Dokumenti in poskusite znova.</translation>
+        </message>
+        <message>
+            <source>The file couldn't be copied to Documents. Check there's space on this PC.</source>
+            <translation>Datoteke ni bilo mogoče kopirati v mapo Dokumenti. Preverite, ali je v tem računalniku dovolj prostora.</translation>
+        </message>
+        <message>
+            <source>Restart this PC to finish.</source>
+            <translation>Za dokončanje znova zaženite ta računalnik.</translation>
+        </message>
+    </context>
+    <context>
         <name>SetupApp</name>
         <message>
             <source>Up to %1 GB</source>
@@ -1566,6 +1713,26 @@
         <message>
             <source>Windows stopped partway through getting ready. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
             <translation>Windows se je med pripravo ustavil. Poskusite znova, in če se to ponovi, to pošljite prek možnosti Prijavi težavo, da lahko to popravimo.</translation>
+        </message>
+        <message>
+            <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
+            <translation>Windows se je med namestitvijo ustavil. Poskusite znova, in če se to ponovi, to pošljite prek možnosti Prijavi težavo, da lahko to popravimo.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>Namestitev sistema Windows se je naložila, nato pa se ustavila, preden je karkoli namestila. Pošljite to prek možnosti Prijavi težavo, ki doda sliko mesta, kjer se je Windows ustavil.</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>Namestitev sistema Windows se je naložila iz vaše datoteke, nato pa se ustavila, preden je karkoli namestila. Začnite znova in pustite, da način Windows prenese Windows 11 od Microsofta.</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>Procesor tega računalnika ne more izvajati trenutnih različic sistema Windows 11, zato način Windows na njem ne bo deloval.</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>Ta datoteka je spremenjena kopija sistema Windows 11 z lastnimi odgovori za namestitev, ki načinu Windows preprečujejo, da bi ga nastavil. Uporabite izvirnik od Microsofta.</translation>
         </message>
     </context>
 </TS>

@@ -511,4 +511,31 @@
             <translation>Terug</translation>
         </message>
     </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Keep this version</source>
+            <translation>Deze versie behouden</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>Opnieuw opstarten</translation>
+        </message>
+        <message>
+            <source>You're trying a restore point</source>
+            <translation>Je probeert een herstelpunt uit</translation>
+        </message>
+        <message>
+            <source>This is your PC as it was at an earlier restore point. Nothing has changed yet. Keep this version, or restart to return to your PC as it was.</source>
+            <translation>Dit is je pc zoals die was op een eerder herstelpunt. Er is nog niets gewijzigd. Behoud deze versie, of start opnieuw op om terug te gaan naar je pc zoals die was.</translation>
+        </message>
+        <message>
+            <source>Prism OS could not go back</source>
+            <translation>Prism OS kan niet teruggaan</translation>
+        </message>
+        <message>
+            <source>Nothing was changed. You can try again, or restart and hold Shift for start-up recovery, which can also go back.</source>
+            <translation>Er is niets gewijzigd. Je kunt het opnieuw proberen, of opnieuw opstarten en Shift ingedrukt houden voor opstartherstel, waarmee je ook terug kunt gaan.</translation>
+        </message>
+    </context>
 </TS>

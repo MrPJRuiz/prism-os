@@ -78,6 +78,8 @@ public:
     // taken away), through the display control channel. False when
     // Windows cannot take one now.
     bool sendLayout(const QList<Monitor> &layout);
+    // Whether the other end has said it takes one.
+    bool takesLayouts() const { return m_dispReady; }
     // The layout every connection and reconnection starts with: the one
     // given to setLayout(), whatever was sent since.
     QList<Monitor> connectLayout() const { return m_layout; }
@@ -102,8 +104,9 @@ public:
     void sendMouse(quint16 flags, int x, int y);
     void sendExtendedMouse(quint16 flags, int x, int y);
     void sendWheel(quint16 flags, int x, int y);
-    void sendKey(bool down, bool repeat, quint32 scancode);
-    void sendUnicode(bool down, quint16 code);
+    // Virtual so the tests can see what an app is typed.
+    virtual void sendKey(bool down, bool repeat, quint32 scancode);
+    virtual void sendUnicode(bool down, quint16 code);
     void sendPause();
     void sendFocusIn(quint16 toggles);
 
@@ -179,6 +182,7 @@ private:
 
     static qint64 steadyMs();
     void heard();
+    void desktopSyncOverdue(quint64 handshake);
     int socketFd() const;
     std::atomic<qint64> m_heardAt = 0;
 
@@ -202,6 +206,10 @@ private:
     // The connection's app has been asked for; a reconnection must not ask
     // again.
     std::atomic_bool m_appRequested = false;
+    // Windows has ended its desktop sync on this connection; until then
+    // desktopSyncOverdue() may ask for the app itself.
+    std::atomic_bool m_synced = false;
+    std::atomic<quint64> m_handshakes = 0;
     // Only signing in: the session is made ready and no app is asked for.
     bool m_prepareOnly = false;
     RailClientContext *m_rail = nullptr;

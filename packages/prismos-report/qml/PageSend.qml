@@ -27,6 +27,8 @@ Item {
             spacing: 14
 
             UI.Label {
+                Layout.fillWidth: true
+                wrapMode: Text.WordWrap
                 text: qsTr("How do you want to send it?")
                 size: 24
                 font.weight: UI.Style.weightBold
@@ -112,6 +114,10 @@ Item {
                         color: UI.Style.inkSubtle
                     }
                     UI.Label {
+                        Layout.fillWidth: true
+                        // No wider than its words, so the link follows them.
+                        Layout.maximumWidth: Math.ceil(implicitWidth)
+                        wrapMode: Text.WordWrap
                         text: qsTr("Look for an existing issue first. If someone has the same problem, add your report to theirs.")
                         size: 12.5
                         color: UI.Style.inkMuted

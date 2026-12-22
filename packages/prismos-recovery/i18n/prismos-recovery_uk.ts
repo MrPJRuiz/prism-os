@@ -513,4 +513,31 @@
             <translation>Назад</translation>
         </message>
     </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Keep this version</source>
+            <translation>Залишити цю версію</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>Перезавантаження</translation>
+        </message>
+        <message>
+            <source>You're trying a restore point</source>
+            <translation>Ви пробуєте точку відновлення</translation>
+        </message>
+        <message>
+            <source>This is your PC as it was at an earlier restore point. Nothing has changed yet. Keep this version, or restart to return to your PC as it was.</source>
+            <translation>Це ваш ПК, яким він був у попередній точці відновлення. Поки що нічого не змінилося. Залиште цю версію або перезавантажте ПК, щоб повернути його до попереднього стану.</translation>
+        </message>
+        <message>
+            <source>Prism OS could not go back</source>
+            <translation>Prism OS не вдалося повернутися назад</translation>
+        </message>
+        <message>
+            <source>Nothing was changed. You can try again, or restart and hold Shift for start-up recovery, which can also go back.</source>
+            <translation>Нічого не змінено. Можна повторити спробу або перезавантажити ПК, утримуючи Shift, щоб відкрити відновлення під час запуску. Воно теж дає змогу повернутися назад.</translation>
+        </message>
+    </context>
 </TS>

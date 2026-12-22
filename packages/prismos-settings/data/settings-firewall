@@ -8,33 +8,50 @@ networks this computer is on change. Takes only the requests below.
 
     apply                          load the rules for what is set now
     enabled on|off                 the firewall itself
-    trust UUID home|public         how much a network is trusted
-    trust-wifi UUID home|public    answer a new Wi-Fi prompt once
+    trust UUID home|work|public    how much a network is trusted
+    keep-public UUID chosen|closed a network nobody has called anything yet
+                                   becomes Public, or is treated as public
+                                   until somebody answers (prismos-network
+                                   asks for it, with no password: it only
+                                   ever shuts things out)
     discovery on|off               finding printers, screens and speakers
-    service files|remote|ssh on|off
-                                   install and start the server, or stop it
-    allow NAME PORT PROTO SCOPE ADDRESS DURATION
+    service files|remote|ssh on|off [work]
+                                   install and start the server, or stop it,
+                                   for Home networks or, with work, for
+                                   Work ones
+    service link on|off work       linked devices on Work networks (Home
+                                   ones always have them)
+    allow NAME PORT PROTO SCOPE ADDRESS DURATION [work]
                                    let other computers reach a port:
                                    PROTO tcp|udp|both, SCOPE network|device|
                                    anyone (ADDRESS is the device's, or -),
                                    DURATION forever|restart|hour
-    rule ID on|off                 switch a rule you added
+    rule ID on|off [work]          switch a rule you added
     remove ID                      remove it
 
 Everything is one nftables table, prismos_protection, built afresh from the
 saved choices (/etc/prismos/firewall.json) each time, so the rules can never
 drift from what Settings shows. Incoming connections are refused unless
 they answer something this computer asked for, or a row in Settings lets
-them in. A public network gets none of those rows, and a network nobody has
-called Home yet gets only network discovery, as before there were rows: a
-server switched on at home must never open on the next cafe's Wi-Fi. Windows mode's bridge is
+them in. A Home network gets the rows. A Work network gets network
+discovery, and only those rows switched on for work: what someone shares at
+home stays out of the office until they say otherwise. A public network
+gets none of them, and neither does one where the question was closed
+without an answer. A network nobody has been asked about yet gets only
+network discovery, as before there were rows: a server switched on at home
+must never open on the next cafe's Wi-Fi. Windows mode's bridge is
 always let through: Windows mode's own table (prismos_win) limits it, and a
 drop here would be final whatever that table allows. Nothing outgoing is
 limited.
 
-Linked devices (prismos-link) are let in from Home networks and from a
-phone's own USB cable network, which is only ever that phone; never from a
-public one. Its sessions take only paired devices' keys (a PC that is not
+What every network needs whatever it is called is always let in: answers
+to this computer's own connections, addresses from the router (DHCP and
+IPv6's), IPv6 neighbour discovery, and the router asking which multicast
+groups this computer still listens to.
+
+Linked devices (prismos-link) are let in from Home networks, from Work ones
+where that is switched on, and from a phone's own USB cable network, which
+is only ever that phone; never from a public one. Its sessions take only paired devices' keys (a PC that is not
 linked can only offer a file, which the person is asked about), its
 pairing port answers only while pairing is open in Settings, and its
 discovery port is how linked PCs find each other on the network.
@@ -114,13 +131,37 @@ MIRROR_ENGINE = "/usr/bin/syncthing"
 MIRROR_PORTS = (("tcp", 1719),)
 
 
+# The drivers of a phone's network over its cable. A USB Wi-Fi stick or a
+# dock's network socket hangs off USB too, but leads to somebody's network.
+PHONE_DRIVERS = {"rndis_host", "ipheth", "cdc_ether", "cdc_ncm", "cdc_eem", "cdc_subset", "cdc_mbim"}
+
+
 def usb_link(dev):
     """A network over a USB cable: a phone sharing its connection, or the
     link Prism OS Mobile makes when plugged in."""
     try:
-        return "/usb" in os.path.realpath("/sys/class/net/%s/device" % dev)
+        device = "/sys/class/net/%s/device" % dev
+        return "/usb" in os.path.realpath(device) and os.path.basename(os.path.realpath(device + "/driver")) in PHONE_DRIVERS
     except OSError:
         return False
+
+
+# The kinds of network a person can choose, and the one that stands for a
+# question closed without an answer: public until somebody says otherwise.
+KINDS = ("home", "work", "public")
+UNANSWERED = "unanswered"
+
+
+def askable(net):
+    """Whether somebody should be asked what this network is: Wi-Fi and
+    cables, but not a phone's cable, this computer's own hotspot or
+    anything virtual. One that gives this computer no address has a problem
+    of its own to be told about first: a router that announces itself over
+    IPv6 is a gateway even when it gives out nothing."""
+    addressed = (any(not n.startswith("169.254.") for n in net["v4"])
+                 or net["gateways"] and net.get("global6"))
+    return (net["type"] in ("802-11-wireless", "802-3-ethernet") and bool(addressed) and not net.get("shared")
+            and not usb_link(net["device"]))
 
 
 # mDNS, as Prism OS has always let in: how printers, Chromecasts and AirPlay
@@ -134,9 +175,15 @@ DISCOVERY = (5353,)
 # of Network and a bare name like \\nas did not resolve (#354). Only from
 # the network's own addresses, and only answers from those ports.
 DISCOVERY_REPLIES = (3702, 137)
+# Routers, TVs and media servers answer an SSDP (UPnP) search the same way,
+# from this port. Without it no app could find the router to look at it or
+# to open a port on it, not even at home. Only once a network is called Home
+# or Work: one nobody has answered for keeps exactly what it had.
+SSDP_REPLIES = (1900,)
 
 DEFAULT = {"enabled": True, "networks": {}, "discovery": True,
-           "services": {"files": False, "remote": False, "ssh": False}, "rules": []}
+           "services": {"files": False, "remote": False, "ssh": False},
+           "work": {"files": False, "remote": False, "ssh": False, "link": False}, "rules": []}
 
 UUID_RE = re.compile(r"^[0-9a-fA-F-]{8,64}$")
 IFACE_RE = re.compile(r"^[A-Za-z0-9_.:@-]{1,15}$")
@@ -195,11 +242,15 @@ def load_config():
     out["discovery"] = cfg.get("discovery", True) is not False
     nets = cfg.get("networks", {})
     if isinstance(nets, dict):
-        out["networks"] = {k: v for k, v in nets.items() if UUID_RE.match(k) and v in ("home", "public")}
+        out["networks"] = {k: v for k, v in nets.items() if UUID_RE.match(k) and v in KINDS + (UNANSWERED,)}
     services = cfg.get("services", {})
     if isinstance(services, dict):
         for name in SERVICES:
             out["services"][name] = services.get(name) is True
+    work = cfg.get("work", {})
+    if isinstance(work, dict):
+        for name in out["work"]:
+            out["work"][name] = work.get(name) is True
     ssh = prism_ssh.read()
     if ssh and not ssh["boot"] and not prism_ssh.SESSION.exists():
         out["services"]["ssh"] = False
@@ -291,7 +342,7 @@ def active_networks():
         uuid, name, kind, dev = f[0], f[1], f[2], f[3]
         if not UUID_RE.match(uuid) or not IFACE_RE.match(dev) or dev.startswith(("virbr", "prismos-win", "tun", "tap", "docker")):
             continue
-        v4, v6 = [], []
+        v4, v6, global6 = [], [], False
         a = run(["ip", "-j", "addr", "show", "dev", dev])
         try:
             info = json.loads(a.stdout) if a and a.returncode == 0 else []
@@ -305,6 +356,8 @@ def active_networks():
                     continue
                 if net.version == 4:
                     v4.append(str(net))
+                elif net.subnet_of(ipaddress.ip_network("2000::/3")):
+                    global6 = True
                 elif net.is_link_local:
                     v6.append("fe80::/10")
                 elif net.subnet_of(ipaddress.ip_network("fc00::/7")):
@@ -323,7 +376,7 @@ def active_networks():
         m = run(["nmcli", "-g", "ipv4.method", "connection", "show", uuid])
         shared = m is not None and m.returncode == 0 and m.stdout.strip() == "shared"
         nets.append({"uuid": uuid, "name": name, "type": kind, "device": dev, "shared": shared,
-                     "v4": collapse(v4), "v6": collapse(v6), "gateways": gateways})
+                     "v4": collapse(v4), "v6": collapse(v6), "global6": global6, "gateways": gateways})
     return nets
 
 
@@ -383,7 +436,15 @@ def ruleset(cfg, level, nets, session, extras):
         "meta l4proto ipv6-icmp accept",
         "icmp type { echo-reply, destination-unreachable, time-exceeded, parameter-problem } accept",
         "udp sport 67 udp dport 68 accept",
+        # Some routers answer DHCPv6 from a port other than 547, as the
+        # standard lets them; it always comes from the cable or Wi-Fi itself.
         "udp sport 547 udp dport 546 accept",
+        "ip6 saddr fe80::/10 ip6 daddr fe80::/10 udp dport 546 accept",
+        # The router or switch asks who still listens to a multicast group,
+        # and stops sending to whoever does not answer. Turned away, the
+        # question left printers and screens found at first and gone a few
+        # minutes later. IPv6 asks the same through ICMPv6, above.
+        "ip protocol igmp accept",
     ]
     # Apply the SSH restriction before broader app and virtual bridge rules.
     ssh = prism_ssh.read()
@@ -411,31 +472,33 @@ def ruleset(cfg, level, nets, session, extras):
             body.append('iifname "%s" udp dport { 53, 67 } accept' % dev)
             body.append('iifname "%s" tcp dport 53 accept' % dev)
         trust = cfg["networks"].get(net["uuid"])
-        if trust == "public":
+        if trust in ("public", UNANSWERED):
             continue
-        if os.path.exists(PHONE_LINK) and (trust == "home" or usb_link(dev)):
+        work = trust == "work"
+        if os.path.exists(PHONE_LINK) and (trust == "home" or work and cfg["work"]["link"] or usb_link(dev)):
             for proto, port in PHONE_LINK_PORTS:
                 body += accept_lines(dev, net, proto, port, "network")
         if cfg["discovery"] and level != "maximum":
             body.append('iifname "%s" udp dport { %s } accept' % (dev, ", ".join(str(p) for p in DISCOVERY)))
-            ports = ", ".join(str(p) for p in DISCOVERY_REPLIES)
+            ports = ", ".join(str(p) for p in DISCOVERY_REPLIES + (SSDP_REPLIES if trust else ()))
             if net["v4"]:
                 body.append('iifname "%s" ip saddr { %s } udp sport { %s } accept' % (dev, ", ".join(net["v4"]), ports))
             if net["v6"]:
                 body.append('iifname "%s" ip6 saddr { %s } udp sport { %s } accept' % (dev, ", ".join(net["v6"]), ports))
-        if trust != "home":
+        if not trust:
             continue
-        if os.path.exists(PHONE_LINK) and os.path.exists(MIRROR_ENGINE):
+        if not work and os.path.exists(PHONE_LINK) and os.path.exists(MIRROR_ENGINE):
             for proto, port in MIRROR_PORTS:
                 body += accept_lines(dev, net, proto, port, "network")
         for name, svc in SERVICES.items():
             if name == "ssh" and ssh:
                 continue
-            if cfg["services"][name] and os.path.exists(svc["binary"]):
+            if cfg["work" if work else "services"][name] and os.path.exists(svc["binary"]):
                 for proto, port in svc["ports"]:
                     body += accept_lines(dev, net, proto, port, "network")
         for r in cfg["rules"] + session:
-            if r.get("on", True) is False or (r.get("until") or 0) and r["until"] <= now:
+            allowed = r.get("work") is True if work else r.get("on", True) is not False
+            if not allowed or (r.get("until") or 0) and r["until"] <= now:
                 continue
             body += accept_lines(dev, net, r["proto"], r["port"], r["scope"], r.get("address"))
     # Only new connections sent to this computer itself are logged, not
@@ -443,6 +506,8 @@ def ruleset(cfg, level, nets, session, extras):
     # than a few a minute.
     body.append("meta pkttype host ct state new meta l4proto { tcp, udp } "
                 'limit rate 12/minute burst 20 packets log prefix "prismos-blocked" group %d' % LOG_GROUP)
+    # What the policy is about to drop, counted for Report a problem.
+    body.append("counter")
     return ("table inet {t}\ndelete table inet {t}\ntable inet {t} {{\n"
             "    chain input {{\n"
             "        type filter hook input priority filter; policy drop;\n"
@@ -505,7 +570,8 @@ def apply():
         "loaded": bool(loaded and cfg["enabled"]),
         "level": level,
         "next_expiry": min(expiries) if expiries else 0,
-        "networks": [dict(n, trust=cfg["networks"].get(n["uuid"], "")) for n in nets],
+        "networks": [dict(n, trust=cfg["networks"].get(n["uuid"], ""),
+                          ask=cfg["networks"].get(n["uuid"], UNANSWERED) == UNANSWERED and askable(n)) for n in nets],
     })
     return loaded
 
@@ -576,9 +642,15 @@ def systemctl(*args):
     return p is not None and p.returncode == 0
 
 
-def set_service(name, on):
-    svc = SERVICES[name]
+def set_service(name, on, where="services"):
     cfg = load_config()
+    if name == "link":
+        # Its service runs in the person's session whatever the network is.
+        cfg["work"]["link"] = on
+        write_json(CONFIG, cfg)
+        apply()
+        return
+    svc = SERVICES[name]
     if on:
         if not os.path.exists(svc["binary"]):
             apt_install(svc["packages"])
@@ -594,7 +666,7 @@ def set_service(name, on):
             if not systemctl("enable", "--now", unit):
                 p = run(["systemctl", "status", "--no-pager", "-n", "3", unit])
                 fail("%s did not start. %s" % (unit, (p.stdout.strip().splitlines() or [""])[-1] if p else ""))
-        cfg["services"][name] = True
+        cfg[where][name] = True
         write_json(CONFIG, cfg)
         apply()
     else:
@@ -602,17 +674,22 @@ def set_service(name, on):
             if not systemctl("disable", "--now", "ssh.service"):
                 fail("Could not stop SSH. Check the service logs.")
             prism_ssh.SESSION.unlink(missing_ok=True)
-        cfg["services"][name] = False
+        cfg[where][name] = False
         write_json(CONFIG, cfg)
         apply()
-        if name != "ssh":
-            for unit in svc["units"]:
-                systemctl("disable", "--now", unit)
+        # Still wanted on the other kind of network.
+        if cfg["services"][name] or cfg["work"][name]:
+            return
+        for unit in svc["units"]:
+            systemctl("disable", "--now", unit)
 
 
 def parse_allow(args):
+    work = args[6:] == ["work"]
+    if work:
+        args = args[:6]
     if len(args) != 6:
-        fail("usage: settings-firewall allow NAME PORT PROTO SCOPE ADDRESS DURATION", 2)
+        fail("usage: settings-firewall allow NAME PORT PROTO SCOPE ADDRESS DURATION [work]", 2)
     name, port, proto, scope, address, duration = args
     name = " ".join(name.split())[:60]
     if not name or not name.isprintable():
@@ -624,7 +701,7 @@ def parse_allow(args):
     if duration not in ("forever", "restart", "hour"):
         fail("usage: settings-firewall allow ... forever|restart|hour", 2)
     rule = {"id": secrets.token_hex(4), "name": name, "port": int(port), "proto": proto, "scope": scope,
-            "on": True, "added": int(time.time())}
+            "on": not work, "work": work, "added": int(time.time())}
     if scope == "device":
         try:
             a = ipaddress.ip_address(address)
@@ -665,7 +742,7 @@ def main():
         write_json(CONFIG, cfg)
         history("firewall", on=cfg["enabled"])
         sys.exit(0 if apply() else 1)
-    if cmd in ("trust", "trust-wifi") and len(args) == 3 and UUID_RE.match(args[1]) and args[2] in ("home", "public"):
+    if cmd in ("trust", "trust-wifi") and len(args) == 3 and UUID_RE.match(args[1]) and args[2] in KINDS:
         cfg = load_config()
         if cmd == "trust-wifi":
             # The user may have left this network or made a choice elsewhere
@@ -677,6 +754,15 @@ def main():
         cfg["networks"][args[1]] = args[2]
         write_json(CONFIG, cfg)
         history("trust", trust=args[2], network=network_name(args[1]))
+        sys.exit(0 if apply() else 1)
+    if cmd == "keep-public" and len(args) == 3 and UUID_RE.match(args[1]) and args[2] in ("chosen", "closed"):
+        cfg = load_config()
+        if cfg["networks"].get(args[1], UNANSWERED) != UNANSWERED:
+            fail("Somebody has already chosen for this network.")
+        cfg["networks"][args[1]] = "public" if args[2] == "chosen" else UNANSWERED
+        write_json(CONFIG, cfg)
+        if args[2] == "chosen":
+            history("trust", trust="public", network=network_name(args[1]))
         sys.exit(0 if apply() else 1)
     if cmd == "discovery" and len(args) == 2 and args[1] in ("on", "off"):
         cfg = load_config()
@@ -695,9 +781,12 @@ def main():
         return
     if args == ["service", "ssh", "on"]:
         fail("Set up SSH in Settings first.")
-    if cmd == "service" and len(args) == 3 and args[1] in SERVICES and args[2] in ("on", "off"):
-        set_service(args[1], args[2] == "on")
-        history("service", service=args[1], on=args[2] == "on")
+    work = args[3:] == ["work"]
+    if work and args[1] == "ssh":
+        fail("SSH is limited to home networks.")
+    if cmd == "service" and (len(args) == 3 or work) and args[2] in ("on", "off") and (args[1] in SERVICES or args[1] == "link" and work):
+        set_service(args[1], args[2] == "on", "work" if work else "services")
+        history("service", service=args[1], on=args[2] == "on", work=work)
         sys.exit(0)
     if cmd == "allow":
         rule, session_only = parse_allow(args[1:])
@@ -711,9 +800,9 @@ def main():
         history("allow", name=rule.get("name", ""), port=rule["port"], proto=rule["proto"], scope=rule["scope"],
                 address=rule.get("address", ""), until=rule.get("until"), session=session_only)
         sys.exit(0 if apply() else 1)
-    if cmd in ("rule", "remove") and len(args) == (3 if cmd == "rule" else 2) and ID_RE.match(args[1]):
+    if cmd in ("rule", "remove") and (len(args) == (3 if cmd == "rule" else 2) or cmd == "rule" and work) and ID_RE.match(args[1]):
         if cmd == "rule" and args[2] not in ("on", "off"):
-            fail("usage: settings-firewall rule ID on|off", 2)
+            fail("usage: settings-firewall rule ID on|off [work]", 2)
         cfg = load_config()
         session = load_session()
         found = None
@@ -724,7 +813,7 @@ def main():
                     if cmd == "remove":
                         rules.remove(r)
                     else:
-                        r["on"] = args[2] == "on"
+                        r["work" if work else "on"] = args[2] == "on"
         if not found:
             fail("That rule has already gone.")
         write_json(CONFIG, cfg)

@@ -420,6 +420,38 @@
             <source>Edit widgets</source>
             <translation>Rediger widgets</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Opret genvej</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Flyt hertil</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopiér hertil</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Opret genveje her</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Annuller</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>Fortryd ny mappe</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Fortryd ny fil</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Fortryd ny genvej</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>
@@ -626,16 +658,25 @@
             <translation>Prism OS kan ikke finde »%1«. Tjek stavningen, og prøv igen.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Det er ikke et sted, Prism OS kender. Skriv en mappe eller fil som ~/Documents eller en webadresse.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>oprette en fil</translation>
         </message>
         <message>
             <source>That kind of document cannot be made any more. The app for it may have been removed.</source>
             <translation>Den slags dokument kan ikke længere oprettes. Appen til det kan være fjernet.</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Det er ikke et sted eller et program, Prism OS kender. Skriv en mappe eller fil som ~/Documents, en webadresse eller navnet på en app.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Genvej</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Genvej</translation>
         </message>
     </context>
     <context>
@@ -765,10 +806,6 @@
             <translation>Opret en genvej</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>En genvej åbner en fil, en mappe eller en webside herfra.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Placering</translation>
         </message>
@@ -791,6 +828,30 @@
         <message>
             <source>Cancel</source>
             <translation>Annuller</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>En genvej åbner en fil, en mappe, en app eller en webside herfra.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Gennemse…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Fil</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Mappe</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Vælg en fil</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Vælg en mappe</translation>
         </message>
     </context>
     <context>

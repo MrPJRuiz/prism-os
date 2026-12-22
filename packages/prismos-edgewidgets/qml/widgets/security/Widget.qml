@@ -147,7 +147,7 @@ EdgeWidget {
 
             Rectangle {
                 id: shield
-                readonly property color tone: widget.warnings.length > 0 ? UI.Style.warning : UI.Style.accent
+                readonly property color tone: widget.warnings.length > 0 ? EdgeInk.warning : EdgeInk.accent
                 anchors.verticalCenter: parent.verticalCenter
                 width: 34
                 height: 34
@@ -171,13 +171,13 @@ EdgeWidget {
                     width: parent.width
                     size: 14
                     font.weight: UI.Style.weightMedium
-                    color: widget.warnings.length > 0 ? UI.Style.warning : UI.Style.ink
+                    color: widget.warnings.length > 0 ? EdgeInk.warning : EdgeInk.ink
                     text: widget.headline
                 }
                 UI.Label {
                     width: parent.width
                     size: 12
-                    color: UI.Style.inkMuted
+                    color: EdgeInk.sub
                     text: widget.protections
                 }
             }
@@ -187,7 +187,7 @@ EdgeWidget {
             width: parent.width
             visible: text.length > 0
             size: 12
-            color: UI.Style.inkMuted
+            color: EdgeInk.sub
             text: widget.updatesLine
         }
     }

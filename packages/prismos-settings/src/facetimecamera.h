@@ -10,8 +10,8 @@ class QProcess;
 // 2013 to 2017 (facetimehd), which Linux doesn't have, and the camera's
 // firmware, which only Apple supplies. settings-facetime-camera installs
 // both as root and reports its steps; with Secure Boot on and the driver
-// key not trusted yet, it also queues the key and prints the code the
-// firmware asks for at the next restart.
+// key not trusted yet, it also asks the firmware to trust it (DriverKey has
+// the code and what came of it).
 class FaceTimeCamera : public QObject
 {
     Q_OBJECT
@@ -28,7 +28,6 @@ class FaceTimeCamera : public QObject
     Q_PROPERTY(bool busy READ busy NOTIFY changed)
     Q_PROPERTY(bool removing READ removing NOTIFY changed)
     Q_PROPERTY(QString step READ step NOTIFY changed)
-    Q_PROPERTY(QString enrolCode READ enrolCode NOTIFY changed)
     Q_PROPERTY(QString error READ error NOTIFY changed)
 
 public:
@@ -42,7 +41,6 @@ public:
     bool busy() const { return m_process != nullptr; }
     bool removing() const { return m_removing; }
     QString step() const { return m_step; }
-    QString enrolCode() const { return m_code; }
     QString error() const { return m_error; }
 
     Q_INVOKABLE void refresh();
@@ -61,6 +59,5 @@ private:
     bool m_present = false;
     bool m_working = false;
     QString m_step;
-    QString m_code;
     QString m_error;
 };

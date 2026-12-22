@@ -630,6 +630,25 @@
         </message>
     </context>
     <context>
+        <name>NetworkCard</name>
+        <message>
+            <source>You're connected to %1. Your answer decides what the other devices on it can see and reach.</source>
+            <translation>أنت متصل بـ %1. تحدد إجابتك ما يمكن للأجهزة الأخرى على الشبكة رؤيته والوصول إليه.</translation>
+        </message>
+        <message>
+            <source>Waiting for your password</source>
+            <translation>في انتظار كلمة المرور</translation>
+        </message>
+        <message>
+            <source>If you don't choose, it's treated as public. You can change this later in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>إذا لم تختر، فستُعامَل كشبكة عامة. يمكنك تغيير ذلك لاحقًا في الإعدادات &gt; الخصوصية والأمان &gt; جدار الحماية.</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>ليس الآن</translation>
+        </message>
+    </context>
+    <context>
         <name>NotRespondingCard</name>
         <message>
             <source>%1 isn't responding</source>
@@ -755,6 +774,241 @@
         </message>
     </context>
     <context>
+        <name>PolicyMessage</name>
+        <message>
+            <source>Backup needs to read Windows mode's disk to back it up.</source>
+            <translation>يحتاج النسخ الاحتياطي إلى قراءة قرص وضع Windows لنسخه احتياطيًا.</translation>
+        </message>
+        <message>
+            <source>Backup needs permission to make its folder on this drive.</source>
+            <translation>يحتاج النسخ الاحتياطي إلى إذن لإنشاء مجلده على محرك الأقراص هذا.</translation>
+        </message>
+        <message>
+            <source>Turn off the camera or microphone for every app?</source>
+            <translation>هل تريد إيقاف تشغيل الكاميرا أو الميكروفون لكل التطبيقات؟</translation>
+        </message>
+        <message>
+            <source>Stop the app using the camera?</source>
+            <translation>هل تريد منع التطبيق من استخدام الكاميرا؟</translation>
+        </message>
+        <message>
+            <source>Turn this back on for every app?</source>
+            <translation>هل تريد تشغيل هذا مرة أخرى لكل التطبيقات؟</translation>
+        </message>
+        <message>
+            <source>Allow the USB device Prism OS blocked? It will work until you unplug it.</source>
+            <translation>هل تريد السماح بجهاز USB الذي حظره Prism OS؟ سيعمل حتى تفصله.</translation>
+        </message>
+        <message>
+            <source>Cooler wants to change this PC's cooler</source>
+            <translation>يريد Cooler تغيير مبرّد هذا الكمبيوتر</translation>
+        </message>
+        <message>
+            <source>Prism OS needs an administrator password to change how this computer checks for updates.</source>
+            <translation>يحتاج Prism OS إلى كلمة مرور مسؤول لتغيير كيفية بحث هذا الكمبيوتر عن التحديثات.</translation>
+        </message>
+        <message>
+            <source>Connect this network drive as a folder?</source>
+            <translation>هل تريد توصيل محرك أقراص الشبكة هذا كمجلد؟</translation>
+        </message>
+        <message>
+            <source>Your phone will be able to approve administrator actions with your fingerprint.</source>
+            <translation>سيتمكن هاتفك من الموافقة على إجراءات المسؤول ببصمة إصبعك.</translation>
+        </message>
+        <message>
+            <source>Your phone will no longer approve administrator actions.</source>
+            <translation>لن يوافق هاتفك على إجراءات المسؤول بعد الآن.</translation>
+        </message>
+        <message>
+            <source>Protect this PC wants to change how the disk opens</source>
+            <translation>تريد ميزة حماية هذا الكمبيوتر تغيير طريقة فتح قفل القرص</translation>
+        </message>
+        <message>
+            <source>Lock this PC down</source>
+            <translation>إغلاق هذا الكمبيوتر إغلاقًا تامًا</translation>
+        </message>
+        <message>
+            <source>Let Prism OS open this Windows drive at every start-up, so Steam can play the games on it?</source>
+            <translation>هل تريد السماح لنظام Prism OS بفتح محرك أقراص Windows هذا عند كل بدء تشغيل، حتى يتمكن Steam من تشغيل الألعاب الموجودة عليه؟</translation>
+        </message>
+        <message>
+            <source>Change the restore points or how Prism OS starts?</source>
+            <translation>هل تريد تغيير نقاط الاستعادة أو كيفية بدء Prism OS؟</translation>
+        </message>
+        <message>
+            <source>Save a version of your files before putting one back?</source>
+            <translation>هل تريد حفظ إصدار من ملفاتك قبل استعادة إصدار سابق؟</translation>
+        </message>
+        <message>
+            <source>Change how Rewind keeps earlier versions of files on this PC?</source>
+            <translation>هل تريد تغيير كيفية احتفاظ الرجوع بالزمن بالإصدارات السابقة من الملفات على هذا الكمبيوتر؟</translation>
+        </message>
+        <message>
+            <source>Report a problem needs an administrator password to add the system log to your report.</source>
+            <translation>تحتاج ميزة الإبلاغ عن مشكلة إلى كلمة مرور مسؤول لإضافة سجل النظام إلى تقريرك.</translation>
+        </message>
+        <message>
+            <source>Change how Prism OS installs updates?</source>
+            <translation>هل تريد تغيير كيفية تثبيت Prism OS للتحديثات؟</translation>
+        </message>
+        <message>
+            <source>Change when Prism OS updates?</source>
+            <translation>هل تريد تغيير وقت تحديث Prism OS؟</translation>
+        </message>
+        <message>
+            <source>Change where Prism OS sets the clock from?</source>
+            <translation>هل تريد تغيير المصدر الذي يضبط Prism OS الساعة منه؟</translation>
+        </message>
+        <message>
+            <source>Change how strongly Prism OS protects this computer?</source>
+            <translation>هل تريد تغيير مستوى حماية Prism OS لهذا الكمبيوتر؟</translation>
+        </message>
+        <message>
+            <source>Change what other computers can reach on this PC?</source>
+            <translation>هل تريد تغيير ما يمكن لأجهزة الكمبيوتر الأخرى الوصول إليه على هذا الكمبيوتر؟</translation>
+        </message>
+        <message>
+            <source>Turn the firewall off? Other computers will be able to reach any app on this PC that waits for connections.</source>
+            <translation>هل تريد إيقاف تشغيل جدار الحماية؟ ستتمكن أجهزة الكمبيوتر الأخرى من الوصول إلى أي تطبيق على هذا الكمبيوتر ينتظر الاتصالات.</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses hyper-threading?</source>
+            <translation>هل تريد تغيير ما إذا كان هذا الكمبيوتر يستخدم تقنية Hyper-Threading؟</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses Thunderbolt and USB4 devices?</source>
+            <translation>هل تريد تغيير ما إذا كان هذا الكمبيوتر يستخدم أجهزة Thunderbolt وUSB4؟</translation>
+        </message>
+        <message>
+            <source>Change whether this computer runs 32-bit apps such as Steam?</source>
+            <translation>هل تريد تغيير ما إذا كان هذا الكمبيوتر يشغّل تطبيقات 32 بت مثل Steam؟</translation>
+        </message>
+        <message>
+            <source>Install or remove gamescope for Steam games?</source>
+            <translation>هل تريد تثبيت gamescope لألعاب Steam أو إزالته؟</translation>
+        </message>
+        <message>
+            <source>Install or remove the performance overlay for Steam games?</source>
+            <translation>هل تريد تثبيت تراكب الأداء لألعاب Steam أو إزالته؟</translation>
+        </message>
+        <message>
+            <source>Change which driver your NVIDIA graphics card uses?</source>
+            <translation>هل تريد تغيير برنامج التشغيل الذي تستخدمه بطاقة رسومات NVIDIA؟</translation>
+        </message>
+        <message>
+            <source>Sign the drivers built on this PC so the firmware can trust them?</source>
+            <translation>هل تريد توقيع برامج التشغيل التي تم إنشاؤها على هذا الكمبيوتر حتى يثق بها البرنامج الثابت؟</translation>
+        </message>
+        <message>
+            <source>Turn on Steam and 32-bit apps or anti-cheat support for games?</source>
+            <translation>هل تريد تشغيل Steam وتطبيقات 32 بت أو دعم مكافحة الغش للألعاب؟</translation>
+        </message>
+        <message>
+            <source>Install Steam from Valve and turn on the 32-bit apps it needs?</source>
+            <translation>هل تريد تثبيت Steam من Valve وتشغيل تطبيقات 32 بت التي يحتاج إليها؟</translation>
+        </message>
+        <message>
+            <source>Download and install Broadcom's driver for your Wi-Fi?</source>
+            <translation>هل تريد تنزيل برنامج تشغيل Broadcom لشبكة Wi-Fi وتثبيته؟</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for your Xbox Wireless Adapter?</source>
+            <translation>هل تريد تنزيل برنامج تشغيل Xbox Wireless Adapter وتثبيته؟</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for this Mac's FaceTime HD camera?</source>
+            <translation>هل تريد تنزيل برنامج تشغيل كاميرا FaceTime HD في جهاز Mac هذا وتثبيته؟</translation>
+        </message>
+        <message>
+            <source>Download and install the typing method for this keyboard?</source>
+            <translation>هل تريد تنزيل أسلوب الكتابة للوحة المفاتيح هذه وتثبيته؟</translation>
+        </message>
+        <message>
+            <source>Download and install this printer's driver?</source>
+            <translation>هل تريد تنزيل برنامج تشغيل هذه الطابعة وتثبيته؟</translation>
+        </message>
+        <message>
+            <source>Change where a fingerprint can be used instead of the password?</source>
+            <translation>هل تريد تغيير الأماكن التي يمكن فيها استخدام بصمة الإصبع بدلاً من كلمة المرور؟</translation>
+        </message>
+        <message>
+            <source>Let Prism OS write a new pairing key into the fingerprint reader?</source>
+            <translation>هل تريد السماح لنظام Prism OS بكتابة مفتاح اقتران جديد في قارئ بصمات الأصابع؟</translation>
+        </message>
+        <message>
+            <source>Add or remove a security key for signing in?</source>
+            <translation>هل تريد إضافة مفتاح أمان لتسجيل الدخول أو إزالته؟</translation>
+        </message>
+        <message>
+            <source>Change Prism OS's advanced protection?</source>
+            <translation>هل تريد تغيير الحماية المتقدمة في Prism OS؟</translation>
+        </message>
+        <message>
+            <source>Change whether Prism OS blocks the internet when a VPN drops?</source>
+            <translation>هل تريد تغيير ما إذا كان Prism OS يحظر الإنترنت عند انقطاع VPN؟</translation>
+        </message>
+        <message>
+            <source>Change whether Wi-Fi uses a new private address every time it connects?</source>
+            <translation>هل تريد تغيير ما إذا كانت شبكة Wi-Fi تستخدم عنوانًا خاصًا جديدًا في كل مرة تتصل فيها؟</translation>
+        </message>
+        <message>
+            <source>Measure what Prism OS can clear to free up space?</source>
+            <translation>هل تريد قياس ما يمكن لنظام Prism OS مسحه لتحرير مساحة؟</translation>
+        </message>
+        <message>
+            <source>Free up space by removing what Prism OS no longer needs?</source>
+            <translation>هل تريد تحرير مساحة بإزالة ما لم يعد Prism OS بحاجة إليه؟</translation>
+        </message>
+        <message>
+            <source>Let Prism OS free up space by itself when the disk is nearly full?</source>
+            <translation>هل تريد السماح لنظام Prism OS بتحرير مساحة تلقائيًا عندما يوشك القرص على الامتلاء؟</translation>
+        </message>
+        <message>
+            <source>Free up space now that the disk is nearly full?</source>
+            <translation>هل تريد تحرير مساحة الآن بعد أن أوشك القرص على الامتلاء؟</translation>
+        </message>
+        <message>
+            <source>Change the languages Brave checks spelling in?</source>
+            <translation>هل تريد تغيير اللغات التي يدقق Brave الإملاء بها؟</translation>
+        </message>
+        <message>
+            <source>Change who can use this computer?</source>
+            <translation>هل تريد تغيير من يمكنه استخدام هذا الكمبيوتر؟</translation>
+        </message>
+        <message>
+            <source>Set up a new language on this computer?</source>
+            <translation>هل تريد إعداد لغة جديدة على هذا الكمبيوتر؟</translation>
+        </message>
+        <message>
+            <source>Setup wants to create the first account on this computer.</source>
+            <translation>يريد برنامج الإعداد إنشاء أول حساب على هذا الكمبيوتر.</translation>
+        </message>
+        <message>
+            <source>Setup wants to finish and sign in to the new account.</source>
+            <translation>يريد برنامج الإعداد الانتهاء وتسجيل الدخول إلى الحساب الجديد.</translation>
+        </message>
+        <message>
+            <source>Look for other systems on this PC?</source>
+            <translation>هل تريد البحث عن أنظمة أخرى على هذا الكمبيوتر؟</translation>
+        </message>
+        <message>
+            <source>Change what this PC starts?</source>
+            <translation>هل تريد تغيير ما يبدأه هذا الكمبيوتر؟</translation>
+        </message>
+        <message>
+            <source>Opening Windows apps from here needs the administrator password.</source>
+            <translation>يتطلب فتح تطبيقات Windows من هنا كلمة مرور المسؤول.</translation>
+        </message>
+        <message>
+            <source>Let Windows use this USB device? It goes to Windows whenever Windows mode is running.</source>
+            <translation>هل تريد السماح لنظام Windows باستخدام جهاز USB هذا؟ ينتقل الجهاز إلى Windows كلما كان وضع Windows قيد التشغيل.</translation>
+        </message>
+        <message>
+            <source>Remove Windows mode? Windows and the programs in it are deleted.</source>
+            <translation>هل تريد إزالة وضع Windows؟ سيتم حذف Windows والبرامج الموجودة فيه.</translation>
+        </message>
+    </context>
+    <context>
         <name>Prompts</name>
         <message>
             <source>Tonight at %1</source>
@@ -863,6 +1117,10 @@
         <message>
             <source>Not now</source>
             <translation>ليس الآن</translation>
+        </message>
+        <message>
+            <source>Your choice couldn't be saved. Try again in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>تعذّر حفظ اختيارك. حاول مرة أخرى في الإعدادات &gt; الخصوصية والأمان &gt; جدار الحماية.</translation>
         </message>
     </context>
     <context>

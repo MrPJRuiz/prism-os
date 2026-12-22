@@ -119,6 +119,10 @@ private Q_SLOTS:
         QCOMPARE(r.redact(QStringLiteral("wlp0s20f3: associated with 3C:84:6A:12:9B:F0, own 8c:17:59:aa:01:2e, broadcast ff:ff:ff:ff:ff:ff")),
                  QStringLiteral("wlp0s20f3: associated with [mac-1], own [mac-2], broadcast ff:ff:ff:ff:ff:ff"));
         // The same address written another way is the same device.
+        QCOMPARE(r.redact(QStringLiteral("kernel: ll header: 00000000: 3c 84 6a 12 9b f0 02 11 22 33 44 55 08 00")),
+                 QStringLiteral("kernel: ll header: 00000000: [mac-1] [mac-3] 08 00"));
+        QCOMPARE(r.redact(QStringLiteral("kernel: ll header: 00000000: ff ff ff ff ff ff 02 11 22 33 44 55 08 06")),
+                 QStringLiteral("kernel: ll header: 00000000: ff ff ff ff ff ff [mac-3] 08 06"));
         QCOMPARE(r.redact(QStringLiteral("bluetoothd: 3c-84-6a-12-9b-f0 connected")), QStringLiteral("bluetoothd: [mac-1] connected"));
     }
 

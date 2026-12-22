@@ -1,0 +1,12 @@
+[Unit]
+Description=Start the check for languages Write, Tables and Slides need
+Documentation=file:///usr/libexec/prismos/office-language
+CollectMode=inactive-or-failed
+
+[Service]
+Type=oneshot
+# With one connection at a time, asking over and over starts the check
+# every few seconds at most.
+ExecStart=/usr/bin/systemctl --no-block start prismos-office-language.service
+ExecStartPost=/bin/sleep 5
+StandardInput=null

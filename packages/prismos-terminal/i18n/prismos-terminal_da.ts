@@ -95,6 +95,46 @@
             <source>Blurs the desktop behind the text so it stays easy to read.</source>
             <translation>Slører skrivebordet bag teksten, så den er let at læse.</translation>
         </message>
+        <message>
+            <source>Colours</source>
+            <translation>Farver</translation>
+        </message>
+        <message>
+            <source>Change any of these in the scheme you chose. Choosing another scheme brings its own colours.</source>
+            <translation>Skift en af farverne i det skema, du har valgt. Vælger du et andet skema, følger dets egne farver med.</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>Tekstfarve</translation>
+        </message>
+        <message>
+            <source>What you type, and most of what programs print.</source>
+            <translation>Det, du skriver, og det meste af det, programmer udskriver.</translation>
+        </message>
+        <message>
+            <source>Background colour</source>
+            <translation>Baggrundsfarve</translation>
+        </message>
+        <message>
+            <source>Prompt colour</source>
+            <translation>Promptfarve</translation>
+        </message>
+        <message>
+            <source>Your name and this PC's before each command. Anything else that programs print in green changes with it.</source>
+            <translation>Dit navn og denne pc's navn før hver kommando. Alt andet, som programmer udskriver med grønt, skifter også.</translation>
+        </message>
+        <message>
+            <source>Reset to defaults</source>
+            <translation>Nulstil til standard</translation>
+        </message>
+        <message>
+            <source>Puts every setting on this page back to how it came.</source>
+            <translation>Sætter alle indstillinger på denne side tilbage til de oprindelige.</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>Nulstil</translation>
+        </message>
     </context>
     <context>
         <name>Chrome</name>
@@ -239,6 +279,13 @@
         <message>
             <source>Print selection</source>
             <translation>Udskriv markering</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourRow</name>
+        <message>
+            <source>Use the scheme's colour</source>
+            <translation>Brug skemaets farve</translation>
         </message>
     </context>
     <context>

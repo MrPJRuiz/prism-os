@@ -1,5 +1,4 @@
 #include "config.h"
-#include "schemes.h"
 
 #include <KConfigGroup>
 #include <QCoreApplication>
@@ -8,6 +7,9 @@
 #include <QFont>
 #include <QFontDatabase>
 #include <QRandomGenerator>
+#include <QStandardPaths>
+
+#include <unistd.h>
 
 namespace
 {
@@ -25,6 +27,20 @@ QString defaultFont()
         }
     }
     return QFontDatabase::systemFont(QFontDatabase::FixedFont).family();
+}
+
+// Whether this account had Terminal while Homebrew was the default. The
+// package lists the accounts on a PC it is updated on; the settings and
+// cache folders tell a home folder carried over to a fresh installation.
+// Remote has the same test (settings.cpp).
+bool usedBefore()
+{
+    if (QFileInfo::exists(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/prismosterminalrc"))
+        || QFileInfo::exists(QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/prismos-terminal"))) {
+        return true;
+    }
+    QFile accounts(QStringLiteral("/var/lib/prismos-terminal/homebrew-accounts"));
+    return accounts.open(QIODevice::ReadOnly) && accounts.readAll().split('\n').contains(QByteArray::number(getuid()));
 }
 
 QString shellName(const QString &path)
@@ -65,6 +81,7 @@ Config::Config(QObject *parent)
     : QObject(parent)
     , m_config(KSharedConfig::openConfig(QStringLiteral("prismosterminalrc")))
 {
+    keepOldDefault();
     read();
     readProfiles();
     readAccent();
@@ -77,11 +94,30 @@ Config::Config(QObject *parent)
     connect(m_globals.data(), &KConfigWatcher::configChanged, this, &Config::readAccent);
 }
 
+// Once per account. Reset to defaults leaves the mark, so it gives the new
+// default to everyone.
+void Config::keepOldDefault()
+{
+    KConfigGroup g(m_config, general);
+    if (g.hasKey("DefaultSchemeSettled")) {
+        return;
+    }
+    if (!g.hasKey("ColourScheme") && usedBefore()) {
+        g.writeEntry("ColourScheme", QStringLiteral("Homebrew"));
+    }
+    g.writeEntry("DefaultSchemeSettled", true);
+    m_config->sync();
+}
+
 void Config::read()
 {
     m_config->reparseConfiguration();
     const KConfigGroup g(m_config, general);
-    m_scheme = g.readEntry("ColourScheme", QStringLiteral("Homebrew"));
+    m_scheme = g.readEntry("ColourScheme", QStringLiteral("PrismOS"));
+    m_textColour = g.readEntry("TextColour", QString());
+    m_backgroundColour = g.readEntry("BackgroundColour", QString());
+    m_promptColour = g.readEntry("PromptColour", QString());
+    updateScheme();
     m_fontFamily = g.readEntry("FontFamily", defaultFont());
     m_fontSize = std::clamp(g.readEntry("FontSize", 11), 6, 40);
     m_cursorShape = g.readEntry("CursorShape", QStringLiteral("bar"));
@@ -122,7 +158,6 @@ void Config::write(const char *key, const QVariant &value)
         write(key, QVariant::fromValue(member)); \
     }
 
-PRISMOS_SETTER(const QString &, m_scheme, setScheme, "ColourScheme")
 PRISMOS_SETTER(const QString &, m_fontFamily, setFontFamily, "FontFamily")
 PRISMOS_SETTER(const QString &, m_cursorShape, setCursorShape, "CursorShape")
 PRISMOS_SETTER(bool, m_cursorBlink, setCursorBlink, "CursorBlink")
@@ -137,6 +172,81 @@ PRISMOS_SETTER(bool, m_warnMultilinePaste, setWarnMultilinePaste, "WarnMultiline
 PRISMOS_SETTER(bool, m_confirmCloseTabs, setConfirmCloseTabs, "ConfirmCloseTabs")
 PRISMOS_SETTER(int, m_scrollback, setScrollback, "Scrollback")
 #undef PRISMOS_SETTER
+
+void Config::updateScheme()
+{
+    m_current = Schemes::customised(Schemes::find(m_scheme), QColor(m_textColour), QColor(m_backgroundColour), QColor(m_promptColour));
+}
+
+void Config::writeScheme()
+{
+    updateScheme();
+    const bool custom = m_current.path != Schemes::find(m_scheme).path;
+    KConfigGroup g(m_config, general);
+    g.writeEntry("ColourScheme", m_scheme, KConfig::Notify);
+    auto entry = [&g](const char *key, const QString &value) {
+        if (value.isEmpty()) {
+            g.deleteEntry(key, KConfig::Notify);
+        } else {
+            g.writeEntry(key, value, KConfig::Notify);
+        }
+    };
+    entry("TextColour", m_textColour);
+    entry("BackgroundColour", m_backgroundColour);
+    entry("PromptColour", m_promptColour);
+    // For Remote, whose sessions are drawn in the same colours.
+    entry("ColourSchemeFile", custom ? m_current.path : QString());
+    m_config->sync();
+    Schemes::removeCustomised(m_current.path);
+    Q_EMIT changed();
+}
+
+void Config::setScheme(const QString &v)
+{
+    if (v != m_scheme) {
+        m_scheme = v;
+        m_textColour.clear();
+        m_backgroundColour.clear();
+        m_promptColour.clear();
+        writeScheme();
+    }
+}
+
+void Config::setTextColour(const QString &v)
+{
+    if (v != m_textColour) {
+        m_textColour = v;
+        writeScheme();
+    }
+}
+
+void Config::setBackgroundColour(const QString &v)
+{
+    if (v != m_backgroundColour) {
+        m_backgroundColour = v;
+        writeScheme();
+    }
+}
+
+void Config::setPromptColour(const QString &v)
+{
+    if (v != m_promptColour) {
+        m_promptColour = v;
+        writeScheme();
+    }
+}
+
+void Config::resetAppearance()
+{
+    KConfigGroup g(m_config, general);
+    for (const char *key : {"ColourScheme", "TextColour", "BackgroundColour", "PromptColour", "ColourSchemeFile", "FontFamily", "FontSize",
+                            "BoldBright", "CursorShape", "CursorBlink", "Opacity", "Blur"}) {
+        g.deleteEntry(key, KConfig::Notify);
+    }
+    m_config->sync();
+    read();
+    Schemes::removeCustomised(m_current.path);
+}
 
 void Config::setFontSize(int v)
 {
@@ -229,16 +339,6 @@ QFont Config::terminalFont() const
     font.setFixedPitch(true);
     font.setKerning(false);
     return font;
-}
-
-QString Config::schemePath() const
-{
-    return Schemes::find(m_scheme).path;
-}
-
-QColor Config::schemeBackground() const
-{
-    return Schemes::find(m_scheme).background;
 }
 
 void Config::readProfiles()

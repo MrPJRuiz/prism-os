@@ -511,4 +511,31 @@
             <translation>Voltar</translation>
         </message>
     </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Keep this version</source>
+            <translation>Manter esta versão</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>Reiniciar</translation>
+        </message>
+        <message>
+            <source>You're trying a restore point</source>
+            <translation>Está a experimentar um ponto de restauro</translation>
+        </message>
+        <message>
+            <source>This is your PC as it was at an earlier restore point. Nothing has changed yet. Keep this version, or restart to return to your PC as it was.</source>
+            <translation>Este é o seu PC tal como estava num ponto de restauro anterior. Ainda nada foi alterado. Mantenha esta versão ou reinicie para voltar ao PC tal como estava.</translation>
+        </message>
+        <message>
+            <source>Prism OS could not go back</source>
+            <translation>O Prism OS não conseguiu voltar atrás</translation>
+        </message>
+        <message>
+            <source>Nothing was changed. You can try again, or restart and hold Shift for start-up recovery, which can also go back.</source>
+            <translation>Nada foi alterado. Pode tentar novamente ou reiniciar e manter premida a tecla Shift para abrir a recuperação de arranque, que também permite voltar atrás.</translation>
+        </message>
+    </context>
 </TS>

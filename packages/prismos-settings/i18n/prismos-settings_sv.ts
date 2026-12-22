@@ -595,6 +595,18 @@
             <source>Shaking the mouse makes the pointer bigger for a moment</source>
             <translation>När du skakar musen blir pekaren större en stund</translation>
         </message>
+        <message>
+            <source>Installed pointers</source>
+            <translation>Installerade pekare</translation>
+        </message>
+        <message>
+            <source>Other pointer sets on this PC</source>
+            <translation>Andra pekaruppsättningar på den här datorn</translation>
+        </message>
+        <message>
+            <source>Choose a pointer set</source>
+            <translation>Välj en uppsättning pekare</translation>
+        </message>
     </context>
     <context>
         <name>AccountsPage</name>
@@ -3117,6 +3129,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>Bilder (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>Ljust läge</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>Mörkt läge</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>Använd en annan bakgrundsbild i mörkt läge</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>Väntar medan bakgrundsbilden byts automatiskt</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>Bakgrundsbilden byts när temat går från ljust till mörkt och tillbaka</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>På</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Av</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -3467,57 +3507,6 @@
         <message>
             <source>That is not a date and time Prism OS can set.</source>
             <translation>Det är inget datum och klockslag som Prism OS kan ställa in.</translation>
-        </message>
-    </context>
-    <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>Använd den här färgen</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>Välj en färg</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Avbryt</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>Nyans</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>Färgton</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>Hexkod</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>Röd</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>Grön</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>Blå</translation>
         </message>
     </context>
     <context>
@@ -4523,6 +4512,22 @@
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
             <translation>Använd reglaget Thunderbolt och USB4 i Bluetooth och enheter &gt; Thunderbolt.</translation>
         </message>
+        <message>
+            <source>Not used on this Mac</source>
+            <translation>Används inte på den här Macen</translation>
+        </message>
+        <message>
+            <source>This Mac's screens are all connected to its other graphics card, so the Intel graphics has nothing to do and Linux leaves it off.</source>
+            <translation>Alla skärmar på den här Macen är anslutna till dess andra grafikkort, så Intel-grafiken har inget att göra och Linux låter den vara avstängd.</translation>
+        </message>
+        <message>
+            <source>Off in safe graphics</source>
+            <translation>Av i säker grafik</translation>
+        </message>
+        <message>
+            <source>Prism OS was started with safe graphics, which leaves graphics drivers off and draws the screen with a basic stand-in. Restart and start Prism OS normally to use this card's driver.</source>
+            <translation>Prism OS startades med säker grafik, som låter grafikdrivrutinerna vara av och ritar skärmen med en enkel ersättare. Starta om och starta Prism OS som vanligt för att använda kortets drivrutin.</translation>
+        </message>
     </context>
     <context>
         <name>DevicesPage</name>
@@ -4910,6 +4915,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>Nyckeln godkändes inte.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>Den inbyggda programvaran kunde inte ombes att lita på nyckeln. Försök igen efter en omstart.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>Den blå skärmen visades inte vid den senaste omstarten, så drivrutinen är fortfarande av. Starta om en gång till och håll ögonen på skärmen från början.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>Vid den senaste omstarten gick tiden ut för den blå skärmen, den stängdes eller fick inte rätt kod, så drivrutinen är fortfarande av. Den visas igen vid nästa omstart.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>Ytterligare ett steg vid nästa omstart</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Prism OS starts.</source>
+            <translation>Säker start är på, så den här datorn måste lita på nyckeln som drivrutinen är signerad med. Du godkänner den en gång, på en blå skärm innan Prism OS startar.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>Vad du gör på den blå skärmen</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>När den blå skärmen visas, %1. Den väntar 10 sekunder och fortsätter sedan utan dig.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>tryck på valfri tangent</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>Välj %1, sedan %2, sedan %3.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>Skriv din kod, %1, och tryck på Enter. Inget visas medan du skriver.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Prism OS then starts as usual.</source>
+            <translation>Välj %1. Sedan startar Prism OS som vanligt.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>Använd piltangenterna och Enter. Musen fungerar inte där. Ta ett foto av den här sidan först.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>Tryck inte på Enter medan %1 är markerat, eftersom det hoppar över det här steget. Skriv koden utan mellanslaget, med små bokstäver och med Caps Lock av.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>Om det fortsätter att misslyckas kan du klara dig utan drivrutinen eller stänga av Säker start i datorns inställningar för inbyggd programvara. Drivrutinen fungerar då utan nyckeln, men datorn kontrollerar inte längre programvaran den startar från.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5020,18 +5088,6 @@
         <message>
             <source>Try again</source>
             <translation>Försök igen</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Ytterligare ett steg vid nästa omstart</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Säker start är på, så din Mac måste lita på nyckeln som signerade kamerans drivrutin. När den startar om visas en blå skärm före Prism OS. Tryck på en tangent för att fortsätta, välj sedan Enroll MOK, Continue och Yes, skriv den här koden och tryck på Retur, och välj sedan Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Inget visas på skärmen medan du skriver den. Om den blå skärmen försvinner förblir kameran av tills nyckeln har registrerats. Ta bort drivrutinen och hämta den igen härifrån för att få en ny kod.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -5320,6 +5376,14 @@
         <message>
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>Svep några gånger till, lite till vänster eller höger om mitten varje gång, så att det fungerar hur du än sveper.</translation>
+        </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>Den här läsaren behöver en ny parkopplingsnyckel</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>När du konfigurerar ett finger skrivs en ny parkopplingsnyckel till fingeravtrycksläsaren. Om du även använder Windows Hello på den här datorn kan den be om din PIN-kod en gång.</translation>
         </message>
     </context>
     <context>
@@ -5638,10 +5702,6 @@
             <translation>Av medan du är i ett offentligt nätverk</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Av tills du väljer Hem för det här nätverket</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>din router</translation>
         </message>
@@ -5778,28 +5838,12 @@
             <translation>Inte ansluten</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Välj Hem eller Offentligt för varje nätverk när du ansluter till det.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Ett offentligt nätverk. Allt nedan är avstängt tills du lämnar det.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>Är det här ett nätverk du litar på? Välj Hem för att släppa in det du aktiverar nedan, eller Offentligt för att hålla allt ute.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Ett nätverk som du litar på. I ett offentligt nätverk är allt nedan avstängt tills du lämnar det.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Hem</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Offentligt</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5880,6 +5924,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Se vad som blockerades</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Av tills du väljer Hem eller Arbete för det här nätverket</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Välj Hem, Arbete eller Offentligt för varje nätverk när du ansluter till det.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Ingen har valt ännu, så det behandlas som offentligt.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Ingen har valt ännu. Fram till dess fungerar bara nätverksidentifiering.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Ett arbetsnätverk. Reglagen nedan gäller bara arbetsnätverk, och hemnätverk har sina egna.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Länkade enheter</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Låt dina länkade telefoner och datorer nå den här på arbetsnätverk.</translation>
         </message>
     </context>
     <context>
@@ -7202,10 +7274,6 @@
             <translation>Gå tillbaka till den öppna drivrutinen</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Ytterligare ett steg vid nästa omstart</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Starta om för att slutföra</translation>
         </message>
@@ -7318,20 +7386,16 @@
             <translation>NVIDIA:s drivrutiner, direkt från NVIDIA. Välj version nedan: bara de som stöder det här kortet visas. Uppdateringar inom den kommer med Prism OS egna.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Prism OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Prism OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
-            <translation type="unfinished" />
+            <translation>NVIDIA:s egen version kunde inte installeras på den här datorn, så den här finns här i stället. Snabbare i spel och 3D än den öppna drivrutinen. Version 550 som Debian levererar den. Den har fler fel än NVIDIA:s egen version, särskilt med VSync: med VSync av kan spel flimra och rivas, och spel som körs via Xwayland, till exempel Minecraft Java Edition, kan krascha i helskärm. Om du slår på VSync i spelets inställningar undviker du det mesta.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
-            <translation type="unfinished" />
+            <translation>%1 Debians version av NVIDIA:s drivrutin finns nedan att prova i stället.</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>Prism OS startade med den öppna drivrutinen så att skärmen fortsätter att fungera. Välj en annan version ovan eller gå tillbaka till den öppna drivrutinen. Vad som hände finns i /var/log/prismos/graphics-driver.log.</translation>
         </message>
     </context>
     <context>
@@ -9268,6 +9332,22 @@
         <message>
             <source>Technical detail</source>
             <translation>Tekniska detaljer</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Länkade enheter</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 ställdes in som Arbete</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>%1 aktiverades för arbetsnätverk</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>%1 inaktiverades för arbetsnätverk</translation>
         </message>
     </context>
     <context>
@@ -11679,6 +11759,14 @@
             <source>For example 192.168.1.1</source>
             <translation>Till exempel 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>Använd en ny privat adress varje gång jag ansluter</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>För alla Wi-Fi-nätverk. Vissa hemroutrar får slut på adresser när det här är på.</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11785,6 +11873,10 @@
         <message>
             <source>VPN, proxy, IP addresses and saved networks</source>
             <translation>VPN, proxy, IP-adresser och sparade nätverk</translation>
+        </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Ansluten, inget internet</translation>
         </message>
     </context>
     <context>
@@ -11920,6 +12012,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>Aktivera det med dess brytare när du vill använda det.</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>Valet av privat adress ändrades inte</translation>
         </message>
     </context>
     <context>
@@ -15133,6 +15229,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>Dokument som väntar på den avbryts. Du kan lägga till skrivaren igen när som helst.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>Sparar i %1</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>Här sparas dina PDF-filer</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>Öppna mappen</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>Mappen finns inte än</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>Den skapas första gången du skriver ut på den här skrivaren.</translation>
         </message>
     </context>
     <context>
@@ -18387,6 +18503,241 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>Drivrutiner har installerats</translation>
+        </message>
+        <message>
+            <source>Prism OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>Prism OS har installerat drivrutiner för maskinvara i den här datorn. Starta om för att börja använda dem.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>Starta om för att få ljud</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Prism OS switched it to another one, which works after a restart.</source>
+            <translation>Datorns ljudkrets startade inte med sin vanliga drivrutin. Prism OS bytte till en annan, som fungerar efter en omstart.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>Starta om för att åtgärda grafiken</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Prism OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>Grafikkortet startade inte som det skulle, så skärmbilden ritas av processorn och videor och webbplatser blir långsamma. Prism OS har ändrat en inställning som inte fungerar bra på den här datorn. Starta om för att använda kortet.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>Grafikkortet fungerar inte</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Prism OS kunde inte starta datorns grafikkort, så skärmbilden ritas av processorn. Videor, spel och vissa webbplatser blir långsammare än de borde vara.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>Skaffa NVIDIAs drivrutin</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>Ditt NVIDIA-grafikkort använder den grundläggande drivrutinen. NVIDIAs drivrutin är snabbare och fungerar med fler appar och spel.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>Byt till NVIDIAs egen drivrutin</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>Debians NVIDIA-drivrutin på den här datorn fungerar fortfarande, men NVIDIAs egen version är nyare och har färre fel i spel, särskilt med VSync. Byt i Inställningar när det passar dig.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>Wi-Fi behöver en drivrutin</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>Datorns Wi-Fi från Broadcom behöver Broadcoms drivrutin. Anslut med kabel eller via telefonen och konfigurera det sedan i Inställningar.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Xbox Wireless Adapter behöver en drivrutin</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>Handkontroller kan inte ansluta till din Xbox Wireless Adapter förrän drivrutinen är installerad. Konfigurera den i Inställningar.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>Kameran behöver en drivrutin</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>FaceTime HD-kameran i den här Mac-datorn behöver en drivrutin och Apples programvara. Konfigurera den i Inställningar.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Konfigurera</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>Papperskorgen</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>gamla återställningspunkter</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>uppdateringsfiler</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>appcache</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>rester från borttagna appar</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>oanvänt utrymme i Windows-läge</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>stora filer i Hämtade filer</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>Utrymme frigjordes automatiskt</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Prism OS cleared %1: %2.</source>
+            <translation>Disken var nästan full, så Prism OS rensade %1: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>Öppna Inställningar</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>NVIDIAs drivrutin togs bort</translation>
+        </message>
+        <message>
+            <source>Prism OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/prismos/graphics-driver.</source>
+            <translation>Prism OS återställde den öppna drivrutinen så att skärmen fortsätter att fungera och startade sedan om. Du kan prova NVIDIAs drivrutin igen eller välja en annan version i Inställningar &gt; Grafikdrivrutin. Vad datorn höll på med har sparats i /var/log/prismos/graphics-driver.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>NVIDIAs drivrutin startade inte</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>Prism OS startade med den öppna drivrutinen så att skärmen fortsätter att fungera. Du kan installera NVIDIAs drivrutin igen i Inställningar &gt; Grafikdrivrutin. Vad som hände finns i /var/log/prismos/graphics-driver.log.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>Starta om en gång till för 32-bitarsappar</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Prism OS has updated it now. Restart once more and they will work.</source>
+            <translation>Steam och 32-bitarsappar aktiverades, men menyn som visas när datorn startar uppdaterades aldrig, så de förblev av. Prism OS har uppdaterat den nu. Starta om en gång till så fungerar de.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>Det gick inte att aktivera 32-bitarsappar</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Prism OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/prismos/32bit.log.</source>
+            <translation>Steam och 32-bitarsappar är aktiverat, men Prism OS kunde inte uppdatera menyn som visas när datorn startar, så de är fortfarande av och det hjälper inte att starta om. Vad som gick fel finns i /var/log/prismos/32bit.log.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>Spara minne är på</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Prism OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>Den här datorn har högst 4 GB minne, så Prism OS komprimerar minne som inte har använts på ett tag. Du kan inaktivera det i Inställningar &gt; Ström.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>Spara minne är av</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>Den här datorn har tillräckligt med minne för att appar ska öppnas så snabbt som möjligt. Du kan aktivera Spara minne i Inställningar &gt; Ström när som helst.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Aktivera</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>Behåll som det är</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>Vill du använda mindre minne?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Prism OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>Spara minne komprimerar minne som inte har använts på ett tag, så att Prism OS använder mindre. Appar kan öppnas lite långsammare när datorn har varit inaktiv. Du kan ändra detta när som helst i Inställningar &gt; Ström.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>NVIDIAs drivrutin</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>Wi-Fi-drivrutinen</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Drivrutinen för Xbox Wireless Adapter</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>Kamerans drivrutin</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>Starta om, och så snart en blå skärm visas trycker du på nedåtpilen (den väntar bara 10 sekunder). Välj Enroll MOK, inte Continue boot, sedan Continue och sedan Yes. Skriv koden %1 med små bokstäver och tryck på Enter (inget visas medan du skriver). Välj sedan Reboot. Det finns en bild av skärmen i Inställningar.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>%1 kan inte starta när säker start är på</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>Datorns inbyggda programvara godtog inte begäran om att lita på drivrutinens nyckel, så ingen blå skärm visas där du kan godkänna den. I Inställningar ser du vad du kan göra.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>Den blå skärmen visades inte</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 är av eftersom nyckeln fortfarande inte är godkänd, och den här datorn startade utan att fråga dig.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>Drivrutinens nyckel godkändes inte</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 är av eftersom tiden gick ut för den blå skärmen, den stängdes eller inte fick rätt kod. Den blå skärmen visas igen vid nästa omstart.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1 behöver ett steg till</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>Säker start är på, så den här datorn måste lita på nyckeln som drivrutinen är signerad med.</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchingFilesPage</name>
         <message>
             <source>The index was not rebuilt.</source>
@@ -20153,6 +20504,18 @@
         <message>
             <source>Off. Games run at the processor's usual speed.</source>
             <translation>Av. Spel körs med processorns vanliga hastighet.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows-läge</translation>
+        </message>
+        <message>
+            <source>Shut down Windows mode when a game starts</source>
+            <translation>Stäng av Windows-läge när ett spel startar</translation>
+        </message>
+        <message>
+            <source>Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.</source>
+            <translation>Bara när inga Windows-appar är öppna, så att spelet får minnet som Windows använde. Med en Windows-app öppen fortsätter Windows-läget att köras.</translation>
         </message>
     </context>
     <context>
@@ -22581,7 +22944,7 @@
         </message>
         <message>
             <source>Some updates were kept back</source>
-            <translation type="unfinished" />
+            <translation>Vissa uppdateringar hölls tillbaka</translation>
         </message>
     </context>
     <context>
@@ -22744,11 +23107,11 @@
         </message>
         <message>
             <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Att installera dem skulle ta bort programvara som är installerad på den här datorn. En uppdatering tar aldrig bort det du har installerat, så de väntar tills de kan installeras utan att ta bort det.</translation>
         </message>
         <message>
             <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Att installera dem skulle ta bort %1. En uppdatering tar aldrig bort en app du har installerat, så de väntar tills de kan installeras utan att ta bort den.</translation>
         </message>
     </context>
     <context>
@@ -22929,18 +23292,6 @@
         <message>
             <source>Get driver</source>
             <translation>Hämta drivrutin</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Ytterligare ett steg vid nästa omstart</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Säker start är på, så datorn måste lita på nyckeln som signerade Wi-Fi-drivrutinen. När den startar om visas en blå skärm före Prism OS. Tryck på en tangent för att fortsätta, välj sedan Enroll MOK, Continue och Yes, skriv den här koden och tryck på Retur, och välj sedan Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>Inget visas på skärmen medan du skriver den. Om den blå skärmen försvinner förblir Wi-Fi av tills nyckeln har registrerats. Hämta drivrutinen igen härifrån för att få en ny kod.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -24298,6 +24649,22 @@
             <source>%1, activated</source>
             <translation>%1, aktiverad</translation>
         </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>Ram runt Windows-appar</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Prism OS</source>
+            <translation>En färgad kant runt varje Windows-app, så att du kan skilja den från samma app i Prism OS</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>Det här kräver grafikacceleration, som den här datorn inte använder</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>Ramfärg</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>
@@ -24401,18 +24768,6 @@
         <message>
             <source>Get driver</source>
             <translation>Hämta drivrutin</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Ytterligare ett steg vid nästa omstart</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Säker start är på, så datorn måste lita på nyckeln som signerade adapterns drivrutin. När den startar om visas en blå skärm före Prism OS. Tryck på en tangent för att fortsätta, välj sedan Enroll MOK, Continue och Yes, skriv den här koden och tryck på Retur, och välj sedan Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Inget visas på skärmen medan du skriver den. Om den blå skärmen försvinner förblir adaptern av tills nyckeln har registrerats. Ta bort drivrutinen och hämta den igen härifrån för att få en ny kod.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

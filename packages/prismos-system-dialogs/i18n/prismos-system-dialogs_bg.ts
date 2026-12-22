@@ -626,6 +626,25 @@
         </message>
     </context>
     <context>
+        <name>NetworkCard</name>
+        <message>
+            <source>You're connected to %1. Your answer decides what the other devices on it can see and reach.</source>
+            <translation>Свързани сте с %1. Отговорът ви определя какво могат да виждат и достигат другите устройства в нея.</translation>
+        </message>
+        <message>
+            <source>Waiting for your password</source>
+            <translation>Изчакване на паролата ви</translation>
+        </message>
+        <message>
+            <source>If you don't choose, it's treated as public. You can change this later in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Ако не изберете, мрежата се третира като обществена. Можете да промените това по-късно в Настройки &gt; Поверителност и защита &gt; Защитна стена.</translation>
+        </message>
+        <message>
+            <source>Not now</source>
+            <translation>Не сега</translation>
+        </message>
+    </context>
+    <context>
         <name>NotRespondingCard</name>
         <message>
             <source>%1 isn't responding</source>
@@ -751,6 +770,241 @@
         </message>
     </context>
     <context>
+        <name>PolicyMessage</name>
+        <message>
+            <source>Backup needs to read Windows mode's disk to back it up.</source>
+            <translation>„Архивиране“ трябва да прочете диска на режим Windows, за да го архивира.</translation>
+        </message>
+        <message>
+            <source>Backup needs permission to make its folder on this drive.</source>
+            <translation>„Архивиране“ се нуждае от разрешение, за да създаде своя папка на това устройство.</translation>
+        </message>
+        <message>
+            <source>Turn off the camera or microphone for every app?</source>
+            <translation>Да се изключи ли камерата или микрофонът за всички приложения?</translation>
+        </message>
+        <message>
+            <source>Stop the app using the camera?</source>
+            <translation>Да се спре ли достъпът на приложението до камерата?</translation>
+        </message>
+        <message>
+            <source>Turn this back on for every app?</source>
+            <translation>Да се включи ли това отново за всички приложения?</translation>
+        </message>
+        <message>
+            <source>Allow the USB device Prism OS blocked? It will work until you unplug it.</source>
+            <translation>Да се разреши ли USB устройството, което Prism OS блокира? Ще работи, докато не го извадите.</translation>
+        </message>
+        <message>
+            <source>Cooler wants to change this PC's cooler</source>
+            <translation>Cooler иска да промени охлаждането на този компютър</translation>
+        </message>
+        <message>
+            <source>Prism OS needs an administrator password to change how this computer checks for updates.</source>
+            <translation>Prism OS се нуждае от администраторска парола, за да промени как този компютър проверява за актуализации.</translation>
+        </message>
+        <message>
+            <source>Connect this network drive as a folder?</source>
+            <translation>Да се свърже ли това мрежово устройство като папка?</translation>
+        </message>
+        <message>
+            <source>Your phone will be able to approve administrator actions with your fingerprint.</source>
+            <translation>Телефонът ви ще може да одобрява администраторски действия с пръстовия ви отпечатък.</translation>
+        </message>
+        <message>
+            <source>Your phone will no longer approve administrator actions.</source>
+            <translation>Телефонът ви вече няма да одобрява администраторски действия.</translation>
+        </message>
+        <message>
+            <source>Protect this PC wants to change how the disk opens</source>
+            <translation>„Защита на компютъра“ иска да промени начина, по който се отключва дискът</translation>
+        </message>
+        <message>
+            <source>Lock this PC down</source>
+            <translation>Блокиране на този компютър</translation>
+        </message>
+        <message>
+            <source>Let Prism OS open this Windows drive at every start-up, so Steam can play the games on it?</source>
+            <translation>Да се разреши ли на Prism OS да отваря това устройство с Windows при всяко стартиране, за да може Steam да пуска игрите на него?</translation>
+        </message>
+        <message>
+            <source>Change the restore points or how Prism OS starts?</source>
+            <translation>Да се променят ли точките за възстановяване или начинът, по който Prism OS стартира?</translation>
+        </message>
+        <message>
+            <source>Save a version of your files before putting one back?</source>
+            <translation>Да се запише ли версия на файловете ви, преди да се върне по-ранна?</translation>
+        </message>
+        <message>
+            <source>Change how Rewind keeps earlier versions of files on this PC?</source>
+            <translation>Да се промени ли как „Връщане назад“ пази по-ранните версии на файловете на този компютър?</translation>
+        </message>
+        <message>
+            <source>Report a problem needs an administrator password to add the system log to your report.</source>
+            <translation>„Подаване на сигнал за проблем“ се нуждае от администраторска парола, за да добави системния регистър към сигнала ви.</translation>
+        </message>
+        <message>
+            <source>Change how Prism OS installs updates?</source>
+            <translation>Да се промени ли как Prism OS инсталира актуализации?</translation>
+        </message>
+        <message>
+            <source>Change when Prism OS updates?</source>
+            <translation>Да се промени ли кога Prism OS се актуализира?</translation>
+        </message>
+        <message>
+            <source>Change where Prism OS sets the clock from?</source>
+            <translation>Да се промени ли откъде Prism OS сверява часовника?</translation>
+        </message>
+        <message>
+            <source>Change how strongly Prism OS protects this computer?</source>
+            <translation>Да се промени ли колко силно Prism OS защитава този компютър?</translation>
+        </message>
+        <message>
+            <source>Change what other computers can reach on this PC?</source>
+            <translation>Да се промени ли до какво имат достъп другите компютри на този компютър?</translation>
+        </message>
+        <message>
+            <source>Turn the firewall off? Other computers will be able to reach any app on this PC that waits for connections.</source>
+            <translation>Да се изключи ли защитната стена? Другите компютри ще имат достъп до всяко приложение на този компютър, което чака връзки.</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses hyper-threading?</source>
+            <translation>Да се промени ли дали този компютър използва Hyper-Threading?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses Thunderbolt and USB4 devices?</source>
+            <translation>Да се промени ли дали този компютър използва устройства с Thunderbolt и USB4?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer runs 32-bit apps such as Steam?</source>
+            <translation>Да се промени ли дали този компютър изпълнява 32-битови приложения като Steam?</translation>
+        </message>
+        <message>
+            <source>Install or remove gamescope for Steam games?</source>
+            <translation>Да се инсталира или премахне ли gamescope за игрите в Steam?</translation>
+        </message>
+        <message>
+            <source>Install or remove the performance overlay for Steam games?</source>
+            <translation>Да се инсталира или премахне ли панелът за производителност за игрите в Steam?</translation>
+        </message>
+        <message>
+            <source>Change which driver your NVIDIA graphics card uses?</source>
+            <translation>Да се промени ли кой драйвер използва графичната ви карта NVIDIA?</translation>
+        </message>
+        <message>
+            <source>Sign the drivers built on this PC so the firmware can trust them?</source>
+            <translation>Да се подпишат ли драйверите, създадени на този компютър, за да може фърмуерът да им се довери?</translation>
+        </message>
+        <message>
+            <source>Turn on Steam and 32-bit apps or anti-cheat support for games?</source>
+            <translation>Да се включат ли Steam и 32-битовите приложения или поддръжката на античийт за игри?</translation>
+        </message>
+        <message>
+            <source>Install Steam from Valve and turn on the 32-bit apps it needs?</source>
+            <translation>Да се инсталира ли Steam от Valve и да се включат ли нужните му 32-битови приложения?</translation>
+        </message>
+        <message>
+            <source>Download and install Broadcom's driver for your Wi-Fi?</source>
+            <translation>Да се изтегли и инсталира ли драйверът на Broadcom за вашия Wi-Fi?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for your Xbox Wireless Adapter?</source>
+            <translation>Да се изтегли и инсталира ли драйверът за вашия Xbox Wireless Adapter?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for this Mac's FaceTime HD camera?</source>
+            <translation>Да се изтегли и инсталира ли драйверът за камерата FaceTime HD на този Mac?</translation>
+        </message>
+        <message>
+            <source>Download and install the typing method for this keyboard?</source>
+            <translation>Да се изтегли и инсталира ли методът за въвеждане за тази клавиатура?</translation>
+        </message>
+        <message>
+            <source>Download and install this printer's driver?</source>
+            <translation>Да се изтегли и инсталира ли драйверът за този принтер?</translation>
+        </message>
+        <message>
+            <source>Change where a fingerprint can be used instead of the password?</source>
+            <translation>Да се промени ли къде може да се използва пръстов отпечатък вместо паролата?</translation>
+        </message>
+        <message>
+            <source>Let Prism OS write a new pairing key into the fingerprint reader?</source>
+            <translation>Да се разреши ли на Prism OS да запише нов ключ за сдвояване в четеца на пръстови отпечатъци?</translation>
+        </message>
+        <message>
+            <source>Add or remove a security key for signing in?</source>
+            <translation>Да се добави или премахне ли ключ за сигурност за влизане?</translation>
+        </message>
+        <message>
+            <source>Change Prism OS's advanced protection?</source>
+            <translation>Да се промени ли разширената защита на Prism OS?</translation>
+        </message>
+        <message>
+            <source>Change whether Prism OS blocks the internet when a VPN drops?</source>
+            <translation>Да се промени ли дали Prism OS блокира интернет, когато VPN връзката прекъсне?</translation>
+        </message>
+        <message>
+            <source>Change whether Wi-Fi uses a new private address every time it connects?</source>
+            <translation>Да се промени ли дали Wi-Fi използва нов частен адрес при всяко свързване?</translation>
+        </message>
+        <message>
+            <source>Measure what Prism OS can clear to free up space?</source>
+            <translation>Да се измери ли какво може да изчисти Prism OS, за да освободи място?</translation>
+        </message>
+        <message>
+            <source>Free up space by removing what Prism OS no longer needs?</source>
+            <translation>Да се освободи ли място, като се премахне това, което вече не е нужно на Prism OS?</translation>
+        </message>
+        <message>
+            <source>Let Prism OS free up space by itself when the disk is nearly full?</source>
+            <translation>Да се разреши ли на Prism OS само да освобождава място, когато дискът е почти пълен?</translation>
+        </message>
+        <message>
+            <source>Free up space now that the disk is nearly full?</source>
+            <translation>Да се освободи ли място сега, когато дискът е почти пълен?</translation>
+        </message>
+        <message>
+            <source>Change the languages Brave checks spelling in?</source>
+            <translation>Да се променят ли езиците, на които Brave проверява правописа?</translation>
+        </message>
+        <message>
+            <source>Change who can use this computer?</source>
+            <translation>Да се промени ли кой може да използва този компютър?</translation>
+        </message>
+        <message>
+            <source>Set up a new language on this computer?</source>
+            <translation>Да се настрои ли нов език на този компютър?</translation>
+        </message>
+        <message>
+            <source>Setup wants to create the first account on this computer.</source>
+            <translation>Инсталацията иска да създаде първия акаунт на този компютър.</translation>
+        </message>
+        <message>
+            <source>Setup wants to finish and sign in to the new account.</source>
+            <translation>Инсталацията иска да завърши и да влезе в новия акаунт.</translation>
+        </message>
+        <message>
+            <source>Look for other systems on this PC?</source>
+            <translation>Да се потърсят ли други системи на този компютър?</translation>
+        </message>
+        <message>
+            <source>Change what this PC starts?</source>
+            <translation>Да се промени ли какво стартира този компютър?</translation>
+        </message>
+        <message>
+            <source>Opening Windows apps from here needs the administrator password.</source>
+            <translation>За отваряне на приложения за Windows оттук е нужна администраторската парола.</translation>
+        </message>
+        <message>
+            <source>Let Windows use this USB device? It goes to Windows whenever Windows mode is running.</source>
+            <translation>Да се разреши ли на Windows да използва това USB устройство? То преминава към Windows винаги когато режим Windows работи.</translation>
+        </message>
+        <message>
+            <source>Remove Windows mode? Windows and the programs in it are deleted.</source>
+            <translation>Да се премахне ли режим Windows? Windows и програмите в него ще бъдат изтрити.</translation>
+        </message>
+    </context>
+    <context>
         <name>Prompts</name>
         <message>
             <source>Tonight at %1</source>
@@ -859,6 +1113,10 @@
         <message>
             <source>Not now</source>
             <translation>Не сега</translation>
+        </message>
+        <message>
+            <source>Your choice couldn't be saved. Try again in Settings &gt; Privacy and security &gt; Firewall.</source>
+            <translation>Изборът ви не можа да бъде запазен. Опитайте отново в Настройки &gt; Поверителност и защита &gt; Защитна стена.</translation>
         </message>
     </context>
     <context>

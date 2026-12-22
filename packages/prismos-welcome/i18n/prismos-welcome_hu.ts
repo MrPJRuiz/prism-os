@@ -993,6 +993,10 @@
             <source>Continue</source>
             <translation>Folytatás</translation>
         </message>
+        <message>
+            <source>That couldn't be saved. Prism OS asks again once you're signed in.</source>
+            <translation>Ezt nem sikerült menteni. A Prism OS újra megkérdezi, miután bejelentkezett.</translation>
+        </message>
     </context>
     <context>
         <name>WindowsAskStep</name>

@@ -1,3 +1,24 @@
+prismos-remote (0.1.26) trixie; urgency=medium
+
+  * Sessions follow Terminal's new default colours, and the scroll bar can
+    be seen on light backgrounds.
+  * Remote desktops (#434): a maximised window fills the screen instead of
+    springing back, and the remote desktop takes the window's new size, in
+    full screen too, so there are no bars above and below it.
+  * Full screen opens on the monitor Remote is on, not always the first.
+  * Leaving All my monitors keeps one window with the whole desktop. The
+    others close without ending the session.
+  * The Displays menu lines its choices up, and long descriptions wrap.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 15:00:00 +0000
+
+prismos-remote (0.1.25) trixie; urgency=medium
+
+  * Sessions follow the text, background and prompt colours chosen in
+    Terminal's settings.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 12:00:00 +0000
+
 prismos-remote (0.1.24) trixie; urgency=medium
 
   * Build under the Prism OS package and service namespace.

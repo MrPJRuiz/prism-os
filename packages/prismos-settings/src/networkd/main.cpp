@@ -10,6 +10,14 @@
 // servers is left as it is, and so is anything the person changes
 // afterwards: each profile is only ever defaulted once.
 //
+// Wi-Fi networks with a password of their own are given one private
+// hardware address each in the same way, once (stampAddresses), in place of
+// a new one on every connect that their router runs out of addresses for.
+// With /etc/prismos/wifi-new-address (Advanced network settings' "Use a new
+// private address every time I connect") they go back to a new one every
+// time, and switching it off gives them one each again. With Broadcom's own
+// Wi-Fi driver, which can refuse to change its address, they get neither.
+//
 // Settings > Privacy and security > Advanced protection's Encrypted DNS
 // (dns, dns_strict and dns_provider in /etc/prismos/advanced-protection).
 // On is the default above, with the chosen provider in Quad9's place.
@@ -39,7 +47,8 @@
 // networks this computer is on, so its rules are loaded again whenever a
 // network comes or goes, an address changes or an allowed time runs out.
 // What it turns away is collected by BlockedLog, and Settings asks here
-// which programs wait for connections (only root can name them all).
+// which programs wait for connections (only root can name them all). The
+// question a new network brings up answers here for Public (KeepPublic).
 //
 // Settings > System > History: as the lid closes, settings-history notes
 // what decides whether anything happens next (KDE's lid setting, other
@@ -50,9 +59,12 @@
 
 #include "blocked.h"
 #include "netshared.h"
+#include "noaddress.h"
 
 #include <QCoreApplication>
 #include <QDBusConnection>
+#include <QDBusConnectionInterface>
+#include <QDBusContext>
 #include <QDBusMessage>
 #include <QDBusServiceWatcher>
 #include <QDBusVariant>
@@ -75,6 +87,7 @@
 #include <QTimer>
 #include <QVariantMap>
 
+#include <algorithm>
 #include <iterator>
 #include <utility>
 
@@ -88,6 +101,12 @@ const QString runDir = QStringLiteral("/run/prismos");
 const QString stateFile = QStringLiteral("/run/prismos/kill-switch");
 const QString armedFile = QStringLiteral("/run/prismos/kill-switch.armed");
 const QString defaultedFile = QStringLiteral("/var/lib/prismos/network-dns-defaulted");
+const QString addressedFile = QStringLiteral("/var/lib/prismos/network-address-defaulted");
+// Which way addressedFile's profiles were left: "new" when wifiNewFile
+// existed, "fixed" when the Wi-Fi can't change its address, else (or
+// missing, as before the switch) "one" address each.
+const QString addressModeFile = QStringLiteral("/var/lib/prismos/network-address-mode");
+const QString wifiNewFile = QStringLiteral("/etc/prismos/wifi-new-address");
 const QString heldFile = QStringLiteral("/var/lib/prismos/network-dns-held");
 const QString advancedFile = QStringLiteral("/etc/prismos/advanced-protection");
 const QString table = QStringLiteral("prismos_kill_switch");
@@ -202,7 +221,7 @@ bool isVpn(const QString &type)
 
 const QString historyTool = QStringLiteral("/usr/libexec/prismos/settings-history");
 
-class NetworkService : public QObject
+class NetworkService : public QObject, protected QDBusContext
 {
     Q_OBJECT
     Q_CLASSINFO("D-Bus Interface", "org.prismos.Network")
@@ -219,6 +238,10 @@ public:
         for (const QString &uuid : readLines(defaultedFile)) {
             m_defaulted.insert(uuid.trimmed());
         }
+        for (const QString &uuid : readLines(addressedFile)) {
+            m_addressed.insert(uuid.trimmed());
+        }
+        m_addressMode = readLines(addressModeFile).value(0, m_addressMode).trimmed();
         for (const QString &line : readLines(heldFile)) {
             const QStringList parts = line.split(QLatin1Char(' '), Qt::SkipEmptyParts);
             if (parts.size() == 2) {
@@ -283,6 +306,29 @@ public Q_SLOTS:
         m_blocked.clear();
         // Cleared means cleared: History's copies go too.
         QProcess::startDetached(historyTool, {QStringLiteral("forget"), QStringLiteral("firewall")});
+    }
+
+    // "Is this your home, work or a public network?", answered Public, or
+    // closed without an answer, which counts as public until someone
+    // chooses. Home and Work let things in and go through the password in
+    // Settings' own helper; this only shuts them out, and only on a network
+    // this computer is on that nobody has chosen for (the helper checks),
+    // so it asks for none.
+    Q_SCRIPTABLE void KeepPublic(const QString &uuid, bool chosen)
+    {
+        const bool here = std::any_of(m_active.cbegin(), m_active.cend(), [&](const Active &a) { return a.uuid == uuid; });
+        if (!here) {
+            sendErrorReply(QDBusError::InvalidArgs, QStringLiteral("not a network this computer is on"));
+            return;
+        }
+        // For Settings > System > History, which names who chose.
+        const uint uid = calledFromDBus() ? connection().interface()->serviceUid(message().service()).value() : 0;
+        bool ok = false;
+        run(QStringLiteral("/usr/bin/env"), {QStringLiteral("PKEXEC_UID=%1").arg(uid), firewallHelper, QStringLiteral("keep-public"), uuid,
+                                             chosen ? QStringLiteral("chosen") : QStringLiteral("closed")}, &ok);
+        if (!ok) {
+            sendErrorReply(QDBusError::Failed, QStringLiteral("nothing was changed"));
+        }
     }
 
     // Programs waiting for connections from other computers, as JSON:
@@ -365,6 +411,7 @@ private Q_SLOTS:
     {
         readActive();
         const auto all = readAll();
+        stampAddresses(all);
         stampDefaults(all);
         advancedDns(all);
         killSwitch(all);
@@ -410,6 +457,69 @@ private:
             }
         }
         return all;
+    }
+
+    // Wi-Fi networks with a password of their own get one private address
+    // each (NetShared::keepsOneAddress), or with wifiNewFile a new one every
+    // time. Each profile is looked at once per choice, so a choice made for
+    // one network in Settings afterwards stays; flipping the switch looks at
+    // them all again. Only profiles still on what Prism OS gives (nothing set,
+    // or stable-ssid) are changed: one switched off, or set to anything
+    // else by hand, is left alone. Only while the
+    // network is not in use: NetworkManager cannot change the address of a
+    // connection that is up, and the reapply that brings in new DNS servers
+    // would fail on it. The address is used from the next time it joins.
+    //
+    // While Broadcom's wl driver is loaded every profile goes back to the
+    // default, which for that driver is the chip's own address
+    // (connection-prismos-broadcom-wl in 90-prismos-network.conf). A private
+    // one written into the profile wins over that default, and a network
+    // that had worked could then never be joined again (D415).
+    void stampAddresses(const QHash<QString, QPair<QString, QString>> &all)
+    {
+        const bool fixed = QFile::exists(NetShared::fixedAddressModule);
+        const QString mode = fixed ? QStringLiteral("fixed") : QFile::exists(wifiNewFile) ? QStringLiteral("new") : QStringLiteral("one");
+        bool dirty = false;
+        if (mode != m_addressMode) {
+            m_addressMode = mode;
+            m_addressed.clear();
+            writeFile(addressModeFile, mode + QLatin1Char('\n'));
+            dirty = true;
+        }
+        const QString want = mode == QLatin1String("one") ? QStringLiteral("stable-ssid") : QString();
+        for (auto it = all.cbegin(); it != all.cend(); ++it) {
+            const QString &uuid = it.key();
+            if (it.value().first != wifiType || m_addressed.contains(uuid)) {
+                continue;
+            }
+            bool inUse = false;
+            for (const Active &a : std::as_const(m_active)) {
+                inUse = inUse || a.uuid == uuid;
+            }
+            if (inUse || (connectionFlags(it.value().second) & externalFlag)) {
+                continue;
+            }
+            const NetShared::Profile p = NetShared::profile(it.value().second);
+            if (p.isEmpty()) {
+                continue;
+            }
+            m_addressed.insert(uuid);
+            dirty = true;
+            const QString assigned = p.value(wifiType).value(QStringLiteral("assigned-mac-address")).toString();
+            const bool ours = assigned.isEmpty() || assigned == QLatin1String("stable-ssid");
+            const bool refused = fixed && (assigned == QLatin1String("random") || assigned == QLatin1String("stable"));
+            if (assigned == want || !(ours || refused) || !(fixed || NetShared::keepsOneAddress(p))) {
+                continue;
+            }
+            // An empty value is the default: a new address every time, or
+            // the chip's own with Broadcom's driver.
+            nmcli({QStringLiteral("connection"), QStringLiteral("modify"), uuid, QStringLiteral("802-11-wireless.cloned-mac-address"), want});
+        }
+        if (dirty) {
+            QStringList lines(m_addressed.cbegin(), m_addressed.cend());
+            lines.sort();
+            writeFile(addressedFile, lines.join(QLatin1Char('\n')) + QLatin1Char('\n'));
+        }
     }
 
     void stampDefaults(const QHash<QString, QPair<QString, QString>> &all)
@@ -869,6 +979,8 @@ private:
     QList<Active> m_active;
     QHash<QString, QString> m_pathToUuid;
     QSet<QString> m_defaulted;
+    QSet<QString> m_addressed;
+    QString m_addressMode = QStringLiteral("one");
     QSet<QString> m_reapply;
     // Profiles Encrypted DNS's strict or off choice changed: uuid to what
     // they had, "default" or "automatic".
@@ -889,6 +1001,7 @@ int main(int argc, char *argv[])
     QCoreApplication app(argc, argv);
     app.setApplicationName(QStringLiteral("prismos-network"));
     NetworkService service;
+    NoAddress noAddress;
     return app.exec();
 }
 

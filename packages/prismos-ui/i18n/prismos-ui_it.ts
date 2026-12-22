@@ -2,6 +2,100 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="it">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>Avvio sicuro in corso</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Inserisci la password del disco</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>La password non ha funzionato. Riprova.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Inserisci il PIN per avviare</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>Il PIN non ha funzionato. Riprova.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Inserisci il PIN della tua chiave di sicurezza</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Tocca la tua chiave di sicurezza</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Inserisci la password di Blocco totale</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>I tuoi file sono crittografati finché non la inserisci</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Bloc Maiusc è attivo</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>Usa questo colore</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>Scegli un colore</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Annulla</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>Sfumatura</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>Tonalità</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>Codice esadecimale</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Rosso</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Verde</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Blu</translation>
+        </message>
+    </context>
+    <context>
         <name>ComboBox</name>
         <message>
             <source>%1, %2</source>
@@ -41,6 +135,60 @@
         <message>
             <source>Scrolling strip</source>
             <translation>Striscia scorrevole</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>Questa rete non assegna un indirizzo IP al PC</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>Il router potrebbe aver esaurito gli indirizzi da assegnare. Riavvia il router o riprova.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>Finché non ne riceve uno, non si caricherà nulla. Riavvia il router o riprova.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>Nuovo tentativo</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Riprova</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>È la rete di casa, del lavoro o una rete pubblica?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Casa</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Ti fidi dei dispositivi presenti. Trova stampanti e schermi, condividi file e collega il telefono.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Lavoro</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Trova e usa stampanti e cartelle condivise. Questo PC non condivide nulla di suo se non lo attivi.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Pubblica</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Bar, hotel e qualsiasi altro luogo. Questo PC resta nascosto e non cerca altri dispositivi.</translation>
         </message>
     </context>
     <context>
@@ -186,6 +334,17 @@
         <message>
             <source>Selection</source>
             <translation>Selezione</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>Questa rete viene considerata pubblica.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Cambia</translation>
         </message>
     </context>
     <context>

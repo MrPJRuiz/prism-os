@@ -511,4 +511,31 @@
             <translation>Πίσω</translation>
         </message>
     </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Keep this version</source>
+            <translation>Διατήρηση αυτής της έκδοσης</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>Επανεκκίνηση</translation>
+        </message>
+        <message>
+            <source>You're trying a restore point</source>
+            <translation>Δοκιμάζετε ένα σημείο επαναφοράς</translation>
+        </message>
+        <message>
+            <source>This is your PC as it was at an earlier restore point. Nothing has changed yet. Keep this version, or restart to return to your PC as it was.</source>
+            <translation>Αυτός είναι ο υπολογιστής σας όπως ήταν σε προηγούμενο σημείο επαναφοράς. Δεν έχει αλλάξει τίποτα ακόμα. Διατηρήστε αυτή την έκδοση ή κάντε επανεκκίνηση για να επιστρέψετε στον υπολογιστή σας όπως ήταν.</translation>
+        </message>
+        <message>
+            <source>Prism OS could not go back</source>
+            <translation>Το Prism OS δεν μπόρεσε να κάνει επαναφορά</translation>
+        </message>
+        <message>
+            <source>Nothing was changed. You can try again, or restart and hold Shift for start-up recovery, which can also go back.</source>
+            <translation>Δεν άλλαξε τίποτα. Μπορείτε να δοκιμάσετε ξανά ή να κάνετε επανεκκίνηση κρατώντας πατημένο το Shift για την αποκατάσταση εκκίνησης, η οποία μπορεί επίσης να σας επαναφέρει.</translation>
+        </message>
+    </context>
 </TS>

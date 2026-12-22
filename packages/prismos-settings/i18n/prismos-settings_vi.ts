@@ -595,6 +595,18 @@
             <source>Shaking the mouse makes the pointer bigger for a moment</source>
             <translation>Lắc chuột sẽ làm con trỏ to lên trong giây lát</translation>
         </message>
+        <message>
+            <source>Installed pointers</source>
+            <translation>Con trỏ đã cài đặt</translation>
+        </message>
+        <message>
+            <source>Other pointer sets on this PC</source>
+            <translation>Các bộ con trỏ khác trên PC này</translation>
+        </message>
+        <message>
+            <source>Choose a pointer set</source>
+            <translation>Chọn bộ con trỏ</translation>
+        </message>
     </context>
     <context>
         <name>AccountsPage</name>
@@ -3115,6 +3127,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>Ảnh (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>Chế độ sáng</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>Chế độ tối</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>Dùng hình nền khác ở chế độ tối</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>Tạm chờ trong khi hình nền tự động đổi</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>Hình nền của bạn thay đổi khi chủ đề chuyển từ sáng sang tối và ngược lại</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>Bật</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Tắt</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -3464,57 +3504,6 @@
         <message>
             <source>That is not a date and time Prism OS can set.</source>
             <translation>Đó không phải ngày giờ mà Prism OS đặt được.</translation>
-        </message>
-    </context>
-    <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>Dùng màu này</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>Chọn màu</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Hủy</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>Sắc độ</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>Sắc màu</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>Mã hex</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>Đỏ</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>Xanh lá</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>Xanh dương</translation>
         </message>
     </context>
     <context>
@@ -4520,6 +4509,22 @@
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
             <translation>Dùng công tắc Thunderbolt và USB4 trong Bluetooth và thiết bị &gt; Thunderbolt.</translation>
         </message>
+        <message>
+            <source>Not used on this Mac</source>
+            <translation>Không dùng trên máy Mac này</translation>
+        </message>
+        <message>
+            <source>This Mac's screens are all connected to its other graphics card, so the Intel graphics has nothing to do and Linux leaves it off.</source>
+            <translation>Mọi màn hình của máy Mac này đều nối với card đồ họa còn lại, nên đồ họa Intel không có việc gì làm và Linux để nó tắt.</translation>
+        </message>
+        <message>
+            <source>Off in safe graphics</source>
+            <translation>Tắt trong chế độ đồ họa an toàn</translation>
+        </message>
+        <message>
+            <source>Prism OS was started with safe graphics, which leaves graphics drivers off and draws the screen with a basic stand-in. Restart and start Prism OS normally to use this card's driver.</source>
+            <translation>Prism OS đã được khởi động ở chế độ đồ họa an toàn, chế độ này để driver đồ họa tắt và vẽ màn hình bằng một trình thay thế cơ bản. Hãy khởi động lại và mở Prism OS như bình thường để dùng driver của card này.</translation>
+        </message>
     </context>
     <context>
         <name>DevicesPage</name>
@@ -4907,6 +4912,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>Khóa chưa được phê duyệt.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>Không thể yêu cầu firmware tin cậy khóa. Hãy thử lại sau khi khởi động lại.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>Màn hình xanh không xuất hiện ở lần khởi động lại vừa rồi nên trình điều khiển vẫn đang tắt. Hãy khởi động lại lần nữa và theo dõi màn hình ngay từ đầu.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>Ở lần khởi động lại vừa rồi, màn hình xanh đã hết thời gian, bị đóng hoặc không nhận được đúng mã nên trình điều khiển vẫn đang tắt. Màn hình này sẽ xuất hiện lại ở lần khởi động lại tiếp theo.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>Còn một bước nữa ở lần khởi động lại tiếp theo</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Prism OS starts.</source>
+            <translation>Secure Boot đang bật nên PC này phải tin cậy khóa đã ký trình điều khiển. Bạn chỉ phê duyệt một lần, trên màn hình xanh trước khi Prism OS khởi động.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>Cần làm gì trên màn hình xanh</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>Khi màn hình xanh hiện ra, %1. Nó chờ 10 giây, rồi tiếp tục mà không cần bạn.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>nhấn phím bất kỳ</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>Chọn %1, rồi %2, rồi %3.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>Nhập mã của bạn, %1, và nhấn Enter. Không hiện gì khi bạn gõ.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Prism OS then starts as usual.</source>
+            <translation>Chọn %1. Sau đó Prism OS khởi động như bình thường.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>Dùng các phím mũi tên và Enter. Chuột không hoạt động ở đó. Hãy chụp ảnh trang này trước.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>Đừng nhấn Enter khi %1 đang được tô sáng vì như vậy sẽ bỏ qua bước này. Nhập mã không có dấu cách, bằng chữ thường và tắt Caps Lock.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>Nếu vẫn không được, bạn có thể không dùng trình điều khiển này hoặc tắt Secure Boot trong cài đặt vi chương trình của PC. Khi đó trình điều khiển hoạt động mà không cần khóa, nhưng PC sẽ không còn kiểm tra phần mềm mà nó khởi động từ đó.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5017,18 +5085,6 @@
         <message>
             <source>Try again</source>
             <translation>Thử lại</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Còn một bước nữa ở lần khởi động lại tiếp theo</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot đang bật, nên máy Mac của bạn cần tin cậy khóa đã ký trình điều khiển camera. Khi khởi động lại, một màn hình xanh xuất hiện trước Prism OS. Nhấn một phím để tiếp tục, rồi chọn Enroll MOK, Continue và Yes, nhập mã này và nhấn Enter, rồi chọn Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Không có gì hiện trên màn hình khi bạn nhập. Nếu màn hình xanh trôi qua, camera vẫn tắt cho đến khi khóa được đăng ký. Hãy gỡ trình điều khiển và lấy lại từ đây để nhận mã mới.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -5317,6 +5373,14 @@
         <message>
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>Vuốt thêm vài lần, mỗi lần lệch sang trái hoặc phải của chính giữa một chút, để dùng được dù bạn vuốt kiểu nào.</translation>
+        </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>Đầu đọc này cần một khóa ghép nối mới</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>Khi thiết lập ngón tay, một khóa ghép nối mới sẽ được ghi vào đầu đọc vân tay của bạn. Nếu bạn cũng dùng Windows Hello trên PC này, nó có thể hỏi mã PIN của bạn một lần.</translation>
         </message>
     </context>
     <context>
@@ -5635,10 +5699,6 @@
             <translation>Tắt khi bạn dùng mạng công cộng</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>Tắt cho đến khi bạn chọn Riêng tư cho mạng này</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>bộ định tuyến của bạn</translation>
         </message>
@@ -5775,28 +5835,12 @@
             <translation>Chưa kết nối</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>Chọn Riêng tư hoặc Công cộng cho từng mạng khi bạn tham gia.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>Mạng công cộng. Mọi thứ bên dưới bị tắt cho đến khi bạn rời đi.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>Đây có phải mạng bạn tin cậy không? Chọn Riêng tư để cho phép những gì bạn bật bên dưới, hoặc Công cộng để chặn tất cả.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>Mạng bạn tin cậy. Trên mạng công cộng, mọi thứ bên dưới bị tắt cho đến khi bạn rời đi.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>Riêng tư</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>Công cộng</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5877,6 +5921,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>Xem những gì đã bị chặn</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>Tắt cho đến khi bạn chọn Nhà hoặc Nơi làm việc cho mạng này</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>Chọn Nhà, Nơi làm việc hoặc Công cộng cho mỗi mạng khi bạn tham gia.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>Chưa có ai chọn nên mạng này được coi là công cộng.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>Chưa có ai chọn. Cho đến lúc đó, chỉ tính năng phát hiện mạng hoạt động.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>Mạng nơi làm việc. Các công tắc bên dưới chỉ dành cho mạng nơi làm việc, còn mạng ở nhà có công tắc riêng.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Thiết bị đã liên kết</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>Cho phép điện thoại và PC đã liên kết của bạn truy cập PC này trên mạng nơi làm việc.</translation>
         </message>
     </context>
     <context>
@@ -7198,10 +7270,6 @@
             <translation>Quay lại trình điều khiển mã nguồn mở</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>Còn một bước nữa ở lần khởi động lại tiếp theo</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>Khởi động lại để hoàn tất</translation>
         </message>
@@ -7314,20 +7382,16 @@
             <translation>Trình điều khiển của NVIDIA, tải trực tiếp từ NVIDIA. Chọn phiên bản bên dưới: chỉ liệt kê những phiên bản hỗ trợ card này. Các bản cập nhật trong phiên bản đó đi kèm với bản cập nhật của Prism OS.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Prism OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Prism OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
-            <translation type="unfinished" />
+            <translation>Không thể cài bản của chính NVIDIA trên PC này, nên bản này được đặt ở đây thay thế. Nhanh hơn trình điều khiển mã nguồn mở trong trò chơi và đồ họa 3D. Phiên bản 550 do Debian cung cấp. Bản này nhiều lỗi hơn bản của chính NVIDIA, nhất là với VSync: khi tắt VSync, trò chơi có thể bị nhấp nháy và xé hình, còn các trò chơi chạy qua Xwayland, như Minecraft Java Edition, có thể bị treo ở chế độ toàn màn hình. Bật VSync trong cài đặt của trò chơi sẽ tránh được phần lớn sự cố này.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
-            <translation type="unfinished" />
+            <translation>%1 Bản trình điều khiển NVIDIA do Debian dựng có ở bên dưới để bạn thử thay thế.</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>Prism OS đã khởi động bằng trình điều khiển mã nguồn mở để màn hình tiếp tục hoạt động. Hãy chọn phiên bản khác ở trên hoặc quay lại trình điều khiển mã nguồn mở. Chi tiết sự việc nằm trong /var/log/prismos/graphics-driver.log.</translation>
         </message>
     </context>
     <context>
@@ -9055,7 +9119,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>%1 đã được đặt là Riêng tư</translation>
+            <translation>%1 đã được đặt là Nhà</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9260,6 +9324,22 @@
         <message>
             <source>Technical detail</source>
             <translation>Chi tiết kỹ thuật</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>Thiết bị đã liên kết</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 đã được đặt là Nơi làm việc</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>%1 đã được bật cho mạng nơi làm việc</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>%1 đã được tắt cho mạng nơi làm việc</translation>
         </message>
     </context>
     <context>
@@ -10696,7 +10776,7 @@
         </message>
         <message>
             <source>Waits until this PC is on a network marked Home</source>
-            <translation>Chờ đến khi PC này ở trên mạng được đánh dấu Riêng tư</translation>
+            <translation>Chờ đến khi PC này ở trên mạng được đánh dấu Nhà</translation>
         </message>
         <message>
             <source>Choose a folder to mirror</source>
@@ -10778,7 +10858,7 @@
         </message>
         <message>
             <source>Waiting for a network marked Home</source>
-            <translation>Đang chờ mạng được đánh dấu Riêng tư</translation>
+            <translation>Đang chờ mạng được đánh dấu Nhà</translation>
         </message>
         <message>
             <source>1 file was changed on both devices. Both copies were kept</source>
@@ -11671,6 +11751,14 @@
             <source>For example 192.168.1.1</source>
             <translation>Ví dụ 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>Dùng địa chỉ riêng tư mới mỗi lần kết nối</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>Cho mọi mạng Wi-Fi. Một số bộ định tuyến gia đình bị hết địa chỉ khi bật tùy chọn này.</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11777,6 +11865,10 @@
         <message>
             <source>VPN, proxy, IP addresses and saved networks</source>
             <translation>VPN, proxy, địa chỉ IP và mạng đã lưu</translation>
+        </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Đã kết nối, không có internet</translation>
         </message>
     </context>
     <context>
@@ -11912,6 +12004,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>Hãy bật bằng công tắc của nó khi bạn muốn dùng.</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>Lựa chọn địa chỉ riêng tư chưa được thay đổi</translation>
         </message>
     </context>
     <context>
@@ -13241,7 +13337,7 @@
         </message>
         <message>
             <source>On another Prism OS PC on this network, open Settings &gt; Linked devices and choose Link a device. It shows up here. Both PCs need the network marked Home.</source>
-            <translation>Trên một PC Prism OS khác trong mạng này, mở Cài đặt &gt; Thiết bị đã liên kết và chọn Liên kết thiết bị. PC đó sẽ hiện ở đây. Cả hai PC cần đánh dấu mạng là Riêng tư.</translation>
+            <translation>Trên một PC Prism OS khác trong mạng này, mở Cài đặt &gt; Thiết bị đã liên kết và chọn Liên kết thiết bị. PC đó sẽ hiện ở đây. Cả hai PC cần đánh dấu mạng là Nhà.</translation>
         </message>
         <message>
             <source>Link</source>
@@ -13702,7 +13798,7 @@
         </message>
         <message>
             <source>Linked devices is experimental. Phones need Prism OS Mobile, and PCs need to be on a network marked Home.</source>
-            <translation>Thiết bị đã liên kết đang ở giai đoạn thử nghiệm. Điện thoại cần Prism OS Mobile, còn PC cần ở trên mạng được đánh dấu Riêng tư.</translation>
+            <translation>Thiết bị đã liên kết đang ở giai đoạn thử nghiệm. Điện thoại cần Prism OS Mobile, còn PC cần ở trên mạng được đánh dấu Nhà.</translation>
         </message>
         <message>
             <source>Link a device</source>
@@ -15119,6 +15215,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>Các tài liệu đang chờ máy in sẽ bị hủy. Bạn có thể thêm lại máy in bất cứ lúc nào.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>Lưu vào %1</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>Nơi lưu các tệp PDF của bạn</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>Mở thư mục</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>Chưa có thư mục này</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>Thư mục được tạo khi bạn in bằng máy in này lần đầu tiên.</translation>
         </message>
     </context>
     <context>
@@ -18372,6 +18488,241 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>Đã cài đặt trình điều khiển</translation>
+        </message>
+        <message>
+            <source>Prism OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>Prism OS đã cài đặt trình điều khiển cho phần cứng trong PC này. Khởi động lại để bắt đầu sử dụng.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>Khởi động lại để có âm thanh</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Prism OS switched it to another one, which works after a restart.</source>
+            <translation>Chip âm thanh của PC này không khởi động được với trình điều khiển thông thường. Prism OS đã chuyển sang trình điều khiển khác và nó sẽ hoạt động sau khi khởi động lại.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>Khởi động lại để khắc phục đồ họa</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Prism OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>Card đồ họa của bạn không khởi động đúng cách nên màn hình đang do bộ xử lý hiển thị, video và trang web sẽ chậm. Prism OS đã thay đổi một cài đặt không phù hợp với PC này. Khởi động lại để sử dụng card.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>Card đồ họa của bạn không hoạt động</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Prism OS không thể khởi động card đồ họa của PC này nên màn hình do bộ xử lý hiển thị. Video, trò chơi và một số trang web sẽ chậm hơn bình thường.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>Tải trình điều khiển của NVIDIA</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>Đồ họa NVIDIA của bạn đang dùng trình điều khiển cơ bản. Trình điều khiển của NVIDIA nhanh hơn và hoạt động với nhiều ứng dụng và trò chơi hơn.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>Chuyển sang trình điều khiển của chính NVIDIA</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>Trình điều khiển NVIDIA của Debian trên PC này vẫn hoạt động, nhưng bản của chính NVIDIA mới hơn và ít lỗi hơn trong trò chơi, đặc biệt là với VSync. Hãy chuyển đổi trong Cài đặt khi bạn thấy thuận tiện.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>Wi-Fi cần trình điều khiển</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>Wi-Fi Broadcom của PC này cần trình điều khiển của Broadcom. Hãy kết nối bằng cáp hoặc chia sẻ kết nối từ điện thoại, rồi thiết lập trong Cài đặt.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Xbox Wireless Adapter cần trình điều khiển</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>Tay cầm chưa thể kết nối với Xbox Wireless Adapter cho đến khi trình điều khiển được cài đặt. Hãy thiết lập trong Cài đặt.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>Camera của bạn cần trình điều khiển</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>Camera FaceTime HD của máy Mac này cần trình điều khiển và phần mềm của Apple dành cho camera. Hãy thiết lập trong Cài đặt.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Thiết lập</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>Thùng rác</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>điểm khôi phục cũ</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>tệp cập nhật</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>bộ nhớ đệm ứng dụng</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>dữ liệu còn sót của ứng dụng đã gỡ</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>dung lượng không dùng bên trong chế độ Windows</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>tệp lớn trong Tải xuống</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>Dung lượng đã được giải phóng tự động</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Prism OS cleared %1: %2.</source>
+            <translation>Ổ đĩa gần đầy nên Prism OS đã dọn %1: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>Mở Cài đặt</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>Đã gỡ trình điều khiển của NVIDIA</translation>
+        </message>
+        <message>
+            <source>Prism OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/prismos/graphics-driver.</source>
+            <translation>Prism OS đã đưa trình điều khiển mở trở lại để màn hình tiếp tục hoạt động, rồi khởi động lại. Bạn có thể thử lại trình điều khiển của NVIDIA hoặc chọn phiên bản khác trong Cài đặt &gt; Trình điều khiển đồ họa. Những gì PC đang làm lúc đó được lưu trong /var/log/prismos/graphics-driver.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>Trình điều khiển của NVIDIA không khởi động</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>Prism OS đã khởi động bằng trình điều khiển mở để màn hình tiếp tục hoạt động. Bạn có thể cài đặt lại trình điều khiển của NVIDIA trong Cài đặt &gt; Trình điều khiển đồ họa. Thông tin về sự việc nằm trong /var/log/prismos/graphics-driver.log.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>Khởi động lại một lần nữa để dùng ứng dụng 32 bit</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Prism OS has updated it now. Restart once more and they will work.</source>
+            <translation>Steam và ứng dụng 32 bit đã được bật, nhưng menu khởi động chưa từng được cập nhật nên chúng vẫn tắt. Prism OS vừa cập nhật menu đó. Hãy khởi động lại một lần nữa và chúng sẽ hoạt động.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>Không thể bật ứng dụng 32 bit</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Prism OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/prismos/32bit.log.</source>
+            <translation>Steam và ứng dụng 32 bit đã được bật, nhưng Prism OS không thể cập nhật menu khởi động nên chúng vẫn tắt và việc khởi động lại sẽ không thay đổi điều đó. Thông tin về lỗi nằm trong /var/log/prismos/32bit.log.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>Tiết kiệm bộ nhớ đang bật</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Prism OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>PC này có 4 GB bộ nhớ trở xuống nên Prism OS nén phần bộ nhớ đã lâu không dùng. Bạn có thể tắt trong Cài đặt &gt; Nguồn.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>Tiết kiệm bộ nhớ đang tắt</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>PC này có đủ bộ nhớ để ứng dụng mở nhanh nhất có thể. Bạn có thể bật Tiết kiệm bộ nhớ trong Cài đặt &gt; Nguồn bất cứ lúc nào.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Bật</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>Giữ nguyên</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>Dùng ít bộ nhớ hơn?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Prism OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>Tiết kiệm bộ nhớ sẽ nén phần bộ nhớ đã lâu không dùng để Prism OS dùng ít hơn. Ứng dụng có thể mở chậm hơn một chút sau khi PC không hoạt động. Bạn có thể thay đổi bất cứ lúc nào trong Cài đặt &gt; Nguồn.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>Trình điều khiển của NVIDIA</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>Trình điều khiển Wi-Fi</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Trình điều khiển của Xbox Wireless Adapter</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>Trình điều khiển của camera</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>Khởi động lại và ngay khi màn hình xanh hiện ra, hãy nhấn phím mũi tên xuống (màn hình chỉ chờ 10 giây). Chọn Enroll MOK, không chọn Continue boot, rồi Continue, rồi Yes. Nhập mã %1 bằng chữ thường và nhấn Enter (không hiện gì khi bạn gõ), sau đó chọn Reboot. Trong Cài đặt có hình ảnh màn hình này.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>%1 không thể khởi động khi Secure Boot đang bật</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>Firmware của PC này không chấp nhận yêu cầu tin cậy khóa của trình điều khiển, nên sẽ không có màn hình xanh để phê duyệt. Xem những gì bạn có thể làm trong Cài đặt.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>Màn hình xanh không xuất hiện</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 đang tắt vì khóa của nó vẫn chưa được phê duyệt và PC này đã khởi động mà không hỏi bạn.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>Khóa của trình điều khiển chưa được phê duyệt</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 đang tắt vì màn hình xanh đã hết thời gian, bị đóng hoặc không nhận được đúng mã. Màn hình này sẽ xuất hiện lại ở lần khởi động lại tiếp theo.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1 cần thêm một bước nữa</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>Secure Boot đang bật nên PC này phải tin cậy khóa đã ký trình điều khiển.</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchingFilesPage</name>
         <message>
             <source>The index was not rebuilt.</source>
@@ -20138,6 +20489,18 @@
         <message>
             <source>Off. Games run at the processor's usual speed.</source>
             <translation>Tắt. Trò chơi chạy ở tốc độ bộ xử lý thông thường.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Chế độ Windows</translation>
+        </message>
+        <message>
+            <source>Shut down Windows mode when a game starts</source>
+            <translation>Tắt chế độ Windows khi trò chơi bắt đầu</translation>
+        </message>
+        <message>
+            <source>Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.</source>
+            <translation>Chỉ khi không có ứng dụng Windows nào đang mở, để trò chơi dùng được bộ nhớ mà Windows đang chiếm. Khi có ứng dụng Windows đang mở, chế độ Windows vẫn tiếp tục chạy.</translation>
         </message>
     </context>
     <context>
@@ -22565,7 +22928,7 @@
         </message>
         <message>
             <source>Some updates were kept back</source>
-            <translation type="unfinished" />
+            <translation>Một số bản cập nhật đã bị giữ lại</translation>
         </message>
     </context>
     <context>
@@ -22728,11 +23091,11 @@
         </message>
         <message>
             <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Cài đặt chúng sẽ gỡ bỏ phần mềm đã cài trên PC này. Bản cập nhật không bao giờ lấy đi những gì bạn đã cài, nên chúng sẽ chờ đến khi có thể cài mà không cần gỡ bỏ.</translation>
         </message>
         <message>
             <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>Cài đặt chúng sẽ gỡ bỏ %1. Bản cập nhật không bao giờ lấy đi ứng dụng bạn đã cài, nên chúng sẽ chờ đến khi có thể cài mà không cần gỡ bỏ ứng dụng đó.</translation>
         </message>
     </context>
     <context>
@@ -22913,18 +23276,6 @@
         <message>
             <source>Get driver</source>
             <translation>Lấy trình điều khiển</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Còn một bước nữa ở lần khởi động lại tiếp theo</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot đang bật, nên PC của bạn cần tin cậy khóa đã ký trình điều khiển Wi-Fi. Khi khởi động lại, một màn hình xanh xuất hiện trước Prism OS. Nhấn một phím để tiếp tục, rồi chọn Enroll MOK, Continue và Yes, nhập mã này và nhấn Enter, rồi chọn Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>Không có gì hiện trên màn hình khi bạn nhập. Nếu màn hình xanh trôi qua, Wi-Fi vẫn tắt cho đến khi khóa được đăng ký. Hãy lấy lại trình điều khiển từ đây để nhận mã mới.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -24280,6 +24631,22 @@
             <source>%1, activated</source>
             <translation>%1, đã kích hoạt</translation>
         </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>Viền quanh ứng dụng Windows</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Prism OS</source>
+            <translation>Viền màu quanh mỗi ứng dụng Windows, để bạn phân biệt với cùng ứng dụng đó trong Prism OS</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>Cần tăng tốc đồ họa, mà máy tính này không dùng</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>Màu viền</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>
@@ -24383,18 +24750,6 @@
         <message>
             <source>Get driver</source>
             <translation>Lấy trình điều khiển</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>Còn một bước nữa ở lần khởi động lại tiếp theo</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot đang bật, nên PC của bạn cần tin cậy khóa đã ký trình điều khiển của bộ điều hợp. Khi khởi động lại, một màn hình xanh xuất hiện trước Prism OS. Nhấn một phím để tiếp tục, rồi chọn Enroll MOK, Continue và Yes, nhập mã này và nhấn Enter, rồi chọn Reboot.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>Không có gì hiện trên màn hình khi bạn nhập. Nếu màn hình xanh trôi qua, bộ điều hợp vẫn tắt cho đến khi khóa được đăng ký. Hãy xóa trình điều khiển rồi lấy lại từ đây để nhận mã mới.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

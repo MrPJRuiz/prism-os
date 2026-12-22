@@ -678,6 +678,569 @@
         </message>
     </context>
     <context>
+        <name>Curated</name>
+        <message>
+            <source>Painting and photo editing</source>
+            <translation>Малювання та редагування фото</translation>
+        </message>
+        <message>
+            <source>Photoshop</source>
+            <translation>Photoshop</translation>
+        </message>
+        <message>
+            <source>Free, opens PSD files</source>
+            <translation>Безкоштовно, відкриває файли PSD</translation>
+        </message>
+        <message>
+            <source>Opens PSD files</source>
+            <translation>Відкриває файли PSD</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop</source>
+            <translation>Гарна заміна Photoshop</translation>
+        </message>
+        <message>
+            <source>Opens your PSD files and keeps their layers.</source>
+            <translation>Відкриває ваші файли PSD і зберігає їхні шари.</translation>
+        </message>
+        <message>
+            <source>Plays almost any video or audio</source>
+            <translation>Відтворює майже будь-яке відео й аудіо</translation>
+        </message>
+        <message>
+            <source>Windows Media Player</source>
+            <translation>Windows Media Player</translation>
+        </message>
+        <message>
+            <source>Free, no codecs to hunt for</source>
+            <translation>Безкоштовно, без пошуку кодеків</translation>
+        </message>
+        <message>
+            <source>Plays almost anything</source>
+            <translation>Відтворює майже все</translation>
+        </message>
+        <message>
+            <source>A good swap for Windows Media Player</source>
+            <translation>Гарна заміна Windows Media Player</translation>
+        </message>
+        <message>
+            <source>Plays the files Media Player could, and plenty it couldn't, with nothing extra to install.</source>
+            <translation>Відтворює файли, які підтримував Media Player, і багато тих, які він не підтримував, без додаткових інсталяцій.</translation>
+        </message>
+        <message>
+            <source>A fast web browser that blocks ads and trackers</source>
+            <translation>Швидкий браузер, який блокує рекламу та трекери</translation>
+        </message>
+        <message>
+            <source>A private web browser</source>
+            <translation>Приватний браузер</translation>
+        </message>
+        <message>
+            <source>Microsoft Edge</source>
+            <translation>Microsoft Edge</translation>
+        </message>
+        <message>
+            <source>Free, blocks ads and trackers</source>
+            <translation>Безкоштовно, блокує рекламу та трекери</translation>
+        </message>
+        <message>
+            <source>Blocks ads</source>
+            <translation>Блокує рекламу</translation>
+        </message>
+        <message>
+            <source>A good swap for Edge and Chrome</source>
+            <translation>Гарна заміна Edge і Chrome</translation>
+        </message>
+        <message>
+            <source>Built on the same engine as Chrome, so your sites and extensions work, without the tracking.</source>
+            <translation>Створено на тому самому рушії, що й Chrome, тому ваші сайти й розширення працюють, але без відстеження.</translation>
+        </message>
+        <message>
+            <source>Brave is a fast web browser built on the same engine as Chrome, so websites and Chrome extensions work as you expect. It blocks ads and trackers out of the box and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Brave є швидким браузером на тому самому рушії, що й Chrome, тому вебсайти та розширення Chrome працюють так, як ви очікуєте. Він одразу блокує рекламу та трекери й може імпортувати ваші закладки та паролі з Edge або Chrome.</translation>
+        </message>
+        <message>
+            <source>A private browser that makes you look like every other user</source>
+            <translation>Приватний браузер, з яким ви не відрізняєтеся від інших користувачів</translation>
+        </message>
+        <message>
+            <source>Private browsing, nothing kept</source>
+            <translation>Приватний перегляд, нічого не зберігається</translation>
+        </message>
+        <message>
+            <source>InPrivate browsing</source>
+            <translation>Перегляд InPrivate</translation>
+        </message>
+        <message>
+            <source>Free, forgets everything when closed</source>
+            <translation>Безкоштовно, забуває все після закриття</translation>
+        </message>
+        <message>
+            <source>Forgets everything</source>
+            <translation>Забуває все</translation>
+        </message>
+        <message>
+            <source>A good swap for InPrivate windows</source>
+            <translation>Гарна заміна вікнам InPrivate</translation>
+        </message>
+        <message>
+            <source>Every window is private, and sites see the same browser as everyone else's.</source>
+            <translation>Кожне вікно приватне, а сайти бачать такий самий браузер, як і в усіх інших.</translation>
+        </message>
+        <message>
+            <source>Mullvad Browser is made with the Tor Project to stop websites telling you apart from other people. It keeps no history, blocks trackers and clears everything when you close it.</source>
+            <translation>Mullvad Browser створено разом із Tor Project, щоб вебсайти не могли відрізнити вас від інших людей. Він не зберігає журнал, блокує трекери й очищає все, коли ви його закриваєте.</translation>
+        </message>
+        <message>
+            <source>Mozilla's web browser</source>
+            <translation>Браузер від Mozilla</translation>
+        </message>
+        <message>
+            <source>Firefox is the web browser made by Mozilla, a non-profit. It runs on its own engine rather than Chrome's, and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Firefox створює некомерційна організація Mozilla. Цей браузер працює на власному рушії, а не на рушії Chrome, і може імпортувати ваші закладки та паролі з Edge або Chrome.</translation>
+        </message>
+        <message>
+            <source>Email, calendar and contacts</source>
+            <translation>Пошта, календар і контакти</translation>
+        </message>
+        <message>
+            <source>Outlook</source>
+            <translation>Outlook</translation>
+        </message>
+        <message>
+            <source>Free, works with Outlook.com and Gmail</source>
+            <translation>Безкоштовно, працює з Outlook.com і Gmail</translation>
+        </message>
+        <message>
+            <source>Works with Outlook.com</source>
+            <translation>Працює з Outlook.com</translation>
+        </message>
+        <message>
+            <source>A good swap for Outlook</source>
+            <translation>Гарна заміна Outlook</translation>
+        </message>
+        <message>
+            <source>Signs in to Outlook.com, Microsoft 365 and Gmail accounts, with your calendar alongside.</source>
+            <translation>Підтримує вхід в облікові записи Outlook.com, Microsoft 365 і Gmail, а календар завжди поруч.</translation>
+        </message>
+        <message>
+            <source>Fortnite and your Epic library</source>
+            <translation>Fortnite і ваша бібліотека Epic</translation>
+        </message>
+        <message>
+            <source>Free, from Epic</source>
+            <translation>Безкоштовно, від Epic</translation>
+        </message>
+        <message>
+            <source>Prism OS recommends getting the Epic Games Launcher straight from Epic. The Flathub version isn't made by Epic and runs in a sandbox, which can stop games finding their install folder and stops games with anti-cheat, such as Fortnite, from starting. Download it from Epic's site and open it.</source>
+            <translation>Prism OS рекомендує отримати Epic Games Launcher безпосередньо від Epic. Версію з Flathub створила не Epic, і вона працює в ізольованому середовищі. Через це ігри можуть не знаходити свою папку інсталяції, а ігри з античитом, як-от Fortnite, не запускаються. Завантажте програму із сайту Epic і відкрийте її.</translation>
+        </message>
+        <message>
+            <source>Get the Epic Games Launcher from Epic</source>
+            <translation>Отримайте Epic Games Launcher від Epic</translation>
+        </message>
+        <message>
+            <source>For your Windows games</source>
+            <translation>Для ваших ігор Windows</translation>
+        </message>
+        <message>
+            <source>Steam for Windows</source>
+            <translation>Steam для Windows</translation>
+        </message>
+        <message>
+            <source>Free, plays most Windows games</source>
+            <translation>Безкоштовно, запускає більшість ігор Windows</translation>
+        </message>
+        <message>
+            <source>Prism OS recommends Valve's own Steam. This Flathub version runs games in a sandbox, which can stop controllers, overlays and games with anti-cheat from working. Uninstall it, and Get installs Valve's.</source>
+            <translation>Prism OS рекомендує власну версію Steam від Valve. Ця версія з Flathub запускає ігри в ізольованому середовищі, через що можуть не працювати контролери, оверлеї та ігри з античитом. Видаліть її, і кнопка «Отримати» інсталює версію від Valve.</translation>
+        </message>
+        <message>
+            <source>Plays Windows games</source>
+            <translation>Запускає ігри Windows</translation>
+        </message>
+        <message>
+            <source>Your Steam library comes with you</source>
+            <translation>Ваша бібліотека Steam залишається з вами</translation>
+        </message>
+        <message>
+            <source>Sign in and most of your Windows games install and play as they did before.</source>
+            <translation>Увійдіть, і більшість ваших ігор Windows інсталюються та працюватимуть, як раніше.</translation>
+        </message>
+        <message>
+            <source>Steam on Prism OS runs most Windows games through Proton, which is built in. Sign in and your library is there, with saves synced through Steam Cloud.</source>
+            <translation>Steam у Prism OS запускає більшість ігор Windows через вбудований Proton. Увійдіть, і ваша бібліотека буде на місці, а збереження синхронізуватимуться через Steam Cloud.</translation>
+        </message>
+        <message>
+            <source>Photo retouching and editing</source>
+            <translation>Ретушування та редагування фото</translation>
+        </message>
+        <message>
+            <source>Photoshop Elements</source>
+            <translation>Photoshop Elements</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop Elements</source>
+            <translation>Гарна заміна Photoshop Elements</translation>
+        </message>
+        <message>
+            <source>Retouch, crop and fix photos with layers, masks and filters.</source>
+            <translation>Ретушуйте, обрізайте та виправляйте фото за допомогою шарів, масок і фільтрів.</translation>
+        </message>
+        <message>
+            <source>Vector drawing and logos</source>
+            <translation>Векторна графіка та логотипи</translation>
+        </message>
+        <message>
+            <source>Illustrator</source>
+            <translation>Illustrator</translation>
+        </message>
+        <message>
+            <source>Free, opens SVG and PDF files</source>
+            <translation>Безкоштовно, відкриває файли SVG і PDF</translation>
+        </message>
+        <message>
+            <source>Opens SVG and PDF</source>
+            <translation>Відкриває SVG і PDF</translation>
+        </message>
+        <message>
+            <source>A good swap for Illustrator</source>
+            <translation>Гарна заміна Illustrator</translation>
+        </message>
+        <message>
+            <source>Draws logos, diagrams and print work, and opens SVG, PDF and many AI files.</source>
+            <translation>Створює логотипи, схеми й макети для друку, відкриває файли SVG, PDF і багато файлів AI.</translation>
+        </message>
+        <message>
+            <source>Video editing</source>
+            <translation>Редагування відео</translation>
+        </message>
+        <message>
+            <source>Clipchamp</source>
+            <translation>Clipchamp</translation>
+        </message>
+        <message>
+            <source>Free, edits in 4K</source>
+            <translation>Безкоштовно, монтаж у 4K</translation>
+        </message>
+        <message>
+            <source>Edits in 4K</source>
+            <translation>Монтаж у 4K</translation>
+        </message>
+        <message>
+            <source>A good swap for Clipchamp</source>
+            <translation>Гарна заміна Clipchamp</translation>
+        </message>
+        <message>
+            <source>Cut, trim and add titles and music on a proper timeline, then export for YouTube or your phone.</source>
+            <translation>Розрізайте, обтинайте, додавайте титри й музику на повноцінній часовій шкалі, а потім експортуйте для YouTube або телефона.</translation>
+        </message>
+        <message>
+            <source>Screen recording and streaming</source>
+            <translation>Запис екрана та трансляції</translation>
+        </message>
+        <message>
+            <source>Xbox Game Bar recording</source>
+            <translation>Запис у Xbox Game Bar</translation>
+        </message>
+        <message>
+            <source>Free, records and streams</source>
+            <translation>Безкоштовно, записує і транслює</translation>
+        </message>
+        <message>
+            <source>Records and streams</source>
+            <translation>Записує і транслює</translation>
+        </message>
+        <message>
+            <source>A good swap for Game Bar recording</source>
+            <translation>Гарна заміна запису в Game Bar</translation>
+        </message>
+        <message>
+            <source>Records your screen or a game, or streams it live to Twitch and YouTube.</source>
+            <translation>Записує екран або гру чи транслює їх наживо на Twitch і YouTube.</translation>
+        </message>
+        <message>
+            <source>Record and edit audio</source>
+            <translation>Запис і редагування аудіо</translation>
+        </message>
+        <message>
+            <source>Sound Recorder</source>
+            <translation>Звукозапис</translation>
+        </message>
+        <message>
+            <source>Free, records and edits sound</source>
+            <translation>Безкоштовно, записує та редагує звук</translation>
+        </message>
+        <message>
+            <source>Edits audio</source>
+            <translation>Редагує аудіо</translation>
+        </message>
+        <message>
+            <source>A good swap for Sound Recorder</source>
+            <translation>Гарна заміна програмі «Звукозапис»</translation>
+        </message>
+        <message>
+            <source>Records from your microphone and lets you cut, clean up and export the result.</source>
+            <translation>Записує з мікрофона та дає змогу обрізати, очистити й експортувати результат.</translation>
+        </message>
+        <message>
+            <source>Reads PDFs and fills in forms</source>
+            <translation>Читає PDF і заповнює форми</translation>
+        </message>
+        <message>
+            <source>Adobe Acrobat Reader</source>
+            <translation>Adobe Acrobat Reader</translation>
+        </message>
+        <message>
+            <source>Free, signs and fills in PDFs</source>
+            <translation>Безкоштовно, підписує та заповнює PDF</translation>
+        </message>
+        <message>
+            <source>Fills in PDF forms</source>
+            <translation>Заповнює форми PDF</translation>
+        </message>
+        <message>
+            <source>A good swap for Acrobat Reader</source>
+            <translation>Гарна заміна Acrobat Reader</translation>
+        </message>
+        <message>
+            <source>Reads, annotates and fills in PDF forms, and can add your signature.</source>
+            <translation>Читає, коментує та заповнює форми PDF, а також може додати ваш підпис.</translation>
+        </message>
+        <message>
+            <source>Plain text notes and files</source>
+            <translation>Прості текстові нотатки й файли</translation>
+        </message>
+        <message>
+            <source>Notepad</source>
+            <translation>Блокнот</translation>
+        </message>
+        <message>
+            <source>Free, opens any text file</source>
+            <translation>Безкоштовно, відкриває будь-який текстовий файл</translation>
+        </message>
+        <message>
+            <source>Plain text</source>
+            <translation>Звичайний текст</translation>
+        </message>
+        <message>
+            <source>A good swap for Notepad</source>
+            <translation>Гарна заміна Блокноту</translation>
+        </message>
+        <message>
+            <source>Opens any text file instantly, with tabs and colour for code.</source>
+            <translation>Миттєво відкриває будь-який текстовий файл, має вкладки та підсвічування коду.</translation>
+        </message>
+        <message>
+            <source>Simple drawing</source>
+            <translation>Просте малювання</translation>
+        </message>
+        <message>
+            <source>Paint</source>
+            <translation>Paint</translation>
+        </message>
+        <message>
+            <source>Free, quick and simple</source>
+            <translation>Безкоштовно, швидко і просто</translation>
+        </message>
+        <message>
+            <source>Quick sketches</source>
+            <translation>Швидкі ескізи</translation>
+        </message>
+        <message>
+            <source>A good swap for Paint</source>
+            <translation>Гарна заміна Paint</translation>
+        </message>
+        <message>
+            <source>Quick drawings, crops and annotations without learning anything new.</source>
+            <translation>Швидкі малюнки, обрізання та примітки, і не треба вчитися нового.</translation>
+        </message>
+        <message>
+            <source>Zip, 7z and RAR files</source>
+            <translation>Файли Zip, 7z і RAR</translation>
+        </message>
+        <message>
+            <source>WinRAR and 7-Zip</source>
+            <translation>WinRAR і 7-Zip</translation>
+        </message>
+        <message>
+            <source>Free, opens RAR and 7z</source>
+            <translation>Безкоштовно, відкриває RAR і 7z</translation>
+        </message>
+        <message>
+            <source>Opens RAR and 7z</source>
+            <translation>Відкриває RAR і 7z</translation>
+        </message>
+        <message>
+            <source>A good swap for WinRAR and 7-Zip</source>
+            <translation>Гарна заміна WinRAR і 7-Zip</translation>
+        </message>
+        <message>
+            <source>Opens and makes zip, 7z and RAR archives straight from Files.</source>
+            <translation>Відкриває та створює архіви zip, 7z і RAR просто у Файлах.</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen clips</source>
+            <translation>Знімки та записи екрана</translation>
+        </message>
+        <message>
+            <source>Snipping Tool</source>
+            <translation>Ножиці</translation>
+        </message>
+        <message>
+            <source>Free, grabs any part of the screen</source>
+            <translation>Безкоштовно, знімає будь-яку частину екрана</translation>
+        </message>
+        <message>
+            <source>Press Print Screen</source>
+            <translation>Натисніть Print Screen</translation>
+        </message>
+        <message>
+            <source>A good swap for Snipping Tool</source>
+            <translation>Гарна заміна програмі «Ножиці»</translation>
+        </message>
+        <message>
+            <source>Press Print Screen to grab the screen, a window or an area, then mark it up.</source>
+            <translation>Натисніть Print Screen, щоб зняти екран, вікно або область, а потім додайте позначки.</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>Запис</translation>
+        </message>
+        <message>
+            <source>Opens your Word files.</source>
+            <translation>Відкриває ваші файли Word.</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Tables</translation>
+        </message>
+        <message>
+            <source>Opens your Excel files.</source>
+            <translation>Відкриває ваші файли Excel.</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Slides</translation>
+        </message>
+        <message>
+            <source>Opens your PowerPoint files.</source>
+            <translation>Відкриває ваші файли PowerPoint.</translation>
+        </message>
+        <message>
+            <source>Mail</source>
+            <translation>Пошта</translation>
+        </message>
+        <message>
+            <source>Mail, calendar and people.</source>
+            <translation>Пошта, календар і люди.</translation>
+        </message>
+        <message>
+            <source>PDF</source>
+            <translation>PDF</translation>
+        </message>
+        <message>
+            <source>Read, fill in and sign.</source>
+            <translation>Читайте, заповнюйте та підписуйте.</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>Захоплення</translation>
+        </message>
+        <message>
+            <source>Screenshots and recording.</source>
+            <translation>Знімки екрана та запис.</translation>
+        </message>
+        <message>
+            <source>Notes</source>
+            <translation>Нотатки</translation>
+        </message>
+        <message>
+            <source>Notes that stay on this PC.</source>
+            <translation>Нотатки, які залишаються на цьому ПК.</translation>
+        </message>
+        <message>
+            <source>Remote</source>
+            <translation>Віддалений доступ</translation>
+        </message>
+        <message>
+            <source>Remote Desktop and SSH.</source>
+            <translation>Віддалений робочий стіл і SSH.</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>Музика</translation>
+        </message>
+        <message>
+            <source>Plays your own music files.</source>
+            <translation>Відтворює ваші музичні файли.</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>Відео</translation>
+        </message>
+        <message>
+            <source>Plays your own videos.</source>
+            <translation>Відтворює ваші відео.</translation>
+        </message>
+        <message>
+            <source>Voice</source>
+            <translation>Голос</translation>
+        </message>
+        <message>
+            <source>Record, with a transcript.</source>
+            <translation>Запис із текстовою розшифровкою.</translation>
+        </message>
+        <message>
+            <source>Backup</source>
+            <translation>Резервне копіювання</translation>
+        </message>
+        <message>
+            <source>Encrypted backups to a drive.</source>
+            <translation>Зашифровані резервні копії на диску.</translation>
+        </message>
+        <message>
+            <source>Archive</source>
+            <translation>Архів</translation>
+        </message>
+        <message>
+            <source>Open and make zip files.</source>
+            <translation>Відкривайте та створюйте файли zip.</translation>
+        </message>
+        <message>
+            <source>Calculator</source>
+            <translation>Калькулятор</translation>
+        </message>
+        <message>
+            <source>Standard and scientific.</source>
+            <translation>Звичайний та інженерний.</translation>
+        </message>
+        <message>
+            <source>Terminal</source>
+            <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>The command line.</source>
+            <translation>Командний рядок.</translation>
+        </message>
+        <message>
+            <source>Ganger</source>
+            <translation>Ganger</translation>
+        </message>
+        <message>
+            <source>AI coding agents on this PC. Beta.</source>
+            <translation>ШІ-агенти для програмування на цьому ПК. Бета-версія.</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Охолоджувач</translation>
+        </message>
+        <message>
+            <source>The screen, pump and fans of an NZXT Kraken.</source>
+            <translation>Екран, помпа та вентилятори NZXT Kraken.</translation>
+        </message>
+    </context>
+    <context>
         <name>DiscoverPage</name>
         <message>
             <source>Discover</source>

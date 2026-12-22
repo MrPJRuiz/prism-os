@@ -135,8 +135,12 @@ Window {
                     font.letterSpacing: UI.Style.tracking(13)
                     font.pixelSize: 13
                 }
-                Item { Layout.fillWidth: true }
                 Text {
+                    Layout.fillWidth: true
+                    horizontalAlignment: Text.AlignRight
+                    wrapMode: Text.WordWrap
+                    maximumLineCount: 2
+                    elide: Text.ElideRight
                     text: qsTr("The full, unchanged text. In English only.")
                     color: UI.Style.inkMuted
                     font.family: UI.Style.fontFamily
@@ -346,6 +350,8 @@ Window {
                         Layout.fillWidth: true
                         text: win.saveProblem !== "" ? win.saveProblem
                               : qsTr("Sections 15 and 16 cover warranty and liability. A copy is installed with Prism OS.")
+                        wrapMode: Text.WordWrap
+                        maximumLineCount: 2
                         elide: Text.ElideRight
                         color: win.saveProblem !== "" ? win.amber : UI.Style.inkMuted
                         font.family: UI.Style.fontFamily

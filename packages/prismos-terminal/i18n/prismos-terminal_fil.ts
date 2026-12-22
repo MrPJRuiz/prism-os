@@ -95,6 +95,46 @@
             <source>Blurs the desktop behind the text so it stays easy to read.</source>
             <translation>Ginagawang blur ang desktop sa likod ng text para manatiling madaling basahin.</translation>
         </message>
+        <message>
+            <source>Colours</source>
+            <translation>Mga Kulay</translation>
+        </message>
+        <message>
+            <source>Change any of these in the scheme you chose. Choosing another scheme brings its own colours.</source>
+            <translation>Baguhin ang alinman sa mga ito sa scheme na pinili mo. Kapag pumili ng ibang scheme, sarili nitong mga kulay ang gagamitin.</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>Kulay ng text</translation>
+        </message>
+        <message>
+            <source>What you type, and most of what programs print.</source>
+            <translation>Ang tina-type mo, at karamihan sa ipinapakita ng mga program.</translation>
+        </message>
+        <message>
+            <source>Background colour</source>
+            <translation>Kulay ng background</translation>
+        </message>
+        <message>
+            <source>Prompt colour</source>
+            <translation>Kulay ng prompt</translation>
+        </message>
+        <message>
+            <source>Your name and this PC's before each command. Anything else that programs print in green changes with it.</source>
+            <translation>Ang pangalan mo at ng PC na ito bago ang bawat command. Magbabago rin ang iba pang ipinapakita ng mga program sa berde.</translation>
+        </message>
+        <message>
+            <source>Reset to defaults</source>
+            <translation>I-reset sa mga default</translation>
+        </message>
+        <message>
+            <source>Puts every setting on this page back to how it came.</source>
+            <translation>Ibinabalik ang lahat ng setting sa page na ito sa dati.</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>I-reset</translation>
+        </message>
     </context>
     <context>
         <name>Chrome</name>
@@ -239,6 +279,13 @@
         <message>
             <source>Print selection</source>
             <translation>I-print ang napili</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourRow</name>
+        <message>
+            <source>Use the scheme's colour</source>
+            <translation>Gamitin ang kulay ng scheme</translation>
         </message>
     </context>
     <context>

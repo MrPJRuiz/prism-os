@@ -1,0 +1,6 @@
+[Unit]
+Description=Ask for Write, Tables and Slides in the display language
+
+[Service]
+Type=oneshot
+ExecStart=-/usr/bin/prismos-office --get-language

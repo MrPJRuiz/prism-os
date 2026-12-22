@@ -149,6 +149,14 @@ UI.Dialog {
         elide: Text.ElideNone
     }
 
+    // Names such as nas are looked up by asking the network, which a public
+    // one keeps out.
+    UI.PublicNetworkNote {
+        Layout.fillWidth: true
+        visible: needed && !dialog.login
+        onChangeAsked: dialog.close()
+    }
+
     UI.Label {
         Layout.fillWidth: true
         visible: dialog.login

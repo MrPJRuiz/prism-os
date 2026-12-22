@@ -2,6 +2,100 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="zh_TW">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>正在安全啟動</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>輸入您的磁碟密碼</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>密碼不正確。請再試一次。</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>輸入 PIN 以啟動</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>PIN 不正確。請再試一次。</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>輸入您安全性金鑰的 PIN</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>請觸碰您的安全性金鑰</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>輸入鎖定密碼</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>輸入之前，您的檔案會保持加密</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock 已開啟</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>使用此色彩</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>選擇色彩</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>取消</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>深淺</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>色調</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>十六進位碼</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>紅色</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>綠色</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>藍色</translation>
+        </message>
+    </context>
+    <context>
         <name>ComboBox</name>
         <message>
             <source>%1, %2</source>
@@ -41,6 +135,60 @@
         <message>
             <source>Scrolling strip</source>
             <translation>捲動長條</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>此網路沒有為您的電腦指派 IP 位址</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>路由器可能已沒有可指派的位址。請重新啟動路由器，或再試一次。</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>取得位址之前，將無法載入任何內容。請重新啟動路由器，或再試一次。</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>正在再試一次</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>再試一次</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>這是家用網路、工作網路還是公用網路？</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>家用</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>您信任這裡的裝置。可以尋找印表機和螢幕、分享檔案並連結手機。</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>工作</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>尋找並使用印表機和共用資料夾。除非您開啟相應選項，否則這部電腦不會分享自己的任何內容。</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>公用</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>咖啡廳、飯店和其他任何地方。這部電腦會保持隱藏，也不會尋找其他裝置。</translation>
         </message>
     </context>
     <context>
@@ -184,6 +332,17 @@
         <message>
             <source>Selection</source>
             <translation>選取範圍</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>此網路被視為公用網路。</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>變更</translation>
         </message>
     </context>
     <context>

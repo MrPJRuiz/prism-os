@@ -237,6 +237,14 @@
             <source>Each one opens as a new presentation with example slides in it. Type over them; new slides you add follow the same design.</source>
             <translation>Kiekvienas atsidaro kaip nauja pateiktis su pavyzdinėmis skaidrėmis. Rašykite ant jų; jūsų pridėtos naujos skaidrės bus to paties dizaino.</translation>
         </message>
+        <message>
+            <source>The menus in your language haven't downloaded yet. Prism OS tries again when this PC is online.</source>
+            <translation>Meniu jūsų kalba dar neatsisiųsti. „Prism OS“ bandys dar kartą, kai šis kompiuteris bus prisijungęs.</translation>
+        </message>
+        <message>
+            <source>Downloading the menus in your language. They show the next time you open a document.</source>
+            <translation>Atsisiunčiami meniu jūsų kalba. Jie bus rodomi kitą kartą atidarius dokumentą.</translation>
+        </message>
     </context>
     <context>
         <name>Office</name>
@@ -865,10 +873,6 @@
         <message>
             <source>Opens and saves Word files</source>
             <translation>Atidaro ir įrašo Word failus</translation>
-        </message>
-        <message>
-            <source>Built on LibreOffice</source>
-            <translation>Sukurta ant LibreOffice</translation>
         </message>
     </context>
 </TS>

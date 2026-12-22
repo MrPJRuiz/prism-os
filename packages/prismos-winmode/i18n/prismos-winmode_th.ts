@@ -759,6 +759,153 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>The Windows app</source>
+            <translation>แอป Windows</translation>
+        </message>
+        <message>
+            <source>Windows mode is still being set up. Windows apps open once it's finished.</source>
+            <translation>ยังตั้งค่าโหมด Windows ไม่เสร็จ แอป Windows จะเปิดได้เมื่อตั้งค่าเสร็จแล้ว</translation>
+        </message>
+        <message>
+            <source>Windows mode is busy. Try again in a moment.</source>
+            <translation>โหมด Windows ไม่ว่าง ลองอีกครั้งในอีกสักครู่</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't set up on this PC. Set it up again from Settings.</source>
+            <translation>ไม่ได้ตั้งค่าโหมด Windows บนพีซีเครื่องนี้ ตั้งค่าอีกครั้งจากการตั้งค่า</translation>
+        </message>
+        <message>
+            <source>Windows mode on this PC is set up for another account.</source>
+            <translation>โหมด Windows บนพีซีเครื่องนี้ตั้งค่าไว้สำหรับบัญชีอื่น</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC is short of free memory. Close some apps, then try again.</source>
+            <translation>Windows เริ่มไม่ได้เนื่องจากพีซีเครื่องนี้มีหน่วยความจำว่างไม่พอ ปิดบางแอป แล้วลองอีกครั้ง</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC's disk is full. Free up some space, then try again.</source>
+            <translation>Windows เริ่มไม่ได้เนื่องจากดิสก์ของพีซีเครื่องนี้เต็ม เพิ่มพื้นที่ว่าง แล้วลองอีกครั้ง</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because virtualisation isn't available. Check it's switched on in the PC's firmware settings.</source>
+            <translation>Windows เริ่มไม่ได้เนื่องจากใช้การจำลองเสมือนไม่ได้ ตรวจสอบว่าเปิดไว้ในการตั้งค่าเฟิร์มแวร์ของพีซี</translation>
+        </message>
+        <message>
+            <source>The part of Prism OS that runs Windows isn't answering. Restart the PC, then try again.</source>
+            <translation>ส่วนของ Prism OS ที่เรียกใช้ Windows ไม่ตอบสนอง เริ่มระบบพีซีใหม่ แล้วลองอีกครั้ง</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because Prism OS is using its drive. Close anything open from it, then try again.</source>
+            <translation>Windows เริ่มไม่ได้เนื่องจาก Prism OS กำลังใช้ไดรฟ์ของ Windows อยู่ ปิดทุกอย่างที่เปิดจากไดรฟ์นั้น แล้วลองอีกครั้ง</translation>
+        </message>
+        <message>
+            <source>Windows started but stopped responding. Try again, or restart the PC.</source>
+            <translation>Windows เริ่มแล้วแต่หยุดตอบสนอง ลองอีกครั้งหรือเริ่มระบบพีซีใหม่</translation>
+        </message>
+        <message>
+            <source>Windows started but isn't letting Prism OS connect yet. Try again in a minute.</source>
+            <translation>Windows เริ่มแล้ว แต่ยังไม่ยอมให้ Prism OS เชื่อมต่อ ลองอีกครั้งในอีกหนึ่งนาที</translation>
+        </message>
+        <message>
+            <source>Windows took too long to start. Try again, or restart the PC.</source>
+            <translation>Windows ใช้เวลาเริ่มนานเกินไป ลองอีกครั้งหรือเริ่มระบบพีซีใหม่</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start. Try again, or restart the PC.</source>
+            <translation>Windows เริ่มไม่ได้ ลองอีกครั้งหรือเริ่มระบบพีซีใหม่</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't answering. Restart the PC, then try again.</source>
+            <translation>โหมด Windows ไม่ตอบสนอง เริ่มพีซีใหม่ แล้วลองอีกครั้ง</translation>
+        </message>
+        <message>
+            <source>Windows mode couldn't sign in to Windows. Restart the PC, then try again.</source>
+            <translation>โหมด Windows ลงชื่อเข้าใช้ Windows ไม่ได้ เริ่มระบบพีซีใหม่ แล้วลองอีกครั้ง</translation>
+        </message>
+        <message>
+            <source>Windows didn't accept Windows mode's sign-in. Try again, and Windows mode signs in afresh.</source>
+            <translation>Windows ไม่ยอมรับการลงชื่อเข้าใช้ของโหมด Windows ลองอีกครั้ง แล้วโหมด Windows จะลงชื่อเข้าใช้ใหม่</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't connect to Windows. Try again, or restart the PC.</source>
+            <translation>Prism OS เชื่อมต่อกับ Windows ไม่ได้ ลองอีกครั้งหรือเริ่มระบบพีซีใหม่</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't open the window for %1. Try again, or restart the PC.</source>
+            <translation>Prism OS เปิดหน้าต่างของ %1 ไม่ได้ ลองอีกครั้งหรือเริ่มระบบพีซีใหม่</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start %1. Try again.</source>
+            <translation>Windows เริ่ม %1 ไม่ได้ ลองอีกครั้ง</translation>
+        </message>
+        <message>
+            <source>Windows signed in but wasn't ready to open %1 in time. Try again.</source>
+            <translation>Windows ลงชื่อเข้าใช้แล้ว แต่ไม่พร้อมเปิด %1 ทันเวลา ลองอีกครั้ง</translation>
+        </message>
+        <message>
+            <source>The connection to Windows ended while %1 was opening. Try again.</source>
+            <translation>การเชื่อมต่อกับ Windows สิ้นสุดลงขณะที่กำลังเปิด %1 ลองอีกครั้ง</translation>
+        </message>
+        <message>
+            <source>%1 started, but Windows kept its window hidden.</source>
+            <translation>%1 เริ่มทำงานแล้ว แต่ Windows ซ่อนหน้าต่างไว้</translation>
+        </message>
+        <message>
+            <source>%1 didn't show a window.</source>
+            <translation>%1 ไม่แสดงหน้าต่าง</translation>
+        </message>
+        <message>
+            <source>%1 closed before it opened. It may have run into a problem.</source>
+            <translation>%1 ปิดก่อนที่จะเปิดขึ้นมา อาจพบปัญหาบางอย่าง</translation>
+        </message>
+        <message>
+            <source>Opening %1 was cancelled.</source>
+            <translation>ยกเลิกการเปิด %1 แล้ว</translation>
+        </message>
+        <message>
+            <source>%1 is already running in Windows, in the background, and didn't open a window this time.</source>
+            <translation>%1 ทำงานอยู่เบื้องหลังใน Windows แล้ว และไม่ได้เปิดหน้าต่างในครั้งนี้</translation>
+        </message>
+        <message>
+            <source>%1 didn't open, and Windows mode never heard why.</source>
+            <translation>%1 ไม่เปิด และโหมด Windows ไม่ได้รับแจ้งสาเหตุ</translation>
+        </message>
+        <message>
+            <source>%1 didn't open. Try again, or restart the PC.</source>
+            <translation>%1 ไม่เปิด ลองอีกครั้งหรือเริ่มระบบพีซีใหม่</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>โหมด Windows</translation>
+        </message>
+        <message>
+            <source>%1 didn't open</source>
+            <translation>%1 ไม่ได้เปิดขึ้น</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>รายละเอียด</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Copy %1 into Documents and open the copy?</source>
+            <translation>แอป Windows เปิดได้เฉพาะไฟล์ในโฟลเดอร์ที่คุณแชร์เท่านั้น คัดลอก %1 ไปยังเอกสารแล้วเปิดสำเนาไหม</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Move it to Documents, then try again.</source>
+            <translation>แอป Windows เปิดได้เฉพาะไฟล์ในโฟลเดอร์ที่คุณแชร์เท่านั้น ย้ายไฟล์ไปยังเอกสาร แล้วลองอีกครั้ง</translation>
+        </message>
+        <message>
+            <source>The file couldn't be copied to Documents. Check there's space on this PC.</source>
+            <translation>คัดลอกไฟล์ไปยังเอกสารไม่ได้ ตรวจสอบว่าพีซีเครื่องนี้มีพื้นที่ว่าง</translation>
+        </message>
+        <message>
+            <source>Restart this PC to finish.</source>
+            <translation>เริ่มระบบพีซีเครื่องนี้ใหม่เพื่อให้เสร็จสิ้น</translation>
+        </message>
+    </context>
+    <context>
         <name>SetupApp</name>
         <message>
             <source>Up to %1 GB</source>
@@ -1566,6 +1713,26 @@
         <message>
             <source>Windows stopped partway through getting ready. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
             <translation>Windows หยุดกลางคันระหว่างเตรียมพร้อม ลองอีกครั้ง และหากเกิดขึ้นอีก ให้ส่งผ่านรายงานปัญหาเพื่อให้เราแก้ไขได้</translation>
+        </message>
+        <message>
+            <source>Windows stopped partway through installing. Try again, and if it happens again, send it with Report a problem so we can put it right.</source>
+            <translation>Windows หยุดกลางคันระหว่างติดตั้ง ลองอีกครั้ง และหากเกิดขึ้นอีก ให้ส่งผ่านรายงานปัญหาเพื่อให้เราแก้ไขได้</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded, then stopped before it installed anything. Send it with Report a problem, which adds a picture of where Windows stopped.</source>
+            <translation>ตัวติดตั้ง Windows โหลดแล้ว แต่หยุดก่อนที่จะติดตั้งอะไร ให้ส่งผ่านรายงานปัญหา ซึ่งจะเพิ่มภาพจุดที่ Windows หยุด</translation>
+        </message>
+        <message>
+            <source>Windows Setup loaded from your file, then stopped before it installed anything. Start over and let Windows mode download Windows 11 from Microsoft instead.</source>
+            <translation>ตัวติดตั้ง Windows โหลดจากไฟล์ของคุณแล้ว แต่หยุดก่อนที่จะติดตั้งอะไร ให้เริ่มใหม่และให้โหมด Windows ดาวน์โหลด Windows 11 จาก Microsoft แทน</translation>
+        </message>
+        <message>
+            <source>This PC's processor can't run current versions of Windows 11, so Windows mode won't work on it.</source>
+            <translation>โปรเซสเซอร์ของพีซีนี้ใช้งาน Windows 11 เวอร์ชันปัจจุบันไม่ได้ โหมด Windows จึงใช้งานบนพีซีนี้ไม่ได้</translation>
+        </message>
+        <message>
+            <source>This file is a changed copy of Windows 11 with setup answers of its own, which stop Windows mode setting it up. Use the original from Microsoft.</source>
+            <translation>ไฟล์นี้เป็นสำเนา Windows 11 ที่ถูกดัดแปลงและมีคำตอบการติดตั้งของตัวเอง ซึ่งทำให้โหมด Windows ตั้งค่าไม่ได้ ให้ใช้ไฟล์ต้นฉบับจาก Microsoft</translation>
         </message>
     </context>
 </TS>

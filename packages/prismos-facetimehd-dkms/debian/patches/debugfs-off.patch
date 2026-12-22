@@ -1,0 +1,25 @@
+The camera works on kernels started with debugfs=off, as Prism OS's are.
+debugfs_create_dir() then returns -EPERM, not the -ENODEV of a kernel built
+without debugfs that upstream's pull request 366 allowed for, so the driver
+started the camera and then let go of it again. No debugfs error stops it now,
+as the review of that pull request asked for.
+
+--- a/fthd_debugfs.c
++++ b/fthd_debugfs.c
+@@ -171,13 +171,14 @@
+ 	struct dentry *d, *top;
+ 
+ 	top = debugfs_create_dir("facetimehd", NULL);
++	/* The files are only for debugging: the camera works without them. */
+ 	if (IS_ERR(top))
+-		return PTR_ERR(top) == -ENODEV ? 0 : PTR_ERR(top);
++		return 0;
+ 
+ 	d = debugfs_create_dir(dev_name(&dev_priv->pdev->dev), top);
+ 	if (IS_ERR(d)) {
+ 		debugfs_remove_recursive(top);
+-		return PTR_ERR(d);
++		return 0;
+ 	}
+ 
+ 	debugfs_create_devm_seqfile(&dev_priv->pdev->dev, "channel_terminal", d, seq_channel_terminal_read);

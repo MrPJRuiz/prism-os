@@ -678,6 +678,569 @@
         </message>
     </context>
     <context>
+        <name>Curated</name>
+        <message>
+            <source>Painting and photo editing</source>
+            <translation>Schilderen en foto's bewerken</translation>
+        </message>
+        <message>
+            <source>Photoshop</source>
+            <translation>Photoshop</translation>
+        </message>
+        <message>
+            <source>Free, opens PSD files</source>
+            <translation>Gratis, opent PSD-bestanden</translation>
+        </message>
+        <message>
+            <source>Opens PSD files</source>
+            <translation>Opent PSD-bestanden</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop</source>
+            <translation>Een goede vervanger voor Photoshop</translation>
+        </message>
+        <message>
+            <source>Opens your PSD files and keeps their layers.</source>
+            <translation>Opent je PSD-bestanden en behoudt de lagen.</translation>
+        </message>
+        <message>
+            <source>Plays almost any video or audio</source>
+            <translation>Speelt bijna alle video en audio af</translation>
+        </message>
+        <message>
+            <source>Windows Media Player</source>
+            <translation>Windows Media Player</translation>
+        </message>
+        <message>
+            <source>Free, no codecs to hunt for</source>
+            <translation>Gratis, geen codecs zoeken</translation>
+        </message>
+        <message>
+            <source>Plays almost anything</source>
+            <translation>Speelt bijna alles af</translation>
+        </message>
+        <message>
+            <source>A good swap for Windows Media Player</source>
+            <translation>Een goede vervanger voor Windows Media Player</translation>
+        </message>
+        <message>
+            <source>Plays the files Media Player could, and plenty it couldn't, with nothing extra to install.</source>
+            <translation>Speelt de bestanden af die Media Player aankon, en veel die dat niet kon, zonder dat je iets extra's hoeft te installeren.</translation>
+        </message>
+        <message>
+            <source>A fast web browser that blocks ads and trackers</source>
+            <translation>Een snelle webbrowser die advertenties en trackers blokkeert</translation>
+        </message>
+        <message>
+            <source>A private web browser</source>
+            <translation>Een privéwebbrowser</translation>
+        </message>
+        <message>
+            <source>Microsoft Edge</source>
+            <translation>Microsoft Edge</translation>
+        </message>
+        <message>
+            <source>Free, blocks ads and trackers</source>
+            <translation>Gratis, blokkeert advertenties en trackers</translation>
+        </message>
+        <message>
+            <source>Blocks ads</source>
+            <translation>Blokkeert advertenties</translation>
+        </message>
+        <message>
+            <source>A good swap for Edge and Chrome</source>
+            <translation>Een goede vervanger voor Edge en Chrome</translation>
+        </message>
+        <message>
+            <source>Built on the same engine as Chrome, so your sites and extensions work, without the tracking.</source>
+            <translation>Gebouwd op dezelfde engine als Chrome, dus je sites en extensies werken, zonder de tracking.</translation>
+        </message>
+        <message>
+            <source>Brave is a fast web browser built on the same engine as Chrome, so websites and Chrome extensions work as you expect. It blocks ads and trackers out of the box and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Brave is een snelle webbrowser die is gebouwd op dezelfde engine als Chrome, dus websites en Chrome-extensies werken zoals je verwacht. Brave blokkeert standaard advertenties en trackers en kan je bladwijzers en wachtwoorden importeren uit Edge of Chrome.</translation>
+        </message>
+        <message>
+            <source>A private browser that makes you look like every other user</source>
+            <translation>Een privébrowser waarmee je eruitziet als elke andere gebruiker</translation>
+        </message>
+        <message>
+            <source>Private browsing, nothing kept</source>
+            <translation>Privé browsen, niets wordt bewaard</translation>
+        </message>
+        <message>
+            <source>InPrivate browsing</source>
+            <translation>InPrivate-navigatie</translation>
+        </message>
+        <message>
+            <source>Free, forgets everything when closed</source>
+            <translation>Gratis, vergeet alles bij het sluiten</translation>
+        </message>
+        <message>
+            <source>Forgets everything</source>
+            <translation>Vergeet alles</translation>
+        </message>
+        <message>
+            <source>A good swap for InPrivate windows</source>
+            <translation>Een goede vervanger voor InPrivate-vensters</translation>
+        </message>
+        <message>
+            <source>Every window is private, and sites see the same browser as everyone else's.</source>
+            <translation>Elk venster is privé en sites zien dezelfde browser als bij iedereen.</translation>
+        </message>
+        <message>
+            <source>Mullvad Browser is made with the Tor Project to stop websites telling you apart from other people. It keeps no history, blocks trackers and clears everything when you close it.</source>
+            <translation>Mullvad Browser is samen met het Tor Project gemaakt, zodat websites je niet van anderen kunnen onderscheiden. De browser bewaart geen geschiedenis, blokkeert trackers en wist alles wanneer je afsluit.</translation>
+        </message>
+        <message>
+            <source>Mozilla's web browser</source>
+            <translation>De webbrowser van Mozilla</translation>
+        </message>
+        <message>
+            <source>Firefox is the web browser made by Mozilla, a non-profit. It runs on its own engine rather than Chrome's, and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Firefox is de webbrowser van Mozilla, een non-profitorganisatie. Firefox gebruikt een eigen engine in plaats van die van Chrome en kan je bladwijzers en wachtwoorden importeren uit Edge of Chrome.</translation>
+        </message>
+        <message>
+            <source>Email, calendar and contacts</source>
+            <translation>E-mail, agenda en contactpersonen</translation>
+        </message>
+        <message>
+            <source>Outlook</source>
+            <translation>Outlook</translation>
+        </message>
+        <message>
+            <source>Free, works with Outlook.com and Gmail</source>
+            <translation>Gratis, werkt met Outlook.com en Gmail</translation>
+        </message>
+        <message>
+            <source>Works with Outlook.com</source>
+            <translation>Werkt met Outlook.com</translation>
+        </message>
+        <message>
+            <source>A good swap for Outlook</source>
+            <translation>Een goede vervanger voor Outlook</translation>
+        </message>
+        <message>
+            <source>Signs in to Outlook.com, Microsoft 365 and Gmail accounts, with your calendar alongside.</source>
+            <translation>Meldt zich aan bij Outlook.com-, Microsoft 365- en Gmail-accounts, met je agenda ernaast.</translation>
+        </message>
+        <message>
+            <source>Fortnite and your Epic library</source>
+            <translation>Fortnite en je Epic-bibliotheek</translation>
+        </message>
+        <message>
+            <source>Free, from Epic</source>
+            <translation>Gratis, van Epic</translation>
+        </message>
+        <message>
+            <source>Prism OS recommends getting the Epic Games Launcher straight from Epic. The Flathub version isn't made by Epic and runs in a sandbox, which can stop games finding their install folder and stops games with anti-cheat, such as Fortnite, from starting. Download it from Epic's site and open it.</source>
+            <translation>Prism OS raadt aan de Epic Games Launcher rechtstreeks bij Epic te downloaden. De Flathub-versie is niet door Epic gemaakt en draait in een sandbox. Daardoor kunnen games hun installatiemap soms niet vinden en starten games met anti-cheat, zoals Fortnite, niet. Download het programma van de site van Epic en open het.</translation>
+        </message>
+        <message>
+            <source>Get the Epic Games Launcher from Epic</source>
+            <translation>Download de Epic Games Launcher bij Epic</translation>
+        </message>
+        <message>
+            <source>For your Windows games</source>
+            <translation>Voor je Windows-games</translation>
+        </message>
+        <message>
+            <source>Steam for Windows</source>
+            <translation>Steam voor Windows</translation>
+        </message>
+        <message>
+            <source>Free, plays most Windows games</source>
+            <translation>Gratis, speelt de meeste Windows-games</translation>
+        </message>
+        <message>
+            <source>Prism OS recommends Valve's own Steam. This Flathub version runs games in a sandbox, which can stop controllers, overlays and games with anti-cheat from working. Uninstall it, and Get installs Valve's.</source>
+            <translation>Prism OS raadt de eigen Steam van Valve aan. Deze Flathub-versie voert games uit in een sandbox, waardoor controllers, overlays en games met anti-cheat mogelijk niet werken. Verwijder deze versie, dan installeert Ophalen die van Valve.</translation>
+        </message>
+        <message>
+            <source>Plays Windows games</source>
+            <translation>Speelt Windows-games</translation>
+        </message>
+        <message>
+            <source>Your Steam library comes with you</source>
+            <translation>Je Steam-bibliotheek gaat mee</translation>
+        </message>
+        <message>
+            <source>Sign in and most of your Windows games install and play as they did before.</source>
+            <translation>Meld je aan en je kunt de meeste van je Windows-games installeren en spelen zoals voorheen.</translation>
+        </message>
+        <message>
+            <source>Steam on Prism OS runs most Windows games through Proton, which is built in. Sign in and your library is there, with saves synced through Steam Cloud.</source>
+            <translation>Steam op Prism OS voert de meeste Windows-games uit via Proton, dat is ingebouwd. Meld je aan en je bibliotheek staat klaar, met opgeslagen games gesynchroniseerd via Steam Cloud.</translation>
+        </message>
+        <message>
+            <source>Photo retouching and editing</source>
+            <translation>Foto's retoucheren en bewerken</translation>
+        </message>
+        <message>
+            <source>Photoshop Elements</source>
+            <translation>Photoshop Elements</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop Elements</source>
+            <translation>Een goede vervanger voor Photoshop Elements</translation>
+        </message>
+        <message>
+            <source>Retouch, crop and fix photos with layers, masks and filters.</source>
+            <translation>Retoucheer, snijd bij en herstel foto's met lagen, maskers en filters.</translation>
+        </message>
+        <message>
+            <source>Vector drawing and logos</source>
+            <translation>Vectortekeningen en logo's</translation>
+        </message>
+        <message>
+            <source>Illustrator</source>
+            <translation>Illustrator</translation>
+        </message>
+        <message>
+            <source>Free, opens SVG and PDF files</source>
+            <translation>Gratis, opent SVG- en PDF-bestanden</translation>
+        </message>
+        <message>
+            <source>Opens SVG and PDF</source>
+            <translation>Opent SVG en PDF</translation>
+        </message>
+        <message>
+            <source>A good swap for Illustrator</source>
+            <translation>Een goede vervanger voor Illustrator</translation>
+        </message>
+        <message>
+            <source>Draws logos, diagrams and print work, and opens SVG, PDF and many AI files.</source>
+            <translation>Tekent logo's, diagrammen en drukwerk, en opent SVG-, PDF- en veel AI-bestanden.</translation>
+        </message>
+        <message>
+            <source>Video editing</source>
+            <translation>Video's bewerken</translation>
+        </message>
+        <message>
+            <source>Clipchamp</source>
+            <translation>Clipchamp</translation>
+        </message>
+        <message>
+            <source>Free, edits in 4K</source>
+            <translation>Gratis, bewerkt in 4K</translation>
+        </message>
+        <message>
+            <source>Edits in 4K</source>
+            <translation>Bewerkt in 4K</translation>
+        </message>
+        <message>
+            <source>A good swap for Clipchamp</source>
+            <translation>Een goede vervanger voor Clipchamp</translation>
+        </message>
+        <message>
+            <source>Cut, trim and add titles and music on a proper timeline, then export for YouTube or your phone.</source>
+            <translation>Knip, trim en voeg titels en muziek toe op een echte tijdlijn, en exporteer daarna voor YouTube of je telefoon.</translation>
+        </message>
+        <message>
+            <source>Screen recording and streaming</source>
+            <translation>Scherm opnemen en streamen</translation>
+        </message>
+        <message>
+            <source>Xbox Game Bar recording</source>
+            <translation>Opnemen met Xbox Game Bar</translation>
+        </message>
+        <message>
+            <source>Free, records and streams</source>
+            <translation>Gratis, neemt op en streamt</translation>
+        </message>
+        <message>
+            <source>Records and streams</source>
+            <translation>Neemt op en streamt</translation>
+        </message>
+        <message>
+            <source>A good swap for Game Bar recording</source>
+            <translation>Een goede vervanger voor opnemen met Game Bar</translation>
+        </message>
+        <message>
+            <source>Records your screen or a game, or streams it live to Twitch and YouTube.</source>
+            <translation>Neemt je scherm of een game op, of streamt live naar Twitch en YouTube.</translation>
+        </message>
+        <message>
+            <source>Record and edit audio</source>
+            <translation>Audio opnemen en bewerken</translation>
+        </message>
+        <message>
+            <source>Sound Recorder</source>
+            <translation>Geluidsrecorder</translation>
+        </message>
+        <message>
+            <source>Free, records and edits sound</source>
+            <translation>Gratis, neemt geluid op en bewerkt het</translation>
+        </message>
+        <message>
+            <source>Edits audio</source>
+            <translation>Bewerkt audio</translation>
+        </message>
+        <message>
+            <source>A good swap for Sound Recorder</source>
+            <translation>Een goede vervanger voor Geluidsrecorder</translation>
+        </message>
+        <message>
+            <source>Records from your microphone and lets you cut, clean up and export the result.</source>
+            <translation>Neemt op via je microfoon en laat je het resultaat knippen, opschonen en exporteren.</translation>
+        </message>
+        <message>
+            <source>Reads PDFs and fills in forms</source>
+            <translation>Leest pdf's en vult formulieren in</translation>
+        </message>
+        <message>
+            <source>Adobe Acrobat Reader</source>
+            <translation>Adobe Acrobat Reader</translation>
+        </message>
+        <message>
+            <source>Free, signs and fills in PDFs</source>
+            <translation>Gratis, ondertekent en vult pdf's in</translation>
+        </message>
+        <message>
+            <source>Fills in PDF forms</source>
+            <translation>Vult pdf-formulieren in</translation>
+        </message>
+        <message>
+            <source>A good swap for Acrobat Reader</source>
+            <translation>Een goede vervanger voor Acrobat Reader</translation>
+        </message>
+        <message>
+            <source>Reads, annotates and fills in PDF forms, and can add your signature.</source>
+            <translation>Leest pdf-formulieren, vult ze in, voegt notities toe en kan je handtekening toevoegen.</translation>
+        </message>
+        <message>
+            <source>Plain text notes and files</source>
+            <translation>Notities en bestanden in platte tekst</translation>
+        </message>
+        <message>
+            <source>Notepad</source>
+            <translation>Kladblok</translation>
+        </message>
+        <message>
+            <source>Free, opens any text file</source>
+            <translation>Gratis, opent elk tekstbestand</translation>
+        </message>
+        <message>
+            <source>Plain text</source>
+            <translation>Platte tekst</translation>
+        </message>
+        <message>
+            <source>A good swap for Notepad</source>
+            <translation>Een goede vervanger voor Kladblok</translation>
+        </message>
+        <message>
+            <source>Opens any text file instantly, with tabs and colour for code.</source>
+            <translation>Opent elk tekstbestand direct, met tabbladen en kleur voor code.</translation>
+        </message>
+        <message>
+            <source>Simple drawing</source>
+            <translation>Eenvoudig tekenen</translation>
+        </message>
+        <message>
+            <source>Paint</source>
+            <translation>Paint</translation>
+        </message>
+        <message>
+            <source>Free, quick and simple</source>
+            <translation>Gratis, snel en eenvoudig</translation>
+        </message>
+        <message>
+            <source>Quick sketches</source>
+            <translation>Snelle schetsen</translation>
+        </message>
+        <message>
+            <source>A good swap for Paint</source>
+            <translation>Een goede vervanger voor Paint</translation>
+        </message>
+        <message>
+            <source>Quick drawings, crops and annotations without learning anything new.</source>
+            <translation>Snel tekenen, bijsnijden en notities toevoegen zonder iets nieuws te leren.</translation>
+        </message>
+        <message>
+            <source>Zip, 7z and RAR files</source>
+            <translation>Zip-, 7z- en RAR-bestanden</translation>
+        </message>
+        <message>
+            <source>WinRAR and 7-Zip</source>
+            <translation>WinRAR en 7-Zip</translation>
+        </message>
+        <message>
+            <source>Free, opens RAR and 7z</source>
+            <translation>Gratis, opent RAR en 7z</translation>
+        </message>
+        <message>
+            <source>Opens RAR and 7z</source>
+            <translation>Opent RAR en 7z</translation>
+        </message>
+        <message>
+            <source>A good swap for WinRAR and 7-Zip</source>
+            <translation>Een goede vervanger voor WinRAR en 7-Zip</translation>
+        </message>
+        <message>
+            <source>Opens and makes zip, 7z and RAR archives straight from Files.</source>
+            <translation>Opent en maakt zip-, 7z- en RAR-archieven rechtstreeks vanuit Bestanden.</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen clips</source>
+            <translation>Schermopnamen en schermfragmenten</translation>
+        </message>
+        <message>
+            <source>Snipping Tool</source>
+            <translation>Knipprogramma</translation>
+        </message>
+        <message>
+            <source>Free, grabs any part of the screen</source>
+            <translation>Gratis, legt elk deel van het scherm vast</translation>
+        </message>
+        <message>
+            <source>Press Print Screen</source>
+            <translation>Druk op Print Screen</translation>
+        </message>
+        <message>
+            <source>A good swap for Snipping Tool</source>
+            <translation>Een goede vervanger voor Knipprogramma</translation>
+        </message>
+        <message>
+            <source>Press Print Screen to grab the screen, a window or an area, then mark it up.</source>
+            <translation>Druk op Print Screen om het scherm, een venster of een gebied vast te leggen en maak er daarna aantekeningen op.</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>Schrijven</translation>
+        </message>
+        <message>
+            <source>Opens your Word files.</source>
+            <translation>Opent je Word-bestanden.</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Tables</translation>
+        </message>
+        <message>
+            <source>Opens your Excel files.</source>
+            <translation>Opent je Excel-bestanden.</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Slides</translation>
+        </message>
+        <message>
+            <source>Opens your PowerPoint files.</source>
+            <translation>Opent je PowerPoint-bestanden.</translation>
+        </message>
+        <message>
+            <source>Mail</source>
+            <translation>E-mail</translation>
+        </message>
+        <message>
+            <source>Mail, calendar and people.</source>
+            <translation>E-mail, agenda en personen.</translation>
+        </message>
+        <message>
+            <source>PDF</source>
+            <translation>PDF</translation>
+        </message>
+        <message>
+            <source>Read, fill in and sign.</source>
+            <translation>Lezen, invullen en ondertekenen.</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>Vastleggen</translation>
+        </message>
+        <message>
+            <source>Screenshots and recording.</source>
+            <translation>Schermafbeeldingen en opnamen.</translation>
+        </message>
+        <message>
+            <source>Notes</source>
+            <translation>Notities</translation>
+        </message>
+        <message>
+            <source>Notes that stay on this PC.</source>
+            <translation>Notities die op deze pc blijven.</translation>
+        </message>
+        <message>
+            <source>Remote</source>
+            <translation>Externe toegang</translation>
+        </message>
+        <message>
+            <source>Remote Desktop and SSH.</source>
+            <translation>Extern bureaublad en SSH.</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>Muziek</translation>
+        </message>
+        <message>
+            <source>Plays your own music files.</source>
+            <translation>Speelt je eigen muziekbestanden af.</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>Video's</translation>
+        </message>
+        <message>
+            <source>Plays your own videos.</source>
+            <translation>Speelt je eigen video's af.</translation>
+        </message>
+        <message>
+            <source>Voice</source>
+            <translation>Stem</translation>
+        </message>
+        <message>
+            <source>Record, with a transcript.</source>
+            <translation>Opnemen, met een transcriptie.</translation>
+        </message>
+        <message>
+            <source>Backup</source>
+            <translation>Back-up</translation>
+        </message>
+        <message>
+            <source>Encrypted backups to a drive.</source>
+            <translation>Versleutelde back-ups naar een station.</translation>
+        </message>
+        <message>
+            <source>Archive</source>
+            <translation>Archief</translation>
+        </message>
+        <message>
+            <source>Open and make zip files.</source>
+            <translation>Zip-bestanden openen en maken.</translation>
+        </message>
+        <message>
+            <source>Calculator</source>
+            <translation>Rekenmachine</translation>
+        </message>
+        <message>
+            <source>Standard and scientific.</source>
+            <translation>Standaard en wetenschappelijk.</translation>
+        </message>
+        <message>
+            <source>Terminal</source>
+            <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>The command line.</source>
+            <translation>De opdrachtregel.</translation>
+        </message>
+        <message>
+            <source>Ganger</source>
+            <translation>Ganger</translation>
+        </message>
+        <message>
+            <source>AI coding agents on this PC. Beta.</source>
+            <translation>AI-codeeragents op deze pc. Bèta.</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Cooler</translation>
+        </message>
+        <message>
+            <source>The screen, pump and fans of an NZXT Kraken.</source>
+            <translation>Het scherm, de pomp en de ventilatoren van een NZXT Kraken.</translation>
+        </message>
+    </context>
+    <context>
         <name>DiscoverPage</name>
         <message>
             <source>Discover</source>

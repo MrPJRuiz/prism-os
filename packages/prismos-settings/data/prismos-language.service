@@ -1,0 +1,10 @@
+[Unit]
+Description=Put the computer in the language of the account that uses it
+Documentation=file:///usr/libexec/prismos/system-language
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/prismos/system-language follow
+ExecStartPost=-/usr/bin/systemctl start --no-block prismos-language-packs.service
+Nice=10
+TimeoutStartSec=6min

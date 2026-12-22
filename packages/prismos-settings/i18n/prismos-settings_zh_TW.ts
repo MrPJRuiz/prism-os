@@ -595,6 +595,18 @@
             <source>Shaking the mouse makes the pointer bigger for a moment</source>
             <translation>搖動滑鼠時，指標會暫時變大</translation>
         </message>
+        <message>
+            <source>Installed pointers</source>
+            <translation>已安裝的指標</translation>
+        </message>
+        <message>
+            <source>Other pointer sets on this PC</source>
+            <translation>這部電腦上的其他指標配置</translation>
+        </message>
+        <message>
+            <source>Choose a pointer set</source>
+            <translation>選擇指標配置</translation>
+        </message>
     </context>
     <context>
         <name>AccountsPage</name>
@@ -3115,6 +3127,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>圖片 (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>淺色模式</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>深色模式</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>在深色模式使用不同的桌布</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>桌布自動變更期間暫不套用</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>佈景主題在淺色與深色之間切換時，桌布也會跟著變更</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>開</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>關</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -3464,57 +3504,6 @@
         <message>
             <source>That is not a date and time Prism OS can set.</source>
             <translation>Prism OS 無法設定該日期和時間。</translation>
-        </message>
-    </context>
-    <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>使用此色彩</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>選擇色彩</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>取消</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>深淺</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>色調</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>十六進位碼</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>紅色</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>綠色</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>藍色</translation>
         </message>
     </context>
     <context>
@@ -4520,6 +4509,22 @@
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
             <translation>使用「Bluetooth 與裝置 &gt; Thunderbolt」中的 Thunderbolt 和 USB4 開關。</translation>
         </message>
+        <message>
+            <source>Not used on this Mac</source>
+            <translation>此 Mac 上未使用</translation>
+        </message>
+        <message>
+            <source>This Mac's screens are all connected to its other graphics card, so the Intel graphics has nothing to do and Linux leaves it off.</source>
+            <translation>這台 Mac 的所有螢幕都連接在它的另一張顯示卡上，因此 Intel 顯示晶片無事可做，Linux 讓它保持關閉。</translation>
+        </message>
+        <message>
+            <source>Off in safe graphics</source>
+            <translation>安全圖形模式下已關閉</translation>
+        </message>
+        <message>
+            <source>Prism OS was started with safe graphics, which leaves graphics drivers off and draws the screen with a basic stand-in. Restart and start Prism OS normally to use this card's driver.</source>
+            <translation>Prism OS 是以安全圖形模式啟動的，這種模式不啟用圖形驅動程式，而是用一個基本的替代方式顯示螢幕。重新啟動並正常啟動 Prism OS，即可使用這張顯示卡的驅動程式。</translation>
+        </message>
     </context>
     <context>
         <name>DevicesPage</name>
@@ -4907,6 +4912,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>金鑰未獲核准。</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>無法要求韌體信任這組金鑰。請重新啟動後再試一次。</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>上次重新啟動時沒有出現藍色畫面，因此驅動程式仍是關閉的。請再重新啟動一次，並從一開始就留意畫面。</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>上次重新啟動時，藍色畫面逾時、被關閉或沒有收到正確的代碼，因此驅動程式仍是關閉的。下次重新啟動時它會再次出現。</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>下次重新啟動時還有一個步驟</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Prism OS starts.</source>
+            <translation>安全開機已開啟，因此這部電腦必須信任為驅動程式簽署的金鑰。您只需在 Prism OS 啟動前的藍色畫面上核准一次。</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>在藍色畫面上要做什麼</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>藍色畫面出現時，請%1。它會等待 10 秒，然後自動繼續。</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>按任意鍵</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>依序選擇 %1、%2、%3。</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>輸入您的代碼 %1，然後按 Enter。輸入時不會顯示任何內容。</translation>
+        </message>
+        <message>
+            <source>Choose %1. Prism OS then starts as usual.</source>
+            <translation>選擇 %1。之後 Prism OS 會照常啟動。</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>請使用方向鍵和 Enter。那裡無法使用滑鼠。請先為此頁面拍張照片。</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>當 %1 處於選取狀態時請勿按 Enter，否則會略過此步驟。輸入代碼時不要加空格，使用小寫字母，並關閉 Caps Lock。</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>如果一直失敗，您可以不使用此驅動程式，或在電腦的韌體設定中關閉安全開機。這樣驅動程式不需要金鑰就能運作，但電腦將不再檢查用來開機的軟體。</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5017,18 +5085,6 @@
         <message>
             <source>Try again</source>
             <translation>再試一次</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>下次重新啟動時還有一個步驟</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>安全開機已開啟，因此您的 Mac 需要信任簽署相機驅動程式的金鑰。重新啟動時，Prism OS 之前會出現藍色畫面。按任意鍵繼續，然後依序選擇 Enroll MOK、Continue 和 Yes，輸入這組代碼並按 Enter，再選擇 Reboot。</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>輸入時畫面上不會顯示任何內容。如果藍色畫面一閃而過，在金鑰註冊完成之前，相機會保持關閉。請移除驅動程式，再從這裡重新取得，以取得新的代碼。</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -5317,6 +5373,14 @@
         <message>
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>再滑動幾次，每次稍微偏左或偏右，這樣無論怎麼滑動都能使用。</translation>
+        </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>這個讀取器需要新的配對金鑰</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>設定手指時，會將新的配對金鑰寫入指紋讀取器。如果您在這部電腦上也使用 Windows Hello，它可能會要求您輸入一次 PIN。</translation>
         </message>
     </context>
     <context>
@@ -5635,10 +5699,6 @@
             <translation>連線到公用網路時關閉</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>在您為此網路選擇「家用」之前保持關閉</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>您的路由器</translation>
         </message>
@@ -5775,28 +5835,12 @@
             <translation>未連線</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>加入每個網路時，請為它選擇「家用」或「公用」。</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>這是公用網路。在您離開之前，下方的一切都會關閉。</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>這是您信任的網路嗎？選擇「家用」可讓您在下方開啟的項目進入，選擇「公用」則全部擋在外面。</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>您信任的網路。在公用網路上，下方的一切都會關閉，直到您離開為止。</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>私人</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>公用</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5877,6 +5921,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>查看被封鎖的項目</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>在您為此網路選擇「家用」或「工作」之前保持關閉</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>加入每個網路時，請選擇「家用」、「工作」或「公用」。</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>還沒有人選擇，因此它被視為公用網路。</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>還沒有人選擇。在您選擇之前，只有網路探索可用。</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>工作網路。下面的開關僅適用於工作網路，家用網路有自己的開關。</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>已連結的裝置</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>允許已連結的手機和電腦在工作網路上連到這部電腦。</translation>
         </message>
     </context>
     <context>
@@ -7198,10 +7270,6 @@
             <translation>回到開放原始碼驅動程式</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>下次重新啟動時還有一個步驟</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>重新啟動以完成</translation>
         </message>
@@ -7314,20 +7382,16 @@
             <translation>直接來自 NVIDIA 的驅動程式。請在下方選擇版本，只列出支援這張卡的版本。同一版本內的更新會隨 Prism OS 的更新一起提供。</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Prism OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Prism OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
-            <translation type="unfinished" />
+            <translation>無法在這台電腦上安裝 NVIDIA 官方版本，因此這裡改為提供這個版本。在遊戲和 3D 方面比開放原始碼驅動程式更快。這是 Debian 提供的 550 版。它比 NVIDIA 官方版本問題更多，尤其是 VSync 方面：關閉 VSync 時，遊戲可能出現閃爍和畫面撕裂，透過 Xwayland 執行的遊戲（如 Minecraft Java Edition）在全螢幕時可能當機。在遊戲設定中開啟 VSync 可避免大部分問題。</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
-            <translation type="unfinished" />
+            <translation>%1 您可以改為試用下方 Debian 建置的 NVIDIA 驅動程式。</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>為了讓畫面繼續運作，Prism OS 已使用開放原始碼驅動程式啟動。請在上方選擇其他版本，或回到開放原始碼驅動程式。發生的情況記錄在 /var/log/prismos/graphics-driver.log 中。</translation>
         </message>
     </context>
     <context>
@@ -9260,6 +9324,22 @@
         <message>
             <source>Technical detail</source>
             <translation>技術詳細資料</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>已連結的裝置</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 已設為「工作」</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>%1 已為工作網路開啟</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>%1 已為工作網路關閉</translation>
         </message>
     </context>
     <context>
@@ -11671,6 +11751,14 @@
             <source>For example 192.168.1.1</source>
             <translation>例如 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>每次連線時使用新的私人位址</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>適用於所有 Wi-Fi 網路。開啟後，部分家用路由器會出現位址不夠用的情況。</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11777,6 +11865,10 @@
         <message>
             <source>VPN, proxy, IP addresses and saved networks</source>
             <translation>VPN、Proxy、IP 位址和已儲存的網路</translation>
+        </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>已連線，無法連上網際網路</translation>
         </message>
     </context>
     <context>
@@ -11912,6 +12004,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>想使用時，請用它的開關開啟。</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>私人位址設定未變更</translation>
         </message>
     </context>
     <context>
@@ -15119,6 +15215,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>等待中的文件將被取消。您可以隨時重新新增這部印表機。</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>儲存到 %1</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>PDF 的儲存位置</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>開啟資料夾</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>資料夾尚不存在</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>第一次使用這台印表機列印時會建立此資料夾。</translation>
         </message>
     </context>
     <context>
@@ -18372,6 +18488,241 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>已安裝驅動程式</translation>
+        </message>
+        <message>
+            <source>Prism OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>Prism OS 已為這部電腦中的硬體安裝驅動程式。重新啟動即可開始使用。</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>重新啟動以取得音效</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Prism OS switched it to another one, which works after a restart.</source>
+            <translation>這部電腦的音效晶片未能以平常的驅動程式啟動。Prism OS 已將其切換到另一個驅動程式，重新啟動後即可運作。</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>重新啟動以修正圖形問題</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Prism OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>您的顯示卡未能正常啟動，因此畫面由處理器繪製，影片和網站會變慢。Prism OS 已變更一項與這部電腦不相容的設定。重新啟動即可使用顯示卡。</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>您的顯示卡無法運作</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Prism OS 無法啟動這部電腦的顯示卡，因此畫面由處理器繪製。影片、遊戲和部分網站的速度會比正常情況慢。</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>取得 NVIDIA 的驅動程式</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>您的 NVIDIA 顯示卡正在使用基本驅動程式。NVIDIA 的驅動程式速度更快，並支援更多應用程式和遊戲。</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>切換到 NVIDIA 自己的驅動程式</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>這部電腦上由 Debian 提供的 NVIDIA 驅動程式仍可正常運作，但 NVIDIA 自己的版本較新，在遊戲中的問題也較少，尤其是使用 VSync 時。您可以在方便時到 「設定」 中切換。</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>Wi-Fi 需要驅動程式</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>這部電腦的 Broadcom Wi-Fi 需要 Broadcom 的驅動程式。請使用網路線或手機網路共用連線，然後在 「設定」 中進行設定。</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Xbox Wireless Adapter 需要驅動程式</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>安裝驅動程式後，控制器才能連線到您的 Xbox Wireless Adapter。請在 「設定」 中進行設定。</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>您的相機需要驅動程式</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>這部 Mac 的 FaceTime HD 相機需要驅動程式以及 Apple 為其提供的軟體。請在 「設定」 中進行設定。</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>設定</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>資源回收筒</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>舊的還原點</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>更新檔案</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>應用程式快取</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>已移除應用程式的殘留項目</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>Windows 模式內的未使用空間</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>「下載」中的大型檔案</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>已自動釋放空間</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Prism OS cleared %1: %2.</source>
+            <translation>磁碟空間即將用盡，因此 Prism OS 清除了 %1：%2。</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>開啟設定</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>已移除 NVIDIA 的驅動程式</translation>
+        </message>
+        <message>
+            <source>Prism OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/prismos/graphics-driver.</source>
+            <translation>為了讓螢幕繼續正常運作，Prism OS 已換回開放原始碼驅動程式並重新啟動。您可以在 「設定 &gt; 圖形驅動程式」 中再次嘗試 NVIDIA 的驅動程式，或選擇其他版本。電腦當時的執行狀況儲存在 /var/log/prismos/graphics-driver 中。</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>NVIDIA 的驅動程式未能啟動</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>為了讓螢幕繼續正常運作，Prism OS 已使用開放原始碼驅動程式啟動。您可以在 「設定 &gt; 圖形驅動程式」 中重新安裝 NVIDIA 的驅動程式。詳細情況記錄在 /var/log/prismos/graphics-driver.log 中。</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>再重新啟動一次以使用 32 位元應用程式</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Prism OS has updated it now. Restart once more and they will work.</source>
+            <translation>Steam 和 32 位元應用程式先前已開啟，但啟動功能表一直沒有更新，因此它們仍處於關閉狀態。Prism OS 現在已更新啟動功能表。再重新啟動一次即可使用。</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>無法開啟 32 位元應用程式</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Prism OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/prismos/32bit.log.</source>
+            <translation>Steam 和 32 位元應用程式已開啟，但 Prism OS 無法更新啟動功能表，因此它們仍處於關閉狀態，重新啟動也不會改變。錯誤原因記錄在 /var/log/prismos/32bit.log 中。</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>「節省記憶體」已開啟</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Prism OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>這部電腦的記憶體為 4 GB 或更少，因此 Prism OS 會壓縮一段時間未使用的記憶體。您可以在 「設定 &gt; 電源」 中將其關閉。</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>「節省記憶體」已關閉</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>這部電腦有足夠的記憶體，應用程式能以最快速度開啟。您可以隨時在 「設定 &gt; 電源」 中開啟「節省記憶體」。</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>開啟</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>維持現狀</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>要使用較少的記憶體嗎？</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Prism OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>「節省記憶體」會壓縮一段時間未使用的記憶體，讓 Prism OS 使用較少的記憶體。電腦閒置後，應用程式開啟的速度可能會稍慢。您可以隨時在 「設定 &gt; 電源」 中變更此選項。</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>NVIDIA 的驅動程式</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>Wi-Fi 驅動程式</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Xbox Wireless Adapter 的驅動程式</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>相機的驅動程式</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>請重新啟動，並在藍色畫面出現後立即按向下鍵 (它只等待 10 秒)。選擇 Enroll MOK，不要選擇 Continue boot，然後依序選擇 Continue、Yes。以小寫字母輸入代碼 %1 並按 Enter (輸入時不會顯示任何內容)，然後選擇 Reboot。「設定」中有該畫面的圖片。</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>安全開機開啟時，%1無法啟動</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>這部電腦的韌體未接受信任驅動程式金鑰的要求，因此不會出現用來核准金鑰的藍色畫面。您可以在「設定」中查看可採取的動作。</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>藍色畫面沒有出現</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1目前是關閉的，因為其金鑰仍未獲核准，而這部電腦啟動時沒有詢問您。</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>驅動程式的金鑰未獲核准</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1目前是關閉的，因為藍色畫面逾時、被關閉或沒有收到正確的代碼。下次重新啟動時藍色畫面會再次出現。</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1還需要一個步驟</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>安全開機已開啟，因此這部電腦必須信任為驅動程式簽署的金鑰。</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchingFilesPage</name>
         <message>
             <source>The index was not rebuilt.</source>
@@ -20138,6 +20489,18 @@
         <message>
             <source>Off. Games run at the processor's usual speed.</source>
             <translation>已關閉。遊戲以處理器的一般速度執行。</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows 模式</translation>
+        </message>
+        <message>
+            <source>Shut down Windows mode when a game starts</source>
+            <translation>遊戲啟動時關閉 Windows 模式</translation>
+        </message>
+        <message>
+            <source>Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.</source>
+            <translation>僅在沒有開啟任何 Windows 應用程式時關閉，讓遊戲取得 Windows 佔用的記憶體。如果有 Windows 應用程式開啟，Windows 模式會繼續執行。</translation>
         </message>
     </context>
     <context>
@@ -22565,7 +22928,7 @@
         </message>
         <message>
             <source>Some updates were kept back</source>
-            <translation type="unfinished" />
+            <translation>部分更新已暫緩</translation>
         </message>
     </context>
     <context>
@@ -22728,11 +23091,11 @@
         </message>
         <message>
             <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>安裝這些更新會移除這台電腦上已安裝的軟體。更新絕不會拿走您安裝的內容，因此會等到不需移除就能安裝時再安裝。</translation>
         </message>
         <message>
             <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>安裝這些更新會移除 %1。更新絕不會拿走您安裝的應用程式，因此會等到不需移除就能安裝時再安裝。</translation>
         </message>
     </context>
     <context>
@@ -22913,18 +23276,6 @@
         <message>
             <source>Get driver</source>
             <translation>取得驅動程式</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>下次重新啟動時還有一個步驟</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>安全開機已開啟，因此您的電腦需要信任簽署 Wi-Fi 驅動程式的金鑰。重新啟動時，Prism OS 之前會出現藍色畫面。按任意鍵繼續，然後依序選擇 Enroll MOK、Continue 和 Yes，輸入這組代碼並按 Enter，再選擇 Reboot。</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>輸入時畫面上不會顯示任何內容。如果藍色畫面一閃而過，在金鑰註冊完成之前，Wi-Fi 會保持關閉。請從這裡再次取得驅動程式，以取得新的代碼。</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -24280,6 +24631,22 @@
             <source>%1, activated</source>
             <translation>%1，已啟用</translation>
         </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>Windows 應用程式邊框</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Prism OS</source>
+            <translation>為每個 Windows 應用程式加上彩色邊框，方便與 Prism OS 中的相同應用程式區分</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>這需要圖形加速，但這部電腦並未使用</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>邊框色彩</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>
@@ -24383,18 +24750,6 @@
         <message>
             <source>Get driver</source>
             <translation>取得驅動程式</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>下次重新啟動時還有一個步驟</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>安全開機已開啟，因此您的電腦需要信任簽署轉接器驅動程式的金鑰。重新啟動時，Prism OS 之前會出現藍色畫面。按任意鍵繼續，然後依序選擇 Enroll MOK、Continue 和 Yes，輸入這組代碼並按 Enter，再選擇 Reboot。</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>輸入時畫面上不會顯示任何內容。如果藍色畫面一閃而過，在金鑰註冊完成之前，轉接器會保持關閉。請移除驅動程式，再從這裡重新取得，以取得新的代碼。</translation>
         </message>
         <message>
             <source>Restart to finish</source>

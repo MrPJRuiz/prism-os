@@ -2451,6 +2451,10 @@
             <source>This week's camera and microphone use in History</source>
             <translation>在“历史记录”中查看本周的相机和麦克风使用情况</translation>
         </message>
+        <message>
+            <source>In use now</source>
+            <translation>正在使用</translation>
+        </message>
     </context>
     <context>
         <name>PasswordPill</name>
@@ -2543,6 +2547,77 @@
         <message>
             <source>Now</source>
             <translation>现在</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Turn back on</source>
+            <translation>重新打开</translation>
+        </message>
+        <message>
+            <source>The network is off</source>
+            <translation>网络已关闭</translation>
+        </message>
+        <message>
+            <source>The panic key cut it. Turn it back on when you are ready.</source>
+            <translation>紧急按键已切断网络。准备好后再重新打开。</translation>
+        </message>
+        <message>
+            <source>A USB device</source>
+            <translation>USB 设备</translation>
+        </message>
+        <message>
+            <source>%1 says it's a keyboard. Allow it only if you plugged in a keyboard.</source>
+            <translation>%1 自称是键盘。仅当你插入了键盘时才允许。</translation>
+        </message>
+        <message>
+            <source>%1 says it's a network adapter. Allow it only if you recognise it.</source>
+            <translation>%1 自称是网络适配器。仅当你认得它时才允许。</translation>
+        </message>
+        <message>
+            <source>%1 was plugged in. Allow it only if you recognise it.</source>
+            <translation>%1 已插入。仅当你认得它时才允许。</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>查看</translation>
+        </message>
+        <message>
+            <source>Allow once</source>
+            <translation>允许一次</translation>
+        </message>
+        <message>
+            <source>Keep blocked</source>
+            <translation>继续阻止</translation>
+        </message>
+        <message>
+            <source>Prism OS blocked a USB device</source>
+            <translation>Prism OS 阻止了一个 USB 设备</translation>
+        </message>
+        <message>
+            <source>You can also allow it from the shield on the taskbar.</source>
+            <translation>你也可以通过任务栏上的盾牌图标允许它。</translation>
+        </message>
+        <message>
+            <source>A security update has been ready for over a day. Installing it keeps your computer protected.</source>
+            <translation>有一个安全更新已就绪超过一天。安装此更新可让你的电脑持续受到保护。</translation>
+        </message>
+        <message>
+            <source>%1 security updates have been ready for over a day. Installing them keeps your computer protected.</source>
+            <translation>%1 个安全更新已就绪超过一天。安装这些更新可让你的电脑持续受到保护。</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>稍后</translation>
+        </message>
+        <message>
+            <source>Install now</source>
+            <translation>立即安装</translation>
+        </message>
+        <message>
+            <source>Security updates are waiting</source>
+            <translation>有安全更新正在等待</translation>
         </message>
     </context>
     <context>
@@ -3592,6 +3667,10 @@
         <message>
             <source>Instant hotspot, no password needed</source>
             <translation>即时热点，无需密码</translation>
+        </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>已连接，无互联网</translation>
         </message>
     </context>
     <context>

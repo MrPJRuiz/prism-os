@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>Tässä asemassa ei ole levyä. Aseta levy, niin se avautuu tähän.</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation>Ääni-CD</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1050,10 +1054,6 @@
             <translation>Prism OS ei löydä kohdetta ”%1”. Tarkista oikeinkirjoitus ja yritä uudelleen.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Prism OS ei tunne tätä sijaintia. Kirjoita kansio tai tiedosto, esimerkiksi ~/Documents, tai verkko-osoite.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>luoda tiedoston</translation>
         </message>
@@ -1182,6 +1182,35 @@
         <message>
             <source>extract</source>
             <translation>purkaa</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Tee uusi pikakuvake uudelleen</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Kumoa uusi pikakuvake</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Prism OS ei tunne tätä sijaintia tai ohjelmaa. Kirjoita kansio tai tiedosto, esimerkiksi ~/Documents, verkko-osoite tai sovelluksen nimi.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Pikakuvake</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Pikakuvake</translation>
+        </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Tee uusi tiedosto uudelleen</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Kumoa uusi tiedosto</translation>
         </message>
     </context>
     <context>
@@ -1890,6 +1919,22 @@
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Avaa kohde kaksoisnapsautuksella (valitse yhdellä napsautuksella)</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Luo pikakuvake</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Siirrä tähän</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopioi tähän</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Luo pikakuvakkeet tähän</translation>
+        </message>
     </context>
     <context>
         <name>FolderLook</name>
@@ -2226,6 +2271,10 @@
         <message>
             <source>No disc</source>
             <translation>Ei levyä</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation>Avaa se, jos haluat toistaa tai kopioida kappaleet</translation>
         </message>
     </context>
     <context>
@@ -2725,7 +2774,7 @@
         </message>
         <message>
             <source>Looking for PCs nearby. They need Prism OS, and this network marked Home on both.</source>
-            <translation>Etsitään lähellä olevia tietokoneita. Niissä on oltava Prism OS, ja tämän verkon on oltava merkitty Yksityiseksi molemmissa.</translation>
+            <translation>Etsitään lähellä olevia tietokoneita. Niissä on oltava Prism OS, ja tämän verkon on oltava merkitty Kodiksi molemmissa.</translation>
         </message>
         <message>
             <source>Send</source>
@@ -3354,6 +3403,41 @@
         </message>
     </context>
     <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Turvalaatikko</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>Turvalaatikkoa ei voitu avata</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>Turvalaatikko tarvitsee työpöydän Wayland-näytön, eikä sitä ole saatavilla.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>Turvalaatikon järjestelmäkutsujen suodatinta ei voitu ottaa käyttöön.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>Turvalaatikkoa ei voitu ottaa käyttöön.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't make the sealed space for it.</source>
+            <translation>Prism OS ei voinut luoda sovellukselle eristettyä tilaa.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1 sulkeutui heti</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>Se saattaa tarvita jotain, minkä Turvalaatikko estää, kuten internetin.</translation>
+        </message>
+    </context>
+    <context>
         <name>SafeBoxPlan</name>
         <message>
             <source>Only files can open in the safe box.</source>
@@ -3509,10 +3593,6 @@
             <translation>Luo pikakuvake</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Pikakuvake avaa tiedoston, kansion tai verkkosivun täältä.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Sijainti</translation>
         </message>
@@ -3535,6 +3615,30 @@
         <message>
             <source>Create</source>
             <translation>Luo</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Pikakuvake avaa tiedoston, kansion, sovelluksen tai verkkosivun täältä.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Selaa…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Tiedosto</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Kansio</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Valitse tiedosto</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Valitse kansio</translation>
         </message>
     </context>
     <context>

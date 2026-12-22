@@ -95,6 +95,46 @@
             <source>Blurs the desktop behind the text so it stays easy to read.</source>
             <translation>Mengaburkan desktop di sebalik teks supaya ia kekal mudah dibaca.</translation>
         </message>
+        <message>
+            <source>Colours</source>
+            <translation>Warna</translation>
+        </message>
+        <message>
+            <source>Change any of these in the scheme you chose. Choosing another scheme brings its own colours.</source>
+            <translation>Tukar mana-mana warna ini dalam skema yang anda pilih. Memilih skema lain membawa warnanya sendiri.</translation>
+        </message>
+        <message>
+            <source>Text colour</source>
+            <translation>Warna teks</translation>
+        </message>
+        <message>
+            <source>What you type, and most of what programs print.</source>
+            <translation>Apa yang anda taip dan kebanyakan yang dipaparkan oleh program.</translation>
+        </message>
+        <message>
+            <source>Background colour</source>
+            <translation>Warna latar belakang</translation>
+        </message>
+        <message>
+            <source>Prompt colour</source>
+            <translation>Warna gesaan</translation>
+        </message>
+        <message>
+            <source>Your name and this PC's before each command. Anything else that programs print in green changes with it.</source>
+            <translation>Nama anda dan nama PC ini sebelum setiap arahan. Teks lain yang dipaparkan oleh program dalam warna hijau turut berubah.</translation>
+        </message>
+        <message>
+            <source>Reset to defaults</source>
+            <translation>Tetapkan semula ke lalai</translation>
+        </message>
+        <message>
+            <source>Puts every setting on this page back to how it came.</source>
+            <translation>Mengembalikan semua tetapan pada halaman ini kepada keadaan asal.</translation>
+        </message>
+        <message>
+            <source>Reset</source>
+            <translation>Tetapkan semula</translation>
+        </message>
     </context>
     <context>
         <name>Chrome</name>
@@ -237,6 +277,13 @@
         <message>
             <source>Print selection</source>
             <translation>Cetak pilihan</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourRow</name>
+        <message>
+            <source>Use the scheme's colour</source>
+            <translation>Gunakan warna skema</translation>
         </message>
     </context>
     <context>

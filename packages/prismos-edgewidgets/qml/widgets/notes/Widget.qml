@@ -48,6 +48,7 @@ EdgeWidget {
         // The model lists the newest note's lines under the heading; the
         // title stands in only for a note with nothing else in it.
         UI.Label {
+            color: EdgeInk.ink
             width: parent.width
             visible: note.empty || note.lines.length === 0
             size: 13
@@ -59,7 +60,7 @@ EdgeWidget {
             visible: note.empty
             width: parent.width
             size: 12
-            color: UI.Style.inkMuted
+            color: EdgeInk.sub
             wrapMode: Text.WordWrap
             maximumLineCount: 2
             text: qsTr("Notes you write in Notes show here.")
@@ -85,10 +86,10 @@ EdgeWidget {
                     width: 9
                     height: 9
                     radius: 3
-                    color: line.done ? UI.Style.accent : "transparent"
+                    color: line.done ? EdgeInk.accent : "transparent"
                     border.width: line.done ? 0 : 1.5
                     // The model's box is a thin line in its muted ink.
-                    border.color: Qt.alpha(UI.Style.ink, 0.5)
+                    border.color: Qt.alpha(EdgeInk.ink, 0.5)
                 }
 
                 Rectangle {
@@ -99,7 +100,7 @@ EdgeWidget {
                     width: 5
                     height: 5
                     radius: 2.5
-                    color: UI.Style.inkMuted
+                    color: EdgeInk.sub
                 }
 
                 UI.Label {
@@ -108,7 +109,7 @@ EdgeWidget {
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
                     size: 13
-                    color: line.done ? UI.Style.inkMuted : UI.Style.ink
+                    color: line.done ? EdgeInk.sub : EdgeInk.ink
                     font.strikeout: line.done
                     text: line.modelData.text
                 }

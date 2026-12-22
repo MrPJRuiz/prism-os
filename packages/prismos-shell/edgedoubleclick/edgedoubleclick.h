@@ -11,9 +11,9 @@
 #include <plugin.h>
 #include <window.h>
 
-#include <QPointer>
+#include "clicks.h"
 
-#include <chrono>
+#include <QPointer>
 
 namespace PrismOS
 {
@@ -42,10 +42,7 @@ private:
     KWin::Window *edgeWindow(const QPointF &pos) const;
 
     QPointer<KWin::Window> m_window;
-    QPointF m_pressAt;
-    std::chrono::microseconds m_pressTime{0};
-    int m_presses = 0;
-    bool m_armed = false;
+    EdgeClicks m_clicks;
 };
 
 }

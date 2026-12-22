@@ -2452,6 +2452,10 @@
             <source>This week's camera and microphone use in History</source>
             <translation>Tämän viikon kameran ja mikrofonin käyttö Historiassa</translation>
         </message>
+        <message>
+            <source>In use now</source>
+            <translation>Käytössä nyt</translation>
+        </message>
     </context>
     <context>
         <name>PasswordPill</name>
@@ -2544,6 +2548,77 @@
         <message>
             <source>Now</source>
             <translation>Nyt</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Turn back on</source>
+            <translation>Ota takaisin käyttöön</translation>
+        </message>
+        <message>
+            <source>The network is off</source>
+            <translation>Verkko on pois käytöstä</translation>
+        </message>
+        <message>
+            <source>The panic key cut it. Turn it back on when you are ready.</source>
+            <translation>Paniikkinäppäin katkaisi sen. Ota se takaisin käyttöön, kun olet valmis.</translation>
+        </message>
+        <message>
+            <source>A USB device</source>
+            <translation>USB-laite</translation>
+        </message>
+        <message>
+            <source>%1 says it's a keyboard. Allow it only if you plugged in a keyboard.</source>
+            <translation>%1 ilmoittaa olevansa näppäimistö. Salli se vain, jos liitit näppäimistön.</translation>
+        </message>
+        <message>
+            <source>%1 says it's a network adapter. Allow it only if you recognise it.</source>
+            <translation>%1 ilmoittaa olevansa verkkosovitin. Salli se vain, jos tunnistat sen.</translation>
+        </message>
+        <message>
+            <source>%1 was plugged in. Allow it only if you recognise it.</source>
+            <translation>%1 liitettiin. Salli se vain, jos tunnistat sen.</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Tarkista</translation>
+        </message>
+        <message>
+            <source>Allow once</source>
+            <translation>Salli kerran</translation>
+        </message>
+        <message>
+            <source>Keep blocked</source>
+            <translation>Pidä estettynä</translation>
+        </message>
+        <message>
+            <source>Prism OS blocked a USB device</source>
+            <translation>Prism OS esti USB-laitteen</translation>
+        </message>
+        <message>
+            <source>You can also allow it from the shield on the taskbar.</source>
+            <translation>Voit sallia sen myös tehtäväpalkin kilvestä.</translation>
+        </message>
+        <message>
+            <source>A security update has been ready for over a day. Installing it keeps your computer protected.</source>
+            <translation>Suojauspäivitys on ollut valmiina yli vuorokauden. Sen asentaminen pitää tietokoneesi suojattuna.</translation>
+        </message>
+        <message>
+            <source>%1 security updates have been ready for over a day. Installing them keeps your computer protected.</source>
+            <translation>%1 suojauspäivitystä on ollut valmiina yli vuorokauden. Niiden asentaminen pitää tietokoneesi suojattuna.</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>Myöhemmin</translation>
+        </message>
+        <message>
+            <source>Install now</source>
+            <translation>Asenna nyt</translation>
+        </message>
+        <message>
+            <source>Security updates are waiting</source>
+            <translation>Tietoturvapäivityksiä odottaa</translation>
         </message>
     </context>
     <context>
@@ -3594,6 +3669,10 @@
         <message>
             <source>Instant hotspot, no password needed</source>
             <translation>Pikayhteyspiste, salasanaa ei tarvita</translation>
+        </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>Yhdistetty, ei internetyhteyttä</translation>
         </message>
     </context>
     <context>

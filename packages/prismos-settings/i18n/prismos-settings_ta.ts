@@ -595,6 +595,18 @@
             <source>Shaking the mouse makes the pointer bigger for a moment</source>
             <translation>மவுஸை அசைத்தால் சுட்டி சிறிது நேரம் பெரிதாகும்</translation>
         </message>
+        <message>
+            <source>Installed pointers</source>
+            <translation>நிறுவப்பட்ட சுட்டிகள்</translation>
+        </message>
+        <message>
+            <source>Other pointer sets on this PC</source>
+            <translation>இந்தக் கணினியில் உள்ள பிற சுட்டித் தொகுப்புகள்</translation>
+        </message>
+        <message>
+            <source>Choose a pointer set</source>
+            <translation>சுட்டித் தொகுப்பைத் தேர்வுசெய்யவும்</translation>
+        </message>
     </context>
     <context>
         <name>AccountsPage</name>
@@ -3117,6 +3129,34 @@
             <source>Pictures (*.jpg *.jpeg *.png *.webp)</source>
             <translation>படங்கள் (*.jpg *.jpeg *.png *.webp)</translation>
         </message>
+        <message>
+            <source>Light mode</source>
+            <translation>வெளிர் பயன்முறை</translation>
+        </message>
+        <message>
+            <source>Dark mode</source>
+            <translation>இருள் பயன்முறை</translation>
+        </message>
+        <message>
+            <source>Use a different wallpaper in dark mode</source>
+            <translation>இருள் பயன்முறையில் வேறு வால்பேப்பரைப் பயன்படுத்து</translation>
+        </message>
+        <message>
+            <source>Waits while your wallpaper changes automatically</source>
+            <translation>உங்கள் வால்பேப்பர் தானாக மாறும் வரை காத்திருக்கும்</translation>
+        </message>
+        <message>
+            <source>Your wallpaper changes when the theme goes from light to dark and back</source>
+            <translation>தீம் வெளிரிலிருந்து இருளுக்கும் மீண்டும் மாறும்போது உங்கள் வால்பேப்பர் மாறும்</translation>
+        </message>
+        <message>
+            <source>On</source>
+            <translation>இயக்கத்தில்</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>முடக்கத்தில்</translation>
+        </message>
     </context>
     <context>
         <name>BackupRewind</name>
@@ -3467,57 +3507,6 @@
         <message>
             <source>That is not a date and time Prism OS can set.</source>
             <translation>அது Prism OS அமைக்கக்கூடிய தேதி மற்றும் நேரம் அல்ல.</translation>
-        </message>
-    </context>
-    <context>
-        <name>ColourPickerDialog</name>
-        <message>
-            <source>Use this colour</source>
-            <translation>இந்த நிறத்தைப் பயன்படுத்து</translation>
-        </message>
-        <message>
-            <source>Choose a colour</source>
-            <translation>நிறத்தைத் தேர்வுசெய்</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>ரத்துசெய்</translation>
-        </message>
-        <message>
-            <source>Shade</source>
-            <translation>நிழல்</translation>
-        </message>
-        <message>
-            <source>Hue</source>
-            <translation>சாயல்</translation>
-        </message>
-        <message>
-            <source>Hex code</source>
-            <translation>ஹெக்ஸ் குறியீடு</translation>
-        </message>
-        <message>
-            <source>R</source>
-            <translation>R</translation>
-        </message>
-        <message>
-            <source>Red</source>
-            <translation>சிவப்பு</translation>
-        </message>
-        <message>
-            <source>G</source>
-            <translation>G</translation>
-        </message>
-        <message>
-            <source>Green</source>
-            <translation>பச்சை</translation>
-        </message>
-        <message>
-            <source>B</source>
-            <translation>B</translation>
-        </message>
-        <message>
-            <source>Blue</source>
-            <translation>நீலம்</translation>
         </message>
     </context>
     <context>
@@ -4523,6 +4512,22 @@
             <source>Use the Thunderbolt and USB4 switch in Bluetooth and devices &gt; Thunderbolt.</source>
             <translation>புளூடூத் மற்றும் சாதனங்கள் &gt; Thunderbolt இல் உள்ள Thunderbolt மற்றும் USB4 சுவிட்சைப் பயன்படுத்தவும்.</translation>
         </message>
+        <message>
+            <source>Not used on this Mac</source>
+            <translation>இந்த Mac-இல் பயன்படுத்தப்படவில்லை</translation>
+        </message>
+        <message>
+            <source>This Mac's screens are all connected to its other graphics card, so the Intel graphics has nothing to do and Linux leaves it off.</source>
+            <translation>இந்த Mac-இன் எல்லாத் திரைகளும் அதன் மற்றொரு கிராஃபிக்ஸ் கார்டுடன் இணைக்கப்பட்டுள்ளன, அதனால் Intel கிராஃபிக்ஸுக்கு வேலை இல்லை, Linux அதை அணைத்தே வைக்கிறது.</translation>
+        </message>
+        <message>
+            <source>Off in safe graphics</source>
+            <translation>பாதுகாப்பான கிராபிக்ஸில் முடக்கப்பட்டது</translation>
+        </message>
+        <message>
+            <source>Prism OS was started with safe graphics, which leaves graphics drivers off and draws the screen with a basic stand-in. Restart and start Prism OS normally to use this card's driver.</source>
+            <translation>Prism OS பாதுகாப்பான கிராபிக்ஸுடன் தொடங்கப்பட்டது, இது கிராபிக்ஸ் இயக்கிகளை முடக்கி வைத்து, ஒரு எளிய மாற்று மூலம் திரையை வரைகிறது. இந்தக் கார்டின் இயக்கியைப் பயன்படுத்த, மறுதொடக்கம் செய்து Prism OS ஐ வழக்கம்போல் தொடங்குங்கள்.</translation>
+        </message>
     </context>
     <context>
         <name>DevicesPage</name>
@@ -4910,6 +4915,69 @@
         </message>
     </context>
     <context>
+        <name>DriverKeyCard</name>
+        <message>
+            <source>The key was not approved.</source>
+            <translation>சாவி அங்கீகரிக்கப்படவில்லை.</translation>
+        </message>
+        <message>
+            <source>The firmware could not be asked to trust the key. Try again after a restart.</source>
+            <translation>சாவியை நம்புமாறு நிலைபொருளிடம் கேட்க முடியவில்லை. மறுதொடக்கம் செய்த பிறகு மீண்டும் முயலவும்.</translation>
+        </message>
+        <message>
+            <source>The blue screen did not appear at the last restart, so the driver is still off. Restart once more and watch the screen from the start.</source>
+            <translation>கடந்த முறை மறுதொடக்கம் செய்தபோது நீலத் திரை தோன்றவில்லை, எனவே இயக்கி இன்னும் முடக்கத்தில் உள்ளது. மீண்டும் ஒருமுறை மறுதொடக்கம் செய்து, தொடக்கத்திலிருந்தே திரையைக் கவனியுங்கள்.</translation>
+        </message>
+        <message>
+            <source>The blue screen timed out, was closed or did not get the right code at the last restart, so the driver is still off. It comes back at the next restart.</source>
+            <translation>கடந்த முறை மறுதொடக்கம் செய்தபோது நீலத் திரையின் நேரம் முடிந்தது, அது மூடப்பட்டது அல்லது சரியான குறியீட்டைப் பெறவில்லை, எனவே இயக்கி இன்னும் முடக்கத்தில் உள்ளது. அடுத்த மறுதொடக்கத்தில் அது மீண்டும் தோன்றும்.</translation>
+        </message>
+        <message>
+            <source>One more step at the next restart</source>
+            <translation>அடுத்த மறுதொடக்கத்தில் இன்னும் ஒரு படி</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver. You approve it once, on a blue screen before Prism OS starts.</source>
+            <translation>Secure Boot இயக்கத்தில் உள்ளது, எனவே இயக்கியில் கையொப்பமிட்ட விசையை இந்த PC நம்ப வேண்டும். Prism OS தொடங்கும் முன் நீலத் திரையில் ஒருமுறை மட்டும் அதை அங்கீகரிக்கிறீர்கள்.</translation>
+        </message>
+        <message>
+            <source>What to do on the blue screen</source>
+            <translation>நீலத் திரையில் என்ன செய்வது</translation>
+        </message>
+        <message>
+            <source>When the blue screen appears, %1. It waits 10 seconds, then carries on without you.</source>
+            <translation>நீலத் திரை தோன்றியதும், %1. அது 10 வினாடிகள் காத்திருந்து, பிறகு நீங்கள் இல்லாமலே தொடரும்.</translation>
+        </message>
+        <message>
+            <source>press any key</source>
+            <translation>ஏதேனும் ஒரு விசையை அழுத்தவும்</translation>
+        </message>
+        <message>
+            <source>Choose %1, then %2, then %3.</source>
+            <translation>%1, பிறகு %2, பிறகு %3 ஐத் தேர்ந்தெடுக்கவும்.</translation>
+        </message>
+        <message>
+            <source>Type your code, %1, and press Enter. Nothing shows as you type.</source>
+            <translation>உங்கள் குறியீடு %1 ஐத் தட்டச்சு செய்து Enter ஐ அழுத்தவும். தட்டச்சு செய்யும்போது எதுவும் தெரியாது.</translation>
+        </message>
+        <message>
+            <source>Choose %1. Prism OS then starts as usual.</source>
+            <translation>%1 ஐத் தேர்ந்தெடுக்கவும். பிறகு Prism OS வழக்கம்போல் தொடங்கும்.</translation>
+        </message>
+        <message>
+            <source>Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.</source>
+            <translation>அம்புக்குறி விசைகளையும் Enter ஐயும் பயன்படுத்தவும். அங்கே சுட்டி வேலை செய்யாது. முதலில் இந்தப் பக்கத்தைப் படம் எடுக்கவும்.</translation>
+        </message>
+        <message>
+            <source>Don't press Enter while %1 is highlighted, as it skips this step. Type the code without the space, in small letters, with Caps Lock off.</source>
+            <translation>%1 தனிப்படுத்தப்பட்டிருக்கும்போது Enter ஐ அழுத்த வேண்டாம், ஏனெனில் அது இந்தப் படியைத் தவிர்த்துவிடும். குறியீட்டை இடைவெளி இல்லாமல், சிறிய எழுத்துகளில், Caps Lock ஐ முடக்கி உள்ளிடவும்.</translation>
+        </message>
+        <message>
+            <source>If it keeps failing, you can do without the driver, or turn Secure Boot off in your PC's firmware settings. The driver then works without the key, but your PC no longer checks the software it starts from.</source>
+            <translation>தொடர்ந்து தோல்வியடைந்தால், இயக்கி இல்லாமல் பயன்படுத்தலாம் அல்லது உங்கள் PC இன் நிலைபொருள் அமைப்புகளில் Secure Boot ஐ முடக்கலாம். அப்போது விசை இல்லாமலே இயக்கி செயல்படும், ஆனால் உங்கள் PC தொடங்கப் பயன்படுத்தும் மென்பொருளை இனி சரிபார்க்காது.</translation>
+        </message>
+    </context>
+    <context>
         <name>EdgeWidgetsPage</name>
         <message>
             <source>Show widgets</source>
@@ -5020,18 +5088,6 @@
         <message>
             <source>Try again</source>
             <translation>மீண்டும் முயல்</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>அடுத்த மறுதொடக்கத்தில் இன்னும் ஒரு படி</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your Mac needs to trust the key that signed the camera's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot இயக்கத்தில் உள்ளது, எனவே கேமராவின் இயக்கியில் கையொப்பமிட்ட விசையை உங்கள் Mac நம்ப வேண்டும். அது மறுதொடக்கம் ஆகும்போது, Prism OS க்கு முன் ஒரு நீலத் திரை தோன்றும். தொடர ஏதேனும் ஒரு விசையை அழுத்தி, பிறகு Enroll MOK, Continue, Yes ஆகியவற்றைத் தேர்ந்தெடுத்து, இந்தக் குறியீட்டைத் தட்டச்சு செய்து Enter ஐ அழுத்தி, பிறகு Reboot ஐத் தேர்ந்தெடுக்கவும்.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the camera stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>தட்டச்சு செய்யும்போது திரையில் எதுவும் தோன்றாது. நீலத் திரை கடந்துவிட்டால், விசை பதிவுசெய்யப்படும் வரை கேமரா முடக்கத்திலேயே இருக்கும். புதிய குறியீட்டுக்கு இயக்கியை அகற்றி, இங்கிருந்து மீண்டும் பெறவும்.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -5320,6 +5376,14 @@
         <message>
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>இன்னும் சில முறை ஸ்வைப் செய்யவும், ஒவ்வொரு முறையும் நடுவிலிருந்து சற்று இடது அல்லது வலது பக்கமாக, அப்போது எப்படி ஸ்வைப் செய்தாலும் வேலை செய்யும்.</translation>
+        </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>இந்த வாசிப்பானுக்கு ஒரு புதிய இணைத்தல் விசை தேவை</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>ஒரு விரலை அமைக்கும்போது உங்கள் கைரேகை வாசிப்பானில் ஒரு புதிய இணைத்தல் விசை எழுதப்படும். இந்த PC இல் Windows Hello ஐயும் பயன்படுத்தினால், அது ஒருமுறை உங்கள் PIN ஐக் கேட்கலாம்.</translation>
         </message>
     </context>
     <context>
@@ -5638,10 +5702,6 @@
             <translation>பொது நெட்வொர்க்கில் இருக்கும்போது முடக்கப்படும்</translation>
         </message>
         <message>
-            <source>Off until you choose Home for this network</source>
-            <translation>இந்த நெட்வொர்க்குக்கு முகப்பு என்பதைத் தேர்ந்தெடுக்கும் வரை முடக்கப்படும்</translation>
-        </message>
-        <message>
             <source>your router</source>
             <translation>உங்கள் திசைவி</translation>
         </message>
@@ -5778,28 +5838,12 @@
             <translation>இணைக்கப்படவில்லை</translation>
         </message>
         <message>
-            <source>Choose Home or Public for each network when you join it.</source>
-            <translation>ஒவ்வொரு நெட்வொர்க்கிலும் சேரும்போது முகப்பு அல்லது பொது என்பதைத் தேர்ந்தெடுக்கவும்.</translation>
-        </message>
-        <message>
             <source>A public network. Everything below is switched off until you leave.</source>
             <translation>ஒரு பொது நெட்வொர்க். நீங்கள் வெளியேறும் வரை கீழே உள்ள அனைத்தும் முடக்கப்பட்டிருக்கும்.</translation>
         </message>
         <message>
-            <source>Is this a network you trust? Choose Home to let in what you switch on below, or Public to keep it all out.</source>
-            <translation>இது நீங்கள் நம்பும் நெட்வொர்க்கா? கீழே நீங்கள் இயக்குவதை உள்ளே அனுமதிக்க முகப்பு என்பதையும், அனைத்தையும் வெளியே வைக்க பொது என்பதையும் தேர்ந்தெடுக்கவும்.</translation>
-        </message>
-        <message>
             <source>A network you trust. On a public network, everything below is switched off until you leave.</source>
             <translation>நீங்கள் நம்பும் நெட்வொர்க். பொது நெட்வொர்க்கில் கீழே உள்ள அனைத்தும் நீங்கள் வெளியேறும் வரை முடக்கப்பட்டிருக்கும்.</translation>
-        </message>
-        <message>
-            <source>Home</source>
-            <translation>தனிப்பட்ட</translation>
-        </message>
-        <message>
-            <source>Public</source>
-            <translation>பொது</translation>
         </message>
         <message>
             <source>What other computers can reach</source>
@@ -5880,6 +5924,34 @@
         <message>
             <source>See what was blocked</source>
             <translation>எவை தடுக்கப்பட்டன என்பதைப் பார்</translation>
+        </message>
+        <message>
+            <source>Off until you choose Home or Work for this network</source>
+            <translation>இந்த நெட்வொர்க்குக்கு வீடு அல்லது பணி என்பதைத் தேர்ந்தெடுக்கும் வரை முடக்கப்படும்</translation>
+        </message>
+        <message>
+            <source>Choose Home, Work or Public for each network when you join it.</source>
+            <translation>ஒவ்வொரு நெட்வொர்க்கிலும் சேரும்போது வீடு, பணி அல்லது பொது என்பதைத் தேர்ந்தெடுக்கவும்.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet, so it's treated as public.</source>
+            <translation>இன்னும் யாரும் தேர்ந்தெடுக்கவில்லை, எனவே இது பொதுவானதாகக் கருதப்படுகிறது.</translation>
+        </message>
+        <message>
+            <source>Nobody has chosen yet. Only network discovery works until you do.</source>
+            <translation>இன்னும் யாரும் தேர்ந்தெடுக்கவில்லை. அதுவரை நெட்வொர்க் கண்டறிதல் மட்டுமே செயல்படும்.</translation>
+        </message>
+        <message>
+            <source>A work network. The switches below are for work networks only, and home keeps its own.</source>
+            <translation>பணியிட நெட்வொர்க். கீழே உள்ள சுவிட்சுகள் பணியிட நெட்வொர்க்குகளுக்கு மட்டுமே, வீட்டு நெட்வொர்க்குகளுக்குத் தனியாக உள்ளன.</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>இணைக்கப்பட்ட சாதனங்கள்</translation>
+        </message>
+        <message>
+            <source>Let your linked phones and PCs reach this one on work networks.</source>
+            <translation>பணியிட நெட்வொர்க்குகளில் உங்கள் இணைக்கப்பட்ட ஃபோன்களும் கணினிகளும் இந்தக் கணினியை அணுக அனுமதிக்கவும்.</translation>
         </message>
     </context>
     <context>
@@ -7202,10 +7274,6 @@
             <translation>திறந்த மூல இயக்கிக்குத் திரும்பு</translation>
         </message>
         <message>
-            <source>One more step at the next restart</source>
-            <translation>அடுத்த மறுதொடக்கத்தில் இன்னும் ஒரு படி</translation>
-        </message>
-        <message>
             <source>Restart to finish</source>
             <translation>முடிக்க மறுதொடக்கம் செய்</translation>
         </message>
@@ -7318,20 +7386,16 @@
             <translation>NVIDIA இயக்கிகள், நேரடியாக NVIDIA இடமிருந்து. கீழே பதிப்பைத் தேர்ந்தெடுக்கவும்: இந்த அட்டையை ஆதரிப்பவை மட்டுமே பட்டியலிடப்பட்டுள்ளன. அதற்குள் வரும் புதுப்பிப்புகள் Prism OS புதுப்பிப்புகளுடன் வரும்.</translation>
         </message>
         <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed NVIDIA's driver. When it restarts, a blue screen appears before Prism OS. Press any key within 10 seconds, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Prism OS starts with the open driver and the blue screen comes back at the next restart, with this same code.</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
             <source>NVIDIA's own build could not be installed on this PC, so this one is here instead. Faster in games and 3D than the open driver. Version 550 as Debian ships it, which is buggier, particularly with VSync: with VSync off games can flicker and tear, and games that run through Xwayland, like Minecraft Java Edition, can crash in full screen. Turning on VSync in a game's settings avoids most of it.</source>
-            <translation type="unfinished" />
+            <translation>NVIDIA இன் சொந்த பதிப்பை இந்தக் கணினியில் நிறுவ முடியவில்லை, எனவே அதற்குப் பதிலாக இது இங்கே உள்ளது. திறந்த இயக்கியை விட விளையாட்டுகளிலும் 3D யிலும் வேகமானது. Debian வழங்கும் பதிப்பு 550. இது NVIDIA இன் சொந்த பதிப்பை விடப் பிழைகள் அதிகம் கொண்டது, குறிப்பாக VSync இல்: VSync முடக்கத்தில் இருந்தால் விளையாட்டுகளில் மினுமினுப்பும் கிழிவும் ஏற்படலாம், Minecraft Java Edition போன்ற Xwayland வழியாக இயங்கும் விளையாட்டுகள் முழுத்திரையில் செயலிழக்கலாம். விளையாட்டின் அமைப்புகளில் VSync ஐ இயக்கினால் பெரும்பாலானவை தவிர்க்கப்படும்.</translation>
         </message>
         <message>
             <source>%1 Debian's build of NVIDIA's driver is below to try instead.</source>
-            <translation type="unfinished" />
+            <translation>%1 அதற்குப் பதிலாக முயற்சிக்க, NVIDIA இயக்கியின் Debian பதிப்பு கீழே உள்ளது.</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. Choose another version above, or go back to the open driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>திரை தொடர்ந்து செயல்பட, Prism OS திறந்த மூல இயக்கியுடன் தொடங்கியது. மேலே வேறு பதிப்பைத் தேர்வுசெய்யவும் அல்லது திறந்த மூல இயக்கிக்குத் திரும்பவும். என்ன நடந்தது என்பது /var/log/prismos/graphics-driver.log இல் உள்ளது.</translation>
         </message>
     </context>
     <context>
@@ -9063,7 +9127,7 @@
         </message>
         <message>
             <source>%1 was set to Home</source>
-            <translation>%1 முகப்பு என அமைக்கப்பட்டது</translation>
+            <translation>%1 வீடு என அமைக்கப்பட்டது</translation>
         </message>
         <message>
             <source>Network discovery was turned on</source>
@@ -9268,6 +9332,22 @@
         <message>
             <source>Technical detail</source>
             <translation>தொழில்நுட்ப விவரம்</translation>
+        </message>
+        <message>
+            <source>Linked devices</source>
+            <translation>இணைக்கப்பட்ட சாதனங்கள்</translation>
+        </message>
+        <message>
+            <source>%1 was set to Work</source>
+            <translation>%1 பணி என அமைக்கப்பட்டது</translation>
+        </message>
+        <message>
+            <source>%1 was turned on for work networks</source>
+            <translation>பணியிட நெட்வொர்க்குகளுக்கு %1 இயக்கப்பட்டது</translation>
+        </message>
+        <message>
+            <source>%1 was turned off for work networks</source>
+            <translation>பணியிட நெட்வொர்க்குகளுக்கு %1 முடக்கப்பட்டது</translation>
         </message>
     </context>
     <context>
@@ -10704,7 +10784,7 @@
         </message>
         <message>
             <source>Waits until this PC is on a network marked Home</source>
-            <translation>இந்தக் கணினி தனிப்பட்ட எனக் குறிக்கப்பட்ட நெட்வொர்க்கில் இருக்கும் வரை காத்திருக்கும்</translation>
+            <translation>இந்தக் கணினி வீடு எனக் குறிக்கப்பட்ட நெட்வொர்க்கில் இருக்கும் வரை காத்திருக்கும்</translation>
         </message>
         <message>
             <source>Choose a folder to mirror</source>
@@ -10786,7 +10866,7 @@
         </message>
         <message>
             <source>Waiting for a network marked Home</source>
-            <translation>தனிப்பட்ட எனக் குறிக்கப்பட்ட நெட்வொர்க்குக்காகக் காத்திருக்கிறது</translation>
+            <translation>வீடு எனக் குறிக்கப்பட்ட நெட்வொர்க்குக்காகக் காத்திருக்கிறது</translation>
         </message>
         <message>
             <source>1 file was changed on both devices. Both copies were kept</source>
@@ -11679,6 +11759,14 @@
             <source>For example 192.168.1.1</source>
             <translation>எ.கா. 192.168.1.1</translation>
         </message>
+        <message>
+            <source>Use a new private address every time I connect</source>
+            <translation>ஒவ்வொரு முறை இணைக்கும்போதும் புதிய தனிப்பட்ட முகவரியைப் பயன்படுத்து</translation>
+        </message>
+        <message>
+            <source>For every Wi-Fi network. Some home routers run out of addresses with this on.</source>
+            <translation>ஒவ்வொரு Wi-Fi நெட்வொர்க்குக்கும். இது இயக்கத்தில் இருக்கும்போது சில வீட்டு ரூட்டர்களில் முகவரிகள் தீர்ந்துவிடும்.</translation>
+        </message>
     </context>
     <context>
         <name>NetworkPage</name>
@@ -11785,6 +11873,10 @@
         <message>
             <source>VPN, proxy, IP addresses and saved networks</source>
             <translation>VPN, ப்ராக்ஸி, IP முகவரிகள் மற்றும் சேமித்த நெட்வொர்க்குகள்</translation>
+        </message>
+        <message>
+            <source>Connected, no internet</source>
+            <translation>இணைக்கப்பட்டது, இணையம் இல்லை</translation>
         </message>
     </context>
     <context>
@@ -11920,6 +12012,10 @@
         <message>
             <source>Turn it on with its switch whenever you want to use it.</source>
             <translation>பயன்படுத்த விரும்பும்போது அதன் சுவிட்சால் இயக்கவும்.</translation>
+        </message>
+        <message>
+            <source>The private address choice was not changed</source>
+            <translation>தனிப்பட்ட முகவரித் தேர்வு மாற்றப்படவில்லை</translation>
         </message>
     </context>
     <context>
@@ -13249,7 +13345,7 @@
         </message>
         <message>
             <source>On another Prism OS PC on this network, open Settings &gt; Linked devices and choose Link a device. It shows up here. Both PCs need the network marked Home.</source>
-            <translation>இந்த நெட்வொர்க்கில் உள்ள வேறொரு Prism OS கணினியில், அமைப்புகள் &gt; இணைக்கப்பட்ட சாதனங்கள் என்பதைத் திறந்து சாதனத்தை இணை என்பதைத் தேர்ந்தெடுக்கவும். அது இங்கே தோன்றும். இரண்டு கணினிகளிலும் நெட்வொர்க் முகப்பு எனக் குறிக்கப்பட்டிருக்க வேண்டும்.</translation>
+            <translation>இந்த நெட்வொர்க்கில் உள்ள வேறொரு Prism OS கணினியில், அமைப்புகள் &gt; இணைக்கப்பட்ட சாதனங்கள் என்பதைத் திறந்து சாதனத்தை இணை என்பதைத் தேர்ந்தெடுக்கவும். அது இங்கே தோன்றும். இரண்டு கணினிகளிலும் நெட்வொர்க் வீடு எனக் குறிக்கப்பட்டிருக்க வேண்டும்.</translation>
         </message>
         <message>
             <source>Link</source>
@@ -13710,7 +13806,7 @@
         </message>
         <message>
             <source>Linked devices is experimental. Phones need Prism OS Mobile, and PCs need to be on a network marked Home.</source>
-            <translation>இணைக்கப்பட்ட சாதனங்கள் சோதனை நிலையில் உள்ளது. ஃபோன்களுக்கு Prism OS Mobile தேவை, கணினிகள் முகப்பு எனக் குறிக்கப்பட்ட நெட்வொர்க்கில் இருக்க வேண்டும்.</translation>
+            <translation>இணைக்கப்பட்ட சாதனங்கள் சோதனை நிலையில் உள்ளது. ஃபோன்களுக்கு Prism OS Mobile தேவை, கணினிகள் வீடு எனக் குறிக்கப்பட்ட நெட்வொர்க்கில் இருக்க வேண்டும்.</translation>
         </message>
         <message>
             <source>Link a device</source>
@@ -15133,6 +15229,26 @@
         <message>
             <source>Documents waiting for it are cancelled. You can add the printer again at any time.</source>
             <translation>இதற்காகக் காத்திருக்கும் ஆவணங்கள் ரத்துசெய்யப்படும். நீங்கள் எப்போது வேண்டுமானாலும் அச்சுப்பொறியை மீண்டும் சேர்க்கலாம்.</translation>
+        </message>
+        <message>
+            <source>Saves to %1</source>
+            <translation>%1 இல் சேமிக்கிறது</translation>
+        </message>
+        <message>
+            <source>Where your PDFs are saved</source>
+            <translation>உங்கள் PDF கோப்புகள் சேமிக்கப்படும் இடம்</translation>
+        </message>
+        <message>
+            <source>Open folder</source>
+            <translation>கோப்புறையைத் திற</translation>
+        </message>
+        <message>
+            <source>The folder isn't there yet</source>
+            <translation>கோப்புறை இன்னும் இல்லை</translation>
+        </message>
+        <message>
+            <source>It's made the first time you print to this printer.</source>
+            <translation>இந்த அச்சுப்பொறியில் முதன்முறை அச்சிடும்போது அது உருவாக்கப்படும்.</translation>
         </message>
     </context>
     <context>
@@ -18387,6 +18503,241 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>இயக்கிகள் நிறுவப்பட்டன</translation>
+        </message>
+        <message>
+            <source>Prism OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>இந்தக் கணினியில் உள்ள வன்பொருளுக்கான இயக்கிகளை Prism OS நிறுவியது. அவற்றைப் பயன்படுத்தத் தொடங்க மறுதொடக்கம் செய்யவும்.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>ஒலியைப் பெற மறுதொடக்கம் செய்யவும்</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Prism OS switched it to another one, which works after a restart.</source>
+            <translation>இந்தக் கணினியின் ஒலிச் சிப் அதன் வழக்கமான இயக்கியுடன் தொடங்கவில்லை. Prism OS அதை வேறொரு இயக்கிக்கு மாற்றியுள்ளது, மறுதொடக்கத்திற்குப் பிறகு அது வேலை செய்யும்.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>வரைகலையைச் சரிசெய்ய மறுதொடக்கம் செய்யவும்</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Prism OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>உங்கள் வரைகலை அட்டை சரியாகத் தொடங்கவில்லை, எனவே திரையைச் செயலி வரைகிறது, வீடியோக்களும் இணையதளங்களும் மெதுவாக இருக்கும். இந்தக் கணினியுடன் ஒத்துப்போகாத ஓர் அமைப்பை Prism OS மாற்றியுள்ளது. அட்டையைப் பயன்படுத்த மறுதொடக்கம் செய்யவும்.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>உங்கள் வரைகலை அட்டை வேலை செய்யவில்லை</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Prism OS ஆல் இந்தக் கணினியின் வரைகலை அட்டையைத் தொடங்க முடியவில்லை, எனவே திரையைச் செயலி வரைகிறது. வீடியோக்கள், கேம்கள் மற்றும் சில இணையதளங்கள் வழக்கத்தைவிட மெதுவாக இருக்கும்.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>NVIDIA இன் இயக்கியைப் பெறு</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>உங்கள் NVIDIA வரைகலை அடிப்படை இயக்கியைப் பயன்படுத்துகிறது. NVIDIA இன் இயக்கி வேகமானது, மேலும் அதிகமான பயன்பாடுகள் மற்றும் கேம்களுடன் வேலை செய்யும்.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>NVIDIA இன் சொந்த இயக்கிக்கு மாறு</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>இந்தக் கணினியில் Debian இன் NVIDIA இயக்கி தொடர்ந்து வேலை செய்யும், ஆனால் NVIDIA இன் சொந்தப் பதிப்பு புதியது, கேம்களில், குறிப்பாக VSync உடன், குறைவான பிழைகள் கொண்டது. உங்களுக்கு வசதியானபோது அமைப்புகளில் மாறிக்கொள்ளவும்.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>Wi-Fi க்கு ஓர் இயக்கி தேவை</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>இந்தக் கணினியின் Broadcom Wi-Fi க்கு Broadcom இன் இயக்கி தேவை. கேபிள் அல்லது ஃபோன் டெதரிங் மூலம் இணைத்து, பிறகு அமைப்புகளில் அதை அமைக்கவும்.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Xbox Wireless Adapter க்கு ஓர் இயக்கி தேவை</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>Xbox Wireless Adapter இன் இயக்கி நிறுவப்படும் வரை கன்ட்ரோலர்களை அதனுடன் இணைக்க முடியாது. அமைப்புகளில் அதை அமைக்கவும்.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>உங்கள் கேமராவுக்கு ஓர் இயக்கி தேவை</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>இந்த Mac இன் FaceTime HD கேமராவுக்கு ஓர் இயக்கியும் அதற்கான Apple இன் மென்பொருளும் தேவை. அமைப்புகளில் அதை அமைக்கவும்.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>அமைவு</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>மறுசுழற்சி தொட்டி</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>பழைய மீட்டெடுப்புப் புள்ளிகள்</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>புதுப்பிப்புக் கோப்புகள்</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>பயன்பாட்டுத் தற்காலிகச் சேமிப்புகள்</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>நீக்கிய பயன்பாடுகளின் எச்சங்கள்</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>Windows பயன்முறைக்குள் பயன்படுத்தப்படாத இடம்</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>பதிவிறக்கங்களில் உள்ள பெரிய கோப்புகள்</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>இடம் தானாக விடுவிக்கப்பட்டது</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Prism OS cleared %1: %2.</source>
+            <translation>வட்டு கிட்டத்தட்ட நிரம்பியிருந்ததால், Prism OS %1 ஐக் காலியாக்கியது: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>அமைப்புகளைத் திற</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>NVIDIA இன் இயக்கி அகற்றப்பட்டது</translation>
+        </message>
+        <message>
+            <source>Prism OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/prismos/graphics-driver.</source>
+            <translation>திரை தொடர்ந்து வேலை செய்ய, Prism OS திறந்த இயக்கியை மீண்டும் வைத்து, மறுதொடக்கம் செய்தது. அமைப்புகள் &gt; வரைகலை இயக்கி என்பதில் NVIDIA இன் இயக்கியை மீண்டும் முயலலாம் அல்லது வேறொரு பதிப்பைத் தேர்வுசெய்யலாம். கணினி என்ன செய்துகொண்டிருந்தது என்பது இங்கே சேமிக்கப்பட்டுள்ளது: /var/log/prismos/graphics-driver.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>NVIDIA இன் இயக்கி தொடங்கவில்லை</translation>
+        </message>
+        <message>
+            <source>Prism OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/prismos/graphics-driver.log.</source>
+            <translation>திரை தொடர்ந்து வேலை செய்ய, Prism OS திறந்த இயக்கியுடன் தொடங்கியது. அமைப்புகள் &gt; வரைகலை இயக்கி என்பதில் NVIDIA இன் இயக்கியை மீண்டும் நிறுவலாம். என்ன நடந்தது என்பது இதில் உள்ளது: /var/log/prismos/graphics-driver.log.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>32-பிட் பயன்பாடுகளுக்கு மேலும் ஒருமுறை மறுதொடக்கம் செய்யவும்</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Prism OS has updated it now. Restart once more and they will work.</source>
+            <translation>Steam மற்றும் 32-பிட் பயன்பாடுகள் இயக்கப்பட்டன, ஆனால் தொடக்க மெனு புதுப்பிக்கப்படவே இல்லை, எனவே அவை முடங்கியே இருந்தன. Prism OS இப்போது அதைப் புதுப்பித்துவிட்டது. மேலும் ஒருமுறை மறுதொடக்கம் செய்தால் அவை வேலை செய்யும்.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>32-பிட் பயன்பாடுகளை இயக்க முடியவில்லை</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Prism OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/prismos/32bit.log.</source>
+            <translation>Steam மற்றும் 32-பிட் பயன்பாடுகள் இயக்கப்பட்டுள்ளன, ஆனால் Prism OS ஆல் தொடக்க மெனுவைப் புதுப்பிக்க முடியவில்லை, எனவே அவை இன்னும் முடங்கியே உள்ளன, மறுதொடக்கம் செய்தாலும் அது மாறாது. என்ன தவறு நடந்தது என்பது இதில் உள்ளது: /var/log/prismos/32bit.log.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>நினைவகத்தைச் சேமி இயக்கப்பட்டுள்ளது</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Prism OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>இந்தக் கணினியில் 4 GB அல்லது அதற்கும் குறைவான நினைவகம் உள்ளது, எனவே சிறிது நேரம் பயன்படுத்தப்படாத நினைவகத்தை Prism OS சுருக்குகிறது. இதை அமைப்புகள் &gt; ஆற்றல் என்பதில் முடக்கலாம்.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>நினைவகத்தைச் சேமி முடக்கப்பட்டுள்ளது</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>பயன்பாடுகள் முடிந்தவரை வேகமாகத் திறக்க இந்தக் கணினியில் போதுமான நினைவகம் உள்ளது. அமைப்புகள் &gt; ஆற்றல் என்பதில் நினைவகத்தைச் சேமி என்பதை எப்போது வேண்டுமானாலும் இயக்கலாம்.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>இயக்கு</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>இப்படியே வைத்திரு</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>குறைவான நினைவகத்தைப் பயன்படுத்தவா?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Prism OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>நினைவகத்தைச் சேமி, சிறிது நேரம் பயன்படுத்தப்படாத நினைவகத்தைச் சுருக்குகிறது, அதனால் Prism OS குறைவாகப் பயன்படுத்தும். கணினி செயலற்று இருந்த பிறகு பயன்பாடுகள் சற்று மெதுவாகத் திறக்கலாம். இதை எப்போது வேண்டுமானாலும் அமைப்புகள் &gt; ஆற்றல் என்பதில் மாற்றலாம்.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>NVIDIA இன் இயக்கி</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>Wi-Fi இயக்கி</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Xbox Wireless Adapter இன் இயக்கி</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>கேமராவின் இயக்கி</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>மறுதொடக்கம் செய்து, நீலத் திரை தோன்றிய உடனே கீழ் அம்புக்குறி விசையை அழுத்தவும் (அது 10 வினாடிகள் மட்டுமே காத்திருக்கும்). Continue boot ஐ அல்ல, Enroll MOK ஐத் தேர்ந்தெடுத்து, பிறகு Continue, பிறகு Yes என்பதைத் தேர்ந்தெடுக்கவும். %1 குறியீட்டைச் சிறிய எழுத்துகளில் தட்டச்சு செய்து Enter ஐ அழுத்தவும் (தட்டச்சு செய்யும்போது எதுவும் தெரியாது), பிறகு Reboot ஐத் தேர்ந்தெடுக்கவும். அமைப்புகளில் இதன் படம் உள்ளது.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>Secure Boot இயக்கத்தில் இருக்கும்போது %1 தொடங்க முடியாது</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>இயக்கியின் விசையை நம்புமாறு கேட்ட கோரிக்கையை இந்தக் கணினியின் நிலைபொருள் ஏற்கவில்லை, எனவே அதை அங்கீகரிக்க நீலத் திரை தோன்றாது. நீங்கள் என்ன செய்யலாம் என்பது அமைப்புகளில் உள்ளது.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>நீலத் திரை தோன்றவில்லை</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 முடக்கத்தில் உள்ளது, ஏனெனில் அதன் விசை இன்னும் அங்கீகரிக்கப்படவில்லை, இந்தக் கணினி உங்களிடம் கேட்காமலேயே தொடங்கியது.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>இயக்கியின் விசை அங்கீகரிக்கப்படவில்லை</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 முடக்கத்தில் உள்ளது, ஏனெனில் நீலத் திரையின் நேரம் முடிந்தது, அது மூடப்பட்டது அல்லது சரியான குறியீட்டைப் பெறவில்லை. அடுத்த மறுதொடக்கத்தில் நீலத் திரை மீண்டும் தோன்றும்.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1: இன்னும் ஒரு படி தேவை</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>Secure Boot இயக்கத்தில் உள்ளது, எனவே இயக்கியில் கையொப்பமிட்ட விசையை இந்தக் கணினி நம்ப வேண்டும்.</translation>
+        </message>
+    </context>
+    <context>
         <name>SearchingFilesPage</name>
         <message>
             <source>The index was not rebuilt.</source>
@@ -20153,6 +20504,18 @@
         <message>
             <source>Off. Games run at the processor's usual speed.</source>
             <translation>முடக்கத்தில். கேம்கள் செயலியின் வழக்கமான வேகத்தில் இயங்கும்.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows பயன்முறை</translation>
+        </message>
+        <message>
+            <source>Shut down Windows mode when a game starts</source>
+            <translation>கேம் தொடங்கும்போது Windows பயன்முறையை நிறுத்து</translation>
+        </message>
+        <message>
+            <source>Only when no Windows apps are open, so the game gets the memory Windows was using. With a Windows app open, Windows mode keeps running.</source>
+            <translation>Windows பயன்பாடுகள் எதுவும் திறந்திருக்காதபோது மட்டும், அதனால் Windows பயன்படுத்திய நினைவகம் கேமுக்குக் கிடைக்கும். Windows பயன்பாடு திறந்திருந்தால், Windows பயன்முறை தொடர்ந்து இயங்கும்.</translation>
         </message>
     </context>
     <context>
@@ -22581,7 +22944,7 @@
         </message>
         <message>
             <source>Some updates were kept back</source>
-            <translation type="unfinished" />
+            <translation>சில புதுப்பிப்புகள் நிறுத்தி வைக்கப்பட்டன</translation>
         </message>
     </context>
     <context>
@@ -22744,11 +23107,11 @@
         </message>
         <message>
             <source>Installing them would remove software installed on this PC. An update never takes away what you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>இவற்றை நிறுவினால் இந்தக் கணினியில் நிறுவப்பட்ட மென்பொருள் அகற்றப்படும். நீங்கள் நிறுவியதை ஒரு புதுப்பிப்பு ஒருபோதும் அகற்றாது, எனவே அதை அகற்றாமல் நிறுவ முடியும் வரை இவை காத்திருக்கும்.</translation>
         </message>
         <message>
             <source>Installing them would remove %1. An update never takes away an app you installed, so they wait until they can install without removing it.</source>
-            <translation type="unfinished" />
+            <translation>இவற்றை நிறுவினால் %1 அகற்றப்படும். நீங்கள் நிறுவிய பயன்பாட்டை ஒரு புதுப்பிப்பு ஒருபோதும் அகற்றாது, எனவே அதை அகற்றாமல் நிறுவ முடியும் வரை இவை காத்திருக்கும்.</translation>
         </message>
     </context>
     <context>
@@ -22929,18 +23292,6 @@
         <message>
             <source>Get driver</source>
             <translation>இயக்கியைப் பெறு</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>அடுத்த மறுதொடக்கத்தில் இன்னும் ஒரு படி</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the Wi-Fi driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot இயக்கத்தில் உள்ளது, எனவே Wi-Fi இயக்கியில் கையொப்பமிட்ட விசையை உங்கள் கணினி நம்ப வேண்டும். அது மறுதொடக்கம் செய்யும்போது, Prism OS க்கு முன் ஒரு நீலத் திரை தோன்றும். தொடர ஏதேனும் ஒரு விசையை அழுத்தி, Enroll MOK, Continue மற்றும் Yes ஐத் தேர்ந்தெடுத்து, இந்தக் குறியீட்டைத் தட்டச்சு செய்து Enter ஐ அழுத்தி, பின்னர் Reboot ஐத் தேர்ந்தெடுக்கவும்.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, Wi-Fi stays off until the key is enrolled. Get the driver again from here for a new code.</source>
-            <translation>நீங்கள் தட்டச்சு செய்யும்போது திரையில் எதுவும் தோன்றாது. நீலத் திரை கடந்துவிட்டால், விசை பதிவு செய்யப்படும் வரை Wi-Fi முடக்கத்திலேயே இருக்கும். புதிய குறியீட்டைப் பெற இங்கிருந்து இயக்கியை மீண்டும் பெறவும்.</translation>
         </message>
         <message>
             <source>Restart to finish</source>
@@ -24298,6 +24649,22 @@
             <source>%1, activated</source>
             <translation>%1, செயல்படுத்தப்பட்டது</translation>
         </message>
+        <message>
+            <source>Border round Windows apps</source>
+            <translation>Windows பயன்பாடுகளைச் சுற்றி எல்லைக்கோடு</translation>
+        </message>
+        <message>
+            <source>A coloured edge round every Windows app, so you can tell it from the same app in Prism OS</source>
+            <translation>ஒவ்வொரு Windows பயன்பாட்டைச் சுற்றியும் வண்ண விளிம்பு, Prism OS-இல் உள்ள அதே பயன்பாட்டிலிருந்து அதை வேறுபடுத்தி அறிய</translation>
+        </message>
+        <message>
+            <source>This needs graphics acceleration, which this computer isn't using</source>
+            <translation>இதற்கு வரைகலை முடுக்கம் தேவை, இந்தக் கணினி அதைப் பயன்படுத்தவில்லை</translation>
+        </message>
+        <message>
+            <source>Border colour</source>
+            <translation>எல்லைக்கோட்டின் நிறம்</translation>
+        </message>
     </context>
     <context>
         <name>WindowsPage</name>
@@ -24401,18 +24768,6 @@
         <message>
             <source>Get driver</source>
             <translation>இயக்கியைப் பெறு</translation>
-        </message>
-        <message>
-            <source>One more step at the next restart</source>
-            <translation>அடுத்த மறுதொடக்கத்தில் இன்னும் ஒரு படி</translation>
-        </message>
-        <message>
-            <source>Secure Boot is on, so your PC needs to trust the key that signed the adapter's driver. When it restarts, a blue screen appears before Prism OS. Press a key to continue, then choose Enroll MOK, Continue and Yes, type this code and press Enter, then choose Reboot.</source>
-            <translation>Secure Boot இயக்கத்தில் உள்ளது, எனவே அடாப்டரின் இயக்கியில் கையொப்பமிட்ட விசையை உங்கள் கணினி நம்ப வேண்டும். அது மறுதொடக்கம் செய்யும்போது, Prism OS க்கு முன் ஒரு நீலத் திரை தோன்றும். தொடர ஏதேனும் ஒரு விசையை அழுத்தி, Enroll MOK, Continue மற்றும் Yes ஐத் தேர்ந்தெடுத்து, இந்தக் குறியீட்டைத் தட்டச்சு செய்து Enter ஐ அழுத்தி, பின்னர் Reboot ஐத் தேர்ந்தெடுக்கவும்.</translation>
-        </message>
-        <message>
-            <source>Nothing appears on screen as you type it. If the blue screen goes by, the adapter stays off until the key is enrolled. Remove the driver and get it again from here for a new code.</source>
-            <translation>நீங்கள் தட்டச்சு செய்யும்போது திரையில் எதுவும் தோன்றாது. நீலத் திரை கடந்துவிட்டால், விசை பதிவு செய்யப்படும் வரை அடாப்டர் முடக்கத்திலேயே இருக்கும். புதிய குறியீட்டைப் பெற இயக்கியை அகற்றி, இங்கிருந்து மீண்டும் பெறவும்.</translation>
         </message>
         <message>
             <source>Restart to finish</source>

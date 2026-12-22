@@ -2,6 +2,100 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="lv">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>Droša startēšana</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Ievadiet diska paroli</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>Šī parole nederēja. Mēģiniet vēlreiz.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Lai startētu, ievadiet savu PIN</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>Šis PIN nederēja. Mēģiniet vēlreiz.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Ievadiet drošības atslēgas PIN</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Pieskarieties savai drošības atslēgai</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Ievadiet ārkārtas bloķēšanas paroli</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>Jūsu faili ir šifrēti, līdz tā tiek ievadīta</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock ir ieslēgts</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>Izmantot šo krāsu</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>Izvēlieties krāsu</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Atcelt</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>Tonis</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>Nokrāsa</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>Heksadecimālais kods</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Sarkana</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Zaļa</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Zila</translation>
+        </message>
+    </context>
+    <context>
         <name>ComboBox</name>
         <message>
             <source>%1, %2</source>
@@ -41,6 +135,60 @@
         <message>
             <source>Scrolling strip</source>
             <translation>Ritināma josla</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>Šis tīkls nepiešķir jūsu datoram IP adresi</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>Maršrutētājam, iespējams, ir beigušās brīvās adreses. Restartējiet maršrutētāju vai mēģiniet vēlreiz.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>Kamēr adreses nav, nekas netiks ielādēts. Restartējiet maršrutētāju vai mēģiniet vēlreiz.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>Notiek atkārtots mēģinājums</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Mēģināt vēlreiz</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>Vai tas ir jūsu mājas, darba vai publisks tīkls?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Mājas</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Jūs uzticaties šejienes ierīcēm. Atrodiet printerus un ekrānus, kopīgojiet failus un saistiet tālruni.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Darbs</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Atrodiet un lietojiet printerus un koplietotas mapes. Šis dators nekopīgo neko savu, kamēr to neieslēdzat.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Publisks</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Kafejnīcas, viesnīcas un visas citas vietas. Šis dators paliek paslēpts un nemeklē citas ierīces.</translation>
         </message>
     </context>
     <context>
@@ -188,6 +336,17 @@
         <message>
             <source>Selection</source>
             <translation>Atlase</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>Šis tīkls tiek uzskatīts par publisku.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Mainīt</translation>
         </message>
     </context>
     <context>

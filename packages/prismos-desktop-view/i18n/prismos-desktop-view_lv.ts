@@ -420,6 +420,38 @@
             <source>Edit widgets</source>
             <translation>Rediģēt logrīkus</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Izveidot saīsni</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Pārvietot šeit</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopēt šeit</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Izveidot saīsnes šeit</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Atcelt</translation>
+        </message>
+        <message>
+            <source>Undo new folder</source>
+            <translation>Atsaukt jaunas mapes izveidi</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>Atsaukt jauna faila izveidi</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>Atsaukt jaunas saīsnes izveidi</translation>
+        </message>
     </context>
     <context>
         <name>ErrorDialog</name>
@@ -629,16 +661,25 @@
             <translation>Prism OS nevar atrast „%1“. Pārbaudiet pareizrakstību un mēģiniet vēlreiz.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Prism OS šādu vietu nepazīst. Ierakstiet mapi vai failu, piemēram, ~/Documents, vai tīmekļa adresi.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>izveidot failu</translation>
         </message>
         <message>
             <source>That kind of document cannot be made any more. The app for it may have been removed.</source>
             <translation>Šāda veida dokumentu vairs nevar izveidot. Iespējams, tā lietotne ir noņemta.</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Prism OS šādu vietu vai programmu nepazīst. Ierakstiet mapi vai failu, piemēram, ~/Documents, tīmekļa adresi vai lietotnes nosaukumu.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Saīsne</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Saīsne</translation>
         </message>
     </context>
     <context>
@@ -768,10 +809,6 @@
             <translation>Izveidot saīsni</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Saīsne atver failu, mapi vai tīmekļa lapu no šejienes.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Atrašanās vieta</translation>
         </message>
@@ -794,6 +831,30 @@
         <message>
             <source>Cancel</source>
             <translation>Atcelt</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Saīsne atver failu, mapi, lietotni vai tīmekļa lapu no šejienes.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Pārlūkot…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>Fails</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Mape</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Izvēlēties failu</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Izvēlēties mapi</translation>
         </message>
     </context>
     <context>

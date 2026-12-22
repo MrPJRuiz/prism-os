@@ -593,6 +593,10 @@
             <source>There's no disc in this drive. Put one in and it opens here.</source>
             <translation>Walang disc sa drive na ito. Maglagay ng isa at bubukas ito rito.</translation>
         </message>
+        <message>
+            <source>Audio CD</source>
+            <translation>Audio CD</translation>
+        </message>
     </context>
     <context>
         <name>EmptyState</name>
@@ -1050,10 +1054,6 @@
             <translation>Hindi mahanap ng Prism OS ang “%1”. Suriin ang spelling at subukan ulit.</translation>
         </message>
         <message>
-            <source>That is not a place Prism OS knows. Type a folder or file such as ~/Documents, or a web address.</source>
-            <translation>Hindi iyan lugar na kilala ng Prism OS. Mag-type ng folder o file tulad ng ~/Documents, o web address.</translation>
-        </message>
-        <message>
             <source>make a file</source>
             <translation>gumawa ng file</translation>
         </message>
@@ -1182,6 +1182,35 @@
         <message>
             <source>extract</source>
             <translation>mag-extract</translation>
+        </message>
+        <message>
+            <source>Redo new shortcut</source>
+            <translation>Ulitin ang bagong shortcut</translation>
+        </message>
+        <message>
+            <source>Undo new shortcut</source>
+            <translation>I-undo ang bagong shortcut</translation>
+        </message>
+        <message>
+            <source>That is not a place or program Prism OS knows. Type a folder or file such as ~/Documents, a web address, or the name of an app.</source>
+            <translation>Hindi iyan lugar o program na kilala ng Prism OS. Mag-type ng folder o file tulad ng ~/Documents, web address, o pangalan ng app.</translation>
+        </message>
+        <message>
+            <source>%1 - Shortcut</source>
+            <extracomment>The name of a new shortcut to %1, as Windows names one.</extracomment>
+            <translation>%1 - Shortcut</translation>
+        </message>
+        <message>
+            <source>Shortcut</source>
+            <translation>Shortcut</translation>
+        </message>
+        <message>
+            <source>Redo new file</source>
+            <translation>Ulitin ang bagong file</translation>
+        </message>
+        <message>
+            <source>Undo new file</source>
+            <translation>I-undo ang bagong file</translation>
         </message>
     </context>
     <context>
@@ -1890,6 +1919,22 @@
             <source>Double-click to open an item (single-click to select)</source>
             <translation>Mag-double click para magbukas ng item (mag-single click para pumili)</translation>
         </message>
+        <message>
+            <source>Create shortcut</source>
+            <translation>Gumawa ng shortcut</translation>
+        </message>
+        <message>
+            <source>Move here</source>
+            <translation>Ilipat dito</translation>
+        </message>
+        <message>
+            <source>Copy here</source>
+            <translation>Kopyahin dito</translation>
+        </message>
+        <message>
+            <source>Create shortcuts here</source>
+            <translation>Gumawa ng mga shortcut dito</translation>
+        </message>
     </context>
     <context>
         <name>FolderLook</name>
@@ -2226,6 +2271,10 @@
         <message>
             <source>No disc</source>
             <translation>Walang disc</translation>
+        </message>
+        <message>
+            <source>Open it to play or copy the songs</source>
+            <translation>Buksan ito para i-play o kopyahin ang mga kanta</translation>
         </message>
     </context>
     <context>
@@ -3354,6 +3403,41 @@
         </message>
     </context>
     <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Safe box</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>Hindi mabuksan ang Safe box</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>Kailangan ng Safe box ang Wayland display ng desktop, pero wala ito.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>Hindi na-set up ang system call filter ng Safe box.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>Hindi na-set up ang Safe box.</translation>
+        </message>
+        <message>
+            <source>Prism OS couldn't make the sealed space for it.</source>
+            <translation>Hindi nagawa ng Prism OS ang nakahiwalay na espasyo para dito.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>Nagsara agad ang %1</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>Baka may kailangan ito na hinaharangan ng Safe box, gaya ng internet.</translation>
+        </message>
+    </context>
+    <context>
         <name>SafeBoxPlan</name>
         <message>
             <source>Only files can open in the safe box.</source>
@@ -3509,10 +3593,6 @@
             <translation>Gumawa ng shortcut</translation>
         </message>
         <message>
-            <source>A shortcut opens a file, a folder or a web page from here.</source>
-            <translation>Nagbubukas ang shortcut ng file, folder o web page mula rito.</translation>
-        </message>
-        <message>
             <source>Location</source>
             <translation>Lokasyon</translation>
         </message>
@@ -3535,6 +3615,30 @@
         <message>
             <source>Create</source>
             <translation>Gumawa</translation>
+        </message>
+        <message>
+            <source>A shortcut opens a file, a folder, an app or a web page from here.</source>
+            <translation>Nagbubukas ang shortcut ng file, folder, app o web page mula rito.</translation>
+        </message>
+        <message>
+            <source>Browse…</source>
+            <translation>Mag-browse…</translation>
+        </message>
+        <message>
+            <source>File</source>
+            <translation>File</translation>
+        </message>
+        <message>
+            <source>Folder</source>
+            <translation>Folder</translation>
+        </message>
+        <message>
+            <source>Choose a file</source>
+            <translation>Pumili ng file</translation>
+        </message>
+        <message>
+            <source>Choose a folder</source>
+            <translation>Pumili ng folder</translation>
         </message>
     </context>
     <context>

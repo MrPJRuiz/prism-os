@@ -1,3 +1,22 @@
+prismos-base (0.1.42+prism1+r1686) trixie; urgency=medium
+
+  * Enable Intel HWP I/O boost on compatible 7.4 systems on AC power.
+  * PCs installed from the first images get the translations of the programs
+    they update, which were left out to save space.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 11:00:56 +0000
+
+prismos-base (0.1.40) trixie; urgency=medium
+
+  * "mount -t ntfs3" and fstab lines written for ntfs3 on other systems
+    work, with the kernel's own NTFS driver, where they said "unknown
+    filesystem type" before (#398). A drive Windows left hibernated or did
+    not shut down cleanly is opened by ntfs-3g instead, read-only, so
+    nothing Windows had open is lost. Drives opened in Files keep using
+    ntfs-3g.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Mon, 21 Dec 2026 10:37:41 +0000
+
 prismos-base (0.1.39+prism5+r1686) trixie; urgency=medium
 
   * Publish Prism OS build 1686 and its release notes.

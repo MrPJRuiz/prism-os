@@ -1,3 +1,38 @@
+prismos-terminal (0.1.18) trixie; urgency=medium
+
+  * Print sits further down the right-click menu, below New tab, so it is
+    not clicked by mistake for Paste (#318).
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 16:00:00 +0000
+
+prismos-terminal (0.1.17) trixie; urgency=medium
+
+  * New accounts start in the Prism OS colours, off-white text on dark
+    grey, instead of Homebrew's green on black. Accounts already on the PC
+    keep the colours they have; Reset to defaults gives the new ones.
+  * Bright black, which programs use for quiet text such as comments, is
+    light enough to read in the Prism OS scheme.
+  * The scroll bar can be seen on light backgrounds.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 15:00:00 +0000
+
+prismos-terminal (0.1.16) trixie; urgency=medium
+
+  * Settings, Appearance has the text, background and prompt colours of the
+    scheme you chose, each with a colour picker, and Reset to defaults.
+    Open tabs change at once and .bashrc is left alone.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 12:00:00 +0000
+
+prismos-terminal (0.1.15) trixie; urgency=medium
+
+  * Text you select in the command you are typing can be deleted with
+    Delete or Backspace, or replaced by typing over it, as in Windows.
+    Selections in earlier output, and anything typed while a program is
+    running, work as before.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Mon, 21 Dec 2026 13:00:00 +0000
+
 prismos-terminal (0.1.14) trixie; urgency=medium
 
   * Build under the Prism OS package and service namespace.

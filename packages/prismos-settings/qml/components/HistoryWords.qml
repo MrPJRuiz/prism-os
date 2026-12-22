@@ -632,14 +632,15 @@ QtObject {
             };
         }
         case "setting": {
-            const service = { files: qsTr("File sharing"), remote: qsTr("Remote Desktop"), ssh: "SSH" };
+            const service = { files: qsTr("File sharing"), remote: qsTr("Remote Desktop"), ssh: "SSH", link: qsTr("Linked devices") };
             const levels = { standard: qsTr("Standard"), strict: qsTr("Strict"), maximum: qsTr("Maximum") };
             const port = portLabel(d.port, d.proto);
             const network = d.network || qsTr("A network");
             const ruleName = d.name || port;
             const title = d.what === "firewall" ? (d.on ? qsTr("The firewall was turned on") : qsTr("The firewall was turned off"))
-                : d.what === "trust" ? (d.trust === "public" ? qsTr("%1 was set to Public") : qsTr("%1 was set to Home")).arg(network)
+                : d.what === "trust" ? (d.trust === "public" ? qsTr("%1 was set to Public") : d.trust === "work" ? qsTr("%1 was set to Work") : qsTr("%1 was set to Home")).arg(network)
                 : d.what === "discovery" ? (d.on ? qsTr("Network discovery was turned on") : qsTr("Network discovery was turned off"))
+                : d.what === "service" && d.work ? (d.on ? qsTr("%1 was turned on for work networks") : qsTr("%1 was turned off for work networks")).arg(service[d.service] || d.service)
                 : d.what === "service" ? (d.on ? qsTr("%1 was turned on") : qsTr("%1 was turned off")).arg(service[d.service] || d.service)
                 : d.what === "allow" ? qsTr("%1 was allowed through the firewall").arg(ruleName)
                 : d.what === "rule" ? (d.change === "removed" ? qsTr("%1 was removed from the firewall").arg(ruleName)

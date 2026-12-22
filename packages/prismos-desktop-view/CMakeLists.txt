@@ -31,12 +31,13 @@ qt_add_qml_module(prismosdesktop
     NO_PLUGIN_OPTIONAL
     QML_FILES ${QML_SOURCES}
     SOURCES
-        src/deskops.cpp src/deskops.h src/desktopexec.h src/weblinks.h
+        src/deskops.cpp src/deskops.h src/desktopexec.h src/weblinks.h src/shortcuts.h src/dropmenu.h
         src/desktopmodel.cpp src/desktopmodel.h
         src/newitems.cpp
         src/format.cpp src/format.h
         src/iteminfo.cpp src/iteminfo.h
         src/thumbnail.cpp src/thumbnail.h
+        src/siteicon.h
 )
 
 target_include_directories(prismosdesktop PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)

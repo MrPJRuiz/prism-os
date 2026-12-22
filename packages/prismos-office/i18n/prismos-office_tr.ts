@@ -237,6 +237,14 @@
             <source>Each one opens as a new presentation with example slides in it. Type over them; new slides you add follow the same design.</source>
             <translation>Her biri içinde örnek slaytlar olan yeni bir sunu olarak açılır. Üzerine yazın; eklediğiniz yeni slaytlar da aynı tasarımı izler.</translation>
         </message>
+        <message>
+            <source>The menus in your language haven't downloaded yet. Prism OS tries again when this PC is online.</source>
+            <translation>Dilinizdeki menüler henüz indirilmedi. Bu bilgisayar çevrimiçi olduğunda Prism OS yeniden dener.</translation>
+        </message>
+        <message>
+            <source>Downloading the menus in your language. They show the next time you open a document.</source>
+            <translation>Dilinizdeki menüler indiriliyor. Bir sonraki belge açışınızda görünürler.</translation>
+        </message>
     </context>
     <context>
         <name>Office</name>
@@ -865,10 +873,6 @@
         <message>
             <source>Opens and saves Word files</source>
             <translation>Word dosyalarını açar ve kaydeder</translation>
-        </message>
-        <message>
-            <source>Built on LibreOffice</source>
-            <translation>LibreOffice üzerine kurulu</translation>
         </message>
     </context>
 </TS>

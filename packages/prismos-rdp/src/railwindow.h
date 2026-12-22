@@ -1,5 +1,6 @@
 #pragma once
 
+#include "input.h"
 #include "loading.h"
 
 #include <QBackingStore>
@@ -13,6 +14,7 @@
 #include <memory>
 
 class Client;
+class QInputMethodQueryEvent;
 class QPainter;
 class Rail;
 class SharpLayer;
@@ -163,6 +165,7 @@ private:
     QPoint toRemote(const QPointF &local) const;
     void sendButton(QMouseEvent *event, bool down);
     void releaseKeys();
+    void answerInputMethod(QInputMethodQueryEvent *event) const;
     void sendIcon();
     // release: Windows is still in its move loop and gets the button.
     void finishMoveSize(bool release = true);
@@ -252,6 +255,10 @@ private:
 
     // Input.
     QList<quint32> m_keysDown;
+    rdpinput::Composition m_composition;
+    // Where the app was last clicked, here: the nearest thing known to where
+    // its text cursor is, for the input method's list of words.
+    QPointF m_pressLocal;
     int m_wheelX = 0;
     int m_wheelY = 0;
     int m_pinch = 0;

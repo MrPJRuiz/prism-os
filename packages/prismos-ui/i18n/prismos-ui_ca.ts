@@ -2,6 +2,100 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ca">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>S'està iniciant de manera segura</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Introdueix la contrasenya del disc</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>Aquesta contrasenya no ha funcionat. Torna-ho a provar.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Introdueix el PIN per iniciar</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>Aquest PIN no ha funcionat. Torna-ho a provar.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Introdueix el PIN de la teva clau de seguretat</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Toca la clau de seguretat</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Introdueix la contrasenya de bloqueig total</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>Els teus fitxers estan xifrats fins que l'introdueixis</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Bloq Maj està activat</translation>
+        </message>
+    </context>
+    <context>
+        <name>ColourPickerDialog</name>
+        <message>
+            <source>Use this colour</source>
+            <translation>Utilitza aquest color</translation>
+        </message>
+        <message>
+            <source>Choose a colour</source>
+            <translation>Tria un color</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Cancel·la</translation>
+        </message>
+        <message>
+            <source>Shade</source>
+            <translation>Matís</translation>
+        </message>
+        <message>
+            <source>Hue</source>
+            <translation>To</translation>
+        </message>
+        <message>
+            <source>Hex code</source>
+            <translation>Codi hexadecimal</translation>
+        </message>
+        <message>
+            <source>R</source>
+            <translation>R</translation>
+        </message>
+        <message>
+            <source>Red</source>
+            <translation>Vermell</translation>
+        </message>
+        <message>
+            <source>G</source>
+            <translation>G</translation>
+        </message>
+        <message>
+            <source>Green</source>
+            <translation>Verd</translation>
+        </message>
+        <message>
+            <source>B</source>
+            <translation>B</translation>
+        </message>
+        <message>
+            <source>Blue</source>
+            <translation>Blau</translation>
+        </message>
+    </context>
+    <context>
         <name>ComboBox</name>
         <message>
             <source>%1, %2</source>
@@ -41,6 +135,60 @@
         <message>
             <source>Scrolling strip</source>
             <translation>Tira desplaçable</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkAddress</name>
+        <message>
+            <source>This network isn't giving your PC an address</source>
+            <translation>Aquesta xarxa no dona cap adreça IP al PC</translation>
+        </message>
+        <message>
+            <source>The router may have run out of addresses to give out. Restart the router, or try again.</source>
+            <translation>Pot ser que l'encaminador s'hagi quedat sense adreces per donar. Reinicia l'encaminador o torna-ho a provar.</translation>
+        </message>
+        <message>
+            <source>Nothing will load until it does. Restart the router, or try again.</source>
+            <translation>No es carregarà res fins que en tingui una. Reinicia l'encaminador o torna-ho a provar.</translation>
+        </message>
+        <message>
+            <source>Trying again</source>
+            <translation>S'està tornant a provar</translation>
+        </message>
+        <message>
+            <source>Try again</source>
+            <translation>Torna-ho a provar</translation>
+        </message>
+    </context>
+    <context>
+        <name>NetworkKinds</name>
+        <message>
+            <source>Is this your home, work or a public network?</source>
+            <translation>És la xarxa de casa, de la feina o una xarxa pública?</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Casa</translation>
+        </message>
+        <message>
+            <source>You trust the devices here. Find printers and screens, share files and link your phone.</source>
+            <translation>Confies en els dispositius d'aquí. Troba impressores i pantalles, comparteix fitxers i vincula el telèfon.</translation>
+        </message>
+        <message>
+            <source>Work</source>
+            <translation>Feina</translation>
+        </message>
+        <message>
+            <source>Find and use printers and shared folders. This PC shares nothing of its own unless you turn it on.</source>
+            <translation>Troba i fes servir impressores i carpetes compartides. Aquest PC no comparteix res de seu si no ho actives.</translation>
+        </message>
+        <message>
+            <source>Public</source>
+            <translation>Pública</translation>
+        </message>
+        <message>
+            <source>Cafés, hotels and anywhere else. This PC stays hidden and doesn't look for other devices.</source>
+            <translation>Cafeteries, hotels i qualsevol altre lloc. Aquest PC queda amagat i no busca altres dispositius.</translation>
         </message>
     </context>
     <context>
@@ -186,6 +334,17 @@
         <message>
             <source>Selection</source>
             <translation>Selecció</translation>
+        </message>
+    </context>
+    <context>
+        <name>PublicNetworkNote</name>
+        <message>
+            <source>This network is treated as public.</source>
+            <translation>Aquesta xarxa es tracta com a pública.</translation>
+        </message>
+        <message>
+            <source>Change</source>
+            <translation>Canvia</translation>
         </message>
     </context>
     <context>
