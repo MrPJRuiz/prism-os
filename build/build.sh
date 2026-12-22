@@ -291,7 +291,7 @@ else
     rm -f "$WORK"/build-*.log
 fi
 find "$WORK/pkgsrc" -maxdepth 1 -name '*.deb' -exec mv {} "$WORK/repo/" \;
-if [[ ${PRISMOS_PACKAGES_CHANNEL:-} = beta && -d /sqlite-beta ]]; then
+if [[ -d /sqlite-beta ]]; then
     (cd /sqlite-beta && sha256sum -c --quiet SHA256SUMS)
     cp /sqlite-beta/*.deb "$WORK/repo/"
 fi
@@ -2299,7 +2299,7 @@ rm -rf "$OUT/debs" && mkdir -p "$OUT/debs"
 find "$WORK/repo" -maxdepth 1 \( -name 'prismos-*.deb' -o -name '*+prismos[0-9]*.deb' \) ! -name '*-dbgsym_*' ! -name 'prismos-sqlite_*' \
     -exec cp {} "$OUT/debs/" \;
 # Ship the runtime and CLI together with their Beta companion.
-if [ -d /sqlite-beta ] && [ "${PRISMOS_PACKAGES_CHANNEL:-}" = beta ]; then
+if [ -d /sqlite-beta ]; then
     cp /sqlite-beta/{prismos-sqlite,libsqlite3-0,sqlite3}_*_amd64.deb "$OUT/debs/"
 fi
 if [ "$PACKAGES_ONLY" = 1 ]; then
@@ -2323,7 +2323,7 @@ install -Dm644 "$SRC/build/keys/mullvad.asc" "$MULLVAD_KEY"
 
 DEBIAN_COMPONENTS="main contrib non-free non-free-firmware"
 PACKAGES=$(grep -vE '^\s*(#|$)' "$SRC/build/packages.list" | tr '\n' ',' | sed 's/,$//')
-if [ "${PRISMOS_PACKAGES_CHANNEL:-}" = beta ]; then PACKAGES="$PACKAGES,prismos-sqlite"; fi
+if [ -d /sqlite-beta ]; then PACKAGES="$PACKAGES,prismos-sqlite"; fi
 # The image installs no Recommends, but those of Prism OS's own packages are
 # the default apps and the helpers each package was written to use. Taken
 # from their control files so a new Recommends reaches the image without a

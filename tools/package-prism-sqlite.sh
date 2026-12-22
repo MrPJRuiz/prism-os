@@ -2,7 +2,7 @@
 # Run inside the disposable Debian builder, in the directory of rebuilt debs.
 set -euo pipefail
 : "${PRISMOS_PACKAGES_CHANNEL:?}"
-[[ $PRISMOS_PACKAGES_CHANNEL == beta ]]
+[[ $PRISMOS_PACKAGES_CHANNEL =~ ^(beta|stable)$ ]]
 dest=$(realpath "${1:?output directory}")
 version=3.55.0-1~prismos1
 work=$(mktemp -d)
@@ -51,11 +51,11 @@ SQL
 )
     [[ "$output" == $'3.55.0\nwal\n1\nok' ]]
 done
-# Offer matching i386 and -dev packages even without an online Beta archive.
+# Offer matching i386 and -dev packages even without an online archive.
 # Only this root-owned file source trusts the temporary archive signing key.
 export GNUPGHOME=$work/key
 mkdir -m700 "$GNUPGHOME"
-gpg --batch --pinentry-mode loopback --passphrase '' --quick-generate-key 'Prism Beta SQLite local archive' ed25519 sign 0
+gpg --batch --pinentry-mode loopback --passphrase '' --quick-generate-key 'Prism OS SQLite local archive' ed25519 sign 0
 gpg --export >"$repo/archive.gpg"
 (
     cd "$repo"
@@ -78,7 +78,7 @@ Version: $version
 Architecture: amd64
 Maintainer: Prism OS Developers <updates@sysvoid.com>
 Depends: libsqlite3-0 (>= 3.55.0), sqlite3 (>= 3.55.0)
-Description: Prism Beta SQLite multiarch package source and CLI alias
+Description: Prism OS SQLite multiarch package source and CLI alias
 CONTROL
 dpkg-deb --root-owner-group --build "$pkg" "$dest/prismos-sqlite_${version}_amd64.deb"
 cp "$repo"/*.deb "$dest/"

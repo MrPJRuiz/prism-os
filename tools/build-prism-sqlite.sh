@@ -2,7 +2,7 @@
 # Run only in a fresh disposable prismos-builder. The two architectures must
 # carry precisely the same version for Debian Multi-Arch: same.
 set -euo pipefail
-[[ ${PRISMOS_PACKAGES_CHANNEL:-} == beta && -e /.dockerenv ]]
+[[ ${PRISMOS_PACKAGES_CHANNEL:-} =~ ^(beta|stable)$ && -e /.dockerenv ]]
 dest=$(realpath "${1:?output directory}")
 tools=$(dirname "$(realpath "$0")")
 mkdir /sql
@@ -26,7 +26,7 @@ dpkg-source -x sqlite3_3.55.0-1.dsc
 cd sqlite3-3.55.0
 sed -i 's/tcl9.1-dev/tcl9.0-dev/;s/, pkgconf,/, pkgconf:native,/' debian/control
 sed -i 's/TCLV_SECONDARY = 9.1/TCLV_SECONDARY = 9.0/' debian/rules
-sed -i '1i sqlite3 (3.55.0-1~prismos1) trixie; urgency=medium\n\n  * Rebuild for Prism OS Beta with trixie Tcl 9.0 and 8.6.\n\n -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 14:51:00 +0000\n' debian/changelog
+sed -i '1i sqlite3 (3.55.0-1~prismos1) trixie; urgency=medium\n\n  * Rebuild for Prism OS with trixie Tcl 9.0 and 8.6.\n\n -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 14:51:00 +0000\n' debian/changelog
 cp -a . ../i386
 dpkg-buildpackage -B -us -uc -J6
 (

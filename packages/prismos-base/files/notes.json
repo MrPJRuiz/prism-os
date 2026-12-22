@@ -1,6 +1,29 @@
 {
   "builds": [
     {
+      "build": 1687,
+      "date": "2026-12-22T15:25:33Z",
+      "source": "680fb0fd983b592e38c7a5c27ce4296d79b52ab0",
+      "items": [
+        {
+          "category": "improved",
+          "text": "The OS selector opens without an intro animation. Choose a system or let your default start after five seconds. Change the delay in Start-up disk."
+        },
+        {
+          "category": "improved",
+          "text": "SQLite 3.55.0 now serves system applications including Mail. Existing restore point protection stays enabled."
+        },
+        {
+          "category": "improved",
+          "text": "Files gains audio CD support. Network profiles, driver enrollment, controller support, office integration, Windows Mode and translations have been updated."
+        },
+        {
+          "category": "new",
+          "text": "On compatible Intel PCs running Linux 7.4 or newer, AC power can enable a brief CPU boost after I/O."
+        }
+      ]
+    },
+    {
       "build": 1686,
       "date": "2026-12-22T13:10:28Z",
       "source": "b53a7628eb5f043da79f6dad5f6aa153e9a97d5b",

@@ -99,15 +99,15 @@ fi
 # Keep i386 build dependencies out of the main ISO builder. Cache the
 # verified package set by recipe rather than rebuilding for every image.
 sql_mount=()
-if [[ ${PRISMOS_PACKAGES_CHANNEL:-} = beta && ( ${1:-} != --packages || -z ${PRISMOS_ONLY:-} ||
-      " ${PRISMOS_ONLY:-} " = *" prismos-mail "* || " ${PRISMOS_ONLY:-} " = *" prismos-sqlite "* ) ]]; then
+if [[ ${1:-} != --packages || -z ${PRISMOS_ONLY:-} ||
+      " ${PRISMOS_ONLY:-} " = *" prismos-mail "* || " ${PRISMOS_ONLY:-} " = *" prismos-sqlite "* ]]; then
     key=$(sha256sum tools/{build,package}-prism-sqlite.sh build/Dockerfile | sha256sum | cut -c1-20)
     sql_dir="$PWD/out/sqlite-beta/$key"
     mkdir -p "$sql_dir"
     (
         flock 9
         if ! (cd "$sql_dir" && sha256sum -c --quiet SHA256SUMS 2>/dev/null); then
-            docker run --rm -e PRISMOS_PACKAGES_CHANNEL=beta -v "$PWD/tools:/tools:ro" \
+            docker run --rm -e PRISMOS_PACKAGES_CHANNEL="${PRISMOS_PACKAGES_CHANNEL:-stable}" -v "$PWD/tools:/tools:ro" \
                 -v "$sql_dir:/result" prismos-builder bash /tools/build-prism-sqlite.sh /result
             (cd "$sql_dir" && sha256sum ./*.deb >SHA256SUMS)
         fi
