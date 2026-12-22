@@ -64,6 +64,11 @@ nvidia_firmware() {
 
 install() {
     inst_simple /usr/lib/prismos/startup-manager
+    # Plymouth resolves image names inside its theme directory. Link the
+    # runtime marker in the initrd only, before /usr becomes read-only.
+    local theme="$initdir/usr/share/plymouth/themes/prismos/v5"
+    mkdir -p "$theme"
+    ln -sfn /run/prismos-startup/selected "$theme/selected.png"
     if nvidia_own; then
         inst_multiple modprobe
         nvidia_firmware

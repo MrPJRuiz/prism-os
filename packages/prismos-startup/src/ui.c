@@ -476,10 +476,10 @@ static void tiles_view(cairo_t *cr, const struct sm_ui *ui, double top)
     const struct sm_target *def = &ui->targets[ui->default_index];
     if (ui->countdown >= 0) {
         int left = (int)ceil(ui->countdown);
-        snprintf(title, sizeof title,
+        snprintf(title, sizeof title, "%s", tr("Choose what to start"));
+        snprintf(sub, sizeof sub,
                  left == 1 ? tr("Starting %s in %d second") : tr("Starting %s in %d seconds"),
                  def->name, left);
-        snprintf(sub, sizeof sub, "%s", tr("Press any key to stay on this screen."));
     } else {
         snprintf(title, sizeof title, "%s", tr("Choose what to start"));
         if (ui->focus == F_FIRMWARE)

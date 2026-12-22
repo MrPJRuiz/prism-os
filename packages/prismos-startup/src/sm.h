@@ -127,6 +127,7 @@ enum sm_key {
 struct sm_keys;
 struct sm_keys *sm_keys_open(void);
 enum sm_key sm_keys_read(struct sm_keys *k, int timeout_ms, char *ch, int ch_size);
+bool sm_keys_pending(struct sm_keys *k, int timeout_ms);
 void sm_keys_close(struct sm_keys *k);
 bool sm_key_held(int code);
 bool sm_space_held_at_start(void);

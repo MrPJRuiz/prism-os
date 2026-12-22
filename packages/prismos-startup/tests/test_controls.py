@@ -30,7 +30,7 @@ class Controls(unittest.TestCase):
             if args[0] == "status":
                 return json.loads(out.getvalue())
 
-    def test_dual_boot_defaults_to_space_and_preserves_explicit_choices(self):
+    def test_unconfigured_grub_and_preserving_explicit_choices(self):
         self.ns["systems"] = lambda: [dict(kind="prismos"), dict(kind="windows")]
         self.call("sync")
         self.assertEqual(self.call("status")["mode"], "hold")

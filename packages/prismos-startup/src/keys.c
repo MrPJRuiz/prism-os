@@ -151,6 +151,13 @@ struct sm_keys *sm_keys_open(void)
     return k;
 }
 
+/* Skip the remaining animation without consuming the first selector key. */
+bool sm_keys_pending(struct sm_keys *k, int timeout_ms)
+{
+    struct pollfd p = { .fd = k->fd, .events = POLLIN };
+    return poll(&p, 1, timeout_ms) > 0 && (p.revents & POLLIN);
+}
+
 static int byte(struct sm_keys *k, int timeout_ms)
 {
     struct pollfd p = { .fd = k->fd, .events = POLLIN };

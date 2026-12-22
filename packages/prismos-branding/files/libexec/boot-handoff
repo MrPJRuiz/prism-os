@@ -27,6 +27,12 @@ if ! systemctl list-jobs --no-legend --plain 2>/dev/null |
     exec plymouth quit
 fi
 
+# The OS picker already played First Light. Keep its background until
+# the greeter paints, without starting the greeter animation again.
+if [ -e /run/prismos-startup/selected ]; then
+    exec plymouth quit --retain-splash
+fi
+
 # SDDM reads these in order and the last [Autologin] User= wins.
 autologin=$(cat /usr/lib/sddm/sddm.conf.d/*.conf /etc/sddm.conf.d/*.conf /etc/sddm.conf 2>/dev/null |
     awk '/^\[/ { section = $0 } section == "[Autologin]" && /^User=/ { user = substr($0, 6) } END { print user }')

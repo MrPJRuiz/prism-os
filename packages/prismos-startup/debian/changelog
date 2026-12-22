@@ -1,3 +1,15 @@
+prismos-startup (0.1.4+r1685~beta3) trixie; urgency=medium
+
+  * Share the selector handoff through writable runtime storage.
+
+ -- Prism OS <updates@sysvoid.com>  Tue, 22 Dec 2026 12:51:00 +0000
+
+prismos-startup (0.1.4+r1685~beta2) trixie; urgency=medium
+
+  * Play one interruptible First Light reveal before the OS selector.
+
+ -- Prism OS <updates@sysvoid.com>  Tue, 22 Dec 2026 12:48:00 +0000
+
 prismos-startup (0.1.4+r1685~beta1) trixie; urgency=medium
 
   * Leave the First Light animation to Plymouth. Accept input while the monitor syncs.

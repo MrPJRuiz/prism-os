@@ -8,9 +8,9 @@ Prism OS is a gaming-focused Debian distribution in development based on
 
 ## Beta boot changes
 
-On new Beta installations, Prism OS plays First Light once on the way to sign-in. Hold **Space** at power-on for the OS selector, including Windows and available recovery options. Encrypted disks still prompt for unlock.
+On new Beta installations, First Light plays once, then **Choose what to start** shows Prism OS, detected systems such as Windows, and available recovery options. Press an arrow to stop the timer and choose a tile. Press Enter to start immediately. Without input, the default starts after a short countdown.
 
-Existing installations keep their saved preference. Choose the Space option in **Settings → System → Start-up disk** to skip the automatic countdown. Select the every-start option to see the OS selector on each boot.
+Existing installations keep their preferences. In **Settings → System → Start-up disk**, select the every-start option and a three-second wait to match the Beta test PC. Encrypted disks still prompt for unlock.
 
 ## Stable · Refraction RC5.3 · build 1685
 

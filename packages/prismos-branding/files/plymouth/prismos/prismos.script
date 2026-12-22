@@ -174,6 +174,10 @@ fun relayout() {
 
 mode = Plymouth.GetMode();
 booting = (mode == "boot");
+# Only a completed initrd selector creates this temporary image link.
+selected = 0;
+if (booting && Image("v5/selected.png"))
+    selected = 1;
 
 t = 0;
 rate = FPS;
@@ -392,6 +396,12 @@ fun draw_greeting(seconds, alpha) {
     if (scene_width != screen_w || scene_height != screen_h)
         layout_v5();
     sky.SetOpacity(alpha);
+    if (global.selected) {
+        emblem.SetOpacity(0);
+        rail.SetOpacity(0);
+        glint.SetOpacity(0);
+        return;
+    }
     idx = Math.Min(21, Math.Int(seconds * 24));
     if (idx != global.mark_index) {
         emblem.SetImage(Image("v5/mark" + idx + ".png").Scale(Math.Int(290 * unit), Math.Int(230 * unit)));

@@ -6,6 +6,30 @@ import unittest
 
 
 class CommandLine(unittest.TestCase):
+    def test_animation_preserves_first_arrow(self):
+        src = Path(__file__).parents[1] / "src"
+        code = r"""
+#include "keys.c"
+#include <assert.h>
+int main(void) {
+    int pipefd[2];
+    assert(pipe(pipefd) == 0);
+    struct sm_keys keys = {.fd = pipefd[0]};
+    assert(!sm_keys_pending(&keys, 1));
+    assert(write(pipefd[1], "\033[C", 3) == 3);
+    assert(sm_keys_pending(&keys, 0));
+    char ch[8];
+    assert(sm_keys_read(&keys, 0, ch, sizeof ch) == SK_RIGHT);
+    assert(!sm_keys_pending(&keys, 0));
+}
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            flags = subprocess.check_output(["pkg-config", "--cflags", "cairo"], text=True)
+            subprocess.run(["cc", "-D_GNU_SOURCE", "-I", str(src.resolve()), *flags.split(),
+                            "-x", "c", "-", "-o", "keys"], cwd=tmp, input=code,
+                           text=True, check=True)
+            subprocess.run(["./keys"], cwd=tmp, check=True)
+
     def test_boot_modes(self):
         src = (Path(__file__).parents[1] / "src/main.c").read_text()
         parser = src.split("static const char *asked(void)", 1)[1].split("\n}", 1)[0]

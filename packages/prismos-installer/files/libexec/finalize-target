@@ -85,8 +85,11 @@ if [ -n "$entry" ]; then
     chmod 0755 "$root/etc/grub.d/30_windows"
 fi
 
-# Keep the default Space shortcut even on dual-boot PCs. Register Windows
-# above, but leave the decision to show a countdown to Start-up disk settings.
+# Play First Light, then offer the OS selector on every normal boot.
+if [ -x "$root/usr/libexec/prismos/startup-ctl" ]; then
+    in_target /usr/libexec/prismos/startup-ctl mode always
+    in_target /usr/libexec/prismos/startup-ctl wait 3
+fi
 
 # SDDM reads /etc/sddm.conf after sddm.conf.d, so anything there would
 # override first-boot setup's session (99-prismos-setup.conf). Prism OS sets

@@ -1,20 +1,21 @@
 # Beta boot test · December 22, 2026
 
-The previous dual-boot installer turned on the every-start OS picker whenever it detected another system. That picker loaded NVIDIA, ran a separate copy of First Light and waited for the countdown. Plymouth then started its own animation.
+The development PC starts First Light, then displays **Choose what to start**. The selector uses the existing Prism OS, Windows and Restore points tiles according to what is available. Select a tile with the arrow keys and press Enter. Pressing an arrow during First Light advances to the selector and preserves that input.
 
-Beta keeps OS selection on **Space** for new installs and preserves existing settings on upgrades. On the development PC we changed the saved preference from every start to Space. The optional chooser now takes input during display sync and hands the background to Plymouth for a single logo reveal. Password checks, restore access and the configured countdown remain available.
+The animation runs for up to 0.96 seconds once the graphics driver is ready. The default three-second countdown overlaps external display sync. A slow display can extend the wait to allow at least 1.5 seconds after the estimated sync time. Longer configured timers retain their full duration. After selection, Plymouth keeps the background and handles disk unlock. The greeter skips its extra animated overlay.
+
+New installations use this flow. Existing PCs keep their preferences in **Settings → System → Start-up disk**. Set the selector to appear every start with a three-second wait to match this test.
 
 ## Development PC
 
-One boot per configuration, using the same kernel and NVIDIA driver. Times are seconds from kernel start, excluding firmware and GRUB. The service duration includes keyboard detection.
+One unattended boot per configuration on the same kernel and NVIDIA driver. Times are seconds since kernel start, excluding firmware and GRUB. The earlier direct-to-sign-in experiment skipped the OS chooser and is excluded from this comparison.
 
-| Measurement | Previous | Beta |
+| Event | Previous | Beta |
 | --- | ---: | ---: |
-| Selector service duration | 10.71 | 1.14 |
-| Plymouth start requested | 14.86 | 5.30 |
-| SDDM greeter session started | 17.15 | 9.33 |
-| systemd startup complete | 21.14 | 13.05 |
+| First Light ends and selector begins | 9.70 s | 7.59 s |
+| Prism OS continues automatically | 14.74 s | 11.19 s |
+| SDDM greeter session starts | 17.15 s | 13.81 s |
 
-The greeter and weather service were active after restart. Settings detected both Windows and Prism OS, with Prism OS still the default. The test measured the direct path to sign-in on an unencrypted PC. It did not measure when the monitor first became visible.
+The final run logged 23 animation frames, a successful selector handoff and no greeter overlay marker. The development PC reported Windows and recovery available. All six startup tests passed.
 
-Before release, check the display transitions in person, a fresh dual-boot installation, Space selection, encrypted disk unlock and the optional countdown on a slow external display.
+These timings measure software events. Confirm the physical display transitions, Windows selection, encrypted disk unlock and fresh installation separately before release.
