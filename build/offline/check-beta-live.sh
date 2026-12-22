@@ -5,14 +5,17 @@ cd -- "$(dirname -- "$0")"
 python3 beta-refresh.py check beta-live.tsv
 test -z "$(dpkg --audit)"
 apt-get check
-test "$(uname -r)" = 7.4.0-prism-beta1
+case "$(uname -r)" in
+    7.4.0-prism-beta1|7.4.0-prism-beta3|7.4.0-prism-beta3-pc) ;;
+    *) exit 1 ;;
+esac
 mokutil --sb-state | grep -F 'SecureBoot enabled'
 for cfg in /boot/grub/{grub,custom}.cfg; do
     grub-script-check "$cfg"
 done
-for kernel in 7.4.0-prism-beta1 7.3.10+deb14-amd64; do
+for kernel in "$(uname -r)" 7.3.10+deb14-amd64; do
     test -s "/boot/initrd.img-$kernel"
-    grep -Fq "prismos_linux /vmlinuz-$kernel " /boot/grub/grub.cfg
+    grep -Fq "/vmlinuz-$kernel " /boot/grub/{grub,custom}.cfg
     sbverify --list "/boot/vmlinuz-$kernel" | grep -F 'signature 1'
     test -n "$(modinfo -k "$kernel" -F signer nvidia)"
     test "$(modinfo -k "$kernel" -F version nvidia)" = 620.85.02
@@ -22,6 +25,7 @@ for unit in ssh NetworkManager sddm bluetooth systemd-resolved; do
 done
 test -x /usr/lib/udev/mtp-probe
 systemctl is-system-running
+bash ./check-firmware.sh
 nvidia-smi --query-gpu=name,driver_version --format=csv
 python3 -c 'import apt,sys; assert sys.version_info[:2] == (3,13)'
 python3.15 - <<'PY'

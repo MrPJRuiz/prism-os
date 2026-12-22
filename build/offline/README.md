@@ -119,7 +119,8 @@ EFI variables or signed local kernel into the image.
    `bash /src/build/offline/linux74.sh CONFIG linux-7.4.tar.xz OUT linux_7.3.10-1.debian.tar.xz`.
    CONFIG is the signed live kernel's Debian amd64 config. Use the kernel.org
    final archive and Debian's source packaging diff. This builds a broad
-   hardware configuration with Debian's EFI lockdown patches. The build needs
+   hardware configuration with Debian's EFI lockdown patches and the
+   [Beta firmware compatibility fixes](../../docs/beta-firmware.md). The build needs
    the normal kernel build dependencies including libelf-dev, libssl-dev,
    flex, bison, bc, kmod, zstd, patch and rsync. Discard the build key with
    the disposable builder. Only stage OUT/linux.deb at

@@ -1,0 +1,2 @@
+# Preserve unified-diff context (including tabs and empty lines) and mail trailers.
+*.patch whitespace=-space-before-tab,-blank-at-eol,-blank-at-eof

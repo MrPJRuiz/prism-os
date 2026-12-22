@@ -1,3 +1,9 @@
+prismos-base (0.1.42+prism2+r1687+beta3) trixie; urgency=medium
+
+  * Keep the signed fallback for both Beta 2 and Beta 3 kernels.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 18:25:00 +0000
+
 prismos-base (0.1.42+prism2+r1687+beta2) trixie; urgency=medium
 
   * Skip LVM monitoring before start limits on non-device-mapper systems.

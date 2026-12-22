@@ -64,12 +64,20 @@ use_kernel() {
 #
 # No "Loading Linux" lines: GRUB would print them over the menu's background
 # for the second before the boot splash appears.
+has_signed_fallback() {
+    case "$kernel" in
+        vmlinuz-7.4.0-prism-beta2|vmlinuz-7.4.0-prism-beta3|vmlinuz-7.4.0-prism-beta3-pc)
+            [ -n "$rescue" ] ;;
+        *) return 1 ;;
+    esac
+}
+
 entry() {
     echo "menuentry '$(echo "$1" | grub_quote)' --class $2 --class gnu-linux --class gnu --class os --unrestricted ${5:-} \$menuentry_id_option '$3' {"
     save_default_entry | grub_add_tab
     # shim can reject a locally signed kernel before Linux runs. Load a
     # complete Debian kernel/initrd pair in this same menu selection.
-    if [ "$kernel" = vmlinuz-7.4.0-prism-beta2 ] && [ -n "$rescue" ]; then
+    if has_signed_fallback; then
         echo '	if [ "$prismos_mok_skipped" = 1 ]; then'
         echo "		prismos_linux $dir/vmlinuz-$rescue $root \"$4 prismos.mok_fallback=1\""
         echo "		initrd $dir/initrd.img-$rescue"
@@ -146,7 +154,7 @@ echo '}'
 use_kernel "$(echo "$kernels" | sed -n 1p)"
 # BootNext is consumed before MokManager runs. Enrollment reboots to
 # the regular entry. Only timeout or Continue boot reaches this path.
-if [ "$kernel" = vmlinuz-7.4.0-prism-beta2 ] && [ -n "$rescue" ]; then
+if has_signed_fallback; then
     echo 'if [ "$prismos_mok_pending" = 1 ]; then'
     echo '    set prismos_mok_skipped=1'
     echo '    save_env prismos_mok_skipped'

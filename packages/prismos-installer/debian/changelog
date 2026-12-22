@@ -1,3 +1,9 @@
+prismos-installer (0.1.23) trixie; urgency=medium
+
+  * Use the Beta 3 kernel for the Graphics step.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 18:25:00 +0000
+
 prismos-installer (0.1.22) trixie; urgency=medium
 
   * Highlight the MOK code and boot instructions and select the enrollment ESP.

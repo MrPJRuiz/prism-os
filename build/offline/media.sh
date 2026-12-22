@@ -57,7 +57,7 @@ prepare)
     if [[ -f $graphics ]]; then
         [[ $suite == beta ]]
         test "$(dpkg-deb -f "$graphics" Package)" = prismos-linux74
-        test "$(dpkg-deb -f "$graphics" Version)" = 7.4.0-2
+        test "$(dpkg-deb -f "$graphics" Version)" = 7.4.0-3
         test -x root/usr/libexec/prismos-installer/graphics
         test -x root/usr/sbin/prism-enroll
         test -x root/usr/bin/sbsign

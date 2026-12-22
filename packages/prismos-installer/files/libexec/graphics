@@ -11,7 +11,7 @@ import tempfile
 
 STATE = Path('/run/prismos-install-graphics')
 KEYS = Path('/var/lib/prismos/boot-keys')
-KERNEL = '7.4.0-prism-beta2'
+KERNEL = '7.4.0-prism-beta3'
 PAYLOAD = Path('/usr/share/prism-beta-graphics')
 SUITE = Path('/etc/apt/sources.list.d/prismos.sources')
 TABLE = Path('/usr/share/prismos/nvidia-branches.tsv')

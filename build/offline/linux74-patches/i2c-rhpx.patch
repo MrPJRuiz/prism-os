@@ -1,0 +1,13 @@
+--- a/drivers/i2c/i2c-core-acpi.c
++++ b/drivers/i2c/i2c-core-acpi.c
+@@ -171,6 +171,10 @@
+ 	if (!info->addr)
+ 		return -EINVAL;
+ 
++	/* MSFT8000 (RHPX) lists bus references, not clients, at 0xffff. */
++	if (info->addr == 0xffff && acpi_dev_hid_uid_match(adev, "MSFT8000", NULL))
++		return -ENODEV;
++
+ 	return 0;
+ }
+ 
