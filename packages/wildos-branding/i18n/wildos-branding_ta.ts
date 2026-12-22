@@ -2452,6 +2452,10 @@
             <source>This week's camera and microphone use in History</source>
             <translation>இந்த வாரம் கேமரா மற்றும் மைக்ரோஃபோன் பயன்பாடு வரலாற்றில்</translation>
         </message>
+        <message>
+            <source>In use now</source>
+            <translation>இப்போது பயன்பாட்டில்</translation>
+        </message>
     </context>
     <context>
         <name>PasswordPill</name>
@@ -2544,6 +2548,77 @@
         <message>
             <source>Now</source>
             <translation>இப்போது</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Turn back on</source>
+            <translation>மீண்டும் இயக்கு</translation>
+        </message>
+        <message>
+            <source>The network is off</source>
+            <translation>நெட்வொர்க் முடக்கப்பட்டுள்ளது</translation>
+        </message>
+        <message>
+            <source>The panic key cut it. Turn it back on when you are ready.</source>
+            <translation>அவசர விசை அதைத் துண்டித்தது. நீங்கள் தயாரானதும் மீண்டும் இயக்கவும்.</translation>
+        </message>
+        <message>
+            <source>A USB device</source>
+            <translation>ஒரு USB சாதனம்</translation>
+        </message>
+        <message>
+            <source>%1 says it's a keyboard. Allow it only if you plugged in a keyboard.</source>
+            <translation>%1 தன்னை ஒரு விசைப்பலகை என்று கூறுகிறது. நீங்கள் விசைப்பலகையை இணைத்திருந்தால் மட்டும் அனுமதிக்கவும்.</translation>
+        </message>
+        <message>
+            <source>%1 says it's a network adapter. Allow it only if you recognise it.</source>
+            <translation>%1 தன்னை ஒரு நெட்வொர்க் அடாப்டர் என்று கூறுகிறது. உங்களுக்குத் தெரிந்ததாக இருந்தால் மட்டும் அனுமதிக்கவும்.</translation>
+        </message>
+        <message>
+            <source>%1 was plugged in. Allow it only if you recognise it.</source>
+            <translation>%1 இணைக்கப்பட்டது. உங்களுக்குத் தெரிந்ததாக இருந்தால் மட்டும் அனுமதிக்கவும்.</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>மதிப்பாய்வு</translation>
+        </message>
+        <message>
+            <source>Allow once</source>
+            <translation>ஒரு முறை அனுமதி</translation>
+        </message>
+        <message>
+            <source>Keep blocked</source>
+            <translation>தடுத்தே வை</translation>
+        </message>
+        <message>
+            <source>Wild OS blocked a USB device</source>
+            <translation>Wild OS ஒரு USB சாதனத்தைத் தடுத்தது</translation>
+        </message>
+        <message>
+            <source>You can also allow it from the shield on the taskbar.</source>
+            <translation>பணிப்பட்டியில் உள்ள கேடயத்திலிருந்தும் அதை அனுமதிக்கலாம்.</translation>
+        </message>
+        <message>
+            <source>A security update has been ready for over a day. Installing it keeps your computer protected.</source>
+            <translation>ஒரு பாதுகாப்புப் புதுப்பிப்பு ஒரு நாளுக்கும் மேலாகத் தயாராக உள்ளது. அதை நிறுவினால் உங்கள் கணினி பாதுகாப்பாக இருக்கும்.</translation>
+        </message>
+        <message>
+            <source>%1 security updates have been ready for over a day. Installing them keeps your computer protected.</source>
+            <translation>%1 பாதுகாப்புப் புதுப்பிப்புகள் ஒரு நாளுக்கும் மேலாகத் தயாராக உள்ளன. அவற்றை நிறுவினால் உங்கள் கணினி பாதுகாப்பாக இருக்கும்.</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>பிறகு</translation>
+        </message>
+        <message>
+            <source>Install now</source>
+            <translation>இப்போது நிறுவு</translation>
+        </message>
+        <message>
+            <source>Security updates are waiting</source>
+            <translation>பாதுகாப்பு புதுப்பிப்புகள் காத்திருக்கின்றன</translation>
         </message>
     </context>
     <context>

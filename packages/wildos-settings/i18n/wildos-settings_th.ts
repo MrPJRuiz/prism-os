@@ -597,15 +597,15 @@
         </message>
         <message>
             <source>Installed pointers</source>
-            <translation type="unfinished" />
+            <translation>ตัวชี้ที่ติดตั้งแล้ว</translation>
         </message>
         <message>
             <source>Other pointer sets on this PC</source>
-            <translation type="unfinished" />
+            <translation>ชุดตัวชี้อื่นบนพีซีเครื่องนี้</translation>
         </message>
         <message>
             <source>Choose a pointer set</source>
-            <translation type="unfinished" />
+            <translation>เลือกชุดตัวชี้</translation>
         </message>
     </context>
     <context>
@@ -18485,6 +18485,241 @@
         <message>
             <source>Choose a folder of pictures</source>
             <translation>เลือกโฟลเดอร์รูปภาพ</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>ติดตั้งไดรเวอร์แล้ว</translation>
+        </message>
+        <message>
+            <source>Wild OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>Wild OS ติดตั้งไดรเวอร์สำหรับฮาร์ดแวร์ในพีซีเครื่องนี้แล้ว เริ่มระบบใหม่เพื่อเริ่มใช้งาน</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>เริ่มระบบใหม่เพื่อให้มีเสียง</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Wild OS switched it to another one, which works after a restart.</source>
+            <translation>ชิปเสียงของพีซีเครื่องนี้ไม่เริ่มทำงานด้วยไดรเวอร์ปกติ Wild OS เปลี่ยนไปใช้ไดรเวอร์อื่นแล้ว ซึ่งจะใช้งานได้หลังจากเริ่มระบบใหม่</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>เริ่มระบบใหม่เพื่อแก้ไขกราฟิกของคุณ</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Wild OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>การ์ดจอของคุณเริ่มทำงานไม่ถูกต้อง โปรเซสเซอร์จึงแสดงผลหน้าจอแทน วิดีโอและเว็บไซต์จะช้า Wild OS เปลี่ยนการตั้งค่าที่เข้ากับพีซีเครื่องนี้ไม่ได้แล้ว เริ่มระบบใหม่เพื่อใช้การ์ดจอ</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>การ์ดจอของคุณไม่ทำงาน</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Wild OS เริ่มการ์ดจอของพีซีเครื่องนี้ไม่ได้ โปรเซสเซอร์จึงแสดงผลหน้าจอแทน วิดีโอ เกม และบางเว็บไซต์จะช้ากว่าที่ควร</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>รับไดรเวอร์ของ NVIDIA</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>กราฟิก NVIDIA ของคุณใช้ไดรเวอร์พื้นฐานอยู่ ไดรเวอร์ของ NVIDIA เร็วกว่าและใช้ได้กับแอปและเกมมากกว่า</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>เปลี่ยนไปใช้ไดรเวอร์ของ NVIDIA เอง</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>ไดรเวอร์ NVIDIA ของ Debian บนพีซีเครื่องนี้ยังใช้งานได้ต่อไป แต่รุ่นของ NVIDIA เองใหม่กว่าและมีบั๊กในเกมน้อยกว่า โดยเฉพาะเมื่อใช้ VSync เปลี่ยนได้ในการตั้งค่าเมื่อคุณสะดวก</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>Wi-Fi ต้องใช้ไดรเวอร์</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>Wi-Fi ของ Broadcom ในพีซีเครื่องนี้ต้องใช้ไดรเวอร์ของ Broadcom เชื่อมต่อด้วยสายหรือการเชื่อมต่อผ่านโทรศัพท์ แล้วตั้งค่าในการตั้งค่า</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Xbox Wireless Adapter ต้องใช้ไดรเวอร์</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>คอนโทรลเลอร์จะเชื่อมต่อกับ Xbox Wireless Adapter ของคุณไม่ได้จนกว่าจะติดตั้งไดรเวอร์ ตั้งค่าได้ในการตั้งค่า</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>กล้องของคุณต้องใช้ไดรเวอร์</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>กล้อง FaceTime HD ของ Mac เครื่องนี้ต้องใช้ไดรเวอร์และซอฟต์แวร์ของ Apple สำหรับกล้อง ตั้งค่าได้ในการตั้งค่า</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>ตั้งค่า</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>ถังรีไซเคิล</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>จุดคืนค่าเก่า</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>ไฟล์อัปเดต</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>แคชของแอป</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>สิ่งที่หลงเหลือจากแอปที่ลบแล้ว</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>พื้นที่ที่ไม่ได้ใช้ในโหมด Windows</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>ไฟล์ขนาดใหญ่ในดาวน์โหลด</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>เพิ่มพื้นที่ว่างโดยอัตโนมัติแล้ว</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Wild OS cleared %1: %2.</source>
+            <translation>ดิสก์ใกล้เต็ม Wild OS จึงล้าง %1: %2</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>เปิดการตั้งค่า</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>นำไดรเวอร์ของ NVIDIA ออกแล้ว</translation>
+        </message>
+        <message>
+            <source>Wild OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/wildos/graphics-driver.</source>
+            <translation>Wild OS นำไดรเวอร์โอเพนซอร์สกลับมาใช้เพื่อให้หน้าจอยังทำงานได้ แล้วเริ่มระบบใหม่ คุณลองใช้ไดรเวอร์ของ NVIDIA อีกครั้งหรือเลือกเวอร์ชันอื่นได้ในการตั้งค่า &gt; ไดรเวอร์กราฟิก บันทึกสิ่งที่พีซีกำลังทำอยู่เก็บไว้ใน /var/log/wildos/graphics-driver</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>ไดรเวอร์ของ NVIDIA ไม่เริ่มทำงาน</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>Wild OS เริ่มด้วยไดรเวอร์โอเพนซอร์สเพื่อให้หน้าจอยังทำงานได้ คุณติดตั้งไดรเวอร์ของ NVIDIA อีกครั้งได้ในการตั้งค่า &gt; ไดรเวอร์กราฟิก ดูสิ่งที่เกิดขึ้นได้ใน /var/log/wildos/graphics-driver.log</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>เริ่มระบบใหม่อีกครั้งเพื่อใช้แอป 32 บิต</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Wild OS has updated it now. Restart once more and they will work.</source>
+            <translation>เปิด Steam และแอป 32 บิตแล้ว แต่เมนูเริ่มต้นระบบไม่เคยได้รับการอัปเดต จึงยังปิดอยู่ ตอนนี้ Wild OS อัปเดตให้แล้ว เริ่มระบบใหม่อีกครั้งแล้วจะใช้งานได้</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>เปิดใช้แอป 32 บิตไม่ได้</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Wild OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/wildos/32bit.log.</source>
+            <translation>เปิด Steam และแอป 32 บิตแล้ว แต่ Wild OS อัปเดตเมนูเริ่มต้นระบบไม่ได้ จึงยังปิดอยู่และการเริ่มระบบใหม่จะไม่ช่วย ดูข้อผิดพลาดที่เกิดขึ้นได้ใน /var/log/wildos/32bit.log</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>ประหยัดหน่วยความจำเปิดอยู่</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Wild OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>พีซีเครื่องนี้มีหน่วยความจำ 4 GB หรือน้อยกว่า Wild OS จึงบีบอัดหน่วยความจำที่ไม่ได้ใช้มาสักระยะ คุณปิดได้ในการตั้งค่า &gt; พลังงาน</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>ประหยัดหน่วยความจำปิดอยู่</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>พีซีเครื่องนี้มีหน่วยความจำเพียงพอให้แอปเปิดได้เร็วที่สุด คุณเปิดประหยัดหน่วยความจำได้ทุกเมื่อในการตั้งค่า &gt; พลังงาน</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>เปิด</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>ใช้แบบเดิมต่อไป</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>ใช้หน่วยความจำน้อยลงไหม</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Wild OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>ประหยัดหน่วยความจำจะบีบอัดหน่วยความจำที่ไม่ได้ใช้มาสักระยะ เพื่อให้ Wild OS ใช้น้อยลง แอปอาจเปิดช้าลงเล็กน้อยหลังจากพีซีไม่ได้ใช้งาน คุณเปลี่ยนได้ทุกเมื่อในการตั้งค่า &gt; พลังงาน</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>ไดรเวอร์ของ NVIDIA</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>ไดรเวอร์ Wi-Fi</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>ไดรเวอร์ของ Xbox Wireless Adapter</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>ไดรเวอร์ของกล้อง</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>รีสตาร์ต และทันทีที่หน้าจอสีน้ำเงินปรากฏ ให้กดปุ่มลูกศรลง (หน้าจอจะรอเพียง 10 วินาที) เลือก Enroll MOK ไม่ใช่ Continue boot ตามด้วย Continue แล้ว Yes พิมพ์รหัส %1 ด้วยตัวพิมพ์เล็กแล้วกด Enter (จะไม่แสดงอะไรขณะพิมพ์) จากนั้นเลือก Reboot ดูภาพหน้าจอนี้ได้ในการตั้งค่า</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>%1 เริ่มทำงานไม่ได้เมื่อ Secure Boot เปิดอยู่</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>เฟิร์มแวร์ของพีซีเครื่องนี้ไม่ยอมรับคำขอให้เชื่อถือคีย์ของไดรเวอร์ จึงจะไม่มีหน้าจอสีน้ำเงินให้อนุมัติ ดูสิ่งที่คุณทำได้ในการตั้งค่า</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>หน้าจอสีน้ำเงินไม่ปรากฏ</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 ปิดอยู่เนื่องจากคีย์ยังไม่ได้รับการอนุมัติ และพีซีเครื่องนี้เริ่มทำงานโดยไม่ได้ถามคุณ</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>คีย์ของไดรเวอร์ไม่ได้รับการอนุมัติ</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 ปิดอยู่เนื่องจากหน้าจอสีน้ำเงินหมดเวลา ถูกปิด หรือไม่ได้รับรหัสที่ถูกต้อง หน้าจอนี้จะกลับมาอีกในการรีสตาร์ตครั้งถัดไป</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1 ต้องทำอีกหนึ่งขั้นตอน</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>Secure Boot เปิดอยู่ พีซีเครื่องนี้จึงต้องเชื่อถือคีย์ที่ใช้ลงนามไดรเวอร์</translation>
         </message>
     </context>
     <context>

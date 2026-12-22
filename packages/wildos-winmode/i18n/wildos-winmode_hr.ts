@@ -759,6 +759,153 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>The Windows app</source>
+            <translation>Windows aplikacija</translation>
+        </message>
+        <message>
+            <source>Windows mode is still being set up. Windows apps open once it's finished.</source>
+            <translation>Windows način rada još se postavlja. Windows aplikacije otvarat će se kad postavljanje završi.</translation>
+        </message>
+        <message>
+            <source>Windows mode is busy. Try again in a moment.</source>
+            <translation>Windows način rada je zauzet. Pokušajte ponovno za koji trenutak.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't set up on this PC. Set it up again from Settings.</source>
+            <translation>Windows način rada nije postavljen na ovom računalu. Ponovno ga postavite u Postavkama.</translation>
+        </message>
+        <message>
+            <source>Windows mode on this PC is set up for another account.</source>
+            <translation>Windows način rada na ovom računalu postavljen je za drugi račun.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC is short of free memory. Close some apps, then try again.</source>
+            <translation>Windows se nije mogao pokrenuti jer ovo računalo nema dovoljno slobodne memorije. Zatvorite neke aplikacije, a zatim pokušajte ponovno.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC's disk is full. Free up some space, then try again.</source>
+            <translation>Windows se nije mogao pokrenuti jer je disk ovog računala pun. Oslobodite prostor, a zatim pokušajte ponovno.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because virtualisation isn't available. Check it's switched on in the PC's firmware settings.</source>
+            <translation>Windows se nije mogao pokrenuti jer virtualizacija nije dostupna. Provjerite je li uključena u postavkama firmvera računala.</translation>
+        </message>
+        <message>
+            <source>The part of Wild OS that runs Windows isn't answering. Restart the PC, then try again.</source>
+            <translation>Dio sustava Wild OS koji pokreće Windows ne odgovara. Ponovno pokrenite računalo, a zatim pokušajte ponovno.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because Wild OS is using its drive. Close anything open from it, then try again.</source>
+            <translation>Windows se nije mogao pokrenuti jer Wild OS koristi njegov pogon. Zatvorite sve što je otvoreno s njega, a zatim pokušajte ponovno.</translation>
+        </message>
+        <message>
+            <source>Windows started but stopped responding. Try again, or restart the PC.</source>
+            <translation>Windows se pokrenuo, ali je prestao reagirati. Pokušajte ponovno ili ponovno pokrenite računalo.</translation>
+        </message>
+        <message>
+            <source>Windows started but isn't letting Wild OS connect yet. Try again in a minute.</source>
+            <translation>Windows se pokrenuo, ali još ne dopušta sustavu Wild OS da se poveže. Pokušajte ponovno za minutu.</translation>
+        </message>
+        <message>
+            <source>Windows took too long to start. Try again, or restart the PC.</source>
+            <translation>Windowsu je trebalo previše vremena za pokretanje. Pokušajte ponovno ili ponovno pokrenite računalo.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start. Try again, or restart the PC.</source>
+            <translation>Windows se nije mogao pokrenuti. Pokušajte ponovno ili ponovno pokrenite računalo.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't answering. Restart the PC, then try again.</source>
+            <translation>Windows način rada ne odgovara. Ponovno pokrenite računalo i pokušajte opet.</translation>
+        </message>
+        <message>
+            <source>Windows mode couldn't sign in to Windows. Restart the PC, then try again.</source>
+            <translation>Windows način rada nije se mogao prijaviti u Windows. Ponovno pokrenite računalo, a zatim pokušajte ponovno.</translation>
+        </message>
+        <message>
+            <source>Windows didn't accept Windows mode's sign-in. Try again, and Windows mode signs in afresh.</source>
+            <translation>Windows nije prihvatio prijavu Windows načina rada. Pokušajte ponovno i Windows način rada prijavit će se iznova.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't connect to Windows. Try again, or restart the PC.</source>
+            <translation>Wild OS nije se mogao povezati sa sustavom Windows. Pokušajte ponovno ili ponovno pokrenite računalo.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't open the window for %1. Try again, or restart the PC.</source>
+            <translation>Wild OS nije mogao otvoriti prozor aplikacije %1. Pokušajte ponovno ili ponovno pokrenite računalo.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start %1. Try again.</source>
+            <translation>Windows nije mogao pokrenuti aplikaciju %1. Pokušajte ponovno.</translation>
+        </message>
+        <message>
+            <source>Windows signed in but wasn't ready to open %1 in time. Try again.</source>
+            <translation>Windows se prijavio, ali nije na vrijeme bio spreman otvoriti aplikaciju %1. Pokušajte ponovno.</translation>
+        </message>
+        <message>
+            <source>The connection to Windows ended while %1 was opening. Try again.</source>
+            <translation>Veza sa sustavom Windows prekinula se tijekom otvaranja aplikacije %1. Pokušajte ponovno.</translation>
+        </message>
+        <message>
+            <source>%1 started, but Windows kept its window hidden.</source>
+            <translation>Aplikacija %1 se pokrenula, ali Windows drži njezin prozor skrivenim.</translation>
+        </message>
+        <message>
+            <source>%1 didn't show a window.</source>
+            <translation>Aplikacija %1 nije prikazala prozor.</translation>
+        </message>
+        <message>
+            <source>%1 closed before it opened. It may have run into a problem.</source>
+            <translation>Aplikacija %1 zatvorila se prije nego što se otvorila. Možda je naišla na problem.</translation>
+        </message>
+        <message>
+            <source>Opening %1 was cancelled.</source>
+            <translation>Otvaranje aplikacije %1 je otkazano.</translation>
+        </message>
+        <message>
+            <source>%1 is already running in Windows, in the background, and didn't open a window this time.</source>
+            <translation>Aplikacija %1 već radi u sustavu Windows, u pozadini, i ovaj put nije otvorila prozor.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open, and Windows mode never heard why.</source>
+            <translation>Aplikacija %1 nije se otvorila, a Windows način rada nije doznao zašto.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open. Try again, or restart the PC.</source>
+            <translation>Aplikacija %1 nije se otvorila. Pokušajte ponovno ili ponovno pokrenite računalo.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows način rada</translation>
+        </message>
+        <message>
+            <source>%1 didn't open</source>
+            <translation>%1 se nije otvorila</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>Pojedinosti</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Copy %1 into Documents and open the copy?</source>
+            <translation>Windows aplikacije mogu otvarati samo datoteke u vašim dijeljenim mapama. Kopirati %1 u Dokumente i otvoriti kopiju?</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Move it to Documents, then try again.</source>
+            <translation>Windows aplikacije mogu otvarati samo datoteke u vašim dijeljenim mapama. Premjestite je u Dokumente, a zatim pokušajte ponovno.</translation>
+        </message>
+        <message>
+            <source>The file couldn't be copied to Documents. Check there's space on this PC.</source>
+            <translation>Datoteku nije bilo moguće kopirati u Dokumente. Provjerite ima li mjesta na ovom računalu.</translation>
+        </message>
+        <message>
+            <source>Restart this PC to finish.</source>
+            <translation>Ponovno pokrenite ovo računalo da biste dovršili.</translation>
+        </message>
+    </context>
+    <context>
         <name>SetupApp</name>
         <message>
             <source>Up to %1 GB</source>

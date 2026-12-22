@@ -2,6 +2,49 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="cs">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>Bezpečné spouštění</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Zadejte heslo disku</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>Toto heslo nefungovalo. Zkuste to znovu.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Pro spuštění zadejte PIN</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>Tento PIN nefungoval. Zkuste to znovu.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Zadejte PIN bezpečnostního klíče</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Dotkněte se bezpečnostního klíče</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Zadejte heslo k uzamčení</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>Dokud ho nezadáte, soubory zůstanou zašifrované</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock je zapnutý</translation>
+        </message>
+    </context>
+    <context>
         <name>ColourPickerDialog</name>
         <message>
             <source>Use this colour</source>

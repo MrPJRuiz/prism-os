@@ -2,6 +2,49 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ta">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>பாதுகாப்பாகத் தொடங்குகிறது</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>உங்கள் வட்டுக் கடவுச்சொல்லை உள்ளிடவும்</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>அந்தக் கடவுச்சொல் வேலை செய்யவில்லை. மீண்டும் முயலவும்.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>தொடங்க உங்கள் பின்னை உள்ளிடவும்</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>அந்தப் பின் வேலை செய்யவில்லை. மீண்டும் முயலவும்.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>உங்கள் பாதுகாப்பு விசையின் பின்னை உள்ளிடவும்</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>உங்கள் பாதுகாப்புச் சாவியைத் தொடவும்</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>உங்கள் முழுப் பூட்டுக் கடவுச்சொல்லை உள்ளிடவும்</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>இதை உள்ளிடும் வரை உங்கள் கோப்புகள் குறியாக்கத்தில் இருக்கும்</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock இயக்கத்தில் உள்ளது</translation>
+        </message>
+    </context>
+    <context>
         <name>ColourPickerDialog</name>
         <message>
             <source>Use this colour</source>

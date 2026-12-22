@@ -595,7 +595,7 @@
         </message>
         <message>
             <source>Audio CD</source>
-            <translation type="unfinished" />
+            <translation>CD âm thanh</translation>
         </message>
     </context>
     <context>
@@ -2271,7 +2271,7 @@
         </message>
         <message>
             <source>Open it to play or copy the songs</source>
-            <translation type="unfinished" />
+            <translation>Mở để phát hoặc sao chép các bài hát</translation>
         </message>
     </context>
     <context>
@@ -3388,6 +3388,41 @@
         <message>
             <source>This folder was empty then.</source>
             <translation>Thư mục này lúc đó trống.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Hộp an toàn</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>Không thể mở hộp an toàn</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>Hộp an toàn cần màn hình Wayland của máy tính nhưng không tìm thấy.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>Không thể thiết lập bộ lọc lệnh gọi hệ thống của hộp an toàn.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>Không thể thiết lập hộp an toàn.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't make the sealed space for it.</source>
+            <translation>Wild OS không thể tạo không gian cách ly cho mục này.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1 đã đóng ngay lập tức</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>Có thể ứng dụng cần thứ mà hộp an toàn chặn lại, chẳng hạn như internet.</translation>
         </message>
     </context>
     <context>

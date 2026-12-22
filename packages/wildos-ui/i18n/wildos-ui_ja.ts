@@ -2,6 +2,49 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ja">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>安全に起動しています</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>ディスク パスワードを入力してください</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>パスワードが正しくありません。もう一度お試しください。</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>起動するには PIN を入力してください</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>PIN が正しくありません。もう一度お試しください。</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>セキュリティ キーの PIN を入力してください</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>セキュリティ キーにタッチしてください</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>ロックダウン パスワードを入力してください</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>入力するまでファイルは暗号化されています</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock がオンです</translation>
+        </message>
+    </context>
+    <context>
         <name>ColourPickerDialog</name>
         <message>
             <source>Use this colour</source>

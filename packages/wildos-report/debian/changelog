@@ -1,3 +1,10 @@
+wildos-report (0.1.35) trixie; urgency=medium
+
+  * Dates read properly in every language, and its notifications carry the
+    app's translated name.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 11:00:56 +0000
+
 wildos-report (0.1.34) trixie; urgency=medium
 
   * The logs in a report say whether Secure Boot trusts the drivers built on

@@ -769,6 +769,241 @@
         </message>
     </context>
     <context>
+        <name>PolicyMessage</name>
+        <message>
+            <source>Backup needs to read Windows mode's disk to back it up.</source>
+            <translation>A Biztonsági mentésnek olvasnia kell a Windows-mód lemezét, hogy menthesse.</translation>
+        </message>
+        <message>
+            <source>Backup needs permission to make its folder on this drive.</source>
+            <translation>A Biztonsági mentésnek engedélyre van szüksége, hogy létrehozza a mappáját ezen a meghajtón.</translation>
+        </message>
+        <message>
+            <source>Turn off the camera or microphone for every app?</source>
+            <translation>Kikapcsolja a kamerát vagy a mikrofont minden alkalmazásnál?</translation>
+        </message>
+        <message>
+            <source>Stop the app using the camera?</source>
+            <translation>Megakadályozza, hogy az alkalmazás használja a kamerát?</translation>
+        </message>
+        <message>
+            <source>Turn this back on for every app?</source>
+            <translation>Visszakapcsolja ezt minden alkalmazásnál?</translation>
+        </message>
+        <message>
+            <source>Allow the USB device Wild OS blocked? It will work until you unplug it.</source>
+            <translation>Engedélyezi a Wild OS által letiltott USB-eszközt? Addig működik, amíg ki nem húzza.</translation>
+        </message>
+        <message>
+            <source>Cooler wants to change this PC's cooler</source>
+            <translation>A Cooler módosítani szeretné a számítógép hűtőjét</translation>
+        </message>
+        <message>
+            <source>Wild OS needs an administrator password to change how this computer checks for updates.</source>
+            <translation>A Wild OS-nek rendszergazdai jelszóra van szüksége, hogy módosítsa, hogyan keressen frissítéseket ez a számítógép.</translation>
+        </message>
+        <message>
+            <source>Connect this network drive as a folder?</source>
+            <translation>Csatlakoztatja ezt a hálózati meghajtót mappaként?</translation>
+        </message>
+        <message>
+            <source>Your phone will be able to approve administrator actions with your fingerprint.</source>
+            <translation>A telefonja jóváhagyhatja majd a rendszergazdai műveleteket az Ön ujjlenyomatával.</translation>
+        </message>
+        <message>
+            <source>Your phone will no longer approve administrator actions.</source>
+            <translation>A telefonja többé nem hagyja jóvá a rendszergazdai műveleteket.</translation>
+        </message>
+        <message>
+            <source>Protect this PC wants to change how the disk opens</source>
+            <translation>A Számítógép védelme módosítani szeretné a lemez megnyitásának módját</translation>
+        </message>
+        <message>
+            <source>Lock this PC down</source>
+            <translation>Számítógép zárlata</translation>
+        </message>
+        <message>
+            <source>Let Wild OS open this Windows drive at every start-up, so Steam can play the games on it?</source>
+            <translation>Engedi, hogy a Wild OS minden indításkor megnyissa ezt a Windows-meghajtót, hogy a Steam futtathassa a rajta lévő játékokat?</translation>
+        </message>
+        <message>
+            <source>Change the restore points or how Wild OS starts?</source>
+            <translation>Módosítja a visszaállítási pontokat vagy a Wild OS indítását?</translation>
+        </message>
+        <message>
+            <source>Save a version of your files before putting one back?</source>
+            <translation>Menti a fájlok egy verzióját, mielőtt visszaállítana egyet?</translation>
+        </message>
+        <message>
+            <source>Change how Rewind keeps earlier versions of files on this PC?</source>
+            <translation>Módosítja, hogyan őrizze meg a Visszatekerés a fájlok korábbi verzióit ezen a számítógépen?</translation>
+        </message>
+        <message>
+            <source>Report a problem needs an administrator password to add the system log to your report.</source>
+            <translation>A Probléma jelentése funkciónak rendszergazdai jelszóra van szüksége, hogy a rendszernaplót a jelentéshez adja.</translation>
+        </message>
+        <message>
+            <source>Change how Wild OS installs updates?</source>
+            <translation>Módosítja, hogyan telepítse a Wild OS a frissítéseket?</translation>
+        </message>
+        <message>
+            <source>Change when Wild OS updates?</source>
+            <translation>Módosítja, mikor frissüljön a Wild OS?</translation>
+        </message>
+        <message>
+            <source>Change where Wild OS sets the clock from?</source>
+            <translation>Módosítja, honnan állítsa be a Wild OS az órát?</translation>
+        </message>
+        <message>
+            <source>Change how strongly Wild OS protects this computer?</source>
+            <translation>Módosítja, milyen erősen védje a Wild OS ezt a számítógépet?</translation>
+        </message>
+        <message>
+            <source>Change what other computers can reach on this PC?</source>
+            <translation>Módosítja, mit érhetnek el más számítógépek ezen a számítógépen?</translation>
+        </message>
+        <message>
+            <source>Turn the firewall off? Other computers will be able to reach any app on this PC that waits for connections.</source>
+            <translation>Kikapcsolja a tűzfalat? Más számítógépek elérhetnek majd minden olyan alkalmazást ezen a számítógépen, amely kapcsolatra vár.</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses hyper-threading?</source>
+            <translation>Módosítja, hogy ez a számítógép használjon-e hyper-threadinget?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses Thunderbolt and USB4 devices?</source>
+            <translation>Módosítja, hogy ez a számítógép használjon-e Thunderbolt- és USB4-eszközöket?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer runs 32-bit apps such as Steam?</source>
+            <translation>Módosítja, hogy ez a számítógép futtasson-e 32 bites alkalmazásokat, például a Steamet?</translation>
+        </message>
+        <message>
+            <source>Install or remove gamescope for Steam games?</source>
+            <translation>Telepíti vagy eltávolítja a gamescope-ot a Steam-játékokhoz?</translation>
+        </message>
+        <message>
+            <source>Install or remove the performance overlay for Steam games?</source>
+            <translation>Telepíti vagy eltávolítja a teljesítménykijelzőt a Steam-játékokhoz?</translation>
+        </message>
+        <message>
+            <source>Change which driver your NVIDIA graphics card uses?</source>
+            <translation>Módosítja, melyik illesztőprogramot használja az NVIDIA videokártya?</translation>
+        </message>
+        <message>
+            <source>Sign the drivers built on this PC so the firmware can trust them?</source>
+            <translation>Aláírja az ezen a számítógépen készült illesztőprogramokat, hogy a belső vezérlőprogram megbízhasson bennük?</translation>
+        </message>
+        <message>
+            <source>Turn on Steam and 32-bit apps or anti-cheat support for games?</source>
+            <translation>Bekapcsolja a Steam és 32 bites alkalmazások vagy az anti-cheat támogatását a játékokhoz?</translation>
+        </message>
+        <message>
+            <source>Install Steam from Valve and turn on the 32-bit apps it needs?</source>
+            <translation>Telepíti a Valve Steam alkalmazását, és bekapcsolja a hozzá szükséges 32 bites alkalmazásokat?</translation>
+        </message>
+        <message>
+            <source>Download and install Broadcom's driver for your Wi-Fi?</source>
+            <translation>Letölti és telepíti a Broadcom illesztőprogramját a Wi-Fi-hez?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for your Xbox Wireless Adapter?</source>
+            <translation>Letölti és telepíti az Xbox Wireless Adapter illesztőprogramját?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for this Mac's FaceTime HD camera?</source>
+            <translation>Letölti és telepíti a Mac FaceTime HD kamerájának illesztőprogramját?</translation>
+        </message>
+        <message>
+            <source>Download and install the typing method for this keyboard?</source>
+            <translation>Letölti és telepíti az ehhez a billentyűzethez való beviteli módot?</translation>
+        </message>
+        <message>
+            <source>Download and install this printer's driver?</source>
+            <translation>Letölti és telepíti ennek a nyomtatónak az illesztőprogramját?</translation>
+        </message>
+        <message>
+            <source>Change where a fingerprint can be used instead of the password?</source>
+            <translation>Módosítja, hol használható ujjlenyomat a jelszó helyett?</translation>
+        </message>
+        <message>
+            <source>Let Wild OS write a new pairing key into the fingerprint reader?</source>
+            <translation>Engedi, hogy a Wild OS új párosítási kulcsot írjon az ujjlenyomat-olvasóba?</translation>
+        </message>
+        <message>
+            <source>Add or remove a security key for signing in?</source>
+            <translation>Hozzáad vagy eltávolít egy biztonsági kulcsot a bejelentkezéshez?</translation>
+        </message>
+        <message>
+            <source>Change Wild OS's advanced protection?</source>
+            <translation>Módosítja a Wild OS fokozott védelmét?</translation>
+        </message>
+        <message>
+            <source>Change whether Wild OS blocks the internet when a VPN drops?</source>
+            <translation>Módosítja, hogy a Wild OS letiltsa-e az internetet, ha a VPN megszakad?</translation>
+        </message>
+        <message>
+            <source>Change whether Wi-Fi uses a new private address every time it connects?</source>
+            <translation>Módosítja, hogy a Wi-Fi minden csatlakozáskor új privát címet használjon-e?</translation>
+        </message>
+        <message>
+            <source>Measure what Wild OS can clear to free up space?</source>
+            <translation>Felméri, mit törölhet a Wild OS a hely felszabadításához?</translation>
+        </message>
+        <message>
+            <source>Free up space by removing what Wild OS no longer needs?</source>
+            <translation>Helyet szabadít fel azzal, hogy eltávolítja, amire a Wild OS-nek már nincs szüksége?</translation>
+        </message>
+        <message>
+            <source>Let Wild OS free up space by itself when the disk is nearly full?</source>
+            <translation>Engedi, hogy a Wild OS magától helyet szabadítson fel, ha a lemez majdnem megtelt?</translation>
+        </message>
+        <message>
+            <source>Free up space now that the disk is nearly full?</source>
+            <translation>Helyet szabadít fel most, hogy a lemez majdnem megtelt?</translation>
+        </message>
+        <message>
+            <source>Change the languages Brave checks spelling in?</source>
+            <translation>Módosítja, mely nyelveken ellenőrizze a Brave a helyesírást?</translation>
+        </message>
+        <message>
+            <source>Change who can use this computer?</source>
+            <translation>Módosítja, ki használhatja ezt a számítógépet?</translation>
+        </message>
+        <message>
+            <source>Set up a new language on this computer?</source>
+            <translation>Beállít egy új nyelvet ezen a számítógépen?</translation>
+        </message>
+        <message>
+            <source>Setup wants to create the first account on this computer.</source>
+            <translation>A telepítő létre szeretné hozni az első fiókot ezen a számítógépen.</translation>
+        </message>
+        <message>
+            <source>Setup wants to finish and sign in to the new account.</source>
+            <translation>A telepítő be szeretné fejezni a műveletet, és bejelentkezni az új fiókba.</translation>
+        </message>
+        <message>
+            <source>Look for other systems on this PC?</source>
+            <translation>Keres más rendszereket ezen a számítógépen?</translation>
+        </message>
+        <message>
+            <source>Change what this PC starts?</source>
+            <translation>Módosítja, mit indítson el ez a számítógép?</translation>
+        </message>
+        <message>
+            <source>Opening Windows apps from here needs the administrator password.</source>
+            <translation>A Windows-alkalmazások innen való megnyitásához rendszergazdai jelszó szükséges.</translation>
+        </message>
+        <message>
+            <source>Let Windows use this USB device? It goes to Windows whenever Windows mode is running.</source>
+            <translation>Engedi, hogy a Windows használja ezt az USB-eszközt? Mindig a Windowshoz kerül, amikor a Windows-mód fut.</translation>
+        </message>
+        <message>
+            <source>Remove Windows mode? Windows and the programs in it are deleted.</source>
+            <translation>Eltávolítja a Windows-módot? A Windows és a benne lévő programok törlődnek.</translation>
+        </message>
+    </context>
+    <context>
         <name>Prompts</name>
         <message>
             <source>Tonight at %1</source>

@@ -2,6 +2,49 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="vi">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>Đang khởi động an toàn</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Nhập mật khẩu ổ đĩa của bạn</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>Mật khẩu đó không đúng. Hãy thử lại.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Nhập mã PIN để khởi động</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>Mã PIN đó không đúng. Hãy thử lại.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Nhập mã PIN của khóa bảo mật</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Chạm vào khóa bảo mật của bạn</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Nhập mật khẩu khóa chặt</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>Các tệp của bạn được mã hóa cho đến khi bạn nhập mật khẩu này</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock đang bật</translation>
+        </message>
+    </context>
+    <context>
         <name>ColourPickerDialog</name>
         <message>
             <source>Use this colour</source>

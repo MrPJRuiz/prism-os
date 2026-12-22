@@ -595,7 +595,7 @@
         </message>
         <message>
             <source>Audio CD</source>
-            <translation type="unfinished" />
+            <translation>CD Audio</translation>
         </message>
     </context>
     <context>
@@ -2271,7 +2271,7 @@
         </message>
         <message>
             <source>Open it to play or copy the songs</source>
-            <translation type="unfinished" />
+            <translation>Buka untuk memutar atau menyalin lagunya</translation>
         </message>
     </context>
     <context>
@@ -3388,6 +3388,41 @@
         <message>
             <source>This folder was empty then.</source>
             <translation>Folder ini kosong saat itu.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Kotak aman</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>Kotak aman tidak dapat dibuka</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>Kotak aman memerlukan tampilan Wayland desktop, tetapi tampilan itu tidak ada.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>Filter panggilan sistem kotak aman tidak dapat disiapkan.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>Kotak aman tidak dapat disiapkan.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't make the sealed space for it.</source>
+            <translation>Wild OS tidak dapat membuat ruang tertutup untuknya.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1 langsung tertutup</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>Mungkin aplikasi ini memerlukan sesuatu yang ditahan kotak aman, seperti internet.</translation>
         </message>
     </context>
     <context>

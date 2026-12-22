@@ -759,6 +759,153 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>The Windows app</source>
+            <translation>„Windows“ programa</translation>
+        </message>
+        <message>
+            <source>Windows mode is still being set up. Windows apps open once it's finished.</source>
+            <translation>„Windows“ režimas dar nustatomas. „Windows“ programos atsidarys, kai nustatymas bus baigtas.</translation>
+        </message>
+        <message>
+            <source>Windows mode is busy. Try again in a moment.</source>
+            <translation>„Windows“ režimas užimtas. Po akimirkos bandykite dar kartą.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't set up on this PC. Set it up again from Settings.</source>
+            <translation>„Windows“ režimas šiame kompiuteryje nenustatytas. Nustatykite jį iš naujo skyriuje Nustatymai.</translation>
+        </message>
+        <message>
+            <source>Windows mode on this PC is set up for another account.</source>
+            <translation>„Windows“ režimas šiame kompiuteryje nustatytas kitai paskyrai.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC is short of free memory. Close some apps, then try again.</source>
+            <translation>Nepavyko paleisti „Windows“, nes šiame kompiuteryje trūksta laisvos atminties. Uždarykite kelias programas, tada bandykite dar kartą.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC's disk is full. Free up some space, then try again.</source>
+            <translation>Nepavyko paleisti „Windows“, nes šio kompiuterio diskas pilnas. Atlaisvinkite vietos, tada bandykite dar kartą.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because virtualisation isn't available. Check it's switched on in the PC's firmware settings.</source>
+            <translation>Nepavyko paleisti „Windows“, nes virtualizacija nepasiekiama. Patikrinkite, ar ji įjungta kompiuterio programinės aparatinės įrangos nustatymuose.</translation>
+        </message>
+        <message>
+            <source>The part of Wild OS that runs Windows isn't answering. Restart the PC, then try again.</source>
+            <translation>Wild OS dalis, kuri vykdo „Windows“, neatsako. Paleiskite kompiuterį iš naujo, tada bandykite dar kartą.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because Wild OS is using its drive. Close anything open from it, then try again.</source>
+            <translation>Nepavyko paleisti „Windows“, nes Wild OS naudoja jos diską. Uždarykite viską, kas iš jo atidaryta, tada bandykite dar kartą.</translation>
+        </message>
+        <message>
+            <source>Windows started but stopped responding. Try again, or restart the PC.</source>
+            <translation>„Windows“ pasileido, bet nustojo reaguoti. Bandykite dar kartą arba paleiskite kompiuterį iš naujo.</translation>
+        </message>
+        <message>
+            <source>Windows started but isn't letting Wild OS connect yet. Try again in a minute.</source>
+            <translation>„Windows“ pasileido, bet dar neleidžia Wild OS prisijungti. Bandykite dar kartą po minutės.</translation>
+        </message>
+        <message>
+            <source>Windows took too long to start. Try again, or restart the PC.</source>
+            <translation>„Windows“ paleidimas užtruko per ilgai. Bandykite dar kartą arba paleiskite kompiuterį iš naujo.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start. Try again, or restart the PC.</source>
+            <translation>Nepavyko paleisti „Windows“. Bandykite dar kartą arba paleiskite kompiuterį iš naujo.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't answering. Restart the PC, then try again.</source>
+            <translation>„Windows“ režimas neatsako. Paleiskite kompiuterį iš naujo ir bandykite dar kartą.</translation>
+        </message>
+        <message>
+            <source>Windows mode couldn't sign in to Windows. Restart the PC, then try again.</source>
+            <translation>„Windows“ režimui nepavyko prisijungti prie „Windows“. Paleiskite kompiuterį iš naujo, tada bandykite dar kartą.</translation>
+        </message>
+        <message>
+            <source>Windows didn't accept Windows mode's sign-in. Try again, and Windows mode signs in afresh.</source>
+            <translation>„Windows“ nepriėmė „Windows“ režimo prisijungimo. Bandykite dar kartą ir „Windows“ režimas prisijungs iš naujo.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't connect to Windows. Try again, or restart the PC.</source>
+            <translation>Wild OS nepavyko prisijungti prie „Windows“. Bandykite dar kartą arba paleiskite kompiuterį iš naujo.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't open the window for %1. Try again, or restart the PC.</source>
+            <translation>Wild OS nepavyko atidaryti programos %1 lango. Bandykite dar kartą arba paleiskite kompiuterį iš naujo.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start %1. Try again.</source>
+            <translation>„Windows“ nepavyko paleisti programos %1. Bandykite dar kartą.</translation>
+        </message>
+        <message>
+            <source>Windows signed in but wasn't ready to open %1 in time. Try again.</source>
+            <translation>„Windows“ prisijungė, bet laiku nepasiruošė atidaryti programos %1. Bandykite dar kartą.</translation>
+        </message>
+        <message>
+            <source>The connection to Windows ended while %1 was opening. Try again.</source>
+            <translation>Ryšys su „Windows“ nutrūko atidarant programą %1. Bandykite dar kartą.</translation>
+        </message>
+        <message>
+            <source>%1 started, but Windows kept its window hidden.</source>
+            <translation>Programa %1 pasileido, bet „Windows“ paliko jos langą paslėptą.</translation>
+        </message>
+        <message>
+            <source>%1 didn't show a window.</source>
+            <translation>Programa %1 neparodė lango.</translation>
+        </message>
+        <message>
+            <source>%1 closed before it opened. It may have run into a problem.</source>
+            <translation>Programa %1 užsidarė dar neatsidariusi. Galbūt įvyko klaida.</translation>
+        </message>
+        <message>
+            <source>Opening %1 was cancelled.</source>
+            <translation>Programos %1 atidarymas atšauktas.</translation>
+        </message>
+        <message>
+            <source>%1 is already running in Windows, in the background, and didn't open a window this time.</source>
+            <translation>Programa %1 jau veikia „Windows“ fone ir šį kartą lango neatidarė.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open, and Windows mode never heard why.</source>
+            <translation>Programa %1 neatsidarė, o „Windows“ režimas negavo informacijos kodėl.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open. Try again, or restart the PC.</source>
+            <translation>Programa %1 neatsidarė. Bandykite dar kartą arba paleiskite kompiuterį iš naujo.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>„Windows“ režimas</translation>
+        </message>
+        <message>
+            <source>%1 didn't open</source>
+            <translation>%1 neatsidarė</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>Išsamiau</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Copy %1 into Documents and open the copy?</source>
+            <translation>„Windows“ programos gali atidaryti tik jūsų bendrinamuose aplankuose esančius failus. Kopijuoti %1 į aplanką Dokumentai ir atidaryti kopiją?</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Move it to Documents, then try again.</source>
+            <translation>„Windows“ programos gali atidaryti tik jūsų bendrinamuose aplankuose esančius failus. Perkelkite failą į aplanką Dokumentai, tada bandykite dar kartą.</translation>
+        </message>
+        <message>
+            <source>The file couldn't be copied to Documents. Check there's space on this PC.</source>
+            <translation>Nepavyko nukopijuoti failo į aplanką Dokumentai. Patikrinkite, ar šiame kompiuteryje yra vietos.</translation>
+        </message>
+        <message>
+            <source>Restart this PC to finish.</source>
+            <translation>Paleiskite šį kompiuterį iš naujo, kad baigtumėte.</translation>
+        </message>
+    </context>
+    <context>
         <name>SetupApp</name>
         <message>
             <source>Up to %1 GB</source>

@@ -595,7 +595,7 @@
         </message>
         <message>
             <source>Audio CD</source>
-            <translation type="unfinished" />
+            <translation>CD audio</translation>
         </message>
     </context>
     <context>
@@ -2277,7 +2277,7 @@
         </message>
         <message>
             <source>Open it to play or copy the songs</source>
-            <translation type="unfinished" />
+            <translation>Deschideți-l pentru a reda sau a copia melodiile</translation>
         </message>
     </context>
     <context>
@@ -3412,6 +3412,41 @@
         <message>
             <source>This folder was empty then.</source>
             <translation>Acest folder era gol atunci.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Spațiu izolat</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>Spațiul izolat nu s-a putut deschide</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>Spațiul izolat are nevoie de afișajul Wayland al desktopului, iar acesta nu este disponibil.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>Filtrul de apeluri de sistem al spațiului izolat nu a putut fi configurat.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>Spațiul izolat nu a putut fi configurat.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't make the sealed space for it.</source>
+            <translation>Wild OS nu a putut crea spațiul închis pentru acesta.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1 s-a închis imediat</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>Poate avea nevoie de ceva ce spațiul izolat nu permite, cum ar fi internetul.</translation>
         </message>
     </context>
     <context>

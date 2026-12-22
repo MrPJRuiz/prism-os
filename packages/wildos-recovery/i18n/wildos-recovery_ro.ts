@@ -513,4 +513,31 @@
             <translation>Înapoi</translation>
         </message>
     </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Keep this version</source>
+            <translation>Păstrați această versiune</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>Repornire</translation>
+        </message>
+        <message>
+            <source>You're trying a restore point</source>
+            <translation>Încercați un punct de restaurare</translation>
+        </message>
+        <message>
+            <source>This is your PC as it was at an earlier restore point. Nothing has changed yet. Keep this version, or restart to return to your PC as it was.</source>
+            <translation>Acesta este PC-ul dvs. așa cum era la un punct de restaurare anterior. Încă nu s-a modificat nimic. Păstrați această versiune sau reporniți pentru a reveni la PC-ul dvs. așa cum era.</translation>
+        </message>
+        <message>
+            <source>Wild OS could not go back</source>
+            <translation>Wild OS nu a putut reveni</translation>
+        </message>
+        <message>
+            <source>Nothing was changed. You can try again, or restart and hold Shift for start-up recovery, which can also go back.</source>
+            <translation>Nu s-a modificat nimic. Puteți încerca din nou sau puteți reporni ținând apăsată tasta Shift pentru recuperarea la pornire, care permite și ea revenirea.</translation>
+        </message>
+    </context>
 </TS>

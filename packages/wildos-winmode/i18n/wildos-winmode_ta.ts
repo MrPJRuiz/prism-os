@@ -759,6 +759,153 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>The Windows app</source>
+            <translation>Windows பயன்பாடு</translation>
+        </message>
+        <message>
+            <source>Windows mode is still being set up. Windows apps open once it's finished.</source>
+            <translation>Windows பயன்முறை இன்னும் அமைக்கப்படுகிறது. அது முடிந்ததும் Windows பயன்பாடுகள் திறக்கும்.</translation>
+        </message>
+        <message>
+            <source>Windows mode is busy. Try again in a moment.</source>
+            <translation>Windows பயன்முறை வேலையாக உள்ளது. சிறிது நேரத்தில் மீண்டும் முயலவும்.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't set up on this PC. Set it up again from Settings.</source>
+            <translation>இந்தக் கணினியில் Windows பயன்முறை அமைக்கப்படவில்லை. அமைப்புகளிலிருந்து அதை மீண்டும் அமைக்கவும்.</translation>
+        </message>
+        <message>
+            <source>Windows mode on this PC is set up for another account.</source>
+            <translation>இந்தக் கணினியில் Windows பயன்முறை வேறொரு கணக்கிற்காக அமைக்கப்பட்டுள்ளது.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC is short of free memory. Close some apps, then try again.</source>
+            <translation>இந்தக் கணினியில் காலி நினைவகம் குறைவாக இருப்பதால் Windows ஆல் தொடங்க முடியவில்லை. சில பயன்பாடுகளை மூடிவிட்டு, மீண்டும் முயலவும்.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC's disk is full. Free up some space, then try again.</source>
+            <translation>இந்தக் கணினியின் வட்டு நிரம்பியுள்ளதால் Windows ஆல் தொடங்க முடியவில்லை. சிறிது இடத்தைக் காலியாக்கி, மீண்டும் முயலவும்.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because virtualisation isn't available. Check it's switched on in the PC's firmware settings.</source>
+            <translation>மெய்நிகராக்கம் கிடைக்காததால் Windows ஆல் தொடங்க முடியவில்லை. கணினியின் நிலைபொருள் அமைப்புகளில் அது இயக்கப்பட்டுள்ளதா எனச் சரிபார்க்கவும்.</translation>
+        </message>
+        <message>
+            <source>The part of Wild OS that runs Windows isn't answering. Restart the PC, then try again.</source>
+            <translation>Windows ஐ இயக்கும் Wild OS இன் பகுதி பதிலளிக்கவில்லை. கணினியை மறுதொடக்கம் செய்து, மீண்டும் முயலவும்.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because Wild OS is using its drive. Close anything open from it, then try again.</source>
+            <translation>Wild OS அதன் டிரைவைப் பயன்படுத்துவதால் Windows ஆல் தொடங்க முடியவில்லை. அதிலிருந்து திறந்துள்ள அனைத்தையும் மூடிவிட்டு, மீண்டும் முயலவும்.</translation>
+        </message>
+        <message>
+            <source>Windows started but stopped responding. Try again, or restart the PC.</source>
+            <translation>Windows தொடங்கியது, ஆனால் பதிலளிப்பதை நிறுத்திவிட்டது. மீண்டும் முயலவும், அல்லது கணினியை மறுதொடக்கம் செய்யவும்.</translation>
+        </message>
+        <message>
+            <source>Windows started but isn't letting Wild OS connect yet. Try again in a minute.</source>
+            <translation>Windows தொடங்கியது, ஆனால் Wild OS ஐ இன்னும் இணைக்க அனுமதிக்கவில்லை. ஒரு நிமிடத்தில் மீண்டும் முயலவும்.</translation>
+        </message>
+        <message>
+            <source>Windows took too long to start. Try again, or restart the PC.</source>
+            <translation>Windows தொடங்க அதிக நேரம் எடுத்தது. மீண்டும் முயலவும், அல்லது கணினியை மறுதொடக்கம் செய்யவும்.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start. Try again, or restart the PC.</source>
+            <translation>Windows ஆல் தொடங்க முடியவில்லை. மீண்டும் முயலவும், அல்லது கணினியை மறுதொடக்கம் செய்யவும்.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't answering. Restart the PC, then try again.</source>
+            <translation>Windows பயன்முறை பதிலளிக்கவில்லை. கணினியை மறுதொடக்கம் செய்து, மீண்டும் முயலவும்.</translation>
+        </message>
+        <message>
+            <source>Windows mode couldn't sign in to Windows. Restart the PC, then try again.</source>
+            <translation>Windows பயன்முறையால் Windows இல் உள்நுழைய முடியவில்லை. கணினியை மறுதொடக்கம் செய்து, மீண்டும் முயலவும்.</translation>
+        </message>
+        <message>
+            <source>Windows didn't accept Windows mode's sign-in. Try again, and Windows mode signs in afresh.</source>
+            <translation>Windows பயன்முறையின் உள்நுழைவை Windows ஏற்கவில்லை. மீண்டும் முயலவும், Windows பயன்முறை புதிதாக உள்நுழையும்.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't connect to Windows. Try again, or restart the PC.</source>
+            <translation>Wild OS ஆல் Windows உடன் இணைக்க முடியவில்லை. மீண்டும் முயலவும், அல்லது கணினியை மறுதொடக்கம் செய்யவும்.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't open the window for %1. Try again, or restart the PC.</source>
+            <translation>Wild OS ஆல் %1 க்கான சாளரத்தைத் திறக்க முடியவில்லை. மீண்டும் முயலவும், அல்லது கணினியை மறுதொடக்கம் செய்யவும்.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start %1. Try again.</source>
+            <translation>Windows ஆல் %1 ஐத் தொடங்க முடியவில்லை. மீண்டும் முயலவும்.</translation>
+        </message>
+        <message>
+            <source>Windows signed in but wasn't ready to open %1 in time. Try again.</source>
+            <translation>Windows உள்நுழைந்தது, ஆனால் %1 ஐத் திறக்க உரிய நேரத்தில் தயாராகவில்லை. மீண்டும் முயலவும்.</translation>
+        </message>
+        <message>
+            <source>The connection to Windows ended while %1 was opening. Try again.</source>
+            <translation>%1 திறந்துகொண்டிருந்தபோது Windows உடனான இணைப்பு முடிந்துவிட்டது. மீண்டும் முயலவும்.</translation>
+        </message>
+        <message>
+            <source>%1 started, but Windows kept its window hidden.</source>
+            <translation>%1 தொடங்கியது, ஆனால் Windows அதன் சாளரத்தை மறைத்தே வைத்தது.</translation>
+        </message>
+        <message>
+            <source>%1 didn't show a window.</source>
+            <translation>%1 எந்தச் சாளரத்தையும் காட்டவில்லை.</translation>
+        </message>
+        <message>
+            <source>%1 closed before it opened. It may have run into a problem.</source>
+            <translation>%1 திறப்பதற்கு முன்பே மூடப்பட்டது. அதில் ஏதேனும் சிக்கல் ஏற்பட்டிருக்கலாம்.</translation>
+        </message>
+        <message>
+            <source>Opening %1 was cancelled.</source>
+            <translation>%1 ஐத் திறப்பது ரத்துசெய்யப்பட்டது.</translation>
+        </message>
+        <message>
+            <source>%1 is already running in Windows, in the background, and didn't open a window this time.</source>
+            <translation>%1 ஏற்கனவே Windows இல் பின்னணியில் இயங்குகிறது, இந்த முறை சாளரத்தைத் திறக்கவில்லை.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open, and Windows mode never heard why.</source>
+            <translation>%1 திறக்கவில்லை, அதற்கான காரணம் Windows பயன்முறைக்குத் தெரியவரவில்லை.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open. Try again, or restart the PC.</source>
+            <translation>%1 திறக்கவில்லை. மீண்டும் முயலவும், அல்லது கணினியை மறுதொடக்கம் செய்யவும்.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows பயன்முறை</translation>
+        </message>
+        <message>
+            <source>%1 didn't open</source>
+            <translation>%1 திறக்கவில்லை</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>விவரங்கள்</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Copy %1 into Documents and open the copy?</source>
+            <translation>Windows பயன்பாடுகளால் உங்கள் பகிரப்பட்ட கோப்புறைகளில் உள்ள கோப்புகளை மட்டுமே திறக்க முடியும். %1 ஐ ஆவணங்களுக்கு நகலெடுத்து, அந்த நகலைத் திறக்கவா?</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Move it to Documents, then try again.</source>
+            <translation>Windows பயன்பாடுகளால் உங்கள் பகிரப்பட்ட கோப்புறைகளில் உள்ள கோப்புகளை மட்டுமே திறக்க முடியும். அதை ஆவணங்களுக்கு நகர்த்தி, மீண்டும் முயலவும்.</translation>
+        </message>
+        <message>
+            <source>The file couldn't be copied to Documents. Check there's space on this PC.</source>
+            <translation>கோப்பை ஆவணங்களுக்கு நகலெடுக்க முடியவில்லை. இந்தக் கணினியில் இடம் உள்ளதா எனச் சரிபார்க்கவும்.</translation>
+        </message>
+        <message>
+            <source>Restart this PC to finish.</source>
+            <translation>முடிக்க இந்தக் கணினியை மறுதொடக்கம் செய்யவும்.</translation>
+        </message>
+    </context>
+    <context>
         <name>SetupApp</name>
         <message>
             <source>Up to %1 GB</source>

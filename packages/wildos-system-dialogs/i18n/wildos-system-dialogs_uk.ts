@@ -771,6 +771,241 @@
         </message>
     </context>
     <context>
+        <name>PolicyMessage</name>
+        <message>
+            <source>Backup needs to read Windows mode's disk to back it up.</source>
+            <translation>Резервному копіюванню потрібно прочитати диск режиму Windows, щоб створити його резервну копію.</translation>
+        </message>
+        <message>
+            <source>Backup needs permission to make its folder on this drive.</source>
+            <translation>Резервному копіюванню потрібен дозвіл, щоб створити свою папку на цьому диску.</translation>
+        </message>
+        <message>
+            <source>Turn off the camera or microphone for every app?</source>
+            <translation>Вимкнути камеру або мікрофон для всіх програм?</translation>
+        </message>
+        <message>
+            <source>Stop the app using the camera?</source>
+            <translation>Зупинити програму, яка використовує камеру?</translation>
+        </message>
+        <message>
+            <source>Turn this back on for every app?</source>
+            <translation>Увімкнути це знову для всіх програм?</translation>
+        </message>
+        <message>
+            <source>Allow the USB device Wild OS blocked? It will work until you unplug it.</source>
+            <translation>Дозволити USB-пристрій, який заблокувала Wild OS? Він працюватиме, доки ви його не від'єднаєте.</translation>
+        </message>
+        <message>
+            <source>Cooler wants to change this PC's cooler</source>
+            <translation>Cooler хоче змінити роботу системи охолодження цього ПК</translation>
+        </message>
+        <message>
+            <source>Wild OS needs an administrator password to change how this computer checks for updates.</source>
+            <translation>Wild OS потрібен пароль адміністратора, щоб змінити спосіб перевірки оновлень на цьому комп'ютері.</translation>
+        </message>
+        <message>
+            <source>Connect this network drive as a folder?</source>
+            <translation>Підключити цей мережевий диск як папку?</translation>
+        </message>
+        <message>
+            <source>Your phone will be able to approve administrator actions with your fingerprint.</source>
+            <translation>Ваш телефон зможе підтверджувати дії адміністратора за вашим відбитком пальця.</translation>
+        </message>
+        <message>
+            <source>Your phone will no longer approve administrator actions.</source>
+            <translation>Ваш телефон більше не підтверджуватиме дії адміністратора.</translation>
+        </message>
+        <message>
+            <source>Protect this PC wants to change how the disk opens</source>
+            <translation>«Захистити цей ПК» хоче змінити спосіб відкриття диска</translation>
+        </message>
+        <message>
+            <source>Lock this PC down</source>
+            <translation>Повністю заблокувати цей ПК</translation>
+        </message>
+        <message>
+            <source>Let Wild OS open this Windows drive at every start-up, so Steam can play the games on it?</source>
+            <translation>Дозволити Wild OS відкривати цей диск Windows під час кожного запуску, щоб Steam міг запускати ігри з нього?</translation>
+        </message>
+        <message>
+            <source>Change the restore points or how Wild OS starts?</source>
+            <translation>Змінити точки відновлення або спосіб запуску Wild OS?</translation>
+        </message>
+        <message>
+            <source>Save a version of your files before putting one back?</source>
+            <translation>Зберегти версію ваших файлів, перш ніж повертати попередню?</translation>
+        </message>
+        <message>
+            <source>Change how Rewind keeps earlier versions of files on this PC?</source>
+            <translation>Змінити спосіб, у який Перемотування зберігає попередні версії файлів на цьому ПК?</translation>
+        </message>
+        <message>
+            <source>Report a problem needs an administrator password to add the system log to your report.</source>
+            <translation>Функції «Повідомити про проблему» потрібен пароль адміністратора, щоб додати системний журнал до вашого звіту.</translation>
+        </message>
+        <message>
+            <source>Change how Wild OS installs updates?</source>
+            <translation>Змінити спосіб інсталяції оновлень Wild OS?</translation>
+        </message>
+        <message>
+            <source>Change when Wild OS updates?</source>
+            <translation>Змінити час оновлення Wild OS?</translation>
+        </message>
+        <message>
+            <source>Change where Wild OS sets the clock from?</source>
+            <translation>Змінити джерело, за яким Wild OS налаштовує годинник?</translation>
+        </message>
+        <message>
+            <source>Change how strongly Wild OS protects this computer?</source>
+            <translation>Змінити рівень захисту цього комп'ютера у Wild OS?</translation>
+        </message>
+        <message>
+            <source>Change what other computers can reach on this PC?</source>
+            <translation>Змінити, до чого на цьому ПК мають доступ інші комп'ютери?</translation>
+        </message>
+        <message>
+            <source>Turn the firewall off? Other computers will be able to reach any app on this PC that waits for connections.</source>
+            <translation>Вимкнути брандмауер? Інші комп'ютери зможуть звертатися до будь-якої програми на цьому ПК, яка очікує на підключення.</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses hyper-threading?</source>
+            <translation>Змінити, чи використовує цей комп'ютер гіперпотоковість?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses Thunderbolt and USB4 devices?</source>
+            <translation>Змінити, чи використовує цей комп'ютер пристрої Thunderbolt і USB4?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer runs 32-bit apps such as Steam?</source>
+            <translation>Змінити, чи запускає цей комп'ютер 32-розрядні програми, як-от Steam?</translation>
+        </message>
+        <message>
+            <source>Install or remove gamescope for Steam games?</source>
+            <translation>Інсталювати або вилучити gamescope для ігор Steam?</translation>
+        </message>
+        <message>
+            <source>Install or remove the performance overlay for Steam games?</source>
+            <translation>Інсталювати або вилучити оверлей продуктивності для ігор Steam?</translation>
+        </message>
+        <message>
+            <source>Change which driver your NVIDIA graphics card uses?</source>
+            <translation>Змінити драйвер, який використовує ваша відеокарта NVIDIA?</translation>
+        </message>
+        <message>
+            <source>Sign the drivers built on this PC so the firmware can trust them?</source>
+            <translation>Підписати драйвери, зібрані на цьому ПК, щоб мікропрограма могла їм довіряти?</translation>
+        </message>
+        <message>
+            <source>Turn on Steam and 32-bit apps or anti-cheat support for games?</source>
+            <translation>Увімкнути Steam і 32-розрядні програми або підтримку античиту для ігор?</translation>
+        </message>
+        <message>
+            <source>Install Steam from Valve and turn on the 32-bit apps it needs?</source>
+            <translation>Інсталювати Steam від Valve та ввімкнути потрібні для нього 32-розрядні програми?</translation>
+        </message>
+        <message>
+            <source>Download and install Broadcom's driver for your Wi-Fi?</source>
+            <translation>Завантажити та інсталювати драйвер Broadcom для Wi-Fi?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for your Xbox Wireless Adapter?</source>
+            <translation>Завантажити та інсталювати драйвер для Xbox Wireless Adapter?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for this Mac's FaceTime HD camera?</source>
+            <translation>Завантажити та інсталювати драйвер для камери FaceTime HD цього Mac?</translation>
+        </message>
+        <message>
+            <source>Download and install the typing method for this keyboard?</source>
+            <translation>Завантажити та інсталювати метод введення для цієї клавіатури?</translation>
+        </message>
+        <message>
+            <source>Download and install this printer's driver?</source>
+            <translation>Завантажити та інсталювати драйвер цього принтера?</translation>
+        </message>
+        <message>
+            <source>Change where a fingerprint can be used instead of the password?</source>
+            <translation>Змінити, де замість пароля можна використовувати відбиток пальця?</translation>
+        </message>
+        <message>
+            <source>Let Wild OS write a new pairing key into the fingerprint reader?</source>
+            <translation>Дозволити Wild OS записати новий ключ сполучення в сканер відбитків пальців?</translation>
+        </message>
+        <message>
+            <source>Add or remove a security key for signing in?</source>
+            <translation>Додати або вилучити ключ безпеки для входу?</translation>
+        </message>
+        <message>
+            <source>Change Wild OS's advanced protection?</source>
+            <translation>Змінити розширений захист Wild OS?</translation>
+        </message>
+        <message>
+            <source>Change whether Wild OS blocks the internet when a VPN drops?</source>
+            <translation>Змінити, чи блокує Wild OS інтернет у разі розриву з'єднання VPN?</translation>
+        </message>
+        <message>
+            <source>Change whether Wi-Fi uses a new private address every time it connects?</source>
+            <translation>Змінити, чи використовує Wi-Fi нову приватну адресу під час кожного підключення?</translation>
+        </message>
+        <message>
+            <source>Measure what Wild OS can clear to free up space?</source>
+            <translation>Визначити, скільки місця може звільнити Wild OS?</translation>
+        </message>
+        <message>
+            <source>Free up space by removing what Wild OS no longer needs?</source>
+            <translation>Звільнити місце, вилучивши те, що більше не потрібно Wild OS?</translation>
+        </message>
+        <message>
+            <source>Let Wild OS free up space by itself when the disk is nearly full?</source>
+            <translation>Дозволити Wild OS самостійно звільняти місце, коли диск майже заповнений?</translation>
+        </message>
+        <message>
+            <source>Free up space now that the disk is nearly full?</source>
+            <translation>Диск майже заповнений. Звільнити місце зараз?</translation>
+        </message>
+        <message>
+            <source>Change the languages Brave checks spelling in?</source>
+            <translation>Змінити мови, для яких Brave перевіряє правопис?</translation>
+        </message>
+        <message>
+            <source>Change who can use this computer?</source>
+            <translation>Змінити, хто може користуватися цим комп'ютером?</translation>
+        </message>
+        <message>
+            <source>Set up a new language on this computer?</source>
+            <translation>Налаштувати нову мову на цьому комп'ютері?</translation>
+        </message>
+        <message>
+            <source>Setup wants to create the first account on this computer.</source>
+            <translation>Програма налаштування хоче створити перший обліковий запис на цьому комп'ютері.</translation>
+        </message>
+        <message>
+            <source>Setup wants to finish and sign in to the new account.</source>
+            <translation>Програма налаштування хоче завершити роботу та ввійти в новий обліковий запис.</translation>
+        </message>
+        <message>
+            <source>Look for other systems on this PC?</source>
+            <translation>Шукати інші системи на цьому ПК?</translation>
+        </message>
+        <message>
+            <source>Change what this PC starts?</source>
+            <translation>Змінити, що запускає цей ПК?</translation>
+        </message>
+        <message>
+            <source>Opening Windows apps from here needs the administrator password.</source>
+            <translation>Щоб відкривати програми Windows звідси, потрібен пароль адміністратора.</translation>
+        </message>
+        <message>
+            <source>Let Windows use this USB device? It goes to Windows whenever Windows mode is running.</source>
+            <translation>Дозволити Windows використовувати цей USB-пристрій? Він переходитиме до Windows щоразу, коли працює режим Windows.</translation>
+        </message>
+        <message>
+            <source>Remove Windows mode? Windows and the programs in it are deleted.</source>
+            <translation>Вилучити режим Windows? Windows і програми в ній буде видалено.</translation>
+        </message>
+    </context>
+    <context>
         <name>Prompts</name>
         <message>
             <source>Tonight at %1</source>

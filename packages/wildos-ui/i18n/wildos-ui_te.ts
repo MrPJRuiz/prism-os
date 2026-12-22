@@ -2,6 +2,49 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="te">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>సురక్షితంగా ప్రారంభమవుతోంది</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>మీ డిస్క్ పాస్‌వర్డ్ నమోదు చేయండి</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>ఆ పాస్‌వర్డ్ పని చేయలేదు. మళ్ళీ ప్రయత్నించండి.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>ప్రారంభించడానికి మీ పిన్ నమోదు చేయండి</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>ఆ పిన్ పని చేయలేదు. మళ్ళీ ప్రయత్నించండి.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>మీ సెక్యూరిటీ కీ పిన్ నమోదు చేయండి</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>మీ సెక్యూరిటీ కీని తాకండి</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>మీ లాక్‌డౌన్ పాస్‌వర్డ్ నమోదు చేయండి</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>దీన్ని నమోదు చేసే వరకు మీ ఫైల్‌లు ఎన్‌క్రిప్ట్ అయి ఉంటాయి</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock ఆన్‌లో ఉంది</translation>
+        </message>
+    </context>
+    <context>
         <name>ColourPickerDialog</name>
         <message>
             <source>Use this colour</source>

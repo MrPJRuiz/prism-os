@@ -509,4 +509,31 @@
             <translation>Geri</translation>
         </message>
     </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Keep this version</source>
+            <translation>Bu sürümü koru</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>Yeniden başlat</translation>
+        </message>
+        <message>
+            <source>You're trying a restore point</source>
+            <translation>Bir geri yükleme noktasını deniyorsunuz</translation>
+        </message>
+        <message>
+            <source>This is your PC as it was at an earlier restore point. Nothing has changed yet. Keep this version, or restart to return to your PC as it was.</source>
+            <translation>Bu, bilgisayarınızın önceki bir geri yükleme noktasındaki hâlidir. Henüz hiçbir şey değişmedi. Bu sürümü koruyun veya bilgisayarınızın eski hâline dönmek için yeniden başlatın.</translation>
+        </message>
+        <message>
+            <source>Wild OS could not go back</source>
+            <translation>Wild OS geri dönemedi</translation>
+        </message>
+        <message>
+            <source>Nothing was changed. You can try again, or restart and hold Shift for start-up recovery, which can also go back.</source>
+            <translation>Hiçbir şey değiştirilmedi. Yeniden deneyebilir veya bilgisayarı yeniden başlatıp Shift tuşunu basılı tutarak başlangıç kurtarmasını açabilirsiniz. Oradan da geri dönebilirsiniz.</translation>
+        </message>
+    </context>
 </TS>

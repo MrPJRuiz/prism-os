@@ -2451,6 +2451,10 @@
             <source>This week's camera and microphone use in History</source>
             <translation>歷程記錄中本週的相機和麥克風使用情況</translation>
         </message>
+        <message>
+            <source>In use now</source>
+            <translation>正在使用</translation>
+        </message>
     </context>
     <context>
         <name>PasswordPill</name>
@@ -2543,6 +2547,77 @@
         <message>
             <source>Now</source>
             <translation>現在</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Turn back on</source>
+            <translation>重新開啟</translation>
+        </message>
+        <message>
+            <source>The network is off</source>
+            <translation>網路已關閉</translation>
+        </message>
+        <message>
+            <source>The panic key cut it. Turn it back on when you are ready.</source>
+            <translation>緊急按鍵已切斷網路。準備好後再重新開啟。</translation>
+        </message>
+        <message>
+            <source>A USB device</source>
+            <translation>USB 裝置</translation>
+        </message>
+        <message>
+            <source>%1 says it's a keyboard. Allow it only if you plugged in a keyboard.</source>
+            <translation>%1 自稱是鍵盤。只有在您插入了鍵盤時才允許。</translation>
+        </message>
+        <message>
+            <source>%1 says it's a network adapter. Allow it only if you recognise it.</source>
+            <translation>%1 自稱是網路介面卡。只有在您認得它時才允許。</translation>
+        </message>
+        <message>
+            <source>%1 was plugged in. Allow it only if you recognise it.</source>
+            <translation>%1 已插入。只有在您認得它時才允許。</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>檢閱</translation>
+        </message>
+        <message>
+            <source>Allow once</source>
+            <translation>允許一次</translation>
+        </message>
+        <message>
+            <source>Keep blocked</source>
+            <translation>保持封鎖</translation>
+        </message>
+        <message>
+            <source>Wild OS blocked a USB device</source>
+            <translation>Wild OS 封鎖了一個 USB 裝置</translation>
+        </message>
+        <message>
+            <source>You can also allow it from the shield on the taskbar.</source>
+            <translation>您也可以從工作列上的盾牌圖示允許它。</translation>
+        </message>
+        <message>
+            <source>A security update has been ready for over a day. Installing it keeps your computer protected.</source>
+            <translation>有一個安全性更新已就緒超過一天。安裝此更新可讓您的電腦持續受到保護。</translation>
+        </message>
+        <message>
+            <source>%1 security updates have been ready for over a day. Installing them keeps your computer protected.</source>
+            <translation>%1 個安全性更新已就緒超過一天。安裝這些更新可讓您的電腦持續受到保護。</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>稍後</translation>
+        </message>
+        <message>
+            <source>Install now</source>
+            <translation>立即安裝</translation>
+        </message>
+        <message>
+            <source>Security updates are waiting</source>
+            <translation>有安全性更新等待中</translation>
         </message>
     </context>
     <context>

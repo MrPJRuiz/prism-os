@@ -45,7 +45,12 @@ Item {
     // last digit signs in without Enter, as on Windows.
     readonly property int pinLength: pinMode && UI.System.pinLength !== undefined
         ? UI.System.pinLength(hasUserList ? currentUserName : usernamePill.text.trim()) : 0
-    onCurrentUserNameChanged: usePassword = false
+    onCurrentUserNameChanged: {
+        usePassword = false;
+        // The chosen account's language, as greeter-access last saw it.
+        if (UI.Translations !== undefined)
+            UI.Translations.useAccount(currentUserName);
+    }
     // An empty password and Enter go to the fingerprint reader for an
     // account with a finger enrolled (wildos-desktop's wildos-fingerprint
     // PAM profile). Whose finger is enrolled can't be seen from here, so the
@@ -101,8 +106,8 @@ Item {
 
         function onLoginFailed() {
             root.busy = false;
-            root.failureMessage = root.blocked ? (root.blockedMessage.length > 0 ? root.blockedMessage : Messages.unavailable)
-                : root.triedFingerprint ? Messages.fingerprintFailed : root.pinMode ? Messages.wrongPin : Messages.wrongPassword;
+            root.failureMessage = root.blocked ? (root.blockedMessage.length > 0 ? root.blockedMessage : Messages.unavailable())
+                : root.triedFingerprint ? Messages.fingerprintFailed() : root.pinMode ? Messages.wrongPin() : Messages.wrongPassword();
             root.passwordHint = root.blocked || root.triedFingerprint || root.pinMode ? "" : UI.System.passwordHint(root.hasUserList ? root.currentUserName : usernamePill.text.trim());
             root.infoMessage = "";
             passwordPill.text = "";

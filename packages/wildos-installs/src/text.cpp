@@ -8,14 +8,14 @@ namespace Text
 {
 QString tr(const char *text)
 {
-    return QCoreApplication::translate("Installs", text);
+    return QCoreApplication::translate("Text", text);
 }
 
 QString size(quint64 bytes)
 {
     // As File Explorer counts: 1024 to the kilobyte, one decimal below 10.
-    const char *units[] = {QT_TRANSLATE_NOOP("Installs", "%1 bytes"), QT_TRANSLATE_NOOP("Installs", "%1 KB"),
-                           QT_TRANSLATE_NOOP("Installs", "%1 MB"), QT_TRANSLATE_NOOP("Installs", "%1 GB")};
+    const char *units[] = {QT_TRANSLATE_NOOP("Text", "%1 bytes"), QT_TRANSLATE_NOOP("Text", "%1 KB"),
+                           QT_TRANSLATE_NOOP("Text", "%1 MB"), QT_TRANSLATE_NOOP("Text", "%1 GB")};
     double value = double(bytes);
     int unit = 0;
     while (value >= 1024 && unit < 3) {

@@ -2,6 +2,49 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="da">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>Starter sikkert</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Angiv din diskadgangskode</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>Den adgangskode virkede ikke. Prøv igen.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Angiv din PIN-kode for at starte</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>Den PIN-kode virkede ikke. Prøv igen.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Angiv PIN-koden til din sikkerhedsnøgle</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Tryk på din sikkerhedsnøgle</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Angiv din adgangskode til nødlås</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>Dine filer er krypteret, indtil den er angivet</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock er slået til</translation>
+        </message>
+    </context>
+    <context>
         <name>ColourPickerDialog</name>
         <message>
             <source>Use this colour</source>

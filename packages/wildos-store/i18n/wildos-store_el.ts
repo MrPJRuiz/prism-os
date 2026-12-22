@@ -678,6 +678,569 @@
         </message>
     </context>
     <context>
+        <name>Curated</name>
+        <message>
+            <source>Painting and photo editing</source>
+            <translation>Ζωγραφική και επεξεργασία φωτογραφιών</translation>
+        </message>
+        <message>
+            <source>Photoshop</source>
+            <translation>Photoshop</translation>
+        </message>
+        <message>
+            <source>Free, opens PSD files</source>
+            <translation>Δωρεάν, ανοίγει αρχεία PSD</translation>
+        </message>
+        <message>
+            <source>Opens PSD files</source>
+            <translation>Ανοίγει αρχεία PSD</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop</source>
+            <translation>Καλή εναλλακτική για το Photoshop</translation>
+        </message>
+        <message>
+            <source>Opens your PSD files and keeps their layers.</source>
+            <translation>Ανοίγει τα αρχεία PSD σας και διατηρεί τα επίπεδά τους.</translation>
+        </message>
+        <message>
+            <source>Plays almost any video or audio</source>
+            <translation>Αναπαράγει σχεδόν κάθε βίντεο ή ήχο</translation>
+        </message>
+        <message>
+            <source>Windows Media Player</source>
+            <translation>Windows Media Player</translation>
+        </message>
+        <message>
+            <source>Free, no codecs to hunt for</source>
+            <translation>Δωρεάν, χωρίς αναζήτηση για codec</translation>
+        </message>
+        <message>
+            <source>Plays almost anything</source>
+            <translation>Αναπαράγει σχεδόν τα πάντα</translation>
+        </message>
+        <message>
+            <source>A good swap for Windows Media Player</source>
+            <translation>Καλή εναλλακτική για το Windows Media Player</translation>
+        </message>
+        <message>
+            <source>Plays the files Media Player could, and plenty it couldn't, with nothing extra to install.</source>
+            <translation>Αναπαράγει τα αρχεία που έπαιζε το Media Player και πολλά που δεν μπορούσε, χωρίς να εγκαταστήσετε κάτι επιπλέον.</translation>
+        </message>
+        <message>
+            <source>A fast web browser that blocks ads and trackers</source>
+            <translation>Γρήγορο πρόγραμμα περιήγησης που αποκλείει διαφημίσεις και ιχνηλάτες</translation>
+        </message>
+        <message>
+            <source>A private web browser</source>
+            <translation>Ιδιωτικό πρόγραμμα περιήγησης</translation>
+        </message>
+        <message>
+            <source>Microsoft Edge</source>
+            <translation>Microsoft Edge</translation>
+        </message>
+        <message>
+            <source>Free, blocks ads and trackers</source>
+            <translation>Δωρεάν, αποκλείει διαφημίσεις και ιχνηλάτες</translation>
+        </message>
+        <message>
+            <source>Blocks ads</source>
+            <translation>Αποκλείει διαφημίσεις</translation>
+        </message>
+        <message>
+            <source>A good swap for Edge and Chrome</source>
+            <translation>Καλή εναλλακτική για το Edge και το Chrome</translation>
+        </message>
+        <message>
+            <source>Built on the same engine as Chrome, so your sites and extensions work, without the tracking.</source>
+            <translation>Βασίζεται στην ίδια μηχανή με το Chrome, οπότε οι τοποθεσίες και οι επεκτάσεις σας λειτουργούν, χωρίς την παρακολούθηση.</translation>
+        </message>
+        <message>
+            <source>Brave is a fast web browser built on the same engine as Chrome, so websites and Chrome extensions work as you expect. It blocks ads and trackers out of the box and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Το Brave είναι ένα γρήγορο πρόγραμμα περιήγησης που βασίζεται στην ίδια μηχανή με το Chrome, οπότε οι τοποθεσίες web και οι επεκτάσεις του Chrome λειτουργούν όπως περιμένετε. Αποκλείει διαφημίσεις και ιχνηλάτες από την αρχή και μπορεί να εισαγάγει τους σελιδοδείκτες και τους κωδικούς πρόσβασής σας από το Edge ή το Chrome.</translation>
+        </message>
+        <message>
+            <source>A private browser that makes you look like every other user</source>
+            <translation>Ιδιωτικό πρόγραμμα περιήγησης που σας κάνει να μοιάζετε με κάθε άλλον χρήστη</translation>
+        </message>
+        <message>
+            <source>Private browsing, nothing kept</source>
+            <translation>Ιδιωτική περιήγηση, δεν διατηρείται τίποτα</translation>
+        </message>
+        <message>
+            <source>InPrivate browsing</source>
+            <translation>Περιήγηση InPrivate</translation>
+        </message>
+        <message>
+            <source>Free, forgets everything when closed</source>
+            <translation>Δωρεάν, τα ξεχνά όλα όταν κλείνει</translation>
+        </message>
+        <message>
+            <source>Forgets everything</source>
+            <translation>Τα ξεχνά όλα</translation>
+        </message>
+        <message>
+            <source>A good swap for InPrivate windows</source>
+            <translation>Καλή εναλλακτική για τα παράθυρα InPrivate</translation>
+        </message>
+        <message>
+            <source>Every window is private, and sites see the same browser as everyone else's.</source>
+            <translation>Κάθε παράθυρο είναι ιδιωτικό και οι τοποθεσίες βλέπουν το ίδιο πρόγραμμα περιήγησης με όλων των άλλων.</translation>
+        </message>
+        <message>
+            <source>Mullvad Browser is made with the Tor Project to stop websites telling you apart from other people. It keeps no history, blocks trackers and clears everything when you close it.</source>
+            <translation>Το Mullvad Browser δημιουργείται σε συνεργασία με το Tor Project, ώστε οι τοποθεσίες web να μην μπορούν να σας ξεχωρίσουν από άλλους. Δεν κρατά ιστορικό, αποκλείει ιχνηλάτες και διαγράφει τα πάντα όταν το κλείνετε.</translation>
+        </message>
+        <message>
+            <source>Mozilla's web browser</source>
+            <translation>Το πρόγραμμα περιήγησης της Mozilla</translation>
+        </message>
+        <message>
+            <source>Firefox is the web browser made by Mozilla, a non-profit. It runs on its own engine rather than Chrome's, and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Το Firefox είναι το πρόγραμμα περιήγησης της Mozilla, ενός μη κερδοσκοπικού οργανισμού. Χρησιμοποιεί τη δική του μηχανή αντί για εκείνη του Chrome και μπορεί να εισαγάγει τους σελιδοδείκτες και τους κωδικούς πρόσβασής σας από το Edge ή το Chrome.</translation>
+        </message>
+        <message>
+            <source>Email, calendar and contacts</source>
+            <translation>Email, ημερολόγιο και επαφές</translation>
+        </message>
+        <message>
+            <source>Outlook</source>
+            <translation>Outlook</translation>
+        </message>
+        <message>
+            <source>Free, works with Outlook.com and Gmail</source>
+            <translation>Δωρεάν, λειτουργεί με Outlook.com και Gmail</translation>
+        </message>
+        <message>
+            <source>Works with Outlook.com</source>
+            <translation>Λειτουργεί με Outlook.com</translation>
+        </message>
+        <message>
+            <source>A good swap for Outlook</source>
+            <translation>Καλή εναλλακτική για το Outlook</translation>
+        </message>
+        <message>
+            <source>Signs in to Outlook.com, Microsoft 365 and Gmail accounts, with your calendar alongside.</source>
+            <translation>Συνδέεται σε λογαριασμούς Outlook.com, Microsoft 365 και Gmail, με το ημερολόγιό σας δίπλα.</translation>
+        </message>
+        <message>
+            <source>Fortnite and your Epic library</source>
+            <translation>Το Fortnite και η συλλογή σας στην Epic</translation>
+        </message>
+        <message>
+            <source>Free, from Epic</source>
+            <translation>Δωρεάν, από την Epic</translation>
+        </message>
+        <message>
+            <source>Wild OS recommends getting the Epic Games Launcher straight from Epic. The Flathub version isn't made by Epic and runs in a sandbox, which can stop games finding their install folder and stops games with anti-cheat, such as Fortnite, from starting. Download it from Epic's site and open it.</source>
+            <translation>Το Wild OS συνιστά να κατεβάσετε το Epic Games Launcher απευθείας από την Epic. Η έκδοση του Flathub δεν δημιουργείται από την Epic και εκτελείται σε sandbox, κάτι που μπορεί να εμποδίσει τα παιχνίδια να βρουν τον φάκελο εγκατάστασής τους και δεν αφήνει να ξεκινήσουν παιχνίδια με anti-cheat, όπως το Fortnite. Κατεβάστε το από την τοποθεσία της Epic και ανοίξτε το.</translation>
+        </message>
+        <message>
+            <source>Get the Epic Games Launcher from Epic</source>
+            <translation>Λήψη του Epic Games Launcher από την Epic</translation>
+        </message>
+        <message>
+            <source>For your Windows games</source>
+            <translation>Για τα παιχνίδια Windows που έχετε</translation>
+        </message>
+        <message>
+            <source>Steam for Windows</source>
+            <translation>Steam για Windows</translation>
+        </message>
+        <message>
+            <source>Free, plays most Windows games</source>
+            <translation>Δωρεάν, παίζει τα περισσότερα παιχνίδια Windows</translation>
+        </message>
+        <message>
+            <source>Wild OS recommends Valve's own Steam. This Flathub version runs games in a sandbox, which can stop controllers, overlays and games with anti-cheat from working. Uninstall it, and Get installs Valve's.</source>
+            <translation>Το Wild OS συνιστά το Steam της ίδιας της Valve. Αυτή η έκδοση του Flathub εκτελεί τα παιχνίδια σε sandbox, κάτι που μπορεί να εμποδίσει τη λειτουργία χειριστηρίων, επικαλύψεων και παιχνιδιών με anti-cheat. Καταργήστε την εγκατάστασή της και η Λήψη θα εγκαταστήσει την έκδοση της Valve.</translation>
+        </message>
+        <message>
+            <source>Plays Windows games</source>
+            <translation>Παίζει παιχνίδια Windows</translation>
+        </message>
+        <message>
+            <source>Your Steam library comes with you</source>
+            <translation>Η συλλογή σας στο Steam έρχεται μαζί σας</translation>
+        </message>
+        <message>
+            <source>Sign in and most of your Windows games install and play as they did before.</source>
+            <translation>Συνδεθείτε και τα περισσότερα παιχνίδια Windows εγκαθίστανται και παίζουν όπως πριν.</translation>
+        </message>
+        <message>
+            <source>Steam on Wild OS runs most Windows games through Proton, which is built in. Sign in and your library is there, with saves synced through Steam Cloud.</source>
+            <translation>Το Steam στο Wild OS εκτελεί τα περισσότερα παιχνίδια Windows μέσω του Proton, που είναι ενσωματωμένο. Συνδεθείτε και η συλλογή σας είναι εκεί, με τις αποθηκεύσεις συγχρονισμένες μέσω του Steam Cloud.</translation>
+        </message>
+        <message>
+            <source>Photo retouching and editing</source>
+            <translation>Ρετουσάρισμα και επεξεργασία φωτογραφιών</translation>
+        </message>
+        <message>
+            <source>Photoshop Elements</source>
+            <translation>Photoshop Elements</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop Elements</source>
+            <translation>Καλή εναλλακτική για το Photoshop Elements</translation>
+        </message>
+        <message>
+            <source>Retouch, crop and fix photos with layers, masks and filters.</source>
+            <translation>Ρετουσάρετε, περικόψτε και διορθώστε φωτογραφίες με επίπεδα, μάσκες και φίλτρα.</translation>
+        </message>
+        <message>
+            <source>Vector drawing and logos</source>
+            <translation>Διανυσματικό σχέδιο και λογότυπα</translation>
+        </message>
+        <message>
+            <source>Illustrator</source>
+            <translation>Illustrator</translation>
+        </message>
+        <message>
+            <source>Free, opens SVG and PDF files</source>
+            <translation>Δωρεάν, ανοίγει αρχεία SVG και PDF</translation>
+        </message>
+        <message>
+            <source>Opens SVG and PDF</source>
+            <translation>Ανοίγει SVG και PDF</translation>
+        </message>
+        <message>
+            <source>A good swap for Illustrator</source>
+            <translation>Καλή εναλλακτική για το Illustrator</translation>
+        </message>
+        <message>
+            <source>Draws logos, diagrams and print work, and opens SVG, PDF and many AI files.</source>
+            <translation>Σχεδιάζει λογότυπα, διαγράμματα και έντυπα και ανοίγει αρχεία SVG, PDF και πολλά αρχεία AI.</translation>
+        </message>
+        <message>
+            <source>Video editing</source>
+            <translation>Επεξεργασία βίντεο</translation>
+        </message>
+        <message>
+            <source>Clipchamp</source>
+            <translation>Clipchamp</translation>
+        </message>
+        <message>
+            <source>Free, edits in 4K</source>
+            <translation>Δωρεάν, επεξεργασία σε 4K</translation>
+        </message>
+        <message>
+            <source>Edits in 4K</source>
+            <translation>Επεξεργασία σε 4K</translation>
+        </message>
+        <message>
+            <source>A good swap for Clipchamp</source>
+            <translation>Καλή εναλλακτική για το Clipchamp</translation>
+        </message>
+        <message>
+            <source>Cut, trim and add titles and music on a proper timeline, then export for YouTube or your phone.</source>
+            <translation>Κόψτε, περικόψτε και προσθέστε τίτλους και μουσική σε κανονική λωρίδα χρόνου και μετά κάντε εξαγωγή για το YouTube ή το τηλέφωνό σας.</translation>
+        </message>
+        <message>
+            <source>Screen recording and streaming</source>
+            <translation>Εγγραφή οθόνης και ροή</translation>
+        </message>
+        <message>
+            <source>Xbox Game Bar recording</source>
+            <translation>Εγγραφή με το Xbox Game Bar</translation>
+        </message>
+        <message>
+            <source>Free, records and streams</source>
+            <translation>Δωρεάν, εγγραφή και ροή</translation>
+        </message>
+        <message>
+            <source>Records and streams</source>
+            <translation>Εγγραφή και ροή</translation>
+        </message>
+        <message>
+            <source>A good swap for Game Bar recording</source>
+            <translation>Καλή εναλλακτική για την εγγραφή με το Game Bar</translation>
+        </message>
+        <message>
+            <source>Records your screen or a game, or streams it live to Twitch and YouTube.</source>
+            <translation>Καταγράφει την οθόνη σας ή ένα παιχνίδι ή τα μεταδίδει ζωντανά στο Twitch και το YouTube.</translation>
+        </message>
+        <message>
+            <source>Record and edit audio</source>
+            <translation>Εγγραφή και επεξεργασία ήχου</translation>
+        </message>
+        <message>
+            <source>Sound Recorder</source>
+            <translation>Εγγραφή ήχου</translation>
+        </message>
+        <message>
+            <source>Free, records and edits sound</source>
+            <translation>Δωρεάν, εγγραφή και επεξεργασία ήχου</translation>
+        </message>
+        <message>
+            <source>Edits audio</source>
+            <translation>Επεξεργασία ήχου</translation>
+        </message>
+        <message>
+            <source>A good swap for Sound Recorder</source>
+            <translation>Καλή εναλλακτική για την Εγγραφή ήχου</translation>
+        </message>
+        <message>
+            <source>Records from your microphone and lets you cut, clean up and export the result.</source>
+            <translation>Κάνει εγγραφή από το μικρόφωνό σας και σας επιτρέπει να κόψετε, να καθαρίσετε και να εξαγάγετε το αποτέλεσμα.</translation>
+        </message>
+        <message>
+            <source>Reads PDFs and fills in forms</source>
+            <translation>Ανάγνωση PDF και συμπλήρωση φορμών</translation>
+        </message>
+        <message>
+            <source>Adobe Acrobat Reader</source>
+            <translation>Adobe Acrobat Reader</translation>
+        </message>
+        <message>
+            <source>Free, signs and fills in PDFs</source>
+            <translation>Δωρεάν, υπογράφει και συμπληρώνει PDF</translation>
+        </message>
+        <message>
+            <source>Fills in PDF forms</source>
+            <translation>Συμπληρώνει φόρμες PDF</translation>
+        </message>
+        <message>
+            <source>A good swap for Acrobat Reader</source>
+            <translation>Καλή εναλλακτική για το Acrobat Reader</translation>
+        </message>
+        <message>
+            <source>Reads, annotates and fills in PDF forms, and can add your signature.</source>
+            <translation>Διαβάζει, σχολιάζει και συμπληρώνει φόρμες PDF και μπορεί να προσθέσει την υπογραφή σας.</translation>
+        </message>
+        <message>
+            <source>Plain text notes and files</source>
+            <translation>Σημειώσεις και αρχεία απλού κειμένου</translation>
+        </message>
+        <message>
+            <source>Notepad</source>
+            <translation>Σημειωματάριο</translation>
+        </message>
+        <message>
+            <source>Free, opens any text file</source>
+            <translation>Δωρεάν, ανοίγει κάθε αρχείο κειμένου</translation>
+        </message>
+        <message>
+            <source>Plain text</source>
+            <translation>Απλό κείμενο</translation>
+        </message>
+        <message>
+            <source>A good swap for Notepad</source>
+            <translation>Καλή εναλλακτική για το Σημειωματάριο</translation>
+        </message>
+        <message>
+            <source>Opens any text file instantly, with tabs and colour for code.</source>
+            <translation>Ανοίγει αμέσως κάθε αρχείο κειμένου, με καρτέλες και χρώματα για κώδικα.</translation>
+        </message>
+        <message>
+            <source>Simple drawing</source>
+            <translation>Απλή ζωγραφική</translation>
+        </message>
+        <message>
+            <source>Paint</source>
+            <translation>Ζωγραφική</translation>
+        </message>
+        <message>
+            <source>Free, quick and simple</source>
+            <translation>Δωρεάν, γρήγορο και απλό</translation>
+        </message>
+        <message>
+            <source>Quick sketches</source>
+            <translation>Γρήγορα σκίτσα</translation>
+        </message>
+        <message>
+            <source>A good swap for Paint</source>
+            <translation>Καλή εναλλακτική για τη Ζωγραφική των Windows</translation>
+        </message>
+        <message>
+            <source>Quick drawings, crops and annotations without learning anything new.</source>
+            <translation>Γρήγορα σχέδια, περικοπές και σημειώσεις χωρίς να μάθετε κάτι καινούργιο.</translation>
+        </message>
+        <message>
+            <source>Zip, 7z and RAR files</source>
+            <translation>Αρχεία zip, 7z και RAR</translation>
+        </message>
+        <message>
+            <source>WinRAR and 7-Zip</source>
+            <translation>WinRAR και 7-Zip</translation>
+        </message>
+        <message>
+            <source>Free, opens RAR and 7z</source>
+            <translation>Δωρεάν, ανοίγει RAR και 7z</translation>
+        </message>
+        <message>
+            <source>Opens RAR and 7z</source>
+            <translation>Ανοίγει RAR και 7z</translation>
+        </message>
+        <message>
+            <source>A good swap for WinRAR and 7-Zip</source>
+            <translation>Καλή εναλλακτική για το WinRAR και το 7-Zip</translation>
+        </message>
+        <message>
+            <source>Opens and makes zip, 7z and RAR archives straight from Files.</source>
+            <translation>Ανοίγει και δημιουργεί αρχεία zip, 7z και RAR απευθείας από τα Αρχεία.</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen clips</source>
+            <translation>Στιγμιότυπα και αποκόμματα οθόνης</translation>
+        </message>
+        <message>
+            <source>Snipping Tool</source>
+            <translation>Εργαλείο αποκομμάτων</translation>
+        </message>
+        <message>
+            <source>Free, grabs any part of the screen</source>
+            <translation>Δωρεάν, αποτυπώνει κάθε τμήμα της οθόνης</translation>
+        </message>
+        <message>
+            <source>Press Print Screen</source>
+            <translation>Πατήστε Print Screen</translation>
+        </message>
+        <message>
+            <source>A good swap for Snipping Tool</source>
+            <translation>Καλή εναλλακτική για το Εργαλείο αποκομμάτων</translation>
+        </message>
+        <message>
+            <source>Press Print Screen to grab the screen, a window or an area, then mark it up.</source>
+            <translation>Πατήστε Print Screen για να αποτυπώσετε την οθόνη, ένα παράθυρο ή μια περιοχή και μετά προσθέστε σημειώσεις.</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>Εγγραφή</translation>
+        </message>
+        <message>
+            <source>Opens your Word files.</source>
+            <translation>Ανοίγει τα αρχεία Word σας.</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Tables</translation>
+        </message>
+        <message>
+            <source>Opens your Excel files.</source>
+            <translation>Ανοίγει τα αρχεία Excel σας.</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Slides</translation>
+        </message>
+        <message>
+            <source>Opens your PowerPoint files.</source>
+            <translation>Ανοίγει τα αρχεία PowerPoint σας.</translation>
+        </message>
+        <message>
+            <source>Mail</source>
+            <translation>Αλληλογραφία</translation>
+        </message>
+        <message>
+            <source>Mail, calendar and people.</source>
+            <translation>Αλληλογραφία, ημερολόγιο και επαφές.</translation>
+        </message>
+        <message>
+            <source>PDF</source>
+            <translation>PDF</translation>
+        </message>
+        <message>
+            <source>Read, fill in and sign.</source>
+            <translation>Ανάγνωση, συμπλήρωση και υπογραφή.</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>Καταγραφή</translation>
+        </message>
+        <message>
+            <source>Screenshots and recording.</source>
+            <translation>Στιγμιότυπα και εγγραφή οθόνης.</translation>
+        </message>
+        <message>
+            <source>Notes</source>
+            <translation>Σημειώσεις</translation>
+        </message>
+        <message>
+            <source>Notes that stay on this PC.</source>
+            <translation>Σημειώσεις που μένουν σε αυτόν τον υπολογιστή.</translation>
+        </message>
+        <message>
+            <source>Remote</source>
+            <translation>Απομακρυσμένη πρόσβαση</translation>
+        </message>
+        <message>
+            <source>Remote Desktop and SSH.</source>
+            <translation>Απομακρυσμένη επιφάνεια εργασίας και SSH.</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>Μουσική</translation>
+        </message>
+        <message>
+            <source>Plays your own music files.</source>
+            <translation>Αναπαράγει τα δικά σας αρχεία μουσικής.</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>Βίντεο</translation>
+        </message>
+        <message>
+            <source>Plays your own videos.</source>
+            <translation>Αναπαράγει τα δικά σας βίντεο.</translation>
+        </message>
+        <message>
+            <source>Voice</source>
+            <translation>Φωνή</translation>
+        </message>
+        <message>
+            <source>Record, with a transcript.</source>
+            <translation>Εγγραφή, με απομαγνητοφώνηση.</translation>
+        </message>
+        <message>
+            <source>Backup</source>
+            <translation>Δημιουργία αντιγράφων ασφαλείας</translation>
+        </message>
+        <message>
+            <source>Encrypted backups to a drive.</source>
+            <translation>Κρυπτογραφημένα αντίγραφα ασφαλείας σε μονάδα δίσκου.</translation>
+        </message>
+        <message>
+            <source>Archive</source>
+            <translation>Archive</translation>
+        </message>
+        <message>
+            <source>Open and make zip files.</source>
+            <translation>Άνοιγμα και δημιουργία αρχείων zip.</translation>
+        </message>
+        <message>
+            <source>Calculator</source>
+            <translation>Αριθμομηχανή</translation>
+        </message>
+        <message>
+            <source>Standard and scientific.</source>
+            <translation>Τυπική και επιστημονική.</translation>
+        </message>
+        <message>
+            <source>Terminal</source>
+            <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>The command line.</source>
+            <translation>Η γραμμή εντολών.</translation>
+        </message>
+        <message>
+            <source>Ganger</source>
+            <translation>Ganger</translation>
+        </message>
+        <message>
+            <source>AI coding agents on this PC. Beta.</source>
+            <translation>Βοηθοί AI για προγραμματισμό σε αυτόν τον υπολογιστή. Beta.</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Ψύκτρα</translation>
+        </message>
+        <message>
+            <source>The screen, pump and fans of an NZXT Kraken.</source>
+            <translation>Η οθόνη, η αντλία και οι ανεμιστήρες ενός NZXT Kraken.</translation>
+        </message>
+    </context>
+    <context>
         <name>DiscoverPage</name>
         <message>
             <source>Discover</source>

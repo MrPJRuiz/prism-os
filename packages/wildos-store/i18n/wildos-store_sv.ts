@@ -678,6 +678,569 @@
         </message>
     </context>
     <context>
+        <name>Curated</name>
+        <message>
+            <source>Painting and photo editing</source>
+            <translation>Måla och redigera foton</translation>
+        </message>
+        <message>
+            <source>Photoshop</source>
+            <translation>Photoshop</translation>
+        </message>
+        <message>
+            <source>Free, opens PSD files</source>
+            <translation>Gratis, öppnar PSD-filer</translation>
+        </message>
+        <message>
+            <source>Opens PSD files</source>
+            <translation>Öppnar PSD-filer</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop</source>
+            <translation>En bra ersättare för Photoshop</translation>
+        </message>
+        <message>
+            <source>Opens your PSD files and keeps their layers.</source>
+            <translation>Öppnar dina PSD-filer och behåller lagren.</translation>
+        </message>
+        <message>
+            <source>Plays almost any video or audio</source>
+            <translation>Spelar upp nästan all video och allt ljud</translation>
+        </message>
+        <message>
+            <source>Windows Media Player</source>
+            <translation>Windows Media Player</translation>
+        </message>
+        <message>
+            <source>Free, no codecs to hunt for</source>
+            <translation>Gratis, inga codecar att leta efter</translation>
+        </message>
+        <message>
+            <source>Plays almost anything</source>
+            <translation>Spelar upp nästan allt</translation>
+        </message>
+        <message>
+            <source>A good swap for Windows Media Player</source>
+            <translation>En bra ersättare för Windows Media Player</translation>
+        </message>
+        <message>
+            <source>Plays the files Media Player could, and plenty it couldn't, with nothing extra to install.</source>
+            <translation>Spelar upp filerna som Media Player klarade, och många den inte klarade, utan att du behöver installera något extra.</translation>
+        </message>
+        <message>
+            <source>A fast web browser that blocks ads and trackers</source>
+            <translation>En snabb webbläsare som blockerar annonser och spårare</translation>
+        </message>
+        <message>
+            <source>A private web browser</source>
+            <translation>En privat webbläsare</translation>
+        </message>
+        <message>
+            <source>Microsoft Edge</source>
+            <translation>Microsoft Edge</translation>
+        </message>
+        <message>
+            <source>Free, blocks ads and trackers</source>
+            <translation>Gratis, blockerar annonser och spårare</translation>
+        </message>
+        <message>
+            <source>Blocks ads</source>
+            <translation>Blockerar annonser</translation>
+        </message>
+        <message>
+            <source>A good swap for Edge and Chrome</source>
+            <translation>En bra ersättare för Edge och Chrome</translation>
+        </message>
+        <message>
+            <source>Built on the same engine as Chrome, so your sites and extensions work, without the tracking.</source>
+            <translation>Bygger på samma motor som Chrome, så dina webbplatser och tillägg fungerar, utan spårningen.</translation>
+        </message>
+        <message>
+            <source>Brave is a fast web browser built on the same engine as Chrome, so websites and Chrome extensions work as you expect. It blocks ads and trackers out of the box and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Brave är en snabb webbläsare som bygger på samma motor som Chrome, så webbplatser och Chrome-tillägg fungerar som du förväntar dig. Den blockerar annonser och spårare från start och kan importera dina bokmärken och lösenord från Edge eller Chrome.</translation>
+        </message>
+        <message>
+            <source>A private browser that makes you look like every other user</source>
+            <translation>En privat webbläsare som får dig att se ut som alla andra användare</translation>
+        </message>
+        <message>
+            <source>Private browsing, nothing kept</source>
+            <translation>Privat surfning, inget sparas</translation>
+        </message>
+        <message>
+            <source>InPrivate browsing</source>
+            <translation>InPrivate-surfning</translation>
+        </message>
+        <message>
+            <source>Free, forgets everything when closed</source>
+            <translation>Gratis, glömmer allt när den stängs</translation>
+        </message>
+        <message>
+            <source>Forgets everything</source>
+            <translation>Glömmer allt</translation>
+        </message>
+        <message>
+            <source>A good swap for InPrivate windows</source>
+            <translation>En bra ersättare för InPrivate-fönster</translation>
+        </message>
+        <message>
+            <source>Every window is private, and sites see the same browser as everyone else's.</source>
+            <translation>Alla fönster är privata, och webbplatser ser samma webbläsare som hos alla andra.</translation>
+        </message>
+        <message>
+            <source>Mullvad Browser is made with the Tor Project to stop websites telling you apart from other people. It keeps no history, blocks trackers and clears everything when you close it.</source>
+            <translation>Mullvad Browser är utvecklad tillsammans med Tor Project för att hindra webbplatser från att skilja dig från andra. Den sparar ingen historik, blockerar spårare och rensar allt när du stänger den.</translation>
+        </message>
+        <message>
+            <source>Mozilla's web browser</source>
+            <translation>Mozillas webbläsare</translation>
+        </message>
+        <message>
+            <source>Firefox is the web browser made by Mozilla, a non-profit. It runs on its own engine rather than Chrome's, and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Firefox är webbläsaren från Mozilla, en ideell organisation. Den har en egen motor i stället för Chromes och kan importera dina bokmärken och lösenord från Edge eller Chrome.</translation>
+        </message>
+        <message>
+            <source>Email, calendar and contacts</source>
+            <translation>E-post, kalender och kontakter</translation>
+        </message>
+        <message>
+            <source>Outlook</source>
+            <translation>Outlook</translation>
+        </message>
+        <message>
+            <source>Free, works with Outlook.com and Gmail</source>
+            <translation>Gratis, fungerar med Outlook.com och Gmail</translation>
+        </message>
+        <message>
+            <source>Works with Outlook.com</source>
+            <translation>Fungerar med Outlook.com</translation>
+        </message>
+        <message>
+            <source>A good swap for Outlook</source>
+            <translation>En bra ersättare för Outlook</translation>
+        </message>
+        <message>
+            <source>Signs in to Outlook.com, Microsoft 365 and Gmail accounts, with your calendar alongside.</source>
+            <translation>Loggar in på konton hos Outlook.com, Microsoft 365 och Gmail, med kalendern bredvid.</translation>
+        </message>
+        <message>
+            <source>Fortnite and your Epic library</source>
+            <translation>Fortnite och ditt Epic-bibliotek</translation>
+        </message>
+        <message>
+            <source>Free, from Epic</source>
+            <translation>Gratis, från Epic</translation>
+        </message>
+        <message>
+            <source>Wild OS recommends getting the Epic Games Launcher straight from Epic. The Flathub version isn't made by Epic and runs in a sandbox, which can stop games finding their install folder and stops games with anti-cheat, such as Fortnite, from starting. Download it from Epic's site and open it.</source>
+            <translation>Wild OS rekommenderar att du hämtar Epic Games Launcher direkt från Epic. Flathub-versionen är inte gjord av Epic och körs i en isolerad miljö, vilket kan hindra spel från att hitta sin installationsmapp och hindrar spel med anti-fusk, till exempel Fortnite, från att starta. Ladda ned det från Epics webbplats och öppna det.</translation>
+        </message>
+        <message>
+            <source>Get the Epic Games Launcher from Epic</source>
+            <translation>Hämta Epic Games Launcher från Epic</translation>
+        </message>
+        <message>
+            <source>For your Windows games</source>
+            <translation>För dina Windows-spel</translation>
+        </message>
+        <message>
+            <source>Steam for Windows</source>
+            <translation>Steam för Windows</translation>
+        </message>
+        <message>
+            <source>Free, plays most Windows games</source>
+            <translation>Gratis, kör de flesta Windows-spel</translation>
+        </message>
+        <message>
+            <source>Wild OS recommends Valve's own Steam. This Flathub version runs games in a sandbox, which can stop controllers, overlays and games with anti-cheat from working. Uninstall it, and Get installs Valve's.</source>
+            <translation>Wild OS rekommenderar Valves eget Steam. Den här Flathub-versionen kör spel i en isolerad miljö, vilket kan göra att handkontroller, överlägg och spel med anti-fusk inte fungerar. Avinstallera den, så installerar Hämta Valves version.</translation>
+        </message>
+        <message>
+            <source>Plays Windows games</source>
+            <translation>Kör Windows-spel</translation>
+        </message>
+        <message>
+            <source>Your Steam library comes with you</source>
+            <translation>Ditt Steam-bibliotek följer med dig</translation>
+        </message>
+        <message>
+            <source>Sign in and most of your Windows games install and play as they did before.</source>
+            <translation>Logga in, så kan de flesta av dina Windows-spel installeras och spelas som förut.</translation>
+        </message>
+        <message>
+            <source>Steam on Wild OS runs most Windows games through Proton, which is built in. Sign in and your library is there, with saves synced through Steam Cloud.</source>
+            <translation>Steam på Wild OS kör de flesta Windows-spel via Proton, som är inbyggt. Logga in så finns ditt bibliotek där, med sparade spel synkroniserade via Steam Cloud.</translation>
+        </message>
+        <message>
+            <source>Photo retouching and editing</source>
+            <translation>Retuschera och redigera foton</translation>
+        </message>
+        <message>
+            <source>Photoshop Elements</source>
+            <translation>Photoshop Elements</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop Elements</source>
+            <translation>En bra ersättare för Photoshop Elements</translation>
+        </message>
+        <message>
+            <source>Retouch, crop and fix photos with layers, masks and filters.</source>
+            <translation>Retuschera, beskär och korrigera foton med lager, masker och filter.</translation>
+        </message>
+        <message>
+            <source>Vector drawing and logos</source>
+            <translation>Vektorgrafik och logotyper</translation>
+        </message>
+        <message>
+            <source>Illustrator</source>
+            <translation>Illustrator</translation>
+        </message>
+        <message>
+            <source>Free, opens SVG and PDF files</source>
+            <translation>Gratis, öppnar SVG- och PDF-filer</translation>
+        </message>
+        <message>
+            <source>Opens SVG and PDF</source>
+            <translation>Öppnar SVG och PDF</translation>
+        </message>
+        <message>
+            <source>A good swap for Illustrator</source>
+            <translation>En bra ersättare för Illustrator</translation>
+        </message>
+        <message>
+            <source>Draws logos, diagrams and print work, and opens SVG, PDF and many AI files.</source>
+            <translation>Ritar logotyper, diagram och trycksaker och öppnar SVG, PDF och många AI-filer.</translation>
+        </message>
+        <message>
+            <source>Video editing</source>
+            <translation>Videoredigering</translation>
+        </message>
+        <message>
+            <source>Clipchamp</source>
+            <translation>Clipchamp</translation>
+        </message>
+        <message>
+            <source>Free, edits in 4K</source>
+            <translation>Gratis, redigerar i 4K</translation>
+        </message>
+        <message>
+            <source>Edits in 4K</source>
+            <translation>Redigerar i 4K</translation>
+        </message>
+        <message>
+            <source>A good swap for Clipchamp</source>
+            <translation>En bra ersättare för Clipchamp</translation>
+        </message>
+        <message>
+            <source>Cut, trim and add titles and music on a proper timeline, then export for YouTube or your phone.</source>
+            <translation>Klipp, trimma och lägg till titlar och musik på en riktig tidslinje och exportera sedan till YouTube eller telefonen.</translation>
+        </message>
+        <message>
+            <source>Screen recording and streaming</source>
+            <translation>Skärminspelning och direktsändning</translation>
+        </message>
+        <message>
+            <source>Xbox Game Bar recording</source>
+            <translation>Inspelning med Xbox Game Bar</translation>
+        </message>
+        <message>
+            <source>Free, records and streams</source>
+            <translation>Gratis, spelar in och direktsänder</translation>
+        </message>
+        <message>
+            <source>Records and streams</source>
+            <translation>Spelar in och direktsänder</translation>
+        </message>
+        <message>
+            <source>A good swap for Game Bar recording</source>
+            <translation>En bra ersättare för inspelning med Game Bar</translation>
+        </message>
+        <message>
+            <source>Records your screen or a game, or streams it live to Twitch and YouTube.</source>
+            <translation>Spelar in skärmen eller ett spel, eller direktsänder till Twitch och YouTube.</translation>
+        </message>
+        <message>
+            <source>Record and edit audio</source>
+            <translation>Spela in och redigera ljud</translation>
+        </message>
+        <message>
+            <source>Sound Recorder</source>
+            <translation>Ljudinspelaren</translation>
+        </message>
+        <message>
+            <source>Free, records and edits sound</source>
+            <translation>Gratis, spelar in och redigerar ljud</translation>
+        </message>
+        <message>
+            <source>Edits audio</source>
+            <translation>Redigerar ljud</translation>
+        </message>
+        <message>
+            <source>A good swap for Sound Recorder</source>
+            <translation>En bra ersättare för Ljudinspelaren</translation>
+        </message>
+        <message>
+            <source>Records from your microphone and lets you cut, clean up and export the result.</source>
+            <translation>Spelar in från mikrofonen och låter dig klippa, rensa och exportera resultatet.</translation>
+        </message>
+        <message>
+            <source>Reads PDFs and fills in forms</source>
+            <translation>Läser PDF-filer och fyller i formulär</translation>
+        </message>
+        <message>
+            <source>Adobe Acrobat Reader</source>
+            <translation>Adobe Acrobat Reader</translation>
+        </message>
+        <message>
+            <source>Free, signs and fills in PDFs</source>
+            <translation>Gratis, signerar och fyller i PDF-filer</translation>
+        </message>
+        <message>
+            <source>Fills in PDF forms</source>
+            <translation>Fyller i PDF-formulär</translation>
+        </message>
+        <message>
+            <source>A good swap for Acrobat Reader</source>
+            <translation>En bra ersättare för Acrobat Reader</translation>
+        </message>
+        <message>
+            <source>Reads, annotates and fills in PDF forms, and can add your signature.</source>
+            <translation>Läser, kommenterar och fyller i PDF-formulär och kan lägga till din signatur.</translation>
+        </message>
+        <message>
+            <source>Plain text notes and files</source>
+            <translation>Anteckningar och filer i oformaterad text</translation>
+        </message>
+        <message>
+            <source>Notepad</source>
+            <translation>Anteckningar</translation>
+        </message>
+        <message>
+            <source>Free, opens any text file</source>
+            <translation>Gratis, öppnar alla textfiler</translation>
+        </message>
+        <message>
+            <source>Plain text</source>
+            <translation>Oformaterad text</translation>
+        </message>
+        <message>
+            <source>A good swap for Notepad</source>
+            <translation>En bra ersättare för Anteckningar</translation>
+        </message>
+        <message>
+            <source>Opens any text file instantly, with tabs and colour for code.</source>
+            <translation>Öppnar alla textfiler direkt, med flikar och färg för kod.</translation>
+        </message>
+        <message>
+            <source>Simple drawing</source>
+            <translation>Enkel ritning</translation>
+        </message>
+        <message>
+            <source>Paint</source>
+            <translation>Paint</translation>
+        </message>
+        <message>
+            <source>Free, quick and simple</source>
+            <translation>Gratis, snabbt och enkelt</translation>
+        </message>
+        <message>
+            <source>Quick sketches</source>
+            <translation>Snabba skisser</translation>
+        </message>
+        <message>
+            <source>A good swap for Paint</source>
+            <translation>En bra ersättare för Paint</translation>
+        </message>
+        <message>
+            <source>Quick drawings, crops and annotations without learning anything new.</source>
+            <translation>Snabba teckningar, beskärningar och anteckningar utan att du behöver lära dig något nytt.</translation>
+        </message>
+        <message>
+            <source>Zip, 7z and RAR files</source>
+            <translation>Zip-, 7z- och RAR-filer</translation>
+        </message>
+        <message>
+            <source>WinRAR and 7-Zip</source>
+            <translation>WinRAR och 7-Zip</translation>
+        </message>
+        <message>
+            <source>Free, opens RAR and 7z</source>
+            <translation>Gratis, öppnar RAR och 7z</translation>
+        </message>
+        <message>
+            <source>Opens RAR and 7z</source>
+            <translation>Öppnar RAR och 7z</translation>
+        </message>
+        <message>
+            <source>A good swap for WinRAR and 7-Zip</source>
+            <translation>En bra ersättare för WinRAR och 7-Zip</translation>
+        </message>
+        <message>
+            <source>Opens and makes zip, 7z and RAR archives straight from Files.</source>
+            <translation>Öppnar och skapar zip-, 7z- och RAR-arkiv direkt i Filer.</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen clips</source>
+            <translation>Skärmbilder och skärmklipp</translation>
+        </message>
+        <message>
+            <source>Snipping Tool</source>
+            <translation>Skärmklippverktyget</translation>
+        </message>
+        <message>
+            <source>Free, grabs any part of the screen</source>
+            <translation>Gratis, fångar valfri del av skärmen</translation>
+        </message>
+        <message>
+            <source>Press Print Screen</source>
+            <translation>Tryck på Print Screen</translation>
+        </message>
+        <message>
+            <source>A good swap for Snipping Tool</source>
+            <translation>En bra ersättare för Skärmklippverktyget</translation>
+        </message>
+        <message>
+            <source>Press Print Screen to grab the screen, a window or an area, then mark it up.</source>
+            <translation>Tryck på Print Screen för att fånga skärmen, ett fönster eller ett område och rita sedan på bilden.</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>Skrivning</translation>
+        </message>
+        <message>
+            <source>Opens your Word files.</source>
+            <translation>Öppnar dina Word-filer.</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Tables</translation>
+        </message>
+        <message>
+            <source>Opens your Excel files.</source>
+            <translation>Öppnar dina Excel-filer.</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Slides</translation>
+        </message>
+        <message>
+            <source>Opens your PowerPoint files.</source>
+            <translation>Öppnar dina PowerPoint-filer.</translation>
+        </message>
+        <message>
+            <source>Mail</source>
+            <translation>E-post</translation>
+        </message>
+        <message>
+            <source>Mail, calendar and people.</source>
+            <translation>E-post, kalender och personer.</translation>
+        </message>
+        <message>
+            <source>PDF</source>
+            <translation>PDF</translation>
+        </message>
+        <message>
+            <source>Read, fill in and sign.</source>
+            <translation>Läs, fyll i och signera.</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>Capture</translation>
+        </message>
+        <message>
+            <source>Screenshots and recording.</source>
+            <translation>Skärmbilder och inspelning.</translation>
+        </message>
+        <message>
+            <source>Notes</source>
+            <translation>Anteckningar</translation>
+        </message>
+        <message>
+            <source>Notes that stay on this PC.</source>
+            <translation>Anteckningar som stannar på den här datorn.</translation>
+        </message>
+        <message>
+            <source>Remote</source>
+            <translation>Fjärråtkomst</translation>
+        </message>
+        <message>
+            <source>Remote Desktop and SSH.</source>
+            <translation>Fjärrskrivbord och SSH.</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>Musik</translation>
+        </message>
+        <message>
+            <source>Plays your own music files.</source>
+            <translation>Spelar upp dina egna musikfiler.</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>Videoklipp</translation>
+        </message>
+        <message>
+            <source>Plays your own videos.</source>
+            <translation>Spelar upp dina egna videor.</translation>
+        </message>
+        <message>
+            <source>Voice</source>
+            <translation>Röst</translation>
+        </message>
+        <message>
+            <source>Record, with a transcript.</source>
+            <translation>Spela in, med transkription.</translation>
+        </message>
+        <message>
+            <source>Backup</source>
+            <translation>Säkerhetskopiering</translation>
+        </message>
+        <message>
+            <source>Encrypted backups to a drive.</source>
+            <translation>Krypterade säkerhetskopior på en enhet.</translation>
+        </message>
+        <message>
+            <source>Archive</source>
+            <translation>Archive</translation>
+        </message>
+        <message>
+            <source>Open and make zip files.</source>
+            <translation>Öppna och skapa zip-filer.</translation>
+        </message>
+        <message>
+            <source>Calculator</source>
+            <translation>Miniräknare</translation>
+        </message>
+        <message>
+            <source>Standard and scientific.</source>
+            <translation>Standard och avancerad.</translation>
+        </message>
+        <message>
+            <source>Terminal</source>
+            <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>The command line.</source>
+            <translation>Kommandoraden.</translation>
+        </message>
+        <message>
+            <source>Ganger</source>
+            <translation>Ganger</translation>
+        </message>
+        <message>
+            <source>AI coding agents on this PC. Beta.</source>
+            <translation>AI-agenter för kodning på den här datorn. Beta.</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Kylare</translation>
+        </message>
+        <message>
+            <source>The screen, pump and fans of an NZXT Kraken.</source>
+            <translation>Skärmen, pumpen och fläktarna på en NZXT Kraken.</translation>
+        </message>
+    </context>
+    <context>
         <name>DiscoverPage</name>
         <message>
             <source>Discover</source>

@@ -759,6 +759,153 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>The Windows app</source>
+            <translation>Die Windows-App</translation>
+        </message>
+        <message>
+            <source>Windows mode is still being set up. Windows apps open once it's finished.</source>
+            <translation>Der Windows-Modus wird noch eingerichtet. Windows-Apps können geöffnet werden, sobald das abgeschlossen ist.</translation>
+        </message>
+        <message>
+            <source>Windows mode is busy. Try again in a moment.</source>
+            <translation>Der Windows-Modus ist beschäftigt. Versuchen Sie es gleich noch einmal.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't set up on this PC. Set it up again from Settings.</source>
+            <translation>Der Windows-Modus ist auf diesem PC nicht eingerichtet. Richten Sie ihn in den Einstellungen wieder ein.</translation>
+        </message>
+        <message>
+            <source>Windows mode on this PC is set up for another account.</source>
+            <translation>Der Windows-Modus auf diesem PC ist für ein anderes Konto eingerichtet.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC is short of free memory. Close some apps, then try again.</source>
+            <translation>Windows konnte nicht gestartet werden, weil auf diesem PC zu wenig Arbeitsspeicher frei ist. Schließen Sie einige Apps, und versuchen Sie es dann noch einmal.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC's disk is full. Free up some space, then try again.</source>
+            <translation>Windows konnte nicht gestartet werden, weil der Datenträger dieses PCs voll ist. Geben Sie Speicherplatz frei, und versuchen Sie es dann noch einmal.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because virtualisation isn't available. Check it's switched on in the PC's firmware settings.</source>
+            <translation>Windows konnte nicht gestartet werden, weil die Virtualisierung nicht verfügbar ist. Prüfen Sie, ob sie in den Firmwareeinstellungen des PCs eingeschaltet ist.</translation>
+        </message>
+        <message>
+            <source>The part of Wild OS that runs Windows isn't answering. Restart the PC, then try again.</source>
+            <translation>Der Teil von Wild OS, der Windows ausführt, reagiert nicht. Starten Sie den PC neu, und versuchen Sie es dann noch einmal.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because Wild OS is using its drive. Close anything open from it, then try again.</source>
+            <translation>Windows konnte nicht gestartet werden, weil Wild OS das Windows-Laufwerk verwendet. Schließen Sie alles, was davon geöffnet ist, und versuchen Sie es dann noch einmal.</translation>
+        </message>
+        <message>
+            <source>Windows started but stopped responding. Try again, or restart the PC.</source>
+            <translation>Windows wurde gestartet, reagiert aber nicht mehr. Versuchen Sie es noch einmal, oder starten Sie den PC neu.</translation>
+        </message>
+        <message>
+            <source>Windows started but isn't letting Wild OS connect yet. Try again in a minute.</source>
+            <translation>Windows wurde gestartet, lässt Wild OS aber noch keine Verbindung herstellen. Versuchen Sie es in einer Minute noch einmal.</translation>
+        </message>
+        <message>
+            <source>Windows took too long to start. Try again, or restart the PC.</source>
+            <translation>Der Start von Windows hat zu lange gedauert. Versuchen Sie es noch einmal, oder starten Sie den PC neu.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start. Try again, or restart the PC.</source>
+            <translation>Windows konnte nicht gestartet werden. Versuchen Sie es noch einmal, oder starten Sie den PC neu.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't answering. Restart the PC, then try again.</source>
+            <translation>Der Windows-Modus antwortet nicht. Starten Sie den PC neu und versuchen Sie es dann erneut.</translation>
+        </message>
+        <message>
+            <source>Windows mode couldn't sign in to Windows. Restart the PC, then try again.</source>
+            <translation>Der Windows-Modus konnte sich nicht bei Windows anmelden. Starten Sie den PC neu, und versuchen Sie es dann noch einmal.</translation>
+        </message>
+        <message>
+            <source>Windows didn't accept Windows mode's sign-in. Try again, and Windows mode signs in afresh.</source>
+            <translation>Windows hat die Anmeldung des Windows-Modus nicht akzeptiert. Versuchen Sie es noch einmal, dann meldet sich der Windows-Modus neu an.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't connect to Windows. Try again, or restart the PC.</source>
+            <translation>Wild OS konnte keine Verbindung zu Windows herstellen. Versuchen Sie es noch einmal, oder starten Sie den PC neu.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't open the window for %1. Try again, or restart the PC.</source>
+            <translation>Wild OS konnte das Fenster für %1 nicht öffnen. Versuchen Sie es noch einmal, oder starten Sie den PC neu.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start %1. Try again.</source>
+            <translation>Windows konnte %1 nicht starten. Versuchen Sie es noch einmal.</translation>
+        </message>
+        <message>
+            <source>Windows signed in but wasn't ready to open %1 in time. Try again.</source>
+            <translation>Windows hat sich angemeldet, war aber nicht rechtzeitig bereit, %1 zu öffnen. Versuchen Sie es noch einmal.</translation>
+        </message>
+        <message>
+            <source>The connection to Windows ended while %1 was opening. Try again.</source>
+            <translation>Die Verbindung zu Windows wurde beim Öffnen von %1 getrennt. Versuchen Sie es noch einmal.</translation>
+        </message>
+        <message>
+            <source>%1 started, but Windows kept its window hidden.</source>
+            <translation>%1 wurde gestartet, aber Windows hat das Fenster ausgeblendet gelassen.</translation>
+        </message>
+        <message>
+            <source>%1 didn't show a window.</source>
+            <translation>%1 hat kein Fenster angezeigt.</translation>
+        </message>
+        <message>
+            <source>%1 closed before it opened. It may have run into a problem.</source>
+            <translation>%1 wurde vor dem Öffnen geschlossen. Möglicherweise ist ein Problem aufgetreten.</translation>
+        </message>
+        <message>
+            <source>Opening %1 was cancelled.</source>
+            <translation>Das Öffnen von %1 wurde abgebrochen.</translation>
+        </message>
+        <message>
+            <source>%1 is already running in Windows, in the background, and didn't open a window this time.</source>
+            <translation>%1 läuft in Windows bereits im Hintergrund und hat diesmal kein Fenster geöffnet.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open, and Windows mode never heard why.</source>
+            <translation>%1 wurde nicht geöffnet, und der Windows-Modus hat keinen Grund dafür erhalten.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open. Try again, or restart the PC.</source>
+            <translation>%1 wurde nicht geöffnet. Versuchen Sie es noch einmal, oder starten Sie den PC neu.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows-Modus</translation>
+        </message>
+        <message>
+            <source>%1 didn't open</source>
+            <translation>%1 hat sich nicht geöffnet</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>Details</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Copy %1 into Documents and open the copy?</source>
+            <translation>Windows-Apps können nur Dateien in Ihren freigegebenen Ordnern öffnen. %1 in „Dokumente“ kopieren und die Kopie öffnen?</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Move it to Documents, then try again.</source>
+            <translation>Windows-Apps können nur Dateien in Ihren freigegebenen Ordnern öffnen. Verschieben Sie die Datei in „Dokumente“, und versuchen Sie es dann noch einmal.</translation>
+        </message>
+        <message>
+            <source>The file couldn't be copied to Documents. Check there's space on this PC.</source>
+            <translation>Die Datei konnte nicht in „Dokumente“ kopiert werden. Prüfen Sie, ob auf diesem PC genug Platz ist.</translation>
+        </message>
+        <message>
+            <source>Restart this PC to finish.</source>
+            <translation>Starten Sie diesen PC neu, um den Vorgang abzuschließen.</translation>
+        </message>
+    </context>
+    <context>
         <name>SetupApp</name>
         <message>
             <source>Up to %1 GB</source>

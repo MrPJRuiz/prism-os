@@ -678,6 +678,569 @@
         </message>
     </context>
     <context>
+        <name>Curated</name>
+        <message>
+            <source>Painting and photo editing</source>
+            <translation>Maľovanie a úprava fotiek</translation>
+        </message>
+        <message>
+            <source>Photoshop</source>
+            <translation>Photoshop</translation>
+        </message>
+        <message>
+            <source>Free, opens PSD files</source>
+            <translation>Zadarmo, otvára súbory PSD</translation>
+        </message>
+        <message>
+            <source>Opens PSD files</source>
+            <translation>Otvára súbory PSD</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop</source>
+            <translation>Dobrá náhrada za Photoshop</translation>
+        </message>
+        <message>
+            <source>Opens your PSD files and keeps their layers.</source>
+            <translation>Otvorí vaše súbory PSD a zachová ich vrstvy.</translation>
+        </message>
+        <message>
+            <source>Plays almost any video or audio</source>
+            <translation>Prehrá takmer každé video alebo zvuk</translation>
+        </message>
+        <message>
+            <source>Windows Media Player</source>
+            <translation>Windows Media Player</translation>
+        </message>
+        <message>
+            <source>Free, no codecs to hunt for</source>
+            <translation>Zadarmo, bez hľadania kodekov</translation>
+        </message>
+        <message>
+            <source>Plays almost anything</source>
+            <translation>Prehrá takmer všetko</translation>
+        </message>
+        <message>
+            <source>A good swap for Windows Media Player</source>
+            <translation>Dobrá náhrada za Windows Media Player</translation>
+        </message>
+        <message>
+            <source>Plays the files Media Player could, and plenty it couldn't, with nothing extra to install.</source>
+            <translation>Prehrá súbory, ktoré zvládol Media Player, aj mnohé, ktoré nezvládol, a nič ďalšie netreba inštalovať.</translation>
+        </message>
+        <message>
+            <source>A fast web browser that blocks ads and trackers</source>
+            <translation>Rýchly webový prehliadač, ktorý blokuje reklamy a sledovanie</translation>
+        </message>
+        <message>
+            <source>A private web browser</source>
+            <translation>Súkromný webový prehliadač</translation>
+        </message>
+        <message>
+            <source>Microsoft Edge</source>
+            <translation>Microsoft Edge</translation>
+        </message>
+        <message>
+            <source>Free, blocks ads and trackers</source>
+            <translation>Zadarmo, blokuje reklamy a sledovanie</translation>
+        </message>
+        <message>
+            <source>Blocks ads</source>
+            <translation>Blokuje reklamy</translation>
+        </message>
+        <message>
+            <source>A good swap for Edge and Chrome</source>
+            <translation>Dobrá náhrada za Edge a Chrome</translation>
+        </message>
+        <message>
+            <source>Built on the same engine as Chrome, so your sites and extensions work, without the tracking.</source>
+            <translation>Má rovnaké jadro ako Chrome, takže vaše stránky a rozšírenia fungujú, ale bez sledovania.</translation>
+        </message>
+        <message>
+            <source>Brave is a fast web browser built on the same engine as Chrome, so websites and Chrome extensions work as you expect. It blocks ads and trackers out of the box and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Brave je rýchly webový prehliadač s rovnakým jadrom ako Chrome, takže webové stránky a rozšírenia Chromu fungujú tak, ako čakáte. Reklamy a sledovanie blokuje hneď od začiatku a dokáže importovať záložky a heslá z prehliadačov Edge alebo Chrome.</translation>
+        </message>
+        <message>
+            <source>A private browser that makes you look like every other user</source>
+            <translation>Súkromný prehliadač, v ktorom vyzeráte ako každý iný používateľ</translation>
+        </message>
+        <message>
+            <source>Private browsing, nothing kept</source>
+            <translation>Súkromné prehliadanie, nič sa neuloží</translation>
+        </message>
+        <message>
+            <source>InPrivate browsing</source>
+            <translation>Prehliadanie InPrivate</translation>
+        </message>
+        <message>
+            <source>Free, forgets everything when closed</source>
+            <translation>Zadarmo, po zatvorení všetko zabudne</translation>
+        </message>
+        <message>
+            <source>Forgets everything</source>
+            <translation>Všetko zabudne</translation>
+        </message>
+        <message>
+            <source>A good swap for InPrivate windows</source>
+            <translation>Dobrá náhrada za okná InPrivate</translation>
+        </message>
+        <message>
+            <source>Every window is private, and sites see the same browser as everyone else's.</source>
+            <translation>Každé okno je súkromné a stránky vidia rovnaký prehliadač ako u všetkých ostatných.</translation>
+        </message>
+        <message>
+            <source>Mullvad Browser is made with the Tor Project to stop websites telling you apart from other people. It keeps no history, blocks trackers and clears everything when you close it.</source>
+            <translation>Mullvad Browser vzniká v spolupráci s Tor Project, aby vás webové stránky nedokázali odlíšiť od ostatných ľudí. Neukladá históriu, blokuje sledovanie a po zatvorení všetko vymaže.</translation>
+        </message>
+        <message>
+            <source>Mozilla's web browser</source>
+            <translation>Webový prehliadač od Mozilly</translation>
+        </message>
+        <message>
+            <source>Firefox is the web browser made by Mozilla, a non-profit. It runs on its own engine rather than Chrome's, and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Firefox je webový prehliadač od neziskovej organizácie Mozilla. Beží na vlastnom jadre, nie na jadre Chromu, a dokáže importovať záložky a heslá z prehliadačov Edge alebo Chrome.</translation>
+        </message>
+        <message>
+            <source>Email, calendar and contacts</source>
+            <translation>E-mail, kalendár a kontakty</translation>
+        </message>
+        <message>
+            <source>Outlook</source>
+            <translation>Outlook</translation>
+        </message>
+        <message>
+            <source>Free, works with Outlook.com and Gmail</source>
+            <translation>Zadarmo, funguje s Outlook.com a Gmailom</translation>
+        </message>
+        <message>
+            <source>Works with Outlook.com</source>
+            <translation>Funguje s Outlook.com</translation>
+        </message>
+        <message>
+            <source>A good swap for Outlook</source>
+            <translation>Dobrá náhrada za Outlook</translation>
+        </message>
+        <message>
+            <source>Signs in to Outlook.com, Microsoft 365 and Gmail accounts, with your calendar alongside.</source>
+            <translation>Prihlási sa do kont Outlook.com, Microsoft 365 a Gmail a kalendár máte hneď vedľa.</translation>
+        </message>
+        <message>
+            <source>Fortnite and your Epic library</source>
+            <translation>Fortnite a vaša knižnica Epic</translation>
+        </message>
+        <message>
+            <source>Free, from Epic</source>
+            <translation>Zadarmo, od Epicu</translation>
+        </message>
+        <message>
+            <source>Wild OS recommends getting the Epic Games Launcher straight from Epic. The Flathub version isn't made by Epic and runs in a sandbox, which can stop games finding their install folder and stops games with anti-cheat, such as Fortnite, from starting. Download it from Epic's site and open it.</source>
+            <translation>Wild OS odporúča získať Epic Games Launcher priamo od Epicu. Verziu z Flathubu nevytvára Epic a beží v izolovanom prostredí, preto hry nemusia nájsť svoj inštalačný priečinok a hry s anti-cheatom, napríklad Fortnite, sa nespustia. Stiahnite si ho zo stránky Epicu a otvorte ho.</translation>
+        </message>
+        <message>
+            <source>Get the Epic Games Launcher from Epic</source>
+            <translation>Získajte Epic Games Launcher od Epicu</translation>
+        </message>
+        <message>
+            <source>For your Windows games</source>
+            <translation>Pre vaše hry pre Windows</translation>
+        </message>
+        <message>
+            <source>Steam for Windows</source>
+            <translation>Steam pre Windows</translation>
+        </message>
+        <message>
+            <source>Free, plays most Windows games</source>
+            <translation>Zadarmo, spustí väčšinu hier pre Windows</translation>
+        </message>
+        <message>
+            <source>Wild OS recommends Valve's own Steam. This Flathub version runs games in a sandbox, which can stop controllers, overlays and games with anti-cheat from working. Uninstall it, and Get installs Valve's.</source>
+            <translation>Wild OS odporúča Steam priamo od Valve. Táto verzia z Flathubu spúšťa hry v izolovanom prostredí, preto nemusia fungovať herné ovládače, prekrytia a hry s anti-cheatom. Odinštalujte ju a tlačidlo Získať nainštaluje verziu od Valve.</translation>
+        </message>
+        <message>
+            <source>Plays Windows games</source>
+            <translation>Spúšťa hry pre Windows</translation>
+        </message>
+        <message>
+            <source>Your Steam library comes with you</source>
+            <translation>Vaša knižnica Steam ide s vami</translation>
+        </message>
+        <message>
+            <source>Sign in and most of your Windows games install and play as they did before.</source>
+            <translation>Prihláste sa a väčšina vašich hier pre Windows sa nainštaluje a pôjde ako predtým.</translation>
+        </message>
+        <message>
+            <source>Steam on Wild OS runs most Windows games through Proton, which is built in. Sign in and your library is there, with saves synced through Steam Cloud.</source>
+            <translation>Steam v systéme Wild OS spúšťa väčšinu hier pre Windows cez vstavaný Proton. Prihláste sa a vaša knižnica je na mieste, aj s uloženými pozíciami synchronizovanými cez Steam Cloud.</translation>
+        </message>
+        <message>
+            <source>Photo retouching and editing</source>
+            <translation>Retušovanie a úprava fotiek</translation>
+        </message>
+        <message>
+            <source>Photoshop Elements</source>
+            <translation>Photoshop Elements</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop Elements</source>
+            <translation>Dobrá náhrada za Photoshop Elements</translation>
+        </message>
+        <message>
+            <source>Retouch, crop and fix photos with layers, masks and filters.</source>
+            <translation>Retušujte, orezávajte a opravujte fotky pomocou vrstiev, masiek a filtrov.</translation>
+        </message>
+        <message>
+            <source>Vector drawing and logos</source>
+            <translation>Vektorové kreslenie a logá</translation>
+        </message>
+        <message>
+            <source>Illustrator</source>
+            <translation>Illustrator</translation>
+        </message>
+        <message>
+            <source>Free, opens SVG and PDF files</source>
+            <translation>Zadarmo, otvára súbory SVG a PDF</translation>
+        </message>
+        <message>
+            <source>Opens SVG and PDF</source>
+            <translation>Otvára SVG a PDF</translation>
+        </message>
+        <message>
+            <source>A good swap for Illustrator</source>
+            <translation>Dobrá náhrada za Illustrator</translation>
+        </message>
+        <message>
+            <source>Draws logos, diagrams and print work, and opens SVG, PDF and many AI files.</source>
+            <translation>Kreslí logá, diagramy a podklady na tlač a otvára SVG, PDF a mnohé súbory AI.</translation>
+        </message>
+        <message>
+            <source>Video editing</source>
+            <translation>Úprava videa</translation>
+        </message>
+        <message>
+            <source>Clipchamp</source>
+            <translation>Clipchamp</translation>
+        </message>
+        <message>
+            <source>Free, edits in 4K</source>
+            <translation>Zadarmo, upravuje v 4K</translation>
+        </message>
+        <message>
+            <source>Edits in 4K</source>
+            <translation>Upravuje v 4K</translation>
+        </message>
+        <message>
+            <source>A good swap for Clipchamp</source>
+            <translation>Dobrá náhrada za Clipchamp</translation>
+        </message>
+        <message>
+            <source>Cut, trim and add titles and music on a proper timeline, then export for YouTube or your phone.</source>
+            <translation>Strihajte, skracujte a pridávajte titulky a hudbu na skutočnej časovej osi a potom exportujte pre YouTube alebo telefón.</translation>
+        </message>
+        <message>
+            <source>Screen recording and streaming</source>
+            <translation>Nahrávanie obrazovky a streamovanie</translation>
+        </message>
+        <message>
+            <source>Xbox Game Bar recording</source>
+            <translation>Nahrávanie cez Xbox Game Bar</translation>
+        </message>
+        <message>
+            <source>Free, records and streams</source>
+            <translation>Zadarmo, nahráva a streamuje</translation>
+        </message>
+        <message>
+            <source>Records and streams</source>
+            <translation>Nahráva a streamuje</translation>
+        </message>
+        <message>
+            <source>A good swap for Game Bar recording</source>
+            <translation>Dobrá náhrada za nahrávanie cez Game Bar</translation>
+        </message>
+        <message>
+            <source>Records your screen or a game, or streams it live to Twitch and YouTube.</source>
+            <translation>Nahrá obrazovku alebo hru, prípadne ich naživo streamuje na Twitch a YouTube.</translation>
+        </message>
+        <message>
+            <source>Record and edit audio</source>
+            <translation>Nahrávanie a úprava zvuku</translation>
+        </message>
+        <message>
+            <source>Sound Recorder</source>
+            <translation>Nahrávanie zvuku</translation>
+        </message>
+        <message>
+            <source>Free, records and edits sound</source>
+            <translation>Zadarmo, nahráva a upravuje zvuk</translation>
+        </message>
+        <message>
+            <source>Edits audio</source>
+            <translation>Upravuje zvuk</translation>
+        </message>
+        <message>
+            <source>A good swap for Sound Recorder</source>
+            <translation>Dobrá náhrada za Nahrávanie zvuku</translation>
+        </message>
+        <message>
+            <source>Records from your microphone and lets you cut, clean up and export the result.</source>
+            <translation>Nahráva z mikrofónu a výsledok môžete strihať, vyčistiť a exportovať.</translation>
+        </message>
+        <message>
+            <source>Reads PDFs and fills in forms</source>
+            <translation>Číta PDF a vypĺňa formuláre</translation>
+        </message>
+        <message>
+            <source>Adobe Acrobat Reader</source>
+            <translation>Adobe Acrobat Reader</translation>
+        </message>
+        <message>
+            <source>Free, signs and fills in PDFs</source>
+            <translation>Zadarmo, podpisuje a vypĺňa PDF</translation>
+        </message>
+        <message>
+            <source>Fills in PDF forms</source>
+            <translation>Vypĺňa formuláre PDF</translation>
+        </message>
+        <message>
+            <source>A good swap for Acrobat Reader</source>
+            <translation>Dobrá náhrada za Acrobat Reader</translation>
+        </message>
+        <message>
+            <source>Reads, annotates and fills in PDF forms, and can add your signature.</source>
+            <translation>Číta PDF, pridáva poznámky, vypĺňa formuláre a dokáže pridať váš podpis.</translation>
+        </message>
+        <message>
+            <source>Plain text notes and files</source>
+            <translation>Jednoduché textové poznámky a súbory</translation>
+        </message>
+        <message>
+            <source>Notepad</source>
+            <translation>Poznámkový blok</translation>
+        </message>
+        <message>
+            <source>Free, opens any text file</source>
+            <translation>Zadarmo, otvorí každý textový súbor</translation>
+        </message>
+        <message>
+            <source>Plain text</source>
+            <translation>Obyčajný text</translation>
+        </message>
+        <message>
+            <source>A good swap for Notepad</source>
+            <translation>Dobrá náhrada za Poznámkový blok</translation>
+        </message>
+        <message>
+            <source>Opens any text file instantly, with tabs and colour for code.</source>
+            <translation>Okamžite otvorí každý textový súbor, s kartami a farebným zvýraznením kódu.</translation>
+        </message>
+        <message>
+            <source>Simple drawing</source>
+            <translation>Jednoduché kreslenie</translation>
+        </message>
+        <message>
+            <source>Paint</source>
+            <translation>Skicár</translation>
+        </message>
+        <message>
+            <source>Free, quick and simple</source>
+            <translation>Zadarmo, rýchle a jednoduché</translation>
+        </message>
+        <message>
+            <source>Quick sketches</source>
+            <translation>Rýchle náčrty</translation>
+        </message>
+        <message>
+            <source>A good swap for Paint</source>
+            <translation>Dobrá náhrada za Skicár</translation>
+        </message>
+        <message>
+            <source>Quick drawings, crops and annotations without learning anything new.</source>
+            <translation>Rýchle kresby, orezanie a poznámky bez toho, aby ste sa učili niečo nové.</translation>
+        </message>
+        <message>
+            <source>Zip, 7z and RAR files</source>
+            <translation>Súbory zip, 7z a RAR</translation>
+        </message>
+        <message>
+            <source>WinRAR and 7-Zip</source>
+            <translation>WinRAR a 7-Zip</translation>
+        </message>
+        <message>
+            <source>Free, opens RAR and 7z</source>
+            <translation>Zadarmo, otvára RAR a 7z</translation>
+        </message>
+        <message>
+            <source>Opens RAR and 7z</source>
+            <translation>Otvára RAR a 7z</translation>
+        </message>
+        <message>
+            <source>A good swap for WinRAR and 7-Zip</source>
+            <translation>Dobrá náhrada za WinRAR a 7-Zip</translation>
+        </message>
+        <message>
+            <source>Opens and makes zip, 7z and RAR archives straight from Files.</source>
+            <translation>Otvára a vytvára archívy zip, 7z a RAR priamo v aplikácii Súbory.</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen clips</source>
+            <translation>Snímky a výstrižky obrazovky</translation>
+        </message>
+        <message>
+            <source>Snipping Tool</source>
+            <translation>Výstrižky</translation>
+        </message>
+        <message>
+            <source>Free, grabs any part of the screen</source>
+            <translation>Zadarmo, zachytí každú časť obrazovky</translation>
+        </message>
+        <message>
+            <source>Press Print Screen</source>
+            <translation>Stlačte Print Screen</translation>
+        </message>
+        <message>
+            <source>A good swap for Snipping Tool</source>
+            <translation>Dobrá náhrada za Výstrižky</translation>
+        </message>
+        <message>
+            <source>Press Print Screen to grab the screen, a window or an area, then mark it up.</source>
+            <translation>Stlačením klávesu Print Screen zachyťte obrazovku, okno alebo oblasť a potom pridajte poznámky.</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>Zapisovanie</translation>
+        </message>
+        <message>
+            <source>Opens your Word files.</source>
+            <translation>Otvára vaše súbory Wordu.</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Tables</translation>
+        </message>
+        <message>
+            <source>Opens your Excel files.</source>
+            <translation>Otvára vaše súbory Excelu.</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Slides</translation>
+        </message>
+        <message>
+            <source>Opens your PowerPoint files.</source>
+            <translation>Otvára vaše súbory PowerPointu.</translation>
+        </message>
+        <message>
+            <source>Mail</source>
+            <translation>Pošta</translation>
+        </message>
+        <message>
+            <source>Mail, calendar and people.</source>
+            <translation>Pošta, kalendár a ľudia.</translation>
+        </message>
+        <message>
+            <source>PDF</source>
+            <translation>PDF</translation>
+        </message>
+        <message>
+            <source>Read, fill in and sign.</source>
+            <translation>Čítajte, vypĺňajte a podpisujte.</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>Capture</translation>
+        </message>
+        <message>
+            <source>Screenshots and recording.</source>
+            <translation>Snímky obrazovky a nahrávanie.</translation>
+        </message>
+        <message>
+            <source>Notes</source>
+            <translation>Poznámky</translation>
+        </message>
+        <message>
+            <source>Notes that stay on this PC.</source>
+            <translation>Poznámky, ktoré zostanú v tomto počítači.</translation>
+        </message>
+        <message>
+            <source>Remote</source>
+            <translation>Vzdialený prístup</translation>
+        </message>
+        <message>
+            <source>Remote Desktop and SSH.</source>
+            <translation>Vzdialená pracovná plocha a SSH.</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>Hudba</translation>
+        </message>
+        <message>
+            <source>Plays your own music files.</source>
+            <translation>Prehráva vaše hudobné súbory.</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>Videá</translation>
+        </message>
+        <message>
+            <source>Plays your own videos.</source>
+            <translation>Prehráva vaše videá.</translation>
+        </message>
+        <message>
+            <source>Voice</source>
+            <translation>Hlas</translation>
+        </message>
+        <message>
+            <source>Record, with a transcript.</source>
+            <translation>Nahrávanie s prepisom.</translation>
+        </message>
+        <message>
+            <source>Backup</source>
+            <translation>Zálohovanie</translation>
+        </message>
+        <message>
+            <source>Encrypted backups to a drive.</source>
+            <translation>Šifrované zálohy na jednotku.</translation>
+        </message>
+        <message>
+            <source>Archive</source>
+            <translation>Archív</translation>
+        </message>
+        <message>
+            <source>Open and make zip files.</source>
+            <translation>Otváranie a vytváranie súborov zip.</translation>
+        </message>
+        <message>
+            <source>Calculator</source>
+            <translation>Kalkulačka</translation>
+        </message>
+        <message>
+            <source>Standard and scientific.</source>
+            <translation>Štandardná a vedecká.</translation>
+        </message>
+        <message>
+            <source>Terminal</source>
+            <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>The command line.</source>
+            <translation>Príkazový riadok.</translation>
+        </message>
+        <message>
+            <source>Ganger</source>
+            <translation>Ganger</translation>
+        </message>
+        <message>
+            <source>AI coding agents on this PC. Beta.</source>
+            <translation>Programovací agenti AI v tomto počítači. Beta.</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Chladič</translation>
+        </message>
+        <message>
+            <source>The screen, pump and fans of an NZXT Kraken.</source>
+            <translation>Displej, čerpadlo a ventilátory chladiča NZXT Kraken.</translation>
+        </message>
+    </context>
+    <context>
         <name>DiscoverPage</name>
         <message>
             <source>Discover</source>

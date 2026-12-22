@@ -2452,6 +2452,10 @@
             <source>This week's camera and microphone use in History</source>
             <translation>Χρήση κάμερας και μικροφώνου αυτής της εβδομάδας στο Ιστορικό</translation>
         </message>
+        <message>
+            <source>In use now</source>
+            <translation>Σε χρήση τώρα</translation>
+        </message>
     </context>
     <context>
         <name>PasswordPill</name>
@@ -2544,6 +2548,77 @@
         <message>
             <source>Now</source>
             <translation>Τώρα</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Turn back on</source>
+            <translation>Ενεργοποίηση ξανά</translation>
+        </message>
+        <message>
+            <source>The network is off</source>
+            <translation>Το δίκτυο είναι απενεργοποιημένο</translation>
+        </message>
+        <message>
+            <source>The panic key cut it. Turn it back on when you are ready.</source>
+            <translation>Το διέκοψε το πλήκτρο πανικού. Ενεργοποιήστε το ξανά όταν είστε έτοιμοι.</translation>
+        </message>
+        <message>
+            <source>A USB device</source>
+            <translation>Μια συσκευή USB</translation>
+        </message>
+        <message>
+            <source>%1 says it's a keyboard. Allow it only if you plugged in a keyboard.</source>
+            <translation>Η συσκευή %1 δηλώνει ότι είναι πληκτρολόγιο. Επιτρέψτε την μόνο αν συνδέσατε πληκτρολόγιο.</translation>
+        </message>
+        <message>
+            <source>%1 says it's a network adapter. Allow it only if you recognise it.</source>
+            <translation>Η συσκευή %1 δηλώνει ότι είναι προσαρμογέας δικτύου. Επιτρέψτε την μόνο αν την αναγνωρίζετε.</translation>
+        </message>
+        <message>
+            <source>%1 was plugged in. Allow it only if you recognise it.</source>
+            <translation>Συνδέθηκε η συσκευή %1. Επιτρέψτε την μόνο αν την αναγνωρίζετε.</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Έλεγχος</translation>
+        </message>
+        <message>
+            <source>Allow once</source>
+            <translation>Να επιτραπεί μία φορά</translation>
+        </message>
+        <message>
+            <source>Keep blocked</source>
+            <translation>Να παραμείνει αποκλεισμένη</translation>
+        </message>
+        <message>
+            <source>Wild OS blocked a USB device</source>
+            <translation>Το Wild OS απέκλεισε μια συσκευή USB</translation>
+        </message>
+        <message>
+            <source>You can also allow it from the shield on the taskbar.</source>
+            <translation>Μπορείτε επίσης να την επιτρέψετε από την ασπίδα στη γραμμή εργασιών.</translation>
+        </message>
+        <message>
+            <source>A security update has been ready for over a day. Installing it keeps your computer protected.</source>
+            <translation>Μια ενημέρωση ασφαλείας είναι έτοιμη εδώ και πάνω από μία ημέρα. Η εγκατάστασή της διατηρεί τον υπολογιστή σας προστατευμένο.</translation>
+        </message>
+        <message>
+            <source>%1 security updates have been ready for over a day. Installing them keeps your computer protected.</source>
+            <translation>%1 ενημερώσεις ασφαλείας είναι έτοιμες εδώ και πάνω από μία ημέρα. Η εγκατάστασή τους διατηρεί τον υπολογιστή σας προστατευμένο.</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>Αργότερα</translation>
+        </message>
+        <message>
+            <source>Install now</source>
+            <translation>Εγκατάσταση τώρα</translation>
+        </message>
+        <message>
+            <source>Security updates are waiting</source>
+            <translation>Υπάρχουν ενημερώσεις ασφαλείας σε αναμονή</translation>
         </message>
     </context>
     <context>

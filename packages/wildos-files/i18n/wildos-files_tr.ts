@@ -595,7 +595,7 @@
         </message>
         <message>
             <source>Audio CD</source>
-            <translation type="unfinished" />
+            <translation>Ses CD'si</translation>
         </message>
     </context>
     <context>
@@ -2271,7 +2271,7 @@
         </message>
         <message>
             <source>Open it to play or copy the songs</source>
-            <translation type="unfinished" />
+            <translation>Şarkıları çalmak veya kopyalamak için açın</translation>
         </message>
     </context>
     <context>
@@ -3388,6 +3388,41 @@
         <message>
             <source>This folder was empty then.</source>
             <translation>Bu klasör o zaman boştu.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Güvenli kutu</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>Güvenli kutu açılamadı</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>Güvenli kutu için masaüstünün Wayland ekranı gerekiyor ancak bulunamadı.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>Güvenli kutunun sistem çağrısı filtresi ayarlanamadı.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>Güvenli kutu ayarlanamadı.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't make the sealed space for it.</source>
+            <translation>Wild OS bunun için yalıtılmış alanı oluşturamadı.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1 hemen kapandı</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>İnternet gibi, güvenli kutunun dışarıda tuttuğu bir şeye ihtiyacı olabilir.</translation>
         </message>
     </context>
     <context>

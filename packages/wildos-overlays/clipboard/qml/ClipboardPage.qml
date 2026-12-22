@@ -69,8 +69,7 @@ Item {
     // "9 Nov" or "Nov 9" as the regional format in Settings orders them,
     // from its long date with the weekday and year taken out.
     function dayAndMonth(when: var): string {
-        const format = Qt.locale().dateFormat(Locale.LongFormat)
-            .replace(/d{4}[,.\s]*/, "").replace(/[,.\s]*y+[.年]?/, "").replace("MMMM", "MMM").trim();
+        const format = UI.RegionFormat.dayAndMonth.replace("MMMM", "MMM");
         return Qt.locale(qsTr("en_GB", "locale for day and month names")).toString(when, format);
     }
 

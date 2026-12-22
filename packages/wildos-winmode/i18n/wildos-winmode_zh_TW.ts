@@ -759,6 +759,153 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>The Windows app</source>
+            <translation>Windows 應用程式</translation>
+        </message>
+        <message>
+            <source>Windows mode is still being set up. Windows apps open once it's finished.</source>
+            <translation>Windows 模式仍在設定中。設定完成後即可開啟 Windows 應用程式。</translation>
+        </message>
+        <message>
+            <source>Windows mode is busy. Try again in a moment.</source>
+            <translation>Windows 模式忙碌中。請稍後再試一次。</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't set up on this PC. Set it up again from Settings.</source>
+            <translation>這部電腦上未設定 Windows 模式。請從 「設定」 重新設定。</translation>
+        </message>
+        <message>
+            <source>Windows mode on this PC is set up for another account.</source>
+            <translation>這部電腦上的 Windows 模式是為另一個帳戶設定的。</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC is short of free memory. Close some apps, then try again.</source>
+            <translation>Windows 無法啟動，因為這部電腦的可用記憶體不足。請關閉一些應用程式，然後再試一次。</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC's disk is full. Free up some space, then try again.</source>
+            <translation>Windows 無法啟動，因為這部電腦的磁碟已滿。請釋放一些空間，然後再試一次。</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because virtualisation isn't available. Check it's switched on in the PC's firmware settings.</source>
+            <translation>Windows 無法啟動，因為無法使用虛擬化。請檢查是否已在電腦的韌體設定中將其開啟。</translation>
+        </message>
+        <message>
+            <source>The part of Wild OS that runs Windows isn't answering. Restart the PC, then try again.</source>
+            <translation>Wild OS 中負責執行 Windows 的元件沒有回應。請重新啟動電腦，然後再試一次。</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because Wild OS is using its drive. Close anything open from it, then try again.</source>
+            <translation>Windows 無法啟動，因為 Wild OS 正在使用它的磁碟機。請關閉從中開啟的所有項目，然後再試一次。</translation>
+        </message>
+        <message>
+            <source>Windows started but stopped responding. Try again, or restart the PC.</source>
+            <translation>Windows 已啟動，但停止回應。請再試一次，或重新啟動電腦。</translation>
+        </message>
+        <message>
+            <source>Windows started but isn't letting Wild OS connect yet. Try again in a minute.</source>
+            <translation>Windows 已啟動，但尚未允許 Wild OS 連線。請在一分鐘後再試一次。</translation>
+        </message>
+        <message>
+            <source>Windows took too long to start. Try again, or restart the PC.</source>
+            <translation>Windows 啟動時間過長。請再試一次，或重新啟動電腦。</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start. Try again, or restart the PC.</source>
+            <translation>Windows 無法啟動。請再試一次，或重新啟動電腦。</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't answering. Restart the PC, then try again.</source>
+            <translation>Windows 模式沒有回應。請重新啟動電腦，然後再試一次。</translation>
+        </message>
+        <message>
+            <source>Windows mode couldn't sign in to Windows. Restart the PC, then try again.</source>
+            <translation>Windows 模式無法登入 Windows。請重新啟動電腦，然後再試一次。</translation>
+        </message>
+        <message>
+            <source>Windows didn't accept Windows mode's sign-in. Try again, and Windows mode signs in afresh.</source>
+            <translation>Windows 未接受 Windows 模式的登入。請再試一次，Windows 模式會重新登入。</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't connect to Windows. Try again, or restart the PC.</source>
+            <translation>Wild OS 無法連線到 Windows。請再試一次，或重新啟動電腦。</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't open the window for %1. Try again, or restart the PC.</source>
+            <translation>Wild OS 無法開啟 %1 的視窗。請再試一次，或重新啟動電腦。</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start %1. Try again.</source>
+            <translation>Windows 無法啟動 %1。請再試一次。</translation>
+        </message>
+        <message>
+            <source>Windows signed in but wasn't ready to open %1 in time. Try again.</source>
+            <translation>Windows 已登入，但未能及時準備好開啟 %1。請再試一次。</translation>
+        </message>
+        <message>
+            <source>The connection to Windows ended while %1 was opening. Try again.</source>
+            <translation>開啟 %1 時，與 Windows 的連線已中斷。請再試一次。</translation>
+        </message>
+        <message>
+            <source>%1 started, but Windows kept its window hidden.</source>
+            <translation>%1 已啟動，但 Windows 隱藏了它的視窗。</translation>
+        </message>
+        <message>
+            <source>%1 didn't show a window.</source>
+            <translation>%1 未顯示視窗。</translation>
+        </message>
+        <message>
+            <source>%1 closed before it opened. It may have run into a problem.</source>
+            <translation>%1 還沒開啟就關閉了。它可能遇到了問題。</translation>
+        </message>
+        <message>
+            <source>Opening %1 was cancelled.</source>
+            <translation>已取消開啟 %1。</translation>
+        </message>
+        <message>
+            <source>%1 is already running in Windows, in the background, and didn't open a window this time.</source>
+            <translation>%1 已在 Windows 背景中執行，這次沒有開啟視窗。</translation>
+        </message>
+        <message>
+            <source>%1 didn't open, and Windows mode never heard why.</source>
+            <translation>%1 未開啟，Windows 模式也未收到原因。</translation>
+        </message>
+        <message>
+            <source>%1 didn't open. Try again, or restart the PC.</source>
+            <translation>%1 未開啟。請再試一次，或重新啟動電腦。</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows 模式</translation>
+        </message>
+        <message>
+            <source>%1 didn't open</source>
+            <translation>%1 沒有開啟</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>詳細資料</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Copy %1 into Documents and open the copy?</source>
+            <translation>Windows 應用程式只能開啟共用資料夾中的檔案。要將 %1 複製到「文件」並開啟複本嗎？</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Move it to Documents, then try again.</source>
+            <translation>Windows 應用程式只能開啟共用資料夾中的檔案。請將檔案移至「文件」，然後再試一次。</translation>
+        </message>
+        <message>
+            <source>The file couldn't be copied to Documents. Check there's space on this PC.</source>
+            <translation>無法將檔案複製到「文件」。請檢查這部電腦是否有可用空間。</translation>
+        </message>
+        <message>
+            <source>Restart this PC to finish.</source>
+            <translation>重新啟動這部電腦以完成作業。</translation>
+        </message>
+    </context>
+    <context>
         <name>SetupApp</name>
         <message>
             <source>Up to %1 GB</source>

@@ -2452,6 +2452,10 @@
             <source>This week's camera and microphone use in History</source>
             <translation>ఈ వారం కెమెరా మరియు మైక్రోఫోన్ వినియోగం చరిత్రలో</translation>
         </message>
+        <message>
+            <source>In use now</source>
+            <translation>ఇప్పుడు ఉపయోగంలో ఉంది</translation>
+        </message>
     </context>
     <context>
         <name>PasswordPill</name>
@@ -2544,6 +2548,77 @@
         <message>
             <source>Now</source>
             <translation>ఇప్పుడు</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Turn back on</source>
+            <translation>మళ్లీ ఆన్ చేయి</translation>
+        </message>
+        <message>
+            <source>The network is off</source>
+            <translation>నెట్‌వర్క్ ఆఫ్‌లో ఉంది</translation>
+        </message>
+        <message>
+            <source>The panic key cut it. Turn it back on when you are ready.</source>
+            <translation>పానిక్ కీ దాన్ని నిలిపివేసింది. మీరు సిద్ధంగా ఉన్నప్పుడు మళ్లీ ఆన్ చేయండి.</translation>
+        </message>
+        <message>
+            <source>A USB device</source>
+            <translation>ఒక USB పరికరం</translation>
+        </message>
+        <message>
+            <source>%1 says it's a keyboard. Allow it only if you plugged in a keyboard.</source>
+            <translation>%1 తనను కీబోర్డ్‌గా చెబుతోంది. మీరు కీబోర్డ్‌ను ప్లగ్ చేసి ఉంటేనే అనుమతించండి.</translation>
+        </message>
+        <message>
+            <source>%1 says it's a network adapter. Allow it only if you recognise it.</source>
+            <translation>%1 తనను నెట్‌వర్క్ అడాప్టర్‌గా చెబుతోంది. మీరు దాన్ని గుర్తిస్తేనే అనుమతించండి.</translation>
+        </message>
+        <message>
+            <source>%1 was plugged in. Allow it only if you recognise it.</source>
+            <translation>%1 ప్లగ్ చేయబడింది. మీరు దాన్ని గుర్తిస్తేనే అనుమతించండి.</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>సమీక్షించు</translation>
+        </message>
+        <message>
+            <source>Allow once</source>
+            <translation>ఒకసారి అనుమతించు</translation>
+        </message>
+        <message>
+            <source>Keep blocked</source>
+            <translation>బ్లాక్ చేసి ఉంచు</translation>
+        </message>
+        <message>
+            <source>Wild OS blocked a USB device</source>
+            <translation>Wild OS ఒక USB పరికరాన్ని బ్లాక్ చేసింది</translation>
+        </message>
+        <message>
+            <source>You can also allow it from the shield on the taskbar.</source>
+            <translation>టాస్క్‌బార్‌లోని షీల్డ్ నుండి కూడా మీరు దాన్ని అనుమతించవచ్చు.</translation>
+        </message>
+        <message>
+            <source>A security update has been ready for over a day. Installing it keeps your computer protected.</source>
+            <translation>ఒక భద్రతా నవీకరణ ఒక రోజుకు పైగా సిద్ధంగా ఉంది. దాన్ని ఇన్‌స్టాల్ చేస్తే మీ కంప్యూటర్ సురక్షితంగా ఉంటుంది.</translation>
+        </message>
+        <message>
+            <source>%1 security updates have been ready for over a day. Installing them keeps your computer protected.</source>
+            <translation>%1 భద్రతా నవీకరణలు ఒక రోజుకు పైగా సిద్ధంగా ఉన్నాయి. వాటిని ఇన్‌స్టాల్ చేస్తే మీ కంప్యూటర్ సురక్షితంగా ఉంటుంది.</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>తర్వాత</translation>
+        </message>
+        <message>
+            <source>Install now</source>
+            <translation>ఇప్పుడే ఇన్‌స్టాల్ చేయి</translation>
+        </message>
+        <message>
+            <source>Security updates are waiting</source>
+            <translation>భద్రతా నవీకరణలు వేచి ఉన్నాయి</translation>
         </message>
     </context>
     <context>

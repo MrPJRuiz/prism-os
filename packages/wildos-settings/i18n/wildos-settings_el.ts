@@ -597,15 +597,15 @@
         </message>
         <message>
             <source>Installed pointers</source>
-            <translation type="unfinished" />
+            <translation>Εγκατεστημένοι δείκτες</translation>
         </message>
         <message>
             <source>Other pointer sets on this PC</source>
-            <translation type="unfinished" />
+            <translation>Άλλα σετ δεικτών σε αυτόν τον υπολογιστή</translation>
         </message>
         <message>
             <source>Choose a pointer set</source>
-            <translation type="unfinished" />
+            <translation>Επιλέξτε ένα σετ δεικτών</translation>
         </message>
     </context>
     <context>
@@ -18500,6 +18500,241 @@
         <message>
             <source>Choose a folder of pictures</source>
             <translation>Επιλέξτε έναν φάκελο με εικόνες</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>Τα προγράμματα οδήγησης εγκαταστάθηκαν</translation>
+        </message>
+        <message>
+            <source>Wild OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>Το Wild OS εγκατέστησε προγράμματα οδήγησης για υλικό αυτού του υπολογιστή. Κάντε επανεκκίνηση για να αρχίσετε να τα χρησιμοποιείτε.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>Κάντε επανεκκίνηση για να έχετε ήχο</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Wild OS switched it to another one, which works after a restart.</source>
+            <translation>Το τσιπ ήχου αυτού του υπολογιστή δεν ξεκίνησε με το συνηθισμένο του πρόγραμμα οδήγησης. Το Wild OS το άλλαξε σε ένα άλλο, που λειτουργεί μετά από επανεκκίνηση.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>Κάντε επανεκκίνηση για να διορθωθούν τα γραφικά</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Wild OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>Η κάρτα γραφικών σας δεν ξεκίνησε σωστά, οπότε η εικόνα δημιουργείται από τον επεξεργαστή και τα βίντεο και οι τοποθεσίες web θα είναι αργά. Το Wild OS άλλαξε μια ρύθμιση που δεν ταιριάζει σε αυτόν τον υπολογιστή. Κάντε επανεκκίνηση για να χρησιμοποιηθεί η κάρτα.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>Η κάρτα γραφικών σας δεν λειτουργεί</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Το Wild OS δεν μπόρεσε να εκκινήσει την κάρτα γραφικών αυτού του υπολογιστή, οπότε η εικόνα δημιουργείται από τον επεξεργαστή. Τα βίντεο, τα παιχνίδια και ορισμένες τοποθεσίες web θα είναι πιο αργά από όσο θα έπρεπε.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>Λήψη του προγράμματος οδήγησης της NVIDIA</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>Τα γραφικά NVIDIA χρησιμοποιούν το βασικό πρόγραμμα οδήγησης. Το πρόγραμμα οδήγησης της NVIDIA είναι ταχύτερο και λειτουργεί με περισσότερες εφαρμογές και παιχνίδια.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>Μετάβαση στο πρόγραμμα οδήγησης της ίδιας της NVIDIA</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>Το πρόγραμμα οδήγησης NVIDIA του Debian συνεχίζει να λειτουργεί σε αυτόν τον υπολογιστή, αλλά η έκδοση της ίδιας της NVIDIA είναι νεότερη και έχει λιγότερα σφάλματα στα παιχνίδια, ιδιαίτερα με VSync. Κάντε την αλλαγή στις Ρυθμίσεις όποτε σας βολεύει.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>Το Wi-Fi χρειάζεται πρόγραμμα οδήγησης</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>Το Wi-Fi Broadcom αυτού του υπολογιστή χρειάζεται το πρόγραμμα οδήγησης της Broadcom. Συνδεθείτε με καλώδιο ή μέσω του τηλεφώνου σας και, στη συνέχεια, ρυθμίστε το στις Ρυθμίσεις.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Το Xbox Wireless Adapter χρειάζεται πρόγραμμα οδήγησης</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>Τα χειριστήρια δεν μπορούν να συνδεθούν στο Xbox Wireless Adapter μέχρι να εγκατασταθεί το πρόγραμμα οδήγησής του. Ρυθμίστε το στις Ρυθμίσεις.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>Η κάμερά σας χρειάζεται πρόγραμμα οδήγησης</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>Η κάμερα FaceTime HD αυτού του Mac χρειάζεται ένα πρόγραμμα οδήγησης και το λογισμικό της Apple. Ρυθμίστε την στις Ρυθμίσεις.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Ρύθμιση</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>Κάδος ανακύκλωσης</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>παλιά σημεία επαναφοράς</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>αρχεία ενημερώσεων</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>προσωρινή μνήμη εφαρμογών</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>υπολείμματα από εφαρμογές που αφαιρέθηκαν</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>αχρησιμοποίητος χώρος μέσα στη Λειτουργία Windows</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>μεγάλα αρχεία στις Λήψεις</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>Αποδεσμεύτηκε χώρος αυτόματα</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Wild OS cleared %1: %2.</source>
+            <translation>Ο δίσκος ήταν σχεδόν γεμάτος, οπότε το Wild OS αποδέσμευσε %1: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>Άνοιγμα των Ρυθμίσεων</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>Το πρόγραμμα οδήγησης της NVIDIA καταργήθηκε</translation>
+        </message>
+        <message>
+            <source>Wild OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/wildos/graphics-driver.</source>
+            <translation>Το Wild OS επανέφερε το ανοιχτό πρόγραμμα οδήγησης ώστε να συνεχίσει να λειτουργεί η οθόνη και έκανε επανεκκίνηση. Μπορείτε να δοκιμάσετε ξανά το πρόγραμμα οδήγησης της NVIDIA ή να επιλέξετε άλλη έκδοση στις Ρυθμίσεις &gt; Πρόγραμμα οδήγησης γραφικών. Το τι έκανε ο υπολογιστής είναι αποθηκευμένο στο /var/log/wildos/graphics-driver.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>Το πρόγραμμα οδήγησης της NVIDIA δεν ξεκίνησε</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>Το Wild OS ξεκίνησε με το ανοιχτό πρόγραμμα οδήγησης ώστε να συνεχίσει να λειτουργεί η οθόνη. Μπορείτε να εγκαταστήσετε ξανά το πρόγραμμα οδήγησης της NVIDIA στις Ρυθμίσεις &gt; Πρόγραμμα οδήγησης γραφικών. Τι συνέβη θα βρείτε στο /var/log/wildos/graphics-driver.log.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>Κάντε άλλη μία επανεκκίνηση για τις εφαρμογές 32 bit</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Wild OS has updated it now. Restart once more and they will work.</source>
+            <translation>Το Steam και οι εφαρμογές 32 bit είχαν ενεργοποιηθεί, αλλά το μενού εκκίνησης δεν ενημερώθηκε ποτέ, οπότε έμειναν ανενεργά. Το Wild OS το ενημέρωσε τώρα. Κάντε άλλη μία επανεκκίνηση και θα λειτουργούν.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>Δεν ήταν δυνατή η ενεργοποίηση των εφαρμογών 32 bit</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Wild OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/wildos/32bit.log.</source>
+            <translation>Το Steam και οι εφαρμογές 32 bit είναι ενεργοποιημένα, αλλά το Wild OS δεν μπόρεσε να ενημερώσει το μενού εκκίνησης, οπότε παραμένουν ανενεργά και η επανεκκίνηση δεν θα το αλλάξει. Τι πήγε στραβά θα βρείτε στο /var/log/wildos/32bit.log.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>Η Εξοικονόμηση μνήμης είναι ενεργοποιημένη</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Wild OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>Αυτός ο υπολογιστής έχει μνήμη 4 GB ή λιγότερη, γι' αυτό το Wild OS συμπιέζει τη μνήμη που δεν έχει χρησιμοποιηθεί για κάποιο διάστημα. Μπορείτε να το απενεργοποιήσετε στις Ρυθμίσεις &gt; Τροφοδοσία.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>Η Εξοικονόμηση μνήμης είναι απενεργοποιημένη</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>Αυτός ο υπολογιστής έχει αρκετή μνήμη ώστε οι εφαρμογές να ανοίγουν όσο πιο γρήγορα γίνεται. Μπορείτε να ενεργοποιήσετε την Εξοικονόμηση μνήμης στις Ρυθμίσεις &gt; Τροφοδοσία οποιαδήποτε στιγμή.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Ενεργοποίηση</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>Διατήρηση ως έχει</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>Να χρησιμοποιείται λιγότερη μνήμη;</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Wild OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>Η Εξοικονόμηση μνήμης συμπιέζει τη μνήμη που δεν έχει χρησιμοποιηθεί για κάποιο διάστημα, ώστε το Wild OS να χρησιμοποιεί λιγότερη. Οι εφαρμογές μπορεί να ανοίγουν λίγο πιο αργά όταν ο υπολογιστής έχει μείνει αδρανής. Μπορείτε να το αλλάξετε οποιαδήποτε στιγμή στις Ρυθμίσεις &gt; Τροφοδοσία.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>Το πρόγραμμα οδήγησης της NVIDIA</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>Το πρόγραμμα οδήγησης Wi-Fi</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Το πρόγραμμα οδήγησης του Xbox Wireless Adapter</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>Το πρόγραμμα οδήγησης της κάμερας</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>Κάντε επανεκκίνηση και, μόλις εμφανιστεί μια μπλε οθόνη, πατήστε το πλήκτρο κάτω βέλους (περιμένει μόνο 10 δευτερόλεπτα). Επιλέξτε Enroll MOK, όχι Continue boot, μετά Continue και μετά Yes. Πληκτρολογήστε τον κωδικό %1 με πεζά γράμματα και πατήστε Enter (δεν εμφανίζεται τίποτα καθώς πληκτρολογείτε) και, στη συνέχεια, επιλέξτε Reboot. Θα βρείτε μια εικόνα της στις Ρυθμίσεις.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>%1 δεν μπορεί να ξεκινήσει με ενεργή την Ασφαλή εκκίνηση</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>Το υλικολογισμικό αυτού του υπολογιστή δεν δέχτηκε το αίτημα να εμπιστευτεί το κλειδί του προγράμματος οδήγησης, οπότε δεν θα εμφανιστεί μπλε οθόνη για να το εγκρίνετε. Στις Ρυθμίσεις θα δείτε τι μπορείτε να κάνετε.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>Η μπλε οθόνη δεν εμφανίστηκε</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 είναι ανενεργό, επειδή το κλειδί του δεν έχει εγκριθεί ακόμα και αυτός ο υπολογιστής ξεκίνησε χωρίς να σας ρωτήσει.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>Το κλειδί του προγράμματος οδήγησης δεν εγκρίθηκε</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 είναι ανενεργό, επειδή η μπλε οθόνη έληξε, έκλεισε ή δεν έλαβε τον σωστό κωδικό. Θα εμφανιστεί ξανά στην επόμενη επανεκκίνηση.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1 χρειάζεται ένα ακόμα βήμα</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>Η Ασφαλής εκκίνηση είναι ενεργή, οπότε αυτός ο υπολογιστής πρέπει να εμπιστευτεί το κλειδί που υπέγραψε το πρόγραμμα οδήγησης.</translation>
         </message>
     </context>
     <context>

@@ -569,4 +569,11 @@
             <translation>هذا الكمبيوتر</translation>
         </message>
     </context>
+    <context>
+        <name>Thumbnails</name>
+        <message>
+            <source>No preview</source>
+            <translation>لا توجد معاينة</translation>
+        </message>
+    </context>
 </TS>

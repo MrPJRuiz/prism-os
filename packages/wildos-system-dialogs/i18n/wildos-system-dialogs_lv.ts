@@ -771,6 +771,241 @@
         </message>
     </context>
     <context>
+        <name>PolicyMessage</name>
+        <message>
+            <source>Backup needs to read Windows mode's disk to back it up.</source>
+            <translation>Dublēšanai ir jānolasa Windows režīma disks, lai to dublētu.</translation>
+        </message>
+        <message>
+            <source>Backup needs permission to make its folder on this drive.</source>
+            <translation>Dublēšanai ir vajadzīga atļauja izveidot savu mapi šajā diskā.</translation>
+        </message>
+        <message>
+            <source>Turn off the camera or microphone for every app?</source>
+            <translation>Vai izslēgt kameru vai mikrofonu visām lietotnēm?</translation>
+        </message>
+        <message>
+            <source>Stop the app using the camera?</source>
+            <translation>Vai neļaut lietotnei vairs izmantot kameru?</translation>
+        </message>
+        <message>
+            <source>Turn this back on for every app?</source>
+            <translation>Vai ieslēgt to atkal visām lietotnēm?</translation>
+        </message>
+        <message>
+            <source>Allow the USB device Wild OS blocked? It will work until you unplug it.</source>
+            <translation>Vai atļaut USB ierīci, ko Wild OS bloķēja? Tā darbosies, līdz to atvienosiet.</translation>
+        </message>
+        <message>
+            <source>Cooler wants to change this PC's cooler</source>
+            <translation>Cooler vēlas mainīt šī datora dzesētāju</translation>
+        </message>
+        <message>
+            <source>Wild OS needs an administrator password to change how this computer checks for updates.</source>
+            <translation>Wild OS ir vajadzīga administratora parole, lai mainītu to, kā šis dators pārbauda atjauninājumus.</translation>
+        </message>
+        <message>
+            <source>Connect this network drive as a folder?</source>
+            <translation>Vai pievienot šo tīkla disku kā mapi?</translation>
+        </message>
+        <message>
+            <source>Your phone will be able to approve administrator actions with your fingerprint.</source>
+            <translation>Tālrunī varēs apstiprināt administratora darbības ar jūsu pirkstu nospiedumu.</translation>
+        </message>
+        <message>
+            <source>Your phone will no longer approve administrator actions.</source>
+            <translation>Tālrunī vairs nevarēs apstiprināt administratora darbības.</translation>
+        </message>
+        <message>
+            <source>Protect this PC wants to change how the disk opens</source>
+            <translation>Aizsargāt šo datoru vēlas mainīt to, kā tiek atvērts disks</translation>
+        </message>
+        <message>
+            <source>Lock this PC down</source>
+            <translation>Bloķēt šo datoru</translation>
+        </message>
+        <message>
+            <source>Let Wild OS open this Windows drive at every start-up, so Steam can play the games on it?</source>
+            <translation>Vai ļaut Wild OS atvērt šo Windows disku katrā startēšanas reizē, lai Steam varētu palaist tajā esošās spēles?</translation>
+        </message>
+        <message>
+            <source>Change the restore points or how Wild OS starts?</source>
+            <translation>Vai mainīt atjaunošanas punktus vai to, kā startē Wild OS?</translation>
+        </message>
+        <message>
+            <source>Save a version of your files before putting one back?</source>
+            <translation>Vai saglabāt failu versiju, pirms kādu no tiem atjaunot?</translation>
+        </message>
+        <message>
+            <source>Change how Rewind keeps earlier versions of files on this PC?</source>
+            <translation>Vai mainīt to, kā Atpakaļtīšana šajā datorā glabā failu agrākās versijas?</translation>
+        </message>
+        <message>
+            <source>Report a problem needs an administrator password to add the system log to your report.</source>
+            <translation>Lietotnei Ziņot par problēmu ir vajadzīga administratora parole, lai pievienotu ziņojumam sistēmas žurnālu.</translation>
+        </message>
+        <message>
+            <source>Change how Wild OS installs updates?</source>
+            <translation>Vai mainīt to, kā Wild OS instalē atjauninājumus?</translation>
+        </message>
+        <message>
+            <source>Change when Wild OS updates?</source>
+            <translation>Vai mainīt to, kad Wild OS tiek atjaunināta?</translation>
+        </message>
+        <message>
+            <source>Change where Wild OS sets the clock from?</source>
+            <translation>Vai mainīt to, no kurienes Wild OS iestata pulksteni?</translation>
+        </message>
+        <message>
+            <source>Change how strongly Wild OS protects this computer?</source>
+            <translation>Vai mainīt to, cik stingri Wild OS aizsargā šo datoru?</translation>
+        </message>
+        <message>
+            <source>Change what other computers can reach on this PC?</source>
+            <translation>Vai mainīt to, kam šajā datorā var piekļūt citi datori?</translation>
+        </message>
+        <message>
+            <source>Turn the firewall off? Other computers will be able to reach any app on this PC that waits for connections.</source>
+            <translation>Vai izslēgt ugunsmūri? Citi datori varēs piekļūt jebkurai šī datora lietotnei, kas gaida savienojumus.</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses hyper-threading?</source>
+            <translation>Vai mainīt to, vai šis dators izmanto hipervītņošanu?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses Thunderbolt and USB4 devices?</source>
+            <translation>Vai mainīt to, vai šis dators izmanto Thunderbolt un USB4 ierīces?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer runs 32-bit apps such as Steam?</source>
+            <translation>Vai mainīt to, vai šajā datorā darbojas 32 bitu lietotnes, piemēram, Steam?</translation>
+        </message>
+        <message>
+            <source>Install or remove gamescope for Steam games?</source>
+            <translation>Vai instalēt vai noņemt gamescope Steam spēlēm?</translation>
+        </message>
+        <message>
+            <source>Install or remove the performance overlay for Steam games?</source>
+            <translation>Vai instalēt vai noņemt veiktspējas pārklājumu Steam spēlēm?</translation>
+        </message>
+        <message>
+            <source>Change which driver your NVIDIA graphics card uses?</source>
+            <translation>Vai mainīt to, kuru draiveri izmanto jūsu NVIDIA grafikas karte?</translation>
+        </message>
+        <message>
+            <source>Sign the drivers built on this PC so the firmware can trust them?</source>
+            <translation>Vai parakstīt šajā datorā būvētos draiverus, lai programmaparatūra tiem uzticētos?</translation>
+        </message>
+        <message>
+            <source>Turn on Steam and 32-bit apps or anti-cheat support for games?</source>
+            <translation>Vai ieslēgt Steam un 32 bitu lietotnes vai spēļu Anti-cheat atbalstu?</translation>
+        </message>
+        <message>
+            <source>Install Steam from Valve and turn on the 32-bit apps it needs?</source>
+            <translation>Vai instalēt Steam no Valve un ieslēgt tai vajadzīgās 32 bitu lietotnes?</translation>
+        </message>
+        <message>
+            <source>Download and install Broadcom's driver for your Wi-Fi?</source>
+            <translation>Vai lejupielādēt un instalēt Broadcom draiveri jūsu Wi-Fi?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for your Xbox Wireless Adapter?</source>
+            <translation>Vai lejupielādēt un instalēt draiveri jūsu Xbox Wireless Adapter?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for this Mac's FaceTime HD camera?</source>
+            <translation>Vai lejupielādēt un instalēt draiveri šī Mac datora FaceTime HD kamerai?</translation>
+        </message>
+        <message>
+            <source>Download and install the typing method for this keyboard?</source>
+            <translation>Vai lejupielādēt un instalēt šīs tastatūras ievades metodi?</translation>
+        </message>
+        <message>
+            <source>Download and install this printer's driver?</source>
+            <translation>Vai lejupielādēt un instalēt šī printera draiveri?</translation>
+        </message>
+        <message>
+            <source>Change where a fingerprint can be used instead of the password?</source>
+            <translation>Vai mainīt to, kur paroles vietā var lietot pirkstu nospiedumu?</translation>
+        </message>
+        <message>
+            <source>Let Wild OS write a new pairing key into the fingerprint reader?</source>
+            <translation>Vai ļaut Wild OS ierakstīt pirkstu nospiedumu lasītājā jaunu pārošanas atslēgu?</translation>
+        </message>
+        <message>
+            <source>Add or remove a security key for signing in?</source>
+            <translation>Vai pievienot vai noņemt drošības atslēgu, ar ko pierakstīties?</translation>
+        </message>
+        <message>
+            <source>Change Wild OS's advanced protection?</source>
+            <translation>Vai mainīt Wild OS papildu aizsardzību?</translation>
+        </message>
+        <message>
+            <source>Change whether Wild OS blocks the internet when a VPN drops?</source>
+            <translation>Vai mainīt to, vai Wild OS bloķē internetu, kad pārtrūkst VPN savienojums?</translation>
+        </message>
+        <message>
+            <source>Change whether Wi-Fi uses a new private address every time it connects?</source>
+            <translation>Vai mainīt to, vai Wi-Fi katrā savienojuma reizē izmanto jaunu privāto adresi?</translation>
+        </message>
+        <message>
+            <source>Measure what Wild OS can clear to free up space?</source>
+            <translation>Vai izmērīt, ko Wild OS var notīrīt, lai atbrīvotu vietu?</translation>
+        </message>
+        <message>
+            <source>Free up space by removing what Wild OS no longer needs?</source>
+            <translation>Vai atbrīvot vietu, noņemot to, kas Wild OS vairs nav vajadzīgs?</translation>
+        </message>
+        <message>
+            <source>Let Wild OS free up space by itself when the disk is nearly full?</source>
+            <translation>Vai ļaut Wild OS pašai atbrīvot vietu, kad disks ir gandrīz pilns?</translation>
+        </message>
+        <message>
+            <source>Free up space now that the disk is nearly full?</source>
+            <translation>Vai atbrīvot vietu tagad, kad disks ir gandrīz pilns?</translation>
+        </message>
+        <message>
+            <source>Change the languages Brave checks spelling in?</source>
+            <translation>Vai mainīt valodas, kurās Brave pārbauda pareizrakstību?</translation>
+        </message>
+        <message>
+            <source>Change who can use this computer?</source>
+            <translation>Vai mainīt to, kas var lietot šo datoru?</translation>
+        </message>
+        <message>
+            <source>Set up a new language on this computer?</source>
+            <translation>Vai iestatīt šajā datorā jaunu valodu?</translation>
+        </message>
+        <message>
+            <source>Setup wants to create the first account on this computer.</source>
+            <translation>Iestatīšana vēlas izveidot šī datora pirmo kontu.</translation>
+        </message>
+        <message>
+            <source>Setup wants to finish and sign in to the new account.</source>
+            <translation>Iestatīšana vēlas pabeigt darbu un pierakstīties jaunajā kontā.</translation>
+        </message>
+        <message>
+            <source>Look for other systems on this PC?</source>
+            <translation>Vai meklēt citas sistēmas šajā datorā?</translation>
+        </message>
+        <message>
+            <source>Change what this PC starts?</source>
+            <translation>Vai mainīt to, ko šis dators startē?</translation>
+        </message>
+        <message>
+            <source>Opening Windows apps from here needs the administrator password.</source>
+            <translation>Lai atvērtu Windows lietotnes no šejienes, ir vajadzīga administratora parole.</translation>
+        </message>
+        <message>
+            <source>Let Windows use this USB device? It goes to Windows whenever Windows mode is running.</source>
+            <translation>Vai ļaut Windows lietot šo USB ierīci? Tā tiek nodota Windows ikreiz, kad darbojas Windows režīms.</translation>
+        </message>
+        <message>
+            <source>Remove Windows mode? Windows and the programs in it are deleted.</source>
+            <translation>Vai noņemt Windows režīmu? Windows un tajā esošās programmas tiks izdzēstas.</translation>
+        </message>
+    </context>
+    <context>
         <name>Prompts</name>
         <message>
             <source>Tonight at %1</source>

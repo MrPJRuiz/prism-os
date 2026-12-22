@@ -511,4 +511,31 @@
             <translation>Tilbage</translation>
         </message>
     </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Keep this version</source>
+            <translation>Behold denne version</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>Genstart</translation>
+        </message>
+        <message>
+            <source>You're trying a restore point</source>
+            <translation>Du prøver et gendannelsespunkt</translation>
+        </message>
+        <message>
+            <source>This is your PC as it was at an earlier restore point. Nothing has changed yet. Keep this version, or restart to return to your PC as it was.</source>
+            <translation>Sådan så din pc ud ved et tidligere gendannelsespunkt. Intet er ændret endnu. Behold denne version, eller genstart for at vende tilbage til din pc, som den var.</translation>
+        </message>
+        <message>
+            <source>Wild OS could not go back</source>
+            <translation>Wild OS kunne ikke gå tilbage</translation>
+        </message>
+        <message>
+            <source>Nothing was changed. You can try again, or restart and hold Shift for start-up recovery, which can also go back.</source>
+            <translation>Intet blev ændret. Du kan prøve igen, eller du kan genstarte og holde Skift nede for at åbne startgendannelse, som også kan gå tilbage.</translation>
+        </message>
+    </context>
 </TS>

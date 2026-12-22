@@ -569,4 +569,11 @@
             <translation>Denne pc</translation>
         </message>
     </context>
+    <context>
+        <name>Thumbnails</name>
+        <message>
+            <source>No preview</source>
+            <translation>Ingen forhåndsvisning</translation>
+        </message>
+    </context>
 </TS>

@@ -569,4 +569,11 @@
             <translation>இந்தக் கணினி</translation>
         </message>
     </context>
+    <context>
+        <name>Thumbnails</name>
+        <message>
+            <source>No preview</source>
+            <translation>முன்னோட்டம் இல்லை</translation>
+        </message>
+    </context>
 </TS>

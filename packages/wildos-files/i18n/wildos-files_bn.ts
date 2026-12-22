@@ -595,7 +595,7 @@
         </message>
         <message>
             <source>Audio CD</source>
-            <translation type="unfinished" />
+            <translation>অডিও সিডি</translation>
         </message>
     </context>
     <context>
@@ -2274,7 +2274,7 @@
         </message>
         <message>
             <source>Open it to play or copy the songs</source>
-            <translation type="unfinished" />
+            <translation>গান চালাতে বা কপি করতে এটি খুলুন</translation>
         </message>
     </context>
     <context>
@@ -3400,6 +3400,41 @@
         <message>
             <source>This folder was empty then.</source>
             <translation>তখন এই ফোল্ডার খালি ছিল।</translation>
+        </message>
+    </context>
+    <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>সেফ বক্স</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>সেফ বক্স খোলা যায়নি</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>সেফ বক্সের জন্য ডেস্কটপের Wayland ডিসপ্লে দরকার, কিন্তু সেটি নেই।</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>সেফ বক্সের সিস্টেম কল ফিল্টার সেট আপ করা যায়নি।</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>সেফ বক্স সেট আপ করা যায়নি।</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't make the sealed space for it.</source>
+            <translation>Wild OS এর জন্য আলাদা সুরক্ষিত জায়গা তৈরি করতে পারেনি।</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1 সঙ্গে সঙ্গে বন্ধ হয়ে গেছে</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>এর হয়তো এমন কিছু দরকার যা সেফ বক্স ঢুকতে দেয় না, যেমন ইন্টারনেট।</translation>
         </message>
     </context>
     <context>

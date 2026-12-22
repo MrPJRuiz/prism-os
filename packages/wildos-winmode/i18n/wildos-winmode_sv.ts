@@ -759,6 +759,153 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>The Windows app</source>
+            <translation>Windows-appen</translation>
+        </message>
+        <message>
+            <source>Windows mode is still being set up. Windows apps open once it's finished.</source>
+            <translation>Windows-läge håller fortfarande på att konfigureras. Windows-appar öppnas när det är klart.</translation>
+        </message>
+        <message>
+            <source>Windows mode is busy. Try again in a moment.</source>
+            <translation>Windows-läge är upptaget. Försök igen om en stund.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't set up on this PC. Set it up again from Settings.</source>
+            <translation>Windows-läge är inte konfigurerat på den här datorn. Konfigurera det igen i Inställningar.</translation>
+        </message>
+        <message>
+            <source>Windows mode on this PC is set up for another account.</source>
+            <translation>Windows-läge på den här datorn är konfigurerat för ett annat konto.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC is short of free memory. Close some apps, then try again.</source>
+            <translation>Windows kunde inte starta eftersom datorn har ont om ledigt minne. Stäng några appar och försök sedan igen.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC's disk is full. Free up some space, then try again.</source>
+            <translation>Windows kunde inte starta eftersom datorns disk är full. Frigör utrymme och försök sedan igen.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because virtualisation isn't available. Check it's switched on in the PC's firmware settings.</source>
+            <translation>Windows kunde inte starta eftersom virtualisering inte är tillgängligt. Kontrollera att det är aktiverat i datorns inställningar för inbyggd programvara.</translation>
+        </message>
+        <message>
+            <source>The part of Wild OS that runs Windows isn't answering. Restart the PC, then try again.</source>
+            <translation>Den del av Wild OS som kör Windows svarar inte. Starta om datorn och försök sedan igen.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because Wild OS is using its drive. Close anything open from it, then try again.</source>
+            <translation>Windows kunde inte starta eftersom Wild OS använder dess enhet. Stäng allt som är öppet från den och försök sedan igen.</translation>
+        </message>
+        <message>
+            <source>Windows started but stopped responding. Try again, or restart the PC.</source>
+            <translation>Windows startade men slutade svara. Försök igen eller starta om datorn.</translation>
+        </message>
+        <message>
+            <source>Windows started but isn't letting Wild OS connect yet. Try again in a minute.</source>
+            <translation>Windows startade men låter inte Wild OS ansluta än. Försök igen om en minut.</translation>
+        </message>
+        <message>
+            <source>Windows took too long to start. Try again, or restart the PC.</source>
+            <translation>Det tog för lång tid för Windows att starta. Försök igen eller starta om datorn.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start. Try again, or restart the PC.</source>
+            <translation>Windows kunde inte starta. Försök igen eller starta om datorn.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't answering. Restart the PC, then try again.</source>
+            <translation>Windows-läge svarar inte. Starta om datorn och försök igen.</translation>
+        </message>
+        <message>
+            <source>Windows mode couldn't sign in to Windows. Restart the PC, then try again.</source>
+            <translation>Windows-läge kunde inte logga in i Windows. Starta om datorn och försök sedan igen.</translation>
+        </message>
+        <message>
+            <source>Windows didn't accept Windows mode's sign-in. Try again, and Windows mode signs in afresh.</source>
+            <translation>Windows godkände inte inloggningen från Windows-läge. Försök igen så loggar Windows-läge in på nytt.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't connect to Windows. Try again, or restart the PC.</source>
+            <translation>Wild OS kunde inte ansluta till Windows. Försök igen eller starta om datorn.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't open the window for %1. Try again, or restart the PC.</source>
+            <translation>Wild OS kunde inte öppna fönstret för %1. Försök igen eller starta om datorn.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start %1. Try again.</source>
+            <translation>Windows kunde inte starta %1. Försök igen.</translation>
+        </message>
+        <message>
+            <source>Windows signed in but wasn't ready to open %1 in time. Try again.</source>
+            <translation>Windows loggade in men var inte redo att öppna %1 i tid. Försök igen.</translation>
+        </message>
+        <message>
+            <source>The connection to Windows ended while %1 was opening. Try again.</source>
+            <translation>Anslutningen till Windows avslutades medan %1 öppnades. Försök igen.</translation>
+        </message>
+        <message>
+            <source>%1 started, but Windows kept its window hidden.</source>
+            <translation>%1 startade, men Windows höll fönstret dolt.</translation>
+        </message>
+        <message>
+            <source>%1 didn't show a window.</source>
+            <translation>%1 visade inget fönster.</translation>
+        </message>
+        <message>
+            <source>%1 closed before it opened. It may have run into a problem.</source>
+            <translation>%1 stängdes innan fönstret hann öppnas. Ett problem kan ha uppstått.</translation>
+        </message>
+        <message>
+            <source>Opening %1 was cancelled.</source>
+            <translation>Öppnandet av %1 avbröts.</translation>
+        </message>
+        <message>
+            <source>%1 is already running in Windows, in the background, and didn't open a window this time.</source>
+            <translation>%1 körs redan i Windows, i bakgrunden, och öppnade inget fönster den här gången.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open, and Windows mode never heard why.</source>
+            <translation>%1 öppnades inte, och Windows-läge fick aldrig veta varför.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open. Try again, or restart the PC.</source>
+            <translation>%1 öppnades inte. Försök igen eller starta om datorn.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows-läge</translation>
+        </message>
+        <message>
+            <source>%1 didn't open</source>
+            <translation>%1 öppnades inte</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>Information</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Copy %1 into Documents and open the copy?</source>
+            <translation>Windows-appar kan bara öppna filer i dina delade mappar. Vill du kopiera %1 till Dokument och öppna kopian?</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Move it to Documents, then try again.</source>
+            <translation>Windows-appar kan bara öppna filer i dina delade mappar. Flytta filen till Dokument och försök sedan igen.</translation>
+        </message>
+        <message>
+            <source>The file couldn't be copied to Documents. Check there's space on this PC.</source>
+            <translation>Det gick inte att kopiera filen till Dokument. Kontrollera att det finns utrymme på den här datorn.</translation>
+        </message>
+        <message>
+            <source>Restart this PC to finish.</source>
+            <translation>Starta om datorn för att slutföra.</translation>
+        </message>
+    </context>
+    <context>
         <name>SetupApp</name>
         <message>
             <source>Up to %1 GB</source>

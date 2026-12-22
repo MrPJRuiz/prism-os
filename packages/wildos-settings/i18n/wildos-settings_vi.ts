@@ -597,15 +597,15 @@
         </message>
         <message>
             <source>Installed pointers</source>
-            <translation type="unfinished" />
+            <translation>Con trỏ đã cài đặt</translation>
         </message>
         <message>
             <source>Other pointer sets on this PC</source>
-            <translation type="unfinished" />
+            <translation>Các bộ con trỏ khác trên PC này</translation>
         </message>
         <message>
             <source>Choose a pointer set</source>
-            <translation type="unfinished" />
+            <translation>Chọn bộ con trỏ</translation>
         </message>
     </context>
     <context>
@@ -18485,6 +18485,241 @@
         <message>
             <source>Choose a folder of pictures</source>
             <translation>Chọn một thư mục ảnh</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>Đã cài đặt trình điều khiển</translation>
+        </message>
+        <message>
+            <source>Wild OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>Wild OS đã cài đặt trình điều khiển cho phần cứng trong PC này. Khởi động lại để bắt đầu sử dụng.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>Khởi động lại để có âm thanh</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Wild OS switched it to another one, which works after a restart.</source>
+            <translation>Chip âm thanh của PC này không khởi động được với trình điều khiển thông thường. Wild OS đã chuyển sang trình điều khiển khác và nó sẽ hoạt động sau khi khởi động lại.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>Khởi động lại để khắc phục đồ họa</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Wild OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>Card đồ họa của bạn không khởi động đúng cách nên màn hình đang do bộ xử lý hiển thị, video và trang web sẽ chậm. Wild OS đã thay đổi một cài đặt không phù hợp với PC này. Khởi động lại để sử dụng card.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>Card đồ họa của bạn không hoạt động</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Wild OS không thể khởi động card đồ họa của PC này nên màn hình do bộ xử lý hiển thị. Video, trò chơi và một số trang web sẽ chậm hơn bình thường.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>Tải trình điều khiển của NVIDIA</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>Đồ họa NVIDIA của bạn đang dùng trình điều khiển cơ bản. Trình điều khiển của NVIDIA nhanh hơn và hoạt động với nhiều ứng dụng và trò chơi hơn.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>Chuyển sang trình điều khiển của chính NVIDIA</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>Trình điều khiển NVIDIA của Debian trên PC này vẫn hoạt động, nhưng bản của chính NVIDIA mới hơn và ít lỗi hơn trong trò chơi, đặc biệt là với VSync. Hãy chuyển đổi trong Cài đặt khi bạn thấy thuận tiện.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>Wi-Fi cần trình điều khiển</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>Wi-Fi Broadcom của PC này cần trình điều khiển của Broadcom. Hãy kết nối bằng cáp hoặc chia sẻ kết nối từ điện thoại, rồi thiết lập trong Cài đặt.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Xbox Wireless Adapter cần trình điều khiển</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>Tay cầm chưa thể kết nối với Xbox Wireless Adapter cho đến khi trình điều khiển được cài đặt. Hãy thiết lập trong Cài đặt.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>Camera của bạn cần trình điều khiển</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>Camera FaceTime HD của máy Mac này cần trình điều khiển và phần mềm của Apple dành cho camera. Hãy thiết lập trong Cài đặt.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Thiết lập</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>Thùng rác</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>điểm khôi phục cũ</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>tệp cập nhật</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>bộ nhớ đệm ứng dụng</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>dữ liệu còn sót của ứng dụng đã gỡ</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>dung lượng không dùng bên trong chế độ Windows</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>tệp lớn trong Tải xuống</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>Dung lượng đã được giải phóng tự động</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Wild OS cleared %1: %2.</source>
+            <translation>Ổ đĩa gần đầy nên Wild OS đã dọn %1: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>Mở Cài đặt</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>Đã gỡ trình điều khiển của NVIDIA</translation>
+        </message>
+        <message>
+            <source>Wild OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/wildos/graphics-driver.</source>
+            <translation>Wild OS đã đưa trình điều khiển mở trở lại để màn hình tiếp tục hoạt động, rồi khởi động lại. Bạn có thể thử lại trình điều khiển của NVIDIA hoặc chọn phiên bản khác trong Cài đặt &gt; Trình điều khiển đồ họa. Những gì PC đang làm lúc đó được lưu trong /var/log/wildos/graphics-driver.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>Trình điều khiển của NVIDIA không khởi động</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>Wild OS đã khởi động bằng trình điều khiển mở để màn hình tiếp tục hoạt động. Bạn có thể cài đặt lại trình điều khiển của NVIDIA trong Cài đặt &gt; Trình điều khiển đồ họa. Thông tin về sự việc nằm trong /var/log/wildos/graphics-driver.log.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>Khởi động lại một lần nữa để dùng ứng dụng 32 bit</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Wild OS has updated it now. Restart once more and they will work.</source>
+            <translation>Steam và ứng dụng 32 bit đã được bật, nhưng menu khởi động chưa từng được cập nhật nên chúng vẫn tắt. Wild OS vừa cập nhật menu đó. Hãy khởi động lại một lần nữa và chúng sẽ hoạt động.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>Không thể bật ứng dụng 32 bit</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Wild OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/wildos/32bit.log.</source>
+            <translation>Steam và ứng dụng 32 bit đã được bật, nhưng Wild OS không thể cập nhật menu khởi động nên chúng vẫn tắt và việc khởi động lại sẽ không thay đổi điều đó. Thông tin về lỗi nằm trong /var/log/wildos/32bit.log.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>Tiết kiệm bộ nhớ đang bật</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Wild OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>PC này có 4 GB bộ nhớ trở xuống nên Wild OS nén phần bộ nhớ đã lâu không dùng. Bạn có thể tắt trong Cài đặt &gt; Nguồn.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>Tiết kiệm bộ nhớ đang tắt</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>PC này có đủ bộ nhớ để ứng dụng mở nhanh nhất có thể. Bạn có thể bật Tiết kiệm bộ nhớ trong Cài đặt &gt; Nguồn bất cứ lúc nào.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Bật</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>Giữ nguyên</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>Dùng ít bộ nhớ hơn?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Wild OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>Tiết kiệm bộ nhớ sẽ nén phần bộ nhớ đã lâu không dùng để Wild OS dùng ít hơn. Ứng dụng có thể mở chậm hơn một chút sau khi PC không hoạt động. Bạn có thể thay đổi bất cứ lúc nào trong Cài đặt &gt; Nguồn.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>Trình điều khiển của NVIDIA</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>Trình điều khiển Wi-Fi</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Trình điều khiển của Xbox Wireless Adapter</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>Trình điều khiển của camera</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>Khởi động lại và ngay khi màn hình xanh hiện ra, hãy nhấn phím mũi tên xuống (màn hình chỉ chờ 10 giây). Chọn Enroll MOK, không chọn Continue boot, rồi Continue, rồi Yes. Nhập mã %1 bằng chữ thường và nhấn Enter (không hiện gì khi bạn gõ), sau đó chọn Reboot. Trong Cài đặt có hình ảnh màn hình này.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>%1 không thể khởi động khi Secure Boot đang bật</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>Firmware của PC này không chấp nhận yêu cầu tin cậy khóa của trình điều khiển, nên sẽ không có màn hình xanh để phê duyệt. Xem những gì bạn có thể làm trong Cài đặt.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>Màn hình xanh không xuất hiện</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 đang tắt vì khóa của nó vẫn chưa được phê duyệt và PC này đã khởi động mà không hỏi bạn.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>Khóa của trình điều khiển chưa được phê duyệt</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 đang tắt vì màn hình xanh đã hết thời gian, bị đóng hoặc không nhận được đúng mã. Màn hình này sẽ xuất hiện lại ở lần khởi động lại tiếp theo.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1 cần thêm một bước nữa</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>Secure Boot đang bật nên PC này phải tin cậy khóa đã ký trình điều khiển.</translation>
         </message>
     </context>
     <context>

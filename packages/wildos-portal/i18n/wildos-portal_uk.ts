@@ -569,4 +569,11 @@
             <translation>Цей комп'ютер</translation>
         </message>
     </context>
+    <context>
+        <name>Thumbnails</name>
+        <message>
+            <source>No preview</source>
+            <translation>Немає попереднього перегляду</translation>
+        </message>
+    </context>
 </TS>

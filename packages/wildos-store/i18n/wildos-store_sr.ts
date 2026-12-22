@@ -678,6 +678,569 @@
         </message>
     </context>
     <context>
+        <name>Curated</name>
+        <message>
+            <source>Painting and photo editing</source>
+            <translation>Сликање и уређивање фотографија</translation>
+        </message>
+        <message>
+            <source>Photoshop</source>
+            <translation>Photoshop</translation>
+        </message>
+        <message>
+            <source>Free, opens PSD files</source>
+            <translation>Бесплатно, отвара PSD датотеке</translation>
+        </message>
+        <message>
+            <source>Opens PSD files</source>
+            <translation>Отвара PSD датотеке</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop</source>
+            <translation>Добра замена за Photoshop</translation>
+        </message>
+        <message>
+            <source>Opens your PSD files and keeps their layers.</source>
+            <translation>Отвара ваше PSD датотеке и чува њихове слојеве.</translation>
+        </message>
+        <message>
+            <source>Plays almost any video or audio</source>
+            <translation>Пушта скоро сваки видео или звук</translation>
+        </message>
+        <message>
+            <source>Windows Media Player</source>
+            <translation>Windows Media Player</translation>
+        </message>
+        <message>
+            <source>Free, no codecs to hunt for</source>
+            <translation>Бесплатно, без тражења кодека</translation>
+        </message>
+        <message>
+            <source>Plays almost anything</source>
+            <translation>Пушта скоро све</translation>
+        </message>
+        <message>
+            <source>A good swap for Windows Media Player</source>
+            <translation>Добра замена за Windows Media Player</translation>
+        </message>
+        <message>
+            <source>Plays the files Media Player could, and plenty it couldn't, with nothing extra to install.</source>
+            <translation>Пушта датотеке које је Media Player могао, и многе које није, без додатног инсталирања.</translation>
+        </message>
+        <message>
+            <source>A fast web browser that blocks ads and trackers</source>
+            <translation>Брз веб-прегледач који блокира огласе и праћење</translation>
+        </message>
+        <message>
+            <source>A private web browser</source>
+            <translation>Приватни веб-прегледач</translation>
+        </message>
+        <message>
+            <source>Microsoft Edge</source>
+            <translation>Microsoft Edge</translation>
+        </message>
+        <message>
+            <source>Free, blocks ads and trackers</source>
+            <translation>Бесплатно, блокира огласе и праћење</translation>
+        </message>
+        <message>
+            <source>Blocks ads</source>
+            <translation>Блокира огласе</translation>
+        </message>
+        <message>
+            <source>A good swap for Edge and Chrome</source>
+            <translation>Добра замена за Edge и Chrome</translation>
+        </message>
+        <message>
+            <source>Built on the same engine as Chrome, so your sites and extensions work, without the tracking.</source>
+            <translation>Има исти погон као Chrome, па ваши сајтови и додаци раде, али без праћења.</translation>
+        </message>
+        <message>
+            <source>Brave is a fast web browser built on the same engine as Chrome, so websites and Chrome extensions work as you expect. It blocks ads and trackers out of the box and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Brave је брз веб-прегледач са истим погоном као Chrome, па веб-сајтови и додаци за Chrome раде како очекујете. Одмах блокира огласе и праћење, а може и да увезе обележиваче и лозинке из прегледача Edge или Chrome.</translation>
+        </message>
+        <message>
+            <source>A private browser that makes you look like every other user</source>
+            <translation>Приватни прегледач у ком изгледате као сваки други корисник</translation>
+        </message>
+        <message>
+            <source>Private browsing, nothing kept</source>
+            <translation>Приватно прегледање, ништа се не чува</translation>
+        </message>
+        <message>
+            <source>InPrivate browsing</source>
+            <translation>InPrivate прегледање</translation>
+        </message>
+        <message>
+            <source>Free, forgets everything when closed</source>
+            <translation>Бесплатно, заборавља све по затварању</translation>
+        </message>
+        <message>
+            <source>Forgets everything</source>
+            <translation>Заборавља све</translation>
+        </message>
+        <message>
+            <source>A good swap for InPrivate windows</source>
+            <translation>Добра замена за InPrivate прозоре</translation>
+        </message>
+        <message>
+            <source>Every window is private, and sites see the same browser as everyone else's.</source>
+            <translation>Сваки прозор је приватан, а сајтови виде исти прегледач као код свих осталих.</translation>
+        </message>
+        <message>
+            <source>Mullvad Browser is made with the Tor Project to stop websites telling you apart from other people. It keeps no history, blocks trackers and clears everything when you close it.</source>
+            <translation>Mullvad Browser је направљен у сарадњи са Tor Project да веб-сајтови не би могли да вас разликују од других људи. Не чува историју, блокира праћење и брише све када га затворите.</translation>
+        </message>
+        <message>
+            <source>Mozilla's web browser</source>
+            <translation>Mozilla веб-прегледач</translation>
+        </message>
+        <message>
+            <source>Firefox is the web browser made by Mozilla, a non-profit. It runs on its own engine rather than Chrome's, and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Firefox је веб-прегледач који прави непрофитна организација Mozilla. Ради на сопственом погону, а не на погону прегледача Chrome, и може да увезе обележиваче и лозинке из прегледача Edge или Chrome.</translation>
+        </message>
+        <message>
+            <source>Email, calendar and contacts</source>
+            <translation>Е-пошта, календар и контакти</translation>
+        </message>
+        <message>
+            <source>Outlook</source>
+            <translation>Outlook</translation>
+        </message>
+        <message>
+            <source>Free, works with Outlook.com and Gmail</source>
+            <translation>Бесплатно, ради са Outlook.com и Gmail</translation>
+        </message>
+        <message>
+            <source>Works with Outlook.com</source>
+            <translation>Ради са Outlook.com</translation>
+        </message>
+        <message>
+            <source>A good swap for Outlook</source>
+            <translation>Добра замена за Outlook</translation>
+        </message>
+        <message>
+            <source>Signs in to Outlook.com, Microsoft 365 and Gmail accounts, with your calendar alongside.</source>
+            <translation>Пријављује се на Outlook.com, Microsoft 365 и Gmail налоге, а календар је одмах поред.</translation>
+        </message>
+        <message>
+            <source>Fortnite and your Epic library</source>
+            <translation>Fortnite и ваша Epic библиотека</translation>
+        </message>
+        <message>
+            <source>Free, from Epic</source>
+            <translation>Бесплатно, од компаније Epic</translation>
+        </message>
+        <message>
+            <source>Wild OS recommends getting the Epic Games Launcher straight from Epic. The Flathub version isn't made by Epic and runs in a sandbox, which can stop games finding their install folder and stops games with anti-cheat, such as Fortnite, from starting. Download it from Epic's site and open it.</source>
+            <translation>Wild OS препоручује да Epic Games Launcher преузмете директно од компаније Epic. Верзију са Flathub-а не прави Epic и она ради у изолованом окружењу, па игре можда неће наћи своју инсталациону фасциклу, а игре са анти-читом, као што је Fortnite, неће се покренути. Преузмите га са сајта компаније Epic и отворите га.</translation>
+        </message>
+        <message>
+            <source>Get the Epic Games Launcher from Epic</source>
+            <translation>Преузмите Epic Games Launcher од компаније Epic</translation>
+        </message>
+        <message>
+            <source>For your Windows games</source>
+            <translation>За ваше Windows игре</translation>
+        </message>
+        <message>
+            <source>Steam for Windows</source>
+            <translation>Steam за Windows</translation>
+        </message>
+        <message>
+            <source>Free, plays most Windows games</source>
+            <translation>Бесплатно, покреће већину Windows игара</translation>
+        </message>
+        <message>
+            <source>Wild OS recommends Valve's own Steam. This Flathub version runs games in a sandbox, which can stop controllers, overlays and games with anti-cheat from working. Uninstall it, and Get installs Valve's.</source>
+            <translation>Wild OS препоручује Steam директно од компаније Valve. Ова верзија са Flathub-а покреће игре у изолованом окружењу, па контролери, преклопни прикази и игре са анти-читом можда неће радити. Деинсталирајте је и дугме Преузми ће инсталирати верзију компаније Valve.</translation>
+        </message>
+        <message>
+            <source>Plays Windows games</source>
+            <translation>Покреће Windows игре</translation>
+        </message>
+        <message>
+            <source>Your Steam library comes with you</source>
+            <translation>Ваша Steam библиотека иде са вама</translation>
+        </message>
+        <message>
+            <source>Sign in and most of your Windows games install and play as they did before.</source>
+            <translation>Пријавите се и већина ваших Windows игара ће се инсталирати и радити као и пре.</translation>
+        </message>
+        <message>
+            <source>Steam on Wild OS runs most Windows games through Proton, which is built in. Sign in and your library is there, with saves synced through Steam Cloud.</source>
+            <translation>Steam у систему Wild OS покреће већину Windows игара преко уграђеног Proton-а. Пријавите се и ваша библиотека је ту, а сачуване игре се синхронизују преко услуге Steam Cloud.</translation>
+        </message>
+        <message>
+            <source>Photo retouching and editing</source>
+            <translation>Ретуширање и уређивање фотографија</translation>
+        </message>
+        <message>
+            <source>Photoshop Elements</source>
+            <translation>Photoshop Elements</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop Elements</source>
+            <translation>Добра замена за Photoshop Elements</translation>
+        </message>
+        <message>
+            <source>Retouch, crop and fix photos with layers, masks and filters.</source>
+            <translation>Ретуширајте, исеците и поправите фотографије помоћу слојева, маски и филтера.</translation>
+        </message>
+        <message>
+            <source>Vector drawing and logos</source>
+            <translation>Векторско цртање и логотипи</translation>
+        </message>
+        <message>
+            <source>Illustrator</source>
+            <translation>Illustrator</translation>
+        </message>
+        <message>
+            <source>Free, opens SVG and PDF files</source>
+            <translation>Бесплатно, отвара SVG и PDF датотеке</translation>
+        </message>
+        <message>
+            <source>Opens SVG and PDF</source>
+            <translation>Отвара SVG и PDF</translation>
+        </message>
+        <message>
+            <source>A good swap for Illustrator</source>
+            <translation>Добра замена за Illustrator</translation>
+        </message>
+        <message>
+            <source>Draws logos, diagrams and print work, and opens SVG, PDF and many AI files.</source>
+            <translation>Црта логотипе, дијаграме и материјал за штампу и отвара SVG, PDF и многе AI датотеке.</translation>
+        </message>
+        <message>
+            <source>Video editing</source>
+            <translation>Уређивање видеа</translation>
+        </message>
+        <message>
+            <source>Clipchamp</source>
+            <translation>Clipchamp</translation>
+        </message>
+        <message>
+            <source>Free, edits in 4K</source>
+            <translation>Бесплатно, уређује у 4K</translation>
+        </message>
+        <message>
+            <source>Edits in 4K</source>
+            <translation>Уређује у 4K</translation>
+        </message>
+        <message>
+            <source>A good swap for Clipchamp</source>
+            <translation>Добра замена за Clipchamp</translation>
+        </message>
+        <message>
+            <source>Cut, trim and add titles and music on a proper timeline, then export for YouTube or your phone.</source>
+            <translation>Сеците, скраћујте и додајте натписе и музику на правој временској линији, па извезите за YouTube или телефон.</translation>
+        </message>
+        <message>
+            <source>Screen recording and streaming</source>
+            <translation>Снимање екрана и стримовање</translation>
+        </message>
+        <message>
+            <source>Xbox Game Bar recording</source>
+            <translation>Снимање уз Xbox Game Bar</translation>
+        </message>
+        <message>
+            <source>Free, records and streams</source>
+            <translation>Бесплатно, снима и стримује</translation>
+        </message>
+        <message>
+            <source>Records and streams</source>
+            <translation>Снима и стримује</translation>
+        </message>
+        <message>
+            <source>A good swap for Game Bar recording</source>
+            <translation>Добра замена за снимање уз Game Bar</translation>
+        </message>
+        <message>
+            <source>Records your screen or a game, or streams it live to Twitch and YouTube.</source>
+            <translation>Снима екран или игру, или их стримује уживо на Twitch и YouTube.</translation>
+        </message>
+        <message>
+            <source>Record and edit audio</source>
+            <translation>Снимање и уређивање звука</translation>
+        </message>
+        <message>
+            <source>Sound Recorder</source>
+            <translation>Снимач звука</translation>
+        </message>
+        <message>
+            <source>Free, records and edits sound</source>
+            <translation>Бесплатно, снима и уређује звук</translation>
+        </message>
+        <message>
+            <source>Edits audio</source>
+            <translation>Уређује звук</translation>
+        </message>
+        <message>
+            <source>A good swap for Sound Recorder</source>
+            <translation>Добра замена за Снимач звука</translation>
+        </message>
+        <message>
+            <source>Records from your microphone and lets you cut, clean up and export the result.</source>
+            <translation>Снима са микрофона и омогућава да исечете, очистите и извезете резултат.</translation>
+        </message>
+        <message>
+            <source>Reads PDFs and fills in forms</source>
+            <translation>Чита PDF датотеке и попуњава обрасце</translation>
+        </message>
+        <message>
+            <source>Adobe Acrobat Reader</source>
+            <translation>Adobe Acrobat Reader</translation>
+        </message>
+        <message>
+            <source>Free, signs and fills in PDFs</source>
+            <translation>Бесплатно, потписује и попуњава PDF</translation>
+        </message>
+        <message>
+            <source>Fills in PDF forms</source>
+            <translation>Попуњава PDF обрасце</translation>
+        </message>
+        <message>
+            <source>A good swap for Acrobat Reader</source>
+            <translation>Добра замена за Acrobat Reader</translation>
+        </message>
+        <message>
+            <source>Reads, annotates and fills in PDF forms, and can add your signature.</source>
+            <translation>Чита PDF датотеке, додаје белешке, попуњава обрасце и може да дода ваш потпис.</translation>
+        </message>
+        <message>
+            <source>Plain text notes and files</source>
+            <translation>Обичне текстуалне белешке и датотеке</translation>
+        </message>
+        <message>
+            <source>Notepad</source>
+            <translation>Бележница</translation>
+        </message>
+        <message>
+            <source>Free, opens any text file</source>
+            <translation>Бесплатно, отвара сваку текстуалну датотеку</translation>
+        </message>
+        <message>
+            <source>Plain text</source>
+            <translation>Обичан текст</translation>
+        </message>
+        <message>
+            <source>A good swap for Notepad</source>
+            <translation>Добра замена за Бележницу</translation>
+        </message>
+        <message>
+            <source>Opens any text file instantly, with tabs and colour for code.</source>
+            <translation>Тренутно отвара сваку текстуалну датотеку, са картицама и бојама за кôд.</translation>
+        </message>
+        <message>
+            <source>Simple drawing</source>
+            <translation>Једноставно цртање</translation>
+        </message>
+        <message>
+            <source>Paint</source>
+            <translation>Бојанка</translation>
+        </message>
+        <message>
+            <source>Free, quick and simple</source>
+            <translation>Бесплатно, брзо и једноставно</translation>
+        </message>
+        <message>
+            <source>Quick sketches</source>
+            <translation>Брзе скице</translation>
+        </message>
+        <message>
+            <source>A good swap for Paint</source>
+            <translation>Добра замена за Бојанку</translation>
+        </message>
+        <message>
+            <source>Quick drawings, crops and annotations without learning anything new.</source>
+            <translation>Брзи цртежи, исецање и белешке, без учења ичег новог.</translation>
+        </message>
+        <message>
+            <source>Zip, 7z and RAR files</source>
+            <translation>Zip, 7z и RAR датотеке</translation>
+        </message>
+        <message>
+            <source>WinRAR and 7-Zip</source>
+            <translation>WinRAR и 7-Zip</translation>
+        </message>
+        <message>
+            <source>Free, opens RAR and 7z</source>
+            <translation>Бесплатно, отвара RAR и 7z</translation>
+        </message>
+        <message>
+            <source>Opens RAR and 7z</source>
+            <translation>Отвара RAR и 7z</translation>
+        </message>
+        <message>
+            <source>A good swap for WinRAR and 7-Zip</source>
+            <translation>Добра замена за WinRAR и 7-Zip</translation>
+        </message>
+        <message>
+            <source>Opens and makes zip, 7z and RAR archives straight from Files.</source>
+            <translation>Отвара и прави zip, 7z и RAR архиве директно из апликације Датотеке.</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen clips</source>
+            <translation>Снимци и исечци екрана</translation>
+        </message>
+        <message>
+            <source>Snipping Tool</source>
+            <translation>Алатка за исецање</translation>
+        </message>
+        <message>
+            <source>Free, grabs any part of the screen</source>
+            <translation>Бесплатно, снима било који део екрана</translation>
+        </message>
+        <message>
+            <source>Press Print Screen</source>
+            <translation>Притисните Print Screen</translation>
+        </message>
+        <message>
+            <source>A good swap for Snipping Tool</source>
+            <translation>Добра замена за Алатку за исецање</translation>
+        </message>
+        <message>
+            <source>Press Print Screen to grab the screen, a window or an area, then mark it up.</source>
+            <translation>Притисните Print Screen да бисте снимили екран, прозор или област, па додајте ознаке.</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>Писање</translation>
+        </message>
+        <message>
+            <source>Opens your Word files.</source>
+            <translation>Отвара ваше Word датотеке.</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Tables</translation>
+        </message>
+        <message>
+            <source>Opens your Excel files.</source>
+            <translation>Отвара ваше Excel датотеке.</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Slides</translation>
+        </message>
+        <message>
+            <source>Opens your PowerPoint files.</source>
+            <translation>Отвара ваше PowerPoint датотеке.</translation>
+        </message>
+        <message>
+            <source>Mail</source>
+            <translation>Пошта</translation>
+        </message>
+        <message>
+            <source>Mail, calendar and people.</source>
+            <translation>Пошта, календар и људи.</translation>
+        </message>
+        <message>
+            <source>PDF</source>
+            <translation>PDF</translation>
+        </message>
+        <message>
+            <source>Read, fill in and sign.</source>
+            <translation>Читајте, попуњавајте и потписујте.</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>Capture</translation>
+        </message>
+        <message>
+            <source>Screenshots and recording.</source>
+            <translation>Снимци екрана и снимање.</translation>
+        </message>
+        <message>
+            <source>Notes</source>
+            <translation>Белешке</translation>
+        </message>
+        <message>
+            <source>Notes that stay on this PC.</source>
+            <translation>Белешке које остају на овом рачунару.</translation>
+        </message>
+        <message>
+            <source>Remote</source>
+            <translation>Удаљени приступ</translation>
+        </message>
+        <message>
+            <source>Remote Desktop and SSH.</source>
+            <translation>Удаљена радна површина и SSH.</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>Музика</translation>
+        </message>
+        <message>
+            <source>Plays your own music files.</source>
+            <translation>Пушта ваше музичке датотеке.</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>Видео снимци</translation>
+        </message>
+        <message>
+            <source>Plays your own videos.</source>
+            <translation>Пушта ваше видео снимке.</translation>
+        </message>
+        <message>
+            <source>Voice</source>
+            <translation>Глас</translation>
+        </message>
+        <message>
+            <source>Record, with a transcript.</source>
+            <translation>Снимање са транскриптом.</translation>
+        </message>
+        <message>
+            <source>Backup</source>
+            <translation>Резервна копија</translation>
+        </message>
+        <message>
+            <source>Encrypted backups to a drive.</source>
+            <translation>Шифроване резервне копије на диску.</translation>
+        </message>
+        <message>
+            <source>Archive</source>
+            <translation>Archive</translation>
+        </message>
+        <message>
+            <source>Open and make zip files.</source>
+            <translation>Отварање и прављење zip датотека.</translation>
+        </message>
+        <message>
+            <source>Calculator</source>
+            <translation>Калкулатор</translation>
+        </message>
+        <message>
+            <source>Standard and scientific.</source>
+            <translation>Стандардни и научни.</translation>
+        </message>
+        <message>
+            <source>Terminal</source>
+            <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>The command line.</source>
+            <translation>Командна линија.</translation>
+        </message>
+        <message>
+            <source>Ganger</source>
+            <translation>Ganger</translation>
+        </message>
+        <message>
+            <source>AI coding agents on this PC. Beta.</source>
+            <translation>AI агенти за програмирање на овом рачунару. Бета.</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Хладњак</translation>
+        </message>
+        <message>
+            <source>The screen, pump and fans of an NZXT Kraken.</source>
+            <translation>Екран, пумпа и вентилатори NZXT Kraken хладњака.</translation>
+        </message>
+    </context>
+    <context>
         <name>DiscoverPage</name>
         <message>
             <source>Discover</source>

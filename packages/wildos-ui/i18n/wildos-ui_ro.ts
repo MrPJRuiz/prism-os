@@ -2,6 +2,49 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ro">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>Pornire securizată</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Introduceți parola discului</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>Parola nu a funcționat. Încercați din nou.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Introduceți PIN-ul pentru a porni</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>PIN-ul nu a funcționat. Încercați din nou.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Introduceți PIN-ul cheii de securitate</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Atingeți cheia de securitate</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Introduceți parola de blocare totală</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>Fișierele sunt criptate până când o introduceți</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock este activat</translation>
+        </message>
+    </context>
+    <context>
         <name>ColourPickerDialog</name>
         <message>
             <source>Use this colour</source>

@@ -597,15 +597,15 @@
         </message>
         <message>
             <source>Installed pointers</source>
-            <translation type="unfinished" />
+            <translation>Installerede markører</translation>
         </message>
         <message>
             <source>Other pointer sets on this PC</source>
-            <translation type="unfinished" />
+            <translation>Andre markørsæt på denne pc</translation>
         </message>
         <message>
             <source>Choose a pointer set</source>
-            <translation type="unfinished" />
+            <translation>Vælg et markørsæt</translation>
         </message>
     </context>
     <context>
@@ -18500,6 +18500,241 @@
         <message>
             <source>Choose a folder of pictures</source>
             <translation>Vælg en mappe med billeder</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>Drivere installeret</translation>
+        </message>
+        <message>
+            <source>Wild OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>Wild OS har installeret drivere til hardware i denne pc. Genstart for at tage dem i brug.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>Genstart for at få lyd</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Wild OS switched it to another one, which works after a restart.</source>
+            <translation>Lydchippen i denne pc startede ikke med sin sædvanlige driver. Wild OS skiftede til en anden, som virker efter en genstart.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>Genstart for at rette grafikken</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Wild OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>Dit grafikkort startede ikke korrekt, så skærmbilledet tegnes af processoren, og videoer og websteder bliver langsomme. Wild OS ændrede en indstilling, som denne pc ikke fungerer godt med. Genstart for at bruge kortet.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>Dit grafikkort virker ikke</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Wild OS kunne ikke starte grafikkortet i denne pc, så skærmbilledet tegnes af processoren. Videoer, spil og nogle websteder bliver langsommere, end de burde være.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>Hent NVIDIAs driver</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>Din NVIDIA-grafik bruger den grundlæggende driver. NVIDIAs driver er hurtigere og virker med flere apps og spil.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>Skift til NVIDIAs egen driver</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>Debians NVIDIA-driver på denne pc virker stadig, men NVIDIAs egen version er nyere og har færre fejl i spil, især med VSync. Skift i Indstillinger, når det passer dig.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>Wi-fi kræver en driver</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>Denne pc's Broadcom-wi-fi kræver Broadcoms driver. Opret forbindelse med et kabel eller via din telefon, og konfigurer det derefter i Indstillinger.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Xbox Wireless Adapter kræver en driver</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>Controllere kan ikke oprette forbindelse til din Xbox Wireless Adapter, før driveren er installeret. Konfigurer den i Indstillinger.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>Dit kamera kræver en driver</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>FaceTime HD-kameraet på denne Mac kræver en driver og Apples software til det. Konfigurer det i Indstillinger.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Konfigurer</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>Papirkurv</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>gamle gendannelsespunkter</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>opdateringsfiler</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>appcaches</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>rester fra fjernede apps</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>ubrugt plads i Windows-tilstand</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>store filer i Overførsler</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>Der blev frigjort plads automatisk</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Wild OS cleared %1: %2.</source>
+            <translation>Disken var næsten fuld, så Wild OS ryddede %1: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>Åbn Indstillinger</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>NVIDIAs driver blev fjernet</translation>
+        </message>
+        <message>
+            <source>Wild OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/wildos/graphics-driver.</source>
+            <translation>Wild OS satte den åbne driver tilbage, så skærmen bliver ved med at virke, og genstartede derefter. Du kan prøve NVIDIAs driver igen eller vælge en anden version i Indstillinger &gt; Grafikdriver. Det, pc'en var i gang med, er gemt i /var/log/wildos/graphics-driver.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>NVIDIAs driver startede ikke</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>Wild OS startede med den åbne driver, så skærmen bliver ved med at virke. Du kan installere NVIDIAs driver igen i Indstillinger &gt; Grafikdriver. Du kan se, hvad der skete, i /var/log/wildos/graphics-driver.log.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>Genstart en gang til for at bruge 32-bit-apps</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Wild OS has updated it now. Restart once more and they will work.</source>
+            <translation>Steam og 32-bit-apps var slået til, men bootmenuen blev aldrig opdateret, så de virkede ikke. Wild OS har opdateret den nu. Genstart en gang til, så virker de.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>32-bit-apps kunne ikke slås til</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Wild OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/wildos/32bit.log.</source>
+            <translation>Steam og 32-bit-apps er slået til, men Wild OS kunne ikke opdatere bootmenuen, så de virker stadig ikke, og det ændrer en genstart ikke på. Du kan se, hvad der gik galt, i /var/log/wildos/32bit.log.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>Spar hukommelse er slået til</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Wild OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>Denne pc har 4 GB hukommelse eller mindre, så Wild OS komprimerer hukommelse, der ikke har været brugt i et stykke tid. Du kan slå det fra i Indstillinger &gt; Strøm.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>Spar hukommelse er slået fra</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>Denne pc har hukommelse nok til, at apps kan åbne så hurtigt som muligt. Du kan altid slå Spar hukommelse til i Indstillinger &gt; Strøm.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Slå til</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>Behold det, som det er</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>Vil du bruge mindre hukommelse?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Wild OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>Spar hukommelse komprimerer hukommelse, der ikke har været brugt i et stykke tid, så Wild OS bruger mindre. Apps kan åbne lidt langsommere, når pc'en har været inaktiv. Du kan altid ændre det i Indstillinger &gt; Strøm.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>NVIDIAs driver</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>Wi-fi-driveren</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Driveren til Xbox Wireless Adapter</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>Kameradriveren</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>Genstart, og tryk på pil ned, så snart der vises en blå skærm (den venter kun 10 sekunder). Vælg Enroll MOK, ikke Continue boot, derefter Continue og så Yes. Skriv koden %1 med små bogstaver, og tryk på Enter (der vises ikke noget, mens du skriver), og vælg derefter Reboot. Du kan se et billede af det i Indstillinger.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>%1 kan ikke starte, når Secure Boot er slået til</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>Denne pc's firmware accepterede ikke anmodningen om at have tillid til driverens nøgle, så der kommer ingen blå skærm, hvor du kan godkende den. I Indstillinger kan du se, hvad du kan gøre.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>Den blå skærm blev ikke vist</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 er slået fra, fordi nøglen stadig ikke er godkendt, og denne pc startede uden at spørge dig.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>Driverens nøgle blev ikke godkendt</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 er slået fra, fordi tiden udløb for den blå skærm, den blev lukket, eller den ikke fik den rigtige kode. Skærmen kommer igen ved næste genstart.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1 mangler ét trin mere</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>Secure Boot er slået til, så denne pc skal have tillid til den nøgle, der signerede driveren.</translation>
         </message>
     </context>
     <context>

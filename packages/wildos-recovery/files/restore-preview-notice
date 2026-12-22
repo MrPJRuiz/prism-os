@@ -9,14 +9,19 @@
 id=$(sed -n 's/^\(.* \)\{0,1\}wildos\.snapshot=\([0-9][0-9]*\)\( .*\)\{0,1\}$/\2/p' /proc/cmdline)
 [ -n "$id" ] || exit 0
 
+# In the person's language (wildos-ui), or in English without it.
+say() {
+    wildos-text "$@" 2>/dev/null || printf '%s\n' "$1"
+}
+
 notice() {
     notify-send --app-name="Wild OS" --icon=document-revert --urgency=critical "$@"
 }
 
 ask() {
-    notice --action=keep="Keep this version" --action=restart="Restart" \
-        "You're trying a restore point" \
-        "This is your PC as it was at an earlier restore point. Nothing has changed yet. Keep this version, or restart to return to your PC as it was."
+    notice --action=keep="$(say "Keep this version")" --action=restart="$(say "Restart")" \
+        "$(say "You're trying a restore point")" \
+        "$(say "This is your PC as it was at an earlier restore point. Nothing has changed yet. Keep this version, or restart to return to your PC as it was.")"
 }
 
 # The desktop's notification service starts a moment after sign-in.
@@ -29,8 +34,8 @@ while :; do
                 systemctl reboot
                 exit 0
             fi
-            notice "Wild OS could not go back" \
-                "Nothing was changed. You can try again, or restart and hold Shift for start-up recovery, which can also go back."
+            notice "$(say "Wild OS could not go back")" \
+                "$(say "Nothing was changed. You can try again, or restart and hold Shift for start-up recovery, which can also go back.")"
             sleep 5
             ;;
         restart)

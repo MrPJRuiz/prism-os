@@ -2,6 +2,49 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="hr">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>Sigurno pokretanje</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Unesite zaporku diska</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>Ta zaporka nije ispravna. Pokušajte ponovno.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Unesite PIN za pokretanje</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>PIN nije ispravan. Pokušajte ponovno.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Unesite PIN svog sigurnosnog ključa</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Dodirnite svoj sigurnosni ključ</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Unesite zaporku za potpuno zaključavanje</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>Vaše su datoteke šifrirane dok je ne unesete</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock je uključen</translation>
+        </message>
+    </context>
+    <context>
         <name>ColourPickerDialog</name>
         <message>
             <source>Use this colour</source>

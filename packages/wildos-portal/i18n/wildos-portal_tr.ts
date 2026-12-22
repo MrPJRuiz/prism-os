@@ -569,4 +569,11 @@
             <translation>Bu bilgisayar</translation>
         </message>
     </context>
+    <context>
+        <name>Thumbnails</name>
+        <message>
+            <source>No preview</source>
+            <translation>Önizleme yok</translation>
+        </message>
+    </context>
 </TS>

@@ -208,7 +208,7 @@ QString iconFor(const AppStream::Component &c, bool flat, const QString &flatDir
 QString displayName(const Record &r)
 {
     if (r.curated && !r.curated->name.isEmpty()) {
-        return r.curated->name;
+        return curatedText(r.curated->name);
     }
     if (!r.flatName.isEmpty()) {
         return r.flatName;
@@ -223,6 +223,9 @@ void indexForSearch(Record &r)
     words += r.packages;
     if (r.curated) {
         words << r.curated->summary << r.curated->tagline << r.curated->insteadOf;
+        for (const QString &text : {r.curated->name, r.curated->summary, r.curated->tagline, r.curated->insteadOf}) {
+            words << curatedText(text);
+        }
         words += r.curated->aliases;
     }
     for (const auto *c : {r.apt ? &*r.apt : nullptr, r.flat ? &*r.flat : nullptr}) {
@@ -1773,6 +1776,11 @@ QStringList Catalog::category(const QString &id, int limit) const
     return limit > 0 ? all.mid(0, limit) : all;
 }
 
+QString curatedText(const QString &english)
+{
+    return english.isEmpty() ? english : QCoreApplication::translate("Curated", english.toUtf8().constData());
+}
+
 QStringList Catalog::swapMatches(const QString &text) const
 {
     const QString q = text.trimmed().toLower();
@@ -1782,7 +1790,7 @@ QStringList Catalog::swapMatches(const QString &text) const
     }
     for (const Curated &c : m_curated) {
         QStringList words = c.aliases;
-        words << c.insteadOf;
+        words << c.insteadOf << curatedText(c.insteadOf);
         const bool hit = std::any_of(words.cbegin(), words.cend(), [&q](const QString &w) {
             const QString lw = w.toLower();
             return !lw.isEmpty() && (lw.contains(q) || q.contains(lw));

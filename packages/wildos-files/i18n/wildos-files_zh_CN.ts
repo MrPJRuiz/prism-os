@@ -595,7 +595,7 @@
         </message>
         <message>
             <source>Audio CD</source>
-            <translation type="unfinished" />
+            <translation>音频 CD</translation>
         </message>
     </context>
     <context>
@@ -2271,7 +2271,7 @@
         </message>
         <message>
             <source>Open it to play or copy the songs</source>
-            <translation type="unfinished" />
+            <translation>打开以播放或复制歌曲</translation>
         </message>
     </context>
     <context>
@@ -3388,6 +3388,41 @@
         <message>
             <source>This folder was empty then.</source>
             <translation>当时此文件夹为空。</translation>
+        </message>
+    </context>
+    <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>安全沙盒</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>无法打开安全沙盒</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>安全沙盒需要桌面的 Wayland 显示，但找不到它。</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>无法设置安全沙盒的系统调用筛选器。</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>无法设置安全沙盒。</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't make the sealed space for it.</source>
+            <translation>Wild OS 无法为它创建隔离空间。</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1 一打开就关闭了</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>它可能需要安全沙盒所阻止的内容，例如互联网。</translation>
         </message>
     </context>
     <context>

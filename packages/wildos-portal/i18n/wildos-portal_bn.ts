@@ -569,4 +569,11 @@
             <translation>এই কম্পিউটার</translation>
         </message>
     </context>
+    <context>
+        <name>Thumbnails</name>
+        <message>
+            <source>No preview</source>
+            <translation>প্রিভিউ নেই</translation>
+        </message>
+    </context>
 </TS>

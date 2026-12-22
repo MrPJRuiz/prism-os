@@ -405,8 +405,15 @@ Item {
         opacity: 1 - handoff.fin(handoff.k.wordOff)
     }
 
+    // In the computer's language when boot-words drew it, as Plymouth had it.
     Placed {
-        source: handoff.active ? handoff.dir + "status-" + handoff.g + ".png" : ""
+        id: statusWords
+        property bool english: false
+        source: handoff.active ? handoff.assets + (english ? "" : "words/") + handoff.folder + "status-" + handoff.g + ".png" : ""
+        onStatusChanged: {
+            if (status === Image.Error && !english)
+                english = true;
+        }
         ax: -100
         ay: handoff.afterUnlock ? 95 : 100
         opacity: 0.75 * handoff.statusWait * (1 - handoff.fin(handoff.k.statusOff))

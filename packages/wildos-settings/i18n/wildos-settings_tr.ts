@@ -597,15 +597,15 @@
         </message>
         <message>
             <source>Installed pointers</source>
-            <translation type="unfinished" />
+            <translation>Yüklü işaretçiler</translation>
         </message>
         <message>
             <source>Other pointer sets on this PC</source>
-            <translation type="unfinished" />
+            <translation>Bu bilgisayardaki diğer işaretçi kümeleri</translation>
         </message>
         <message>
             <source>Choose a pointer set</source>
-            <translation type="unfinished" />
+            <translation>İşaretçi kümesi seçin</translation>
         </message>
     </context>
     <context>
@@ -18485,6 +18485,241 @@
         <message>
             <source>Choose a folder of pictures</source>
             <translation>Bir resim klasörü seçin</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>Sürücüler yüklendi</translation>
+        </message>
+        <message>
+            <source>Wild OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>Wild OS bu bilgisayardaki donanımlar için sürücüler yükledi. Kullanmaya başlamak için yeniden başlatın.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>Sesin gelmesi için yeniden başlatın</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Wild OS switched it to another one, which works after a restart.</source>
+            <translation>Bu bilgisayarın ses yongası her zamanki sürücüsüyle başlamadı. Wild OS başka bir sürücüye geçti, yeniden başlattıktan sonra çalışacak.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>Grafikleri düzeltmek için yeniden başlatın</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Wild OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>Grafik kartınız düzgün başlamadı, bu yüzden ekranı işlemci çiziyor ve videolar ile web siteleri yavaş çalışacak. Wild OS, bu bilgisayarla uyuşmayan bir ayarı değiştirdi. Kartı kullanmak için yeniden başlatın.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>Grafik kartınız çalışmıyor</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Wild OS bu bilgisayarın grafik kartını başlatamadı, bu yüzden ekranı işlemci çiziyor. Videolar, oyunlar ve bazı web siteleri olması gerekenden yavaş çalışacak.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>NVIDIA'nın sürücüsünü al</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>NVIDIA grafik kartınız temel sürücüyü kullanıyor. NVIDIA'nın sürücüsü daha hızlıdır ve daha fazla uygulama ve oyunla çalışır.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>NVIDIA'nın kendi sürücüsüne geç</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>Debian'ın NVIDIA sürücüsü bu bilgisayarda çalışmaya devam ediyor ancak NVIDIA'nın kendi sürümü daha yeni ve özellikle VSync ile oyunlarda daha az hatalı. Size uygun olduğunda Ayarlar'dan geçiş yapın.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>Wi-Fi için sürücü gerekiyor</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>Bu bilgisayarın Broadcom Wi-Fi donanımı için Broadcom'un sürücüsü gerekiyor. Kabloyla veya telefonunuzun internetini paylaşarak bağlanın, ardından Ayarlar'da kurun.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Xbox Wireless Adapter için sürücü gerekiyor</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>Sürücüsü yüklenene kadar oyun kumandaları Xbox Wireless Adapter'a bağlanamaz. Ayarlar'da kurun.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>Kameranız için sürücü gerekiyor</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>Bu Mac'in FaceTime HD kamerası için bir sürücü ve Apple'ın kamera yazılımı gerekiyor. Ayarlar'da kurun.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Kurulum</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>Geri Dönüşüm Kutusu</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>eski geri yükleme noktaları</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>güncelleştirme dosyaları</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>uygulama önbellekleri</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>kaldırılan uygulamalardan kalanlar</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>Windows modu içindeki kullanılmayan alan</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>İndirilenler'deki büyük dosyalar</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>Yer otomatik olarak boşaltıldı</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Wild OS cleared %1: %2.</source>
+            <translation>Disk neredeyse doluydu, bu yüzden Wild OS %1 temizledi: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>Ayarlar'ı aç</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>NVIDIA'nın sürücüsü kaldırıldı</translation>
+        </message>
+        <message>
+            <source>Wild OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/wildos/graphics-driver.</source>
+            <translation>Wild OS, ekran çalışmaya devam etsin diye açık sürücüyü geri koydu ve bilgisayarı yeniden başlattı. Ayarlar &gt; Grafik sürücüsü bölümünden NVIDIA'nın sürücüsünü yeniden deneyebilir veya başka bir sürüm seçebilirsiniz. Bilgisayarın o sırada ne yaptığı şuraya kaydedildi: /var/log/wildos/graphics-driver.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>NVIDIA'nın sürücüsü başlamadı</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>Wild OS, ekran çalışmaya devam etsin diye açık sürücüyle başladı. NVIDIA'nın sürücüsünü Ayarlar &gt; Grafik sürücüsü bölümünden yeniden yükleyebilirsiniz. Ne olduğu şurada: /var/log/wildos/graphics-driver.log.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>32 bit uygulamalar için bir kez daha yeniden başlatın</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Wild OS has updated it now. Restart once more and they will work.</source>
+            <translation>Steam ve 32 bit uygulamalar açılmıştı ancak başlangıç menüsü hiç güncelleştirilmediği için kapalı kaldılar. Wild OS menüyü şimdi güncelleştirdi. Bir kez daha yeniden başlattığınızda çalışacaklar.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>32 bit uygulamalar açılamadı</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Wild OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/wildos/32bit.log.</source>
+            <translation>Steam ve 32 bit uygulamalar açıldı ancak Wild OS başlangıç menüsünü güncelleştiremedi, bu yüzden hâlâ kapalılar ve yeniden başlatmak bunu değiştirmez. Sorunun ne olduğu şurada: /var/log/wildos/32bit.log.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>Bellek tasarrufu açık</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Wild OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>Bu bilgisayarda 4 GB veya daha az bellek var, bu yüzden Wild OS bir süredir kullanılmayan belleği sıkıştırıyor. Bunu Ayarlar &gt; Güç bölümünden kapatabilirsiniz.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>Bellek tasarrufu kapalı</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>Bu bilgisayarda uygulamaların olabildiğince hızlı açılması için yeterli bellek var. Bellek tasarrufu özelliğini istediğiniz zaman Ayarlar &gt; Güç bölümünden açabilirsiniz.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Aç</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>Olduğu gibi bırak</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>Daha az bellek kullanılsın mı?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Wild OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>Bellek tasarrufu, bir süredir kullanılmayan belleği sıkıştırır, böylece Wild OS daha az bellek kullanır. Bilgisayar boşta kaldıktan sonra uygulamalar biraz daha yavaş açılabilir. Bunu istediğiniz zaman Ayarlar &gt; Güç bölümünden değiştirebilirsiniz.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>NVIDIA'nın sürücüsü</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>Wi-Fi sürücüsü</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Xbox Wireless Adapter sürücüsü</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>Kamera sürücüsü</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>Yeniden başlatın ve mavi ekran görünür görünmez aşağı ok tuşuna basın (ekran yalnızca 10 saniye bekler). Continue boot değil, Enroll MOK seçeneğini, ardından Continue ve Yes seçeneklerini belirleyin. %1 kodunu küçük harflerle yazıp Enter tuşuna basın (yazarken hiçbir şey görünmez), sonra Reboot seçeneğini belirleyin. Ekranın resmi Ayarlar'da var.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>%1 Güvenli Önyükleme açıkken başlayamıyor</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>Bu bilgisayarın üretici yazılımı, sürücünün anahtarına güvenme isteğini kabul etmedi, bu yüzden anahtarı onaylayacağınız mavi ekran görünmeyecek. Neler yapabileceğiniz Ayarlar'da.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>Mavi ekran görünmedi</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 kapalı, çünkü anahtarı hâlâ onaylanmadı ve bu bilgisayar size sormadan başladı.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>Sürücünün anahtarı onaylanmadı</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 kapalı, çünkü mavi ekranın süresi doldu, ekran kapatıldı veya doğru kod girilmedi. Mavi ekran bir sonraki yeniden başlatmada tekrar gelir.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1 için bir adım daha gerekiyor</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>Güvenli Önyükleme açık, bu yüzden bu bilgisayarın sürücüyü imzalayan anahtara güvenmesi gerekir.</translation>
         </message>
     </context>
     <context>

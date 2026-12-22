@@ -759,6 +759,153 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>The Windows app</source>
+            <translation>Windows アプリ</translation>
+        </message>
+        <message>
+            <source>Windows mode is still being set up. Windows apps open once it's finished.</source>
+            <translation>Windows モードはまだセットアップ中です。完了すると Windows アプリを開けるようになります。</translation>
+        </message>
+        <message>
+            <source>Windows mode is busy. Try again in a moment.</source>
+            <translation>Windows モードはビジー状態です。しばらくしてからもう一度お試しください。</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't set up on this PC. Set it up again from Settings.</source>
+            <translation>この PC では Windows モードがセットアップされていません。設定からもう一度セットアップしてください。</translation>
+        </message>
+        <message>
+            <source>Windows mode on this PC is set up for another account.</source>
+            <translation>この PC の Windows モードは別のアカウント用にセットアップされています。</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC is short of free memory. Close some apps, then try again.</source>
+            <translation>この PC の空きメモリが不足しているため、Windows を起動できませんでした。いくつかのアプリを閉じてから、もう一度お試しください。</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC's disk is full. Free up some space, then try again.</source>
+            <translation>この PC のディスクがいっぱいのため、Windows を起動できませんでした。空き容量を増やしてから、もう一度お試しください。</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because virtualisation isn't available. Check it's switched on in the PC's firmware settings.</source>
+            <translation>仮想化を利用できないため、Windows を起動できませんでした。PC のファームウェア設定でオンになっていることを確認してください。</translation>
+        </message>
+        <message>
+            <source>The part of Wild OS that runs Windows isn't answering. Restart the PC, then try again.</source>
+            <translation>Windows を実行する Wild OS の機能が応答していません。PC を再起動してから、もう一度お試しください。</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because Wild OS is using its drive. Close anything open from it, then try again.</source>
+            <translation>Wild OS が Windows のドライブを使用しているため、Windows を起動できませんでした。そのドライブから開いているものをすべて閉じてから、もう一度お試しください。</translation>
+        </message>
+        <message>
+            <source>Windows started but stopped responding. Try again, or restart the PC.</source>
+            <translation>Windows は起動しましたが、応答しなくなりました。もう一度試すか、PC を再起動してください。</translation>
+        </message>
+        <message>
+            <source>Windows started but isn't letting Wild OS connect yet. Try again in a minute.</source>
+            <translation>Windows は起動しましたが、まだ Wild OS が接続できません。1 分ほどしてからもう一度お試しください。</translation>
+        </message>
+        <message>
+            <source>Windows took too long to start. Try again, or restart the PC.</source>
+            <translation>Windows の起動に時間がかかりすぎました。もう一度試すか、PC を再起動してください。</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start. Try again, or restart the PC.</source>
+            <translation>Windows を起動できませんでした。もう一度試すか、PC を再起動してください。</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't answering. Restart the PC, then try again.</source>
+            <translation>Windows モードが応答していません。PC を再起動して、もう一度お試しください。</translation>
+        </message>
+        <message>
+            <source>Windows mode couldn't sign in to Windows. Restart the PC, then try again.</source>
+            <translation>Windows モードが Windows にサインインできませんでした。PC を再起動してから、もう一度お試しください。</translation>
+        </message>
+        <message>
+            <source>Windows didn't accept Windows mode's sign-in. Try again, and Windows mode signs in afresh.</source>
+            <translation>Windows が Windows モードのサインインを受け付けませんでした。もう一度試すと、Windows モードが改めてサインインします。</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't connect to Windows. Try again, or restart the PC.</source>
+            <translation>Wild OS は Windows に接続できませんでした。もう一度試すか、PC を再起動してください。</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't open the window for %1. Try again, or restart the PC.</source>
+            <translation>Wild OS は %1 のウィンドウを開けませんでした。もう一度試すか、PC を再起動してください。</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start %1. Try again.</source>
+            <translation>Windows は %1 を起動できませんでした。もう一度お試しください。</translation>
+        </message>
+        <message>
+            <source>Windows signed in but wasn't ready to open %1 in time. Try again.</source>
+            <translation>Windows はサインインしましたが、%1 を開く準備が時間内に整いませんでした。もう一度お試しください。</translation>
+        </message>
+        <message>
+            <source>The connection to Windows ended while %1 was opening. Try again.</source>
+            <translation>%1 を開いている間に Windows への接続が切れました。もう一度お試しください。</translation>
+        </message>
+        <message>
+            <source>%1 started, but Windows kept its window hidden.</source>
+            <translation>%1 は起動しましたが、Windows がウィンドウを非表示のままにしました。</translation>
+        </message>
+        <message>
+            <source>%1 didn't show a window.</source>
+            <translation>%1 のウィンドウが表示されませんでした。</translation>
+        </message>
+        <message>
+            <source>%1 closed before it opened. It may have run into a problem.</source>
+            <translation>%1 は開く前に終了しました。問題が発生した可能性があります。</translation>
+        </message>
+        <message>
+            <source>Opening %1 was cancelled.</source>
+            <translation>%1 を開く操作は取り消されました。</translation>
+        </message>
+        <message>
+            <source>%1 is already running in Windows, in the background, and didn't open a window this time.</source>
+            <translation>%1 は既に Windows のバックグラウンドで実行中で、今回はウィンドウを開きませんでした。</translation>
+        </message>
+        <message>
+            <source>%1 didn't open, and Windows mode never heard why.</source>
+            <translation>%1 が開きませんでした。Windows モードは理由を取得できませんでした。</translation>
+        </message>
+        <message>
+            <source>%1 didn't open. Try again, or restart the PC.</source>
+            <translation>%1 が開きませんでした。もう一度試すか、PC を再起動してください。</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows モード</translation>
+        </message>
+        <message>
+            <source>%1 didn't open</source>
+            <translation>%1 は開きませんでした</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>詳細</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Copy %1 into Documents and open the copy?</source>
+            <translation>Windows アプリで開けるのは、共有フォルダー内のファイルだけです。%1 をドキュメントにコピーして、そのコピーを開きますか?</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Move it to Documents, then try again.</source>
+            <translation>Windows アプリで開けるのは、共有フォルダー内のファイルだけです。ドキュメントに移動してから、もう一度お試しください。</translation>
+        </message>
+        <message>
+            <source>The file couldn't be copied to Documents. Check there's space on this PC.</source>
+            <translation>ファイルをドキュメントにコピーできませんでした。この PC に空き容量があることを確認してください。</translation>
+        </message>
+        <message>
+            <source>Restart this PC to finish.</source>
+            <translation>完了するにはこの PC を再起動してください。</translation>
+        </message>
+    </context>
+    <context>
         <name>SetupApp</name>
         <message>
             <source>Up to %1 GB</source>

@@ -3,6 +3,7 @@
 #include "forward.h"
 #include "findme.h"
 #include "hotspot.h"
+#include "language.h"
 #include "media.h"
 #include "mirror.h"
 #include "notifications.h"
@@ -20,6 +21,7 @@ int main(int argc, char *argv[])
     QCoreApplication app(argc, argv);
     app.setApplicationName(QStringLiteral("wildos-link"));
     app.setOrganizationDomain(QStringLiteral("wildos.io"));
+    loadTranslations();
 
     QCommandLineParser parser;
     parser.setApplicationDescription(QStringLiteral("Wild OS linked devices"));

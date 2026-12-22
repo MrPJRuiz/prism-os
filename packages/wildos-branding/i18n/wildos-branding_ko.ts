@@ -2451,6 +2451,10 @@
             <source>This week's camera and microphone use in History</source>
             <translation>기록에서 이번 주 카메라 및 마이크 사용 보기</translation>
         </message>
+        <message>
+            <source>In use now</source>
+            <translation>지금 사용 중</translation>
+        </message>
     </context>
     <context>
         <name>PasswordPill</name>
@@ -2543,6 +2547,77 @@
         <message>
             <source>Now</source>
             <translation>지금</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Turn back on</source>
+            <translation>다시 켜기</translation>
+        </message>
+        <message>
+            <source>The network is off</source>
+            <translation>네트워크가 꺼져 있습니다</translation>
+        </message>
+        <message>
+            <source>The panic key cut it. Turn it back on when you are ready.</source>
+            <translation>비상 키로 연결이 끊겼습니다. 준비가 되면 다시 켜세요.</translation>
+        </message>
+        <message>
+            <source>A USB device</source>
+            <translation>USB 장치</translation>
+        </message>
+        <message>
+            <source>%1 says it's a keyboard. Allow it only if you plugged in a keyboard.</source>
+            <translation>%1이(가) 키보드로 인식됩니다. 키보드를 연결한 경우에만 허용하세요.</translation>
+        </message>
+        <message>
+            <source>%1 says it's a network adapter. Allow it only if you recognise it.</source>
+            <translation>%1이(가) 네트워크 어댑터로 인식됩니다. 아는 장치인 경우에만 허용하세요.</translation>
+        </message>
+        <message>
+            <source>%1 was plugged in. Allow it only if you recognise it.</source>
+            <translation>%1이(가) 연결되었습니다. 아는 장치인 경우에만 허용하세요.</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>검토</translation>
+        </message>
+        <message>
+            <source>Allow once</source>
+            <translation>한 번 허용</translation>
+        </message>
+        <message>
+            <source>Keep blocked</source>
+            <translation>계속 차단</translation>
+        </message>
+        <message>
+            <source>Wild OS blocked a USB device</source>
+            <translation>Wild OS에서 USB 장치를 차단했습니다</translation>
+        </message>
+        <message>
+            <source>You can also allow it from the shield on the taskbar.</source>
+            <translation>작업 표시줄의 방패 아이콘에서도 허용할 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>A security update has been ready for over a day. Installing it keeps your computer protected.</source>
+            <translation>보안 업데이트가 준비된 지 하루가 넘었습니다. 설치하면 컴퓨터가 계속 보호됩니다.</translation>
+        </message>
+        <message>
+            <source>%1 security updates have been ready for over a day. Installing them keeps your computer protected.</source>
+            <translation>보안 업데이트 %1개가 준비된 지 하루가 넘었습니다. 설치하면 컴퓨터가 계속 보호됩니다.</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>나중에</translation>
+        </message>
+        <message>
+            <source>Install now</source>
+            <translation>지금 설치</translation>
+        </message>
+        <message>
+            <source>Security updates are waiting</source>
+            <translation>보안 업데이트가 대기 중입니다</translation>
         </message>
     </context>
     <context>

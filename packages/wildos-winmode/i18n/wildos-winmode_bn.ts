@@ -759,6 +759,153 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>The Windows app</source>
+            <translation>Windows অ্যাপটি</translation>
+        </message>
+        <message>
+            <source>Windows mode is still being set up. Windows apps open once it's finished.</source>
+            <translation>Windows মোড এখনও সেট আপ করা হচ্ছে। শেষ হলে Windows অ্যাপ খোলা যাবে।</translation>
+        </message>
+        <message>
+            <source>Windows mode is busy. Try again in a moment.</source>
+            <translation>Windows মোড ব্যস্ত আছে। একটু পরে আবার চেষ্টা করুন।</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't set up on this PC. Set it up again from Settings.</source>
+            <translation>এই পিসিতে Windows মোড সেট আপ করা নেই। সেটিংস থেকে আবার সেট আপ করুন।</translation>
+        </message>
+        <message>
+            <source>Windows mode on this PC is set up for another account.</source>
+            <translation>এই পিসিতে Windows মোড অন্য একটি অ্যাকাউন্টের জন্য সেট আপ করা আছে।</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC is short of free memory. Close some apps, then try again.</source>
+            <translation>Windows চালু হতে পারেনি, কারণ এই পিসিতে যথেষ্ট খালি মেমরি নেই। কিছু অ্যাপ বন্ধ করে আবার চেষ্টা করুন।</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC's disk is full. Free up some space, then try again.</source>
+            <translation>Windows চালু হতে পারেনি, কারণ এই পিসির ডিস্ক ভরে গেছে। কিছু জায়গা খালি করে আবার চেষ্টা করুন।</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because virtualisation isn't available. Check it's switched on in the PC's firmware settings.</source>
+            <translation>Windows চালু হতে পারেনি, কারণ ভার্চুয়ালাইজেশন উপলব্ধ নেই। পিসির ফার্মওয়্যার সেটিংসে এটি চালু আছে কিনা দেখুন।</translation>
+        </message>
+        <message>
+            <source>The part of Wild OS that runs Windows isn't answering. Restart the PC, then try again.</source>
+            <translation>Wild OS এর যে অংশ Windows চালায় সেটি সাড়া দিচ্ছে না। পিসি রিস্টার্ট করে আবার চেষ্টা করুন।</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because Wild OS is using its drive. Close anything open from it, then try again.</source>
+            <translation>Windows চালু হতে পারেনি, কারণ Wild OS এখন Windows এর ড্রাইভটি ব্যবহার করছে। ওই ড্রাইভ থেকে খোলা সবকিছু বন্ধ করে আবার চেষ্টা করুন।</translation>
+        </message>
+        <message>
+            <source>Windows started but stopped responding. Try again, or restart the PC.</source>
+            <translation>Windows চালু হয়েছিল, কিন্তু সাড়া দেওয়া বন্ধ করেছে। আবার চেষ্টা করুন, অথবা পিসি রিস্টার্ট করুন।</translation>
+        </message>
+        <message>
+            <source>Windows started but isn't letting Wild OS connect yet. Try again in a minute.</source>
+            <translation>Windows চালু হয়েছে, কিন্তু এখনও Wild OS কে সংযোগ করতে দিচ্ছে না। এক মিনিট পরে আবার চেষ্টা করুন।</translation>
+        </message>
+        <message>
+            <source>Windows took too long to start. Try again, or restart the PC.</source>
+            <translation>Windows চালু হতে খুব বেশি সময় নিয়েছে। আবার চেষ্টা করুন, অথবা পিসি রিস্টার্ট করুন।</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start. Try again, or restart the PC.</source>
+            <translation>Windows চালু হতে পারেনি। আবার চেষ্টা করুন, অথবা পিসি রিস্টার্ট করুন।</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't answering. Restart the PC, then try again.</source>
+            <translation>Windows মোড সাড়া দিচ্ছে না। পিসি রিস্টার্ট করে আবার চেষ্টা করুন।</translation>
+        </message>
+        <message>
+            <source>Windows mode couldn't sign in to Windows. Restart the PC, then try again.</source>
+            <translation>Windows মোড Windows এ সাইন ইন করতে পারেনি। পিসি রিস্টার্ট করে আবার চেষ্টা করুন।</translation>
+        </message>
+        <message>
+            <source>Windows didn't accept Windows mode's sign-in. Try again, and Windows mode signs in afresh.</source>
+            <translation>Windows, Windows মোডের সাইন ইন গ্রহণ করেনি। আবার চেষ্টা করলে Windows মোড নতুন করে সাইন ইন করবে।</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't connect to Windows. Try again, or restart the PC.</source>
+            <translation>Wild OS Windows এর সঙ্গে সংযোগ করতে পারেনি। আবার চেষ্টা করুন, অথবা পিসি রিস্টার্ট করুন।</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't open the window for %1. Try again, or restart the PC.</source>
+            <translation>Wild OS %1 এর উইন্ডো খুলতে পারেনি। আবার চেষ্টা করুন, অথবা পিসি রিস্টার্ট করুন।</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start %1. Try again.</source>
+            <translation>Windows %1 চালু করতে পারেনি। আবার চেষ্টা করুন।</translation>
+        </message>
+        <message>
+            <source>Windows signed in but wasn't ready to open %1 in time. Try again.</source>
+            <translation>Windows সাইন ইন করেছে, কিন্তু সময়মতো %1 খোলার জন্য প্রস্তুত হয়নি। আবার চেষ্টা করুন।</translation>
+        </message>
+        <message>
+            <source>The connection to Windows ended while %1 was opening. Try again.</source>
+            <translation>%1 খোলার সময় Windows এর সঙ্গে সংযোগ বিচ্ছিন্ন হয়ে গেছে। আবার চেষ্টা করুন।</translation>
+        </message>
+        <message>
+            <source>%1 started, but Windows kept its window hidden.</source>
+            <translation>%1 চালু হয়েছে, কিন্তু Windows সেটির উইন্ডো লুকিয়ে রেখেছে।</translation>
+        </message>
+        <message>
+            <source>%1 didn't show a window.</source>
+            <translation>%1 কোনও উইন্ডো দেখায়নি।</translation>
+        </message>
+        <message>
+            <source>%1 closed before it opened. It may have run into a problem.</source>
+            <translation>%1 খোলার আগেই বন্ধ হয়ে গেছে। হয়তো কোনও সমস্যা হয়েছে।</translation>
+        </message>
+        <message>
+            <source>Opening %1 was cancelled.</source>
+            <translation>%1 খোলা বাতিল করা হয়েছে।</translation>
+        </message>
+        <message>
+            <source>%1 is already running in Windows, in the background, and didn't open a window this time.</source>
+            <translation>%1 আগে থেকেই Windows এর ব্যাকগ্রাউন্ডে চলছে এবং এবার কোনও উইন্ডো খোলেনি।</translation>
+        </message>
+        <message>
+            <source>%1 didn't open, and Windows mode never heard why.</source>
+            <translation>%1 খোলেনি, আর কেন খোলেনি তা Windows মোড জানতে পারেনি।</translation>
+        </message>
+        <message>
+            <source>%1 didn't open. Try again, or restart the PC.</source>
+            <translation>%1 খোলেনি। আবার চেষ্টা করুন, অথবা পিসি রিস্টার্ট করুন।</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows মোড</translation>
+        </message>
+        <message>
+            <source>%1 didn't open</source>
+            <translation>%1 খোলেনি</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>বিবরণ</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Copy %1 into Documents and open the copy?</source>
+            <translation>Windows অ্যাপ শুধু আপনার শেয়ার করা ফোল্ডারের ফাইল খুলতে পারে। %1 ডকুমেন্টে কপি করে কপিটি খুলবেন?</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Move it to Documents, then try again.</source>
+            <translation>Windows অ্যাপ শুধু আপনার শেয়ার করা ফোল্ডারের ফাইল খুলতে পারে। ফাইলটি ডকুমেন্টে সরিয়ে আবার চেষ্টা করুন।</translation>
+        </message>
+        <message>
+            <source>The file couldn't be copied to Documents. Check there's space on this PC.</source>
+            <translation>ফাইলটি ডকুমেন্টে কপি করা যায়নি। এই পিসিতে জায়গা আছে কিনা দেখুন।</translation>
+        </message>
+        <message>
+            <source>Restart this PC to finish.</source>
+            <translation>শেষ করতে এই পিসি রিস্টার্ট করুন।</translation>
+        </message>
+    </context>
+    <context>
         <name>SetupApp</name>
         <message>
             <source>Up to %1 GB</source>

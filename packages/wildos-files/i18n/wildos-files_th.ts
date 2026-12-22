@@ -595,7 +595,7 @@
         </message>
         <message>
             <source>Audio CD</source>
-            <translation type="unfinished" />
+            <translation>ซีดีเพลง</translation>
         </message>
     </context>
     <context>
@@ -2271,7 +2271,7 @@
         </message>
         <message>
             <source>Open it to play or copy the songs</source>
-            <translation type="unfinished" />
+            <translation>เปิดเพื่อเล่นหรือคัดลอกเพลง</translation>
         </message>
     </context>
     <context>
@@ -3388,6 +3388,41 @@
         <message>
             <source>This folder was empty then.</source>
             <translation>ตอนนั้นโฟลเดอร์นี้ว่างเปล่า</translation>
+        </message>
+    </context>
+    <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>กล่องปลอดภัย</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>เปิดกล่องปลอดภัยไม่ได้</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>กล่องปลอดภัยต้องใช้จอแสดงผล Wayland ของเดสก์ท็อป แต่ไม่พบ</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>ตั้งค่าตัวกรองการเรียกระบบของกล่องปลอดภัยไม่ได้</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>ตั้งค่ากล่องปลอดภัยไม่ได้</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't make the sealed space for it.</source>
+            <translation>Wild OS สร้างพื้นที่ปิดสำหรับรายการนี้ไม่ได้</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1 ปิดลงทันที</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>อาจต้องใช้สิ่งที่กล่องปลอดภัยกันไว้ เช่น อินเทอร์เน็ต</translation>
         </message>
     </context>
     <context>

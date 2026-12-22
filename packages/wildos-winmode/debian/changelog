@@ -1,3 +1,10 @@
+wildos-winmode (0.3.75) trixie; urgency=medium
+
+  * Windows mode's notifications and messages, and its name in Start, are in
+    your language.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 11:00:56 +0000
+
 wildos-winmode (0.3.73) trixie; urgency=medium
 
   * Windows mode setup no longer goes round and round at 25% (#426). When

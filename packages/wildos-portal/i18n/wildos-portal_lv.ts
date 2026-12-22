@@ -569,4 +569,11 @@
             <translation>Šis dators</translation>
         </message>
     </context>
+    <context>
+        <name>Thumbnails</name>
+        <message>
+            <source>No preview</source>
+            <translation>Nav priekšskatījuma</translation>
+        </message>
+    </context>
 </TS>

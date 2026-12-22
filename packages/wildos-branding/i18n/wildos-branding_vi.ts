@@ -2451,6 +2451,10 @@
             <source>This week's camera and microphone use in History</source>
             <translation>Việc sử dụng camera và micrô trong tuần này trong Lịch sử</translation>
         </message>
+        <message>
+            <source>In use now</source>
+            <translation>Đang được sử dụng</translation>
+        </message>
     </context>
     <context>
         <name>PasswordPill</name>
@@ -2543,6 +2547,77 @@
         <message>
             <source>Now</source>
             <translation>Bây giờ</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Turn back on</source>
+            <translation>Bật lại</translation>
+        </message>
+        <message>
+            <source>The network is off</source>
+            <translation>Mạng đang tắt</translation>
+        </message>
+        <message>
+            <source>The panic key cut it. Turn it back on when you are ready.</source>
+            <translation>Phím khẩn cấp đã ngắt mạng. Hãy bật lại khi bạn sẵn sàng.</translation>
+        </message>
+        <message>
+            <source>A USB device</source>
+            <translation>Một thiết bị USB</translation>
+        </message>
+        <message>
+            <source>%1 says it's a keyboard. Allow it only if you plugged in a keyboard.</source>
+            <translation>%1 tự nhận là bàn phím. Chỉ cho phép nếu bạn vừa cắm bàn phím.</translation>
+        </message>
+        <message>
+            <source>%1 says it's a network adapter. Allow it only if you recognise it.</source>
+            <translation>%1 tự nhận là bộ điều hợp mạng. Chỉ cho phép nếu bạn nhận ra thiết bị này.</translation>
+        </message>
+        <message>
+            <source>%1 was plugged in. Allow it only if you recognise it.</source>
+            <translation>%1 đã được cắm vào. Chỉ cho phép nếu bạn nhận ra thiết bị này.</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Xem lại</translation>
+        </message>
+        <message>
+            <source>Allow once</source>
+            <translation>Cho phép một lần</translation>
+        </message>
+        <message>
+            <source>Keep blocked</source>
+            <translation>Tiếp tục chặn</translation>
+        </message>
+        <message>
+            <source>Wild OS blocked a USB device</source>
+            <translation>Wild OS đã chặn một thiết bị USB</translation>
+        </message>
+        <message>
+            <source>You can also allow it from the shield on the taskbar.</source>
+            <translation>Bạn cũng có thể cho phép từ biểu tượng khiên trên thanh tác vụ.</translation>
+        </message>
+        <message>
+            <source>A security update has been ready for over a day. Installing it keeps your computer protected.</source>
+            <translation>Một bản cập nhật bảo mật đã sẵn sàng hơn một ngày. Hãy cài đặt để máy tính của bạn luôn được bảo vệ.</translation>
+        </message>
+        <message>
+            <source>%1 security updates have been ready for over a day. Installing them keeps your computer protected.</source>
+            <translation>%1 bản cập nhật bảo mật đã sẵn sàng hơn một ngày. Hãy cài đặt để máy tính của bạn luôn được bảo vệ.</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>Để sau</translation>
+        </message>
+        <message>
+            <source>Install now</source>
+            <translation>Cài đặt ngay</translation>
+        </message>
+        <message>
+            <source>Security updates are waiting</source>
+            <translation>Có bản cập nhật bảo mật đang chờ</translation>
         </message>
     </context>
     <context>

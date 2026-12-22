@@ -678,6 +678,569 @@
         </message>
     </context>
     <context>
+        <name>Curated</name>
+        <message>
+            <source>Painting and photo editing</source>
+            <translation>Pagpipinta at pag-edit ng larawan</translation>
+        </message>
+        <message>
+            <source>Photoshop</source>
+            <translation>Photoshop</translation>
+        </message>
+        <message>
+            <source>Free, opens PSD files</source>
+            <translation>Libre, nagbubukas ng mga PSD file</translation>
+        </message>
+        <message>
+            <source>Opens PSD files</source>
+            <translation>Nagbubukas ng PSD</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop</source>
+            <translation>Magandang pamalit sa Photoshop</translation>
+        </message>
+        <message>
+            <source>Opens your PSD files and keeps their layers.</source>
+            <translation>Binubuksan ang mga PSD file mo at pinapanatili ang mga layer ng mga ito.</translation>
+        </message>
+        <message>
+            <source>Plays almost any video or audio</source>
+            <translation>Nagpe-play ng halos anumang video o audio</translation>
+        </message>
+        <message>
+            <source>Windows Media Player</source>
+            <translation>Windows Media Player</translation>
+        </message>
+        <message>
+            <source>Free, no codecs to hunt for</source>
+            <translation>Libre, walang hahanaping codec</translation>
+        </message>
+        <message>
+            <source>Plays almost anything</source>
+            <translation>Nagpe-play ng halos lahat</translation>
+        </message>
+        <message>
+            <source>A good swap for Windows Media Player</source>
+            <translation>Magandang pamalit sa Windows Media Player</translation>
+        </message>
+        <message>
+            <source>Plays the files Media Player could, and plenty it couldn't, with nothing extra to install.</source>
+            <translation>Pine-play ang mga file na kaya ng Media Player, at marami pang hindi nito kaya, nang walang dagdag na ii-install.</translation>
+        </message>
+        <message>
+            <source>A fast web browser that blocks ads and trackers</source>
+            <translation>Mabilis na web browser na nagba-block ng mga ad at tracker</translation>
+        </message>
+        <message>
+            <source>A private web browser</source>
+            <translation>Pribadong web browser</translation>
+        </message>
+        <message>
+            <source>Microsoft Edge</source>
+            <translation>Microsoft Edge</translation>
+        </message>
+        <message>
+            <source>Free, blocks ads and trackers</source>
+            <translation>Libre, nagba-block ng mga ad at tracker</translation>
+        </message>
+        <message>
+            <source>Blocks ads</source>
+            <translation>Nagba-block ng ad</translation>
+        </message>
+        <message>
+            <source>A good swap for Edge and Chrome</source>
+            <translation>Magandang pamalit sa Edge at Chrome</translation>
+        </message>
+        <message>
+            <source>Built on the same engine as Chrome, so your sites and extensions work, without the tracking.</source>
+            <translation>Kapareho ng engine ng Chrome, kaya gumagana ang mga site at extension mo, nang walang pag-track.</translation>
+        </message>
+        <message>
+            <source>Brave is a fast web browser built on the same engine as Chrome, so websites and Chrome extensions work as you expect. It blocks ads and trackers out of the box and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Ang Brave ay mabilis na web browser na kapareho ng engine ng Chrome, kaya gumagana ang mga website at extension ng Chrome gaya ng inaasahan mo. Nagba-block ito ng mga ad at tracker sa simula pa lang at kaya nitong i-import ang mga bookmark at password mo mula sa Edge o Chrome.</translation>
+        </message>
+        <message>
+            <source>A private browser that makes you look like every other user</source>
+            <translation>Pribadong browser kung saan kamukha mo ang lahat ng ibang user</translation>
+        </message>
+        <message>
+            <source>Private browsing, nothing kept</source>
+            <translation>Pribadong pag-browse, walang itinatago</translation>
+        </message>
+        <message>
+            <source>InPrivate browsing</source>
+            <translation>InPrivate na pag-browse</translation>
+        </message>
+        <message>
+            <source>Free, forgets everything when closed</source>
+            <translation>Libre, kinakalimutan ang lahat kapag isinara</translation>
+        </message>
+        <message>
+            <source>Forgets everything</source>
+            <translation>Kinakalimutan ang lahat</translation>
+        </message>
+        <message>
+            <source>A good swap for InPrivate windows</source>
+            <translation>Magandang pamalit sa mga InPrivate window</translation>
+        </message>
+        <message>
+            <source>Every window is private, and sites see the same browser as everyone else's.</source>
+            <translation>Pribado ang bawat window, at iisang browser ang nakikita ng mga site para sa lahat.</translation>
+        </message>
+        <message>
+            <source>Mullvad Browser is made with the Tor Project to stop websites telling you apart from other people. It keeps no history, blocks trackers and clears everything when you close it.</source>
+            <translation>Ginawa ang Mullvad Browser kasama ng Tor Project para hindi ka maibukod ng mga website sa ibang tao. Wala itong itinatagong history, nagba-block ito ng mga tracker, at kini-clear nito ang lahat kapag isinara mo.</translation>
+        </message>
+        <message>
+            <source>Mozilla's web browser</source>
+            <translation>Ang web browser ng Mozilla</translation>
+        </message>
+        <message>
+            <source>Firefox is the web browser made by Mozilla, a non-profit. It runs on its own engine rather than Chrome's, and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Ang Firefox ay web browser na gawa ng Mozilla, isang non-profit. Tumatakbo ito sa sarili nitong engine sa halip na sa engine ng Chrome, at kaya nitong i-import ang mga bookmark at password mo mula sa Edge o Chrome.</translation>
+        </message>
+        <message>
+            <source>Email, calendar and contacts</source>
+            <translation>Email, kalendaryo at mga contact</translation>
+        </message>
+        <message>
+            <source>Outlook</source>
+            <translation>Outlook</translation>
+        </message>
+        <message>
+            <source>Free, works with Outlook.com and Gmail</source>
+            <translation>Libre, gumagana sa Outlook.com at Gmail</translation>
+        </message>
+        <message>
+            <source>Works with Outlook.com</source>
+            <translation>Gumagana sa Outlook.com</translation>
+        </message>
+        <message>
+            <source>A good swap for Outlook</source>
+            <translation>Magandang pamalit sa Outlook</translation>
+        </message>
+        <message>
+            <source>Signs in to Outlook.com, Microsoft 365 and Gmail accounts, with your calendar alongside.</source>
+            <translation>Nagsa-sign in sa mga Outlook.com, Microsoft 365 at Gmail account, katabi ang kalendaryo mo.</translation>
+        </message>
+        <message>
+            <source>Fortnite and your Epic library</source>
+            <translation>Fortnite at ang Epic library mo</translation>
+        </message>
+        <message>
+            <source>Free, from Epic</source>
+            <translation>Libre, mula sa Epic</translation>
+        </message>
+        <message>
+            <source>Wild OS recommends getting the Epic Games Launcher straight from Epic. The Flathub version isn't made by Epic and runs in a sandbox, which can stop games finding their install folder and stops games with anti-cheat, such as Fortnite, from starting. Download it from Epic's site and open it.</source>
+            <translation>Inirerekomenda ng Wild OS na direktang kunin ang Epic Games Launcher mula sa Epic. Hindi gawa ng Epic ang bersyon sa Flathub at tumatakbo ito sa sandbox, kaya puwedeng hindi mahanap ng mga laro ang install folder ng mga ito at hindi magsisimula ang mga larong may anti-cheat, gaya ng Fortnite. I-download ito mula sa site ng Epic at buksan ito.</translation>
+        </message>
+        <message>
+            <source>Get the Epic Games Launcher from Epic</source>
+            <translation>Kunin ang Epic Games Launcher mula sa Epic</translation>
+        </message>
+        <message>
+            <source>For your Windows games</source>
+            <translation>Para sa mga laro mo sa Windows</translation>
+        </message>
+        <message>
+            <source>Steam for Windows</source>
+            <translation>Steam para sa Windows</translation>
+        </message>
+        <message>
+            <source>Free, plays most Windows games</source>
+            <translation>Libre, gumagana ang karamihan ng laro sa Windows</translation>
+        </message>
+        <message>
+            <source>Wild OS recommends Valve's own Steam. This Flathub version runs games in a sandbox, which can stop controllers, overlays and games with anti-cheat from working. Uninstall it, and Get installs Valve's.</source>
+            <translation>Inirerekomenda ng Wild OS ang sariling Steam ng Valve. Pinapatakbo ng bersyong ito mula sa Flathub ang mga laro sa sandbox, kaya puwedeng hindi gumana ang mga controller, overlay at larong may anti-cheat. I-uninstall ito, at ii-install ng Kunin ang mula sa Valve.</translation>
+        </message>
+        <message>
+            <source>Plays Windows games</source>
+            <translation>Para sa mga laro sa Windows</translation>
+        </message>
+        <message>
+            <source>Your Steam library comes with you</source>
+            <translation>Kasama mo ang Steam library mo</translation>
+        </message>
+        <message>
+            <source>Sign in and most of your Windows games install and play as they did before.</source>
+            <translation>Mag-sign in at mai-install at malalaro ang karamihan ng mga laro mo sa Windows gaya ng dati.</translation>
+        </message>
+        <message>
+            <source>Steam on Wild OS runs most Windows games through Proton, which is built in. Sign in and your library is there, with saves synced through Steam Cloud.</source>
+            <translation>Pinapatakbo ng Steam sa Wild OS ang karamihan ng mga laro sa Windows sa pamamagitan ng Proton, na built in na. Mag-sign in at naroon ang library mo, naka-sync ang mga save sa Steam Cloud.</translation>
+        </message>
+        <message>
+            <source>Photo retouching and editing</source>
+            <translation>Pag-retouch at pag-edit ng larawan</translation>
+        </message>
+        <message>
+            <source>Photoshop Elements</source>
+            <translation>Photoshop Elements</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop Elements</source>
+            <translation>Magandang pamalit sa Photoshop Elements</translation>
+        </message>
+        <message>
+            <source>Retouch, crop and fix photos with layers, masks and filters.</source>
+            <translation>Mag-retouch, mag-crop at mag-ayos ng mga larawan gamit ang mga layer, mask at filter.</translation>
+        </message>
+        <message>
+            <source>Vector drawing and logos</source>
+            <translation>Vector drawing at mga logo</translation>
+        </message>
+        <message>
+            <source>Illustrator</source>
+            <translation>Illustrator</translation>
+        </message>
+        <message>
+            <source>Free, opens SVG and PDF files</source>
+            <translation>Libre, nagbubukas ng mga SVG at PDF file</translation>
+        </message>
+        <message>
+            <source>Opens SVG and PDF</source>
+            <translation>Nagbubukas ng SVG at PDF</translation>
+        </message>
+        <message>
+            <source>A good swap for Illustrator</source>
+            <translation>Magandang pamalit sa Illustrator</translation>
+        </message>
+        <message>
+            <source>Draws logos, diagrams and print work, and opens SVG, PDF and many AI files.</source>
+            <translation>Gumuguhit ng mga logo, diagram at gawaing pang-print, at nagbubukas ng mga SVG, PDF at maraming AI file.</translation>
+        </message>
+        <message>
+            <source>Video editing</source>
+            <translation>Pag-edit ng video</translation>
+        </message>
+        <message>
+            <source>Clipchamp</source>
+            <translation>Clipchamp</translation>
+        </message>
+        <message>
+            <source>Free, edits in 4K</source>
+            <translation>Libre, nag-e-edit sa 4K</translation>
+        </message>
+        <message>
+            <source>Edits in 4K</source>
+            <translation>Nag-e-edit sa 4K</translation>
+        </message>
+        <message>
+            <source>A good swap for Clipchamp</source>
+            <translation>Magandang pamalit sa Clipchamp</translation>
+        </message>
+        <message>
+            <source>Cut, trim and add titles and music on a proper timeline, then export for YouTube or your phone.</source>
+            <translation>Mag-cut, mag-trim at magdagdag ng mga pamagat at musika sa tunay na timeline, pagkatapos ay i-export para sa YouTube o sa telepono mo.</translation>
+        </message>
+        <message>
+            <source>Screen recording and streaming</source>
+            <translation>Pag-record ng screen at pag-stream</translation>
+        </message>
+        <message>
+            <source>Xbox Game Bar recording</source>
+            <translation>Pag-record sa Xbox Game Bar</translation>
+        </message>
+        <message>
+            <source>Free, records and streams</source>
+            <translation>Libre, nagre-record at nag-i-stream</translation>
+        </message>
+        <message>
+            <source>Records and streams</source>
+            <translation>Nagre-record at nag-i-stream</translation>
+        </message>
+        <message>
+            <source>A good swap for Game Bar recording</source>
+            <translation>Magandang pamalit sa pag-record sa Game Bar</translation>
+        </message>
+        <message>
+            <source>Records your screen or a game, or streams it live to Twitch and YouTube.</source>
+            <translation>Nire-record ang screen mo o isang laro, o ini-stream ito nang live sa Twitch at YouTube.</translation>
+        </message>
+        <message>
+            <source>Record and edit audio</source>
+            <translation>Mag-record at mag-edit ng audio</translation>
+        </message>
+        <message>
+            <source>Sound Recorder</source>
+            <translation>Sound Recorder</translation>
+        </message>
+        <message>
+            <source>Free, records and edits sound</source>
+            <translation>Libre, nagre-record at nag-e-edit ng tunog</translation>
+        </message>
+        <message>
+            <source>Edits audio</source>
+            <translation>Nag-e-edit ng audio</translation>
+        </message>
+        <message>
+            <source>A good swap for Sound Recorder</source>
+            <translation>Magandang pamalit sa Sound Recorder</translation>
+        </message>
+        <message>
+            <source>Records from your microphone and lets you cut, clean up and export the result.</source>
+            <translation>Nagre-record mula sa mikropono mo at hinahayaan kang i-cut, linisin at i-export ang resulta.</translation>
+        </message>
+        <message>
+            <source>Reads PDFs and fills in forms</source>
+            <translation>Nagbabasa ng PDF at nagfi-fill in ng mga form</translation>
+        </message>
+        <message>
+            <source>Adobe Acrobat Reader</source>
+            <translation>Adobe Acrobat Reader</translation>
+        </message>
+        <message>
+            <source>Free, signs and fills in PDFs</source>
+            <translation>Libre, pumipirma at nagfi-fill in ng PDF</translation>
+        </message>
+        <message>
+            <source>Fills in PDF forms</source>
+            <translation>Nagfi-fill in ng PDF form</translation>
+        </message>
+        <message>
+            <source>A good swap for Acrobat Reader</source>
+            <translation>Magandang pamalit sa Acrobat Reader</translation>
+        </message>
+        <message>
+            <source>Reads, annotates and fills in PDF forms, and can add your signature.</source>
+            <translation>Nagbabasa, naglalagay ng anotasyon at nagfi-fill in ng mga PDF form, at kayang idagdag ang pirma mo.</translation>
+        </message>
+        <message>
+            <source>Plain text notes and files</source>
+            <translation>Mga plain text na tala at file</translation>
+        </message>
+        <message>
+            <source>Notepad</source>
+            <translation>Notepad</translation>
+        </message>
+        <message>
+            <source>Free, opens any text file</source>
+            <translation>Libre, nagbubukas ng anumang text file</translation>
+        </message>
+        <message>
+            <source>Plain text</source>
+            <translation>Plain text</translation>
+        </message>
+        <message>
+            <source>A good swap for Notepad</source>
+            <translation>Magandang pamalit sa Notepad</translation>
+        </message>
+        <message>
+            <source>Opens any text file instantly, with tabs and colour for code.</source>
+            <translation>Binubuksan agad ang anumang text file, may mga tab at kulay para sa code.</translation>
+        </message>
+        <message>
+            <source>Simple drawing</source>
+            <translation>Simpleng pagguhit</translation>
+        </message>
+        <message>
+            <source>Paint</source>
+            <translation>Paint</translation>
+        </message>
+        <message>
+            <source>Free, quick and simple</source>
+            <translation>Libre, mabilis at simple</translation>
+        </message>
+        <message>
+            <source>Quick sketches</source>
+            <translation>Mabilisang sketch</translation>
+        </message>
+        <message>
+            <source>A good swap for Paint</source>
+            <translation>Magandang pamalit sa Paint</translation>
+        </message>
+        <message>
+            <source>Quick drawings, crops and annotations without learning anything new.</source>
+            <translation>Mabilisang pagguhit, pag-crop at anotasyon nang walang kailangang pag-aralang bago.</translation>
+        </message>
+        <message>
+            <source>Zip, 7z and RAR files</source>
+            <translation>Mga zip, 7z at RAR file</translation>
+        </message>
+        <message>
+            <source>WinRAR and 7-Zip</source>
+            <translation>WinRAR at 7-Zip</translation>
+        </message>
+        <message>
+            <source>Free, opens RAR and 7z</source>
+            <translation>Libre, nagbubukas ng RAR at 7z</translation>
+        </message>
+        <message>
+            <source>Opens RAR and 7z</source>
+            <translation>Nagbubukas ng RAR at 7z</translation>
+        </message>
+        <message>
+            <source>A good swap for WinRAR and 7-Zip</source>
+            <translation>Magandang pamalit sa WinRAR at 7-Zip</translation>
+        </message>
+        <message>
+            <source>Opens and makes zip, 7z and RAR archives straight from Files.</source>
+            <translation>Nagbubukas at gumagawa ng mga zip, 7z at RAR archive mula mismo sa Mga File.</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen clips</source>
+            <translation>Mga screenshot at screen clip</translation>
+        </message>
+        <message>
+            <source>Snipping Tool</source>
+            <translation>Snipping Tool</translation>
+        </message>
+        <message>
+            <source>Free, grabs any part of the screen</source>
+            <translation>Libre, kinukunan ang anumang bahagi ng screen</translation>
+        </message>
+        <message>
+            <source>Press Print Screen</source>
+            <translation>Pindutin ang Print Screen</translation>
+        </message>
+        <message>
+            <source>A good swap for Snipping Tool</source>
+            <translation>Magandang pamalit sa Snipping Tool</translation>
+        </message>
+        <message>
+            <source>Press Print Screen to grab the screen, a window or an area, then mark it up.</source>
+            <translation>Pindutin ang Print Screen para kunan ang screen, isang window o isang bahagi, pagkatapos ay markahan ito.</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>Write</translation>
+        </message>
+        <message>
+            <source>Opens your Word files.</source>
+            <translation>Binubuksan ang mga Word file mo.</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Tables</translation>
+        </message>
+        <message>
+            <source>Opens your Excel files.</source>
+            <translation>Binubuksan ang mga Excel file mo.</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Slides</translation>
+        </message>
+        <message>
+            <source>Opens your PowerPoint files.</source>
+            <translation>Binubuksan ang mga PowerPoint file mo.</translation>
+        </message>
+        <message>
+            <source>Mail</source>
+            <translation>Mail</translation>
+        </message>
+        <message>
+            <source>Mail, calendar and people.</source>
+            <translation>Mail, kalendaryo at mga contact.</translation>
+        </message>
+        <message>
+            <source>PDF</source>
+            <translation>PDF</translation>
+        </message>
+        <message>
+            <source>Read, fill in and sign.</source>
+            <translation>Magbasa, mag-fill in at pumirma.</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>Capture</translation>
+        </message>
+        <message>
+            <source>Screenshots and recording.</source>
+            <translation>Mga screenshot at pag-record.</translation>
+        </message>
+        <message>
+            <source>Notes</source>
+            <translation>Mga tala</translation>
+        </message>
+        <message>
+            <source>Notes that stay on this PC.</source>
+            <translation>Mga talang nananatili sa PC na ito.</translation>
+        </message>
+        <message>
+            <source>Remote</source>
+            <translation>Remote access</translation>
+        </message>
+        <message>
+            <source>Remote Desktop and SSH.</source>
+            <translation>Remote Desktop at SSH.</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>Musika</translation>
+        </message>
+        <message>
+            <source>Plays your own music files.</source>
+            <translation>Pine-play ang sarili mong mga music file.</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>Mga Video</translation>
+        </message>
+        <message>
+            <source>Plays your own videos.</source>
+            <translation>Pine-play ang sarili mong mga video.</translation>
+        </message>
+        <message>
+            <source>Voice</source>
+            <translation>Boses</translation>
+        </message>
+        <message>
+            <source>Record, with a transcript.</source>
+            <translation>Mag-record, may kasamang transcript.</translation>
+        </message>
+        <message>
+            <source>Backup</source>
+            <translation>Backup</translation>
+        </message>
+        <message>
+            <source>Encrypted backups to a drive.</source>
+            <translation>Mga naka-encrypt na backup sa isang drive.</translation>
+        </message>
+        <message>
+            <source>Archive</source>
+            <translation>Archive</translation>
+        </message>
+        <message>
+            <source>Open and make zip files.</source>
+            <translation>Magbukas at gumawa ng mga zip file.</translation>
+        </message>
+        <message>
+            <source>Calculator</source>
+            <translation>Calculator</translation>
+        </message>
+        <message>
+            <source>Standard and scientific.</source>
+            <translation>Standard at scientific.</translation>
+        </message>
+        <message>
+            <source>Terminal</source>
+            <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>The command line.</source>
+            <translation>Ang command line.</translation>
+        </message>
+        <message>
+            <source>Ganger</source>
+            <translation>Ganger</translation>
+        </message>
+        <message>
+            <source>AI coding agents on this PC. Beta.</source>
+            <translation>Mga AI coding agent sa PC na ito. Beta.</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Cooler</translation>
+        </message>
+        <message>
+            <source>The screen, pump and fans of an NZXT Kraken.</source>
+            <translation>Ang screen, pump at mga fan ng NZXT Kraken.</translation>
+        </message>
+    </context>
+    <context>
         <name>DiscoverPage</name>
         <message>
             <source>Discover</source>

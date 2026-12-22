@@ -2453,6 +2453,10 @@
             <source>This week's camera and microphone use in History</source>
             <translation>Použití kamery a mikrofonu za tento týden v Historii</translation>
         </message>
+        <message>
+            <source>In use now</source>
+            <translation>Právě se používá</translation>
+        </message>
     </context>
     <context>
         <name>PasswordPill</name>
@@ -2545,6 +2549,77 @@
         <message>
             <source>Now</source>
             <translation>Nyní</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Turn back on</source>
+            <translation>Znovu zapnout</translation>
+        </message>
+        <message>
+            <source>The network is off</source>
+            <translation>Síť je vypnutá</translation>
+        </message>
+        <message>
+            <source>The panic key cut it. Turn it back on when you are ready.</source>
+            <translation>Odpojila ji nouzová klávesa. Až budete chtít, znovu ji zapněte.</translation>
+        </message>
+        <message>
+            <source>A USB device</source>
+            <translation>Zařízení USB</translation>
+        </message>
+        <message>
+            <source>%1 says it's a keyboard. Allow it only if you plugged in a keyboard.</source>
+            <translation>Zařízení %1 se hlásí jako klávesnice. Povolte ho, jen pokud jste připojili klávesnici.</translation>
+        </message>
+        <message>
+            <source>%1 says it's a network adapter. Allow it only if you recognise it.</source>
+            <translation>Zařízení %1 se hlásí jako síťový adaptér. Povolte ho, jen pokud ho poznáváte.</translation>
+        </message>
+        <message>
+            <source>%1 was plugged in. Allow it only if you recognise it.</source>
+            <translation>Bylo připojeno zařízení %1. Povolte ho, jen pokud ho poznáváte.</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Zkontrolovat</translation>
+        </message>
+        <message>
+            <source>Allow once</source>
+            <translation>Povolit jednou</translation>
+        </message>
+        <message>
+            <source>Keep blocked</source>
+            <translation>Nechat blokované</translation>
+        </message>
+        <message>
+            <source>Wild OS blocked a USB device</source>
+            <translation>Wild OS zablokoval zařízení USB</translation>
+        </message>
+        <message>
+            <source>You can also allow it from the shield on the taskbar.</source>
+            <translation>Povolit ho můžete také pomocí štítu na hlavním panelu.</translation>
+        </message>
+        <message>
+            <source>A security update has been ready for over a day. Installing it keeps your computer protected.</source>
+            <translation>Aktualizace zabezpečení čeká už déle než den. Když ji nainstalujete, počítač zůstane chráněný.</translation>
+        </message>
+        <message>
+            <source>%1 security updates have been ready for over a day. Installing them keeps your computer protected.</source>
+            <translation>Aktualizace zabezpečení čekají už déle než den (počet: %1). Když je nainstalujete, počítač zůstane chráněný.</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>Později</translation>
+        </message>
+        <message>
+            <source>Install now</source>
+            <translation>Nainstalovat hned</translation>
+        </message>
+        <message>
+            <source>Security updates are waiting</source>
+            <translation>Čekají aktualizace zabezpečení</translation>
         </message>
     </context>
     <context>

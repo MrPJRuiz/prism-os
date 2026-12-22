@@ -759,6 +759,153 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>The Windows app</source>
+            <translation>Windowsi rakendus</translation>
+        </message>
+        <message>
+            <source>Windows mode is still being set up. Windows apps open once it's finished.</source>
+            <translation>Windowsi režiimi alles seadistatakse. Windowsi rakendused avanevad, kui see on valmis.</translation>
+        </message>
+        <message>
+            <source>Windows mode is busy. Try again in a moment.</source>
+            <translation>Windowsi režiim on hõivatud. Proovi hetke pärast uuesti.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't set up on this PC. Set it up again from Settings.</source>
+            <translation>Windowsi režiim ei ole selles arvutis seadistatud. Seadista see Sätetes uuesti.</translation>
+        </message>
+        <message>
+            <source>Windows mode on this PC is set up for another account.</source>
+            <translation>Windowsi režiim on selles arvutis seadistatud teise konto jaoks.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC is short of free memory. Close some apps, then try again.</source>
+            <translation>Windows ei saanud käivituda, sest selles arvutis on vähe vaba mälu. Sulge mõni rakendus ja proovi uuesti.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC's disk is full. Free up some space, then try again.</source>
+            <translation>Windows ei saanud käivituda, sest selle arvuti ketas on täis. Vabasta ruumi ja proovi uuesti.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because virtualisation isn't available. Check it's switched on in the PC's firmware settings.</source>
+            <translation>Windows ei saanud käivituda, sest virtualiseerimine pole saadaval. Kontrolli, kas see on arvuti püsivara sätetes sisse lülitatud.</translation>
+        </message>
+        <message>
+            <source>The part of Wild OS that runs Windows isn't answering. Restart the PC, then try again.</source>
+            <translation>Wild OS-i osa, mis Windowsi käitab, ei vasta. Taaskäivita arvuti ja proovi uuesti.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because Wild OS is using its drive. Close anything open from it, then try again.</source>
+            <translation>Windows ei saanud käivituda, sest Wild OS kasutab selle draivi. Sulge kõik, mis sealt avatud on, ja proovi uuesti.</translation>
+        </message>
+        <message>
+            <source>Windows started but stopped responding. Try again, or restart the PC.</source>
+            <translation>Windows käivitus, kuid lakkas reageerimast. Proovi uuesti või taaskäivita arvuti.</translation>
+        </message>
+        <message>
+            <source>Windows started but isn't letting Wild OS connect yet. Try again in a minute.</source>
+            <translation>Windows käivitus, kuid ei luba Wild OS-il veel ühendust luua. Proovi minuti pärast uuesti.</translation>
+        </message>
+        <message>
+            <source>Windows took too long to start. Try again, or restart the PC.</source>
+            <translation>Windowsi käivitumine võttis liiga kaua aega. Proovi uuesti või taaskäivita arvuti.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start. Try again, or restart the PC.</source>
+            <translation>Windows ei saanud käivituda. Proovi uuesti või taaskäivita arvuti.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't answering. Restart the PC, then try again.</source>
+            <translation>Windowsi režiim ei vasta. Taaskäivita arvuti ja proovi uuesti.</translation>
+        </message>
+        <message>
+            <source>Windows mode couldn't sign in to Windows. Restart the PC, then try again.</source>
+            <translation>Windowsi režiim ei saanud Windowsi sisse logida. Taaskäivita arvuti ja proovi uuesti.</translation>
+        </message>
+        <message>
+            <source>Windows didn't accept Windows mode's sign-in. Try again, and Windows mode signs in afresh.</source>
+            <translation>Windows ei võtnud Windowsi režiimi sisselogimist vastu. Proovi uuesti ja Windowsi režiim logib uuesti sisse.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't connect to Windows. Try again, or restart the PC.</source>
+            <translation>Wild OS ei saanud Windowsiga ühendust luua. Proovi uuesti või taaskäivita arvuti.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't open the window for %1. Try again, or restart the PC.</source>
+            <translation>Wild OS ei saanud rakenduse %1 akent avada. Proovi uuesti või taaskäivita arvuti.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start %1. Try again.</source>
+            <translation>Windows ei saanud rakendust %1 käivitada. Proovi uuesti.</translation>
+        </message>
+        <message>
+            <source>Windows signed in but wasn't ready to open %1 in time. Try again.</source>
+            <translation>Windows logis sisse, kuid polnud õigel ajal valmis rakendust %1 avama. Proovi uuesti.</translation>
+        </message>
+        <message>
+            <source>The connection to Windows ended while %1 was opening. Try again.</source>
+            <translation>Ühendus Windowsiga katkes rakenduse %1 avamise ajal. Proovi uuesti.</translation>
+        </message>
+        <message>
+            <source>%1 started, but Windows kept its window hidden.</source>
+            <translation>%1 käivitus, kuid Windows hoidis selle akna peidetuna.</translation>
+        </message>
+        <message>
+            <source>%1 didn't show a window.</source>
+            <translation>%1 ei kuvanud akent.</translation>
+        </message>
+        <message>
+            <source>%1 closed before it opened. It may have run into a problem.</source>
+            <translation>%1 sulgus enne avanemist. Võimalik, et tekkis probleem.</translation>
+        </message>
+        <message>
+            <source>Opening %1 was cancelled.</source>
+            <translation>Rakenduse %1 avamine tühistati.</translation>
+        </message>
+        <message>
+            <source>%1 is already running in Windows, in the background, and didn't open a window this time.</source>
+            <translation>%1 juba töötab Windowsis taustal ega avanud seekord akent.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open, and Windows mode never heard why.</source>
+            <translation>%1 ei avanenud ja Windowsi režiim ei saanud põhjust teada.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open. Try again, or restart the PC.</source>
+            <translation>%1 ei avanenud. Proovi uuesti või taaskäivita arvuti.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windowsi režiim</translation>
+        </message>
+        <message>
+            <source>%1 didn't open</source>
+            <translation>%1 ei avanenud</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>Üksikasjad</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Copy %1 into Documents and open the copy?</source>
+            <translation>Windowsi rakendused saavad avada ainult sinu ühiskaustades olevaid faile. Kas kopeerida %1 kausta Dokumendid ja avada koopia?</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Move it to Documents, then try again.</source>
+            <translation>Windowsi rakendused saavad avada ainult sinu ühiskaustades olevaid faile. Teisalda see kausta Dokumendid ja proovi uuesti.</translation>
+        </message>
+        <message>
+            <source>The file couldn't be copied to Documents. Check there's space on this PC.</source>
+            <translation>Faili ei saanud kausta Dokumendid kopeerida. Kontrolli, kas selles arvutis on ruumi.</translation>
+        </message>
+        <message>
+            <source>Restart this PC to finish.</source>
+            <translation>Lõpetamiseks taaskäivita see arvuti.</translation>
+        </message>
+    </context>
+    <context>
         <name>SetupApp</name>
         <message>
             <source>Up to %1 GB</source>

@@ -597,15 +597,15 @@
         </message>
         <message>
             <source>Installed pointers</source>
-            <translation type="unfinished" />
+            <translation>インストール済みのポインター</translation>
         </message>
         <message>
             <source>Other pointer sets on this PC</source>
-            <translation type="unfinished" />
+            <translation>この PC のその他のポインター セット</translation>
         </message>
         <message>
             <source>Choose a pointer set</source>
-            <translation type="unfinished" />
+            <translation>ポインター セットの選択</translation>
         </message>
     </context>
     <context>
@@ -18485,6 +18485,241 @@
         <message>
             <source>Choose a folder of pictures</source>
             <translation>画像のフォルダーを選ぶ</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>ドライバーがインストールされました</translation>
+        </message>
+        <message>
+            <source>Wild OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>Wild OS がこの PC のハードウェア用のドライバーをインストールしました。使用を開始するには再起動してください。</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>再起動するとサウンドが使えるようになります</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Wild OS switched it to another one, which works after a restart.</source>
+            <translation>この PC のサウンド チップが通常のドライバーで起動しませんでした。Wild OS が別のドライバーに切り替えました。再起動後に使えるようになります。</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>再起動してグラフィックスを修正してください</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Wild OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>グラフィックス カードが正しく起動しなかったため、画面はプロセッサで描画されており、ビデオや Web サイトの動作が遅くなります。Wild OS がこの PC に合わない設定を変更しました。カードを使用するには再起動してください。</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>グラフィックス カードが動作していません</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Wild OS がこの PC のグラフィックス カードを起動できなかったため、画面はプロセッサで描画されています。ビデオ、ゲーム、一部の Web サイトの動作が本来より遅くなります。</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>NVIDIA のドライバーを入手</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>NVIDIA グラフィックスは基本ドライバーを使用しています。NVIDIA のドライバーのほうが高速で、より多くのアプリやゲームに対応しています。</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>NVIDIA 純正のドライバーに切り替える</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>この PC の Debian 版 NVIDIA ドライバーは引き続き動作しますが、NVIDIA 純正版のほうが新しく、特に VSync 使用時のゲームでの不具合が少なくなっています。都合のよいときに設定で切り替えてください。</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>Wi-Fi にはドライバーが必要です</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>この PC の Broadcom Wi-Fi には Broadcom のドライバーが必要です。ケーブルまたはスマートフォンのテザリングで接続してから、設定でセットアップしてください。</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Xbox Wireless Adapter にはドライバーが必要です</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>ドライバーをインストールするまで、コントローラーは Xbox Wireless Adapter に接続できません。設定でセットアップしてください。</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>カメラにはドライバーが必要です</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>この Mac の FaceTime HD カメラには、ドライバーと Apple のソフトウェアが必要です。設定でセットアップしてください。</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>設定</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>ごみ箱</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>古い復元ポイント</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>更新ファイル</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>アプリのキャッシュ</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>削除済みアプリの残りデータ</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>Windows モード内の未使用領域</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>ダウンロード内の大きなファイル</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>空き領域を自動的に確保しました</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Wild OS cleared %1: %2.</source>
+            <translation>ディスクの空き容量がほとんどなかったため、Wild OS が %1 を解放しました: %2。</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>設定を開く</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>NVIDIA のドライバーは削除されました</translation>
+        </message>
+        <message>
+            <source>Wild OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/wildos/graphics-driver.</source>
+            <translation>Wild OS は画面が引き続き表示されるようにオープン ドライバーに戻し、再起動しました。[設定] &gt; [グラフィックス ドライバー] で、NVIDIA のドライバーをもう一度試すか、別のバージョンを選択できます。そのときの PC の動作は /var/log/wildos/graphics-driver に保存されています。</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>NVIDIA のドライバーが起動しませんでした</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>Wild OS は画面が引き続き表示されるようにオープン ドライバーで起動しました。NVIDIA のドライバーは [設定] &gt; [グラフィックス ドライバー] でもう一度インストールできます。発生した内容は /var/log/wildos/graphics-driver.log に記録されています。</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>32 ビット アプリを使うにはもう一度再起動してください</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Wild OS has updated it now. Restart once more and they will work.</source>
+            <translation>Steam と 32 ビット アプリはオンに設定されていましたが、スタートアップ メニューが更新されていなかったため、無効のままでした。Wild OS が更新を完了しました。もう一度再起動すると使えるようになります。</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>32 ビット アプリをオンにできませんでした</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Wild OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/wildos/32bit.log.</source>
+            <translation>Steam と 32 ビット アプリはオンに設定されていますが、Wild OS がスタートアップ メニューを更新できなかったため、まだ無効のままです。再起動しても変わりません。問題の内容は /var/log/wildos/32bit.log に記録されています。</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>[メモリを節約] はオンです</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Wild OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>この PC のメモリは 4 GB 以下のため、Wild OS はしばらく使用されていないメモリを圧縮します。これは [設定] &gt; [電源] でオフにできます。</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>[メモリを節約] はオフです</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>この PC には、アプリを最速で開くのに十分なメモリがあります。[メモリを節約] は [設定] &gt; [電源] でいつでもオンにできます。</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>オンにする</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>このままにする</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>メモリの使用量を減らしますか?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Wild OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>[メモリを節約] は、しばらく使用されていないメモリを圧縮して、Wild OS のメモリ使用量を減らします。PC がアイドル状態になった後は、アプリが開くのが少し遅くなることがあります。これは [設定] &gt; [電源] でいつでも変更できます。</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>NVIDIA のドライバー</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>Wi-Fi のドライバー</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Xbox Wireless Adapter のドライバー</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>カメラのドライバー</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>再起動し、青い画面が表示されたらすぐに下方向キーを押してください (10 秒しか待ちません)。Continue boot ではなく Enroll MOK を選び、次に Continue、Yes の順に選択します。コード %1 を小文字で入力して Enter キーを押し (入力中は何も表示されません)、最後に Reboot を選択してください。画面の画像は設定にあります。</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>セキュア ブートがオンのため、%1を起動できません</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>この PC のファームウェアがドライバーのキーを信頼する要求を受け付けなかったため、承認用の青い画面は表示されません。対処方法は設定で確認できます。</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>青い画面が表示されませんでした</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>キーがまだ承認されておらず、この PC が確認を求めずに起動したため、%1はオフになっています。</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>ドライバーのキーが承認されませんでした</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>青い画面が時間切れになったか、閉じられたか、正しいコードが入力されなかったため、%1はオフになっています。青い画面は次の再起動時にもう一度表示されます。</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1にはあと 1 つ手順が必要です</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>セキュア ブートがオンのため、この PC はドライバーに署名したキーを信頼する必要があります。</translation>
         </message>
     </context>
     <context>

@@ -595,7 +595,7 @@
         </message>
         <message>
             <source>Audio CD</source>
-            <translation type="unfinished" />
+            <translation>Zvočni CD</translation>
         </message>
     </context>
     <context>
@@ -2280,7 +2280,7 @@
         </message>
         <message>
             <source>Open it to play or copy the songs</source>
-            <translation type="unfinished" />
+            <translation>Odprite ga za predvajanje ali kopiranje skladb</translation>
         </message>
     </context>
     <context>
@@ -3424,6 +3424,41 @@
         <message>
             <source>This folder was empty then.</source>
             <translation>Ta mapa je bila takrat prazna.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Varna škatla</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>Varne škatle ni bilo mogoče odpreti</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>Varna škatla potrebuje zaslon Wayland namizja, ki pa ni na voljo.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>Filtra sistemskih klicev varne škatle ni bilo mogoče nastaviti.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>Varne škatle ni bilo mogoče nastaviti.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't make the sealed space for it.</source>
+            <translation>Wild OS zanjo ni mogel ustvariti zaprtega prostora.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1: takojšnje zaprtje</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>Morda potrebuje nekaj, česar varna škatla ne prepušča, na primer internet.</translation>
         </message>
     </context>
     <context>

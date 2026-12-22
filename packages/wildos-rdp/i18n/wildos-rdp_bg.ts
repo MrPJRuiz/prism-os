@@ -2,6 +2,17 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="bg">
     <context>
+        <name>DesktopWindow</name>
+        <message>
+            <source>Leave full screen</source>
+            <translation>Изход от цял екран</translation>
+        </message>
+        <message>
+            <source>Windows desktop</source>
+            <translation>Работен плот на Windows</translation>
+        </message>
+    </context>
+    <context>
         <name>LoadingView</name>
         <message>
             <source>Still opening %1</source>

@@ -678,6 +678,569 @@
         </message>
     </context>
     <context>
+        <name>Curated</name>
+        <message>
+            <source>Painting and photo editing</source>
+            <translation>Gleznošana un fotoattēlu rediģēšana</translation>
+        </message>
+        <message>
+            <source>Photoshop</source>
+            <translation>Photoshop</translation>
+        </message>
+        <message>
+            <source>Free, opens PSD files</source>
+            <translation>Bezmaksas, atver PSD failus</translation>
+        </message>
+        <message>
+            <source>Opens PSD files</source>
+            <translation>Atver PSD failus</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop</source>
+            <translation>Labs Photoshop aizstājējs</translation>
+        </message>
+        <message>
+            <source>Opens your PSD files and keeps their layers.</source>
+            <translation>Atver jūsu PSD failus un saglabā to slāņus.</translation>
+        </message>
+        <message>
+            <source>Plays almost any video or audio</source>
+            <translation>Atskaņo gandrīz jebkuru video vai audio</translation>
+        </message>
+        <message>
+            <source>Windows Media Player</source>
+            <translation>Windows Media Player</translation>
+        </message>
+        <message>
+            <source>Free, no codecs to hunt for</source>
+            <translation>Bezmaksas, nav jāmeklē kodeki</translation>
+        </message>
+        <message>
+            <source>Plays almost anything</source>
+            <translation>Atskaņo gandrīz visu</translation>
+        </message>
+        <message>
+            <source>A good swap for Windows Media Player</source>
+            <translation>Labs Windows Media Player aizstājējs</translation>
+        </message>
+        <message>
+            <source>Plays the files Media Player could, and plenty it couldn't, with nothing extra to install.</source>
+            <translation>Atskaņo failus, ko varēja Media Player, un daudzus, ko tas nevarēja, un nekas papildus nav jāinstalē.</translation>
+        </message>
+        <message>
+            <source>A fast web browser that blocks ads and trackers</source>
+            <translation>Ātra tīmekļa pārlūkprogramma, kas bloķē reklāmas un izsekotājus</translation>
+        </message>
+        <message>
+            <source>A private web browser</source>
+            <translation>Privāta tīmekļa pārlūkprogramma</translation>
+        </message>
+        <message>
+            <source>Microsoft Edge</source>
+            <translation>Microsoft Edge</translation>
+        </message>
+        <message>
+            <source>Free, blocks ads and trackers</source>
+            <translation>Bezmaksas, bloķē reklāmas un izsekotājus</translation>
+        </message>
+        <message>
+            <source>Blocks ads</source>
+            <translation>Bloķē reklāmas</translation>
+        </message>
+        <message>
+            <source>A good swap for Edge and Chrome</source>
+            <translation>Labs Edge un Chrome aizstājējs</translation>
+        </message>
+        <message>
+            <source>Built on the same engine as Chrome, so your sites and extensions work, without the tracking.</source>
+            <translation>Veidota uz tā paša dzinēja kā Chrome, tāpēc jūsu vietnes un paplašinājumi darbojas, bet bez izsekošanas.</translation>
+        </message>
+        <message>
+            <source>Brave is a fast web browser built on the same engine as Chrome, so websites and Chrome extensions work as you expect. It blocks ads and trackers out of the box and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Brave ir ātra tīmekļa pārlūkprogramma, kas veidota uz tā paša dzinēja kā Chrome, tāpēc vietnes un Chrome paplašinājumi darbojas kā ierasts. Tā uzreiz bloķē reklāmas un izsekotājus un var importēt jūsu grāmatzīmes un paroles no Edge vai Chrome.</translation>
+        </message>
+        <message>
+            <source>A private browser that makes you look like every other user</source>
+            <translation>Privāta pārlūkprogramma, ar kuru jūs izskatāties tāpat kā visi citi lietotāji</translation>
+        </message>
+        <message>
+            <source>Private browsing, nothing kept</source>
+            <translation>Privāta pārlūkošana, nekas netiek saglabāts</translation>
+        </message>
+        <message>
+            <source>InPrivate browsing</source>
+            <translation>InPrivate pārlūkošana</translation>
+        </message>
+        <message>
+            <source>Free, forgets everything when closed</source>
+            <translation>Bezmaksas, aizverot visu aizmirst</translation>
+        </message>
+        <message>
+            <source>Forgets everything</source>
+            <translation>Visu aizmirst</translation>
+        </message>
+        <message>
+            <source>A good swap for InPrivate windows</source>
+            <translation>Labs InPrivate logu aizstājējs</translation>
+        </message>
+        <message>
+            <source>Every window is private, and sites see the same browser as everyone else's.</source>
+            <translation>Katrs logs ir privāts, un vietnes redz tādu pašu pārlūkprogrammu kā visiem citiem.</translation>
+        </message>
+        <message>
+            <source>Mullvad Browser is made with the Tor Project to stop websites telling you apart from other people. It keeps no history, blocks trackers and clears everything when you close it.</source>
+            <translation>Mullvad Browser ir veidota kopā ar Tor Project, lai vietnes nevarētu jūs atšķirt no citiem cilvēkiem. Tā nesaglabā vēsturi, bloķē izsekotājus un aizverot visu notīra.</translation>
+        </message>
+        <message>
+            <source>Mozilla's web browser</source>
+            <translation>Mozilla tīmekļa pārlūkprogramma</translation>
+        </message>
+        <message>
+            <source>Firefox is the web browser made by Mozilla, a non-profit. It runs on its own engine rather than Chrome's, and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Firefox ir tīmekļa pārlūkprogramma, ko veido bezpeļņas organizācija Mozilla. Tā darbojas ar savu, nevis Chrome dzinēju un var importēt jūsu grāmatzīmes un paroles no Edge vai Chrome.</translation>
+        </message>
+        <message>
+            <source>Email, calendar and contacts</source>
+            <translation>E-pasts, kalendārs un kontaktpersonas</translation>
+        </message>
+        <message>
+            <source>Outlook</source>
+            <translation>Outlook</translation>
+        </message>
+        <message>
+            <source>Free, works with Outlook.com and Gmail</source>
+            <translation>Bezmaksas, darbojas ar Outlook.com un Gmail</translation>
+        </message>
+        <message>
+            <source>Works with Outlook.com</source>
+            <translation>Darbojas ar Outlook.com</translation>
+        </message>
+        <message>
+            <source>A good swap for Outlook</source>
+            <translation>Labs Outlook aizstājējs</translation>
+        </message>
+        <message>
+            <source>Signs in to Outlook.com, Microsoft 365 and Gmail accounts, with your calendar alongside.</source>
+            <translation>Pierakstās Outlook.com, Microsoft 365 un Gmail kontos, un kalendārs ir turpat blakus.</translation>
+        </message>
+        <message>
+            <source>Fortnite and your Epic library</source>
+            <translation>Fortnite un jūsu Epic bibliotēka</translation>
+        </message>
+        <message>
+            <source>Free, from Epic</source>
+            <translation>Bezmaksas, no Epic</translation>
+        </message>
+        <message>
+            <source>Wild OS recommends getting the Epic Games Launcher straight from Epic. The Flathub version isn't made by Epic and runs in a sandbox, which can stop games finding their install folder and stops games with anti-cheat, such as Fortnite, from starting. Download it from Epic's site and open it.</source>
+            <translation>Wild OS iesaka iegūt Epic Games Launcher tieši no Epic. Flathub versiju neveido Epic, un tā darbojas izolētā vidē, tāpēc spēles var neatrast savu instalācijas mapi un spēles ar Anti-cheat, piemēram, Fortnite, nevar startēt. Lejupielādējiet to no Epic vietnes un atveriet.</translation>
+        </message>
+        <message>
+            <source>Get the Epic Games Launcher from Epic</source>
+            <translation>Iegūstiet Epic Games Launcher no Epic</translation>
+        </message>
+        <message>
+            <source>For your Windows games</source>
+            <translation>Jūsu Windows spēlēm</translation>
+        </message>
+        <message>
+            <source>Steam for Windows</source>
+            <translation>Steam sistēmai Windows</translation>
+        </message>
+        <message>
+            <source>Free, plays most Windows games</source>
+            <translation>Bezmaksas, palaiž lielāko daļu Windows spēļu</translation>
+        </message>
+        <message>
+            <source>Wild OS recommends Valve's own Steam. This Flathub version runs games in a sandbox, which can stop controllers, overlays and games with anti-cheat from working. Uninstall it, and Get installs Valve's.</source>
+            <translation>Wild OS iesaka paša Valve veidoto Steam. Šī Flathub versija palaiž spēles izolētā vidē, tāpēc var nedarboties kontrolleri, pārklājumi un spēles ar Anti-cheat. Atinstalējiet to, un poga Iegūt instalēs Valve versiju.</translation>
+        </message>
+        <message>
+            <source>Plays Windows games</source>
+            <translation>Palaiž Windows spēles</translation>
+        </message>
+        <message>
+            <source>Your Steam library comes with you</source>
+            <translation>Jūsu Steam bibliotēka nāk līdzi</translation>
+        </message>
+        <message>
+            <source>Sign in and most of your Windows games install and play as they did before.</source>
+            <translation>Pierakstieties, un lielāko daļu jūsu Windows spēļu varēs instalēt un spēlēt tāpat kā iepriekš.</translation>
+        </message>
+        <message>
+            <source>Steam on Wild OS runs most Windows games through Proton, which is built in. Sign in and your library is there, with saves synced through Steam Cloud.</source>
+            <translation>Steam sistēmā Wild OS palaiž lielāko daļu Windows spēļu ar iebūvēto Proton. Pierakstieties, un jūsu bibliotēka būs turpat, ar Steam Cloud sinhronizētiem saglabājumiem.</translation>
+        </message>
+        <message>
+            <source>Photo retouching and editing</source>
+            <translation>Fotoattēlu retušēšana un rediģēšana</translation>
+        </message>
+        <message>
+            <source>Photoshop Elements</source>
+            <translation>Photoshop Elements</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop Elements</source>
+            <translation>Labs Photoshop Elements aizstājējs</translation>
+        </message>
+        <message>
+            <source>Retouch, crop and fix photos with layers, masks and filters.</source>
+            <translation>Retušējiet, apgrieziet un labojiet fotoattēlus ar slāņiem, maskām un filtriem.</translation>
+        </message>
+        <message>
+            <source>Vector drawing and logos</source>
+            <translation>Vektorzīmējumi un logotipi</translation>
+        </message>
+        <message>
+            <source>Illustrator</source>
+            <translation>Illustrator</translation>
+        </message>
+        <message>
+            <source>Free, opens SVG and PDF files</source>
+            <translation>Bezmaksas, atver SVG un PDF failus</translation>
+        </message>
+        <message>
+            <source>Opens SVG and PDF</source>
+            <translation>Atver SVG un PDF</translation>
+        </message>
+        <message>
+            <source>A good swap for Illustrator</source>
+            <translation>Labs Illustrator aizstājējs</translation>
+        </message>
+        <message>
+            <source>Draws logos, diagrams and print work, and opens SVG, PDF and many AI files.</source>
+            <translation>Zīmē logotipus, diagrammas un drukas darbus un atver SVG, PDF un daudzus AI failus.</translation>
+        </message>
+        <message>
+            <source>Video editing</source>
+            <translation>Video rediģēšana</translation>
+        </message>
+        <message>
+            <source>Clipchamp</source>
+            <translation>Clipchamp</translation>
+        </message>
+        <message>
+            <source>Free, edits in 4K</source>
+            <translation>Bezmaksas, rediģē 4K</translation>
+        </message>
+        <message>
+            <source>Edits in 4K</source>
+            <translation>Rediģē 4K</translation>
+        </message>
+        <message>
+            <source>A good swap for Clipchamp</source>
+            <translation>Labs Clipchamp aizstājējs</translation>
+        </message>
+        <message>
+            <source>Cut, trim and add titles and music on a proper timeline, then export for YouTube or your phone.</source>
+            <translation>Grieziet, apgrieziet un pievienojiet virsrakstus un mūziku īstā laika joslā, pēc tam eksportējiet pakalpojumam YouTube vai tālrunim.</translation>
+        </message>
+        <message>
+            <source>Screen recording and streaming</source>
+            <translation>Ekrāna ierakstīšana un straumēšana</translation>
+        </message>
+        <message>
+            <source>Xbox Game Bar recording</source>
+            <translation>Xbox Game Bar ierakstīšana</translation>
+        </message>
+        <message>
+            <source>Free, records and streams</source>
+            <translation>Bezmaksas, ieraksta un straumē</translation>
+        </message>
+        <message>
+            <source>Records and streams</source>
+            <translation>Ieraksta un straumē</translation>
+        </message>
+        <message>
+            <source>A good swap for Game Bar recording</source>
+            <translation>Labs Game Bar ierakstīšanas aizstājējs</translation>
+        </message>
+        <message>
+            <source>Records your screen or a game, or streams it live to Twitch and YouTube.</source>
+            <translation>Ieraksta ekrānu vai spēli vai straumē to tiešraidē uz Twitch un YouTube.</translation>
+        </message>
+        <message>
+            <source>Record and edit audio</source>
+            <translation>Audio ierakstīšana un rediģēšana</translation>
+        </message>
+        <message>
+            <source>Sound Recorder</source>
+            <translation>Skaņas ierakstītājs</translation>
+        </message>
+        <message>
+            <source>Free, records and edits sound</source>
+            <translation>Bezmaksas, ieraksta un rediģē skaņu</translation>
+        </message>
+        <message>
+            <source>Edits audio</source>
+            <translation>Rediģē audio</translation>
+        </message>
+        <message>
+            <source>A good swap for Sound Recorder</source>
+            <translation>Labs Skaņas ierakstītāja aizstājējs</translation>
+        </message>
+        <message>
+            <source>Records from your microphone and lets you cut, clean up and export the result.</source>
+            <translation>Ieraksta no mikrofona un ļauj rezultātu griezt, iztīrīt un eksportēt.</translation>
+        </message>
+        <message>
+            <source>Reads PDFs and fills in forms</source>
+            <translation>Lasa PDF failus un aizpilda veidlapas</translation>
+        </message>
+        <message>
+            <source>Adobe Acrobat Reader</source>
+            <translation>Adobe Acrobat Reader</translation>
+        </message>
+        <message>
+            <source>Free, signs and fills in PDFs</source>
+            <translation>Bezmaksas, paraksta un aizpilda PDF</translation>
+        </message>
+        <message>
+            <source>Fills in PDF forms</source>
+            <translation>Aizpilda PDF veidlapas</translation>
+        </message>
+        <message>
+            <source>A good swap for Acrobat Reader</source>
+            <translation>Labs Acrobat Reader aizstājējs</translation>
+        </message>
+        <message>
+            <source>Reads, annotates and fills in PDF forms, and can add your signature.</source>
+            <translation>Lasa, anotē un aizpilda PDF veidlapas un var pievienot jūsu parakstu.</translation>
+        </message>
+        <message>
+            <source>Plain text notes and files</source>
+            <translation>Vienkārša teksta piezīmes un faili</translation>
+        </message>
+        <message>
+            <source>Notepad</source>
+            <translation>Piezīmjbloks</translation>
+        </message>
+        <message>
+            <source>Free, opens any text file</source>
+            <translation>Bezmaksas, atver jebkuru teksta failu</translation>
+        </message>
+        <message>
+            <source>Plain text</source>
+            <translation>Vienkāršs teksts</translation>
+        </message>
+        <message>
+            <source>A good swap for Notepad</source>
+            <translation>Labs Piezīmjbloka aizstājējs</translation>
+        </message>
+        <message>
+            <source>Opens any text file instantly, with tabs and colour for code.</source>
+            <translation>Uzreiz atver jebkuru teksta failu, ar cilnēm un krāsām kodam.</translation>
+        </message>
+        <message>
+            <source>Simple drawing</source>
+            <translation>Vienkārša zīmēšana</translation>
+        </message>
+        <message>
+            <source>Paint</source>
+            <translation>Paint</translation>
+        </message>
+        <message>
+            <source>Free, quick and simple</source>
+            <translation>Bezmaksas, ātri un vienkārši</translation>
+        </message>
+        <message>
+            <source>Quick sketches</source>
+            <translation>Ātras skices</translation>
+        </message>
+        <message>
+            <source>A good swap for Paint</source>
+            <translation>Labs Paint aizstājējs</translation>
+        </message>
+        <message>
+            <source>Quick drawings, crops and annotations without learning anything new.</source>
+            <translation>Ātri zīmējumi, apgriešana un anotācijas, neko jaunu nemācoties.</translation>
+        </message>
+        <message>
+            <source>Zip, 7z and RAR files</source>
+            <translation>Zip, 7z un RAR faili</translation>
+        </message>
+        <message>
+            <source>WinRAR and 7-Zip</source>
+            <translation>WinRAR un 7-Zip</translation>
+        </message>
+        <message>
+            <source>Free, opens RAR and 7z</source>
+            <translation>Bezmaksas, atver RAR un 7z</translation>
+        </message>
+        <message>
+            <source>Opens RAR and 7z</source>
+            <translation>Atver RAR un 7z</translation>
+        </message>
+        <message>
+            <source>A good swap for WinRAR and 7-Zip</source>
+            <translation>Labs WinRAR un 7-Zip aizstājējs</translation>
+        </message>
+        <message>
+            <source>Opens and makes zip, 7z and RAR archives straight from Files.</source>
+            <translation>Atver un veido zip, 7z un RAR arhīvus tieši lietotnē Faili.</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen clips</source>
+            <translation>Ekrānuzņēmumi un ekrāna izgriezumi</translation>
+        </message>
+        <message>
+            <source>Snipping Tool</source>
+            <translation>Izgriešanas rīks</translation>
+        </message>
+        <message>
+            <source>Free, grabs any part of the screen</source>
+            <translation>Bezmaksas, uzņem jebkuru ekrāna daļu</translation>
+        </message>
+        <message>
+            <source>Press Print Screen</source>
+            <translation>Nospiediet Print Screen</translation>
+        </message>
+        <message>
+            <source>A good swap for Snipping Tool</source>
+            <translation>Labs Izgriešanas rīka aizstājējs</translation>
+        </message>
+        <message>
+            <source>Press Print Screen to grab the screen, a window or an area, then mark it up.</source>
+            <translation>Nospiediet Print Screen, lai uzņemtu ekrānu, logu vai apgabalu, un pēc tam pievienojiet atzīmes.</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>Rakstīšana</translation>
+        </message>
+        <message>
+            <source>Opens your Word files.</source>
+            <translation>Atver jūsu Word failus.</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Tables</translation>
+        </message>
+        <message>
+            <source>Opens your Excel files.</source>
+            <translation>Atver jūsu Excel failus.</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Slides</translation>
+        </message>
+        <message>
+            <source>Opens your PowerPoint files.</source>
+            <translation>Atver jūsu PowerPoint failus.</translation>
+        </message>
+        <message>
+            <source>Mail</source>
+            <translation>Pasts</translation>
+        </message>
+        <message>
+            <source>Mail, calendar and people.</source>
+            <translation>Pasts, kalendārs un personas.</translation>
+        </message>
+        <message>
+            <source>PDF</source>
+            <translation>PDF</translation>
+        </message>
+        <message>
+            <source>Read, fill in and sign.</source>
+            <translation>Lasiet, aizpildiet un parakstiet.</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>Tveršana</translation>
+        </message>
+        <message>
+            <source>Screenshots and recording.</source>
+            <translation>Ekrānuzņēmumi un ierakstīšana.</translation>
+        </message>
+        <message>
+            <source>Notes</source>
+            <translation>Piezīmes</translation>
+        </message>
+        <message>
+            <source>Notes that stay on this PC.</source>
+            <translation>Piezīmes, kas paliek šajā datorā.</translation>
+        </message>
+        <message>
+            <source>Remote</source>
+            <translation>Attālā piekļuve</translation>
+        </message>
+        <message>
+            <source>Remote Desktop and SSH.</source>
+            <translation>Attālā darbvirsma un SSH.</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>Mūzika</translation>
+        </message>
+        <message>
+            <source>Plays your own music files.</source>
+            <translation>Atskaņo jūsu mūzikas failus.</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>Video</translation>
+        </message>
+        <message>
+            <source>Plays your own videos.</source>
+            <translation>Atskaņo jūsu videoklipus.</translation>
+        </message>
+        <message>
+            <source>Voice</source>
+            <translation>Balss</translation>
+        </message>
+        <message>
+            <source>Record, with a transcript.</source>
+            <translation>Ierakstiet, ar transkripciju.</translation>
+        </message>
+        <message>
+            <source>Backup</source>
+            <translation>Dublēšana</translation>
+        </message>
+        <message>
+            <source>Encrypted backups to a drive.</source>
+            <translation>Šifrētas dublējumkopijas diskā.</translation>
+        </message>
+        <message>
+            <source>Archive</source>
+            <translation>Archive</translation>
+        </message>
+        <message>
+            <source>Open and make zip files.</source>
+            <translation>Atveriet un veidojiet zip failus.</translation>
+        </message>
+        <message>
+            <source>Calculator</source>
+            <translation>Kalkulators</translation>
+        </message>
+        <message>
+            <source>Standard and scientific.</source>
+            <translation>Standarta un zinātniskais.</translation>
+        </message>
+        <message>
+            <source>Terminal</source>
+            <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>The command line.</source>
+            <translation>Komandrinda.</translation>
+        </message>
+        <message>
+            <source>Ganger</source>
+            <translation>Ganger</translation>
+        </message>
+        <message>
+            <source>AI coding agents on this PC. Beta.</source>
+            <translation>MI programmēšanas aģenti šajā datorā. Beta.</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Dzesētājs</translation>
+        </message>
+        <message>
+            <source>The screen, pump and fans of an NZXT Kraken.</source>
+            <translation>NZXT Kraken ekrāns, sūknis un ventilatori.</translation>
+        </message>
+    </context>
+    <context>
         <name>DiscoverPage</name>
         <message>
             <source>Discover</source>

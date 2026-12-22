@@ -569,4 +569,11 @@
             <translation>Den här datorn</translation>
         </message>
     </context>
+    <context>
+        <name>Thumbnails</name>
+        <message>
+            <source>No preview</source>
+            <translation>Ingen förhandsvisning</translation>
+        </message>
+    </context>
 </TS>

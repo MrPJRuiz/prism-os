@@ -2,6 +2,49 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="th">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>กำลังเริ่มต้นอย่างปลอดภัย</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>ป้อนรหัสผ่านดิสก์ของคุณ</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>รหัสผ่านนั้นใช้ไม่ได้ ลองอีกครั้ง</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>ป้อน PIN ของคุณเพื่อเริ่มต้น</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>PIN นั้นใช้ไม่ได้ ลองอีกครั้ง</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>ป้อน PIN ของคีย์ความปลอดภัยของคุณ</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>แตะที่คีย์ความปลอดภัยของคุณ</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>ป้อนรหัสผ่านล็อกดาวน์ของคุณ</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>ไฟล์ของคุณจะถูกเข้ารหัสไว้จนกว่าจะป้อนรหัสนี้</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock เปิดอยู่</translation>
+        </message>
+    </context>
+    <context>
         <name>ColourPickerDialog</name>
         <message>
             <source>Use this colour</source>

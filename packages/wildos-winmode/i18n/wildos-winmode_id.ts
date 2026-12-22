@@ -759,6 +759,153 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>The Windows app</source>
+            <translation>Aplikasi Windows</translation>
+        </message>
+        <message>
+            <source>Windows mode is still being set up. Windows apps open once it's finished.</source>
+            <translation>Mode Windows masih disiapkan. Aplikasi Windows dapat dibuka setelah selesai.</translation>
+        </message>
+        <message>
+            <source>Windows mode is busy. Try again in a moment.</source>
+            <translation>Mode Windows sedang sibuk. Coba lagi sebentar lagi.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't set up on this PC. Set it up again from Settings.</source>
+            <translation>Mode Windows belum disiapkan di PC ini. Siapkan lagi dari Pengaturan.</translation>
+        </message>
+        <message>
+            <source>Windows mode on this PC is set up for another account.</source>
+            <translation>Mode Windows di PC ini disiapkan untuk akun lain.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC is short of free memory. Close some apps, then try again.</source>
+            <translation>Windows tidak dapat dimulai karena PC ini kekurangan memori kosong. Tutup beberapa aplikasi, lalu coba lagi.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC's disk is full. Free up some space, then try again.</source>
+            <translation>Windows tidak dapat dimulai karena disk PC ini penuh. Kosongkan ruang, lalu coba lagi.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because virtualisation isn't available. Check it's switched on in the PC's firmware settings.</source>
+            <translation>Windows tidak dapat dimulai karena virtualisasi tidak tersedia. Pastikan virtualisasi aktif di pengaturan firmware PC.</translation>
+        </message>
+        <message>
+            <source>The part of Wild OS that runs Windows isn't answering. Restart the PC, then try again.</source>
+            <translation>Bagian Wild OS yang menjalankan Windows tidak merespons. Mulai ulang PC, lalu coba lagi.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because Wild OS is using its drive. Close anything open from it, then try again.</source>
+            <translation>Windows tidak dapat dimulai karena Wild OS sedang menggunakan drivenya. Tutup semua yang terbuka dari drive itu, lalu coba lagi.</translation>
+        </message>
+        <message>
+            <source>Windows started but stopped responding. Try again, or restart the PC.</source>
+            <translation>Windows sudah dimulai, tetapi berhenti merespons. Coba lagi, atau mulai ulang PC.</translation>
+        </message>
+        <message>
+            <source>Windows started but isn't letting Wild OS connect yet. Try again in a minute.</source>
+            <translation>Windows sudah dimulai, tetapi belum mengizinkan Wild OS terhubung. Coba lagi sebentar lagi.</translation>
+        </message>
+        <message>
+            <source>Windows took too long to start. Try again, or restart the PC.</source>
+            <translation>Windows terlalu lama dimulai. Coba lagi, atau mulai ulang PC.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start. Try again, or restart the PC.</source>
+            <translation>Windows tidak dapat dimulai. Coba lagi, atau mulai ulang PC.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't answering. Restart the PC, then try again.</source>
+            <translation>Mode Windows tidak merespons. Mulai ulang PC, lalu coba lagi.</translation>
+        </message>
+        <message>
+            <source>Windows mode couldn't sign in to Windows. Restart the PC, then try again.</source>
+            <translation>Mode Windows tidak dapat masuk ke Windows. Mulai ulang PC, lalu coba lagi.</translation>
+        </message>
+        <message>
+            <source>Windows didn't accept Windows mode's sign-in. Try again, and Windows mode signs in afresh.</source>
+            <translation>Windows tidak menerima proses masuk Mode Windows. Coba lagi, dan Mode Windows akan masuk dari awal.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't connect to Windows. Try again, or restart the PC.</source>
+            <translation>Wild OS tidak dapat terhubung ke Windows. Coba lagi, atau mulai ulang PC.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't open the window for %1. Try again, or restart the PC.</source>
+            <translation>Wild OS tidak dapat membuka jendela untuk %1. Coba lagi, atau mulai ulang PC.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start %1. Try again.</source>
+            <translation>Windows tidak dapat memulai %1. Coba lagi.</translation>
+        </message>
+        <message>
+            <source>Windows signed in but wasn't ready to open %1 in time. Try again.</source>
+            <translation>Windows sudah masuk, tetapi tidak siap membuka %1 tepat waktu. Coba lagi.</translation>
+        </message>
+        <message>
+            <source>The connection to Windows ended while %1 was opening. Try again.</source>
+            <translation>Koneksi ke Windows terputus saat %1 sedang dibuka. Coba lagi.</translation>
+        </message>
+        <message>
+            <source>%1 started, but Windows kept its window hidden.</source>
+            <translation>%1 dimulai, tetapi Windows menyembunyikan jendelanya.</translation>
+        </message>
+        <message>
+            <source>%1 didn't show a window.</source>
+            <translation>%1 tidak menampilkan jendela.</translation>
+        </message>
+        <message>
+            <source>%1 closed before it opened. It may have run into a problem.</source>
+            <translation>%1 tertutup sebelum terbuka. Mungkin terjadi masalah.</translation>
+        </message>
+        <message>
+            <source>Opening %1 was cancelled.</source>
+            <translation>Pembukaan %1 dibatalkan.</translation>
+        </message>
+        <message>
+            <source>%1 is already running in Windows, in the background, and didn't open a window this time.</source>
+            <translation>%1 sudah berjalan di Windows, di latar belakang, dan kali ini tidak membuka jendela.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open, and Windows mode never heard why.</source>
+            <translation>%1 tidak terbuka, dan Mode Windows tidak menerima alasannya.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open. Try again, or restart the PC.</source>
+            <translation>%1 tidak terbuka. Coba lagi, atau mulai ulang PC.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Mode Windows</translation>
+        </message>
+        <message>
+            <source>%1 didn't open</source>
+            <translation>%1 tidak terbuka</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>Detail</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Copy %1 into Documents and open the copy?</source>
+            <translation>Aplikasi Windows hanya dapat membuka berkas di folder bersama Anda. Salin %1 ke Dokumen dan buka salinannya?</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Move it to Documents, then try again.</source>
+            <translation>Aplikasi Windows hanya dapat membuka berkas di folder bersama Anda. Pindahkan ke Dokumen, lalu coba lagi.</translation>
+        </message>
+        <message>
+            <source>The file couldn't be copied to Documents. Check there's space on this PC.</source>
+            <translation>Berkas tidak dapat disalin ke Dokumen. Periksa apakah ada ruang di PC ini.</translation>
+        </message>
+        <message>
+            <source>Restart this PC to finish.</source>
+            <translation>Mulai ulang PC ini untuk menyelesaikan.</translation>
+        </message>
+    </context>
+    <context>
         <name>SetupApp</name>
         <message>
             <source>Up to %1 GB</source>

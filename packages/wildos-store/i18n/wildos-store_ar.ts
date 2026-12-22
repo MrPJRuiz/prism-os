@@ -678,6 +678,569 @@
         </message>
     </context>
     <context>
+        <name>Curated</name>
+        <message>
+            <source>Painting and photo editing</source>
+            <translation>الرسم وتحرير الصور</translation>
+        </message>
+        <message>
+            <source>Photoshop</source>
+            <translation>Photoshop</translation>
+        </message>
+        <message>
+            <source>Free, opens PSD files</source>
+            <translation>مجاني، يفتح ملفات PSD</translation>
+        </message>
+        <message>
+            <source>Opens PSD files</source>
+            <translation>يفتح ملفات PSD</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop</source>
+            <translation>بديل جيد لـ Photoshop</translation>
+        </message>
+        <message>
+            <source>Opens your PSD files and keeps their layers.</source>
+            <translation>يفتح ملفات PSD ويحافظ على طبقاتها.</translation>
+        </message>
+        <message>
+            <source>Plays almost any video or audio</source>
+            <translation>يشغّل أي فيديو أو صوت تقريبًا</translation>
+        </message>
+        <message>
+            <source>Windows Media Player</source>
+            <translation>Windows Media Player</translation>
+        </message>
+        <message>
+            <source>Free, no codecs to hunt for</source>
+            <translation>مجاني، دون البحث عن برامج ترميز</translation>
+        </message>
+        <message>
+            <source>Plays almost anything</source>
+            <translation>يشغّل كل شيء تقريبًا</translation>
+        </message>
+        <message>
+            <source>A good swap for Windows Media Player</source>
+            <translation>بديل جيد لـ Windows Media Player</translation>
+        </message>
+        <message>
+            <source>Plays the files Media Player could, and plenty it couldn't, with nothing extra to install.</source>
+            <translation>يشغّل الملفات التي كان Media Player يشغّلها، وكثيرًا مما لم يكن يشغّله، دون تثبيت أي شيء إضافي.</translation>
+        </message>
+        <message>
+            <source>A fast web browser that blocks ads and trackers</source>
+            <translation>مستعرض ويب سريع يحظر الإعلانات وأدوات التتبع</translation>
+        </message>
+        <message>
+            <source>A private web browser</source>
+            <translation>مستعرض ويب خاص</translation>
+        </message>
+        <message>
+            <source>Microsoft Edge</source>
+            <translation>Microsoft Edge</translation>
+        </message>
+        <message>
+            <source>Free, blocks ads and trackers</source>
+            <translation>مجاني، يحظر الإعلانات وأدوات التتبع</translation>
+        </message>
+        <message>
+            <source>Blocks ads</source>
+            <translation>يحظر الإعلانات</translation>
+        </message>
+        <message>
+            <source>A good swap for Edge and Chrome</source>
+            <translation>بديل جيد لـ Edge وChrome</translation>
+        </message>
+        <message>
+            <source>Built on the same engine as Chrome, so your sites and extensions work, without the tracking.</source>
+            <translation>مبني على محرك Chrome نفسه، لذا تعمل مواقعك وملحقاتك، ولكن دون تتبع.</translation>
+        </message>
+        <message>
+            <source>Brave is a fast web browser built on the same engine as Chrome, so websites and Chrome extensions work as you expect. It blocks ads and trackers out of the box and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Brave مستعرض ويب سريع مبني على محرك Chrome نفسه، لذا تعمل مواقع الويب وملحقات Chrome كما تتوقع. يحظر الإعلانات وأدوات التتبع من البداية، ويمكنه استيراد الإشارات المرجعية وكلمات المرور من Edge أو Chrome.</translation>
+        </message>
+        <message>
+            <source>A private browser that makes you look like every other user</source>
+            <translation>مستعرض خاص يجعلك تبدو مثل أي مستخدم آخر</translation>
+        </message>
+        <message>
+            <source>Private browsing, nothing kept</source>
+            <translation>استعراض خاص، دون الاحتفاظ بأي شيء</translation>
+        </message>
+        <message>
+            <source>InPrivate browsing</source>
+            <translation>استعراض InPrivate</translation>
+        </message>
+        <message>
+            <source>Free, forgets everything when closed</source>
+            <translation>مجاني، ينسى كل شيء عند إغلاقه</translation>
+        </message>
+        <message>
+            <source>Forgets everything</source>
+            <translation>ينسى كل شيء</translation>
+        </message>
+        <message>
+            <source>A good swap for InPrivate windows</source>
+            <translation>بديل جيد لنوافذ InPrivate</translation>
+        </message>
+        <message>
+            <source>Every window is private, and sites see the same browser as everyone else's.</source>
+            <translation>كل نافذة خاصة، وترى المواقع المستعرض نفسه الذي تراه لدى الجميع.</translation>
+        </message>
+        <message>
+            <source>Mullvad Browser is made with the Tor Project to stop websites telling you apart from other people. It keeps no history, blocks trackers and clears everything when you close it.</source>
+            <translation>تم تطوير Mullvad Browser مع Tor Project لمنع مواقع الويب من تمييزك عن الآخرين. لا يحتفظ بأي محفوظات، ويحظر أدوات التتبع، ويمسح كل شيء عند إغلاقه.</translation>
+        </message>
+        <message>
+            <source>Mozilla's web browser</source>
+            <translation>مستعرض الويب من Mozilla</translation>
+        </message>
+        <message>
+            <source>Firefox is the web browser made by Mozilla, a non-profit. It runs on its own engine rather than Chrome's, and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Firefox هو مستعرض الويب من Mozilla، وهي مؤسسة غير ربحية. يعمل بمحركه الخاص وليس بمحرك Chrome، ويمكنه استيراد الإشارات المرجعية وكلمات المرور من Edge أو Chrome.</translation>
+        </message>
+        <message>
+            <source>Email, calendar and contacts</source>
+            <translation>البريد الإلكتروني والتقويم وجهات الاتصال</translation>
+        </message>
+        <message>
+            <source>Outlook</source>
+            <translation>Outlook</translation>
+        </message>
+        <message>
+            <source>Free, works with Outlook.com and Gmail</source>
+            <translation>مجاني، يعمل مع Outlook.com وGmail</translation>
+        </message>
+        <message>
+            <source>Works with Outlook.com</source>
+            <translation>يعمل مع Outlook.com</translation>
+        </message>
+        <message>
+            <source>A good swap for Outlook</source>
+            <translation>بديل جيد لـ Outlook</translation>
+        </message>
+        <message>
+            <source>Signs in to Outlook.com, Microsoft 365 and Gmail accounts, with your calendar alongside.</source>
+            <translation>يسجّل الدخول إلى حسابات Outlook.com وMicrosoft 365 وGmail، مع التقويم إلى جانب بريدك.</translation>
+        </message>
+        <message>
+            <source>Fortnite and your Epic library</source>
+            <translation>Fortnite ومكتبتك على Epic</translation>
+        </message>
+        <message>
+            <source>Free, from Epic</source>
+            <translation>مجاني، من Epic</translation>
+        </message>
+        <message>
+            <source>Wild OS recommends getting the Epic Games Launcher straight from Epic. The Flathub version isn't made by Epic and runs in a sandbox, which can stop games finding their install folder and stops games with anti-cheat, such as Fortnite, from starting. Download it from Epic's site and open it.</source>
+            <translation>يوصي Wild OS بالحصول على Epic Games Launcher من Epic مباشرةً. إصدار Flathub ليس من إعداد Epic ويعمل في بيئة معزولة، ما قد يمنع الألعاب من العثور على مجلد تثبيتها ويمنع بدء الألعاب التي تستخدم مكافحة الغش، مثل Fortnite. نزّله من موقع Epic وافتحه.</translation>
+        </message>
+        <message>
+            <source>Get the Epic Games Launcher from Epic</source>
+            <translation>الحصول على Epic Games Launcher من Epic</translation>
+        </message>
+        <message>
+            <source>For your Windows games</source>
+            <translation>لألعاب Windows لديك</translation>
+        </message>
+        <message>
+            <source>Steam for Windows</source>
+            <translation>Steam لنظام Windows</translation>
+        </message>
+        <message>
+            <source>Free, plays most Windows games</source>
+            <translation>مجاني، يشغّل معظم ألعاب Windows</translation>
+        </message>
+        <message>
+            <source>Wild OS recommends Valve's own Steam. This Flathub version runs games in a sandbox, which can stop controllers, overlays and games with anti-cheat from working. Uninstall it, and Get installs Valve's.</source>
+            <translation>يوصي Wild OS بإصدار Steam من Valve نفسها. يشغّل إصدار Flathub هذا الألعاب في بيئة معزولة، ما قد يمنع عمل وحدات التحكم والتراكبات والألعاب التي تستخدم مكافحة الغش. أزل تثبيته، وسيثبّت زر «احصل عليه» إصدار Valve.</translation>
+        </message>
+        <message>
+            <source>Plays Windows games</source>
+            <translation>يشغّل ألعاب Windows</translation>
+        </message>
+        <message>
+            <source>Your Steam library comes with you</source>
+            <translation>مكتبة Steam تنتقل معك</translation>
+        </message>
+        <message>
+            <source>Sign in and most of your Windows games install and play as they did before.</source>
+            <translation>سجّل الدخول، وستتمكن من تثبيت معظم ألعاب Windows ولعبها كما في السابق.</translation>
+        </message>
+        <message>
+            <source>Steam on Wild OS runs most Windows games through Proton, which is built in. Sign in and your library is there, with saves synced through Steam Cloud.</source>
+            <translation>يشغّل Steam على Wild OS معظم ألعاب Windows عبر Proton المدمج فيه. سجّل الدخول لتجد مكتبتك، مع مزامنة الألعاب المحفوظة عبر Steam Cloud.</translation>
+        </message>
+        <message>
+            <source>Photo retouching and editing</source>
+            <translation>تنقيح الصور وتحريرها</translation>
+        </message>
+        <message>
+            <source>Photoshop Elements</source>
+            <translation>Photoshop Elements</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop Elements</source>
+            <translation>بديل جيد لـ Photoshop Elements</translation>
+        </message>
+        <message>
+            <source>Retouch, crop and fix photos with layers, masks and filters.</source>
+            <translation>نقّح الصور واقتصها وأصلحها باستخدام الطبقات والأقنعة وعوامل التصفية.</translation>
+        </message>
+        <message>
+            <source>Vector drawing and logos</source>
+            <translation>الرسم المتجهي والشعارات</translation>
+        </message>
+        <message>
+            <source>Illustrator</source>
+            <translation>Illustrator</translation>
+        </message>
+        <message>
+            <source>Free, opens SVG and PDF files</source>
+            <translation>مجاني، يفتح ملفات SVG وPDF</translation>
+        </message>
+        <message>
+            <source>Opens SVG and PDF</source>
+            <translation>يفتح SVG وPDF</translation>
+        </message>
+        <message>
+            <source>A good swap for Illustrator</source>
+            <translation>بديل جيد لـ Illustrator</translation>
+        </message>
+        <message>
+            <source>Draws logos, diagrams and print work, and opens SVG, PDF and many AI files.</source>
+            <translation>يرسم الشعارات والمخططات وأعمال الطباعة، ويفتح ملفات SVG وPDF والعديد من ملفات AI.</translation>
+        </message>
+        <message>
+            <source>Video editing</source>
+            <translation>تحرير الفيديو</translation>
+        </message>
+        <message>
+            <source>Clipchamp</source>
+            <translation>Clipchamp</translation>
+        </message>
+        <message>
+            <source>Free, edits in 4K</source>
+            <translation>مجاني، يحرّر بدقة 4K</translation>
+        </message>
+        <message>
+            <source>Edits in 4K</source>
+            <translation>يحرّر بدقة 4K</translation>
+        </message>
+        <message>
+            <source>A good swap for Clipchamp</source>
+            <translation>بديل جيد لـ Clipchamp</translation>
+        </message>
+        <message>
+            <source>Cut, trim and add titles and music on a proper timeline, then export for YouTube or your phone.</source>
+            <translation>قص المقاطع واقتطعها وأضف العناوين والموسيقى على مخطط زمني حقيقي، ثم صدّرها إلى YouTube أو هاتفك.</translation>
+        </message>
+        <message>
+            <source>Screen recording and streaming</source>
+            <translation>تسجيل الشاشة والبث</translation>
+        </message>
+        <message>
+            <source>Xbox Game Bar recording</source>
+            <translation>تسجيل Xbox Game Bar</translation>
+        </message>
+        <message>
+            <source>Free, records and streams</source>
+            <translation>مجاني، يسجّل ويبث</translation>
+        </message>
+        <message>
+            <source>Records and streams</source>
+            <translation>يسجّل ويبث</translation>
+        </message>
+        <message>
+            <source>A good swap for Game Bar recording</source>
+            <translation>بديل جيد لتسجيل Game Bar</translation>
+        </message>
+        <message>
+            <source>Records your screen or a game, or streams it live to Twitch and YouTube.</source>
+            <translation>يسجّل الشاشة أو لعبة، أو يبثها مباشرةً على Twitch وYouTube.</translation>
+        </message>
+        <message>
+            <source>Record and edit audio</source>
+            <translation>تسجيل الصوت وتحريره</translation>
+        </message>
+        <message>
+            <source>Sound Recorder</source>
+            <translation>مسجل الصوت</translation>
+        </message>
+        <message>
+            <source>Free, records and edits sound</source>
+            <translation>مجاني، يسجّل الصوت ويحرّره</translation>
+        </message>
+        <message>
+            <source>Edits audio</source>
+            <translation>يحرّر الصوت</translation>
+        </message>
+        <message>
+            <source>A good swap for Sound Recorder</source>
+            <translation>بديل جيد لمسجل الصوت</translation>
+        </message>
+        <message>
+            <source>Records from your microphone and lets you cut, clean up and export the result.</source>
+            <translation>يسجّل من الميكروفون ويتيح لك قص النتيجة وتنقيتها وتصديرها.</translation>
+        </message>
+        <message>
+            <source>Reads PDFs and fills in forms</source>
+            <translation>يقرأ ملفات PDF ويملأ النماذج</translation>
+        </message>
+        <message>
+            <source>Adobe Acrobat Reader</source>
+            <translation>Adobe Acrobat Reader</translation>
+        </message>
+        <message>
+            <source>Free, signs and fills in PDFs</source>
+            <translation>مجاني، يوقّع ملفات PDF ويملؤها</translation>
+        </message>
+        <message>
+            <source>Fills in PDF forms</source>
+            <translation>يملأ نماذج PDF</translation>
+        </message>
+        <message>
+            <source>A good swap for Acrobat Reader</source>
+            <translation>بديل جيد لـ Acrobat Reader</translation>
+        </message>
+        <message>
+            <source>Reads, annotates and fills in PDF forms, and can add your signature.</source>
+            <translation>يقرأ نماذج PDF ويضيف التعليقات إليها ويملؤها، ويمكنه إضافة توقيعك.</translation>
+        </message>
+        <message>
+            <source>Plain text notes and files</source>
+            <translation>ملاحظات وملفات نصية عادية</translation>
+        </message>
+        <message>
+            <source>Notepad</source>
+            <translation>المفكرة</translation>
+        </message>
+        <message>
+            <source>Free, opens any text file</source>
+            <translation>مجاني، يفتح أي ملف نصي</translation>
+        </message>
+        <message>
+            <source>Plain text</source>
+            <translation>نص عادي</translation>
+        </message>
+        <message>
+            <source>A good swap for Notepad</source>
+            <translation>بديل جيد للمفكرة</translation>
+        </message>
+        <message>
+            <source>Opens any text file instantly, with tabs and colour for code.</source>
+            <translation>يفتح أي ملف نصي على الفور، مع علامات تبويب وألوان للتعليمات البرمجية.</translation>
+        </message>
+        <message>
+            <source>Simple drawing</source>
+            <translation>رسم بسيط</translation>
+        </message>
+        <message>
+            <source>Paint</source>
+            <translation>الرسام</translation>
+        </message>
+        <message>
+            <source>Free, quick and simple</source>
+            <translation>مجاني وسريع وبسيط</translation>
+        </message>
+        <message>
+            <source>Quick sketches</source>
+            <translation>رسومات سريعة</translation>
+        </message>
+        <message>
+            <source>A good swap for Paint</source>
+            <translation>بديل جيد للرسام</translation>
+        </message>
+        <message>
+            <source>Quick drawings, crops and annotations without learning anything new.</source>
+            <translation>رسومات واقتصاص وتعليقات سريعة دون تعلّم أي شيء جديد.</translation>
+        </message>
+        <message>
+            <source>Zip, 7z and RAR files</source>
+            <translation>ملفات Zip و7z وRAR</translation>
+        </message>
+        <message>
+            <source>WinRAR and 7-Zip</source>
+            <translation>WinRAR و7-Zip</translation>
+        </message>
+        <message>
+            <source>Free, opens RAR and 7z</source>
+            <translation>مجاني، يفتح RAR و7z</translation>
+        </message>
+        <message>
+            <source>Opens RAR and 7z</source>
+            <translation>يفتح RAR و7z</translation>
+        </message>
+        <message>
+            <source>A good swap for WinRAR and 7-Zip</source>
+            <translation>بديل جيد لـ WinRAR و7-Zip</translation>
+        </message>
+        <message>
+            <source>Opens and makes zip, 7z and RAR archives straight from Files.</source>
+            <translation>يفتح أرشيفات zip و7z وRAR وينشئها من الملفات مباشرةً.</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen clips</source>
+            <translation>لقطات الشاشة ومقاطعها</translation>
+        </message>
+        <message>
+            <source>Snipping Tool</source>
+            <translation>أداة القطع</translation>
+        </message>
+        <message>
+            <source>Free, grabs any part of the screen</source>
+            <translation>مجاني، يلتقط أي جزء من الشاشة</translation>
+        </message>
+        <message>
+            <source>Press Print Screen</source>
+            <translation>اضغط على Print Screen</translation>
+        </message>
+        <message>
+            <source>A good swap for Snipping Tool</source>
+            <translation>بديل جيد لأداة القطع</translation>
+        </message>
+        <message>
+            <source>Press Print Screen to grab the screen, a window or an area, then mark it up.</source>
+            <translation>اضغط على Print Screen لالتقاط الشاشة أو نافذة أو منطقة، ثم أضف علاماتك عليها.</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>كتابة</translation>
+        </message>
+        <message>
+            <source>Opens your Word files.</source>
+            <translation>يفتح ملفات Word.</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Tables</translation>
+        </message>
+        <message>
+            <source>Opens your Excel files.</source>
+            <translation>يفتح ملفات Excel.</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Slides</translation>
+        </message>
+        <message>
+            <source>Opens your PowerPoint files.</source>
+            <translation>يفتح ملفات PowerPoint.</translation>
+        </message>
+        <message>
+            <source>Mail</source>
+            <translation>البريد</translation>
+        </message>
+        <message>
+            <source>Mail, calendar and people.</source>
+            <translation>البريد والتقويم والأشخاص.</translation>
+        </message>
+        <message>
+            <source>PDF</source>
+            <translation>PDF</translation>
+        </message>
+        <message>
+            <source>Read, fill in and sign.</source>
+            <translation>القراءة والملء والتوقيع.</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>التقاط</translation>
+        </message>
+        <message>
+            <source>Screenshots and recording.</source>
+            <translation>لقطات الشاشة والتسجيل.</translation>
+        </message>
+        <message>
+            <source>Notes</source>
+            <translation>ملاحظات</translation>
+        </message>
+        <message>
+            <source>Notes that stay on this PC.</source>
+            <translation>ملاحظات تبقى على هذا الكمبيوتر.</translation>
+        </message>
+        <message>
+            <source>Remote</source>
+            <translation>الوصول عن بُعد</translation>
+        </message>
+        <message>
+            <source>Remote Desktop and SSH.</source>
+            <translation>سطح المكتب البعيد وSSH.</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>الموسيقى</translation>
+        </message>
+        <message>
+            <source>Plays your own music files.</source>
+            <translation>يشغّل ملفات الموسيقى الخاصة بك.</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>مقاطع الفيديو</translation>
+        </message>
+        <message>
+            <source>Plays your own videos.</source>
+            <translation>يشغّل مقاطع الفيديو الخاصة بك.</translation>
+        </message>
+        <message>
+            <source>Voice</source>
+            <translation>الصوت</translation>
+        </message>
+        <message>
+            <source>Record, with a transcript.</source>
+            <translation>التسجيل مع نص مكتوب.</translation>
+        </message>
+        <message>
+            <source>Backup</source>
+            <translation>النسخ الاحتياطي</translation>
+        </message>
+        <message>
+            <source>Encrypted backups to a drive.</source>
+            <translation>نسخ احتياطية مشفرة على محرك أقراص.</translation>
+        </message>
+        <message>
+            <source>Archive</source>
+            <translation>Archive</translation>
+        </message>
+        <message>
+            <source>Open and make zip files.</source>
+            <translation>فتح ملفات zip وإنشاؤها.</translation>
+        </message>
+        <message>
+            <source>Calculator</source>
+            <translation>الآلة الحاسبة</translation>
+        </message>
+        <message>
+            <source>Standard and scientific.</source>
+            <translation>قياسية وعلمية.</translation>
+        </message>
+        <message>
+            <source>Terminal</source>
+            <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>The command line.</source>
+            <translation>سطر الأوامر.</translation>
+        </message>
+        <message>
+            <source>Ganger</source>
+            <translation>Ganger</translation>
+        </message>
+        <message>
+            <source>AI coding agents on this PC. Beta.</source>
+            <translation>وكلاء برمجة بالذكاء الاصطناعي على هذا الكمبيوتر. إصدار تجريبي.</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>المبرّد</translation>
+        </message>
+        <message>
+            <source>The screen, pump and fans of an NZXT Kraken.</source>
+            <translation>شاشة NZXT Kraken ومضخته ومراوحه.</translation>
+        </message>
+    </context>
+    <context>
         <name>DiscoverPage</name>
         <message>
             <source>Discover</source>

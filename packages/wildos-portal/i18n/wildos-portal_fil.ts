@@ -569,4 +569,11 @@
             <translation>Itong computer</translation>
         </message>
     </context>
+    <context>
+        <name>Thumbnails</name>
+        <message>
+            <source>No preview</source>
+            <translation>Walang preview</translation>
+        </message>
+    </context>
 </TS>

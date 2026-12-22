@@ -511,4 +511,31 @@
             <translation>Tilbake</translation>
         </message>
     </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Keep this version</source>
+            <translation>Behold denne versjonen</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>Start på nytt</translation>
+        </message>
+        <message>
+            <source>You're trying a restore point</source>
+            <translation>Du prøver et gjenopprettingspunkt</translation>
+        </message>
+        <message>
+            <source>This is your PC as it was at an earlier restore point. Nothing has changed yet. Keep this version, or restart to return to your PC as it was.</source>
+            <translation>Dette er PC-en slik den var ved et tidligere gjenopprettingspunkt. Ingenting er endret ennå. Behold denne versjonen, eller start på nytt for å gå tilbake til PC-en slik den var.</translation>
+        </message>
+        <message>
+            <source>Wild OS could not go back</source>
+            <translation>Wild OS kunne ikke gå tilbake</translation>
+        </message>
+        <message>
+            <source>Nothing was changed. You can try again, or restart and hold Shift for start-up recovery, which can also go back.</source>
+            <translation>Ingenting ble endret. Du kan prøve på nytt, eller starte på nytt og holde nede Shift for oppstartsgjenoppretting, som også kan gå tilbake.</translation>
+        </message>
+    </context>
 </TS>

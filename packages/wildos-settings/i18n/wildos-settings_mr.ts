@@ -597,15 +597,15 @@
         </message>
         <message>
             <source>Installed pointers</source>
-            <translation type="unfinished" />
+            <translation>इंस्टॉल केलेले पॉइंटर</translation>
         </message>
         <message>
             <source>Other pointer sets on this PC</source>
-            <translation type="unfinished" />
+            <translation>या PC वरील इतर पॉइंटर संच</translation>
         </message>
         <message>
             <source>Choose a pointer set</source>
-            <translation type="unfinished" />
+            <translation>पॉइंटर संच निवडा</translation>
         </message>
     </context>
     <context>
@@ -18500,6 +18500,241 @@
         <message>
             <source>Choose a folder of pictures</source>
             <translation>चित्रांचा फोल्डर निवडा</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>ड्रायव्हर इंस्टॉल झाले</translation>
+        </message>
+        <message>
+            <source>Wild OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>Wild OS ने या PC मधील हार्डवेअरसाठी ड्रायव्हर इंस्टॉल केले. ते वापरण्यासाठी रीस्टार्ट करा.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>आवाज मिळवण्यासाठी रीस्टार्ट करा</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Wild OS switched it to another one, which works after a restart.</source>
+            <translation>या PC ची साउंड चिप तिच्या नेहमीच्या ड्रायव्हरसह सुरू झाली नाही. Wild OS ने ती दुसऱ्या ड्रायव्हरवर स्विच केली आहे, जो रीस्टार्टनंतर काम करेल.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>ग्राफिक्स दुरुस्त करण्यासाठी रीस्टार्ट करा</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Wild OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>तुमचे ग्राफिक्स कार्ड नीट सुरू झाले नाही, त्यामुळे स्क्रीन प्रोसेसरद्वारे दाखवली जात आहे आणि व्हिडिओ व वेबसाइट्स हळू चालतील. Wild OS ने या PC ला न जुळणारे एक सेटिंग बदलले आहे. कार्ड वापरण्यासाठी रीस्टार्ट करा.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>तुमचे ग्राफिक्स कार्ड काम करत नाही</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Wild OS ला या PC चे ग्राफिक्स कार्ड सुरू करता आले नाही, त्यामुळे स्क्रीन प्रोसेसरद्वारे दाखवली जात आहे. व्हिडिओ, गेम्स आणि काही वेबसाइट्स नेहमीपेक्षा हळू चालतील.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>NVIDIA चा ड्रायव्हर मिळवा</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>तुमचे NVIDIA ग्राफिक्स मूलभूत ड्रायव्हर वापरत आहे. NVIDIA चा ड्रायव्हर अधिक वेगवान आहे आणि अधिक ॲप्स व गेम्ससोबत चालतो.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>NVIDIA च्या स्वतःच्या ड्रायव्हरवर स्विच करा</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>या PC वरील Debian चा NVIDIA ड्रायव्हर चालू राहील, पण NVIDIA ची स्वतःची आवृत्ती नवीन आहे आणि गेम्समध्ये, विशेषतः VSync सोबत, कमी त्रुटी देते. तुमच्या सोयीनुसार सेटिंग्जमध्ये बदला.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>वाय-फायला ड्रायव्हर लागतो</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>या PC च्या Broadcom वाय-फायला Broadcom चा ड्रायव्हर लागतो. केबल किंवा फोन टेदरिंगने कनेक्ट करा, नंतर ते सेटिंग्जमध्ये सेट अप करा.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Xbox Wireless Adapter ला ड्रायव्हर लागतो</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>तुमच्या Xbox Wireless Adapter चा ड्रायव्हर इंस्टॉल होईपर्यंत कंट्रोलर त्याच्याशी कनेक्ट होऊ शकत नाहीत. ते सेटिंग्जमध्ये सेट अप करा.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>तुमच्या कॅमेऱ्याला ड्रायव्हर लागतो</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>या Mac च्या FaceTime HD कॅमेऱ्याला ड्रायव्हर आणि त्यासाठीचे Apple चे सॉफ्टवेअर लागते. ते सेटिंग्जमध्ये सेट अप करा.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>सेटअप</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>रीसायकल बिन</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>जुने रिस्टोअर पॉइंट्स</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>अपडेट फाइल्स</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>ॲप कॅश</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>काढून टाकलेल्या ॲप्सचे उरलेले भाग</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>Windows मोडमधील न वापरलेली जागा</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>डाउनलोड्समधील मोठ्या फाइल्स</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>जागा आपोआप मोकळी केली</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Wild OS cleared %1: %2.</source>
+            <translation>डिस्क जवळजवळ भरली होती, त्यामुळे Wild OS ने %1 जागा मोकळी केली: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>सेटिंग्ज उघडा</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>NVIDIA चा ड्रायव्हर काढला गेला</translation>
+        </message>
+        <message>
+            <source>Wild OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/wildos/graphics-driver.</source>
+            <translation>स्क्रीन चालू राहावी म्हणून Wild OS ने ओपन ड्रायव्हर परत आणला आणि नंतर रीस्टार्ट केले. तुम्ही सेटिंग्ज &gt; ग्राफिक्स ड्रायव्हर मध्ये NVIDIA चा ड्रायव्हर पुन्हा वापरून पाहू शकता किंवा दुसरी आवृत्ती निवडू शकता. PC तेव्हा काय करत होता ते /var/log/wildos/graphics-driver मध्ये सेव्ह केले आहे.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>NVIDIA चा ड्रायव्हर सुरू झाला नाही</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>स्क्रीन चालू राहावी म्हणून Wild OS ओपन ड्रायव्हरसह सुरू झाले. तुम्ही सेटिंग्ज &gt; ग्राफिक्स ड्रायव्हर मध्ये NVIDIA चा ड्रायव्हर पुन्हा इंस्टॉल करू शकता. काय झाले ते /var/log/wildos/graphics-driver.log मध्ये आहे.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>32-बिट ॲप्ससाठी आणखी एकदा रीस्टार्ट करा</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Wild OS has updated it now. Restart once more and they will work.</source>
+            <translation>Steam आणि 32-बिट ॲप्स चालू केली होती, पण स्टार्ट-अप मेनू अपडेट झालाच नाही, त्यामुळे ती बंद राहिली. Wild OS ने आता तो अपडेट केला आहे. आणखी एकदा रीस्टार्ट करा म्हणजे ती चालतील.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>32-बिट ॲप्स चालू करता आली नाहीत</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Wild OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/wildos/32bit.log.</source>
+            <translation>Steam आणि 32-बिट ॲप्स चालू केली आहेत, पण Wild OS ला स्टार्ट-अप मेनू अपडेट करता आला नाही, त्यामुळे ती अजूनही बंद आहेत आणि रीस्टार्ट केल्याने ते बदलणार नाही. काय चुकले ते /var/log/wildos/32bit.log मध्ये आहे.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>मेमरी वाचवा चालू आहे</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Wild OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>या PC मध्ये 4 GB किंवा त्याहून कमी मेमरी आहे, त्यामुळे Wild OS काही काळ न वापरलेली मेमरी कॉम्प्रेस करते. तुम्ही हे सेटिंग्ज &gt; पॉवर मध्ये बंद करू शकता.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>मेमरी वाचवा बंद आहे</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>ॲप्स शक्य तितक्या वेगाने उघडण्यासाठी या PC मध्ये पुरेशी मेमरी आहे. तुम्ही सेटिंग्ज &gt; पॉवर मध्ये मेमरी वाचवा कधीही चालू करू शकता.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>चालू करा</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>आहे तसेच ठेवा</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>कमी मेमरी वापरायची?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Wild OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>मेमरी वाचवा हे काही काळ न वापरलेली मेमरी कॉम्प्रेस करते, त्यामुळे Wild OS कमी मेमरी वापरते. PC निष्क्रिय राहिल्यानंतर ॲप्स थोडी हळू उघडू शकतात. तुम्ही हे सेटिंग्ज &gt; पॉवर मध्ये कधीही बदलू शकता.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>NVIDIA चा ड्रायव्हर</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>वाय-फाय ड्रायव्हर</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Xbox Wireless Adapter चा ड्रायव्हर</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>कॅमेऱ्याचा ड्रायव्हर</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>रीस्टार्ट करा आणि निळी स्क्रीन दिसताच खाली जाणारी ॲरो की दाबा (ती फक्त 10 सेकंद थांबते). Continue boot नव्हे तर Enroll MOK निवडा, नंतर Continue, नंतर Yes. कोड %1 लहान अक्षरांत टाइप करा आणि Enter दाबा (टाइप करताना काहीही दिसत नाही), नंतर Reboot निवडा. सेटिंग्जमध्ये त्याचे चित्र आहे.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>%1 Secure Boot चालू असताना सुरू होऊ शकत नाही</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>या PC च्या फर्मवेअरने ड्रायव्हरच्या की वर विश्वास ठेवण्याची विनंती स्वीकारली नाही, त्यामुळे ती मंजूर करण्यासाठी निळी स्क्रीन दिसणार नाही. तुम्ही काय करू शकता ते सेटिंग्जमध्ये आहे.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>निळी स्क्रीन दिसली नाही</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 बंद आहे, कारण त्याची की अजून मंजूर झालेली नाही आणि हा PC तुम्हाला न विचारता सुरू झाला.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>ड्रायव्हरची की मंजूर झाली नाही</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 बंद आहे, कारण निळ्या स्क्रीनची वेळ संपली, ती बंद केली गेली किंवा तिला योग्य कोड मिळाला नाही. पुढच्या रीस्टार्टला ती स्क्रीन पुन्हा दिसेल.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1 सुरू होण्यासाठी आणखी एक पायरी बाकी आहे</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>Secure Boot चालू आहे, त्यामुळे ज्या की ने ड्रायव्हरवर स्वाक्षरी केली आहे तिच्यावर या PC ने विश्वास ठेवणे आवश्यक आहे.</translation>
         </message>
     </context>
     <context>

@@ -2,6 +2,49 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="de">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>Sicherer Start</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Datenträgerkennwort eingeben</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>Dieses Kennwort hat nicht funktioniert. Versuchen Sie es erneut.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>PIN zum Starten eingeben</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>Diese PIN hat nicht funktioniert. Versuchen Sie es erneut.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Geben Sie die PIN Ihres Sicherheitsschlüssels ein</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Berühren Sie Ihren Sicherheitsschlüssel</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Lockdown-Kennwort eingeben</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>Ihre Dateien bleiben bis zur Eingabe verschlüsselt</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Die Feststelltaste ist aktiviert</translation>
+        </message>
+    </context>
+    <context>
         <name>ColourPickerDialog</name>
         <message>
             <source>Use this colour</source>

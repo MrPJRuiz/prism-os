@@ -745,7 +745,11 @@ bool SetupService::SetLocale(const QString &language, const QString &formats)
     for (const char *key : {"LC_NUMERIC", "LC_TIME", "LC_MONETARY", "LC_PAPER", "LC_MEASUREMENT"}) {
         text += QByteArray(key) + '=' + formats.toUtf8() + '\n';
     }
-    if (!writeAtomically(QStringLiteral("/etc/default/locale"), text, 0644)) {
+    // Debian's file is a link to /etc/locale.conf, which systemd reads for
+    // every service. Writing over the link left those in the old language.
+    const QString path = QStringLiteral("/etc/default/locale");
+    const QString real = QFileInfo(path).canonicalFilePath();
+    if (!writeAtomically(real.isEmpty() ? path : real, text, 0644)) {
         return refuse(QStringLiteral("Failed"), QStringLiteral("The language could not be saved."));
     }
     ::sync();

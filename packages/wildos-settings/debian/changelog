@@ -1,3 +1,14 @@
+wildos-settings (0.1.300) trixie; urgency=medium
+
+  * The computer's own language follows the one chosen in Settings, for the
+    sign-in screen, services and start-up. An administrator's choice counts,
+    or that of the only account.
+  * Spelling dictionaries for the languages in use are fetched in the
+    background.
+  * Driver, Secure Boot, memory and free space notifications are translated.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 11:00:56 +0000
+
 wildos-settings (0.1.299) trixie; urgency=medium
 
   * Networks can be Work as well as Home and Public. Work finds and uses

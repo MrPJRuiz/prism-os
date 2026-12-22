@@ -1,0 +1,24 @@
+[Unit]
+Description=Fetch what the languages in use need, such as spelling dictionaries
+Documentation=file:///usr/libexec/wildos/system-language
+ConditionPathExists=/var/lib/wildos/language/pending
+ConditionKernelCommandLine=!wildos.mode=recovery
+ConditionKernelCommandLine=!wildos.snapshot
+Wants=network-online.target
+After=network-online.target
+# Offline or a mirror down: a few tries, then again at the next start-up.
+StartLimitIntervalSec=1d
+StartLimitBurst=5
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/wildos/system-language packs
+Restart=on-failure
+RestartSec=20min
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=1h
+# The script is told, not apt: it stops a download at once and lets packages
+# being set up finish.
+KillMode=mixed
+TimeoutStopSec=15min

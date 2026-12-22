@@ -678,6 +678,569 @@
         </message>
     </context>
     <context>
+        <name>Curated</name>
+        <message>
+            <source>Painting and photo editing</source>
+            <translation>그림 그리기 및 사진 편집</translation>
+        </message>
+        <message>
+            <source>Photoshop</source>
+            <translation>Photoshop</translation>
+        </message>
+        <message>
+            <source>Free, opens PSD files</source>
+            <translation>무료, PSD 파일 열기</translation>
+        </message>
+        <message>
+            <source>Opens PSD files</source>
+            <translation>PSD 파일 열기</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop</source>
+            <translation>Photoshop 대신 쓰기 좋은 앱</translation>
+        </message>
+        <message>
+            <source>Opens your PSD files and keeps their layers.</source>
+            <translation>PSD 파일을 레이어 그대로 엽니다.</translation>
+        </message>
+        <message>
+            <source>Plays almost any video or audio</source>
+            <translation>거의 모든 비디오와 오디오 재생</translation>
+        </message>
+        <message>
+            <source>Windows Media Player</source>
+            <translation>Windows Media Player</translation>
+        </message>
+        <message>
+            <source>Free, no codecs to hunt for</source>
+            <translation>무료, 코덱을 찾을 필요 없음</translation>
+        </message>
+        <message>
+            <source>Plays almost anything</source>
+            <translation>거의 모든 파일 재생</translation>
+        </message>
+        <message>
+            <source>A good swap for Windows Media Player</source>
+            <translation>Windows Media Player 대신 쓰기 좋은 앱</translation>
+        </message>
+        <message>
+            <source>Plays the files Media Player could, and plenty it couldn't, with nothing extra to install.</source>
+            <translation>Media Player에서 재생되던 파일은 물론 재생되지 않던 많은 파일도 추가 설치 없이 재생합니다.</translation>
+        </message>
+        <message>
+            <source>A fast web browser that blocks ads and trackers</source>
+            <translation>광고와 추적기를 차단하는 빠른 웹 브라우저</translation>
+        </message>
+        <message>
+            <source>A private web browser</source>
+            <translation>개인 정보를 보호하는 웹 브라우저</translation>
+        </message>
+        <message>
+            <source>Microsoft Edge</source>
+            <translation>Microsoft Edge</translation>
+        </message>
+        <message>
+            <source>Free, blocks ads and trackers</source>
+            <translation>무료, 광고 및 추적기 차단</translation>
+        </message>
+        <message>
+            <source>Blocks ads</source>
+            <translation>광고 차단</translation>
+        </message>
+        <message>
+            <source>A good swap for Edge and Chrome</source>
+            <translation>Edge와 Chrome 대신 쓰기 좋은 앱</translation>
+        </message>
+        <message>
+            <source>Built on the same engine as Chrome, so your sites and extensions work, without the tracking.</source>
+            <translation>Chrome과 같은 엔진으로 만들어져 사용하던 사이트와 확장 프로그램이 추적 없이 작동합니다.</translation>
+        </message>
+        <message>
+            <source>Brave is a fast web browser built on the same engine as Chrome, so websites and Chrome extensions work as you expect. It blocks ads and trackers out of the box and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Brave는 Chrome과 같은 엔진으로 만든 빠른 웹 브라우저로, 웹 사이트와 Chrome 확장 프로그램이 기대한 대로 작동합니다. 처음부터 광고와 추적기를 차단하며 Edge나 Chrome에서 책갈피와 암호를 가져올 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>A private browser that makes you look like every other user</source>
+            <translation>다른 모든 사용자와 똑같아 보이게 하는 프라이빗 브라우저</translation>
+        </message>
+        <message>
+            <source>Private browsing, nothing kept</source>
+            <translation>아무것도 남기지 않는 프라이빗 브라우징</translation>
+        </message>
+        <message>
+            <source>InPrivate browsing</source>
+            <translation>InPrivate 브라우징</translation>
+        </message>
+        <message>
+            <source>Free, forgets everything when closed</source>
+            <translation>무료, 닫으면 모두 삭제</translation>
+        </message>
+        <message>
+            <source>Forgets everything</source>
+            <translation>모두 삭제</translation>
+        </message>
+        <message>
+            <source>A good swap for InPrivate windows</source>
+            <translation>InPrivate 창 대신 쓰기 좋은 앱</translation>
+        </message>
+        <message>
+            <source>Every window is private, and sites see the same browser as everyone else's.</source>
+            <translation>모든 창이 프라이빗이며, 사이트에는 모든 사용자의 브라우저가 똑같이 보입니다.</translation>
+        </message>
+        <message>
+            <source>Mullvad Browser is made with the Tor Project to stop websites telling you apart from other people. It keeps no history, blocks trackers and clears everything when you close it.</source>
+            <translation>Mullvad Browser는 웹 사이트가 사용자를 다른 사람과 구별하지 못하도록 Tor Project와 함께 만들었습니다. 기록을 남기지 않고 추적기를 차단하며 닫을 때 모든 데이터를 지웁니다.</translation>
+        </message>
+        <message>
+            <source>Mozilla's web browser</source>
+            <translation>Mozilla의 웹 브라우저</translation>
+        </message>
+        <message>
+            <source>Firefox is the web browser made by Mozilla, a non-profit. It runs on its own engine rather than Chrome's, and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Firefox는 비영리 단체인 Mozilla에서 만든 웹 브라우저입니다. Chrome 엔진이 아닌 자체 엔진으로 실행되며 Edge나 Chrome에서 책갈피와 암호를 가져올 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Email, calendar and contacts</source>
+            <translation>메일, 일정 및 연락처</translation>
+        </message>
+        <message>
+            <source>Outlook</source>
+            <translation>Outlook</translation>
+        </message>
+        <message>
+            <source>Free, works with Outlook.com and Gmail</source>
+            <translation>무료, Outlook.com 및 Gmail 지원</translation>
+        </message>
+        <message>
+            <source>Works with Outlook.com</source>
+            <translation>Outlook.com 지원</translation>
+        </message>
+        <message>
+            <source>A good swap for Outlook</source>
+            <translation>Outlook 대신 쓰기 좋은 앱</translation>
+        </message>
+        <message>
+            <source>Signs in to Outlook.com, Microsoft 365 and Gmail accounts, with your calendar alongside.</source>
+            <translation>Outlook.com, Microsoft 365 및 Gmail 계정에 로그인하고 일정도 함께 볼 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Fortnite and your Epic library</source>
+            <translation>Fortnite 및 Epic 라이브러리</translation>
+        </message>
+        <message>
+            <source>Free, from Epic</source>
+            <translation>무료, Epic 제공</translation>
+        </message>
+        <message>
+            <source>Wild OS recommends getting the Epic Games Launcher straight from Epic. The Flathub version isn't made by Epic and runs in a sandbox, which can stop games finding their install folder and stops games with anti-cheat, such as Fortnite, from starting. Download it from Epic's site and open it.</source>
+            <translation>Wild OS에서는 Epic Games Launcher를 Epic에서 직접 받는 것을 권장합니다. Flathub 버전은 Epic에서 만든 것이 아니며 샌드박스에서 실행되므로, 게임이 설치 폴더를 찾지 못할 수 있고 Fortnite처럼 안티치트를 사용하는 게임은 시작되지 않습니다. Epic 사이트에서 다운로드하여 여세요.</translation>
+        </message>
+        <message>
+            <source>Get the Epic Games Launcher from Epic</source>
+            <translation>Epic에서 Epic Games Launcher 받기</translation>
+        </message>
+        <message>
+            <source>For your Windows games</source>
+            <translation>Windows 게임용</translation>
+        </message>
+        <message>
+            <source>Steam for Windows</source>
+            <translation>Windows용 Steam</translation>
+        </message>
+        <message>
+            <source>Free, plays most Windows games</source>
+            <translation>무료, 대부분의 Windows 게임 실행</translation>
+        </message>
+        <message>
+            <source>Wild OS recommends Valve's own Steam. This Flathub version runs games in a sandbox, which can stop controllers, overlays and games with anti-cheat from working. Uninstall it, and Get installs Valve's.</source>
+            <translation>Wild OS에서는 Valve에서 직접 제공하는 Steam을 권장합니다. 이 Flathub 버전은 샌드박스에서 게임을 실행하므로 컨트롤러, 오버레이 및 안티치트를 사용하는 게임이 작동하지 않을 수 있습니다. 제거한 후 받기를 선택하면 Valve 버전이 설치됩니다.</translation>
+        </message>
+        <message>
+            <source>Plays Windows games</source>
+            <translation>Windows 게임 실행</translation>
+        </message>
+        <message>
+            <source>Your Steam library comes with you</source>
+            <translation>Steam 라이브러리를 그대로 사용하세요</translation>
+        </message>
+        <message>
+            <source>Sign in and most of your Windows games install and play as they did before.</source>
+            <translation>로그인하면 대부분의 Windows 게임을 예전처럼 설치하고 플레이할 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Steam on Wild OS runs most Windows games through Proton, which is built in. Sign in and your library is there, with saves synced through Steam Cloud.</source>
+            <translation>Wild OS의 Steam은 기본 제공되는 Proton을 통해 대부분의 Windows 게임을 실행합니다. 로그인하면 라이브러리가 바로 나타나고 저장 데이터는 Steam Cloud로 동기화됩니다.</translation>
+        </message>
+        <message>
+            <source>Photo retouching and editing</source>
+            <translation>사진 보정 및 편집</translation>
+        </message>
+        <message>
+            <source>Photoshop Elements</source>
+            <translation>Photoshop Elements</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop Elements</source>
+            <translation>Photoshop Elements 대신 쓰기 좋은 앱</translation>
+        </message>
+        <message>
+            <source>Retouch, crop and fix photos with layers, masks and filters.</source>
+            <translation>레이어, 마스크 및 필터로 사진을 보정하고 자르고 수정하세요.</translation>
+        </message>
+        <message>
+            <source>Vector drawing and logos</source>
+            <translation>벡터 드로잉 및 로고</translation>
+        </message>
+        <message>
+            <source>Illustrator</source>
+            <translation>Illustrator</translation>
+        </message>
+        <message>
+            <source>Free, opens SVG and PDF files</source>
+            <translation>무료, SVG 및 PDF 파일 열기</translation>
+        </message>
+        <message>
+            <source>Opens SVG and PDF</source>
+            <translation>SVG 및 PDF 열기</translation>
+        </message>
+        <message>
+            <source>A good swap for Illustrator</source>
+            <translation>Illustrator 대신 쓰기 좋은 앱</translation>
+        </message>
+        <message>
+            <source>Draws logos, diagrams and print work, and opens SVG, PDF and many AI files.</source>
+            <translation>로고, 다이어그램 및 인쇄물을 그리고 SVG, PDF 및 많은 AI 파일을 엽니다.</translation>
+        </message>
+        <message>
+            <source>Video editing</source>
+            <translation>비디오 편집</translation>
+        </message>
+        <message>
+            <source>Clipchamp</source>
+            <translation>Clipchamp</translation>
+        </message>
+        <message>
+            <source>Free, edits in 4K</source>
+            <translation>무료, 4K 편집</translation>
+        </message>
+        <message>
+            <source>Edits in 4K</source>
+            <translation>4K 편집</translation>
+        </message>
+        <message>
+            <source>A good swap for Clipchamp</source>
+            <translation>Clipchamp 대신 쓰기 좋은 앱</translation>
+        </message>
+        <message>
+            <source>Cut, trim and add titles and music on a proper timeline, then export for YouTube or your phone.</source>
+            <translation>제대로 된 타임라인에서 자르고 다듬고 제목과 음악을 추가한 다음 YouTube나 휴대폰용으로 내보내세요.</translation>
+        </message>
+        <message>
+            <source>Screen recording and streaming</source>
+            <translation>화면 녹화 및 스트리밍</translation>
+        </message>
+        <message>
+            <source>Xbox Game Bar recording</source>
+            <translation>Xbox Game Bar 녹화</translation>
+        </message>
+        <message>
+            <source>Free, records and streams</source>
+            <translation>무료, 녹화 및 스트리밍</translation>
+        </message>
+        <message>
+            <source>Records and streams</source>
+            <translation>녹화 및 스트리밍</translation>
+        </message>
+        <message>
+            <source>A good swap for Game Bar recording</source>
+            <translation>Game Bar 녹화 대신 쓰기 좋은 앱</translation>
+        </message>
+        <message>
+            <source>Records your screen or a game, or streams it live to Twitch and YouTube.</source>
+            <translation>화면이나 게임을 녹화하거나 Twitch와 YouTube에 실시간으로 스트리밍합니다.</translation>
+        </message>
+        <message>
+            <source>Record and edit audio</source>
+            <translation>오디오 녹음 및 편집</translation>
+        </message>
+        <message>
+            <source>Sound Recorder</source>
+            <translation>녹음기</translation>
+        </message>
+        <message>
+            <source>Free, records and edits sound</source>
+            <translation>무료, 소리 녹음 및 편집</translation>
+        </message>
+        <message>
+            <source>Edits audio</source>
+            <translation>오디오 편집</translation>
+        </message>
+        <message>
+            <source>A good swap for Sound Recorder</source>
+            <translation>녹음기 대신 쓰기 좋은 앱</translation>
+        </message>
+        <message>
+            <source>Records from your microphone and lets you cut, clean up and export the result.</source>
+            <translation>마이크로 녹음한 다음 자르고 다듬어 내보낼 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Reads PDFs and fills in forms</source>
+            <translation>PDF 읽기 및 양식 작성</translation>
+        </message>
+        <message>
+            <source>Adobe Acrobat Reader</source>
+            <translation>Adobe Acrobat Reader</translation>
+        </message>
+        <message>
+            <source>Free, signs and fills in PDFs</source>
+            <translation>무료, PDF 서명 및 작성</translation>
+        </message>
+        <message>
+            <source>Fills in PDF forms</source>
+            <translation>PDF 양식 작성</translation>
+        </message>
+        <message>
+            <source>A good swap for Acrobat Reader</source>
+            <translation>Acrobat Reader 대신 쓰기 좋은 앱</translation>
+        </message>
+        <message>
+            <source>Reads, annotates and fills in PDF forms, and can add your signature.</source>
+            <translation>PDF 양식을 읽고 주석을 달고 작성하며 서명도 추가할 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Plain text notes and files</source>
+            <translation>일반 텍스트 메모 및 파일</translation>
+        </message>
+        <message>
+            <source>Notepad</source>
+            <translation>메모장</translation>
+        </message>
+        <message>
+            <source>Free, opens any text file</source>
+            <translation>무료, 모든 텍스트 파일 열기</translation>
+        </message>
+        <message>
+            <source>Plain text</source>
+            <translation>일반 텍스트</translation>
+        </message>
+        <message>
+            <source>A good swap for Notepad</source>
+            <translation>메모장 대신 쓰기 좋은 앱</translation>
+        </message>
+        <message>
+            <source>Opens any text file instantly, with tabs and colour for code.</source>
+            <translation>모든 텍스트 파일을 바로 열며 탭과 코드 색상 표시를 지원합니다.</translation>
+        </message>
+        <message>
+            <source>Simple drawing</source>
+            <translation>간단한 그리기</translation>
+        </message>
+        <message>
+            <source>Paint</source>
+            <translation>그림판</translation>
+        </message>
+        <message>
+            <source>Free, quick and simple</source>
+            <translation>무료, 빠르고 간단함</translation>
+        </message>
+        <message>
+            <source>Quick sketches</source>
+            <translation>빠른 스케치</translation>
+        </message>
+        <message>
+            <source>A good swap for Paint</source>
+            <translation>그림판 대신 쓰기 좋은 앱</translation>
+        </message>
+        <message>
+            <source>Quick drawings, crops and annotations without learning anything new.</source>
+            <translation>새로 배울 것 없이 빠르게 그리고 자르고 주석을 달 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Zip, 7z and RAR files</source>
+            <translation>Zip, 7z 및 RAR 파일</translation>
+        </message>
+        <message>
+            <source>WinRAR and 7-Zip</source>
+            <translation>WinRAR 및 7-Zip</translation>
+        </message>
+        <message>
+            <source>Free, opens RAR and 7z</source>
+            <translation>무료, RAR 및 7z 열기</translation>
+        </message>
+        <message>
+            <source>Opens RAR and 7z</source>
+            <translation>RAR 및 7z 열기</translation>
+        </message>
+        <message>
+            <source>A good swap for WinRAR and 7-Zip</source>
+            <translation>WinRAR과 7-Zip 대신 쓰기 좋은 앱</translation>
+        </message>
+        <message>
+            <source>Opens and makes zip, 7z and RAR archives straight from Files.</source>
+            <translation>파일 앱에서 바로 zip, 7z 및 RAR 압축 파일을 열고 만듭니다.</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen clips</source>
+            <translation>스크린샷 및 화면 캡처</translation>
+        </message>
+        <message>
+            <source>Snipping Tool</source>
+            <translation>캡처 도구</translation>
+        </message>
+        <message>
+            <source>Free, grabs any part of the screen</source>
+            <translation>무료, 화면의 원하는 부분 캡처</translation>
+        </message>
+        <message>
+            <source>Press Print Screen</source>
+            <translation>Print Screen 누르기</translation>
+        </message>
+        <message>
+            <source>A good swap for Snipping Tool</source>
+            <translation>캡처 도구 대신 쓰기 좋은 앱</translation>
+        </message>
+        <message>
+            <source>Press Print Screen to grab the screen, a window or an area, then mark it up.</source>
+            <translation>Print Screen 키를 눌러 화면, 창 또는 영역을 캡처한 다음 표시를 추가하세요.</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>쓰기</translation>
+        </message>
+        <message>
+            <source>Opens your Word files.</source>
+            <translation>Word 파일을 엽니다.</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Tables</translation>
+        </message>
+        <message>
+            <source>Opens your Excel files.</source>
+            <translation>Excel 파일을 엽니다.</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Slides</translation>
+        </message>
+        <message>
+            <source>Opens your PowerPoint files.</source>
+            <translation>PowerPoint 파일을 엽니다.</translation>
+        </message>
+        <message>
+            <source>Mail</source>
+            <translation>메일</translation>
+        </message>
+        <message>
+            <source>Mail, calendar and people.</source>
+            <translation>메일, 일정 및 연락처.</translation>
+        </message>
+        <message>
+            <source>PDF</source>
+            <translation>PDF</translation>
+        </message>
+        <message>
+            <source>Read, fill in and sign.</source>
+            <translation>읽기, 작성 및 서명.</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>캡처</translation>
+        </message>
+        <message>
+            <source>Screenshots and recording.</source>
+            <translation>스크린샷 및 녹화.</translation>
+        </message>
+        <message>
+            <source>Notes</source>
+            <translation>메모</translation>
+        </message>
+        <message>
+            <source>Notes that stay on this PC.</source>
+            <translation>이 PC에만 보관되는 메모.</translation>
+        </message>
+        <message>
+            <source>Remote</source>
+            <translation>원격 액세스</translation>
+        </message>
+        <message>
+            <source>Remote Desktop and SSH.</source>
+            <translation>원격 데스크톱 및 SSH.</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>음악</translation>
+        </message>
+        <message>
+            <source>Plays your own music files.</source>
+            <translation>내 음악 파일을 재생합니다.</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>비디오</translation>
+        </message>
+        <message>
+            <source>Plays your own videos.</source>
+            <translation>내 비디오를 재생합니다.</translation>
+        </message>
+        <message>
+            <source>Voice</source>
+            <translation>음성</translation>
+        </message>
+        <message>
+            <source>Record, with a transcript.</source>
+            <translation>녹음 및 받아쓰기.</translation>
+        </message>
+        <message>
+            <source>Backup</source>
+            <translation>백업</translation>
+        </message>
+        <message>
+            <source>Encrypted backups to a drive.</source>
+            <translation>드라이브에 암호화된 백업.</translation>
+        </message>
+        <message>
+            <source>Archive</source>
+            <translation>Archive</translation>
+        </message>
+        <message>
+            <source>Open and make zip files.</source>
+            <translation>zip 파일 열기 및 만들기.</translation>
+        </message>
+        <message>
+            <source>Calculator</source>
+            <translation>계산기</translation>
+        </message>
+        <message>
+            <source>Standard and scientific.</source>
+            <translation>표준 및 공학용.</translation>
+        </message>
+        <message>
+            <source>Terminal</source>
+            <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>The command line.</source>
+            <translation>명령줄.</translation>
+        </message>
+        <message>
+            <source>Ganger</source>
+            <translation>Ganger</translation>
+        </message>
+        <message>
+            <source>AI coding agents on this PC. Beta.</source>
+            <translation>이 PC에서 실행되는 AI 코딩 에이전트. 베타.</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>쿨러</translation>
+        </message>
+        <message>
+            <source>The screen, pump and fans of an NZXT Kraken.</source>
+            <translation>NZXT Kraken의 화면, 펌프 및 팬.</translation>
+        </message>
+    </context>
+    <context>
         <name>DiscoverPage</name>
         <message>
             <source>Discover</source>

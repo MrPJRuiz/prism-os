@@ -595,7 +595,7 @@
         </message>
         <message>
             <source>Audio CD</source>
-            <translation type="unfinished" />
+            <translation>ऑडिओ CD</translation>
         </message>
     </context>
     <context>
@@ -2274,7 +2274,7 @@
         </message>
         <message>
             <source>Open it to play or copy the songs</source>
-            <translation type="unfinished" />
+            <translation>गाणी प्ले किंवा कॉपी करण्यासाठी ते उघडा</translation>
         </message>
     </context>
     <context>
@@ -3400,6 +3400,41 @@
         <message>
             <source>This folder was empty then.</source>
             <translation>तेव्हा हा फोल्डर रिकामा होता.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>सेफ बॉक्स</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>सेफ बॉक्स उघडू शकला नाही</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>सेफ बॉक्सला डेस्कटॉपचा Wayland डिस्प्ले लागतो आणि तो उपलब्ध नाही.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>सेफ बॉक्सचा सिस्टम कॉल फिल्टर सेट अप करता आला नाही.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>सेफ बॉक्स सेट अप करता आला नाही.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't make the sealed space for it.</source>
+            <translation>Wild OS ला त्यासाठी बंदिस्त जागा तयार करता आली नाही.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1 लगेच बंद झाले</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>सेफ बॉक्स बाहेर ठेवतो असे काहीतरी त्याला लागत असेल, जसे की इंटरनेट.</translation>
         </message>
     </context>
     <context>

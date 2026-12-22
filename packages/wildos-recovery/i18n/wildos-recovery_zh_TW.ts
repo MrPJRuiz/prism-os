@@ -509,4 +509,31 @@
             <translation>返回</translation>
         </message>
     </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Keep this version</source>
+            <translation>保留此版本</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>重新啟動</translation>
+        </message>
+        <message>
+            <source>You're trying a restore point</source>
+            <translation>您正在試用還原點</translation>
+        </message>
+        <message>
+            <source>This is your PC as it was at an earlier restore point. Nothing has changed yet. Keep this version, or restart to return to your PC as it was.</source>
+            <translation>這是您的電腦在先前某個還原點時的狀態。目前尚未變更任何項目。您可以保留此版本，或重新啟動以回到電腦原本的狀態。</translation>
+        </message>
+        <message>
+            <source>Wild OS could not go back</source>
+            <translation>Wild OS 無法還原</translation>
+        </message>
+        <message>
+            <source>Nothing was changed. You can try again, or restart and hold Shift for start-up recovery, which can also go back.</source>
+            <translation>未進行任何變更。您可以再試一次，或重新啟動並按住 Shift 進入啟動修復，從那裡也可以還原。</translation>
+        </message>
+    </context>
 </TS>

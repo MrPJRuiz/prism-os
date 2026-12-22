@@ -2,6 +2,49 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="fil">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>Ligtas na nagsisimula</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Ilagay ang iyong disk password</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>Hindi gumana ang password na iyon. Subukan ulit.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Ilagay ang iyong PIN para magsimula</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>Hindi gumana ang PIN na iyon. Subukan ulit.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Ilagay ang PIN ng iyong security key</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Tapikin ang iyong security key</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Ilagay ang iyong password ng Lockdown</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>Naka-encrypt ang iyong mga file hanggang mailagay ito</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Naka-on ang Caps Lock</translation>
+        </message>
+    </context>
+    <context>
         <name>ColourPickerDialog</name>
         <message>
             <source>Use this colour</source>

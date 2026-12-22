@@ -595,7 +595,7 @@
         </message>
         <message>
             <source>Audio CD</source>
-            <translation type="unfinished" />
+            <translation>Аудио CD</translation>
         </message>
     </context>
     <context>
@@ -2277,7 +2277,7 @@
         </message>
         <message>
             <source>Open it to play or copy the songs</source>
-            <translation type="unfinished" />
+            <translation>Отворите га да бисте пуштали или копирали песме</translation>
         </message>
     </context>
     <context>
@@ -3412,6 +3412,41 @@
         <message>
             <source>This folder was empty then.</source>
             <translation>Ова фасцикла је тада била празна.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Безбедна кутија</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>Отварање безбедне кутије није успело</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>Безбедној кутији је потребан Wayland приказ радне површине, а он није доступан.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>Подешавање филтера системских позива безбедне кутије није успело.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>Подешавање безбедне кутије није успело.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't make the sealed space for it.</source>
+            <translation>Wild OS није могао да направи затворени простор за њу.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1: одмах затворено</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>Можда је потребно нешто што безбедна кутија не пропушта, на пример интернет.</translation>
         </message>
     </context>
     <context>

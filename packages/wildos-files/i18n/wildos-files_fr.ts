@@ -595,7 +595,7 @@
         </message>
         <message>
             <source>Audio CD</source>
-            <translation type="unfinished" />
+            <translation>CD audio</translation>
         </message>
     </context>
     <context>
@@ -2274,7 +2274,7 @@
         </message>
         <message>
             <source>Open it to play or copy the songs</source>
-            <translation type="unfinished" />
+            <translation>Ouvrez-le pour écouter ou copier les morceaux</translation>
         </message>
     </context>
     <context>
@@ -3400,6 +3400,41 @@
         <message>
             <source>This folder was empty then.</source>
             <translation>Ce dossier était vide à ce moment-là.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Coffre isolé</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>Impossible d'ouvrir le Coffre isolé</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>Le Coffre isolé a besoin de l'affichage Wayland du bureau, et celui-ci est introuvable.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>Impossible de configurer le filtre d'appels système du Coffre isolé.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>Impossible de configurer le Coffre isolé.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't make the sealed space for it.</source>
+            <translation>Wild OS n'a pas pu créer l'espace isolé pour l'application.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1 s'est fermé aussitôt</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>L'application a peut-être besoin d'un élément que le Coffre isolé bloque, comme Internet.</translation>
         </message>
     </context>
     <context>

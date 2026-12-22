@@ -678,6 +678,569 @@
         </message>
     </context>
     <context>
+        <name>Curated</name>
+        <message>
+            <source>Painting and photo editing</source>
+            <translation>ஓவியம் மற்றும் படத் திருத்தம்</translation>
+        </message>
+        <message>
+            <source>Photoshop</source>
+            <translation>Photoshop</translation>
+        </message>
+        <message>
+            <source>Free, opens PSD files</source>
+            <translation>இலவசம், PSD கோப்புகளைத் திறக்கும்</translation>
+        </message>
+        <message>
+            <source>Opens PSD files</source>
+            <translation>PSD கோப்புகளைத் திறக்கும்</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop</source>
+            <translation>Photoshop க்கு நல்ல மாற்று</translation>
+        </message>
+        <message>
+            <source>Opens your PSD files and keeps their layers.</source>
+            <translation>உங்கள் PSD கோப்புகளை அவற்றின் அடுக்குகளுடன் அப்படியே திறக்கும்.</translation>
+        </message>
+        <message>
+            <source>Plays almost any video or audio</source>
+            <translation>கிட்டத்தட்ட எந்த வீடியோவையும் ஆடியோவையும் இயக்கும்</translation>
+        </message>
+        <message>
+            <source>Windows Media Player</source>
+            <translation>Windows Media Player</translation>
+        </message>
+        <message>
+            <source>Free, no codecs to hunt for</source>
+            <translation>இலவசம், கோடெக்குகளைத் தேட வேண்டாம்</translation>
+        </message>
+        <message>
+            <source>Plays almost anything</source>
+            <translation>கிட்டத்தட்ட எதையும் இயக்கும்</translation>
+        </message>
+        <message>
+            <source>A good swap for Windows Media Player</source>
+            <translation>Windows Media Player க்கு நல்ல மாற்று</translation>
+        </message>
+        <message>
+            <source>Plays the files Media Player could, and plenty it couldn't, with nothing extra to install.</source>
+            <translation>Media Player இயக்கிய கோப்புகளையும், அதனால் இயக்க முடியாத பலவற்றையும் இயக்கும், கூடுதலாக எதையும் நிறுவ வேண்டியதில்லை.</translation>
+        </message>
+        <message>
+            <source>A fast web browser that blocks ads and trackers</source>
+            <translation>விளம்பரங்களையும் டிராக்கர்களையும் தடுக்கும் வேகமான இணைய உலாவி</translation>
+        </message>
+        <message>
+            <source>A private web browser</source>
+            <translation>தனியுரிமை காக்கும் இணைய உலாவி</translation>
+        </message>
+        <message>
+            <source>Microsoft Edge</source>
+            <translation>Microsoft Edge</translation>
+        </message>
+        <message>
+            <source>Free, blocks ads and trackers</source>
+            <translation>இலவசம், விளம்பரங்களையும் டிராக்கர்களையும் தடுக்கும்</translation>
+        </message>
+        <message>
+            <source>Blocks ads</source>
+            <translation>விளம்பரங்களைத் தடுக்கும்</translation>
+        </message>
+        <message>
+            <source>A good swap for Edge and Chrome</source>
+            <translation>Edge மற்றும் Chrome க்கு நல்ல மாற்று</translation>
+        </message>
+        <message>
+            <source>Built on the same engine as Chrome, so your sites and extensions work, without the tracking.</source>
+            <translation>Chrome இன் அதே எஞ்சினில் உருவாக்கப்பட்டது, எனவே உங்கள் தளங்களும் நீட்டிப்புகளும் வேலை செய்யும், கண்காணிப்பு இல்லாமல்.</translation>
+        </message>
+        <message>
+            <source>Brave is a fast web browser built on the same engine as Chrome, so websites and Chrome extensions work as you expect. It blocks ads and trackers out of the box and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Brave என்பது Chrome இன் அதே எஞ்சினில் உருவாக்கப்பட்ட வேகமான இணைய உலாவி, எனவே இணையதளங்களும் Chrome நீட்டிப்புகளும் நீங்கள் எதிர்பார்ப்பது போலவே வேலை செய்யும். இது தொடக்கத்திலிருந்தே விளம்பரங்களையும் டிராக்கர்களையும் தடுக்கிறது, Edge அல்லது Chrome இலிருந்து உங்கள் புக்மார்க்குகளையும் கடவுச்சொற்களையும் இறக்குமதி செய்யும்.</translation>
+        </message>
+        <message>
+            <source>A private browser that makes you look like every other user</source>
+            <translation>உங்களை மற்ற எல்லாப் பயனர்களையும் போலவே காட்டும் தனியுரிமை உலாவி</translation>
+        </message>
+        <message>
+            <source>Private browsing, nothing kept</source>
+            <translation>தனிப்பட்ட உலாவல், எதுவும் சேமிக்கப்படாது</translation>
+        </message>
+        <message>
+            <source>InPrivate browsing</source>
+            <translation>InPrivate உலாவல்</translation>
+        </message>
+        <message>
+            <source>Free, forgets everything when closed</source>
+            <translation>இலவசம், மூடியதும் அனைத்தையும் மறந்துவிடும்</translation>
+        </message>
+        <message>
+            <source>Forgets everything</source>
+            <translation>அனைத்தையும் மறந்துவிடும்</translation>
+        </message>
+        <message>
+            <source>A good swap for InPrivate windows</source>
+            <translation>InPrivate சாளரங்களுக்கு நல்ல மாற்று</translation>
+        </message>
+        <message>
+            <source>Every window is private, and sites see the same browser as everyone else's.</source>
+            <translation>ஒவ்வொரு சாளரமும் தனிப்பட்டது, தளங்களுக்கு உங்கள் உலாவி மற்ற அனைவருடையதைப் போலவே தெரியும்.</translation>
+        </message>
+        <message>
+            <source>Mullvad Browser is made with the Tor Project to stop websites telling you apart from other people. It keeps no history, blocks trackers and clears everything when you close it.</source>
+            <translation>இணையதளங்கள் உங்களை மற்றவர்களிடமிருந்து வேறுபடுத்தி அறிவதைத் தடுக்க, Mullvad Browser ஆனது Tor Project உடன் இணைந்து உருவாக்கப்பட்டது. இது எந்த வரலாற்றையும் வைத்திருக்காது, டிராக்கர்களைத் தடுக்கும், மூடும்போது அனைத்தையும் அழிக்கும்.</translation>
+        </message>
+        <message>
+            <source>Mozilla's web browser</source>
+            <translation>Mozilla இன் இணைய உலாவி</translation>
+        </message>
+        <message>
+            <source>Firefox is the web browser made by Mozilla, a non-profit. It runs on its own engine rather than Chrome's, and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Firefox என்பது இலாப நோக்கற்ற அமைப்பான Mozilla உருவாக்கிய இணைய உலாவி. இது Chrome இன் எஞ்சினில் அல்லாமல் தனது சொந்த எஞ்சினில் இயங்குகிறது, Edge அல்லது Chrome இலிருந்து உங்கள் புக்மார்க்குகளையும் கடவுச்சொற்களையும் இறக்குமதி செய்யும்.</translation>
+        </message>
+        <message>
+            <source>Email, calendar and contacts</source>
+            <translation>மின்னஞ்சல், காலெண்டர் மற்றும் தொடர்புகள்</translation>
+        </message>
+        <message>
+            <source>Outlook</source>
+            <translation>Outlook</translation>
+        </message>
+        <message>
+            <source>Free, works with Outlook.com and Gmail</source>
+            <translation>இலவசம், Outlook.com மற்றும் Gmail உடன் வேலை செய்யும்</translation>
+        </message>
+        <message>
+            <source>Works with Outlook.com</source>
+            <translation>Outlook.com உடன் இயங்கும்</translation>
+        </message>
+        <message>
+            <source>A good swap for Outlook</source>
+            <translation>Outlook க்கு நல்ல மாற்று</translation>
+        </message>
+        <message>
+            <source>Signs in to Outlook.com, Microsoft 365 and Gmail accounts, with your calendar alongside.</source>
+            <translation>Outlook.com, Microsoft 365 மற்றும் Gmail கணக்குகளில் உள்நுழையும், உங்கள் காலெண்டரும் அருகிலேயே இருக்கும்.</translation>
+        </message>
+        <message>
+            <source>Fortnite and your Epic library</source>
+            <translation>Fortnite மற்றும் உங்கள் Epic நூலகம்</translation>
+        </message>
+        <message>
+            <source>Free, from Epic</source>
+            <translation>இலவசம், Epic இலிருந்து</translation>
+        </message>
+        <message>
+            <source>Wild OS recommends getting the Epic Games Launcher straight from Epic. The Flathub version isn't made by Epic and runs in a sandbox, which can stop games finding their install folder and stops games with anti-cheat, such as Fortnite, from starting. Download it from Epic's site and open it.</source>
+            <translation>Epic Games Launcher ஐ நேரடியாக Epic இலிருந்து பெறுமாறு Wild OS பரிந்துரைக்கிறது. Flathub பதிப்பு Epic உருவாக்கியது அல்ல, அது ஒரு சாண்ட்பாக்ஸில் இயங்குகிறது. இதனால் கேம்கள் அவற்றின் நிறுவல் கோப்புறையைக் கண்டறிய முடியாமல் போகலாம், Fortnite போன்ற ஆன்டி-சீட் கொண்ட கேம்கள் தொடங்காது. Epic இன் தளத்திலிருந்து பதிவிறக்கி, அதைத் திறக்கவும்.</translation>
+        </message>
+        <message>
+            <source>Get the Epic Games Launcher from Epic</source>
+            <translation>Epic Games Launcher ஐ Epic இலிருந்து பெறவும்</translation>
+        </message>
+        <message>
+            <source>For your Windows games</source>
+            <translation>உங்கள் Windows கேம்களுக்கு</translation>
+        </message>
+        <message>
+            <source>Steam for Windows</source>
+            <translation>Windows க்கான Steam</translation>
+        </message>
+        <message>
+            <source>Free, plays most Windows games</source>
+            <translation>இலவசம், பெரும்பாலான Windows கேம்களை இயக்கும்</translation>
+        </message>
+        <message>
+            <source>Wild OS recommends Valve's own Steam. This Flathub version runs games in a sandbox, which can stop controllers, overlays and games with anti-cheat from working. Uninstall it, and Get installs Valve's.</source>
+            <translation>Valve இன் சொந்த Steam ஐ Wild OS பரிந்துரைக்கிறது. இந்த Flathub பதிப்பு கேம்களை ஒரு சாண்ட்பாக்ஸில் இயக்குகிறது, இதனால் கன்ட்ரோலர்கள், மேலடுக்குகள் மற்றும் ஆன்டி-சீட் கொண்ட கேம்கள் வேலை செய்யாமல் போகலாம். இதை நிறுவல் நீக்கினால், பெறு பொத்தான் Valve இன் பதிப்பை நிறுவும்.</translation>
+        </message>
+        <message>
+            <source>Plays Windows games</source>
+            <translation>Windows கேம்களை இயக்கும்</translation>
+        </message>
+        <message>
+            <source>Your Steam library comes with you</source>
+            <translation>உங்கள் Steam நூலகமும் உங்களுடன் வரும்</translation>
+        </message>
+        <message>
+            <source>Sign in and most of your Windows games install and play as they did before.</source>
+            <translation>உள்நுழைந்தால், உங்கள் பெரும்பாலான Windows கேம்கள் முன்பு போலவே நிறுவப்பட்டு இயங்கும்.</translation>
+        </message>
+        <message>
+            <source>Steam on Wild OS runs most Windows games through Proton, which is built in. Sign in and your library is there, with saves synced through Steam Cloud.</source>
+            <translation>Wild OS இல் Steam, உள்ளமைந்த Proton மூலம் பெரும்பாலான Windows கேம்களை இயக்குகிறது. உள்நுழைந்தால் உங்கள் நூலகம் அங்கே இருக்கும், சேமிப்புகள் Steam Cloud மூலம் ஒத்திசைக்கப்படும்.</translation>
+        </message>
+        <message>
+            <source>Photo retouching and editing</source>
+            <translation>படங்களை மெருகேற்றுதல் மற்றும் திருத்துதல்</translation>
+        </message>
+        <message>
+            <source>Photoshop Elements</source>
+            <translation>Photoshop Elements</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop Elements</source>
+            <translation>Photoshop Elements க்கு நல்ல மாற்று</translation>
+        </message>
+        <message>
+            <source>Retouch, crop and fix photos with layers, masks and filters.</source>
+            <translation>அடுக்குகள், மாஸ்க்குகள் மற்றும் வடிப்பான்களுடன் படங்களை மெருகேற்றலாம், செதுக்கலாம், சரிசெய்யலாம்.</translation>
+        </message>
+        <message>
+            <source>Vector drawing and logos</source>
+            <translation>வெக்டர் வரைதல் மற்றும் லோகோக்கள்</translation>
+        </message>
+        <message>
+            <source>Illustrator</source>
+            <translation>Illustrator</translation>
+        </message>
+        <message>
+            <source>Free, opens SVG and PDF files</source>
+            <translation>இலவசம், SVG மற்றும் PDF கோப்புகளைத் திறக்கும்</translation>
+        </message>
+        <message>
+            <source>Opens SVG and PDF</source>
+            <translation>SVG, PDF திறக்கும்</translation>
+        </message>
+        <message>
+            <source>A good swap for Illustrator</source>
+            <translation>Illustrator க்கு நல்ல மாற்று</translation>
+        </message>
+        <message>
+            <source>Draws logos, diagrams and print work, and opens SVG, PDF and many AI files.</source>
+            <translation>லோகோக்கள், வரைபடங்கள் மற்றும் அச்சுப் பணிகளை வரையும், SVG, PDF மற்றும் பல AI கோப்புகளைத் திறக்கும்.</translation>
+        </message>
+        <message>
+            <source>Video editing</source>
+            <translation>வீடியோ திருத்தம்</translation>
+        </message>
+        <message>
+            <source>Clipchamp</source>
+            <translation>Clipchamp</translation>
+        </message>
+        <message>
+            <source>Free, edits in 4K</source>
+            <translation>இலவசம், 4K இல் திருத்தும்</translation>
+        </message>
+        <message>
+            <source>Edits in 4K</source>
+            <translation>4K இல் திருத்தும்</translation>
+        </message>
+        <message>
+            <source>A good swap for Clipchamp</source>
+            <translation>Clipchamp க்கு நல்ல மாற்று</translation>
+        </message>
+        <message>
+            <source>Cut, trim and add titles and music on a proper timeline, then export for YouTube or your phone.</source>
+            <translation>முறையான காலவரிசையில் வெட்டலாம், ஒழுங்கமைக்கலாம், தலைப்புகளும் இசையும் சேர்க்கலாம், பிறகு YouTube அல்லது உங்கள் ஃபோனுக்கு ஏற்றுமதி செய்யலாம்.</translation>
+        </message>
+        <message>
+            <source>Screen recording and streaming</source>
+            <translation>திரைப் பதிவு மற்றும் ஸ்ட்ரீமிங்</translation>
+        </message>
+        <message>
+            <source>Xbox Game Bar recording</source>
+            <translation>Xbox Game Bar பதிவு</translation>
+        </message>
+        <message>
+            <source>Free, records and streams</source>
+            <translation>இலவசம், பதிவுசெய்யும், ஸ்ட்ரீம் செய்யும்</translation>
+        </message>
+        <message>
+            <source>Records and streams</source>
+            <translation>பதிவு மற்றும் ஸ்ட்ரீமிங்</translation>
+        </message>
+        <message>
+            <source>A good swap for Game Bar recording</source>
+            <translation>Game Bar பதிவுக்கு நல்ல மாற்று</translation>
+        </message>
+        <message>
+            <source>Records your screen or a game, or streams it live to Twitch and YouTube.</source>
+            <translation>உங்கள் திரையை அல்லது ஒரு கேமைப் பதிவுசெய்யும், அல்லது Twitch மற்றும் YouTube க்கு நேரலையாக ஸ்ட்ரீம் செய்யும்.</translation>
+        </message>
+        <message>
+            <source>Record and edit audio</source>
+            <translation>ஆடியோவைப் பதிவுசெய்து திருத்தலாம்</translation>
+        </message>
+        <message>
+            <source>Sound Recorder</source>
+            <translation>ஒலிப் பதிவி</translation>
+        </message>
+        <message>
+            <source>Free, records and edits sound</source>
+            <translation>இலவசம், ஒலியைப் பதிவுசெய்து திருத்தும்</translation>
+        </message>
+        <message>
+            <source>Edits audio</source>
+            <translation>ஆடியோவைத் திருத்தும்</translation>
+        </message>
+        <message>
+            <source>A good swap for Sound Recorder</source>
+            <translation>ஒலிப் பதிவிக்கு நல்ல மாற்று</translation>
+        </message>
+        <message>
+            <source>Records from your microphone and lets you cut, clean up and export the result.</source>
+            <translation>உங்கள் மைக்ரோஃபோனிலிருந்து பதிவுசெய்யும், அதை வெட்டவும், சுத்தப்படுத்தவும், ஏற்றுமதி செய்யவும் உதவும்.</translation>
+        </message>
+        <message>
+            <source>Reads PDFs and fills in forms</source>
+            <translation>PDFகளைப் படிக்கும், படிவங்களை நிரப்பும்</translation>
+        </message>
+        <message>
+            <source>Adobe Acrobat Reader</source>
+            <translation>Adobe Acrobat Reader</translation>
+        </message>
+        <message>
+            <source>Free, signs and fills in PDFs</source>
+            <translation>இலவசம், PDFகளில் கையொப்பமிடும், நிரப்பும்</translation>
+        </message>
+        <message>
+            <source>Fills in PDF forms</source>
+            <translation>PDF படிவங்களை நிரப்பும்</translation>
+        </message>
+        <message>
+            <source>A good swap for Acrobat Reader</source>
+            <translation>Acrobat Reader க்கு நல்ல மாற்று</translation>
+        </message>
+        <message>
+            <source>Reads, annotates and fills in PDF forms, and can add your signature.</source>
+            <translation>PDF படிவங்களைப் படிக்கும், குறிப்புகள் சேர்க்கும், நிரப்பும், உங்கள் கையொப்பத்தையும் சேர்க்கும்.</translation>
+        </message>
+        <message>
+            <source>Plain text notes and files</source>
+            <translation>எளிய உரைக் குறிப்புகள் மற்றும் கோப்புகள்</translation>
+        </message>
+        <message>
+            <source>Notepad</source>
+            <translation>நோட்பேட்</translation>
+        </message>
+        <message>
+            <source>Free, opens any text file</source>
+            <translation>இலவசம், எந்த உரைக் கோப்பையும் திறக்கும்</translation>
+        </message>
+        <message>
+            <source>Plain text</source>
+            <translation>எளிய உரை</translation>
+        </message>
+        <message>
+            <source>A good swap for Notepad</source>
+            <translation>நோட்பேடுக்கு நல்ல மாற்று</translation>
+        </message>
+        <message>
+            <source>Opens any text file instantly, with tabs and colour for code.</source>
+            <translation>எந்த உரைக் கோப்பையும் உடனே திறக்கும், தாவல்களும் குறியீட்டிற்கான வண்ணங்களும் உண்டு.</translation>
+        </message>
+        <message>
+            <source>Simple drawing</source>
+            <translation>எளிய வரைதல்</translation>
+        </message>
+        <message>
+            <source>Paint</source>
+            <translation>Paint</translation>
+        </message>
+        <message>
+            <source>Free, quick and simple</source>
+            <translation>இலவசம், வேகமானது, எளிமையானது</translation>
+        </message>
+        <message>
+            <source>Quick sketches</source>
+            <translation>விரைவு ஓவியங்கள்</translation>
+        </message>
+        <message>
+            <source>A good swap for Paint</source>
+            <translation>Paint க்கு நல்ல மாற்று</translation>
+        </message>
+        <message>
+            <source>Quick drawings, crops and annotations without learning anything new.</source>
+            <translation>புதிதாக எதையும் கற்காமல் விரைவாக வரையலாம், செதுக்கலாம், குறிப்புகள் சேர்க்கலாம்.</translation>
+        </message>
+        <message>
+            <source>Zip, 7z and RAR files</source>
+            <translation>Zip, 7z மற்றும் RAR கோப்புகள்</translation>
+        </message>
+        <message>
+            <source>WinRAR and 7-Zip</source>
+            <translation>WinRAR மற்றும் 7-Zip</translation>
+        </message>
+        <message>
+            <source>Free, opens RAR and 7z</source>
+            <translation>இலவசம், RAR மற்றும் 7z ஐத் திறக்கும்</translation>
+        </message>
+        <message>
+            <source>Opens RAR and 7z</source>
+            <translation>RAR, 7z திறக்கும்</translation>
+        </message>
+        <message>
+            <source>A good swap for WinRAR and 7-Zip</source>
+            <translation>WinRAR மற்றும் 7-Zip க்கு நல்ல மாற்று</translation>
+        </message>
+        <message>
+            <source>Opens and makes zip, 7z and RAR archives straight from Files.</source>
+            <translation>கோப்புகள் பயன்பாட்டிலிருந்தே zip, 7z மற்றும் RAR காப்பகங்களைத் திறக்கும், உருவாக்கும்.</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen clips</source>
+            <translation>ஸ்கிரீன்ஷாட்கள் மற்றும் திரை கிளிப்புகள்</translation>
+        </message>
+        <message>
+            <source>Snipping Tool</source>
+            <translation>ஸ்னிப்பிங் கருவி</translation>
+        </message>
+        <message>
+            <source>Free, grabs any part of the screen</source>
+            <translation>இலவசம், திரையின் எந்தப் பகுதியையும் பிடிக்கும்</translation>
+        </message>
+        <message>
+            <source>Press Print Screen</source>
+            <translation>Print Screen அழுத்தவும்</translation>
+        </message>
+        <message>
+            <source>A good swap for Snipping Tool</source>
+            <translation>ஸ்னிப்பிங் கருவிக்கு நல்ல மாற்று</translation>
+        </message>
+        <message>
+            <source>Press Print Screen to grab the screen, a window or an area, then mark it up.</source>
+            <translation>திரையை, ஒரு சாளரத்தை அல்லது ஒரு பகுதியைப் பிடிக்க Print Screen ஐ அழுத்தி, பிறகு அதில் குறிப்புகள் சேர்க்கவும்.</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>எழுதுதல்</translation>
+        </message>
+        <message>
+            <source>Opens your Word files.</source>
+            <translation>உங்கள் Word கோப்புகளைத் திறக்கும்.</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Tables</translation>
+        </message>
+        <message>
+            <source>Opens your Excel files.</source>
+            <translation>உங்கள் Excel கோப்புகளைத் திறக்கும்.</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Slides</translation>
+        </message>
+        <message>
+            <source>Opens your PowerPoint files.</source>
+            <translation>உங்கள் PowerPoint கோப்புகளைத் திறக்கும்.</translation>
+        </message>
+        <message>
+            <source>Mail</source>
+            <translation>அஞ்சல்</translation>
+        </message>
+        <message>
+            <source>Mail, calendar and people.</source>
+            <translation>அஞ்சல், காலெண்டர் மற்றும் நபர்கள்.</translation>
+        </message>
+        <message>
+            <source>PDF</source>
+            <translation>PDF</translation>
+        </message>
+        <message>
+            <source>Read, fill in and sign.</source>
+            <translation>படிக்கலாம், நிரப்பலாம், கையொப்பமிடலாம்.</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>பிடிப்பு</translation>
+        </message>
+        <message>
+            <source>Screenshots and recording.</source>
+            <translation>ஸ்கிரீன்ஷாட்கள் மற்றும் பதிவு.</translation>
+        </message>
+        <message>
+            <source>Notes</source>
+            <translation>குறிப்புகள்</translation>
+        </message>
+        <message>
+            <source>Notes that stay on this PC.</source>
+            <translation>இந்தக் கணினியிலேயே இருக்கும் குறிப்புகள்.</translation>
+        </message>
+        <message>
+            <source>Remote</source>
+            <translation>தொலைநிலை அணுகல்</translation>
+        </message>
+        <message>
+            <source>Remote Desktop and SSH.</source>
+            <translation>ரிமோட் டெஸ்க்டாப் மற்றும் SSH.</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>இசை</translation>
+        </message>
+        <message>
+            <source>Plays your own music files.</source>
+            <translation>உங்கள் சொந்த இசைக் கோப்புகளை இயக்கும்.</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>வீடியோக்கள்</translation>
+        </message>
+        <message>
+            <source>Plays your own videos.</source>
+            <translation>உங்கள் சொந்த வீடியோக்களை இயக்கும்.</translation>
+        </message>
+        <message>
+            <source>Voice</source>
+            <translation>குரல்</translation>
+        </message>
+        <message>
+            <source>Record, with a transcript.</source>
+            <translation>எழுத்து வடிவத்துடன் பதிவுசெய்யலாம்.</translation>
+        </message>
+        <message>
+            <source>Backup</source>
+            <translation>காப்புப் பிரதி</translation>
+        </message>
+        <message>
+            <source>Encrypted backups to a drive.</source>
+            <translation>டிரைவில் குறியாக்கப்பட்ட காப்புப் பிரதிகள்.</translation>
+        </message>
+        <message>
+            <source>Archive</source>
+            <translation>Archive</translation>
+        </message>
+        <message>
+            <source>Open and make zip files.</source>
+            <translation>zip கோப்புகளைத் திறக்கலாம், உருவாக்கலாம்.</translation>
+        </message>
+        <message>
+            <source>Calculator</source>
+            <translation>கணிப்பான்</translation>
+        </message>
+        <message>
+            <source>Standard and scientific.</source>
+            <translation>நிலையானது மற்றும் அறிவியல்.</translation>
+        </message>
+        <message>
+            <source>Terminal</source>
+            <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>The command line.</source>
+            <translation>கட்டளை வரி.</translation>
+        </message>
+        <message>
+            <source>Ganger</source>
+            <translation>Ganger</translation>
+        </message>
+        <message>
+            <source>AI coding agents on this PC. Beta.</source>
+            <translation>இந்தக் கணினியில் AI குறியீட்டு முகவர்கள். பீட்டா.</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>கூலர்</translation>
+        </message>
+        <message>
+            <source>The screen, pump and fans of an NZXT Kraken.</source>
+            <translation>NZXT Kraken இன் திரை, பம்ப் மற்றும் விசிறிகள்.</translation>
+        </message>
+    </context>
+    <context>
         <name>DiscoverPage</name>
         <message>
             <source>Discover</source>

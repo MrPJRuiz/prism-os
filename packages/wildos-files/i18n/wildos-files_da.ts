@@ -595,7 +595,7 @@
         </message>
         <message>
             <source>Audio CD</source>
-            <translation type="unfinished" />
+            <translation>Lyd-cd</translation>
         </message>
     </context>
     <context>
@@ -2274,7 +2274,7 @@
         </message>
         <message>
             <source>Open it to play or copy the songs</source>
-            <translation type="unfinished" />
+            <translation>Åbn den for at afspille eller kopiere sangene</translation>
         </message>
     </context>
     <context>
@@ -3400,6 +3400,41 @@
         <message>
             <source>This folder was empty then.</source>
             <translation>Denne mappe var tom dengang.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Sikker boks</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>Den sikre boks kunne ikke åbnes</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>Den sikre boks skal bruge skrivebordets Wayland-skærm, og den findes ikke.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>Den sikre boks' filter til systemkald kunne ikke konfigureres.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>Den sikre boks kunne ikke konfigureres.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't make the sealed space for it.</source>
+            <translation>Wild OS kunne ikke oprette det lukkede område til den.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1 lukkede med det samme</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>Der mangler måske noget, som den sikre boks holder ude, f.eks. internettet.</translation>
         </message>
     </context>
     <context>

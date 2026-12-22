@@ -511,4 +511,31 @@
             <translation>Voltar</translation>
         </message>
     </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Keep this version</source>
+            <translation>Manter esta versão</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>Reiniciar</translation>
+        </message>
+        <message>
+            <source>You're trying a restore point</source>
+            <translation>Você está testando um ponto de restauração</translation>
+        </message>
+        <message>
+            <source>This is your PC as it was at an earlier restore point. Nothing has changed yet. Keep this version, or restart to return to your PC as it was.</source>
+            <translation>Este é o seu PC como estava em um ponto de restauração anterior. Nada mudou ainda. Mantenha esta versão ou reinicie para voltar ao seu PC como estava.</translation>
+        </message>
+        <message>
+            <source>Wild OS could not go back</source>
+            <translation>O Wild OS não conseguiu voltar</translation>
+        </message>
+        <message>
+            <source>Nothing was changed. You can try again, or restart and hold Shift for start-up recovery, which can also go back.</source>
+            <translation>Nada foi alterado. Você pode tentar novamente ou reiniciar e segurar Shift para abrir a recuperação de inicialização, que também permite voltar.</translation>
+        </message>
+    </context>
 </TS>

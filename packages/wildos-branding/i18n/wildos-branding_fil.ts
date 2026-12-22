@@ -2452,6 +2452,10 @@
             <source>This week's camera and microphone use in History</source>
             <translation>Paggamit ng camera at mikropono ngayong linggo sa Kasaysayan</translation>
         </message>
+        <message>
+            <source>In use now</source>
+            <translation>Ginagamit ngayon</translation>
+        </message>
     </context>
     <context>
         <name>PasswordPill</name>
@@ -2544,6 +2548,77 @@
         <message>
             <source>Now</source>
             <translation>Ngayon</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Turn back on</source>
+            <translation>I-on ulit</translation>
+        </message>
+        <message>
+            <source>The network is off</source>
+            <translation>Naka-off ang network</translation>
+        </message>
+        <message>
+            <source>The panic key cut it. Turn it back on when you are ready.</source>
+            <translation>Pinutol ito ng panic key. I-on ito ulit kapag handa ka na.</translation>
+        </message>
+        <message>
+            <source>A USB device</source>
+            <translation>Isang USB device</translation>
+        </message>
+        <message>
+            <source>%1 says it's a keyboard. Allow it only if you plugged in a keyboard.</source>
+            <translation>Nagpapakilala ang %1 bilang keyboard. Payagan lang ito kung nagsaksak ka ng keyboard.</translation>
+        </message>
+        <message>
+            <source>%1 says it's a network adapter. Allow it only if you recognise it.</source>
+            <translation>Nagpapakilala ang %1 bilang network adapter. Payagan lang ito kung kilala mo ito.</translation>
+        </message>
+        <message>
+            <source>%1 was plugged in. Allow it only if you recognise it.</source>
+            <translation>Isinaksak ang %1. Payagan lang ito kung kilala mo ito.</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Suriin</translation>
+        </message>
+        <message>
+            <source>Allow once</source>
+            <translation>Payagan nang isang beses</translation>
+        </message>
+        <message>
+            <source>Keep blocked</source>
+            <translation>Panatilihing naka-block</translation>
+        </message>
+        <message>
+            <source>Wild OS blocked a USB device</source>
+            <translation>Nag-block ang Wild OS ng USB device</translation>
+        </message>
+        <message>
+            <source>You can also allow it from the shield on the taskbar.</source>
+            <translation>Puwede mo rin itong payagan mula sa shield sa taskbar.</translation>
+        </message>
+        <message>
+            <source>A security update has been ready for over a day. Installing it keeps your computer protected.</source>
+            <translation>Mahigit isang araw nang handa ang isang update sa seguridad. Mananatiling protektado ang computer mo kapag in-install ito.</translation>
+        </message>
+        <message>
+            <source>%1 security updates have been ready for over a day. Installing them keeps your computer protected.</source>
+            <translation>Mahigit isang araw nang handa ang %1 update sa seguridad. Mananatiling protektado ang computer mo kapag in-install ang mga ito.</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>Mamaya</translation>
+        </message>
+        <message>
+            <source>Install now</source>
+            <translation>I-install ngayon</translation>
+        </message>
+        <message>
+            <source>Security updates are waiting</source>
+            <translation>May mga update sa seguridad na naghihintay</translation>
         </message>
     </context>
     <context>

@@ -2453,6 +2453,10 @@
             <source>This week's camera and microphone use in History</source>
             <translation>Šīs nedēļas kameras un mikrofona izmantošana vēsturē</translation>
         </message>
+        <message>
+            <source>In use now</source>
+            <translation>Pašlaik tiek izmantots</translation>
+        </message>
     </context>
     <context>
         <name>PasswordPill</name>
@@ -2545,6 +2549,77 @@
         <message>
             <source>Now</source>
             <translation>Tagad</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Turn back on</source>
+            <translation>Ieslēgt atkal</translation>
+        </message>
+        <message>
+            <source>The network is off</source>
+            <translation>Tīkls ir izslēgts</translation>
+        </message>
+        <message>
+            <source>The panic key cut it. Turn it back on when you are ready.</source>
+            <translation>To atslēdza panikas taustiņš. Ieslēdziet to atkal, kad esat gatavs.</translation>
+        </message>
+        <message>
+            <source>A USB device</source>
+            <translation>USB ierīce</translation>
+        </message>
+        <message>
+            <source>%1 says it's a keyboard. Allow it only if you plugged in a keyboard.</source>
+            <translation>%1 norāda, ka ir tastatūra. Atļaujiet tikai tad, ja pievienojāt tastatūru.</translation>
+        </message>
+        <message>
+            <source>%1 says it's a network adapter. Allow it only if you recognise it.</source>
+            <translation>%1 norāda, ka ir tīkla adapteris. Atļaujiet tikai tad, ja to atpazīstat.</translation>
+        </message>
+        <message>
+            <source>%1 was plugged in. Allow it only if you recognise it.</source>
+            <translation>Pievienota ierīce %1. Atļaujiet to tikai tad, ja to atpazīstat.</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Pārskatīt</translation>
+        </message>
+        <message>
+            <source>Allow once</source>
+            <translation>Atļaut vienreiz</translation>
+        </message>
+        <message>
+            <source>Keep blocked</source>
+            <translation>Paturēt bloķētu</translation>
+        </message>
+        <message>
+            <source>Wild OS blocked a USB device</source>
+            <translation>Wild OS bloķēja USB ierīci</translation>
+        </message>
+        <message>
+            <source>You can also allow it from the shield on the taskbar.</source>
+            <translation>To var atļaut arī ar vairoga ikonu uzdevumjoslā.</translation>
+        </message>
+        <message>
+            <source>A security update has been ready for over a day. Installing it keeps your computer protected.</source>
+            <translation>Drošības atjauninājums ir gatavs jau vairāk nekā dienu. Tā instalēšana pasargā jūsu datoru.</translation>
+        </message>
+        <message>
+            <source>%1 security updates have been ready for over a day. Installing them keeps your computer protected.</source>
+            <translation>%1 drošības atjauninājumi ir gatavi jau vairāk nekā dienu. To instalēšana pasargā jūsu datoru.</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>Vēlāk</translation>
+        </message>
+        <message>
+            <source>Install now</source>
+            <translation>Instalēt tūlīt</translation>
+        </message>
+        <message>
+            <source>Security updates are waiting</source>
+            <translation>Gaida drošības atjauninājumi</translation>
         </message>
     </context>
     <context>

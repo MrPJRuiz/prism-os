@@ -597,15 +597,15 @@
         </message>
         <message>
             <source>Installed pointers</source>
-            <translation type="unfinished" />
+            <translation>Telepített mutatók</translation>
         </message>
         <message>
             <source>Other pointer sets on this PC</source>
-            <translation type="unfinished" />
+            <translation>További mutatókészletek ezen a számítógépen</translation>
         </message>
         <message>
             <source>Choose a pointer set</source>
-            <translation type="unfinished" />
+            <translation>Válasszon mutatókészletet</translation>
         </message>
     </context>
     <context>
@@ -18485,6 +18485,241 @@
         <message>
             <source>Choose a folder of pictures</source>
             <translation>Válasszon egy képeket tartalmazó mappát</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>Illesztőprogramok telepítve</translation>
+        </message>
+        <message>
+            <source>Wild OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>A Wild OS illesztőprogramokat telepített a számítógép hardvereihez. A használatukhoz indítsa újra a számítógépet.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>Indítsa újra, hogy legyen hang</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Wild OS switched it to another one, which works after a restart.</source>
+            <translation>A számítógép hangchipje nem indult el a szokásos illesztőprogrammal. A Wild OS átváltott egy másikra, amely újraindítás után működik.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>Indítsa újra a grafika javításához</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Wild OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>A videokártya nem indult el megfelelően, ezért a képet a processzor rajzolja, a videók és a webhelyek pedig lassúak lesznek. A Wild OS módosított egy beállítást, amely nem felel meg ennek a számítógépnek. A kártya használatához indítsa újra a számítógépet.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>A videokártya nem működik</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>A Wild OS nem tudta elindítani a számítógép videokártyáját, ezért a képet a processzor rajzolja. A videók, a játékok és egyes webhelyek lassabbak lesznek a kelleténél.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>NVIDIA-illesztőprogram beszerzése</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>Az NVIDIA videokártya az alapszintű illesztőprogramot használja. Az NVIDIA illesztőprogramja gyorsabb, és több alkalmazással és játékkal működik.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>Váltás az NVIDIA saját illesztőprogramjára</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>A Debian NVIDIA-illesztőprogramja továbbra is működik ezen a számítógépen, de az NVIDIA saját kiadása újabb, és kevesebb a hibája játékokban, különösen VSync mellett. Váltson a Beállításokban, amikor Önnek megfelel.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>A Wi-Fi-hez illesztőprogram szükséges</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>A számítógép Broadcom Wi-Fi-jéhez a Broadcom illesztőprogramja szükséges. Csatlakozzon kábellel vagy a telefon internetmegosztásával, majd állítsa be a Beállításokban.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Az Xbox Wireless Adapter eszközhöz illesztőprogram szükséges</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>A kontrollerek nem tudnak csatlakozni az Xbox Wireless Adapter eszközhöz, amíg az illesztőprogramja nincs telepítve. Állítsa be a Beállításokban.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>A kamerához illesztőprogram szükséges</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>A Mac FaceTime HD kamerájához illesztőprogram és az Apple hozzá való szoftvere szükséges. Állítsa be a Beállításokban.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Beállítás</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>Lomtár</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>régi visszaállítási pontok</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>frissítési fájlok</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>alkalmazás-gyorsítótárak</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>eltávolított alkalmazások maradványai</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>fel nem használt hely a Windows-módban</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>nagy fájlok a Letöltések mappában</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>Hely szabadult fel automatikusan</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Wild OS cleared %1: %2.</source>
+            <translation>A lemez majdnem megtelt, ezért a Wild OS felszabadított %1 helyet: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>Beállítások megnyitása</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>Az NVIDIA illesztőprogramja el lett távolítva</translation>
+        </message>
+        <message>
+            <source>Wild OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/wildos/graphics-driver.</source>
+            <translation>A Wild OS visszatette a nyílt illesztőprogramot, hogy a képernyő továbbra is működjön, majd újraindította a számítógépet. Újra kipróbálhatja az NVIDIA illesztőprogramját, vagy választhat másik verziót itt: Beállítások &gt; Grafikus illesztőprogram. A számítógép akkori működésének adatai itt találhatók: /var/log/wildos/graphics-driver.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>Az NVIDIA illesztőprogramja nem indult el</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>A Wild OS a nyílt illesztőprogrammal indult el, hogy a képernyő továbbra is működjön. Az NVIDIA illesztőprogramját újra telepítheti itt: Beállítások &gt; Grafikus illesztőprogram. A történtek leírása itt található: /var/log/wildos/graphics-driver.log.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>Indítsa újra még egyszer a 32 bites alkalmazásokhoz</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Wild OS has updated it now. Restart once more and they will work.</source>
+            <translation>A Steam és a 32 bites alkalmazások be lettek kapcsolva, de az indítási menü nem frissült, ezért kikapcsolva maradtak. A Wild OS most frissítette. Indítsa újra még egyszer a számítógépet, és működni fognak.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>A 32 bites alkalmazásokat nem sikerült bekapcsolni</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Wild OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/wildos/32bit.log.</source>
+            <translation>A Steam és a 32 bites alkalmazások be vannak kapcsolva, de a Wild OS nem tudta frissíteni az indítási menüt, ezért továbbra sem működnek, és ezen az újraindítás sem változtat. A hiba leírása itt található: /var/log/wildos/32bit.log.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>A Memória kímélése be van kapcsolva</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Wild OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>Ebben a számítógépben legfeljebb 4 GB memória van, ezért a Wild OS tömöríti a régebben használt memóriát. Itt kapcsolhatja ki: Beállítások &gt; Be/ki.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>A Memória kímélése ki van kapcsolva</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>Ebben a számítógépben elég memória van ahhoz, hogy az alkalmazások a lehető leggyorsabban nyíljanak meg. A Memória kímélése bármikor bekapcsolható itt: Beállítások &gt; Be/ki.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Bekapcsolás</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>Maradjon így</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>Kevesebb memóriát használjon?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Wild OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>A Memória kímélése tömöríti a régebben használt memóriát, így a Wild OS kevesebbet foglal. Az alkalmazások kicsit lassabban nyílhatnak meg, ha a számítógép tétlen volt. Ezt bármikor módosíthatja itt: Beállítások &gt; Be/ki.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>Az NVIDIA illesztőprogramja</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>A Wi-Fi illesztőprogramja</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Az Xbox Wireless Adapter illesztőprogramja</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>A kamera illesztőprogramja</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>Indítsa újra a számítógépet, és amint megjelenik egy kék képernyő, nyomja meg a lefelé mutató nyílbillentyűt (csak 10 másodpercig vár). Válassza az Enroll MOK lehetőséget, ne a Continue boot lehetőséget, majd a Continue, végül a Yes lehetőséget. Írja be a(z) %1 kódot kisbetűkkel, és nyomja meg az Enter billentyűt (gépelés közben semmi sem látszik), majd válassza ezt: Reboot. A Beállításokban képet is talál róla.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>%1 nem tud elindulni, amíg a biztonságos rendszerindítás be van kapcsolva</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>A számítógép belső vezérlőprogramja nem fogadta el a kérést, hogy megbízzon az illesztőprogram kulcsában, ezért nem jelenik meg kék képernyő a jóváhagyáshoz. A Beállításokban megtalálja, mit tehet.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>A kék képernyő nem jelent meg</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 ki van kapcsolva, mert a kulcsa még nincs jóváhagyva, és a számítógép úgy indult el, hogy nem kérte a jóváhagyást.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>Az illesztőprogram kulcsa nem lett jóváhagyva</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 ki van kapcsolva, mert a kék képernyő ideje lejárt, bezárták, vagy nem a megfelelő kódot kapta. A kék képernyő a következő újraindításkor újra megjelenik.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1 még egy lépést igényel</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>A biztonságos rendszerindítás be van kapcsolva, ezért ennek a PC-nek meg kell bíznia az illesztőprogramot aláíró kulcsban.</translation>
         </message>
     </context>
     <context>

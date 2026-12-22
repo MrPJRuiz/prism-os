@@ -569,4 +569,11 @@
             <translation>Este equipo</translation>
         </message>
     </context>
+    <context>
+        <name>Thumbnails</name>
+        <message>
+            <source>No preview</source>
+            <translation>Sin vista previa</translation>
+        </message>
+    </context>
 </TS>

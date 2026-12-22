@@ -2452,6 +2452,10 @@
             <source>This week's camera and microphone use in History</source>
             <translation>इतिहासामध्ये या आठवड्यातील कॅमेरा आणि मायक्रोफोनचा वापर</translation>
         </message>
+        <message>
+            <source>In use now</source>
+            <translation>आत्ता वापरात</translation>
+        </message>
     </context>
     <context>
         <name>PasswordPill</name>
@@ -2544,6 +2548,77 @@
         <message>
             <source>Now</source>
             <translation>आता</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Turn back on</source>
+            <translation>पुन्हा चालू करा</translation>
+        </message>
+        <message>
+            <source>The network is off</source>
+            <translation>नेटवर्क बंद आहे</translation>
+        </message>
+        <message>
+            <source>The panic key cut it. Turn it back on when you are ready.</source>
+            <translation>पॅनिक कीने ते बंद केले. तुम्ही तयार असाल तेव्हा ते पुन्हा चालू करा.</translation>
+        </message>
+        <message>
+            <source>A USB device</source>
+            <translation>USB डिव्हाइस</translation>
+        </message>
+        <message>
+            <source>%1 says it's a keyboard. Allow it only if you plugged in a keyboard.</source>
+            <translation>%1 स्वतःला कीबोर्ड म्हणवते. तुम्ही कीबोर्ड जोडला असेल तरच परवानगी द्या.</translation>
+        </message>
+        <message>
+            <source>%1 says it's a network adapter. Allow it only if you recognise it.</source>
+            <translation>%1 स्वतःला नेटवर्क अडॅप्टर म्हणवते. तुम्ही ते ओळखत असाल तरच परवानगी द्या.</translation>
+        </message>
+        <message>
+            <source>%1 was plugged in. Allow it only if you recognise it.</source>
+            <translation>%1 जोडले गेले. तुम्ही ते ओळखत असाल तरच परवानगी द्या.</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>पुनरावलोकन</translation>
+        </message>
+        <message>
+            <source>Allow once</source>
+            <translation>एकदा परवानगी द्या</translation>
+        </message>
+        <message>
+            <source>Keep blocked</source>
+            <translation>ब्लॉक ठेवा</translation>
+        </message>
+        <message>
+            <source>Wild OS blocked a USB device</source>
+            <translation>Wild OS ने एक USB डिव्हाइस ब्लॉक केले</translation>
+        </message>
+        <message>
+            <source>You can also allow it from the shield on the taskbar.</source>
+            <translation>तुम्ही टास्कबारवरील शील्डमधूनही त्याला परवानगी देऊ शकता.</translation>
+        </message>
+        <message>
+            <source>A security update has been ready for over a day. Installing it keeps your computer protected.</source>
+            <translation>एक सुरक्षा अपडेट एका दिवसाहून अधिक काळ तयार आहे. ते इंस्टॉल केल्याने तुमचा संगणक सुरक्षित राहतो.</translation>
+        </message>
+        <message>
+            <source>%1 security updates have been ready for over a day. Installing them keeps your computer protected.</source>
+            <translation>%1 सुरक्षा अपडेट्स एका दिवसाहून अधिक काळ तयार आहेत. ते इंस्टॉल केल्याने तुमचा संगणक सुरक्षित राहतो.</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>नंतर</translation>
+        </message>
+        <message>
+            <source>Install now</source>
+            <translation>आता इंस्टॉल करा</translation>
+        </message>
+        <message>
+            <source>Security updates are waiting</source>
+            <translation>सुरक्षा अपडेट्स प्रतीक्षेत आहेत</translation>
         </message>
     </context>
     <context>

@@ -597,15 +597,15 @@
         </message>
         <message>
             <source>Installed pointers</source>
-            <translation type="unfinished" />
+            <translation>Mga naka-install na pointer</translation>
         </message>
         <message>
             <source>Other pointer sets on this PC</source>
-            <translation type="unfinished" />
+            <translation>Iba pang set ng pointer sa PC na ito</translation>
         </message>
         <message>
             <source>Choose a pointer set</source>
-            <translation type="unfinished" />
+            <translation>Pumili ng set ng pointer</translation>
         </message>
     </context>
     <context>
@@ -18500,6 +18500,241 @@
         <message>
             <source>Choose a folder of pictures</source>
             <translation>Pumili ng folder ng mga larawan</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>Na-install ang mga driver</translation>
+        </message>
+        <message>
+            <source>Wild OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>Nag-install ang Wild OS ng mga driver para sa hardware ng PC na ito. Mag-restart para simulang gamitin ang mga ito.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>Mag-restart para magkaroon ng tunog</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Wild OS switched it to another one, which works after a restart.</source>
+            <translation>Hindi nagsimula ang sound chip ng PC na ito gamit ang karaniwan nitong driver. Inilipat ito ng Wild OS sa iba, na gagana pagkatapos mag-restart.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>Mag-restart para ayusin ang graphics mo</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Wild OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>Hindi nagsimula nang maayos ang graphics card mo, kaya ang processor ang gumuguhit ng screen at magiging mabagal ang mga video at website. Binago ng Wild OS ang isang setting na hindi nababagay sa PC na ito. Mag-restart para magamit ang card.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>Hindi gumagana ang graphics card mo</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Hindi masimulan ng Wild OS ang graphics card ng PC na ito, kaya ang processor ang gumuguhit ng screen. Magiging mas mabagal kaysa dapat ang mga video, laro, at ilang website.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>Kunin ang driver ng NVIDIA</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>Ginagamit ng NVIDIA graphics mo ang basic na driver. Mas mabilis ang driver ng NVIDIA at gumagana ito sa mas maraming app at laro.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>Lumipat sa sariling driver ng NVIDIA</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>Patuloy na gumagana ang NVIDIA driver ng Debian sa PC na ito, pero mas bago at mas kaunti ang bug sa mga laro ng sariling build ng NVIDIA, lalo na kapag may VSync. Lumipat sa Mga Setting kung kailan mo gusto.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>Kailangan ng Wi-Fi ng driver</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>Kailangan ng Broadcom Wi-Fi ng PC na ito ang driver ng Broadcom. Kumonekta gamit ang cable o phone tethering, pagkatapos ay i-set up ito sa Mga Setting.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Kailangan ng Xbox Wireless Adapter ng driver</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>Hindi makakakonekta ang mga controller sa Xbox Wireless Adapter mo hangga't hindi naka-install ang driver nito. I-set up ito sa Mga Setting.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>Kailangan ng camera mo ng driver</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>Kailangan ng FaceTime HD camera ng Mac na ito ng driver at ng software ng Apple para dito. I-set up ito sa Mga Setting.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>I-set up</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>Recycle Bin</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>mga lumang restore point</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>mga update file</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>mga cache ng app</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>mga natira mula sa inalis na app</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>hindi nagamit na espasyo sa loob ng Windows mode</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>malalaking file sa Mga Download</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>Awtomatikong napalaya ang espasyo</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Wild OS cleared %1: %2.</source>
+            <translation>Halos puno na ang disk, kaya nag-clear ang Wild OS ng %1: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>Buksan ang Mga Setting</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>Inalis ang driver ng NVIDIA</translation>
+        </message>
+        <message>
+            <source>Wild OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/wildos/graphics-driver.</source>
+            <translation>Ibinalik ng Wild OS ang open driver para patuloy na gumana ang screen, pagkatapos ay nag-restart. Puwede mong subukan ulit ang driver ng NVIDIA o pumili ng ibang bersyon sa Mga Setting &gt; Graphics driver. Naka-save sa /var/log/wildos/graphics-driver kung ano ang ginagawa ng PC noon.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>Hindi nagsimula ang driver ng NVIDIA</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>Nagsimula ang Wild OS gamit ang open driver para patuloy na gumana ang screen. Puwede mong i-install ulit ang driver ng NVIDIA sa Mga Setting &gt; Graphics driver. Ang nangyari ay nasa /var/log/wildos/graphics-driver.log.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>Mag-restart nang isa pang beses para sa mga 32-bit na app</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Wild OS has updated it now. Restart once more and they will work.</source>
+            <translation>In-on ang Steam at mga 32-bit na app, pero hindi kailanman na-update ang startup menu, kaya nanatiling hindi gumagana ang mga ito. Na-update na ito ngayon ng Wild OS. Mag-restart nang isa pang beses at gagana na ang mga ito.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>Hindi ma-on ang mga 32-bit na app</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Wild OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/wildos/32bit.log.</source>
+            <translation>Naka-on ang Steam at mga 32-bit na app, pero hindi na-update ng Wild OS ang startup menu, kaya hindi pa rin gumagana ang mga ito at hindi ito mababago ng pag-restart. Nasa /var/log/wildos/32bit.log ang naging problema.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>Naka-on ang Tipirin ang memory</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Wild OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>May 4 GB o mas mababang memory ang PC na ito, kaya kino-compress ng Wild OS ang memory na matagal-tagal nang hindi nagagamit. Puwede mo itong i-off sa Mga Setting &gt; Power.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>Naka-off ang Tipirin ang memory</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>May sapat na memory ang PC na ito para mabuksan ang mga app nang pinakamabilis. Puwede mong i-on ang Tipirin ang memory sa Mga Setting &gt; Power anumang oras.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>I-on</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>Panatilihin kung ano ito</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>Gumamit ng mas kaunting memory?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Wild OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>Kino-compress ng Tipirin ang memory ang memory na matagal-tagal nang hindi nagagamit, para mas kaunti ang gamitin ng Wild OS. Puwedeng bahagyang bumagal ang pagbukas ng mga app pagkatapos maging idle ng PC. Mababago mo ito anumang oras sa Mga Setting &gt; Power.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>Ang driver ng NVIDIA</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>Ang driver ng Wi-Fi</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Ang driver ng Xbox Wireless Adapter</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>Ang driver ng camera</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>Mag-restart, at sa sandaling may lumabas na asul na screen, pindutin ang down arrow key (10 segundo lang itong maghihintay). Piliin ang Enroll MOK, hindi ang Continue boot, pagkatapos ay Continue, pagkatapos ay Yes. I-type ang code na %1 sa maliliit na titik at pindutin ang Enter (walang lalabas habang nagta-type ka), pagkatapos ay piliin ang Reboot. May larawan nito sa Mga Setting.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>%1 ay hindi makapagsimula habang naka-on ang Secure Boot</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>Hindi tinanggap ng firmware ng PC na ito ang kahilingang pagkatiwalaan ang key ng driver, kaya walang lalabas na asul na screen kung saan ito maaaprubahan. Nasa Mga Setting ang puwede mong gawin.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>Hindi lumabas ang asul na screen</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 ay naka-off dahil hindi pa rin naaprubahan ang key nito, at nagsimula ang PC na ito nang hindi ka tinatanong.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>Hindi naaprubahan ang key ng driver</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 ay naka-off dahil nag-time out ang asul na screen, isinara ito, o hindi nito nakuha ang tamang code. Lalabas ito ulit sa susunod na pag-restart.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1 ay nangangailangan ng isa pang hakbang</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>Naka-on ang Secure Boot, kaya kailangang pagkatiwalaan ng PC na ito ang key na nag-sign sa driver.</translation>
         </message>
     </context>
     <context>

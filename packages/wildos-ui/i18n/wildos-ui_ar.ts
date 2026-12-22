@@ -2,6 +2,49 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ar">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>بدء التشغيل الآمن</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>أدخل كلمة مرور القرص</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>كلمة المرور هذه لم تنجح. حاول مرة أخرى.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>أدخل رمز PIN لبدء التشغيل</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>رمز PIN هذا لم ينجح. حاول مرة أخرى.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>أدخل رقم التعريف الشخصي (PIN) الخاص بمفتاح الأمان</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>المس مفتاح الأمان</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>أدخل كلمة مرور الإغلاق التام</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>ملفاتك مشفّرة إلى أن يتم إدخالها</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock قيد التشغيل</translation>
+        </message>
+    </context>
+    <context>
         <name>ColourPickerDialog</name>
         <message>
             <source>Use this colour</source>

@@ -2,6 +2,49 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="it">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>Avvio sicuro in corso</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Inserisci la password del disco</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>La password non ha funzionato. Riprova.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Inserisci il PIN per avviare</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>Il PIN non ha funzionato. Riprova.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Inserisci il PIN della tua chiave di sicurezza</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Tocca la tua chiave di sicurezza</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Inserisci la password di Blocco totale</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>I tuoi file sono crittografati finché non la inserisci</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Bloc Maiusc è attivo</translation>
+        </message>
+    </context>
+    <context>
         <name>ColourPickerDialog</name>
         <message>
             <source>Use this colour</source>

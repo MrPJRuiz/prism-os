@@ -569,4 +569,11 @@
             <translation>PC</translation>
         </message>
     </context>
+    <context>
+        <name>Thumbnails</name>
+        <message>
+            <source>No preview</source>
+            <translation>プレビューなし</translation>
+        </message>
+    </context>
 </TS>

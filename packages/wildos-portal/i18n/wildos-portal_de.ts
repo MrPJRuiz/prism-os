@@ -569,4 +569,11 @@
             <translation>Dieser Computer</translation>
         </message>
     </context>
+    <context>
+        <name>Thumbnails</name>
+        <message>
+            <source>No preview</source>
+            <translation>Keine Vorschau</translation>
+        </message>
+    </context>
 </TS>

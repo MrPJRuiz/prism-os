@@ -2452,6 +2452,10 @@
             <source>This week's camera and microphone use in History</source>
             <translation>L'ús de la càmera i del micròfon d'aquesta setmana a Historial</translation>
         </message>
+        <message>
+            <source>In use now</source>
+            <translation>En ús ara</translation>
+        </message>
     </context>
     <context>
         <name>PasswordPill</name>
@@ -2544,6 +2548,77 @@
         <message>
             <source>Now</source>
             <translation>Ara</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Turn back on</source>
+            <translation>Torna a activar</translation>
+        </message>
+        <message>
+            <source>The network is off</source>
+            <translation>La xarxa està desactivada</translation>
+        </message>
+        <message>
+            <source>The panic key cut it. Turn it back on when you are ready.</source>
+            <translation>La tecla de pànic l'ha tallada. Torna-la a activar quan vulguis.</translation>
+        </message>
+        <message>
+            <source>A USB device</source>
+            <translation>Un dispositiu USB</translation>
+        </message>
+        <message>
+            <source>%1 says it's a keyboard. Allow it only if you plugged in a keyboard.</source>
+            <translation>%1 diu que és un teclat. Permet-ho només si has connectat un teclat.</translation>
+        </message>
+        <message>
+            <source>%1 says it's a network adapter. Allow it only if you recognise it.</source>
+            <translation>%1 diu que és un adaptador de xarxa. Permet-ho només si el reconeixes.</translation>
+        </message>
+        <message>
+            <source>%1 was plugged in. Allow it only if you recognise it.</source>
+            <translation>S'ha connectat %1. Permet-ho només si ho reconeixes.</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Revisa</translation>
+        </message>
+        <message>
+            <source>Allow once</source>
+            <translation>Permet una vegada</translation>
+        </message>
+        <message>
+            <source>Keep blocked</source>
+            <translation>Mantén bloquejat</translation>
+        </message>
+        <message>
+            <source>Wild OS blocked a USB device</source>
+            <translation>Wild OS ha blocat un dispositiu USB</translation>
+        </message>
+        <message>
+            <source>You can also allow it from the shield on the taskbar.</source>
+            <translation>També el pots permetre des de l'escut de la barra de tasques.</translation>
+        </message>
+        <message>
+            <source>A security update has been ready for over a day. Installing it keeps your computer protected.</source>
+            <translation>Fa més d'un dia que hi ha una actualització de seguretat a punt. Instal·la-la per mantenir l'ordinador protegit.</translation>
+        </message>
+        <message>
+            <source>%1 security updates have been ready for over a day. Installing them keeps your computer protected.</source>
+            <translation>Fa més d'un dia que hi ha %1 actualitzacions de seguretat a punt. Instal·la-les per mantenir l'ordinador protegit.</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>Més tard</translation>
+        </message>
+        <message>
+            <source>Install now</source>
+            <translation>Instal·la ara</translation>
+        </message>
+        <message>
+            <source>Security updates are waiting</source>
+            <translation>Hi ha actualitzacions de seguretat en espera</translation>
         </message>
     </context>
     <context>

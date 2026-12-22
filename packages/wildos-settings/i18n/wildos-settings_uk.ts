@@ -597,15 +597,15 @@
         </message>
         <message>
             <source>Installed pointers</source>
-            <translation type="unfinished" />
+            <translation>Інстальовані вказівники</translation>
         </message>
         <message>
             <source>Other pointer sets on this PC</source>
-            <translation type="unfinished" />
+            <translation>Інші набори вказівників на цьому ПК</translation>
         </message>
         <message>
             <source>Choose a pointer set</source>
-            <translation type="unfinished" />
+            <translation>Виберіть набір вказівників</translation>
         </message>
     </context>
     <context>
@@ -18515,6 +18515,241 @@
         <message>
             <source>Choose a folder of pictures</source>
             <translation>Виберіть папку із зображеннями</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>Драйвери інстальовано</translation>
+        </message>
+        <message>
+            <source>Wild OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>Wild OS інсталювала драйвери для обладнання цього ПК. Перезавантажте, щоб почати їх використовувати.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>Перезавантажте, щоб з'явився звук</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Wild OS switched it to another one, which works after a restart.</source>
+            <translation>Звукова мікросхема цього ПК не запустилася зі звичайним драйвером. Wild OS перемкнула її на інший, він запрацює після перезавантаження.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>Перезавантажте, щоб виправити графіку</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Wild OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>Відеокарта не запустилася належним чином, тому зображення на екрані формує процесор, а відео та вебсайти працюватимуть повільно. Wild OS змінила параметр, який не підходить цьому ПК. Перезавантажте, щоб використовувати відеокарту.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>Ваша відеокарта не працює</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Wild OS не вдалося запустити відеокарту цього ПК, тому зображення на екрані формує процесор. Відео, ігри та деякі вебсайти працюватимуть повільніше, ніж мали б.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>Отримати драйвер NVIDIA</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>Ваша відеокарта NVIDIA використовує базовий драйвер. Драйвер NVIDIA швидший і працює з більшою кількістю програм та ігор.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>Перейти на власний драйвер NVIDIA</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>Драйвер NVIDIA від Debian на цьому ПК працює й далі, але власна збірка NVIDIA новіша та має менше помилок в іграх, особливо з VSync. Перейдіть на неї в Параметрах, коли вам буде зручно.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>Для Wi-Fi потрібен драйвер</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>Для Wi-Fi Broadcom на цьому ПК потрібен драйвер Broadcom. Підключіться кабелем або через телефон у режимі модема, а потім налаштуйте його в Параметрах.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Для Xbox Wireless Adapter потрібен драйвер</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>Контролери не зможуть підключитися до Xbox Wireless Adapter, доки не буде інстальовано його драйвер. Налаштуйте його в Параметрах.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>Вашій камері потрібен драйвер</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>Камері FaceTime HD цього Mac потрібні драйвер і програмне забезпечення Apple для неї. Налаштуйте їх у Параметрах.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Налаштування</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>Кошик</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>старі точки відновлення</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>файли оновлень</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>кеші програм</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>залишки від вилучених програм</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>невикористаний простір у режимі Windows</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>великі файли в «Завантаженнях»</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>Місце звільнено автоматично</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Wild OS cleared %1: %2.</source>
+            <translation>Диск був майже заповнений, тому Wild OS очистила %1: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>Відкрити параметри</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>Драйвер NVIDIA вилучено</translation>
+        </message>
+        <message>
+            <source>Wild OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/wildos/graphics-driver.</source>
+            <translation>Wild OS повернула відкритий драйвер, щоб екран і далі працював, і перезавантажила ПК. Спробувати драйвер NVIDIA ще раз або вибрати іншу версію можна в розділі Параметри &gt; Графічний драйвер. Відомості про те, що робив ПК, збережено в /var/log/wildos/graphics-driver.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>Драйвер NVIDIA не запустився</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>Wild OS запустилася з відкритим драйвером, щоб екран і далі працював. Інсталювати драйвер NVIDIA знову можна в розділі Параметри &gt; Графічний драйвер. Відомості про те, що сталося, містяться у файлі /var/log/wildos/graphics-driver.log.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>Перезавантажте ще раз для 32-розрядних програм</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Wild OS has updated it now. Restart once more and they will work.</source>
+            <translation>Steam і 32-розрядні програми було ввімкнуто, але меню запуску так і не оновилося, тому вони не працювали. Тепер Wild OS його оновила. Перезавантажте ще раз, і вони запрацюють.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>Не вдалося ввімкнути 32-розрядні програми</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Wild OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/wildos/32bit.log.</source>
+            <translation>Steam і 32-розрядні програми ввімкнуто, але Wild OS не вдалося оновити меню запуску, тому вони досі не працюють, і перезавантаження цього не змінить. Відомості про помилку містяться у файлі /var/log/wildos/32bit.log.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>Функцію «Економити пам'ять» увімкнуто</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Wild OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>Цей ПК має 4 ГБ пам'яті або менше, тому Wild OS стискає пам'ять, яка певний час не використовувалася. Це можна вимкнути в розділі Параметри &gt; Живлення.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>Функцію «Економити пам'ять» вимкнуто</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>Цей ПК має достатньо пам'яті, щоб програми відкривалися якнайшвидше. Функцію «Економити пам'ять» можна будь-коли ввімкнути в розділі Параметри &gt; Живлення.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Увімкнути</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>Залишити як є</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>Використовувати менше пам'яті?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Wild OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>Функція «Економити пам'ять» стискає пам'ять, яка певний час не використовувалася, тож Wild OS займає її менше. Після простою ПК програми можуть відкриватися трохи повільніше. Це можна будь-коли змінити в розділі Параметри &gt; Живлення.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>Драйвер NVIDIA</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>Драйвер Wi-Fi</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Драйвер Xbox Wireless Adapter</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>Драйвер камери</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>Перезавантажте ПК і, щойно з'явиться синій екран, натисніть клавішу зі стрілкою вниз (він чекає лише 10 секунд). Виберіть Enroll MOK, а не Continue boot, потім Continue, потім Yes. Введіть код %1 малими літерами й натисніть Enter (під час введення нічого не відображається), а тоді виберіть Reboot. Зображення цього екрана є в Параметрах.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>%1 не може запуститися, коли ввімкнено безпечне завантаження</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>Мікропрограма цього ПК не прийняла запит довіряти ключу драйвера, тому синій екран для його підтвердження не з'явиться. Що можна зробити, описано в Параметрах.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>Синій екран не з'явився</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 не працює, оскільки його ключ досі не підтверджено, а цей ПК запустився, не запитавши вас.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>Ключ драйвера не підтверджено</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 не працює, оскільки час синього екрана минув, його закрили або він не отримав правильного коду. Синій екран з'явиться знову під час наступного перезавантаження.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1 потребує ще одного кроку</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>Безпечне завантаження ввімкнено, тому цей ПК має довіряти ключу, яким підписано драйвер.</translation>
         </message>
     </context>
     <context>

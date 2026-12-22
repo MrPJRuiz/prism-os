@@ -769,6 +769,241 @@
         </message>
     </context>
     <context>
+        <name>PolicyMessage</name>
+        <message>
+            <source>Backup needs to read Windows mode's disk to back it up.</source>
+            <translation>“备份”需要读取 Windows 模式的磁盘才能对其进行备份。</translation>
+        </message>
+        <message>
+            <source>Backup needs permission to make its folder on this drive.</source>
+            <translation>“备份”需要权限才能在此驱动器上创建其文件夹。</translation>
+        </message>
+        <message>
+            <source>Turn off the camera or microphone for every app?</source>
+            <translation>为所有应用关闭摄像头或麦克风？</translation>
+        </message>
+        <message>
+            <source>Stop the app using the camera?</source>
+            <translation>停止正在使用摄像头的应用？</translation>
+        </message>
+        <message>
+            <source>Turn this back on for every app?</source>
+            <translation>为所有应用重新打开此功能？</translation>
+        </message>
+        <message>
+            <source>Allow the USB device Wild OS blocked? It will work until you unplug it.</source>
+            <translation>允许 Wild OS 阻止的 USB 设备？在你拔出之前，它可以一直使用。</translation>
+        </message>
+        <message>
+            <source>Cooler wants to change this PC's cooler</source>
+            <translation>Cooler 想更改这台电脑的散热器设置</translation>
+        </message>
+        <message>
+            <source>Wild OS needs an administrator password to change how this computer checks for updates.</source>
+            <translation>Wild OS 需要管理员密码才能更改这台电脑检查更新的方式。</translation>
+        </message>
+        <message>
+            <source>Connect this network drive as a folder?</source>
+            <translation>将此网络驱动器连接为文件夹？</translation>
+        </message>
+        <message>
+            <source>Your phone will be able to approve administrator actions with your fingerprint.</source>
+            <translation>你的手机将能够使用你的指纹批准管理员操作。</translation>
+        </message>
+        <message>
+            <source>Your phone will no longer approve administrator actions.</source>
+            <translation>你的手机将不再批准管理员操作。</translation>
+        </message>
+        <message>
+            <source>Protect this PC wants to change how the disk opens</source>
+            <translation>“保护这台电脑”想更改磁盘的打开方式</translation>
+        </message>
+        <message>
+            <source>Lock this PC down</source>
+            <translation>锁定这台电脑</translation>
+        </message>
+        <message>
+            <source>Let Wild OS open this Windows drive at every start-up, so Steam can play the games on it?</source>
+            <translation>允许 Wild OS 在每次启动时打开此 Windows 驱动器，以便 Steam 运行其中的游戏？</translation>
+        </message>
+        <message>
+            <source>Change the restore points or how Wild OS starts?</source>
+            <translation>更改还原点或 Wild OS 的启动方式？</translation>
+        </message>
+        <message>
+            <source>Save a version of your files before putting one back?</source>
+            <translation>在恢复旧版本之前，先保存你的文件的当前版本？</translation>
+        </message>
+        <message>
+            <source>Change how Rewind keeps earlier versions of files on this PC?</source>
+            <translation>更改“时光回溯”在这台电脑上保留文件早期版本的方式？</translation>
+        </message>
+        <message>
+            <source>Report a problem needs an administrator password to add the system log to your report.</source>
+            <translation>“报告问题”需要管理员密码才能将系统日志添加到你的报告中。</translation>
+        </message>
+        <message>
+            <source>Change how Wild OS installs updates?</source>
+            <translation>更改 Wild OS 安装更新的方式？</translation>
+        </message>
+        <message>
+            <source>Change when Wild OS updates?</source>
+            <translation>更改 Wild OS 的更新时间？</translation>
+        </message>
+        <message>
+            <source>Change where Wild OS sets the clock from?</source>
+            <translation>更改 Wild OS 设置时钟的来源？</translation>
+        </message>
+        <message>
+            <source>Change how strongly Wild OS protects this computer?</source>
+            <translation>更改 Wild OS 对这台电脑的保护强度？</translation>
+        </message>
+        <message>
+            <source>Change what other computers can reach on this PC?</source>
+            <translation>更改其他电脑可以访问这台电脑上的哪些内容？</translation>
+        </message>
+        <message>
+            <source>Turn the firewall off? Other computers will be able to reach any app on this PC that waits for connections.</source>
+            <translation>关闭防火墙？其他电脑将能够访问这台电脑上任何等待连接的应用。</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses hyper-threading?</source>
+            <translation>更改这台电脑是否使用超线程？</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses Thunderbolt and USB4 devices?</source>
+            <translation>更改这台电脑是否使用 Thunderbolt 和 USB4 设备？</translation>
+        </message>
+        <message>
+            <source>Change whether this computer runs 32-bit apps such as Steam?</source>
+            <translation>更改这台电脑是否运行 Steam 等 32 位应用？</translation>
+        </message>
+        <message>
+            <source>Install or remove gamescope for Steam games?</source>
+            <translation>安装或移除用于 Steam 游戏的 gamescope？</translation>
+        </message>
+        <message>
+            <source>Install or remove the performance overlay for Steam games?</source>
+            <translation>安装或移除用于 Steam 游戏的性能叠加层？</translation>
+        </message>
+        <message>
+            <source>Change which driver your NVIDIA graphics card uses?</source>
+            <translation>更改你的 NVIDIA 显卡使用的驱动程序？</translation>
+        </message>
+        <message>
+            <source>Sign the drivers built on this PC so the firmware can trust them?</source>
+            <translation>为在这台电脑上生成的驱动程序签名，以便固件信任它们？</translation>
+        </message>
+        <message>
+            <source>Turn on Steam and 32-bit apps or anti-cheat support for games?</source>
+            <translation>打开 Steam 和 32 位应用，或打开游戏的反作弊支持？</translation>
+        </message>
+        <message>
+            <source>Install Steam from Valve and turn on the 32-bit apps it needs?</source>
+            <translation>安装 Valve 的 Steam 并打开它所需的 32 位应用？</translation>
+        </message>
+        <message>
+            <source>Download and install Broadcom's driver for your Wi-Fi?</source>
+            <translation>下载并安装适用于你的 Wi-Fi 的 Broadcom 驱动程序？</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for your Xbox Wireless Adapter?</source>
+            <translation>下载并安装你的 Xbox Wireless Adapter 的驱动程序？</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for this Mac's FaceTime HD camera?</source>
+            <translation>下载并安装这台 Mac 的 FaceTime HD 摄像头的驱动程序？</translation>
+        </message>
+        <message>
+            <source>Download and install the typing method for this keyboard?</source>
+            <translation>下载并安装此键盘的输入法？</translation>
+        </message>
+        <message>
+            <source>Download and install this printer's driver?</source>
+            <translation>下载并安装此打印机的驱动程序？</translation>
+        </message>
+        <message>
+            <source>Change where a fingerprint can be used instead of the password?</source>
+            <translation>更改哪些地方可以用指纹代替密码？</translation>
+        </message>
+        <message>
+            <source>Let Wild OS write a new pairing key into the fingerprint reader?</source>
+            <translation>允许 Wild OS 向指纹读取器写入新的配对密钥？</translation>
+        </message>
+        <message>
+            <source>Add or remove a security key for signing in?</source>
+            <translation>添加或删除用于登录的安全密钥？</translation>
+        </message>
+        <message>
+            <source>Change Wild OS's advanced protection?</source>
+            <translation>更改 Wild OS 的高级保护？</translation>
+        </message>
+        <message>
+            <source>Change whether Wild OS blocks the internet when a VPN drops?</source>
+            <translation>更改 VPN 断开时 Wild OS 是否阻止访问互联网？</translation>
+        </message>
+        <message>
+            <source>Change whether Wi-Fi uses a new private address every time it connects?</source>
+            <translation>更改 Wi-Fi 是否在每次连接时使用新的专用地址？</translation>
+        </message>
+        <message>
+            <source>Measure what Wild OS can clear to free up space?</source>
+            <translation>计算 Wild OS 可以清理多少内容来释放空间？</translation>
+        </message>
+        <message>
+            <source>Free up space by removing what Wild OS no longer needs?</source>
+            <translation>删除 Wild OS 不再需要的内容以释放空间？</translation>
+        </message>
+        <message>
+            <source>Let Wild OS free up space by itself when the disk is nearly full?</source>
+            <translation>允许 Wild OS 在磁盘空间即将用尽时自动释放空间？</translation>
+        </message>
+        <message>
+            <source>Free up space now that the disk is nearly full?</source>
+            <translation>磁盘空间即将用尽，现在释放空间？</translation>
+        </message>
+        <message>
+            <source>Change the languages Brave checks spelling in?</source>
+            <translation>更改 Brave 检查拼写所用的语言？</translation>
+        </message>
+        <message>
+            <source>Change who can use this computer?</source>
+            <translation>更改谁可以使用这台电脑？</translation>
+        </message>
+        <message>
+            <source>Set up a new language on this computer?</source>
+            <translation>在这台电脑上设置新语言？</translation>
+        </message>
+        <message>
+            <source>Setup wants to create the first account on this computer.</source>
+            <translation>安装程序想在这台电脑上创建第一个帐户。</translation>
+        </message>
+        <message>
+            <source>Setup wants to finish and sign in to the new account.</source>
+            <translation>安装程序想完成设置并登录新帐户。</translation>
+        </message>
+        <message>
+            <source>Look for other systems on this PC?</source>
+            <translation>在这台电脑上查找其他系统？</translation>
+        </message>
+        <message>
+            <source>Change what this PC starts?</source>
+            <translation>更改这台电脑启动的项目？</translation>
+        </message>
+        <message>
+            <source>Opening Windows apps from here needs the administrator password.</source>
+            <translation>从此处打开 Windows 应用需要管理员密码。</translation>
+        </message>
+        <message>
+            <source>Let Windows use this USB device? It goes to Windows whenever Windows mode is running.</source>
+            <translation>允许 Windows 使用此 USB 设备？只要 Windows 模式正在运行，该设备就会转到 Windows。</translation>
+        </message>
+        <message>
+            <source>Remove Windows mode? Windows and the programs in it are deleted.</source>
+            <translation>移除 Windows 模式？Windows 及其中的程序将被删除。</translation>
+        </message>
+    </context>
+    <context>
         <name>Prompts</name>
         <message>
             <source>Tonight at %1</source>

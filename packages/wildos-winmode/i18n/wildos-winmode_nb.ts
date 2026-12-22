@@ -759,6 +759,153 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>The Windows app</source>
+            <translation>Windows-appen</translation>
+        </message>
+        <message>
+            <source>Windows mode is still being set up. Windows apps open once it's finished.</source>
+            <translation>Windows-modus konfigureres fortsatt. Windows-apper kan åpnes når det er ferdig.</translation>
+        </message>
+        <message>
+            <source>Windows mode is busy. Try again in a moment.</source>
+            <translation>Windows-modus er opptatt. Prøv på nytt om litt.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't set up on this PC. Set it up again from Settings.</source>
+            <translation>Windows-modus er ikke konfigurert på denne PC-en. Konfigurer det på nytt fra Innstillinger.</translation>
+        </message>
+        <message>
+            <source>Windows mode on this PC is set up for another account.</source>
+            <translation>Windows-modus på denne PC-en er konfigurert for en annen konto.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC is short of free memory. Close some apps, then try again.</source>
+            <translation>Windows kunne ikke starte fordi denne PC-en har for lite ledig minne. Lukk noen apper, og prøv på nytt.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC's disk is full. Free up some space, then try again.</source>
+            <translation>Windows kunne ikke starte fordi disken på denne PC-en er full. Frigjør litt plass, og prøv på nytt.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because virtualisation isn't available. Check it's switched on in the PC's firmware settings.</source>
+            <translation>Windows kunne ikke starte fordi virtualisering ikke er tilgjengelig. Kontroller at det er slått på i fastvareinnstillingene på PC-en.</translation>
+        </message>
+        <message>
+            <source>The part of Wild OS that runs Windows isn't answering. Restart the PC, then try again.</source>
+            <translation>Den delen av Wild OS som kjører Windows, svarer ikke. Start PC-en på nytt, og prøv igjen.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because Wild OS is using its drive. Close anything open from it, then try again.</source>
+            <translation>Windows kunne ikke starte fordi Wild OS bruker stasjonen. Lukk alt som er åpnet fra den, og prøv på nytt.</translation>
+        </message>
+        <message>
+            <source>Windows started but stopped responding. Try again, or restart the PC.</source>
+            <translation>Windows startet, men sluttet å svare. Prøv på nytt, eller start PC-en på nytt.</translation>
+        </message>
+        <message>
+            <source>Windows started but isn't letting Wild OS connect yet. Try again in a minute.</source>
+            <translation>Windows startet, men lar ikke Wild OS koble til ennå. Prøv på nytt om et minutt.</translation>
+        </message>
+        <message>
+            <source>Windows took too long to start. Try again, or restart the PC.</source>
+            <translation>Windows brukte for lang tid på å starte. Prøv på nytt, eller start PC-en på nytt.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start. Try again, or restart the PC.</source>
+            <translation>Windows kunne ikke starte. Prøv på nytt, eller start PC-en på nytt.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't answering. Restart the PC, then try again.</source>
+            <translation>Windows-modus svarer ikke. Start PC-en på nytt, og prøv igjen.</translation>
+        </message>
+        <message>
+            <source>Windows mode couldn't sign in to Windows. Restart the PC, then try again.</source>
+            <translation>Windows-modus kunne ikke logge på Windows. Start PC-en på nytt, og prøv igjen.</translation>
+        </message>
+        <message>
+            <source>Windows didn't accept Windows mode's sign-in. Try again, and Windows mode signs in afresh.</source>
+            <translation>Windows godtok ikke påloggingen fra Windows-modus. Prøv på nytt, så logger Windows-modus på på nytt.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't connect to Windows. Try again, or restart the PC.</source>
+            <translation>Wild OS kunne ikke koble til Windows. Prøv på nytt, eller start PC-en på nytt.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't open the window for %1. Try again, or restart the PC.</source>
+            <translation>Wild OS kunne ikke åpne vinduet for %1. Prøv på nytt, eller start PC-en på nytt.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start %1. Try again.</source>
+            <translation>Windows kunne ikke starte %1. Prøv på nytt.</translation>
+        </message>
+        <message>
+            <source>Windows signed in but wasn't ready to open %1 in time. Try again.</source>
+            <translation>Windows logget på, men ble ikke klar til å åpne %1 i tide. Prøv på nytt.</translation>
+        </message>
+        <message>
+            <source>The connection to Windows ended while %1 was opening. Try again.</source>
+            <translation>Tilkoblingen til Windows ble brutt mens %1 ble åpnet. Prøv på nytt.</translation>
+        </message>
+        <message>
+            <source>%1 started, but Windows kept its window hidden.</source>
+            <translation>%1 startet, men Windows holdt vinduet skjult.</translation>
+        </message>
+        <message>
+            <source>%1 didn't show a window.</source>
+            <translation>%1 viste ikke noe vindu.</translation>
+        </message>
+        <message>
+            <source>%1 closed before it opened. It may have run into a problem.</source>
+            <translation>%1 lukket seg før appen var åpnet. Det kan ha oppstått et problem.</translation>
+        </message>
+        <message>
+            <source>Opening %1 was cancelled.</source>
+            <translation>Åpningen av %1 ble avbrutt.</translation>
+        </message>
+        <message>
+            <source>%1 is already running in Windows, in the background, and didn't open a window this time.</source>
+            <translation>%1 kjører allerede i Windows, i bakgrunnen, og åpnet ikke noe vindu denne gangen.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open, and Windows mode never heard why.</source>
+            <translation>%1 åpnet seg ikke, og Windows-modus fikk aldri vite hvorfor.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open. Try again, or restart the PC.</source>
+            <translation>%1 åpnet seg ikke. Prøv på nytt, eller start PC-en på nytt.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows-modus</translation>
+        </message>
+        <message>
+            <source>%1 didn't open</source>
+            <translation>%1 åpnet ikke</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>Detaljer</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Copy %1 into Documents and open the copy?</source>
+            <translation>Windows-apper kan bare åpne filer i de delte mappene dine. Vil du kopiere %1 til Dokumenter og åpne kopien?</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Move it to Documents, then try again.</source>
+            <translation>Windows-apper kan bare åpne filer i de delte mappene dine. Flytt filen til Dokumenter, og prøv på nytt.</translation>
+        </message>
+        <message>
+            <source>The file couldn't be copied to Documents. Check there's space on this PC.</source>
+            <translation>Filen kunne ikke kopieres til Dokumenter. Kontroller at det er plass på denne PC-en.</translation>
+        </message>
+        <message>
+            <source>Restart this PC to finish.</source>
+            <translation>Start denne PC-en på nytt for å fullføre.</translation>
+        </message>
+    </context>
+    <context>
         <name>SetupApp</name>
         <message>
             <source>Up to %1 GB</source>

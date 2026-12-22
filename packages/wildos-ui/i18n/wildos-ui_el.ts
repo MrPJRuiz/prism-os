@@ -2,6 +2,49 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="el">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>Ασφαλής εκκίνηση</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Εισαγάγετε τον κωδικό πρόσβασης του δίσκου</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>Αυτός ο κωδικός πρόσβασης δεν λειτούργησε. Δοκιμάστε ξανά.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Εισαγάγετε το PIN σας για εκκίνηση</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>Αυτό το PIN δεν λειτούργησε. Δοκιμάστε ξανά.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Εισαγάγετε το PIN του κλειδιού ασφαλείας σας</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Αγγίξτε το κλειδί ασφαλείας σας</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Εισαγάγετε τον κωδικό πλήρους κλειδώματος</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>Τα αρχεία σας είναι κρυπτογραφημένα μέχρι να τον εισαγάγετε</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Το Caps Lock είναι ενεργό</translation>
+        </message>
+    </context>
+    <context>
         <name>ColourPickerDialog</name>
         <message>
             <source>Use this colour</source>

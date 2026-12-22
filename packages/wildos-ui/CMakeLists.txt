@@ -45,11 +45,11 @@ qt_add_qml_module(wildosui
         src/nopaste.cpp src/nopaste.h
         src/nopopupresize.cpp src/nopopupresize.h
         src/secretcopy.cpp src/secretcopy.h
-        src/timeformat.cpp src/timeformat.h src/clockformat.h
+        src/timeformat.cpp src/timeformat.h src/clockformat.h src/longdate.h
         src/regionformat.cpp src/regionformat.h src/regionlocale.h
         src/networkaddress.cpp src/networkaddress.h
         src/networktrust.cpp src/networktrust.h
-        src/translations.cpp
+        src/translations.cpp src/translations.h
         src/crashtrace.cpp
         src/smoothwheel.cpp
 )
@@ -85,6 +85,17 @@ install(FILES
 file(GLOB QML_SCRIPTS ${CMAKE_CURRENT_SOURCE_DIR}/qml/*.js)
 install(FILES ${QML_SCRIPTS} DESTINATION ${WILDOS_UI_QML_DIR})
 install(FILES gallery/Gallery.qml DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos-ui)
+
+# The same translations for scripts and services (wildos-text), and for the
+# start-up screen, whose words are pictures (boot-words).
+add_executable(wildos-text src/text/main.cpp src/uilanguage.h)
+target_include_directories(wildos-text PRIVATE src)
+target_link_libraries(wildos-text PRIVATE Qt6::Core)
+install(TARGETS wildos-text RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+add_executable(boot-words src/bootwords/main.cpp src/uilanguage.h)
+target_include_directories(boot-words PRIVATE src)
+target_link_libraries(boot-words PRIVATE Qt6::Gui)
+install(TARGETS boot-words RUNTIME DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/wildos)
 
 if(WILDOS_UI_GALLERY)
     add_executable(wildos-ui-gallery gallery/main.cpp)

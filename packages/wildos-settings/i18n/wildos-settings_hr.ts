@@ -597,15 +597,15 @@
         </message>
         <message>
             <source>Installed pointers</source>
-            <translation type="unfinished" />
+            <translation>Instalirani pokazivači</translation>
         </message>
         <message>
             <source>Other pointer sets on this PC</source>
-            <translation type="unfinished" />
+            <translation>Drugi skupovi pokazivača na ovom računalu</translation>
         </message>
         <message>
             <source>Choose a pointer set</source>
-            <translation type="unfinished" />
+            <translation>Odaberite skup pokazivača</translation>
         </message>
     </context>
     <context>
@@ -18515,6 +18515,241 @@
         <message>
             <source>Choose a folder of pictures</source>
             <translation>Odaberite mapu sa slikama</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>Upravljački programi su instalirani</translation>
+        </message>
+        <message>
+            <source>Wild OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>Wild OS je instalirao upravljačke programe za hardver u ovom računalu. Ponovno pokrenite računalo da biste ih počeli koristiti.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>Ponovno pokrenite računalo da biste dobili zvuk</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Wild OS switched it to another one, which works after a restart.</source>
+            <translation>Zvučni čip ovog računala nije se pokrenuo s uobičajenim upravljačkim programom. Wild OS ga je prebacio na drugi, koji radi nakon ponovnog pokretanja.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>Ponovno pokrenite računalo da biste popravili grafiku</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Wild OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>Vaša grafička kartica nije se ispravno pokrenula, pa sliku iscrtava procesor, a videozapisi i web-mjesta bit će spori. Wild OS je promijenio postavku koja ovom računalu ne odgovara. Ponovno pokrenite računalo da biste koristili karticu.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>Vaša grafička kartica ne radi</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Wild OS nije mogao pokrenuti grafičku karticu ovog računala, pa sliku iscrtava procesor. Videozapisi, igre i neka web-mjesta bit će sporiji nego što bi trebali.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>Nabavi NVIDIA upravljački program</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>Vaša NVIDIA grafika koristi osnovni upravljački program. NVIDIA upravljački program brži je i radi s više aplikacija i igara.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>Prijeđi na NVIDIA upravljački program</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>Debian NVIDIA upravljački program na ovom računalu i dalje radi, ali verzija koju izdaje sama NVIDIA novija je i ima manje pogrešaka u igrama, osobito uz VSync. Prebacite se u Postavkama kad vam odgovara.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>Wi-Fi treba upravljački program</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>Broadcom Wi-Fi ovog računala treba Broadcom upravljački program. Povežite se kabelom ili putem telefona, a zatim ga postavite u Postavkama.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Xbox Wireless Adapter treba upravljački program</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>Kontroleri se ne mogu povezati s uređajem Xbox Wireless Adapter dok se ne instalira njegov upravljački program. Postavite ga u Postavkama.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>Vaša kamera treba upravljački program</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>FaceTime HD kamera ovog Maca treba upravljački program i Appleov softver za nju. Postavite je u Postavkama.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Postavljanje</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>Koš za smeće</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>stare točke vraćanja</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>datoteke ažuriranja</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>predmemorije aplikacija</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>ostaci uklonjenih aplikacija</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>neiskorišteni prostor unutar Windows načina rada</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>velike datoteke u Preuzimanjima</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>Prostor je oslobođen automatski</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Wild OS cleared %1: %2.</source>
+            <translation>Disk je bio gotovo pun, pa je Wild OS oslobodio %1: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>Otvori Postavke</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>NVIDIA upravljački program je uklonjen</translation>
+        </message>
+        <message>
+            <source>Wild OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/wildos/graphics-driver.</source>
+            <translation>Wild OS je vratio otvoreni upravljački program da bi zaslon nastavio raditi, a zatim ponovno pokrenuo računalo. Možete ponovno isprobati NVIDIA upravljački program ili odabrati drugu verziju u Postavke &gt; Upravljački program grafike. Što je računalo radilo spremljeno je u /var/log/wildos/graphics-driver.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>NVIDIA upravljački program nije se pokrenuo</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>Wild OS se pokrenuo s otvorenim upravljačkim programom da bi zaslon nastavio raditi. NVIDIA upravljački program možete ponovno instalirati u Postavke &gt; Upravljački program grafike. Što se dogodilo piše u /var/log/wildos/graphics-driver.log.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>Ponovno pokrenite računalo još jednom za 32-bitne aplikacije</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Wild OS has updated it now. Restart once more and they will work.</source>
+            <translation>Steam i 32-bitne aplikacije bili su uključeni, ali izbornik pokretanja nije ažuriran, pa su ostali isključeni. Wild OS ga je sada ažurirao. Ponovno pokrenite računalo još jednom i radit će.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>32-bitne aplikacije nije bilo moguće uključiti</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Wild OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/wildos/32bit.log.</source>
+            <translation>Steam i 32-bitne aplikacije su uključeni, ali Wild OS nije mogao ažurirati izbornik pokretanja, pa su i dalje isključeni i ponovno pokretanje to neće promijeniti. Što je pošlo po zlu piše u /var/log/wildos/32bit.log.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>Štedi memoriju je uključeno</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Wild OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>Ovo računalo ima 4 GB memorije ili manje, pa Wild OS komprimira memoriju koja se neko vrijeme nije koristila. To možete isključiti u Postavke &gt; Napajanje.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>Štedi memoriju je isključeno</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>Ovo računalo ima dovoljno memorije da se aplikacije otvaraju najbrže što mogu. Štedi memoriju možete uključiti u bilo kojem trenutku u Postavke &gt; Napajanje.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Uključi</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>Ostavi kako jest</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>Koristiti manje memorije?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Wild OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>Štedi memoriju komprimira memoriju koja se neko vrijeme nije koristila, pa Wild OS troši manje. Aplikacije se mogu otvarati malo sporije nakon mirovanja računala. To možete promijeniti u bilo kojem trenutku u Postavke &gt; Napajanje.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>NVIDIA upravljački program</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>Upravljački program za Wi-Fi</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Upravljački program za Xbox Wireless Adapter</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>Upravljački program kamere</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>Ponovno pokrenite računalo i čim se pojavi plavi zaslon pritisnite tipku sa strelicom prema dolje (čeka samo 10 sekundi). Odaberite Enroll MOK, a ne Continue boot, zatim Continue, zatim Yes. Upišite kod %1 malim slovima i pritisnite Enter (dok tipkate ništa se ne prikazuje), a zatim odaberite Reboot. Slika je u Postavkama.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>%1 ne može se pokrenuti dok je Secure Boot uključen</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>Firmver ovog računala nije prihvatio zahtjev da vjeruje ključu upravljačkog programa, pa se neće pojaviti plavi zaslon na kojem biste ga odobrili. U Postavkama piše što možete učiniti.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>Plavi zaslon nije se pojavio</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 je isključen jer njegov ključ još nije odobren, a ovo se računalo pokrenulo bez traženja odobrenja.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>Ključ upravljačkog programa nije odobren</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 je isključen jer je plavom zaslonu isteklo vrijeme, zatvoren je ili nije dobio ispravan kod. Plavi zaslon vratit će se pri sljedećem ponovnom pokretanju.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1 treba još jedan korak</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>Secure Boot je uključen, pa ovo računalo mora vjerovati ključu kojim je potpisan upravljački program.</translation>
         </message>
     </context>
     <context>

@@ -2957,11 +2957,11 @@ class Agent:
         that failed: no command is waiting to say so, so the agent does,
         with Details as the command's own notification has (#237)."""
         if message:
-            self.notify_actions("Windows mode", message, [("details", "Details", lambda: self.remote_details(0))])
+            self.notify_actions(problems.say("Windows mode"), problems.shown(message), [("details", problems.say("Details"), lambda: self.remote_details(0))])
 
     def notify(self, text):
         self.session.call("org.freedesktop.Notifications", "/org/freedesktop/Notifications", "org.freedesktop.Notifications", "Notify",
-                          GLib.Variant("(susssasa{sv}i)", ("Windows mode", 0, "wildos-windows-app", "Windows mode", text, [], {}, -1)),
+                          GLib.Variant("(susssasa{sv}i)", ("Windows mode", 0, "wildos-windows-app", problems.say("Windows mode"), problems.shown(text), [], {}, -1)),
                           None, Gio.DBusCallFlags.NONE, 5000, None, None)
 
     def setup_finished(self):

@@ -24,8 +24,7 @@ EdgeWidget {
 
     // The regional long date without its year: "Tuesday 30 November",
     // "Tuesday, November 30", "Dienstag, 30. November".
-    readonly property string dateFormat: Qt.locale(UI.RegionFormat.time).dateFormat(Locale.LongFormat)
-        .replace(/[\s,.\/-]*y+[\s,.年년]*/g, " ").trim().replace(/[,.]$/, "")
+    readonly property string dateFormat: UI.RegionFormat.weekdayAndDay
 
     AppsConfig {
         id: config

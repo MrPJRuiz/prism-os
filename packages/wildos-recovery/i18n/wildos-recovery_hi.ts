@@ -511,4 +511,31 @@
             <translation>वापस</translation>
         </message>
     </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Keep this version</source>
+            <translation>यह संस्करण रखें</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>पुनः आरंभ करें</translation>
+        </message>
+        <message>
+            <source>You're trying a restore point</source>
+            <translation>आप एक रिस्टोर पॉइंट आज़मा रहे हैं</translation>
+        </message>
+        <message>
+            <source>This is your PC as it was at an earlier restore point. Nothing has changed yet. Keep this version, or restart to return to your PC as it was.</source>
+            <translation>यह आपका PC है, जैसा वह पहले के एक रिस्टोर पॉइंट पर था। अभी तक कुछ भी नहीं बदला है। यह संस्करण रखें, या अपने PC की पिछली स्थिति में लौटने के लिए पुनः आरंभ करें।</translation>
+        </message>
+        <message>
+            <source>Wild OS could not go back</source>
+            <translation>Wild OS वापस नहीं जा सका</translation>
+        </message>
+        <message>
+            <source>Nothing was changed. You can try again, or restart and hold Shift for start-up recovery, which can also go back.</source>
+            <translation>कुछ भी नहीं बदला गया। आप फिर से कोशिश कर सकते हैं, या पुनः आरंभ करके स्टार्टअप रिकवरी के लिए Shift दबाए रख सकते हैं, जिससे भी वापस जाया जा सकता है।</translation>
+        </message>
+    </context>
 </TS>

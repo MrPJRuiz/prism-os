@@ -759,6 +759,153 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>The Windows app</source>
+            <translation>De Windows-app</translation>
+        </message>
+        <message>
+            <source>Windows mode is still being set up. Windows apps open once it's finished.</source>
+            <translation>Windows-modus wordt nog ingesteld. Windows-apps kunnen worden geopend zodra dit klaar is.</translation>
+        </message>
+        <message>
+            <source>Windows mode is busy. Try again in a moment.</source>
+            <translation>Windows-modus is bezig. Probeer het zo meteen opnieuw.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't set up on this PC. Set it up again from Settings.</source>
+            <translation>Windows-modus is niet ingesteld op deze pc. Stel het opnieuw in via Instellingen.</translation>
+        </message>
+        <message>
+            <source>Windows mode on this PC is set up for another account.</source>
+            <translation>Windows-modus op deze pc is ingesteld voor een ander account.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC is short of free memory. Close some apps, then try again.</source>
+            <translation>Windows kan niet starten omdat deze pc te weinig vrij geheugen heeft. Sluit een paar apps en probeer het opnieuw.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC's disk is full. Free up some space, then try again.</source>
+            <translation>Windows kan niet starten omdat de schijf van deze pc vol is. Maak wat ruimte vrij en probeer het opnieuw.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because virtualisation isn't available. Check it's switched on in the PC's firmware settings.</source>
+            <translation>Windows kan niet starten omdat virtualisatie niet beschikbaar is. Controleer of dit is ingeschakeld in de firmware-instellingen van de pc.</translation>
+        </message>
+        <message>
+            <source>The part of Wild OS that runs Windows isn't answering. Restart the PC, then try again.</source>
+            <translation>Het deel van Wild OS dat Windows uitvoert, reageert niet. Start de pc opnieuw op en probeer het nog een keer.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because Wild OS is using its drive. Close anything open from it, then try again.</source>
+            <translation>Windows kan niet starten omdat Wild OS het station ervan gebruikt. Sluit alles wat ervan is geopend en probeer het opnieuw.</translation>
+        </message>
+        <message>
+            <source>Windows started but stopped responding. Try again, or restart the PC.</source>
+            <translation>Windows is gestart, maar reageert niet meer. Probeer het opnieuw of start de pc opnieuw op.</translation>
+        </message>
+        <message>
+            <source>Windows started but isn't letting Wild OS connect yet. Try again in a minute.</source>
+            <translation>Windows is gestart, maar laat Wild OS nog geen verbinding maken. Probeer het over een minuut opnieuw.</translation>
+        </message>
+        <message>
+            <source>Windows took too long to start. Try again, or restart the PC.</source>
+            <translation>Het starten van Windows duurde te lang. Probeer het opnieuw of start de pc opnieuw op.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start. Try again, or restart the PC.</source>
+            <translation>Windows kan niet starten. Probeer het opnieuw of start de pc opnieuw op.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't answering. Restart the PC, then try again.</source>
+            <translation>Windows-modus reageert niet. Start de pc opnieuw op en probeer het nog eens.</translation>
+        </message>
+        <message>
+            <source>Windows mode couldn't sign in to Windows. Restart the PC, then try again.</source>
+            <translation>Windows-modus kan zich niet aanmelden bij Windows. Start de pc opnieuw op en probeer het nog een keer.</translation>
+        </message>
+        <message>
+            <source>Windows didn't accept Windows mode's sign-in. Try again, and Windows mode signs in afresh.</source>
+            <translation>Windows heeft de aanmelding van Windows-modus niet geaccepteerd. Probeer het opnieuw, dan meldt Windows-modus zich opnieuw aan.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't connect to Windows. Try again, or restart the PC.</source>
+            <translation>Wild OS kan geen verbinding maken met Windows. Probeer het opnieuw of start de pc opnieuw op.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't open the window for %1. Try again, or restart the PC.</source>
+            <translation>Wild OS kan het venster voor %1 niet openen. Probeer het opnieuw of start de pc opnieuw op.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start %1. Try again.</source>
+            <translation>Windows kan %1 niet starten. Probeer het opnieuw.</translation>
+        </message>
+        <message>
+            <source>Windows signed in but wasn't ready to open %1 in time. Try again.</source>
+            <translation>Windows is aangemeld, maar was niet op tijd klaar om %1 te openen. Probeer het opnieuw.</translation>
+        </message>
+        <message>
+            <source>The connection to Windows ended while %1 was opening. Try again.</source>
+            <translation>De verbinding met Windows is verbroken tijdens het openen van %1. Probeer het opnieuw.</translation>
+        </message>
+        <message>
+            <source>%1 started, but Windows kept its window hidden.</source>
+            <translation>%1 is gestart, maar Windows hield het venster verborgen.</translation>
+        </message>
+        <message>
+            <source>%1 didn't show a window.</source>
+            <translation>%1 heeft geen venster getoond.</translation>
+        </message>
+        <message>
+            <source>%1 closed before it opened. It may have run into a problem.</source>
+            <translation>%1 werd gesloten voordat de app was geopend. Mogelijk is er een probleem opgetreden.</translation>
+        </message>
+        <message>
+            <source>Opening %1 was cancelled.</source>
+            <translation>Het openen van %1 is geannuleerd.</translation>
+        </message>
+        <message>
+            <source>%1 is already running in Windows, in the background, and didn't open a window this time.</source>
+            <translation>%1 is al actief in Windows, op de achtergrond, en heeft deze keer geen venster geopend.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open, and Windows mode never heard why.</source>
+            <translation>%1 is niet geopend en Windows-modus heeft niet doorgekregen waarom.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open. Try again, or restart the PC.</source>
+            <translation>%1 is niet geopend. Probeer het opnieuw of start de pc opnieuw op.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows-modus</translation>
+        </message>
+        <message>
+            <source>%1 didn't open</source>
+            <translation>%1 is niet geopend</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>Details</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Copy %1 into Documents and open the copy?</source>
+            <translation>Windows-apps kunnen alleen bestanden in je gedeelde mappen openen. %1 naar Documenten kopiëren en de kopie openen?</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Move it to Documents, then try again.</source>
+            <translation>Windows-apps kunnen alleen bestanden in je gedeelde mappen openen. Verplaats het bestand naar Documenten en probeer het opnieuw.</translation>
+        </message>
+        <message>
+            <source>The file couldn't be copied to Documents. Check there's space on this PC.</source>
+            <translation>Het bestand kan niet naar Documenten worden gekopieerd. Controleer of er ruimte is op deze pc.</translation>
+        </message>
+        <message>
+            <source>Restart this PC to finish.</source>
+            <translation>Start deze pc opnieuw op om te voltooien.</translation>
+        </message>
+    </context>
+    <context>
         <name>SetupApp</name>
         <message>
             <source>Up to %1 GB</source>

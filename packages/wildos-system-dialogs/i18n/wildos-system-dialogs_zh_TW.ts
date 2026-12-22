@@ -769,6 +769,241 @@
         </message>
     </context>
     <context>
+        <name>PolicyMessage</name>
+        <message>
+            <source>Backup needs to read Windows mode's disk to back it up.</source>
+            <translation>「備份」需要讀取 Windows 模式的磁碟才能進行備份。</translation>
+        </message>
+        <message>
+            <source>Backup needs permission to make its folder on this drive.</source>
+            <translation>「備份」需要權限才能在此磁碟機上建立其資料夾。</translation>
+        </message>
+        <message>
+            <source>Turn off the camera or microphone for every app?</source>
+            <translation>要為所有應用程式關閉相機或麥克風嗎？</translation>
+        </message>
+        <message>
+            <source>Stop the app using the camera?</source>
+            <translation>要停止正在使用相機的應用程式嗎？</translation>
+        </message>
+        <message>
+            <source>Turn this back on for every app?</source>
+            <translation>要為所有應用程式重新開啟此功能嗎？</translation>
+        </message>
+        <message>
+            <source>Allow the USB device Wild OS blocked? It will work until you unplug it.</source>
+            <translation>要允許 Wild OS 封鎖的 USB 裝置嗎？在您拔除之前，它都可以使用。</translation>
+        </message>
+        <message>
+            <source>Cooler wants to change this PC's cooler</source>
+            <translation>Cooler 想要變更這部電腦的散熱器設定</translation>
+        </message>
+        <message>
+            <source>Wild OS needs an administrator password to change how this computer checks for updates.</source>
+            <translation>Wild OS 需要系統管理員密碼，才能變更這部電腦檢查更新的方式。</translation>
+        </message>
+        <message>
+            <source>Connect this network drive as a folder?</source>
+            <translation>要將此網路磁碟機連線為資料夾嗎？</translation>
+        </message>
+        <message>
+            <source>Your phone will be able to approve administrator actions with your fingerprint.</source>
+            <translation>您的手機將能使用您的指紋核准系統管理員動作。</translation>
+        </message>
+        <message>
+            <source>Your phone will no longer approve administrator actions.</source>
+            <translation>您的手機將不再核准系統管理員動作。</translation>
+        </message>
+        <message>
+            <source>Protect this PC wants to change how the disk opens</source>
+            <translation>「保護這部電腦」想要變更磁碟的開啟方式</translation>
+        </message>
+        <message>
+            <source>Lock this PC down</source>
+            <translation>鎖定這部電腦</translation>
+        </message>
+        <message>
+            <source>Let Wild OS open this Windows drive at every start-up, so Steam can play the games on it?</source>
+            <translation>要讓 Wild OS 在每次啟動時開啟此 Windows 磁碟機，以便 Steam 執行其中的遊戲嗎？</translation>
+        </message>
+        <message>
+            <source>Change the restore points or how Wild OS starts?</source>
+            <translation>要變更還原點或 Wild OS 的啟動方式嗎？</translation>
+        </message>
+        <message>
+            <source>Save a version of your files before putting one back?</source>
+            <translation>要在還原舊版本之前，先儲存您檔案的目前版本嗎？</translation>
+        </message>
+        <message>
+            <source>Change how Rewind keeps earlier versions of files on this PC?</source>
+            <translation>要變更「回溯」在這部電腦上保留檔案舊版本的方式嗎？</translation>
+        </message>
+        <message>
+            <source>Report a problem needs an administrator password to add the system log to your report.</source>
+            <translation>「回報問題」需要系統管理員密碼，才能將系統記錄新增至您的報告。</translation>
+        </message>
+        <message>
+            <source>Change how Wild OS installs updates?</source>
+            <translation>要變更 Wild OS 安裝更新的方式嗎？</translation>
+        </message>
+        <message>
+            <source>Change when Wild OS updates?</source>
+            <translation>要變更 Wild OS 的更新時間嗎？</translation>
+        </message>
+        <message>
+            <source>Change where Wild OS sets the clock from?</source>
+            <translation>要變更 Wild OS 設定時鐘的來源嗎？</translation>
+        </message>
+        <message>
+            <source>Change how strongly Wild OS protects this computer?</source>
+            <translation>要變更 Wild OS 對這部電腦的保護強度嗎？</translation>
+        </message>
+        <message>
+            <source>Change what other computers can reach on this PC?</source>
+            <translation>要變更其他電腦可以存取這部電腦上的哪些項目嗎？</translation>
+        </message>
+        <message>
+            <source>Turn the firewall off? Other computers will be able to reach any app on this PC that waits for connections.</source>
+            <translation>要關閉防火牆嗎？其他電腦將能存取這部電腦上任何等候連線的應用程式。</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses hyper-threading?</source>
+            <translation>要變更這部電腦是否使用超執行緒嗎？</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses Thunderbolt and USB4 devices?</source>
+            <translation>要變更這部電腦是否使用 Thunderbolt 和 USB4 裝置嗎？</translation>
+        </message>
+        <message>
+            <source>Change whether this computer runs 32-bit apps such as Steam?</source>
+            <translation>要變更這部電腦是否執行 Steam 等 32 位元應用程式嗎？</translation>
+        </message>
+        <message>
+            <source>Install or remove gamescope for Steam games?</source>
+            <translation>要安裝或移除用於 Steam 遊戲的 gamescope 嗎？</translation>
+        </message>
+        <message>
+            <source>Install or remove the performance overlay for Steam games?</source>
+            <translation>要安裝或移除用於 Steam 遊戲的效能重疊嗎？</translation>
+        </message>
+        <message>
+            <source>Change which driver your NVIDIA graphics card uses?</source>
+            <translation>要變更您的 NVIDIA 顯示卡使用的驅動程式嗎？</translation>
+        </message>
+        <message>
+            <source>Sign the drivers built on this PC so the firmware can trust them?</source>
+            <translation>要簽署在這部電腦上建置的驅動程式，讓韌體可以信任它們嗎？</translation>
+        </message>
+        <message>
+            <source>Turn on Steam and 32-bit apps or anti-cheat support for games?</source>
+            <translation>要開啟 Steam 和 32 位元應用程式，或開啟遊戲的反作弊支援嗎？</translation>
+        </message>
+        <message>
+            <source>Install Steam from Valve and turn on the 32-bit apps it needs?</source>
+            <translation>要安裝 Valve 的 Steam 並開啟它所需的 32 位元應用程式嗎？</translation>
+        </message>
+        <message>
+            <source>Download and install Broadcom's driver for your Wi-Fi?</source>
+            <translation>要下載並安裝適用於您 Wi-Fi 的 Broadcom 驅動程式嗎？</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for your Xbox Wireless Adapter?</source>
+            <translation>要下載並安裝您的 Xbox Wireless Adapter 的驅動程式嗎？</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for this Mac's FaceTime HD camera?</source>
+            <translation>要下載並安裝這部 Mac 的 FaceTime HD 相機的驅動程式嗎？</translation>
+        </message>
+        <message>
+            <source>Download and install the typing method for this keyboard?</source>
+            <translation>要下載並安裝此鍵盤的輸入法嗎？</translation>
+        </message>
+        <message>
+            <source>Download and install this printer's driver?</source>
+            <translation>要下載並安裝此印表機的驅動程式嗎？</translation>
+        </message>
+        <message>
+            <source>Change where a fingerprint can be used instead of the password?</source>
+            <translation>要變更哪些地方可以使用指紋代替密碼嗎？</translation>
+        </message>
+        <message>
+            <source>Let Wild OS write a new pairing key into the fingerprint reader?</source>
+            <translation>要讓 Wild OS 將新的配對金鑰寫入指紋辨識器嗎？</translation>
+        </message>
+        <message>
+            <source>Add or remove a security key for signing in?</source>
+            <translation>要新增或移除用於登入的安全性金鑰嗎？</translation>
+        </message>
+        <message>
+            <source>Change Wild OS's advanced protection?</source>
+            <translation>要變更 Wild OS 的進階保護嗎？</translation>
+        </message>
+        <message>
+            <source>Change whether Wild OS blocks the internet when a VPN drops?</source>
+            <translation>要變更 VPN 中斷時 Wild OS 是否封鎖網際網路嗎？</translation>
+        </message>
+        <message>
+            <source>Change whether Wi-Fi uses a new private address every time it connects?</source>
+            <translation>要變更 Wi-Fi 是否在每次連線時使用新的私人位址嗎？</translation>
+        </message>
+        <message>
+            <source>Measure what Wild OS can clear to free up space?</source>
+            <translation>要計算 Wild OS 可以清除多少項目來釋放空間嗎？</translation>
+        </message>
+        <message>
+            <source>Free up space by removing what Wild OS no longer needs?</source>
+            <translation>要移除 Wild OS 不再需要的項目以釋放空間嗎？</translation>
+        </message>
+        <message>
+            <source>Let Wild OS free up space by itself when the disk is nearly full?</source>
+            <translation>要讓 Wild OS 在磁碟空間即將用盡時自動釋放空間嗎？</translation>
+        </message>
+        <message>
+            <source>Free up space now that the disk is nearly full?</source>
+            <translation>磁碟空間即將用盡，要立即釋放空間嗎？</translation>
+        </message>
+        <message>
+            <source>Change the languages Brave checks spelling in?</source>
+            <translation>要變更 Brave 檢查拼字所用的語言嗎？</translation>
+        </message>
+        <message>
+            <source>Change who can use this computer?</source>
+            <translation>要變更誰可以使用這部電腦嗎？</translation>
+        </message>
+        <message>
+            <source>Set up a new language on this computer?</source>
+            <translation>要在這部電腦上設定新語言嗎？</translation>
+        </message>
+        <message>
+            <source>Setup wants to create the first account on this computer.</source>
+            <translation>安裝程式想要在這部電腦上建立第一個帳戶。</translation>
+        </message>
+        <message>
+            <source>Setup wants to finish and sign in to the new account.</source>
+            <translation>安裝程式想要完成設定並登入新帳戶。</translation>
+        </message>
+        <message>
+            <source>Look for other systems on this PC?</source>
+            <translation>要在這部電腦上尋找其他系統嗎？</translation>
+        </message>
+        <message>
+            <source>Change what this PC starts?</source>
+            <translation>要變更這部電腦啟動的項目嗎？</translation>
+        </message>
+        <message>
+            <source>Opening Windows apps from here needs the administrator password.</source>
+            <translation>從這裡開啟 Windows 應用程式需要系統管理員密碼。</translation>
+        </message>
+        <message>
+            <source>Let Windows use this USB device? It goes to Windows whenever Windows mode is running.</source>
+            <translation>要讓 Windows 使用此 USB 裝置嗎？只要 Windows 模式正在執行，該裝置就會轉到 Windows。</translation>
+        </message>
+        <message>
+            <source>Remove Windows mode? Windows and the programs in it are deleted.</source>
+            <translation>要移除 Windows 模式嗎？Windows 及其中的程式將會刪除。</translation>
+        </message>
+    </context>
+    <context>
         <name>Prompts</name>
         <message>
             <source>Tonight at %1</source>

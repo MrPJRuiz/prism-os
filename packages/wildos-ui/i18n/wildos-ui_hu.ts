@@ -2,6 +2,49 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="hu">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>Biztonságos indítás</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Adja meg a lemezjelszót</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>Ez a jelszó nem működött. Próbálja újra.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Az indításhoz adja meg a PIN-kódját</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>Ez a PIN-kód nem működött. Próbálja újra.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Adja meg a biztonsági kulcs PIN-kódját</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Érintse meg a biztonsági kulcsot</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Adja meg a zárlati jelszót</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>A fájljai titkosítva vannak, amíg meg nem adja</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>A Caps Lock be van kapcsolva</translation>
+        </message>
+    </context>
+    <context>
         <name>ColourPickerDialog</name>
         <message>
             <source>Use this colour</source>

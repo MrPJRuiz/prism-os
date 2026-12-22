@@ -597,15 +597,15 @@
         </message>
         <message>
             <source>Installed pointers</source>
-            <translation type="unfinished" />
+            <translation>المؤشرات المثبتة</translation>
         </message>
         <message>
             <source>Other pointer sets on this PC</source>
-            <translation type="unfinished" />
+            <translation>مجموعات مؤشرات أخرى على هذا الكمبيوتر</translation>
         </message>
         <message>
             <source>Choose a pointer set</source>
-            <translation type="unfinished" />
+            <translation>اختر مجموعة مؤشرات</translation>
         </message>
     </context>
     <context>
@@ -18560,6 +18560,241 @@
         <message>
             <source>Choose a folder of pictures</source>
             <translation>اختر مجلد صور</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>تم تثبيت برامج التشغيل</translation>
+        </message>
+        <message>
+            <source>Wild OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>ثبّت Wild OS برامج تشغيل لأجهزة في هذا الكمبيوتر. أعد التشغيل لبدء استخدامها.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>أعد التشغيل للحصول على الصوت</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Wild OS switched it to another one, which works after a restart.</source>
+            <translation>لم تبدأ شريحة الصوت في هذا الكمبيوتر ببرنامج تشغيلها المعتاد. بدّلها Wild OS إلى برنامج آخر يعمل بعد إعادة التشغيل.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>أعد التشغيل لإصلاح الرسومات</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Wild OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>لم تبدأ بطاقة الرسومات بشكل صحيح، لذلك يتولى المعالج رسم الشاشة وستكون مقاطع الفيديو ومواقع الويب بطيئة. غيّر Wild OS إعدادًا لا يتوافق مع هذا الكمبيوتر. أعد التشغيل لاستخدام البطاقة.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>بطاقة الرسومات لا تعمل</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>تعذر على Wild OS بدء بطاقة الرسومات في هذا الكمبيوتر، لذلك يتولى المعالج رسم الشاشة. ستكون مقاطع الفيديو والألعاب وبعض مواقع الويب أبطأ مما ينبغي.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>الحصول على برنامج تشغيل NVIDIA</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>تستخدم رسومات NVIDIA لديك برنامج التشغيل الأساسي. برنامج تشغيل NVIDIA أسرع ويعمل مع عدد أكبر من التطبيقات والألعاب.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>التبديل إلى برنامج التشغيل من NVIDIA نفسها</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>يظل برنامج تشغيل NVIDIA من Debian يعمل على هذا الكمبيوتر، لكن إصدار NVIDIA نفسها أحدث وأقل أخطاءً في الألعاب، خاصةً مع VSync. بدّل إليه من الإعدادات في الوقت الذي يناسبك.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>تحتاج شبكة Wi-Fi إلى برنامج تشغيل</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>تحتاج شبكة Wi-Fi من Broadcom في هذا الكمبيوتر إلى برنامج تشغيل Broadcom. اتصل بكبل أو عبر إنترنت الهاتف، ثم قم بإعدادها في الإعدادات.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>يحتاج Xbox Wireless Adapter إلى برنامج تشغيل</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>لا يمكن لوحدات التحكم الاتصال بمحول Xbox Wireless Adapter حتى يتم تثبيت برنامج تشغيله. قم بإعداده في الإعدادات.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>تحتاج الكاميرا إلى برنامج تشغيل</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>تحتاج كاميرا FaceTime HD في جهاز Mac هذا إلى برنامج تشغيل وإلى برنامج Apple الخاص بها. قم بإعدادها في الإعدادات.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>إعداد</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>سلة المحذوفات</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>نقاط الاستعادة القديمة</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>ملفات التحديث</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>ذاكرات التخزين المؤقت للتطبيقات</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>بقايا التطبيقات المُزالة</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>المساحة غير المستخدمة داخل وضع Windows</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>الملفات الكبيرة في التنزيلات</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>تم تحرير مساحة تلقائيًا</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Wild OS cleared %1: %2.</source>
+            <translation>كان القرص ممتلئًا تقريبًا، لذلك حرر Wild OS مساحة %1: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>فتح الإعدادات</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>تمت إزالة برنامج تشغيل NVIDIA</translation>
+        </message>
+        <message>
+            <source>Wild OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/wildos/graphics-driver.</source>
+            <translation>أعاد Wild OS برنامج التشغيل المفتوح حتى تستمر الشاشة في العمل، ثم أعاد التشغيل. يمكنك تجربة برنامج تشغيل NVIDIA مرة أخرى أو اختيار إصدار آخر من الإعدادات &gt; برنامج تشغيل الرسومات. تم حفظ ما كان الكمبيوتر يفعله في /var/log/wildos/graphics-driver.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>لم يبدأ برنامج تشغيل NVIDIA</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>بدأ Wild OS ببرنامج التشغيل المفتوح حتى تستمر الشاشة في العمل. يمكنك تثبيت برنامج تشغيل NVIDIA مرة أخرى من الإعدادات &gt; برنامج تشغيل الرسومات. ستجد ما حدث في /var/log/wildos/graphics-driver.log.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>أعد التشغيل مرة أخرى من أجل تطبيقات 32 بت</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Wild OS has updated it now. Restart once more and they will work.</source>
+            <translation>تم تشغيل Steam وتطبيقات 32 بت، لكن قائمة بدء التشغيل لم تُحدَّث، لذلك ظلت لا تعمل. حدّثها Wild OS الآن. أعد التشغيل مرة أخرى وستعمل.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>تعذر تشغيل تطبيقات 32 بت</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Wild OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/wildos/32bit.log.</source>
+            <translation>تم تشغيل Steam وتطبيقات 32 بت، لكن تعذر على Wild OS تحديث قائمة بدء التشغيل، لذلك لا تزال لا تعمل ولن تغيّر إعادة التشغيل ذلك. ستجد سبب المشكلة في /var/log/wildos/32bit.log.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>توفير الذاكرة قيد التشغيل</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Wild OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>يحتوي هذا الكمبيوتر على ذاكرة سعتها 4 غيغابايت أو أقل، لذلك يضغط Wild OS الذاكرة التي لم تُستخدم منذ فترة. يمكنك إيقاف ذلك من الإعدادات &gt; الطاقة.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>توفير الذاكرة متوقف</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>يحتوي هذا الكمبيوتر على ذاكرة كافية لفتح التطبيقات بأقصى سرعة ممكنة. يمكنك تشغيل توفير الذاكرة من الإعدادات &gt; الطاقة في أي وقت.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>تشغيل</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>إبقاؤه كما هو</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>هل تريد استخدام ذاكرة أقل؟</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Wild OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>تضغط ميزة توفير الذاكرة الذاكرة التي لم تُستخدم منذ فترة، حتى يستهلك Wild OS قدرًا أقل. قد تُفتح التطبيقات ببطء قليلاً بعد فترة من خمول الكمبيوتر. يمكنك تغيير ذلك في أي وقت من الإعدادات &gt; الطاقة.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>برنامج تشغيل NVIDIA</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>برنامج تشغيل Wi-Fi</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>برنامج تشغيل Xbox Wireless Adapter</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>برنامج تشغيل الكاميرا</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>أعد التشغيل، وبمجرد ظهور شاشة زرقاء اضغط على مفتاح السهم لأسفل (تنتظر 10 ثوانٍ فقط). اختر Enroll MOK وليس Continue boot، ثم Continue ثم Yes. اكتب الرمز %1 بأحرف صغيرة واضغط على Enter (لا يظهر شيء أثناء الكتابة)، ثم اختر Reboot. ستجد صورة للشاشة في الإعدادات.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>%1 لا يمكنه البدء أثناء تشغيل التمهيد الآمن</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>لم يقبل البرنامج الثابت لهذا الكمبيوتر طلب الوثوق بمفتاح برنامج التشغيل، لذلك لن تظهر شاشة زرقاء للموافقة عليه. ستجد في الإعدادات ما يمكنك فعله.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>لم تظهر الشاشة الزرقاء</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 متوقف لأن مفتاحه لم تتم الموافقة عليه بعد، وبدأ هذا الكمبيوتر دون أن يسألك.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>لم تتم الموافقة على مفتاح برنامج التشغيل</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 متوقف لأن الشاشة الزرقاء انتهت مهلتها أو أُغلقت أو لم تتلقَّ الرمز الصحيح. ستظهر الشاشة مجددًا عند إعادة التشغيل التالية.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1 يحتاج إلى خطوة أخرى</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>التمهيد الآمن قيد التشغيل، لذلك يجب أن يثق هذا الكمبيوتر بالمفتاح الذي وُقّع به برنامج التشغيل.</translation>
         </message>
     </context>
     <context>

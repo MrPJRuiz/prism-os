@@ -759,6 +759,153 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>The Windows app</source>
+            <translation>Windows ऐप</translation>
+        </message>
+        <message>
+            <source>Windows mode is still being set up. Windows apps open once it's finished.</source>
+            <translation>Windows मोड अभी सेट अप हो रहा है। यह पूरा होने पर Windows ऐप्स खुलेंगे।</translation>
+        </message>
+        <message>
+            <source>Windows mode is busy. Try again in a moment.</source>
+            <translation>Windows मोड व्यस्त है। थोड़ी देर में फिर से कोशिश करें।</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't set up on this PC. Set it up again from Settings.</source>
+            <translation>इस PC पर Windows मोड सेट अप नहीं है। इसे सेटिंग से फिर से सेट अप करें।</translation>
+        </message>
+        <message>
+            <source>Windows mode on this PC is set up for another account.</source>
+            <translation>इस PC पर Windows मोड किसी दूसरे खाते के लिए सेट अप है।</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC is short of free memory. Close some apps, then try again.</source>
+            <translation>Windows शुरू नहीं हो सका क्योंकि इस PC में खाली मेमोरी कम है। कुछ ऐप्स बंद करें, फिर दोबारा कोशिश करें।</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC's disk is full. Free up some space, then try again.</source>
+            <translation>Windows शुरू नहीं हो सका क्योंकि इस PC की डिस्क भर गई है। कुछ स्थान खाली करें, फिर दोबारा कोशिश करें।</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because virtualisation isn't available. Check it's switched on in the PC's firmware settings.</source>
+            <translation>Windows शुरू नहीं हो सका क्योंकि वर्चुअलाइज़ेशन उपलब्ध नहीं है। जाँचें कि यह PC की फ़र्मवेयर सेटिंग में चालू है।</translation>
+        </message>
+        <message>
+            <source>The part of Wild OS that runs Windows isn't answering. Restart the PC, then try again.</source>
+            <translation>Wild OS का वह हिस्सा जो Windows चलाता है, जवाब नहीं दे रहा है। PC को पुनः आरंभ करें, फिर दोबारा कोशिश करें।</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because Wild OS is using its drive. Close anything open from it, then try again.</source>
+            <translation>Windows शुरू नहीं हो सका क्योंकि Wild OS उसकी ड्राइव इस्तेमाल कर रहा है। उस ड्राइव से जो भी खुला है उसे बंद करें, फिर दोबारा कोशिश करें।</translation>
+        </message>
+        <message>
+            <source>Windows started but stopped responding. Try again, or restart the PC.</source>
+            <translation>Windows शुरू हुआ, लेकिन उसने जवाब देना बंद कर दिया। फिर से कोशिश करें, या PC को पुनः आरंभ करें।</translation>
+        </message>
+        <message>
+            <source>Windows started but isn't letting Wild OS connect yet. Try again in a minute.</source>
+            <translation>Windows शुरू हो गया है, लेकिन अभी Wild OS को कनेक्ट नहीं होने दे रहा है। एक मिनट में फिर से कोशिश करें।</translation>
+        </message>
+        <message>
+            <source>Windows took too long to start. Try again, or restart the PC.</source>
+            <translation>Windows को शुरू होने में बहुत समय लगा। फिर से कोशिश करें, या PC को पुनः आरंभ करें।</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start. Try again, or restart the PC.</source>
+            <translation>Windows शुरू नहीं हो सका। फिर से कोशिश करें, या PC को पुनः आरंभ करें।</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't answering. Restart the PC, then try again.</source>
+            <translation>Windows मोड जवाब नहीं दे रहा। PC को पुनः आरंभ करें, फिर दोबारा कोशिश करें।</translation>
+        </message>
+        <message>
+            <source>Windows mode couldn't sign in to Windows. Restart the PC, then try again.</source>
+            <translation>Windows मोड, Windows में साइन इन नहीं कर सका। PC को पुनः आरंभ करें, फिर दोबारा कोशिश करें।</translation>
+        </message>
+        <message>
+            <source>Windows didn't accept Windows mode's sign-in. Try again, and Windows mode signs in afresh.</source>
+            <translation>Windows ने Windows मोड का साइन-इन स्वीकार नहीं किया। फिर से कोशिश करें, और Windows मोड नए सिरे से साइन इन करेगा।</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't connect to Windows. Try again, or restart the PC.</source>
+            <translation>Wild OS, Windows से कनेक्ट नहीं हो सका। फिर से कोशिश करें, या PC को पुनः आरंभ करें।</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't open the window for %1. Try again, or restart the PC.</source>
+            <translation>Wild OS %1 की विंडो नहीं खोल सका। फिर से कोशिश करें, या PC को पुनः आरंभ करें।</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start %1. Try again.</source>
+            <translation>Windows %1 को शुरू नहीं कर सका। फिर से कोशिश करें।</translation>
+        </message>
+        <message>
+            <source>Windows signed in but wasn't ready to open %1 in time. Try again.</source>
+            <translation>Windows में साइन इन हो गया, लेकिन वह %1 को खोलने के लिए समय पर तैयार नहीं हुआ। फिर से कोशिश करें।</translation>
+        </message>
+        <message>
+            <source>The connection to Windows ended while %1 was opening. Try again.</source>
+            <translation>%1 के खुलते समय Windows से कनेक्शन टूट गया। फिर से कोशिश करें।</translation>
+        </message>
+        <message>
+            <source>%1 started, but Windows kept its window hidden.</source>
+            <translation>%1 शुरू हुआ, लेकिन Windows ने इसकी विंडो छिपाए रखी।</translation>
+        </message>
+        <message>
+            <source>%1 didn't show a window.</source>
+            <translation>%1 ने कोई विंडो नहीं दिखाई।</translation>
+        </message>
+        <message>
+            <source>%1 closed before it opened. It may have run into a problem.</source>
+            <translation>%1 खुलने से पहले ही बंद हो गया। शायद इसमें कोई समस्या आई।</translation>
+        </message>
+        <message>
+            <source>Opening %1 was cancelled.</source>
+            <translation>%1 को खोलना रद्द कर दिया गया।</translation>
+        </message>
+        <message>
+            <source>%1 is already running in Windows, in the background, and didn't open a window this time.</source>
+            <translation>%1 पहले से Windows में बैकग्राउंड में चल रहा है, और इस बार इसने कोई विंडो नहीं खोली।</translation>
+        </message>
+        <message>
+            <source>%1 didn't open, and Windows mode never heard why.</source>
+            <translation>%1 नहीं खुला, और Windows मोड को इसका कारण पता नहीं चला।</translation>
+        </message>
+        <message>
+            <source>%1 didn't open. Try again, or restart the PC.</source>
+            <translation>%1 नहीं खुला। फिर से कोशिश करें, या PC को पुनः आरंभ करें।</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows मोड</translation>
+        </message>
+        <message>
+            <source>%1 didn't open</source>
+            <translation>%1 नहीं खुला</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>विवरण</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Copy %1 into Documents and open the copy?</source>
+            <translation>Windows ऐप्स सिर्फ़ आपके साझा फ़ोल्डर की फ़ाइलें खोल सकते हैं। %1 को दस्तावेज़ में कॉपी करके वह कॉपी खोलें?</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Move it to Documents, then try again.</source>
+            <translation>Windows ऐप्स सिर्फ़ आपके साझा फ़ोल्डर की फ़ाइलें खोल सकते हैं। इसे दस्तावेज़ में ले जाएँ, फिर दोबारा कोशिश करें।</translation>
+        </message>
+        <message>
+            <source>The file couldn't be copied to Documents. Check there's space on this PC.</source>
+            <translation>फ़ाइल को दस्तावेज़ में कॉपी नहीं किया जा सका। जाँचें कि इस PC पर जगह है।</translation>
+        </message>
+        <message>
+            <source>Restart this PC to finish.</source>
+            <translation>पूरा करने के लिए इस PC को पुनः आरंभ करें।</translation>
+        </message>
+    </context>
+    <context>
         <name>SetupApp</name>
         <message>
             <source>Up to %1 GB</source>

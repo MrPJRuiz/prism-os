@@ -759,6 +759,153 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>The Windows app</source>
+            <translation>Η εφαρμογή Windows</translation>
+        </message>
+        <message>
+            <source>Windows mode is still being set up. Windows apps open once it's finished.</source>
+            <translation>Η ρύθμιση της Λειτουργίας Windows βρίσκεται ακόμα σε εξέλιξη. Οι εφαρμογές Windows θα ανοίγουν μόλις ολοκληρωθεί.</translation>
+        </message>
+        <message>
+            <source>Windows mode is busy. Try again in a moment.</source>
+            <translation>Η Λειτουργία Windows είναι απασχολημένη. Δοκιμάστε ξανά σε λίγο.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't set up on this PC. Set it up again from Settings.</source>
+            <translation>Η Λειτουργία Windows δεν έχει ρυθμιστεί σε αυτόν τον υπολογιστή. Ρυθμίστε την ξανά από τις Ρυθμίσεις.</translation>
+        </message>
+        <message>
+            <source>Windows mode on this PC is set up for another account.</source>
+            <translation>Η Λειτουργία Windows σε αυτόν τον υπολογιστή έχει ρυθμιστεί για άλλον λογαριασμό.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC is short of free memory. Close some apps, then try again.</source>
+            <translation>Δεν ήταν δυνατή η εκκίνηση των Windows, επειδή αυτός ο υπολογιστής δεν έχει αρκετή ελεύθερη μνήμη. Κλείστε ορισμένες εφαρμογές και δοκιμάστε ξανά.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC's disk is full. Free up some space, then try again.</source>
+            <translation>Δεν ήταν δυνατή η εκκίνηση των Windows, επειδή ο δίσκος αυτού του υπολογιστή είναι γεμάτος. Αποδεσμεύστε χώρο και δοκιμάστε ξανά.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because virtualisation isn't available. Check it's switched on in the PC's firmware settings.</source>
+            <translation>Δεν ήταν δυνατή η εκκίνηση των Windows, επειδή η εικονικοποίηση δεν είναι διαθέσιμη. Βεβαιωθείτε ότι είναι ενεργοποιημένη στις ρυθμίσεις υλικολογισμικού του υπολογιστή.</translation>
+        </message>
+        <message>
+            <source>The part of Wild OS that runs Windows isn't answering. Restart the PC, then try again.</source>
+            <translation>Το τμήμα του Wild OS που εκτελεί τα Windows δεν ανταποκρίνεται. Κάντε επανεκκίνηση του υπολογιστή και δοκιμάστε ξανά.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because Wild OS is using its drive. Close anything open from it, then try again.</source>
+            <translation>Δεν ήταν δυνατή η εκκίνηση των Windows, επειδή το Wild OS χρησιμοποιεί τη μονάδα δίσκου τους. Κλείστε ό,τι έχετε ανοιχτό από αυτήν και δοκιμάστε ξανά.</translation>
+        </message>
+        <message>
+            <source>Windows started but stopped responding. Try again, or restart the PC.</source>
+            <translation>Τα Windows ξεκίνησαν, αλλά σταμάτησαν να ανταποκρίνονται. Δοκιμάστε ξανά ή κάντε επανεκκίνηση του υπολογιστή.</translation>
+        </message>
+        <message>
+            <source>Windows started but isn't letting Wild OS connect yet. Try again in a minute.</source>
+            <translation>Τα Windows ξεκίνησαν, αλλά δεν επιτρέπουν ακόμα στο Wild OS να συνδεθεί. Δοκιμάστε ξανά σε ένα λεπτό.</translation>
+        </message>
+        <message>
+            <source>Windows took too long to start. Try again, or restart the PC.</source>
+            <translation>Τα Windows άργησαν πολύ να ξεκινήσουν. Δοκιμάστε ξανά ή κάντε επανεκκίνηση του υπολογιστή.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start. Try again, or restart the PC.</source>
+            <translation>Δεν ήταν δυνατή η εκκίνηση των Windows. Δοκιμάστε ξανά ή κάντε επανεκκίνηση του υπολογιστή.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't answering. Restart the PC, then try again.</source>
+            <translation>Η λειτουργία Windows δεν ανταποκρίνεται. Κάντε επανεκκίνηση του υπολογιστή και δοκιμάστε ξανά.</translation>
+        </message>
+        <message>
+            <source>Windows mode couldn't sign in to Windows. Restart the PC, then try again.</source>
+            <translation>Η Λειτουργία Windows δεν μπόρεσε να συνδεθεί στα Windows. Κάντε επανεκκίνηση του υπολογιστή και δοκιμάστε ξανά.</translation>
+        </message>
+        <message>
+            <source>Windows didn't accept Windows mode's sign-in. Try again, and Windows mode signs in afresh.</source>
+            <translation>Τα Windows δεν αποδέχτηκαν τη σύνδεση της Λειτουργίας Windows. Δοκιμάστε ξανά και η Λειτουργία Windows θα συνδεθεί από την αρχή.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't connect to Windows. Try again, or restart the PC.</source>
+            <translation>Το Wild OS δεν μπόρεσε να συνδεθεί με τα Windows. Δοκιμάστε ξανά ή κάντε επανεκκίνηση του υπολογιστή.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't open the window for %1. Try again, or restart the PC.</source>
+            <translation>Το Wild OS δεν μπόρεσε να ανοίξει το παράθυρο για την εφαρμογή %1. Δοκιμάστε ξανά ή κάντε επανεκκίνηση του υπολογιστή.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start %1. Try again.</source>
+            <translation>Τα Windows δεν μπόρεσαν να εκκινήσουν την εφαρμογή %1. Δοκιμάστε ξανά.</translation>
+        </message>
+        <message>
+            <source>Windows signed in but wasn't ready to open %1 in time. Try again.</source>
+            <translation>Τα Windows συνδέθηκαν, αλλά δεν ήταν έτοιμα εγκαίρως για να ανοίξουν την εφαρμογή %1. Δοκιμάστε ξανά.</translation>
+        </message>
+        <message>
+            <source>The connection to Windows ended while %1 was opening. Try again.</source>
+            <translation>Η σύνδεση με τα Windows τερματίστηκε ενώ άνοιγε η εφαρμογή %1. Δοκιμάστε ξανά.</translation>
+        </message>
+        <message>
+            <source>%1 started, but Windows kept its window hidden.</source>
+            <translation>Η εφαρμογή %1 ξεκίνησε, αλλά τα Windows κράτησαν κρυφό το παράθυρό της.</translation>
+        </message>
+        <message>
+            <source>%1 didn't show a window.</source>
+            <translation>Η εφαρμογή %1 δεν εμφάνισε παράθυρο.</translation>
+        </message>
+        <message>
+            <source>%1 closed before it opened. It may have run into a problem.</source>
+            <translation>Η εφαρμογή %1 έκλεισε πριν ανοίξει. Μπορεί να αντιμετώπισε κάποιο πρόβλημα.</translation>
+        </message>
+        <message>
+            <source>Opening %1 was cancelled.</source>
+            <translation>Το άνοιγμα της εφαρμογής %1 ακυρώθηκε.</translation>
+        </message>
+        <message>
+            <source>%1 is already running in Windows, in the background, and didn't open a window this time.</source>
+            <translation>Η εφαρμογή %1 εκτελείται ήδη στα Windows, στο παρασκήνιο, και δεν άνοιξε παράθυρο αυτή τη φορά.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open, and Windows mode never heard why.</source>
+            <translation>Η εφαρμογή %1 δεν άνοιξε και η Λειτουργία Windows δεν έλαβε καμία εξήγηση.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open. Try again, or restart the PC.</source>
+            <translation>Η εφαρμογή %1 δεν άνοιξε. Δοκιμάστε ξανά ή κάντε επανεκκίνηση του υπολογιστή.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Λειτουργία Windows</translation>
+        </message>
+        <message>
+            <source>%1 didn't open</source>
+            <translation>Η εφαρμογή %1 δεν άνοιξε</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>Λεπτομέρειες</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Copy %1 into Documents and open the copy?</source>
+            <translation>Οι εφαρμογές Windows μπορούν να ανοίγουν αρχεία μόνο στους κοινόχρηστους φακέλους σας. Να αντιγραφεί το αρχείο %1 στα Έγγραφα και να ανοίξει το αντίγραφο;</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Move it to Documents, then try again.</source>
+            <translation>Οι εφαρμογές Windows μπορούν να ανοίγουν αρχεία μόνο στους κοινόχρηστους φακέλους σας. Μετακινήστε το στα Έγγραφα και δοκιμάστε ξανά.</translation>
+        </message>
+        <message>
+            <source>The file couldn't be copied to Documents. Check there's space on this PC.</source>
+            <translation>Δεν ήταν δυνατή η αντιγραφή του αρχείου στα Έγγραφα. Βεβαιωθείτε ότι υπάρχει χώρος σε αυτόν τον υπολογιστή.</translation>
+        </message>
+        <message>
+            <source>Restart this PC to finish.</source>
+            <translation>Κάντε επανεκκίνηση του υπολογιστή για να ολοκληρωθεί η διαδικασία.</translation>
+        </message>
+    </context>
+    <context>
         <name>SetupApp</name>
         <message>
             <source>Up to %1 GB</source>

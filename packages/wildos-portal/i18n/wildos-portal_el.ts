@@ -569,4 +569,11 @@
             <translation>Αυτός ο υπολογιστής</translation>
         </message>
     </context>
+    <context>
+        <name>Thumbnails</name>
+        <message>
+            <source>No preview</source>
+            <translation>Χωρίς προεπισκόπηση</translation>
+        </message>
+    </context>
 </TS>

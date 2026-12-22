@@ -771,6 +771,241 @@
         </message>
     </context>
     <context>
+        <name>PolicyMessage</name>
+        <message>
+            <source>Backup needs to read Windows mode's disk to back it up.</source>
+            <translation>Резервному копированию нужно прочитать диск режима Windows, чтобы создать его копию.</translation>
+        </message>
+        <message>
+            <source>Backup needs permission to make its folder on this drive.</source>
+            <translation>Резервному копированию нужно разрешение, чтобы создать свою папку на этом диске.</translation>
+        </message>
+        <message>
+            <source>Turn off the camera or microphone for every app?</source>
+            <translation>Выключить камеру или микрофон для всех приложений?</translation>
+        </message>
+        <message>
+            <source>Stop the app using the camera?</source>
+            <translation>Запретить приложению использовать камеру?</translation>
+        </message>
+        <message>
+            <source>Turn this back on for every app?</source>
+            <translation>Снова включить для всех приложений?</translation>
+        </message>
+        <message>
+            <source>Allow the USB device Wild OS blocked? It will work until you unplug it.</source>
+            <translation>Разрешить USB-устройство, которое заблокировала Wild OS? Оно будет работать, пока вы его не отключите.</translation>
+        </message>
+        <message>
+            <source>Cooler wants to change this PC's cooler</source>
+            <translation>Cooler хочет изменить работу кулера этого компьютера</translation>
+        </message>
+        <message>
+            <source>Wild OS needs an administrator password to change how this computer checks for updates.</source>
+            <translation>Wild OS нужен пароль администратора, чтобы изменить способ проверки обновлений на этом компьютере.</translation>
+        </message>
+        <message>
+            <source>Connect this network drive as a folder?</source>
+            <translation>Подключить этот сетевой диск как папку?</translation>
+        </message>
+        <message>
+            <source>Your phone will be able to approve administrator actions with your fingerprint.</source>
+            <translation>Ваш телефон сможет подтверждать действия администратора по вашему отпечатку.</translation>
+        </message>
+        <message>
+            <source>Your phone will no longer approve administrator actions.</source>
+            <translation>Ваш телефон больше не будет подтверждать действия администратора.</translation>
+        </message>
+        <message>
+            <source>Protect this PC wants to change how the disk opens</source>
+            <translation>Защита компьютера хочет изменить способ открытия диска</translation>
+        </message>
+        <message>
+            <source>Lock this PC down</source>
+            <translation>Экстренно заблокировать этот компьютер</translation>
+        </message>
+        <message>
+            <source>Let Wild OS open this Windows drive at every start-up, so Steam can play the games on it?</source>
+            <translation>Разрешить Wild OS открывать этот диск Windows при каждом запуске, чтобы Steam мог запускать игры с него?</translation>
+        </message>
+        <message>
+            <source>Change the restore points or how Wild OS starts?</source>
+            <translation>Изменить точки восстановления или способ запуска Wild OS?</translation>
+        </message>
+        <message>
+            <source>Save a version of your files before putting one back?</source>
+            <translation>Сохранить версию ваших файлов, прежде чем возвращать одну из прежних?</translation>
+        </message>
+        <message>
+            <source>Change how Rewind keeps earlier versions of files on this PC?</source>
+            <translation>Изменить способ, которым Перемотка хранит предыдущие версии файлов на этом компьютере?</translation>
+        </message>
+        <message>
+            <source>Report a problem needs an administrator password to add the system log to your report.</source>
+            <translation>Чтобы добавить системный журнал в ваш отчёт, приложению «Сообщить о проблеме» нужен пароль администратора.</translation>
+        </message>
+        <message>
+            <source>Change how Wild OS installs updates?</source>
+            <translation>Изменить способ установки обновлений Wild OS?</translation>
+        </message>
+        <message>
+            <source>Change when Wild OS updates?</source>
+            <translation>Изменить время обновления Wild OS?</translation>
+        </message>
+        <message>
+            <source>Change where Wild OS sets the clock from?</source>
+            <translation>Изменить источник, по которому Wild OS устанавливает часы?</translation>
+        </message>
+        <message>
+            <source>Change how strongly Wild OS protects this computer?</source>
+            <translation>Изменить уровень защиты этого компьютера в Wild OS?</translation>
+        </message>
+        <message>
+            <source>Change what other computers can reach on this PC?</source>
+            <translation>Изменить, к чему на этом компьютере есть доступ у других компьютеров?</translation>
+        </message>
+        <message>
+            <source>Turn the firewall off? Other computers will be able to reach any app on this PC that waits for connections.</source>
+            <translation>Выключить брандмауэр? Другие компьютеры смогут обращаться к любому приложению на этом компьютере, которое ожидает подключений.</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses hyper-threading?</source>
+            <translation>Изменить, использует ли этот компьютер технологию Hyper-Threading?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses Thunderbolt and USB4 devices?</source>
+            <translation>Изменить, использует ли этот компьютер устройства Thunderbolt и USB4?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer runs 32-bit apps such as Steam?</source>
+            <translation>Изменить, запускает ли этот компьютер 32-разрядные приложения, например Steam?</translation>
+        </message>
+        <message>
+            <source>Install or remove gamescope for Steam games?</source>
+            <translation>Установить или удалить gamescope для игр Steam?</translation>
+        </message>
+        <message>
+            <source>Install or remove the performance overlay for Steam games?</source>
+            <translation>Установить или удалить оверлей производительности для игр Steam?</translation>
+        </message>
+        <message>
+            <source>Change which driver your NVIDIA graphics card uses?</source>
+            <translation>Изменить драйвер, который использует ваша видеокарта NVIDIA?</translation>
+        </message>
+        <message>
+            <source>Sign the drivers built on this PC so the firmware can trust them?</source>
+            <translation>Подписать драйверы, собранные на этом компьютере, чтобы встроенное ПО могло им доверять?</translation>
+        </message>
+        <message>
+            <source>Turn on Steam and 32-bit apps or anti-cheat support for games?</source>
+            <translation>Включить Steam и 32-разрядные приложения или поддержку античита для игр?</translation>
+        </message>
+        <message>
+            <source>Install Steam from Valve and turn on the 32-bit apps it needs?</source>
+            <translation>Установить Steam от Valve и включить нужные ему 32-разрядные приложения?</translation>
+        </message>
+        <message>
+            <source>Download and install Broadcom's driver for your Wi-Fi?</source>
+            <translation>Скачать и установить драйвер Broadcom для вашего Wi-Fi?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for your Xbox Wireless Adapter?</source>
+            <translation>Скачать и установить драйвер для вашего Xbox Wireless Adapter?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for this Mac's FaceTime HD camera?</source>
+            <translation>Скачать и установить драйвер для камеры FaceTime HD на этом Mac?</translation>
+        </message>
+        <message>
+            <source>Download and install the typing method for this keyboard?</source>
+            <translation>Скачать и установить метод ввода для этой клавиатуры?</translation>
+        </message>
+        <message>
+            <source>Download and install this printer's driver?</source>
+            <translation>Скачать и установить драйвер этого принтера?</translation>
+        </message>
+        <message>
+            <source>Change where a fingerprint can be used instead of the password?</source>
+            <translation>Изменить, где вместо пароля можно использовать отпечаток?</translation>
+        </message>
+        <message>
+            <source>Let Wild OS write a new pairing key into the fingerprint reader?</source>
+            <translation>Разрешить Wild OS записать новый ключ сопряжения в сканер отпечатков?</translation>
+        </message>
+        <message>
+            <source>Add or remove a security key for signing in?</source>
+            <translation>Добавить или удалить ключ безопасности для входа?</translation>
+        </message>
+        <message>
+            <source>Change Wild OS's advanced protection?</source>
+            <translation>Изменить расширенную защиту Wild OS?</translation>
+        </message>
+        <message>
+            <source>Change whether Wild OS blocks the internet when a VPN drops?</source>
+            <translation>Изменить, блокирует ли Wild OS интернет при обрыве VPN?</translation>
+        </message>
+        <message>
+            <source>Change whether Wi-Fi uses a new private address every time it connects?</source>
+            <translation>Изменить, использует ли Wi-Fi новый частный адрес при каждом подключении?</translation>
+        </message>
+        <message>
+            <source>Measure what Wild OS can clear to free up space?</source>
+            <translation>Подсчитать, что Wild OS может очистить, чтобы освободить место?</translation>
+        </message>
+        <message>
+            <source>Free up space by removing what Wild OS no longer needs?</source>
+            <translation>Освободить место, удалив то, что Wild OS больше не нужно?</translation>
+        </message>
+        <message>
+            <source>Let Wild OS free up space by itself when the disk is nearly full?</source>
+            <translation>Разрешить Wild OS самой освобождать место, когда диск почти заполнен?</translation>
+        </message>
+        <message>
+            <source>Free up space now that the disk is nearly full?</source>
+            <translation>Освободить место, раз диск почти заполнен?</translation>
+        </message>
+        <message>
+            <source>Change the languages Brave checks spelling in?</source>
+            <translation>Изменить языки, для которых Brave проверяет орфографию?</translation>
+        </message>
+        <message>
+            <source>Change who can use this computer?</source>
+            <translation>Изменить, кто может пользоваться этим компьютером?</translation>
+        </message>
+        <message>
+            <source>Set up a new language on this computer?</source>
+            <translation>Настроить новый язык на этом компьютере?</translation>
+        </message>
+        <message>
+            <source>Setup wants to create the first account on this computer.</source>
+            <translation>Программа настройки хочет создать первую учётную запись на этом компьютере.</translation>
+        </message>
+        <message>
+            <source>Setup wants to finish and sign in to the new account.</source>
+            <translation>Программа настройки хочет завершить работу и войти в новую учётную запись.</translation>
+        </message>
+        <message>
+            <source>Look for other systems on this PC?</source>
+            <translation>Найти другие системы на этом компьютере?</translation>
+        </message>
+        <message>
+            <source>Change what this PC starts?</source>
+            <translation>Изменить, что запускает этот компьютер?</translation>
+        </message>
+        <message>
+            <source>Opening Windows apps from here needs the administrator password.</source>
+            <translation>Чтобы открывать приложения Windows отсюда, нужен пароль администратора.</translation>
+        </message>
+        <message>
+            <source>Let Windows use this USB device? It goes to Windows whenever Windows mode is running.</source>
+            <translation>Разрешить Windows использовать это USB-устройство? Оно будет передаваться Windows каждый раз, когда работает режим Windows.</translation>
+        </message>
+        <message>
+            <source>Remove Windows mode? Windows and the programs in it are deleted.</source>
+            <translation>Удалить режим Windows? Windows и программы в ней будут удалены.</translation>
+        </message>
+    </context>
+    <context>
         <name>Prompts</name>
         <message>
             <source>Tonight at %1</source>

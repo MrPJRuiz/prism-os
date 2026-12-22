@@ -770,6 +770,241 @@
         </message>
     </context>
     <context>
+        <name>PolicyMessage</name>
+        <message>
+            <source>Backup needs to read Windows mode's disk to back it up.</source>
+            <translation>O Backup precisa ler o disco do Modo Windows para fazer backup dele.</translation>
+        </message>
+        <message>
+            <source>Backup needs permission to make its folder on this drive.</source>
+            <translation>O Backup precisa de permissão para criar a pasta dele nesta unidade.</translation>
+        </message>
+        <message>
+            <source>Turn off the camera or microphone for every app?</source>
+            <translation>Desativar a câmera ou o microfone para todos os aplicativos?</translation>
+        </message>
+        <message>
+            <source>Stop the app using the camera?</source>
+            <translation>Impedir que o aplicativo use a câmera?</translation>
+        </message>
+        <message>
+            <source>Turn this back on for every app?</source>
+            <translation>Ativar isto novamente para todos os aplicativos?</translation>
+        </message>
+        <message>
+            <source>Allow the USB device Wild OS blocked? It will work until you unplug it.</source>
+            <translation>Permitir o dispositivo USB que o Wild OS bloqueou? Ele vai funcionar até você desconectá-lo.</translation>
+        </message>
+        <message>
+            <source>Cooler wants to change this PC's cooler</source>
+            <translation>O Cooler quer alterar o cooler deste PC</translation>
+        </message>
+        <message>
+            <source>Wild OS needs an administrator password to change how this computer checks for updates.</source>
+            <translation>O Wild OS precisa de uma senha de administrador para alterar como este computador verifica se há atualizações.</translation>
+        </message>
+        <message>
+            <source>Connect this network drive as a folder?</source>
+            <translation>Conectar esta unidade de rede como uma pasta?</translation>
+        </message>
+        <message>
+            <source>Your phone will be able to approve administrator actions with your fingerprint.</source>
+            <translation>Seu telefone poderá aprovar ações de administrador com a sua impressão digital.</translation>
+        </message>
+        <message>
+            <source>Your phone will no longer approve administrator actions.</source>
+            <translation>Seu telefone não vai mais aprovar ações de administrador.</translation>
+        </message>
+        <message>
+            <source>Protect this PC wants to change how the disk opens</source>
+            <translation>Proteger este PC quer alterar como o disco é aberto</translation>
+        </message>
+        <message>
+            <source>Lock this PC down</source>
+            <translation>Bloquear este PC totalmente</translation>
+        </message>
+        <message>
+            <source>Let Wild OS open this Windows drive at every start-up, so Steam can play the games on it?</source>
+            <translation>Permitir que o Wild OS abra esta unidade do Windows em toda inicialização, para que o Steam possa executar os jogos dela?</translation>
+        </message>
+        <message>
+            <source>Change the restore points or how Wild OS starts?</source>
+            <translation>Alterar os pontos de restauração ou como o Wild OS inicia?</translation>
+        </message>
+        <message>
+            <source>Save a version of your files before putting one back?</source>
+            <translation>Salvar uma versão dos seus arquivos antes de restaurar uma?</translation>
+        </message>
+        <message>
+            <source>Change how Rewind keeps earlier versions of files on this PC?</source>
+            <translation>Alterar como Voltar no tempo guarda versões anteriores dos arquivos neste PC?</translation>
+        </message>
+        <message>
+            <source>Report a problem needs an administrator password to add the system log to your report.</source>
+            <translation>Relatar um problema precisa de uma senha de administrador para adicionar o log do sistema ao seu relatório.</translation>
+        </message>
+        <message>
+            <source>Change how Wild OS installs updates?</source>
+            <translation>Alterar como o Wild OS instala atualizações?</translation>
+        </message>
+        <message>
+            <source>Change when Wild OS updates?</source>
+            <translation>Alterar quando o Wild OS se atualiza?</translation>
+        </message>
+        <message>
+            <source>Change where Wild OS sets the clock from?</source>
+            <translation>Alterar de onde o Wild OS acerta o relógio?</translation>
+        </message>
+        <message>
+            <source>Change how strongly Wild OS protects this computer?</source>
+            <translation>Alterar o nível de proteção do Wild OS neste computador?</translation>
+        </message>
+        <message>
+            <source>Change what other computers can reach on this PC?</source>
+            <translation>Alterar o que outros computadores podem acessar neste PC?</translation>
+        </message>
+        <message>
+            <source>Turn the firewall off? Other computers will be able to reach any app on this PC that waits for connections.</source>
+            <translation>Desativar o firewall? Outros computadores poderão acessar qualquer aplicativo neste PC que aguarde conexões.</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses hyper-threading?</source>
+            <translation>Alterar se este computador usa hyper-threading?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses Thunderbolt and USB4 devices?</source>
+            <translation>Alterar se este computador usa dispositivos Thunderbolt e USB4?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer runs 32-bit apps such as Steam?</source>
+            <translation>Alterar se este computador executa aplicativos de 32 bits, como o Steam?</translation>
+        </message>
+        <message>
+            <source>Install or remove gamescope for Steam games?</source>
+            <translation>Instalar ou remover o gamescope para jogos do Steam?</translation>
+        </message>
+        <message>
+            <source>Install or remove the performance overlay for Steam games?</source>
+            <translation>Instalar ou remover a sobreposição de desempenho para jogos do Steam?</translation>
+        </message>
+        <message>
+            <source>Change which driver your NVIDIA graphics card uses?</source>
+            <translation>Alterar qual driver sua placa de vídeo NVIDIA usa?</translation>
+        </message>
+        <message>
+            <source>Sign the drivers built on this PC so the firmware can trust them?</source>
+            <translation>Assinar os drivers criados neste PC para que o firmware possa confiar neles?</translation>
+        </message>
+        <message>
+            <source>Turn on Steam and 32-bit apps or anti-cheat support for games?</source>
+            <translation>Ativar o Steam e aplicativos de 32 bits ou o suporte a anti-cheat para jogos?</translation>
+        </message>
+        <message>
+            <source>Install Steam from Valve and turn on the 32-bit apps it needs?</source>
+            <translation>Instalar o Steam da Valve e ativar os aplicativos de 32 bits de que ele precisa?</translation>
+        </message>
+        <message>
+            <source>Download and install Broadcom's driver for your Wi-Fi?</source>
+            <translation>Baixar e instalar o driver da Broadcom para o seu Wi-Fi?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for your Xbox Wireless Adapter?</source>
+            <translation>Baixar e instalar o driver do seu Xbox Wireless Adapter?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for this Mac's FaceTime HD camera?</source>
+            <translation>Baixar e instalar o driver da câmera FaceTime HD deste Mac?</translation>
+        </message>
+        <message>
+            <source>Download and install the typing method for this keyboard?</source>
+            <translation>Baixar e instalar o método de digitação para este teclado?</translation>
+        </message>
+        <message>
+            <source>Download and install this printer's driver?</source>
+            <translation>Baixar e instalar o driver desta impressora?</translation>
+        </message>
+        <message>
+            <source>Change where a fingerprint can be used instead of the password?</source>
+            <translation>Alterar onde a impressão digital pode ser usada no lugar da senha?</translation>
+        </message>
+        <message>
+            <source>Let Wild OS write a new pairing key into the fingerprint reader?</source>
+            <translation>Permitir que o Wild OS grave uma nova chave de emparelhamento no leitor de impressão digital?</translation>
+        </message>
+        <message>
+            <source>Add or remove a security key for signing in?</source>
+            <translation>Adicionar ou remover uma chave de segurança para entrar?</translation>
+        </message>
+        <message>
+            <source>Change Wild OS's advanced protection?</source>
+            <translation>Alterar a proteção avançada do Wild OS?</translation>
+        </message>
+        <message>
+            <source>Change whether Wild OS blocks the internet when a VPN drops?</source>
+            <translation>Alterar se o Wild OS bloqueia a internet quando uma VPN cai?</translation>
+        </message>
+        <message>
+            <source>Change whether Wi-Fi uses a new private address every time it connects?</source>
+            <translation>Alterar se o Wi-Fi usa um novo endereço privado a cada conexão?</translation>
+        </message>
+        <message>
+            <source>Measure what Wild OS can clear to free up space?</source>
+            <translation>Medir o que o Wild OS pode limpar para liberar espaço?</translation>
+        </message>
+        <message>
+            <source>Free up space by removing what Wild OS no longer needs?</source>
+            <translation>Liberar espaço removendo o que o Wild OS não precisa mais?</translation>
+        </message>
+        <message>
+            <source>Let Wild OS free up space by itself when the disk is nearly full?</source>
+            <translation>Permitir que o Wild OS libere espaço sozinho quando o disco estiver quase cheio?</translation>
+        </message>
+        <message>
+            <source>Free up space now that the disk is nearly full?</source>
+            <translation>Liberar espaço agora que o disco está quase cheio?</translation>
+        </message>
+        <message>
+            <source>Change the languages Brave checks spelling in?</source>
+            <translation>Alterar os idiomas em que o Brave verifica a ortografia?</translation>
+        </message>
+        <message>
+            <source>Change who can use this computer?</source>
+            <translation>Alterar quem pode usar este computador?</translation>
+        </message>
+        <message>
+            <source>Set up a new language on this computer?</source>
+            <translation>Configurar um novo idioma neste computador?</translation>
+        </message>
+        <message>
+            <source>Setup wants to create the first account on this computer.</source>
+            <translation>A Configuração inicial quer criar a primeira conta neste computador.</translation>
+        </message>
+        <message>
+            <source>Setup wants to finish and sign in to the new account.</source>
+            <translation>A Configuração inicial quer concluir e entrar na nova conta.</translation>
+        </message>
+        <message>
+            <source>Look for other systems on this PC?</source>
+            <translation>Procurar outros sistemas neste PC?</translation>
+        </message>
+        <message>
+            <source>Change what this PC starts?</source>
+            <translation>Alterar o que este PC inicia?</translation>
+        </message>
+        <message>
+            <source>Opening Windows apps from here needs the administrator password.</source>
+            <translation>Abrir aplicativos do Windows daqui exige a senha de administrador.</translation>
+        </message>
+        <message>
+            <source>Let Windows use this USB device? It goes to Windows whenever Windows mode is running.</source>
+            <translation>Permitir que o Windows use este dispositivo USB? Ele vai para o Windows sempre que o Modo Windows estiver em execução.</translation>
+        </message>
+        <message>
+            <source>Remove Windows mode? Windows and the programs in it are deleted.</source>
+            <translation>Remover o Modo Windows? O Windows e os programas nele serão excluídos.</translation>
+        </message>
+    </context>
+    <context>
         <name>Prompts</name>
         <message>
             <source>Tonight at %1</source>

@@ -1,5 +1,6 @@
 #include "report.h"
 #include "clockformat.h"
+#include "longdate.h"
 #include "regionlocale.h"
 #include "issuewatch.h"
 #include "parts.h"
@@ -117,10 +118,7 @@ static QString dayAndMonth(const QDate &day)
     const QLocale names = languages.isEmpty() || languages.first().startsWith(QLatin1String("en")) || languages.first() == QLatin1String("C")
         ? QLocale(QLocale::English, QLocale::UnitedKingdom)
         : QLocale(languages.first());
-    QString format = RegionLocale::time().dateFormat(QLocale::LongFormat);
-    format.remove(QRegularExpression(QStringLiteral("d{4}[,.\\s]*")));
-    format.remove(QRegularExpression(QStringLiteral("[,.\\s]*y+[.\u5e74]?")));
-    return names.toString(day, format.trimmed());
+    return names.toString(day, LongDate::format(RegionLocale::time(), LongDate::Weekday | LongDate::Year));
 }
 
 // The local files among `urls` that open as pictures. A copied file in

@@ -2453,6 +2453,10 @@
             <source>This week's camera and microphone use in History</source>
             <translation>Коришћење камере и микрофона ове недеље у Историји</translation>
         </message>
+        <message>
+            <source>In use now</source>
+            <translation>Тренутно се користи</translation>
+        </message>
     </context>
     <context>
         <name>PasswordPill</name>
@@ -2545,6 +2549,77 @@
         <message>
             <source>Now</source>
             <translation>Сада</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Turn back on</source>
+            <translation>Поново укључи</translation>
+        </message>
+        <message>
+            <source>The network is off</source>
+            <translation>Мрежа је искључена</translation>
+        </message>
+        <message>
+            <source>The panic key cut it. Turn it back on when you are ready.</source>
+            <translation>Прекинуо ју је тастер за панику. Поново је укључите када будете спремни.</translation>
+        </message>
+        <message>
+            <source>A USB device</source>
+            <translation>USB уређај</translation>
+        </message>
+        <message>
+            <source>%1 says it's a keyboard. Allow it only if you plugged in a keyboard.</source>
+            <translation>%1 се представља као тастатура. Дозволите само ако сте прикључили тастатуру.</translation>
+        </message>
+        <message>
+            <source>%1 says it's a network adapter. Allow it only if you recognise it.</source>
+            <translation>%1 се представља као мрежни адаптер. Дозволите само ако препознајете уређај.</translation>
+        </message>
+        <message>
+            <source>%1 was plugged in. Allow it only if you recognise it.</source>
+            <translation>Прикључен је уређај %1. Дозволите само ако га препознајете.</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Прегледај</translation>
+        </message>
+        <message>
+            <source>Allow once</source>
+            <translation>Дозволи једном</translation>
+        </message>
+        <message>
+            <source>Keep blocked</source>
+            <translation>Задржи блокирано</translation>
+        </message>
+        <message>
+            <source>Wild OS blocked a USB device</source>
+            <translation>Wild OS је блокирао USB уређај</translation>
+        </message>
+        <message>
+            <source>You can also allow it from the shield on the taskbar.</source>
+            <translation>Можете га дозволити и преко штита на траци задатака.</translation>
+        </message>
+        <message>
+            <source>A security update has been ready for over a day. Installing it keeps your computer protected.</source>
+            <translation>Безбедносно ажурирање је спремно дуже од једног дана. Инсталирајте га да би рачунар остао заштићен.</translation>
+        </message>
+        <message>
+            <source>%1 security updates have been ready for over a day. Installing them keeps your computer protected.</source>
+            <translation>Безбедносна ажурирања спремна дуже од једног дана: %1. Инсталирајте их да би рачунар остао заштићен.</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>Касније</translation>
+        </message>
+        <message>
+            <source>Install now</source>
+            <translation>Инсталирај сада</translation>
+        </message>
+        <message>
+            <source>Security updates are waiting</source>
+            <translation>Безбедносна ажурирања чекају</translation>
         </message>
     </context>
     <context>

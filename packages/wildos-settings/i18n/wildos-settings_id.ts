@@ -597,15 +597,15 @@
         </message>
         <message>
             <source>Installed pointers</source>
-            <translation type="unfinished" />
+            <translation>Penunjuk terinstal</translation>
         </message>
         <message>
             <source>Other pointer sets on this PC</source>
-            <translation type="unfinished" />
+            <translation>Set penunjuk lain di PC ini</translation>
         </message>
         <message>
             <source>Choose a pointer set</source>
-            <translation type="unfinished" />
+            <translation>Pilih set penunjuk</translation>
         </message>
     </context>
     <context>
@@ -18485,6 +18485,241 @@
         <message>
             <source>Choose a folder of pictures</source>
             <translation>Pilih folder gambar</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>Driver diinstal</translation>
+        </message>
+        <message>
+            <source>Wild OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>Wild OS menginstal driver untuk perangkat keras di PC ini. Mulai ulang untuk mulai menggunakannya.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>Mulai ulang agar suara berfungsi</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Wild OS switched it to another one, which works after a restart.</source>
+            <translation>Chip suara PC ini tidak dapat dimulai dengan driver biasanya. Wild OS menggantinya dengan driver lain, yang berfungsi setelah PC dimulai ulang.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>Mulai ulang untuk memperbaiki grafis Anda</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Wild OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>Kartu grafis Anda tidak dimulai dengan benar, jadi layar digambar oleh prosesor, serta video dan situs web akan lambat. Wild OS mengubah pengaturan yang tidak cocok dengan PC ini. Mulai ulang untuk menggunakan kartu tersebut.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>Kartu grafis Anda tidak berfungsi</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Wild OS tidak dapat memulai kartu grafis PC ini, jadi layar digambar oleh prosesor. Video, game, dan beberapa situs web akan lebih lambat dari seharusnya.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>Dapatkan driver NVIDIA</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>Grafis NVIDIA Anda menggunakan driver dasar. Driver NVIDIA lebih cepat dan berfungsi dengan lebih banyak aplikasi dan game.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>Beralih ke driver dari NVIDIA</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>Driver NVIDIA dari Debian di PC ini tetap berfungsi, tetapi versi dari NVIDIA sendiri lebih baru dan lebih sedikit bug dalam game, terutama dengan VSync. Beralihlah di Pengaturan kapan pun Anda mau.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>Wi-Fi memerlukan driver</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>Wi-Fi Broadcom di PC ini memerlukan driver Broadcom. Hubungkan dengan kabel atau tethering ponsel, lalu siapkan di Pengaturan.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Xbox Wireless Adapter memerlukan driver</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>Kontroler tidak dapat terhubung ke Xbox Wireless Adapter Anda sebelum drivernya diinstal. Siapkan di Pengaturan.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>Kamera Anda memerlukan driver</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>Kamera FaceTime HD di Mac ini memerlukan driver dan perangkat lunak Apple untuknya. Siapkan di Pengaturan.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Penyiapan</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>Keranjang Sampah</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>titik pemulihan lama</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>berkas pembaruan</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>cache aplikasi</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>sisa dari aplikasi yang dihapus</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>ruang tidak terpakai di dalam Mode Windows</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>berkas besar di Unduhan</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>Ruang dibebaskan secara otomatis</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Wild OS cleared %1: %2.</source>
+            <translation>Disk hampir penuh, jadi Wild OS membersihkan %1: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>Buka Pengaturan</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>Driver NVIDIA telah dihapus</translation>
+        </message>
+        <message>
+            <source>Wild OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/wildos/graphics-driver.</source>
+            <translation>Wild OS mengembalikan driver terbuka agar layar tetap berfungsi, lalu memulai ulang. Anda dapat mencoba driver NVIDIA lagi atau memilih versi lain di Pengaturan &gt; Driver grafis. Catatan tentang apa yang sedang dilakukan PC disimpan di /var/log/wildos/graphics-driver.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>Driver NVIDIA tidak dapat dimulai</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>Wild OS dimulai dengan driver terbuka agar layar tetap berfungsi. Anda dapat menginstal driver NVIDIA lagi di Pengaturan &gt; Driver grafis. Catatan kejadiannya ada di /var/log/wildos/graphics-driver.log.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>Mulai ulang sekali lagi untuk aplikasi 32-bit</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Wild OS has updated it now. Restart once more and they will work.</source>
+            <translation>Steam dan aplikasi 32-bit sudah diaktifkan, tetapi menu mulai komputer tidak pernah diperbarui, jadi keduanya tetap nonaktif. Wild OS kini telah memperbaruinya. Mulai ulang sekali lagi dan semuanya akan berfungsi.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>Aplikasi 32-bit tidak dapat diaktifkan</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Wild OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/wildos/32bit.log.</source>
+            <translation>Steam dan aplikasi 32-bit diaktifkan, tetapi Wild OS tidak dapat memperbarui menu mulai komputer, jadi keduanya masih nonaktif dan memulai ulang tidak akan mengubahnya. Penyebabnya ada di /var/log/wildos/32bit.log.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>Hemat memori aktif</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Wild OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>PC ini memiliki memori 4 GB atau kurang, jadi Wild OS mengompresi memori yang sudah lama tidak digunakan. Anda dapat menonaktifkannya di Pengaturan &gt; Daya.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>Hemat memori nonaktif</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>PC ini memiliki cukup memori agar aplikasi terbuka secepat mungkin. Anda dapat mengaktifkan Hemat memori di Pengaturan &gt; Daya kapan saja.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Aktifkan</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>Biarkan seperti ini</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>Gunakan lebih sedikit memori?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Wild OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>Hemat memori mengompresi memori yang sudah lama tidak digunakan, sehingga Wild OS memakai lebih sedikit. Aplikasi mungkin terbuka sedikit lebih lambat setelah PC menganggur. Anda dapat mengubahnya kapan saja di Pengaturan &gt; Daya.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>Driver NVIDIA</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>Driver Wi-Fi</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Driver Xbox Wireless Adapter</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>Driver kamera</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>Mulai ulang, dan begitu layar biru muncul, tekan tombol panah bawah (layar ini hanya menunggu 10 detik). Pilih Enroll MOK, bukan Continue boot, lalu Continue, lalu Yes. Ketik kode %1 dengan huruf kecil dan tekan Enter (tidak ada yang tampil saat Anda mengetik), lalu pilih Reboot. Gambarnya ada di Pengaturan.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>%1 tidak dapat dimulai saat Secure Boot aktif</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>Firmware PC ini tidak menerima permintaan untuk memercayai kunci driver, jadi tidak akan ada layar biru untuk menyetujuinya. Pengaturan menjelaskan apa yang dapat Anda lakukan.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>Layar biru tidak muncul</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 nonaktif karena kuncinya masih belum disetujui, dan PC ini dimulai tanpa meminta persetujuan Anda.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>Kunci driver belum disetujui</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 nonaktif karena layar biru kehabisan waktu, ditutup, atau tidak menerima kode yang benar. Layar itu akan muncul lagi saat dimulai ulang berikutnya.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1 memerlukan satu langkah lagi</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>Secure Boot aktif, jadi PC ini harus memercayai kunci yang menandatangani driver.</translation>
         </message>
     </context>
     <context>

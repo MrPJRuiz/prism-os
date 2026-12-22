@@ -678,6 +678,569 @@
         </message>
     </context>
     <context>
+        <name>Curated</name>
+        <message>
+            <source>Painting and photo editing</source>
+            <translation>Pictură și editare foto</translation>
+        </message>
+        <message>
+            <source>Photoshop</source>
+            <translation>Photoshop</translation>
+        </message>
+        <message>
+            <source>Free, opens PSD files</source>
+            <translation>Gratuit, deschide fișiere PSD</translation>
+        </message>
+        <message>
+            <source>Opens PSD files</source>
+            <translation>Deschide fișiere PSD</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop</source>
+            <translation>Un bun înlocuitor pentru Photoshop</translation>
+        </message>
+        <message>
+            <source>Opens your PSD files and keeps their layers.</source>
+            <translation>Deschide fișierele PSD și le păstrează straturile.</translation>
+        </message>
+        <message>
+            <source>Plays almost any video or audio</source>
+            <translation>Redă aproape orice video sau audio</translation>
+        </message>
+        <message>
+            <source>Windows Media Player</source>
+            <translation>Windows Media Player</translation>
+        </message>
+        <message>
+            <source>Free, no codecs to hunt for</source>
+            <translation>Gratuit, fără codecuri de căutat</translation>
+        </message>
+        <message>
+            <source>Plays almost anything</source>
+            <translation>Redă aproape orice</translation>
+        </message>
+        <message>
+            <source>A good swap for Windows Media Player</source>
+            <translation>Un bun înlocuitor pentru Windows Media Player</translation>
+        </message>
+        <message>
+            <source>Plays the files Media Player could, and plenty it couldn't, with nothing extra to install.</source>
+            <translation>Redă fișierele pe care le reda Media Player și multe pe care nu le putea reda, fără să instalați nimic în plus.</translation>
+        </message>
+        <message>
+            <source>A fast web browser that blocks ads and trackers</source>
+            <translation>Un browser web rapid care blochează reclamele și instrumentele de urmărire</translation>
+        </message>
+        <message>
+            <source>A private web browser</source>
+            <translation>Un browser web privat</translation>
+        </message>
+        <message>
+            <source>Microsoft Edge</source>
+            <translation>Microsoft Edge</translation>
+        </message>
+        <message>
+            <source>Free, blocks ads and trackers</source>
+            <translation>Gratuit, blochează reclamele și urmărirea</translation>
+        </message>
+        <message>
+            <source>Blocks ads</source>
+            <translation>Blochează reclamele</translation>
+        </message>
+        <message>
+            <source>A good swap for Edge and Chrome</source>
+            <translation>Un bun înlocuitor pentru Edge și Chrome</translation>
+        </message>
+        <message>
+            <source>Built on the same engine as Chrome, so your sites and extensions work, without the tracking.</source>
+            <translation>Are același motor ca Chrome, așa că site-urile și extensiile dvs. funcționează, fără urmărire.</translation>
+        </message>
+        <message>
+            <source>Brave is a fast web browser built on the same engine as Chrome, so websites and Chrome extensions work as you expect. It blocks ads and trackers out of the box and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Brave este un browser web rapid, cu același motor ca Chrome, așa că site-urile web și extensiile Chrome funcționează cum vă așteptați. Blochează din start reclamele și instrumentele de urmărire și poate importa marcajele și parolele din Edge sau Chrome.</translation>
+        </message>
+        <message>
+            <source>A private browser that makes you look like every other user</source>
+            <translation>Un browser privat care vă face să arătați ca toți ceilalți utilizatori</translation>
+        </message>
+        <message>
+            <source>Private browsing, nothing kept</source>
+            <translation>Navigare privată, nu se păstrează nimic</translation>
+        </message>
+        <message>
+            <source>InPrivate browsing</source>
+            <translation>Navigare InPrivate</translation>
+        </message>
+        <message>
+            <source>Free, forgets everything when closed</source>
+            <translation>Gratuit, uită totul la închidere</translation>
+        </message>
+        <message>
+            <source>Forgets everything</source>
+            <translation>Uită totul</translation>
+        </message>
+        <message>
+            <source>A good swap for InPrivate windows</source>
+            <translation>Un bun înlocuitor pentru ferestrele InPrivate</translation>
+        </message>
+        <message>
+            <source>Every window is private, and sites see the same browser as everyone else's.</source>
+            <translation>Fiecare fereastră este privată, iar site-urile văd același browser ca la toți ceilalți.</translation>
+        </message>
+        <message>
+            <source>Mullvad Browser is made with the Tor Project to stop websites telling you apart from other people. It keeps no history, blocks trackers and clears everything when you close it.</source>
+            <translation>Mullvad Browser este creat împreună cu Tor Project pentru ca site-urile web să nu vă poată deosebi de alte persoane. Nu păstrează istoricul, blochează instrumentele de urmărire și șterge totul când îl închideți.</translation>
+        </message>
+        <message>
+            <source>Mozilla's web browser</source>
+            <translation>Browserul web Mozilla</translation>
+        </message>
+        <message>
+            <source>Firefox is the web browser made by Mozilla, a non-profit. It runs on its own engine rather than Chrome's, and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Firefox este browserul web creat de Mozilla, o organizație nonprofit. Folosește propriul motor, nu pe cel al Chrome, și poate importa marcajele și parolele din Edge sau Chrome.</translation>
+        </message>
+        <message>
+            <source>Email, calendar and contacts</source>
+            <translation>E-mail, calendar și contacte</translation>
+        </message>
+        <message>
+            <source>Outlook</source>
+            <translation>Outlook</translation>
+        </message>
+        <message>
+            <source>Free, works with Outlook.com and Gmail</source>
+            <translation>Gratuit, funcționează cu Outlook.com și Gmail</translation>
+        </message>
+        <message>
+            <source>Works with Outlook.com</source>
+            <translation>Funcționează cu Outlook.com</translation>
+        </message>
+        <message>
+            <source>A good swap for Outlook</source>
+            <translation>Un bun înlocuitor pentru Outlook</translation>
+        </message>
+        <message>
+            <source>Signs in to Outlook.com, Microsoft 365 and Gmail accounts, with your calendar alongside.</source>
+            <translation>Se conectează la conturi Outlook.com, Microsoft 365 și Gmail, cu calendarul alături.</translation>
+        </message>
+        <message>
+            <source>Fortnite and your Epic library</source>
+            <translation>Fortnite și biblioteca dvs. Epic</translation>
+        </message>
+        <message>
+            <source>Free, from Epic</source>
+            <translation>Gratuit, de la Epic</translation>
+        </message>
+        <message>
+            <source>Wild OS recommends getting the Epic Games Launcher straight from Epic. The Flathub version isn't made by Epic and runs in a sandbox, which can stop games finding their install folder and stops games with anti-cheat, such as Fortnite, from starting. Download it from Epic's site and open it.</source>
+            <translation>Wild OS vă recomandă să obțineți Epic Games Launcher direct de la Epic. Versiunea Flathub nu este creată de Epic și rulează într-un mediu izolat, ceea ce poate împiedica jocurile să își găsească folderul de instalare și împiedică pornirea jocurilor cu anti-cheat, cum ar fi Fortnite. Descărcați-l de pe site-ul Epic și deschideți-l.</translation>
+        </message>
+        <message>
+            <source>Get the Epic Games Launcher from Epic</source>
+            <translation>Obțineți Epic Games Launcher de la Epic</translation>
+        </message>
+        <message>
+            <source>For your Windows games</source>
+            <translation>Pentru jocurile dvs. Windows</translation>
+        </message>
+        <message>
+            <source>Steam for Windows</source>
+            <translation>Steam pentru Windows</translation>
+        </message>
+        <message>
+            <source>Free, plays most Windows games</source>
+            <translation>Gratuit, rulează majoritatea jocurilor Windows</translation>
+        </message>
+        <message>
+            <source>Wild OS recommends Valve's own Steam. This Flathub version runs games in a sandbox, which can stop controllers, overlays and games with anti-cheat from working. Uninstall it, and Get installs Valve's.</source>
+            <translation>Wild OS vă recomandă versiunea Steam oferită chiar de Valve. Această versiune Flathub rulează jocurile într-un mediu izolat, ceea ce poate împiedica funcționarea controlerelor, a suprapunerilor și a jocurilor cu anti-cheat. Dezinstalați-o, iar Obținere o instalează pe cea de la Valve.</translation>
+        </message>
+        <message>
+            <source>Plays Windows games</source>
+            <translation>Rulează jocuri Windows</translation>
+        </message>
+        <message>
+            <source>Your Steam library comes with you</source>
+            <translation>Biblioteca dvs. Steam vine cu dvs.</translation>
+        </message>
+        <message>
+            <source>Sign in and most of your Windows games install and play as they did before.</source>
+            <translation>Conectați-vă, iar majoritatea jocurilor dvs. Windows se instalează și rulează ca înainte.</translation>
+        </message>
+        <message>
+            <source>Steam on Wild OS runs most Windows games through Proton, which is built in. Sign in and your library is there, with saves synced through Steam Cloud.</source>
+            <translation>Steam pe Wild OS rulează majoritatea jocurilor Windows prin Proton, care este integrat. Conectați-vă și vă găsiți biblioteca acolo, cu salvările sincronizate prin Steam Cloud.</translation>
+        </message>
+        <message>
+            <source>Photo retouching and editing</source>
+            <translation>Retușare și editare foto</translation>
+        </message>
+        <message>
+            <source>Photoshop Elements</source>
+            <translation>Photoshop Elements</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop Elements</source>
+            <translation>Un bun înlocuitor pentru Photoshop Elements</translation>
+        </message>
+        <message>
+            <source>Retouch, crop and fix photos with layers, masks and filters.</source>
+            <translation>Retușați, decupați și corectați fotografii cu straturi, măști și filtre.</translation>
+        </message>
+        <message>
+            <source>Vector drawing and logos</source>
+            <translation>Desen vectorial și logouri</translation>
+        </message>
+        <message>
+            <source>Illustrator</source>
+            <translation>Illustrator</translation>
+        </message>
+        <message>
+            <source>Free, opens SVG and PDF files</source>
+            <translation>Gratuit, deschide fișiere SVG și PDF</translation>
+        </message>
+        <message>
+            <source>Opens SVG and PDF</source>
+            <translation>Deschide SVG și PDF</translation>
+        </message>
+        <message>
+            <source>A good swap for Illustrator</source>
+            <translation>Un bun înlocuitor pentru Illustrator</translation>
+        </message>
+        <message>
+            <source>Draws logos, diagrams and print work, and opens SVG, PDF and many AI files.</source>
+            <translation>Desenează logouri, diagrame și materiale pentru tipar și deschide fișiere SVG, PDF și multe fișiere AI.</translation>
+        </message>
+        <message>
+            <source>Video editing</source>
+            <translation>Editare video</translation>
+        </message>
+        <message>
+            <source>Clipchamp</source>
+            <translation>Clipchamp</translation>
+        </message>
+        <message>
+            <source>Free, edits in 4K</source>
+            <translation>Gratuit, editează în 4K</translation>
+        </message>
+        <message>
+            <source>Edits in 4K</source>
+            <translation>Editează în 4K</translation>
+        </message>
+        <message>
+            <source>A good swap for Clipchamp</source>
+            <translation>Un bun înlocuitor pentru Clipchamp</translation>
+        </message>
+        <message>
+            <source>Cut, trim and add titles and music on a proper timeline, then export for YouTube or your phone.</source>
+            <translation>Tăiați, scurtați și adăugați titluri și muzică pe o cronologie adevărată, apoi exportați pentru YouTube sau telefon.</translation>
+        </message>
+        <message>
+            <source>Screen recording and streaming</source>
+            <translation>Înregistrare a ecranului și streaming</translation>
+        </message>
+        <message>
+            <source>Xbox Game Bar recording</source>
+            <translation>Înregistrare cu Xbox Game Bar</translation>
+        </message>
+        <message>
+            <source>Free, records and streams</source>
+            <translation>Gratuit, înregistrează și transmite</translation>
+        </message>
+        <message>
+            <source>Records and streams</source>
+            <translation>Înregistrează și transmite</translation>
+        </message>
+        <message>
+            <source>A good swap for Game Bar recording</source>
+            <translation>Un bun înlocuitor pentru înregistrarea cu Game Bar</translation>
+        </message>
+        <message>
+            <source>Records your screen or a game, or streams it live to Twitch and YouTube.</source>
+            <translation>Înregistrează ecranul sau un joc ori transmite în direct pe Twitch și YouTube.</translation>
+        </message>
+        <message>
+            <source>Record and edit audio</source>
+            <translation>Înregistrare și editare audio</translation>
+        </message>
+        <message>
+            <source>Sound Recorder</source>
+            <translation>Înregistrare sunet</translation>
+        </message>
+        <message>
+            <source>Free, records and edits sound</source>
+            <translation>Gratuit, înregistrează și editează sunet</translation>
+        </message>
+        <message>
+            <source>Edits audio</source>
+            <translation>Editează audio</translation>
+        </message>
+        <message>
+            <source>A good swap for Sound Recorder</source>
+            <translation>Un bun înlocuitor pentru Înregistrare sunet</translation>
+        </message>
+        <message>
+            <source>Records from your microphone and lets you cut, clean up and export the result.</source>
+            <translation>Înregistrează de la microfon și vă permite să tăiați, să curățați și să exportați rezultatul.</translation>
+        </message>
+        <message>
+            <source>Reads PDFs and fills in forms</source>
+            <translation>Citește PDF-uri și completează formulare</translation>
+        </message>
+        <message>
+            <source>Adobe Acrobat Reader</source>
+            <translation>Adobe Acrobat Reader</translation>
+        </message>
+        <message>
+            <source>Free, signs and fills in PDFs</source>
+            <translation>Gratuit, semnează și completează PDF-uri</translation>
+        </message>
+        <message>
+            <source>Fills in PDF forms</source>
+            <translation>Completează formulare PDF</translation>
+        </message>
+        <message>
+            <source>A good swap for Acrobat Reader</source>
+            <translation>Un bun înlocuitor pentru Acrobat Reader</translation>
+        </message>
+        <message>
+            <source>Reads, annotates and fills in PDF forms, and can add your signature.</source>
+            <translation>Citește, adnotează și completează formulare PDF și poate adăuga semnătura dvs.</translation>
+        </message>
+        <message>
+            <source>Plain text notes and files</source>
+            <translation>Note și fișiere text simple</translation>
+        </message>
+        <message>
+            <source>Notepad</source>
+            <translation>Notepad</translation>
+        </message>
+        <message>
+            <source>Free, opens any text file</source>
+            <translation>Gratuit, deschide orice fișier text</translation>
+        </message>
+        <message>
+            <source>Plain text</source>
+            <translation>Text simplu</translation>
+        </message>
+        <message>
+            <source>A good swap for Notepad</source>
+            <translation>Un bun înlocuitor pentru Notepad</translation>
+        </message>
+        <message>
+            <source>Opens any text file instantly, with tabs and colour for code.</source>
+            <translation>Deschide instantaneu orice fișier text, cu file și culori pentru cod.</translation>
+        </message>
+        <message>
+            <source>Simple drawing</source>
+            <translation>Desen simplu</translation>
+        </message>
+        <message>
+            <source>Paint</source>
+            <translation>Paint</translation>
+        </message>
+        <message>
+            <source>Free, quick and simple</source>
+            <translation>Gratuit, rapid și simplu</translation>
+        </message>
+        <message>
+            <source>Quick sketches</source>
+            <translation>Schițe rapide</translation>
+        </message>
+        <message>
+            <source>A good swap for Paint</source>
+            <translation>Un bun înlocuitor pentru Paint</translation>
+        </message>
+        <message>
+            <source>Quick drawings, crops and annotations without learning anything new.</source>
+            <translation>Desene, decupări și adnotări rapide, fără să învățați nimic nou.</translation>
+        </message>
+        <message>
+            <source>Zip, 7z and RAR files</source>
+            <translation>Fișiere zip, 7z și RAR</translation>
+        </message>
+        <message>
+            <source>WinRAR and 7-Zip</source>
+            <translation>WinRAR și 7-Zip</translation>
+        </message>
+        <message>
+            <source>Free, opens RAR and 7z</source>
+            <translation>Gratuit, deschide RAR și 7z</translation>
+        </message>
+        <message>
+            <source>Opens RAR and 7z</source>
+            <translation>Deschide RAR și 7z</translation>
+        </message>
+        <message>
+            <source>A good swap for WinRAR and 7-Zip</source>
+            <translation>Un bun înlocuitor pentru WinRAR și 7-Zip</translation>
+        </message>
+        <message>
+            <source>Opens and makes zip, 7z and RAR archives straight from Files.</source>
+            <translation>Deschide și creează arhive zip, 7z și RAR direct din Fișiere.</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen clips</source>
+            <translation>Capturi și decupaje de ecran</translation>
+        </message>
+        <message>
+            <source>Snipping Tool</source>
+            <translation>Instrument de decupare</translation>
+        </message>
+        <message>
+            <source>Free, grabs any part of the screen</source>
+            <translation>Gratuit, capturează orice parte a ecranului</translation>
+        </message>
+        <message>
+            <source>Press Print Screen</source>
+            <translation>Apăsați Print Screen</translation>
+        </message>
+        <message>
+            <source>A good swap for Snipping Tool</source>
+            <translation>Un bun înlocuitor pentru Instrument de decupare</translation>
+        </message>
+        <message>
+            <source>Press Print Screen to grab the screen, a window or an area, then mark it up.</source>
+            <translation>Apăsați Print Screen pentru a captura ecranul, o fereastră sau o zonă, apoi adnotați captura.</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>Scriere</translation>
+        </message>
+        <message>
+            <source>Opens your Word files.</source>
+            <translation>Deschide fișierele dvs. Word.</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Tables</translation>
+        </message>
+        <message>
+            <source>Opens your Excel files.</source>
+            <translation>Deschide fișierele dvs. Excel.</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Slides</translation>
+        </message>
+        <message>
+            <source>Opens your PowerPoint files.</source>
+            <translation>Deschide fișierele dvs. PowerPoint.</translation>
+        </message>
+        <message>
+            <source>Mail</source>
+            <translation>Poștă</translation>
+        </message>
+        <message>
+            <source>Mail, calendar and people.</source>
+            <translation>E-mail, calendar și persoane.</translation>
+        </message>
+        <message>
+            <source>PDF</source>
+            <translation>PDF</translation>
+        </message>
+        <message>
+            <source>Read, fill in and sign.</source>
+            <translation>Citiți, completați și semnați.</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>Captură</translation>
+        </message>
+        <message>
+            <source>Screenshots and recording.</source>
+            <translation>Capturi de ecran și înregistrare.</translation>
+        </message>
+        <message>
+            <source>Notes</source>
+            <translation>Note</translation>
+        </message>
+        <message>
+            <source>Notes that stay on this PC.</source>
+            <translation>Note care rămân pe acest PC.</translation>
+        </message>
+        <message>
+            <source>Remote</source>
+            <translation>Acces la distanță</translation>
+        </message>
+        <message>
+            <source>Remote Desktop and SSH.</source>
+            <translation>Desktop la distanță și SSH.</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>Muzică</translation>
+        </message>
+        <message>
+            <source>Plays your own music files.</source>
+            <translation>Redă fișierele dvs. de muzică.</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>Videoclipuri</translation>
+        </message>
+        <message>
+            <source>Plays your own videos.</source>
+            <translation>Redă videoclipurile dvs.</translation>
+        </message>
+        <message>
+            <source>Voice</source>
+            <translation>Voce</translation>
+        </message>
+        <message>
+            <source>Record, with a transcript.</source>
+            <translation>Înregistrați, cu transcriere.</translation>
+        </message>
+        <message>
+            <source>Backup</source>
+            <translation>Copie de rezervă</translation>
+        </message>
+        <message>
+            <source>Encrypted backups to a drive.</source>
+            <translation>Copii de rezervă criptate pe o unitate.</translation>
+        </message>
+        <message>
+            <source>Archive</source>
+            <translation>Archive</translation>
+        </message>
+        <message>
+            <source>Open and make zip files.</source>
+            <translation>Deschideți și creați fișiere zip.</translation>
+        </message>
+        <message>
+            <source>Calculator</source>
+            <translation>Calculator</translation>
+        </message>
+        <message>
+            <source>Standard and scientific.</source>
+            <translation>Standard și științific.</translation>
+        </message>
+        <message>
+            <source>Terminal</source>
+            <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>The command line.</source>
+            <translation>Linia de comandă.</translation>
+        </message>
+        <message>
+            <source>Ganger</source>
+            <translation>Ganger</translation>
+        </message>
+        <message>
+            <source>AI coding agents on this PC. Beta.</source>
+            <translation>Agenți AI de programare pe acest PC. Beta.</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Cooler</translation>
+        </message>
+        <message>
+            <source>The screen, pump and fans of an NZXT Kraken.</source>
+            <translation>Ecranul, pompa și ventilatoarele unui NZXT Kraken.</translation>
+        </message>
+    </context>
+    <context>
         <name>DiscoverPage</name>
         <message>
             <source>Discover</source>

@@ -597,15 +597,15 @@
         </message>
         <message>
             <source>Installed pointers</source>
-            <translation type="unfinished" />
+            <translation>Punters instal·lats</translation>
         </message>
         <message>
             <source>Other pointer sets on this PC</source>
-            <translation type="unfinished" />
+            <translation>Altres jocs de punters d'aquest PC</translation>
         </message>
         <message>
             <source>Choose a pointer set</source>
-            <translation type="unfinished" />
+            <translation>Tria un joc de punters</translation>
         </message>
     </context>
     <context>
@@ -18500,6 +18500,241 @@
         <message>
             <source>Choose a folder of pictures</source>
             <translation>Tria una carpeta d'imatges</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>S'han instal·lat els controladors</translation>
+        </message>
+        <message>
+            <source>Wild OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>Wild OS ha instal·lat controladors per al maquinari d'aquest PC. Reinicia per començar a utilitzar-los.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>Reinicia per tenir so</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Wild OS switched it to another one, which works after a restart.</source>
+            <translation>El xip de so d'aquest PC no s'ha iniciat amb el controlador habitual. Wild OS l'ha canviat per un altre, que funcionarà després de reiniciar.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>Reinicia per arreglar els gràfics</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Wild OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>La targeta gràfica no s'ha iniciat correctament, i per això el processador dibuixa la pantalla i els vídeos i els llocs web aniran lents. Wild OS ha canviat un paràmetre que no va bé amb aquest PC. Reinicia per utilitzar la targeta.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>La targeta gràfica no funciona</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Wild OS no ha pogut iniciar la targeta gràfica d'aquest PC, i és el processador qui dibuixa la pantalla. Els vídeos, els jocs i alguns llocs web aniran més lents del que haurien.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>Obtén el controlador de NVIDIA</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>Els teus gràfics NVIDIA utilitzen el controlador bàsic. El controlador de NVIDIA és més ràpid i funciona amb més aplicacions i jocs.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>Canvia al controlador de la mateixa NVIDIA</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>El controlador de NVIDIA de Debian continua funcionant en aquest PC, però la versió de la mateixa NVIDIA és més nova i té menys errors en els jocs, sobretot amb VSync. Canvia-la a Configuració quan et vagi bé.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>La Wi-Fi necessita un controlador</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>La Wi-Fi Broadcom d'aquest PC necessita el controlador de Broadcom. Connecta't amb un cable o a través del telèfon i després configura-la a Configuració.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Xbox Wireless Adapter necessita un controlador</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>Els comandaments no es poden connectar al teu Xbox Wireless Adapter fins que no s'instal·li el controlador. Configura'l a Configuració.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>La càmera necessita un controlador</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>La càmera FaceTime HD d'aquest Mac necessita un controlador i el programari d'Apple corresponent. Configura-la a Configuració.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Configura</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>Paperera de reciclatge</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>punts de restauració antics</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>fitxers d'actualització</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>memòries cau d'aplicacions</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>restes d'aplicacions eliminades</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>espai no utilitzat dins del mode Windows</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>fitxers grans a Baixades</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>S'ha alliberat espai automàticament</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Wild OS cleared %1: %2.</source>
+            <translation>El disc era gairebé ple i Wild OS ha alliberat %1: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>Obre Configuració</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>S'ha suprimit el controlador de NVIDIA</translation>
+        </message>
+        <message>
+            <source>Wild OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/wildos/graphics-driver.</source>
+            <translation>Wild OS ha tornat a posar el controlador obert perquè la pantalla continuï funcionant i després ha reiniciat. Pots tornar a provar el controlador de NVIDIA o triar una altra versió a Configuració &gt; Controlador gràfic. El que feia el PC s'ha desat a /var/log/wildos/graphics-driver.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>El controlador de NVIDIA no s'ha iniciat</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>Wild OS s'ha iniciat amb el controlador obert perquè la pantalla continuï funcionant. Pots tornar a instal·lar el controlador de NVIDIA a Configuració &gt; Controlador gràfic. Trobaràs què ha passat a /var/log/wildos/graphics-driver.log.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>Reinicia una vegada més per a les aplicacions de 32 bits</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Wild OS has updated it now. Restart once more and they will work.</source>
+            <translation>Steam i les aplicacions de 32 bits estaven activats, però el menú d'arrencada no s'havia actualitzat i per això no funcionaven. Wild OS ja l'ha actualitzat. Reinicia una vegada més i funcionaran.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>No s'han pogut activar les aplicacions de 32 bits</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Wild OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/wildos/32bit.log.</source>
+            <translation>Steam i les aplicacions de 32 bits estan activats, però Wild OS no ha pogut actualitzar el menú d'arrencada, així que encara no funcionen i reiniciar no ho canviarà. Trobaràs què ha fallat a /var/log/wildos/32bit.log.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>Estalvia memòria està activat</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Wild OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>Aquest PC té 4 GB de memòria o menys, i per això Wild OS comprimeix la memòria que fa estona que no s'utilitza. Pots desactivar-ho a Configuració &gt; Energia.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>Estalvia memòria està desactivat</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>Aquest PC té prou memòria perquè les aplicacions s'obrin tan de pressa com puguin. Pots activar Estalvia memòria a Configuració &gt; Energia quan vulguis.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Activa</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>Deixa-ho com està</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>Vols utilitzar menys memòria?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Wild OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>Estalvia memòria comprimeix la memòria que fa estona que no s'utilitza perquè Wild OS n'ocupi menys. Les aplicacions poden obrir-se una mica més a poc a poc quan el PC ha estat inactiu. Pots canviar-ho quan vulguis a Configuració &gt; Energia.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>El controlador de NVIDIA</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>El controlador de la Wi-Fi</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>El controlador de l'Xbox Wireless Adapter</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>El controlador de la càmera</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>Reinicia i, tan bon punt aparegui una pantalla blava, prem la tecla de fletxa avall (només espera 10 segons). Tria Enroll MOK, no Continue boot, després Continue i després Yes. Escriu el codi %1 en minúscules i prem Enter (no es mostra res mentre escrius), i després tria Reboot. A Configuració n'hi ha una imatge.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>%1 no es pot iniciar amb l'Arrencada segura activada</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>El microprogramari d'aquest PC no ha acceptat la sol·licitud de confiar en la clau del controlador, així que no apareixerà cap pantalla blava per aprovar-la. A Configuració trobaràs què pots fer.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>La pantalla blava no ha aparegut</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 està desactivat perquè la seva clau encara no està aprovada i aquest PC s'ha iniciat sense preguntar-t'ho.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>No s'ha aprovat la clau del controlador</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 està desactivat perquè la pantalla blava ha esgotat el temps, s'ha tancat o no ha rebut el codi correcte. La pantalla tornarà a aparèixer en el pròxim reinici.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1 necessita un pas més</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>L'Arrencada segura està activada, així que aquest PC ha de confiar en la clau que ha signat el controlador.</translation>
         </message>
     </context>
     <context>

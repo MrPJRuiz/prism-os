@@ -511,4 +511,31 @@
             <translation>मागे</translation>
         </message>
     </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Keep this version</source>
+            <translation>ही आवृत्ती ठेवा</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>रीस्टार्ट</translation>
+        </message>
+        <message>
+            <source>You're trying a restore point</source>
+            <translation>तुम्ही एक रिस्टोअर पॉइंट वापरून पाहत आहात</translation>
+        </message>
+        <message>
+            <source>This is your PC as it was at an earlier restore point. Nothing has changed yet. Keep this version, or restart to return to your PC as it was.</source>
+            <translation>हा तुमचा PC आधीच्या रिस्टोअर पॉइंटला जसा होता तसा आहे. अजून काहीही बदललेले नाही. ही आवृत्ती ठेवा, किंवा तुमचा PC पूर्वीसारखा करण्यासाठी रीस्टार्ट करा.</translation>
+        </message>
+        <message>
+            <source>Wild OS could not go back</source>
+            <translation>Wild OS मागे जाऊ शकले नाही</translation>
+        </message>
+        <message>
+            <source>Nothing was changed. You can try again, or restart and hold Shift for start-up recovery, which can also go back.</source>
+            <translation>काहीही बदलले नाही. तुम्ही पुन्हा प्रयत्न करू शकता, किंवा रीस्टार्ट करून स्टार्ट-अप रिकव्हरीसाठी Shift दाबून ठेवू शकता, तेथूनही मागे जाता येते.</translation>
+        </message>
+    </context>
 </TS>

@@ -759,6 +759,153 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>The Windows app</source>
+            <translation>L'aplicació del Windows</translation>
+        </message>
+        <message>
+            <source>Windows mode is still being set up. Windows apps open once it's finished.</source>
+            <translation>El mode Windows encara s'està configurant. Les aplicacions del Windows s'obriran quan hagi acabat.</translation>
+        </message>
+        <message>
+            <source>Windows mode is busy. Try again in a moment.</source>
+            <translation>El mode Windows està ocupat. Torna-ho a provar d'aquí a un moment.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't set up on this PC. Set it up again from Settings.</source>
+            <translation>El mode Windows no està configurat en aquest PC. Torna'l a configurar des de Configuració.</translation>
+        </message>
+        <message>
+            <source>Windows mode on this PC is set up for another account.</source>
+            <translation>El mode Windows d'aquest PC està configurat per a un altre compte.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC is short of free memory. Close some apps, then try again.</source>
+            <translation>El Windows no s'ha pogut iniciar perquè aquest PC té poca memòria lliure. Tanca algunes aplicacions i torna-ho a provar.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC's disk is full. Free up some space, then try again.</source>
+            <translation>El Windows no s'ha pogut iniciar perquè el disc d'aquest PC és ple. Allibera espai i torna-ho a provar.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because virtualisation isn't available. Check it's switched on in the PC's firmware settings.</source>
+            <translation>El Windows no s'ha pogut iniciar perquè la virtualització no està disponible. Comprova que estigui activada a la configuració del microprogramari del PC.</translation>
+        </message>
+        <message>
+            <source>The part of Wild OS that runs Windows isn't answering. Restart the PC, then try again.</source>
+            <translation>La part de Wild OS que executa el Windows no respon. Reinicia el PC i torna-ho a provar.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because Wild OS is using its drive. Close anything open from it, then try again.</source>
+            <translation>El Windows no s'ha pogut iniciar perquè Wild OS n'està utilitzant la unitat. Tanca tot el que en tinguis obert i torna-ho a provar.</translation>
+        </message>
+        <message>
+            <source>Windows started but stopped responding. Try again, or restart the PC.</source>
+            <translation>El Windows s'ha iniciat, però ha deixat de respondre. Torna-ho a provar o reinicia el PC.</translation>
+        </message>
+        <message>
+            <source>Windows started but isn't letting Wild OS connect yet. Try again in a minute.</source>
+            <translation>El Windows s'ha iniciat, però encara no deixa que Wild OS s'hi connecti. Torna-ho a provar d'aquí a un minut.</translation>
+        </message>
+        <message>
+            <source>Windows took too long to start. Try again, or restart the PC.</source>
+            <translation>El Windows ha trigat massa a iniciar-se. Torna-ho a provar o reinicia el PC.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start. Try again, or restart the PC.</source>
+            <translation>El Windows no s'ha pogut iniciar. Torna-ho a provar o reinicia el PC.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't answering. Restart the PC, then try again.</source>
+            <translation>El mode Windows no respon. Reinicia el PC i torna-ho a provar.</translation>
+        </message>
+        <message>
+            <source>Windows mode couldn't sign in to Windows. Restart the PC, then try again.</source>
+            <translation>El mode Windows no ha pogut iniciar la sessió al Windows. Reinicia el PC i torna-ho a provar.</translation>
+        </message>
+        <message>
+            <source>Windows didn't accept Windows mode's sign-in. Try again, and Windows mode signs in afresh.</source>
+            <translation>El Windows no ha acceptat l'inici de sessió del mode Windows. Torna-ho a provar i el mode Windows tornarà a iniciar la sessió des de zero.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't connect to Windows. Try again, or restart the PC.</source>
+            <translation>Wild OS no s'ha pogut connectar al Windows. Torna-ho a provar o reinicia el PC.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't open the window for %1. Try again, or restart the PC.</source>
+            <translation>Wild OS no ha pogut obrir la finestra de %1. Torna-ho a provar o reinicia el PC.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start %1. Try again.</source>
+            <translation>El Windows no ha pogut iniciar %1. Torna-ho a provar.</translation>
+        </message>
+        <message>
+            <source>Windows signed in but wasn't ready to open %1 in time. Try again.</source>
+            <translation>El Windows ha iniciat la sessió, però no ha estat a punt a temps per obrir %1. Torna-ho a provar.</translation>
+        </message>
+        <message>
+            <source>The connection to Windows ended while %1 was opening. Try again.</source>
+            <translation>La connexió amb el Windows s'ha tallat mentre s'obria %1. Torna-ho a provar.</translation>
+        </message>
+        <message>
+            <source>%1 started, but Windows kept its window hidden.</source>
+            <translation>%1 s'ha iniciat, però el Windows n'ha mantingut la finestra amagada.</translation>
+        </message>
+        <message>
+            <source>%1 didn't show a window.</source>
+            <translation>%1 no ha mostrat cap finestra.</translation>
+        </message>
+        <message>
+            <source>%1 closed before it opened. It may have run into a problem.</source>
+            <translation>%1 s'ha tancat abans d'obrir-se. Pot ser que hi hagi hagut un problema.</translation>
+        </message>
+        <message>
+            <source>Opening %1 was cancelled.</source>
+            <translation>S'ha cancel·lat l'obertura de %1.</translation>
+        </message>
+        <message>
+            <source>%1 is already running in Windows, in the background, and didn't open a window this time.</source>
+            <translation>%1 ja s'està executant en segon pla al Windows i aquesta vegada no ha obert cap finestra.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open, and Windows mode never heard why.</source>
+            <translation>%1 no s'ha obert, i el mode Windows no n'ha sabut el motiu.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open. Try again, or restart the PC.</source>
+            <translation>%1 no s'ha obert. Torna-ho a provar o reinicia el PC.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Mode Windows</translation>
+        </message>
+        <message>
+            <source>%1 didn't open</source>
+            <translation>%1 no s'ha obert</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>Detalls</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Copy %1 into Documents and open the copy?</source>
+            <translation>Les aplicacions del Windows només poden obrir fitxers de les teves carpetes compartides. Vols copiar %1 a Documents i obrir la còpia?</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Move it to Documents, then try again.</source>
+            <translation>Les aplicacions del Windows només poden obrir fitxers de les teves carpetes compartides. Mou el fitxer a Documents i torna-ho a provar.</translation>
+        </message>
+        <message>
+            <source>The file couldn't be copied to Documents. Check there's space on this PC.</source>
+            <translation>No s'ha pogut copiar el fitxer a Documents. Comprova que hi hagi espai en aquest PC.</translation>
+        </message>
+        <message>
+            <source>Restart this PC to finish.</source>
+            <translation>Reinicia aquest PC per acabar.</translation>
+        </message>
+    </context>
+    <context>
         <name>SetupApp</name>
         <message>
             <source>Up to %1 GB</source>

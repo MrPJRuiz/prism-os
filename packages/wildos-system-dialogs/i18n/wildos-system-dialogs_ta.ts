@@ -770,6 +770,241 @@
         </message>
     </context>
     <context>
+        <name>PolicyMessage</name>
+        <message>
+            <source>Backup needs to read Windows mode's disk to back it up.</source>
+            <translation>Windows பயன்முறையைக் காப்புப் பிரதி எடுக்க, காப்புப் பிரதி அதன் வட்டைப் படிக்க வேண்டும்.</translation>
+        </message>
+        <message>
+            <source>Backup needs permission to make its folder on this drive.</source>
+            <translation>இந்த டிரைவில் தனது கோப்புறையை உருவாக்கக் காப்புப் பிரதிக்கு அனுமதி தேவை.</translation>
+        </message>
+        <message>
+            <source>Turn off the camera or microphone for every app?</source>
+            <translation>எல்லாப் பயன்பாடுகளுக்கும் கேமரா அல்லது மைக்ரோஃபோனை முடக்கவா?</translation>
+        </message>
+        <message>
+            <source>Stop the app using the camera?</source>
+            <translation>கேமராவைப் பயன்படுத்தும் பயன்பாட்டை நிறுத்தவா?</translation>
+        </message>
+        <message>
+            <source>Turn this back on for every app?</source>
+            <translation>எல்லாப் பயன்பாடுகளுக்கும் இதை மீண்டும் இயக்கவா?</translation>
+        </message>
+        <message>
+            <source>Allow the USB device Wild OS blocked? It will work until you unplug it.</source>
+            <translation>Wild OS தடுத்த USB சாதனத்தை அனுமதிக்கவா? நீங்கள் அதைத் துண்டிக்கும் வரை அது வேலை செய்யும்.</translation>
+        </message>
+        <message>
+            <source>Cooler wants to change this PC's cooler</source>
+            <translation>Cooler இந்தக் கணினியின் குளிர்விப்பானை மாற்ற விரும்புகிறது</translation>
+        </message>
+        <message>
+            <source>Wild OS needs an administrator password to change how this computer checks for updates.</source>
+            <translation>இந்தக் கணினி புதுப்பிப்புகளைச் சரிபார்க்கும் விதத்தை மாற்ற Wild OS க்கு நிர்வாகி கடவுச்சொல் தேவை.</translation>
+        </message>
+        <message>
+            <source>Connect this network drive as a folder?</source>
+            <translation>இந்த நெட்வொர்க் டிரைவை ஒரு கோப்புறையாக இணைக்கவா?</translation>
+        </message>
+        <message>
+            <source>Your phone will be able to approve administrator actions with your fingerprint.</source>
+            <translation>உங்கள் ஃபிங்கர்பிரிண்ட் மூலம் நிர்வாகி செயல்களை உங்கள் ஃபோனால் அங்கீகரிக்க முடியும்.</translation>
+        </message>
+        <message>
+            <source>Your phone will no longer approve administrator actions.</source>
+            <translation>உங்கள் ஃபோனால் இனி நிர்வாகி செயல்களை அங்கீகரிக்க முடியாது.</translation>
+        </message>
+        <message>
+            <source>Protect this PC wants to change how the disk opens</source>
+            <translation>இந்தக் கணினியைப் பாதுகா, வட்டு திறக்கும் விதத்தை மாற்ற விரும்புகிறது</translation>
+        </message>
+        <message>
+            <source>Lock this PC down</source>
+            <translation>இந்தக் கணினியை முழுமையாகப் பூட்டு</translation>
+        </message>
+        <message>
+            <source>Let Wild OS open this Windows drive at every start-up, so Steam can play the games on it?</source>
+            <translation>Steam இந்த Windows டிரைவில் உள்ள கேம்களை இயக்க, ஒவ்வொரு தொடக்கத்திலும் Wild OS அதைத் திறக்க அனுமதிக்கவா?</translation>
+        </message>
+        <message>
+            <source>Change the restore points or how Wild OS starts?</source>
+            <translation>மீட்டெடுப்புப் புள்ளிகளை அல்லது Wild OS தொடங்கும் விதத்தை மாற்றவா?</translation>
+        </message>
+        <message>
+            <source>Save a version of your files before putting one back?</source>
+            <translation>பழைய பதிப்பை மீட்டெடுக்கும் முன் உங்கள் கோப்புகளின் ஒரு பதிப்பைச் சேமிக்கவா?</translation>
+        </message>
+        <message>
+            <source>Change how Rewind keeps earlier versions of files on this PC?</source>
+            <translation>இந்தக் கணினியில் கோப்புகளின் முந்தைய பதிப்புகளைப் பின்னோக்கு வைத்திருக்கும் விதத்தை மாற்றவா?</translation>
+        </message>
+        <message>
+            <source>Report a problem needs an administrator password to add the system log to your report.</source>
+            <translation>உங்கள் புகாரில் கணினிப் பதிவைச் சேர்க்க, சிக்கலைப் புகாரளி என்பதற்கு நிர்வாகி கடவுச்சொல் தேவை.</translation>
+        </message>
+        <message>
+            <source>Change how Wild OS installs updates?</source>
+            <translation>Wild OS புதுப்பிப்புகளை நிறுவும் விதத்தை மாற்றவா?</translation>
+        </message>
+        <message>
+            <source>Change when Wild OS updates?</source>
+            <translation>Wild OS எப்போது புதுப்பிக்கப்படுகிறது என்பதை மாற்றவா?</translation>
+        </message>
+        <message>
+            <source>Change where Wild OS sets the clock from?</source>
+            <translation>Wild OS கடிகார நேரத்தை எங்கிருந்து பெறுகிறது என்பதை மாற்றவா?</translation>
+        </message>
+        <message>
+            <source>Change how strongly Wild OS protects this computer?</source>
+            <translation>Wild OS இந்தக் கணினியை எவ்வளவு வலுவாகப் பாதுகாக்கிறது என்பதை மாற்றவா?</translation>
+        </message>
+        <message>
+            <source>Change what other computers can reach on this PC?</source>
+            <translation>இந்தக் கணினியில் பிற கணினிகள் எவற்றை அணுகலாம் என்பதை மாற்றவா?</translation>
+        </message>
+        <message>
+            <source>Turn the firewall off? Other computers will be able to reach any app on this PC that waits for connections.</source>
+            <translation>ஃபயர்வாலை முடக்கவா? இணைப்புகளுக்காகக் காத்திருக்கும் இந்தக் கணினியின் எந்தப் பயன்பாட்டையும் பிற கணினிகளால் அணுக முடியும்.</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses hyper-threading?</source>
+            <translation>இந்தக் கணினி ஹைப்பர்-த்ரெடிங்கைப் பயன்படுத்துமா என்பதை மாற்றவா?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses Thunderbolt and USB4 devices?</source>
+            <translation>Thunderbolt மற்றும் USB4 சாதனங்களை இந்தக் கணினி பயன்படுத்துமா என்பதை மாற்றவா?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer runs 32-bit apps such as Steam?</source>
+            <translation>Steam போன்ற 32-பிட் பயன்பாடுகளை இந்தக் கணினி இயக்குமா என்பதை மாற்றவா?</translation>
+        </message>
+        <message>
+            <source>Install or remove gamescope for Steam games?</source>
+            <translation>Steam கேம்களுக்கான gamescope ஐ நிறுவவா அல்லது அகற்றவா?</translation>
+        </message>
+        <message>
+            <source>Install or remove the performance overlay for Steam games?</source>
+            <translation>Steam கேம்களுக்கான செயல்திறன் மேலடுக்கை நிறுவவா அல்லது அகற்றவா?</translation>
+        </message>
+        <message>
+            <source>Change which driver your NVIDIA graphics card uses?</source>
+            <translation>உங்கள் NVIDIA வரைகலை அட்டை எந்த இயக்கியைப் பயன்படுத்துகிறது என்பதை மாற்றவா?</translation>
+        </message>
+        <message>
+            <source>Sign the drivers built on this PC so the firmware can trust them?</source>
+            <translation>நிலைபொருள் நம்பும்படி, இந்தக் கணினியில் உருவாக்கப்பட்ட இயக்கிகளில் கையொப்பமிடவா?</translation>
+        </message>
+        <message>
+            <source>Turn on Steam and 32-bit apps or anti-cheat support for games?</source>
+            <translation>Steam மற்றும் 32-பிட் பயன்பாடுகளை அல்லது கேம்களுக்கான ஆன்டி-சீட் ஆதரவை இயக்கவா?</translation>
+        </message>
+        <message>
+            <source>Install Steam from Valve and turn on the 32-bit apps it needs?</source>
+            <translation>Valve இலிருந்து Steam ஐ நிறுவி, அதற்குத் தேவையான 32-பிட் பயன்பாடுகளை இயக்கவா?</translation>
+        </message>
+        <message>
+            <source>Download and install Broadcom's driver for your Wi-Fi?</source>
+            <translation>உங்கள் Wi-Fi க்கான Broadcom இன் இயக்கியைப் பதிவிறக்கி நிறுவவா?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for your Xbox Wireless Adapter?</source>
+            <translation>உங்கள் Xbox Wireless Adapter க்கான இயக்கியைப் பதிவிறக்கி நிறுவவா?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for this Mac's FaceTime HD camera?</source>
+            <translation>இந்த Mac இன் FaceTime HD கேமராவுக்கான இயக்கியைப் பதிவிறக்கி நிறுவவா?</translation>
+        </message>
+        <message>
+            <source>Download and install the typing method for this keyboard?</source>
+            <translation>இந்த விசைப்பலகைக்கான தட்டச்சு முறையைப் பதிவிறக்கி நிறுவவா?</translation>
+        </message>
+        <message>
+            <source>Download and install this printer's driver?</source>
+            <translation>இந்த அச்சுப்பொறியின் இயக்கியைப் பதிவிறக்கி நிறுவவா?</translation>
+        </message>
+        <message>
+            <source>Change where a fingerprint can be used instead of the password?</source>
+            <translation>கடவுச்சொல்லுக்குப் பதிலாக ஃபிங்கர்பிரிண்ட்டை எங்கெல்லாம் பயன்படுத்தலாம் என்பதை மாற்றவா?</translation>
+        </message>
+        <message>
+            <source>Let Wild OS write a new pairing key into the fingerprint reader?</source>
+            <translation>ஃபிங்கர்பிரிண்ட் ரீடரில் புதிய இணைத்தல் விசையை எழுத Wild OS ஐ அனுமதிக்கவா?</translation>
+        </message>
+        <message>
+            <source>Add or remove a security key for signing in?</source>
+            <translation>உள்நுழைவதற்கான பாதுகாப்பு விசையைச் சேர்க்கவா அல்லது அகற்றவா?</translation>
+        </message>
+        <message>
+            <source>Change Wild OS's advanced protection?</source>
+            <translation>Wild OS இன் மேம்பட்ட பாதுகாப்பை மாற்றவா?</translation>
+        </message>
+        <message>
+            <source>Change whether Wild OS blocks the internet when a VPN drops?</source>
+            <translation>VPN துண்டிக்கப்படும்போது Wild OS இணையத்தைத் தடுக்குமா என்பதை மாற்றவா?</translation>
+        </message>
+        <message>
+            <source>Change whether Wi-Fi uses a new private address every time it connects?</source>
+            <translation>Wi-Fi ஒவ்வொரு முறை இணைக்கும்போதும் புதிய தனிப்பட்ட முகவரியைப் பயன்படுத்துமா என்பதை மாற்றவா?</translation>
+        </message>
+        <message>
+            <source>Measure what Wild OS can clear to free up space?</source>
+            <translation>இடத்தைக் காலியாக்க Wild OS எவற்றை அழிக்கலாம் என்பதை அளவிடவா?</translation>
+        </message>
+        <message>
+            <source>Free up space by removing what Wild OS no longer needs?</source>
+            <translation>Wild OS க்கு இனி தேவைப்படாதவற்றை அகற்றி இடத்தைக் காலியாக்கவா?</translation>
+        </message>
+        <message>
+            <source>Let Wild OS free up space by itself when the disk is nearly full?</source>
+            <translation>வட்டு கிட்டத்தட்ட நிரம்பும்போது Wild OS தானாகவே இடத்தைக் காலியாக்க அனுமதிக்கவா?</translation>
+        </message>
+        <message>
+            <source>Free up space now that the disk is nearly full?</source>
+            <translation>வட்டு கிட்டத்தட்ட நிரம்பிவிட்டதால் இப்போது இடத்தைக் காலியாக்கவா?</translation>
+        </message>
+        <message>
+            <source>Change the languages Brave checks spelling in?</source>
+            <translation>Brave எழுத்துப்பிழை சரிபார்க்கும் மொழிகளை மாற்றவா?</translation>
+        </message>
+        <message>
+            <source>Change who can use this computer?</source>
+            <translation>இந்தக் கணினியை யார் பயன்படுத்தலாம் என்பதை மாற்றவா?</translation>
+        </message>
+        <message>
+            <source>Set up a new language on this computer?</source>
+            <translation>இந்தக் கணினியில் ஒரு புதிய மொழியை அமைக்கவா?</translation>
+        </message>
+        <message>
+            <source>Setup wants to create the first account on this computer.</source>
+            <translation>அமைவு இந்தக் கணினியில் முதல் கணக்கை உருவாக்க விரும்புகிறது.</translation>
+        </message>
+        <message>
+            <source>Setup wants to finish and sign in to the new account.</source>
+            <translation>அமைவு வேலையை முடித்து, புதிய கணக்கில் உள்நுழைய விரும்புகிறது.</translation>
+        </message>
+        <message>
+            <source>Look for other systems on this PC?</source>
+            <translation>இந்தக் கணினியில் பிற இயங்குதளங்களைத் தேடவா?</translation>
+        </message>
+        <message>
+            <source>Change what this PC starts?</source>
+            <translation>இந்தக் கணினி எவற்றைத் தொடங்குகிறது என்பதை மாற்றவா?</translation>
+        </message>
+        <message>
+            <source>Opening Windows apps from here needs the administrator password.</source>
+            <translation>இங்கிருந்து Windows பயன்பாடுகளைத் திறக்க நிர்வாகி கடவுச்சொல் தேவை.</translation>
+        </message>
+        <message>
+            <source>Let Windows use this USB device? It goes to Windows whenever Windows mode is running.</source>
+            <translation>இந்த USB சாதனத்தைப் பயன்படுத்த Windows ஐ அனுமதிக்கவா? Windows பயன்முறை இயங்கும்போதெல்லாம் அது Windows க்குச் செல்லும்.</translation>
+        </message>
+        <message>
+            <source>Remove Windows mode? Windows and the programs in it are deleted.</source>
+            <translation>Windows பயன்முறையை அகற்றவா? Windows மற்றும் அதிலுள்ள நிரல்கள் நீக்கப்படும்.</translation>
+        </message>
+    </context>
+    <context>
         <name>Prompts</name>
         <message>
             <source>Tonight at %1</source>

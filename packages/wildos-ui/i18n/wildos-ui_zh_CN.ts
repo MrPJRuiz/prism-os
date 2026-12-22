@@ -2,6 +2,49 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="zh_CN">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>正在安全启动</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>输入磁盘密码</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>密码不正确。请重试。</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>输入 PIN 以启动</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>PIN 不正确。请重试。</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>输入安全密钥的 PIN</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>请触摸你的安全密钥</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>输入紧急锁定密码</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>输入之前，你的文件将保持加密</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>大写锁定已打开</translation>
+        </message>
+    </context>
+    <context>
         <name>ColourPickerDialog</name>
         <message>
             <source>Use this colour</source>

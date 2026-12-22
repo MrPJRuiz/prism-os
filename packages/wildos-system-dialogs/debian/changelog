@@ -1,3 +1,9 @@
+wildos-system-dialogs (0.1.54) trixie; urgency=medium
+
+  * Password prompts say what they are for in your language.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 11:00:56 +0000
+
 wildos-system-dialogs (0.1.53) trixie; urgency=medium
 
   * The first time you join a network, Wild OS asks whether it is your

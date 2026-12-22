@@ -2,6 +2,49 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="lv">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>Droša startēšana</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Ievadiet diska paroli</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>Šī parole nederēja. Mēģiniet vēlreiz.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Lai startētu, ievadiet savu PIN</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>Šis PIN nederēja. Mēģiniet vēlreiz.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Ievadiet drošības atslēgas PIN</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Pieskarieties savai drošības atslēgai</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Ievadiet ārkārtas bloķēšanas paroli</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>Jūsu faili ir šifrēti, līdz tā tiek ievadīta</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock ir ieslēgts</translation>
+        </message>
+    </context>
+    <context>
         <name>ColourPickerDialog</name>
         <message>
             <source>Use this colour</source>

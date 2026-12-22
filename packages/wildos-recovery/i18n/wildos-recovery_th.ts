@@ -509,4 +509,31 @@
             <translation>ย้อนกลับ</translation>
         </message>
     </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Keep this version</source>
+            <translation>เก็บเวอร์ชันนี้ไว้</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>เริ่มระบบใหม่</translation>
+        </message>
+        <message>
+            <source>You're trying a restore point</source>
+            <translation>คุณกำลังลองใช้จุดคืนค่า</translation>
+        </message>
+        <message>
+            <source>This is your PC as it was at an earlier restore point. Nothing has changed yet. Keep this version, or restart to return to your PC as it was.</source>
+            <translation>นี่คือพีซีของคุณตามที่เป็นอยู่ ณ จุดคืนค่าก่อนหน้า ยังไม่มีอะไรเปลี่ยนแปลง เก็บเวอร์ชันนี้ไว้ หรือเริ่มระบบใหม่เพื่อกลับไปยังพีซีของคุณแบบเดิม</translation>
+        </message>
+        <message>
+            <source>Wild OS could not go back</source>
+            <translation>Wild OS ย้อนกลับไม่ได้</translation>
+        </message>
+        <message>
+            <source>Nothing was changed. You can try again, or restart and hold Shift for start-up recovery, which can also go back.</source>
+            <translation>ไม่มีอะไรเปลี่ยนแปลง คุณลองอีกครั้งได้ หรือเริ่มระบบใหม่แล้วกด Shift ค้างไว้เพื่อเข้าสู่การกู้คืนตอนเริ่มต้นระบบ ซึ่งย้อนกลับได้เช่นกัน</translation>
+        </message>
+    </context>
 </TS>

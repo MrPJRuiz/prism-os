@@ -597,15 +597,15 @@
         </message>
         <message>
             <source>Installed pointers</source>
-            <translation type="unfinished" />
+            <translation>நிறுவப்பட்ட சுட்டிகள்</translation>
         </message>
         <message>
             <source>Other pointer sets on this PC</source>
-            <translation type="unfinished" />
+            <translation>இந்தக் கணினியில் உள்ள பிற சுட்டித் தொகுப்புகள்</translation>
         </message>
         <message>
             <source>Choose a pointer set</source>
-            <translation type="unfinished" />
+            <translation>சுட்டித் தொகுப்பைத் தேர்வுசெய்யவும்</translation>
         </message>
     </context>
     <context>
@@ -18500,6 +18500,241 @@
         <message>
             <source>Choose a folder of pictures</source>
             <translation>படங்களின் கோப்புறையைத் தேர்ந்தெடு</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>இயக்கிகள் நிறுவப்பட்டன</translation>
+        </message>
+        <message>
+            <source>Wild OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>இந்தக் கணினியில் உள்ள வன்பொருளுக்கான இயக்கிகளை Wild OS நிறுவியது. அவற்றைப் பயன்படுத்தத் தொடங்க மறுதொடக்கம் செய்யவும்.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>ஒலியைப் பெற மறுதொடக்கம் செய்யவும்</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Wild OS switched it to another one, which works after a restart.</source>
+            <translation>இந்தக் கணினியின் ஒலிச் சிப் அதன் வழக்கமான இயக்கியுடன் தொடங்கவில்லை. Wild OS அதை வேறொரு இயக்கிக்கு மாற்றியுள்ளது, மறுதொடக்கத்திற்குப் பிறகு அது வேலை செய்யும்.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>வரைகலையைச் சரிசெய்ய மறுதொடக்கம் செய்யவும்</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Wild OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>உங்கள் வரைகலை அட்டை சரியாகத் தொடங்கவில்லை, எனவே திரையைச் செயலி வரைகிறது, வீடியோக்களும் இணையதளங்களும் மெதுவாக இருக்கும். இந்தக் கணினியுடன் ஒத்துப்போகாத ஓர் அமைப்பை Wild OS மாற்றியுள்ளது. அட்டையைப் பயன்படுத்த மறுதொடக்கம் செய்யவும்.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>உங்கள் வரைகலை அட்டை வேலை செய்யவில்லை</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Wild OS ஆல் இந்தக் கணினியின் வரைகலை அட்டையைத் தொடங்க முடியவில்லை, எனவே திரையைச் செயலி வரைகிறது. வீடியோக்கள், கேம்கள் மற்றும் சில இணையதளங்கள் வழக்கத்தைவிட மெதுவாக இருக்கும்.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>NVIDIA இன் இயக்கியைப் பெறு</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>உங்கள் NVIDIA வரைகலை அடிப்படை இயக்கியைப் பயன்படுத்துகிறது. NVIDIA இன் இயக்கி வேகமானது, மேலும் அதிகமான பயன்பாடுகள் மற்றும் கேம்களுடன் வேலை செய்யும்.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>NVIDIA இன் சொந்த இயக்கிக்கு மாறு</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>இந்தக் கணினியில் Debian இன் NVIDIA இயக்கி தொடர்ந்து வேலை செய்யும், ஆனால் NVIDIA இன் சொந்தப் பதிப்பு புதியது, கேம்களில், குறிப்பாக VSync உடன், குறைவான பிழைகள் கொண்டது. உங்களுக்கு வசதியானபோது அமைப்புகளில் மாறிக்கொள்ளவும்.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>Wi-Fi க்கு ஓர் இயக்கி தேவை</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>இந்தக் கணினியின் Broadcom Wi-Fi க்கு Broadcom இன் இயக்கி தேவை. கேபிள் அல்லது ஃபோன் டெதரிங் மூலம் இணைத்து, பிறகு அமைப்புகளில் அதை அமைக்கவும்.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Xbox Wireless Adapter க்கு ஓர் இயக்கி தேவை</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>Xbox Wireless Adapter இன் இயக்கி நிறுவப்படும் வரை கன்ட்ரோலர்களை அதனுடன் இணைக்க முடியாது. அமைப்புகளில் அதை அமைக்கவும்.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>உங்கள் கேமராவுக்கு ஓர் இயக்கி தேவை</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>இந்த Mac இன் FaceTime HD கேமராவுக்கு ஓர் இயக்கியும் அதற்கான Apple இன் மென்பொருளும் தேவை. அமைப்புகளில் அதை அமைக்கவும்.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>அமைவு</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>மறுசுழற்சி தொட்டி</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>பழைய மீட்டெடுப்புப் புள்ளிகள்</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>புதுப்பிப்புக் கோப்புகள்</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>பயன்பாட்டுத் தற்காலிகச் சேமிப்புகள்</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>நீக்கிய பயன்பாடுகளின் எச்சங்கள்</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>Windows பயன்முறைக்குள் பயன்படுத்தப்படாத இடம்</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>பதிவிறக்கங்களில் உள்ள பெரிய கோப்புகள்</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>இடம் தானாக விடுவிக்கப்பட்டது</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Wild OS cleared %1: %2.</source>
+            <translation>வட்டு கிட்டத்தட்ட நிரம்பியிருந்ததால், Wild OS %1 ஐக் காலியாக்கியது: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>அமைப்புகளைத் திற</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>NVIDIA இன் இயக்கி அகற்றப்பட்டது</translation>
+        </message>
+        <message>
+            <source>Wild OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/wildos/graphics-driver.</source>
+            <translation>திரை தொடர்ந்து வேலை செய்ய, Wild OS திறந்த இயக்கியை மீண்டும் வைத்து, மறுதொடக்கம் செய்தது. அமைப்புகள் &gt; வரைகலை இயக்கி என்பதில் NVIDIA இன் இயக்கியை மீண்டும் முயலலாம் அல்லது வேறொரு பதிப்பைத் தேர்வுசெய்யலாம். கணினி என்ன செய்துகொண்டிருந்தது என்பது இங்கே சேமிக்கப்பட்டுள்ளது: /var/log/wildos/graphics-driver.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>NVIDIA இன் இயக்கி தொடங்கவில்லை</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>திரை தொடர்ந்து வேலை செய்ய, Wild OS திறந்த இயக்கியுடன் தொடங்கியது. அமைப்புகள் &gt; வரைகலை இயக்கி என்பதில் NVIDIA இன் இயக்கியை மீண்டும் நிறுவலாம். என்ன நடந்தது என்பது இதில் உள்ளது: /var/log/wildos/graphics-driver.log.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>32-பிட் பயன்பாடுகளுக்கு மேலும் ஒருமுறை மறுதொடக்கம் செய்யவும்</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Wild OS has updated it now. Restart once more and they will work.</source>
+            <translation>Steam மற்றும் 32-பிட் பயன்பாடுகள் இயக்கப்பட்டன, ஆனால் தொடக்க மெனு புதுப்பிக்கப்படவே இல்லை, எனவே அவை முடங்கியே இருந்தன. Wild OS இப்போது அதைப் புதுப்பித்துவிட்டது. மேலும் ஒருமுறை மறுதொடக்கம் செய்தால் அவை வேலை செய்யும்.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>32-பிட் பயன்பாடுகளை இயக்க முடியவில்லை</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Wild OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/wildos/32bit.log.</source>
+            <translation>Steam மற்றும் 32-பிட் பயன்பாடுகள் இயக்கப்பட்டுள்ளன, ஆனால் Wild OS ஆல் தொடக்க மெனுவைப் புதுப்பிக்க முடியவில்லை, எனவே அவை இன்னும் முடங்கியே உள்ளன, மறுதொடக்கம் செய்தாலும் அது மாறாது. என்ன தவறு நடந்தது என்பது இதில் உள்ளது: /var/log/wildos/32bit.log.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>நினைவகத்தைச் சேமி இயக்கப்பட்டுள்ளது</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Wild OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>இந்தக் கணினியில் 4 GB அல்லது அதற்கும் குறைவான நினைவகம் உள்ளது, எனவே சிறிது நேரம் பயன்படுத்தப்படாத நினைவகத்தை Wild OS சுருக்குகிறது. இதை அமைப்புகள் &gt; ஆற்றல் என்பதில் முடக்கலாம்.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>நினைவகத்தைச் சேமி முடக்கப்பட்டுள்ளது</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>பயன்பாடுகள் முடிந்தவரை வேகமாகத் திறக்க இந்தக் கணினியில் போதுமான நினைவகம் உள்ளது. அமைப்புகள் &gt; ஆற்றல் என்பதில் நினைவகத்தைச் சேமி என்பதை எப்போது வேண்டுமானாலும் இயக்கலாம்.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>இயக்கு</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>இப்படியே வைத்திரு</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>குறைவான நினைவகத்தைப் பயன்படுத்தவா?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Wild OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>நினைவகத்தைச் சேமி, சிறிது நேரம் பயன்படுத்தப்படாத நினைவகத்தைச் சுருக்குகிறது, அதனால் Wild OS குறைவாகப் பயன்படுத்தும். கணினி செயலற்று இருந்த பிறகு பயன்பாடுகள் சற்று மெதுவாகத் திறக்கலாம். இதை எப்போது வேண்டுமானாலும் அமைப்புகள் &gt; ஆற்றல் என்பதில் மாற்றலாம்.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>NVIDIA இன் இயக்கி</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>Wi-Fi இயக்கி</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Xbox Wireless Adapter இன் இயக்கி</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>கேமராவின் இயக்கி</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>மறுதொடக்கம் செய்து, நீலத் திரை தோன்றிய உடனே கீழ் அம்புக்குறி விசையை அழுத்தவும் (அது 10 வினாடிகள் மட்டுமே காத்திருக்கும்). Continue boot ஐ அல்ல, Enroll MOK ஐத் தேர்ந்தெடுத்து, பிறகு Continue, பிறகு Yes என்பதைத் தேர்ந்தெடுக்கவும். %1 குறியீட்டைச் சிறிய எழுத்துகளில் தட்டச்சு செய்து Enter ஐ அழுத்தவும் (தட்டச்சு செய்யும்போது எதுவும் தெரியாது), பிறகு Reboot ஐத் தேர்ந்தெடுக்கவும். அமைப்புகளில் இதன் படம் உள்ளது.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>Secure Boot இயக்கத்தில் இருக்கும்போது %1 தொடங்க முடியாது</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>இயக்கியின் விசையை நம்புமாறு கேட்ட கோரிக்கையை இந்தக் கணினியின் நிலைபொருள் ஏற்கவில்லை, எனவே அதை அங்கீகரிக்க நீலத் திரை தோன்றாது. நீங்கள் என்ன செய்யலாம் என்பது அமைப்புகளில் உள்ளது.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>நீலத் திரை தோன்றவில்லை</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 முடக்கத்தில் உள்ளது, ஏனெனில் அதன் விசை இன்னும் அங்கீகரிக்கப்படவில்லை, இந்தக் கணினி உங்களிடம் கேட்காமலேயே தொடங்கியது.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>இயக்கியின் விசை அங்கீகரிக்கப்படவில்லை</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 முடக்கத்தில் உள்ளது, ஏனெனில் நீலத் திரையின் நேரம் முடிந்தது, அது மூடப்பட்டது அல்லது சரியான குறியீட்டைப் பெறவில்லை. அடுத்த மறுதொடக்கத்தில் நீலத் திரை மீண்டும் தோன்றும்.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1: இன்னும் ஒரு படி தேவை</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>Secure Boot இயக்கத்தில் உள்ளது, எனவே இயக்கியில் கையொப்பமிட்ட விசையை இந்தக் கணினி நம்ப வேண்டும்.</translation>
         </message>
     </context>
     <context>

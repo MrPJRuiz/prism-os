@@ -597,15 +597,15 @@
         </message>
         <message>
             <source>Installed pointers</source>
-            <translation type="unfinished" />
+            <translation>Penuding yang dipasang</translation>
         </message>
         <message>
             <source>Other pointer sets on this PC</source>
-            <translation type="unfinished" />
+            <translation>Set penuding lain pada PC ini</translation>
         </message>
         <message>
             <source>Choose a pointer set</source>
-            <translation type="unfinished" />
+            <translation>Pilih set penuding</translation>
         </message>
     </context>
     <context>
@@ -18485,6 +18485,241 @@
         <message>
             <source>Choose a folder of pictures</source>
             <translation>Pilih folder gambar</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>Pemacu dipasang</translation>
+        </message>
+        <message>
+            <source>Wild OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>Wild OS memasang pemacu untuk perkakasan dalam PC ini. Mulakan semula untuk mula menggunakannya.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>Mulakan semula untuk mendapatkan bunyi</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Wild OS switched it to another one, which works after a restart.</source>
+            <translation>Cip bunyi PC ini tidak bermula dengan pemacu biasanya. Wild OS menukarnya kepada pemacu lain, yang berfungsi selepas dimulakan semula.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>Mulakan semula untuk membetulkan grafik anda</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Wild OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>Kad grafik anda tidak bermula dengan betul, jadi skrin dilukis oleh pemproses dan video serta laman web akan menjadi perlahan. Wild OS mengubah tetapan yang tidak sesuai dengan PC ini. Mulakan semula untuk menggunakan kad itu.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>Kad grafik anda tidak berfungsi</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Wild OS tidak dapat memulakan kad grafik PC ini, jadi skrin dilukis oleh pemproses. Video, permainan dan sesetengah laman web akan lebih perlahan daripada sepatutnya.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>Dapatkan pemacu NVIDIA</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>Grafik NVIDIA anda menggunakan pemacu asas. Pemacu NVIDIA lebih pantas dan berfungsi dengan lebih banyak apl dan permainan.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>Tukar kepada pemacu NVIDIA sendiri</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>Pemacu NVIDIA daripada Debian pada PC ini terus berfungsi, tetapi binaan NVIDIA sendiri lebih baharu dan kurang pepijat dalam permainan, terutamanya dengan VSync. Tukar dalam Tetapan apabila sesuai untuk anda.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>Wi-Fi memerlukan pemacu</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>Wi-Fi Broadcom PC ini memerlukan pemacu Broadcom. Sambung dengan kabel atau penambatan telefon, kemudian sediakannya dalam Tetapan.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Xbox Wireless Adapter memerlukan pemacu</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>Alat kawalan tidak dapat bersambung ke Xbox Wireless Adapter anda sehingga pemacunya dipasang. Sediakannya dalam Tetapan.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>Kamera anda memerlukan pemacu</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>Kamera FaceTime HD Mac ini memerlukan pemacu dan perisian Apple untuknya. Sediakannya dalam Tetapan.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Sediakan</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>Tong Kitar Semula</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>titik pemulihan lama</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>fail kemas kini</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>cache apl</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>sisa daripada apl yang dialih keluar</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>ruang tidak digunakan dalam Mod Windows</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>fail besar dalam Muat Turun</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>Ruang dibebaskan secara automatik</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Wild OS cleared %1: %2.</source>
+            <translation>Cakera hampir penuh, jadi Wild OS mengosongkan %1: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>Buka Tetapan</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>Pemacu NVIDIA telah dibuang</translation>
+        </message>
+        <message>
+            <source>Wild OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/wildos/graphics-driver.</source>
+            <translation>Wild OS memasang kembali pemacu terbuka supaya skrin terus berfungsi, kemudian memulakan semula. Anda boleh mencuba pemacu NVIDIA sekali lagi atau memilih versi lain dalam Tetapan &gt; Pemacu grafik. Perkara yang PC sedang lakukan disimpan dalam /var/log/wildos/graphics-driver.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>Pemacu NVIDIA tidak bermula</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>Wild OS bermula dengan pemacu terbuka supaya skrin terus berfungsi. Anda boleh memasang pemacu NVIDIA sekali lagi dalam Tetapan &gt; Pemacu grafik. Perkara yang berlaku ada dalam /var/log/wildos/graphics-driver.log.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>Mulakan semula sekali lagi untuk apl 32-bit</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Wild OS has updated it now. Restart once more and they will work.</source>
+            <translation>Steam dan apl 32-bit telah dihidupkan, tetapi menu permulaan tidak pernah dikemas kini, jadi semuanya kekal mati. Wild OS telah mengemas kininya sekarang. Mulakan semula sekali lagi dan semuanya akan berfungsi.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>Apl 32-bit tidak dapat dihidupkan</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Wild OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/wildos/32bit.log.</source>
+            <translation>Steam dan apl 32-bit telah dihidupkan, tetapi Wild OS tidak dapat mengemas kini menu permulaan, jadi semuanya masih mati dan memulakan semula tidak akan mengubahnya. Butiran masalah ada dalam /var/log/wildos/32bit.log.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>Jimatkan memori dihidupkan</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Wild OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>PC ini mempunyai memori 4 GB atau kurang, jadi Wild OS memampatkan memori yang sudah lama tidak digunakan. Anda boleh mematikannya dalam Tetapan &gt; Kuasa.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>Jimatkan memori dimatikan</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>PC ini mempunyai memori yang cukup untuk membuka apl sepantas mungkin. Anda boleh menghidupkan Jimatkan memori dalam Tetapan &gt; Kuasa pada bila-bila masa.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Hidupkan</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>Kekalkan seperti sedia ada</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>Gunakan kurang memori?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Wild OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>Jimatkan memori memampatkan memori yang sudah lama tidak digunakan, supaya Wild OS menggunakan kurang memori. Apl mungkin dibuka sedikit lebih perlahan selepas PC melahu. Anda boleh mengubahnya pada bila-bila masa dalam Tetapan &gt; Kuasa.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>Pemacu NVIDIA</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>Pemacu Wi-Fi</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Pemacu Xbox Wireless Adapter</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>Pemacu kamera</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>Mulakan semula, dan sebaik sahaja skrin biru muncul, tekan kekunci anak panah ke bawah (skrin itu hanya menunggu 10 saat). Pilih Enroll MOK, bukan Continue boot, kemudian Continue, kemudian Yes. Taip kod %1 dalam huruf kecil dan tekan Enter (tiada apa-apa dipaparkan semasa anda menaip), kemudian pilih Reboot. Gambarnya ada dalam Tetapan.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>%1 tidak dapat bermula semasa Secure Boot dihidupkan</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>Perisian tegar PC ini tidak menerima permintaan untuk mempercayai kunci pemacu, jadi tiada skrin biru akan muncul untuk meluluskannya. Tetapan menunjukkan perkara yang boleh anda lakukan.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>Skrin biru tidak muncul</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 dimatikan kerana kuncinya masih belum diluluskan, dan PC ini bermula tanpa bertanya kepada anda.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>Kunci pemacu tidak diluluskan</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 dimatikan kerana skrin biru tamat masa, ditutup atau tidak menerima kod yang betul. Skrin itu akan muncul lagi semasa mula semula yang seterusnya.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1 memerlukan satu langkah lagi</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>Secure Boot dihidupkan, jadi PC ini perlu mempercayai kunci yang menandatangani pemacu.</translation>
         </message>
     </context>
     <context>

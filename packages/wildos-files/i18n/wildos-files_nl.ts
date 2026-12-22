@@ -595,7 +595,7 @@
         </message>
         <message>
             <source>Audio CD</source>
-            <translation type="unfinished" />
+            <translation>Audio-cd</translation>
         </message>
     </context>
     <context>
@@ -2274,7 +2274,7 @@
         </message>
         <message>
             <source>Open it to play or copy the songs</source>
-            <translation type="unfinished" />
+            <translation>Open de cd om de nummers af te spelen of te kopiëren</translation>
         </message>
     </context>
     <context>
@@ -3400,6 +3400,41 @@
         <message>
             <source>This folder was empty then.</source>
             <translation>Deze map was toen leeg.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Veilige box</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>De veilige box kan niet worden geopend</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>De veilige box heeft het Wayland-scherm van het bureaublad nodig, maar dat is er niet.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>Het systeemaanroepfilter van de veilige box kan niet worden ingesteld.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>De veilige box kan niet worden ingesteld.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't make the sealed space for it.</source>
+            <translation>Wild OS kan er geen afgesloten ruimte voor maken.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1 werd meteen gesloten</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>Misschien is er iets nodig dat de veilige box buiten houdt, zoals internet.</translation>
         </message>
     </context>
     <context>

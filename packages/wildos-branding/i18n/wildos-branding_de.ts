@@ -2452,6 +2452,10 @@
             <source>This week's camera and microphone use in History</source>
             <translation>Kamera- und Mikrofonnutzung dieser Woche im Verlauf</translation>
         </message>
+        <message>
+            <source>In use now</source>
+            <translation>Wird gerade verwendet</translation>
+        </message>
     </context>
     <context>
         <name>PasswordPill</name>
@@ -2544,6 +2548,77 @@
         <message>
             <source>Now</source>
             <translation>Jetzt</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Turn back on</source>
+            <translation>Wieder einschalten</translation>
+        </message>
+        <message>
+            <source>The network is off</source>
+            <translation>Das Netzwerk ist ausgeschaltet</translation>
+        </message>
+        <message>
+            <source>The panic key cut it. Turn it back on when you are ready.</source>
+            <translation>Die Paniktaste hat es getrennt. Schalten Sie es wieder ein, wenn Sie so weit sind.</translation>
+        </message>
+        <message>
+            <source>A USB device</source>
+            <translation>Ein USB-Gerät</translation>
+        </message>
+        <message>
+            <source>%1 says it's a keyboard. Allow it only if you plugged in a keyboard.</source>
+            <translation>%1 gibt sich als Tastatur aus. Lassen Sie das Gerät nur zu, wenn Sie eine Tastatur angeschlossen haben.</translation>
+        </message>
+        <message>
+            <source>%1 says it's a network adapter. Allow it only if you recognise it.</source>
+            <translation>%1 gibt sich als Netzwerkadapter aus. Lassen Sie das Gerät nur zu, wenn Sie es kennen.</translation>
+        </message>
+        <message>
+            <source>%1 was plugged in. Allow it only if you recognise it.</source>
+            <translation>%1 wurde angeschlossen. Lassen Sie das Gerät nur zu, wenn Sie es kennen.</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Überprüfen</translation>
+        </message>
+        <message>
+            <source>Allow once</source>
+            <translation>Einmal zulassen</translation>
+        </message>
+        <message>
+            <source>Keep blocked</source>
+            <translation>Gesperrt lassen</translation>
+        </message>
+        <message>
+            <source>Wild OS blocked a USB device</source>
+            <translation>Wild OS hat ein USB-Gerät blockiert</translation>
+        </message>
+        <message>
+            <source>You can also allow it from the shield on the taskbar.</source>
+            <translation>Sie können es auch über den Schild in der Taskleiste zulassen.</translation>
+        </message>
+        <message>
+            <source>A security update has been ready for over a day. Installing it keeps your computer protected.</source>
+            <translation>Ein Sicherheitsupdate steht seit über einem Tag bereit. Installieren Sie es, damit Ihr Computer geschützt bleibt.</translation>
+        </message>
+        <message>
+            <source>%1 security updates have been ready for over a day. Installing them keeps your computer protected.</source>
+            <translation>%1 Sicherheitsupdates stehen seit über einem Tag bereit. Installieren Sie sie, damit Ihr Computer geschützt bleibt.</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>Später</translation>
+        </message>
+        <message>
+            <source>Install now</source>
+            <translation>Jetzt installieren</translation>
+        </message>
+        <message>
+            <source>Security updates are waiting</source>
+            <translation>Sicherheitsupdates warten</translation>
         </message>
     </context>
     <context>

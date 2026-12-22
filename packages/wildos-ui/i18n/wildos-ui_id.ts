@@ -2,6 +2,49 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="id">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>Memulai dengan aman</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Masukkan kata sandi disk Anda</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>Kata sandi itu tidak berhasil. Coba lagi.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Masukkan PIN Anda untuk memulai</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>PIN itu tidak berhasil. Coba lagi.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Masukkan PIN kunci keamanan Anda</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Sentuh kunci keamanan Anda</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Masukkan kata sandi penguncian total</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>File Anda terenkripsi sampai ini dimasukkan</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock aktif</translation>
+        </message>
+    </context>
+    <context>
         <name>ColourPickerDialog</name>
         <message>
             <source>Use this colour</source>

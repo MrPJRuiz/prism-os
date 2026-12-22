@@ -595,7 +595,7 @@
         </message>
         <message>
             <source>Audio CD</source>
-            <translation type="unfinished" />
+            <translation>오디오 CD</translation>
         </message>
     </context>
     <context>
@@ -2271,7 +2271,7 @@
         </message>
         <message>
             <source>Open it to play or copy the songs</source>
-            <translation type="unfinished" />
+            <translation>열어서 노래를 재생하거나 복사하세요</translation>
         </message>
     </context>
     <context>
@@ -3388,6 +3388,41 @@
         <message>
             <source>This folder was empty then.</source>
             <translation>그때는 이 폴더가 비어 있었습니다.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>안전 상자</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>안전 상자를 열 수 없습니다</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>안전 상자에는 데스크톱의 Wayland 디스플레이가 필요하지만 찾을 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>안전 상자의 시스템 호출 필터를 설정할 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>안전 상자를 설정할 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't make the sealed space for it.</source>
+            <translation>Wild OS에서 격리된 공간을 만들 수 없습니다.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1이(가) 바로 닫혔습니다</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>인터넷처럼 안전 상자에서 차단하는 항목이 필요할 수 있습니다.</translation>
         </message>
     </context>
     <context>

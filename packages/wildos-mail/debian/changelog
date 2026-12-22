@@ -1,3 +1,10 @@
+wildos-mail (0.2.55) trixie; urgency=medium
+
+  * Dates in Mail and Calendar read properly in every language, without a
+    stray "de", comma or year mark.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 11:00:56 +0000
+
 wildos-mail (0.2.54) trixie; urgency=medium
 
   * Right-clicking selected text in a message keeps it selected, so Cut and

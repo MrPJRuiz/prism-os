@@ -678,6 +678,569 @@
         </message>
     </context>
     <context>
+        <name>Curated</name>
+        <message>
+            <source>Painting and photo editing</source>
+            <translation>पेंटिंग आणि फोटो संपादन</translation>
+        </message>
+        <message>
+            <source>Photoshop</source>
+            <translation>Photoshop</translation>
+        </message>
+        <message>
+            <source>Free, opens PSD files</source>
+            <translation>मोफत, PSD फायली उघडते</translation>
+        </message>
+        <message>
+            <source>Opens PSD files</source>
+            <translation>PSD फायली उघडते</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop</source>
+            <translation>Photoshop साठी चांगला पर्याय</translation>
+        </message>
+        <message>
+            <source>Opens your PSD files and keeps their layers.</source>
+            <translation>तुमच्या PSD फायली उघडते आणि त्यांचे लेयर्स टिकवते.</translation>
+        </message>
+        <message>
+            <source>Plays almost any video or audio</source>
+            <translation>जवळजवळ कोणताही व्हिडिओ किंवा ऑडिओ प्ले करते</translation>
+        </message>
+        <message>
+            <source>Windows Media Player</source>
+            <translation>Windows Media Player</translation>
+        </message>
+        <message>
+            <source>Free, no codecs to hunt for</source>
+            <translation>मोफत, कोडेक शोधण्याची गरज नाही</translation>
+        </message>
+        <message>
+            <source>Plays almost anything</source>
+            <translation>जवळजवळ सर्व काही प्ले करते</translation>
+        </message>
+        <message>
+            <source>A good swap for Windows Media Player</source>
+            <translation>Windows Media Player साठी चांगला पर्याय</translation>
+        </message>
+        <message>
+            <source>Plays the files Media Player could, and plenty it couldn't, with nothing extra to install.</source>
+            <translation>Media Player प्ले करू शकत होता त्या फायली आणि त्याला न जमणाऱ्या अनेक फायली प्ले करते, वेगळे काहीही इंस्टॉल न करता.</translation>
+        </message>
+        <message>
+            <source>A fast web browser that blocks ads and trackers</source>
+            <translation>जाहिराती आणि ट्रॅकर ब्लॉक करणारा वेगवान वेब ब्राउझर</translation>
+        </message>
+        <message>
+            <source>A private web browser</source>
+            <translation>खाजगी वेब ब्राउझर</translation>
+        </message>
+        <message>
+            <source>Microsoft Edge</source>
+            <translation>Microsoft Edge</translation>
+        </message>
+        <message>
+            <source>Free, blocks ads and trackers</source>
+            <translation>मोफत, जाहिराती आणि ट्रॅकर ब्लॉक करतो</translation>
+        </message>
+        <message>
+            <source>Blocks ads</source>
+            <translation>जाहिराती ब्लॉक करतो</translation>
+        </message>
+        <message>
+            <source>A good swap for Edge and Chrome</source>
+            <translation>Edge आणि Chrome साठी चांगला पर्याय</translation>
+        </message>
+        <message>
+            <source>Built on the same engine as Chrome, so your sites and extensions work, without the tracking.</source>
+            <translation>Chrome च्याच इंजिनवर तयार केलेला, त्यामुळे तुमच्या साइट्स आणि एक्स्टेंशन्स चालतात, पण ट्रॅकिंगशिवाय.</translation>
+        </message>
+        <message>
+            <source>Brave is a fast web browser built on the same engine as Chrome, so websites and Chrome extensions work as you expect. It blocks ads and trackers out of the box and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Brave हा Chrome च्याच इंजिनवर तयार केलेला वेगवान वेब ब्राउझर आहे, त्यामुळे वेबसाइट्स आणि Chrome एक्स्टेंशन्स अपेक्षेप्रमाणे चालतात. तो सुरुवातीपासूनच जाहिराती आणि ट्रॅकर ब्लॉक करतो आणि Edge किंवा Chrome मधून तुमचे बुकमार्क आणि पासवर्ड इंपोर्ट करू शकतो.</translation>
+        </message>
+        <message>
+            <source>A private browser that makes you look like every other user</source>
+            <translation>तुम्हाला इतर सर्व वापरकर्त्यांसारखेच दाखवणारा खाजगी ब्राउझर</translation>
+        </message>
+        <message>
+            <source>Private browsing, nothing kept</source>
+            <translation>खाजगी ब्राउझिंग, काहीही साठवले जात नाही</translation>
+        </message>
+        <message>
+            <source>InPrivate browsing</source>
+            <translation>InPrivate ब्राउझिंग</translation>
+        </message>
+        <message>
+            <source>Free, forgets everything when closed</source>
+            <translation>मोफत, बंद केल्यावर सर्व विसरतो</translation>
+        </message>
+        <message>
+            <source>Forgets everything</source>
+            <translation>सर्व काही विसरतो</translation>
+        </message>
+        <message>
+            <source>A good swap for InPrivate windows</source>
+            <translation>InPrivate विंडोंसाठी चांगला पर्याय</translation>
+        </message>
+        <message>
+            <source>Every window is private, and sites see the same browser as everyone else's.</source>
+            <translation>प्रत्येक विंडो खाजगी असते आणि साइट्सना इतर सर्वांसारखाच ब्राउझर दिसतो.</translation>
+        </message>
+        <message>
+            <source>Mullvad Browser is made with the Tor Project to stop websites telling you apart from other people. It keeps no history, blocks trackers and clears everything when you close it.</source>
+            <translation>वेबसाइट्सना तुम्हाला इतरांपासून वेगळे ओळखता येऊ नये म्हणून Mullvad Browser हा Tor Project सोबत तयार केला आहे. तो इतिहास ठेवत नाही, ट्रॅकर ब्लॉक करतो आणि तुम्ही बंद केल्यावर सर्व काही साफ करतो.</translation>
+        </message>
+        <message>
+            <source>Mozilla's web browser</source>
+            <translation>Mozilla चा वेब ब्राउझर</translation>
+        </message>
+        <message>
+            <source>Firefox is the web browser made by Mozilla, a non-profit. It runs on its own engine rather than Chrome's, and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Firefox हा Mozilla या ना-नफा संस्थेने तयार केलेला वेब ब्राउझर आहे. तो Chrome च्या नव्हे तर स्वतःच्या इंजिनवर चालतो आणि Edge किंवा Chrome मधून तुमचे बुकमार्क आणि पासवर्ड इंपोर्ट करू शकतो.</translation>
+        </message>
+        <message>
+            <source>Email, calendar and contacts</source>
+            <translation>ईमेल, कॅलेंडर आणि संपर्क</translation>
+        </message>
+        <message>
+            <source>Outlook</source>
+            <translation>Outlook</translation>
+        </message>
+        <message>
+            <source>Free, works with Outlook.com and Gmail</source>
+            <translation>मोफत, Outlook.com आणि Gmail सह चालते</translation>
+        </message>
+        <message>
+            <source>Works with Outlook.com</source>
+            <translation>Outlook.com सह चालते</translation>
+        </message>
+        <message>
+            <source>A good swap for Outlook</source>
+            <translation>Outlook साठी चांगला पर्याय</translation>
+        </message>
+        <message>
+            <source>Signs in to Outlook.com, Microsoft 365 and Gmail accounts, with your calendar alongside.</source>
+            <translation>Outlook.com, Microsoft 365 आणि Gmail खात्यांमध्ये साइन इन करते, सोबत तुमचे कॅलेंडरही.</translation>
+        </message>
+        <message>
+            <source>Fortnite and your Epic library</source>
+            <translation>Fortnite आणि तुमची Epic लायब्ररी</translation>
+        </message>
+        <message>
+            <source>Free, from Epic</source>
+            <translation>मोफत, Epic कडून</translation>
+        </message>
+        <message>
+            <source>Wild OS recommends getting the Epic Games Launcher straight from Epic. The Flathub version isn't made by Epic and runs in a sandbox, which can stop games finding their install folder and stops games with anti-cheat, such as Fortnite, from starting. Download it from Epic's site and open it.</source>
+            <translation>Wild OS थेट Epic कडून Epic Games Launcher मिळवण्याची शिफारस करते. Flathub आवृत्ती Epic ने तयार केलेली नाही आणि ती सँडबॉक्समध्ये चालते, त्यामुळे गेम्सना त्यांचे इंस्टॉल फोल्डर न सापडण्याची शक्यता असते आणि Fortnite सारखे अँटी-चीट असलेले गेम्स सुरू होत नाहीत. ते Epic च्या साइटवरून डाउनलोड करा आणि उघडा.</translation>
+        </message>
+        <message>
+            <source>Get the Epic Games Launcher from Epic</source>
+            <translation>Epic कडून Epic Games Launcher मिळवा</translation>
+        </message>
+        <message>
+            <source>For your Windows games</source>
+            <translation>तुमच्या Windows गेम्ससाठी</translation>
+        </message>
+        <message>
+            <source>Steam for Windows</source>
+            <translation>Windows साठी Steam</translation>
+        </message>
+        <message>
+            <source>Free, plays most Windows games</source>
+            <translation>मोफत, बहुतेक Windows गेम्स चालवते</translation>
+        </message>
+        <message>
+            <source>Wild OS recommends Valve's own Steam. This Flathub version runs games in a sandbox, which can stop controllers, overlays and games with anti-cheat from working. Uninstall it, and Get installs Valve's.</source>
+            <translation>Wild OS Valve च्या स्वतःच्या Steam ची शिफारस करते. ही Flathub आवृत्ती गेम्स सँडबॉक्समध्ये चालवते, त्यामुळे कंट्रोलर, ओव्हरले आणि अँटी-चीट असलेले गेम्स चालणे थांबू शकते. ती अनइंस्टॉल करा, मग मिळवा निवडल्यावर Valve ची आवृत्ती इंस्टॉल होईल.</translation>
+        </message>
+        <message>
+            <source>Plays Windows games</source>
+            <translation>Windows गेम्स चालवते</translation>
+        </message>
+        <message>
+            <source>Your Steam library comes with you</source>
+            <translation>तुमची Steam लायब्ररी तुमच्यासोबत येते</translation>
+        </message>
+        <message>
+            <source>Sign in and most of your Windows games install and play as they did before.</source>
+            <translation>साइन इन करा आणि तुमचे बहुतेक Windows गेम्स पूर्वीसारखेच इंस्टॉल होतील आणि चालतील.</translation>
+        </message>
+        <message>
+            <source>Steam on Wild OS runs most Windows games through Proton, which is built in. Sign in and your library is there, with saves synced through Steam Cloud.</source>
+            <translation>Wild OS वरील Steam अंगभूत असलेल्या Proton द्वारे बहुतेक Windows गेम्स चालवते. साइन इन करा आणि तुमची लायब्ररी तेथे असेल, Steam Cloud द्वारे सिंक केलेल्या सेव्हसह.</translation>
+        </message>
+        <message>
+            <source>Photo retouching and editing</source>
+            <translation>फोटो रिटचिंग आणि संपादन</translation>
+        </message>
+        <message>
+            <source>Photoshop Elements</source>
+            <translation>Photoshop Elements</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop Elements</source>
+            <translation>Photoshop Elements साठी चांगला पर्याय</translation>
+        </message>
+        <message>
+            <source>Retouch, crop and fix photos with layers, masks and filters.</source>
+            <translation>लेयर्स, मास्क आणि फिल्टर वापरून फोटो रिटच करा, क्रॉप करा आणि दुरुस्त करा.</translation>
+        </message>
+        <message>
+            <source>Vector drawing and logos</source>
+            <translation>व्हेक्टर ड्रॉइंग आणि लोगो</translation>
+        </message>
+        <message>
+            <source>Illustrator</source>
+            <translation>Illustrator</translation>
+        </message>
+        <message>
+            <source>Free, opens SVG and PDF files</source>
+            <translation>मोफत, SVG आणि PDF फायली उघडते</translation>
+        </message>
+        <message>
+            <source>Opens SVG and PDF</source>
+            <translation>SVG आणि PDF उघडते</translation>
+        </message>
+        <message>
+            <source>A good swap for Illustrator</source>
+            <translation>Illustrator साठी चांगला पर्याय</translation>
+        </message>
+        <message>
+            <source>Draws logos, diagrams and print work, and opens SVG, PDF and many AI files.</source>
+            <translation>लोगो, आकृत्या आणि छपाईची कामे तयार करते आणि SVG, PDF व अनेक AI फायली उघडते.</translation>
+        </message>
+        <message>
+            <source>Video editing</source>
+            <translation>व्हिडिओ संपादन</translation>
+        </message>
+        <message>
+            <source>Clipchamp</source>
+            <translation>Clipchamp</translation>
+        </message>
+        <message>
+            <source>Free, edits in 4K</source>
+            <translation>मोफत, 4K मध्ये संपादन</translation>
+        </message>
+        <message>
+            <source>Edits in 4K</source>
+            <translation>4K मध्ये संपादन</translation>
+        </message>
+        <message>
+            <source>A good swap for Clipchamp</source>
+            <translation>Clipchamp साठी चांगला पर्याय</translation>
+        </message>
+        <message>
+            <source>Cut, trim and add titles and music on a proper timeline, then export for YouTube or your phone.</source>
+            <translation>योग्य टाइमलाइनवर कट करा, ट्रिम करा, शीर्षके आणि संगीत जोडा, नंतर YouTube किंवा तुमच्या फोनसाठी एक्स्पोर्ट करा.</translation>
+        </message>
+        <message>
+            <source>Screen recording and streaming</source>
+            <translation>स्क्रीन रेकॉर्डिंग आणि स्ट्रीमिंग</translation>
+        </message>
+        <message>
+            <source>Xbox Game Bar recording</source>
+            <translation>Xbox Game Bar रेकॉर्डिंग</translation>
+        </message>
+        <message>
+            <source>Free, records and streams</source>
+            <translation>मोफत, रेकॉर्ड आणि स्ट्रीम करते</translation>
+        </message>
+        <message>
+            <source>Records and streams</source>
+            <translation>रेकॉर्ड आणि स्ट्रीम करते</translation>
+        </message>
+        <message>
+            <source>A good swap for Game Bar recording</source>
+            <translation>Game Bar रेकॉर्डिंगसाठी चांगला पर्याय</translation>
+        </message>
+        <message>
+            <source>Records your screen or a game, or streams it live to Twitch and YouTube.</source>
+            <translation>तुमची स्क्रीन किंवा गेम रेकॉर्ड करते, किंवा Twitch आणि YouTube वर थेट स्ट्रीम करते.</translation>
+        </message>
+        <message>
+            <source>Record and edit audio</source>
+            <translation>ऑडिओ रेकॉर्ड आणि संपादित करा</translation>
+        </message>
+        <message>
+            <source>Sound Recorder</source>
+            <translation>ध्वनी रेकॉर्डर</translation>
+        </message>
+        <message>
+            <source>Free, records and edits sound</source>
+            <translation>मोफत, आवाज रेकॉर्ड आणि संपादित करते</translation>
+        </message>
+        <message>
+            <source>Edits audio</source>
+            <translation>ऑडिओ संपादित करते</translation>
+        </message>
+        <message>
+            <source>A good swap for Sound Recorder</source>
+            <translation>ध्वनी रेकॉर्डरसाठी चांगला पर्याय</translation>
+        </message>
+        <message>
+            <source>Records from your microphone and lets you cut, clean up and export the result.</source>
+            <translation>तुमच्या मायक्रोफोनवरून रेकॉर्ड करते आणि ते कट, साफ आणि एक्स्पोर्ट करू देते.</translation>
+        </message>
+        <message>
+            <source>Reads PDFs and fills in forms</source>
+            <translation>PDF वाचते आणि फॉर्म भरते</translation>
+        </message>
+        <message>
+            <source>Adobe Acrobat Reader</source>
+            <translation>Adobe Acrobat Reader</translation>
+        </message>
+        <message>
+            <source>Free, signs and fills in PDFs</source>
+            <translation>मोफत, PDF वर सही करते आणि भरते</translation>
+        </message>
+        <message>
+            <source>Fills in PDF forms</source>
+            <translation>PDF फॉर्म भरते</translation>
+        </message>
+        <message>
+            <source>A good swap for Acrobat Reader</source>
+            <translation>Acrobat Reader साठी चांगला पर्याय</translation>
+        </message>
+        <message>
+            <source>Reads, annotates and fills in PDF forms, and can add your signature.</source>
+            <translation>PDF फॉर्म वाचते, त्यावर टिपा जोडते आणि ते भरते, आणि तुमची सही जोडू शकते.</translation>
+        </message>
+        <message>
+            <source>Plain text notes and files</source>
+            <translation>साध्या मजकुराच्या नोट्स आणि फायली</translation>
+        </message>
+        <message>
+            <source>Notepad</source>
+            <translation>नोटपॅड</translation>
+        </message>
+        <message>
+            <source>Free, opens any text file</source>
+            <translation>मोफत, कोणतीही मजकूर फाइल उघडते</translation>
+        </message>
+        <message>
+            <source>Plain text</source>
+            <translation>साधा मजकूर</translation>
+        </message>
+        <message>
+            <source>A good swap for Notepad</source>
+            <translation>नोटपॅडसाठी चांगला पर्याय</translation>
+        </message>
+        <message>
+            <source>Opens any text file instantly, with tabs and colour for code.</source>
+            <translation>कोणतीही मजकूर फाइल लगेच उघडते, टॅब आणि कोडसाठी रंगांसह.</translation>
+        </message>
+        <message>
+            <source>Simple drawing</source>
+            <translation>सोपे ड्रॉइंग</translation>
+        </message>
+        <message>
+            <source>Paint</source>
+            <translation>पेंट</translation>
+        </message>
+        <message>
+            <source>Free, quick and simple</source>
+            <translation>मोफत, झटपट आणि सोपे</translation>
+        </message>
+        <message>
+            <source>Quick sketches</source>
+            <translation>झटपट स्केचेस</translation>
+        </message>
+        <message>
+            <source>A good swap for Paint</source>
+            <translation>पेंटसाठी चांगला पर्याय</translation>
+        </message>
+        <message>
+            <source>Quick drawings, crops and annotations without learning anything new.</source>
+            <translation>नवीन काहीही न शिकता झटपट चित्रे, क्रॉप आणि टिपा.</translation>
+        </message>
+        <message>
+            <source>Zip, 7z and RAR files</source>
+            <translation>Zip, 7z आणि RAR फायली</translation>
+        </message>
+        <message>
+            <source>WinRAR and 7-Zip</source>
+            <translation>WinRAR आणि 7-Zip</translation>
+        </message>
+        <message>
+            <source>Free, opens RAR and 7z</source>
+            <translation>मोफत, RAR आणि 7z उघडते</translation>
+        </message>
+        <message>
+            <source>Opens RAR and 7z</source>
+            <translation>RAR आणि 7z उघडते</translation>
+        </message>
+        <message>
+            <source>A good swap for WinRAR and 7-Zip</source>
+            <translation>WinRAR आणि 7-Zip साठी चांगला पर्याय</translation>
+        </message>
+        <message>
+            <source>Opens and makes zip, 7z and RAR archives straight from Files.</source>
+            <translation>थेट फायली ॲपमधून zip, 7z आणि RAR संग्रह उघडते आणि तयार करते.</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen clips</source>
+            <translation>स्क्रीनशॉट आणि स्क्रीन क्लिप</translation>
+        </message>
+        <message>
+            <source>Snipping Tool</source>
+            <translation>स्निपिंग साधन</translation>
+        </message>
+        <message>
+            <source>Free, grabs any part of the screen</source>
+            <translation>मोफत, स्क्रीनचा कोणताही भाग घेते</translation>
+        </message>
+        <message>
+            <source>Press Print Screen</source>
+            <translation>Print Screen दाबा</translation>
+        </message>
+        <message>
+            <source>A good swap for Snipping Tool</source>
+            <translation>स्निपिंग साधनासाठी चांगला पर्याय</translation>
+        </message>
+        <message>
+            <source>Press Print Screen to grab the screen, a window or an area, then mark it up.</source>
+            <translation>स्क्रीन, विंडो किंवा भाग कॅप्चर करण्यासाठी Print Screen दाबा, नंतर त्यावर खुणा करा.</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>लेखन</translation>
+        </message>
+        <message>
+            <source>Opens your Word files.</source>
+            <translation>तुमच्या Word फायली उघडते.</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Tables</translation>
+        </message>
+        <message>
+            <source>Opens your Excel files.</source>
+            <translation>तुमच्या Excel फायली उघडते.</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Slides</translation>
+        </message>
+        <message>
+            <source>Opens your PowerPoint files.</source>
+            <translation>तुमच्या PowerPoint फायली उघडते.</translation>
+        </message>
+        <message>
+            <source>Mail</source>
+            <translation>मेल</translation>
+        </message>
+        <message>
+            <source>Mail, calendar and people.</source>
+            <translation>मेल, कॅलेंडर आणि लोक.</translation>
+        </message>
+        <message>
+            <source>PDF</source>
+            <translation>PDF</translation>
+        </message>
+        <message>
+            <source>Read, fill in and sign.</source>
+            <translation>वाचा, भरा आणि सही करा.</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>कॅप्चर</translation>
+        </message>
+        <message>
+            <source>Screenshots and recording.</source>
+            <translation>स्क्रीनशॉट आणि रेकॉर्डिंग.</translation>
+        </message>
+        <message>
+            <source>Notes</source>
+            <translation>नोंदी</translation>
+        </message>
+        <message>
+            <source>Notes that stay on this PC.</source>
+            <translation>या PC वरच राहणाऱ्या नोट्स.</translation>
+        </message>
+        <message>
+            <source>Remote</source>
+            <translation>रिमोट ॲक्सेस</translation>
+        </message>
+        <message>
+            <source>Remote Desktop and SSH.</source>
+            <translation>रिमोट डेस्कटॉप आणि SSH.</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>संगीत</translation>
+        </message>
+        <message>
+            <source>Plays your own music files.</source>
+            <translation>तुमच्या स्वतःच्या संगीत फायली प्ले करते.</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>व्हिडिओ</translation>
+        </message>
+        <message>
+            <source>Plays your own videos.</source>
+            <translation>तुमचे स्वतःचे व्हिडिओ प्ले करते.</translation>
+        </message>
+        <message>
+            <source>Voice</source>
+            <translation>आवाज</translation>
+        </message>
+        <message>
+            <source>Record, with a transcript.</source>
+            <translation>रेकॉर्ड करा, लिखित प्रतीसह.</translation>
+        </message>
+        <message>
+            <source>Backup</source>
+            <translation>बॅकअप</translation>
+        </message>
+        <message>
+            <source>Encrypted backups to a drive.</source>
+            <translation>ड्राइव्हवर एन्क्रिप्ट केलेले बॅकअप.</translation>
+        </message>
+        <message>
+            <source>Archive</source>
+            <translation>Archive</translation>
+        </message>
+        <message>
+            <source>Open and make zip files.</source>
+            <translation>zip फायली उघडा आणि तयार करा.</translation>
+        </message>
+        <message>
+            <source>Calculator</source>
+            <translation>कॅल्क्युलेटर</translation>
+        </message>
+        <message>
+            <source>Standard and scientific.</source>
+            <translation>स्टँडर्ड आणि सायंटिफिक.</translation>
+        </message>
+        <message>
+            <source>Terminal</source>
+            <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>The command line.</source>
+            <translation>कमांड लाइन.</translation>
+        </message>
+        <message>
+            <source>Ganger</source>
+            <translation>Ganger</translation>
+        </message>
+        <message>
+            <source>AI coding agents on this PC. Beta.</source>
+            <translation>या PC वरील AI कोडिंग एजंट. बीटा.</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>कूलर</translation>
+        </message>
+        <message>
+            <source>The screen, pump and fans of an NZXT Kraken.</source>
+            <translation>NZXT Kraken ची स्क्रीन, पंप आणि फॅन.</translation>
+        </message>
+    </context>
+    <context>
         <name>DiscoverPage</name>
         <message>
             <source>Discover</source>

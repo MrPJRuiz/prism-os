@@ -2,6 +2,49 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="fi">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>Käynnistetään suojatusti</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Anna levysalasanasi</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>Tämä salasana ei toiminut. Yritä uudelleen.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Käynnistä antamalla PIN-koodi</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>Tämä PIN-koodi ei toiminut. Yritä uudelleen.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Anna suojausavaimesi PIN-koodi</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Kosketa suojausavaintasi</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Anna lukitustilan salasana</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>Tiedostosi ovat salattuja, kunnes tämä on annettu</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock on käytössä</translation>
+        </message>
+    </context>
+    <context>
         <name>ColourPickerDialog</name>
         <message>
             <source>Use this colour</source>

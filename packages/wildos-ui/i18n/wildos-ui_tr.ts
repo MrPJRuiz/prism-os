@@ -2,6 +2,49 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="tr">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>Güvenle başlatılıyor</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Disk parolanızı girin</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>Bu parola işe yaramadı. Yeniden deneyin.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Başlatmak için PIN'inizi girin</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>Bu PIN işe yaramadı. Yeniden deneyin.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Güvenlik anahtarınızın PIN'ini girin</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Güvenlik anahtarınıza dokunun</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Tam kilit parolanızı girin</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>Bu girilene kadar dosyalarınız şifrelidir</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock açık</translation>
+        </message>
+    </context>
+    <context>
         <name>ColourPickerDialog</name>
         <message>
             <source>Use this colour</source>

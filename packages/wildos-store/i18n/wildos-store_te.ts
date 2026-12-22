@@ -678,6 +678,569 @@
         </message>
     </context>
     <context>
+        <name>Curated</name>
+        <message>
+            <source>Painting and photo editing</source>
+            <translation>పెయింటింగ్ మరియు ఫోటో ఎడిటింగ్</translation>
+        </message>
+        <message>
+            <source>Photoshop</source>
+            <translation>Photoshop</translation>
+        </message>
+        <message>
+            <source>Free, opens PSD files</source>
+            <translation>ఉచితం, PSD ఫైళ్లను తెరుస్తుంది</translation>
+        </message>
+        <message>
+            <source>Opens PSD files</source>
+            <translation>PSD ఫైళ్లను తెరుస్తుంది</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop</source>
+            <translation>Photoshopకు మంచి ప్రత్యామ్నాయం</translation>
+        </message>
+        <message>
+            <source>Opens your PSD files and keeps their layers.</source>
+            <translation>మీ PSD ఫైళ్లను వాటి లేయర్‌లతో సహా తెరుస్తుంది.</translation>
+        </message>
+        <message>
+            <source>Plays almost any video or audio</source>
+            <translation>దాదాపు ఏ వీడియో లేదా ఆడియోనైనా ప్లే చేస్తుంది</translation>
+        </message>
+        <message>
+            <source>Windows Media Player</source>
+            <translation>Windows Media Player</translation>
+        </message>
+        <message>
+            <source>Free, no codecs to hunt for</source>
+            <translation>ఉచితం, కోడెక్‌ల కోసం వెతకనక్కర్లేదు</translation>
+        </message>
+        <message>
+            <source>Plays almost anything</source>
+            <translation>దాదాపు దేన్నైనా ప్లే చేస్తుంది</translation>
+        </message>
+        <message>
+            <source>A good swap for Windows Media Player</source>
+            <translation>Windows Media Playerకు మంచి ప్రత్యామ్నాయం</translation>
+        </message>
+        <message>
+            <source>Plays the files Media Player could, and plenty it couldn't, with nothing extra to install.</source>
+            <translation>Media Player ప్లే చేసిన ఫైళ్లను, అది చేయలేని ఎన్నింటినో ప్లే చేస్తుంది, అదనంగా ఏదీ ఇన్‌స్టాల్ చేయనక్కర్లేదు.</translation>
+        </message>
+        <message>
+            <source>A fast web browser that blocks ads and trackers</source>
+            <translation>ప్రకటనలను, ట్రాకర్‌లను బ్లాక్ చేసే వేగవంతమైన వెబ్ బ్రౌజర్</translation>
+        </message>
+        <message>
+            <source>A private web browser</source>
+            <translation>ప్రైవేట్ వెబ్ బ్రౌజర్</translation>
+        </message>
+        <message>
+            <source>Microsoft Edge</source>
+            <translation>Microsoft Edge</translation>
+        </message>
+        <message>
+            <source>Free, blocks ads and trackers</source>
+            <translation>ఉచితం, ప్రకటనలను, ట్రాకర్‌లను బ్లాక్ చేస్తుంది</translation>
+        </message>
+        <message>
+            <source>Blocks ads</source>
+            <translation>ప్రకటనలను బ్లాక్ చేస్తుంది</translation>
+        </message>
+        <message>
+            <source>A good swap for Edge and Chrome</source>
+            <translation>Edge మరియు Chromeకు మంచి ప్రత్యామ్నాయం</translation>
+        </message>
+        <message>
+            <source>Built on the same engine as Chrome, so your sites and extensions work, without the tracking.</source>
+            <translation>Chrome ఉపయోగించే ఇంజిన్‌తోనే రూపొందించబడింది, కాబట్టి మీ సైట్‌లు, ఎక్స్‌టెన్షన్‌లు పని చేస్తాయి, ట్రాకింగ్ లేకుండా.</translation>
+        </message>
+        <message>
+            <source>Brave is a fast web browser built on the same engine as Chrome, so websites and Chrome extensions work as you expect. It blocks ads and trackers out of the box and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Brave అనేది Chrome ఉపయోగించే ఇంజిన్‌తోనే రూపొందించిన వేగవంతమైన వెబ్ బ్రౌజర్, కాబట్టి వెబ్‌సైట్‌లు, Chrome ఎక్స్‌టెన్షన్‌లు మీరు ఆశించినట్లే పని చేస్తాయి. ఇది మొదటి నుండే ప్రకటనలను, ట్రాకర్‌లను బ్లాక్ చేస్తుంది, Edge లేదా Chrome నుండి మీ బుక్‌మార్క్‌లను, పాస్‌వర్డ్‌లను దిగుమతి చేయగలదు.</translation>
+        </message>
+        <message>
+            <source>A private browser that makes you look like every other user</source>
+            <translation>మిమ్మల్ని ఇతర వినియోగదారులందరిలాగే కనిపించేలా చేసే ప్రైవేట్ బ్రౌజర్</translation>
+        </message>
+        <message>
+            <source>Private browsing, nothing kept</source>
+            <translation>ప్రైవేట్ బ్రౌజింగ్, ఏదీ సేవ్ కాదు</translation>
+        </message>
+        <message>
+            <source>InPrivate browsing</source>
+            <translation>InPrivate బ్రౌజింగ్</translation>
+        </message>
+        <message>
+            <source>Free, forgets everything when closed</source>
+            <translation>ఉచితం, మూసివేసినప్పుడు అన్నీ మర్చిపోతుంది</translation>
+        </message>
+        <message>
+            <source>Forgets everything</source>
+            <translation>అన్నీ మర్చిపోతుంది</translation>
+        </message>
+        <message>
+            <source>A good swap for InPrivate windows</source>
+            <translation>InPrivate విండోలకు మంచి ప్రత్యామ్నాయం</translation>
+        </message>
+        <message>
+            <source>Every window is private, and sites see the same browser as everyone else's.</source>
+            <translation>ప్రతి విండో ప్రైవేట్‌గా ఉంటుంది, సైట్‌లకు మీ బ్రౌజర్ అందరి బ్రౌజర్‌లాగే కనిపిస్తుంది.</translation>
+        </message>
+        <message>
+            <source>Mullvad Browser is made with the Tor Project to stop websites telling you apart from other people. It keeps no history, blocks trackers and clears everything when you close it.</source>
+            <translation>వెబ్‌సైట్‌లు మిమ్మల్ని ఇతరుల నుండి వేరుగా గుర్తించకుండా ఆపడానికి Mullvad Browser Tor Projectతో కలిసి రూపొందించబడింది. ఇది చరిత్రను ఉంచదు, ట్రాకర్‌లను బ్లాక్ చేస్తుంది, మీరు మూసివేసినప్పుడు అన్నింటినీ తొలగిస్తుంది.</translation>
+        </message>
+        <message>
+            <source>Mozilla's web browser</source>
+            <translation>Mozilla వెబ్ బ్రౌజర్</translation>
+        </message>
+        <message>
+            <source>Firefox is the web browser made by Mozilla, a non-profit. It runs on its own engine rather than Chrome's, and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Firefox అనేది లాభాపేక్ష లేని సంస్థ Mozilla రూపొందించిన వెబ్ బ్రౌజర్. ఇది Chrome ఇంజిన్‌పై కాకుండా తన సొంత ఇంజిన్‌పై నడుస్తుంది, Edge లేదా Chrome నుండి మీ బుక్‌మార్క్‌లను, పాస్‌వర్డ్‌లను దిగుమతి చేయగలదు.</translation>
+        </message>
+        <message>
+            <source>Email, calendar and contacts</source>
+            <translation>ఇమెయిల్, క్యాలెండర్ మరియు పరిచయాలు</translation>
+        </message>
+        <message>
+            <source>Outlook</source>
+            <translation>Outlook</translation>
+        </message>
+        <message>
+            <source>Free, works with Outlook.com and Gmail</source>
+            <translation>ఉచితం, Outlook.com, Gmailతో పని చేస్తుంది</translation>
+        </message>
+        <message>
+            <source>Works with Outlook.com</source>
+            <translation>Outlook.comతో పని చేస్తుంది</translation>
+        </message>
+        <message>
+            <source>A good swap for Outlook</source>
+            <translation>Outlookకు మంచి ప్రత్యామ్నాయం</translation>
+        </message>
+        <message>
+            <source>Signs in to Outlook.com, Microsoft 365 and Gmail accounts, with your calendar alongside.</source>
+            <translation>Outlook.com, Microsoft 365, Gmail ఖాతాలకు సైన్ ఇన్ చేస్తుంది, మీ క్యాలెండర్ కూడా పక్కనే ఉంటుంది.</translation>
+        </message>
+        <message>
+            <source>Fortnite and your Epic library</source>
+            <translation>Fortnite మరియు మీ Epic లైబ్రరీ</translation>
+        </message>
+        <message>
+            <source>Free, from Epic</source>
+            <translation>ఉచితం, Epic నుండి</translation>
+        </message>
+        <message>
+            <source>Wild OS recommends getting the Epic Games Launcher straight from Epic. The Flathub version isn't made by Epic and runs in a sandbox, which can stop games finding their install folder and stops games with anti-cheat, such as Fortnite, from starting. Download it from Epic's site and open it.</source>
+            <translation>Epic Games Launcherను నేరుగా Epic నుండి పొందాలని Wild OS సిఫార్సు చేస్తోంది. Flathub వెర్షన్‌ను Epic రూపొందించలేదు, అది శాండ్‌బాక్స్‌లో నడుస్తుంది. దీని వల్ల గేమ్‌లు వాటి ఇన్‌స్టాల్ ఫోల్డర్‌ను కనుగొనలేకపోవచ్చు, Fortnite లాంటి యాంటీ-చీట్ ఉన్న గేమ్‌లు ప్రారంభం కావు. దాన్ని Epic సైట్ నుండి డౌన్‌లోడ్ చేసి తెరవండి.</translation>
+        </message>
+        <message>
+            <source>Get the Epic Games Launcher from Epic</source>
+            <translation>Epic Games Launcherను Epic నుండి పొందండి</translation>
+        </message>
+        <message>
+            <source>For your Windows games</source>
+            <translation>మీ Windows గేమ్‌ల కోసం</translation>
+        </message>
+        <message>
+            <source>Steam for Windows</source>
+            <translation>Windows కోసం Steam</translation>
+        </message>
+        <message>
+            <source>Free, plays most Windows games</source>
+            <translation>ఉచితం, చాలా Windows గేమ్‌లను ఆడిస్తుంది</translation>
+        </message>
+        <message>
+            <source>Wild OS recommends Valve's own Steam. This Flathub version runs games in a sandbox, which can stop controllers, overlays and games with anti-cheat from working. Uninstall it, and Get installs Valve's.</source>
+            <translation>Valve సొంత Steamను Wild OS సిఫార్సు చేస్తోంది. ఈ Flathub వెర్షన్ గేమ్‌లను శాండ్‌బాక్స్‌లో నడుపుతుంది, దీని వల్ల కంట్రోలర్‌లు, ఓవర్‌లేలు, యాంటీ-చీట్ ఉన్న గేమ్‌లు పని చేయకపోవచ్చు. దీన్ని అన్‌ఇన్‌స్టాల్ చేయండి, ఆపై పొందు బటన్ Valve వెర్షన్‌ను ఇన్‌స్టాల్ చేస్తుంది.</translation>
+        </message>
+        <message>
+            <source>Plays Windows games</source>
+            <translation>Windows గేమ్‌లను ఆడిస్తుంది</translation>
+        </message>
+        <message>
+            <source>Your Steam library comes with you</source>
+            <translation>మీ Steam లైబ్రరీ మీతోనే వస్తుంది</translation>
+        </message>
+        <message>
+            <source>Sign in and most of your Windows games install and play as they did before.</source>
+            <translation>సైన్ ఇన్ చేస్తే మీ Windows గేమ్‌లలో చాలావరకు మునుపటిలాగే ఇన్‌స్టాల్ అయి నడుస్తాయి.</translation>
+        </message>
+        <message>
+            <source>Steam on Wild OS runs most Windows games through Proton, which is built in. Sign in and your library is there, with saves synced through Steam Cloud.</source>
+            <translation>Wild OSలో Steam, అంతర్నిర్మిత Proton ద్వారా చాలా Windows గేమ్‌లను నడుపుతుంది. సైన్ ఇన్ చేస్తే మీ లైబ్రరీ అక్కడ ఉంటుంది, సేవ్‌లు Steam Cloud ద్వారా సింక్ అవుతాయి.</translation>
+        </message>
+        <message>
+            <source>Photo retouching and editing</source>
+            <translation>ఫోటో రీటచింగ్ మరియు ఎడిటింగ్</translation>
+        </message>
+        <message>
+            <source>Photoshop Elements</source>
+            <translation>Photoshop Elements</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop Elements</source>
+            <translation>Photoshop Elementsకు మంచి ప్రత్యామ్నాయం</translation>
+        </message>
+        <message>
+            <source>Retouch, crop and fix photos with layers, masks and filters.</source>
+            <translation>లేయర్‌లు, మాస్క్‌లు, ఫిల్టర్‌లతో ఫోటోలను రీటచ్ చేయండి, కత్తిరించండి, సరిచేయండి.</translation>
+        </message>
+        <message>
+            <source>Vector drawing and logos</source>
+            <translation>వెక్టర్ డ్రాయింగ్ మరియు లోగోలు</translation>
+        </message>
+        <message>
+            <source>Illustrator</source>
+            <translation>Illustrator</translation>
+        </message>
+        <message>
+            <source>Free, opens SVG and PDF files</source>
+            <translation>ఉచితం, SVG, PDF ఫైళ్లను తెరుస్తుంది</translation>
+        </message>
+        <message>
+            <source>Opens SVG and PDF</source>
+            <translation>SVG, PDF తెరుస్తుంది</translation>
+        </message>
+        <message>
+            <source>A good swap for Illustrator</source>
+            <translation>Illustratorకు మంచి ప్రత్యామ్నాయం</translation>
+        </message>
+        <message>
+            <source>Draws logos, diagrams and print work, and opens SVG, PDF and many AI files.</source>
+            <translation>లోగోలు, రేఖాచిత్రాలు, ప్రింట్ పనులను గీస్తుంది, SVG, PDF, అనేక AI ఫైళ్లను తెరుస్తుంది.</translation>
+        </message>
+        <message>
+            <source>Video editing</source>
+            <translation>వీడియో ఎడిటింగ్</translation>
+        </message>
+        <message>
+            <source>Clipchamp</source>
+            <translation>Clipchamp</translation>
+        </message>
+        <message>
+            <source>Free, edits in 4K</source>
+            <translation>ఉచితం, 4Kలో ఎడిట్ చేస్తుంది</translation>
+        </message>
+        <message>
+            <source>Edits in 4K</source>
+            <translation>4Kలో ఎడిటింగ్</translation>
+        </message>
+        <message>
+            <source>A good swap for Clipchamp</source>
+            <translation>Clipchampకు మంచి ప్రత్యామ్నాయం</translation>
+        </message>
+        <message>
+            <source>Cut, trim and add titles and music on a proper timeline, then export for YouTube or your phone.</source>
+            <translation>సరైన టైమ్‌లైన్‌పై కత్తిరించండి, ట్రిమ్ చేయండి, శీర్షికలు, సంగీతం జోడించండి, ఆపై YouTube లేదా మీ ఫోన్ కోసం ఎగుమతి చేయండి.</translation>
+        </message>
+        <message>
+            <source>Screen recording and streaming</source>
+            <translation>స్క్రీన్ రికార్డింగ్ మరియు స్ట్రీమింగ్</translation>
+        </message>
+        <message>
+            <source>Xbox Game Bar recording</source>
+            <translation>Xbox Game Bar రికార్డింగ్</translation>
+        </message>
+        <message>
+            <source>Free, records and streams</source>
+            <translation>ఉచితం, రికార్డ్, స్ట్రీమ్ చేస్తుంది</translation>
+        </message>
+        <message>
+            <source>Records and streams</source>
+            <translation>రికార్డింగ్, స్ట్రీమింగ్</translation>
+        </message>
+        <message>
+            <source>A good swap for Game Bar recording</source>
+            <translation>Game Bar రికార్డింగ్‌కు మంచి ప్రత్యామ్నాయం</translation>
+        </message>
+        <message>
+            <source>Records your screen or a game, or streams it live to Twitch and YouTube.</source>
+            <translation>మీ స్క్రీన్‌ను లేదా గేమ్‌ను రికార్డ్ చేస్తుంది, లేదా Twitch, YouTubeకు లైవ్‌గా స్ట్రీమ్ చేస్తుంది.</translation>
+        </message>
+        <message>
+            <source>Record and edit audio</source>
+            <translation>ఆడియోను రికార్డ్ చేసి, ఎడిట్ చేయండి</translation>
+        </message>
+        <message>
+            <source>Sound Recorder</source>
+            <translation>సౌండ్ రికార్డర్</translation>
+        </message>
+        <message>
+            <source>Free, records and edits sound</source>
+            <translation>ఉచితం, సౌండ్‌ను రికార్డ్, ఎడిట్ చేస్తుంది</translation>
+        </message>
+        <message>
+            <source>Edits audio</source>
+            <translation>ఆడియోను ఎడిట్ చేస్తుంది</translation>
+        </message>
+        <message>
+            <source>A good swap for Sound Recorder</source>
+            <translation>సౌండ్ రికార్డర్‌కు మంచి ప్రత్యామ్నాయం</translation>
+        </message>
+        <message>
+            <source>Records from your microphone and lets you cut, clean up and export the result.</source>
+            <translation>మీ మైక్రోఫోన్ నుండి రికార్డ్ చేస్తుంది, ఫలితాన్ని కత్తిరించి, శుభ్రం చేసి, ఎగుమతి చేయడానికి వీలు కల్పిస్తుంది.</translation>
+        </message>
+        <message>
+            <source>Reads PDFs and fills in forms</source>
+            <translation>PDFలను చదువుతుంది, ఫారమ్‌లను పూరిస్తుంది</translation>
+        </message>
+        <message>
+            <source>Adobe Acrobat Reader</source>
+            <translation>Adobe Acrobat Reader</translation>
+        </message>
+        <message>
+            <source>Free, signs and fills in PDFs</source>
+            <translation>ఉచితం, PDFలపై సంతకం చేస్తుంది, పూరిస్తుంది</translation>
+        </message>
+        <message>
+            <source>Fills in PDF forms</source>
+            <translation>PDF ఫారమ్‌లను పూరిస్తుంది</translation>
+        </message>
+        <message>
+            <source>A good swap for Acrobat Reader</source>
+            <translation>Acrobat Readerకు మంచి ప్రత్యామ్నాయం</translation>
+        </message>
+        <message>
+            <source>Reads, annotates and fills in PDF forms, and can add your signature.</source>
+            <translation>PDF ఫారమ్‌లను చదువుతుంది, ఉల్లేఖిస్తుంది, పూరిస్తుంది, మీ సంతకాన్ని కూడా జోడించగలదు.</translation>
+        </message>
+        <message>
+            <source>Plain text notes and files</source>
+            <translation>సాదా వచన గమనికలు మరియు ఫైళ్లు</translation>
+        </message>
+        <message>
+            <source>Notepad</source>
+            <translation>నోట్‌ప్యాడ్</translation>
+        </message>
+        <message>
+            <source>Free, opens any text file</source>
+            <translation>ఉచితం, ఏ టెక్స్ట్ ఫైల్‌నైనా తెరుస్తుంది</translation>
+        </message>
+        <message>
+            <source>Plain text</source>
+            <translation>సాదా టెక్స్ట్</translation>
+        </message>
+        <message>
+            <source>A good swap for Notepad</source>
+            <translation>నోట్‌ప్యాడ్‌కు మంచి ప్రత్యామ్నాయం</translation>
+        </message>
+        <message>
+            <source>Opens any text file instantly, with tabs and colour for code.</source>
+            <translation>ఏ టెక్స్ట్ ఫైల్‌నైనా తక్షణమే తెరుస్తుంది, ట్యాబ్‌లు, కోడ్‌కు రంగులు ఉంటాయి.</translation>
+        </message>
+        <message>
+            <source>Simple drawing</source>
+            <translation>సరళమైన డ్రాయింగ్</translation>
+        </message>
+        <message>
+            <source>Paint</source>
+            <translation>Paint</translation>
+        </message>
+        <message>
+            <source>Free, quick and simple</source>
+            <translation>ఉచితం, వేగవంతం, సరళం</translation>
+        </message>
+        <message>
+            <source>Quick sketches</source>
+            <translation>త్వరిత స్కెచ్‌లు</translation>
+        </message>
+        <message>
+            <source>A good swap for Paint</source>
+            <translation>Paintకు మంచి ప్రత్యామ్నాయం</translation>
+        </message>
+        <message>
+            <source>Quick drawings, crops and annotations without learning anything new.</source>
+            <translation>కొత్తగా ఏదీ నేర్చుకోకుండానే త్వరిత డ్రాయింగ్‌లు, కత్తిరింపులు, ఉల్లేఖనలు.</translation>
+        </message>
+        <message>
+            <source>Zip, 7z and RAR files</source>
+            <translation>Zip, 7z మరియు RAR ఫైళ్లు</translation>
+        </message>
+        <message>
+            <source>WinRAR and 7-Zip</source>
+            <translation>WinRAR మరియు 7-Zip</translation>
+        </message>
+        <message>
+            <source>Free, opens RAR and 7z</source>
+            <translation>ఉచితం, RAR, 7z తెరుస్తుంది</translation>
+        </message>
+        <message>
+            <source>Opens RAR and 7z</source>
+            <translation>RAR, 7z తెరుస్తుంది</translation>
+        </message>
+        <message>
+            <source>A good swap for WinRAR and 7-Zip</source>
+            <translation>WinRAR మరియు 7-Zipకు మంచి ప్రత్యామ్నాయం</translation>
+        </message>
+        <message>
+            <source>Opens and makes zip, 7z and RAR archives straight from Files.</source>
+            <translation>ఫైళ్లు యాప్ నుండే zip, 7z, RAR ఆర్కైవ్‌లను తెరుస్తుంది, సృష్టిస్తుంది.</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen clips</source>
+            <translation>స్క్రీన్‌షాట్‌లు మరియు స్క్రీన్ క్లిప్‌లు</translation>
+        </message>
+        <message>
+            <source>Snipping Tool</source>
+            <translation>స్నిప్పింగ్ సాధనం</translation>
+        </message>
+        <message>
+            <source>Free, grabs any part of the screen</source>
+            <translation>ఉచితం, స్క్రీన్‌లో ఏ భాగాన్నైనా తీస్తుంది</translation>
+        </message>
+        <message>
+            <source>Press Print Screen</source>
+            <translation>Print Screen నొక్కండి</translation>
+        </message>
+        <message>
+            <source>A good swap for Snipping Tool</source>
+            <translation>స్నిప్పింగ్ సాధనానికి మంచి ప్రత్యామ్నాయం</translation>
+        </message>
+        <message>
+            <source>Press Print Screen to grab the screen, a window or an area, then mark it up.</source>
+            <translation>స్క్రీన్‌ను, విండోను లేదా ఒక ప్రాంతాన్ని తీయడానికి Print Screen నొక్కి, ఆపై దానిపై గుర్తులు పెట్టండి.</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>రాయడం</translation>
+        </message>
+        <message>
+            <source>Opens your Word files.</source>
+            <translation>మీ Word ఫైళ్లను తెరుస్తుంది.</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Tables</translation>
+        </message>
+        <message>
+            <source>Opens your Excel files.</source>
+            <translation>మీ Excel ఫైళ్లను తెరుస్తుంది.</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Slides</translation>
+        </message>
+        <message>
+            <source>Opens your PowerPoint files.</source>
+            <translation>మీ PowerPoint ఫైళ్లను తెరుస్తుంది.</translation>
+        </message>
+        <message>
+            <source>Mail</source>
+            <translation>మెయిల్</translation>
+        </message>
+        <message>
+            <source>Mail, calendar and people.</source>
+            <translation>మెయిల్, క్యాలెండర్ మరియు వ్యక్తులు.</translation>
+        </message>
+        <message>
+            <source>PDF</source>
+            <translation>PDF</translation>
+        </message>
+        <message>
+            <source>Read, fill in and sign.</source>
+            <translation>చదవండి, పూరించండి, సంతకం చేయండి.</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>క్యాప్చర్</translation>
+        </message>
+        <message>
+            <source>Screenshots and recording.</source>
+            <translation>స్క్రీన్‌షాట్‌లు మరియు రికార్డింగ్.</translation>
+        </message>
+        <message>
+            <source>Notes</source>
+            <translation>గమనికలు</translation>
+        </message>
+        <message>
+            <source>Notes that stay on this PC.</source>
+            <translation>ఈ PCలోనే ఉండే గమనికలు.</translation>
+        </message>
+        <message>
+            <source>Remote</source>
+            <translation>రిమోట్</translation>
+        </message>
+        <message>
+            <source>Remote Desktop and SSH.</source>
+            <translation>రిమోట్ డెస్క్‌టాప్ మరియు SSH.</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>సంగీతం</translation>
+        </message>
+        <message>
+            <source>Plays your own music files.</source>
+            <translation>మీ సొంత మ్యూజిక్ ఫైళ్లను ప్లే చేస్తుంది.</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>వీడియోలు</translation>
+        </message>
+        <message>
+            <source>Plays your own videos.</source>
+            <translation>మీ సొంత వీడియోలను ప్లే చేస్తుంది.</translation>
+        </message>
+        <message>
+            <source>Voice</source>
+            <translation>స్వరం</translation>
+        </message>
+        <message>
+            <source>Record, with a transcript.</source>
+            <translation>ట్రాన్స్‌క్రిప్ట్‌తో రికార్డ్ చేయండి.</translation>
+        </message>
+        <message>
+            <source>Backup</source>
+            <translation>బ్యాకప్</translation>
+        </message>
+        <message>
+            <source>Encrypted backups to a drive.</source>
+            <translation>డ్రైవ్‌కు ఎన్‌క్రిప్ట్ చేసిన బ్యాకప్‌లు.</translation>
+        </message>
+        <message>
+            <source>Archive</source>
+            <translation>Archive</translation>
+        </message>
+        <message>
+            <source>Open and make zip files.</source>
+            <translation>zip ఫైళ్లను తెరవండి, సృష్టించండి.</translation>
+        </message>
+        <message>
+            <source>Calculator</source>
+            <translation>కాలిక్యులేటర్</translation>
+        </message>
+        <message>
+            <source>Standard and scientific.</source>
+            <translation>ప్రామాణికం మరియు శాస్త్రీయం.</translation>
+        </message>
+        <message>
+            <source>Terminal</source>
+            <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>The command line.</source>
+            <translation>కమాండ్ లైన్.</translation>
+        </message>
+        <message>
+            <source>Ganger</source>
+            <translation>Ganger</translation>
+        </message>
+        <message>
+            <source>AI coding agents on this PC. Beta.</source>
+            <translation>ఈ PCలో AI కోడింగ్ ఏజెంట్‌లు. బీటా.</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>కూలర్</translation>
+        </message>
+        <message>
+            <source>The screen, pump and fans of an NZXT Kraken.</source>
+            <translation>NZXT Kraken స్క్రీన్, పంప్ మరియు ఫ్యాన్‌లు.</translation>
+        </message>
+    </context>
+    <context>
         <name>DiscoverPage</name>
         <message>
             <source>Discover</source>

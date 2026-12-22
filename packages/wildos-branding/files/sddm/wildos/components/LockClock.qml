@@ -13,8 +13,7 @@ Item {
 
     property date now: new Date()
 
-    readonly property string dateFormat: Qt.locale(UI.RegionFormat.time).dateFormat(Locale.LongFormat).replace(/[,.\s]*y+[.年]?/, "").trim()
-        .replace(/^dddd, d MMMM$/, "dddd d MMMM")
+    readonly property string dateFormat: UI.RegionFormat.weekdayAndDay
 
     implicitWidth: Math.max(dateLabel.implicitWidth, timeLabel.implicitWidth)
     implicitHeight: dateLabel.height + 6 + timeBox.height

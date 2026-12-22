@@ -569,4 +569,11 @@
             <translation>Tento počítač</translation>
         </message>
     </context>
+    <context>
+        <name>Thumbnails</name>
+        <message>
+            <source>No preview</source>
+            <translation>Žádný náhled</translation>
+        </message>
+    </context>
 </TS>

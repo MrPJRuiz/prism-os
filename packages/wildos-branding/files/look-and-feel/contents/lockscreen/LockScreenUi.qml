@@ -164,7 +164,7 @@ Item {
             if (kind != 0)
                 return;
             lockScreenUi.showMessage(lockScreenUi.blocked ? lockScreenUi.blockedMessage
-                : mainBlock.pinMode ? Messages.wrongPin : Messages.wrongPassword);
+                : mainBlock.pinMode ? Messages.wrongPin() : Messages.wrongPassword());
             mainBlock.passwordHint = lockScreenUi.blocked || mainBlock.pinMode ? "" : UI.System.passwordHint();
             graceLockTimer.restart();
             notificationRemoveTimer.restart();

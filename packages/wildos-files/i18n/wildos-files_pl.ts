@@ -595,7 +595,7 @@
         </message>
         <message>
             <source>Audio CD</source>
-            <translation type="unfinished" />
+            <translation>Płyta audio CD</translation>
         </message>
     </context>
     <context>
@@ -2277,7 +2277,7 @@
         </message>
         <message>
             <source>Open it to play or copy the songs</source>
-            <translation type="unfinished" />
+            <translation>Otwórz, aby odtworzyć lub skopiować utwory</translation>
         </message>
     </context>
     <context>
@@ -3412,6 +3412,41 @@
         <message>
             <source>This folder was empty then.</source>
             <translation>Ten folder był wtedy pusty.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Piaskownica</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>Nie można otworzyć piaskownicy</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>Piaskownica potrzebuje ekranu Wayland pulpitu, a nie jest on dostępny.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>Nie można skonfigurować filtra wywołań systemowych piaskownicy.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>Nie można skonfigurować piaskownicy.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't make the sealed space for it.</source>
+            <translation>System Wild OS nie mógł utworzyć dla niej odizolowanej przestrzeni.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>Aplikacja %1 od razu się zamknęła</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>Może potrzebować czegoś, czego piaskownica nie wpuszcza, na przykład Internetu.</translation>
         </message>
     </context>
     <context>

@@ -597,15 +597,15 @@
         </message>
         <message>
             <source>Installed pointers</source>
-            <translation type="unfinished" />
+            <translation>Asennetut osoittimet</translation>
         </message>
         <message>
             <source>Other pointer sets on this PC</source>
-            <translation type="unfinished" />
+            <translation>Muut osoitinsarjat tässä tietokoneessa</translation>
         </message>
         <message>
             <source>Choose a pointer set</source>
-            <translation type="unfinished" />
+            <translation>Valitse osoitinsarja</translation>
         </message>
     </context>
     <context>
@@ -18500,6 +18500,241 @@
         <message>
             <source>Choose a folder of pictures</source>
             <translation>Valitse kuvakansio</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>Ajurit asennettu</translation>
+        </message>
+        <message>
+            <source>Wild OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>Wild OS asensi ajureita tämän tietokoneen laitteistolle. Ota ne käyttöön käynnistämällä uudelleen.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>Ota ääni käyttöön käynnistämällä uudelleen</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Wild OS switched it to another one, which works after a restart.</source>
+            <translation>Tämän tietokoneen äänipiiri ei käynnistynyt tavallisella ajurillaan. Wild OS vaihtoi sen toiseen, joka toimii uudelleenkäynnistyksen jälkeen.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>Korjaa grafiikka käynnistämällä uudelleen</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Wild OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>Näytönohjaimesi ei käynnistynyt oikein, joten suoritin piirtää näytön kuvan ja videot ja sivustot toimivat hitaasti. Wild OS muutti asetusta, joka ei sovi tälle tietokoneelle. Ota näytönohjain käyttöön käynnistämällä uudelleen.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>Näytönohjaimesi ei toimi</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Wild OS ei voinut käynnistää tämän tietokoneen näytönohjainta, joten suoritin piirtää näytön kuvan. Videot, pelit ja jotkin sivustot toimivat hitaammin kuin niiden pitäisi.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>Hanki NVIDIAn ajuri</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>NVIDIA-näytönohjaimesi käyttää perusajuria. NVIDIAn ajuri on nopeampi ja toimii useampien sovellusten ja pelien kanssa.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>Vaihda NVIDIAn omaan ajuriin</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>Debianin NVIDIA-ajuri toimii edelleen tässä tietokoneessa, mutta NVIDIAn oma versio on uudempi ja siinä on vähemmän vikoja peleissä, etenkin VSyncin kanssa. Vaihda ajuri Asetuksissa, kun sinulle sopii.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>Wi-Fi tarvitsee ajurin</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>Tämän tietokoneen Broadcom-Wi-Fi tarvitsee Broadcomin ajurin. Muodosta yhteys kaapelilla tai jakamalla puhelimen yhteys ja ota se sitten käyttöön Asetuksissa.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Xbox Wireless Adapter tarvitsee ajurin</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>Ohjaimet eivät voi muodostaa yhteyttä Xbox Wireless Adapteriin, ennen kuin sen ajuri on asennettu. Ota se käyttöön Asetuksissa.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>Kamerasi tarvitsee ajurin</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>Tämän Macin FaceTime HD -kamera tarvitsee ajurin ja Applen ohjelmiston. Ota se käyttöön Asetuksissa.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Määritä</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>Roskakori</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>vanhat palautuspisteet</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>päivitystiedostot</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>sovellusten välimuistit</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>poistettujen sovellusten jäänteet</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>Windows-tilan käyttämätön tila</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>suuret tiedostot Latauksissa</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>Tilaa vapautettiin automaattisesti</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Wild OS cleared %1: %2.</source>
+            <translation>Levy oli lähes täynnä, joten Wild OS vapautti %1: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>Avaa Asetukset</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>NVIDIAn ajuri poistettiin</translation>
+        </message>
+        <message>
+            <source>Wild OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/wildos/graphics-driver.</source>
+            <translation>Wild OS palautti avoimen ajurin, jotta näyttö toimii edelleen, ja käynnistyi sitten uudelleen. Voit kokeilla NVIDIAn ajuria uudelleen tai valita toisen version kohdassa Asetukset &gt; Grafiikka-ajuri. Tieto siitä, mitä tietokone oli tekemässä, on tallennettu kohteeseen /var/log/wildos/graphics-driver.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>NVIDIAn ajuri ei käynnistynyt</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>Wild OS käynnistyi avoimella ajurilla, jotta näyttö toimii edelleen. Voit asentaa NVIDIAn ajurin uudelleen kohdassa Asetukset &gt; Grafiikka-ajuri. Tapahtuman tiedot ovat tiedostossa /var/log/wildos/graphics-driver.log.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>Käynnistä vielä kerran uudelleen 32-bittisiä sovelluksia varten</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Wild OS has updated it now. Restart once more and they will work.</source>
+            <translation>Steam ja 32-bittiset sovellukset otettiin käyttöön, mutta käynnistysvalikkoa ei päivitetty, joten ne eivät toimineet. Wild OS on nyt päivittänyt sen. Käynnistä vielä kerran uudelleen, niin ne toimivat.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>32-bittisiä sovelluksia ei voitu ottaa käyttöön</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Wild OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/wildos/32bit.log.</source>
+            <translation>Steam ja 32-bittiset sovellukset on otettu käyttöön, mutta Wild OS ei voinut päivittää käynnistysvalikkoa, joten ne eivät vieläkään toimi eikä uudelleenkäynnistys muuta asiaa. Virheen tiedot ovat tiedostossa /var/log/wildos/32bit.log.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>Säästä muistia on käytössä</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Wild OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>Tässä tietokoneessa on enintään 4 Gt muistia, joten Wild OS pakkaa muistia, jota ei ole käytetty vähään aikaan. Voit poistaa tämän käytöstä kohdassa Asetukset &gt; Virta.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>Säästä muistia on pois käytöstä</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>Tässä tietokoneessa on tarpeeksi muistia, jotta sovellukset avautuvat mahdollisimman nopeasti. Voit ottaa Säästä muistia -toiminnon käyttöön milloin tahansa kohdassa Asetukset &gt; Virta.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Ota käyttöön</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>Pidä ennallaan</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>Käytetäänkö vähemmän muistia?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Wild OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>Säästä muistia -toiminto pakkaa muistia, jota ei ole käytetty vähään aikaan, jotta Wild OS käyttää sitä vähemmän. Sovellukset voivat avautua hieman hitaammin, kun tietokone on ollut käyttämättömänä. Voit muuttaa tätä milloin tahansa kohdassa Asetukset &gt; Virta.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>NVIDIAn ajuri</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>Wi-Fi-ajuri</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Xbox Wireless Adapterin ajuri</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>Kameran ajuri</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>Käynnistä uudelleen, ja heti kun sininen näyttö tulee esiin, paina alanuolinäppäintä (se odottaa vain 10 sekuntia). Valitse Enroll MOK, älä Continue boot, sitten Continue ja sitten Yes. Kirjoita koodi %1 pienillä kirjaimilla ja paina Enter (kirjoittaessa ei näy mitään). Valitse lopuksi Reboot. Asetuksissa on kuva näytöstä.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>%1 ei voi käynnistyä, kun Suojattu käynnistys on käytössä</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>Tämän tietokoneen laiteohjelmisto ei hyväksynyt pyyntöä luottaa ajurin avaimeen, joten sinistä näyttöä avaimen hyväksymiseen ei tule. Asetuksista näet, mitä voit tehdä.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>Sinistä näyttöä ei tullut</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 on poissa käytöstä, koska sen avainta ei ole vieläkään hyväksytty ja tämä tietokone käynnistyi kysymättä sinulta.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>Ajurin avainta ei hyväksytty</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 on poissa käytöstä, koska sininen näyttö aikakatkaistiin, suljettiin tai ei saanut oikeaa koodia. Näyttö tulee uudelleen esiin seuraavassa uudelleenkäynnistyksessä.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1 vaatii vielä yhden vaiheen</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>Suojattu käynnistys on käytössä, joten tämän tietokoneen on luotettava avaimeen, jolla ajuri on allekirjoitettu.</translation>
         </message>
     </context>
     <context>

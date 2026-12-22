@@ -569,4 +569,11 @@
             <translation>Máy tính này</translation>
         </message>
     </context>
+    <context>
+        <name>Thumbnails</name>
+        <message>
+            <source>No preview</source>
+            <translation>Không có bản xem trước</translation>
+        </message>
+    </context>
 </TS>

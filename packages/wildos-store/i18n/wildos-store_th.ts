@@ -678,6 +678,569 @@
         </message>
     </context>
     <context>
+        <name>Curated</name>
+        <message>
+            <source>Painting and photo editing</source>
+            <translation>วาดภาพและแก้ไขรูปภาพ</translation>
+        </message>
+        <message>
+            <source>Photoshop</source>
+            <translation>Photoshop</translation>
+        </message>
+        <message>
+            <source>Free, opens PSD files</source>
+            <translation>ฟรี เปิดไฟล์ PSD ได้</translation>
+        </message>
+        <message>
+            <source>Opens PSD files</source>
+            <translation>เปิดไฟล์ PSD ได้</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop</source>
+            <translation>ใช้แทน Photoshop ได้ดี</translation>
+        </message>
+        <message>
+            <source>Opens your PSD files and keeps their layers.</source>
+            <translation>เปิดไฟล์ PSD ของคุณโดยเก็บเลเยอร์ไว้ครบ</translation>
+        </message>
+        <message>
+            <source>Plays almost any video or audio</source>
+            <translation>เล่นวิดีโอหรือเสียงได้แทบทุกชนิด</translation>
+        </message>
+        <message>
+            <source>Windows Media Player</source>
+            <translation>Windows Media Player</translation>
+        </message>
+        <message>
+            <source>Free, no codecs to hunt for</source>
+            <translation>ฟรี ไม่ต้องหาตัวแปลงสัญญาณ</translation>
+        </message>
+        <message>
+            <source>Plays almost anything</source>
+            <translation>เล่นได้แทบทุกอย่าง</translation>
+        </message>
+        <message>
+            <source>A good swap for Windows Media Player</source>
+            <translation>ใช้แทน Windows Media Player ได้ดี</translation>
+        </message>
+        <message>
+            <source>Plays the files Media Player could, and plenty it couldn't, with nothing extra to install.</source>
+            <translation>เล่นไฟล์ที่ Media Player เล่นได้ และอีกมากที่เล่นไม่ได้ โดยไม่ต้องติดตั้งอะไรเพิ่ม</translation>
+        </message>
+        <message>
+            <source>A fast web browser that blocks ads and trackers</source>
+            <translation>เว็บเบราว์เซอร์ที่รวดเร็วและบล็อกโฆษณากับตัวติดตาม</translation>
+        </message>
+        <message>
+            <source>A private web browser</source>
+            <translation>เว็บเบราว์เซอร์ที่เป็นส่วนตัว</translation>
+        </message>
+        <message>
+            <source>Microsoft Edge</source>
+            <translation>Microsoft Edge</translation>
+        </message>
+        <message>
+            <source>Free, blocks ads and trackers</source>
+            <translation>ฟรี บล็อกโฆษณาและตัวติดตาม</translation>
+        </message>
+        <message>
+            <source>Blocks ads</source>
+            <translation>บล็อกโฆษณา</translation>
+        </message>
+        <message>
+            <source>A good swap for Edge and Chrome</source>
+            <translation>ใช้แทน Edge และ Chrome ได้ดี</translation>
+        </message>
+        <message>
+            <source>Built on the same engine as Chrome, so your sites and extensions work, without the tracking.</source>
+            <translation>สร้างบนเอนจินเดียวกับ Chrome เว็บไซต์และส่วนขยายของคุณจึงใช้งานได้ โดยไม่มีการติดตาม</translation>
+        </message>
+        <message>
+            <source>Brave is a fast web browser built on the same engine as Chrome, so websites and Chrome extensions work as you expect. It blocks ads and trackers out of the box and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Brave เป็นเว็บเบราว์เซอร์ที่รวดเร็ว สร้างบนเอนจินเดียวกับ Chrome เว็บไซต์และส่วนขยายของ Chrome จึงทำงานได้ตามที่คุณคาดไว้ บล็อกโฆษณาและตัวติดตามตั้งแต่เริ่มใช้ และนำเข้าบุ๊กมาร์กกับรหัสผ่านของคุณจาก Edge หรือ Chrome ได้</translation>
+        </message>
+        <message>
+            <source>A private browser that makes you look like every other user</source>
+            <translation>เบราว์เซอร์ส่วนตัวที่ทำให้คุณดูเหมือนผู้ใช้คนอื่นๆ ทุกคน</translation>
+        </message>
+        <message>
+            <source>Private browsing, nothing kept</source>
+            <translation>ท่องเว็บแบบส่วนตัว ไม่เก็บอะไรไว้</translation>
+        </message>
+        <message>
+            <source>InPrivate browsing</source>
+            <translation>การเรียกดูแบบ InPrivate</translation>
+        </message>
+        <message>
+            <source>Free, forgets everything when closed</source>
+            <translation>ฟรี ลืมทุกอย่างเมื่อปิด</translation>
+        </message>
+        <message>
+            <source>Forgets everything</source>
+            <translation>ลืมทุกอย่าง</translation>
+        </message>
+        <message>
+            <source>A good swap for InPrivate windows</source>
+            <translation>ใช้แทนหน้าต่าง InPrivate ได้ดี</translation>
+        </message>
+        <message>
+            <source>Every window is private, and sites see the same browser as everyone else's.</source>
+            <translation>ทุกหน้าต่างเป็นส่วนตัว และเว็บไซต์จะเห็นเบราว์เซอร์ของคุณเหมือนกับของคนอื่นๆ</translation>
+        </message>
+        <message>
+            <source>Mullvad Browser is made with the Tor Project to stop websites telling you apart from other people. It keeps no history, blocks trackers and clears everything when you close it.</source>
+            <translation>Mullvad Browser สร้างร่วมกับ Tor Project เพื่อไม่ให้เว็บไซต์แยกคุณออกจากคนอื่นได้ ไม่เก็บประวัติ บล็อกตัวติดตาม และล้างทุกอย่างเมื่อคุณปิด</translation>
+        </message>
+        <message>
+            <source>Mozilla's web browser</source>
+            <translation>เว็บเบราว์เซอร์ของ Mozilla</translation>
+        </message>
+        <message>
+            <source>Firefox is the web browser made by Mozilla, a non-profit. It runs on its own engine rather than Chrome's, and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Firefox เป็นเว็บเบราว์เซอร์ที่สร้างโดย Mozilla ซึ่งเป็นองค์กรไม่แสวงหากำไร ทำงานบนเอนจินของตัวเอง ไม่ใช่ของ Chrome และนำเข้าบุ๊กมาร์กกับรหัสผ่านของคุณจาก Edge หรือ Chrome ได้</translation>
+        </message>
+        <message>
+            <source>Email, calendar and contacts</source>
+            <translation>อีเมล ปฏิทิน และผู้ติดต่อ</translation>
+        </message>
+        <message>
+            <source>Outlook</source>
+            <translation>Outlook</translation>
+        </message>
+        <message>
+            <source>Free, works with Outlook.com and Gmail</source>
+            <translation>ฟรี ใช้ได้กับ Outlook.com และ Gmail</translation>
+        </message>
+        <message>
+            <source>Works with Outlook.com</source>
+            <translation>ใช้ได้กับ Outlook.com</translation>
+        </message>
+        <message>
+            <source>A good swap for Outlook</source>
+            <translation>ใช้แทน Outlook ได้ดี</translation>
+        </message>
+        <message>
+            <source>Signs in to Outlook.com, Microsoft 365 and Gmail accounts, with your calendar alongside.</source>
+            <translation>ลงชื่อเข้าใช้บัญชี Outlook.com, Microsoft 365 และ Gmail พร้อมปฏิทินของคุณอยู่ข้างๆ</translation>
+        </message>
+        <message>
+            <source>Fortnite and your Epic library</source>
+            <translation>Fortnite และคลังเกม Epic ของคุณ</translation>
+        </message>
+        <message>
+            <source>Free, from Epic</source>
+            <translation>ฟรี จาก Epic</translation>
+        </message>
+        <message>
+            <source>Wild OS recommends getting the Epic Games Launcher straight from Epic. The Flathub version isn't made by Epic and runs in a sandbox, which can stop games finding their install folder and stops games with anti-cheat, such as Fortnite, from starting. Download it from Epic's site and open it.</source>
+            <translation>Wild OS แนะนำให้รับ Epic Games Launcher จาก Epic โดยตรง เวอร์ชัน Flathub ไม่ได้สร้างโดย Epic และทำงานในแซนด์บ็อกซ์ ซึ่งอาจทำให้เกมหาโฟลเดอร์ติดตั้งไม่พบ และทำให้เกมที่มีระบบป้องกันการโกง เช่น Fortnite เริ่มไม่ได้ ดาวน์โหลดจากเว็บไซต์ของ Epic แล้วเปิด</translation>
+        </message>
+        <message>
+            <source>Get the Epic Games Launcher from Epic</source>
+            <translation>รับ Epic Games Launcher จาก Epic</translation>
+        </message>
+        <message>
+            <source>For your Windows games</source>
+            <translation>สำหรับเกม Windows ของคุณ</translation>
+        </message>
+        <message>
+            <source>Steam for Windows</source>
+            <translation>Steam สำหรับ Windows</translation>
+        </message>
+        <message>
+            <source>Free, plays most Windows games</source>
+            <translation>ฟรี เล่นเกม Windows ได้เกือบทั้งหมด</translation>
+        </message>
+        <message>
+            <source>Wild OS recommends Valve's own Steam. This Flathub version runs games in a sandbox, which can stop controllers, overlays and games with anti-cheat from working. Uninstall it, and Get installs Valve's.</source>
+            <translation>Wild OS แนะนำ Steam ของ Valve เอง เวอร์ชัน Flathub นี้เรียกใช้เกมในแซนด์บ็อกซ์ ซึ่งอาจทำให้คอนโทรลเลอร์ โอเวอร์เลย์ และเกมที่มีระบบป้องกันการโกงใช้งานไม่ได้ ถอนการติดตั้งเวอร์ชันนี้ แล้วปุ่มรับจะติดตั้งเวอร์ชันของ Valve</translation>
+        </message>
+        <message>
+            <source>Plays Windows games</source>
+            <translation>เล่นเกม Windows ได้</translation>
+        </message>
+        <message>
+            <source>Your Steam library comes with you</source>
+            <translation>คลังเกม Steam ของคุณตามมาด้วย</translation>
+        </message>
+        <message>
+            <source>Sign in and most of your Windows games install and play as they did before.</source>
+            <translation>ลงชื่อเข้าใช้ แล้วเกม Windows ส่วนใหญ่ของคุณจะติดตั้งและเล่นได้เหมือนเดิม</translation>
+        </message>
+        <message>
+            <source>Steam on Wild OS runs most Windows games through Proton, which is built in. Sign in and your library is there, with saves synced through Steam Cloud.</source>
+            <translation>Steam บน Wild OS เรียกใช้เกม Windows ส่วนใหญ่ผ่าน Proton ซึ่งมีมาให้ในตัว ลงชื่อเข้าใช้แล้วคลังเกมของคุณจะอยู่ที่นั่น พร้อมเซฟเกมที่ซิงค์ผ่าน Steam Cloud</translation>
+        </message>
+        <message>
+            <source>Photo retouching and editing</source>
+            <translation>รีทัชและแก้ไขรูปภาพ</translation>
+        </message>
+        <message>
+            <source>Photoshop Elements</source>
+            <translation>Photoshop Elements</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop Elements</source>
+            <translation>ใช้แทน Photoshop Elements ได้ดี</translation>
+        </message>
+        <message>
+            <source>Retouch, crop and fix photos with layers, masks and filters.</source>
+            <translation>รีทัช ครอบตัด และแก้ไขรูปภาพด้วยเลเยอร์ มาสก์ และตัวกรอง</translation>
+        </message>
+        <message>
+            <source>Vector drawing and logos</source>
+            <translation>วาดภาพเวกเตอร์และโลโก้</translation>
+        </message>
+        <message>
+            <source>Illustrator</source>
+            <translation>Illustrator</translation>
+        </message>
+        <message>
+            <source>Free, opens SVG and PDF files</source>
+            <translation>ฟรี เปิดไฟล์ SVG และ PDF ได้</translation>
+        </message>
+        <message>
+            <source>Opens SVG and PDF</source>
+            <translation>เปิด SVG และ PDF ได้</translation>
+        </message>
+        <message>
+            <source>A good swap for Illustrator</source>
+            <translation>ใช้แทน Illustrator ได้ดี</translation>
+        </message>
+        <message>
+            <source>Draws logos, diagrams and print work, and opens SVG, PDF and many AI files.</source>
+            <translation>วาดโลโก้ ไดอะแกรม และงานพิมพ์ พร้อมเปิดไฟล์ SVG, PDF และไฟล์ AI ได้จำนวนมาก</translation>
+        </message>
+        <message>
+            <source>Video editing</source>
+            <translation>ตัดต่อวิดีโอ</translation>
+        </message>
+        <message>
+            <source>Clipchamp</source>
+            <translation>Clipchamp</translation>
+        </message>
+        <message>
+            <source>Free, edits in 4K</source>
+            <translation>ฟรี ตัดต่อแบบ 4K ได้</translation>
+        </message>
+        <message>
+            <source>Edits in 4K</source>
+            <translation>ตัดต่อแบบ 4K ได้</translation>
+        </message>
+        <message>
+            <source>A good swap for Clipchamp</source>
+            <translation>ใช้แทน Clipchamp ได้ดี</translation>
+        </message>
+        <message>
+            <source>Cut, trim and add titles and music on a proper timeline, then export for YouTube or your phone.</source>
+            <translation>ตัด เล็ม และเพิ่มชื่อเรื่องกับเพลงบนไทม์ไลน์เต็มรูปแบบ แล้วส่งออกไปยัง YouTube หรือโทรศัพท์ของคุณ</translation>
+        </message>
+        <message>
+            <source>Screen recording and streaming</source>
+            <translation>บันทึกหน้าจอและสตรีม</translation>
+        </message>
+        <message>
+            <source>Xbox Game Bar recording</source>
+            <translation>การบันทึกของ Xbox Game Bar</translation>
+        </message>
+        <message>
+            <source>Free, records and streams</source>
+            <translation>ฟรี บันทึกและสตรีมได้</translation>
+        </message>
+        <message>
+            <source>Records and streams</source>
+            <translation>บันทึกและสตรีมได้</translation>
+        </message>
+        <message>
+            <source>A good swap for Game Bar recording</source>
+            <translation>ใช้แทนการบันทึกของ Game Bar ได้ดี</translation>
+        </message>
+        <message>
+            <source>Records your screen or a game, or streams it live to Twitch and YouTube.</source>
+            <translation>บันทึกหน้าจอหรือเกมของคุณ หรือสตรีมสดไปยัง Twitch และ YouTube</translation>
+        </message>
+        <message>
+            <source>Record and edit audio</source>
+            <translation>บันทึกและแก้ไขเสียง</translation>
+        </message>
+        <message>
+            <source>Sound Recorder</source>
+            <translation>เครื่องบันทึกเสียง</translation>
+        </message>
+        <message>
+            <source>Free, records and edits sound</source>
+            <translation>ฟรี บันทึกและแก้ไขเสียงได้</translation>
+        </message>
+        <message>
+            <source>Edits audio</source>
+            <translation>แก้ไขเสียงได้</translation>
+        </message>
+        <message>
+            <source>A good swap for Sound Recorder</source>
+            <translation>ใช้แทนเครื่องบันทึกเสียงได้ดี</translation>
+        </message>
+        <message>
+            <source>Records from your microphone and lets you cut, clean up and export the result.</source>
+            <translation>บันทึกจากไมโครโฟนของคุณ แล้วตัด ปรับเสียงให้สะอาด และส่งออกผลลัพธ์ได้</translation>
+        </message>
+        <message>
+            <source>Reads PDFs and fills in forms</source>
+            <translation>อ่าน PDF และกรอกแบบฟอร์ม</translation>
+        </message>
+        <message>
+            <source>Adobe Acrobat Reader</source>
+            <translation>Adobe Acrobat Reader</translation>
+        </message>
+        <message>
+            <source>Free, signs and fills in PDFs</source>
+            <translation>ฟรี เซ็นและกรอก PDF ได้</translation>
+        </message>
+        <message>
+            <source>Fills in PDF forms</source>
+            <translation>กรอกแบบฟอร์ม PDF ได้</translation>
+        </message>
+        <message>
+            <source>A good swap for Acrobat Reader</source>
+            <translation>ใช้แทน Acrobat Reader ได้ดี</translation>
+        </message>
+        <message>
+            <source>Reads, annotates and fills in PDF forms, and can add your signature.</source>
+            <translation>อ่าน ใส่คำอธิบายประกอบ และกรอกแบบฟอร์ม PDF ทั้งยังเพิ่มลายเซ็นของคุณได้</translation>
+        </message>
+        <message>
+            <source>Plain text notes and files</source>
+            <translation>บันทึกย่อและไฟล์ข้อความธรรมดา</translation>
+        </message>
+        <message>
+            <source>Notepad</source>
+            <translation>Notepad</translation>
+        </message>
+        <message>
+            <source>Free, opens any text file</source>
+            <translation>ฟรี เปิดไฟล์ข้อความได้ทุกไฟล์</translation>
+        </message>
+        <message>
+            <source>Plain text</source>
+            <translation>ข้อความธรรมดา</translation>
+        </message>
+        <message>
+            <source>A good swap for Notepad</source>
+            <translation>ใช้แทน Notepad ได้ดี</translation>
+        </message>
+        <message>
+            <source>Opens any text file instantly, with tabs and colour for code.</source>
+            <translation>เปิดไฟล์ข้อความใดก็ได้ทันที มีแท็บและสีสำหรับโค้ด</translation>
+        </message>
+        <message>
+            <source>Simple drawing</source>
+            <translation>วาดภาพอย่างง่าย</translation>
+        </message>
+        <message>
+            <source>Paint</source>
+            <translation>ระบายสี</translation>
+        </message>
+        <message>
+            <source>Free, quick and simple</source>
+            <translation>ฟรี รวดเร็วและใช้ง่าย</translation>
+        </message>
+        <message>
+            <source>Quick sketches</source>
+            <translation>สเก็ตช์อย่างรวดเร็ว</translation>
+        </message>
+        <message>
+            <source>A good swap for Paint</source>
+            <translation>ใช้แทนโปรแกรมระบายสีได้ดี</translation>
+        </message>
+        <message>
+            <source>Quick drawings, crops and annotations without learning anything new.</source>
+            <translation>วาด ครอบตัด และใส่คำอธิบายประกอบได้รวดเร็วโดยไม่ต้องเรียนรู้อะไรใหม่</translation>
+        </message>
+        <message>
+            <source>Zip, 7z and RAR files</source>
+            <translation>ไฟล์ Zip, 7z และ RAR</translation>
+        </message>
+        <message>
+            <source>WinRAR and 7-Zip</source>
+            <translation>WinRAR และ 7-Zip</translation>
+        </message>
+        <message>
+            <source>Free, opens RAR and 7z</source>
+            <translation>ฟรี เปิด RAR และ 7z ได้</translation>
+        </message>
+        <message>
+            <source>Opens RAR and 7z</source>
+            <translation>เปิด RAR และ 7z ได้</translation>
+        </message>
+        <message>
+            <source>A good swap for WinRAR and 7-Zip</source>
+            <translation>ใช้แทน WinRAR และ 7-Zip ได้ดี</translation>
+        </message>
+        <message>
+            <source>Opens and makes zip, 7z and RAR archives straight from Files.</source>
+            <translation>เปิดและสร้างไฟล์เก็บถาวร zip, 7z และ RAR ได้จากแอปไฟล์โดยตรง</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen clips</source>
+            <translation>ภาพหน้าจอและคลิปหน้าจอ</translation>
+        </message>
+        <message>
+            <source>Snipping Tool</source>
+            <translation>เครื่องมือสนิป</translation>
+        </message>
+        <message>
+            <source>Free, grabs any part of the screen</source>
+            <translation>ฟรี จับภาพส่วนใดของหน้าจอก็ได้</translation>
+        </message>
+        <message>
+            <source>Press Print Screen</source>
+            <translation>กด Print Screen</translation>
+        </message>
+        <message>
+            <source>A good swap for Snipping Tool</source>
+            <translation>ใช้แทนเครื่องมือสนิปได้ดี</translation>
+        </message>
+        <message>
+            <source>Press Print Screen to grab the screen, a window or an area, then mark it up.</source>
+            <translation>กด Print Screen เพื่อจับภาพหน้าจอ หน้าต่าง หรือพื้นที่ที่เลือก แล้วทำเครื่องหมายบนภาพ</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>เขียน</translation>
+        </message>
+        <message>
+            <source>Opens your Word files.</source>
+            <translation>เปิดไฟล์ Word ของคุณ</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Tables</translation>
+        </message>
+        <message>
+            <source>Opens your Excel files.</source>
+            <translation>เปิดไฟล์ Excel ของคุณ</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Slides</translation>
+        </message>
+        <message>
+            <source>Opens your PowerPoint files.</source>
+            <translation>เปิดไฟล์ PowerPoint ของคุณ</translation>
+        </message>
+        <message>
+            <source>Mail</source>
+            <translation>จดหมาย</translation>
+        </message>
+        <message>
+            <source>Mail, calendar and people.</source>
+            <translation>จดหมาย ปฏิทิน และผู้คน</translation>
+        </message>
+        <message>
+            <source>PDF</source>
+            <translation>PDF</translation>
+        </message>
+        <message>
+            <source>Read, fill in and sign.</source>
+            <translation>อ่าน กรอก และเซ็น</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>จับภาพ</translation>
+        </message>
+        <message>
+            <source>Screenshots and recording.</source>
+            <translation>ภาพหน้าจอและการบันทึก</translation>
+        </message>
+        <message>
+            <source>Notes</source>
+            <translation>หมายเหตุ</translation>
+        </message>
+        <message>
+            <source>Notes that stay on this PC.</source>
+            <translation>บันทึกย่อที่อยู่แต่บนพีซีเครื่องนี้</translation>
+        </message>
+        <message>
+            <source>Remote</source>
+            <translation>การเข้าถึงระยะไกล</translation>
+        </message>
+        <message>
+            <source>Remote Desktop and SSH.</source>
+            <translation>เดสก์ท็อประยะไกลและ SSH</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>เพลง</translation>
+        </message>
+        <message>
+            <source>Plays your own music files.</source>
+            <translation>เล่นไฟล์เพลงของคุณเอง</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>วิดีโอ</translation>
+        </message>
+        <message>
+            <source>Plays your own videos.</source>
+            <translation>เล่นวิดีโอของคุณเอง</translation>
+        </message>
+        <message>
+            <source>Voice</source>
+            <translation>เสียง</translation>
+        </message>
+        <message>
+            <source>Record, with a transcript.</source>
+            <translation>บันทึกเสียงพร้อมข้อความถอดเสียง</translation>
+        </message>
+        <message>
+            <source>Backup</source>
+            <translation>การสำรองข้อมูล</translation>
+        </message>
+        <message>
+            <source>Encrypted backups to a drive.</source>
+            <translation>สำรองข้อมูลแบบเข้ารหัสลงไดรฟ์</translation>
+        </message>
+        <message>
+            <source>Archive</source>
+            <translation>Archive</translation>
+        </message>
+        <message>
+            <source>Open and make zip files.</source>
+            <translation>เปิดและสร้างไฟล์ zip</translation>
+        </message>
+        <message>
+            <source>Calculator</source>
+            <translation>เครื่องคิดเลข</translation>
+        </message>
+        <message>
+            <source>Standard and scientific.</source>
+            <translation>แบบมาตรฐานและวิทยาศาสตร์</translation>
+        </message>
+        <message>
+            <source>Terminal</source>
+            <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>The command line.</source>
+            <translation>บรรทัดคำสั่ง</translation>
+        </message>
+        <message>
+            <source>Ganger</source>
+            <translation>Ganger</translation>
+        </message>
+        <message>
+            <source>AI coding agents on this PC. Beta.</source>
+            <translation>เอเจนต์ AI เขียนโค้ดบนพีซีเครื่องนี้ เบต้า</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Cooler</translation>
+        </message>
+        <message>
+            <source>The screen, pump and fans of an NZXT Kraken.</source>
+            <translation>หน้าจอ ปั๊ม และพัดลมของ NZXT Kraken</translation>
+        </message>
+    </context>
+    <context>
         <name>DiscoverPage</name>
         <message>
             <source>Discover</source>

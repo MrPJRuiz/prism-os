@@ -2453,6 +2453,10 @@
             <source>This week's camera and microphone use in History</source>
             <translation>Використання камери й мікрофона цього тижня в журналі</translation>
         </message>
+        <message>
+            <source>In use now</source>
+            <translation>Зараз використовується</translation>
+        </message>
     </context>
     <context>
         <name>PasswordPill</name>
@@ -2545,6 +2549,77 @@
         <message>
             <source>Now</source>
             <translation>Зараз</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Turn back on</source>
+            <translation>Увімкнути знову</translation>
+        </message>
+        <message>
+            <source>The network is off</source>
+            <translation>Мережу вимкнено</translation>
+        </message>
+        <message>
+            <source>The panic key cut it. Turn it back on when you are ready.</source>
+            <translation>Її вимкнула екстрена клавіша. Увімкніть мережу знову, коли будете готові.</translation>
+        </message>
+        <message>
+            <source>A USB device</source>
+            <translation>USB-пристрій</translation>
+        </message>
+        <message>
+            <source>%1 says it's a keyboard. Allow it only if you plugged in a keyboard.</source>
+            <translation>%1 видає себе за клавіатуру. Дозвольте, лише якщо ви підключили клавіатуру.</translation>
+        </message>
+        <message>
+            <source>%1 says it's a network adapter. Allow it only if you recognise it.</source>
+            <translation>%1 видає себе за мережевий адаптер. Дозвольте, лише якщо ви впізнаєте цей пристрій.</translation>
+        </message>
+        <message>
+            <source>%1 was plugged in. Allow it only if you recognise it.</source>
+            <translation>Підключено %1. Дозвольте, лише якщо ви впізнаєте цей пристрій.</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Переглянути</translation>
+        </message>
+        <message>
+            <source>Allow once</source>
+            <translation>Дозволити один раз</translation>
+        </message>
+        <message>
+            <source>Keep blocked</source>
+            <translation>Залишити заблокованим</translation>
+        </message>
+        <message>
+            <source>Wild OS blocked a USB device</source>
+            <translation>Wild OS заблокувала USB-пристрій</translation>
+        </message>
+        <message>
+            <source>You can also allow it from the shield on the taskbar.</source>
+            <translation>Його також можна дозволити, натиснувши щит на панелі завдань.</translation>
+        </message>
+        <message>
+            <source>A security update has been ready for over a day. Installing it keeps your computer protected.</source>
+            <translation>Оновлення системи безпеки готове вже понад добу. Інсталюйте його, щоб захистити комп'ютер.</translation>
+        </message>
+        <message>
+            <source>%1 security updates have been ready for over a day. Installing them keeps your computer protected.</source>
+            <translation>Оновлення системи безпеки (%1) готові вже понад добу. Інсталюйте їх, щоб захистити комп'ютер.</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>Пізніше</translation>
+        </message>
+        <message>
+            <source>Install now</source>
+            <translation>Установити зараз</translation>
+        </message>
+        <message>
+            <source>Security updates are waiting</source>
+            <translation>Оновлення безпеки очікують</translation>
         </message>
     </context>
     <context>

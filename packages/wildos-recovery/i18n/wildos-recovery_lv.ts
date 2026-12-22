@@ -513,4 +513,31 @@
             <translation>Atpakaļ</translation>
         </message>
     </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Keep this version</source>
+            <translation>Paturēt šo versiju</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>Restartēt</translation>
+        </message>
+        <message>
+            <source>You're trying a restore point</source>
+            <translation>Jūs izmēģināt atjaunošanas punktu</translation>
+        </message>
+        <message>
+            <source>This is your PC as it was at an earlier restore point. Nothing has changed yet. Keep this version, or restart to return to your PC as it was.</source>
+            <translation>Šis ir jūsu dators tāds, kāds tas bija agrākā atjaunošanas punktā. Pagaidām nekas nav mainīts. Paturiet šo versiju vai restartējiet, lai atgrieztos pie datora iepriekšējā stāvokļa.</translation>
+        </message>
+        <message>
+            <source>Wild OS could not go back</source>
+            <translation>Wild OS neizdevās atgriezties pie agrāka stāvokļa</translation>
+        </message>
+        <message>
+            <source>Nothing was changed. You can try again, or restart and hold Shift for start-up recovery, which can also go back.</source>
+            <translation>Nekas netika mainīts. Varat mēģināt vēlreiz vai restartēt datoru, turot nospiestu Shift, lai atvērtu startēšanas atkopšanu, kurā arī var atgriezties pie agrāka stāvokļa.</translation>
+        </message>
+    </context>
 </TS>

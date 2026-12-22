@@ -2452,6 +2452,10 @@
             <source>This week's camera and microphone use in History</source>
             <translation>Използването на камерата и микрофона тази седмица в История</translation>
         </message>
+        <message>
+            <source>In use now</source>
+            <translation>Използва се сега</translation>
+        </message>
     </context>
     <context>
         <name>PasswordPill</name>
@@ -2544,6 +2548,77 @@
         <message>
             <source>Now</source>
             <translation>Сега</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Turn back on</source>
+            <translation>Включване отново</translation>
+        </message>
+        <message>
+            <source>The network is off</source>
+            <translation>Мрежата е изключена</translation>
+        </message>
+        <message>
+            <source>The panic key cut it. Turn it back on when you are ready.</source>
+            <translation>Паник клавишът я прекъсна. Включете я отново, когато сте готови.</translation>
+        </message>
+        <message>
+            <source>A USB device</source>
+            <translation>USB устройство</translation>
+        </message>
+        <message>
+            <source>%1 says it's a keyboard. Allow it only if you plugged in a keyboard.</source>
+            <translation>%1 се представя като клавиатура. Разрешете достъпа само ако сте включили клавиатура.</translation>
+        </message>
+        <message>
+            <source>%1 says it's a network adapter. Allow it only if you recognise it.</source>
+            <translation>%1 се представя като мрежов адаптер. Разрешете достъпа само ако разпознавате устройството.</translation>
+        </message>
+        <message>
+            <source>%1 was plugged in. Allow it only if you recognise it.</source>
+            <translation>Включено е устройство: %1. Разрешете го само ако го разпознавате.</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Преглед</translation>
+        </message>
+        <message>
+            <source>Allow once</source>
+            <translation>Разрешаване веднъж</translation>
+        </message>
+        <message>
+            <source>Keep blocked</source>
+            <translation>Оставяне блокирано</translation>
+        </message>
+        <message>
+            <source>Wild OS blocked a USB device</source>
+            <translation>Wild OS блокира USB устройство</translation>
+        </message>
+        <message>
+            <source>You can also allow it from the shield on the taskbar.</source>
+            <translation>Можете да го разрешите и от щита в лентата на задачите.</translation>
+        </message>
+        <message>
+            <source>A security update has been ready for over a day. Installing it keeps your computer protected.</source>
+            <translation>От повече от ден има готова актуализация на защитата. Инсталирайте я, за да остане компютърът ви защитен.</translation>
+        </message>
+        <message>
+            <source>%1 security updates have been ready for over a day. Installing them keeps your computer protected.</source>
+            <translation>От повече от ден има готови актуализации на защитата (%1). Инсталирайте ги, за да остане компютърът ви защитен.</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>По-късно</translation>
+        </message>
+        <message>
+            <source>Install now</source>
+            <translation>Инсталиране сега</translation>
+        </message>
+        <message>
+            <source>Security updates are waiting</source>
+            <translation>Чакат актуализации за сигурност</translation>
         </message>
     </context>
     <context>

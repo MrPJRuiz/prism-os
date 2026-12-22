@@ -759,6 +759,153 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>The Windows app</source>
+            <translation>Aplikácia pre Windows</translation>
+        </message>
+        <message>
+            <source>Windows mode is still being set up. Windows apps open once it's finished.</source>
+            <translation>Režim Windows sa ešte nastavuje. Aplikácie pre Windows sa budú otvárať po dokončení.</translation>
+        </message>
+        <message>
+            <source>Windows mode is busy. Try again in a moment.</source>
+            <translation>Režim Windows je zaneprázdnený. O chvíľu to skúste znova.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't set up on this PC. Set it up again from Settings.</source>
+            <translation>Režim Windows nie je v tomto počítači nastavený. Nastavte ho znova v Nastaveniach.</translation>
+        </message>
+        <message>
+            <source>Windows mode on this PC is set up for another account.</source>
+            <translation>Režim Windows v tomto počítači je nastavený pre iné konto.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC is short of free memory. Close some apps, then try again.</source>
+            <translation>Systém Windows sa nedal spustiť, pretože tento počítač má málo voľnej pamäte. Zatvorte niektoré aplikácie a skúste to znova.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC's disk is full. Free up some space, then try again.</source>
+            <translation>Systém Windows sa nedal spustiť, pretože disk tohto počítača je plný. Uvoľnite miesto a skúste to znova.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because virtualisation isn't available. Check it's switched on in the PC's firmware settings.</source>
+            <translation>Systém Windows sa nedal spustiť, pretože virtualizácia nie je k dispozícii. Skontrolujte, či je zapnutá v nastaveniach firmvéru počítača.</translation>
+        </message>
+        <message>
+            <source>The part of Wild OS that runs Windows isn't answering. Restart the PC, then try again.</source>
+            <translation>Časť Wild OS, ktorá spúšťa systém Windows, neodpovedá. Reštartujte počítač a skúste to znova.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because Wild OS is using its drive. Close anything open from it, then try again.</source>
+            <translation>Systém Windows sa nedal spustiť, pretože Wild OS používa jeho jednotku. Zatvorte všetko, čo je z nej otvorené, a skúste to znova.</translation>
+        </message>
+        <message>
+            <source>Windows started but stopped responding. Try again, or restart the PC.</source>
+            <translation>Systém Windows sa spustil, ale prestal reagovať. Skúste to znova alebo reštartujte počítač.</translation>
+        </message>
+        <message>
+            <source>Windows started but isn't letting Wild OS connect yet. Try again in a minute.</source>
+            <translation>Systém Windows sa spustil, ale zatiaľ nedovoľuje Wild OS pripojiť sa. Skúste to znova o minútu.</translation>
+        </message>
+        <message>
+            <source>Windows took too long to start. Try again, or restart the PC.</source>
+            <translation>Spustenie systému Windows trvalo príliš dlho. Skúste to znova alebo reštartujte počítač.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start. Try again, or restart the PC.</source>
+            <translation>Systém Windows sa nedal spustiť. Skúste to znova alebo reštartujte počítač.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't answering. Restart the PC, then try again.</source>
+            <translation>Režim Windows neodpovedá. Reštartujte počítač a skúste to znova.</translation>
+        </message>
+        <message>
+            <source>Windows mode couldn't sign in to Windows. Restart the PC, then try again.</source>
+            <translation>Režim Windows sa nedokázal prihlásiť do systému Windows. Reštartujte počítač a skúste to znova.</translation>
+        </message>
+        <message>
+            <source>Windows didn't accept Windows mode's sign-in. Try again, and Windows mode signs in afresh.</source>
+            <translation>Systém Windows neprijal prihlásenie režimu Windows. Skúste to znova a režim Windows sa prihlási nanovo.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't connect to Windows. Try again, or restart the PC.</source>
+            <translation>Wild OS sa nedokázal pripojiť k systému Windows. Skúste to znova alebo reštartujte počítač.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't open the window for %1. Try again, or restart the PC.</source>
+            <translation>Wild OS nedokázal otvoriť okno pre %1. Skúste to znova alebo reštartujte počítač.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start %1. Try again.</source>
+            <translation>Systém Windows nedokázal spustiť %1. Skúste to znova.</translation>
+        </message>
+        <message>
+            <source>Windows signed in but wasn't ready to open %1 in time. Try again.</source>
+            <translation>Systém Windows sa prihlásil, ale nebol včas pripravený otvoriť %1. Skúste to znova.</translation>
+        </message>
+        <message>
+            <source>The connection to Windows ended while %1 was opening. Try again.</source>
+            <translation>Pripojenie k systému Windows sa ukončilo počas otvárania %1. Skúste to znova.</translation>
+        </message>
+        <message>
+            <source>%1 started, but Windows kept its window hidden.</source>
+            <translation>Aplikácia %1 sa spustila, ale systém Windows nechal jej okno skryté.</translation>
+        </message>
+        <message>
+            <source>%1 didn't show a window.</source>
+            <translation>Aplikácia %1 nezobrazila okno.</translation>
+        </message>
+        <message>
+            <source>%1 closed before it opened. It may have run into a problem.</source>
+            <translation>Aplikácia %1 sa zatvorila skôr, než sa otvorila. Možno sa vyskytol problém.</translation>
+        </message>
+        <message>
+            <source>Opening %1 was cancelled.</source>
+            <translation>Otváranie %1 bolo zrušené.</translation>
+        </message>
+        <message>
+            <source>%1 is already running in Windows, in the background, and didn't open a window this time.</source>
+            <translation>Aplikácia %1 už beží v systéme Windows na pozadí a tentoraz neotvorila okno.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open, and Windows mode never heard why.</source>
+            <translation>Aplikácia %1 sa neotvorila a režim Windows sa nedozvedel prečo.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open. Try again, or restart the PC.</source>
+            <translation>Aplikácia %1 sa neotvorila. Skúste to znova alebo reštartujte počítač.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Režim Windows</translation>
+        </message>
+        <message>
+            <source>%1 didn't open</source>
+            <translation>%1 sa neotvorila</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>Podrobnosti</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Copy %1 into Documents and open the copy?</source>
+            <translation>Aplikácie pre Windows môžu otvárať iba súbory vo vašich zdieľaných priečinkoch. Skopírovať %1 do priečinka Dokumenty a otvoriť kópiu?</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Move it to Documents, then try again.</source>
+            <translation>Aplikácie pre Windows môžu otvárať iba súbory vo vašich zdieľaných priečinkoch. Presuňte súbor do priečinka Dokumenty a skúste to znova.</translation>
+        </message>
+        <message>
+            <source>The file couldn't be copied to Documents. Check there's space on this PC.</source>
+            <translation>Súbor sa nepodarilo skopírovať do priečinka Dokumenty. Skontrolujte, či je v tomto počítači miesto.</translation>
+        </message>
+        <message>
+            <source>Restart this PC to finish.</source>
+            <translation>Reštartujte tento počítač a dokončite to.</translation>
+        </message>
+    </context>
+    <context>
         <name>SetupApp</name>
         <message>
             <source>Up to %1 GB</source>

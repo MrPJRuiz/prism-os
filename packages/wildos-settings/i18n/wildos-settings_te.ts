@@ -597,15 +597,15 @@
         </message>
         <message>
             <source>Installed pointers</source>
-            <translation type="unfinished" />
+            <translation>ఇన్‌స్టాల్ చేసిన పాయింటర్‌లు</translation>
         </message>
         <message>
             <source>Other pointer sets on this PC</source>
-            <translation type="unfinished" />
+            <translation>ఈ PCలోని ఇతర పాయింటర్ సెట్‌లు</translation>
         </message>
         <message>
             <source>Choose a pointer set</source>
-            <translation type="unfinished" />
+            <translation>పాయింటర్ సెట్‌ను ఎంచుకోండి</translation>
         </message>
     </context>
     <context>
@@ -18500,6 +18500,241 @@
         <message>
             <source>Choose a folder of pictures</source>
             <translation>చిత్రాల ఫోల్డర్‌ను ఎంచుకోండి</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>డ్రైవర్‌లు ఇన్‌స్టాల్ అయ్యాయి</translation>
+        </message>
+        <message>
+            <source>Wild OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>ఈ PCలోని హార్డ్‌వేర్ కోసం Wild OS డ్రైవర్‌లను ఇన్‌స్టాల్ చేసింది. వాటిని ఉపయోగించడం ప్రారంభించడానికి పునఃప్రారంభించండి.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>సౌండ్ రావడానికి పునఃప్రారంభించండి</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Wild OS switched it to another one, which works after a restart.</source>
+            <translation>ఈ PC సౌండ్ చిప్ దాని సాధారణ డ్రైవర్‌తో ప్రారంభం కాలేదు. Wild OS దాన్ని మరొక డ్రైవర్‌కు మార్చింది, అది పునఃప్రారంభించిన తర్వాత పని చేస్తుంది.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>మీ గ్రాఫిక్స్‌ను సరిచేయడానికి పునఃప్రారంభించండి</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Wild OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>మీ గ్రాఫిక్స్ కార్డ్ సరిగ్గా ప్రారంభం కాలేదు, కాబట్టి స్క్రీన్‌ను ప్రాసెసర్ గీస్తోంది, వీడియోలు, వెబ్‌సైట్‌లు నెమ్మదిగా ఉంటాయి. ఈ PCకి సరిపడని ఒక సెట్టింగ్‌ను Wild OS మార్చింది. కార్డ్‌ను ఉపయోగించడానికి పునఃప్రారంభించండి.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>మీ గ్రాఫిక్స్ కార్డ్ పని చేయడం లేదు</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Wild OS ఈ PC గ్రాఫిక్స్ కార్డ్‌ను ప్రారంభించలేకపోయింది, కాబట్టి స్క్రీన్‌ను ప్రాసెసర్ గీస్తోంది. వీడియోలు, గేమ్‌లు, కొన్ని వెబ్‌సైట్‌లు ఉండాల్సిన దానికంటే నెమ్మదిగా ఉంటాయి.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>NVIDIA డ్రైవర్‌ను పొందండి</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>మీ NVIDIA గ్రాఫిక్స్ ప్రాథమిక డ్రైవర్‌ను ఉపయోగిస్తోంది. NVIDIA డ్రైవర్ వేగవంతమైనది, మరిన్ని యాప్‌లు, గేమ్‌లతో పని చేస్తుంది.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>NVIDIA సొంత డ్రైవర్‌కు మారండి</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>ఈ PCలో Debian NVIDIA డ్రైవర్ పని చేస్తూనే ఉంటుంది, కానీ NVIDIA సొంత బిల్డ్ కొత్తది, గేమ్‌లలో, ముఖ్యంగా VSyncతో, తక్కువ బగ్‌లు కలిగి ఉంటుంది. మీకు వీలైనప్పుడు సెట్టింగ్‌లులో మారండి.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>Wi-Fiకి డ్రైవర్ అవసరం</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>ఈ PC యొక్క Broadcom Wi-Fiకి Broadcom డ్రైవర్ అవసరం. కేబుల్ లేదా ఫోన్ టెథరింగ్‌తో కనెక్ట్ చేసి, ఆపై సెట్టింగ్‌లులో దాన్ని సెటప్ చేయండి.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Xbox Wireless Adapterకు డ్రైవర్ అవసరం</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>Xbox Wireless Adapter డ్రైవర్ ఇన్‌స్టాల్ అయ్యే వరకు కంట్రోలర్‌లు దానికి కనెక్ట్ కాలేవు. సెట్టింగ్‌లులో దాన్ని సెటప్ చేయండి.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>మీ కెమెరాకు డ్రైవర్ అవసరం</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>ఈ Mac యొక్క FaceTime HD కెమెరాకు డ్రైవర్, దాని కోసం Apple సాఫ్ట్‌వేర్ అవసరం. సెట్టింగ్‌లులో దాన్ని సెటప్ చేయండి.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>సెటప్</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>రీసైకిల్ బిన్</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>పాత పునరుద్ధరణ పాయింట్‌లు</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>నవీకరణ ఫైళ్లు</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>యాప్ కాష్‌లు</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>తీసివేసిన యాప్‌ల మిగిలినవి</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>Windows మోడ్ లోపల ఉపయోగించని స్థలం</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>డౌన్‌లోడ్‌లలో పెద్ద ఫైళ్లు</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>స్థలం ఆటోమేటిక్‌గా ఖాళీ చేయబడింది</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Wild OS cleared %1: %2.</source>
+            <translation>డిస్క్ దాదాపు నిండిపోయింది, కాబట్టి Wild OS %1 ఖాళీ చేసింది: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>సెట్టింగ్‌లను తెరువు</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>NVIDIA డ్రైవర్ తీసివేయబడింది</translation>
+        </message>
+        <message>
+            <source>Wild OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/wildos/graphics-driver.</source>
+            <translation>స్క్రీన్ పని చేస్తూ ఉండేలా Wild OS ఓపెన్ డ్రైవర్‌ను తిరిగి ఉంచి, పునఃప్రారంభించింది. మీరు సెట్టింగ్‌లు &gt; గ్రాఫిక్స్ డ్రైవర్‌లో NVIDIA డ్రైవర్‌ను మళ్లీ ప్రయత్నించవచ్చు లేదా మరొక వెర్షన్‌ను ఎంచుకోవచ్చు. PC ఏం చేస్తోందో ఇక్కడ సేవ్ చేయబడింది: /var/log/wildos/graphics-driver.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>NVIDIA డ్రైవర్ ప్రారంభం కాలేదు</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>స్క్రీన్ పని చేస్తూ ఉండేలా Wild OS ఓపెన్ డ్రైవర్‌తో ప్రారంభమైంది. మీరు సెట్టింగ్‌లు &gt; గ్రాఫిక్స్ డ్రైవర్‌లో NVIDIA డ్రైవర్‌ను మళ్లీ ఇన్‌స్టాల్ చేయవచ్చు. ఏం జరిగిందో ఇందులో ఉంది: /var/log/wildos/graphics-driver.log.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>32-బిట్ యాప్‌ల కోసం మరోసారి పునఃప్రారంభించండి</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Wild OS has updated it now. Restart once more and they will work.</source>
+            <translation>Steam మరియు 32-బిట్ యాప్‌లు ఆన్ చేయబడ్డాయి, కానీ స్టార్టప్ మెనూ అప్‌డేట్ కాలేదు, కాబట్టి అవి ఆఫ్‌లోనే ఉండిపోయాయి. Wild OS ఇప్పుడు దాన్ని అప్‌డేట్ చేసింది. మరోసారి పునఃప్రారంభిస్తే అవి పని చేస్తాయి.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>32-బిట్ యాప్‌లను ఆన్ చేయడం సాధ్యపడలేదు</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Wild OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/wildos/32bit.log.</source>
+            <translation>Steam మరియు 32-బిట్ యాప్‌లు ఆన్ చేయబడ్డాయి, కానీ Wild OS స్టార్టప్ మెనూను అప్‌డేట్ చేయలేకపోయింది, కాబట్టి అవి ఇంకా ఆఫ్‌లోనే ఉన్నాయి, పునఃప్రారంభించినా అది మారదు. ఏం తప్పు జరిగిందో ఇందులో ఉంది: /var/log/wildos/32bit.log.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>మెమరీని ఆదా చేయి ఆన్‌లో ఉంది</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Wild OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>ఈ PCలో 4 GB లేదా అంతకంటే తక్కువ మెమరీ ఉంది, కాబట్టి కొంతకాలంగా ఉపయోగించని మెమరీని Wild OS కుదిస్తుంది. మీరు దీన్ని సెట్టింగ్‌లు &gt; పవర్‌లో ఆఫ్ చేయవచ్చు.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>మెమరీని ఆదా చేయి ఆఫ్‌లో ఉంది</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>యాప్‌లు వీలైనంత వేగంగా తెరుచుకోవడానికి ఈ PCలో తగినంత మెమరీ ఉంది. మీరు ఎప్పుడైనా సెట్టింగ్‌లు &gt; పవర్‌లో మెమరీని ఆదా చేయిని ఆన్ చేయవచ్చు.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>ఆన్ చేయి</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>ఇలాగే ఉంచు</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>తక్కువ మెమరీని ఉపయోగించాలా?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Wild OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>మెమరీని ఆదా చేయి కొంతకాలంగా ఉపయోగించని మెమరీని కుదిస్తుంది, కాబట్టి Wild OS తక్కువ ఉపయోగిస్తుంది. PC ఖాళీగా ఉన్న తర్వాత యాప్‌లు కొంచెం నెమ్మదిగా తెరుచుకోవచ్చు. మీరు దీన్ని ఎప్పుడైనా సెట్టింగ్‌లు &gt; పవర్‌లో మార్చవచ్చు.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>NVIDIA డ్రైవర్</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>Wi-Fi డ్రైవర్</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Xbox Wireless Adapter డ్రైవర్</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>కెమెరా డ్రైవర్</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>పునఃప్రారంభించి, నీలి స్క్రీన్ కనిపించిన వెంటనే కింది బాణం కీని నొక్కండి (అది 10 సెకన్లు మాత్రమే వేచి ఉంటుంది). Continue boot కాకుండా Enroll MOK ఎంచుకుని, తర్వాత Continue, తర్వాత Yes ఎంచుకోండి. %1 కోడ్‌ను చిన్న అక్షరాలతో టైప్ చేసి Enter నొక్కండి (టైప్ చేసేటప్పుడు ఏదీ కనిపించదు), తర్వాత Reboot ఎంచుకోండి. సెట్టింగ్‌లులో దీని చిత్రం ఉంది.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>సెక్యూర్ బూట్ ఆన్‌లో ఉన్నప్పుడు %1 ప్రారంభం కాదు</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>డ్రైవర్ కీని విశ్వసించాలనే అభ్యర్థనను ఈ PC ఫర్మ్‌వేర్ అంగీకరించలేదు, కాబట్టి దాన్ని ఆమోదించడానికి నీలి స్క్రీన్ రాదు. మీరు ఏమి చేయవచ్చో సెట్టింగ్‌లులో ఉంది.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>నీలి స్క్రీన్ కనిపించలేదు</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 ఆఫ్‌లో ఉంది, ఎందుకంటే దాని కీ ఇంకా ఆమోదించబడలేదు, ఈ PC మిమ్మల్ని అడగకుండానే ప్రారంభమైంది.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>డ్రైవర్ కీ ఆమోదించబడలేదు</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 ఆఫ్‌లో ఉంది, ఎందుకంటే నీలి స్క్రీన్ సమయం ముగిసింది, దాన్ని మూసివేశారు లేదా దానికి సరైన కోడ్ అందలేదు. తదుపరి పునఃప్రారంభంలో నీలి స్క్రీన్ మళ్లీ వస్తుంది.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1 కోసం మరో దశ మిగిలి ఉంది</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>సెక్యూర్ బూట్ ఆన్‌లో ఉంది, కాబట్టి డ్రైవర్‌పై సంతకం చేసిన కీని ఈ PC విశ్వసించాలి.</translation>
         </message>
     </context>
     <context>

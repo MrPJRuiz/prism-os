@@ -1,3 +1,14 @@
+wildos-ui (0.1.86) trixie; urgency=medium
+
+  * wildos-text translates a sentence for scripts, and boot-words draws the
+    start-up screen's words in the computer's language.
+  * Dates without their year, weekday or day read properly in every
+    language, where Spanish showed "22 de diciembre de" and Russian a stray
+    mark.
+  * The sign-in screen can take one account's language.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 11:00:56 +0000
+
 wildos-ui (0.1.85) trixie; urgency=medium
 
   * Home, Work and Public, each with a line saying what it lets happen, as

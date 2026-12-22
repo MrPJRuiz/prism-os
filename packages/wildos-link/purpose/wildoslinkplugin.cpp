@@ -6,6 +6,8 @@
 // while the link is running, which it is from sign-in once anything is
 // paired.
 
+#include "../src/language.h"
+
 #include <KPluginFactory>
 #include <Purpose/PluginBase>
 
@@ -61,6 +63,7 @@ public:
 
     void start() override
     {
+        loadTranslations();
         const QString phone = reachableDevice();
         if (phone.isEmpty()) {
             setError(1);

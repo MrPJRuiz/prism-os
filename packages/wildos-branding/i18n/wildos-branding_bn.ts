@@ -2452,6 +2452,10 @@
             <source>This week's camera and microphone use in History</source>
             <translation>ইতিহাসে এই সপ্তাহের ক্যামেরা ও মাইক্রোফোন ব্যবহার</translation>
         </message>
+        <message>
+            <source>In use now</source>
+            <translation>এখন ব্যবহার হচ্ছে</translation>
+        </message>
     </context>
     <context>
         <name>PasswordPill</name>
@@ -2544,6 +2548,77 @@
         <message>
             <source>Now</source>
             <translation>এখন</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Turn back on</source>
+            <translation>আবার চালু করুন</translation>
+        </message>
+        <message>
+            <source>The network is off</source>
+            <translation>নেটওয়ার্ক বন্ধ আছে</translation>
+        </message>
+        <message>
+            <source>The panic key cut it. Turn it back on when you are ready.</source>
+            <translation>প্যানিক কী এটি বিচ্ছিন্ন করেছে। আপনি প্রস্তুত হলে আবার চালু করুন।</translation>
+        </message>
+        <message>
+            <source>A USB device</source>
+            <translation>একটি USB ডিভাইস</translation>
+        </message>
+        <message>
+            <source>%1 says it's a keyboard. Allow it only if you plugged in a keyboard.</source>
+            <translation>%1 নিজেকে কীবোর্ড বলছে। আপনি কীবোর্ড লাগিয়ে থাকলে তবেই অনুমতি দিন।</translation>
+        </message>
+        <message>
+            <source>%1 says it's a network adapter. Allow it only if you recognise it.</source>
+            <translation>%1 নিজেকে নেটওয়ার্ক অ্যাডাপ্টার বলছে। চিনতে পারলে তবেই অনুমতি দিন।</translation>
+        </message>
+        <message>
+            <source>%1 was plugged in. Allow it only if you recognise it.</source>
+            <translation>%1 লাগানো হয়েছে। চিনতে পারলে তবেই অনুমতি দিন।</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>পর্যালোচনা করুন</translation>
+        </message>
+        <message>
+            <source>Allow once</source>
+            <translation>একবার অনুমতি দিন</translation>
+        </message>
+        <message>
+            <source>Keep blocked</source>
+            <translation>ব্লক করা রাখুন</translation>
+        </message>
+        <message>
+            <source>Wild OS blocked a USB device</source>
+            <translation>Wild OS একটি USB ডিভাইস ব্লক করেছে</translation>
+        </message>
+        <message>
+            <source>You can also allow it from the shield on the taskbar.</source>
+            <translation>টাস্কবারের শিল্ড থেকেও আপনি এটির অনুমতি দিতে পারেন।</translation>
+        </message>
+        <message>
+            <source>A security update has been ready for over a day. Installing it keeps your computer protected.</source>
+            <translation>একটি নিরাপত্তা আপডেট এক দিনের বেশি সময় ধরে প্রস্তুত আছে। এটি ইনস্টল করলে আপনার কম্পিউটার সুরক্ষিত থাকবে।</translation>
+        </message>
+        <message>
+            <source>%1 security updates have been ready for over a day. Installing them keeps your computer protected.</source>
+            <translation>%1টি নিরাপত্তা আপডেট এক দিনের বেশি সময় ধরে প্রস্তুত আছে। এগুলি ইনস্টল করলে আপনার কম্পিউটার সুরক্ষিত থাকবে।</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>পরে</translation>
+        </message>
+        <message>
+            <source>Install now</source>
+            <translation>এখনই ইনস্টল করুন</translation>
+        </message>
+        <message>
+            <source>Security updates are waiting</source>
+            <translation>নিরাপত্তা আপডেট অপেক্ষায় আছে</translation>
         </message>
     </context>
     <context>

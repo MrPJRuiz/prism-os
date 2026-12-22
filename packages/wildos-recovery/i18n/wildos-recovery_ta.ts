@@ -511,4 +511,31 @@
             <translation>பின்</translation>
         </message>
     </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Keep this version</source>
+            <translation>இந்தப் பதிப்பை வைத்திரு</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>மறுதொடக்கம் செய்</translation>
+        </message>
+        <message>
+            <source>You're trying a restore point</source>
+            <translation>ஒரு மீட்டெடுப்புப் புள்ளியை முயன்று பார்க்கிறீர்கள்</translation>
+        </message>
+        <message>
+            <source>This is your PC as it was at an earlier restore point. Nothing has changed yet. Keep this version, or restart to return to your PC as it was.</source>
+            <translation>முந்தைய மீட்டெடுப்புப் புள்ளியில் இருந்தபடி உங்கள் கணினி இது. இதுவரை எதுவும் மாறவில்லை. இந்தப் பதிப்பை வைத்திருக்கவும், அல்லது முன்பிருந்த நிலைக்குத் திரும்ப மறுதொடக்கம் செய்யவும்.</translation>
+        </message>
+        <message>
+            <source>Wild OS could not go back</source>
+            <translation>Wild OS ஆல் முந்தைய நிலைக்குத் திரும்ப முடியவில்லை</translation>
+        </message>
+        <message>
+            <source>Nothing was changed. You can try again, or restart and hold Shift for start-up recovery, which can also go back.</source>
+            <translation>எதுவும் மாற்றப்படவில்லை. மீண்டும் முயலலாம், அல்லது மறுதொடக்கம் செய்து Shift விசையை அழுத்திப் பிடித்துத் தொடக்க மீட்பைத் திறக்கலாம். அதிலிருந்தும் முந்தைய நிலைக்குத் திரும்பலாம்.</translation>
+        </message>
+    </context>
 </TS>

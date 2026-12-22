@@ -597,15 +597,15 @@
         </message>
         <message>
             <source>Installed pointers</source>
-            <translation type="unfinished" />
+            <translation>Indicatoare instalate</translation>
         </message>
         <message>
             <source>Other pointer sets on this PC</source>
-            <translation type="unfinished" />
+            <translation>Alte seturi de indicatoare de pe acest PC</translation>
         </message>
         <message>
             <source>Choose a pointer set</source>
-            <translation type="unfinished" />
+            <translation>Alegeți un set de indicatoare</translation>
         </message>
     </context>
     <context>
@@ -18515,6 +18515,241 @@
         <message>
             <source>Choose a folder of pictures</source>
             <translation>Alegeți un folder cu imagini</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>Drivere instalate</translation>
+        </message>
+        <message>
+            <source>Wild OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>Wild OS a instalat drivere pentru hardware-ul din acest PC. Reporniți pentru a începe să le folosiți.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>Reporniți pentru a avea sunet</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Wild OS switched it to another one, which works after a restart.</source>
+            <translation>Cipul de sunet al acestui PC nu a pornit cu driverul obișnuit. Wild OS a trecut la altul, care funcționează după o repornire.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>Reporniți pentru a remedia grafica</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Wild OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>Placa dvs. grafică nu a pornit corect, așa că ecranul este desenat de procesor, iar videoclipurile și site-urile web vor fi lente. Wild OS a modificat o setare care nu se potrivește cu acest PC. Reporniți pentru a folosi placa.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>Placa dvs. grafică nu funcționează</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Wild OS nu a putut porni placa grafică a acestui PC, așa că ecranul este desenat de procesor. Videoclipurile, jocurile și unele site-uri web vor fi mai lente decât ar trebui.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>Obțineți driverul NVIDIA</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>Placa dvs. grafică NVIDIA folosește driverul de bază. Driverul NVIDIA este mai rapid și funcționează cu mai multe aplicații și jocuri.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>Treceți la driverul oferit de NVIDIA</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>Driverul NVIDIA de la Debian de pe acest PC funcționează în continuare, dar versiunea oferită chiar de NVIDIA este mai nouă și are mai puține erori în jocuri, mai ales cu VSync. Schimbați-l în Setări când vă convine.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>Wi-Fi are nevoie de un driver</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>Placa Wi-Fi Broadcom a acestui PC are nevoie de driverul Broadcom. Conectați-vă prin cablu sau prin telefon, apoi configurați-o în Setări.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Xbox Wireless Adapter are nevoie de un driver</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>Controlerele nu se pot conecta la Xbox Wireless Adapter până când nu este instalat driverul acestuia. Configurați-l în Setări.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>Camera dvs. are nevoie de un driver</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>Camera FaceTime HD a acestui Mac are nevoie de un driver și de software-ul Apple pentru ea. Configurați-o în Setări.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Configurare</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>Coș de reciclare</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>punctele de restaurare vechi</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>fișierele de actualizare</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>cache-urile aplicațiilor</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>resturile de la aplicațiile eliminate</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>spațiul nefolosit în modul Windows</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>fișiere mari din Descărcări</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>S-a eliberat spațiu automat</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Wild OS cleared %1: %2.</source>
+            <translation>Discul era aproape plin, așa că Wild OS a eliberat %1: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>Deschidere Setări</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>Driverul NVIDIA a fost eliminat</translation>
+        </message>
+        <message>
+            <source>Wild OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/wildos/graphics-driver.</source>
+            <translation>Wild OS a pus la loc driverul open source pentru ca ecranul să funcționeze în continuare, apoi a repornit. Puteți încerca din nou driverul NVIDIA sau puteți alege altă versiune în Setări &gt; Driver grafic. Ce făcea PC-ul este salvat în /var/log/wildos/graphics-driver.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>Driverul NVIDIA nu a pornit</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>Wild OS a pornit cu driverul open source pentru ca ecranul să funcționeze în continuare. Puteți instala din nou driverul NVIDIA în Setări &gt; Driver grafic. Ce s-a întâmplat se află în /var/log/wildos/graphics-driver.log.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>Reporniți încă o dată pentru aplicațiile pe 32 de biți</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Wild OS has updated it now. Restart once more and they will work.</source>
+            <translation>Steam și aplicațiile pe 32 de biți au fost activate, dar meniul de pornire nu a fost actualizat, așa că au rămas oprite. Wild OS l-a actualizat acum. Reporniți încă o dată și vor funcționa.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>Aplicațiile pe 32 de biți nu au putut fi activate</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Wild OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/wildos/32bit.log.</source>
+            <translation>Steam și aplicațiile pe 32 de biți sunt activate, dar Wild OS nu a putut actualiza meniul de pornire, așa că ele sunt în continuare oprite, iar repornirea nu va schimba acest lucru. Ce nu a funcționat se află în /var/log/wildos/32bit.log.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>Economisire memorie este activată</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Wild OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>Acest PC are cel mult 4 GB de memorie, așa că Wild OS comprimă memoria care nu a fost folosită de ceva timp. Puteți dezactiva acest lucru în Setări &gt; Alimentare.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>Economisire memorie este dezactivată</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>Acest PC are suficientă memorie pentru ca aplicațiile să se deschidă cât mai repede. Puteți activa oricând Economisire memorie în Setări &gt; Alimentare.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Activare</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>Păstrați așa cum este</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>Folosiți mai puțină memorie?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Wild OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>Economisire memorie comprimă memoria care nu a fost folosită de ceva timp, astfel încât Wild OS să consume mai puțin. Aplicațiile se pot deschide puțin mai lent după ce PC-ul a fost inactiv. Puteți schimba acest lucru oricând în Setări &gt; Alimentare.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>Driverul NVIDIA</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>Driverul Wi-Fi</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Driverul pentru Xbox Wireless Adapter</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>Driverul camerei</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>Reporniți și, imediat ce apare un ecran albastru, apăsați tasta săgeată în jos (așteaptă doar 10 secunde). Alegeți Enroll MOK, nu Continue boot, apoi Continue, apoi Yes. Tastați codul %1 cu litere mici și apăsați Enter (nu apare nimic în timp ce tastați), apoi alegeți Reboot. Găsiți o imagine a ecranului în Setări.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>%1 nu poate porni cu Bootul securizat activat</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>Firmware-ul acestui PC nu a acceptat solicitarea de a avea încredere în cheia driverului, așa că nu va apărea un ecran albastru pe care să o aprobați. Aflați ce puteți face în Setări.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>Ecranul albastru nu a apărut</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 este dezactivat deoarece cheia sa nu este încă aprobată, iar acest PC a pornit fără să vă întrebe.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>Cheia driverului nu a fost aprobată</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 este dezactivat deoarece ecranul albastru a expirat, a fost închis sau nu a primit codul corect. Ecranul va apărea din nou la următoarea repornire.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1 mai are nevoie de un pas</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>Bootul securizat este activat, așa că acest PC trebuie să aibă încredere în cheia care a semnat driverul.</translation>
         </message>
     </context>
     <context>

@@ -597,15 +597,15 @@
         </message>
         <message>
             <source>Installed pointers</source>
-            <translation type="unfinished" />
+            <translation>Ponteiros instalados</translation>
         </message>
         <message>
             <source>Other pointer sets on this PC</source>
-            <translation type="unfinished" />
+            <translation>Outros conjuntos de ponteiros neste PC</translation>
         </message>
         <message>
             <source>Choose a pointer set</source>
-            <translation type="unfinished" />
+            <translation>Escolher um conjunto de ponteiros</translation>
         </message>
     </context>
     <context>
@@ -18500,6 +18500,241 @@
         <message>
             <source>Choose a folder of pictures</source>
             <translation>Escolher uma pasta de imagens</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>Controladores instalados</translation>
+        </message>
+        <message>
+            <source>Wild OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>O Wild OS instalou controladores para o hardware deste PC. Reinicie para começar a utilizá-los.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>Reinicie para ter som</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Wild OS switched it to another one, which works after a restart.</source>
+            <translation>O chip de som deste PC não arrancou com o controlador habitual. O Wild OS mudou para outro, que funciona depois de reiniciar.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>Reinicie para corrigir os gráficos</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Wild OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>A placa gráfica não arrancou corretamente, por isso a imagem do ecrã está a ser gerada pelo processador e os vídeos e sites vão ficar lentos. O Wild OS alterou uma definição que não funciona bem neste PC. Reinicie para utilizar a placa.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>A sua placa gráfica não está a funcionar</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>O Wild OS não conseguiu iniciar a placa gráfica deste PC, por isso a imagem do ecrã é gerada pelo processador. Os vídeos, os jogos e alguns sites vão ficar mais lentos do que deviam.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>Obter o controlador da NVIDIA</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>A sua placa gráfica NVIDIA está a utilizar o controlador básico. O controlador da NVIDIA é mais rápido e funciona com mais aplicações e jogos.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>Mudar para o controlador da própria NVIDIA</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>O controlador NVIDIA do Debian neste PC continua a funcionar, mas a versão da própria NVIDIA é mais recente e tem menos erros nos jogos, sobretudo com VSync. Mude nas Definições quando lhe der jeito.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>O Wi-Fi precisa de um controlador</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>O Wi-Fi Broadcom deste PC precisa do controlador da Broadcom. Ligue-se por cabo ou através da partilha de Internet do telemóvel e, em seguida, configure-o nas Definições.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>O Xbox Wireless Adapter precisa de um controlador</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>Os comandos só podem ligar-se ao Xbox Wireless Adapter depois de o controlador ser instalado. Configure-o nas Definições.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>A sua câmara precisa de um controlador</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>A câmara FaceTime HD deste Mac precisa de um controlador e do respetivo software da Apple. Configure-a nas Definições.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Configurar</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>Reciclagem</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>pontos de restauro antigos</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>ficheiros de atualização</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>caches de aplicações</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>restos de aplicações removidas</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>espaço não utilizado no Modo Windows</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>ficheiros grandes em Transferências</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>O espaço foi libertado automaticamente</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Wild OS cleared %1: %2.</source>
+            <translation>O disco estava quase cheio, por isso o Wild OS libertou %1: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>Abrir Definições</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>O controlador da NVIDIA foi removido</translation>
+        </message>
+        <message>
+            <source>Wild OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/wildos/graphics-driver.</source>
+            <translation>O Wild OS repôs o controlador aberto para o ecrã continuar a funcionar e, em seguida, reiniciou. Pode experimentar novamente o controlador da NVIDIA ou escolher outra versão em Definições &gt; Controlador gráfico. O que o PC estava a fazer está guardado em /var/log/wildos/graphics-driver.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>O controlador da NVIDIA não arrancou</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>O Wild OS arrancou com o controlador aberto para o ecrã continuar a funcionar. Pode instalar novamente o controlador da NVIDIA em Definições &gt; Controlador gráfico. O que aconteceu está em /var/log/wildos/graphics-driver.log.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>Reinicie mais uma vez para usar aplicações de 32 bits</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Wild OS has updated it now. Restart once more and they will work.</source>
+            <translation>O Steam e as aplicações de 32 bits foram ativados, mas o menu de arranque nunca foi atualizado, por isso continuaram desativados. O Wild OS já o atualizou. Reinicie mais uma vez e vão funcionar.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>Não foi possível ativar as aplicações de 32 bits</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Wild OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/wildos/32bit.log.</source>
+            <translation>O Steam e as aplicações de 32 bits estão ativados, mas o Wild OS não conseguiu atualizar o menu de arranque, por isso continuam sem funcionar e reiniciar não resolve. O que correu mal está em /var/log/wildos/32bit.log.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>Poupar memória está ativado</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Wild OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>Este PC tem 4 GB de memória ou menos, por isso o Wild OS comprime a memória que não é utilizada há algum tempo. Pode desativar esta opção em Definições &gt; Energia.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>Poupar memória está desativado</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>Este PC tem memória suficiente para as aplicações abrirem o mais depressa possível. Pode ativar Poupar memória em Definições &gt; Energia em qualquer altura.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Ativar</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>Manter como está</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>Utilizar menos memória?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Wild OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>Poupar memória comprime a memória que não é utilizada há algum tempo, para que o Wild OS utilize menos. As aplicações podem abrir um pouco mais devagar depois de o PC estar inativo. Pode alterar esta opção em qualquer altura em Definições &gt; Energia.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>O controlador da NVIDIA</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>O controlador do Wi-Fi</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>O controlador do Xbox Wireless Adapter</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>O controlador da câmara</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>Reinicie e, assim que aparecer um ecrã azul, prima a tecla de seta para baixo (só espera 10 segundos). Escolha Enroll MOK, e não Continue boot, depois Continue e depois Yes. Escreva o código %1 em minúsculas e prima Enter (não aparece nada enquanto escreve) e, em seguida, escolha Reboot. Há uma imagem deste ecrã nas Definições.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>%1 não pode arrancar com o Arranque Seguro ativado</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>O firmware deste PC não aceitou o pedido para confiar na chave do controlador, por isso não vai aparecer um ecrã azul para a aprovar. Nas Definições pode ver o que fazer.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>O ecrã azul não apareceu</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 está desativado porque a respetiva chave ainda não foi aprovada e este PC arrancou sem lhe perguntar.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>A chave do controlador não foi aprovada</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 está desativado porque o ecrã azul expirou, foi fechado ou não recebeu o código certo. O ecrã volta a aparecer no próximo reinício.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1 precisa de mais um passo</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>O Arranque Seguro está ativado, por isso este PC tem de confiar na chave que assinou o controlador.</translation>
         </message>
     </context>
     <context>

@@ -770,6 +770,241 @@
         </message>
     </context>
     <context>
+        <name>PolicyMessage</name>
+        <message>
+            <source>Backup needs to read Windows mode's disk to back it up.</source>
+            <translation>Windows মোডের ব্যাকআপ নিতে ব্যাকআপকে সেটির ডিস্ক পড়তে হবে।</translation>
+        </message>
+        <message>
+            <source>Backup needs permission to make its folder on this drive.</source>
+            <translation>এই ড্রাইভে নিজের ফোল্ডার তৈরি করতে ব্যাকআপের অনুমতি দরকার।</translation>
+        </message>
+        <message>
+            <source>Turn off the camera or microphone for every app?</source>
+            <translation>সব অ্যাপের জন্য ক্যামেরা বা মাইক্রোফোন বন্ধ করবেন?</translation>
+        </message>
+        <message>
+            <source>Stop the app using the camera?</source>
+            <translation>অ্যাপটির ক্যামেরা ব্যবহার বন্ধ করবেন?</translation>
+        </message>
+        <message>
+            <source>Turn this back on for every app?</source>
+            <translation>সব অ্যাপের জন্য এটি আবার চালু করবেন?</translation>
+        </message>
+        <message>
+            <source>Allow the USB device Wild OS blocked? It will work until you unplug it.</source>
+            <translation>Wild OS যে USB ডিভাইসটি ব্লক করেছে সেটির অনুমতি দেবেন? খুলে না নেওয়া পর্যন্ত এটি কাজ করবে।</translation>
+        </message>
+        <message>
+            <source>Cooler wants to change this PC's cooler</source>
+            <translation>Cooler এই পিসির কুলার বদলাতে চায়</translation>
+        </message>
+        <message>
+            <source>Wild OS needs an administrator password to change how this computer checks for updates.</source>
+            <translation>এই কম্পিউটার কীভাবে আপডেট খোঁজে তা বদলাতে Wild OS এর অ্যাডমিনিস্ট্রেটর পাসওয়ার্ড দরকার।</translation>
+        </message>
+        <message>
+            <source>Connect this network drive as a folder?</source>
+            <translation>এই নেটওয়ার্ক ড্রাইভটি ফোল্ডার হিসেবে সংযুক্ত করবেন?</translation>
+        </message>
+        <message>
+            <source>Your phone will be able to approve administrator actions with your fingerprint.</source>
+            <translation>আপনার ফোন আপনার ফিঙ্গারপ্রিন্ট দিয়ে অ্যাডমিনিস্ট্রেটরের কাজ অনুমোদন করতে পারবে।</translation>
+        </message>
+        <message>
+            <source>Your phone will no longer approve administrator actions.</source>
+            <translation>আপনার ফোন আর অ্যাডমিনিস্ট্রেটরের কাজ অনুমোদন করবে না।</translation>
+        </message>
+        <message>
+            <source>Protect this PC wants to change how the disk opens</source>
+            <translation>এই পিসি সুরক্ষিত করুন ডিস্ক আনলক করার পদ্ধতি বদলাতে চায়</translation>
+        </message>
+        <message>
+            <source>Lock this PC down</source>
+            <translation>এই পিসি লকডাউন করুন</translation>
+        </message>
+        <message>
+            <source>Let Wild OS open this Windows drive at every start-up, so Steam can play the games on it?</source>
+            <translation>Steam যাতে এই Windows ড্রাইভের গেম চালাতে পারে, সেজন্য প্রতিবার চালু হওয়ার সময় Wild OS কে ড্রাইভটি খুলতে দেবেন?</translation>
+        </message>
+        <message>
+            <source>Change the restore points or how Wild OS starts?</source>
+            <translation>রিস্টোর পয়েন্ট বা Wild OS কীভাবে চালু হয় তা বদলাবেন?</translation>
+        </message>
+        <message>
+            <source>Save a version of your files before putting one back?</source>
+            <translation>আগের কোনও সংস্করণ ফেরানোর আগে আপনার ফাইলের একটি সংস্করণ সেভ করবেন?</translation>
+        </message>
+        <message>
+            <source>Change how Rewind keeps earlier versions of files on this PC?</source>
+            <translation>ফিরে দেখা এই পিসিতে ফাইলের আগের সংস্করণ কীভাবে রাখে তা বদলাবেন?</translation>
+        </message>
+        <message>
+            <source>Report a problem needs an administrator password to add the system log to your report.</source>
+            <translation>আপনার রিপোর্টে সিস্টেম লগ যোগ করতে সমস্যা জানান এর অ্যাডমিনিস্ট্রেটর পাসওয়ার্ড দরকার।</translation>
+        </message>
+        <message>
+            <source>Change how Wild OS installs updates?</source>
+            <translation>Wild OS কীভাবে আপডেট ইনস্টল করে তা বদলাবেন?</translation>
+        </message>
+        <message>
+            <source>Change when Wild OS updates?</source>
+            <translation>Wild OS কখন আপডেট হয় তা বদলাবেন?</translation>
+        </message>
+        <message>
+            <source>Change where Wild OS sets the clock from?</source>
+            <translation>Wild OS কোথা থেকে ঘড়ির সময় নেয় তা বদলাবেন?</translation>
+        </message>
+        <message>
+            <source>Change how strongly Wild OS protects this computer?</source>
+            <translation>Wild OS এই কম্পিউটারকে কতটা কড়াভাবে সুরক্ষা দেয় তা বদলাবেন?</translation>
+        </message>
+        <message>
+            <source>Change what other computers can reach on this PC?</source>
+            <translation>অন্য কম্পিউটার এই পিসির কী কী অ্যাক্সেস করতে পারে তা বদলাবেন?</translation>
+        </message>
+        <message>
+            <source>Turn the firewall off? Other computers will be able to reach any app on this PC that waits for connections.</source>
+            <translation>ফায়ারওয়াল বন্ধ করবেন? এই পিসির যেসব অ্যাপ সংযোগের জন্য অপেক্ষা করে, অন্য কম্পিউটার সেগুলি অ্যাক্সেস করতে পারবে।</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses hyper-threading?</source>
+            <translation>এই কম্পিউটার হাইপার-থ্রেডিং ব্যবহার করবে কিনা তা বদলাবেন?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses Thunderbolt and USB4 devices?</source>
+            <translation>এই কম্পিউটার Thunderbolt ও USB4 ডিভাইস ব্যবহার করবে কিনা তা বদলাবেন?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer runs 32-bit apps such as Steam?</source>
+            <translation>এই কম্পিউটার Steam এর মতো 32-বিট অ্যাপ চালাবে কিনা তা বদলাবেন?</translation>
+        </message>
+        <message>
+            <source>Install or remove gamescope for Steam games?</source>
+            <translation>Steam গেমের জন্য gamescope ইনস্টল করবেন বা সরাবেন?</translation>
+        </message>
+        <message>
+            <source>Install or remove the performance overlay for Steam games?</source>
+            <translation>Steam গেমের জন্য পারফরম্যান্স ওভারলে ইনস্টল করবেন বা সরাবেন?</translation>
+        </message>
+        <message>
+            <source>Change which driver your NVIDIA graphics card uses?</source>
+            <translation>আপনার NVIDIA গ্রাফিক্স কার্ড কোন ড্রাইভার ব্যবহার করে তা বদলাবেন?</translation>
+        </message>
+        <message>
+            <source>Sign the drivers built on this PC so the firmware can trust them?</source>
+            <translation>ফার্মওয়্যার যাতে বিশ্বাস করতে পারে, সেজন্য এই পিসিতে তৈরি ড্রাইভারগুলি সাইন করবেন?</translation>
+        </message>
+        <message>
+            <source>Turn on Steam and 32-bit apps or anti-cheat support for games?</source>
+            <translation>গেমের জন্য Steam ও 32-বিট অ্যাপ বা অ্যান্টি-চিট সাপোর্ট চালু করবেন?</translation>
+        </message>
+        <message>
+            <source>Install Steam from Valve and turn on the 32-bit apps it needs?</source>
+            <translation>Valve থেকে Steam ইনস্টল করে তার দরকারি 32-বিট অ্যাপ চালু করবেন?</translation>
+        </message>
+        <message>
+            <source>Download and install Broadcom's driver for your Wi-Fi?</source>
+            <translation>আপনার Wi-Fi এর জন্য Broadcom এর ড্রাইভার ডাউনলোড ও ইনস্টল করবেন?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for your Xbox Wireless Adapter?</source>
+            <translation>আপনার Xbox Wireless Adapter এর ড্রাইভার ডাউনলোড ও ইনস্টল করবেন?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for this Mac's FaceTime HD camera?</source>
+            <translation>এই Mac এর FaceTime HD ক্যামেরার ড্রাইভার ডাউনলোড ও ইনস্টল করবেন?</translation>
+        </message>
+        <message>
+            <source>Download and install the typing method for this keyboard?</source>
+            <translation>এই কীবোর্ডের টাইপিং পদ্ধতি ডাউনলোড ও ইনস্টল করবেন?</translation>
+        </message>
+        <message>
+            <source>Download and install this printer's driver?</source>
+            <translation>এই প্রিন্টারের ড্রাইভার ডাউনলোড ও ইনস্টল করবেন?</translation>
+        </message>
+        <message>
+            <source>Change where a fingerprint can be used instead of the password?</source>
+            <translation>পাসওয়ার্ডের বদলে কোথায় ফিঙ্গারপ্রিন্ট ব্যবহার করা যাবে তা বদলাবেন?</translation>
+        </message>
+        <message>
+            <source>Let Wild OS write a new pairing key into the fingerprint reader?</source>
+            <translation>Wild OS কে ফিঙ্গারপ্রিন্ট রিডারে নতুন পেয়ারিং কী লিখতে দেবেন?</translation>
+        </message>
+        <message>
+            <source>Add or remove a security key for signing in?</source>
+            <translation>সাইন ইনের জন্য সিকিউরিটি কী যোগ করবেন বা সরাবেন?</translation>
+        </message>
+        <message>
+            <source>Change Wild OS's advanced protection?</source>
+            <translation>Wild OS এর উন্নত সুরক্ষা বদলাবেন?</translation>
+        </message>
+        <message>
+            <source>Change whether Wild OS blocks the internet when a VPN drops?</source>
+            <translation>VPN সংযোগ চলে গেলে Wild OS ইন্টারনেট ব্লক করবে কিনা তা বদলাবেন?</translation>
+        </message>
+        <message>
+            <source>Change whether Wi-Fi uses a new private address every time it connects?</source>
+            <translation>Wi-Fi প্রতিবার সংযোগের সময় নতুন ব্যক্তিগত ঠিকানা ব্যবহার করবে কিনা তা বদলাবেন?</translation>
+        </message>
+        <message>
+            <source>Measure what Wild OS can clear to free up space?</source>
+            <translation>জায়গা খালি করতে Wild OS কী কী মুছতে পারে তা মেপে দেখবেন?</translation>
+        </message>
+        <message>
+            <source>Free up space by removing what Wild OS no longer needs?</source>
+            <translation>Wild OS এর আর দরকার নেই এমন জিনিস সরিয়ে জায়গা খালি করবেন?</translation>
+        </message>
+        <message>
+            <source>Let Wild OS free up space by itself when the disk is nearly full?</source>
+            <translation>ডিস্ক প্রায় ভরে গেলে Wild OS কে নিজে থেকে জায়গা খালি করতে দেবেন?</translation>
+        </message>
+        <message>
+            <source>Free up space now that the disk is nearly full?</source>
+            <translation>ডিস্ক প্রায় ভরে গেছে, এখন জায়গা খালি করবেন?</translation>
+        </message>
+        <message>
+            <source>Change the languages Brave checks spelling in?</source>
+            <translation>Brave কোন কোন ভাষায় বানান পরীক্ষা করে তা বদলাবেন?</translation>
+        </message>
+        <message>
+            <source>Change who can use this computer?</source>
+            <translation>কারা এই কম্পিউটার ব্যবহার করতে পারবে তা বদলাবেন?</translation>
+        </message>
+        <message>
+            <source>Set up a new language on this computer?</source>
+            <translation>এই কম্পিউটারে একটি নতুন ভাষা সেট আপ করবেন?</translation>
+        </message>
+        <message>
+            <source>Setup wants to create the first account on this computer.</source>
+            <translation>সেটআপ এই কম্পিউটারে প্রথম অ্যাকাউন্ট তৈরি করতে চায়।</translation>
+        </message>
+        <message>
+            <source>Setup wants to finish and sign in to the new account.</source>
+            <translation>সেটআপ কাজ শেষ করে নতুন অ্যাকাউন্টে সাইন ইন করতে চায়।</translation>
+        </message>
+        <message>
+            <source>Look for other systems on this PC?</source>
+            <translation>এই পিসিতে অন্য সিস্টেম খুঁজবেন?</translation>
+        </message>
+        <message>
+            <source>Change what this PC starts?</source>
+            <translation>এই পিসি কী চালু করে তা বদলাবেন?</translation>
+        </message>
+        <message>
+            <source>Opening Windows apps from here needs the administrator password.</source>
+            <translation>এখান থেকে Windows অ্যাপ খুলতে অ্যাডমিনিস্ট্রেটর পাসওয়ার্ড দরকার।</translation>
+        </message>
+        <message>
+            <source>Let Windows use this USB device? It goes to Windows whenever Windows mode is running.</source>
+            <translation>Windows কে এই USB ডিভাইসটি ব্যবহার করতে দেবেন? Windows মোড চললেই এটি Windows এর কাছে চলে যাবে।</translation>
+        </message>
+        <message>
+            <source>Remove Windows mode? Windows and the programs in it are deleted.</source>
+            <translation>Windows মোড সরাবেন? Windows ও তার ভিতরের প্রোগ্রামগুলি মুছে যাবে।</translation>
+        </message>
+    </context>
+    <context>
         <name>Prompts</name>
         <message>
             <source>Tonight at %1</source>

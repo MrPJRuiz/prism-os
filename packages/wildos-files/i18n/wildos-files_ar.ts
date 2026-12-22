@@ -595,7 +595,7 @@
         </message>
         <message>
             <source>Audio CD</source>
-            <translation type="unfinished" />
+            <translation>قرص صوتي مضغوط</translation>
         </message>
     </context>
     <context>
@@ -2286,7 +2286,7 @@
         </message>
         <message>
             <source>Open it to play or copy the songs</source>
-            <translation type="unfinished" />
+            <translation>افتحه لتشغيل الأغاني أو نسخها</translation>
         </message>
     </context>
     <context>
@@ -3448,6 +3448,41 @@
         <message>
             <source>This folder was empty then.</source>
             <translation>كان هذا المجلد فارغًا حينها.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>صندوق آمن</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>تعذر فتح الصندوق الآمن</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>يحتاج الصندوق الآمن إلى شاشة Wayland الخاصة بسطح المكتب، وهي غير موجودة.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>تعذر إعداد عامل تصفية استدعاءات النظام الخاص بالصندوق الآمن.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>تعذر إعداد الصندوق الآمن.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't make the sealed space for it.</source>
+            <translation>تعذر على Wild OS إنشاء المساحة المعزولة له.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>تم إغلاق %1 على الفور</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>قد يحتاج إلى شيء يمنعه الصندوق الآمن، مثل الإنترنت.</translation>
         </message>
     </context>
     <context>

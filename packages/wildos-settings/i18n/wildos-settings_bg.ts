@@ -597,15 +597,15 @@
         </message>
         <message>
             <source>Installed pointers</source>
-            <translation type="unfinished" />
+            <translation>Инсталирани показалци</translation>
         </message>
         <message>
             <source>Other pointer sets on this PC</source>
-            <translation type="unfinished" />
+            <translation>Други набори показалци на този компютър</translation>
         </message>
         <message>
             <source>Choose a pointer set</source>
-            <translation type="unfinished" />
+            <translation>Изберете набор показалци</translation>
         </message>
     </context>
     <context>
@@ -18500,6 +18500,241 @@
         <message>
             <source>Choose a folder of pictures</source>
             <translation>Изберете папка със снимки</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>Драйверите са инсталирани</translation>
+        </message>
+        <message>
+            <source>Wild OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>Wild OS инсталира драйвери за хардуера в този компютър. Рестартирайте, за да започнат да се използват.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>Рестартирайте, за да имате звук</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Wild OS switched it to another one, which works after a restart.</source>
+            <translation>Звуковият чип на този компютър не стартира с обичайния си драйвер. Wild OS го превключи на друг, който ще заработи след рестартиране.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>Рестартирайте, за да поправите графиката</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Wild OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>Графичната ви карта не стартира правилно, затова изображението се чертае от процесора, а видеоклиповете и сайтовете ще са бавни. Wild OS промени настройка, с която този компютър не се разбира. Рестартирайте, за да използвате картата.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>Графичната ви карта не работи</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Wild OS не можа да стартира графичната карта на този компютър, затова изображението се чертае от процесора. Видеоклиповете, игрите и някои сайтове ще са по-бавни, отколкото трябва.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>Изтегляне на драйвера на NVIDIA</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>Графичната ви карта NVIDIA използва основния драйвер. Драйверът на NVIDIA е по-бърз и работи с повече приложения и игри.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>Превключване към драйвера на самата NVIDIA</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>Драйверът за NVIDIA от Debian продължава да работи на този компютър, но версията на самата NVIDIA е по-нова и с по-малко грешки в игрите, особено с VSync. Превключете в „Настройки“, когато ви е удобно.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>Wi-Fi се нуждае от драйвер</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>Wi-Fi адаптерът Broadcom на този компютър се нуждае от драйвера на Broadcom. Свържете се с кабел или през телефона, след което го настройте в „Настройки“.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Xbox Wireless Adapter се нуждае от драйвер</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>Контролерите не могат да се свържат с вашия Xbox Wireless Adapter, докато не се инсталира драйверът му. Настройте го в „Настройки“.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>Камерата ви се нуждае от драйвер</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>Камерата FaceTime HD на този Mac се нуждае от драйвер и от софтуера на Apple за нея. Настройте я в „Настройки“.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Настройване</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>Кошче</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>стари точки за възстановяване</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>файлове за актуализации</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>кешове на приложения</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>остатъци от премахнати приложения</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>неизползвано място в режим Windows</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>големи файлове в Изтегляния</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>Мястото беше освободено автоматично</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Wild OS cleared %1: %2.</source>
+            <translation>Дискът беше почти пълен, затова Wild OS освободи %1: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>Отваряне на Настройки</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>Драйверът на NVIDIA беше премахнат</translation>
+        </message>
+        <message>
+            <source>Wild OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/wildos/graphics-driver.</source>
+            <translation>Wild OS върна отворения драйвер, за да продължи екранът да работи, и след това рестартира. Можете да опитате отново драйвера на NVIDIA или да изберете друга версия в Настройки &gt; Графичен драйвер. Какво е правил компютърът, е записано в /var/log/wildos/graphics-driver.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>Драйверът на NVIDIA не стартира</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>Wild OS стартира с отворения драйвер, за да продължи екранът да работи. Можете да инсталирате отново драйвера на NVIDIA в Настройки &gt; Графичен драйвер. Какво се е случило, пише в /var/log/wildos/graphics-driver.log.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>Рестартирайте още веднъж за 32-битовите приложения</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Wild OS has updated it now. Restart once more and they will work.</source>
+            <translation>Steam и 32-битовите приложения бяха включени, но менюто за зареждане не беше актуализирано, затова не работеха. Wild OS вече го актуализира. Рестартирайте още веднъж и ще заработят.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>32-битовите приложения не можаха да се включат</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Wild OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/wildos/32bit.log.</source>
+            <translation>Steam и 32-битовите приложения са включени, но Wild OS не можа да актуализира менюто за зареждане, затова те още не работят и рестартирането няма да промени това. Какво се е объркало, пише в /var/log/wildos/32bit.log.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>„Пестене на памет“ е включено</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Wild OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>Този компютър има 4 GB памет или по-малко, затова Wild OS компресира паметта, която не е използвана от известно време. Можете да изключите това в Настройки &gt; Захранване.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>„Пестене на памет“ е изключено</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>Този компютър има достатъчно памет, за да се отварят приложенията възможно най-бързо. Можете да включите „Пестене на памет“ в Настройки &gt; Захранване по всяко време.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Включване</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>Оставяне както е</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>Да се използва ли по-малко памет?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Wild OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>„Пестене на памет“ компресира паметта, която не е използвана от известно време, така че Wild OS да заема по-малко. Приложенията може да се отварят малко по-бавно, след като компютърът е бил неактивен. Можете да промените това по всяко време в Настройки &gt; Захранване.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>Драйверът на NVIDIA</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>Драйверът за Wi-Fi</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Драйверът за Xbox Wireless Adapter</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>Драйверът на камерата</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>Рестартирайте и щом се появи син екран, натиснете клавиша със стрелка надолу (екранът чака само 10 секунди). Изберете Enroll MOK, а не Continue boot, после Continue, после Yes. Въведете кода %1 с малки букви и натиснете Enter (при въвеждането не се показва нищо), след което изберете Reboot. В „Настройки“ има изображение на екрана.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>%1 не може да стартира при включен Secure Boot</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>Фърмуерът на този компютър не прие заявката да се довери на ключа на драйвера, затова няма да се появи син екран, на който да го одобрите. В „Настройки“ ще видите какво можете да направите.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>Синият екран не се появи</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 е изключен, защото ключът му все още не е одобрен, а този компютър стартира, без да ви попита.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>Ключът на драйвера не беше одобрен</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 е изключен, защото времето на синия екран изтече, той беше затворен или не получи правилния код. Екранът ще се появи отново при следващото рестартиране.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1 се нуждае от още една стъпка</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>Secure Boot е включен, затова този компютър трябва да се довери на ключа, с който е подписан драйверът.</translation>
         </message>
     </context>
     <context>

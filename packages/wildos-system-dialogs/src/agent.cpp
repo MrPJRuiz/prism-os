@@ -106,7 +106,12 @@ void Agent::initiateAuthentication(const QString &actionId, const QString &messa
 {
     Request request;
     request.actionId = actionId;
-    request.message = message;
+    // Policy files are in English; tools/i18n.py gathers their messages here.
+    // Another program's is found under no such name and stays as it came.
+    request.message = QCoreApplication::translate("PolicyMessage", message.simplified().toUtf8().constData());
+    if (request.message == message.simplified()) {
+        request.message = message;
+    }
     for (const QString &key : details.keys()) {
         request.details.insert(key, details.lookup(key));
     }

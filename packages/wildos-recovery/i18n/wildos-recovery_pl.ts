@@ -513,4 +513,31 @@
             <translation>Wstecz</translation>
         </message>
     </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Keep this version</source>
+            <translation>Zachowaj tę wersję</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>Uruchom ponownie</translation>
+        </message>
+        <message>
+            <source>You're trying a restore point</source>
+            <translation>Wypróbowujesz punkt przywracania</translation>
+        </message>
+        <message>
+            <source>This is your PC as it was at an earlier restore point. Nothing has changed yet. Keep this version, or restart to return to your PC as it was.</source>
+            <translation>To Twój komputer w stanie z wcześniejszego punktu przywracania. Nic się jeszcze nie zmieniło. Zachowaj tę wersję albo uruchom ponownie, aby wrócić do poprzedniego stanu komputera.</translation>
+        </message>
+        <message>
+            <source>Wild OS could not go back</source>
+            <translation>System Wild OS nie mógł wrócić do wcześniejszego stanu</translation>
+        </message>
+        <message>
+            <source>Nothing was changed. You can try again, or restart and hold Shift for start-up recovery, which can also go back.</source>
+            <translation>Nic nie zostało zmienione. Możesz spróbować ponownie albo ponownie uruchomić komputer, przytrzymując Shift, aby otworzyć odzyskiwanie przy uruchamianiu, które też umożliwia powrót.</translation>
+        </message>
+    </context>
 </TS>

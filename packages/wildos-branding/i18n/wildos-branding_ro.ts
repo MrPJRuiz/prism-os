@@ -2453,6 +2453,10 @@
             <source>This week's camera and microphone use in History</source>
             <translation>Utilizarea camerei și a microfonului în această săptămână, în Istoric</translation>
         </message>
+        <message>
+            <source>In use now</source>
+            <translation>În uz acum</translation>
+        </message>
     </context>
     <context>
         <name>PasswordPill</name>
@@ -2545,6 +2549,77 @@
         <message>
             <source>Now</source>
             <translation>Acum</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Turn back on</source>
+            <translation>Reactivare</translation>
+        </message>
+        <message>
+            <source>The network is off</source>
+            <translation>Rețeaua este dezactivată</translation>
+        </message>
+        <message>
+            <source>The panic key cut it. Turn it back on when you are ready.</source>
+            <translation>Tasta de panică a întrerupt-o. Reactivați-o când sunteți gata.</translation>
+        </message>
+        <message>
+            <source>A USB device</source>
+            <translation>Un dispozitiv USB</translation>
+        </message>
+        <message>
+            <source>%1 says it's a keyboard. Allow it only if you plugged in a keyboard.</source>
+            <translation>%1 se prezintă ca tastatură. Permiteți doar dacă ați conectat o tastatură.</translation>
+        </message>
+        <message>
+            <source>%1 says it's a network adapter. Allow it only if you recognise it.</source>
+            <translation>%1 se prezintă ca adaptor de rețea. Permiteți doar dacă îl recunoașteți.</translation>
+        </message>
+        <message>
+            <source>%1 was plugged in. Allow it only if you recognise it.</source>
+            <translation>S-a conectat %1. Permiteți doar dacă recunoașteți dispozitivul.</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Examinare</translation>
+        </message>
+        <message>
+            <source>Allow once</source>
+            <translation>Permitere o dată</translation>
+        </message>
+        <message>
+            <source>Keep blocked</source>
+            <translation>Menținere blocat</translation>
+        </message>
+        <message>
+            <source>Wild OS blocked a USB device</source>
+            <translation>Wild OS a blocat un dispozitiv USB</translation>
+        </message>
+        <message>
+            <source>You can also allow it from the shield on the taskbar.</source>
+            <translation>Îl puteți permite și din scutul de pe bara de activități.</translation>
+        </message>
+        <message>
+            <source>A security update has been ready for over a day. Installing it keeps your computer protected.</source>
+            <translation>O actualizare de securitate este pregătită de peste o zi. Instalarea ei vă menține computerul protejat.</translation>
+        </message>
+        <message>
+            <source>%1 security updates have been ready for over a day. Installing them keeps your computer protected.</source>
+            <translation>Actualizări de securitate pregătite de peste o zi: %1. Instalarea lor vă menține computerul protejat.</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>Mai târziu</translation>
+        </message>
+        <message>
+            <source>Install now</source>
+            <translation>Instalare acum</translation>
+        </message>
+        <message>
+            <source>Security updates are waiting</source>
+            <translation>Există actualizări de securitate în așteptare</translation>
         </message>
     </context>
     <context>

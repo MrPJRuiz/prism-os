@@ -1,4 +1,5 @@
 #include "notestore.h"
+#include "longdate.h"
 #include "regionlocale.h"
 #include "clockformat.h"
 #include "notefile.h"
@@ -895,15 +896,11 @@ static QLocale namesLocale()
 // date without its weekday.
 static QString regionalDate(const QDate &day, bool withYear, bool shortMonth)
 {
-    QString format = RegionLocale::time().dateFormat(QLocale::LongFormat);
-    format.remove(QRegularExpression(QStringLiteral("d{4}[,.\\s]*")));
-    if (!withYear) {
-        format.remove(QRegularExpression(QStringLiteral("[,.\\s]*y+[.\u5e74]?")));
-    }
+    QString format = LongDate::format(RegionLocale::time(), withYear ? LongDate::Weekday : LongDate::Weekday | LongDate::Year);
     if (shortMonth) {
         format.replace(QStringLiteral("MMMM"), QStringLiteral("MMM"));
     }
-    return namesLocale().toString(day, format.trimmed());
+    return namesLocale().toString(day, format);
 }
 
 QString NoteStore::dateText(const QDateTime &when)

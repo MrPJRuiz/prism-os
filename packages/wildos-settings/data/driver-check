@@ -62,8 +62,20 @@ people() {
 as_person() {
     uid=$1 user=$2
     shift 2
-    timeout 15 runuser -u "$user" -- env XDG_RUNTIME_DIR="/run/user/$uid" \
+    timeout 15 runuser -u "$user" -- env HOME="$(getent passwd "$user" | cut -d: -f6)" XDG_RUNTIME_DIR="/run/user/$uid" \
         DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$uid/bus" "$@"
+}
+
+# In the person's language (wildos-ui), or in English without it.
+say() {
+    wildos-text "$@" 2>/dev/null || printf '%s\n' "$1"
+}
+
+# The same for a person signed in, from root.
+say_to() {
+    who=$1 whose=$2
+    shift 2
+    as_person "$who" "$whose" wildos-text "$@" 2>/dev/null || printf '%s\n' "$1"
 }
 
 # Firmware files the kernel asked for in this start-up and didn't get.
@@ -129,8 +141,8 @@ firmware() {
     trap - TERM
     people | while read -r uid user; do
         as_person "$uid" "$user" notify-send --app-name="Wild OS" --icon=system-reboot \
-            "Drivers installed" \
-            "Wild OS installed drivers for hardware in this PC. Restart to start using them." || true
+            "$(say_to "$uid" "$user" "Drivers installed")" \
+            "$(say_to "$uid" "$user" "Wild OS installed drivers for hardware in this PC. Restart to start using them.")" || true
     done
 }
 
@@ -211,8 +223,8 @@ options snd_intel_dspcfg dsp_driver=1
 EOF
     people | while read -r uid user; do
         as_person "$uid" "$user" notify-send --app-name="Wild OS" --icon=audio-speakers \
-            "Restart to get sound" \
-            "This PC's sound chip didn't start with its usual driver. Wild OS switched it to another one, which works after a restart." || true
+            "$(say_to "$uid" "$user" "Restart to get sound")" \
+            "$(say_to "$uid" "$user" "This PC's sound chip didn't start with its usual driver. Wild OS switched it to another one, which works after a restart.")" || true
     done
 }
 
@@ -399,8 +411,8 @@ EOF
         fi
         people | while read -r uid user; do
             as_person "$uid" "$user" notify-send --app-name="Wild OS" --icon=system-reboot \
-                "Restart to fix your graphics" \
-                "Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Wild OS changed a setting that this PC doesn't get on with. Restart to use the card." || true
+                "$(say_to "$uid" "$user" "Restart to fix your graphics")" \
+                "$(say_to "$uid" "$user" "Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Wild OS changed a setting that this PC doesn't get on with. Restart to use the card.")" || true
         done
         return 0
     fi
@@ -412,8 +424,8 @@ EOF
     shown=
     while read -r uid user; do
         as_person "$uid" "$user" notify-send --app-name="Wild OS" --icon=video-display \
-            "Your graphics card isn't working" \
-            "Wild OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be." && shown=1
+            "$(say_to "$uid" "$user" "Your graphics card isn't working")" \
+            "$(say_to "$uid" "$user" "Wild OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.")" && shown=1
     done <<EOF
 $(people)
 EOF
@@ -457,33 +469,33 @@ offer)
     case "${2:-}" in
     nvidia)
         page=graphicsdriver icon=video-display
-        title="Get NVIDIA's driver"
-        body="Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games."
+        title=$(say "Get NVIDIA's driver")
+        body=$(say "Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.")
         ;;
     nvidia-switch)
         page=graphicsdriver icon=video-display
-        title="Switch to NVIDIA's own driver"
-        body="Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you."
+        title=$(say "Switch to NVIDIA's own driver")
+        body=$(say "Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.")
         ;;
     broadcom)
         page=network icon=network-wireless
-        title="Wi-Fi needs a driver"
-        body="This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings."
+        title=$(say "Wi-Fi needs a driver")
+        body=$(say "This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.")
         ;;
     xbox)
         page=gamecontrollers icon=input-gaming
-        title="Xbox Wireless Adapter needs a driver"
-        body="Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings."
+        title=$(say "Xbox Wireless Adapter needs a driver")
+        body=$(say "Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.")
         ;;
     facetime)
         page=hardware icon=camera-web
-        title="Your camera needs a driver"
-        body="This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings."
+        title=$(say "Your camera needs a driver")
+        body=$(say "This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.")
         ;;
     *) exit 2 ;;
     esac
     choice=$(notify-send --app-name="Wild OS" --icon="$icon" --expire-time=0 \
-        --action=default="Set up" --action=open="Set up" --wait "$title" "$body" 2>/dev/null)
+        --action=default="$(say "Set up")" --action=open="$(say "Set up")" --wait "$title" "$body" 2>/dev/null)
     case $choice in
     default | open) exec wildos-settings --page "$page" ;;
     esac

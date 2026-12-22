@@ -569,4 +569,11 @@
             <translation>हा संगणक</translation>
         </message>
     </context>
+    <context>
+        <name>Thumbnails</name>
+        <message>
+            <source>No preview</source>
+            <translation>पूर्वावलोकन नाही</translation>
+        </message>
+    </context>
 </TS>

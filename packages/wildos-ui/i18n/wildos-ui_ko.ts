@@ -2,6 +2,49 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ko">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>안전하게 시작하는 중</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>디스크 암호 입력</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>암호가 올바르지 않습니다. 다시 시도하세요.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>시작하려면 PIN을 입력하세요</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>PIN이 올바르지 않습니다. 다시 시도하세요.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>보안 키의 PIN을 입력하세요</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>보안 키를 터치하세요</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>긴급 잠금 암호를 입력하세요</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>입력할 때까지 파일은 암호화되어 있습니다</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock이 켜져 있습니다</translation>
+        </message>
+    </context>
+    <context>
         <name>ColourPickerDialog</name>
         <message>
             <source>Use this colour</source>

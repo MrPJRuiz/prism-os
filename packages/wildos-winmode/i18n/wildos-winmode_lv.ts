@@ -759,6 +759,153 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>The Windows app</source>
+            <translation>Windows lietotne</translation>
+        </message>
+        <message>
+            <source>Windows mode is still being set up. Windows apps open once it's finished.</source>
+            <translation>Windows režīms vēl tiek iestatīts. Windows lietotnes varēs atvērt, kad tas būs pabeigts.</translation>
+        </message>
+        <message>
+            <source>Windows mode is busy. Try again in a moment.</source>
+            <translation>Windows režīms ir aizņemts. Pēc brīža mēģiniet vēlreiz.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't set up on this PC. Set it up again from Settings.</source>
+            <translation>Windows režīms šajā datorā nav iestatīts. Iestatiet to vēlreiz sadaļā Iestatījumi.</translation>
+        </message>
+        <message>
+            <source>Windows mode on this PC is set up for another account.</source>
+            <translation>Windows režīms šajā datorā ir iestatīts citam kontam.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC is short of free memory. Close some apps, then try again.</source>
+            <translation>Windows neizdevās startēt, jo šajā datorā trūkst brīvas atmiņas. Aizveriet dažas lietotnes un mēģiniet vēlreiz.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC's disk is full. Free up some space, then try again.</source>
+            <translation>Windows neizdevās startēt, jo šī datora disks ir pilns. Atbrīvojiet vietu un mēģiniet vēlreiz.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because virtualisation isn't available. Check it's switched on in the PC's firmware settings.</source>
+            <translation>Windows neizdevās startēt, jo nav pieejama virtualizācija. Pārbaudiet, vai tā ir ieslēgta datora programmaparatūras iestatījumos.</translation>
+        </message>
+        <message>
+            <source>The part of Wild OS that runs Windows isn't answering. Restart the PC, then try again.</source>
+            <translation>Wild OS daļa, kas darbina Windows, neatbild. Restartējiet datoru un mēģiniet vēlreiz.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because Wild OS is using its drive. Close anything open from it, then try again.</source>
+            <translation>Windows neizdevās startēt, jo Wild OS izmanto tās disku. Aizveriet visu, kas no tā ir atvērts, un mēģiniet vēlreiz.</translation>
+        </message>
+        <message>
+            <source>Windows started but stopped responding. Try again, or restart the PC.</source>
+            <translation>Windows startēja, bet pārstāja reaģēt. Mēģiniet vēlreiz vai restartējiet datoru.</translation>
+        </message>
+        <message>
+            <source>Windows started but isn't letting Wild OS connect yet. Try again in a minute.</source>
+            <translation>Windows startēja, bet vēl neļauj Wild OS izveidot savienojumu. Mēģiniet vēlreiz pēc minūtes.</translation>
+        </message>
+        <message>
+            <source>Windows took too long to start. Try again, or restart the PC.</source>
+            <translation>Windows startēšana ilga pārāk ilgi. Mēģiniet vēlreiz vai restartējiet datoru.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start. Try again, or restart the PC.</source>
+            <translation>Windows neizdevās startēt. Mēģiniet vēlreiz vai restartējiet datoru.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't answering. Restart the PC, then try again.</source>
+            <translation>Windows režīms neatbild. Restartējiet datoru un mēģiniet vēlreiz.</translation>
+        </message>
+        <message>
+            <source>Windows mode couldn't sign in to Windows. Restart the PC, then try again.</source>
+            <translation>Windows režīmam neizdevās pierakstīties sistēmā Windows. Restartējiet datoru un mēģiniet vēlreiz.</translation>
+        </message>
+        <message>
+            <source>Windows didn't accept Windows mode's sign-in. Try again, and Windows mode signs in afresh.</source>
+            <translation>Windows nepieņēma Windows režīma pierakstīšanos. Mēģiniet vēlreiz, un Windows režīms pierakstīsies no jauna.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't connect to Windows. Try again, or restart the PC.</source>
+            <translation>Wild OS neizdevās izveidot savienojumu ar Windows. Mēģiniet vēlreiz vai restartējiet datoru.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't open the window for %1. Try again, or restart the PC.</source>
+            <translation>Wild OS neizdevās atvērt %1 logu. Mēģiniet vēlreiz vai restartējiet datoru.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start %1. Try again.</source>
+            <translation>Windows neizdevās startēt %1. Mēģiniet vēlreiz.</translation>
+        </message>
+        <message>
+            <source>Windows signed in but wasn't ready to open %1 in time. Try again.</source>
+            <translation>Windows pierakstījās, bet nepaspēja laikus sagatavoties %1 atvēršanai. Mēģiniet vēlreiz.</translation>
+        </message>
+        <message>
+            <source>The connection to Windows ended while %1 was opening. Try again.</source>
+            <translation>Savienojums ar Windows pārtrūka %1 atvēršanas laikā. Mēģiniet vēlreiz.</translation>
+        </message>
+        <message>
+            <source>%1 started, but Windows kept its window hidden.</source>
+            <translation>%1 sāka darboties, bet Windows paturēja logu paslēptu.</translation>
+        </message>
+        <message>
+            <source>%1 didn't show a window.</source>
+            <translation>%1 neparādīja logu.</translation>
+        </message>
+        <message>
+            <source>%1 closed before it opened. It may have run into a problem.</source>
+            <translation>%1 aizvērās, pirms paspēja atvērties. Iespējams, radās problēma.</translation>
+        </message>
+        <message>
+            <source>Opening %1 was cancelled.</source>
+            <translation>%1 atvēršana tika atcelta.</translation>
+        </message>
+        <message>
+            <source>%1 is already running in Windows, in the background, and didn't open a window this time.</source>
+            <translation>%1 jau darbojas Windows fonā un šoreiz neatvēra logu.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open, and Windows mode never heard why.</source>
+            <translation>%1 neatvērās, un Windows režīms neuzzināja, kāpēc.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open. Try again, or restart the PC.</source>
+            <translation>%1 neatvērās. Mēģiniet vēlreiz vai restartējiet datoru.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows režīms</translation>
+        </message>
+        <message>
+            <source>%1 didn't open</source>
+            <translation>%1 neatvērās</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>Informācija</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Copy %1 into Documents and open the copy?</source>
+            <translation>Windows lietotnes var atvērt tikai failus jūsu koplietotajās mapēs. Vai kopēt %1 mapē Dokumenti un atvērt kopiju?</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Move it to Documents, then try again.</source>
+            <translation>Windows lietotnes var atvērt tikai failus jūsu koplietotajās mapēs. Pārvietojiet to uz mapi Dokumenti un mēģiniet vēlreiz.</translation>
+        </message>
+        <message>
+            <source>The file couldn't be copied to Documents. Check there's space on this PC.</source>
+            <translation>Failu neizdevās kopēt mapē Dokumenti. Pārbaudiet, vai šajā datorā ir vieta.</translation>
+        </message>
+        <message>
+            <source>Restart this PC to finish.</source>
+            <translation>Restartējiet šo datoru, lai pabeigtu.</translation>
+        </message>
+    </context>
+    <context>
         <name>SetupApp</name>
         <message>
             <source>Up to %1 GB</source>

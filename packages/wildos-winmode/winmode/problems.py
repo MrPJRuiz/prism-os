@@ -6,6 +6,7 @@ the sentences here are the agent's own, for notifications and the journal.
 No D-Bus, so it can be tested on its own."""
 
 import re
+import subprocess
 import time
 
 # Error text from libvirt, QEMU, the guest agent or the service, and the
@@ -87,6 +88,30 @@ def kind_of(error):
 
 def sentence(kind, name=""):
     return SENTENCES.get(kind, SENTENCES["not_started"]).format(name=name or "The Windows app")
+
+
+def say(text, *values):
+    """In the person's language (wildos-text), or in English without it.
+    Records and the journal keep the English; only what is shown changes."""
+    try:
+        out = subprocess.run(["wildos-text", text, *values], capture_output=True, timeout=10)
+        if out.returncode == 0:
+            return out.stdout.decode("utf-8", "replace").rstrip("\n")
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return re.sub(r"%([1-9])", lambda m: values[int(m[1]) - 1] if int(m[1]) <= len(values) else m[0], text)
+
+
+def shown(text):
+    """One of the sentences above, or of the commands', as it goes on
+    screen: found again by its own words, with the app's name set aside."""
+    for template in SENTENCES.values():
+        words = template.split("{name}")
+        m = re.fullmatch("(.+?)".join(re.escape(w) for w in words), text or "", re.S)
+        if m:
+            name = [say("The Windows app") if n == "The Windows app" else n for n in m.groups()[:1]]
+            return say(template.replace("{name}", "%1"), *name)
+    return say(text) if text else text
 
 
 def short(error, limit=300):

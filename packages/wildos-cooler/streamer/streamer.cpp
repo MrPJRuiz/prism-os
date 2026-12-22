@@ -4,6 +4,7 @@
 #include "modecurves.h"
 #include "settings.h"
 #include "clockformat.h"
+#include "longdate.h"
 #include "regionlocale.h"
 
 #include <KConfigGroup>
@@ -341,10 +342,7 @@ void Streamer::applyFace()
     }
     view->setProperty("hotRed", m_turnRedWhenHot);
     view->setProperty("timeFormat", ClockFormat::isTwelveHour(ClockFormat::timeFormat()) ? QStringLiteral("h:mm") : QStringLiteral("HH:mm"));
-    QString date = RegionLocale::time().dateFormat(QLocale::LongFormat);
-    date.remove(QRegularExpression(QStringLiteral("[,.\\s]*y+[.\u5e74]?")));
-    date = date.trimmed().replace(QStringLiteral("dddd, d MMMM"), QStringLiteral("dddd d MMMM"));
-    view->setProperty("dateFormat", date);
+    view->setProperty("dateFormat", LongDate::format(RegionLocale::time(), LongDate::Year));
     view->setProperty("pictureFolder", QUrl::fromLocalFile(picturesPath()));
     view->setProperty("pictureFit", m_pictureFit);
     view->setProperty("pictureReading", m_pictureReading);

@@ -2,6 +2,49 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="nl">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>Veilig opstarten</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Voer je schijfwachtwoord in</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>Dat wachtwoord werkte niet. Probeer het opnieuw.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Voer je pincode in om te starten</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>Die pincode werkte niet. Probeer het opnieuw.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Voer de pincode van je beveiligingssleutel in</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Raak je beveiligingssleutel aan</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Voer je lockdownwachtwoord in</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>Je bestanden blijven versleuteld tot je dit invoert</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock staat aan</translation>
+        </message>
+    </context>
+    <context>
         <name>ColourPickerDialog</name>
         <message>
             <source>Use this colour</source>

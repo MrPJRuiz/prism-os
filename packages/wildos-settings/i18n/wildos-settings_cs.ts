@@ -597,15 +597,15 @@
         </message>
         <message>
             <source>Installed pointers</source>
-            <translation type="unfinished" />
+            <translation>Nainstalované ukazatele</translation>
         </message>
         <message>
             <source>Other pointer sets on this PC</source>
-            <translation type="unfinished" />
+            <translation>Další sady ukazatelů v tomto počítači</translation>
         </message>
         <message>
             <source>Choose a pointer set</source>
-            <translation type="unfinished" />
+            <translation>Zvolte sadu ukazatelů</translation>
         </message>
     </context>
     <context>
@@ -18515,6 +18515,241 @@
         <message>
             <source>Choose a folder of pictures</source>
             <translation>Vyberte složku s obrázky</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>Ovladače nainstalovány</translation>
+        </message>
+        <message>
+            <source>Wild OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>Wild OS nainstaloval ovladače pro hardware v tomto počítači. Začnou se používat po restartu.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>Restartujte, aby fungoval zvuk</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Wild OS switched it to another one, which works after a restart.</source>
+            <translation>Zvukový čip v tomto počítači se s obvyklým ovladačem nespustil. Wild OS ho přepnul na jiný, který bude fungovat po restartu.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>Restartujte a opravte grafiku</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Wild OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>Grafická karta se nespustila správně, takže obraz vykresluje procesor a videa a weby budou pomalé. Wild OS změnil nastavení, které tomuto počítači nesvědčí. Restartujte, aby se karta začala používat.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>Vaše grafická karta nefunguje</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Wild OS nedokázal spustit grafickou kartu tohoto počítače, takže obraz vykresluje procesor. Videa, hry a některé weby budou pomalejší, než by měly být.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>Získat ovladač od NVIDIA</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>Vaše grafika NVIDIA používá základní ovladač. Ovladač od NVIDIA je rychlejší a funguje s více aplikacemi a hrami.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>Přepnout na ovladač přímo od NVIDIA</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>Ovladač NVIDIA od Debianu na tomto počítači dál funguje, ale verze přímo od NVIDIA je novější a má ve hrách méně chyb, hlavně s VSync. Přepnout můžete v Nastavení, až se vám to bude hodit.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>Wi-Fi potřebuje ovladač</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>Wi-Fi od společnosti Broadcom v tomto počítači potřebuje její ovladač. Připojte se kabelem nebo přes telefon a potom ji nastavte v Nastavení.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Xbox Wireless Adapter potřebuje ovladač</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>Herní ovladače se k vašemu Xbox Wireless Adapter nepřipojí, dokud nebude nainstalovaný jeho ovladač zařízení. Nastavte ho v Nastavení.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>Vaše kamera potřebuje ovladač</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>Kamera FaceTime HD v tomto Macu potřebuje ovladač a software od společnosti Apple. Nastavte ji v Nastavení.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Nastavit</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>Koš</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>staré body obnovení</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>soubory aktualizací</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>mezipaměti aplikací</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>zbytky po odebraných aplikacích</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>nevyužité místo v režimu Windows</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>velké soubory ve složce Stažené soubory</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>Místo bylo uvolněno automaticky</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Wild OS cleared %1: %2.</source>
+            <translation>Disk byl skoro plný, a tak Wild OS uvolnil %1: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>Otevřít Nastavení</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>Ovladač od NVIDIA byl odebrán</translation>
+        </message>
+        <message>
+            <source>Wild OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/wildos/graphics-driver.</source>
+            <translation>Wild OS vrátil otevřený ovladač, aby obrazovka dál fungovala, a potom restartoval počítač. Ovladač od NVIDIA můžete zkusit znovu nebo vybrat jinou verzi v Nastavení &gt; Grafický ovladač. Co počítač právě dělal, je uloženo v /var/log/wildos/graphics-driver.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>Ovladač od NVIDIA se nespustil</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>Wild OS se spustil s otevřeným ovladačem, aby obrazovka dál fungovala. Ovladač od NVIDIA můžete znovu nainstalovat v Nastavení &gt; Grafický ovladač. Co se stalo, najdete v /var/log/wildos/graphics-driver.log.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>Kvůli 32bitovým aplikacím restartujte ještě jednou</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Wild OS has updated it now. Restart once more and they will work.</source>
+            <translation>Steam a 32bitové aplikace byly zapnuté, ale spouštěcí nabídka se neaktualizovala, takže nefungovaly. Wild OS ji teď aktualizoval. Restartujte ještě jednou a budou fungovat.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>32bitové aplikace se nepodařilo zapnout</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Wild OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/wildos/32bit.log.</source>
+            <translation>Steam a 32bitové aplikace jsou zapnuté, ale Wild OS nedokázal aktualizovat spouštěcí nabídku, takže pořád nefungují a restart to nezmění. Co se pokazilo, najdete v /var/log/wildos/32bit.log.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>Funkce Šetřit paměť je zapnutá</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Wild OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>Tento počítač má nejvýš 4 GB paměti, a tak Wild OS komprimuje paměť, která se nějakou dobu nepoužívala. Vypnout to můžete v Nastavení &gt; Napájení.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>Funkce Šetřit paměť je vypnutá</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>Tento počítač má dost paměti na to, aby se aplikace otevíraly co nejrychleji. Funkci Šetřit paměť můžete kdykoli zapnout v Nastavení &gt; Napájení.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Zapnout</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>Nechat, jak to je</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>Používat méně paměti?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Wild OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>Funkce Šetřit paměť komprimuje paměť, která se nějakou dobu nepoužívala, takže jí Wild OS spotřebuje méně. Po delší nečinnosti počítače se aplikace můžou otevírat o něco pomaleji. Kdykoli to můžete změnit v Nastavení &gt; Napájení.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>Ovladač od NVIDIA</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>Ovladač Wi-Fi</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Ovladač pro Xbox Wireless Adapter</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>Ovladač kamery</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>Restartujte, a jakmile se objeví modrá obrazovka, stiskněte šipku dolů (čeká jen 10 sekund). Zvolte Enroll MOK, ne Continue boot, potom Continue a Yes. Zadejte kód %1 malými písmeny a stiskněte Enter (při psaní se nic nezobrazuje). Nakonec zvolte Reboot. Obrázek najdete v Nastavení.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>%1 se nemůže spustit, když je zapnuté Zabezpečené spuštění</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>Firmware tohoto počítače nepřijal žádost o důvěru klíči ovladače, takže se neobjeví modrá obrazovka, na které byste ho schválili. Co můžete dělat, najdete v Nastavení.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>Modrá obrazovka se neobjevila</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 je vypnutý, protože jeho klíč ještě není schválený a tento počítač se spustil, aniž by se vás zeptal.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>Klíč ovladače nebyl schválen</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 je vypnutý, protože modré obrazovce vypršel čas, byla zavřena nebo nedostala správný kód. Při příštím restartu se obrazovka objeví znovu.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1 potřebuje ještě jeden krok</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>Zabezpečené spuštění je zapnuté, takže tento počítač musí důvěřovat klíči, kterým je ovladač podepsaný.</translation>
         </message>
     </context>
     <context>

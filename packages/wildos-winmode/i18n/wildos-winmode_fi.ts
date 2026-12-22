@@ -759,6 +759,153 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>The Windows app</source>
+            <translation>Windows-sovellus</translation>
+        </message>
+        <message>
+            <source>Windows mode is still being set up. Windows apps open once it's finished.</source>
+            <translation>Windows-tilan käyttöönotto on vielä kesken. Windows-sovellukset avautuvat, kun se on valmis.</translation>
+        </message>
+        <message>
+            <source>Windows mode is busy. Try again in a moment.</source>
+            <translation>Windows-tila on varattu. Yritä hetken kuluttua uudelleen.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't set up on this PC. Set it up again from Settings.</source>
+            <translation>Windows-tilaa ei ole otettu käyttöön tässä tietokoneessa. Ota se uudelleen käyttöön Asetuksissa.</translation>
+        </message>
+        <message>
+            <source>Windows mode on this PC is set up for another account.</source>
+            <translation>Windows-tila on tässä tietokoneessa otettu käyttöön toiselle tilille.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC is short of free memory. Close some apps, then try again.</source>
+            <translation>Windowsia ei voitu käynnistää, koska tässä tietokoneessa on liian vähän vapaata muistia. Sulje joitakin sovelluksia ja yritä sitten uudelleen.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC's disk is full. Free up some space, then try again.</source>
+            <translation>Windowsia ei voitu käynnistää, koska tämän tietokoneen levy on täynnä. Vapauta tilaa ja yritä sitten uudelleen.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because virtualisation isn't available. Check it's switched on in the PC's firmware settings.</source>
+            <translation>Windowsia ei voitu käynnistää, koska virtualisointi ei ole käytettävissä. Tarkista, että se on käytössä tietokoneen laiteohjelmistoasetuksissa.</translation>
+        </message>
+        <message>
+            <source>The part of Wild OS that runs Windows isn't answering. Restart the PC, then try again.</source>
+            <translation>Wild OS:n osa, joka suorittaa Windowsia, ei vastaa. Käynnistä tietokone uudelleen ja yritä sitten uudelleen.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because Wild OS is using its drive. Close anything open from it, then try again.</source>
+            <translation>Windowsia ei voitu käynnistää, koska Wild OS käyttää sen asemaa. Sulje kaikki siitä avattu ja yritä sitten uudelleen.</translation>
+        </message>
+        <message>
+            <source>Windows started but stopped responding. Try again, or restart the PC.</source>
+            <translation>Windows käynnistyi, mutta lakkasi vastaamasta. Yritä uudelleen tai käynnistä tietokone uudelleen.</translation>
+        </message>
+        <message>
+            <source>Windows started but isn't letting Wild OS connect yet. Try again in a minute.</source>
+            <translation>Windows käynnistyi, mutta ei vielä anna Wild OS:n muodostaa yhteyttä. Yritä minuutin kuluttua uudelleen.</translation>
+        </message>
+        <message>
+            <source>Windows took too long to start. Try again, or restart the PC.</source>
+            <translation>Windowsin käynnistyminen kesti liian kauan. Yritä uudelleen tai käynnistä tietokone uudelleen.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start. Try again, or restart the PC.</source>
+            <translation>Windowsia ei voitu käynnistää. Yritä uudelleen tai käynnistä tietokone uudelleen.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't answering. Restart the PC, then try again.</source>
+            <translation>Windows-tila ei vastaa. Käynnistä tietokone uudelleen ja yritä uudelleen.</translation>
+        </message>
+        <message>
+            <source>Windows mode couldn't sign in to Windows. Restart the PC, then try again.</source>
+            <translation>Windows-tila ei voinut kirjautua Windowsiin. Käynnistä tietokone uudelleen ja yritä sitten uudelleen.</translation>
+        </message>
+        <message>
+            <source>Windows didn't accept Windows mode's sign-in. Try again, and Windows mode signs in afresh.</source>
+            <translation>Windows ei hyväksynyt Windows-tilan kirjautumista. Yritä uudelleen, niin Windows-tila kirjautuu alusta alkaen.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't connect to Windows. Try again, or restart the PC.</source>
+            <translation>Wild OS ei voinut muodostaa yhteyttä Windowsiin. Yritä uudelleen tai käynnistä tietokone uudelleen.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't open the window for %1. Try again, or restart the PC.</source>
+            <translation>Wild OS ei voinut avata sovelluksen %1 ikkunaa. Yritä uudelleen tai käynnistä tietokone uudelleen.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start %1. Try again.</source>
+            <translation>Windows ei voinut käynnistää sovellusta %1. Yritä uudelleen.</translation>
+        </message>
+        <message>
+            <source>Windows signed in but wasn't ready to open %1 in time. Try again.</source>
+            <translation>Windows kirjautui sisään, mutta ei ollut ajoissa valmis avaamaan sovellusta %1. Yritä uudelleen.</translation>
+        </message>
+        <message>
+            <source>The connection to Windows ended while %1 was opening. Try again.</source>
+            <translation>Yhteys Windowsiin katkesi, kun sovellusta %1 avattiin. Yritä uudelleen.</translation>
+        </message>
+        <message>
+            <source>%1 started, but Windows kept its window hidden.</source>
+            <translation>%1 käynnistyi, mutta Windows piti sen ikkunan piilotettuna.</translation>
+        </message>
+        <message>
+            <source>%1 didn't show a window.</source>
+            <translation>%1 ei näyttänyt ikkunaa.</translation>
+        </message>
+        <message>
+            <source>%1 closed before it opened. It may have run into a problem.</source>
+            <translation>%1 sulkeutui ennen avautumista. Siinä saattoi ilmetä ongelma.</translation>
+        </message>
+        <message>
+            <source>Opening %1 was cancelled.</source>
+            <translation>Sovelluksen %1 avaaminen peruutettiin.</translation>
+        </message>
+        <message>
+            <source>%1 is already running in Windows, in the background, and didn't open a window this time.</source>
+            <translation>%1 on jo käynnissä Windowsissa taustalla, eikä se avannut ikkunaa tällä kertaa.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open, and Windows mode never heard why.</source>
+            <translation>%1 ei avautunut, eikä Windows-tila saanut tietää syytä.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open. Try again, or restart the PC.</source>
+            <translation>%1 ei avautunut. Yritä uudelleen tai käynnistä tietokone uudelleen.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows-tila</translation>
+        </message>
+        <message>
+            <source>%1 didn't open</source>
+            <translation>%1 ei avautunut</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>Tiedot</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Copy %1 into Documents and open the copy?</source>
+            <translation>Windows-sovellukset voivat avata vain jaetuissa kansioissasi olevia tiedostoja. Kopioidaanko %1 Asiakirjat-kansioon ja avataanko kopio?</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Move it to Documents, then try again.</source>
+            <translation>Windows-sovellukset voivat avata vain jaetuissa kansioissasi olevia tiedostoja. Siirrä se Asiakirjat-kansioon ja yritä sitten uudelleen.</translation>
+        </message>
+        <message>
+            <source>The file couldn't be copied to Documents. Check there's space on this PC.</source>
+            <translation>Tiedostoa ei voitu kopioida Asiakirjat-kansioon. Tarkista, että tässä tietokoneessa on tilaa.</translation>
+        </message>
+        <message>
+            <source>Restart this PC to finish.</source>
+            <translation>Viimeistele käynnistämällä tämä tietokone uudelleen.</translation>
+        </message>
+    </context>
+    <context>
         <name>SetupApp</name>
         <message>
             <source>Up to %1 GB</source>

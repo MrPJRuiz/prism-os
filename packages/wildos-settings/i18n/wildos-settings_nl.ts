@@ -597,15 +597,15 @@
         </message>
         <message>
             <source>Installed pointers</source>
-            <translation type="unfinished" />
+            <translation>Geïnstalleerde aanwijzers</translation>
         </message>
         <message>
             <source>Other pointer sets on this PC</source>
-            <translation type="unfinished" />
+            <translation>Andere aanwijzersets op deze pc</translation>
         </message>
         <message>
             <source>Choose a pointer set</source>
-            <translation type="unfinished" />
+            <translation>Een aanwijzerset kiezen</translation>
         </message>
     </context>
     <context>
@@ -18500,6 +18500,241 @@
         <message>
             <source>Choose a folder of pictures</source>
             <translation>Kies een map met afbeeldingen</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>Stuurprogramma's geïnstalleerd</translation>
+        </message>
+        <message>
+            <source>Wild OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>Wild OS heeft stuurprogramma's geïnstalleerd voor hardware in deze pc. Start opnieuw op om ze te gebruiken.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>Start opnieuw op om geluid te krijgen</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Wild OS switched it to another one, which works after a restart.</source>
+            <translation>De geluidschip van deze pc is niet gestart met het gebruikelijke stuurprogramma. Wild OS is overgeschakeld naar een ander, dat na opnieuw opstarten werkt.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>Start opnieuw op om de grafische weergave te herstellen</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Wild OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>Je grafische kaart is niet goed gestart. Daarom wordt het beeld door de processor getekend en zijn video's en websites traag. Wild OS heeft een instelling gewijzigd die niet goed werkt op deze pc. Start opnieuw op om de kaart te gebruiken.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>Je grafische kaart werkt niet</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Wild OS kan de grafische kaart van deze pc niet starten, dus het beeld wordt door de processor getekend. Video's, games en sommige websites zijn trager dan normaal.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>Stuurprogramma van NVIDIA ophalen</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>Je NVIDIA-kaart gebruikt het basisstuurprogramma. Het stuurprogramma van NVIDIA is sneller en werkt met meer apps en games.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>Overstappen op het eigen stuurprogramma van NVIDIA</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>Het NVIDIA-stuurprogramma van Debian op deze pc blijft werken, maar de eigen versie van NVIDIA is nieuwer en heeft minder fouten in games, vooral met VSync. Stap over via Instellingen wanneer het je uitkomt.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>Wifi heeft een stuurprogramma nodig</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>De Broadcom-wifi van deze pc heeft het stuurprogramma van Broadcom nodig. Maak verbinding met een kabel of via tethering met je telefoon en stel het daarna in via Instellingen.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Xbox Wireless Adapter heeft een stuurprogramma nodig</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>Controllers kunnen pas verbinding maken met je Xbox Wireless Adapter als het stuurprogramma is geïnstalleerd. Stel dit in via Instellingen.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>Je camera heeft een stuurprogramma nodig</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>De FaceTime HD-camera van deze Mac heeft een stuurprogramma en de bijbehorende software van Apple nodig. Stel dit in via Instellingen.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Instellen</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>Prullenbak</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>oude herstelpunten</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>updatebestanden</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>app-caches</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>restanten van verwijderde apps</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>ongebruikte ruimte in Windows-modus</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>grote bestanden in Downloads</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>Er is automatisch ruimte vrijgemaakt</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Wild OS cleared %1: %2.</source>
+            <translation>De schijf was bijna vol, dus Wild OS heeft %1 vrijgemaakt: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>Instellingen openen</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>Het stuurprogramma van NVIDIA is verwijderd</translation>
+        </message>
+        <message>
+            <source>Wild OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/wildos/graphics-driver.</source>
+            <translation>Wild OS heeft het open stuurprogramma teruggezet zodat het scherm blijft werken, en is daarna opnieuw opgestart. Je kunt het stuurprogramma van NVIDIA opnieuw proberen of een andere versie kiezen in Instellingen &gt; Grafisch stuurprogramma. Wat de pc aan het doen was, is opgeslagen in /var/log/wildos/graphics-driver.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>Het stuurprogramma van NVIDIA is niet gestart</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>Wild OS is gestart met het open stuurprogramma zodat het scherm blijft werken. Je kunt het stuurprogramma van NVIDIA opnieuw installeren in Instellingen &gt; Grafisch stuurprogramma. Wat er is gebeurd, staat in /var/log/wildos/graphics-driver.log.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>Start nog een keer opnieuw op voor 32-bits apps</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Wild OS has updated it now. Restart once more and they will work.</source>
+            <translation>Steam en 32-bits apps waren ingeschakeld, maar het opstartmenu is nooit bijgewerkt, dus ze bleven uit. Wild OS heeft het nu bijgewerkt. Start nog een keer opnieuw op en ze werken.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>32-bits apps kunnen niet worden ingeschakeld</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Wild OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/wildos/32bit.log.</source>
+            <translation>Steam en 32-bits apps zijn ingeschakeld, maar Wild OS kan het opstartmenu niet bijwerken. Daarom werken ze nog niet en opnieuw opstarten verandert dat niet. Wat er misging, staat in /var/log/wildos/32bit.log.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>Geheugen besparen is ingeschakeld</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Wild OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>Deze pc heeft 4 GB geheugen of minder, dus Wild OS comprimeert geheugen dat een tijdje niet is gebruikt. Je kunt dit uitschakelen in Instellingen &gt; Aan/uit.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>Geheugen besparen is uitgeschakeld</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>Deze pc heeft genoeg geheugen om apps zo snel mogelijk te openen. Je kunt Geheugen besparen altijd inschakelen in Instellingen &gt; Aan/uit.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Inschakelen</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>Zo laten</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>Minder geheugen gebruiken?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Wild OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>Geheugen besparen comprimeert geheugen dat een tijdje niet is gebruikt, zodat Wild OS minder gebruikt. Apps kunnen iets langzamer openen nadat de pc inactief is geweest. Je kunt dit altijd wijzigen in Instellingen &gt; Aan/uit.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>Het stuurprogramma van NVIDIA</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>Het wifi-stuurprogramma</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Het stuurprogramma van de Xbox Wireless Adapter</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>Het stuurprogramma van de camera</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>Start opnieuw op en druk op de pijl-omlaag zodra er een blauw scherm verschijnt (het wacht maar 10 seconden). Kies Enroll MOK, niet Continue boot, dan Continue en dan Yes. Typ de code %1 in kleine letters en druk op Enter (je ziet niets terwijl je typt) en kies daarna Reboot. In Instellingen staat er een afbeelding van.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>%1 kan niet starten als Secure Boot aanstaat</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>De firmware van deze pc heeft het verzoek om de sleutel van het stuurprogramma te vertrouwen niet geaccepteerd. Er verschijnt dus geen blauw scherm om de sleutel goed te keuren. In Instellingen staat wat je kunt doen.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>Het blauwe scherm is niet verschenen</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 is uit omdat de sleutel nog niet is goedgekeurd, en deze pc is gestart zonder het je te vragen.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>De sleutel van het stuurprogramma is niet goedgekeurd</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 is uit omdat de tijd van het blauwe scherm verliep, het werd gesloten of het niet de juiste code kreeg. Het scherm komt terug als je weer opnieuw opstart.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1 heeft nog één stap nodig</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>Secure Boot staat aan, dus deze pc moet de sleutel vertrouwen waarmee het stuurprogramma is ondertekend.</translation>
         </message>
     </context>
     <context>

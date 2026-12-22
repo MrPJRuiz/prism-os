@@ -595,7 +595,7 @@
         </message>
         <message>
             <source>Audio CD</source>
-            <translation type="unfinished" />
+            <translation>CD de audio</translation>
         </message>
     </context>
     <context>
@@ -2274,7 +2274,7 @@
         </message>
         <message>
             <source>Open it to play or copy the songs</source>
-            <translation type="unfinished" />
+            <translation>Ábrelo para reproducir o copiar las canciones</translation>
         </message>
     </context>
     <context>
@@ -3400,6 +3400,41 @@
         <message>
             <source>This folder was empty then.</source>
             <translation>Esta carpeta estaba vacía entonces.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Caja segura</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>No se pudo abrir la Caja segura</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>La Caja segura necesita la pantalla Wayland del escritorio y no está disponible.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>No se pudo configurar el filtro de llamadas al sistema de la Caja segura.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>No se pudo configurar la Caja segura.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't make the sealed space for it.</source>
+            <translation>Wild OS no pudo crear el espacio aislado para la aplicación.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1 se cerró enseguida</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>Puede que necesite algo que la Caja segura no deja pasar, como Internet.</translation>
         </message>
     </context>
     <context>

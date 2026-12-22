@@ -597,15 +597,15 @@
         </message>
         <message>
             <source>Installed pointers</source>
-            <translation type="unfinished" />
+            <translation>Įdiegti žymikliai</translation>
         </message>
         <message>
             <source>Other pointer sets on this PC</source>
-            <translation type="unfinished" />
+            <translation>Kiti žymiklių rinkiniai šiame kompiuteryje</translation>
         </message>
         <message>
             <source>Choose a pointer set</source>
-            <translation type="unfinished" />
+            <translation>Pasirinkite žymiklių rinkinį</translation>
         </message>
     </context>
     <context>
@@ -18515,6 +18515,241 @@
         <message>
             <source>Choose a folder of pictures</source>
             <translation>Pasirinkite paveikslėlių aplanką</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>Tvarkyklės įdiegtos</translation>
+        </message>
+        <message>
+            <source>Wild OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>Wild OS įdiegė šio kompiuterio aparatūros tvarkykles. Paleiskite iš naujo, kad pradėtumėte jas naudoti.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>Paleiskite iš naujo, kad veiktų garsas</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Wild OS switched it to another one, which works after a restart.</source>
+            <translation>Šio kompiuterio garso lustas nepasileido su įprasta tvarkykle. Wild OS perjungė jį į kitą, kuri veiks paleidus iš naujo.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>Paleiskite iš naujo, kad sutvarkytumėte grafiką</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Wild OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>Jūsų vaizdo plokštė tinkamai nepasileido, todėl ekrano vaizdą kuria procesorius, o vaizdo įrašai ir svetainės veiks lėtai. Wild OS pakeitė nustatymą, kuris šiam kompiuteriui netinka. Paleiskite iš naujo, kad naudotumėte plokštę.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>Jūsų vaizdo plokštė neveikia</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Wild OS nepavyko paleisti šio kompiuterio vaizdo plokštės, todėl ekrano vaizdą kuria procesorius. Vaizdo įrašai, žaidimai ir kai kurios svetainės veiks lėčiau, nei turėtų.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>Gauti NVIDIA tvarkyklę</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>Jūsų NVIDIA grafika naudoja bazinę tvarkyklę. NVIDIA tvarkyklė yra spartesnė ir veikia su daugiau programų ir žaidimų.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>Perjungti į pačios NVIDIA tvarkyklę</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>Šiame kompiuteryje esanti Debian NVIDIA tvarkyklė veikia toliau, bet pačios NVIDIA versija yra naujesnė ir žaidimuose turi mažiau klaidų, ypač naudojant VSync. Perjunkite skyriuje Nustatymai, kai jums bus patogu.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>„Wi-Fi“ reikia tvarkyklės</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>Šio kompiuterio Broadcom „Wi-Fi“ reikia Broadcom tvarkyklės. Prisijunkite kabeliu arba per telefono internetą, tada nustatykite ją skyriuje Nustatymai.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Xbox Wireless Adapter reikia tvarkyklės</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>Valdikliai negali prisijungti prie Xbox Wireless Adapter, kol neįdiegta jo tvarkyklė. Nustatykite ją skyriuje Nustatymai.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>Jūsų kamerai reikia tvarkyklės</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>Šio „Mac“ FaceTime HD kamerai reikia tvarkyklės ir jai skirtos „Apple“ programinės įrangos. Nustatykite ją skyriuje Nustatymai.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>Sąranka</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>Šiukšlinė</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>seni atkūrimo taškai</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>naujinimų failai</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>programų talpykla</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>pašalintų programų likučiai</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>nenaudojama vieta „Windows“ režime</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>dideli failai Atsisiuntimuose</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>Vieta atlaisvinta automatiškai</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Wild OS cleared %1: %2.</source>
+            <translation>Diskas buvo beveik pilnas, todėl Wild OS išvalė %1: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>Atidaryti Parametrus</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>NVIDIA tvarkyklė pašalinta</translation>
+        </message>
+        <message>
+            <source>Wild OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/wildos/graphics-driver.</source>
+            <translation>Wild OS grąžino atvirąją tvarkyklę, kad ekranas toliau veiktų, ir paleido kompiuterį iš naujo. Galite dar kartą išbandyti NVIDIA tvarkyklę arba pasirinkti kitą versiją skyriuje Nustatymai &gt; Grafikos tvarkyklė. Ką kompiuteris tuo metu darė, įrašyta aplanke /var/log/wildos/graphics-driver.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>NVIDIA tvarkyklė nepasileido</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>Wild OS paleista su atvirąja tvarkykle, kad ekranas toliau veiktų. NVIDIA tvarkyklę galite vėl įdiegti skyriuje Nustatymai &gt; Grafikos tvarkyklė. Kas nutiko, įrašyta faile /var/log/wildos/graphics-driver.log.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>Dar kartą paleiskite iš naujo, kad veiktų 32 bitų programos</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Wild OS has updated it now. Restart once more and they will work.</source>
+            <translation>Steam ir 32 bitų programos buvo įjungtos, bet paleisties meniu nebuvo atnaujintas, todėl jos liko išjungtos. Dabar Wild OS jį atnaujino. Dar kartą paleiskite iš naujo ir jos veiks.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>Nepavyko įjungti 32 bitų programų</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Wild OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/wildos/32bit.log.</source>
+            <translation>Steam ir 32 bitų programos įjungtos, bet Wild OS nepavyko atnaujinti paleisties meniu, todėl jos vis dar neveikia ir paleidimas iš naujo to nepakeis. Kas nepavyko, įrašyta faile /var/log/wildos/32bit.log.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>„Taupyti atmintį“ įjungta</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Wild OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>Šiame kompiuteryje yra ne daugiau kaip 4 GB atminties, todėl Wild OS suglaudina kurį laiką nenaudotą atmintį. Tai galite išjungti skyriuje Nustatymai &gt; Maitinimas.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>„Taupyti atmintį“ išjungta</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>Šiame kompiuteryje pakanka atminties, kad programos atsidarytų kuo greičiau. „Taupyti atmintį“ galite bet kada įjungti skyriuje Nustatymai &gt; Maitinimas.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>Įjungti</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>Palikti kaip yra</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>Naudoti mažiau atminties?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Wild OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>„Taupyti atmintį“ suglaudina kurį laiką nenaudotą atmintį, todėl Wild OS jos naudoja mažiau. Kompiuteriui pabuvus neaktyviam, programos gali atsidaryti šiek tiek lėčiau. Tai galite bet kada pakeisti skyriuje Nustatymai &gt; Maitinimas.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>NVIDIA tvarkyklė</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>„Wi-Fi“ tvarkyklė</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Xbox Wireless Adapter tvarkyklė</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>Kameros tvarkyklė</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>Paleiskite iš naujo ir, vos pasirodžius mėlynam ekranui, paspauskite rodyklės žemyn klavišą (laukiama tik 10 sekundžių). Pasirinkite Enroll MOK, o ne Continue boot, tada Continue, tada Yes. Mažosiomis raidėmis įveskite kodą %1 ir paspauskite Enter (rašant nieko nerodoma), tada pasirinkite Reboot. Paveikslėlį rasite skyriuje Nustatymai.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>%1 negali pasileisti, kai įjungtas saugusis įkrovimas</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>Šio kompiuterio programinė aparatinė įranga nepriėmė prašymo pasitikėti tvarkyklės raktu, todėl mėlynas ekranas, kuriame galėtumėte jį patvirtinti, nepasirodys. Ką galite padaryti, rasite skyriuje Nustatymai.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>Mėlynas ekranas nepasirodė</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1 išjungta, nes jos raktas vis dar nepatvirtintas, o šis kompiuteris pasileido jūsų neatsiklausęs.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>Tvarkyklės raktas nepatvirtintas</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1 išjungta, nes baigėsi mėlyno ekrano laikas, jis buvo uždarytas arba negavo teisingo kodo. Mėlynas ekranas vėl pasirodys kitą kartą paleidžiant iš naujo.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1: reikia dar vieno veiksmo</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>Saugusis įkrovimas įjungtas, todėl šis kompiuteris turi pasitikėti raktu, kuriuo pasirašyta tvarkyklė.</translation>
         </message>
     </context>
     <context>

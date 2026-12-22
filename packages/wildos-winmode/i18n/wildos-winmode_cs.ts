@@ -759,6 +759,153 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>The Windows app</source>
+            <translation>Aplikace pro Windows</translation>
+        </message>
+        <message>
+            <source>Windows mode is still being set up. Windows apps open once it's finished.</source>
+            <translation>Režim Windows se ještě nastavuje. Aplikace pro Windows půjdou otevřít, až bude hotovo.</translation>
+        </message>
+        <message>
+            <source>Windows mode is busy. Try again in a moment.</source>
+            <translation>Režim Windows je zaneprázdněný. Zkuste to za chvíli znovu.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't set up on this PC. Set it up again from Settings.</source>
+            <translation>Režim Windows není v tomto počítači nastavený. Nastavte ho znovu v Nastavení.</translation>
+        </message>
+        <message>
+            <source>Windows mode on this PC is set up for another account.</source>
+            <translation>Režim Windows je v tomto počítači nastavený pro jiný účet.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC is short of free memory. Close some apps, then try again.</source>
+            <translation>Windows se nespustily, protože má tento počítač málo volné paměti. Zavřete některé aplikace a zkuste to znovu.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC's disk is full. Free up some space, then try again.</source>
+            <translation>Windows se nespustily, protože je disk tohoto počítače plný. Uvolněte místo a zkuste to znovu.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because virtualisation isn't available. Check it's switched on in the PC's firmware settings.</source>
+            <translation>Windows se nespustily, protože není dostupná virtualizace. Zkontrolujte, že je zapnutá v nastavení firmwaru počítače.</translation>
+        </message>
+        <message>
+            <source>The part of Wild OS that runs Windows isn't answering. Restart the PC, then try again.</source>
+            <translation>Část Wild OS, která spouští Windows, neodpovídá. Restartujte počítač a zkuste to znovu.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because Wild OS is using its drive. Close anything open from it, then try again.</source>
+            <translation>Windows se nespustily, protože jejich jednotku používá Wild OS. Zavřete všechno, co je z ní otevřené, a zkuste to znovu.</translation>
+        </message>
+        <message>
+            <source>Windows started but stopped responding. Try again, or restart the PC.</source>
+            <translation>Windows se spustily, ale přestaly reagovat. Zkuste to znovu nebo restartujte počítač.</translation>
+        </message>
+        <message>
+            <source>Windows started but isn't letting Wild OS connect yet. Try again in a minute.</source>
+            <translation>Windows se spustily, ale zatím nedovolují Wild OS se připojit. Zkuste to znovu za minutu.</translation>
+        </message>
+        <message>
+            <source>Windows took too long to start. Try again, or restart the PC.</source>
+            <translation>Spouštění Windows trvalo příliš dlouho. Zkuste to znovu nebo restartujte počítač.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start. Try again, or restart the PC.</source>
+            <translation>Windows se nespustily. Zkuste to znovu nebo restartujte počítač.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't answering. Restart the PC, then try again.</source>
+            <translation>Režim Windows neodpovídá. Restartujte počítač a zkuste to znovu.</translation>
+        </message>
+        <message>
+            <source>Windows mode couldn't sign in to Windows. Restart the PC, then try again.</source>
+            <translation>Režim Windows se nedokázal přihlásit k Windows. Restartujte počítač a zkuste to znovu.</translation>
+        </message>
+        <message>
+            <source>Windows didn't accept Windows mode's sign-in. Try again, and Windows mode signs in afresh.</source>
+            <translation>Windows nepřijaly přihlášení režimu Windows. Zkuste to znovu a režim Windows se přihlásí od začátku.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't connect to Windows. Try again, or restart the PC.</source>
+            <translation>Wild OS se nedokázal připojit k Windows. Zkuste to znovu nebo restartujte počítač.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't open the window for %1. Try again, or restart the PC.</source>
+            <translation>Wild OS nedokázal otevřít okno aplikace %1. Zkuste to znovu nebo restartujte počítač.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start %1. Try again.</source>
+            <translation>Windows nedokázaly spustit aplikaci %1. Zkuste to znovu.</translation>
+        </message>
+        <message>
+            <source>Windows signed in but wasn't ready to open %1 in time. Try again.</source>
+            <translation>Windows se přihlásily, ale nebyly včas připravené otevřít aplikaci %1. Zkuste to znovu.</translation>
+        </message>
+        <message>
+            <source>The connection to Windows ended while %1 was opening. Try again.</source>
+            <translation>Připojení k Windows se při otevírání aplikace %1 přerušilo. Zkuste to znovu.</translation>
+        </message>
+        <message>
+            <source>%1 started, but Windows kept its window hidden.</source>
+            <translation>Aplikace %1 se spustila, ale Windows nechaly její okno skryté.</translation>
+        </message>
+        <message>
+            <source>%1 didn't show a window.</source>
+            <translation>Aplikace %1 nezobrazila žádné okno.</translation>
+        </message>
+        <message>
+            <source>%1 closed before it opened. It may have run into a problem.</source>
+            <translation>Aplikace %1 se zavřela dřív, než se otevřela. Možná narazila na problém.</translation>
+        </message>
+        <message>
+            <source>Opening %1 was cancelled.</source>
+            <translation>Otevírání aplikace %1 bylo zrušeno.</translation>
+        </message>
+        <message>
+            <source>%1 is already running in Windows, in the background, and didn't open a window this time.</source>
+            <translation>Aplikace %1 už ve Windows běží na pozadí a tentokrát okno neotevřela.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open, and Windows mode never heard why.</source>
+            <translation>Aplikace %1 se neotevřela a režim Windows se nedozvěděl proč.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open. Try again, or restart the PC.</source>
+            <translation>Aplikace %1 se neotevřela. Zkuste to znovu nebo restartujte počítač.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Režim Windows</translation>
+        </message>
+        <message>
+            <source>%1 didn't open</source>
+            <translation>%1 se neotevřela</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>Podrobnosti</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Copy %1 into Documents and open the copy?</source>
+            <translation>Aplikace pro Windows můžou otevírat jen soubory ve vašich sdílených složkách. Zkopírovat %1 do složky Dokumenty a otevřít kopii?</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Move it to Documents, then try again.</source>
+            <translation>Aplikace pro Windows můžou otevírat jen soubory ve vašich sdílených složkách. Přesuňte soubor do složky Dokumenty a zkuste to znovu.</translation>
+        </message>
+        <message>
+            <source>The file couldn't be copied to Documents. Check there's space on this PC.</source>
+            <translation>Soubor se nepodařilo zkopírovat do složky Dokumenty. Zkontrolujte, že je v tomto počítači dost místa.</translation>
+        </message>
+        <message>
+            <source>Restart this PC to finish.</source>
+            <translation>Dokončete to restartováním počítače.</translation>
+        </message>
+    </context>
+    <context>
         <name>SetupApp</name>
         <message>
             <source>Up to %1 GB</source>

@@ -55,6 +55,16 @@ retire_other_brave_sources() {
     done
 }
 
+# The first images left out every translation but English, with a dpkg rule
+# that went on doing it for each update: Plasma stayed English whatever
+# language was chosen. Without the rule they come back as packages update.
+let_translations_in() {
+    slim=/etc/dpkg/dpkg.cfg.d/90-wildos-slim
+    if grep -q '^path-exclude /usr/share/locale/' "$slim" 2>/dev/null; then
+        sed -i '\|^path-[a-z]* /usr/share/locale/|d' "$slim"
+    fi
+}
+
 # Brave's Beta and Nightly .deb packages add their own source and key file,
 # and removing the package takes the key file but leaves the source, so apt
 # warns about it on every check from then on. Only a source whose key file is
@@ -79,6 +89,7 @@ retire_orphaned_brave_sources() {
 }
 
 if [ "$1" = "configure" ]; then
+    let_translations_in
     retire_other_brave_sources
     retire_orphaned_brave_sources
     # The update repository has i386 packages too: the 32-bit halves of what

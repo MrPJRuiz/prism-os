@@ -569,4 +569,11 @@
             <translation>ఈ కంప్యూటర్</translation>
         </message>
     </context>
+    <context>
+        <name>Thumbnails</name>
+        <message>
+            <source>No preview</source>
+            <translation>ప్రివ్యూ లేదు</translation>
+        </message>
+    </context>
 </TS>

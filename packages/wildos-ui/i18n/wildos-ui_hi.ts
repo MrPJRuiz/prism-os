@@ -2,6 +2,49 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="hi">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>सुरक्षित रूप से शुरू हो रहा है</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>अपना डिस्क पासवर्ड दर्ज करें</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>वह पासवर्ड काम नहीं आया। फिर से कोशिश करें।</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>शुरू करने के लिए अपना PIN दर्ज करें</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>वह PIN काम नहीं आया। फिर से कोशिश करें।</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>अपनी सिक्योरिटी की का PIN दर्ज करें</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>अपनी सिक्योरिटी की को छुएँ</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>अपना लॉकडाउन पासवर्ड दर्ज करें</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>इसे दर्ज करने तक आपकी फ़ाइलें एन्क्रिप्टेड रहती हैं</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock चालू है</translation>
+        </message>
+    </context>
+    <context>
         <name>ColourPickerDialog</name>
         <message>
             <source>Use this colour</source>

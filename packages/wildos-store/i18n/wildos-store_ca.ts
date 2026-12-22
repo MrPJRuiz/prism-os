@@ -678,6 +678,569 @@
         </message>
     </context>
     <context>
+        <name>Curated</name>
+        <message>
+            <source>Painting and photo editing</source>
+            <translation>Pintura i edició de fotos</translation>
+        </message>
+        <message>
+            <source>Photoshop</source>
+            <translation>Photoshop</translation>
+        </message>
+        <message>
+            <source>Free, opens PSD files</source>
+            <translation>Gratuït, obre fitxers PSD</translation>
+        </message>
+        <message>
+            <source>Opens PSD files</source>
+            <translation>Obre fitxers PSD</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop</source>
+            <translation>Un bon substitut del Photoshop</translation>
+        </message>
+        <message>
+            <source>Opens your PSD files and keeps their layers.</source>
+            <translation>Obre els teus fitxers PSD i en conserva les capes.</translation>
+        </message>
+        <message>
+            <source>Plays almost any video or audio</source>
+            <translation>Reprodueix gairebé qualsevol vídeo o àudio</translation>
+        </message>
+        <message>
+            <source>Windows Media Player</source>
+            <translation>Windows Media Player</translation>
+        </message>
+        <message>
+            <source>Free, no codecs to hunt for</source>
+            <translation>Gratuït, sense buscar còdecs</translation>
+        </message>
+        <message>
+            <source>Plays almost anything</source>
+            <translation>Ho reprodueix gairebé tot</translation>
+        </message>
+        <message>
+            <source>A good swap for Windows Media Player</source>
+            <translation>Un bon substitut del Windows Media Player</translation>
+        </message>
+        <message>
+            <source>Plays the files Media Player could, and plenty it couldn't, with nothing extra to install.</source>
+            <translation>Reprodueix els fitxers que podia obrir el Media Player i molts que no podia, sense haver d'instal·lar res més.</translation>
+        </message>
+        <message>
+            <source>A fast web browser that blocks ads and trackers</source>
+            <translation>Un navegador web ràpid que bloca anuncis i rastrejadors</translation>
+        </message>
+        <message>
+            <source>A private web browser</source>
+            <translation>Un navegador web privat</translation>
+        </message>
+        <message>
+            <source>Microsoft Edge</source>
+            <translation>Microsoft Edge</translation>
+        </message>
+        <message>
+            <source>Free, blocks ads and trackers</source>
+            <translation>Gratuït, bloca anuncis i rastrejadors</translation>
+        </message>
+        <message>
+            <source>Blocks ads</source>
+            <translation>Bloca anuncis</translation>
+        </message>
+        <message>
+            <source>A good swap for Edge and Chrome</source>
+            <translation>Un bon substitut de l'Edge i el Chrome</translation>
+        </message>
+        <message>
+            <source>Built on the same engine as Chrome, so your sites and extensions work, without the tracking.</source>
+            <translation>Fa servir el mateix motor que el Chrome, de manera que els teus llocs i extensions funcionen, però sense el rastreig.</translation>
+        </message>
+        <message>
+            <source>Brave is a fast web browser built on the same engine as Chrome, so websites and Chrome extensions work as you expect. It blocks ads and trackers out of the box and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Brave és un navegador web ràpid amb el mateix motor que el Chrome, de manera que els llocs web i les extensions del Chrome funcionen com esperes. Bloca anuncis i rastrejadors des del primer moment i pot importar els teus marcadors i contrasenyes de l'Edge o el Chrome.</translation>
+        </message>
+        <message>
+            <source>A private browser that makes you look like every other user</source>
+            <translation>Un navegador privat que et fa semblar igual que tots els altres usuaris</translation>
+        </message>
+        <message>
+            <source>Private browsing, nothing kept</source>
+            <translation>Navegació privada, no es desa res</translation>
+        </message>
+        <message>
+            <source>InPrivate browsing</source>
+            <translation>Navegació InPrivate</translation>
+        </message>
+        <message>
+            <source>Free, forgets everything when closed</source>
+            <translation>Gratuït, ho oblida tot en tancar-se</translation>
+        </message>
+        <message>
+            <source>Forgets everything</source>
+            <translation>Ho oblida tot</translation>
+        </message>
+        <message>
+            <source>A good swap for InPrivate windows</source>
+            <translation>Un bon substitut de les finestres InPrivate</translation>
+        </message>
+        <message>
+            <source>Every window is private, and sites see the same browser as everyone else's.</source>
+            <translation>Totes les finestres són privades, i els llocs veuen el mateix navegador que el de tothom.</translation>
+        </message>
+        <message>
+            <source>Mullvad Browser is made with the Tor Project to stop websites telling you apart from other people. It keeps no history, blocks trackers and clears everything when you close it.</source>
+            <translation>Mullvad Browser està fet amb el Tor Project per evitar que els llocs web et distingeixin d'altres persones. No desa cap historial, bloca els rastrejadors i ho esborra tot quan el tanques.</translation>
+        </message>
+        <message>
+            <source>Mozilla's web browser</source>
+            <translation>El navegador web de Mozilla</translation>
+        </message>
+        <message>
+            <source>Firefox is the web browser made by Mozilla, a non-profit. It runs on its own engine rather than Chrome's, and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Firefox és el navegador web de Mozilla, una organització sense ànim de lucre. Fa servir un motor propi en lloc del del Chrome i pot importar els teus marcadors i contrasenyes de l'Edge o el Chrome.</translation>
+        </message>
+        <message>
+            <source>Email, calendar and contacts</source>
+            <translation>Correu, calendari i contactes</translation>
+        </message>
+        <message>
+            <source>Outlook</source>
+            <translation>Outlook</translation>
+        </message>
+        <message>
+            <source>Free, works with Outlook.com and Gmail</source>
+            <translation>Gratuït, funciona amb Outlook.com i Gmail</translation>
+        </message>
+        <message>
+            <source>Works with Outlook.com</source>
+            <translation>Funciona amb Outlook.com</translation>
+        </message>
+        <message>
+            <source>A good swap for Outlook</source>
+            <translation>Un bon substitut de l'Outlook</translation>
+        </message>
+        <message>
+            <source>Signs in to Outlook.com, Microsoft 365 and Gmail accounts, with your calendar alongside.</source>
+            <translation>Inicia la sessió en comptes d'Outlook.com, Microsoft 365 i Gmail, amb el calendari al costat.</translation>
+        </message>
+        <message>
+            <source>Fortnite and your Epic library</source>
+            <translation>Fortnite i la teva biblioteca d'Epic</translation>
+        </message>
+        <message>
+            <source>Free, from Epic</source>
+            <translation>Gratuït, d'Epic</translation>
+        </message>
+        <message>
+            <source>Wild OS recommends getting the Epic Games Launcher straight from Epic. The Flathub version isn't made by Epic and runs in a sandbox, which can stop games finding their install folder and stops games with anti-cheat, such as Fortnite, from starting. Download it from Epic's site and open it.</source>
+            <translation>Wild OS recomana obtenir l'Epic Games Launcher directament d'Epic. La versió de Flathub no la fa Epic i s'executa en un entorn aïllat, cosa que pot impedir que els jocs trobin la seva carpeta d'instal·lació i impedeix que s'iniciïn els jocs amb antitrampes, com ara Fortnite. Baixa'l del lloc web d'Epic i obre'l.</translation>
+        </message>
+        <message>
+            <source>Get the Epic Games Launcher from Epic</source>
+            <translation>Obtén l'Epic Games Launcher d'Epic</translation>
+        </message>
+        <message>
+            <source>For your Windows games</source>
+            <translation>Per als teus jocs del Windows</translation>
+        </message>
+        <message>
+            <source>Steam for Windows</source>
+            <translation>Steam per al Windows</translation>
+        </message>
+        <message>
+            <source>Free, plays most Windows games</source>
+            <translation>Gratuït, executa la majoria de jocs del Windows</translation>
+        </message>
+        <message>
+            <source>Wild OS recommends Valve's own Steam. This Flathub version runs games in a sandbox, which can stop controllers, overlays and games with anti-cheat from working. Uninstall it, and Get installs Valve's.</source>
+            <translation>Wild OS recomana l'Steam de la mateixa Valve. Aquesta versió de Flathub executa els jocs en un entorn aïllat, cosa que pot impedir que funcionin els comandaments, les superposicions i els jocs amb antitrampes. Desinstal·la-la i Obtén instal·larà la de Valve.</translation>
+        </message>
+        <message>
+            <source>Plays Windows games</source>
+            <translation>Executa jocs del Windows</translation>
+        </message>
+        <message>
+            <source>Your Steam library comes with you</source>
+            <translation>La teva biblioteca d'Steam ve amb tu</translation>
+        </message>
+        <message>
+            <source>Sign in and most of your Windows games install and play as they did before.</source>
+            <translation>Inicia la sessió i la majoria dels teus jocs del Windows s'instal·laran i funcionaran com abans.</translation>
+        </message>
+        <message>
+            <source>Steam on Wild OS runs most Windows games through Proton, which is built in. Sign in and your library is there, with saves synced through Steam Cloud.</source>
+            <translation>L'Steam a Wild OS executa la majoria de jocs del Windows amb Proton, que ja hi ve integrat. Inicia la sessió i hi trobaràs la teva biblioteca, amb les partides sincronitzades amb Steam Cloud.</translation>
+        </message>
+        <message>
+            <source>Photo retouching and editing</source>
+            <translation>Retoc i edició de fotos</translation>
+        </message>
+        <message>
+            <source>Photoshop Elements</source>
+            <translation>Photoshop Elements</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop Elements</source>
+            <translation>Un bon substitut del Photoshop Elements</translation>
+        </message>
+        <message>
+            <source>Retouch, crop and fix photos with layers, masks and filters.</source>
+            <translation>Retoca, retalla i arregla fotos amb capes, màscares i filtres.</translation>
+        </message>
+        <message>
+            <source>Vector drawing and logos</source>
+            <translation>Dibuix vectorial i logotips</translation>
+        </message>
+        <message>
+            <source>Illustrator</source>
+            <translation>Illustrator</translation>
+        </message>
+        <message>
+            <source>Free, opens SVG and PDF files</source>
+            <translation>Gratuït, obre fitxers SVG i PDF</translation>
+        </message>
+        <message>
+            <source>Opens SVG and PDF</source>
+            <translation>Obre SVG i PDF</translation>
+        </message>
+        <message>
+            <source>A good swap for Illustrator</source>
+            <translation>Un bon substitut de l'Illustrator</translation>
+        </message>
+        <message>
+            <source>Draws logos, diagrams and print work, and opens SVG, PDF and many AI files.</source>
+            <translation>Dibuixa logotips, diagrames i treballs d'impremta, i obre fitxers SVG, PDF i molts d'AI.</translation>
+        </message>
+        <message>
+            <source>Video editing</source>
+            <translation>Edició de vídeo</translation>
+        </message>
+        <message>
+            <source>Clipchamp</source>
+            <translation>Clipchamp</translation>
+        </message>
+        <message>
+            <source>Free, edits in 4K</source>
+            <translation>Gratuït, edita en 4K</translation>
+        </message>
+        <message>
+            <source>Edits in 4K</source>
+            <translation>Edita en 4K</translation>
+        </message>
+        <message>
+            <source>A good swap for Clipchamp</source>
+            <translation>Un bon substitut del Clipchamp</translation>
+        </message>
+        <message>
+            <source>Cut, trim and add titles and music on a proper timeline, then export for YouTube or your phone.</source>
+            <translation>Talla, retalla i afegeix títols i música en una línia de temps de debò, i exporta el vídeo per a YouTube o el telèfon.</translation>
+        </message>
+        <message>
+            <source>Screen recording and streaming</source>
+            <translation>Gravació de pantalla i emissió en directe</translation>
+        </message>
+        <message>
+            <source>Xbox Game Bar recording</source>
+            <translation>Gravació de l'Xbox Game Bar</translation>
+        </message>
+        <message>
+            <source>Free, records and streams</source>
+            <translation>Gratuït, grava i emet en directe</translation>
+        </message>
+        <message>
+            <source>Records and streams</source>
+            <translation>Grava i emet</translation>
+        </message>
+        <message>
+            <source>A good swap for Game Bar recording</source>
+            <translation>Un bon substitut de la gravació de la Game Bar</translation>
+        </message>
+        <message>
+            <source>Records your screen or a game, or streams it live to Twitch and YouTube.</source>
+            <translation>Grava la pantalla o un joc, o ho emet en directe a Twitch i YouTube.</translation>
+        </message>
+        <message>
+            <source>Record and edit audio</source>
+            <translation>Grava i edita àudio</translation>
+        </message>
+        <message>
+            <source>Sound Recorder</source>
+            <translation>Enregistradora de so</translation>
+        </message>
+        <message>
+            <source>Free, records and edits sound</source>
+            <translation>Gratuït, grava i edita so</translation>
+        </message>
+        <message>
+            <source>Edits audio</source>
+            <translation>Edita àudio</translation>
+        </message>
+        <message>
+            <source>A good swap for Sound Recorder</source>
+            <translation>Un bon substitut de l'Enregistradora de so</translation>
+        </message>
+        <message>
+            <source>Records from your microphone and lets you cut, clean up and export the result.</source>
+            <translation>Grava des del micròfon i et permet tallar, netejar i exportar el resultat.</translation>
+        </message>
+        <message>
+            <source>Reads PDFs and fills in forms</source>
+            <translation>Llegeix PDF i emplena formularis</translation>
+        </message>
+        <message>
+            <source>Adobe Acrobat Reader</source>
+            <translation>Adobe Acrobat Reader</translation>
+        </message>
+        <message>
+            <source>Free, signs and fills in PDFs</source>
+            <translation>Gratuït, signa i emplena PDF</translation>
+        </message>
+        <message>
+            <source>Fills in PDF forms</source>
+            <translation>Emplena formularis PDF</translation>
+        </message>
+        <message>
+            <source>A good swap for Acrobat Reader</source>
+            <translation>Un bon substitut de l'Acrobat Reader</translation>
+        </message>
+        <message>
+            <source>Reads, annotates and fills in PDF forms, and can add your signature.</source>
+            <translation>Llegeix, anota i emplena formularis PDF, i pot afegir-hi la teva signatura.</translation>
+        </message>
+        <message>
+            <source>Plain text notes and files</source>
+            <translation>Notes i fitxers de text sense format</translation>
+        </message>
+        <message>
+            <source>Notepad</source>
+            <translation>Bloc de notes</translation>
+        </message>
+        <message>
+            <source>Free, opens any text file</source>
+            <translation>Gratuït, obre qualsevol fitxer de text</translation>
+        </message>
+        <message>
+            <source>Plain text</source>
+            <translation>Text pla</translation>
+        </message>
+        <message>
+            <source>A good swap for Notepad</source>
+            <translation>Un bon substitut del Bloc de notes</translation>
+        </message>
+        <message>
+            <source>Opens any text file instantly, with tabs and colour for code.</source>
+            <translation>Obre qualsevol fitxer de text a l'instant, amb pestanyes i colors per al codi.</translation>
+        </message>
+        <message>
+            <source>Simple drawing</source>
+            <translation>Dibuix senzill</translation>
+        </message>
+        <message>
+            <source>Paint</source>
+            <translation>Paint</translation>
+        </message>
+        <message>
+            <source>Free, quick and simple</source>
+            <translation>Gratuït, ràpid i senzill</translation>
+        </message>
+        <message>
+            <source>Quick sketches</source>
+            <translation>Esbossos ràpids</translation>
+        </message>
+        <message>
+            <source>A good swap for Paint</source>
+            <translation>Un bon substitut del Paint</translation>
+        </message>
+        <message>
+            <source>Quick drawings, crops and annotations without learning anything new.</source>
+            <translation>Dibuixos, retalls i anotacions ràpids sense haver d'aprendre res de nou.</translation>
+        </message>
+        <message>
+            <source>Zip, 7z and RAR files</source>
+            <translation>Fitxers zip, 7z i RAR</translation>
+        </message>
+        <message>
+            <source>WinRAR and 7-Zip</source>
+            <translation>WinRAR i 7-Zip</translation>
+        </message>
+        <message>
+            <source>Free, opens RAR and 7z</source>
+            <translation>Gratuït, obre RAR i 7z</translation>
+        </message>
+        <message>
+            <source>Opens RAR and 7z</source>
+            <translation>Obre RAR i 7z</translation>
+        </message>
+        <message>
+            <source>A good swap for WinRAR and 7-Zip</source>
+            <translation>Un bon substitut del WinRAR i el 7-Zip</translation>
+        </message>
+        <message>
+            <source>Opens and makes zip, 7z and RAR archives straight from Files.</source>
+            <translation>Obre i crea arxius zip, 7z i RAR directament des de Fitxers.</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen clips</source>
+            <translation>Captures i vídeos de pantalla</translation>
+        </message>
+        <message>
+            <source>Snipping Tool</source>
+            <translation>Eina Retalls</translation>
+        </message>
+        <message>
+            <source>Free, grabs any part of the screen</source>
+            <translation>Gratuït, captura qualsevol part de la pantalla</translation>
+        </message>
+        <message>
+            <source>Press Print Screen</source>
+            <translation>Prem Impr Pant</translation>
+        </message>
+        <message>
+            <source>A good swap for Snipping Tool</source>
+            <translation>Un bon substitut de l'Eina Retalls</translation>
+        </message>
+        <message>
+            <source>Press Print Screen to grab the screen, a window or an area, then mark it up.</source>
+            <translation>Prem Impr Pant per capturar la pantalla, una finestra o una àrea, i després fes-hi anotacions.</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>Escriptura</translation>
+        </message>
+        <message>
+            <source>Opens your Word files.</source>
+            <translation>Obre els teus fitxers del Word.</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Tables</translation>
+        </message>
+        <message>
+            <source>Opens your Excel files.</source>
+            <translation>Obre els teus fitxers de l'Excel.</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Slides</translation>
+        </message>
+        <message>
+            <source>Opens your PowerPoint files.</source>
+            <translation>Obre els teus fitxers del PowerPoint.</translation>
+        </message>
+        <message>
+            <source>Mail</source>
+            <translation>Correu</translation>
+        </message>
+        <message>
+            <source>Mail, calendar and people.</source>
+            <translation>Correu, calendari i persones.</translation>
+        </message>
+        <message>
+            <source>PDF</source>
+            <translation>PDF</translation>
+        </message>
+        <message>
+            <source>Read, fill in and sign.</source>
+            <translation>Llegeix, emplena i signa.</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>Captura</translation>
+        </message>
+        <message>
+            <source>Screenshots and recording.</source>
+            <translation>Captures i gravació de pantalla.</translation>
+        </message>
+        <message>
+            <source>Notes</source>
+            <translation>Notes</translation>
+        </message>
+        <message>
+            <source>Notes that stay on this PC.</source>
+            <translation>Notes que es queden en aquest PC.</translation>
+        </message>
+        <message>
+            <source>Remote</source>
+            <translation>Accés remot</translation>
+        </message>
+        <message>
+            <source>Remote Desktop and SSH.</source>
+            <translation>Escriptori remot i SSH.</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>Música</translation>
+        </message>
+        <message>
+            <source>Plays your own music files.</source>
+            <translation>Reprodueix els teus fitxers de música.</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>Vídeos</translation>
+        </message>
+        <message>
+            <source>Plays your own videos.</source>
+            <translation>Reprodueix els teus vídeos.</translation>
+        </message>
+        <message>
+            <source>Voice</source>
+            <translation>Veu</translation>
+        </message>
+        <message>
+            <source>Record, with a transcript.</source>
+            <translation>Grava, amb transcripció.</translation>
+        </message>
+        <message>
+            <source>Backup</source>
+            <translation>Còpia de seguretat</translation>
+        </message>
+        <message>
+            <source>Encrypted backups to a drive.</source>
+            <translation>Còpies de seguretat xifrades en una unitat.</translation>
+        </message>
+        <message>
+            <source>Archive</source>
+            <translation>Archive</translation>
+        </message>
+        <message>
+            <source>Open and make zip files.</source>
+            <translation>Obre i crea fitxers zip.</translation>
+        </message>
+        <message>
+            <source>Calculator</source>
+            <translation>Calculadora</translation>
+        </message>
+        <message>
+            <source>Standard and scientific.</source>
+            <translation>Estàndard i científica.</translation>
+        </message>
+        <message>
+            <source>Terminal</source>
+            <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>The command line.</source>
+            <translation>La línia d'ordres.</translation>
+        </message>
+        <message>
+            <source>Ganger</source>
+            <translation>Ganger</translation>
+        </message>
+        <message>
+            <source>AI coding agents on this PC. Beta.</source>
+            <translation>Agents de programació amb IA en aquest PC. Beta.</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Refrigerador</translation>
+        </message>
+        <message>
+            <source>The screen, pump and fans of an NZXT Kraken.</source>
+            <translation>La pantalla, la bomba i els ventiladors d'un NZXT Kraken.</translation>
+        </message>
+    </context>
+    <context>
         <name>DiscoverPage</name>
         <message>
             <source>Discover</source>

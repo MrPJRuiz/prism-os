@@ -2,6 +2,49 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="bg">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>Защитено стартиране</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Въведете паролата на диска</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>Тази парола не проработи. Опитайте отново.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Въведете своя ПИН, за да стартирате</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>Този ПИН не проработи. Опитайте отново.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Въведете ПИН на ключа си за защита</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Докоснете ключа си за защита</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Въведете паролата за блокиране</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>Файловете ви са шифровани, докато не я въведете</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock е включен</translation>
+        </message>
+    </context>
+    <context>
         <name>ColourPickerDialog</name>
         <message>
             <source>Use this colour</source>

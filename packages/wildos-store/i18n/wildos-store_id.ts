@@ -678,6 +678,569 @@
         </message>
     </context>
     <context>
+        <name>Curated</name>
+        <message>
+            <source>Painting and photo editing</source>
+            <translation>Melukis dan mengedit foto</translation>
+        </message>
+        <message>
+            <source>Photoshop</source>
+            <translation>Photoshop</translation>
+        </message>
+        <message>
+            <source>Free, opens PSD files</source>
+            <translation>Gratis, membuka berkas PSD</translation>
+        </message>
+        <message>
+            <source>Opens PSD files</source>
+            <translation>Membuka berkas PSD</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop</source>
+            <translation>Pengganti yang bagus untuk Photoshop</translation>
+        </message>
+        <message>
+            <source>Opens your PSD files and keeps their layers.</source>
+            <translation>Membuka berkas PSD Anda dan mempertahankan lapisannya.</translation>
+        </message>
+        <message>
+            <source>Plays almost any video or audio</source>
+            <translation>Memutar hampir semua video atau audio</translation>
+        </message>
+        <message>
+            <source>Windows Media Player</source>
+            <translation>Windows Media Player</translation>
+        </message>
+        <message>
+            <source>Free, no codecs to hunt for</source>
+            <translation>Gratis, tanpa perlu mencari codec</translation>
+        </message>
+        <message>
+            <source>Plays almost anything</source>
+            <translation>Memutar hampir semuanya</translation>
+        </message>
+        <message>
+            <source>A good swap for Windows Media Player</source>
+            <translation>Pengganti yang bagus untuk Windows Media Player</translation>
+        </message>
+        <message>
+            <source>Plays the files Media Player could, and plenty it couldn't, with nothing extra to install.</source>
+            <translation>Memutar berkas yang bisa diputar Media Player, dan banyak yang tidak bisa, tanpa menginstal tambahan apa pun.</translation>
+        </message>
+        <message>
+            <source>A fast web browser that blocks ads and trackers</source>
+            <translation>Browser web cepat yang memblokir iklan dan pelacak</translation>
+        </message>
+        <message>
+            <source>A private web browser</source>
+            <translation>Browser web privat</translation>
+        </message>
+        <message>
+            <source>Microsoft Edge</source>
+            <translation>Microsoft Edge</translation>
+        </message>
+        <message>
+            <source>Free, blocks ads and trackers</source>
+            <translation>Gratis, memblokir iklan dan pelacak</translation>
+        </message>
+        <message>
+            <source>Blocks ads</source>
+            <translation>Memblokir iklan</translation>
+        </message>
+        <message>
+            <source>A good swap for Edge and Chrome</source>
+            <translation>Pengganti yang bagus untuk Edge dan Chrome</translation>
+        </message>
+        <message>
+            <source>Built on the same engine as Chrome, so your sites and extensions work, without the tracking.</source>
+            <translation>Dibuat dengan mesin yang sama seperti Chrome, jadi situs dan ekstensi Anda berfungsi, tanpa pelacakan.</translation>
+        </message>
+        <message>
+            <source>Brave is a fast web browser built on the same engine as Chrome, so websites and Chrome extensions work as you expect. It blocks ads and trackers out of the box and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Brave adalah browser web cepat yang dibuat dengan mesin yang sama seperti Chrome, jadi situs web dan ekstensi Chrome berfungsi seperti yang Anda harapkan. Brave langsung memblokir iklan dan pelacak, serta dapat mengimpor bookmark dan kata sandi Anda dari Edge atau Chrome.</translation>
+        </message>
+        <message>
+            <source>A private browser that makes you look like every other user</source>
+            <translation>Browser privat yang membuat Anda terlihat seperti pengguna lainnya</translation>
+        </message>
+        <message>
+            <source>Private browsing, nothing kept</source>
+            <translation>Penjelajahan privat, tanpa menyimpan apa pun</translation>
+        </message>
+        <message>
+            <source>InPrivate browsing</source>
+            <translation>Penjelajahan InPrivate</translation>
+        </message>
+        <message>
+            <source>Free, forgets everything when closed</source>
+            <translation>Gratis, melupakan semuanya saat ditutup</translation>
+        </message>
+        <message>
+            <source>Forgets everything</source>
+            <translation>Melupakan semuanya</translation>
+        </message>
+        <message>
+            <source>A good swap for InPrivate windows</source>
+            <translation>Pengganti yang bagus untuk jendela InPrivate</translation>
+        </message>
+        <message>
+            <source>Every window is private, and sites see the same browser as everyone else's.</source>
+            <translation>Setiap jendela bersifat privat, dan situs melihat browser yang sama seperti milik semua orang.</translation>
+        </message>
+        <message>
+            <source>Mullvad Browser is made with the Tor Project to stop websites telling you apart from other people. It keeps no history, blocks trackers and clears everything when you close it.</source>
+            <translation>Mullvad Browser dibuat bersama Tor Project agar situs web tidak dapat membedakan Anda dari orang lain. Browser ini tidak menyimpan riwayat, memblokir pelacak, dan menghapus semuanya saat Anda menutupnya.</translation>
+        </message>
+        <message>
+            <source>Mozilla's web browser</source>
+            <translation>Browser web dari Mozilla</translation>
+        </message>
+        <message>
+            <source>Firefox is the web browser made by Mozilla, a non-profit. It runs on its own engine rather than Chrome's, and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Firefox adalah browser web buatan Mozilla, sebuah organisasi nirlaba. Firefox berjalan dengan mesinnya sendiri, bukan mesin Chrome, dan dapat mengimpor bookmark serta kata sandi Anda dari Edge atau Chrome.</translation>
+        </message>
+        <message>
+            <source>Email, calendar and contacts</source>
+            <translation>Email, kalender, dan kontak</translation>
+        </message>
+        <message>
+            <source>Outlook</source>
+            <translation>Outlook</translation>
+        </message>
+        <message>
+            <source>Free, works with Outlook.com and Gmail</source>
+            <translation>Gratis, berfungsi dengan Outlook.com dan Gmail</translation>
+        </message>
+        <message>
+            <source>Works with Outlook.com</source>
+            <translation>Mendukung Outlook.com</translation>
+        </message>
+        <message>
+            <source>A good swap for Outlook</source>
+            <translation>Pengganti yang bagus untuk Outlook</translation>
+        </message>
+        <message>
+            <source>Signs in to Outlook.com, Microsoft 365 and Gmail accounts, with your calendar alongside.</source>
+            <translation>Masuk ke akun Outlook.com, Microsoft 365, dan Gmail, lengkap dengan kalender Anda di sampingnya.</translation>
+        </message>
+        <message>
+            <source>Fortnite and your Epic library</source>
+            <translation>Fortnite dan pustaka Epic Anda</translation>
+        </message>
+        <message>
+            <source>Free, from Epic</source>
+            <translation>Gratis, dari Epic</translation>
+        </message>
+        <message>
+            <source>Wild OS recommends getting the Epic Games Launcher straight from Epic. The Flathub version isn't made by Epic and runs in a sandbox, which can stop games finding their install folder and stops games with anti-cheat, such as Fortnite, from starting. Download it from Epic's site and open it.</source>
+            <translation>Wild OS menyarankan untuk mendapatkan Epic Games Launcher langsung dari Epic. Versi Flathub tidak dibuat oleh Epic dan berjalan di sandbox, sehingga game mungkin tidak menemukan folder instalasinya dan game dengan anti-cheat, seperti Fortnite, tidak dapat dimulai. Unduh dari situs Epic lalu buka.</translation>
+        </message>
+        <message>
+            <source>Get the Epic Games Launcher from Epic</source>
+            <translation>Dapatkan Epic Games Launcher dari Epic</translation>
+        </message>
+        <message>
+            <source>For your Windows games</source>
+            <translation>Untuk game Windows Anda</translation>
+        </message>
+        <message>
+            <source>Steam for Windows</source>
+            <translation>Steam untuk Windows</translation>
+        </message>
+        <message>
+            <source>Free, plays most Windows games</source>
+            <translation>Gratis, memainkan sebagian besar game Windows</translation>
+        </message>
+        <message>
+            <source>Wild OS recommends Valve's own Steam. This Flathub version runs games in a sandbox, which can stop controllers, overlays and games with anti-cheat from working. Uninstall it, and Get installs Valve's.</source>
+            <translation>Wild OS menyarankan Steam dari Valve sendiri. Versi Flathub ini menjalankan game di sandbox, sehingga kontroler, overlay, dan game dengan anti-cheat mungkin tidak berfungsi. Hapus instalannya, lalu Dapatkan akan menginstal versi Valve.</translation>
+        </message>
+        <message>
+            <source>Plays Windows games</source>
+            <translation>Memainkan game Windows</translation>
+        </message>
+        <message>
+            <source>Your Steam library comes with you</source>
+            <translation>Pustaka Steam Anda ikut bersama Anda</translation>
+        </message>
+        <message>
+            <source>Sign in and most of your Windows games install and play as they did before.</source>
+            <translation>Masuk, dan sebagian besar game Windows Anda dapat diinstal dan dimainkan seperti sebelumnya.</translation>
+        </message>
+        <message>
+            <source>Steam on Wild OS runs most Windows games through Proton, which is built in. Sign in and your library is there, with saves synced through Steam Cloud.</source>
+            <translation>Steam di Wild OS menjalankan sebagian besar game Windows melalui Proton, yang sudah terpasang di dalamnya. Masuk dan pustaka Anda langsung tersedia, dengan simpanan game yang disinkronkan melalui Steam Cloud.</translation>
+        </message>
+        <message>
+            <source>Photo retouching and editing</source>
+            <translation>Retus dan edit foto</translation>
+        </message>
+        <message>
+            <source>Photoshop Elements</source>
+            <translation>Photoshop Elements</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop Elements</source>
+            <translation>Pengganti yang bagus untuk Photoshop Elements</translation>
+        </message>
+        <message>
+            <source>Retouch, crop and fix photos with layers, masks and filters.</source>
+            <translation>Retus, potong, dan perbaiki foto dengan lapisan, masker, dan filter.</translation>
+        </message>
+        <message>
+            <source>Vector drawing and logos</source>
+            <translation>Gambar vektor dan logo</translation>
+        </message>
+        <message>
+            <source>Illustrator</source>
+            <translation>Illustrator</translation>
+        </message>
+        <message>
+            <source>Free, opens SVG and PDF files</source>
+            <translation>Gratis, membuka berkas SVG dan PDF</translation>
+        </message>
+        <message>
+            <source>Opens SVG and PDF</source>
+            <translation>Membuka SVG dan PDF</translation>
+        </message>
+        <message>
+            <source>A good swap for Illustrator</source>
+            <translation>Pengganti yang bagus untuk Illustrator</translation>
+        </message>
+        <message>
+            <source>Draws logos, diagrams and print work, and opens SVG, PDF and many AI files.</source>
+            <translation>Menggambar logo, diagram, dan materi cetak, serta membuka SVG, PDF, dan banyak berkas AI.</translation>
+        </message>
+        <message>
+            <source>Video editing</source>
+            <translation>Pengeditan video</translation>
+        </message>
+        <message>
+            <source>Clipchamp</source>
+            <translation>Clipchamp</translation>
+        </message>
+        <message>
+            <source>Free, edits in 4K</source>
+            <translation>Gratis, mengedit dalam 4K</translation>
+        </message>
+        <message>
+            <source>Edits in 4K</source>
+            <translation>Mengedit dalam 4K</translation>
+        </message>
+        <message>
+            <source>A good swap for Clipchamp</source>
+            <translation>Pengganti yang bagus untuk Clipchamp</translation>
+        </message>
+        <message>
+            <source>Cut, trim and add titles and music on a proper timeline, then export for YouTube or your phone.</source>
+            <translation>Potong, pangkas, serta tambahkan judul dan musik di linimasa lengkap, lalu ekspor untuk YouTube atau ponsel Anda.</translation>
+        </message>
+        <message>
+            <source>Screen recording and streaming</source>
+            <translation>Perekaman layar dan streaming</translation>
+        </message>
+        <message>
+            <source>Xbox Game Bar recording</source>
+            <translation>Perekaman Xbox Game Bar</translation>
+        </message>
+        <message>
+            <source>Free, records and streams</source>
+            <translation>Gratis, merekam dan streaming</translation>
+        </message>
+        <message>
+            <source>Records and streams</source>
+            <translation>Merekam dan streaming</translation>
+        </message>
+        <message>
+            <source>A good swap for Game Bar recording</source>
+            <translation>Pengganti yang bagus untuk perekaman Game Bar</translation>
+        </message>
+        <message>
+            <source>Records your screen or a game, or streams it live to Twitch and YouTube.</source>
+            <translation>Merekam layar atau game, atau menyiarkannya langsung ke Twitch dan YouTube.</translation>
+        </message>
+        <message>
+            <source>Record and edit audio</source>
+            <translation>Rekam dan edit audio</translation>
+        </message>
+        <message>
+            <source>Sound Recorder</source>
+            <translation>Perekam Suara</translation>
+        </message>
+        <message>
+            <source>Free, records and edits sound</source>
+            <translation>Gratis, merekam dan mengedit suara</translation>
+        </message>
+        <message>
+            <source>Edits audio</source>
+            <translation>Mengedit audio</translation>
+        </message>
+        <message>
+            <source>A good swap for Sound Recorder</source>
+            <translation>Pengganti yang bagus untuk Perekam Suara</translation>
+        </message>
+        <message>
+            <source>Records from your microphone and lets you cut, clean up and export the result.</source>
+            <translation>Merekam dari mikrofon Anda, lalu hasilnya dapat Anda potong, bersihkan, dan ekspor.</translation>
+        </message>
+        <message>
+            <source>Reads PDFs and fills in forms</source>
+            <translation>Membaca PDF dan mengisi formulir</translation>
+        </message>
+        <message>
+            <source>Adobe Acrobat Reader</source>
+            <translation>Adobe Acrobat Reader</translation>
+        </message>
+        <message>
+            <source>Free, signs and fills in PDFs</source>
+            <translation>Gratis, menandatangani dan mengisi PDF</translation>
+        </message>
+        <message>
+            <source>Fills in PDF forms</source>
+            <translation>Mengisi formulir PDF</translation>
+        </message>
+        <message>
+            <source>A good swap for Acrobat Reader</source>
+            <translation>Pengganti yang bagus untuk Acrobat Reader</translation>
+        </message>
+        <message>
+            <source>Reads, annotates and fills in PDF forms, and can add your signature.</source>
+            <translation>Membaca, menganotasi, dan mengisi formulir PDF, serta dapat menambahkan tanda tangan Anda.</translation>
+        </message>
+        <message>
+            <source>Plain text notes and files</source>
+            <translation>Catatan dan berkas teks biasa</translation>
+        </message>
+        <message>
+            <source>Notepad</source>
+            <translation>Notepad</translation>
+        </message>
+        <message>
+            <source>Free, opens any text file</source>
+            <translation>Gratis, membuka berkas teks apa pun</translation>
+        </message>
+        <message>
+            <source>Plain text</source>
+            <translation>Teks biasa</translation>
+        </message>
+        <message>
+            <source>A good swap for Notepad</source>
+            <translation>Pengganti yang bagus untuk Notepad</translation>
+        </message>
+        <message>
+            <source>Opens any text file instantly, with tabs and colour for code.</source>
+            <translation>Membuka berkas teks apa pun seketika, dengan tab dan warna untuk kode.</translation>
+        </message>
+        <message>
+            <source>Simple drawing</source>
+            <translation>Gambar sederhana</translation>
+        </message>
+        <message>
+            <source>Paint</source>
+            <translation>Paint</translation>
+        </message>
+        <message>
+            <source>Free, quick and simple</source>
+            <translation>Gratis, cepat, dan sederhana</translation>
+        </message>
+        <message>
+            <source>Quick sketches</source>
+            <translation>Sketsa cepat</translation>
+        </message>
+        <message>
+            <source>A good swap for Paint</source>
+            <translation>Pengganti yang bagus untuk Paint</translation>
+        </message>
+        <message>
+            <source>Quick drawings, crops and annotations without learning anything new.</source>
+            <translation>Menggambar, memotong, dan menganotasi dengan cepat tanpa perlu belajar hal baru.</translation>
+        </message>
+        <message>
+            <source>Zip, 7z and RAR files</source>
+            <translation>Berkas zip, 7z, dan RAR</translation>
+        </message>
+        <message>
+            <source>WinRAR and 7-Zip</source>
+            <translation>WinRAR dan 7-Zip</translation>
+        </message>
+        <message>
+            <source>Free, opens RAR and 7z</source>
+            <translation>Gratis, membuka RAR dan 7z</translation>
+        </message>
+        <message>
+            <source>Opens RAR and 7z</source>
+            <translation>Membuka RAR dan 7z</translation>
+        </message>
+        <message>
+            <source>A good swap for WinRAR and 7-Zip</source>
+            <translation>Pengganti yang bagus untuk WinRAR dan 7-Zip</translation>
+        </message>
+        <message>
+            <source>Opens and makes zip, 7z and RAR archives straight from Files.</source>
+            <translation>Membuka dan membuat arsip zip, 7z, dan RAR langsung dari Berkas.</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen clips</source>
+            <translation>Cuplikan dan klip layar</translation>
+        </message>
+        <message>
+            <source>Snipping Tool</source>
+            <translation>Snipping Tool</translation>
+        </message>
+        <message>
+            <source>Free, grabs any part of the screen</source>
+            <translation>Gratis, menangkap bagian layar mana pun</translation>
+        </message>
+        <message>
+            <source>Press Print Screen</source>
+            <translation>Tekan Print Screen</translation>
+        </message>
+        <message>
+            <source>A good swap for Snipping Tool</source>
+            <translation>Pengganti yang bagus untuk Snipping Tool</translation>
+        </message>
+        <message>
+            <source>Press Print Screen to grab the screen, a window or an area, then mark it up.</source>
+            <translation>Tekan Print Screen untuk menangkap layar, jendela, atau area, lalu beri markah.</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>Tulis</translation>
+        </message>
+        <message>
+            <source>Opens your Word files.</source>
+            <translation>Membuka berkas Word Anda.</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Tables</translation>
+        </message>
+        <message>
+            <source>Opens your Excel files.</source>
+            <translation>Membuka berkas Excel Anda.</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Slides</translation>
+        </message>
+        <message>
+            <source>Opens your PowerPoint files.</source>
+            <translation>Membuka berkas PowerPoint Anda.</translation>
+        </message>
+        <message>
+            <source>Mail</source>
+            <translation>Surat</translation>
+        </message>
+        <message>
+            <source>Mail, calendar and people.</source>
+            <translation>Email, kalender, dan orang.</translation>
+        </message>
+        <message>
+            <source>PDF</source>
+            <translation>PDF</translation>
+        </message>
+        <message>
+            <source>Read, fill in and sign.</source>
+            <translation>Baca, isi, dan tanda tangani.</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>Tangkap</translation>
+        </message>
+        <message>
+            <source>Screenshots and recording.</source>
+            <translation>Cuplikan layar dan perekaman.</translation>
+        </message>
+        <message>
+            <source>Notes</source>
+            <translation>Catatan</translation>
+        </message>
+        <message>
+            <source>Notes that stay on this PC.</source>
+            <translation>Catatan yang tetap di PC ini.</translation>
+        </message>
+        <message>
+            <source>Remote</source>
+            <translation>Akses jarak jauh</translation>
+        </message>
+        <message>
+            <source>Remote Desktop and SSH.</source>
+            <translation>Desktop Jarak Jauh dan SSH.</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>Musik</translation>
+        </message>
+        <message>
+            <source>Plays your own music files.</source>
+            <translation>Memutar berkas musik Anda sendiri.</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>Video</translation>
+        </message>
+        <message>
+            <source>Plays your own videos.</source>
+            <translation>Memutar video Anda sendiri.</translation>
+        </message>
+        <message>
+            <source>Voice</source>
+            <translation>Suara</translation>
+        </message>
+        <message>
+            <source>Record, with a transcript.</source>
+            <translation>Rekam, dengan transkrip.</translation>
+        </message>
+        <message>
+            <source>Backup</source>
+            <translation>Pencadangan</translation>
+        </message>
+        <message>
+            <source>Encrypted backups to a drive.</source>
+            <translation>Cadangan terenkripsi ke drive.</translation>
+        </message>
+        <message>
+            <source>Archive</source>
+            <translation>Archive</translation>
+        </message>
+        <message>
+            <source>Open and make zip files.</source>
+            <translation>Buka dan buat berkas zip.</translation>
+        </message>
+        <message>
+            <source>Calculator</source>
+            <translation>Kalkulator</translation>
+        </message>
+        <message>
+            <source>Standard and scientific.</source>
+            <translation>Standar dan ilmiah.</translation>
+        </message>
+        <message>
+            <source>Terminal</source>
+            <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>The command line.</source>
+            <translation>Baris perintah.</translation>
+        </message>
+        <message>
+            <source>Ganger</source>
+            <translation>Ganger</translation>
+        </message>
+        <message>
+            <source>AI coding agents on this PC. Beta.</source>
+            <translation>Agen AI untuk pemrograman di PC ini. Beta.</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Cooler</translation>
+        </message>
+        <message>
+            <source>The screen, pump and fans of an NZXT Kraken.</source>
+            <translation>Layar, pompa, dan kipas NZXT Kraken.</translation>
+        </message>
+    </context>
+    <context>
         <name>DiscoverPage</name>
         <message>
             <source>Discover</source>

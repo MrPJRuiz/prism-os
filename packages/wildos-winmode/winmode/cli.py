@@ -87,7 +87,8 @@ def ask(question):
 def tell(sentence):
     print(sentence, file=sys.stderr)
     if shutil.which("notify-send"):
-        subprocess.run(["notify-send", "--app-name=Windows mode", "--icon=wildos-windows-app", "Windows mode", sentence])
+        subprocess.run(["notify-send", "--app-name=Windows mode", "--icon=wildos-windows-app",
+                        problems.say("Windows mode"), problems.shown(sentence)])
 
 
 # The notification of a launch that failed, with Details that opens
@@ -112,18 +113,19 @@ def tell_failure(sentence, record=None):
     if not record or not shutil.which("wildos-settings"):
         tell_quietly(sentence)
         return
-    title = "Windows mode"
+    title = problems.say("Windows mode")
     if record.get("name"):
-        title = f"{record['name']} didn't open"
+        title = problems.say("%1 didn't open", record["name"])
     try:
-        subprocess.Popen(["sh", "-c", DETAILS_SCRIPT, "sh", sentence, "Details", title], start_new_session=True,
+        subprocess.Popen(["sh", "-c", DETAILS_SCRIPT, "sh", problems.shown(sentence), problems.say("Details"), title], start_new_session=True,
                          stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     except OSError:
         tell_quietly(sentence)
 
 
 def tell_quietly(sentence):
-    subprocess.run(["notify-send", "--app-name=Windows mode", "--icon=wildos-windows-app", "Windows mode", sentence])
+    subprocess.run(["notify-send", "--app-name=Windows mode", "--icon=wildos-windows-app",
+                        problems.say("Windows mode"), problems.shown(sentence)])
 
 
 def failure_record(sentence, path=None, within=300):
@@ -165,7 +167,7 @@ def cmd_launch(app, files):
     outside = agent("OutsideSharedFolders", (files,), "(as)") if files else []
     if outside:
         names = ", ".join(os.path.basename(f) for f in outside)
-        answer = ask(f"Windows apps can only open files in your shared folders. Copy {names} into Documents and open the copy?")
+        answer = ask(problems.say("Windows apps can only open files in your shared folders. Copy %1 into Documents and open the copy?", names))
         if not answer:
             if answer is None:
                 tell("Windows apps can only open files in your shared folders. Move it to Documents, then try again.")

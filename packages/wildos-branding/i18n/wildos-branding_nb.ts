@@ -2452,6 +2452,10 @@
             <source>This week's camera and microphone use in History</source>
             <translation>Bruk av kamera og mikrofon denne uken i Logg</translation>
         </message>
+        <message>
+            <source>In use now</source>
+            <translation>I bruk nå</translation>
+        </message>
     </context>
     <context>
         <name>PasswordPill</name>
@@ -2544,6 +2548,77 @@
         <message>
             <source>Now</source>
             <translation>Nå</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Turn back on</source>
+            <translation>Slå på igjen</translation>
+        </message>
+        <message>
+            <source>The network is off</source>
+            <translation>Nettverket er av</translation>
+        </message>
+        <message>
+            <source>The panic key cut it. Turn it back on when you are ready.</source>
+            <translation>Panikktasten koblet det fra. Slå det på igjen når du er klar.</translation>
+        </message>
+        <message>
+            <source>A USB device</source>
+            <translation>En USB-enhet</translation>
+        </message>
+        <message>
+            <source>%1 says it's a keyboard. Allow it only if you plugged in a keyboard.</source>
+            <translation>%1 oppgir å være et tastatur. Tillat bare hvis du koblet til et tastatur.</translation>
+        </message>
+        <message>
+            <source>%1 says it's a network adapter. Allow it only if you recognise it.</source>
+            <translation>%1 oppgir å være et nettverkskort. Tillat bare hvis du kjenner det igjen.</translation>
+        </message>
+        <message>
+            <source>%1 was plugged in. Allow it only if you recognise it.</source>
+            <translation>%1 ble koblet til. Tillat bare hvis du kjenner igjen enheten.</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>Gjennomgå</translation>
+        </message>
+        <message>
+            <source>Allow once</source>
+            <translation>Tillat én gang</translation>
+        </message>
+        <message>
+            <source>Keep blocked</source>
+            <translation>Hold blokkert</translation>
+        </message>
+        <message>
+            <source>Wild OS blocked a USB device</source>
+            <translation>Wild OS blokkerte en USB-enhet</translation>
+        </message>
+        <message>
+            <source>You can also allow it from the shield on the taskbar.</source>
+            <translation>Du kan også tillate den fra skjoldet på oppgavelinjen.</translation>
+        </message>
+        <message>
+            <source>A security update has been ready for over a day. Installing it keeps your computer protected.</source>
+            <translation>En sikkerhetsoppdatering har vært klar i over et døgn. Installer den for å holde datamaskinen beskyttet.</translation>
+        </message>
+        <message>
+            <source>%1 security updates have been ready for over a day. Installing them keeps your computer protected.</source>
+            <translation>%1 sikkerhetsoppdateringer har vært klare i over et døgn. Installer dem for å holde datamaskinen beskyttet.</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>Senere</translation>
+        </message>
+        <message>
+            <source>Install now</source>
+            <translation>Installer nå</translation>
+        </message>
+        <message>
+            <source>Security updates are waiting</source>
+            <translation>Sikkerhetsoppdateringer venter</translation>
         </message>
     </context>
     <context>

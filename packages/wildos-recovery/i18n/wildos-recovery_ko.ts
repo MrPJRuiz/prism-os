@@ -509,4 +509,31 @@
             <translation>뒤로</translation>
         </message>
     </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Keep this version</source>
+            <translation>이 버전 유지</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>다시 시작</translation>
+        </message>
+        <message>
+            <source>You're trying a restore point</source>
+            <translation>복원 지점을 사용해 보는 중입니다</translation>
+        </message>
+        <message>
+            <source>This is your PC as it was at an earlier restore point. Nothing has changed yet. Keep this version, or restart to return to your PC as it was.</source>
+            <translation>이전 복원 지점 당시의 PC 상태입니다. 아직 변경된 내용은 없습니다. 이 버전을 유지하거나, 다시 시작하여 PC를 원래 상태로 되돌리세요.</translation>
+        </message>
+        <message>
+            <source>Wild OS could not go back</source>
+            <translation>Wild OS를 이전 상태로 되돌릴 수 없습니다</translation>
+        </message>
+        <message>
+            <source>Nothing was changed. You can try again, or restart and hold Shift for start-up recovery, which can also go back.</source>
+            <translation>변경된 내용이 없습니다. 다시 시도하거나, Shift 키를 누른 채 다시 시작하여 시동 복구를 열 수 있습니다. 시동 복구에서도 이전 상태로 되돌릴 수 있습니다.</translation>
+        </message>
+    </context>
 </TS>

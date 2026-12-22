@@ -595,7 +595,7 @@
         </message>
         <message>
             <source>Audio CD</source>
-            <translation type="unfinished" />
+            <translation>ఆడియో CD</translation>
         </message>
     </context>
     <context>
@@ -2274,7 +2274,7 @@
         </message>
         <message>
             <source>Open it to play or copy the songs</source>
-            <translation type="unfinished" />
+            <translation>పాటలను ప్లే చేయడానికి లేదా కాపీ చేయడానికి దీన్ని తెరవండి</translation>
         </message>
     </context>
     <context>
@@ -3400,6 +3400,41 @@
         <message>
             <source>This folder was empty then.</source>
             <translation>అప్పుడు ఈ ఫోల్డర్ ఖాళీగా ఉంది.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>సేఫ్ బాక్స్</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>సేఫ్ బాక్స్ తెరవబడలేదు</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>సేఫ్ బాక్స్‌కు డెస్క్‌టాప్ Wayland డిస్‌ప్లే అవసరం, కానీ అది లేదు.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>సేఫ్ బాక్స్ సిస్టమ్ కాల్ ఫిల్టర్‌ను సెటప్ చేయడం సాధ్యపడలేదు.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>సేఫ్ బాక్స్‌ను సెటప్ చేయడం సాధ్యపడలేదు.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't make the sealed space for it.</source>
+            <translation>Wild OS దాని కోసం మూసివున్న స్థలాన్ని సృష్టించలేకపోయింది.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>%1 వెంటనే మూసివేయబడింది</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>ఇంటర్నెట్ లాంటి, సేఫ్ బాక్స్ అనుమతించనిది ఏదైనా దానికి అవసరం కావచ్చు.</translation>
         </message>
     </context>
     <context>

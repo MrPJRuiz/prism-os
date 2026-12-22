@@ -678,6 +678,569 @@
         </message>
     </context>
     <context>
+        <name>Curated</name>
+        <message>
+            <source>Painting and photo editing</source>
+            <translation>绘画和照片编辑</translation>
+        </message>
+        <message>
+            <source>Photoshop</source>
+            <translation>Photoshop</translation>
+        </message>
+        <message>
+            <source>Free, opens PSD files</source>
+            <translation>免费，可打开 PSD 文件</translation>
+        </message>
+        <message>
+            <source>Opens PSD files</source>
+            <translation>可打开 PSD 文件</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop</source>
+            <translation>Photoshop 的理想替代</translation>
+        </message>
+        <message>
+            <source>Opens your PSD files and keeps their layers.</source>
+            <translation>打开你的 PSD 文件并保留图层。</translation>
+        </message>
+        <message>
+            <source>Plays almost any video or audio</source>
+            <translation>几乎可播放任何视频或音频</translation>
+        </message>
+        <message>
+            <source>Windows Media Player</source>
+            <translation>Windows Media Player</translation>
+        </message>
+        <message>
+            <source>Free, no codecs to hunt for</source>
+            <translation>免费，无需寻找解码器</translation>
+        </message>
+        <message>
+            <source>Plays almost anything</source>
+            <translation>几乎什么都能播放</translation>
+        </message>
+        <message>
+            <source>A good swap for Windows Media Player</source>
+            <translation>Windows Media Player 的理想替代</translation>
+        </message>
+        <message>
+            <source>Plays the files Media Player could, and plenty it couldn't, with nothing extra to install.</source>
+            <translation>Media Player 能播放的文件它都能播放，许多 Media Player 不能播放的也可以，无需安装其他内容。</translation>
+        </message>
+        <message>
+            <source>A fast web browser that blocks ads and trackers</source>
+            <translation>可阻止广告和跟踪器的快速 Web 浏览器</translation>
+        </message>
+        <message>
+            <source>A private web browser</source>
+            <translation>注重隐私的 Web 浏览器</translation>
+        </message>
+        <message>
+            <source>Microsoft Edge</source>
+            <translation>Microsoft Edge</translation>
+        </message>
+        <message>
+            <source>Free, blocks ads and trackers</source>
+            <translation>免费，阻止广告和跟踪器</translation>
+        </message>
+        <message>
+            <source>Blocks ads</source>
+            <translation>阻止广告</translation>
+        </message>
+        <message>
+            <source>A good swap for Edge and Chrome</source>
+            <translation>Edge 和 Chrome 的理想替代</translation>
+        </message>
+        <message>
+            <source>Built on the same engine as Chrome, so your sites and extensions work, without the tracking.</source>
+            <translation>采用与 Chrome 相同的引擎，因此你的网站和扩展都能正常使用，而且没有跟踪。</translation>
+        </message>
+        <message>
+            <source>Brave is a fast web browser built on the same engine as Chrome, so websites and Chrome extensions work as you expect. It blocks ads and trackers out of the box and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Brave 是一款快速的 Web 浏览器，采用与 Chrome 相同的引擎，因此网站和 Chrome 扩展都能如常使用。它默认阻止广告和跟踪器，并可从 Edge 或 Chrome 导入你的书签和密码。</translation>
+        </message>
+        <message>
+            <source>A private browser that makes you look like every other user</source>
+            <translation>让你看起来与其他用户毫无区别的隐私浏览器</translation>
+        </message>
+        <message>
+            <source>Private browsing, nothing kept</source>
+            <translation>隐私浏览，不留痕迹</translation>
+        </message>
+        <message>
+            <source>InPrivate browsing</source>
+            <translation>InPrivate 浏览</translation>
+        </message>
+        <message>
+            <source>Free, forgets everything when closed</source>
+            <translation>免费，关闭后清除一切</translation>
+        </message>
+        <message>
+            <source>Forgets everything</source>
+            <translation>不留任何记录</translation>
+        </message>
+        <message>
+            <source>A good swap for InPrivate windows</source>
+            <translation>InPrivate 窗口的理想替代</translation>
+        </message>
+        <message>
+            <source>Every window is private, and sites see the same browser as everyone else's.</source>
+            <translation>每个窗口都是隐私窗口，网站看到的浏览器与其他人的完全相同。</translation>
+        </message>
+        <message>
+            <source>Mullvad Browser is made with the Tor Project to stop websites telling you apart from other people. It keeps no history, blocks trackers and clears everything when you close it.</source>
+            <translation>Mullvad Browser 与 Tor Project 合作开发，可防止网站将你与其他人区分开来。它不保留历史记录，会阻止跟踪器，并在你关闭时清除所有内容。</translation>
+        </message>
+        <message>
+            <source>Mozilla's web browser</source>
+            <translation>Mozilla 的 Web 浏览器</translation>
+        </message>
+        <message>
+            <source>Firefox is the web browser made by Mozilla, a non-profit. It runs on its own engine rather than Chrome's, and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Firefox 是由非营利组织 Mozilla 开发的 Web 浏览器。它使用自己的引擎而不是 Chrome 的引擎，并可从 Edge 或 Chrome 导入你的书签和密码。</translation>
+        </message>
+        <message>
+            <source>Email, calendar and contacts</source>
+            <translation>电子邮件、日历和联系人</translation>
+        </message>
+        <message>
+            <source>Outlook</source>
+            <translation>Outlook</translation>
+        </message>
+        <message>
+            <source>Free, works with Outlook.com and Gmail</source>
+            <translation>免费，支持 Outlook.com 和 Gmail</translation>
+        </message>
+        <message>
+            <source>Works with Outlook.com</source>
+            <translation>支持 Outlook.com</translation>
+        </message>
+        <message>
+            <source>A good swap for Outlook</source>
+            <translation>Outlook 的理想替代</translation>
+        </message>
+        <message>
+            <source>Signs in to Outlook.com, Microsoft 365 and Gmail accounts, with your calendar alongside.</source>
+            <translation>可登录 Outlook.com、Microsoft 365 和 Gmail 帐户，日历也在一旁。</translation>
+        </message>
+        <message>
+            <source>Fortnite and your Epic library</source>
+            <translation>《堡垒之夜》和你的 Epic 游戏库</translation>
+        </message>
+        <message>
+            <source>Free, from Epic</source>
+            <translation>免费，来自 Epic</translation>
+        </message>
+        <message>
+            <source>Wild OS recommends getting the Epic Games Launcher straight from Epic. The Flathub version isn't made by Epic and runs in a sandbox, which can stop games finding their install folder and stops games with anti-cheat, such as Fortnite, from starting. Download it from Epic's site and open it.</source>
+            <translation>Wild OS 建议直接从 Epic 获取 Epic Games Launcher。Flathub 版本并非由 Epic 制作，并且在沙盒中运行，这可能导致游戏找不到安装文件夹，还会使《堡垒之夜》等带有反作弊的游戏无法启动。请从 Epic 的网站下载并打开它。</translation>
+        </message>
+        <message>
+            <source>Get the Epic Games Launcher from Epic</source>
+            <translation>从 Epic 获取 Epic Games Launcher</translation>
+        </message>
+        <message>
+            <source>For your Windows games</source>
+            <translation>适合你的 Windows 游戏</translation>
+        </message>
+        <message>
+            <source>Steam for Windows</source>
+            <translation>Windows 版 Steam</translation>
+        </message>
+        <message>
+            <source>Free, plays most Windows games</source>
+            <translation>免费，可玩大多数 Windows 游戏</translation>
+        </message>
+        <message>
+            <source>Wild OS recommends Valve's own Steam. This Flathub version runs games in a sandbox, which can stop controllers, overlays and games with anti-cheat from working. Uninstall it, and Get installs Valve's.</source>
+            <translation>Wild OS 建议使用 Valve 官方的 Steam。此 Flathub 版本在沙盒中运行游戏，可能导致控制器、叠加层和带有反作弊的游戏无法正常工作。请将其卸载，然后点击“获取”即可安装 Valve 的版本。</translation>
+        </message>
+        <message>
+            <source>Plays Windows games</source>
+            <translation>可玩 Windows 游戏</translation>
+        </message>
+        <message>
+            <source>Your Steam library comes with you</source>
+            <translation>你的 Steam 游戏库随你而来</translation>
+        </message>
+        <message>
+            <source>Sign in and most of your Windows games install and play as they did before.</source>
+            <translation>登录后，你的大多数 Windows 游戏都能像以前一样安装和运行。</translation>
+        </message>
+        <message>
+            <source>Steam on Wild OS runs most Windows games through Proton, which is built in. Sign in and your library is there, with saves synced through Steam Cloud.</source>
+            <translation>Wild OS 上的 Steam 通过内置的 Proton 运行大多数 Windows 游戏。登录后即可看到你的游戏库，存档会通过 Steam Cloud 同步。</translation>
+        </message>
+        <message>
+            <source>Photo retouching and editing</source>
+            <translation>照片修饰和编辑</translation>
+        </message>
+        <message>
+            <source>Photoshop Elements</source>
+            <translation>Photoshop Elements</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop Elements</source>
+            <translation>Photoshop Elements 的理想替代</translation>
+        </message>
+        <message>
+            <source>Retouch, crop and fix photos with layers, masks and filters.</source>
+            <translation>使用图层、蒙版和滤镜修饰、裁剪和修复照片。</translation>
+        </message>
+        <message>
+            <source>Vector drawing and logos</source>
+            <translation>矢量绘图和徽标</translation>
+        </message>
+        <message>
+            <source>Illustrator</source>
+            <translation>Illustrator</translation>
+        </message>
+        <message>
+            <source>Free, opens SVG and PDF files</source>
+            <translation>免费，可打开 SVG 和 PDF 文件</translation>
+        </message>
+        <message>
+            <source>Opens SVG and PDF</source>
+            <translation>可打开 SVG 和 PDF</translation>
+        </message>
+        <message>
+            <source>A good swap for Illustrator</source>
+            <translation>Illustrator 的理想替代</translation>
+        </message>
+        <message>
+            <source>Draws logos, diagrams and print work, and opens SVG, PDF and many AI files.</source>
+            <translation>绘制徽标、图表和印刷作品，并可打开 SVG、PDF 和许多 AI 文件。</translation>
+        </message>
+        <message>
+            <source>Video editing</source>
+            <translation>视频编辑</translation>
+        </message>
+        <message>
+            <source>Clipchamp</source>
+            <translation>Clipchamp</translation>
+        </message>
+        <message>
+            <source>Free, edits in 4K</source>
+            <translation>免费，支持 4K 编辑</translation>
+        </message>
+        <message>
+            <source>Edits in 4K</source>
+            <translation>支持 4K 编辑</translation>
+        </message>
+        <message>
+            <source>A good swap for Clipchamp</source>
+            <translation>Clipchamp 的理想替代</translation>
+        </message>
+        <message>
+            <source>Cut, trim and add titles and music on a proper timeline, then export for YouTube or your phone.</source>
+            <translation>在完整的时间线上剪切、修剪并添加标题和音乐，然后导出到 YouTube 或手机。</translation>
+        </message>
+        <message>
+            <source>Screen recording and streaming</source>
+            <translation>屏幕录制和直播</translation>
+        </message>
+        <message>
+            <source>Xbox Game Bar recording</source>
+            <translation>Xbox Game Bar 录制</translation>
+        </message>
+        <message>
+            <source>Free, records and streams</source>
+            <translation>免费，可录制和直播</translation>
+        </message>
+        <message>
+            <source>Records and streams</source>
+            <translation>可录制和直播</translation>
+        </message>
+        <message>
+            <source>A good swap for Game Bar recording</source>
+            <translation>Game Bar 录制的理想替代</translation>
+        </message>
+        <message>
+            <source>Records your screen or a game, or streams it live to Twitch and YouTube.</source>
+            <translation>录制屏幕或游戏，或在 Twitch 和 YouTube 上直播。</translation>
+        </message>
+        <message>
+            <source>Record and edit audio</source>
+            <translation>录制和编辑音频</translation>
+        </message>
+        <message>
+            <source>Sound Recorder</source>
+            <translation>录音机</translation>
+        </message>
+        <message>
+            <source>Free, records and edits sound</source>
+            <translation>免费，可录制和编辑声音</translation>
+        </message>
+        <message>
+            <source>Edits audio</source>
+            <translation>可编辑音频</translation>
+        </message>
+        <message>
+            <source>A good swap for Sound Recorder</source>
+            <translation>录音机的理想替代</translation>
+        </message>
+        <message>
+            <source>Records from your microphone and lets you cut, clean up and export the result.</source>
+            <translation>通过麦克风录音，并可剪切、降噪和导出。</translation>
+        </message>
+        <message>
+            <source>Reads PDFs and fills in forms</source>
+            <translation>阅读 PDF 和填写表单</translation>
+        </message>
+        <message>
+            <source>Adobe Acrobat Reader</source>
+            <translation>Adobe Acrobat Reader</translation>
+        </message>
+        <message>
+            <source>Free, signs and fills in PDFs</source>
+            <translation>免费，可签署和填写 PDF</translation>
+        </message>
+        <message>
+            <source>Fills in PDF forms</source>
+            <translation>可填写 PDF 表单</translation>
+        </message>
+        <message>
+            <source>A good swap for Acrobat Reader</source>
+            <translation>Acrobat Reader 的理想替代</translation>
+        </message>
+        <message>
+            <source>Reads, annotates and fills in PDF forms, and can add your signature.</source>
+            <translation>阅读、批注和填写 PDF 表单，还可添加你的签名。</translation>
+        </message>
+        <message>
+            <source>Plain text notes and files</source>
+            <translation>纯文本笔记和文件</translation>
+        </message>
+        <message>
+            <source>Notepad</source>
+            <translation>记事本</translation>
+        </message>
+        <message>
+            <source>Free, opens any text file</source>
+            <translation>免费，可打开任何文本文件</translation>
+        </message>
+        <message>
+            <source>Plain text</source>
+            <translation>纯文本</translation>
+        </message>
+        <message>
+            <source>A good swap for Notepad</source>
+            <translation>记事本的理想替代</translation>
+        </message>
+        <message>
+            <source>Opens any text file instantly, with tabs and colour for code.</source>
+            <translation>即时打开任何文本文件，支持标签页和代码着色。</translation>
+        </message>
+        <message>
+            <source>Simple drawing</source>
+            <translation>简单绘图</translation>
+        </message>
+        <message>
+            <source>Paint</source>
+            <translation>画图</translation>
+        </message>
+        <message>
+            <source>Free, quick and simple</source>
+            <translation>免费，快速简单</translation>
+        </message>
+        <message>
+            <source>Quick sketches</source>
+            <translation>快速草图</translation>
+        </message>
+        <message>
+            <source>A good swap for Paint</source>
+            <translation>画图的理想替代</translation>
+        </message>
+        <message>
+            <source>Quick drawings, crops and annotations without learning anything new.</source>
+            <translation>快速绘图、裁剪和批注，无需学习新东西。</translation>
+        </message>
+        <message>
+            <source>Zip, 7z and RAR files</source>
+            <translation>Zip、7z 和 RAR 文件</translation>
+        </message>
+        <message>
+            <source>WinRAR and 7-Zip</source>
+            <translation>WinRAR 和 7-Zip</translation>
+        </message>
+        <message>
+            <source>Free, opens RAR and 7z</source>
+            <translation>免费，可打开 RAR 和 7z</translation>
+        </message>
+        <message>
+            <source>Opens RAR and 7z</source>
+            <translation>可打开 RAR 和 7z</translation>
+        </message>
+        <message>
+            <source>A good swap for WinRAR and 7-Zip</source>
+            <translation>WinRAR 和 7-Zip 的理想替代</translation>
+        </message>
+        <message>
+            <source>Opens and makes zip, 7z and RAR archives straight from Files.</source>
+            <translation>直接在“文件”中打开和创建 zip、7z 和 RAR 压缩包。</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen clips</source>
+            <translation>屏幕截图和录屏</translation>
+        </message>
+        <message>
+            <source>Snipping Tool</source>
+            <translation>截图工具</translation>
+        </message>
+        <message>
+            <source>Free, grabs any part of the screen</source>
+            <translation>免费，可截取屏幕任意部分</translation>
+        </message>
+        <message>
+            <source>Press Print Screen</source>
+            <translation>按 Print Screen</translation>
+        </message>
+        <message>
+            <source>A good swap for Snipping Tool</source>
+            <translation>截图工具的理想替代</translation>
+        </message>
+        <message>
+            <source>Press Print Screen to grab the screen, a window or an area, then mark it up.</source>
+            <translation>按 Print Screen 截取屏幕、窗口或区域，然后进行标记。</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>写入</translation>
+        </message>
+        <message>
+            <source>Opens your Word files.</source>
+            <translation>打开你的 Word 文件。</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Tables</translation>
+        </message>
+        <message>
+            <source>Opens your Excel files.</source>
+            <translation>打开你的 Excel 文件。</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Slides</translation>
+        </message>
+        <message>
+            <source>Opens your PowerPoint files.</source>
+            <translation>打开你的 PowerPoint 文件。</translation>
+        </message>
+        <message>
+            <source>Mail</source>
+            <translation>邮件</translation>
+        </message>
+        <message>
+            <source>Mail, calendar and people.</source>
+            <translation>邮件、日历和联系人。</translation>
+        </message>
+        <message>
+            <source>PDF</source>
+            <translation>PDF</translation>
+        </message>
+        <message>
+            <source>Read, fill in and sign.</source>
+            <translation>阅读、填写和签名。</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>截图</translation>
+        </message>
+        <message>
+            <source>Screenshots and recording.</source>
+            <translation>截图和录制。</translation>
+        </message>
+        <message>
+            <source>Notes</source>
+            <translation>备注</translation>
+        </message>
+        <message>
+            <source>Notes that stay on this PC.</source>
+            <translation>仅保存在这台电脑上的笔记。</translation>
+        </message>
+        <message>
+            <source>Remote</source>
+            <translation>远程访问</translation>
+        </message>
+        <message>
+            <source>Remote Desktop and SSH.</source>
+            <translation>远程桌面和 SSH。</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>音乐</translation>
+        </message>
+        <message>
+            <source>Plays your own music files.</source>
+            <translation>播放你自己的音乐文件。</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>视频</translation>
+        </message>
+        <message>
+            <source>Plays your own videos.</source>
+            <translation>播放你自己的视频。</translation>
+        </message>
+        <message>
+            <source>Voice</source>
+            <translation>语音</translation>
+        </message>
+        <message>
+            <source>Record, with a transcript.</source>
+            <translation>录音，并附文字记录。</translation>
+        </message>
+        <message>
+            <source>Backup</source>
+            <translation>备份</translation>
+        </message>
+        <message>
+            <source>Encrypted backups to a drive.</source>
+            <translation>加密备份到驱动器。</translation>
+        </message>
+        <message>
+            <source>Archive</source>
+            <translation>Archive</translation>
+        </message>
+        <message>
+            <source>Open and make zip files.</source>
+            <translation>打开和创建 zip 文件。</translation>
+        </message>
+        <message>
+            <source>Calculator</source>
+            <translation>计算器</translation>
+        </message>
+        <message>
+            <source>Standard and scientific.</source>
+            <translation>标准和科学。</translation>
+        </message>
+        <message>
+            <source>Terminal</source>
+            <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>The command line.</source>
+            <translation>命令行。</translation>
+        </message>
+        <message>
+            <source>Ganger</source>
+            <translation>Ganger</translation>
+        </message>
+        <message>
+            <source>AI coding agents on this PC. Beta.</source>
+            <translation>这台电脑上的 AI 编程智能体。Beta 版。</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>散热器</translation>
+        </message>
+        <message>
+            <source>The screen, pump and fans of an NZXT Kraken.</source>
+            <translation>NZXT Kraken 的屏幕、水泵和风扇。</translation>
+        </message>
+    </context>
+    <context>
         <name>DiscoverPage</name>
         <message>
             <source>Discover</source>

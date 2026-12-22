@@ -513,4 +513,31 @@
             <translation>Назад</translation>
         </message>
     </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Keep this version</source>
+            <translation>Задржи ову верзију</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>Поново покрени</translation>
+        </message>
+        <message>
+            <source>You're trying a restore point</source>
+            <translation>Испробавате тачку враћања</translation>
+        </message>
+        <message>
+            <source>This is your PC as it was at an earlier restore point. Nothing has changed yet. Keep this version, or restart to return to your PC as it was.</source>
+            <translation>Ово је ваш рачунар какав је био у ранијој тачки враћања. Још ништа није промењено. Задржите ову верзију или поново покрените рачунар да бисте га вратили у претходно стање.</translation>
+        </message>
+        <message>
+            <source>Wild OS could not go back</source>
+            <translation>Wild OS није могао да се врати</translation>
+        </message>
+        <message>
+            <source>Nothing was changed. You can try again, or restart and hold Shift for start-up recovery, which can also go back.</source>
+            <translation>Ништа није промењено. Можете покушати поново или поново покренути рачунар и држати Shift за опоравак при покретању, који такође омогућава повратак.</translation>
+        </message>
+    </context>
 </TS>

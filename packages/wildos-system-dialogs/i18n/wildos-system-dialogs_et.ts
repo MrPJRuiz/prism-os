@@ -770,6 +770,241 @@
         </message>
     </context>
     <context>
+        <name>PolicyMessage</name>
+        <message>
+            <source>Backup needs to read Windows mode's disk to back it up.</source>
+            <translation>Varundus peab Windowsi režiimi ketast lugema, et seda varundada.</translation>
+        </message>
+        <message>
+            <source>Backup needs permission to make its folder on this drive.</source>
+            <translation>Varundus vajab luba, et luua sellele draivile oma kaust.</translation>
+        </message>
+        <message>
+            <source>Turn off the camera or microphone for every app?</source>
+            <translation>Kas lülitada kaamera või mikrofon kõigi rakenduste jaoks välja?</translation>
+        </message>
+        <message>
+            <source>Stop the app using the camera?</source>
+            <translation>Kas peatada kaamera kasutamine selles rakenduses?</translation>
+        </message>
+        <message>
+            <source>Turn this back on for every app?</source>
+            <translation>Kas lülitada see kõigi rakenduste jaoks uuesti sisse?</translation>
+        </message>
+        <message>
+            <source>Allow the USB device Wild OS blocked? It will work until you unplug it.</source>
+            <translation>Kas lubada USB-seade, mille Wild OS blokeeris? See töötab, kuni selle lahti ühendad.</translation>
+        </message>
+        <message>
+            <source>Cooler wants to change this PC's cooler</source>
+            <translation>Cooler soovib muuta selle arvuti jahutust</translation>
+        </message>
+        <message>
+            <source>Wild OS needs an administrator password to change how this computer checks for updates.</source>
+            <translation>Wild OS vajab administraatori parooli, et muuta seda, kuidas see arvuti värskendusi otsib.</translation>
+        </message>
+        <message>
+            <source>Connect this network drive as a folder?</source>
+            <translation>Kas ühendada see võrgudraiv kaustana?</translation>
+        </message>
+        <message>
+            <source>Your phone will be able to approve administrator actions with your fingerprint.</source>
+            <translation>Sinu telefon saab administraatori toiminguid sinu sõrmejäljega kinnitada.</translation>
+        </message>
+        <message>
+            <source>Your phone will no longer approve administrator actions.</source>
+            <translation>Sinu telefon ei kinnita enam administraatori toiminguid.</translation>
+        </message>
+        <message>
+            <source>Protect this PC wants to change how the disk opens</source>
+            <translation>Kaitse seda arvutit soovib muuta seda, kuidas ketas avaneb</translation>
+        </message>
+        <message>
+            <source>Lock this PC down</source>
+            <translation>Lülita selles arvutis sisse täislukustus</translation>
+        </message>
+        <message>
+            <source>Let Wild OS open this Windows drive at every start-up, so Steam can play the games on it?</source>
+            <translation>Kas lubada Wild OS-il avada see Windowsi draiv igal käivitamisel, et Steam saaks sellel olevaid mänge käitada?</translation>
+        </message>
+        <message>
+            <source>Change the restore points or how Wild OS starts?</source>
+            <translation>Kas muuta taastepunkte või seda, kuidas Wild OS käivitub?</translation>
+        </message>
+        <message>
+            <source>Save a version of your files before putting one back?</source>
+            <translation>Kas salvestada failidest versioon enne mõne varasema taastamist?</translation>
+        </message>
+        <message>
+            <source>Change how Rewind keeps earlier versions of files on this PC?</source>
+            <translation>Kas muuta seda, kuidas Tagasikerimine selles arvutis failide varasemaid versioone säilitab?</translation>
+        </message>
+        <message>
+            <source>Report a problem needs an administrator password to add the system log to your report.</source>
+            <translation>Teata probleemist vajab administraatori parooli, et lisada sinu teatele süsteemilogi.</translation>
+        </message>
+        <message>
+            <source>Change how Wild OS installs updates?</source>
+            <translation>Kas muuta seda, kuidas Wild OS värskendusi installib?</translation>
+        </message>
+        <message>
+            <source>Change when Wild OS updates?</source>
+            <translation>Kas muuta seda, millal Wild OS end värskendab?</translation>
+        </message>
+        <message>
+            <source>Change where Wild OS sets the clock from?</source>
+            <translation>Kas muuta seda, kust Wild OS kellaaja võtab?</translation>
+        </message>
+        <message>
+            <source>Change how strongly Wild OS protects this computer?</source>
+            <translation>Kas muuta seda, kui tugevalt Wild OS seda arvutit kaitseb?</translation>
+        </message>
+        <message>
+            <source>Change what other computers can reach on this PC?</source>
+            <translation>Kas muuta seda, millele teised arvutid selles arvutis juurde pääsevad?</translation>
+        </message>
+        <message>
+            <source>Turn the firewall off? Other computers will be able to reach any app on this PC that waits for connections.</source>
+            <translation>Kas lülitada tulemüür välja? Teised arvutid pääsevad juurde kõigile selle arvuti rakendustele, mis ootavad ühendusi.</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses hyper-threading?</source>
+            <translation>Kas muuta seda, kas see arvuti kasutab hüperlõimtöötlust?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses Thunderbolt and USB4 devices?</source>
+            <translation>Kas muuta seda, kas see arvuti kasutab Thunderbolti ja USB4 seadmeid?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer runs 32-bit apps such as Steam?</source>
+            <translation>Kas muuta seda, kas see arvuti käitab 32-bitiseid rakendusi, nagu Steam?</translation>
+        </message>
+        <message>
+            <source>Install or remove gamescope for Steam games?</source>
+            <translation>Kas installida või eemaldada gamescope Steami mängude jaoks?</translation>
+        </message>
+        <message>
+            <source>Install or remove the performance overlay for Steam games?</source>
+            <translation>Kas installida või eemaldada jõudluse ülekate Steami mängude jaoks?</translation>
+        </message>
+        <message>
+            <source>Change which driver your NVIDIA graphics card uses?</source>
+            <translation>Kas muuta seda, millist draiverit sinu NVIDIA graafikakaart kasutab?</translation>
+        </message>
+        <message>
+            <source>Sign the drivers built on this PC so the firmware can trust them?</source>
+            <translation>Kas allkirjastada selles arvutis loodud draiverid, et püsivara saaks neid usaldada?</translation>
+        </message>
+        <message>
+            <source>Turn on Steam and 32-bit apps or anti-cheat support for games?</source>
+            <translation>Kas lülitada sisse Steam ja 32-bitised rakendused või mängude petutõrje tugi?</translation>
+        </message>
+        <message>
+            <source>Install Steam from Valve and turn on the 32-bit apps it needs?</source>
+            <translation>Kas installida Valve'i Steam ja lülitada sisse 32-bitised rakendused, mida see vajab?</translation>
+        </message>
+        <message>
+            <source>Download and install Broadcom's driver for your Wi-Fi?</source>
+            <translation>Kas laadida alla ja installida Broadcomi draiver sinu Wi-Fi jaoks?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for your Xbox Wireless Adapter?</source>
+            <translation>Kas laadida alla ja installida sinu Xbox Wireless Adapteri draiver?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for this Mac's FaceTime HD camera?</source>
+            <translation>Kas laadida alla ja installida selle Maci FaceTime HD kaamera draiver?</translation>
+        </message>
+        <message>
+            <source>Download and install the typing method for this keyboard?</source>
+            <translation>Kas laadida alla ja installida selle klaviatuuri sisestusmeetod?</translation>
+        </message>
+        <message>
+            <source>Download and install this printer's driver?</source>
+            <translation>Kas laadida alla ja installida selle printeri draiver?</translation>
+        </message>
+        <message>
+            <source>Change where a fingerprint can be used instead of the password?</source>
+            <translation>Kas muuta seda, kus saab parooli asemel kasutada sõrmejälge?</translation>
+        </message>
+        <message>
+            <source>Let Wild OS write a new pairing key into the fingerprint reader?</source>
+            <translation>Kas lubada Wild OS-il kirjutada sõrmejäljelugejasse uus sidumisvõti?</translation>
+        </message>
+        <message>
+            <source>Add or remove a security key for signing in?</source>
+            <translation>Kas lisada või eemaldada sisselogimise turvavõti?</translation>
+        </message>
+        <message>
+            <source>Change Wild OS's advanced protection?</source>
+            <translation>Kas muuta Wild OS-i täiustatud kaitset?</translation>
+        </message>
+        <message>
+            <source>Change whether Wild OS blocks the internet when a VPN drops?</source>
+            <translation>Kas muuta seda, kas Wild OS blokeerib interneti, kui VPN katkeb?</translation>
+        </message>
+        <message>
+            <source>Change whether Wi-Fi uses a new private address every time it connects?</source>
+            <translation>Kas muuta seda, kas Wi-Fi kasutab igal ühendamisel uut privaatset aadressi?</translation>
+        </message>
+        <message>
+            <source>Measure what Wild OS can clear to free up space?</source>
+            <translation>Kas mõõta, mida Wild OS saab ruumi vabastamiseks kustutada?</translation>
+        </message>
+        <message>
+            <source>Free up space by removing what Wild OS no longer needs?</source>
+            <translation>Kas vabastada ruumi, eemaldades selle, mida Wild OS enam ei vaja?</translation>
+        </message>
+        <message>
+            <source>Let Wild OS free up space by itself when the disk is nearly full?</source>
+            <translation>Kas lubada Wild OS-il ise ruumi vabastada, kui ketas on peaaegu täis?</translation>
+        </message>
+        <message>
+            <source>Free up space now that the disk is nearly full?</source>
+            <translation>Kas vabastada ruumi, kuna ketas on peaaegu täis?</translation>
+        </message>
+        <message>
+            <source>Change the languages Brave checks spelling in?</source>
+            <translation>Kas muuta keeli, milles Brave õigekirja kontrollib?</translation>
+        </message>
+        <message>
+            <source>Change who can use this computer?</source>
+            <translation>Kas muuta seda, kes saavad seda arvutit kasutada?</translation>
+        </message>
+        <message>
+            <source>Set up a new language on this computer?</source>
+            <translation>Kas seadistada selles arvutis uus keel?</translation>
+        </message>
+        <message>
+            <source>Setup wants to create the first account on this computer.</source>
+            <translation>Häälestus soovib luua selle arvuti esimese konto.</translation>
+        </message>
+        <message>
+            <source>Setup wants to finish and sign in to the new account.</source>
+            <translation>Häälestus soovib lõpetada ja uuele kontole sisse logida.</translation>
+        </message>
+        <message>
+            <source>Look for other systems on this PC?</source>
+            <translation>Kas otsida sellest arvutist teisi süsteeme?</translation>
+        </message>
+        <message>
+            <source>Change what this PC starts?</source>
+            <translation>Kas muuta seda, mida see arvuti käivitab?</translation>
+        </message>
+        <message>
+            <source>Opening Windows apps from here needs the administrator password.</source>
+            <translation>Windowsi rakenduste avamiseks siit on vaja administraatori parooli.</translation>
+        </message>
+        <message>
+            <source>Let Windows use this USB device? It goes to Windows whenever Windows mode is running.</source>
+            <translation>Kas lubada Windowsil seda USB-seadet kasutada? See antakse Windowsile alati, kui Windowsi režiim töötab.</translation>
+        </message>
+        <message>
+            <source>Remove Windows mode? Windows and the programs in it are deleted.</source>
+            <translation>Kas eemaldada Windowsi režiim? Windows ja selles olevad programmid kustutatakse.</translation>
+        </message>
+    </context>
+    <context>
         <name>Prompts</name>
         <message>
             <source>Tonight at %1</source>

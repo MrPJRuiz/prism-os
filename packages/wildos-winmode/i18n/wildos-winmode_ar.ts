@@ -759,6 +759,153 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>The Windows app</source>
+            <translation>تطبيق Windows</translation>
+        </message>
+        <message>
+            <source>Windows mode is still being set up. Windows apps open once it's finished.</source>
+            <translation>لا يزال إعداد وضع Windows جاريًا. يمكن فتح تطبيقات Windows بعد انتهائه.</translation>
+        </message>
+        <message>
+            <source>Windows mode is busy. Try again in a moment.</source>
+            <translation>وضع Windows مشغول. حاول مرة أخرى بعد قليل.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't set up on this PC. Set it up again from Settings.</source>
+            <translation>لم يتم إعداد وضع Windows على هذا الكمبيوتر. قم بإعداده مرة أخرى من الإعدادات.</translation>
+        </message>
+        <message>
+            <source>Windows mode on this PC is set up for another account.</source>
+            <translation>تم إعداد وضع Windows على هذا الكمبيوتر لحساب آخر.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC is short of free memory. Close some apps, then try again.</source>
+            <translation>تعذر بدء Windows لأن الذاكرة المتوفرة على هذا الكمبيوتر غير كافية. أغلق بعض التطبيقات، ثم حاول مرة أخرى.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC's disk is full. Free up some space, then try again.</source>
+            <translation>تعذر بدء Windows لأن قرص هذا الكمبيوتر ممتلئ. حرر بعض المساحة، ثم حاول مرة أخرى.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because virtualisation isn't available. Check it's switched on in the PC's firmware settings.</source>
+            <translation>تعذر بدء Windows لأن المحاكاة الافتراضية غير متوفرة. تأكد من تشغيلها في إعدادات البرنامج الثابت للكمبيوتر.</translation>
+        </message>
+        <message>
+            <source>The part of Wild OS that runs Windows isn't answering. Restart the PC, then try again.</source>
+            <translation>لا يستجيب الجزء الذي يشغّل Windows في Wild OS. أعد تشغيل الكمبيوتر، ثم حاول مرة أخرى.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because Wild OS is using its drive. Close anything open from it, then try again.</source>
+            <translation>تعذر بدء Windows لأن Wild OS يستخدم محرك أقراصه. أغلق أي شيء مفتوح منه، ثم حاول مرة أخرى.</translation>
+        </message>
+        <message>
+            <source>Windows started but stopped responding. Try again, or restart the PC.</source>
+            <translation>بدأ Windows لكنه توقف عن الاستجابة. حاول مرة أخرى، أو أعد تشغيل الكمبيوتر.</translation>
+        </message>
+        <message>
+            <source>Windows started but isn't letting Wild OS connect yet. Try again in a minute.</source>
+            <translation>بدأ Windows لكنه لا يسمح لنظام Wild OS بالاتصال بعد. حاول مرة أخرى بعد دقيقة.</translation>
+        </message>
+        <message>
+            <source>Windows took too long to start. Try again, or restart the PC.</source>
+            <translation>استغرق بدء Windows وقتًا طويلاً جدًا. حاول مرة أخرى، أو أعد تشغيل الكمبيوتر.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start. Try again, or restart the PC.</source>
+            <translation>تعذر بدء Windows. حاول مرة أخرى، أو أعد تشغيل الكمبيوتر.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't answering. Restart the PC, then try again.</source>
+            <translation>وضع Windows لا يستجيب. أعد تشغيل الكمبيوتر ثم حاول مرة أخرى.</translation>
+        </message>
+        <message>
+            <source>Windows mode couldn't sign in to Windows. Restart the PC, then try again.</source>
+            <translation>تعذر على وضع Windows تسجيل الدخول إلى Windows. أعد تشغيل الكمبيوتر، ثم حاول مرة أخرى.</translation>
+        </message>
+        <message>
+            <source>Windows didn't accept Windows mode's sign-in. Try again, and Windows mode signs in afresh.</source>
+            <translation>لم يقبل Windows تسجيل دخول وضع Windows. حاول مرة أخرى، وسيسجل وضع Windows الدخول من جديد.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't connect to Windows. Try again, or restart the PC.</source>
+            <translation>تعذر على Wild OS الاتصال بنظام Windows. حاول مرة أخرى، أو أعد تشغيل الكمبيوتر.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't open the window for %1. Try again, or restart the PC.</source>
+            <translation>تعذر على Wild OS فتح نافذة %1. حاول مرة أخرى، أو أعد تشغيل الكمبيوتر.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start %1. Try again.</source>
+            <translation>تعذر على Windows بدء %1. حاول مرة أخرى.</translation>
+        </message>
+        <message>
+            <source>Windows signed in but wasn't ready to open %1 in time. Try again.</source>
+            <translation>سجّل Windows الدخول لكنه لم يكن جاهزًا لفتح %1 في الوقت المناسب. حاول مرة أخرى.</translation>
+        </message>
+        <message>
+            <source>The connection to Windows ended while %1 was opening. Try again.</source>
+            <translation>انقطع الاتصال بنظام Windows أثناء فتح %1. حاول مرة أخرى.</translation>
+        </message>
+        <message>
+            <source>%1 started, but Windows kept its window hidden.</source>
+            <translation>بدأ %1، لكن Windows أبقى نافذته مخفية.</translation>
+        </message>
+        <message>
+            <source>%1 didn't show a window.</source>
+            <translation>لم يُظهر %1 أي نافذة.</translation>
+        </message>
+        <message>
+            <source>%1 closed before it opened. It may have run into a problem.</source>
+            <translation>تم إغلاق %1 قبل أن يُفتح. ربما حدثت مشكلة.</translation>
+        </message>
+        <message>
+            <source>Opening %1 was cancelled.</source>
+            <translation>تم إلغاء فتح %1.</translation>
+        </message>
+        <message>
+            <source>%1 is already running in Windows, in the background, and didn't open a window this time.</source>
+            <translation>يعمل %1 بالفعل في الخلفية في Windows، ولم يفتح نافذة هذه المرة.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open, and Windows mode never heard why.</source>
+            <translation>لم يُفتح %1، ولم يتلقَّ وضع Windows أي سبب لذلك.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open. Try again, or restart the PC.</source>
+            <translation>لم يُفتح %1. حاول مرة أخرى، أو أعد تشغيل الكمبيوتر.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>وضع Windows</translation>
+        </message>
+        <message>
+            <source>%1 didn't open</source>
+            <translation>لم يُفتح %1</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>التفاصيل</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Copy %1 into Documents and open the copy?</source>
+            <translation>يمكن لتطبيقات Windows فتح الملفات الموجودة في مجلداتك المشتركة فقط. هل تريد نسخ %1 إلى المستندات وفتح النسخة؟</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Move it to Documents, then try again.</source>
+            <translation>يمكن لتطبيقات Windows فتح الملفات الموجودة في مجلداتك المشتركة فقط. انقل الملف إلى المستندات، ثم حاول مرة أخرى.</translation>
+        </message>
+        <message>
+            <source>The file couldn't be copied to Documents. Check there's space on this PC.</source>
+            <translation>تعذر نسخ الملف إلى المستندات. تأكد من وجود مساحة على هذا الكمبيوتر.</translation>
+        </message>
+        <message>
+            <source>Restart this PC to finish.</source>
+            <translation>أعد تشغيل هذا الكمبيوتر للانتهاء.</translation>
+        </message>
+    </context>
+    <context>
         <name>SetupApp</name>
         <message>
             <source>Up to %1 GB</source>

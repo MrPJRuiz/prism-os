@@ -326,12 +326,14 @@ install(FILES data/configure-printer-wildos.conf DESTINATION ${CMAKE_INSTALL_PRE
 install(FILES data/71-wildos-printers.rules DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/udev/rules.d)
 # Firmware and vendor drivers from the internet for the hardware a PC has
 # (driver-check), a minute after start-up and when a device is plugged in.
-install(PROGRAMS data/driver-check DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/wildos)
+install(PROGRAMS data/driver-check data/system-language DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/wildos)
 install(FILES data/firmware-packages.tsv data/nvidia-supported.ids data/nvidia-branches.tsv DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos)
 # NVIDIA's key for its own Debian 13 repository (fingerprint 0218 2E60 104F
 # CDC2 6EAE 1B85 97A5 D4CB 8793 F200), for settings-graphics-driver nvidia-own.
 install(FILES data/nvidia-debian13.gpg DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos/nvidia)
-install(FILES data/wildos-driver-check.service data/wildos-driver-check.timer DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system)
+install(FILES data/wildos-driver-check.service data/wildos-driver-check.timer data/wildos-language.path data/wildos-language.service data/wildos-language-packs.service data/wildos-language-packs.timer DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system)
+# The spelling dictionaries each language needs (system-language).
+install(FILES data/10-spelling.tsv DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos/language-packs.d)
 install(FILES data/72-wildos-driver-check.rules DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/udev/rules.d)
 
 # The root half of Advanced network settings and the firewall: encrypted DNS

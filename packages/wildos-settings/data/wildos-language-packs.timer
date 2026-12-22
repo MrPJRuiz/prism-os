@@ -1,0 +1,13 @@
+[Unit]
+Description=Fetch what the languages in use need, once start-up is over
+Documentation=file:///usr/libexec/wildos/system-language
+ConditionKernelCommandLine=!wildos.mode=recovery
+ConditionKernelCommandLine=!wildos.snapshot
+
+# For a PC that was offline or switched off in the middle. Not part of
+# start-up itself, which would last as long as the download.
+[Timer]
+OnBootSec=3min
+
+[Install]
+WantedBy=timers.target

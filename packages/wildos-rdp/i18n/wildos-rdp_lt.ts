@@ -2,6 +2,17 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="lt">
     <context>
+        <name>DesktopWindow</name>
+        <message>
+            <source>Leave full screen</source>
+            <translation>Išeiti iš viso ekrano</translation>
+        </message>
+        <message>
+            <source>Windows desktop</source>
+            <translation>„Windows“ darbalaukis</translation>
+        </message>
+    </context>
+    <context>
         <name>LoadingView</name>
         <message>
             <source>Still opening %1</source>

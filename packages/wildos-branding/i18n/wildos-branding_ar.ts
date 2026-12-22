@@ -2456,6 +2456,10 @@
             <source>This week's camera and microphone use in History</source>
             <translation>استخدام الكاميرا والميكروفون هذا الأسبوع في السجل</translation>
         </message>
+        <message>
+            <source>In use now</source>
+            <translation>قيد الاستخدام الآن</translation>
+        </message>
     </context>
     <context>
         <name>PasswordPill</name>
@@ -2548,6 +2552,77 @@
         <message>
             <source>Now</source>
             <translation>الآن</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Turn back on</source>
+            <translation>تشغيل مرة أخرى</translation>
+        </message>
+        <message>
+            <source>The network is off</source>
+            <translation>الشبكة متوقفة</translation>
+        </message>
+        <message>
+            <source>The panic key cut it. Turn it back on when you are ready.</source>
+            <translation>قطعها مفتاح الطوارئ. شغّلها مرة أخرى عندما تكون مستعدًا.</translation>
+        </message>
+        <message>
+            <source>A USB device</source>
+            <translation>جهاز USB</translation>
+        </message>
+        <message>
+            <source>%1 says it's a keyboard. Allow it only if you plugged in a keyboard.</source>
+            <translation>يعرّف الجهاز %1 نفسه على أنه لوحة مفاتيح. اسمح به فقط إذا قمت بتوصيل لوحة مفاتيح.</translation>
+        </message>
+        <message>
+            <source>%1 says it's a network adapter. Allow it only if you recognise it.</source>
+            <translation>يعرّف الجهاز %1 نفسه على أنه محول شبكة. اسمح به فقط إذا كنت تعرفه.</translation>
+        </message>
+        <message>
+            <source>%1 was plugged in. Allow it only if you recognise it.</source>
+            <translation>تم توصيل الجهاز %1. اسمح به فقط إذا كنت تعرفه.</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>مراجعة</translation>
+        </message>
+        <message>
+            <source>Allow once</source>
+            <translation>السماح مرة واحدة</translation>
+        </message>
+        <message>
+            <source>Keep blocked</source>
+            <translation>إبقاء الحظر</translation>
+        </message>
+        <message>
+            <source>Wild OS blocked a USB device</source>
+            <translation>حظر Wild OS جهاز USB</translation>
+        </message>
+        <message>
+            <source>You can also allow it from the shield on the taskbar.</source>
+            <translation>يمكنك أيضًا السماح به من الدرع الموجود على شريط المهام.</translation>
+        </message>
+        <message>
+            <source>A security update has been ready for over a day. Installing it keeps your computer protected.</source>
+            <translation>هناك تحديث أمان جاهز منذ أكثر من يوم. ثبّته للحفاظ على حماية الكمبيوتر.</translation>
+        </message>
+        <message>
+            <source>%1 security updates have been ready for over a day. Installing them keeps your computer protected.</source>
+            <translation>تحديثات أمان جاهزة منذ أكثر من يوم، وعددها %1. ثبّتها للحفاظ على حماية الكمبيوتر.</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>لاحقًا</translation>
+        </message>
+        <message>
+            <source>Install now</source>
+            <translation>تثبيت الآن</translation>
+        </message>
+        <message>
+            <source>Security updates are waiting</source>
+            <translation>التحديثات الأمنية في الانتظار</translation>
         </message>
     </context>
     <context>

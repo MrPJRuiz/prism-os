@@ -595,7 +595,7 @@
         </message>
         <message>
             <source>Audio CD</source>
-            <translation type="unfinished" />
+            <translation>Audio CD</translation>
         </message>
     </context>
     <context>
@@ -2274,7 +2274,7 @@
         </message>
         <message>
             <source>Open it to play or copy the songs</source>
-            <translation type="unfinished" />
+            <translation>Buksan ito para i-play o kopyahin ang mga kanta</translation>
         </message>
     </context>
     <context>
@@ -3400,6 +3400,41 @@
         <message>
             <source>This folder was empty then.</source>
             <translation>Walang laman ang folder na ito noon.</translation>
+        </message>
+    </context>
+    <context>
+        <name>SafeBox</name>
+        <message>
+            <source>Safe box</source>
+            <translation>Safe box</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't open</source>
+            <translation>Hindi mabuksan ang Safe box</translation>
+        </message>
+        <message>
+            <source>The safe box needs the desktop's Wayland display, and it isn't there.</source>
+            <translation>Kailangan ng Safe box ang Wayland display ng desktop, pero wala ito.</translation>
+        </message>
+        <message>
+            <source>The safe box's system call filter couldn't be set up.</source>
+            <translation>Hindi na-set up ang system call filter ng Safe box.</translation>
+        </message>
+        <message>
+            <source>The safe box couldn't be set up.</source>
+            <translation>Hindi na-set up ang Safe box.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't make the sealed space for it.</source>
+            <translation>Hindi nagawa ng Wild OS ang nakahiwalay na espasyo para dito.</translation>
+        </message>
+        <message>
+            <source>%1 closed straight away</source>
+            <translation>Nagsara agad ang %1</translation>
+        </message>
+        <message>
+            <source>It may need something the safe box keeps out, such as the internet.</source>
+            <translation>Baka may kailangan ito na hinaharangan ng Safe box, gaya ng internet.</translation>
         </message>
     </context>
     <context>

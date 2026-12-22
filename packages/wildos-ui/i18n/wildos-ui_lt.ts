@@ -2,6 +2,49 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="lt">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>Saugiai paleidžiama</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Įveskite disko slaptažodį</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>Šis slaptažodis netiko. Bandykite dar kartą.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Norėdami paleisti, įveskite PIN kodą</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>Šis PIN kodas netiko. Bandykite dar kartą.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Įveskite saugos rakto PIN kodą</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Palieskite saugos raktą</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Įveskite visiško užrakinimo slaptažodį</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>Kol jo neįvesite, jūsų failai bus užšifruoti</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock įjungtas</translation>
+        </message>
+    </context>
+    <context>
         <name>ColourPickerDialog</name>
         <message>
             <source>Use this colour</source>

@@ -4,6 +4,8 @@
 // entries, error}; opening a file asks with wildos.files.fetch {path} and
 // takes wildos.files.file {path, size} with the file as payload.
 
+#include "../src/language.h"
+
 #include <KIO/WorkerBase>
 
 #include <QCoreApplication>
@@ -94,6 +96,7 @@ public:
     PhoneWorker(const QByteArray &pool, const QByteArray &app)
         : WorkerBase(QByteArrayLiteral("phone"), pool, app)
     {
+        loadTranslations();
     }
 
     KIO::WorkerResult listDir(const QUrl &url) override
@@ -120,7 +123,7 @@ public:
         if (path == QLatin1String("/")) {
             KIO::UDSEntry root;
             root.fastInsert(KIO::UDSEntry::UDS_NAME, QStringLiteral("."));
-            root.fastInsert(KIO::UDSEntry::UDS_DISPLAY_NAME, m_phoneName.isEmpty() ? QStringLiteral("Phone") : m_phoneName);
+            root.fastInsert(KIO::UDSEntry::UDS_DISPLAY_NAME, m_phoneName.isEmpty() ? say(QT_TRANSLATE_NOOP("PhoneWorker", "Phone")) : m_phoneName);
             root.fastInsert(KIO::UDSEntry::UDS_FILE_TYPE, S_IFDIR);
             root.fastInsert(KIO::UDSEntry::UDS_ACCESS, 0500);
             statEntry(root);
@@ -150,15 +153,15 @@ public:
     {
         const QString phone = phoneId();
         if (phone.isEmpty()) {
-            return KIO::WorkerResult::fail(KIO::ERR_CANNOT_CONNECT, tr("Your phone is not in reach, or has Files and photos switched off."));
+            return KIO::WorkerResult::fail(KIO::ERR_CANNOT_CONNECT, say(QT_TRANSLATE_NOOP("PhoneWorker", "Your phone is not in reach, or has Files and photos switched off.")));
         }
         const QString path = clean(url);
         Waiter waiter(QStringLiteral("wildos.files.file"), path);
         if (!send(phone, QStringLiteral("wildos.files.fetch"), path)) {
-            return KIO::WorkerResult::fail(KIO::ERR_CANNOT_CONNECT, tr("Your phone is not in reach."));
+            return KIO::WorkerResult::fail(KIO::ERR_CANNOT_CONNECT, say(QT_TRANSLATE_NOOP("PhoneWorker", "Your phone is not in reach.")));
         }
         if (!waiter.wait()) {
-            return KIO::WorkerResult::fail(KIO::ERR_SERVER_TIMEOUT, tr("Your phone did not answer."));
+            return KIO::WorkerResult::fail(KIO::ERR_SERVER_TIMEOUT, say(QT_TRANSLATE_NOOP("PhoneWorker", "Your phone did not answer.")));
         }
         if (!waiter.hasPayload) {
             return KIO::WorkerResult::fail(KIO::ERR_CANNOT_OPEN_FOR_READING, url.toDisplayString());
@@ -191,7 +194,7 @@ private:
         return path.isEmpty() ? QStringLiteral("/") : path;
     }
 
-    static QString tr(const char *text)
+    static QString say(const char *text)
     {
         return QCoreApplication::translate("PhoneWorker", text);
     }
@@ -229,15 +232,15 @@ private:
     {
         const QString phone = phoneId();
         if (phone.isEmpty()) {
-            return KIO::WorkerResult::fail(KIO::ERR_CANNOT_CONNECT, tr("Your phone is not in reach, or has Files and photos switched off."));
+            return KIO::WorkerResult::fail(KIO::ERR_CANNOT_CONNECT, say(QT_TRANSLATE_NOOP("PhoneWorker", "Your phone is not in reach, or has Files and photos switched off.")));
         }
         const QString path = clean(url);
         Waiter waiter(answer, path);
         if (!send(phone, type, path)) {
-            return KIO::WorkerResult::fail(KIO::ERR_CANNOT_CONNECT, tr("Your phone is not in reach."));
+            return KIO::WorkerResult::fail(KIO::ERR_CANNOT_CONNECT, say(QT_TRANSLATE_NOOP("PhoneWorker", "Your phone is not in reach.")));
         }
         if (!waiter.wait()) {
-            return KIO::WorkerResult::fail(KIO::ERR_SERVER_TIMEOUT, tr("Your phone did not answer."));
+            return KIO::WorkerResult::fail(KIO::ERR_SERVER_TIMEOUT, say(QT_TRANSLATE_NOOP("PhoneWorker", "Your phone did not answer.")));
         }
         const QString error = waiter.body.value(QStringLiteral("error")).toString();
         if (error == QLatin1String("missing")) {

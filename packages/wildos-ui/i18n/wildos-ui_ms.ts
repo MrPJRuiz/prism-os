@@ -2,6 +2,49 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ms">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>Bermula dengan selamat</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Masukkan kata laluan cakera anda</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>Kata laluan itu tidak berjaya. Cuba lagi.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Masukkan PIN anda untuk bermula</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>PIN itu tidak berjaya. Cuba lagi.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Masukkan PIN kunci keselamatan anda</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Sentuh kunci keselamatan anda</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Masukkan kata laluan kunci rapat anda</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>Fail anda disulitkan sehingga ini dimasukkan</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Caps Lock dihidupkan</translation>
+        </message>
+    </context>
+    <context>
         <name>ColourPickerDialog</name>
         <message>
             <source>Use this colour</source>

@@ -597,15 +597,15 @@
         </message>
         <message>
             <source>Installed pointers</source>
-            <translation type="unfinished" />
+            <translation>설치된 포인터</translation>
         </message>
         <message>
             <source>Other pointer sets on this PC</source>
-            <translation type="unfinished" />
+            <translation>이 PC의 다른 포인터 집합</translation>
         </message>
         <message>
             <source>Choose a pointer set</source>
-            <translation type="unfinished" />
+            <translation>포인터 집합 선택</translation>
         </message>
     </context>
     <context>
@@ -18485,6 +18485,241 @@
         <message>
             <source>Choose a folder of pictures</source>
             <translation>사진 폴더 선택</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>드라이버가 설치됨</translation>
+        </message>
+        <message>
+            <source>Wild OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>Wild OS에서 이 PC의 하드웨어용 드라이버를 설치했습니다. 사용하려면 다시 시작하세요.</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>소리를 사용하려면 다시 시작하세요</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Wild OS switched it to another one, which works after a restart.</source>
+            <translation>이 PC의 사운드 칩이 기본 드라이버로 시작되지 않았습니다. Wild OS에서 다른 드라이버로 전환했으며, 다시 시작하면 작동합니다.</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>그래픽 문제를 해결하려면 다시 시작하세요</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Wild OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>그래픽 카드가 제대로 시작되지 않아 프로세서가 화면을 그리고 있으며 비디오와 웹 사이트가 느려집니다. Wild OS에서 이 PC와 맞지 않는 설정을 변경했습니다. 그래픽 카드를 사용하려면 다시 시작하세요.</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>그래픽 카드가 작동하지 않습니다</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Wild OS에서 이 PC의 그래픽 카드를 시작할 수 없어 프로세서가 화면을 그리고 있습니다. 비디오, 게임 및 일부 웹 사이트가 평소보다 느려집니다.</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>NVIDIA 드라이버 받기</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>NVIDIA 그래픽에서 기본 드라이버를 사용하고 있습니다. NVIDIA 드라이버가 더 빠르고 더 많은 앱과 게임에서 작동합니다.</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>NVIDIA 자체 드라이버로 전환</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>이 PC의 Debian용 NVIDIA 드라이버는 계속 작동하지만, NVIDIA에서 직접 제공하는 버전이 더 최신이고 특히 VSync를 사용하는 게임에서 버그가 적습니다. 편한 시간에 설정에서 전환하세요.</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>Wi-Fi에 드라이버가 필요합니다</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>이 PC의 Broadcom Wi-Fi에는 Broadcom 드라이버가 필요합니다. 케이블이나 휴대폰 테더링으로 연결한 다음 설정에서 설치하세요.</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Xbox Wireless Adapter에 드라이버가 필요합니다</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>드라이버를 설치해야 컨트롤러를 Xbox Wireless Adapter에 연결할 수 있습니다. 설정에서 설치하세요.</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>카메라에 드라이버가 필요합니다</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>이 Mac의 FaceTime HD 카메라에는 드라이버와 Apple 소프트웨어가 필요합니다. 설정에서 설치하세요.</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>설정</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>휴지통</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>오래된 복원 지점</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>업데이트 파일</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>앱 캐시</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>제거한 앱의 잔여 파일</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>Windows 모드 내부의 사용하지 않는 공간</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>다운로드의 큰 파일</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>공간을 자동으로 확보했습니다</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Wild OS cleared %1: %2.</source>
+            <translation>디스크가 거의 가득 차서 Wild OS에서 %1을(를) 정리했습니다: %2.</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>설정 열기</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>NVIDIA 드라이버가 제거되었습니다</translation>
+        </message>
+        <message>
+            <source>Wild OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/wildos/graphics-driver.</source>
+            <translation>Wild OS에서 화면이 계속 작동하도록 오픈 소스 드라이버로 되돌린 다음 다시 시작했습니다. 설정 &gt; 그래픽 드라이버에서 NVIDIA 드라이버를 다시 시도하거나 다른 버전을 선택할 수 있습니다. 당시 PC의 작업 내용은 /var/log/wildos/graphics-driver 폴더에 저장되어 있습니다.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>NVIDIA 드라이버가 시작되지 않았습니다</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>화면이 계속 작동하도록 Wild OS가 오픈 소스 드라이버로 시작되었습니다. 설정 &gt; 그래픽 드라이버에서 NVIDIA 드라이버를 다시 설치할 수 있습니다. 발생한 문제는 /var/log/wildos/graphics-driver.log 파일에 있습니다.</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>32비트 앱을 사용하려면 한 번 더 다시 시작하세요</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Wild OS has updated it now. Restart once more and they will work.</source>
+            <translation>Steam 및 32비트 앱을 켰지만 부팅 메뉴가 업데이트되지 않아 꺼진 상태로 남아 있었습니다. 이제 Wild OS에서 업데이트했습니다. 한 번 더 다시 시작하면 작동합니다.</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>32비트 앱을 켤 수 없습니다</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Wild OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/wildos/32bit.log.</source>
+            <translation>Steam 및 32비트 앱을 켰지만 Wild OS에서 부팅 메뉴를 업데이트할 수 없어 아직 꺼져 있으며, 다시 시작해도 달라지지 않습니다. 문제의 원인은 /var/log/wildos/32bit.log 파일에 있습니다.</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>메모리 절약이 켜져 있습니다</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Wild OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>이 PC의 메모리가 4GB 이하이므로 Wild OS에서 한동안 사용하지 않은 메모리를 압축합니다. 설정 &gt; 전원에서 끌 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>메모리 절약이 꺼져 있습니다</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>이 PC에는 앱을 최대한 빠르게 열 수 있을 만큼 메모리가 충분합니다. 설정 &gt; 전원에서 언제든지 메모리 절약을 켤 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>켜기</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>그대로 유지</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>메모리를 적게 사용하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Wild OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>메모리 절약은 한동안 사용하지 않은 메모리를 압축하여 Wild OS의 메모리 사용량을 줄입니다. PC가 유휴 상태였다면 앱이 조금 느리게 열릴 수 있습니다. 설정 &gt; 전원에서 언제든지 변경할 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>NVIDIA 드라이버</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>Wi-Fi 드라이버</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Xbox Wireless Adapter 드라이버</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>카메라 드라이버</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>다시 시작한 후 파란색 화면이 나타나면 바로 아래쪽 화살표 키를 누르세요(10초 동안만 기다립니다). Continue boot가 아닌 Enroll MOK를 선택한 다음 Continue, Yes를 차례로 선택하세요. 코드 %1을(를) 소문자로 입력하고 Enter 키를 누른 다음(입력하는 동안 아무것도 표시되지 않음) Reboot를 선택하세요. 설정에서 화면 그림을 볼 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>보안 부팅이 켜져 있어 %1를 시작할 수 없습니다</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>이 PC의 펌웨어가 드라이버 키를 신뢰하라는 요청을 수락하지 않아 키를 승인할 파란색 화면이 나타나지 않습니다. 설정에서 해결 방법을 확인하세요.</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>파란색 화면이 나타나지 않았습니다</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>키가 아직 승인되지 않았고 이 PC가 승인을 요청하지 않은 채 시작되어 %1가 꺼져 있습니다.</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>드라이버 키가 승인되지 않았습니다</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>파란색 화면의 시간이 초과되었거나, 화면이 닫혔거나, 올바른 코드가 입력되지 않아 %1가 꺼져 있습니다. 파란색 화면은 다음에 다시 시작할 때 또 나타납니다.</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1에 한 단계가 더 필요합니다</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>보안 부팅이 켜져 있으므로 이 PC가 드라이버에 서명한 키를 신뢰해야 합니다.</translation>
         </message>
     </context>
     <context>

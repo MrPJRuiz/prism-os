@@ -569,4 +569,11 @@
             <translation>Този компютър</translation>
         </message>
     </context>
+    <context>
+        <name>Thumbnails</name>
+        <message>
+            <source>No preview</source>
+            <translation>Няма преглед</translation>
+        </message>
+    </context>
 </TS>

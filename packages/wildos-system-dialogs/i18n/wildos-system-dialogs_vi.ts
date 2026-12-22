@@ -769,6 +769,241 @@
         </message>
     </context>
     <context>
+        <name>PolicyMessage</name>
+        <message>
+            <source>Backup needs to read Windows mode's disk to back it up.</source>
+            <translation>Sao lưu cần đọc ổ đĩa của chế độ Windows để sao lưu.</translation>
+        </message>
+        <message>
+            <source>Backup needs permission to make its folder on this drive.</source>
+            <translation>Sao lưu cần có quyền để tạo thư mục của mình trên ổ đĩa này.</translation>
+        </message>
+        <message>
+            <source>Turn off the camera or microphone for every app?</source>
+            <translation>Tắt camera hoặc micrô cho mọi ứng dụng?</translation>
+        </message>
+        <message>
+            <source>Stop the app using the camera?</source>
+            <translation>Dừng ứng dụng đang dùng camera?</translation>
+        </message>
+        <message>
+            <source>Turn this back on for every app?</source>
+            <translation>Bật lại cho mọi ứng dụng?</translation>
+        </message>
+        <message>
+            <source>Allow the USB device Wild OS blocked? It will work until you unplug it.</source>
+            <translation>Cho phép thiết bị USB mà Wild OS đã chặn? Thiết bị sẽ hoạt động cho đến khi bạn rút ra.</translation>
+        </message>
+        <message>
+            <source>Cooler wants to change this PC's cooler</source>
+            <translation>Cooler muốn thay đổi bộ tản nhiệt của PC này</translation>
+        </message>
+        <message>
+            <source>Wild OS needs an administrator password to change how this computer checks for updates.</source>
+            <translation>Wild OS cần mật khẩu quản trị viên để thay đổi cách máy tính này kiểm tra bản cập nhật.</translation>
+        </message>
+        <message>
+            <source>Connect this network drive as a folder?</source>
+            <translation>Kết nối ổ đĩa mạng này dưới dạng thư mục?</translation>
+        </message>
+        <message>
+            <source>Your phone will be able to approve administrator actions with your fingerprint.</source>
+            <translation>Điện thoại của bạn sẽ có thể phê duyệt các thao tác quản trị viên bằng dấu vân tay của bạn.</translation>
+        </message>
+        <message>
+            <source>Your phone will no longer approve administrator actions.</source>
+            <translation>Điện thoại của bạn sẽ không còn phê duyệt các thao tác quản trị viên nữa.</translation>
+        </message>
+        <message>
+            <source>Protect this PC wants to change how the disk opens</source>
+            <translation>Bảo vệ PC này muốn thay đổi cách mở ổ đĩa</translation>
+        </message>
+        <message>
+            <source>Lock this PC down</source>
+            <translation>Khóa chặt PC này</translation>
+        </message>
+        <message>
+            <source>Let Wild OS open this Windows drive at every start-up, so Steam can play the games on it?</source>
+            <translation>Cho phép Wild OS mở ổ đĩa Windows này mỗi khi khởi động để Steam có thể chơi các trò chơi trên đó?</translation>
+        </message>
+        <message>
+            <source>Change the restore points or how Wild OS starts?</source>
+            <translation>Thay đổi các điểm khôi phục hoặc cách Wild OS khởi động?</translation>
+        </message>
+        <message>
+            <source>Save a version of your files before putting one back?</source>
+            <translation>Lưu một phiên bản các tệp của bạn trước khi khôi phục phiên bản cũ?</translation>
+        </message>
+        <message>
+            <source>Change how Rewind keeps earlier versions of files on this PC?</source>
+            <translation>Thay đổi cách Tua lại giữ các phiên bản trước của tệp trên PC này?</translation>
+        </message>
+        <message>
+            <source>Report a problem needs an administrator password to add the system log to your report.</source>
+            <translation>Báo cáo sự cố cần mật khẩu quản trị viên để thêm nhật ký hệ thống vào báo cáo của bạn.</translation>
+        </message>
+        <message>
+            <source>Change how Wild OS installs updates?</source>
+            <translation>Thay đổi cách Wild OS cài đặt bản cập nhật?</translation>
+        </message>
+        <message>
+            <source>Change when Wild OS updates?</source>
+            <translation>Thay đổi thời điểm Wild OS cập nhật?</translation>
+        </message>
+        <message>
+            <source>Change where Wild OS sets the clock from?</source>
+            <translation>Thay đổi nguồn mà Wild OS dùng để đặt đồng hồ?</translation>
+        </message>
+        <message>
+            <source>Change how strongly Wild OS protects this computer?</source>
+            <translation>Thay đổi mức độ Wild OS bảo vệ máy tính này?</translation>
+        </message>
+        <message>
+            <source>Change what other computers can reach on this PC?</source>
+            <translation>Thay đổi những gì máy tính khác có thể truy nhập trên PC này?</translation>
+        </message>
+        <message>
+            <source>Turn the firewall off? Other computers will be able to reach any app on this PC that waits for connections.</source>
+            <translation>Tắt tường lửa? Các máy tính khác sẽ có thể truy nhập mọi ứng dụng đang chờ kết nối trên PC này.</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses hyper-threading?</source>
+            <translation>Thay đổi việc máy tính này có dùng siêu phân luồng hay không?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer uses Thunderbolt and USB4 devices?</source>
+            <translation>Thay đổi việc máy tính này có dùng thiết bị Thunderbolt và USB4 hay không?</translation>
+        </message>
+        <message>
+            <source>Change whether this computer runs 32-bit apps such as Steam?</source>
+            <translation>Thay đổi việc máy tính này có chạy các ứng dụng 32 bit như Steam hay không?</translation>
+        </message>
+        <message>
+            <source>Install or remove gamescope for Steam games?</source>
+            <translation>Cài đặt hoặc gỡ gamescope cho trò chơi Steam?</translation>
+        </message>
+        <message>
+            <source>Install or remove the performance overlay for Steam games?</source>
+            <translation>Cài đặt hoặc gỡ lớp phủ hiệu năng cho trò chơi Steam?</translation>
+        </message>
+        <message>
+            <source>Change which driver your NVIDIA graphics card uses?</source>
+            <translation>Thay đổi trình điều khiển mà card đồ họa NVIDIA của bạn sử dụng?</translation>
+        </message>
+        <message>
+            <source>Sign the drivers built on this PC so the firmware can trust them?</source>
+            <translation>Ký các trình điều khiển được tạo trên PC này để vi chương trình có thể tin cậy chúng?</translation>
+        </message>
+        <message>
+            <source>Turn on Steam and 32-bit apps or anti-cheat support for games?</source>
+            <translation>Bật Steam và ứng dụng 32 bit hoặc hỗ trợ chống gian lận cho trò chơi?</translation>
+        </message>
+        <message>
+            <source>Install Steam from Valve and turn on the 32-bit apps it needs?</source>
+            <translation>Cài đặt Steam từ Valve và bật các ứng dụng 32 bit mà Steam cần?</translation>
+        </message>
+        <message>
+            <source>Download and install Broadcom's driver for your Wi-Fi?</source>
+            <translation>Tải xuống và cài đặt trình điều khiển của Broadcom cho Wi-Fi của bạn?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for your Xbox Wireless Adapter?</source>
+            <translation>Tải xuống và cài đặt trình điều khiển cho Xbox Wireless Adapter của bạn?</translation>
+        </message>
+        <message>
+            <source>Download and install the driver for this Mac's FaceTime HD camera?</source>
+            <translation>Tải xuống và cài đặt trình điều khiển cho camera FaceTime HD của máy Mac này?</translation>
+        </message>
+        <message>
+            <source>Download and install the typing method for this keyboard?</source>
+            <translation>Tải xuống và cài đặt bộ gõ cho bàn phím này?</translation>
+        </message>
+        <message>
+            <source>Download and install this printer's driver?</source>
+            <translation>Tải xuống và cài đặt trình điều khiển của máy in này?</translation>
+        </message>
+        <message>
+            <source>Change where a fingerprint can be used instead of the password?</source>
+            <translation>Thay đổi những nơi có thể dùng dấu vân tay thay cho mật khẩu?</translation>
+        </message>
+        <message>
+            <source>Let Wild OS write a new pairing key into the fingerprint reader?</source>
+            <translation>Cho phép Wild OS ghi khóa ghép nối mới vào đầu đọc dấu vân tay?</translation>
+        </message>
+        <message>
+            <source>Add or remove a security key for signing in?</source>
+            <translation>Thêm hoặc xóa khóa bảo mật dùng để đăng nhập?</translation>
+        </message>
+        <message>
+            <source>Change Wild OS's advanced protection?</source>
+            <translation>Thay đổi tính năng bảo vệ nâng cao của Wild OS?</translation>
+        </message>
+        <message>
+            <source>Change whether Wild OS blocks the internet when a VPN drops?</source>
+            <translation>Thay đổi việc Wild OS có chặn internet khi VPN bị ngắt hay không?</translation>
+        </message>
+        <message>
+            <source>Change whether Wi-Fi uses a new private address every time it connects?</source>
+            <translation>Thay đổi việc Wi-Fi có dùng địa chỉ riêng tư mới mỗi lần kết nối hay không?</translation>
+        </message>
+        <message>
+            <source>Measure what Wild OS can clear to free up space?</source>
+            <translation>Đo những gì Wild OS có thể dọn để giải phóng dung lượng?</translation>
+        </message>
+        <message>
+            <source>Free up space by removing what Wild OS no longer needs?</source>
+            <translation>Giải phóng dung lượng bằng cách xóa những gì Wild OS không còn cần?</translation>
+        </message>
+        <message>
+            <source>Let Wild OS free up space by itself when the disk is nearly full?</source>
+            <translation>Cho phép Wild OS tự giải phóng dung lượng khi ổ đĩa gần đầy?</translation>
+        </message>
+        <message>
+            <source>Free up space now that the disk is nearly full?</source>
+            <translation>Ổ đĩa gần đầy, giải phóng dung lượng ngay?</translation>
+        </message>
+        <message>
+            <source>Change the languages Brave checks spelling in?</source>
+            <translation>Thay đổi các ngôn ngữ mà Brave dùng để kiểm tra chính tả?</translation>
+        </message>
+        <message>
+            <source>Change who can use this computer?</source>
+            <translation>Thay đổi những ai có thể sử dụng máy tính này?</translation>
+        </message>
+        <message>
+            <source>Set up a new language on this computer?</source>
+            <translation>Thiết lập ngôn ngữ mới trên máy tính này?</translation>
+        </message>
+        <message>
+            <source>Setup wants to create the first account on this computer.</source>
+            <translation>Trình thiết lập muốn tạo tài khoản đầu tiên trên máy tính này.</translation>
+        </message>
+        <message>
+            <source>Setup wants to finish and sign in to the new account.</source>
+            <translation>Trình thiết lập muốn hoàn tất và đăng nhập vào tài khoản mới.</translation>
+        </message>
+        <message>
+            <source>Look for other systems on this PC?</source>
+            <translation>Tìm các hệ điều hành khác trên PC này?</translation>
+        </message>
+        <message>
+            <source>Change what this PC starts?</source>
+            <translation>Thay đổi những gì PC này khởi động?</translation>
+        </message>
+        <message>
+            <source>Opening Windows apps from here needs the administrator password.</source>
+            <translation>Cần có mật khẩu quản trị viên để mở ứng dụng Windows từ đây.</translation>
+        </message>
+        <message>
+            <source>Let Windows use this USB device? It goes to Windows whenever Windows mode is running.</source>
+            <translation>Cho phép Windows dùng thiết bị USB này? Thiết bị sẽ chuyển sang Windows mỗi khi chế độ Windows đang chạy.</translation>
+        </message>
+        <message>
+            <source>Remove Windows mode? Windows and the programs in it are deleted.</source>
+            <translation>Gỡ chế độ Windows? Windows và các chương trình trong đó sẽ bị xóa.</translation>
+        </message>
+    </context>
+    <context>
         <name>Prompts</name>
         <message>
             <source>Tonight at %1</source>

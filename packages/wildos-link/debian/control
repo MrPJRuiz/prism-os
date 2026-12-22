@@ -2,7 +2,7 @@ Source: wildos-link
 Section: net
 Priority: optional
 Maintainer: Wild OS Developers <dev@wildos.io>
-Build-Depends: debhelper-compat (= 13), cmake, qt6-base-dev, qtkeychain-qt6-dev, libssl-dev (>= 3), libopus-dev, pkgconf, libkf6purpose-dev, libkf6coreaddons-dev, libkf6kio-dev
+Build-Depends: debhelper-compat (= 13), cmake, qt6-base-dev, qt6-tools-dev, qt6-l10n-tools, qtkeychain-qt6-dev, libssl-dev (>= 3), libopus-dev, pkgconf, libkf6purpose-dev, libkf6coreaddons-dev, libkf6kio-dev
 Standards-Version: 4.7.0
 Rules-Requires-Root: no
 

@@ -2451,6 +2451,10 @@
             <source>This week's camera and microphone use in History</source>
             <translation>การใช้กล้องและไมโครโฟนในสัปดาห์นี้ในประวัติ</translation>
         </message>
+        <message>
+            <source>In use now</source>
+            <translation>กำลังใช้งานอยู่</translation>
+        </message>
     </context>
     <context>
         <name>PasswordPill</name>
@@ -2543,6 +2547,77 @@
         <message>
             <source>Now</source>
             <translation>ตอนนี้</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Turn back on</source>
+            <translation>เปิดอีกครั้ง</translation>
+        </message>
+        <message>
+            <source>The network is off</source>
+            <translation>เครือข่ายปิดอยู่</translation>
+        </message>
+        <message>
+            <source>The panic key cut it. Turn it back on when you are ready.</source>
+            <translation>ปุ่มฉุกเฉินตัดการเชื่อมต่อแล้ว เปิดอีกครั้งเมื่อคุณพร้อม</translation>
+        </message>
+        <message>
+            <source>A USB device</source>
+            <translation>อุปกรณ์ USB</translation>
+        </message>
+        <message>
+            <source>%1 says it's a keyboard. Allow it only if you plugged in a keyboard.</source>
+            <translation>%1 ระบุว่าเป็นคีย์บอร์ด อนุญาตเฉพาะเมื่อคุณเสียบคีย์บอร์ดเท่านั้น</translation>
+        </message>
+        <message>
+            <source>%1 says it's a network adapter. Allow it only if you recognise it.</source>
+            <translation>%1 ระบุว่าเป็นอะแดปเตอร์เครือข่าย อนุญาตเฉพาะเมื่อคุณรู้จักอุปกรณ์นี้เท่านั้น</translation>
+        </message>
+        <message>
+            <source>%1 was plugged in. Allow it only if you recognise it.</source>
+            <translation>มีการเสียบ %1 อนุญาตเฉพาะเมื่อคุณรู้จักอุปกรณ์นี้เท่านั้น</translation>
+        </message>
+        <message>
+            <source>Review</source>
+            <translation>ตรวจทาน</translation>
+        </message>
+        <message>
+            <source>Allow once</source>
+            <translation>อนุญาตครั้งเดียว</translation>
+        </message>
+        <message>
+            <source>Keep blocked</source>
+            <translation>บล็อกต่อไป</translation>
+        </message>
+        <message>
+            <source>Wild OS blocked a USB device</source>
+            <translation>Wild OS บล็อกอุปกรณ์ USB</translation>
+        </message>
+        <message>
+            <source>You can also allow it from the shield on the taskbar.</source>
+            <translation>คุณอนุญาตจากรูปโล่บนแถบงานได้ด้วย</translation>
+        </message>
+        <message>
+            <source>A security update has been ready for over a day. Installing it keeps your computer protected.</source>
+            <translation>มีการอัปเดตความปลอดภัยพร้อมติดตั้งมานานกว่าหนึ่งวันแล้ว ติดตั้งเพื่อให้คอมพิวเตอร์ของคุณได้รับการปกป้องอยู่เสมอ</translation>
+        </message>
+        <message>
+            <source>%1 security updates have been ready for over a day. Installing them keeps your computer protected.</source>
+            <translation>การอัปเดตความปลอดภัย %1 รายการพร้อมติดตั้งมานานกว่าหนึ่งวันแล้ว ติดตั้งเพื่อให้คอมพิวเตอร์ของคุณได้รับการปกป้องอยู่เสมอ</translation>
+        </message>
+        <message>
+            <source>Later</source>
+            <translation>ภายหลัง</translation>
+        </message>
+        <message>
+            <source>Install now</source>
+            <translation>ติดตั้งทันที</translation>
+        </message>
+        <message>
+            <source>Security updates are waiting</source>
+            <translation>มีการอัปเดตความปลอดภัยรออยู่</translation>
         </message>
     </context>
     <context>

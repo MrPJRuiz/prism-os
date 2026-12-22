@@ -2,6 +2,49 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ca">
     <context>
+        <name>BootScreen</name>
+        <message>
+            <source>Starting securely</source>
+            <translation>S'està iniciant de manera segura</translation>
+        </message>
+        <message>
+            <source>Enter your disk password to start</source>
+            <translation>Introdueix la contrasenya del disc</translation>
+        </message>
+        <message>
+            <source>That password did not work. Try again.</source>
+            <translation>Aquesta contrasenya no ha funcionat. Torna-ho a provar.</translation>
+        </message>
+        <message>
+            <source>Enter your PIN to start</source>
+            <translation>Introdueix el PIN per iniciar</translation>
+        </message>
+        <message>
+            <source>That PIN did not work. Try again.</source>
+            <translation>Aquest PIN no ha funcionat. Torna-ho a provar.</translation>
+        </message>
+        <message>
+            <source>Enter your security key's PIN</source>
+            <translation>Introdueix el PIN de la teva clau de seguretat</translation>
+        </message>
+        <message>
+            <source>Touch your security key</source>
+            <translation>Toca la clau de seguretat</translation>
+        </message>
+        <message>
+            <source>Enter your lockdown password</source>
+            <translation>Introdueix la contrasenya de bloqueig total</translation>
+        </message>
+        <message>
+            <source>Your files are encrypted until this is entered</source>
+            <translation>Els teus fitxers estan xifrats fins que l'introdueixis</translation>
+        </message>
+        <message>
+            <source>Caps Lock is on</source>
+            <translation>Bloq Maj està activat</translation>
+        </message>
+    </context>
+    <context>
         <name>ColourPickerDialog</name>
         <message>
             <source>Use this colour</source>

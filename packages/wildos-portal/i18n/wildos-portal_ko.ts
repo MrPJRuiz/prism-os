@@ -569,4 +569,11 @@
             <translation>내 PC</translation>
         </message>
     </context>
+    <context>
+        <name>Thumbnails</name>
+        <message>
+            <source>No preview</source>
+            <translation>미리 보기 없음</translation>
+        </message>
+    </context>
 </TS>

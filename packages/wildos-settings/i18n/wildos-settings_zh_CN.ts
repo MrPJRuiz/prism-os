@@ -597,15 +597,15 @@
         </message>
         <message>
             <source>Installed pointers</source>
-            <translation type="unfinished" />
+            <translation>已安装的指针</translation>
         </message>
         <message>
             <source>Other pointer sets on this PC</source>
-            <translation type="unfinished" />
+            <translation>这台电脑上的其他指针方案</translation>
         </message>
         <message>
             <source>Choose a pointer set</source>
-            <translation type="unfinished" />
+            <translation>选择指针方案</translation>
         </message>
     </context>
     <context>
@@ -18485,6 +18485,241 @@
         <message>
             <source>Choose a folder of pictures</source>
             <translation>选择图片文件夹</translation>
+        </message>
+    </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Drivers installed</source>
+            <translation>驱动程序已安装</translation>
+        </message>
+        <message>
+            <source>Wild OS installed drivers for hardware in this PC. Restart to start using them.</source>
+            <translation>Wild OS 已为这台电脑中的硬件安装驱动程序。重启即可开始使用。</translation>
+        </message>
+        <message>
+            <source>Restart to get sound</source>
+            <translation>重启以恢复声音</translation>
+        </message>
+        <message>
+            <source>This PC's sound chip didn't start with its usual driver. Wild OS switched it to another one, which works after a restart.</source>
+            <translation>这台电脑的声音芯片未能使用常规驱动程序启动。Wild OS 已为其切换到另一个驱动程序，重启后即可使用。</translation>
+        </message>
+        <message>
+            <source>Restart to fix your graphics</source>
+            <translation>重启以修复显示问题</translation>
+        </message>
+        <message>
+            <source>Your graphics card didn't start properly, so the screen is being drawn by the processor and videos and websites will be slow. Wild OS changed a setting that this PC doesn't get on with. Restart to use the card.</source>
+            <translation>你的显卡未能正常启动，因此屏幕画面由处理器绘制，视频和网站会变慢。Wild OS 已更改一项与这台电脑不兼容的设置。重启即可使用显卡。</translation>
+        </message>
+        <message>
+            <source>Your graphics card isn't working</source>
+            <translation>你的显卡无法正常工作</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't start this PC's graphics card, so the screen is drawn by the processor. Videos, games and some websites will be slower than they should be.</source>
+            <translation>Wild OS 无法启动这台电脑的显卡，因此屏幕画面由处理器绘制。视频、游戏和部分网站的速度会比正常情况慢。</translation>
+        </message>
+        <message>
+            <source>Get NVIDIA's driver</source>
+            <translation>获取 NVIDIA 的驱动程序</translation>
+        </message>
+        <message>
+            <source>Your NVIDIA graphics are using the basic driver. NVIDIA's driver is faster and works with more apps and games.</source>
+            <translation>你的 NVIDIA 显卡正在使用基本驱动程序。NVIDIA 的驱动程序速度更快，并支持更多应用和游戏。</translation>
+        </message>
+        <message>
+            <source>Switch to NVIDIA's own driver</source>
+            <translation>切换到 NVIDIA 自己的驱动程序</translation>
+        </message>
+        <message>
+            <source>Debian's NVIDIA driver on this PC keeps working, but NVIDIA's own build is newer and less buggy in games, particularly with VSync. Switch in Settings when it suits you.</source>
+            <translation>这台电脑上由 Debian 提供的 NVIDIA 驱动程序仍可正常使用，但 NVIDIA 自己的版本更新，在游戏中的问题也更少，尤其是使用 VSync 时。你可以在方便时到“设置”中切换。</translation>
+        </message>
+        <message>
+            <source>Wi-Fi needs a driver</source>
+            <translation>Wi-Fi 需要驱动程序</translation>
+        </message>
+        <message>
+            <source>This PC's Broadcom Wi-Fi needs Broadcom's driver. Connect with a cable or phone tethering, then set it up in Settings.</source>
+            <translation>这台电脑的 Broadcom Wi-Fi 需要 Broadcom 的驱动程序。请使用网线或手机网络共享连接，然后在“设置”中进行设置。</translation>
+        </message>
+        <message>
+            <source>Xbox Wireless Adapter needs a driver</source>
+            <translation>Xbox Wireless Adapter 需要驱动程序</translation>
+        </message>
+        <message>
+            <source>Controllers can't connect to your Xbox Wireless Adapter until its driver is installed. Set it up in Settings.</source>
+            <translation>安装驱动程序后，控制器才能连接到你的 Xbox Wireless Adapter。请在“设置”中进行设置。</translation>
+        </message>
+        <message>
+            <source>Your camera needs a driver</source>
+            <translation>你的摄像头需要驱动程序</translation>
+        </message>
+        <message>
+            <source>This Mac's FaceTime HD camera needs a driver and Apple's software for it. Set it up in Settings.</source>
+            <translation>这台 Mac 的 FaceTime HD 摄像头需要驱动程序以及 Apple 为其提供的软件。请在“设置”中进行设置。</translation>
+        </message>
+        <message>
+            <source>Set up</source>
+            <translation>设置</translation>
+        </message>
+        <message>
+            <source>Recycle Bin</source>
+            <translation>回收站</translation>
+        </message>
+        <message>
+            <source>old restore points</source>
+            <translation>旧的还原点</translation>
+        </message>
+        <message>
+            <source>update files</source>
+            <translation>更新文件</translation>
+        </message>
+        <message>
+            <source>app caches</source>
+            <translation>应用缓存</translation>
+        </message>
+        <message>
+            <source>leftovers from removed apps</source>
+            <translation>已移除应用的残留内容</translation>
+        </message>
+        <message>
+            <source>unused space inside Windows mode</source>
+            <translation>Windows 模式内部的未使用空间</translation>
+        </message>
+        <message>
+            <source>large files in Downloads</source>
+            <translation>“下载”中的大文件</translation>
+        </message>
+        <message>
+            <source>Space was freed up automatically</source>
+            <translation>已自动释放空间</translation>
+        </message>
+        <message>
+            <source>The disk was nearly full, so Wild OS cleared %1: %2.</source>
+            <translation>磁盘空间即将用尽，因此 Wild OS 清理了 %1：%2。</translation>
+        </message>
+        <message>
+            <source>Open Settings</source>
+            <translation>打开设置</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver was taken out</source>
+            <translation>NVIDIA 的驱动程序已移除</translation>
+        </message>
+        <message>
+            <source>Wild OS put the open driver back so the screen keeps working, then restarted. You can try NVIDIA's driver again or pick another version in Settings &gt; Graphics driver. What the PC was doing is saved in /var/log/wildos/graphics-driver.</source>
+            <translation>为使屏幕继续正常工作，Wild OS 已换回开源驱动程序并重启。你可以在“设置 &gt; 显卡驱动程序”中再次尝试 NVIDIA 的驱动程序，或选择其他版本。电脑当时的运行情况保存在 /var/log/wildos/graphics-driver 中。</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver didn't start</source>
+            <translation>NVIDIA 的驱动程序未能启动</translation>
+        </message>
+        <message>
+            <source>Wild OS started with the open driver so the screen keeps working. You can install NVIDIA's driver again in Settings &gt; Graphics driver. What happened is in /var/log/wildos/graphics-driver.log.</source>
+            <translation>为使屏幕继续正常工作，Wild OS 已使用开源驱动程序启动。你可以在“设置 &gt; 显卡驱动程序”中重新安装 NVIDIA 的驱动程序。具体情况记录在 /var/log/wildos/graphics-driver.log 中。</translation>
+        </message>
+        <message>
+            <source>Restart once more for 32-bit apps</source>
+            <translation>再重启一次以使用 32 位应用</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps were switched on, but the start-up menu was never updated, so they stayed off. Wild OS has updated it now. Restart once more and they will work.</source>
+            <translation>Steam 和 32 位应用此前已打开，但启动菜单一直没有更新，因此它们仍处于关闭状态。Wild OS 现已更新启动菜单。再重启一次即可使用。</translation>
+        </message>
+        <message>
+            <source>32-bit apps couldn't be turned on</source>
+            <translation>无法打开 32 位应用</translation>
+        </message>
+        <message>
+            <source>Steam and 32-bit apps are switched on, but Wild OS couldn't update the start-up menu, so they are still off and restarting won't change that. What went wrong is in /var/log/wildos/32bit.log.</source>
+            <translation>Steam 和 32 位应用已打开，但 Wild OS 无法更新启动菜单，因此它们仍处于关闭状态，重启也不会改变这一点。出错原因记录在 /var/log/wildos/32bit.log 中。</translation>
+        </message>
+        <message>
+            <source>Save memory is on</source>
+            <translation>“节省内存”已打开</translation>
+        </message>
+        <message>
+            <source>This PC has 4 GB of memory or less, so Wild OS compresses memory that hasn't been used for a while. You can turn it off in Settings &gt; Power.</source>
+            <translation>这台电脑的内存不超过 4 GB，因此 Wild OS 会压缩一段时间未使用的内存。你可以在“设置 &gt; 电源”中将其关闭。</translation>
+        </message>
+        <message>
+            <source>Save memory is off</source>
+            <translation>“节省内存”已关闭</translation>
+        </message>
+        <message>
+            <source>This PC has enough memory for apps to open as fast as they can. You can turn on Save memory in Settings &gt; Power at any time.</source>
+            <translation>这台电脑有足够的内存，应用能以最快速度打开。你可以随时在“设置 &gt; 电源”中打开“节省内存”。</translation>
+        </message>
+        <message>
+            <source>Turn on</source>
+            <translation>打开</translation>
+        </message>
+        <message>
+            <source>Keep it as it is</source>
+            <translation>保持现状</translation>
+        </message>
+        <message>
+            <source>Use less memory?</source>
+            <translation>减少内存占用？</translation>
+        </message>
+        <message>
+            <source>Save memory compresses memory that hasn't been used for a while, so Wild OS uses less. Apps can open a little slower after the PC has been idle. You can change this any time in Settings &gt; Power.</source>
+            <translation>“节省内存”会压缩一段时间未使用的内存，从而减少 Wild OS 的内存占用。电脑闲置后，应用打开速度可能会稍慢。你可以随时在“设置 &gt; 电源”中更改此选项。</translation>
+        </message>
+        <message>
+            <source>NVIDIA's driver</source>
+            <translation>NVIDIA 的驱动程序</translation>
+        </message>
+        <message>
+            <source>The Wi-Fi driver</source>
+            <translation>Wi-Fi 驱动程序</translation>
+        </message>
+        <message>
+            <source>The Xbox Wireless Adapter's driver</source>
+            <translation>Xbox Wireless Adapter 的驱动程序</translation>
+        </message>
+        <message>
+            <source>The camera's driver</source>
+            <translation>摄像头的驱动程序</translation>
+        </message>
+        <message>
+            <source>Restart, and as soon as a blue screen appears press the down arrow key (it only waits 10 seconds). Choose Enroll MOK, not Continue boot, then Continue, then Yes. Type the code %1 in small letters and press Enter (nothing shows as you type), then choose Reboot. Settings has a picture of it.</source>
+            <translation>请重启，并在蓝色屏幕出现后立即按向下方向键（它只等待 10 秒）。选择 Enroll MOK，不要选择 Continue boot，然后依次选择 Continue、Yes。用小写字母输入代码 %1 并按 Enter（输入时不会显示任何内容），然后选择 Reboot。“设置”中有该屏幕的图片。</translation>
+        </message>
+        <message>
+            <source>%1 can't start with Secure Boot on</source>
+            <translation>安全启动打开时，%1无法启动</translation>
+        </message>
+        <message>
+            <source>This PC's firmware did not accept the request to trust the driver's key, so there will be no blue screen to approve it on. Settings has what you can do.</source>
+            <translation>这台电脑的固件未接受信任驱动程序密钥的请求，因此不会出现用于批准密钥的蓝色屏幕。你可以在“设置”中查看可采取的操作。</translation>
+        </message>
+        <message>
+            <source>The blue screen didn't appear</source>
+            <translation>蓝色屏幕没有出现</translation>
+        </message>
+        <message>
+            <source>%1 is off because its key still isn't approved, and this PC started without asking you.</source>
+            <translation>%1处于关闭状态，因为其密钥仍未获批准，而这台电脑启动时没有询问你。</translation>
+        </message>
+        <message>
+            <source>The driver's key wasn't approved</source>
+            <translation>驱动程序的密钥未获批准</translation>
+        </message>
+        <message>
+            <source>%1 is off because the blue screen timed out, was closed or didn't get the right code. It comes back at the next restart.</source>
+            <translation>%1处于关闭状态，因为蓝色屏幕超时、被关闭或没有收到正确的代码。下次重启时蓝色屏幕会再次出现。</translation>
+        </message>
+        <message>
+            <source>%1 needs one more step</source>
+            <translation>%1还需要一个步骤</translation>
+        </message>
+        <message>
+            <source>Secure Boot is on, so this PC has to trust the key that signed the driver.</source>
+            <translation>安全启动已打开，因此这台电脑必须信任为驱动程序签名的密钥。</translation>
         </message>
     </context>
     <context>

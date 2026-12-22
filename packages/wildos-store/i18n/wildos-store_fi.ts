@@ -678,6 +678,569 @@
         </message>
     </context>
     <context>
+        <name>Curated</name>
+        <message>
+            <source>Painting and photo editing</source>
+            <translation>Maalaus ja kuvankäsittely</translation>
+        </message>
+        <message>
+            <source>Photoshop</source>
+            <translation>Photoshop</translation>
+        </message>
+        <message>
+            <source>Free, opens PSD files</source>
+            <translation>Ilmainen, avaa PSD-tiedostot</translation>
+        </message>
+        <message>
+            <source>Opens PSD files</source>
+            <translation>Avaa PSD-tiedostot</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop</source>
+            <translation>Hyvä vaihtoehto Photoshopille</translation>
+        </message>
+        <message>
+            <source>Opens your PSD files and keeps their layers.</source>
+            <translation>Avaa PSD-tiedostosi ja säilyttää niiden tasot.</translation>
+        </message>
+        <message>
+            <source>Plays almost any video or audio</source>
+            <translation>Toistaa lähes kaikki videot ja äänet</translation>
+        </message>
+        <message>
+            <source>Windows Media Player</source>
+            <translation>Windows Media Player</translation>
+        </message>
+        <message>
+            <source>Free, no codecs to hunt for</source>
+            <translation>Ilmainen, ei koodekkien etsimistä</translation>
+        </message>
+        <message>
+            <source>Plays almost anything</source>
+            <translation>Toistaa lähes kaiken</translation>
+        </message>
+        <message>
+            <source>A good swap for Windows Media Player</source>
+            <translation>Hyvä vaihtoehto Windows Media Playerille</translation>
+        </message>
+        <message>
+            <source>Plays the files Media Player could, and plenty it couldn't, with nothing extra to install.</source>
+            <translation>Toistaa tiedostot, jotka Media Player osasi toistaa, ja monet, joita se ei osannut. Mitään ylimääräistä ei tarvitse asentaa.</translation>
+        </message>
+        <message>
+            <source>A fast web browser that blocks ads and trackers</source>
+            <translation>Nopea selain, joka estää mainokset ja seurannan</translation>
+        </message>
+        <message>
+            <source>A private web browser</source>
+            <translation>Yksityinen selain</translation>
+        </message>
+        <message>
+            <source>Microsoft Edge</source>
+            <translation>Microsoft Edge</translation>
+        </message>
+        <message>
+            <source>Free, blocks ads and trackers</source>
+            <translation>Ilmainen, estää mainokset ja seurannan</translation>
+        </message>
+        <message>
+            <source>Blocks ads</source>
+            <translation>Estää mainokset</translation>
+        </message>
+        <message>
+            <source>A good swap for Edge and Chrome</source>
+            <translation>Hyvä vaihtoehto Edgelle ja Chromelle</translation>
+        </message>
+        <message>
+            <source>Built on the same engine as Chrome, so your sites and extensions work, without the tracking.</source>
+            <translation>Käyttää samaa moottoria kuin Chrome, joten sivustosi ja laajennuksesi toimivat ilman seurantaa.</translation>
+        </message>
+        <message>
+            <source>Brave is a fast web browser built on the same engine as Chrome, so websites and Chrome extensions work as you expect. It blocks ads and trackers out of the box and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Brave on nopea selain, joka käyttää samaa moottoria kuin Chrome, joten sivustot ja Chrome-laajennukset toimivat odotetusti. Se estää mainokset ja seurannan heti alusta alkaen ja voi tuoda kirjanmerkkisi ja salasanasi Edgestä tai Chromesta.</translation>
+        </message>
+        <message>
+            <source>A private browser that makes you look like every other user</source>
+            <translation>Yksityinen selain, jolla näytät samalta kuin kaikki muutkin käyttäjät</translation>
+        </message>
+        <message>
+            <source>Private browsing, nothing kept</source>
+            <translation>Yksityistä selausta, mitään ei säilytetä</translation>
+        </message>
+        <message>
+            <source>InPrivate browsing</source>
+            <translation>InPrivate-selaus</translation>
+        </message>
+        <message>
+            <source>Free, forgets everything when closed</source>
+            <translation>Ilmainen, unohtaa kaiken suljettaessa</translation>
+        </message>
+        <message>
+            <source>Forgets everything</source>
+            <translation>Unohtaa kaiken</translation>
+        </message>
+        <message>
+            <source>A good swap for InPrivate windows</source>
+            <translation>Hyvä vaihtoehto InPrivate-ikkunoille</translation>
+        </message>
+        <message>
+            <source>Every window is private, and sites see the same browser as everyone else's.</source>
+            <translation>Jokainen ikkuna on yksityinen, ja sivustot näkevät saman selaimen kuin kaikilla muillakin.</translation>
+        </message>
+        <message>
+            <source>Mullvad Browser is made with the Tor Project to stop websites telling you apart from other people. It keeps no history, blocks trackers and clears everything when you close it.</source>
+            <translation>Mullvad Browser on tehty yhdessä Tor Projectin kanssa, jotta sivustot eivät voi erottaa sinua muista. Se ei säilytä historiaa, estää seurannan ja tyhjentää kaiken, kun suljet sen.</translation>
+        </message>
+        <message>
+            <source>Mozilla's web browser</source>
+            <translation>Mozillan selain</translation>
+        </message>
+        <message>
+            <source>Firefox is the web browser made by Mozilla, a non-profit. It runs on its own engine rather than Chrome's, and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Firefox on voittoa tavoittelemattoman Mozillan selain. Se käyttää omaa moottoriaan Chromen moottorin sijasta ja voi tuoda kirjanmerkkisi ja salasanasi Edgestä tai Chromesta.</translation>
+        </message>
+        <message>
+            <source>Email, calendar and contacts</source>
+            <translation>Sähköposti, kalenteri ja yhteystiedot</translation>
+        </message>
+        <message>
+            <source>Outlook</source>
+            <translation>Outlook</translation>
+        </message>
+        <message>
+            <source>Free, works with Outlook.com and Gmail</source>
+            <translation>Ilmainen, toimii Outlook.comin ja Gmailin kanssa</translation>
+        </message>
+        <message>
+            <source>Works with Outlook.com</source>
+            <translation>Toimii Outlook.comin kanssa</translation>
+        </message>
+        <message>
+            <source>A good swap for Outlook</source>
+            <translation>Hyvä vaihtoehto Outlookille</translation>
+        </message>
+        <message>
+            <source>Signs in to Outlook.com, Microsoft 365 and Gmail accounts, with your calendar alongside.</source>
+            <translation>Kirjautuu Outlook.com-, Microsoft 365- ja Gmail-tileille, ja kalenterisi on vieressä.</translation>
+        </message>
+        <message>
+            <source>Fortnite and your Epic library</source>
+            <translation>Fortnite ja Epic-kirjastosi</translation>
+        </message>
+        <message>
+            <source>Free, from Epic</source>
+            <translation>Ilmainen, Epiciltä</translation>
+        </message>
+        <message>
+            <source>Wild OS recommends getting the Epic Games Launcher straight from Epic. The Flathub version isn't made by Epic and runs in a sandbox, which can stop games finding their install folder and stops games with anti-cheat, such as Fortnite, from starting. Download it from Epic's site and open it.</source>
+            <translation>Wild OS suosittelee hankkimaan Epic Games Launcherin suoraan Epiciltä. Flathub-versio ei ole Epicin tekemä, ja se toimii eristetyssä ympäristössä. Tämä voi estää pelejä löytämästä asennuskansiotaan ja estää huijauksenestoa käyttäviä pelejä, kuten Fortnitea, käynnistymästä. Lataa se Epicin sivustosta ja avaa se.</translation>
+        </message>
+        <message>
+            <source>Get the Epic Games Launcher from Epic</source>
+            <translation>Hanki Epic Games Launcher Epiciltä</translation>
+        </message>
+        <message>
+            <source>For your Windows games</source>
+            <translation>Windows-peleillesi</translation>
+        </message>
+        <message>
+            <source>Steam for Windows</source>
+            <translation>Steam Windowsille</translation>
+        </message>
+        <message>
+            <source>Free, plays most Windows games</source>
+            <translation>Ilmainen, useimmat Windows-pelit toimivat</translation>
+        </message>
+        <message>
+            <source>Wild OS recommends Valve's own Steam. This Flathub version runs games in a sandbox, which can stop controllers, overlays and games with anti-cheat from working. Uninstall it, and Get installs Valve's.</source>
+            <translation>Wild OS suosittelee Valven omaa Steamia. Tämä Flathub-versio suorittaa pelit eristetyssä ympäristössä, mikä voi estää ohjaimia, peittokuvia ja huijauksenestoa käyttäviä pelejä toimimasta. Poista sen asennus, niin Hanki asentaa Valven version.</translation>
+        </message>
+        <message>
+            <source>Plays Windows games</source>
+            <translation>Pelaa Windows-pelejä</translation>
+        </message>
+        <message>
+            <source>Your Steam library comes with you</source>
+            <translation>Steam-kirjastosi tulee mukanasi</translation>
+        </message>
+        <message>
+            <source>Sign in and most of your Windows games install and play as they did before.</source>
+            <translation>Kirjaudu sisään, niin useimmat Windows-pelisi asentuvat ja toimivat kuten ennenkin.</translation>
+        </message>
+        <message>
+            <source>Steam on Wild OS runs most Windows games through Proton, which is built in. Sign in and your library is there, with saves synced through Steam Cloud.</source>
+            <translation>Wild OS:n Steam suorittaa useimmat Windows-pelit sisäänrakennetun Protonin avulla. Kirjaudu sisään, niin kirjastosi on siellä ja tallennukset synkronoidaan Steam Cloudin kautta.</translation>
+        </message>
+        <message>
+            <source>Photo retouching and editing</source>
+            <translation>Valokuvien retusointi ja muokkaus</translation>
+        </message>
+        <message>
+            <source>Photoshop Elements</source>
+            <translation>Photoshop Elements</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop Elements</source>
+            <translation>Hyvä vaihtoehto Photoshop Elementsille</translation>
+        </message>
+        <message>
+            <source>Retouch, crop and fix photos with layers, masks and filters.</source>
+            <translation>Retusoi, rajaa ja korjaa valokuvia tasoilla, maskeilla ja suodattimilla.</translation>
+        </message>
+        <message>
+            <source>Vector drawing and logos</source>
+            <translation>Vektoripiirrokset ja logot</translation>
+        </message>
+        <message>
+            <source>Illustrator</source>
+            <translation>Illustrator</translation>
+        </message>
+        <message>
+            <source>Free, opens SVG and PDF files</source>
+            <translation>Ilmainen, avaa SVG- ja PDF-tiedostot</translation>
+        </message>
+        <message>
+            <source>Opens SVG and PDF</source>
+            <translation>Avaa SVG:n ja PDF:n</translation>
+        </message>
+        <message>
+            <source>A good swap for Illustrator</source>
+            <translation>Hyvä vaihtoehto Illustratorille</translation>
+        </message>
+        <message>
+            <source>Draws logos, diagrams and print work, and opens SVG, PDF and many AI files.</source>
+            <translation>Piirtää logoja, kaavioita ja painotöitä ja avaa SVG- ja PDF-tiedostot sekä monet AI-tiedostot.</translation>
+        </message>
+        <message>
+            <source>Video editing</source>
+            <translation>Videoiden muokkaus</translation>
+        </message>
+        <message>
+            <source>Clipchamp</source>
+            <translation>Clipchamp</translation>
+        </message>
+        <message>
+            <source>Free, edits in 4K</source>
+            <translation>Ilmainen, 4K-muokkaus</translation>
+        </message>
+        <message>
+            <source>Edits in 4K</source>
+            <translation>4K-muokkaus</translation>
+        </message>
+        <message>
+            <source>A good swap for Clipchamp</source>
+            <translation>Hyvä vaihtoehto Clipchampille</translation>
+        </message>
+        <message>
+            <source>Cut, trim and add titles and music on a proper timeline, then export for YouTube or your phone.</source>
+            <translation>Leikkaa, trimmaa ja lisää otsikoita ja musiikkia kunnon aikajanalla ja vie sitten YouTubeen tai puhelimeesi.</translation>
+        </message>
+        <message>
+            <source>Screen recording and streaming</source>
+            <translation>Näytön tallennus ja suoratoisto</translation>
+        </message>
+        <message>
+            <source>Xbox Game Bar recording</source>
+            <translation>Xbox Game Bar -tallennus</translation>
+        </message>
+        <message>
+            <source>Free, records and streams</source>
+            <translation>Ilmainen, tallentaa ja striimaa</translation>
+        </message>
+        <message>
+            <source>Records and streams</source>
+            <translation>Tallentaa ja striimaa</translation>
+        </message>
+        <message>
+            <source>A good swap for Game Bar recording</source>
+            <translation>Hyvä vaihtoehto Game Bar -tallennukselle</translation>
+        </message>
+        <message>
+            <source>Records your screen or a game, or streams it live to Twitch and YouTube.</source>
+            <translation>Tallentaa näyttösi tai pelin tai lähettää sen suorana Twitchiin ja YouTubeen.</translation>
+        </message>
+        <message>
+            <source>Record and edit audio</source>
+            <translation>Äänitä ja muokkaa ääntä</translation>
+        </message>
+        <message>
+            <source>Sound Recorder</source>
+            <translation>Ääninauhuri</translation>
+        </message>
+        <message>
+            <source>Free, records and edits sound</source>
+            <translation>Ilmainen, äänittää ja muokkaa ääntä</translation>
+        </message>
+        <message>
+            <source>Edits audio</source>
+            <translation>Muokkaa ääntä</translation>
+        </message>
+        <message>
+            <source>A good swap for Sound Recorder</source>
+            <translation>Hyvä vaihtoehto Ääninauhurille</translation>
+        </message>
+        <message>
+            <source>Records from your microphone and lets you cut, clean up and export the result.</source>
+            <translation>Äänittää mikrofonistasi ja antaa sinun leikata, puhdistaa ja viedä tuloksen.</translation>
+        </message>
+        <message>
+            <source>Reads PDFs and fills in forms</source>
+            <translation>Lukee PDF-tiedostoja ja täyttää lomakkeita</translation>
+        </message>
+        <message>
+            <source>Adobe Acrobat Reader</source>
+            <translation>Adobe Acrobat Reader</translation>
+        </message>
+        <message>
+            <source>Free, signs and fills in PDFs</source>
+            <translation>Ilmainen, allekirjoittaa ja täyttää PDF:t</translation>
+        </message>
+        <message>
+            <source>Fills in PDF forms</source>
+            <translation>Täyttää PDF-lomakkeet</translation>
+        </message>
+        <message>
+            <source>A good swap for Acrobat Reader</source>
+            <translation>Hyvä vaihtoehto Acrobat Readerille</translation>
+        </message>
+        <message>
+            <source>Reads, annotates and fills in PDF forms, and can add your signature.</source>
+            <translation>Lukee, kommentoi ja täyttää PDF-lomakkeita ja voi lisätä allekirjoituksesi.</translation>
+        </message>
+        <message>
+            <source>Plain text notes and files</source>
+            <translation>Muistiinpanot ja tekstitiedostot</translation>
+        </message>
+        <message>
+            <source>Notepad</source>
+            <translation>Muistio</translation>
+        </message>
+        <message>
+            <source>Free, opens any text file</source>
+            <translation>Ilmainen, avaa kaikki tekstitiedostot</translation>
+        </message>
+        <message>
+            <source>Plain text</source>
+            <translation>Pelkkä teksti</translation>
+        </message>
+        <message>
+            <source>A good swap for Notepad</source>
+            <translation>Hyvä vaihtoehto Muistiolle</translation>
+        </message>
+        <message>
+            <source>Opens any text file instantly, with tabs and colour for code.</source>
+            <translation>Avaa minkä tahansa tekstitiedoston heti. Mukana välilehdet ja koodin väritys.</translation>
+        </message>
+        <message>
+            <source>Simple drawing</source>
+            <translation>Yksinkertainen piirtäminen</translation>
+        </message>
+        <message>
+            <source>Paint</source>
+            <translation>Paint</translation>
+        </message>
+        <message>
+            <source>Free, quick and simple</source>
+            <translation>Ilmainen, nopea ja helppo</translation>
+        </message>
+        <message>
+            <source>Quick sketches</source>
+            <translation>Nopeat luonnokset</translation>
+        </message>
+        <message>
+            <source>A good swap for Paint</source>
+            <translation>Hyvä vaihtoehto Paintille</translation>
+        </message>
+        <message>
+            <source>Quick drawings, crops and annotations without learning anything new.</source>
+            <translation>Nopeat piirrokset, rajaukset ja merkinnät ilman uuden opettelua.</translation>
+        </message>
+        <message>
+            <source>Zip, 7z and RAR files</source>
+            <translation>Zip-, 7z- ja RAR-tiedostot</translation>
+        </message>
+        <message>
+            <source>WinRAR and 7-Zip</source>
+            <translation>WinRAR ja 7-Zip</translation>
+        </message>
+        <message>
+            <source>Free, opens RAR and 7z</source>
+            <translation>Ilmainen, avaa RAR:n ja 7z:n</translation>
+        </message>
+        <message>
+            <source>Opens RAR and 7z</source>
+            <translation>Avaa RAR:n ja 7z:n</translation>
+        </message>
+        <message>
+            <source>A good swap for WinRAR and 7-Zip</source>
+            <translation>Hyvä vaihtoehto WinRARille ja 7-Zipille</translation>
+        </message>
+        <message>
+            <source>Opens and makes zip, 7z and RAR archives straight from Files.</source>
+            <translation>Avaa ja luo zip-, 7z- ja RAR-arkistoja suoraan Tiedostot-sovelluksessa.</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen clips</source>
+            <translation>Näyttökuvat ja näyttöleikkeet</translation>
+        </message>
+        <message>
+            <source>Snipping Tool</source>
+            <translation>Kuvakaappaustyökalu</translation>
+        </message>
+        <message>
+            <source>Free, grabs any part of the screen</source>
+            <translation>Ilmainen, kaappaa minkä tahansa näytön osan</translation>
+        </message>
+        <message>
+            <source>Press Print Screen</source>
+            <translation>Paina Print Screen</translation>
+        </message>
+        <message>
+            <source>A good swap for Snipping Tool</source>
+            <translation>Hyvä vaihtoehto Kuvakaappaustyökalulle</translation>
+        </message>
+        <message>
+            <source>Press Print Screen to grab the screen, a window or an area, then mark it up.</source>
+            <translation>Kaappaa näyttö, ikkuna tai alue painamalla Print Screen ja lisää sitten merkintöjä.</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>Kirjoitus</translation>
+        </message>
+        <message>
+            <source>Opens your Word files.</source>
+            <translation>Avaa Word-tiedostosi.</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Tables</translation>
+        </message>
+        <message>
+            <source>Opens your Excel files.</source>
+            <translation>Avaa Excel-tiedostosi.</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Slides</translation>
+        </message>
+        <message>
+            <source>Opens your PowerPoint files.</source>
+            <translation>Avaa PowerPoint-tiedostosi.</translation>
+        </message>
+        <message>
+            <source>Mail</source>
+            <translation>Sähköposti</translation>
+        </message>
+        <message>
+            <source>Mail, calendar and people.</source>
+            <translation>Sähköposti, kalenteri ja yhteystiedot.</translation>
+        </message>
+        <message>
+            <source>PDF</source>
+            <translation>PDF</translation>
+        </message>
+        <message>
+            <source>Read, fill in and sign.</source>
+            <translation>Lue, täytä ja allekirjoita.</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>Kaappaus</translation>
+        </message>
+        <message>
+            <source>Screenshots and recording.</source>
+            <translation>Näyttökuvat ja tallennus.</translation>
+        </message>
+        <message>
+            <source>Notes</source>
+            <translation>Muistiinpanot</translation>
+        </message>
+        <message>
+            <source>Notes that stay on this PC.</source>
+            <translation>Muistiinpanot, jotka pysyvät tässä tietokoneessa.</translation>
+        </message>
+        <message>
+            <source>Remote</source>
+            <translation>Etäyhteys</translation>
+        </message>
+        <message>
+            <source>Remote Desktop and SSH.</source>
+            <translation>Etätyöpöytä ja SSH.</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>Musiikki</translation>
+        </message>
+        <message>
+            <source>Plays your own music files.</source>
+            <translation>Toistaa omat musiikkitiedostosi.</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>Videot</translation>
+        </message>
+        <message>
+            <source>Plays your own videos.</source>
+            <translation>Toistaa omat videosi.</translation>
+        </message>
+        <message>
+            <source>Voice</source>
+            <translation>Ääni</translation>
+        </message>
+        <message>
+            <source>Record, with a transcript.</source>
+            <translation>Äänitä ja saat myös tekstin.</translation>
+        </message>
+        <message>
+            <source>Backup</source>
+            <translation>Varmuuskopiointi</translation>
+        </message>
+        <message>
+            <source>Encrypted backups to a drive.</source>
+            <translation>Salatut varmuuskopiot asemaan.</translation>
+        </message>
+        <message>
+            <source>Archive</source>
+            <translation>Archive</translation>
+        </message>
+        <message>
+            <source>Open and make zip files.</source>
+            <translation>Avaa ja luo zip-tiedostoja.</translation>
+        </message>
+        <message>
+            <source>Calculator</source>
+            <translation>Laskin</translation>
+        </message>
+        <message>
+            <source>Standard and scientific.</source>
+            <translation>Perus- ja funktiolaskin.</translation>
+        </message>
+        <message>
+            <source>Terminal</source>
+            <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>The command line.</source>
+            <translation>Komentorivi.</translation>
+        </message>
+        <message>
+            <source>Ganger</source>
+            <translation>Ganger</translation>
+        </message>
+        <message>
+            <source>AI coding agents on this PC. Beta.</source>
+            <translation>Tekoälyagentit koodaukseen tässä tietokoneessa. Beeta.</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Jäähdytin</translation>
+        </message>
+        <message>
+            <source>The screen, pump and fans of an NZXT Kraken.</source>
+            <translation>NZXT Krakenin näyttö, pumppu ja tuulettimet.</translation>
+        </message>
+    </context>
+    <context>
         <name>DiscoverPage</name>
         <message>
             <source>Discover</source>

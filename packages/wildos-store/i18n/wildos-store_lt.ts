@@ -678,6 +678,569 @@
         </message>
     </context>
     <context>
+        <name>Curated</name>
+        <message>
+            <source>Painting and photo editing</source>
+            <translation>Piešimas ir nuotraukų redagavimas</translation>
+        </message>
+        <message>
+            <source>Photoshop</source>
+            <translation>Photoshop</translation>
+        </message>
+        <message>
+            <source>Free, opens PSD files</source>
+            <translation>Nemokama, atidaro PSD failus</translation>
+        </message>
+        <message>
+            <source>Opens PSD files</source>
+            <translation>Atidaro PSD failus</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop</source>
+            <translation>Puikus Photoshop pakaitalas</translation>
+        </message>
+        <message>
+            <source>Opens your PSD files and keeps their layers.</source>
+            <translation>Atidaro jūsų PSD failus ir išsaugo jų sluoksnius.</translation>
+        </message>
+        <message>
+            <source>Plays almost any video or audio</source>
+            <translation>Leidžia beveik bet kokį vaizdo ar garso įrašą</translation>
+        </message>
+        <message>
+            <source>Windows Media Player</source>
+            <translation>Windows Media Player</translation>
+        </message>
+        <message>
+            <source>Free, no codecs to hunt for</source>
+            <translation>Nemokama, nereikia ieškoti kodekų</translation>
+        </message>
+        <message>
+            <source>Plays almost anything</source>
+            <translation>Leidžia beveik viską</translation>
+        </message>
+        <message>
+            <source>A good swap for Windows Media Player</source>
+            <translation>Puikus Windows Media Player pakaitalas</translation>
+        </message>
+        <message>
+            <source>Plays the files Media Player could, and plenty it couldn't, with nothing extra to install.</source>
+            <translation>Leidžia failus, kuriuos leido Media Player, ir daugybę tų, kurių neleido, nieko papildomai neįdiegus.</translation>
+        </message>
+        <message>
+            <source>A fast web browser that blocks ads and trackers</source>
+            <translation>Sparti žiniatinklio naršyklė, blokuojanti reklamas ir sekimo priemones</translation>
+        </message>
+        <message>
+            <source>A private web browser</source>
+            <translation>Privati žiniatinklio naršyklė</translation>
+        </message>
+        <message>
+            <source>Microsoft Edge</source>
+            <translation>Microsoft Edge</translation>
+        </message>
+        <message>
+            <source>Free, blocks ads and trackers</source>
+            <translation>Nemokama, blokuoja reklamas ir sekimą</translation>
+        </message>
+        <message>
+            <source>Blocks ads</source>
+            <translation>Blokuoja reklamas</translation>
+        </message>
+        <message>
+            <source>A good swap for Edge and Chrome</source>
+            <translation>Puikus Edge ir Chrome pakaitalas</translation>
+        </message>
+        <message>
+            <source>Built on the same engine as Chrome, so your sites and extensions work, without the tracking.</source>
+            <translation>Sukurta naudojant tą patį variklį kaip Chrome, todėl jūsų svetainės ir plėtiniai veikia, tik be sekimo.</translation>
+        </message>
+        <message>
+            <source>Brave is a fast web browser built on the same engine as Chrome, so websites and Chrome extensions work as you expect. It blocks ads and trackers out of the box and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Brave yra sparti žiniatinklio naršyklė, sukurta naudojant tą patį variklį kaip Chrome, todėl svetainės ir Chrome plėtiniai veikia taip, kaip tikitės. Ji iš karto blokuoja reklamas ir sekimo priemones ir gali importuoti jūsų adresyną bei slaptažodžius iš Edge arba Chrome.</translation>
+        </message>
+        <message>
+            <source>A private browser that makes you look like every other user</source>
+            <translation>Privati naršyklė, su kuria atrodote kaip visi kiti naudotojai</translation>
+        </message>
+        <message>
+            <source>Private browsing, nothing kept</source>
+            <translation>Privatus naršymas, nieko nesaugoma</translation>
+        </message>
+        <message>
+            <source>InPrivate browsing</source>
+            <translation>„InPrivate“ naršymas</translation>
+        </message>
+        <message>
+            <source>Free, forgets everything when closed</source>
+            <translation>Nemokama, uždarius viską pamiršta</translation>
+        </message>
+        <message>
+            <source>Forgets everything</source>
+            <translation>Viską pamiršta</translation>
+        </message>
+        <message>
+            <source>A good swap for InPrivate windows</source>
+            <translation>Puikus „InPrivate“ langų pakaitalas</translation>
+        </message>
+        <message>
+            <source>Every window is private, and sites see the same browser as everyone else's.</source>
+            <translation>Kiekvienas langas privatus, o svetainės mato tokią pačią naršyklę kaip ir visų kitų.</translation>
+        </message>
+        <message>
+            <source>Mullvad Browser is made with the Tor Project to stop websites telling you apart from other people. It keeps no history, blocks trackers and clears everything when you close it.</source>
+            <translation>Mullvad Browser sukurta kartu su Tor Project, kad svetainės negalėtų jūsų atskirti nuo kitų žmonių. Ji nesaugo istorijos, blokuoja sekimo priemones ir uždarius viską išvalo.</translation>
+        </message>
+        <message>
+            <source>Mozilla's web browser</source>
+            <translation>Mozilla žiniatinklio naršyklė</translation>
+        </message>
+        <message>
+            <source>Firefox is the web browser made by Mozilla, a non-profit. It runs on its own engine rather than Chrome's, and can import your bookmarks and passwords from Edge or Chrome.</source>
+            <translation>Firefox yra ne pelno organizacijos Mozilla sukurta žiniatinklio naršyklė. Ji veikia su savo, o ne Chrome varikliu ir gali importuoti jūsų adresyną bei slaptažodžius iš Edge arba Chrome.</translation>
+        </message>
+        <message>
+            <source>Email, calendar and contacts</source>
+            <translation>El. paštas, kalendorius ir kontaktai</translation>
+        </message>
+        <message>
+            <source>Outlook</source>
+            <translation>Outlook</translation>
+        </message>
+        <message>
+            <source>Free, works with Outlook.com and Gmail</source>
+            <translation>Nemokama, veikia su Outlook.com ir Gmail</translation>
+        </message>
+        <message>
+            <source>Works with Outlook.com</source>
+            <translation>Veikia su Outlook.com</translation>
+        </message>
+        <message>
+            <source>A good swap for Outlook</source>
+            <translation>Puikus Outlook pakaitalas</translation>
+        </message>
+        <message>
+            <source>Signs in to Outlook.com, Microsoft 365 and Gmail accounts, with your calendar alongside.</source>
+            <translation>Prisijungia prie Outlook.com, Microsoft 365 ir Gmail paskyrų, o kalendorius visada šalia.</translation>
+        </message>
+        <message>
+            <source>Fortnite and your Epic library</source>
+            <translation>Fortnite ir jūsų Epic biblioteka</translation>
+        </message>
+        <message>
+            <source>Free, from Epic</source>
+            <translation>Nemokama, iš Epic</translation>
+        </message>
+        <message>
+            <source>Wild OS recommends getting the Epic Games Launcher straight from Epic. The Flathub version isn't made by Epic and runs in a sandbox, which can stop games finding their install folder and stops games with anti-cheat, such as Fortnite, from starting. Download it from Epic's site and open it.</source>
+            <translation>Wild OS rekomenduoja Epic Games Launcher atsisiųsti tiesiai iš Epic. Flathub versiją kuria ne Epic ir ji veikia izoliuotoje aplinkoje, todėl žaidimai gali nerasti savo diegimo aplanko, o žaidimai su anti-cheat, pvz., Fortnite, nepasileidžia. Atsisiųskite ją iš Epic svetainės ir atidarykite.</translation>
+        </message>
+        <message>
+            <source>Get the Epic Games Launcher from Epic</source>
+            <translation>Gaukite Epic Games Launcher iš Epic</translation>
+        </message>
+        <message>
+            <source>For your Windows games</source>
+            <translation>Jūsų „Windows“ žaidimams</translation>
+        </message>
+        <message>
+            <source>Steam for Windows</source>
+            <translation>Steam, skirta „Windows“</translation>
+        </message>
+        <message>
+            <source>Free, plays most Windows games</source>
+            <translation>Nemokama, veikia dauguma „Windows“ žaidimų</translation>
+        </message>
+        <message>
+            <source>Wild OS recommends Valve's own Steam. This Flathub version runs games in a sandbox, which can stop controllers, overlays and games with anti-cheat from working. Uninstall it, and Get installs Valve's.</source>
+            <translation>Wild OS rekomenduoja pačios Valve Steam versiją. Ši Flathub versija žaidimus vykdo izoliuotoje aplinkoje, todėl gali neveikti valdikliai, perdangos ir žaidimai su anti-cheat. Pašalinkite ją, o mygtukas „Gauti“ įdiegs Valve versiją.</translation>
+        </message>
+        <message>
+            <source>Plays Windows games</source>
+            <translation>Paleidžia „Windows“ žaidimus</translation>
+        </message>
+        <message>
+            <source>Your Steam library comes with you</source>
+            <translation>Jūsų Steam biblioteka lieka su jumis</translation>
+        </message>
+        <message>
+            <source>Sign in and most of your Windows games install and play as they did before.</source>
+            <translation>Prisijunkite ir dauguma jūsų „Windows“ žaidimų bus įdiegiami ir veiks kaip anksčiau.</translation>
+        </message>
+        <message>
+            <source>Steam on Wild OS runs most Windows games through Proton, which is built in. Sign in and your library is there, with saves synced through Steam Cloud.</source>
+            <translation>Steam sistemoje Wild OS daugumą „Windows“ žaidimų paleidžia per integruotą Proton. Prisijunkite ir rasite savo biblioteką, o įrašyti žaidimai sinchronizuojami per Steam Cloud.</translation>
+        </message>
+        <message>
+            <source>Photo retouching and editing</source>
+            <translation>Nuotraukų retušavimas ir redagavimas</translation>
+        </message>
+        <message>
+            <source>Photoshop Elements</source>
+            <translation>Photoshop Elements</translation>
+        </message>
+        <message>
+            <source>A good swap for Photoshop Elements</source>
+            <translation>Puikus Photoshop Elements pakaitalas</translation>
+        </message>
+        <message>
+            <source>Retouch, crop and fix photos with layers, masks and filters.</source>
+            <translation>Retušuokite, apkarpykite ir taisykite nuotraukas naudodami sluoksnius, kaukes ir filtrus.</translation>
+        </message>
+        <message>
+            <source>Vector drawing and logos</source>
+            <translation>Vektorinis piešimas ir logotipai</translation>
+        </message>
+        <message>
+            <source>Illustrator</source>
+            <translation>Illustrator</translation>
+        </message>
+        <message>
+            <source>Free, opens SVG and PDF files</source>
+            <translation>Nemokama, atidaro SVG ir PDF failus</translation>
+        </message>
+        <message>
+            <source>Opens SVG and PDF</source>
+            <translation>Atidaro SVG ir PDF</translation>
+        </message>
+        <message>
+            <source>A good swap for Illustrator</source>
+            <translation>Puikus Illustrator pakaitalas</translation>
+        </message>
+        <message>
+            <source>Draws logos, diagrams and print work, and opens SVG, PDF and many AI files.</source>
+            <translation>Piešia logotipus, diagramas ir spaudos darbus, atidaro SVG, PDF ir daugelį AI failų.</translation>
+        </message>
+        <message>
+            <source>Video editing</source>
+            <translation>Vaizdo įrašų redagavimas</translation>
+        </message>
+        <message>
+            <source>Clipchamp</source>
+            <translation>Clipchamp</translation>
+        </message>
+        <message>
+            <source>Free, edits in 4K</source>
+            <translation>Nemokama, redaguoja 4K</translation>
+        </message>
+        <message>
+            <source>Edits in 4K</source>
+            <translation>Redaguoja 4K</translation>
+        </message>
+        <message>
+            <source>A good swap for Clipchamp</source>
+            <translation>Puikus Clipchamp pakaitalas</translation>
+        </message>
+        <message>
+            <source>Cut, trim and add titles and music on a proper timeline, then export for YouTube or your phone.</source>
+            <translation>Karpykite, trumpinkite, pridėkite pavadinimų ir muzikos tikroje laiko juostoje, tada eksportuokite į YouTube arba telefoną.</translation>
+        </message>
+        <message>
+            <source>Screen recording and streaming</source>
+            <translation>Ekrano įrašymas ir transliavimas</translation>
+        </message>
+        <message>
+            <source>Xbox Game Bar recording</source>
+            <translation>Xbox Game Bar įrašymas</translation>
+        </message>
+        <message>
+            <source>Free, records and streams</source>
+            <translation>Nemokama, įrašo ir transliuoja</translation>
+        </message>
+        <message>
+            <source>Records and streams</source>
+            <translation>Įrašo ir transliuoja</translation>
+        </message>
+        <message>
+            <source>A good swap for Game Bar recording</source>
+            <translation>Puikus Game Bar įrašymo pakaitalas</translation>
+        </message>
+        <message>
+            <source>Records your screen or a game, or streams it live to Twitch and YouTube.</source>
+            <translation>Įrašo ekraną ar žaidimą arba tiesiogiai transliuoja į Twitch ir YouTube.</translation>
+        </message>
+        <message>
+            <source>Record and edit audio</source>
+            <translation>Garso įrašymas ir redagavimas</translation>
+        </message>
+        <message>
+            <source>Sound Recorder</source>
+            <translation>Garso įrašytuvas</translation>
+        </message>
+        <message>
+            <source>Free, records and edits sound</source>
+            <translation>Nemokama, įrašo ir redaguoja garsą</translation>
+        </message>
+        <message>
+            <source>Edits audio</source>
+            <translation>Redaguoja garsą</translation>
+        </message>
+        <message>
+            <source>A good swap for Sound Recorder</source>
+            <translation>Puikus programos Garso įrašytuvas pakaitalas</translation>
+        </message>
+        <message>
+            <source>Records from your microphone and lets you cut, clean up and export the result.</source>
+            <translation>Įrašo iš mikrofono ir leidžia rezultatą iškarpyti, išvalyti ir eksportuoti.</translation>
+        </message>
+        <message>
+            <source>Reads PDFs and fills in forms</source>
+            <translation>Skaito PDF ir pildo formas</translation>
+        </message>
+        <message>
+            <source>Adobe Acrobat Reader</source>
+            <translation>Adobe Acrobat Reader</translation>
+        </message>
+        <message>
+            <source>Free, signs and fills in PDFs</source>
+            <translation>Nemokama, pasirašo ir pildo PDF</translation>
+        </message>
+        <message>
+            <source>Fills in PDF forms</source>
+            <translation>Pildo PDF formas</translation>
+        </message>
+        <message>
+            <source>A good swap for Acrobat Reader</source>
+            <translation>Puikus Acrobat Reader pakaitalas</translation>
+        </message>
+        <message>
+            <source>Reads, annotates and fills in PDF forms, and can add your signature.</source>
+            <translation>Skaito, komentuoja ir pildo PDF formas, gali pridėti jūsų parašą.</translation>
+        </message>
+        <message>
+            <source>Plain text notes and files</source>
+            <translation>Paprasto teksto pastabos ir failai</translation>
+        </message>
+        <message>
+            <source>Notepad</source>
+            <translation>Užrašinė</translation>
+        </message>
+        <message>
+            <source>Free, opens any text file</source>
+            <translation>Nemokama, atidaro bet kokį tekstinį failą</translation>
+        </message>
+        <message>
+            <source>Plain text</source>
+            <translation>Paprastas tekstas</translation>
+        </message>
+        <message>
+            <source>A good swap for Notepad</source>
+            <translation>Puikus programos Užrašinė pakaitalas</translation>
+        </message>
+        <message>
+            <source>Opens any text file instantly, with tabs and colour for code.</source>
+            <translation>Akimirksniu atidaro bet kokį tekstinį failą, su skirtukais ir spalvotu kodu.</translation>
+        </message>
+        <message>
+            <source>Simple drawing</source>
+            <translation>Paprastas piešimas</translation>
+        </message>
+        <message>
+            <source>Paint</source>
+            <translation>Paint</translation>
+        </message>
+        <message>
+            <source>Free, quick and simple</source>
+            <translation>Nemokama, greita ir paprasta</translation>
+        </message>
+        <message>
+            <source>Quick sketches</source>
+            <translation>Greiti eskizai</translation>
+        </message>
+        <message>
+            <source>A good swap for Paint</source>
+            <translation>Puikus Paint pakaitalas</translation>
+        </message>
+        <message>
+            <source>Quick drawings, crops and annotations without learning anything new.</source>
+            <translation>Greiti piešiniai, apkarpymas ir pastabos nesimokant nieko naujo.</translation>
+        </message>
+        <message>
+            <source>Zip, 7z and RAR files</source>
+            <translation>Zip, 7z ir RAR failai</translation>
+        </message>
+        <message>
+            <source>WinRAR and 7-Zip</source>
+            <translation>WinRAR ir 7-Zip</translation>
+        </message>
+        <message>
+            <source>Free, opens RAR and 7z</source>
+            <translation>Nemokama, atidaro RAR ir 7z</translation>
+        </message>
+        <message>
+            <source>Opens RAR and 7z</source>
+            <translation>Atidaro RAR ir 7z</translation>
+        </message>
+        <message>
+            <source>A good swap for WinRAR and 7-Zip</source>
+            <translation>Puikus WinRAR ir 7-Zip pakaitalas</translation>
+        </message>
+        <message>
+            <source>Opens and makes zip, 7z and RAR archives straight from Files.</source>
+            <translation>Atidaro ir kuria zip, 7z ir RAR archyvus tiesiai iš programos Failai.</translation>
+        </message>
+        <message>
+            <source>Screenshots and screen clips</source>
+            <translation>Ekrano kopijos ir iškarpos</translation>
+        </message>
+        <message>
+            <source>Snipping Tool</source>
+            <translation>Iškarpymo įrankis</translation>
+        </message>
+        <message>
+            <source>Free, grabs any part of the screen</source>
+            <translation>Nemokama, užfiksuoja bet kurią ekrano dalį</translation>
+        </message>
+        <message>
+            <source>Press Print Screen</source>
+            <translation>Paspauskite Print Screen</translation>
+        </message>
+        <message>
+            <source>A good swap for Snipping Tool</source>
+            <translation>Puikus programos Iškarpymo įrankis pakaitalas</translation>
+        </message>
+        <message>
+            <source>Press Print Screen to grab the screen, a window or an area, then mark it up.</source>
+            <translation>Paspauskite Print Screen, kad užfiksuotumėte ekraną, langą ar sritį, tada pridėkite žymų.</translation>
+        </message>
+        <message>
+            <source>Write</source>
+            <translation>Rašymas</translation>
+        </message>
+        <message>
+            <source>Opens your Word files.</source>
+            <translation>Atidaro jūsų Word failus.</translation>
+        </message>
+        <message>
+            <source>Tables</source>
+            <translation>Tables</translation>
+        </message>
+        <message>
+            <source>Opens your Excel files.</source>
+            <translation>Atidaro jūsų Excel failus.</translation>
+        </message>
+        <message>
+            <source>Slides</source>
+            <translation>Slides</translation>
+        </message>
+        <message>
+            <source>Opens your PowerPoint files.</source>
+            <translation>Atidaro jūsų PowerPoint failus.</translation>
+        </message>
+        <message>
+            <source>Mail</source>
+            <translation>Paštas</translation>
+        </message>
+        <message>
+            <source>Mail, calendar and people.</source>
+            <translation>Paštas, kalendorius ir žmonės.</translation>
+        </message>
+        <message>
+            <source>PDF</source>
+            <translation>PDF</translation>
+        </message>
+        <message>
+            <source>Read, fill in and sign.</source>
+            <translation>Skaitykite, pildykite ir pasirašykite.</translation>
+        </message>
+        <message>
+            <source>Capture</source>
+            <translation>Užfiksuoti</translation>
+        </message>
+        <message>
+            <source>Screenshots and recording.</source>
+            <translation>Ekrano kopijos ir įrašymas.</translation>
+        </message>
+        <message>
+            <source>Notes</source>
+            <translation>Pastabos</translation>
+        </message>
+        <message>
+            <source>Notes that stay on this PC.</source>
+            <translation>Pastabos, kurios lieka šiame kompiuteryje.</translation>
+        </message>
+        <message>
+            <source>Remote</source>
+            <translation>Nuotolinė prieiga</translation>
+        </message>
+        <message>
+            <source>Remote Desktop and SSH.</source>
+            <translation>Nuotolinis darbalaukis ir SSH.</translation>
+        </message>
+        <message>
+            <source>Music</source>
+            <translation>Muzika</translation>
+        </message>
+        <message>
+            <source>Plays your own music files.</source>
+            <translation>Leidžia jūsų muzikos failus.</translation>
+        </message>
+        <message>
+            <source>Videos</source>
+            <translation>Vaizdo įrašai</translation>
+        </message>
+        <message>
+            <source>Plays your own videos.</source>
+            <translation>Leidžia jūsų vaizdo įrašus.</translation>
+        </message>
+        <message>
+            <source>Voice</source>
+            <translation>Balsas</translation>
+        </message>
+        <message>
+            <source>Record, with a transcript.</source>
+            <translation>Įrašykite, su nuorašu.</translation>
+        </message>
+        <message>
+            <source>Backup</source>
+            <translation>Atsarginė kopija</translation>
+        </message>
+        <message>
+            <source>Encrypted backups to a drive.</source>
+            <translation>Šifruotos atsarginės kopijos diske.</translation>
+        </message>
+        <message>
+            <source>Archive</source>
+            <translation>Archive</translation>
+        </message>
+        <message>
+            <source>Open and make zip files.</source>
+            <translation>Atidarykite ir kurkite zip failus.</translation>
+        </message>
+        <message>
+            <source>Calculator</source>
+            <translation>Skaičiuotuvas</translation>
+        </message>
+        <message>
+            <source>Standard and scientific.</source>
+            <translation>Standartinis ir mokslinis.</translation>
+        </message>
+        <message>
+            <source>Terminal</source>
+            <translation>Terminal</translation>
+        </message>
+        <message>
+            <source>The command line.</source>
+            <translation>Komandų eilutė.</translation>
+        </message>
+        <message>
+            <source>Ganger</source>
+            <translation>Ganger</translation>
+        </message>
+        <message>
+            <source>AI coding agents on this PC. Beta.</source>
+            <translation>DI programavimo agentai šiame kompiuteryje. Beta versija.</translation>
+        </message>
+        <message>
+            <source>Cooler</source>
+            <translation>Aušintuvas</translation>
+        </message>
+        <message>
+            <source>The screen, pump and fans of an NZXT Kraken.</source>
+            <translation>NZXT Kraken ekranas, siurblys ir ventiliatoriai.</translation>
+        </message>
+    </context>
+    <context>
         <name>DiscoverPage</name>
         <message>
             <source>Discover</source>

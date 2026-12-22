@@ -759,6 +759,153 @@
         </message>
     </context>
     <context>
+        <name>Scripts</name>
+        <message>
+            <source>The Windows app</source>
+            <translation>Ang Windows app</translation>
+        </message>
+        <message>
+            <source>Windows mode is still being set up. Windows apps open once it's finished.</source>
+            <translation>Sine-set up pa ang Windows mode. Magbubukas ang mga Windows app kapag tapos na ito.</translation>
+        </message>
+        <message>
+            <source>Windows mode is busy. Try again in a moment.</source>
+            <translation>Abala ang Windows mode. Subukan ulit maya-maya.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't set up on this PC. Set it up again from Settings.</source>
+            <translation>Hindi naka-set up ang Windows mode sa PC na ito. I-set up ito ulit mula sa Mga Setting.</translation>
+        </message>
+        <message>
+            <source>Windows mode on this PC is set up for another account.</source>
+            <translation>Naka-set up para sa ibang account ang Windows mode sa PC na ito.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC is short of free memory. Close some apps, then try again.</source>
+            <translation>Hindi makapagsimula ang Windows dahil kulang ang bakanteng memory ng PC na ito. Magsara ng ilang app, pagkatapos ay subukan ulit.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because this PC's disk is full. Free up some space, then try again.</source>
+            <translation>Hindi makapagsimula ang Windows dahil puno na ang disk ng PC na ito. Magbakante ng espasyo, pagkatapos ay subukan ulit.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because virtualisation isn't available. Check it's switched on in the PC's firmware settings.</source>
+            <translation>Hindi makapagsimula ang Windows dahil hindi available ang virtualization. Tiyaking naka-on ito sa mga firmware setting ng PC.</translation>
+        </message>
+        <message>
+            <source>The part of Wild OS that runs Windows isn't answering. Restart the PC, then try again.</source>
+            <translation>Hindi sumasagot ang bahagi ng Wild OS na nagpapatakbo ng Windows. I-restart ang PC, pagkatapos ay subukan ulit.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start because Wild OS is using its drive. Close anything open from it, then try again.</source>
+            <translation>Hindi makapagsimula ang Windows dahil ginagamit ng Wild OS ang drive nito. Isara ang anumang nakabukas mula rito, pagkatapos ay subukan ulit.</translation>
+        </message>
+        <message>
+            <source>Windows started but stopped responding. Try again, or restart the PC.</source>
+            <translation>Nagsimula ang Windows pero huminto ito sa pagtugon. Subukan ulit, o i-restart ang PC.</translation>
+        </message>
+        <message>
+            <source>Windows started but isn't letting Wild OS connect yet. Try again in a minute.</source>
+            <translation>Nagsimula ang Windows pero hindi pa nito pinapayagang kumonekta ang Wild OS. Subukan ulit pagkalipas ng isang minuto.</translation>
+        </message>
+        <message>
+            <source>Windows took too long to start. Try again, or restart the PC.</source>
+            <translation>Masyadong natagalan ang pagsisimula ng Windows. Subukan ulit, o i-restart ang PC.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start. Try again, or restart the PC.</source>
+            <translation>Hindi makapagsimula ang Windows. Subukan ulit, o i-restart ang PC.</translation>
+        </message>
+        <message>
+            <source>Windows mode isn't answering. Restart the PC, then try again.</source>
+            <translation>Hindi sumasagot ang Windows mode. I-restart ang PC, pagkatapos ay subukan ulit.</translation>
+        </message>
+        <message>
+            <source>Windows mode couldn't sign in to Windows. Restart the PC, then try again.</source>
+            <translation>Hindi makapag-sign in ang Windows mode sa Windows. I-restart ang PC, pagkatapos ay subukan ulit.</translation>
+        </message>
+        <message>
+            <source>Windows didn't accept Windows mode's sign-in. Try again, and Windows mode signs in afresh.</source>
+            <translation>Hindi tinanggap ng Windows ang pag-sign in ng Windows mode. Subukan ulit, at magsa-sign in ang Windows mode mula sa simula.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't connect to Windows. Try again, or restart the PC.</source>
+            <translation>Hindi makakonekta ang Wild OS sa Windows. Subukan ulit, o i-restart ang PC.</translation>
+        </message>
+        <message>
+            <source>Wild OS couldn't open the window for %1. Try again, or restart the PC.</source>
+            <translation>Hindi mabuksan ng Wild OS ang window para sa %1. Subukan ulit, o i-restart ang PC.</translation>
+        </message>
+        <message>
+            <source>Windows couldn't start %1. Try again.</source>
+            <translation>Hindi masimulan ng Windows ang %1. Subukan ulit.</translation>
+        </message>
+        <message>
+            <source>Windows signed in but wasn't ready to open %1 in time. Try again.</source>
+            <translation>Nakapag-sign in ang Windows pero hindi ito agad naging handa para buksan ang %1. Subukan ulit.</translation>
+        </message>
+        <message>
+            <source>The connection to Windows ended while %1 was opening. Try again.</source>
+            <translation>Naputol ang koneksyon sa Windows habang binubuksan ang %1. Subukan ulit.</translation>
+        </message>
+        <message>
+            <source>%1 started, but Windows kept its window hidden.</source>
+            <translation>Nagsimula ang %1, pero pinanatiling nakatago ng Windows ang window nito.</translation>
+        </message>
+        <message>
+            <source>%1 didn't show a window.</source>
+            <translation>Hindi nagpakita ng window ang %1.</translation>
+        </message>
+        <message>
+            <source>%1 closed before it opened. It may have run into a problem.</source>
+            <translation>Nagsara ang %1 bago ito nagbukas. Baka nagkaproblema ito.</translation>
+        </message>
+        <message>
+            <source>Opening %1 was cancelled.</source>
+            <translation>Kinansela ang pagbukas ng %1.</translation>
+        </message>
+        <message>
+            <source>%1 is already running in Windows, in the background, and didn't open a window this time.</source>
+            <translation>Tumatakbo na ang %1 sa Windows, sa background, at hindi ito nagbukas ng window ngayon.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open, and Windows mode never heard why.</source>
+            <translation>Hindi nagbukas ang %1, at walang natanggap na dahilan ang Windows mode.</translation>
+        </message>
+        <message>
+            <source>%1 didn't open. Try again, or restart the PC.</source>
+            <translation>Hindi nagbukas ang %1. Subukan ulit, o i-restart ang PC.</translation>
+        </message>
+        <message>
+            <source>Windows mode</source>
+            <translation>Windows mode</translation>
+        </message>
+        <message>
+            <source>%1 didn't open</source>
+            <translation>Hindi bumukas ang %1</translation>
+        </message>
+        <message>
+            <source>Details</source>
+            <translation>Mga detalye</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Copy %1 into Documents and open the copy?</source>
+            <translation>Mga file lang sa mga nakabahaging folder mo ang mabubuksan ng mga Windows app. Kopyahin ang %1 sa Mga Dokumento at buksan ang kopya?</translation>
+        </message>
+        <message>
+            <source>Windows apps can only open files in your shared folders. Move it to Documents, then try again.</source>
+            <translation>Mga file lang sa mga nakabahaging folder mo ang mabubuksan ng mga Windows app. Ilipat ito sa Mga Dokumento, pagkatapos ay subukan ulit.</translation>
+        </message>
+        <message>
+            <source>The file couldn't be copied to Documents. Check there's space on this PC.</source>
+            <translation>Hindi makopya ang file sa Mga Dokumento. Tiyaking may espasyo sa PC na ito.</translation>
+        </message>
+        <message>
+            <source>Restart this PC to finish.</source>
+            <translation>I-restart ang PC na ito para matapos.</translation>
+        </message>
+    </context>
+    <context>
         <name>SetupApp</name>
         <message>
             <source>Up to %1 GB</source>

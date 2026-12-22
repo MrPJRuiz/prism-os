@@ -5,6 +5,7 @@
 #include "input.h"
 #include "pointer.h"
 
+#include <QCoreApplication>
 #include <QCursor>
 #include <QFontMetricsF>
 #include <QGuiApplication>
@@ -264,13 +265,16 @@ static QFont barFont()
     return f;
 }
 
-static const QString barTitle = QStringLiteral("Leave full screen");
+static QString barTitle()
+{
+    return QCoreApplication::translate("DesktopWindow", "Leave full screen");
+}
 static const QString barKeys = QStringLiteral("Ctrl+Alt+Break");
 
 QRectF DesktopWindow::barRect() const
 {
     const QFontMetricsF m(barFont());
-    const double w = 20 + m.horizontalAdvance(barTitle) + 16 + m.horizontalAdvance(barKeys) + 20;
+    const double w = 20 + m.horizontalAdvance(barTitle()) + 16 + m.horizontalAdvance(barKeys) + 20;
     return QRectF((width() - w) / 2, 0, w, 40);
 }
 
@@ -289,7 +293,7 @@ void DesktopWindow::drawBar(QPainter &p) const
     p.setFont(f);
     QRectF text = r.adjusted(20, 0, -20, 0);
     p.setPen(QColor(255, 255, 255));
-    p.drawText(text, Qt::AlignLeft | Qt::AlignVCenter, barTitle);
+    p.drawText(text, Qt::AlignLeft | Qt::AlignVCenter, barTitle());
     p.setPen(QColor(255, 255, 255, 150));
     p.drawText(text, Qt::AlignRight | Qt::AlignVCenter, barKeys);
 }

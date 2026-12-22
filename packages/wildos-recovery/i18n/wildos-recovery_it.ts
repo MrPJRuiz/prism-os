@@ -511,4 +511,31 @@
             <translation>Indietro</translation>
         </message>
     </context>
+    <context>
+        <name>Scripts</name>
+        <message>
+            <source>Keep this version</source>
+            <translation>Mantieni questa versione</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>Riavvia</translation>
+        </message>
+        <message>
+            <source>You're trying a restore point</source>
+            <translation>Stai provando un punto di ripristino</translation>
+        </message>
+        <message>
+            <source>This is your PC as it was at an earlier restore point. Nothing has changed yet. Keep this version, or restart to return to your PC as it was.</source>
+            <translation>Questo è il tuo PC com'era a un punto di ripristino precedente. Non è ancora cambiato nulla. Mantieni questa versione oppure riavvia per riportare il PC com'era.</translation>
+        </message>
+        <message>
+            <source>Wild OS could not go back</source>
+            <translation>Wild OS non è riuscito a tornare indietro</translation>
+        </message>
+        <message>
+            <source>Nothing was changed. You can try again, or restart and hold Shift for start-up recovery, which can also go back.</source>
+            <translation>Non è stato modificato nulla. Puoi riprovare oppure riavviare tenendo premuto Maiusc per il ripristino all'avvio, che permette anche di tornare indietro.</translation>
+        </message>
+    </context>
 </TS>
