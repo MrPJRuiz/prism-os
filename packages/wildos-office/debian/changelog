@@ -12,6 +12,8 @@ wildos-office (0.1.26) trixie; urgency=medium
   * The ribbon is in Brazilian Portuguese, Simplified or Traditional Chinese
     or Filipino when that is your language. It was in European Portuguese or
     English.
+  * Shutting down while a part of Office is being installed in the background
+    lets it finish, instead of leaving updates blocked.
 
  -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 12:30:00 +0000
 

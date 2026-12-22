@@ -89,17 +89,44 @@ firmware_packages() {
     done | sort -u
 }
 
+# Shutting down stops this service. A download can end there and then, but
+# packages being set up have to finish: cut short, they block every later
+# update. The shell acts on the signal only once a command it waits for in
+# the foreground is done, so what may stop runs in the background.
+stopping=
+child=
+stop_if_asked() {
+    [ -z "$stopping" ] && return 0
+    log "stopped, as the PC is shutting down; carrying on at the next start-up"
+    exit 0
+}
+interruptible() {
+    stop_if_asked
+    "$@" >> "$LOG" 2>&1 &
+    child=$!
+    wait "$child"
+    result=$?
+    child=
+    stop_if_asked
+    return $result
+}
+
 firmware() {
     packages=$(firmware_packages | tr '\n' ' ')
     [ -n "${packages% }" ] || return 0
     log "firmware: installing $packages"
-    apt-get -q -o DPkg::Lock::Timeout=600 update >> "$LOG" 2>&1 || true
+    trap 'stopping=1; [ -z "$child" ] || kill "$child" 2>/dev/null' TERM
+    interruptible apt-get -q -o DPkg::Lock::Timeout=600 update || true
     # shellcheck disable=SC2086
-    if ! $APT install $packages >> "$LOG" 2>&1; then
+    if ! interruptible $APT --download-only install $packages || ! $APT install $packages >> "$LOG" 2>&1; then
+        stop_if_asked
         log "firmware: install failed, trying again at the next start-up"
+        trap - TERM
         return 0
     fi
     log "firmware: installed"
+    stop_if_asked
+    trap - TERM
     people | while read -r uid user; do
         as_person "$uid" "$user" notify-send --app-name="Wild OS" --icon=system-reboot \
             "Drivers installed" \
