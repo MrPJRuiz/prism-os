@@ -383,9 +383,9 @@ PageScroll {
                             Segmented {
                                 anchors.verticalCenter: parent.verticalCenter
                                 enabled: Firewall.enabled && !Firewall.busy
-                                options: [{ value: "home", text: qsTr("Home") }, { value: "public", text: qsTr("Public") }]
-                                value: Firewall.homeNetworks[page.current.uuid] ? "home" : "public"
-                                onPicked: v => Firewall.setPublic(page.current.uuid, v === "public")
+                                options: [{ value: "home", text: qsTr("Home") }, { value: "work", text: qsTr("Work") }, { value: "public", text: qsTr("Public") }]
+                                value: Firewall.networks[page.current.uuid] || ""
+                                onPicked: v => Firewall.setKind(page.current.uuid, v)
                             }
                         }
 

@@ -146,6 +146,7 @@ Recommends:
  xdg-desktop-portal,
  baloo6,
  kactivitymanagerd,
+Breaks: prism-plasma68 (<< 6.8.4-1+prism22)
 Description: Prism OS Settings
  The Settings app of Prism OS, laid out and worded the way Windows 11
  Settings is: system, devices, network, personalisation, apps, Windows apps,

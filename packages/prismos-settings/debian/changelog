@@ -1,3 +1,11 @@
+prismos-settings (0.1.303) trixie; urgency=medium
+
+  * Require the desktop runtime with the colour picker and network controls.
+  * Use the current firewall network types in Advanced Network and SSH.
+  * Watch Night Light directly on both supported Plasma runtimes.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 17:10:00 +0000
+
 prismos-settings (0.1.302) trixie; urgency=medium
 
   * Defer driver key enrollment to Calamares during Beta setup.

@@ -1,5 +1,4 @@
 import QtQuick
-import org.kde.plasma.workspace.dbus as DBus
 import QtQuick.Layouts
 import PrismOS.Settings
 import PrismOS.UI as UI
@@ -38,10 +37,7 @@ PageScroll {
         settings = read();
     }
 
-    DBus.Properties {
-        service: "org.kde.KWin"
-        path: "/org/kde/KWin/NightLight"
-        iface: "org.kde.KWin.NightLight"
+    NightLightStatus {
         onPropertiesChanged: page.refresh()
     }
 

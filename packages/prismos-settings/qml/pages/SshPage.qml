@@ -17,7 +17,7 @@ PageScroll {
     property string peers: ""
     readonly property var account: draft.users[selected] || ({ name: "", keys: [], only: false })
     readonly property var net: NetworkSettings.current
-    readonly property bool home: Firewall.enabled && Firewall.loaded && Firewall.homeNetworks[net.uuid] === true
+    readonly property bool home: Firewall.enabled && Firewall.loaded && Firewall.networks[net.uuid] === "home"
     readonly property bool running: saved.active === true
     readonly property bool stepOne: view === "start"
     readonly property bool mainView: view === "main"
@@ -190,11 +190,11 @@ PageScroll {
             visible: !!page.net.uuid && Firewall.enabled
             SSHRow {
                 title: qsTr("Network type")
-                description: qsTr("Only choose Home for a network you trust. Public blocks SSH.")
+                description: qsTr("Only choose Home for a network you trust. Work and Public block SSH.")
                 Segmented {
-                    options: [{ value: "home", text: qsTr("Home") }, { value: "public", text: qsTr("Public") }]
-                    value: page.home ? "home" : "public"
-                    onPicked: v => Firewall.setPublic(page.net.uuid, v === "public")
+                    options: [{ value: "home", text: qsTr("Home") }, { value: "work", text: qsTr("Work") }, { value: "public", text: qsTr("Public") }]
+                    value: Firewall.networks[page.net.uuid] || ""
+                    onPicked: v => Firewall.setKind(page.net.uuid, v)
                 }
             }
         }

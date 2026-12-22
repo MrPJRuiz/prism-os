@@ -55,6 +55,7 @@ qt_add_qml_module(prismos-settings
     SOURCES
         src/kcmhost.cpp src/kcmhost.h
         src/system.cpp src/system.h
+        src/nightlightstatus.h
         src/wallpaperpair.cpp src/wallpaperpair.h
         src/themes.cpp src/themes.h
         src/updates.cpp src/updates.h

@@ -19,6 +19,7 @@ prepare)
     test ! -e root/usr/share/prism-offline
     grep -Fxq 'Package: prismos-base' root/var/lib/dpkg/status
     python3 /src/tools/check-prism-namespace.py --image root tree/boot
+    python3 /src/tools/check-prism-ui.py root/{opt/prism68/lib,usr/lib/x86_64-linux-gnu}/qt6/qml/PrismOS/UI
     # Incremental staging must preserve the Plasma 6.8 changes in shell.patch.
     tasks=root/opt/prism68/share/plasma/plasmoids/org.prismos.tasks/contents/ui
     test -s root/opt/prism68/lib/qt6/qml/Prism/Tasks/libprismtasks.so
