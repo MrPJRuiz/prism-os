@@ -14,7 +14,7 @@ The original RC4 lacks the new trust anchor. Use a trusted copy of tools/prism-r
 
 ## Public updates page
 
-Develop and publish from [prism-os on main](https://github.com/MrPJRuiz/prism-os). The installed updater queries the signed APT suites and the sysVoid release feed. GitHub hosts source code, issues, release announcements and copies of the checksum files. A branch change alone never delivers a package update.
+Develop on [Beta](https://github.com/MrPJRuiz/prism-os/tree/beta). Keep Stable packages, source and media at the approved version until an explicit Stable release request. The installed updater queries the signed APT suites and the sysVoid release feed. GitHub hosts source code, issues, release announcements and copies of the checksum files. A branch change alone never delivers a package update.
 
 For Beta 1679 and later, keep the matching `prism-sdk` container available for Settings, Welcome and Shell updates. The channel build attaches the private Plasma components to their Debian packages and staging checks their presence. Use these same packages in the image before installing runtime revision 20. Run `python3 tools/test-prism-security-schedule.py` in the Debian builder to test the background updater without installing anything.
 

@@ -24,7 +24,6 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <linux/input-event-codes.h>
-#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -415,80 +414,6 @@ static double now(void)
     return (double)t.tv_sec + (double)t.tv_nsec / 1e9;
 }
 
-#define V5_DIR "/usr/share/plymouth/themes/prismos/v5/"
-
-static void layer(cairo_t *cr, cairo_surface_t *image, double x, double y,
-                  double w, double h, double alpha)
-{
-    if (cairo_surface_status(image) != CAIRO_STATUS_SUCCESS || alpha <= 0)
-        return;
-    cairo_save(cr);
-    cairo_translate(cr, x, y);
-    cairo_scale(cr, w / cairo_image_surface_get_width(image),
-                    h / cairo_image_surface_get_height(image));
-    cairo_set_source_surface(cr, image, 0, 0);
-    cairo_paint_with_alpha(cr, alpha);
-    cairo_restore(cr);
-}
-
-/* Overlap First Light with monitor sync. On an already active display,
- * show one logo reveal (the last frame lands at 0.875 seconds). Use the
- * same layers and time base as Plymouth, skipping frames on slower CPUs.
- * Leave the input queue intact for the chooser. */
-static void first_light(void)
-{
-    double start = now(), end = fmax(start + .96, sm_screen_ready_at(screen));
-    cairo_surface_t *sky = cairo_image_surface_create_from_png(V5_DIR "sky.png");
-    if (cairo_surface_status(sky) != CAIRO_STATUS_SUCCESS) {
-        cairo_surface_destroy(sky);
-        return;
-    }
-    cairo_surface_t *flare = cairo_image_surface_create_from_png(V5_DIR "flare.png");
-    cairo_surface_t *mark = NULL;
-    int last = -1, frames = 0;
-    double unit = fmin(ui.w / 960., ui.h / 540.);
-    for (double tick = now(); tick < end; tick = now()) {
-        double t = tick - start;
-        char path[160];
-        int idx = (int)fmin(21, t * 24);
-        if (idx != last) {
-            if (mark)
-                cairo_surface_destroy(mark);
-            snprintf(path, sizeof path, V5_DIR "mark%d.png", idx);
-            mark = cairo_image_surface_create_from_png(path);
-            last = idx;
-        }
-        cairo_t *cr = cairo_create(sm_screen_surface(screen));
-        cairo_translate(cr, (ui.w - 960 * unit) / 2, (ui.h - 540 * unit) / 2);
-        cairo_scale(cr, unit, unit);
-        layer(cr, sky, 0, 0, 960, 540, 1);
-        layer(cr, mark, 104, 90, 290, 230, 1);
-        if (t > .48) {
-            int k = (int)(fmod(t + .98, 1.56) * 40 / 1.56);
-            snprintf(path, sizeof path, V5_DIR "rail%d.png", k);
-            cairo_surface_t *rail = cairo_image_surface_create_from_png(path);
-            layer(cr, rail, 170, 329, 158, 6, fmin(1, (t - .48) / .46));
-            cairo_surface_destroy(rail);
-        }
-        double phase = fmod(t + .04, 2.65) / 2.65;
-        double x = 410 + 565 * phase * (2 - phase);
-        double light = fmax((576 - x) / 27, (x - 864) / 14);
-        layer(cr, flare, x - 60, 356 - (x - 410) * .119, 120, 60,
-              fmin(1, fmin(light, (.96 - phase) / .22)));
-        cairo_destroy(cr);
-        sm_screen_present(screen);
-        frames++;
-        double delay = fmin(tick + 1. / 24, end) - now();
-        if (delay > 0)
-            usleep((useconds_t)(delay * 1e6));
-    }
-    if (mark)
-        cairo_surface_destroy(mark);
-    cairo_surface_destroy(flare);
-    cairo_surface_destroy(sky);
-    fprintf(stderr, "screen: V5 before chooser, %d frames\n", frames);
-}
-
 /* Returns when Prism OS is to start. Anything else restarts from inside. */
 static void run(bool counting)
 {
@@ -502,7 +427,8 @@ static void run(bool counting)
         /* When the monitor has just been given a new mode it may still be
          * dark: the countdown holds at its full length until the picture
          * is surely showing, so it is seen for all of it (#348). */
-        first_light();
+        /* Draw immediately, accepting keys even during monitor sync.
+         * Plymouth owns the only animated reveal after selection. */
         double from = sm_screen_ready_at(screen);
         if (from < now())
             from = now();
@@ -644,7 +570,7 @@ static int boot(void)
         return 0;
     }
     cairo_surface_t *splash = cairo_image_surface_create_from_png(
-        "/usr/share/plymouth/themes/prismos/v5/handoff.png");
+        "/usr/share/plymouth/themes/prismos/v5/sky.png");
     if (access("/etc/prismos-startup-gpu", R_OK) == 0 && !strcmp(how ? how : "", "always"))
         sm_firmware_splash(splash);
     sm_tr_load("/usr/share/prismos-startup", *config.lang ? config.lang : host.lang);

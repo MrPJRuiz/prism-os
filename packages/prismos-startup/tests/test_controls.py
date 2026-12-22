@@ -30,6 +30,17 @@ class Controls(unittest.TestCase):
             if args[0] == "status":
                 return json.loads(out.getvalue())
 
+    def test_dual_boot_defaults_to_space_and_preserves_explicit_choices(self):
+        self.ns["systems"] = lambda: [dict(kind="prismos"), dict(kind="windows")]
+        self.call("sync")
+        self.assertEqual(self.call("status")["mode"], "hold")
+        self.assertNotIn("wsm_mode", self.ns["env_list"]())
+        self.call("mode", "always")
+        self.call("sync")
+        self.assertEqual(self.call("status")["mode"], "always")
+        self.call("mode", "hold")
+        self.assertNotIn("wsm_mode", self.ns["env_list"]())
+
     def test_controls(self):
         for key, values in [("mode", ["always", "off", "hold"]),
                             ("wait", ["3", "5", "10", "15", "30"]),

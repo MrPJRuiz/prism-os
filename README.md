@@ -1,10 +1,16 @@
 # Prism OS by sysVoid
 
-[MrPJRuiz/prism-os](https://github.com/MrPJRuiz/prism-os) is the official repository. Use [`stable`](https://github.com/MrPJRuiz/prism-os/tree/stable) for the current release and `main` for development and pull requests. Report bugs in [Issues](https://github.com/MrPJRuiz/prism-os/issues) and find signed downloads in [Releases](https://github.com/MrPJRuiz/prism-os/releases).
+[MrPJRuiz/prism-os](https://github.com/MrPJRuiz/prism-os) is the official repository. Use [`stable`](https://github.com/MrPJRuiz/prism-os/tree/stable) for the current release and [`beta`](https://github.com/MrPJRuiz/prism-os/tree/beta) for ongoing development. Report bugs in [Issues](https://github.com/MrPJRuiz/prism-os/issues) and find signed downloads in [Releases](https://github.com/MrPJRuiz/prism-os/releases).
 
 Prism OS is a gaming-focused Debian distribution in development based on
 [Wild OS](https://github.com/wildorigins/wildos). The initial import uses
 [upstream revision 5d3dc4fd](https://github.com/wildorigins/wildos/commit/5d3dc4fd400b26529679329947eb461f53411baf).
+
+## Beta boot changes
+
+On new Beta installations, Prism OS plays First Light once on the way to sign-in. Hold **Space** at power-on for the OS selector, including Windows and available recovery options. Encrypted disks still prompt for unlock.
+
+Existing installations keep their saved preference. Choose the Space option in **Settings → System → Start-up disk** to skip the automatic countdown. Select the every-start option to see the OS selector on each boot.
 
 ## Stable · Refraction RC5.3 · build 1685
 

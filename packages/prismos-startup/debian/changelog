@@ -1,3 +1,9 @@
+prismos-startup (0.1.4+r1685~beta1) trixie; urgency=medium
+
+  * Leave the First Light animation to Plymouth. Accept input while the monitor syncs.
+
+ -- Prism OS <updates@sysvoid.com>  Tue, 22 Dec 2026 06:00:00 +0000
+
 prismos-startup (0.1.4+r1684) trixie; urgency=medium
 
   * Include the tested countdown, protected defaults and display handoff in RC5.3 media.
