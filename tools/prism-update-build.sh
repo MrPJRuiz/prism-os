@@ -25,6 +25,14 @@ for name in "$@"; do
     debs=("${name}"_*.deb)
     test "${#debs[@]}" = 1
     test "$(dpkg-deb -f "${debs[0]}" Package)" = "$name"
-    cp "${debs[0]}" "$out/"
+    while read -r binary; do
+        if [[ $binary != "$name" && $binary != prismos-fonts && $binary != prismos-run ]]; then
+            continue
+        fi
+        files=("${binary}"_*.deb)
+        test "${#files[@]}" = 1
+        test "$(dpkg-deb -f "${files[0]}" Package)" = "$binary"
+        cp "${files[0]}" "$out/"
+    done < <(awk '/^Package: /{print $2}' "$name/debian/control")
     echo "Built ${debs[0]}"
 done

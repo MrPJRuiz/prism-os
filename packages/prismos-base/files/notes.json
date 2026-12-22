@@ -1,6 +1,25 @@
 {
   "builds": [
     {
+      "build": 1685,
+      "date": "2026-12-22T04:25:35Z",
+      "source": "062a6ef23f3d84a87574ddabd83d7e38709b6efa",
+      "items": [
+        {
+          "category": "improved",
+          "text": "The USB menu shows the current release on both editions."
+        },
+        {
+          "category": "improved",
+          "text": "The desktop User Guide opens the illustrated guide on sysVoid, including in Windows mode."
+        },
+        {
+          "category": "new",
+          "text": "Choose what appears on the lock screen in Settings. Local weather appears only while online, including before sign-in."
+        }
+      ]
+    },
+    {
       "build": 1684,
       "date": "2026-12-22T03:31:38Z",
       "source": "f2f2715e316d4d721e593c357651c02603e1e8f6",

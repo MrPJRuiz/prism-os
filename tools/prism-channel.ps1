@@ -55,6 +55,15 @@ $archive=Join-Path $legacy 'prismos'
 $dists=Join-Path $archive 'dists'
 $web=Split-Path $legacy
 $renew=Get-Content "$sign/prism-renew.ps1" -Raw
+# Publish the companion binaries installed on the desktop together.
+# The optional Windows VM dependency metapackage is unchanged.
+$sources = @{}
+foreach ($name in $names) {
+    $sources[$name] = $name
+    if ($name -eq 'prismos-branding') { $sources['prismos-fonts'] = $name }
+    if ($name -eq 'prismos-winmode') { $sources['prismos-run'] = $name }
+}
+$names = @($sources.Keys | Sort-Object)
 function Read-Approved($suite) {
     $approved="$sign/prismos-$suite.approved"
     $pin=(Get-FileHash $approved).Hash
@@ -96,7 +105,7 @@ if ($Action -in 'Stage','Promote' -and !$ApprovedRelease) {
         $versions=[ordered]@{}
         if (@(Get-ChildItem "$work/build/*.deb").Count -ne $names.Count) {throw 'Unexpected build artifacts'}
         foreach ($name in $names) {
-            $version=(Get-Content "packages/$name/debian/changelog" -First 1).Split([char[]]'()')[1]
+            $version=(Get-Content "packages/$($sources[$name])/debian/changelog" -First 1).Split([char[]]'()')[1]
             $deb=@(Get-ChildItem "$work/build/$($name)_$($version)_*.deb")
             if ($deb.Count -ne 1) {throw "Expected one package for $name $version"}
             $file="$linux/build/$($deb[0].Name)"
