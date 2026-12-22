@@ -4,7 +4,7 @@ set -e
 if [ "$1" = "configure" ]; then
     systemctl enable prismos-boot-ok.service prismos-restore-points.service \
         prismos-restore-points.timer prismos-reset-copy.timer \
-        prismos-rewind.timer >/dev/null 2>&1 || true
+        prismos-rewind.timer prismos-container-space.service >/dev/null 2>&1 || true
 
     # On an installed PC (not the image build, not the live system): the
     # start-up files get the go-back hook, recovery's kernel goes to /boot

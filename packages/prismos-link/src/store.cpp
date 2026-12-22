@@ -43,8 +43,11 @@ const QStringList &Store::features()
 
 bool Store::defaultEnabled(const QString &feature, const QString &peerType)
 {
+    if (feature == QLatin1String("clipboard")) {
+        return false;
+    }
     if (peerType == QLatin1String("desktop")) {
-        static const QStringList shared = {QStringLiteral("clipboard"), QStringLiteral("share"), QStringLiteral("presence"),
+        static const QStringList shared = {QStringLiteral("share"), QStringLiteral("presence"),
                                            QStringLiteral("sync")};
         return shared.contains(feature);
     }

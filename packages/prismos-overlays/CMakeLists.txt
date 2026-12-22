@@ -89,6 +89,7 @@ qt_add_qml_module(prismos-clipboard-core
     SOURCES
         clipboard/panelapp.cpp clipboard/panelapp.h
         clipboard/secretwiper.cpp clipboard/secretwiper.h
+        clipboard/linkedclipboard.cpp clipboard/linkedclipboard.h
         clipboard/pins.cpp clipboard/pins.h
         clipboard/emojimodel.cpp clipboard/emojimodel.h
 )
@@ -125,6 +126,12 @@ install(FILES data/klipperrc DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/xdg)
 # Plasma reads the on-screen display from its shell package only; this shim
 # there loads the Prism OS one from the look-and-feel package.
 install(FILES shell-osd/Osd.qml DESTINATION ${CMAKE_INSTALL_DATADIR}/plasma/shells/org.kde.plasma.desktop/contents/osd)
+
+option(PRISMOS_OVERLAYS_TESTS "Build the linked clipboard test helper" OFF)
+if(PRISMOS_OVERLAYS_TESTS)
+    qt_add_executable(copier tests/copier.cpp)
+    target_link_libraries(copier PRIVATE Qt6::Gui KF6::GuiAddons)
+endif()
 
 # Translations: i18n/<package>_<lang>.ts, compiled to .qm and loaded by
 # PrismOS.UI for the language chosen in Settings.

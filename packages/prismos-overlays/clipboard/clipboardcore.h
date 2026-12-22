@@ -2,6 +2,7 @@
 
 #include <QObject>
 
+class LinkedClipboard;
 class PanelApp;
 class QQmlContext;
 class QQmlEngine;
@@ -26,11 +27,12 @@ public:
 
     bool load(QQmlEngine *engine);
     PanelApp *panel() const;
-    SecretWiper *secretWiper() const { return m_wiper; }
+    LinkedClipboard *linked() const { return m_linked; }
 
 private:
     PanelApp *m_panel;
     SecretWiper *m_wiper;
+    LinkedClipboard *m_linked;
     QQmlContext *m_context = nullptr;
     QObject *m_root = nullptr;
 };

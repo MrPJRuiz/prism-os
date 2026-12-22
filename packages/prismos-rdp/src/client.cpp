@@ -193,11 +193,14 @@ struct ClientCallbacks {
         (void)freerdp_settings_set_uint32(settings, FreeRDP_RemoteAppFeatureFlags,
                                           freerdp_settings_get_uint32(settings, FreeRDP_RemoteAppFeatureFlags)
                                               | TS_RAIL_CLIENTSTATUS_GET_APPID_RESPONSE_EX_SUPPORTED);
-        // Text has to stay sharp: the graphics pipeline with its exact
-        // codecs, not video compression, which smears small type and costs
-        // the most to decode.
+        // Advertise AVC420 for KRdp in Remote. Keep lossless codecs for
+        // Windows Mode's individual application windows.
         (void)freerdp_settings_set_bool(settings, FreeRDP_SupportGraphicsPipeline, TRUE);
+#ifdef PRISMOS_REMOTE_AVC420
+        (void)freerdp_settings_set_bool(settings, FreeRDP_GfxH264, TRUE);
+#else
         (void)freerdp_settings_set_bool(settings, FreeRDP_GfxH264, FALSE);
+#endif
         (void)freerdp_settings_set_bool(settings, FreeRDP_GfxAVC444, FALSE);
         (void)freerdp_settings_set_bool(settings, FreeRDP_GfxAVC444v2, FALSE);
         // For trying full-colour video compression (AVC444) where Windows

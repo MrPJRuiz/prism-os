@@ -326,6 +326,8 @@ def main():
         os.execvp("unshare", ["unshare", "-Urn", sys.executable, "-I", os.path.abspath(__file__)] + sys.argv[1:-1 if args else None] + ([path] if args else []))
     global far_index
     fw = load(path)
+    # Never let a real PC's stored SSH restrictions change the test matrix.
+    fw.prism_ssh.read = lambda: None
     sh("ip", "link", "set", "lo", "up")
     far = Far()
     sh("ip", "link", "add", "lan", "type", "veth", "peer", "name", "lan2")
@@ -371,12 +373,22 @@ def main():
                 failed += 1
                 if "--table" not in sys.argv:
                     print("FAIL %s on %s: %s" % (name, NAMES[state], "got through" if ok else "was blocked"))
+    # Managed SSH deliberately stays Home-only, even on Work with sharing.
+    fw.prism_ssh.read = lambda: {"port": 2222, "boot": True, "address": ""}
+    for state in STATES:
+        table(state)
+        ok = tcp_in(far, 2222)
+        results["Managed SSH", state] = ok
+        if ok != (state == "home"):
+            failed += 1
+            print("FAIL managed SSH on", NAMES[state])
     far.control.close()
     if "--table" in sys.argv:
         print("%-56s" % "" + " | ".join("%-12s" % NAMES[s][:12] for s in STATES))
         for name, _, _ in CHECKS:
             print("%-56s" % name + " | ".join("%-12s" % ("yes" if results[name, s] else "-") for s in STATES))
-        return
+        print("%-56s" % "Managed SSH" + " | ".join("%-12s" % ("yes" if results["Managed SSH", s] else "-") for s in STATES))
+        sys.exit(1 if failed else 0)
     print("%d checks, %d failed" % (len(results), failed))
     sys.exit(1 if failed else 0)
 

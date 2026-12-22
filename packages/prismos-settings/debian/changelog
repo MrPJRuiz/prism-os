@@ -1,3 +1,9 @@
+prismos-settings (0.1.305) trixie; urgency=medium
+
+  * Show Remote Desktop sign-in and explain network restrictions during pairing.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 15:10:00 -0500
+
 prismos-settings (0.1.304) trixie; urgency=medium
 
   * Respect compositor defaults and show a three-second boot default.

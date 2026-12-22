@@ -43,6 +43,12 @@ PY
 cp -a "$stage/usr/bin/." "$r/bin/"
 cp -a "$stage/usr/lib/"{qt6,prismos,prismos-session} "$r/lib/"
 cp -a "$stage/usr/share/"{plasma,kwin,aurorae,prismos-ui} "$r/share/"
+# An incremental SDK stage may still contain an older quick settings panel.
+# Keep the 6.8-specific PowerBackend from shell.patch.
+quick=share/plasma/plasmoids/org.prismos.quicksettings/contents/ui
+for qml in AddressBanner Banner Icons main NetworkBackend TrayButton WifiPage Flyout; do
+    install -m644 "/src/packages/prismos-branding/files/plasmoids/org.prismos.quicksettings/contents/ui/$qml.qml" "$r/$quick/"
+done
 # prismos-branding owns Start in both locations so it can update independently.
 rm -rf -- "${r:?}/share/plasma/plasmoids/org.prismos.start"
 rm -f -- "$r/share/plasma/plasmoids/org.prismos.tray/contents/ui/TrayIcon.qml"

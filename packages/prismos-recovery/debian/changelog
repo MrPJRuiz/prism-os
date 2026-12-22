@@ -1,3 +1,15 @@
+prismos-recovery (0.1.25) trixie; urgency=medium
+
+  * Leave pre-existing container staging paths untouched.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 15:32:00 -0500
+
+prismos-recovery (0.1.24) trixie; urgency=medium
+
+  * Keep container data separate from system restore points.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 15:10:00 -0500
+
 prismos-recovery (0.1.23) trixie; urgency=medium
 
   * The notice while looking at an earlier restore point is in your

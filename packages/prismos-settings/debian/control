@@ -93,6 +93,7 @@ Depends:
  qml6-module-org-kde-plasma-plasma5support,
  qml6-module-org-kde-kitemmodels,
  plasma-nm,
+ krdp (>= 6.3.5-1+prismos1),
  plasma-pa,
  plasma-workspace,
  plasma-desktop,
@@ -180,4 +181,4 @@ Description: Prism OS Settings
  The firewall is one nftables table that settings-firewall builds from the
  protection level and the choices on the Firewall page, loaded again by
  prismos-network as networks come and go. File sharing, Remote Desktop and
- SSH install Samba, KRdp or OpenSSH the first time they are switched on.
+ SSH use Samba, KRdp and OpenSSH. Remote Desktop is disabled by default.

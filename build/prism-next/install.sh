@@ -36,6 +36,10 @@ for component in bin/prismos-{settings,welcome,auto-theme} \
 done
 cp /out/prism-plasma68.deb root/tmp/
 chroot root dpkg -i /tmp/prism-plasma68.deb
+for prefix in usr/lib/x86_64-linux-gnu opt/prism68/lib; do
+    test -s "root/$prefix/qt6/plugins/plasma/kcms/systemsettings/kcm_krdpserver.so"
+done
+test -s root/opt/prism68/share/plasma/plasmoids/org.prismos.quicksettings/contents/ui/AddressBanner.qml
 chroot root test -r /usr/lib/gbm/dri_gbm.so
 [[ $(chroot root readlink /usr/lib/gbm/nvidia-drm_gbm.so) == /usr/lib/x86_64-linux-gnu/gbm/nvidia-drm_gbm.so ]]
 chroot root test -x /usr/lib/kscreenlocker_worker

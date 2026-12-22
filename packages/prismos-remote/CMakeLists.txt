@@ -22,6 +22,8 @@ else()
     set(PRISMOS_RDP_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../prismos-rdp)
 endif()
 include(${PRISMOS_RDP_DIR}/engine.cmake)
+# Plasma's KRdp server requires AVC420. Windows Mode builds its own engine.
+target_compile_definitions(prismos-rdp-engine PRIVATE PRISMOS_REMOTE_AVC420)
 
 # "Send all shortcuts there" asks KWin through this protocol.
 pkg_check_modules(WAYLAND REQUIRED IMPORTED_TARGET wayland-client)

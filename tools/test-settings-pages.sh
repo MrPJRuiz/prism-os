@@ -27,7 +27,13 @@ check_page() {
         echo "Failed $name"
         return 1
     fi
-    if [[ $kind != component ]]; then
+    if [[ $name == remotedesktop ]]; then
+        if ! grep -Fq '/kcm_krdpserver/main.qml' "$log"; then
+            echo "Remote Desktop did not load its sign-in panel"
+            return 1
+        fi
+        echo "Loaded $name"
+    elif [[ $kind != component ]]; then
         echo "Optional KDE module: $name ($component)"
     elif ! grep -Fq "/$component.qml" "$log"; then
         echo "Not observed: $name ($component)"

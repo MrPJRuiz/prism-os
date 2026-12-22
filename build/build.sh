@@ -1008,6 +1008,22 @@ COPYRIGHT
     fi
     cp "$cached"/*.deb "$WORK/repo/"
 )
+# Keep the FreeRDP server package from the same patched build as the client.
+# KRdp's user unit must not be enabled by installing the sign-in panel.
+(
+    set -e
+    export SRC BUILD_THREADS
+    compgen -G "$WORK/repo/libfreerdp-server3-3_*.deb" >/dev/null
+    printf 'deb-src http://deb.debian.org/debian %s main\ndeb-src http://deb.debian.org/debian-security %s-security main\n' "$SUITE" "$SUITE" > /etc/apt/sources.list.d/prismos-src.list
+    apt-get update -qq
+    for project in flatpak krdp; do
+        dir=$(mktemp -d "$WORK/$project.XXXXXXXX")
+        (cd "$dir"; bash "$SRC/build/$project.sh")
+        for deb in "$dir"/{flatpak,libflatpak0,gir1.2-flatpak-1.0,krdp}_*.deb; do
+            if [ -f "$deb" ]; then cp "$deb" "$WORK/repo/"; fi
+        done
+    done
+)
 # Lotus (fcitx5-lotus), the Vietnamese typing engine behind Settings' Telex
 # and VNI. Debian doesn't carry it, so it is built from the upstream release
 # named in build/patches/fcitx5-lotus/source, checked against the SHA-256
