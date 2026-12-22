@@ -55,7 +55,7 @@ Both passed the media check and booted to the installer in Secure Boot VMs.
 In Settings → System → Start-up disk, choose 3, 5, 10, 15 or
 30 seconds. New installations use 3 seconds. Existing preferences persist.
 
-![Prism OS startup selector](https://updates.sysvoid.com/prism/preview/822b1967/selector-rc6.jpg)
+![Prism OS startup selector](https://www.sysvoid.com/wp-content/uploads/prism-os/rc6/selector-rc6.jpg)
 
 ### Original RC6 verification (822b1967)
 

@@ -2,21 +2,17 @@
 
 The Stable and Beta installation images share the [Refraction RC6 build 1688 baseline](rc6.md). The [stable branch](https://github.com/MrPJRuiz/prism-os/tree/stable) tracks the published source. The image baseline is separate from incremental package archive revisions.
 
-Prism OS RC5.2 and later use https://updates.sysvoid.com/prism/prismos with the stable and beta suites. Both publish Origin and Label as Prism OS. The new source build uses /etc/apt/sources.list.d/prismos.sources. Released RC5.1 and earlier installations still use their original package names and source files. Treat the namespace change as a fresh-install boundary. Do not mix the new packages into the RC5.1 channel. The scoped key is /usr/share/keyrings/prism-archive.asc. Debian security updates keep their own keys.
+RC6 and later use https://updates.sysvoid.com/prism/prismos with the stable and beta suites. Both publish Origin and Label as Prism OS. The source file is /etc/apt/sources.list.d/prismos.sources and the scoped key is /usr/share/keyrings/prism-archive.asc. Debian security updates keep their own keys.
 
-The renewal task checks separate approvals for each archive. Keep the original server.txt and legacy approvals for RC5.1. The RC5.2 approvals are prismos-stable.approved and prismos-beta.approved. The new recovery endpoint serves the signed Standard image at https://updates.sysvoid.com/prism/prismos/latest/.
+The signed recovery image is available at https://updates.sysvoid.com/prism/prismos/latest/. Keep every package referenced by either signed index, including unchanged dependencies built before RC6. Serve website artwork and illustrated guides from WordPress uploads under prism-os/rc6/.
 
 The Prism OS Archive fingerprint is ECF3 6410 5A17 2B4B 9725 D125 7855 FB39 10C4 CA75. The key expires December 19, 2029. Plan a signed rotation well before then. Never put private keys or unlock material in the repository or in an image.
-
-## Original RC4 installations
-
-The original RC4 lacks the new trust anchor. Use a trusted copy of tools/prism-rc4-migrate.sh. Its SHA-256 is 90e642ddc6375c8c0cecc6d3753a80ecb703ed919967e950fe4241d3946e06ff. Verify the digest through an independent trusted channel before running sudo bash tools/prism-rc4-migrate.sh. The script checks the exact source, preserves the suite, backs up the earlier source and verifies the downloaded public key by digest. Restart after installation. This procedure is specific to Prism RC4. Leave unrelated distributions and custom mirrors alone.
 
 ## Public updates page
 
 Develop on [Beta](https://github.com/MrPJRuiz/prism-os/tree/beta). Keep Stable packages, source and media at the approved version until an explicit Stable release request. The installed updater queries the signed APT suites and the sysVoid release feed. GitHub hosts source code, issues, release announcements and copies of the checksum files. A branch change alone never delivers a package update.
 
-For Beta 1679 and later, keep the matching `prism-sdk` container available for Settings, Welcome and Shell updates. The channel build attaches the private Plasma components to their Debian packages and staging checks their presence. Use these same packages in the image before installing runtime revision 20. Run `python3 tools/test-prism-security-schedule.py` in the Debian builder to test the background updater without installing anything.
+Keep the matching `prism-sdk` container available for Settings, Welcome and Shell updates. The channel build attaches the private Plasma components to their Debian packages and staging checks their presence. Use these same packages in the image before installing runtime revision 20. Run `python3 tools/test-prism-security-schedule.py` in the Debian builder to test the background updater without installing anything.
 
 The [release history](https://updates.sysvoid.com/#whats-new) and Settings use `packages/prismos-base/files/notes.json`. The landing page links to that history. Keep ISO links in `docs/updates/index.html` accurate for the last signed image. The public JSON contains development builds ahead of the ISO. Settings shows installed builds in What's new and previews pending builds from the signed APT package versions.
 
@@ -30,19 +26,17 @@ Use PowerShell 7.5 or later with the full Git history. One release can cover man
 
 For the Windows ISO workflow, `./build-iso.ps1 --release` also prepares missing notes automatically. After review and commit, `./build-iso.ps1 --release --publish-notes` renders and publishes them on a successful build. Ordinary test builds reuse the existing number. With the staged Prism image workflow, prepare the release before building packages. prism-pack.sh checks the staged copy and revision before packing.
 
-The dedicated archive starts under /updates/prism/. The original archive remains separate and its old signatures expire January 17, 2027. The first Prism metadata expires January 19, 2027. The Prism OS Archive Renewal Windows task checks both approved channels every six hours while the builder account is signed in. It refreshes dates within 14 days of expiration. It cannot approve package changes. Keep the builder online and check renew.log and task status.
+The Prism OS Archive Renewal Windows task checks both approved channels every six hours while the builder account is signed in. It refreshes dates within 14 days of expiration. It cannot approve package changes. Keep the builder online and check renew.log and task status.
 
-Install tools/prism-renew.ps1 in the protected local signing directory with the public key, DPAPI unlock.xml, server.txt containing the archive dists path, wsl-user.txt containing the Debian WSL signer account and stable.approved and beta.approved containing the approved Release bytes. The script pins their hashes. After a reviewed promotion, update the corresponding approved file and hash together. Run with -TestSigning to exercise signing and verification locally without publishing. The WSL signing home is ~/.local/share/prism-archive. The encrypted export and account-bound unlock file protect against WSL loss only. Keep an independent offline recovery backup.
+Install tools/prism-renew.ps1 in the protected local signing directory with the public key, DPAPI unlock.xml, server.txt containing the path ending in /updates/prism/dists used to locate the prismos subdirectory, wsl-user.txt containing the Debian WSL signer account and prismos-stable.approved and prismos-beta.approved containing the approved Release bytes. The script pins their hashes. After a reviewed promotion, update the corresponding approved file and hash together. Run with -TestSigning to exercise signing and verification locally without publishing. The WSL signing home is ~/.local/share/prism-archive. The encrypted export and account-bound unlock file protect against WSL loss only. Keep an independent offline recovery backup.
 
-## Incremental releases starting with RC5
-
-For the first Beta, build 1678 updates prismos-base, prismos-branding, prismos-desktop and prismos-proton. The original RC5 images contain build 1677. RC5.1 includes Beta updates through build 1680. The Start applet shipped twice in RC5. The branding package now owns both copies through a versioned Replaces. The next private Plasma package must be built at revision 20 or later with the applet excluded.
+## Incremental releases from RC6
 
 Use PowerShell 7.5 on the signing workstation. The Debian builder needs the reviewed tree at /src, the output directory at /out, and a package status file from the target installation. Keep signing material outside those mounts. Run the numbered notes preparation above once, review the entries, and check package revisions against the previous release. Commit all package sources, including new files. Pass -Baseline with the last published commit if an intervening notes commit was never released.
 
 ```powershell
 ./tools/prism-channel.ps1 -Action Build
-./tools/prism-channel.ps1 -Action Stage -ReferenceStatus /work/r1680/root/var/lib/dpkg/status
+./tools/prism-channel.ps1 -Action Stage -Builder prism-audit89 -ReferenceStatus /work/audit89/replay/root/var/lib/dpkg/status
 ```
 
 The tool detects changes under packages and builds the matching primary binary for each changed source package. Review secondary binaries, shared libraries, external assets and SDK changes separately. Stop if they need additional packages. Check the simulation, staged Packages and Release, version numbers, and maintainer scripts before signing. For a retry, archive the previous output outside the staging directory first.

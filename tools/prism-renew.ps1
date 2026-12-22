@@ -1,6 +1,6 @@
 # Install in the per-user PrismOS signing directory with the two approved
 # Release files, public key and DPAPI-protected unlock.xml. Run as that user.
-param([switch]$TestSigning, [switch]$Legacy)
+param([switch]$TestSigning)
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 $server = (Get-Content -LiteralPath .\server.txt -Raw).Trim()
@@ -8,19 +8,11 @@ $linuxUser = (Get-Content -LiteralPath .\wsl-user.txt -Raw).Trim()
 if ($linuxUser -notmatch "^[a-z_][a-z0-9_-]*$") { throw "Invalid WSL account" }
 $keyHome = "/home/$linuxUser/.local/share/prism-archive"
 $fingerprint = 'ECF364105A172B4B9725D1257855FB3910C4CA75'
+$server = Join-Path (Split-Path $server) 'prismos/dists'
+$prefix = 'prismos-'
 $approved = @{
-    stable = 'EB6CBE59DCC5126F4D52593DA84888B9B79C59CDF7C877C87E0354173FF5F867'
-    beta = '72A099F8076A9D7B86E884D354765B811F611E2BC2426074E11F3BAE303A19DF'
-}
-$prefix = ''
-if (!$Legacy) {
-    # Keep RC5.1 clients on their original package set.
-    $server = Join-Path (Split-Path $server) 'prismos/dists'
-    $prefix = 'prismos-'
-    $approved = @{
-        stable = 'B7B69D907B1AB6C05E73C5F1F8EBC177D66730F93556E8128A4C5BD04EB33BF2'
-        beta = 'CC95040589862F7726028CDF51A254638D059F94DEE7080F606CB48CA95433A9'
-    }
+    stable = 'D1067C940B4F5BC14B96D222B5013FB6E1A16A134D1FC62CA1D104FFD9634D22'
+    beta = '06F1BB6E4A973E0CFC0BADAF1E798A87832EB5096FD1B30C1469CECE7AC14DF5'
 }
 function Write-PrismLog($message) {
     "$(Get-Date -Format o) $message" | Add-Content -LiteralPath .\renew.log
@@ -88,5 +80,4 @@ try {
     if ($pw -or $file) {
         wsl.exe -d Debian -u $linuxUser -e gpgconf --homedir $keyHome --kill gpg-agent
     }
-    if (!$Legacy) { & $PSCommandPath -Legacy -TestSigning:$TestSigning }
 }
