@@ -790,8 +790,9 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
     cp "$cached"/*.deb "$WORK/repo/"
 )
 # libfprint with the patches from build/patches/libfprint: the open driver for
-# the Goodix 27c6:533c reader in the Dell XPS 13 9300 and 9310 (only its
-# 533c family, which never writes a key or firmware to the sensor), and Elan
+# the Goodix 27c6:533c reader in the Dell XPS 13 9300 and 9310 (never writes
+# a key or firmware to the sensor) and 27c6:5395 in the Precision 5540 and
+# XPS 15 7590 (writes its own pairing key, never firmware), and Elan
 # swipe readers asking for a swipe again when a calibration slips instead of
 # ending an enrolment, the validity driver for the Synaptics 06cb:009a
 # reader in ThinkPads and 06cb:00b7 in HP's G6 laptops (their data is in

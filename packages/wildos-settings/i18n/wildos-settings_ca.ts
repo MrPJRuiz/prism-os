@@ -5326,6 +5326,14 @@
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>Llisca unes quantes vegades més, cada vegada una mica a l'esquerra o a la dreta del centre, perquè funcioni llisquis com llisquis.</translation>
         </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>Aquest lector necessita una clau d'emparellament nova</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>Quan es configura un dit, s'escriu una clau d'emparellament nova al lector d'empremtes digitals. Si també feu servir el Windows Hello en aquest PC, és possible que us demani el PIN una vegada.</translation>
+        </message>
     </context>
     <context>
         <name>Firewall</name>

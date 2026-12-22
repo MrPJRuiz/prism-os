@@ -5323,6 +5323,14 @@
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>รูดอีกสองสามครั้ง โดยเยื้องไปทางซ้ายหรือขวาของกึ่งกลางเล็กน้อยทุกครั้ง เพื่อให้ใช้ได้ไม่ว่าจะรูดอย่างไร</translation>
         </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>เครื่องอ่านนี้ต้องใช้คีย์การจับคู่ใหม่</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>การตั้งค่านิ้วจะเขียนคีย์การจับคู่ใหม่ลงในเครื่องอ่านลายนิ้วมือของคุณ หากคุณใช้ Windows Hello บนพีซีเครื่องนี้ด้วย ระบบอาจขอ PIN ของคุณหนึ่งครั้ง</translation>
+        </message>
     </context>
     <context>
         <name>Firewall</name>

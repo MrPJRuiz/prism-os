@@ -5332,6 +5332,14 @@
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>Povlecite še nekajkrat, vsakič malo levo ali desno od sredine, da bo delovalo, kakor koli povlečete.</translation>
         </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>Ta bralnik potrebuje nov ključ za seznanjanje</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>Pri nastavitvi prsta se v bralnik prstnih odtisov zapiše nov ključ za seznanjanje. Če v tem računalniku uporabljate tudi Windows Hello, bo morda enkrat zahteval vašo kodo PIN.</translation>
+        </message>
     </context>
     <context>
         <name>Firewall</name>

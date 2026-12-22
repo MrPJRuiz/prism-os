@@ -5329,6 +5329,14 @@
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>Przesuń palec jeszcze kilka razy, za każdym razem nieco na lewo lub na prawo od środka, aby działało niezależnie od sposobu przesuwania.</translation>
         </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>Ten czytnik potrzebuje nowego klucza parowania</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>Skonfigurowanie palca powoduje zapisanie nowego klucza parowania w czytniku linii papilarnych. Jeśli używasz na tym komputerze także Windows Hello, może ono raz poprosić o kod PIN.</translation>
+        </message>
     </context>
     <context>
         <name>Firewall</name>

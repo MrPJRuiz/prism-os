@@ -38,6 +38,9 @@ class Fingerprint : public QObject
     // The reader holds a key Windows Hello set, so Wild OS refuses it.
     Q_PROPERTY(bool windowsKey READ windowsKey NOTIFY changed)
     Q_PROPERTY(QString windowsKeyMessage READ windowsKeyMessage CONSTANT)
+    // Setting up a finger has the driver write a new pairing key into this
+    // reader, and that is still to be explained and agreed to.
+    Q_PROPERTY(bool newKey READ newKey NOTIFY changed)
     // Where the reader is, as far as the PC says: "built into this PC",
     // "plugged in over USB", or empty when it doesn't say.
     Q_PROPERTY(QString place READ place NOTIFY changed)
@@ -72,6 +75,7 @@ public:
     bool unsupported() const { return m_unsupported; }
     bool windowsKey() const { return m_windowsKey; }
     QString windowsKeyMessage() const;
+    bool newKey() const;
     QString place() const { return m_place; }
     QStringList fingers() const { return m_fingers; }
     QString busy() const { return m_busy; }
@@ -87,8 +91,10 @@ public:
     Q_INVOKABLE void reload();
     // Step one of the setup dialog: checks the password, claims the reader
     // and starts on the first finger not set up yet. started() or
-    // failed("password" | "setup", ...) follows.
-    Q_INVOKABLE void begin(const QString &password);
+    // failed("password" | "setup", ...) follows. keyAgreed: the notice
+    // about the reader's new pairing key was shown and accepted; a reader
+    // that needs one (newKey) isn't touched without it.
+    Q_INVOKABLE void begin(const QString &password, bool keyAgreed = false);
     // The next finger on the reader already claimed: "Add another finger",
     // or "Try again" after a finger that wasn't saved.
     Q_INVOKABLE void again();
@@ -116,6 +122,7 @@ private Q_SLOTS:
 private:
     QDBusMessage deviceCall(const QString &method, const QVariantList &arguments = {}) const;
     void claim(const std::function<void()> &next, const QString &what);
+    void agreeKey(const std::function<void()> &next);
     void startEnroll(bool sameFinger = false);
     void stopEnroll(const std::function<void()> &next);
     void recover();
@@ -136,6 +143,8 @@ private:
     bool m_windowsKey = false;
     QString m_place;
     bool m_usb = false;
+    // The USB id of a reader in fingerprint-key-readers, else empty.
+    QString m_keyReader;
     QStringList m_fingers;
     QString m_busy;
     QString m_finger;

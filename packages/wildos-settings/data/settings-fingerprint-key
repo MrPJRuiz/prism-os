@@ -1,0 +1,30 @@
+#!/bin/sh
+# Notes that the person setting up a finger agreed to a new pairing key in
+# this reader (Settings > Accounts > Sign-in options). Runs as root through
+# pkexec (org.wildos.settings.fingerprint-key in org.wildos.settings.policy).
+# The reader's driver writes no key unless /etc/wildos/fingerprint-keys has a
+# file named after it.
+#
+#   27c6:5395    a reader listed in fingerprint-key-readers
+
+set -eu
+
+READERS=/usr/share/wildos-settings/fingerprint-key-readers
+AGREED=/etc/wildos/fingerprint-keys
+
+fail() {
+    echo "$1" >&2
+    exit "${2:-1}"
+}
+
+[ -n "${PKEXEC_UID:-}" ] || fail "Settings must ask for this." 2
+[ $# -eq 1 ] || fail "usage: settings-fingerprint-key VENDOR:PRODUCT" 2
+case "$1" in
+    [0-9a-f][0-9a-f][0-9a-f][0-9a-f]:[0-9a-f][0-9a-f][0-9a-f][0-9a-f]) ;;
+    *) fail "usage: settings-fingerprint-key VENDOR:PRODUCT" 2 ;;
+esac
+grep -qxF "$1" "$READERS" || fail "This reader doesn't need a pairing key." 2
+
+umask 022
+mkdir -p "$AGREED"
+: > "$AGREED/$1" || fail "Wild OS could not save the change."

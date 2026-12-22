@@ -5326,6 +5326,14 @@
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>Svep några gånger till, lite till vänster eller höger om mitten varje gång, så att det fungerar hur du än sveper.</translation>
         </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>Den här läsaren behöver en ny parkopplingsnyckel</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>När du konfigurerar ett finger skrivs en ny parkopplingsnyckel till fingeravtrycksläsaren. Om du även använder Windows Hello på den här datorn kan den be om din PIN-kod en gång.</translation>
+        </message>
     </context>
     <context>
         <name>Firewall</name>

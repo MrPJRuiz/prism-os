@@ -5329,6 +5329,14 @@
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>Perbraukite dar kelis kartus, kaskart šiek tiek kairiau ar dešiniau vidurio, kad veiktų, kaip bebrauktumėte.</translation>
         </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>Šiam skaitytuvui reikia naujo susiejimo rakto</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>Nustatant pirštą į pirštų atspaudų skaitytuvą įrašomas naujas susiejimo raktas. Jei šiame kompiuteryje naudojate ir „Windows Hello“, ji gali vieną kartą paprašyti jūsų PIN kodo.</translation>
+        </message>
     </context>
     <context>
         <name>Firewall</name>

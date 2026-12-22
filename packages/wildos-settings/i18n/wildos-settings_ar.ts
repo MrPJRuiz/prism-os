@@ -5338,6 +5338,14 @@
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>مرّر إصبعك بضع مرات أخرى، قليلًا إلى يسار المنتصف أو يمينه في كل مرة، ليعمل بأي طريقة تمرّر بها.</translation>
         </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>يحتاج هذا القارئ إلى مفتاح اقتران جديد</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>يؤدي إعداد إصبع إلى كتابة مفتاح اقتران جديد في قارئ بصمات الأصابع. إذا كنت تستخدم Windows Hello أيضًا على هذا الكمبيوتر، فقد يطلب منك رمز PIN مرة واحدة.</translation>
+        </message>
     </context>
     <context>
         <name>Firewall</name>

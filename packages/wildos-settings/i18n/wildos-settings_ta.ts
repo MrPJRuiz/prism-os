@@ -5326,6 +5326,14 @@
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>இன்னும் சில முறை ஸ்வைப் செய்யவும், ஒவ்வொரு முறையும் நடுவிலிருந்து சற்று இடது அல்லது வலது பக்கமாக, அப்போது எப்படி ஸ்வைப் செய்தாலும் வேலை செய்யும்.</translation>
         </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>இந்த வாசிப்பானுக்கு ஒரு புதிய இணைத்தல் விசை தேவை</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>ஒரு விரலை அமைக்கும்போது உங்கள் கைரேகை வாசிப்பானில் ஒரு புதிய இணைத்தல் விசை எழுதப்படும். இந்த PC இல் Windows Hello ஐயும் பயன்படுத்தினால், அது ஒருமுறை உங்கள் PIN ஐக் கேட்கலாம்.</translation>
+        </message>
     </context>
     <context>
         <name>Firewall</name>

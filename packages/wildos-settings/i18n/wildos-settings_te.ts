@@ -5326,6 +5326,14 @@
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>మరికొన్ని సార్లు స్వైప్ చేయండి, ప్రతిసారీ మధ్య నుండి కొంచెం ఎడమకు లేదా కుడికి, తద్వారా మీరు ఎలా స్వైప్ చేసినా పని చేస్తుంది.</translation>
         </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>ఈ రీడర్‌కు కొత్త జత చేసే కీ అవసరం</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>వేలిని సెటప్ చేసినప్పుడు మీ వేలిముద్ర రీడర్‌లో కొత్త జత చేసే కీ రాయబడుతుంది. మీరు ఈ PCలో Windows Helloను కూడా ఉపయోగిస్తుంటే, అది ఒకసారి మీ PINను అడగవచ్చు.</translation>
+        </message>
     </context>
     <context>
         <name>Firewall</name>

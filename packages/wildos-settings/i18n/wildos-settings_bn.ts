@@ -5326,6 +5326,14 @@
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>আরও কয়েকবার সোয়াইপ করুন, প্রতিবার মাঝখান থেকে একটু বাঁয়ে বা ডানে, যাতে যেভাবেই সোয়াইপ করুন কাজ করে।</translation>
         </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>এই রিডারের একটি নতুন পেয়ারিং কী প্রয়োজন</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>আঙুল সেট আপ করলে আপনার আঙুলের ছাপ রিডারে একটি নতুন পেয়ারিং কী লেখা হয়। আপনি এই পিসিতে Windows Hello-ও ব্যবহার করলে সেটি একবার আপনার পিন চাইতে পারে।</translation>
+        </message>
     </context>
     <context>
         <name>Firewall</name>

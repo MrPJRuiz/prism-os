@@ -5323,6 +5323,14 @@
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>Húzza végig még néhányszor, minden alkalommal kicsit a középtől balra vagy jobbra, hogy bárhogy húzza is, működjön.</translation>
         </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>Ennek az olvasónak új párosítási kulcsra van szüksége</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>Egy ujj beállításakor új párosítási kulcs kerül az ujjlenyomat-olvasóba. Ha ezen a számítógépen a Windows Hellót is használja, az egyszer kérheti a PIN-kódját.</translation>
+        </message>
     </context>
     <context>
         <name>Firewall</name>

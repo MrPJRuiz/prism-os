@@ -5326,6 +5326,14 @@
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>Faites-le glisser encore quelques fois, un peu à gauche ou à droite du centre à chaque fois, pour que cela fonctionne quelle que soit votre façon de le faire glisser.</translation>
         </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>Ce lecteur a besoin d'une nouvelle clé de jumelage</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>La configuration d'un doigt écrit une nouvelle clé de jumelage dans votre lecteur d'empreintes digitales. Si vous utilisez aussi Windows Hello sur ce PC, il peut vous demander une fois votre code PIN.</translation>
+        </message>
     </context>
     <context>
         <name>Firewall</name>

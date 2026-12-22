@@ -5323,6 +5323,14 @@
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>어떻게 밀어도 인식되도록 매번 가운데에서 조금 왼쪽이나 오른쪽으로 몇 번 더 밀어 주세요.</translation>
         </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>이 판독기에 새 페어링 키가 필요합니다</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>손가락을 설정하면 지문 판독기에 새 페어링 키가 기록됩니다. 이 PC에서 Windows Hello도 사용하는 경우 PIN을 한 번 입력하라는 메시지가 표시될 수 있습니다.</translation>
+        </message>
     </context>
     <context>
         <name>Firewall</name>

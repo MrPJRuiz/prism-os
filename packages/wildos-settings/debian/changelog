@@ -1,3 +1,12 @@
+wildos-settings (0.1.295) trixie; urgency=medium
+
+  * Setting up a finger on a reader whose driver writes its own pairing key
+    into it (Goodix 27c6:5395) first says so, with Cancel or Continue. The
+    driver writes nothing until then. Readers it applies to are listed in
+    fingerprint-key-readers. Both sentences are in every language.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 12:45:00 +0000
+
 wildos-settings (0.1.294) trixie; urgency=medium
 
   * Settings, Windows apps, Windows mode has a new switch, "Border round

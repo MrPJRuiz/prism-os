@@ -5326,6 +5326,14 @@
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>कुछ बार और स्वाइप करें, हर बार बीच से थोड़ा बाएँ या दाएँ, ताकि आप जैसे भी स्वाइप करें यह काम करे।</translation>
         </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>इस रीडर को एक नई पेयरिंग कुंजी चाहिए</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>उंगली सेट अप करने पर आपके फ़िंगरप्रिंट रीडर में एक नई पेयरिंग कुंजी लिखी जाती है। अगर आप इस पीसी पर Windows Hello भी इस्तेमाल करते हैं, तो वह एक बार आपका पिन मांग सकता है।</translation>
+        </message>
     </context>
     <context>
         <name>Firewall</name>

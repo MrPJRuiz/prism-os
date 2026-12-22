@@ -6,7 +6,8 @@
      /usr/libexec/wildos, which takes only its own fixed requests:
      settings-update-policy and settings-update-schedule (Updates),
      settings-users and
-     settings-fingerprint and settings-security-keys (Accounts),
+     settings-fingerprint, settings-fingerprint-key and
+     settings-security-keys (Accounts),
      settings-locale and settings-time-source (Time and language),
      settings-protection,
      settings-firewall and settings-firewall-off (Privacy and security),
@@ -274,6 +275,20 @@
       <allow_active>auth_admin_keep</allow_active>
     </defaults>
     <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/wildos/settings-fingerprint</annotate>
+  </action>
+
+  <!-- Your own password, like fprintd's question when it saves a finger:
+       the setup dialog answers both with the one it just checked. -->
+  <action id="org.wildos.settings.fingerprint-key">
+    <description>Give a fingerprint reader a new pairing key</description>
+    <message>Let Wild OS write a new pairing key into the fingerprint reader?</message>
+    <icon_name>security-high</icon_name>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_self</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/wildos/settings-fingerprint-key</annotate>
   </action>
 
   <action id="org.wildos.settings.security-keys">

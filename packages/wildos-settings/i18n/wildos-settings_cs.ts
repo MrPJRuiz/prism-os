@@ -5329,6 +5329,14 @@
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>Přejeďte ještě několikrát, pokaždé trochu vlevo nebo vpravo od středu, aby to fungovalo, ať přejíždíte jakkoli.</translation>
         </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>Tato čtečka potřebuje nový párovací klíč</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>Nastavením prstu se do čtečky otisků prstů zapíše nový párovací klíč. Pokud na tomto počítači používáte také Windows Hello, může vás jednou požádat o PIN.</translation>
+        </message>
     </context>
     <context>
         <name>Firewall</name>

@@ -10,6 +10,9 @@ import WildOS.UI as UI
 // 460px dialog over the dimmed window that moves through four steps, with
 // the dots at the bottom showing where you are.
 //
+//   0  Only for a reader whose driver writes its own pairing key into it
+//      (Fingerprint.newKey): what that means, with Cancel or Continue.
+//      Nothing opens the reader before Continue. No dots.
 //   1  Confirm it's you: the password, checked, then handed to fprintd's
 //      polkit question so nothing else asks for it.
 //   2  Touch the sensor, then lift (or, on a swipe reader, swipe down it):
@@ -26,6 +29,7 @@ T.Popup {
     id: dialog
 
     property int step: 1
+    property bool keyAgreed: false
     property string error
     // The enrolment ended for good (a duplicate, a full reader, or a reader
     // that kept resetting after starting again by itself); Try again starts
@@ -52,7 +56,13 @@ T.Popup {
             return;
         }
         error = "";
-        Fingerprint.begin(passwordInput.text);
+        Fingerprint.begin(passwordInput.text, keyAgreed);
+    }
+
+    function agreeKey() {
+        keyAgreed = true;
+        step = 1;
+        passwordInput.forceActiveFocus();
     }
 
     function anotherFinger() {
@@ -108,12 +118,13 @@ T.Popup {
     closePolicy: T.Popup.CloseOnEscape
 
     onAboutToShow: {
-        step = 1;
+        step = Fingerprint.newKey ? 0 : 1;
+        keyAgreed = false;
         error = "";
         failure = "";
         passwordInput.text = "";
     }
-    onOpened: passwordInput.forceActiveFocus()
+    onOpened: (step === 0 ? cancelButton : passwordInput).forceActiveFocus()
     onClosed: Fingerprint.finish()
 
     T.Overlay.modal: Rectangle {
@@ -158,7 +169,7 @@ T.Popup {
             spacing: 14
 
             Item {
-                visible: dialog.step === 1
+                visible: dialog.step <= 1
                 Layout.alignment: Qt.AlignHCenter
                 implicitWidth: 44
                 implicitHeight: 56
@@ -309,7 +320,8 @@ T.Popup {
                 UI.Label {
                     Layout.fillWidth: true
                     horizontalAlignment: Text.AlignHCenter
-                    text: dialog.step === 1 ? qsTr("First, confirm it's you")
+                    text: dialog.step === 0 ? qsTr("This reader needs a new pairing key")
+                        : dialog.step === 1 ? qsTr("First, confirm it's you")
                         : dialog.step === 2 ? (dialog.swipe ? qsTr("Swipe your finger down the reader") : qsTr("Touch the sensor, then lift"))
                         : dialog.step === 3 ? (dialog.swipe ? qsTr("Keep swiping") : qsTr("Now the edges"))
                         : qsTr("You're all set")
@@ -321,7 +333,9 @@ T.Popup {
                     Layout.alignment: Qt.AlignHCenter
                     Layout.preferredWidth: Math.min(360, parent.width)
                     horizontalAlignment: Text.AlignHCenter
-                    text: dialog.step === 1
+                    text: dialog.step === 0
+                        ? qsTr("Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.")
+                        : dialog.step === 1
                         ? qsTr("Enter the password for %1. You'll still need it to unlock the disk at start-up and if the reader stops working.")
                             .arg(Users.me.realName || Users.me.userName || qsTr("this account"))
                         : dialog.step === 4
@@ -423,6 +437,7 @@ T.Popup {
             }
 
             Row {
+                visible: dialog.step > 0
                 Layout.alignment: Qt.AlignHCenter
                 spacing: 6
                 Accessible.role: Accessible.StaticText
@@ -466,6 +481,7 @@ T.Popup {
                 spacing: 8
 
                 DialogButton {
+                    id: cancelButton
                     text: qsTr("Cancel")
                     visible: dialog.step < 4
                     onClicked: dialog.close()
@@ -473,9 +489,9 @@ T.Popup {
                 DialogButton {
                     text: qsTr("Continue")
                     primary: true
-                    visible: dialog.step === 1
-                    enabled: passwordInput.text.length > 0 && !dialog.checking
-                    onClicked: dialog.submit()
+                    visible: dialog.step <= 1
+                    enabled: dialog.step === 0 || (passwordInput.text.length > 0 && !dialog.checking)
+                    onClicked: dialog.step === 0 ? dialog.agreeKey() : dialog.submit()
                 }
                 DialogButton {
                     text: qsTr("Try again")

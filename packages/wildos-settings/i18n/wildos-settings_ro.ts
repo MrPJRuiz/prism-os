@@ -5329,6 +5329,14 @@
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>Mai glisați de câteva ori, de fiecare dată puțin la stânga sau la dreapta centrului, ca să funcționeze oricum ați glisa.</translation>
         </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>Acest cititor are nevoie de o nouă cheie de asociere</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>Configurarea unui deget scrie o nouă cheie de asociere în cititorul de amprente. Dacă folosiți și Windows Hello pe acest PC, este posibil să vă ceară o dată codul PIN.</translation>
+        </message>
     </context>
     <context>
         <name>Firewall</name>

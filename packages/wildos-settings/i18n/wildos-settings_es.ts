@@ -5326,6 +5326,14 @@
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>Desliza unas cuantas veces más, un poco a la izquierda o a la derecha del centro cada vez, para que funcione deslices como deslices.</translation>
         </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>Este lector necesita una nueva clave de emparejamiento</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>Al configurar un dedo, se escribe una nueva clave de emparejamiento en el lector de huellas digitales. Si también usas Windows Hello en este PC, es posible que te pida el PIN una vez.</translation>
+        </message>
     </context>
     <context>
         <name>Firewall</name>

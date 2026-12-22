@@ -5323,6 +5323,14 @@
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>Leret beberapa kali lagi, sedikit ke kiri atau kanan bahagian tengah setiap kali, supaya ia berfungsi bagaimanapun anda meleret.</translation>
         </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>Pembaca ini memerlukan kunci gandingan baharu</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>Menyediakan jari akan menulis kunci gandingan baharu ke dalam pembaca cap jari anda. Jika anda turut menggunakan Windows Hello pada PC ini, PIN anda mungkin diminta sekali.</translation>
+        </message>
     </context>
     <context>
         <name>Firewall</name>

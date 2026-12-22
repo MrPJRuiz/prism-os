@@ -5323,6 +5323,14 @@
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>再滑動幾次，每次稍微偏左或偏右，這樣無論怎麼滑動都能使用。</translation>
         </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>這個讀取器需要新的配對金鑰</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>設定手指時，會將新的配對金鑰寫入指紋讀取器。如果您在這部電腦上也使用 Windows Hello，它可能會要求您輸入一次 PIN。</translation>
+        </message>
     </context>
     <context>
         <name>Firewall</name>

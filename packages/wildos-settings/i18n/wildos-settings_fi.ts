@@ -5326,6 +5326,14 @@
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>Pyyhkäise vielä muutaman kerran, joka kerta hieman keskikohdan vasemmalle tai oikealle puolelle, jotta se toimii, miten tahansa pyyhkäisetkin.</translation>
         </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>Tämä lukija tarvitsee uuden pariliitosavaimen</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>Sormen määrittäminen kirjoittaa sormenjälkitunnistimeen uuden pariliitosavaimen. Jos käytät tällä tietokoneella myös Windows Helloa, se voi pyytää PIN-koodiasi kerran.</translation>
+        </message>
     </context>
     <context>
         <name>Firewall</name>

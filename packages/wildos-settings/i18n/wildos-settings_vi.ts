@@ -5323,6 +5323,14 @@
             <source>Swipe a few more times, a little to the left or right of centre each time, so it works however you swipe.</source>
             <translation>Vuốt thêm vài lần, mỗi lần lệch sang trái hoặc phải của chính giữa một chút, để dùng được dù bạn vuốt kiểu nào.</translation>
         </message>
+        <message>
+            <source>This reader needs a new pairing key</source>
+            <translation>Đầu đọc này cần một khóa ghép nối mới</translation>
+        </message>
+        <message>
+            <source>Setting up a finger writes a new pairing key into your fingerprint reader. If you also use Windows Hello on this PC, it may ask for your PIN once.</source>
+            <translation>Khi thiết lập ngón tay, một khóa ghép nối mới sẽ được ghi vào đầu đọc vân tay của bạn. Nếu bạn cũng dùng Windows Hello trên PC này, nó có thể hỏi mã PIN của bạn một lần.</translation>
+        </message>
     </context>
     <context>
         <name>Firewall</name>
