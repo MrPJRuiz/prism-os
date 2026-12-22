@@ -5,8 +5,12 @@ wildos-report (0.1.33) trixie; urgency=medium
     private details replaced (#386).
   * The router's and this computer's hardware addresses are also replaced
     where the kernel logs them as bare bytes ("ll header").
+  * The logs in a report end with what the graphics cards run on (driver,
+    VBIOS, firmware versions, IOMMU group, screens) and the kernel's lines
+    about graphics from the three start-ups before, so a start-up that ended
+    in a blank screen can be looked into afterwards (#353).
 
- -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 10:31:00 +0000
+ -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 13:00:00 +0000
 
 wildos-report (0.1.32) trixie; urgency=medium
   * A report about Windows mode attaches what Windows was showing when

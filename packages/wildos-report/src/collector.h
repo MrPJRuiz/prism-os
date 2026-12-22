@@ -37,6 +37,9 @@ struct RawReport {
     // The end of the whole Windows desktop's log when it was open lately:
     // its connection ending by itself is reported like a crash (#304).
     QString desktopLog;
+    // What the graphics cards run on (firmware, VBIOS, IOMMU group), and the
+    // kernel's lines about them in the start-ups before this one (#353).
+    QString graphics;
     // Serial numbers only root can read, for the redactor.
     QStringList serials;
     // False when the system's own log could not be read (no administrator):

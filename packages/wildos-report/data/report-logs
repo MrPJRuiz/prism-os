@@ -1,8 +1,9 @@
 #!/bin/sh
 # Reads what Report a problem needs from the system journal, which only
 # administrators can read: the log for a time window, the crash records and
-# this boot's whole log, how the network stands now, plus the PC's serial
-# numbers so the app can remove them. Runs through pkexec
+# this boot's whole log, how the network stands now, what the graphics cards
+# run on and what the kernel said about them in the start-ups before, plus
+# the PC's serial numbers so the app can remove them. Runs through pkexec
 # (org.wildos.report.read-logs), or as root from start-up recovery.
 #
 #   report-logs collect SINCE UNTIL [BOOT]
@@ -90,3 +91,41 @@ fi
 
 echo "@@ boot"
 journalctl --no-pager -q -o json --output-fields="$fields" -b "$boot" -n 60000 "$@" 2>/dev/null || true
+
+# A start-up that ends in a blank screen is reported from a later one, often
+# in safe graphics, so what the driver said is in an older log, and which
+# firmware the card runs is nowhere in any log.
+echo "@@ graphics"
+for dev in /sys/bus/pci/devices/*; do
+    case $(cat "$dev/class" 2>/dev/null) in 0x03*) ;; *) continue ;; esac
+    driver=$(basename "$(readlink "$dev/driver" 2>/dev/null)")
+    echo "${dev##*/}: $(cat "$dev/vendor"):$(cat "$dev/device") revision $(cat "$dev/revision" 2>/dev/null), driver ${driver:-none}"
+    if [ -e "$dev/iommu_group" ]; then
+        echo "  IOMMU group $(basename "$(readlink "$dev/iommu_group")"), $(cat "$dev/iommu_group/type" 2>/dev/null)"
+    else
+        echo "  no IOMMU group"
+    fi
+    for f in vbios_version mem_info_vram_total mem_info_gtt_total; do
+        [ -r "$dev/$f" ] && echo "  $f $(cat "$dev/$f" 2>/dev/null)"
+    done
+    # amdgpu's own list, one file per part of the chip.
+    for f in "$dev"/fw_version/*; do
+        [ -r "$f" ] && printf '  %s %s\n' "${f##*/}" "$(cat "$f" 2>/dev/null)"
+    done
+    for f in "$dev"/drm/card*/card*-*/status; do
+        [ -r "$f" ] && printf '  %s %s, %s\n' "$(basename "${f%/status}")" "$(cat "$f")" "$(cat "${f%status}enabled" 2>/dev/null)"
+    done
+done
+dpkg-query -W -f '${Package} ${Version}\n' amd64-microcode firmware-amd-graphics firmware-intel-graphics \
+    firmware-nvidia-graphics libgl1-mesa-dri mesa-va-drivers 2>/dev/null | grep ' .' || true
+last=$boot
+while [ "$last" -gt "$((boot - 3))" ]; do
+    last=$((last - 1))
+    kernel=$(journalctl --no-pager -q -k -b "$last" -o short-iso 2>/dev/null) || break
+    [ -n "$kernel" ] || break
+    echo
+    echo "Start-up $last:"
+    printf '%s\n' "$kernel" | grep -v 'audit' \
+        | grep -E 'Command line: |amdgpu|radeon|i915|nouveau|nvidia|NVRM| xe |\[drm|simple-framebuffer|simpledrm|iommu: |AMD-Vi|DMAR|IO_PAGE_FAULT' \
+        | cut -d' ' -f1,3- | cut -c1-400 | head -n 250 || true
+done
