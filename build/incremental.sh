@@ -32,7 +32,7 @@ SQUASH_LEVEL=${PRISMOS_SQUASH_LEVEL:-6}
 inc_base_stamp() {
     (
         echo "package-channel=${PRISMOS_PACKAGES_CHANNEL:-stable}"
-        sha256sum "$SRC/tools/build-prism-sqlite.sh"
+        sha256sum "$SRC/tools/"{build,package}-prism-sqlite.sh
         cd "$SRC/build"
         find packages.list Dockerfile build.sh prism-dkms.sh run-hooks.sh hooks keys patches -type f -print0 \
             | sort -z | xargs -0 sha256sum

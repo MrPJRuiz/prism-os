@@ -1,80 +1,42 @@
 #!/bin/bash
-# Build in a clean trixie workspace with build-essential, unzip, openssl,
-# tcl8.6, curl and zlib1g-dev. Pass an already downloaded source zip if offline.
+# Run only in a fresh disposable prismos-builder. The two architectures must
+# carry precisely the same version for Debian Multi-Arch: same.
 set -euo pipefail
-[ "${PRISMOS_PACKAGES_CHANNEL:-}" = beta ] || { echo "Beta only" >&2; exit 1; }
-[ "$(dpkg --print-architecture)" = amd64 ] || exit 1
-dest=$PWD
-work=$(mktemp -d)
-trap 'rm -rf -- "$work"' EXIT
-if [ "$#" = 1 ]; then
-    cp "$1" "$work/src.zip"
-else
-    curl -fLSs https://www.sqlite.org/2026/sqlite-src-3550000.zip -o "$work/src.zip"
-fi
-cd "$work"
-[ "$(openssl dgst -sha3-256 -r src.zip | cut -d' ' -f1)" = 1f452f4ec87773effe57e6cb21a437383b90837d4ad68873de3cecca3c193f0f ] || exit 1
-unzip -q src.zip
-cd sqlite-src-3550000
-# Generate the parser from source so UPDATE/DELETE LIMIT is actually supported.
-flags=(-O2 -fPIC -fcf-protection -fstack-protector-strong -fstack-clash-protection -D_FORTIFY_SOURCE=3
-    -DSQLITE_ENABLE_UPDATE_DELETE_LIMIT
-    -DSQLITE_ENABLE_COLUMN_METADATA
-    -DSQLITE_ENABLE_DBPAGE_VTAB
-    -DSQLITE_ENABLE_DBSTAT_VTAB
-    -DSQLITE_ENABLE_FTS3
-    -DSQLITE_ENABLE_FTS3_PARENTHESIS
-    -DSQLITE_ENABLE_FTS3_TOKENIZER
-    -DSQLITE_ENABLE_FTS4
-    -DSQLITE_ENABLE_FTS5
-    -DSQLITE_ENABLE_MATH_FUNCTIONS
-    -DSQLITE_ENABLE_PREUPDATE_HOOK
-    -DSQLITE_ENABLE_RTREE
-    -DSQLITE_ENABLE_SESSION
-    -DSQLITE_ENABLE_STMTVTAB
-    -DSQLITE_ENABLE_UNLOCK_NOTIFY
-    -DSQLITE_LIKE_DOESNT_MATCH_BLOBS
-    -DSQLITE_MAX_VARIABLE_NUMBER=250000
-    -DSQLITE_MAX_EXPR_DEPTH=1000
-    -DSQLITE_SECURE_DELETE
-    -DSQLITE_SOUNDEX
-    -DSQLITE_USE_URI
-    -DSQLITE_ALLOW_ROWID_IN_VIEW
-    -DSQLITE_THREADSAFE=1
-    -DSQLITE_TEMP_STORE=1
-    -DSQLITE_MAX_WORKER_THREADS=8)
-CFLAGS="${flags[*]}" ./configure --disable-tcl --disable-static --disable-readline --with-tclsh="$(command -v tclsh8.6)"
-make -j4 sqlite3.c sqlite3.h shell.c
-pkg=$work/pkg
-lib=$pkg/usr/lib/prismos/sqlite
-mkdir -p "$lib" "$pkg/usr/bin" "$pkg/DEBIAN"
-gcc "${flags[@]}" -DNDEBUG -D_HAVE_SQLITE_CONFIG_H -I. -shared -Wl,-soname,libsqlite3.so.0,-z,relro,-z,now -o "$lib/libsqlite3.so.0" sqlite3.c -lm -ldl -lpthread
-gcc "${flags[@]}" -I. -DSQLITE_HAVE_ZLIB -Wl,-z,relro,-z,now,-rpath,/usr/lib/prismos/sqlite \
-    shell.c -L"$lib" -l:libsqlite3.so.0 -lz -lm -ldl -lpthread -o "$pkg/usr/bin/prism-sqlite3"
-symbols() { nm -D --defined-only "$1" | awk '$3 ~ /^sqlite3_/ {print $3}' | LC_ALL=C sort; }
-export LC_ALL=C
-missing=$(comm -23 <(symbols /usr/lib/x86_64-linux-gnu/libsqlite3.so.0) <(symbols "$lib/libsqlite3.so.0"))
-[ -z "$missing" ] || { echo "$missing" >&2; exit 1; }
-result=$(LD_LIBRARY_PATH="$lib" "$pkg/usr/bin/prism-sqlite3" -bail probe.db <<'SQL'
-SELECT sqlite_version();
-PRAGMA journal_mode=WAL;
-PRAGMA synchronous=FULL;
-CREATE VIRTUAL TABLE search USING fts5(body);
-CREATE VIRTUAL TABLE geo USING rtree(id,lo,hi);
-CREATE TABLE test(x);
-INSERT INTO test VALUES(1),(2);
-DELETE FROM test LIMIT 1;
-SELECT count(*) FROM test;
-PRAGMA integrity_check;
-SQL
+[[ ${PRISMOS_PACKAGES_CHANNEL:-} == beta && -e /.dockerenv ]]
+dest=$(realpath "${1:?output directory}")
+tools=$(dirname "$(realpath "$0")")
+mkdir /sql
+cd /sql
+dpkg --add-architecture i386
+apt-get update
+export DEBIAN_FRONTEND=noninteractive
+apt-get install --no-remove -y binutils-i686-linux-gnu tcl8.6-dev tcl9.0-dev libtommath-dev chrpath lynx libicu-dev gcc-multilib libc6-dev:i386 libreadline-dev:i386 zlib1g-dev:i386 libicu-dev:i386 tcl8.6-dev:i386 tcl9.0-dev:i386 libtommath-dev:i386 libreadline-dev
+# Digests from Debian's signed Sources index. No sid binaries or repos.
+cat >SHA256SUMS <<'EOF'
+520954ee964b427c3443e11b7f78053dd45589731672d94217b37f3f0199f4c4  sqlite3_3.55.0-1.dsc
+3e2dcb4472f49f0407e93cbfe2854972e5f8d261ac1923dfec18024388542e93  sqlite3_3.55.0-1.debian.tar.xz
+5a39b6f439c3cc4ab0e850522c189e8d71825c5cd8436f650c66d3dadd3a483a  sqlite3_3.55.0.orig-www.tar.xz
+6d39ea6d031ff37fbc48a1bd3e589f046b745700db0b806b4cf04f2231179f00  sqlite3_3.55.0.orig.tar.xz
+EOF
+while read -r digest file; do
+    /usr/lib/apt/apt-helper download-file "https://deb.debian.org/debian/pool/main/s/sqlite3/$file" "$file" "SHA256:$digest"
+done <SHA256SUMS
+sha256sum -c SHA256SUMS
+dpkg-source -x sqlite3_3.55.0-1.dsc
+cd sqlite3-3.55.0
+sed -i 's/tcl9.1-dev/tcl9.0-dev/;s/, pkgconf,/, pkgconf:native,/' debian/control
+sed -i 's/TCLV_SECONDARY = 9.1/TCLV_SECONDARY = 9.0/' debian/rules
+sed -i '1i sqlite3 (3.55.0-1~prismos1) trixie; urgency=medium\n\n  * Rebuild for Prism OS Beta with trixie Tcl 9.0 and 8.6.\n\n -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 14:51:00 +0000\n' debian/changelog
+cp -a . ../i386
+dpkg-buildpackage -B -us -uc -J6
+(
+    cd ../i386
+    mkdir -p /sql/bin
+    printf '#!/bin/sh\nexec gcc -m32 "$@"\n' >/sql/bin/i686-linux-gnu-gcc
+    chmod +x /sql/bin/i686-linux-gnu-gcc
+    export PATH=/sql/bin:$PATH CC=i686-linux-gnu-gcc PKG_CONFIG=pkg-config PKG_CONFIG_LIBDIR=/usr/lib/i386-linux-gnu/pkgconfig:/usr/share/pkgconfig
+    export DEB_BUILD_OPTIONS=parallel=6
+    dpkg-buildpackage -B -ai386 -us -uc -J6
 )
-[ "$result" = $'3.55.0\nwal\n1\nok' ] || exit 1
-cat >"$pkg/DEBIAN/control" <<'CONTROL'
-Package: prismos-sqlite
-Version: 3.55.0-1~beta1
-Architecture: amd64
-Maintainer: Prism OS Developers <updates@sysvoid.com>
-Depends: libc6 (>= 2.41), zlib1g
-Description: Private SQLite runtime and command line for Prism OS Beta
-CONTROL
-dpkg-deb --root-owner-group --build "$pkg" "$dest/prismos-sqlite_3.55.0-1~beta1_amd64.deb"
+cd /sql
+bash "$tools/package-prism-sqlite.sh" "$dest"

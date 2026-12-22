@@ -1,6 +1,6 @@
 prismos-mail (0.2.55) trixie; urgency=medium
 
-  * Use the private SQLite runtime on Beta when available.
+  * Use the system SQLite runtime for Mail and Calendar.
   * Skip redundant writes when reopening the search index and cached mail.
   * Dates in Mail and Calendar read properly in every language, without a
     stray "de", comma or year mark.

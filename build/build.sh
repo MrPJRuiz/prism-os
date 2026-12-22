@@ -291,9 +291,9 @@ else
     rm -f "$WORK"/build-*.log
 fi
 find "$WORK/pkgsrc" -maxdepth 1 -name '*.deb' -exec mv {} "$WORK/repo/" \;
-if [[ ${PRISMOS_PACKAGES_CHANNEL:-} = beta && ( $PACKAGES_ONLY = 0 || -z ${PRISMOS_ONLY:-} ||
-      " ${PRISMOS_ONLY:-} " = *" prismos-mail "* || " ${PRISMOS_ONLY:-} " = *" prismos-sqlite "* ) ]]; then
-    (cd "$WORK/repo" && bash "$SRC/tools/build-prism-sqlite.sh")
+if [[ ${PRISMOS_PACKAGES_CHANNEL:-} = beta && -d /sqlite-beta ]]; then
+    (cd /sqlite-beta && sha256sum -c --quiet SHA256SUMS)
+    cp /sqlite-beta/*.deb "$WORK/repo/"
 fi
 # Every package asked for has to have come out of it.
 for name in "${built[@]:-}"; do
@@ -2296,8 +2296,12 @@ ls -1 "$WORK/repo"/*.deb
 # and Kicksecure packages rebuilt or repacked with Prism OS changes, without
 # debug symbols.
 rm -rf "$OUT/debs" && mkdir -p "$OUT/debs"
-find "$WORK/repo" -maxdepth 1 \( -name 'prismos-*.deb' -o -name '*+prismos[0-9]*.deb' \) ! -name '*-dbgsym_*' \
+find "$WORK/repo" -maxdepth 1 \( -name 'prismos-*.deb' -o -name '*+prismos[0-9]*.deb' \) ! -name '*-dbgsym_*' ! -name 'prismos-sqlite_*' \
     -exec cp {} "$OUT/debs/" \;
+# Ship the runtime and CLI together with their Beta companion.
+if [ -d /sqlite-beta ] && [ "${PRISMOS_PACKAGES_CHANNEL:-}" = beta ]; then
+    cp /sqlite-beta/{prismos-sqlite,libsqlite3-0,sqlite3}_*_amd64.deb "$OUT/debs/"
+fi
 if [ "$PACKAGES_ONLY" = 1 ]; then
     rm -rf "$WORK/pkgsrc" "$WORK/repo"
     log "Done: $(ls "$OUT/debs" | wc -l) packages in out/debs"
