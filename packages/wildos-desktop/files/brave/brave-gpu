@@ -2,32 +2,48 @@
 # Prints "off" when Brave should not use the graphics card: the screens are
 # driven by an NVIDIA card on the open nouveau driver, where Chromium's GPU
 # process greys out the window or flickers (a GTX 980 Ti tester, fixed by
-# --disable-gpu). Prints "on" otherwise.
+# --disable-gpu), or by a Radeon HD 5000 or 6000 (or a chip of that family
+# sold under a later number), where every Chromium browser smears and flickers
+# on Wayland and can freeze the computer (Mesa issues 16188 and 11200, a Mac
+# mini with an HD 6630M in issue 390). Prints "on" otherwise.
 #
 # What counts is the card the screens are plugged into. A desktop with the
 # processor's Intel graphics switched on in the firmware but nothing plugged
-# into it still draws everything on nouveau; a laptop whose panel is on the
-# Intel or AMD chip keeps acceleration, as Brave draws there.
-nouveau=
+# into it still draws everything on the other card; a laptop whose panel is on
+# the Intel or a newer AMD chip keeps acceleration, as Brave draws there.
+sys=${1:-/sys}
+bad=
 other=
-shown_nouveau=
+shown_bad=
 shown_other=
-for card in /sys/class/drm/card[0-9] /sys/class/drm/card[0-9][0-9]; do
+
+# The family Linux calls Evergreen and Northern Islands (Cedar, Redwood,
+# Juniper, Cypress, Barts, Turks, Caicos, Sumo and Palm), by PCI device
+# number. Older and newer Radeons on the same driver have no such reports.
+old_radeon() {
+    case $(cat "$1/device/device" 2>/dev/null) in
+        0x67[2-7]?|0x684[0-39]|0x685[089]|0x68[89a-f]?|0x964?|0x980?) return 0 ;;
+    esac
+    return 1
+}
+
+for card in "$sys"/class/drm/card[0-9] "$sys"/class/drm/card[0-9][0-9]; do
     [ -e "$card/device/driver" ] || continue
     driver=$(basename "$(readlink "$card/device/driver")")
     shown=
     for status in "$card"/"$(basename "$card")"-*/status; do
         [ "$(cat "$status" 2>/dev/null)" = connected ] && shown=1
     done
+    [ "$driver" = radeon ] && old_radeon "$card" && driver=old-radeon
     case $driver in
-        nouveau) nouveau=1; [ -n "$shown" ] && shown_nouveau=1 ;;
+        nouveau|old-radeon) bad=1; [ -n "$shown" ] && shown_bad=1 ;;
         i915|xe|amdgpu|radeon|nvidia) other=1; [ -n "$shown" ] && shown_other=1 ;;
     esac
 done
 
-if [ -n "$shown_nouveau" ] || [ -n "$shown_other" ]; then
-    [ -n "$shown_nouveau" ] && [ -z "$shown_other" ] && { echo off; exit 0; }
-elif [ -n "$nouveau" ] && [ -z "$other" ]; then
+if [ -n "$shown_bad" ] || [ -n "$shown_other" ]; then
+    [ -n "$shown_bad" ] && [ -z "$shown_other" ] && { echo off; exit 0; }
+elif [ -n "$bad" ] && [ -z "$other" ]; then
     # No screen reported as connected (some cards only say so once a
     # session has started): go by the drivers alone.
     echo off

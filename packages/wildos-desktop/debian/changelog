@@ -1,3 +1,10 @@
+wildos-desktop (0.1.81) trixie; urgency=medium
+
+  * Brave, Chrome and Chromium draw without the graphics card on Radeon HD
+    5000 and 6000 cards, where pages and text came out garbled (#390).
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 10:00:00 +0000
+
 wildos-desktop (0.1.80) trixie; urgency=medium
 
   * LibreOffice Draw in "Open with" is called Wild OS Office Draw (Math and

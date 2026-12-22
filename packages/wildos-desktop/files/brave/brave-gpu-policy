@@ -2,9 +2,10 @@
 # Turns graphics acceleration off for the whole computer in Brave, Google
 # Chrome and Chromium when brave-gpu says so, through each browser's own
 # policy. On nouveau with the screen on the NVIDIA card all three freeze with
-# it on (a GTX 960 and a GTX 980 Ti so far). The launcher's --disable-gpu only
-# applies when Brave starts through it; a taskbar pin, a restart after a
-# browser update or a second install all go round it, the policy does not.
+# it on (a GTX 960 and a GTX 980 Ti so far), and on a Radeon HD 5000 or 6000
+# they draw garbage. The launcher's --disable-gpu only applies when Brave
+# starts through it; a taskbar pin, a restart after a browser update or a
+# second install all go round it, the policy does not.
 # Chrome or Chromium installed later is covered from the next start-up.
 # Run at start-up (wildos-brave-gpu.service) and when wildos-desktop is
 # installed or updated.

@@ -42,4 +42,5 @@ execute_after_dh_fixperms:
 execute_after_dh_auto_test:
 ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
 	sh tests/app-names-test.sh
+	sh tests/brave-gpu-test.sh
 endif

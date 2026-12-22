@@ -4,9 +4,10 @@
 # the processor where it can't. Installed over Brave's own link by a dpkg
 # diversion (wildos-desktop's postinst), so a Brave update keeps it.
 
-# Screens on an NVIDIA card running the open nouveau driver: no graphics
-# acceleration (brave-gpu says why). wildos-brave-gpu.service also sets it as
-# a policy, for the ways of starting Brave that skip this launcher.
+# Screens on an NVIDIA card running the open nouveau driver, or on a Radeon HD
+# 5000 or 6000: no graphics acceleration (brave-gpu says why).
+# wildos-brave-gpu.service also sets it as a policy, for the ways of starting
+# Brave that skip this launcher.
 
 # A typing method such as Vietnamese Telex runs through Fcitx 5 as KWin's input
 # method, which Chromium only talks to with these switches.
