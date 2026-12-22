@@ -7,6 +7,31 @@ The payload includes Valve's Steam Linux Runtime 4 archive alongside GE-Proton.
 Refresh both from the same checkout. Media preparation verifies the runtime
 checksum before packaging, and first login checks it again before extraction.
 
+### Beta dependency refresh
+
+For Beta only, use a disposable chroot with the Beta sources, i386 enabled,
+a temporary policy-rc.d and working DNS. Copy beta-refresh.py and
+beta-system.tsv into /tmp there. Before exporting dpkg status, run
+
+```sh
+DEBIAN_FRONTEND=noninteractive python3 /tmp/beta-refresh.py install /tmp/beta-system.tsv
+```
+
+For a disconnected rebuild, append `--pool /path/to/verified/debs`.
+This checks package names, architecture, version and SHA-256. Keep the
+Debian archive and security sources enabled for future security fixes.
+Refresh the locks when changing the base. The locks apply at image build
+time only. Remove the temporary build inputs before sealing the image.
+Use Plasma package revision prism23 or newer and the current Graphics
+tools. Re-run 88-image-manifest.sh after package installation.
+
+Set `PRISMOS_PACKAGES_CHANNEL=beta` for dependencies.sh in the dependency
+builder. This adds the matching 32-bit libraries. Use a fresh payload and
+pass beta as the fifth media.sh argument. The Beta preflight checks both
+manifests before preparing either edition.
+
+### Media preparation
+
 1. Mount the checkout at /src. In a disposable Debian 13 container with
    network access, copy the staged root's var/lib/dpkg/status to /tmp/status,
    its prismos-newer APT preferences into /etc/apt/preferences.d and its
@@ -45,7 +70,7 @@ EFI variables or signed local kernel into the image.
 1. Enable signed Debian sid source indices only. In an empty directory run
    `bash build/offline/graphics-tools.sh OUT` using the repository's absolute
    path. Install the source build dependencies from Debian 13, including
-   libefivar-dev, libefiboot-dev, libpopt-dev, libkeyutils-dev, gcc-multilib,
+   curl, libefivar-dev, libefiboot-dev, libpopt-dev, libkeyutils-dev, gcc-multilib,
    binutils-dev, help2man and gnu-efi. Install the resulting mokutil,
    efibootmgr and sbsigntool packages into the staged Beta root alongside
    the rebuilt base, installer and settings packages. Use the supported

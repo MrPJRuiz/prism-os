@@ -34,7 +34,7 @@ NoDisplay=true
 EOF
 cat >pkg/DEBIAN/control <<EOF
 Package: prism-plasma68
-Version: 6.8.4-1+prism22
+Version: 6.8.4-1+prism23
 Architecture: amd64
 Maintainer: Prism OS <build@prism.invalid>
 Depends: prismos-ui (>= 0.1.86), plasma-workspace, kwin-wayland, libpam0g

@@ -23,6 +23,10 @@ apt-get --error-on=any update
 mkdir -p "$2/debs"
 apt=(apt-get -o Dir::Cache::archives="$2/debs" --download-only -y install)
 headers=(linux-headers-amd64 "linux-headers-$1" dkms mokutil libnvidia-egl-gbm1 libnvidia-egl-gbm1:i386 libnvidia-egl-wayland1 libnvidia-egl-wayland1:i386)
+if [[ ${PRISMOS_PACKAGES_CHANNEL:-stable} == beta ]]; then
+    mapfile -t gaming < <(awk '{print $1 "=" $2}' /src/build/offline/beta-gaming.tsv)
+    headers+=("${gaming[@]}")
+fi
 "${apt[@]}" steam-launcher steam-libs-amd64 steam-libs-i386:i386 libc6:i386 libegl1:i386 libgbm1:i386 libgl1-mesa-dri:i386 mesa-vulkan-drivers:i386 "${headers[@]}"
 # Resolve dependencies against Prism's actual driver packages. The ISO
 # carries the original pinned inputs, not a prebuilt kernel module.

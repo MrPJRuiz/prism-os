@@ -15,6 +15,13 @@ if [[ $suite == beta ]]; then prefix=beta-; fi
 name="prism-os-1.0-refraction-rc5.3-${prefix}$rev-$edition-amd64.iso"
 case ${4:?prepare or pack} in
 prepare)
+    if [[ $suite == beta ]]; then
+        chroot root dpkg-query -W -f='${Version}' mokutil | grep -Fxq '0.7.3-1~prism1'
+        expected=$(awk '/^Version: / {print $2;exit}' /src/build/prism-next/package.sh)
+        [[ $(chroot root dpkg-query -W -f='${Version}' prism-plasma68) == "$expected" ]]
+        chroot root python3 -c "$(cat /src/build/offline/beta-refresh.py)" check - < /src/build/offline/beta-system.tsv
+        python3 /src/build/offline/beta-refresh.py pool /src/build/offline/beta-gaming.tsv --pool extra/usr/share/prism-offline/repo
+    fi
     test ! -e "$dir"
     test ! -e root/usr/share/prism-offline
     grep -Fxq 'Package: prismos-base' root/var/lib/dpkg/status
