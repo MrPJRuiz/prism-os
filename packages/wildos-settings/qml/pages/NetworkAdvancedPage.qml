@@ -466,7 +466,7 @@ PageScroll {
                             UI.Toggle {
                                 anchors.verticalCenter: parent.verticalCenter
                                 checked: page.current.privateAddress === true
-                                enabled: page.busy.length === 0
+                                enabled: page.busy.length === 0 && page.current.fixedAddress !== true
                                 Accessible.name: qsTr("Private hardware address")
                                 onToggled: NetworkSettings.setPrivateAddress(checked)
                             }

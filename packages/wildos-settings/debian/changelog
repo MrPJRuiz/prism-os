@@ -1,3 +1,13 @@
+wildos-settings (0.1.293) trixie; urgency=medium
+
+  * Wi-Fi with Broadcom's own driver (wl) connects again on chips that
+    refuse a private hardware address, such as the BCM4322 in 2009 iMacs
+    (D415). The chip keeps its own address, networks already saved with a
+    private one are put right, and Advanced network settings shows Private
+    hardware address off for them.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 10:00:00 +0000
+
 wildos-settings (0.1.292) trixie; urgency=medium
 
   * Settings > Gaming > Steam and games has a new switch, "Shut down

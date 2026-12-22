@@ -21,6 +21,10 @@ using Profile = QMap<QString, QVariantMap>;
 
 inline const QString nmService = QStringLiteral("org.freedesktop.NetworkManager");
 
+// There while Broadcom's own Wi-Fi driver (broadcom-sta-dkms) is loaded.
+// Some of the chips it drives refuse any address but their own.
+inline const QString fixedAddressModule = QStringLiteral("/sys/module/wl");
+
 // Every DNS service is reached over TLS, so the server name travels with
 // each address in NetworkManager's "address#name" form.
 struct DnsProvider {

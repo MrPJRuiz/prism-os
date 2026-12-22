@@ -432,6 +432,13 @@ QVariantMap NetworkSettings::readCurrent()
     if (assigned.isEmpty() && tethering.contains(device->driver())) {
         current.insert(QStringLiteral("privateAddress"), false);
     }
+    // Broadcom's own Wi-Fi driver keeps the chip's address, and a private
+    // one would stop the network from being joined at all.
+    const bool fixedAddress = wifi && QFile::exists(NetShared::fixedAddressModule);
+    current.insert(QStringLiteral("fixedAddress"), fixedAddress);
+    if (fixedAddress) {
+        current.insert(QStringLiteral("privateAddress"), false);
+    }
 
     const NetworkManager::IpConfig v4 = device->ipV4Config();
     if (!v4.addresses().isEmpty()) {

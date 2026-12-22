@@ -15,7 +15,8 @@
 // a new one on every connect that their router runs out of addresses for.
 // With /etc/wildos/wifi-new-address (Advanced network settings' "Use a new
 // private address every time I connect") they go back to a new one every
-// time, and switching it off gives them one each again.
+// time, and switching it off gives them one each again. With Broadcom's own
+// Wi-Fi driver, which can refuse to change its address, they get neither.
 //
 // Settings > Privacy and security > Advanced protection's Encrypted DNS
 // (dns, dns_strict and dns_provider in /etc/wildos/advanced-protection).
@@ -97,7 +98,8 @@ const QString armedFile = QStringLiteral("/run/wildos/kill-switch.armed");
 const QString defaultedFile = QStringLiteral("/var/lib/wildos/network-dns-defaulted");
 const QString addressedFile = QStringLiteral("/var/lib/wildos/network-address-defaulted");
 // Which way addressedFile's profiles were left: "new" when wifiNewFile
-// existed, else (or missing, as before the switch) one address each.
+// existed, "fixed" when the Wi-Fi can't change its address, else (or
+// missing, as before the switch) "one" address each.
 const QString addressModeFile = QStringLiteral("/var/lib/wildos/network-address-mode");
 const QString wifiNewFile = QStringLiteral("/etc/wildos/wifi-new-address");
 const QString heldFile = QStringLiteral("/var/lib/wildos/network-dns-held");
@@ -234,7 +236,7 @@ public:
         for (const QString &uuid : readLines(addressedFile)) {
             m_addressed.insert(uuid.trimmed());
         }
-        m_addressNew = readLines(addressModeFile).value(0).trimmed() == QLatin1String("new");
+        m_addressMode = readLines(addressModeFile).value(0, m_addressMode).trimmed();
         for (const QString &line : readLines(heldFile)) {
             const QStringList parts = line.split(QLatin1Char(' '), Qt::SkipEmptyParts);
             if (parts.size() == 2) {
@@ -439,17 +441,24 @@ private:
     // network is not in use: NetworkManager cannot change the address of a
     // connection that is up, and the reapply that brings in new DNS servers
     // would fail on it. The address is used from the next time it joins.
+    //
+    // While Broadcom's wl driver is loaded every profile goes back to the
+    // default, which for that driver is the chip's own address
+    // (connection-wildos-broadcom-wl in 90-wildos-network.conf). A private
+    // one written into the profile wins over that default, and a network
+    // that had worked could then never be joined again (D415).
     void stampAddresses(const QHash<QString, QPair<QString, QString>> &all)
     {
-        const bool wantNew = QFile::exists(wifiNewFile);
+        const bool fixed = QFile::exists(NetShared::fixedAddressModule);
+        const QString mode = fixed ? QStringLiteral("fixed") : QFile::exists(wifiNewFile) ? QStringLiteral("new") : QStringLiteral("one");
         bool dirty = false;
-        if (wantNew != m_addressNew) {
-            m_addressNew = wantNew;
+        if (mode != m_addressMode) {
+            m_addressMode = mode;
             m_addressed.clear();
-            writeFile(addressModeFile, wantNew ? QStringLiteral("new\n") : QStringLiteral("one\n"));
+            writeFile(addressModeFile, mode + QLatin1Char('\n'));
             dirty = true;
         }
-        const QString want = wantNew ? QString() : QStringLiteral("stable-ssid");
+        const QString want = mode == QLatin1String("one") ? QStringLiteral("stable-ssid") : QString();
         for (auto it = all.cbegin(); it != all.cend(); ++it) {
             const QString &uuid = it.key();
             if (it.value().first != wifiType || m_addressed.contains(uuid)) {
@@ -469,10 +478,13 @@ private:
             m_addressed.insert(uuid);
             dirty = true;
             const QString assigned = p.value(wifiType).value(QStringLiteral("assigned-mac-address")).toString();
-            if (assigned == want || (!assigned.isEmpty() && assigned != QLatin1String("stable-ssid")) || !NetShared::keepsOneAddress(p)) {
+            const bool ours = assigned.isEmpty() || assigned == QLatin1String("stable-ssid");
+            const bool refused = fixed && (assigned == QLatin1String("random") || assigned == QLatin1String("stable"));
+            if (assigned == want || !(ours || refused) || !(fixed || NetShared::keepsOneAddress(p))) {
                 continue;
             }
-            // An empty value is the default, a new address every time.
+            // An empty value is the default: a new address every time, or
+            // the chip's own with Broadcom's driver.
             nmcli({QStringLiteral("connection"), QStringLiteral("modify"), uuid, QStringLiteral("802-11-wireless.cloned-mac-address"), want});
         }
         if (dirty) {
@@ -940,7 +952,7 @@ private:
     QHash<QString, QString> m_pathToUuid;
     QSet<QString> m_defaulted;
     QSet<QString> m_addressed;
-    bool m_addressNew = false;
+    QString m_addressMode = QStringLiteral("one");
     QSet<QString> m_reapply;
     // Profiles Encrypted DNS's strict or off choice changed: uuid to what
     // they had, "default" or "automatic".
