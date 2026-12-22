@@ -98,7 +98,7 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>No swap</source>
             <comment>@label</comment>
-            <translation>Без размяна</translation>
+            <translation>Без swap</translation>
         </message>
         <message>
             <source>Not available until Windows is shut down fully. See Before we start.</source>
@@ -155,7 +155,7 @@ The installer will quit and all changes will be lost.</source>
         </message>
         <message>
             <source>This storage device already has an operating system on it, but the partition table &lt;strong&gt;%1&lt;/strong&gt; is different from the needed &lt;strong&gt;%2&lt;/strong&gt;.&lt;br/&gt;</source>
-            <translation>Това устройство за съхранение вече има операционна система върху него, но таблицата с дялове &lt;strong&gt;%1 &lt;/strong&gt; е различна от необходимата &lt;strong&gt;%2 &lt;/strong&gt;.&lt;br/&gt;</translation>
+            <translation>На това устройство за съхранение вече има операционна система, но таблицата на дяловете &lt;strong&gt;%1&lt;/strong&gt; е различна от необходимата &lt;strong&gt;%2&lt;/strong&gt;.&lt;br/&gt;</translation>
         </message>
         <message>
             <source>This storage device has one of its partitions &lt;strong&gt;mounted&lt;/strong&gt;.</source>
@@ -215,21 +215,21 @@ The installer will quit and all changes will be lost.</source>
         <message>
             <source>The installer failed to create partition on disk '%1'.</source>
             <comment>@info</comment>
-            <translation>Инсталаторът не успя да създаде дял върху диск '%1'.</translation>
+            <translation>Инсталаторът не успя да създаде дял на диск „%1“.</translation>
         </message>
     </context>
     <context>
         <name>CreatePartitionTableJob</name>
         <message>
             <source>The installer failed to create a partition table on %1.</source>
-            <translation>Инсталатора не можа да създаде таблица на дяловете върху  %1.</translation>
+            <translation>Инсталаторът не успя да създаде таблица на дяловете на %1.</translation>
         </message>
     </context>
     <context>
         <name>DeletePartitionJob</name>
         <message>
             <source>The installer failed to delete partition %1.</source>
-            <translation>Инсталатора не успя да изтрие дял %1.</translation>
+            <translation>Инсталаторът не успя да изтрие дял %1.</translation>
         </message>
     </context>
     <context>
@@ -466,7 +466,7 @@ The installer will quit and all changes will be lost.</source>
         <name>FormatPartitionJob</name>
         <message>
             <source>The installer failed to format partition %1 on disk '%2'.</source>
-            <translation>Инсталатора не успя да форматира дял %1 на диск '%2'.</translation>
+            <translation>Инсталаторът не успя да форматира дял %1 на диск „%2“.</translation>
         </message>
     </context>
     <context>
@@ -477,7 +477,7 @@ The installer will quit and all changes will be lost.</source>
         </message>
         <message>
             <source>The system does not have enough working memory. At least %1 GiB is required.</source>
-            <translation>Системата няма достатъчно работна памет. Необходими са поне %1 GIB.</translation>
+            <translation>Системата няма достатъчно работна памет. Необходими са поне %1 GiB.</translation>
         </message>
         <message>
             <source>There is not enough drive space. At least %1 GiB is required.</source>
@@ -855,19 +855,19 @@ There was no output from the command.</source>
         </message>
         <message>
             <source>Command &lt;i&gt;%1&lt;/i&gt; crashed.</source>
-            <translation>Командата &lt;i&gt;%1 &lt;/i&gt;  се срина.</translation>
+            <translation>Командата &lt;i&gt;%1&lt;/i&gt; се срина.</translation>
         </message>
         <message>
             <source>Command &lt;i&gt;%1&lt;/i&gt; failed to finish in %2 seconds.</source>
-            <translation>Командата &lt;i&gt; %1 &lt;/i&gt; не успя да завърши за %2 секунди.</translation>
+            <translation>Командата &lt;i&gt;%1&lt;/i&gt; не успя да завърши за %2 секунди.</translation>
         </message>
         <message>
             <source>Command &lt;i&gt;%1&lt;/i&gt; failed to start.</source>
-            <translation>Команда &lt;i&gt;%1 &lt;/i&gt; не успя да се стартира.</translation>
+            <translation>Командата &lt;i&gt;%1&lt;/i&gt; не успя да се стартира.</translation>
         </message>
         <message>
             <source>Command &lt;i&gt;%1&lt;/i&gt; finished with exit code %2.</source>
-            <translation>Командата &lt;i&gt; %1 &lt;/i&gt; завърши с изходен код %2.</translation>
+            <translation>Командата &lt;i&gt;%1&lt;/i&gt; завърши с изходен код %2.</translation>
         </message>
         <message>
             <source>External command crashed.</source>
@@ -902,14 +902,14 @@ There was no output from the command.</source>
         <name>ResizePartitionJob</name>
         <message>
             <source>The installer failed to resize partition %1 on disk '%2'.</source>
-            <translation>Инсталатора не успя да преоразмери дял %1 върху диск '%2'.</translation>
+            <translation>Инсталаторът не успя да преоразмери дял %1 на диск „%2“.</translation>
         </message>
     </context>
     <context>
         <name>SetPartFlagsJob</name>
         <message>
             <source>The installer failed to set flags on partition %1.</source>
-            <translation>Инсталатора не успя да зададе флагове на дял %1.</translation>
+            <translation>Инсталаторът не успя да зададе флаговете на дял %1.</translation>
         </message>
     </context>
     <context>

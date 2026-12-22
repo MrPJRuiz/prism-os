@@ -155,7 +155,7 @@ The installer will quit and all changes will be lost.</source>
         </message>
         <message>
             <source>This storage device already has an operating system on it, but the partition table &lt;strong&gt;%1&lt;/strong&gt; is different from the needed &lt;strong&gt;%2&lt;/strong&gt;.&lt;br/&gt;</source>
-            <translation>Acest device de stocare are deja un sistem de operare, dar tabelul de partiție &lt;strong&gt;%1&lt;/strong&gt; este diferită față de necesarul &lt;strong&gt;%2&lt;/strong&gt;.&lt;br/&gt;</translation>
+            <translation>Acest dispozitiv de stocare are deja un sistem de operare, dar tabela de partiții &lt;strong&gt;%1&lt;/strong&gt; este diferită de cea necesară, &lt;strong&gt;%2&lt;/strong&gt;.&lt;br/&gt;</translation>
         </message>
         <message>
             <source>This storage device has one of its partitions &lt;strong&gt;mounted&lt;/strong&gt;.</source>
@@ -841,26 +841,26 @@ The installer will quit and all changes will be lost.</source>
 Output:
 </source>
             <translation>
-Output
+Rezultat:
 </translation>
         </message>
         <message>
             <source>
 There was no output from the command.</source>
             <translation>
-Nu a existat nici o iesire din comanda</translation>
+Comanda nu a afișat niciun rezultat.</translation>
         </message>
         <message>
             <source>Bad parameters for process job call.</source>
-            <translation>Parametri proști pentru apelul sarcinii de proces.</translation>
+            <translation>Parametri nevalizi la apelarea procesului.</translation>
         </message>
         <message>
             <source>Command &lt;i&gt;%1&lt;/i&gt; crashed.</source>
-            <translation>Comanda &lt;i&gt;%1&lt;/i&gt; a eșuat.</translation>
+            <translation>Comanda &lt;i&gt;%1&lt;/i&gt; s-a închis neașteptat.</translation>
         </message>
         <message>
             <source>Command &lt;i&gt;%1&lt;/i&gt; failed to finish in %2 seconds.</source>
-            <translation>Comanda &lt;i&gt;%1&lt;/i&gt; nu a putut fi finalizată în %2 secunde.</translation>
+            <translation>Comanda &lt;i&gt;%1&lt;/i&gt; nu s-a încheiat în %2 secunde.</translation>
         </message>
         <message>
             <source>Command &lt;i&gt;%1&lt;/i&gt; failed to start.</source>
@@ -868,15 +868,15 @@ Nu a existat nici o iesire din comanda</translation>
         </message>
         <message>
             <source>Command &lt;i&gt;%1&lt;/i&gt; finished with exit code %2.</source>
-            <translation>Comanda &lt;i&gt;%1&lt;/i&gt; finalizată cu codul de ieșire %2.</translation>
+            <translation>Comanda &lt;i&gt;%1&lt;/i&gt; s-a încheiat cu codul de ieșire %2.</translation>
         </message>
         <message>
             <source>External command crashed.</source>
-            <translation>Comanda externă a eșuat.</translation>
+            <translation>Comanda externă s-a închis neașteptat.</translation>
         </message>
         <message>
             <source>External command failed to finish.</source>
-            <translation>Finalizarea comenzii externe a eșuat.</translation>
+            <translation>Comanda externă nu s-a încheiat.</translation>
         </message>
         <message>
             <source>External command failed to start.</source>
@@ -884,7 +884,7 @@ Nu a existat nici o iesire din comanda</translation>
         </message>
         <message>
             <source>External command finished with errors.</source>
-            <translation>Comanda externă finalizată cu erori.</translation>
+            <translation>Comanda externă s-a încheiat cu erori.</translation>
         </message>
         <message>
             <source>Internal error when starting command.</source>
@@ -903,14 +903,14 @@ Nu a existat nici o iesire din comanda</translation>
         <name>ResizePartitionJob</name>
         <message>
             <source>The installer failed to resize partition %1 on disk '%2'.</source>
-            <translation>Programul de instalare nu a redimensionat partiția %1 pe discul „%2”.</translation>
+            <translation>Programul de instalare nu a putut redimensiona partiția %1 pe discul „%2”.</translation>
         </message>
     </context>
     <context>
         <name>SetPartFlagsJob</name>
         <message>
             <source>The installer failed to set flags on partition %1.</source>
-            <translation>Programul de instalare a eșuat în setarea flag-urilor pentru partiția %1.</translation>
+            <translation>Programul de instalare nu a putut seta indicatorii partiției %1.</translation>
         </message>
     </context>
     <context>
