@@ -59,8 +59,11 @@ def main():
             parser.error("--pool is required")
         verify(args.pool, lock)
         return
-    if "Suites: beta" not in Path("/etc/apt/sources.list.d/prismos.sources").read_text().splitlines():
-        raise SystemExit("Requires a staged Beta root")
+    suites = [s for s in Path("/etc/apt/sources.list.d/prismos.sources").read_text().splitlines()
+              if s.startswith("Suites:")]
+    # Both release images share the lock. Only Beta may be modified here.
+    if suites != ["Suites: beta"] and not (args.action == "check" and suites == ["Suites: stable"]):
+        raise SystemExit("Requires a staged Beta root (Stable is check-only)")
     if args.action == "install":
         with tempfile.TemporaryDirectory() as tmp:
             specs = [name + "=" + version for name, (version, _) in lock.items()]

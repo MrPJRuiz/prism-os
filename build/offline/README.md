@@ -39,7 +39,7 @@ Python ABI for APT and the installer. Python 3.15 is available as python3.15.
 5. Repeat with pack in place of prepare. Verify the ISO checksum and signature,
    boot with networking and test installation before publishing.
 
-### Beta Graphics media
+### Graphics media
 
 Use an isolated amd64 Debian 13 builder. Keep the Debian-signed kernel, shim,
 MokManager and GRUB in the live tree and EFI package pool. The signed kernel
@@ -51,7 +51,7 @@ EFI variables or signed local kernel into the image.
    path. Install the source build dependencies from Debian 13, including
    curl, libefivar-dev, libefiboot-dev, libpopt-dev, libkeyutils-dev, gcc-multilib,
    binutils-dev, help2man and gnu-efi. Install the resulting mokutil,
-   efibootmgr and sbsigntool packages into the staged Beta root alongside
+   efibootmgr and sbsigntool packages into the staged root alongside
    the rebuilt base, installer and settings packages. Use the supported
    Debian 13 OpenSSL 3.5 line and Prism DKMS 3.5.1.
 2. In a second empty directory run
@@ -65,9 +65,9 @@ EFI variables or signed local kernel into the image.
    the disposable builder. Only stage OUT/linux.deb at
    `root/usr/share/prism-beta-graphics/linux.deb`. Never reuse the kernel
    release string for different binaries or module signing keys.
-3. Stage the reviewed offline repository as above for both editions.
-   Refresh the image manifest and run media.sh prepare with the beta suite.
-   The Standard edition includes the driver and DKMS dependencies too.
+3. Stage the reviewed local driver repository with DKMS dependencies.
+   Refresh the image manifest and run media.sh prepare with the matching
+   suite. The package lock check is read-only on Stable.
    Confirm an empty /var/lib/dkms in the media. Run
    `python3 packages/prismos-installer/tests/test_graphics.py`.
 

@@ -44,3 +44,23 @@ Keep Prism's lock screen and weather implementation. Changes involving
 passwordless login, clipboard sharing, network policy and snapshot exclusions
 need separate review. The Flatpak startup fix needs a tested Debian rebuild.
 No blanket merge or history rewrite was performed.
+
+## Release verification
+
+The [installation images](https://updates.sysvoid.com/) use source revision
+`822b1967`. In Settings → System → Start-up disk, choose 3, 5, 10, 15 or
+30 seconds. New installations use 3 seconds. Existing preferences persist.
+
+![Prism OS startup selector](https://updates.sysvoid.com/prism/preview/822b1967/selector-rc6.jpg)
+
+Networked UEFI VM tests covered installation, the signed fallback, MOK
+enrollment, first setup, the desktop and application launches. A second
+installation checked the corrected selector and virtio driver detection.
+Stable media booted to the Graphics step with Secure Boot enabled.
+
+The development PC booted its hardware test kernel with Secure Boot and
+integrity lockdown. The selector waited 3.000 seconds. Both Settings
+runtimes loaded 102 native pages each. Eleven applications passed short
+launch checks. Both Vulkan loaders created queues on the RTX 3090.
+These checks cover startup and page loading. They do not validate every
+configuration change, optional KDE module or physical GPU combination.
