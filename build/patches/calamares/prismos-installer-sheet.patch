@@ -61,8 +61,8 @@ Forwarded: no
  #include <QQmlContext>
  #include <QQmlEngine>
 @@ -41,6 +44,104 @@
- #endif
- #include <QTreeView>
+ 
+ #include <algorithm>
  
 +namespace
 +{
@@ -640,48 +640,15 @@ Forwarded: no
  }
 --- a/src/libcalamaresui/viewpages/QmlViewStep.cpp
 +++ b/src/libcalamaresui/viewpages/QmlViewStep.cpp
-@@ -24,9 +24,8 @@
- #include <QQmlContext>
- #include <QQmlEngine>
- #include <QQuickItem>
--#if QT_VERSION < QT_VERSION_CHECK( 6, 0, 0 )
- #include <QQuickWidget>
--#else
-+#if QT_VERSION >= QT_VERSION_CHECK( 6, 0, 0 )
- #include <QQuickWindow>
- #endif
- 
-@@ -199,12 +198,26 @@ QmlViewStep::loadComplete()
-             // item, and handling resizes.
-             m_qmlWidget->setContent( QUrl( m_qmlFileName ), m_qmlComponent, m_qmlObject );
- #else
--            auto* quick = new QQuickWindow;
--            auto* root = quick->contentItem();
--            m_qmlObject->setParentItem( root );
--            m_qmlObject->bindableWidth().setBinding( [ = ]() { return root->width(); } );
--            m_qmlObject->bindableHeight().setBinding( [ = ]() { return root->height(); } );
--            m_qmlWidget = QWidget::createWindowContainer( quick, m_widget );
+@@ -187,6 +187,10 @@
+         }
+         else
+         {
 +            if ( Branding::instance()->windowIsSheet() )
 +            {
-+                // A window container is a native window and cannot be
-+                // transparent, so a page on the sheet is a QQuickWidget.
-+                auto* quick = new QQuickWidget( m_qmlEngine, m_widget );
-+                quick->setResizeMode( QQuickWidget::SizeRootObjectToView );
-+                quick->setSizePolicy( QSizePolicy::Expanding, QSizePolicy::Expanding );
-+                Calamares::showSheetThrough( quick );
-+                quick->setContent( QUrl( m_qmlFileName ), m_qmlComponent, m_qmlObject );
-+                m_qmlWidget = quick;
++                Calamares::showSheetThrough( m_qmlWidget );
 +            }
-+            else
-+            {
-+                auto* quick = new QQuickWindow;
-+                auto* root = quick->contentItem();
-+                m_qmlObject->setParentItem( root );
-+                m_qmlObject->bindableWidth().setBinding( [ = ]() { return root->width(); } );
-+                m_qmlObject->bindableHeight().setBinding( [ = ]() { return root->height(); } );
-+                m_qmlWidget = QWidget::createWindowContainer( quick, m_widget );
-+            }
- #endif
+             m_qmlWidget->setContent( QUrl( m_qmlFileName ), m_qmlComponent, m_qmlObject );
              showQml();
          }
 --- a/src/libcalamaresui/viewpages/Slideshow.cpp

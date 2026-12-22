@@ -346,7 +346,7 @@ done
 # the patches change.
 (
     cd "$WORK"
-    version=$(apt-cache policy calamares | sed -n 's/^  Candidate: //p')
+    version=3.4.3-3
     stamp=$(cat "$SRC"/build/patches/calamares/*.patch | sha256sum | cut -c1-12)
     cached="$REBUILDS/calamares/$version$(prismos_suffix calamares)-$stamp"
     if [ ! -d "$cached" ]; then
@@ -355,8 +355,28 @@ done
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq calamares >/dev/null
         rm -rf calamares-src && mkdir calamares-src && cd calamares-src
-        apt-get source -qq "calamares=$version" >/dev/null
+        # Backport the reviewed Debian source. Keep all runtime and build
+        # dependencies on trixie, including the Qt libraries used by our QML.
+        DEBIAN_FRONTEND=noninteractive apt-get install -y -qq libkirigami-dev qml6-module-qtlocation qml6-module-qtpositioning >/dev/null
+        cat >SHA256SUMS <<'SUMS'
+fe2099d48ef7334790883a0098e4b1db842b3526f8a85a2843aea083ea300e60  calamares_3.4.3-3.dsc
+a31a2af7a46ecc96ab1428b14f709fd90c4fec6582b1f75c1a47211134631ce3  calamares_3.4.3-3.debian.tar.xz
+b62832265be9e1b80ab4a0851f28cae28ef6808ae6c4969c5ac0369f748f0c29  calamares_3.4.3.orig.tar.xz
+SUMS
+        python3 -I - <<'PYTHON'
+from pathlib import Path
+from urllib.request import urlopen
+for line in Path("SHA256SUMS").read_text().splitlines():
+    name = line.split()[1]
+    with urlopen("https://deb.debian.org/debian/pool/main/c/calamares/" + name, timeout=120) as response:
+        Path(name).write_bytes(response.read())
+PYTHON
+        sha256sum -c SHA256SUMS
+        dpkg-source -x "calamares_${version}.dsc"
         cd calamares-*/
+        # Trixie needs an explicit QML path and dependency substitutions.
+        sed -i '2,4c\    debian/calamares/usr/share/calamares/qml/calamares/slideshow' debian/calamares.qmlfiles
+        sed -i 's/debhelper-compat (= 14)/debhelper-compat (= 13)/;s/^Depends: os-prober$/Depends: os-prober, ${misc:Depends}, ${shlibs:Depends}, ${qml6:Depends}/' debian/control
         # Calamares falls back to Qt6 only when Qt5 is missing, and the
         # builder has Qt5's development files for LibreOffice, so ask for Qt6.
         sed -i 's/-DKDE_INSTALL_USE_QT_SYS_PATHS=ON/& -DWITH_QT6=ON/' debian/rules

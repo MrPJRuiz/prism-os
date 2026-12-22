@@ -25,8 +25,8 @@ Forwarded: no
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
 @@ -175,6 +175,10 @@ set( _tx_incomplete bqi es_PR gu ie ja-Hira kk kn lo lv mk ne_NP
-     ro_RO ta_IN te ur uz zh zh_HK )
- # Total 80 languages
+     ta_IN te ur zh zh_HK )  # 16 languages
+ # Total 82 languages
  
 +# Prism OS's own translations cover these fully, so they are offered even
 +# where Calamares' own strings are barely translated yet.
@@ -137,7 +137,7 @@ Forwarded: no
 +++ b/src/libcalamaresui/viewpages/QmlViewStep.cpp
 @@ -27,6 +27,7 @@
  #include <QQuickWidget>
- #if QT_VERSION >= QT_VERSION_CHECK( 6, 0, 0 )
+ #if QT_VERSION > QT_VERSION_CHECK( 6, 0, 0 )
  #include <QQuickWindow>
 +#include <QTimer>
  #endif
