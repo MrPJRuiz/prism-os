@@ -1,0 +1,13 @@
+Source: prismos-av1
+Section: video
+Priority: optional
+Maintainer: Prism OS Developers <updates@sysvoid.com>
+Build-Depends: debhelper-compat (= 13), libgstreamer1.0-dev, pkgconf
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: prismos-av1
+Architecture: any
+Depends: ${misc:Depends}, ${shlibs:Depends}, gstreamer1.0-plugins-bad
+Description: Software fallback for frame-aligned AV1 in GStreamer
+ Adapts streams rejected by hardware decoders for the libaom decoder.

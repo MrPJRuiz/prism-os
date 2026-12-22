@@ -1,0 +1,13 @@
+#!/usr/bin/make -f
+include /usr/share/dpkg/architecture.mk
+include /usr/share/dpkg/buildflags.mk
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	$(CC) $(CPPFLAGS) $(CFLAGS) -Wall -Wextra -fPIC -shared prismav1.c \
+		-o libgstprismav1.so $(LDFLAGS) $$(pkg-config --cflags --libs gstreamer-1.0)
+
+override_dh_auto_install:
+	install -Dm644 libgstprismav1.so debian/prismos-av1/usr/lib/$(DEB_HOST_MULTIARCH)/gstreamer-1.0/libgstprismav1.so

@@ -51,6 +51,28 @@ for codec in libx264 libx265 libvpx libvpx-vp9 libaom-av1 mpeg4 mpeg2video prore
     timeout 15 gst-launch-1.0 -q filesrc location="640x360-$codec.mkv" ! decodebin ! videoconvert ! fakesink sync=false
     echo "$codec passed"
 done
-# Exercise the software path below the minimum frame height on some GPUs.
+# Let GStreamer select a decoder, including below the minimum hardware height.
+# Check the actual frame count so a pipeline that only reaches EOS cannot pass.
+gst-inspect-1.0 prismav1dec >/dev/null
 video 160x96 libaom-av1 -cpu-used 8
-timeout 15 gst-launch-1.0 -q filesrc location=160x96-libaom-av1.mkv ! matroskademux ! av1parse ! av1dec ! fakesink
+for mode in decodebin decodebin3; do
+    for size in 160x96 640x360; do
+        timeout 15 gst-launch-1.0 -v filesrc location="$size-libaom-av1.mkv" ! "$mode" ! \
+            videoconvert ! video/x-raw,format=I420 ! filesink location=decoded.raw >pipeline.log
+        test "$(stat -c %s decoded.raw)" -eq "$(( ${size%x*} * ${size#*x} * 3 / 2 * 6 ))"
+        echo "$mode $size: $(grep -m1 -oE '[[:alnum:]]+:[[:alnum:]-]+\.GstPad:src: caps = video/x-raw' pipeline.log)"
+    done
+done
+
+# On software-only machines the normal parser chooses temporal units, so also
+# exercise the adapter with the frame alignment negotiated by GPU decoders.
+for decoder in prismav1dec av1dec; do
+    alignment=frame
+    if [[ $decoder == av1dec ]]; then alignment=tu; fi
+    timeout 15 gst-launch-1.0 -q filesrc location=160x96-libaom-av1.mkv ! matroskademux ! \
+        av1parse ! "video/x-av1,alignment=$alignment" ! "$decoder" ! videoconvert ! \
+        video/x-raw,format=I420 ! filesink location="$decoder.raw"
+done
+test "$(stat -c %s prismav1dec.raw)" -eq "$((160 * 96 * 3 / 2 * 6))"
+cmp prismav1dec.raw av1dec.raw
+echo 'Frame-aligned fallback matches native software output'

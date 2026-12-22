@@ -18,6 +18,7 @@ Depends:
  gstreamer1.0-plugins-bad,
  gstreamer1.0-plugins-ugly,
  gstreamer1.0-libav,
+ prismos-av1,
  kimageformat6-plugins,
  qt6-image-formats-plugins,
  libheif-plugins-all,

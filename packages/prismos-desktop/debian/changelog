@@ -1,3 +1,9 @@
+prismos-desktop (0.1.85) trixie; urgency=medium
+
+  * Install the automatic GStreamer AV1 software fallback.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 21:30:00 +0000
+
 prismos-desktop (0.1.84) trixie; urgency=medium
 
   * Make HEIF, AVIF and JPEG XL available to Prism Files.

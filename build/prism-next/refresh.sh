@@ -9,7 +9,7 @@ bash /src/build/prism-next/windows-mode.sh
 # Rebuild changed source packages, including every binary they produce.
 # Keep the private Plasma runtime and Debian's own greeter plugins in sync.
 python3 /src/tools/check-apps.py
-for name in ui helpers base system-dialogs store settings link overlays recovery remote welcome setup report branding shell edgewidgets desktop desktop-view files installer capture startup mail office proton appbridge installs portal; do
+for name in ui helpers base system-dialogs store settings link overlays recovery remote welcome setup report branding shell edgewidgets av1 desktop desktop-view files installer capture startup mail office proton appbridge installs portal; do
     cp -r "/src/packages/prismos-$name" native/
     (
         cd "native/prismos-$name"

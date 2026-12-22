@@ -161,7 +161,7 @@ RUN echo "deb-src http://deb.debian.org/debian trixie main" > /etc/apt/sources.l
 # OpenGL render API, and makes its thumbnails with it too. Last, so the
 # LibreOffice layer above stays cached.
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends libmpv-dev \
+    && apt-get install -y --no-install-recommends libmpv-dev libgstreamer1.0-dev \
     && rm -rf /var/lib/apt/lists/*
 
 # Voice (prismos-voice) writes its recordings with libopusenc and reads them
