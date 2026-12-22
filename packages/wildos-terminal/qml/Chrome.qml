@@ -120,7 +120,6 @@ Item {
             }
             entries.push({ text: qsTr("Copy"), icon: "copy", shortcut: qsTr("Ctrl+Shift+C"), enabled: hasSelection, run: () => host.copy() });
             entries.push({ text: qsTr("Paste"), icon: "paste", shortcut: qsTr("Ctrl+Shift+V"), run: () => host.paste() });
-            entries.push({ text: hasSelection ? qsTr("Print selection") : qsTr("Print"), icon: "printer", shortcut: qsTr("Ctrl+Shift+P"), run: () => host.print() });
             entries.push({ separator: true });
             entries.push({ text: qsTr("Split right"), icon: "split-right", shortcut: qsTr("Alt+Shift+="), run: () => host.split(true) });
             entries.push({ text: qsTr("Split down"), icon: "split-down", shortcut: qsTr("Alt+Shift+-"), run: () => host.split(false) });
@@ -129,6 +128,10 @@ Item {
             }
             entries.push({ separator: true });
             entries.push({ text: qsTr("New tab"), icon: "plus", shortcut: qsTr("Ctrl+Shift+T"), run: () => host.newTab("") });
+            // Well away from Paste, so a slip there does not open the Print
+            // dialog.
+            entries.push({ separator: true });
+            entries.push({ text: hasSelection ? qsTr("Print selection") : qsTr("Print"), icon: "printer", shortcut: qsTr("Ctrl+Shift+P"), run: () => host.print() });
             entries.push({ text: qsTr("Settings"), icon: "cog", shortcut: qsTr("Ctrl+,"), run: () => host.openSettings() });
             root.showMenu(entries, 260, false, root, x, y);
         }

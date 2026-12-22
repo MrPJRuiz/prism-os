@@ -1,3 +1,10 @@
+wildos-terminal (0.1.18) trixie; urgency=medium
+
+  * Print sits further down the right-click menu, below New tab, so it is
+    not clicked by mistake for Paste (#318).
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 22 Dec 2026 16:00:00 +0000
+
 wildos-terminal (0.1.17) trixie; urgency=medium
 
   * New accounts start in the Wild OS colours, off-white text on dark
