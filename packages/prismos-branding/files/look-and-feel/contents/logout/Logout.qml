@@ -35,12 +35,38 @@ Item {
     // blurred desktop behind the window, so it must stay a dark colour.
     property alias backgroundColor: scrim.color
 
-    function sleepRequested(): void {
-        root.suspendRequested(2);
-    }
-
-    function hibernateRequested(): void {
-        root.suspendRequested(4);
+    // The all-options menu is already the user's confirmation. Use the same
+    // session API as Start, then dismiss the greeter without a second request.
+    // Dedicated prompts and offline updates still belong to the greeter.
+    function choose(action: string): void {
+        AutoTriggerTimer.cancelAutoTrigger();
+        const skip = SessionManagement.ConfirmationMode.Skip;
+        switch (action) {
+        case "lock":
+            sessionManagement.lock();
+            break;
+        case "switch":
+            sessionManagement.switchUser();
+            break;
+        case "logout":
+            sessionManagement.requestLogout(skip);
+            break;
+        case "sleep":
+            sessionManagement.suspend();
+            break;
+        case "hibernate":
+            sessionManagement.hibernate();
+            break;
+        case "restart":
+            sessionManagement.requestReboot(skip);
+            break;
+        case "shutdown":
+            sessionManagement.requestShutdown(skip);
+            break;
+        default:
+            return;
+        }
+        root.cancelRequested();
     }
 
     property real timeout: 30
@@ -121,12 +147,19 @@ Item {
     P5Support.DataSource {
         id: runner
         engine: "executable"
-        onNewData: source => disconnectSource(source)
+        onNewData: (source, data) => {
+            disconnectSource(source);
+            if (data["exit code"] === 0)
+                root.cancelRequested();
+            else
+                notes.launchFailed = true;
+        }
     }
 
     function openTaskManager(): void {
+        AutoTriggerTimer.cancelAutoTrigger();
+        notes.launchFailed = false;
         runner.connectSource("kstart --application org.prismos.taskmanager");
-        root.cancelRequested();
     }
 
     Timer {
@@ -240,7 +273,7 @@ Item {
                 text: qsTr("Lock")
                 iconName: "lock"
                 visible: sessionManagement.canLock
-                onClicked: root.lockScreenRequested()
+                onClicked: root.showAllOptions ? root.choose("lock") : root.lockScreenRequested()
                 onNavigate: step => choices.step(lockButton, step)
             }
 
@@ -249,10 +282,7 @@ Item {
                 text: qsTr("Switch user")
                 iconName: "switch-user"
                 visible: sessionManagement.canSwitchUser
-                onClicked: {
-                    sessionManagement.switchUser();
-                    root.cancelRequested();
-                }
+                onClicked: root.choose("switch")
                 onNavigate: step => choices.step(switchUserButton, step)
             }
 
@@ -263,7 +293,7 @@ Item {
                 visible: canLogout
                 primary: root.isLogout
                 focus: root.isLogout
-                onClicked: root.logoutRequested()
+                onClicked: root.showAllOptions ? root.choose("logout") : root.logoutRequested()
                 onNavigate: step => choices.step(signOutButton, step)
             }
 
@@ -297,7 +327,7 @@ Item {
                 text: qsTr("Sleep")
                 iconName: "moon"
                 visible: spdMethods.SuspendState
-                onClicked: root.sleepRequested()
+                onClicked: root.showAllOptions ? root.choose("sleep") : root.suspendRequested(2)
                 onNavigate: step => choices.step(sleepButton, step)
             }
 
@@ -306,7 +336,7 @@ Item {
                 text: qsTr("Hibernate")
                 iconName: "hibernate"
                 visible: spdMethods.HibernateState
-                onClicked: root.hibernateRequested()
+                onClicked: root.showAllOptions ? root.choose("hibernate") : root.suspendRequested(4)
                 onNavigate: step => choices.step(hibernateButton, step)
             }
 
@@ -317,7 +347,11 @@ Item {
                 visible: maysd
                 primary: root.isReboot
                 focus: root.isReboot
-                onClicked: root.updatesPending ? root.rebootUpdateRequested() : root.rebootRequested()
+                onClicked: {
+                    if (root.updatesPending) root.rebootUpdateRequested();
+                    else if (root.showAllOptions) root.choose("restart");
+                    else root.rebootRequested();
+                }
                 onNavigate: step => choices.step(restartButton, step)
             }
 
@@ -328,7 +362,11 @@ Item {
                 visible: maysd
                 primary: root.isHalt || root.showAllOptions
                 focus: root.isHalt || root.showAllOptions
-                onClicked: root.updatesPending ? root.haltUpdateRequested() : root.haltRequested()
+                onClicked: {
+                    if (root.updatesPending) root.haltUpdateRequested();
+                    else if (root.showAllOptions) root.choose("shutdown");
+                    else root.haltRequested();
+                }
                 onNavigate: step => choices.step(shutDownButton, step)
             }
         }
@@ -341,7 +379,14 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
             width: Math.max(choices.width, 420)
             spacing: 6
-            visible: otherUsers.visible || firmwareNote.visible || bootMenuNote.visible
+            property bool launchFailed: false
+            visible: launchFailed || sessionsModel.count > 1 && (!root.isLogout || root.showAllOptions)
+                     || rebootToFirmwareSetup || rebootToBootLoaderMenu
+
+            Note {
+                visible: notes.launchFailed
+                text: qsTr("Could not open Task Manager.")
+            }
 
             Note {
                 id: otherUsers

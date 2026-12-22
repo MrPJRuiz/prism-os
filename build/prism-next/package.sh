@@ -4,6 +4,8 @@ cd /work
 test -x pkg/opt/prism68/bin/plasmashell
 python3 /src/tools/check-prism-ui.py pkg/opt/prism68/lib/qt6/qml/PrismOS/UI
 chmod 755 pkg/opt/prism68
+install -Dm644 /src/packages/prismos-branding/files/look-and-feel/contents/logout/{Logout.qml,PowerButton.qml,timer.js} \
+    -t pkg/opt/prism68/share/plasma/look-and-feel/org.prismos.desktop/contents/logout
 install -Dm644 /src/packages/prismos-branding/files/look-and-feel/contents/splash/Splash.qml \
     pkg/opt/prism68/share/plasma/look-and-feel/org.prismos.desktop/contents/splash/Splash.qml
 mkdir -p pkg/{DEBIAN,etc/xdg/plasma-workspace/env,usr/lib/systemd/user}
@@ -34,7 +36,7 @@ NoDisplay=true
 EOF
 cat >pkg/DEBIAN/control <<EOF
 Package: prism-plasma68
-Version: 6.8.4-1+prism26
+Version: 6.8.4-1+prism27
 Architecture: amd64
 Maintainer: Prism OS <build@prism.invalid>
 Depends: prismos-ui (>= 0.1.87), plasma-workspace, kwin-wayland, libpam0g

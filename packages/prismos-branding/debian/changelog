@@ -1,3 +1,10 @@
+prismos-branding (0.1.276) trixie; urgency=medium
+
+  * Use Start's session actions in the power menu and wait for Task Manager
+    to launch before dismissing the menu.
+
+ -- Prism OS Developers <updates@sysvoid.com>  Tue, 22 Dec 2026 23:00:00 +0000
+
 prismos-branding (0.1.275) trixie; urgency=medium
 
   * Respect compositor defaults and smooth touchpad navigation.
